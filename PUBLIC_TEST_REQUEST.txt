@@ -1,0 +1,6 @@
+APP/tests/test_path_key_acquisition.py
+APP/tests/test_path_key_lifecycle.py
+APP/tests/test_permanent_published_totals.py
+APP/tests/test_r14i_integration.py
+APP/tests/test_r22_needle_modifier.py
+APP/tests/test_r3i_thread_object.py
