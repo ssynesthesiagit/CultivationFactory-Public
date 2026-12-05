@@ -1,0 +1,5 @@
+APP/tests/test_reaction_effects.py
+APP/tests/test_reaction_effects_r6.py
+APP/tests/test_reaction_hooks.py
+APP/tests/test_reaction_limits.py
+APP/tests/test_redokensei_authority_delivery.py
