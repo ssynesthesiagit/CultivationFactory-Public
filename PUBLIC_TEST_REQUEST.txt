@@ -1,0 +1,3 @@
+APP/tests/test_auto110_dual.py
+APP/tests/test_lock18_neutral_phases.py
+APP/tests/test_mmx71r_reroll_prompt_roll_metadata.py
