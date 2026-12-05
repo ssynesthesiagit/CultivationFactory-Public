@@ -1,0 +1,4 @@
+APP/tests/test_dcc_starting_kit_steps.py
+APP/tests/test_domain_armament_and_manifestation.py
+APP/tests/test_factory_combat_compiler.py
+APP/tests/test_forced_movement_reactions.py
