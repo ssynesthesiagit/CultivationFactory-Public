@@ -1,0 +1,7 @@
+APP/tests/test_grow_black_cauldron.py
+APP/tests/test_hook_presence.py
+APP/tests/test_hunt17_astral.py
+APP/tests/test_hunt17_spirit_text.py
+APP/tests/test_hunt18_neutral_target.py
+APP/tests/test_hunt32_edge.py
+APP/tests/test_hunt71_weapons.py
