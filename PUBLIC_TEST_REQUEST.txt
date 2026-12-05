@@ -1,0 +1,4 @@
+APP/tests/test_mmx_auto_shadow1.py
+APP/tests/test_mud_lotus_roll_scopes.py
+APP/tests/test_mutual_ko_end.py
+APP/tests/test_oareact_reaction_economy.py
