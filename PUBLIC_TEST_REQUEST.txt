@@ -1,0 +1,7 @@
+APP/tests/test_inert_actions.py
+APP/tests/test_journey_activities_native.py
+APP/tests/test_journey_equipment_projection.py
+APP/tests/test_l9_stagger_cost_pairs.py
+APP/tests/test_lock17_summon_expiry.py
+APP/tests/test_mantis_eye_roll_commit.py
+APP/tests/test_marks.py
