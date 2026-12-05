@@ -1,0 +1,2 @@
+APP/tests/test_mgr_t14_ling_trad_bearing_footwork.py
+APP/tests/test_mgr_t14_mantis_acquisition_settings.py
