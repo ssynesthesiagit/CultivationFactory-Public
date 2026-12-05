@@ -1,0 +1,5 @@
+APP/tests/test_down1_downed_fight.py
+APP/tests/test_lock10_flight_abilities.py
+APP/tests/test_lock13_native_opportunity.py
+APP/tests/test_lock14_native_modes.py
+APP/tests/test_sol133_dispatch.py
