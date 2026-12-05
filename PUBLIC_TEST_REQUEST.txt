@@ -1,0 +1,8 @@
+APP/tests/test_a11_sight_guards.py
+APP/tests/test_internal_echo_dispatch.py
+APP/tests/test_internal_echo_movement.py
+APP/tests/test_lock4_unbroken_bolt.py
+APP/tests/test_mgr_t14_ling_trad_written_rebuke.py
+APP/tests/test_r22_c7_critical.py
+APP/tests/test_riders_c9_prohibitions.py
+APP/tests/test_stopiter_sight_setup_regression.py
