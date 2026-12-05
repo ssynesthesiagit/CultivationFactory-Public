@@ -1,0 +1,5 @@
+APP/tests/test_auto_destruction.py
+APP/tests/test_auto_lane1.py
+APP/tests/test_auto_lane2.py
+APP/tests/test_auto_support_compiled_text.py
+APP/tests/test_body_refining_choices.py
