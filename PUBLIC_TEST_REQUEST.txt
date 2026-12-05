@@ -1,0 +1,3 @@
+APP/tests/test_mgr_t15_palace_native_drain.py
+APP/tests/test_mgr_venom_appraise.py
+APP/tests/test_mmx88_demon_mark_once_per_turn.py
