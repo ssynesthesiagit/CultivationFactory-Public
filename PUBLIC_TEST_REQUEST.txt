@@ -1,0 +1,5 @@
+APP/tests/test_a2_berserker.py
+APP/tests/test_a2_drunken_style_r5.py
+APP/tests/test_a2_group_misc_subpaths_5.py
+APP/tests/test_a2_life.py
+APP/tests/test_a2_misc_subpaths_3.py
