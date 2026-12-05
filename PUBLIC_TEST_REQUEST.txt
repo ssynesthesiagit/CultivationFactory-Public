@@ -1,0 +1,5 @@
+APP/tests/test_ability_score_menus_ranked.py
+APP/tests/test_ai_restraint.py
+APP/tests/test_attack_abilities.py
+APP/tests/test_auto11_scoundrel.py
+APP/tests/test_auto17_blacksmith.py
