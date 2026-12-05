@@ -1,0 +1,7 @@
+APP/tests/test_a11_sight_guards.py
+APP/tests/test_aisteponce1_decision_identity.py
+APP/tests/test_auto110_dual.py
+APP/tests/test_internal_echo_movement.py
+APP/tests/test_lock18_neutral_phases.py
+APP/tests/test_lock4_unbroken_bolt.py
+APP/tests/test_mgr_t14_ling_trad_written_rebuke.py
