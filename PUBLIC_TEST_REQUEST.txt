@@ -1,0 +1,6 @@
+APP/tests/test_lock14_area_risk.py
+APP/tests/test_lock14_per_turn.py
+APP/tests/test_lock15_save_origin.py
+APP/tests/test_lock16_ai_support.py
+APP/tests/test_lock17_relations.py
+APP/tests/test_lock18_conditions.py
