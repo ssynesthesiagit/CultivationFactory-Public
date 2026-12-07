@@ -1,0 +1,8 @@
+APP/tests/test_aura_log_1_move_no_zone_created.py
+APP/tests/test_door_interaction.py
+APP/tests/test_mgr_t14_following_zone_events.py
+APP/tests/test_sol123_regressions.py
+APP/tests/test_solfmmx97r3_bonus_packets.py
+APP/tests/test_solfmmx97r4_counted_bonus.py
+APP/tests/test_sysv2_objects.py
+APP/tests/test_tabletop_speed.py
