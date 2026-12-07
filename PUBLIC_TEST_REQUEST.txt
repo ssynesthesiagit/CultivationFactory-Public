@@ -1,0 +1,4 @@
+APP/tests/test_sol117_attack_modifiers.py
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_sol135_text_caches.py
+APP/tests/test_unarmed_strike_options.py
