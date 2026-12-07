@@ -1,0 +1,7 @@
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_clickwork1_one_click.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_tabletop_act_api.py
+APP/tests/test_tabletop_menu_rank.py
+APP/tests/test_tabletop_pending_action_resume.py
+APP/tests/test_tabletop_performance.py
