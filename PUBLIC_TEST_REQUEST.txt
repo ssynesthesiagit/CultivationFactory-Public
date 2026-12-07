@@ -1,0 +1,6 @@
+APP/tests/test_lock7_review.py
+APP/tests/test_lock8_prone.py
+APP/tests/test_lock9_collision.py
+APP/tests/test_menuspeed3_lazy_fallback.py
+APP/tests/test_mgr_t15_close_mirror_water_reply_air.py
+APP/tests/test_mgr_t15_elevated_reply.py
