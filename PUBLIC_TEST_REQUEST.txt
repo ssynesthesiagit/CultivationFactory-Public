@@ -1,0 +1,9 @@
+APP/tests/test_characters_list_summary.py
+APP/tests/test_dcc_linear_s4.py
+APP/tests/test_menuspeed2_shared_reads.py
+APP/tests/test_project_permanent_deletion.py
+APP/tests/test_r6_6_9_1_character_combat_semantic_merge.py
+APP/tests/test_sheet_insight_text_request_scoped.py
+APP/tests/test_sheet_recorded_arts_request_scoped.py
+APP/tests/test_tabletop_busy_table.py
+APP/tests/test_warmplain1_press_hits.py
