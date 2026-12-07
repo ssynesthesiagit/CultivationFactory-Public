@@ -1,0 +1,8 @@
+APP/tests/test_bodyfound1f6_guard_bounds.py
+APP/tests/test_bodyfound1rb1_breath_multiplier.py
+APP/tests/test_characters_list_summary.py
+APP/tests/test_expiry_party1_next_turn.py
+APP/tests/test_owner_subpath_pack_upgrade.py
+APP/tests/test_r6_6_9_1_character_combat_semantic_merge.py
+APP/tests/test_supplement_hash_version_free.py
+APP/tests/test_warmplain1_press_hits.py
