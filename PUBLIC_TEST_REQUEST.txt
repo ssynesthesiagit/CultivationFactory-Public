@@ -1,0 +1,12 @@
+APP/tests/test_ai_mastermind_flight_budget_unknown.py
+APP/tests/test_ai_mastermind_native_menu_and_rollout.py
+APP/tests/test_ai_stock_audit.py
+APP/tests/test_aiwalk1_boundaries.py
+APP/tests/test_auto11_scoundrel.py
+APP/tests/test_c14_review_lockout_text.py
+APP/tests/test_combat_ai_slices_replays.py
+APP/tests/test_ds_condition_text.py
+APP/tests/test_expiry_clock.py
+APP/tests/test_expiry_party1_next_turn.py
+APP/tests/test_lock6_speed_zero.py
+APP/tests/test_reaction_effects.py
