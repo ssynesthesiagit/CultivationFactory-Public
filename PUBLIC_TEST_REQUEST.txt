@@ -1,0 +1,7 @@
+APP/tests/test_auralayer1.py
+APP/tests/test_mapart2_round2.py
+APP/tests/test_menuspeed6f3_review.py
+APP/tests/test_multipath_browser_optin.py
+APP/tests/test_owner_ui_contract.py
+APP/tests/test_ranked_menu_node.py
+APP/tests/test_sol219_roofs.py
