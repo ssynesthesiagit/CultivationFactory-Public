@@ -1,0 +1,2 @@
+APP/tests/test_fd16_empty_cards.py
+APP/tests/test_solfmmx119r2_permissions.py
