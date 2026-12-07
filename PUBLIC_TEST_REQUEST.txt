@@ -1,0 +1,4 @@
+APP/tests/test_a2_treasure_armor_enhancements.py
+APP/tests/test_mgr_ryujin_native.py
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_setup_no_deepcopy.py
