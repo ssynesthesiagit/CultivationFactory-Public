@@ -1,0 +1,7 @@
+APP/tests/test_lock18_neutral_phases.py
+APP/tests/test_lock19_action_reasons.py
+APP/tests/test_lock21_reliable_mode.py
+APP/tests/test_lock22_ai_speed.py
+APP/tests/test_lock26_movement_concentration_seams.py
+APP/tests/test_lock2_cover.py
+APP/tests/test_lock2_d20.py
