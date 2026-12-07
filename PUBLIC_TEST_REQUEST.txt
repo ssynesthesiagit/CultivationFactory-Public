@@ -1,0 +1,2 @@
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_setup_no_deepcopy.py
