@@ -1,0 +1,76 @@
+"""Opt-in supplemental catalog actions and the Ready declaration record.
+
+Supplemental actions use their own economy through the normal candidate gates.
+No engine provider offers or resolves Ready options (STRIPALL); ``prepare`` and
+``PreparedOption`` remain for Gate 2 and holders of the prepared condition.
+"""
+from pydantic import Field, JsonValue
+
+from . import ext
+from .models import StrictModel
+
+SOURCE = "system:combat.ready"
+CONDITION = "condition:typed.prepared_action"
+
+
+class PreparedOption(StrictModel):
+    option_id: str = Field(min_length=1)
+    source_id: str = Field(min_length=1)
+    label: str = Field(min_length=1)
+    trigger: str = Field(min_length=1)
+    data: dict[str, JsonValue] = Field(default_factory=dict)
+    automatic_use: bool = False
+
+
+def additional_sources(engine, actor):
+    """The supplemental catalog actions offered beyond the actor's own, once each, in order."""
+    from .ext.clearable_growth import offer_clear_action
+    from .ext.door_interaction import offer_doors
+    from .ext.escape_options import _offered as offer_escape
+    from .ext.martial_focus_action import offer_regain
+    from .ext.restraint_riders import affected_actions
+    from .ext.terrain_repair import offer_repair
+    seen = set(actor.action_ids)
+    out = []
+    for source_ids in (offer_clear_action(engine, actor), offer_doors(engine, actor), offer_escape(engine, actor),
+                       offer_regain(engine, actor), affected_actions(engine, actor), offer_repair(engine, actor)):
+        for source_id in source_ids or ():
+            if source_id not in seen:
+                seen.add(source_id)
+                out.append(source_id)
+    return out
+
+
+def candidates(engine, actor, *, sources=None, intent=None):
+    """Supplemental discovery, optionally restricted to selected source IDs.
+
+    ``intent`` carries an exact-choice query's identity hints through to each
+    supplemental action's own generator, so an End Turn (or any other) binding
+    query never builds unrelated actions' targets or areas.
+    """
+    offered = []
+    for source_id in additional_sources(engine, actor):
+        if sources is not None and source_id not in sources:
+            continue
+        offered.extend(engine._action_candidates(actor, engine.action_catalog[source_id], intent=intent))
+    return offered
+
+
+def prepare(engine, actor, candidate):
+    option = PreparedOption.model_validate(candidate.metadata["prepared"])
+    if not actor.active or not actor.action_available or actor.entity_id != engine.state.current_actor_id:
+        raise ValueError("Ready requires an Action on your turn")
+    actor.action_available = False
+    engine._remove_condition(actor, CONDITION, SOURCE)
+    engine._apply_condition(actor, CONDITION, option.source_id, actor.entity_id,
+                            expires_on="START_OF_SELF_NEXT_TURN", data=option.model_dump(mode="json"))
+
+
+def on_event(engine, event):
+    # Gate 2 passes the exact recorded event here before Gate 4 extension delivery.
+    # No engine Ready trigger provider remains (STRIPALL): remembering the event is
+    # all that is left, and a damage packet still repeats that at its settlement.
+    ext.remember_recorded_event(engine, event)
+    from .hit_settlement import after_damage
+    if event.event_type == 'DAMAGE_COMMITTED':
+        after_damage(engine, lambda: on_event(engine, event))
