@@ -1,0 +1,2 @@
+APP/tests/test_typedcoll1_beast_scripture_natural.py
+APP/tests/test_yamabushi_ascetic_journey.py
