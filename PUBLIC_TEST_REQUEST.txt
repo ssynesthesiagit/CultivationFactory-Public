@@ -1,0 +1,2 @@
+APP/tests/test_trigger_readings.py
+APP/tests/test_typed_structure.py
