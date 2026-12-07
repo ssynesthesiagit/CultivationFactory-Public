@@ -1,0 +1,4 @@
+APP/tests/test_agent_seats.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_mmx118_button_guard.py
+APP/tests/test_single_intent_check.py
