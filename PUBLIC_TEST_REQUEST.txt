@@ -1,0 +1,8 @@
+APP/tests/test_aisteponce1_decision_identity.py
+APP/tests/test_combat_ai_slices_review.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_lock_candidate_reuse.py
+APP/tests/test_menu_key1_inputs.py
+APP/tests/test_menuspeed2_shared_reads.py
+APP/tests/test_stateload1.py
+APP/tests/test_tabletop_menu_rank.py
