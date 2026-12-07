@@ -1,0 +1,4 @@
+APP/tests/sol183_browser.test.mjs
+APP/tests/sol199.browser.test.mjs
+APP/tests/walkable_roofs.browser.test.mjs
+APP/tests/zone_visibility.browser.test.mjs
