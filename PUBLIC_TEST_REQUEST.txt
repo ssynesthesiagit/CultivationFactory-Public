@@ -1,0 +1,12 @@
+APP/tests/test_a2_group_misc_subpaths_1.py
+APP/tests/test_a2_group_traditions_3.py
+APP/tests/test_fight_start_once.py
+APP/tests/test_lock2_first_menu.py
+APP/tests/test_lock3_nested_events.py
+APP/tests/test_match_start_binding_only.py
+APP/tests/test_mgr_t14_ash_mercy_review.py
+APP/tests/test_opening_turn_once.py
+APP/tests/test_redokensei_integrated_authority.py
+APP/tests/test_sol137_movement_routes.py
+APP/tests/test_sol172_knowledge.py
+APP/tests/test_sol184_policy_capture.py
