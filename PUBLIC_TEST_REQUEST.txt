@@ -1,0 +1,5 @@
+APP/tests/test_a2_berserker.py
+APP/tests/test_attack_modifier_disabled_variants.py
+APP/tests/test_auto47_iron_fist.py
+APP/tests/test_defensive_discipline_cold_reload.py
+APP/tests/test_hunt36_hidden_turn.py
