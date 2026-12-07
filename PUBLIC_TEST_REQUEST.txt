@@ -1,0 +1,6 @@
+APP/tests/test_down1_downed_fight.py
+APP/tests/test_lock10_concentration_temp_hp.py
+APP/tests/test_lock10_falling.py
+APP/tests/test_lock10_movement_budget.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock2_retarget.py
