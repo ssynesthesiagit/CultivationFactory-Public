@@ -1,0 +1,5 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_auto_radiance_halo_light.py
+APP/tests/test_auto_radiance_light_sources.py
+APP/tests/test_c4_dominoes_review.py
+APP/tests/test_c4_path_step_review.py
