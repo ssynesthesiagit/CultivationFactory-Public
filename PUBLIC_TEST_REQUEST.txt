@@ -1,0 +1,5 @@
+APP/tests/test_lock4_save_bonus.py
+APP/tests/test_lock4_summary_verification.py
+APP/tests/test_lock5_confirmed_hits.py
+APP/tests/test_lock5_forced_miss.py
+APP/tests/test_lock5_resource_text.py
