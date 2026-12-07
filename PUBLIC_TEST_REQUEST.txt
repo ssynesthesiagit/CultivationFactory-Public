@@ -1,0 +1,8 @@
+APP/tests/test_lock2_dying.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock2_retarget.py
+APP/tests/test_lock3_final_riders.py
+APP/tests/test_lock3_movement.py
+APP/tests/test_lock3_roll_context.py
+APP/tests/test_lock3_turn_intent.py
+APP/tests/test_lock4_api_choices.py
