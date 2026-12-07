@@ -1,0 +1,7 @@
+APP/tests/test_aispeed2_shared_queries.py
+APP/tests/test_combat_projection_queries.py
+APP/tests/test_hook_presence.py
+APP/tests/test_movement_candidate_pass.py
+APP/tests/test_sol161_speed_queries.py
+APP/tests/test_speedlive_flight_queries.py
+APP/tests/test_steppass1_decision_pass.py
