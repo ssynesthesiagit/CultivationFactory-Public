@@ -1,0 +1,3 @@
+APP/tests/test_parser_duplicates.py
+APP/tests/test_parser_negation.py
+APP/tests/test_typed_structure.py
