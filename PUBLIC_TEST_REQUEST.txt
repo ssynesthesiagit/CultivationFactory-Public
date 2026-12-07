@@ -1,0 +1,7 @@
+APP/tests/test_a2_athletics_grants_and_receipts.py
+APP/tests/test_a2_r11_review_fixes.py
+APP/tests/test_a2_trap_r3.py
+APP/tests/test_a2r04_architecture_contract.py
+APP/tests/test_journey_docs_contract.py
+APP/tests/test_mgr_t14_dust_contracts.py
+APP/tests/test_reference_not_imported.py
