@@ -1,0 +1,2 @@
+APP/tests/test_characters_list_summary.py
+APP/tests/test_r6_6_9_1_character_combat_semantic_merge.py
