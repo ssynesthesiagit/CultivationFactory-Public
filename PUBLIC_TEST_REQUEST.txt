@@ -1,0 +1,5 @@
+APP/tests/test_fail_loud_feature_rules.py
+APP/tests/test_lock_map_zones.py
+APP/tests/test_setup_file_snapshot.py
+APP/tests/test_speedlive_flight_queries.py
+APP/tests/test_status_text.py
