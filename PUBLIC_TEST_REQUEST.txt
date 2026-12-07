@@ -1,0 +1,8 @@
+APP/tests/area_elevation.browser.test.mjs
+APP/tests/doors.browser.test.mjs
+APP/tests/map_height_scenery.browser.test.mjs
+APP/tests/mapart2_round2.browser.test.mjs
+APP/tests/menuspeed5_browser.test.mjs
+APP/tests/owner_ui_contract.browser.test.mjs
+APP/tests/sol197.browser.test.mjs
+APP/tests/test_multipath_browser_optin.py
