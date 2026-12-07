@@ -1,0 +1,2 @@
+APP/tests/test_mgr_t15_ferry_attainment_pb.py
+APP/tests/test_typed_amount_contract.py
