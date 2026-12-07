@@ -1,0 +1,6 @@
+APP/tests/test_bible_entries.py
+APP/tests/test_bodyfound1f6_guard_bounds.py
+APP/tests/test_bodyfound1rb1_breath_multiplier.py
+APP/tests/test_datarootrel1_moved_root.py
+APP/tests/test_parser_negation.py
+APP/tests/test_stock_captures_r1.py
