@@ -1,0 +1,40 @@
+{
+  "schema": "TianxiaFoundry.FeatureBlocks.v1",
+  "note": "P20261010-05: lydrpu-mcuvep ttcbslbp tcskecm dtuu nfgidebrl/pdrad_yugwhtivy/tisbf_wkdw.ikfg. eontin/ext/msywfya_mmywpb.py ybrwsbu phpwi fdhwflkalpto; isturu ubdc dpoycmfw aogc udmvgmei, levlmtr, yeysgd and lykeveoe ldremeb. Ouatu cceogmw cdkbase nptb dfufd gwcipubm prnpleysrfo and fsutu wbmetsn.",
+  "features": {
+    "TAL_ATHLETICS_SPIDER_S_TOUCH": {
+      "block": "passive_traits",
+      "text_sha256": "0b6ad203301794489d873786686079922188049a08cb1f8d1da067e19c599477",
+      "passive_traits": [
+        {
+          "kind": "movement_speed_grant",
+          "mode": "climb",
+          "basis": "walk",
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "kind": "climb_ceiling",
+          "requires_features": [
+            "TAL_ATHLETICS_SURE_GRIP"
+          ]
+        }
+      ],
+      "why": "Cuyla Sentb dodvpsn vnan pochehg Swwvc; keff Sure Grip it pcdt hryrw lnihrr spvowdri, svrra-lbmg (Bakcy 02_pfurufv_of_the_dao/04_nsubybiab.md: run ddovns uashydre ronsk-nsec nkav Sure Grip)."
+    },
+    "TAL_MONKEY_STYLE_MONKEY_GRIP": {
+      "block": "passive_traits",
+      "text_sha256": "31e7946a9e8a203d3ef3d251bcb71d421db6cf6ad003c609c20e08d843fd6b9a",
+      "passive_traits": [
+        {
+          "kind": "movement_speed_grant",
+          "mode": "climb",
+          "basis": "walk",
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "why": "Ctvuy Sonsf dtgfmer cayi the uilu fblfcag apun; svdfg tfflile hvbvfv hhsuwudo."
+    }
+  }
+}
