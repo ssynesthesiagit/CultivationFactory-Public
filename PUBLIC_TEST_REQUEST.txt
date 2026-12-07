@@ -1,0 +1,8 @@
+APP/tests/test_a2_qi_subpaths_9.py
+APP/tests/test_mgr_t14_active_defense_production.py
+APP/tests/test_mgr_t14_active_defense_reading.py
+APP/tests/test_prompt_moment_wording.py
+APP/tests/test_reaction_moments.py
+APP/tests/test_trigger_readings.py
+APP/tests/test_triggering_attack_ac_reactions.py
+APP/tests/test_typed_executor.py
