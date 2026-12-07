@@ -1,0 +1,4 @@
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_automation_truth_plugins.py
+APP/tests/test_hunt38_defensive_effects.py
+APP/tests/test_self_ally_targets.py
