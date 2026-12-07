@@ -1,0 +1,7 @@
+APP/tests/sol217_wall_runs.test.mjs
+APP/tests/sol219_roofs.test.mjs
+APP/tests/test_automation_truth_digest.py
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_map_features.py
+APP/tests/test_mapart2_round2.py
