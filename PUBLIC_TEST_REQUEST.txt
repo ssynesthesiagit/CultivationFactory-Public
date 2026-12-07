@@ -1,0 +1,5 @@
+APP/tests/test_a2_athletics_authority_rows.py
+APP/tests/test_fencing.py
+APP/tests/test_hunt26_exploit.py
+APP/tests/test_l21_charged_needle_table.py
+APP/tests/test_reference_not_imported.py
