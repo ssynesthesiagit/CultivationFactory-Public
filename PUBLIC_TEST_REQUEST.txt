@@ -1,0 +1,4 @@
+APP/tests/test_characters_list_summary.py
+APP/tests/test_expiry_party1_next_turn.py
+APP/tests/test_r6_6_9_1_character_combat_semantic_merge.py
+APP/tests/test_warmplain1_press_hits.py
