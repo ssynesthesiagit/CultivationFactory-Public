@@ -1,0 +1,6 @@
+APP/tests/test_auto3_foundations.py
+APP/tests/test_auto_H1_more.py
+APP/tests/test_auto_H1_rerolls.py
+APP/tests/test_auto_H1_self.py
+APP/tests/test_beast_echo_generation.py
+APP/tests/test_hunt26.py
