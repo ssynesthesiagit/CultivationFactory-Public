@@ -1,0 +1,6 @@
+APP/tests/test_a2_sabers_service.py
+APP/tests/test_additional_action_economy.py
+APP/tests/test_aisteponce1_decision_identity.py
+APP/tests/test_lock10_falling.py
+APP/tests/test_lock15_save_origin.py
+APP/tests/test_lock3_final_riders.py
