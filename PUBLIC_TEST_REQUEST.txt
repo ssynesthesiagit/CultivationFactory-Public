@@ -1,0 +1,4 @@
+APP/tests/test_mgr_t15_ferry_engine_comparison.py
+APP/tests/test_mmx71r_reroll_prompt_roll_metadata.py
+APP/tests/test_movepreview1.py
+APP/tests/test_path_key_choice.py
