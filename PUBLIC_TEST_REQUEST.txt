@@ -1,0 +1,4 @@
+APP/tests/test_character_library_archive.py
+APP/tests/test_characters_list_summary.py
+APP/tests/test_gm_sheet_renderer_contract.py
+APP/tests/test_r6_6_9_1_character_combat_semantic_merge.py
