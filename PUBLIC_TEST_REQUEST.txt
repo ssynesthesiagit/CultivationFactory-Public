@@ -1,0 +1,8 @@
+APP/tests/test_intercept_msg_1_table.py
+APP/tests/test_lighting_f13_regressions.py
+APP/tests/test_lock11_attack_completion_review.py
+APP/tests/test_lock11_radiance_review.py
+APP/tests/test_lock6_destroyed_mount.py
+APP/tests/test_lock6_observations.py
+APP/tests/test_lock6_self_recipients.py
+APP/tests/test_lock6_speed_zero.py
