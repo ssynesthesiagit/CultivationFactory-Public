@@ -1,0 +1,6 @@
+APP/tests/test_a2_body_subpaths_3.py
+APP/tests/test_auto3_foundations.py
+APP/tests/test_auto_H1_self.py
+APP/tests/test_mgr_ryujin_native.py
+APP/tests/test_path_key_choice.py
+APP/tests/test_typed_executor.py
