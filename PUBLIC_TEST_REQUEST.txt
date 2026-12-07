@@ -1,0 +1,7 @@
+APP/tests/test_mmx71r_reroll_prompt_roll_metadata.py
+APP/tests/test_owner_items.py
+APP/tests/test_sheetbars.py
+APP/tests/test_solfmmx104r2.py
+APP/tests/test_solfmmx104r3.py
+APP/tests/test_solfmmx104r4.py
+APP/tests/test_son198_object_catalog_engine.py
