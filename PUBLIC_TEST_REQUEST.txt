@@ -1,0 +1,3 @@
+APP/tests/test_sol184_nominal_slots.py
+APP/tests/test_sol204_held_concentration_log.py
+APP/tests/test_solfsol115_review.py
