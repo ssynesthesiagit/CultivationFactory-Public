@@ -1,0 +1,7 @@
+APP/tests/test_combat_ai_slices_round2.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_down1_downed_fight.py
+APP/tests/test_dyingturn1_end.py
+APP/tests/test_hunt33_contact.py
+APP/tests/test_l3m_native_context.py
+APP/tests/test_l3r20_native_context.py
