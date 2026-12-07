@@ -1,0 +1,2 @@
+APP/tests/test_hunt22_mantle.py
+APP/tests/test_oa_exempt_from.py
