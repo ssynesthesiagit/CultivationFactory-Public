@@ -1,0 +1,7 @@
+APP/tests/test_combat_ai_slices_review.py
+APP/tests/test_combat_ai_slices_search.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_gate3_golden_hashes.py
+APP/tests/test_observation_receipt_key_ownership.py
+APP/tests/test_saved_fight_format.py
+APP/tests/test_sol142_area_knowledge.py
