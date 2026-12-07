@@ -1,0 +1,5 @@
+APP/tests/test_grow_black_cauldron.py
+APP/tests/test_immortal_arts.py
+APP/tests/test_inert_actions.py
+APP/tests/test_marks.py
+APP/tests/test_mgr_t14_heavenly_body_2f3.py
