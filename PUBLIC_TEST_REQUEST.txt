@@ -1,0 +1,6 @@
+APP/tests/test_hunt36_paid_hits.py
+APP/tests/test_immortal_recall_owner.py
+APP/tests/test_menu_variant_reachable.py
+APP/tests/test_path_key_choice.py
+APP/tests/test_perf1r1_cache_regressions.py
+APP/tests/test_shared_hand_occupancy.py
