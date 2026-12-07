@@ -1,0 +1,7 @@
+APP/tests/test_a2_group_misc_subpaths_1.py
+APP/tests/test_a2_group_traditions_3.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_l41_ai_replay.py
+APP/tests/test_lock2_first_menu.py
+APP/tests/test_match_start_binding_only.py
+APP/tests/test_sol184_policy_capture.py
