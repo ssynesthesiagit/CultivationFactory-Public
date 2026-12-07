@@ -1,0 +1,5 @@
+APP/tests/test_printed_fly_speed_typed.py
+APP/tests/test_riders_c8_recovery.py
+APP/tests/test_riders_c9_area.py
+APP/tests/test_riders_c9_vectors.py
+APP/tests/test_sol123_regressions.py
