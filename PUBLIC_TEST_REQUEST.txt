@@ -1,0 +1,6 @@
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_aisteponce1_anchor_landings.py
+APP/tests/test_climb_grip_shared.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_menuspeed7_committed_warm.py
+APP/tests/test_steppass1_decision_pass.py
