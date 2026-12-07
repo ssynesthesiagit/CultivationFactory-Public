@@ -1,0 +1,7 @@
+APP/tests/test_abilitab_added_talents.py
+APP/tests/test_auto_H1_persistence.py
+APP/tests/test_combat_gate5_integration.py
+APP/tests/test_compilation_authority_cache.py
+APP/tests/test_damage_defenses.py
+APP/tests/test_factory_live_match.py
+APP/tests/test_feed_summary_stock_fight.py
