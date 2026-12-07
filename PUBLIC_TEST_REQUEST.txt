@@ -1,0 +1,5 @@
+APP/tests/test_ai_mastermind.py
+APP/tests/test_combat_ai_slices_review.py
+APP/tests/test_combat_ai_slices_search.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_observation_receipt_key_ownership.py
