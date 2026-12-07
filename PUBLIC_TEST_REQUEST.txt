@@ -1,0 +1,7 @@
+APP/tests/test_hunt23_evasion.py
+APP/tests/test_menuspeed3_review.py
+APP/tests/test_menuspeed3i_review.py
+APP/tests/test_mgr_t14_sound_fix_round.py
+APP/tests/test_mgr_t14_sound_fixture_regressions.py
+APP/tests/test_mgr_t14_sound_gm_seats.py
+APP/tests/test_mgr_t14_sound_review.py
