@@ -1,0 +1,6 @@
+APP/tests/test_auto3_foundations.py
+APP/tests/test_log1_extra_attack.py
+APP/tests/test_mgr_ryujin_native.py
+APP/tests/test_movepreview1.py
+APP/tests/test_path_key_choice.py
+APP/tests/test_unarmed_strike_options.py
