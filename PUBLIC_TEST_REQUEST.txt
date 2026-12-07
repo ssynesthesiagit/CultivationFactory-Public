@@ -1,0 +1,4 @@
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_automation_truth_plugins.py
+APP/tests/test_seat_choices.py
+APP/tests/test_seat_choices_budget.py
