@@ -1,0 +1,4 @@
+APP/tests/test_fighter_picker.py
+APP/tests/test_h39_mount_movement_budget.py
+APP/tests/test_log1_cleave_history.py
+APP/tests/test_marks.py
