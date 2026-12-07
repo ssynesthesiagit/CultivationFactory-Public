@@ -1,0 +1,5 @@
+APP/tests/test_mmx88_demon_mark_once_per_turn.py
+APP/tests/test_oareact_reaction_economy.py
+APP/tests/test_path_key_choice.py
+APP/tests/test_permanent_published_totals.py
+APP/tests/test_powering_path.py
