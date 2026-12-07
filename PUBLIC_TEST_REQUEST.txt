@@ -1,0 +1,5 @@
+APP/tests/test_path_key_choice.py
+APP/tests/test_perf1r1_cache_regressions.py
+APP/tests/test_sol117_attack_modifiers.py
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_typed_executor.py
