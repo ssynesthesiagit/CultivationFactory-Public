@@ -1,0 +1,5 @@
+APP/tests/test_ds_reaction_summary.py
+APP/tests/test_ds_rider_text_pins.py
+APP/tests/test_fright_text.py
+APP/tests/test_mmx107_forged_button_text.py
+APP/tests/test_mmx115_grapple_escape_dc.py
