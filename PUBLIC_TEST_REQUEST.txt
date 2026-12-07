@@ -1,0 +1,6 @@
+APP/tests/test_r22_needle_modifier.py
+APP/tests/test_seat_dao_r1.py
+APP/tests/test_sol117_attack_modifiers.py
+APP/tests/test_solfsol117r5_review.py
+APP/tests/test_tabletop_hunt6.py
+APP/tests/test_taiyinmiss1.py
