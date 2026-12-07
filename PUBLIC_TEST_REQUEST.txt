@@ -1,0 +1,4 @@
+APP/tests/test_c4_sovereign_review.py
+APP/tests/test_forged_expiry.py
+APP/tests/test_mgr_t14_puppet_initiation_base.py
+APP/tests/test_mgr_t15_listen_tension_all_benefits.py
