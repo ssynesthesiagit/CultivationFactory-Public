@@ -1,0 +1,7 @@
+APP/tests/test_hunt32_edge.py
+APP/tests/test_hunt36_nullifying_weapons.py
+APP/tests/test_hunt71_weapons.py
+APP/tests/test_l9_stagger_cost_pairs.py
+APP/tests/test_lock10_growth.py
+APP/tests/test_log1_extra_attack.py
+APP/tests/test_log1_flowing_attribution.py
