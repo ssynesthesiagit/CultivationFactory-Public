@@ -1,0 +1,7 @@
+APP/tests/test_mmx75f1_review_fixes.py
+APP/tests/test_movepass1_passage.py
+APP/tests/test_object_line_afterimage.py
+APP/tests/test_playtest1014_review.py
+APP/tests/test_selfhit1014_f6.py
+APP/tests/test_selfhit1014_f7.py
+APP/tests/test_sol113_browser_optin.py
