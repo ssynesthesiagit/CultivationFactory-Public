@@ -1,0 +1,4 @@
+APP/tests/test_solfsol117r3_review.py
+APP/tests/test_stage1_background_starting_proficiency_gate.py
+APP/tests/test_typed_riders_beastmastery.py
+APP/tests/test_typedcoll1_beast_scripture_natural.py
