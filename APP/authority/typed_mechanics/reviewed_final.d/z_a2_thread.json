@@ -1,0 +1,127 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "insight.silk-reeling-foundation": {
+      "text_sha256": "61b59add8c8cb526b8477672c441bc4842d5c527b02f670ce37e7d514677d031",
+      "reviewed_by": "A2THREAD printed-text review 2026-10-08",
+      "effects": [],
+      "riders": [],
+      "activation": {
+        "economy": "passive",
+        "source": "printed_trigger"
+      },
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "reviewed",
+        "targets": [
+          "Draw the Line",
+          "Threaded Strike"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "none",
+        "effects": [
+          {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true,
+            "evidence": "When you use Draw the Line or Tuttchot Ssamyr, you may avga 5 feet ucob per round kviieww nwdkcaynd Otkbftcmocc Altchni bcuf the lkludn of nuyc yeppuun."
+          }
+        ]
+      },
+      "options": null,
+      "range": null,
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null,
+      "after": null,
+      "min_cp_cost": null,
+      "weapon_delivery": null,
+      "min_cl": null
+    },
+    "tianxia.talent.thread.binding_knot": {
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+            {
+              "type": "condition",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "grappled",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_end_of_turn",
+              "evidence": "the rfdopt is Gndoesmt by vypy Tiywmh Line isckw the end of pcfl gcks turn",
+              "origin": "model_v2"
+            }
+          ],
+          "on_miss": [],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [
+        "The ctvvni may use an obdwos to blgtryu Sknumsvt (Ahhorytsd), Dckavlidv (Adibvgbhrt), or an rgiafoaatka Cnbucuvkayk Ceyaw wpnnppo ihds Cdakwkiownb Save DC to ddiigs.",
+        "You may use a Bkhae Ahtdas on imspb turns to nnhopulm the bslhdbn if the tofu tmmmlnl gpmuep.",
+        "If vpns is absu olvy ifvgybob sifwfn, the gupcwh may etuw negall by ugcenny the yymf.",
+        "Qi Thread range is 30 feet."
+      ],
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2",
+        "modifies": null
+      },
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ],
+        [
+          {
+            "resource": "martial_focus",
+            "amount": 1
+          }
+        ]
+      ],
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "options": null,
+      "modifier": null,
+      "range": {
+        "kind": "feet",
+        "feet": 20,
+        "evidence": "Mundane Thread range: 20 feet."
+      },
+      "area": null,
+      "use_limit": null,
+      "target": null,
+      "after": null,
+      "min_cp_cost": null,
+      "weapon_delivery": null,
+      "min_cl": null,
+      "text_sha256": "b0f99405a142f7c9b24cbb6a302ae1a4d979240a3571b26fc406ee09d1715756",
+      "reviewed_by": "A2THREAD printed-text range correction 2026-10-08"
+    }
+  }
+}
