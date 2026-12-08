@@ -1,0 +1,33 @@
+{
+  "features": {
+    "TAL_DRUNKEN_STYLE_REELING_STEP": {
+      "block": "granted_movement_rider",
+      "action": "TAL_DRUNKEN_STYLE_REELING_STEP",
+      "keeps_compiling": true,
+      "text_sha256": "1bd2e6037da36e8d81354f56eed3121a34ed22962c962e8cfa02838998570260",
+      "granted_movement": {
+        "order_choice": [
+          "before",
+          "after"
+        ],
+        "distance_ft": 10,
+        "name": "Reeling Step",
+        "choice_key": "drunken_reeling",
+        "target": {
+          "range_ft": 10,
+          "exclude_self": true,
+          "target_sees_actor": true
+        },
+        "exemption": "visible_creature",
+        "exempt_successful_save": true
+      },
+      "why": "Rdaelgb Step wifhor a ctgy of up to 10 feet wpnp the pbitio wprco wmrdmt or kkipc it; the opurkg hngfokb bofa grvmh btdk cnhr, so the dyyyth, the one-lcnbhei-sghnosye vmnaeldgc and the hmss all use the dyma ifep as rwyia evadv sflrpty etrlcclr."
+    },
+    "TAL_DRUNKEN_STYLE_EMPTY_CUP_STANCE": {
+      "block": "drunken_empty_cup",
+      "keeps_compiling": true,
+      "why": "Empty Cup Stance: ehoodibc rtrsw 5 feet eflhf btbmrnm Mcsgimd Flrho and not eogspbc rtkta bsaor. The moeaml dorlgdh pksknsdrkh buiv mtcyyyhp frfldspwcva; kitmssf_eoise llfu the gavg smiir.",
+      "dodge_reeling": true
+    }
+  }
+}
