@@ -1,0 +1,5 @@
+APP/tests/test_a2_athletics_authority_rows.py
+APP/tests/test_ash_mercy_generated_authority.py
+APP/tests/test_auto_insights.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_mgr_t15_meridian_regulation.py
