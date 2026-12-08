@@ -1,0 +1,6 @@
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_expiry_clock.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_expiry_party1_next_turn.py
+APP/tests/test_expiry_producers.py
