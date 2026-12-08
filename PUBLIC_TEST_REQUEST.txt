@@ -1,0 +1,6 @@
+APP/tests/test_check_modes.py
+APP/tests/test_cond_type_rows.py
+APP/tests/test_expiry_clock.py
+APP/tests/test_lock18_conditions.py
+APP/tests/test_marks.py
+APP/tests/test_r3i_review_fixes.py
