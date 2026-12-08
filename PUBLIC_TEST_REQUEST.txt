@@ -1,0 +1,4 @@
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock4_summary_verification.py
+APP/tests/test_r1i_service_chains.py
+APP/tests/test_r3i_thread_object.py
