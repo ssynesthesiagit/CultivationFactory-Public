@@ -1,0 +1,5 @@
+APP/tests/test_roof_movement.py
+APP/tests/test_single_intent_check.py
+APP/tests/test_sol204_held_concentration_log.py
+APP/tests/test_solauto_metal1.py
+APP/tests/test_status_text.py
