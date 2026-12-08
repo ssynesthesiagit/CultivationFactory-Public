@@ -1,0 +1,5 @@
+APP/tests/test_mgr_t14_shield_training_base.py
+APP/tests/test_mmx107_forged_button_text.py
+APP/tests/test_mmx38_replacement_help_and_scoring.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_starting_loadout.py
