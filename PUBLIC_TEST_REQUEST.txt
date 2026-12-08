@@ -1,0 +1,12 @@
+APP/tests/test_a2_sabers_service.py
+APP/tests/test_auto3_foundations.py
+APP/tests/test_auto_wenxue.py
+APP/tests/test_choice_eligibility_rows.py
+APP/tests/test_ds_reaction_summary.py
+APP/tests/test_ds_rider_text_pins.py
+APP/tests/test_fright_text.py
+APP/tests/test_mmx107_forged_button_text.py
+APP/tests/test_mmx115_grapple_escape_dc.py
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_setup_no_deepcopy.py
+APP/tests/test_steppass1_decision_pass.py
