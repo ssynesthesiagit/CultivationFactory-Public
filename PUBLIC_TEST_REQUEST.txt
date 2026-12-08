@@ -1,0 +1,2 @@
+APP/tests/test_sol212_new_maps.py::test_hall_wall_and_door_break_through_table_actions_and_reload[cell0-origin0-beyond0-27-17]
+APP/tests/test_sol212_new_maps.py::test_hall_wall_and_door_break_through_table_actions_and_reload[cell1-origin1-beyond1-18-15]
