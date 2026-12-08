@@ -1,0 +1,2 @@
+APP/tests/test_retired_maps.py
+APP/tests/test_setup_one_arena.py
