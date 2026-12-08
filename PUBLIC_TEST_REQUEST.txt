@@ -1,0 +1,7 @@
+APP/tests/test_hunt12_browser.py
+APP/tests/test_hunt170_fixes.py
+APP/tests/test_lock10_falling.py
+APP/tests/test_lock11_interception_review.py
+APP/tests/test_lock14_per_turn.py
+APP/tests/test_lock15_save_origin.py
+APP/tests/test_lock18_conditions.py
