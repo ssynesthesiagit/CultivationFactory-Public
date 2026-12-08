@@ -1,0 +1,7 @@
+APP/tests/test_a2_treasure_armor_continuation.py
+APP/tests/test_ai_mastermind_native_menu_and_rollout.py
+APP/tests/test_aiwalk1_boundaries.py
+APP/tests/test_combat_ai_slices_round2.py
+APP/tests/test_cp_and_dash_conditions.py
+APP/tests/test_lock10_growth.py
+APP/tests/test_mmx118_button_guard.py
