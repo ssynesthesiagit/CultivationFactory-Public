@@ -1,0 +1,1 @@
+APP/tests/test_named_state_rows_b.py::test_hymn_of_stillness_lands_on_the_target_and_ends_at_its_printed_time
