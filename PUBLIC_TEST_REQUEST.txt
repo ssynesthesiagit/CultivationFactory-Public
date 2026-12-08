@@ -1,0 +1,3 @@
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_augment_toggle_targets.py
+APP/tests/test_solfsol117_review.py
