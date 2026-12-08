@@ -1,0 +1,6 @@
+APP/tests/test_ins7ef7_sure_grip_integration.py
+APP/tests/test_mgr_t14_active_defense_reading.py
+APP/tests/test_mgr_t14_ash_mercy_parent.py
+APP/tests/test_mgr_t14_ink_base_actions.py
+APP/tests/test_mgr_t14_ling_cautery_sum.py
+APP/tests/test_mgr_t14_puppet_initiation_base.py
