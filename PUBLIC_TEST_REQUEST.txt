@@ -1,0 +1,7 @@
+APP/tests/test_auto_insights.py
+APP/tests/test_c14_review_lockout.py
+APP/tests/test_mgr_t14_garden_context.py
+APP/tests/test_mgr_t14_garden_decline.py
+APP/tests/test_mmx107_forged_button_text.py
+APP/tests/test_review_sw-qiweaving.py
+APP/tests/test_zone_trigger_roster.py
