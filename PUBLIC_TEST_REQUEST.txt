@@ -1,0 +1,8 @@
+APP/tests/test_a2_sabers_service.py
+APP/tests/test_additional_action_economy.py
+APP/tests/test_dyingturn1_end.py
+APP/tests/test_l3m_native_context.py
+APP/tests/test_l3r20_native_context.py
+APP/tests/test_lock10_falling.py
+APP/tests/test_lock13_grapple_review.py
+APP/tests/test_lock15_save_origin.py
