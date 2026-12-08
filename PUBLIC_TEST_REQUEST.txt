@@ -1,0 +1,2 @@
+APP/tests/test_setup_file_snapshot.py
+APP/tests/test_warmplain1_press_hits.py
