@@ -1,0 +1,7 @@
+APP/tests/test_a2_barrage.py
+APP/tests/test_a2_barrage_fix_round.py
+APP/tests/test_a2_barrage_transactions.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_lock11_radiance_review.py
+APP/tests/test_lock26_repeat_save_seam.py
+APP/tests/test_second_pass_rows.py
