@@ -1,0 +1,6 @@
+APP/tests/test_auto112_fate.py
+APP/tests/test_auto112r1_fate.py
+APP/tests/test_r9i_borrowed_save.py
+APP/tests/test_r9i_compile.py
+APP/tests/test_reaction_effects_r6.py
+APP/tests/test_sys2_f9_zero_hp_choice_transport.py
