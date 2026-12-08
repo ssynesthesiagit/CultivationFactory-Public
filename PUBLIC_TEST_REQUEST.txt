@@ -1,0 +1,3 @@
+APP/tests/test_r9i_compile.py
+APP/tests/test_sol135_text_caches.py
+APP/tests/test_sol196_wall_looks.py
