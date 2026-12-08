@@ -1,0 +1,5 @@
+APP/tests/test_a2_barrage.py
+APP/tests/test_a2_barrage_fix_round.py
+APP/tests/test_a2_barrage_transactions.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_combat_ext_imports.py
