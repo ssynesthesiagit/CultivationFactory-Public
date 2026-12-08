@@ -1,0 +1,1 @@
+APP/tests/test_printed_fly_speed_typed.py::test_printed_fly_speed_is_flight_and_walking_speed_is_unchanged[Spear-Sovereign Incarnation]
