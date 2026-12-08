@@ -1,0 +1,4 @@
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_candidate_action_authoring.py
+APP/tests/test_constructed_forged_techniques.py
+APP/tests/test_locked_records_by_reference.py
