@@ -1,0 +1,5 @@
+APP/tests/test_auto_H1_rerolls.py
+APP/tests/test_burial_drum_concentration.py
+APP/tests/test_path_spirit_costs_dice_bible.py
+APP/tests/test_riders_c8_recovery.py
+APP/tests/test_summons.py
