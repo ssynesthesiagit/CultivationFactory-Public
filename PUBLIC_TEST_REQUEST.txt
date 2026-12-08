@@ -1,0 +1,4 @@
+APP/tests/test_lock22_ai_speed.py
+APP/tests/test_lock2_cover.py
+APP/tests/test_lock2_dying.py
+APP/tests/test_lock2_persistence.py
