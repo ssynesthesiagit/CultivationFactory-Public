@@ -1,0 +1,7 @@
+APP/tests/test_auto_wenxue.py
+APP/tests/test_b3f2_regressions.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_beast_echo_generation.py
+APP/tests/test_beastmastery_training_1.py
+APP/tests/test_body_refining_choices.py
+APP/tests/test_body_refining_venom_access.py
