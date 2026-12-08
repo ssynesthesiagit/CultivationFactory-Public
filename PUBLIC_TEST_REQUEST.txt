@@ -1,0 +1,6 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_foundations1_shared_pool.py
+APP/tests/test_ash_mercy_generated_authority.py
+APP/tests/test_mmx86_paid_teleport_variant.py
+APP/tests/test_mmx86_teleport_destination.py
+APP/tests/test_printed_fly_speed_typed.py
