@@ -1,0 +1,8 @@
+APP/tests/test_auto2_sand.py
+APP/tests/test_auto47_iron_fist.py
+APP/tests/test_auto50_sand.py
+APP/tests/test_auto_H1_more.py
+APP/tests/test_auto_H1_rerolls.py
+APP/tests/test_auto_H1_self.py
+APP/tests/test_auto_body.py
+APP/tests/test_auto_elements.py
