@@ -1,0 +1,2 @@
+APP/tests/test_choice_type_rows.py
+APP/tests/test_sol140r4_martial_areas_ryujin.py
