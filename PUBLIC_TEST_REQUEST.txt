@@ -1,0 +1,6 @@
+APP/tests/test_auto33_yin.py
+APP/tests/test_auto64_trap.py
+APP/tests/test_door_interaction.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_mutualko1rb4r_lighting_rules_seam.py
+APP/tests/test_reference_not_imported.py
