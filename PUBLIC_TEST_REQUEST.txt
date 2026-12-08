@@ -1,0 +1,1 @@
+APP/tests/test_roll_modifier.py::test_empty_strike_disadvantage_waits_for_a_possession_save
