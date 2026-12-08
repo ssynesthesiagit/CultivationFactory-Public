@@ -1,0 +1,6 @@
+APP/tests/test_lock3_roll_context.py
+APP/tests/test_lock3_turn_intent.py
+APP/tests/test_lock4_save_bonus.py
+APP/tests/test_lock5_confirmed_hits.py
+APP/tests/test_lock5_forced_miss.py
+APP/tests/test_lock5_resource_text.py
