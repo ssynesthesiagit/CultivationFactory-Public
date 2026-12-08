@@ -1,0 +1,14 @@
+APP/tests/test_a2_trap_service.py
+APP/tests/test_auto103_daemonic.py
+APP/tests/test_auto131_trap_cells.py
+APP/tests/test_auto29_beastmastery.py
+APP/tests/test_lighting_created_effects.py
+APP/tests/test_mgr_t14_open_channels_merge.py
+APP/tests/test_mgr_t14_sound_read.py
+APP/tests/test_mgr_t14_sound_relevance.py
+APP/tests/test_spirit_dew_boundaries.py
+APP/tests/test_spirit_dew_life_support.py
+APP/tests/test_spirit_dew_maintenance.py
+APP/tests/test_spirit_dew_protection.py
+APP/tests/test_spirit_dew_sleep.py
+APP/tests/test_weapon_delivery.py
