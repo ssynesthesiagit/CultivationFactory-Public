@@ -1,0 +1,4 @@
+APP/tests/test_auto91_void.py
+APP/tests/test_mgr_t14_puppet_initiation_base.py
+APP/tests/test_sol35_fog.py
+APP/tests/test_tabletop_fog_first_dawn.py
