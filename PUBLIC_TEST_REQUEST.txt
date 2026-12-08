@@ -1,0 +1,4 @@
+APP/tests/test_fd16_empty_cards.py
+APP/tests/test_loslines3.py
+APP/tests/test_seeded_autogen.py
+APP/tests/test_sol212_new_maps.py
