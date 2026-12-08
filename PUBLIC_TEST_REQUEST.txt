@@ -1,0 +1,10 @@
+APP/tests/test_arena_polish.py
+APP/tests/test_factory_live_match.py
+APP/tests/test_floorwall_map_regions.py
+APP/tests/test_lighting_roof_default.py
+APP/tests/test_maps3_new_arenas.py
+APP/tests/test_retired_maps.py
+APP/tests/test_roof_geometry.py
+APP/tests/test_setup_one_arena.py
+APP/tests/test_tabletop.py
+APP/tests/test_walkable_roofs.py
