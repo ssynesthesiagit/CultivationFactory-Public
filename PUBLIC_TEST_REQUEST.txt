@@ -1,0 +1,4 @@
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_setup_no_deepcopy.py
+APP/tests/test_steppass1_decision_pass.py
+APP/tests/test_triggering_attack_ac_reactions.py
