@@ -1,0 +1,2 @@
+APP/tests/test_a2_qi_subpaths_3.py
+APP/tests/test_path_qi_costs_dice_bible_a.py
