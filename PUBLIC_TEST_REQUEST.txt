@@ -1,0 +1,7 @@
+APP/tests/sol217_wall_runs.test.mjs
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_builtin_arenas.py
+APP/tests/test_map_features.py
+APP/tests/test_mapart2_round2.py
+APP/tests/test_maps3_new_arenas.py
+APP/tests/test_sol219_roofs.py
