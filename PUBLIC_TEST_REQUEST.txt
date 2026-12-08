@@ -1,0 +1,1 @@
+APP/tests/test_stock_capture_namespace_packages.py
