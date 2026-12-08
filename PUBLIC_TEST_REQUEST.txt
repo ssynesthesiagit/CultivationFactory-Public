@@ -1,0 +1,5 @@
+APP/tests/test_agent_seats.py
+APP/tests/test_datarootrel1_moved_root.py
+APP/tests/test_menuprune.py
+APP/tests/test_seat_protocol.py
+APP/tests/test_tabikseats1_registry_in_data_root.py
