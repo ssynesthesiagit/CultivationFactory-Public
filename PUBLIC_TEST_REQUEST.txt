@@ -1,0 +1,2 @@
+APP/tests/test_roll_modifier.py::test_empty_strike_disadvantage_waits_for_a_possession_save
+APP/tests/test_roll_modifier.py::test_next_attack_penalty_applies_once_and_survives_a_table_commit_and_reload
