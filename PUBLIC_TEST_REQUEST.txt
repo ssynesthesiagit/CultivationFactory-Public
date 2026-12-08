@@ -1,0 +1,4 @@
+APP/tests/test_auto_insights.py
+APP/tests/test_motion.py
+APP/tests/test_movement_permission.py
+APP/tests/test_self_ally_targets.py
