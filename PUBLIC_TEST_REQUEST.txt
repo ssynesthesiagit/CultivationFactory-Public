@@ -1,0 +1,1 @@
+APP/tests/test_combat_gate3_persistence.py::test_persistent_retained_fight_replays_exact_gate2_mechanics
