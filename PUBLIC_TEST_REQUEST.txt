@@ -1,0 +1,8 @@
+APP/tests/test_log1_extra_attack.py
+APP/tests/test_log1_flowing_attribution.py
+APP/tests/test_log1_hollowed_provenance.py
+APP/tests/test_mgr_t14_rider_package.py
+APP/tests/test_mgr_t14_sword_in_hand.py
+APP/tests/test_mmx107_forged_button_text.py
+APP/tests/test_mmx118_button_guard.py
+APP/tests/test_mount_overrun_frightened_table.py
