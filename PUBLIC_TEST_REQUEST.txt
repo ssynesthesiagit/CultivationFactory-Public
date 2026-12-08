@@ -1,0 +1,8 @@
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock3_movement.py
+APP/tests/test_lock3_roll_context.py
+APP/tests/test_lock6_destroyed_mount.py
+APP/tests/test_lock8_passage.py
+APP/tests/test_lock9_granted_paths.py
+APP/tests/test_menuspeed3_lazy_fallback.py
+APP/tests/test_menuspeed3_placement.py
