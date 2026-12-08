@@ -1,0 +1,4 @@
+APP/tests/test_auto_martial.py
+APP/tests/test_enghit_data.py
+APP/tests/test_obj_summon_rows.py
+APP/tests/test_rw195_sword_intent_weapon_hits.py
