@@ -1,0 +1,6 @@
+APP/tests/test_check_modes.py
+APP/tests/test_condition_rule_fields.py
+APP/tests/test_expiry_clock.py
+APP/tests/test_lock18_conditions.py
+APP/tests/test_status_text.py
+APP/tests/test_typed_executor.py
