@@ -1,0 +1,6 @@
+APP/tests/test_activation_potency_once.py
+APP/tests/test_agent_seats.py
+APP/tests/test_ai_tiers_f2.py
+APP/tests/test_approach.py
+APP/tests/test_auto120_life.py
+APP/tests/test_auto2_protection.py
