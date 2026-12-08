@@ -1,0 +1,3 @@
+APP/tests/test_mgr_t14_counterstrike.py
+APP/tests/test_treasure_grades_bible.py
+APP/tests/test_treasure_weapons.py
