@@ -1,0 +1,3 @@
+APP/tests/test_a2_trap_fix_round.py
+APP/tests/test_redokensei_disarm_target.py
+APP/tests/test_riders_c8_recovery.py
