@@ -1,0 +1,3 @@
+APP/tests/test_damage_cache_identity.py
+APP/tests/test_damage_type_choice_rows.py
+APP/tests/test_mgr_t14_sword_in_hand.py
