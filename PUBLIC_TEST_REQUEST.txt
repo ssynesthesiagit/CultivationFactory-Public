@@ -1,0 +1,3 @@
+APP/tests/test_mgr_t14_dust_passage.py
+APP/tests/test_mgr_t14_dust_scene.py
+APP/tests/test_path_qi_costs_dice_bible_a.py
