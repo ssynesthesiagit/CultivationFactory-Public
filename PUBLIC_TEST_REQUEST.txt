@@ -1,0 +1,3 @@
+APP/tests/test_riders_c9_area.py::test_storm_full_area_survives_table_commit_reload_and_replay[No Steady Foot]
+APP/tests/test_riders_c9_area.py::test_storm_full_area_survives_table_commit_reload_and_replay[No Straight Line]
+APP/tests/test_riders_c9_vectors.py::test_replacement_vector_at_table_commit_reload_and_replay[failed-save-Cut-Gale Push]
