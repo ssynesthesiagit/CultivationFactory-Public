@@ -1,0 +1,7 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2r04_architecture_contract.py
+APP/tests/test_flight_ui.py
+APP/tests/test_fright_text.py
+APP/tests/test_mgr_t15_subject_physical_routes.py
+APP/tests/test_mgr_t17_oa_next_shared.py
+APP/tests/test_reference_not_imported.py
