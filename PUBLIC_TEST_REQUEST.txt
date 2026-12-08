@@ -1,0 +1,3 @@
+APP/tests/test_formula_multiplier_rows.py
+APP/tests/test_text_formula.py
+APP/tests/test_typed_amount_contract.py
