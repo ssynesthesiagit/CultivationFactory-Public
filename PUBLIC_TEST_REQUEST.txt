@@ -1,0 +1,7 @@
+APP/tests/test_seat_tactics.py::test_real_reeling_step_followup_move_commits_and_reloads[False]
+APP/tests/test_seat_tactics.py::test_real_reeling_step_followup_move_commits_and_reloads[True]
+APP/tests/test_steporder1.py::test_battlefield_physician_pulse_uses_resolution_position[False-after]
+APP/tests/test_steporder1.py::test_battlefield_physician_pulse_uses_resolution_position[False-before]
+APP/tests/test_steporder1.py::test_battlefield_physician_pulse_uses_resolution_position[True-after]
+APP/tests/test_steporder1.py::test_battlefield_physician_pulse_uses_resolution_position[True-before]
+APP/tests/test_steporder1.py::test_steporder_reviewed_has_order_choice
