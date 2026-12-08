@@ -1,0 +1,6 @@
+APP/tests/test_a2_body_subpaths_3.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_mmx107_forged_button_text.py
+APP/tests/test_prompt_moment_wording.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_review_sw-equipment.py
