@@ -1,0 +1,2 @@
+APP/tests/test_obj_summon_rows.py::test_spear_light_infusion_applies_spear_intent_on_first_hit_only
+APP/tests/test_obj_summon_rows.py::test_weapon_hymn_thunder_rides_the_allys_weapon_hit_once_per_turn
