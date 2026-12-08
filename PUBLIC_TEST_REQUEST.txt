@@ -1,0 +1,11 @@
+APP/tests/test_a2_qi_subpaths_9.py
+APP/tests/test_agent_seats.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_fight_worker_lifecycle.py
+APP/tests/test_menuspeed6_queries.py
+APP/tests/test_menuspeed7_committed_warm.py
+APP/tests/test_mmx118_button_guard.py
+APP/tests/test_movereject1_deferred.py
+APP/tests/test_noaction_inplace1_act_read.py
+APP/tests/test_rollreason_servant_autostep.py
+APP/tests/test_single_intent_check.py
