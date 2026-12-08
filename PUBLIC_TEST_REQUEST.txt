@@ -1,0 +1,3 @@
+APP/tests/test_auto_support.py::test_demon_subduing_tag_is_one_action_with_outcomes_on_the_right_branch
+APP/tests/test_auto_support.py::test_press_mark_places_an_ink_mark_on_a_failed_resist_save
+APP/tests/test_printed_fly_speed_typed.py::test_printed_fly_speed_is_flight_and_walking_speed_is_unchanged[Spear-Sovereign Incarnation]
