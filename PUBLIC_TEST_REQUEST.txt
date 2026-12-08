@@ -1,0 +1,8 @@
+APP/tests/test_hunt31_mantle.py::test_new_mantle_ends_previous_bundle[Beast Strength-False]
+APP/tests/test_hunt31_mantle.py::test_new_mantle_ends_previous_bundle[Beast Strength-True]
+APP/tests/test_hunt31_mantle.py::test_new_mantle_ends_previous_bundle[Iron Stomach-False]
+APP/tests/test_hunt31_mantle.py::test_new_mantle_ends_previous_bundle[Iron Stomach-True]
+APP/tests/test_hunt31_mantle.py::test_new_mantle_ends_previous_bundle[Predator Step-False]
+APP/tests/test_hunt31_mantle.py::test_new_mantle_ends_previous_bundle[Predator Step-True]
+APP/tests/test_lock10_condition_removal.py
+APP/tests/test_r1i_cleanup.py
