@@ -1,0 +1,7 @@
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_hunt23_evasion.py
+APP/tests/test_lock4_api_choices.py
+APP/tests/test_menuspeed3_lazy_fallback.py
+APP/tests/test_menuspeed3_review.py
+APP/tests/test_menuspeed3i_review.py
+APP/tests/test_solfsol115_review.py
