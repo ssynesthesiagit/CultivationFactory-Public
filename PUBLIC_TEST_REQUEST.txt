@@ -1,0 +1,8 @@
+APP/tests/test_a2_body_subpaths_3.py
+APP/tests/test_abilitab_added_talents.py
+APP/tests/test_ash_mercy_runtime_inputs.py
+APP/tests/test_auto128_sand.py
+APP/tests/test_auto_roster.py
+APP/tests/test_combat_gate5_integration.py
+APP/tests/test_heart_ash_paid_cautery.py
+APP/tests/test_lock_map_zones.py
