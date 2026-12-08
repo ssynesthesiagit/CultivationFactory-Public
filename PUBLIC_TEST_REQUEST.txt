@@ -1,0 +1,6 @@
+APP/tests/test_domain_armament_and_manifestation.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_fencing.py
+APP/tests/test_foundation_features.py
+APP/tests/test_foundation_hp_tier.py
+APP/tests/test_gate3_golden_hashes.py
