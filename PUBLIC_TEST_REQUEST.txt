@@ -1,0 +1,6 @@
+APP/tests/test_lock2_persistence.py
+APP/tests/test_menuspeed3_placement.py
+APP/tests/test_mgr_t14_sol_subpath_ferry_wounded.py
+APP/tests/test_r1i_service_chains.py
+APP/tests/test_r3i_thread_object.py
+APP/tests/test_solfmmx97r2_damage_stages.py
