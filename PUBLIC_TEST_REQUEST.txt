@@ -1,0 +1,6 @@
+APP/tests/test_reed_slip_parent.py
+APP/tests/test_rw003_blackglass_traversal.py
+APP/tests/test_scope_seal_heaven_silencing_word.py
+APP/tests/test_sky_sovereign_flight.py
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_sol140r4_martial_areas_ryujin.py
