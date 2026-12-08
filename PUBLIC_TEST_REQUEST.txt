@@ -1,0 +1,6 @@
+APP/tests/test_zone_fields.py::test_folding_a_modifier_record_never_writes_the_ability_it_modifies[record0-base_row0]
+APP/tests/test_zone_fields.py::test_folding_a_modifier_record_never_writes_the_ability_it_modifies[record1-base_row1]
+APP/tests/test_zone_fields.py::test_folding_a_modifier_record_never_writes_the_ability_it_modifies[record2-base_row2]
+APP/tests/test_zone_fields.py::test_folding_keeps_non_record_keys_of_the_modifier_row_on_the_zone
+APP/tests/test_zone_fields.py::test_owning_an_augment_leaves_plain_darkness_unchanged[TAL_DARK_CLINGING_DARKNESS-<lambda>]
+APP/tests/test_zone_fields.py::test_owning_an_augment_leaves_plain_darkness_unchanged[TAL_DARK_DIRECTIONAL_DARKNESS-<lambda>]
