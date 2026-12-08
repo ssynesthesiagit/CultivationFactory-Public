@@ -1,0 +1,3 @@
+APP/tests/test_a2_magma_r1.py
+APP/tests/test_choice_eligibility_rows.py
+APP/tests/test_path_body_costs_dice_bible.py::test_ring_breaker_collision_damage_is_not_typed_unconditionally
