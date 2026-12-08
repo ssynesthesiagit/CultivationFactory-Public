@@ -1,0 +1,3 @@
+APP/tests/test_cautery_wounded_bonus.py
+APP/tests/test_mgr_t14_ling_cautery_sum.py
+APP/tests/test_reaction_effects.py
