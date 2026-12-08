@@ -1,0 +1,2 @@
+APP/tests/test_burial_drum_concentration.py::test_recasting_burial_drum_keeps_both_copies_and_the_effect_applies_once
+APP/tests/test_path_feature_statistics.py::test_spirit_tradition_costs_match_bible
