@@ -1,0 +1,6 @@
+APP/tests/test_mmx102_player_summons_and_prompts.py
+APP/tests/test_mmx71r_reroll_prompt_roll_metadata.py
+APP/tests/test_mmx75f1_review_fixes.py
+APP/tests/test_movepass1_passage.py
+APP/tests/test_selfhit1014.py
+APP/tests/test_shared_movement_seams.py
