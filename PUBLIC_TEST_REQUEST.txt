@@ -1,0 +1,4 @@
+APP/tests/test_builtin_arenas.py
+APP/tests/test_retired_maps.py
+APP/tests/test_setup_one_arena.py
+APP/tests/test_wall_heights.py
