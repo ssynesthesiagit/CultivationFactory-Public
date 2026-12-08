@@ -1,0 +1,1 @@
+APP/tests/test_expiry_fixes_data.py::test_furnace_step_is_this_turns_only
