@@ -1,0 +1,5 @@
+APP/tests/test_auto118_review.py
+APP/tests/test_lock8_prone.py
+APP/tests/test_mgr_t15_next_attack_spend.py
+APP/tests/test_r4_command_denial.py
+APP/tests/test_review_sw-imbuement.py
