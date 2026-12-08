@@ -1,0 +1,5 @@
+APP/tests/test_flight_ui.py
+APP/tests/test_placed_areas.py
+APP/tests/test_sol144_zone_presentation.py
+APP/tests/test_zone_fields.py
+APP/tests/test_zone_trigger_roster.py
