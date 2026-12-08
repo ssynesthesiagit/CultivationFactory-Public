@@ -1,0 +1,6 @@
+APP/tests/test_aura_log_1_move_no_zone_created.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_door_interaction.py
+APP/tests/test_equipment_armor_class.py
+APP/tests/test_mgr_t14_following_zone_events.py
+APP/tests/test_spirit_dew_protection.py
