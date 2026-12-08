@@ -1,0 +1,2 @@
+APP/tests/test_solfsol117r3_review.py::test_pinning_available_table_route_second_hit_reload_and_expiry[1-0]
+APP/tests/test_solfsol117r3_review.py::test_pinning_available_table_route_second_hit_reload_and_expiry[19-20]
