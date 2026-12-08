@@ -1,0 +1,7 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_foundations1_shared_pool.py
+APP/tests/test_a2_group_body_subpaths_2.py
+APP/tests/test_a2_life.py
+APP/tests/test_a2_magma_r1.py
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_reference_not_imported.py
