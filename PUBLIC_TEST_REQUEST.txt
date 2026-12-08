@@ -1,0 +1,6 @@
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_builtin_arenas.py
+APP/tests/test_map_features.py
+APP/tests/test_mapart2_round2.py
+APP/tests/test_sol219_roofs.py
+APP/tests/test_tabletop.py
