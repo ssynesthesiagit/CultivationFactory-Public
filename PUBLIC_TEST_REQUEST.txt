@@ -1,0 +1,2 @@
+APP/tests/test_item_properties.py
+APP/tests/test_packet_weapon_identity.py
