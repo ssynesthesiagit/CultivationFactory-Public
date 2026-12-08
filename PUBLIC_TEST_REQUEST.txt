@@ -1,0 +1,6 @@
+APP/tests/test_p20261010_04_height_ai.py
+APP/tests/test_perf1r1_cache_regressions.py
+APP/tests/test_rw195_sword_intent_weapon_hits.py
+APP/tests/test_seat_dao_r2.py
+APP/tests/test_seat_qwen_choices.py
+APP/tests/test_sol35_fog.py
