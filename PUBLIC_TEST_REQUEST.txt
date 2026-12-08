@@ -1,0 +1,2 @@
+APP/tests/test_hunt31_merit.py
+APP/tests/test_sky_sovereign_flight.py
