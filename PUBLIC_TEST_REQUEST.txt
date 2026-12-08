@@ -1,0 +1,1 @@
+APP/tests/test_path_body_costs_dice_bible.py::test_ring_breaker_collision_damage_is_not_typed_unconditionally
