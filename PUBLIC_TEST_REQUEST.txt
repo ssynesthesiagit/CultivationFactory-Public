@@ -1,0 +1,3 @@
+APP/tests/test_playtest1014_review.py
+APP/tests/test_selfhit1014.py
+APP/tests/test_selfhit1014_f7.py
