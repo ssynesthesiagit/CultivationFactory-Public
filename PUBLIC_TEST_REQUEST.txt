@@ -1,0 +1,8 @@
+APP/tests/test_lock18_conditions.py
+APP/tests/test_lock22_ai_speed.py
+APP/tests/test_lock2_cover.py
+APP/tests/test_lock2_d20.py
+APP/tests/test_lock2_dying.py
+APP/tests/test_lock2_retarget.py
+APP/tests/test_lock3_final_riders.py
+APP/tests/test_lock3_movement.py
