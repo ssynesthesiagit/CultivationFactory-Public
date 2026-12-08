@@ -1,0 +1,7 @@
+APP/tests/test_damage_cache_identity.py
+APP/tests/test_factory_live_match.py
+APP/tests/test_lock6_speed_zero.py
+APP/tests/test_movepreview1.py
+APP/tests/test_primary_intent_economy.py
+APP/tests/test_sol201_shared_squares.py
+APP/tests/test_zone_trigger_roster.py
