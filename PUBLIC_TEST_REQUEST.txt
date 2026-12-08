@@ -1,0 +1,7 @@
+APP/tests/test_hunt36_damage_labels.py
+APP/tests/test_hunt36_hidden_sight.py
+APP/tests/test_hunt74_support.py
+APP/tests/test_mgr_t15_meridian_regulation.py
+APP/tests/test_mgr_venom_appraise.py
+APP/tests/test_mount_saddle_fear_table.py
+APP/tests/test_mud_lotus_witness.py
