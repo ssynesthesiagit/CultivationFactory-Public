@@ -1,0 +1,2 @@
+APP/tests/test_r3i_review_fixes.py::test_court_zone_save_asks_owner_damage_type_at_table_turn_start[LOCAL_AUTO]
+APP/tests/test_r3i_review_fixes.py::test_court_zone_save_asks_owner_damage_type_at_table_turn_start[MANUAL]
