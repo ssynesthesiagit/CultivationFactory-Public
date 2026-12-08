@@ -1,0 +1,14 @@
+APP/tests/test_a2_guardian_shared_reach.py
+APP/tests/test_a2_sabers_service.py
+APP/tests/test_attack_declaration_no_intent.py
+APP/tests/test_auto11_scoundrel.py
+APP/tests/test_c14_review_lockout_text.py
+APP/tests/test_hunt15_status_order.py
+APP/tests/test_ironfistprep1_preview_cost.py
+APP/tests/test_lock18_action_reasons.py
+APP/tests/test_lock6_speed_zero.py
+APP/tests/test_menuspeed6f3_review.py
+APP/tests/test_mgr_t14_sword_in_hand.py
+APP/tests/test_redokensei_disarm_target.py
+APP/tests/test_shared_hand_occupancy.py
+APP/tests/test_shared_movement_seams.py
