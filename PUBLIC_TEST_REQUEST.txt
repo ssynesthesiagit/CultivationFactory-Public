@@ -1,0 +1,1 @@
+APP/tests/test_mgr_t14_ling_cautery_sum.py::test_cautery_keeps_the_printed_damage_type_gate
