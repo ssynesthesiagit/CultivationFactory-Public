@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_on_event_rows_fire_from_real_typed_blocks_and_stay_inert_without_a_row
