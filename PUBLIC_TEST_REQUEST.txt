@@ -1,0 +1,5 @@
+APP/tests/test_a2_ash_traversal.py
+APP/tests/test_ai_flight_options.py
+APP/tests/test_aispeed1_ai_decision_budget.py
+APP/tests/test_aisteponce1_picker_root_bind.py
+APP/tests/test_burial_drum_concentration.py
