@@ -1,0 +1,17 @@
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_deterministic_creative_controller.py
+APP/tests/test_hunt23_evasion.py
+APP/tests/test_lock4_api_choices.py
+APP/tests/test_menuspeed3_lazy_fallback.py
+APP/tests/test_menuspeed3_review.py
+APP/tests/test_menuspeed3i_review.py
+APP/tests/test_mgr_t14_sound_gm_seats.py
+APP/tests/test_mgr_t14_sound_review.py
+APP/tests/test_mgr_t15_ferry_attainment_pb.py
+APP/tests/test_printed_fly_speed_typed.py
+APP/tests/test_riders_c9_area.py
+APP/tests/test_riders_c9_vectors.py
+APP/tests/test_solfsol115_review.py
+APP/tests/test_typed_amount_contract.py
+APP/tests/test_typed_executor.py
+APP/tests/test_typed_structure.py
