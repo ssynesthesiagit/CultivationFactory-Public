@@ -1,0 +1,2 @@
+APP/tests/test_proficiency_bonus_bible.py
+APP/tests/test_proficiency_bonus_zero_in_fights.py
