@@ -1,0 +1,7 @@
+APP/tests/test_action_availability_and_condition_visibility.py
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_door_interaction.py
+APP/tests/test_economy_none_inventory.py
+APP/tests/test_exhaustion_terminal.py
+APP/tests/test_hook_scans_keyed.py
