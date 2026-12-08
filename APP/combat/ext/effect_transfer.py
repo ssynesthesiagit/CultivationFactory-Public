@@ -1,0 +1,161 @@
+"""Moving an ongoing effect from one creature to another (system G, sys/resources-states 2026-09-29).
+
+Effect type "transfer_effect" (an ability's typed effect):
+  {"type": "transfer_effect", "applies_to": "target" | "ally",
+   "mode": "steal" | "bear",
+   "conditions": ["frightened", "charmed"], "categories": [...], "select": "beneficial" | "hostile",   # what may be moved (end_effect.py)
+   "rounds": 10,            # "1 minute"
+   "returns": true}         # what is still there at the end goes back to where it came from
+The moved effect keeps its own source, duration token and data (a condition's repeat_save, so the engine rolls the save again
+at the end of the new bearer's turns with the original DC), so time moved counts against its duration and an effect that ends
+while moved is simply gone. The choice among several eligible effects is the strongest kind first (AC, resistance, immunity,
+Speed, then conditions), oldest first.
+
+Hook use: candidate_allowed (the ability is offered only against something it can move); turn_end (the transfer ends at the
+end of the bearer's 10th turn: what is still there goes back or ends). Determinism: the evented roller and events only; state
+moves are logged CONDITION / MODIFIER events.
+
+The ability add-ons that used this engine are kept read-only in reference/addons (STRIPALL 2026-12-07).
+"""
+
+from __future__ import annotations
+
+import copy
+from typing import Any
+
+from ..history_feed import note
+from .end_effect import BENEFIT_FIELDS, found, name, suppress
+
+FLAG = "_round_moved_effects"  # on the bearer: rows {"kind","key","from","turn","returns"}; "_round_" keys survive turn resets
+
+
+def _rows(actor: Any) -> list[dict[str, Any]]:
+    return list(actor.turn_flags.get(FLAG) or [])
+
+
+def _move(engine: Any, source: str, actor: Any, frm: Any, to: Any, kind: str, key: str, item: Any, reason: str) -> str:
+    """Take ``item`` off ``frm`` and put a copy on ``to``, both logged; the copy's key is returned."""
+    from .effect_durations import transfer_expiry_clock
+    if kind == "condition":
+        del frm.conditions[key]
+        engine._append_event("CONDITION_REMOVED", source, actor_id=actor.entity_id, target_ids=(frm.entity_id,),
+                             payload={"condition_id": item.condition_id, "instance_id": key, "reason": reason})
+        new = f"condition-instance:{item.condition_id}:{to.entity_id}:{engine.state.event_sequence + 1}"
+        to.conditions[new] = item.model_copy(update={"instance_id": new, "target_id": to.entity_id, "data": copy.deepcopy(item.data)})
+        transfer_expiry_clock(frm, item, to, to.conditions[new])
+        engine._append_event("CONDITION_APPLIED", source, actor_id=actor.entity_id, target_ids=(to.entity_id,),
+                             payload={"condition_id": item.condition_id, "instance_id": new, "expires_on": item.expires_on, "moved_from": frm.entity_id})
+        return new
+    del frm.modifiers[key]
+    engine._append_event("MODIFIER_REMOVED", source, actor_id=actor.entity_id, target_ids=(frm.entity_id,), payload={"modifier_id": key, "reason": reason})
+    new = f"modifier:{item.source_definition_id}:{to.entity_id}:{engine.state.event_sequence + 1}"
+    to.modifiers[new] = item.model_copy(update={"modifier_id": new, "target_id": to.entity_id})
+    transfer_expiry_clock(frm, item, to, to.modifiers[new])
+    engine._append_event("MODIFIER_APPLIED", source, actor_id=actor.entity_id, target_ids=(to.entity_id,),
+                         payload={"modifier_id": new, "target_field": item.target_field, "operation": item.operation, "value": item.value,
+                                  "expires_on": item.expires_on, "moved_from": frm.entity_id})
+    return new
+
+
+def _strongest(found: list[tuple[str, str, Any]]) -> tuple[str, str, Any]:
+    rank = {name: index for index, name in enumerate(BENEFIT_FIELDS)}
+    return min(found, key=lambda row: (0 if row[0] == "modifier" else 1, rank.get(getattr(row[2], "target_field", ""), 99)))
+
+
+def _row_select(row: dict[str, Any]) -> dict[str, Any]:
+    return {**row, "select": row.get("select") or ("beneficial" if (row.get("mode") or "steal") == "steal" else "hostile")}
+
+
+def transfer_effect(ctx: Any, eff: dict[str, Any]) -> None:
+    from .. import typed_executor
+
+    engine, actor = ctx.engine, ctx.actor
+    mode = str(eff.get("mode") or "steal")
+    for holder in typed_executor._default_subject(ctx, eff, harmful=False):
+        if holder is None or not holder.active or holder.entity_id == actor.entity_id:
+            continue
+        eligible = found(engine, holder, _row_select(eff))
+        if not eligible:
+            ctx.rider("There is no such effect on the target to take.")
+            continue
+        if mode == "steal":
+            kind, key, item = _strongest(eligible)
+        else:
+            kind, key, item = eligible[0]
+            if not eff.get("choose_instance") and kind == "condition" and typed_executor.condition_immune(engine, actor, name(item, kind).replace(" ", "_")):
+                suppress(holder, kind, key, item, engine=engine, rounds=1, by=actor)
+                note(engine, ctx.source, actor, f"{actor.display_name} is immune to {name(item, kind)}: it stays suppressed on {holder.display_name} "
+                     f"until the end of {actor.display_name}'s next turn, then returns.", (holder,))
+                return
+        if eff.get("choose_instance"):
+            from . import needle
+            from .end_effect import describe
+            selected = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "TRANSFER_EFFECT", holder.entity_id), actor,
+                "choice:needle.transfer_effect.instance", [key for kind, key, item in eligible],
+                labels={key: describe(engine, kind, item) for kind, key, item in eligible},
+                preferred=[key], prompt=f"{ctx.action.display_name}: which effect on {holder.display_name} will you bear?",
+                name=ctx.action.display_name, target_id=holder.entity_id)
+            if not selected:
+                continue
+            kind, key, item = next(row for row in eligible if row[1] == selected[0])
+            if mode == "bear" and kind == "condition" and typed_executor.condition_immune(engine, actor, name(item, kind).replace(" ", "_")):
+                suppress(holder, kind, key, item, engine=engine, rounds=1, by=actor)
+                note(engine, ctx.source, actor, f"{actor.display_name} is immune to {name(item, kind)}: it stays suppressed on {holder.display_name} "
+                     f"until the end of {actor.display_name}'s next turn, then returns.", (holder,))
+                return
+        label = name(item, kind)
+        new = _move(engine, ctx.source, actor, holder, actor, kind, key, item, "STOLEN" if mode == "steal" else "BORNE")
+        actor.turn_flags[FLAG] = [*_rows(actor), {"kind": kind, "key": new, "from": holder.entity_id,
+                                                  "turn": int(actor.turns_started) + int(eff.get("rounds") or 10), "returns": bool(eff.get("returns"))}]
+        note(engine, ctx.source, actor, f"{actor.display_name} {'takes' if mode == 'steal' else 'bears'} {holder.display_name}'s {label}"
+             + (" for up to 1 minute." if mode == "steal" else " for 1 minute."), (holder,))
+        if getattr(item, "expires_on", None) == "CONCENTRATION_END":
+            ctx.rider(f"The {label} is still bound to its caster's Concentration; taking over the Concentration is not automated.")
+
+
+def offered_only_when_something_can_move(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
+    rows = [row for row in [*(typed.get("effects") or []), *(e for option in typed.get("options") or [] for e in option.get("effects") or [])]
+            if isinstance(row, dict) and row.get("type") == "transfer_effect"]
+    if not rows:
+        return None
+    holders = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors and t != actor.entity_id]
+    if not holders:
+        return False
+    for holder in holders:
+        for row in rows:
+            if found(engine, holder, _row_select(row)):
+                return None
+    return False
+
+
+def held_effects_go_back(engine: Any, actor: Any, *, nominal: bool = False) -> None:
+    from .effect_durations import custom_turn_due
+    rows = _rows(actor)
+    if not rows:
+        return
+    later = []
+    for row in rows:
+        if not custom_turn_due(actor, row["turn"], actor.turn_flags, "transfer:" + row["key"], nominal=nominal):
+            later.append(row)
+            continue
+        store = actor.conditions if row["kind"] == "condition" else actor.modifiers
+        item = store.get(row["key"])
+        if item is None:
+            continue  # it ended while held: it does not return
+        origin = engine.state.actors.get(row["from"])
+        if row.get("returns") and origin is not None and origin.active:
+            _move(engine, "system:effect_transfer", actor, actor, origin, row["kind"], row["key"], item, "RETURNED")
+            note(engine, "system:effect_transfer", actor, f"{name(item, row['kind']).capitalize()} goes back to {origin.display_name}.", (origin,))
+        else:
+            del store[row["key"]]
+            engine._append_event("CONDITION_REMOVED" if row["kind"] == "condition" else "MODIFIER_REMOVED", "system:effect_transfer",
+                                 actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                                 payload={("instance_id" if row["kind"] == "condition" else "modifier_id"): row["key"], "reason": "ENDED"})
+            note(engine, "system:effect_transfer", actor, f"The borne {name(item, row['kind'])} ends on {actor.display_name}.", (actor,))
+    actor.turn_flags[FLAG] = later
+
+
+def nominal_transfer(engine: Any, actor: Any, checkpoint: str) -> None:
+    if checkpoint == "END_OF_TURN":
+        held_effects_go_back(engine, actor, nominal=True)
