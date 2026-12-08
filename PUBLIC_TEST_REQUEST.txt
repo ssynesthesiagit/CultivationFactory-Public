@@ -1,0 +1,6 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_reaction_state_requirements.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_shared_movement_seams.py
+APP/tests/test_typed_executor.py
