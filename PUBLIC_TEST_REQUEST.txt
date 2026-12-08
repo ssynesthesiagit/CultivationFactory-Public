@@ -1,0 +1,7 @@
+APP/tests/test_aura_log_1_move_no_zone_created.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_door_interaction.py
+APP/tests/test_mounts.py
+APP/tests/test_spirit_dew_protection.py
+APP/tests/test_sysv2_objects.py
+APP/tests/test_tabletop_speed.py
