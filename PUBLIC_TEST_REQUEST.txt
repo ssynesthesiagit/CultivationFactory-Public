@@ -1,0 +1,2 @@
+APP/tests/test_bible_background_catalog.py
+APP/tests/test_v3_projection_authority_pins.py
