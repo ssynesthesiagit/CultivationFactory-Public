@@ -1,0 +1,2 @@
+APP/tests/test_bible_source_no_zip.py
+APP/tests/test_candidate_gm_context.py
