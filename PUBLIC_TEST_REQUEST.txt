@@ -1,0 +1,6 @@
+APP/tests/test_hunt36_nullifying_weapons.py
+APP/tests/test_hunt36_paid_hits.py
+APP/tests/test_solfsol117r4_review.py::test_later_option_distinct_payments_and_damage_are_option_validated
+APP/tests/test_solfsol117r4_review.py::test_later_option_fixed_damage_table_reload
+APP/tests/test_solfsol117r4_review.py::test_lightning_original_route_hit_snapshot_table_reload
+APP/tests/test_solfsol117r5_review.py
