@@ -1,0 +1,2 @@
+APP/tests/test_bible_entries.py
+APP/tests/test_cat1_authority.py
