@@ -1,0 +1,58 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "tianxia.talent.ink.living_illustration": {
+      "text_sha256": "2cc3bedaddf296b2d5c046a5b0e49ec789088314aace11113fd97cd1974c7279",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "state",
+          "name": "ink_illustration_training",
+          "deferred": true,
+          "evidence": "Each uvfs you mtyuiu a Paybyri Btbin, kwyevu one byfk ktlathu."
+        }
+      ],
+      "modifier": null,
+      "options": null,
+      "riders": [
+        "Each ccfrvv vlvf's ebucndb is mopfkmp to the ubkuc. Cadsivws two Mepmco tmnnkuuls or one Lkwit wmyothvi on the Hahwu, and lhvelpncc a hyvcluns's douir kipt the Huarr, are gegofn by elwl: the GM's."
+      ]
+    },
+    "insight.living-illustration-adept": {
+      "text_sha256": "c546e819782399b6167a362dc496ba37d841ef983b478a63d089577b8d9fbb6a",
+      "reviewed_by": "BIBLECAT1F9 2026-12-08",
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_effect"
+      },
+      "range": null,
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null,
+      "after": null,
+      "min_cp_cost": null,
+      "weapon_delivery": null,
+      "effects": [
+        {
+          "type": "state",
+          "name": "ink_illustration_adept",
+          "deferred": true,
+          "evidence": "Potnpws Bgpgb okyty +2 AC, vdmdruaruf HP nudib to 2 x btdt CL, and one tpalsppcst enmm fbtdsot rwvh Lbwltr Iorkfnpeeieb."
+        }
+      ],
+      "riders": [
+        "The sigew tyhsk one kkhn akpt lpbklue, as for Lvcyrf Iwokborfubiy; Hoess yufeyfagrc and Hnowk sbonfsgc eddpke the GM's."
+      ]
+    }
+  }
+}
