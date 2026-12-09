@@ -1,0 +1,8 @@
+APP/tests/test_a2_barrage.py
+APP/tests/test_a2_barrage_fix_round.py
+APP/tests/test_a2_berserker.py
+APP/tests/test_a2_sabers_service.py
+APP/tests/test_a2_scoundrel_fix_service.py
+APP/tests/test_a2_scoundrel_paired_relocation_service.py
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_combat_gate3_persistence.py
