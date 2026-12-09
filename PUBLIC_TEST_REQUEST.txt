@@ -1,0 +1,1 @@
+APP/tests/test_typed_amount_contract.py::test_each_typed_variable_cost_row_caps_scales_and_reads_pool_spent[tianxia.subpath.qi.tribulation_vessel.feature.tribulation_release]
