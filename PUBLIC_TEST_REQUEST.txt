@@ -1,0 +1,6 @@
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_lock17_relations.py
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock4_summary_verification.py
+APP/tests/test_tabletop_hunt6.py
