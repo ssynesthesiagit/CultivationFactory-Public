@@ -1,0 +1,6 @@
+APP/tests/test_tabletop_hunt6.py
+APP/tests/test_tabletop_hunt6_disaster.py
+APP/tests/test_tabletop_hunt6_seal.py
+APP/tests/test_tabletop_incremental_events.py
+APP/tests/test_unarmed_strike_options.py
+APP/tests/test_viewer_identity.py
