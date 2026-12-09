@@ -1,0 +1,4 @@
+APP/tests/test_a2_foundations1_shared_pool.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_equipment_armor_class.py
+APP/tests/test_mounts.py
