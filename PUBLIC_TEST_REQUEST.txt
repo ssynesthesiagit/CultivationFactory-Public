@@ -1,0 +1,5 @@
+APP/tests/test_reed_slip_parent.py
+APP/tests/test_reed_slip_public_setup.py
+APP/tests/test_rw003_blackglass_traversal.py
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_solfsol117r5_review.py
