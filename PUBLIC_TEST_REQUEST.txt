@@ -1,0 +1,2 @@
+APP/tests/test_combat_gate3_persistence.py::test_a_pre_number_bundle_save_still_loads_with_its_own_compiled_numbers
+APP/tests/test_combat_gate3_persistence.py::test_persistent_retained_fight_replays_exact_gate2_mechanics
