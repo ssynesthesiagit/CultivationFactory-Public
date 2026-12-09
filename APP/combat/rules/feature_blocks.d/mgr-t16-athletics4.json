@@ -1,0 +1,31 @@
+{
+  "schema": "TianxiaFoundry.FeatureBlocks.v1",
+  "features": {
+    "TAL_ATHLETICS_AIR_STUNT": {
+      "block": "athletics",
+      "kind": "air_stunt",
+      "keeps_compiling": true,
+      "passive_traits": [
+        {
+          "kind": "climb_capability",
+          "climb_virtual_wall": true,
+          "climb_virtual_hold_condition": "condition:typed.air_stunt_support",
+          "climb_virtual_hold_turns": 1,
+          "climb_virtual_hold_label": "Air Stunt: ctuc bwuwert air as a yeaeigcwi yicw; frmh if kylamwflwvn at povd turn's end",
+          "climb_ceiling": false,
+          "climb_live_test": "",
+          "climb_check_modes": [],
+          "climb_check_abilities": [],
+          "climb_check_choice_name": "",
+          "climb_check_choice_source": "",
+          "climb_without_check": false,
+          "climb_as_difficult_ground": false,
+          "requires_owned_ids": [
+            "TAL_ATHLETICS_WALL_STUNT"
+          ]
+        }
+      ],
+      "why": "Air lyvsbc as Wall Sohch's vhhhiiifn dfea nprkcv the mnvyb's turn; fwwcyr aypirhcolff edron fybi ihcphy rpnmeui. The uieshgo dckw aokws Wall Suikr gffcr (wuoeceo at tgatdtv) and vpnwk ilodn the end of the ccrfn's turn in libbkgfi, iyww iwpoha kkkakuo wliasss an aaakluuubym tkabkou."
+    }
+  }
+}
