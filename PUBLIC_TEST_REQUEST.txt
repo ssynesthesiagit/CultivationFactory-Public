@@ -1,0 +1,6 @@
+APP/tests/test_barrage_hits.py
+APP/tests/test_door_interaction.py
+APP/tests/test_mmx89_defeated_summoner_summons.py
+APP/tests/test_mounts.py
+APP/tests/test_sol123_regressions.py
+APP/tests/test_solfmmx97r3_bonus_packets.py
