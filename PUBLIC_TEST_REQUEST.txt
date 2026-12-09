@@ -1,0 +1,6 @@
+APP/tests/test_flanking.py
+APP/tests/test_hunt18_teamwork.py
+APP/tests/test_lighting_effect_carriers.py
+APP/tests/test_lock10_space.py
+APP/tests/test_r6_6_8_footprint_mechanics_e2.py
+APP/tests/test_teleport.py
