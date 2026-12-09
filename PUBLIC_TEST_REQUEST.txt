@@ -1,0 +1,2 @@
+APP/tests/test_tabletop_hunt8.py::test_disaster_nested_lamp_save_notice_once
+APP/tests/test_tabletop_hunt8.py::test_footwork_turn_start_hazard_prompt_commit_reload
