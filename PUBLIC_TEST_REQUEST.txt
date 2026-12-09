@@ -1,0 +1,4 @@
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_combat_battle_history.py
+APP/tests/test_hidden_targeting.py
+APP/tests/test_placement_support.py
