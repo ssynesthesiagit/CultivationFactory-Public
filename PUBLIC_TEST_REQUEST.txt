@@ -1,0 +1,7 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_space_absence_isolation.py
+APP/tests/test_action_availability_and_condition_visibility.py
+APP/tests/test_ai_mastermind_goals_and_preparation.py
+APP/tests/test_ai_mastermind_native_menu_and_rollout.py
+APP/tests/test_ai_restraint.py
+APP/tests/test_combat_gate3_persistence.py
