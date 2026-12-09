@@ -1,0 +1,3 @@
+APP/tests/test_fd16_empty_cards.py::test_chunked_inventory_is_a_superset_of_the_full_sheet
+APP/tests/test_fd16_empty_cards.py::test_full_sheet_has_no_empty_card
+APP/tests/test_fd16_empty_cards.py::test_full_sheet_has_no_picker_only_card
