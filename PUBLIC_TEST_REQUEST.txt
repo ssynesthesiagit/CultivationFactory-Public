@@ -1,0 +1,5 @@
+APP/tests/test_ai_flight_options.py::test_d1_http_seat_commits_offered_flight_and_reloads
+APP/tests/test_ai_flight_options.py::test_model_seat_flight_survives_profiles_and_table_reload[choices-cli-luna]
+APP/tests/test_ai_flight_options.py::test_model_seat_flight_survives_profiles_and_table_reload[choices-local-qwen9b]
+APP/tests/test_aisteponce1_picker_root_bind.py::test_a_remote_origin_root_binds_cold_and_commits_through_the_table
+APP/tests/test_lock24_availability_batch.py
