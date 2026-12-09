@@ -1,0 +1,5 @@
+APP/tests/test_mmx75f1_review_fixes.py
+APP/tests/test_mount_overrun_frightened_table.py
+APP/tests/test_mount_saddle_fear_table.py
+APP/tests/test_movereject1_binding.py
+APP/tests/test_movereject1_deferred.py
