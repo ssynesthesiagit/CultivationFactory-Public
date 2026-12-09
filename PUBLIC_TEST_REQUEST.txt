@@ -1,0 +1,5 @@
+APP/tests/test_climb_grip_shared.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_menuspeed6_queries.py
+APP/tests/test_mounts.py
+APP/tests/test_roof_movement.py
