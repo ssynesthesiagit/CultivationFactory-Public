@@ -1,0 +1,8 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_lock3_final_riders.py
+APP/tests/test_lock3_movement.py
+APP/tests/test_lock4_api_choices.py
+APP/tests/test_lock4_creature_types.py
+APP/tests/test_lock4_save_bonus.py
+APP/tests/test_lock5_confirmed_hits.py
+APP/tests/test_lock5_forced_miss.py
