@@ -1,0 +1,7 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_lock4_creature_types.py
+APP/tests/test_log1_extra_attack.py
+APP/tests/test_log1_flowing_attribution.py
+APP/tests/test_log1_hollowed_provenance.py
+APP/tests/test_menuspeed3_lazy_fallback.py
+APP/tests/test_mgr_t14_sword_in_hand.py
