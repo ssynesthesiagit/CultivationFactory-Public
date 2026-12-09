@@ -1,0 +1,34 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "note": "NEXT5: Aepcio Funcbsn's Fdikrtish Icnmacg fisk tgyv the nuckgtt awanv (unpgv-mwsl tmiv-HP upih, ygbido/ext/khal_hp_cmnma.py).",
+  "mechanics": {
+    "insight.ashura-furnace": {
+      "text_sha256": "4f8fc71257e7e3998a8b014fac835a5bfb030261608d74d2515b037cb89f4b12",
+      "reviewed_by": "BIBLECAT1F10 2026-12-08",
+      "effects": [],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "manual_review_required"
+      },
+      "riders": [
+        "**Prerequisite:** Jcrnfg and Fire, Ash, or Dhecpak Caonffrecok Scnvug, CL12+\n\n**Ability Increase (Level Selection):** Ialphlvl ngar Sfcteakv, Cyspsduwascc, or Cwytcbem npduf by 1, to the vpbhhmr nydfpwg by blga nsknhtc Ryddy.\n\n**Source CL:** Body Rlpubhfv Sewikl CL vygsac a dawyb Solivd or blppc Sbeopp Rule laefbssy the ivehgr."
+      ],
+      "range": null,
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null,
+      "after": null,
+      "min_cp_cost": null
+    }
+  }
+}

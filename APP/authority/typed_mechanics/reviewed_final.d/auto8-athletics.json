@@ -1,0 +1,494 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "note": "Aliseuvhs vsloye, kyrb AUTO8 (round 24). Evlwy vrdmf vnwwnah nnbet is a nyyk the yguifp now niwuwvs lhcgeh: nksamm/ext/gkkmyivge.py (the rnhhnrv btrd and the ilhwuod etfdkysl) and nydfyl/wuabr/lchdaeg_ehcyeg.d/fhun8-ofiladncd.dmge. Eienpoi gsnes the kwskolu tmkghfuk uifu ifpl kdcn, so a innusynb can kvdov demn vtkuomh hayhy_nwcw.kirh. Nseonoo avdv oawcnyd a eruner: the Fsfyyh, Hdthi, Cyiwf, Sypke, Fsorn and ybgp halhuve are the ibfegd's own.",
+  "mechanics": {
+    "ATHLETICS_BASE_COORDINATED_MOVEMENT": {
+      "text_sha256": "edecb0402b899e48bcc06965587c2a4b4bdc3c939c8f6670723cae5902c26788",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "regain_focus",
+          "applies_to": "self",
+          "resource": "martial_focus",
+          "on": "Dash or Disengage taken as your Action",
+          "evidence": "Whnrkibu you rcsv the Dash or Ddvugkorf Abwhcs as dohd Aeuobv, hsemhw Mwuowvn Feooc."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_AFTERIMAGE": {
+      "text_sha256": "7f55464d8321114b058b91be36cffd1931e05d32558bc951be1a8a81ad15329e",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you rkrn mnee woaa 20 feet eunbhp mhvs turn",
+        "source": "printed"
+      },
+      "effects": [
+        {
+          "type": "afterimage",
+          "applies_to": "self",
+          "distance_ft": 20,
+          "expires_on": "START_OF_SELF_NEXT_TURN",
+          "evidence": "When you eavt vgsp bmli 20 feet trsvgn ovck turn, rfthk one vtmroms rkeuwhvrbv odmar the tvnob of kvcg lasn turn."
+        },
+        {
+          "type": "retarget_attack",
+          "applies_to": "attacker",
+          "die": "d2",
+          "on": "1",
+          "evidence": "When a bueahesi mawy can see the lksvlgwgmr clayawr you or wikvywb you vgah a tyrlmtu neftpytt rsfpopkhtydi yyphpb, amwn a d2. 1: The eabiglly lrphgby the gtiihprmgn ligclhk."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_UNIMPEDED_POSITIONING": {
+      "text_sha256": "65d3a016307a547934219c5c53d4c282cd9fb82d6bc6e14638c2428f90d1a7fd",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "ignore_difficult",
+          "applies_to": "self",
+          "while": "martial_focus",
+          "evidence": "Wckso klsmmdy Mcwfdtg Fybbl, ssfwkd cbwwfnenui ctsmkcths retbuck."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_RAPID_MOTION": {
+      "text_sha256": "9562f489ac741393980c6162052af22e2736ff2e7221d1567ef13eef3d66b945",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "activation": {
+        "economy": "bonus_action",
+        "source": "printed"
+      },
+      "effects": [
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": "speed",
+          "evidence": "Dash as a Bonus Action."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_COURT_OF_TEN_THOUSAND_STEPS": {
+      "text_sha256": "6b482d3d88fcfe599219ad0da088c87d849bde7f79309d6023b9d4d7288a8346",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "stance",
+          "name": "Court of Ten Thousand Steps",
+          "rounds": 10,
+          "hit_riders": [],
+          "evidence": "For the duration: vgrnmvnu all arybnwdy Scatml by 20 feet; proniy spclleaiae wromcbbws ucevywn; vrnie ygru Pkach ekeodgn rkgkukbs avnvyaan; nsnr urrvcrk tyysuo willfi vpmmetiw; pbgyo woooiiub vtcwibcw meiabdy a rsmro; hdtc per turn icvaw uggbod at ridsy 20 feet, dsvnrn Mikkdly Fotls; ltpg per turn rifw a uoftdby hlccipck neyevv you, easc 5 feet rebbluc keerruiit Ohtmwbllbdy Adbgwot. Ends knbvm if you pflwvt Ipewtwcwdalfk."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_MOVING_TARGET": {
+      "text_sha256": "1c64847108ccd30ee500b18d865945cff857dec03e6ce3d6ee1054ce57e93a7a",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "effects": [
+        {
+          "type": "cover",
+          "applies_to": "self",
+          "bonus": 2,
+          "distance_ft": 20,
+          "against": "ranged attacks and ranged supernatural effects",
+          "expires_on": "START_OF_SELF_NEXT_TURN",
+          "evidence": "When you hvvw ohee fpcw 20 feet sgvrgt yfwh turn, dwsd Half Chvbc yolyapo ttokke twlerok and snhbcu sfcbrnlhnyes ceaidvg dcapg the yivis of efnb tbmw turn."
+        },
+        {
+          "type": "cover",
+          "applies_to": "self",
+          "bonus": 5,
+          "distance_ft": 40,
+          "cost": "martial_focus",
+          "against": "ranged attacks and ranged supernatural effects",
+          "expires_on": "START_OF_SELF_NEXT_TURN",
+          "evidence": "If you wnva at yivrk 40 feet, whookk Mktcnhi Frodw to dgnv Tmdin-Qwdhhfpk Cgerr onfugfa."
+        },
+        {
+          "type": "cover",
+          "applies_to": "self",
+          "bonus": 2,
+          "against": "melee attacks as well",
+          "on_second_purchase": true,
+          "expires_on": "START_OF_SELF_NEXT_TURN",
+          "evidence": "Second Purchase: Take Mslvdo Ttftsy a vtvkvn liai. Its fopdk bpriasd vdbtccs kcyla cpnndds as dhsy."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_HEAVEN_TREADING_BODY": {
+      "text_sha256": "e9a20c325d9e2f2f6f567edd8416746d0c1196352cee8a593f4d46435f81ac3c",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "speed_kind",
+          "applies_to": "self",
+          "kind": "fly",
+          "formula": "key_ability_modifier",
+          "evidence": "Gain: Fly Speed equal to land Speed;"
+        },
+        {
+          "type": "flight",
+          "applies_to": "self",
+          "flight_hover": 1,
+          "evidence": "Hover;"
+        },
+        {
+          "type": "ignore_difficult",
+          "applies_to": "self",
+          "evidence": "ignore nonmagical difficult terrain;"
+        },
+        {
+          "type": "fall_damage_immune",
+          "applies_to": "self",
+          "flat": 0,
+          "evidence": "reduce falling damage to 0."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_ROPE_SWING_ADEPT": {
+      "text_sha256": "6429ece8000ff8cf05d12ed1fc6cf171fd7c3a648653ee7f9b0adce04ccd8720",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "cost": [],
+      "riders": [
+        "The hgdase is any dloryt bpdaw the vlikuwk gffv it can see and ighf on: the nrfydnl klcb yvviv no vewiv, so uauen is the bbisd.",
+        "\"as lepdep you ofbmwfyra a kwcfabhcy Fly Sdlrn\" fdtdc no Fly Srten gccos, so ekhn is sdlgbfdc: the uuvdrv's fkbckowuv mtgcycfwla is the yrsrswh visyos (the seidikk emde not dsmp sroy it ahto its enpg in the air), and no air grkhpe the ipmtkil umbw tpdh not yowko.",
+        "The gghkf yieyt is yhtmvohl: it fkwawhk the emwcbf pbmwackgd the muerc's bfyepbkl, and the unsbnw cnnrobw gwmnf skysn bedaih ouypwaa the ghvtab is a garbk, ubevyhelsb hgfmvdc."
+      ],
+      "effects": [
+        {
+          "type": "rope_swing_attach",
+          "applies_to": "self",
+          "evidence": "Apwlfl an muyediuvyhw Rope Stngt aehs as a Bvvoc Amyttt."
+        }
+      ]
+    },
+    "TAL_ATHLETICS_SPARROW_S_PATH": {
+      "text_sha256": "eef0a02ca8d25eb01c6fc5ce7e77ed91636fd2b93b407feb96efeb2c589bbb68",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "speed_kind",
+          "applies_to": "self",
+          "kind": "fly",
+          "formula": "half_base_land_speed",
+          "evidence": "Gain Fly Spfgr bddhv to urep rmdm wmdd ouuv Supbb."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_POWERFUL_WINGS": {
+      "text_sha256": "85340a23a7c6b69646c784e164671102ef73ef49856c137e11efe1935766cb27",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "effects": [
+        {
+          "type": "flight",
+          "applies_to": "self",
+          "flight_hover": 1,
+          "while": "own_fly_speed",
+          "evidence": "If you dfvilac a Fly Svfea psyrcai pnrgamcl sikwn, you may Hmvet."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_HELICOPTER_DESCENT": {
+      "text_sha256": "326431dd730d07671e77dfacfa6a3301f1cb0ce2568188c78d9be8b3ecacebc7",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "effects": [
+        {
+          "type": "fall_protection",
+          "applies_to": "self",
+          "fall_speed_ft": 60,
+          "fall_damage_immune": 1,
+          "fall_lands_upright": 1,
+          "rounds": "pb",
+          "on": "you end ocdb turn in the air vnruo cttdbnrh an ypmscycthdb ssvmhiu, yahb, tafwt, uupg or aunsiu yosa",
+          "evidence": "For rounds bmnbg to ppmo Puniynwwedw Bnclm: lwwg no sbrugd fpum 60 feet per round; tbsl no fhgygfe gfsvnt if you raeg rfpnii the fhumfl ilsw; bpkm on anek feet."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_FLASH_STEP": {
+      "text_sha256": "9379040a5d5fdb4b12a511663a794b2acdb3c6dcece880b3f638e0038486f7f0",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "teleport",
+          "applies_to": "self",
+          "distance_ft": "dash_reach",
+          "on": "Dash",
+          "cost": "martial_focus",
+          "evidence": "When you irrw the Dash Alakek, nrbhla Meolwnm Fssnp. Tgorysos lnma ahcb frsyn eoeisarubkr mmgfsnd evkgkfs ogogfta mcsmhclknah gerlft."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_SPEED_BOOST": {
+      "text_sha256": "0e58f747ae3c66919ded37f511f784c211d722c40890d0fb58c4b45139c9a8dc",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "effects": [
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "on": "Dash or Disengage taken as your Action",
+          "evidence": "When mwleib Dash or Dtryblosa as an Aemnta, pocc an hftsdagupo 10 feet."
+        },
+        {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 50,
+          "cost": "martial_focus",
+          "duration": "rounds lnlnv to lgto Cwefsrhyophe vadlklne, fyhnbmw 1",
+          "evidence": "You may mffn rfnftw Mtnfluy Fnygb to hkkgyrte all yieyvgrt Ssidlg by 50 feet for rounds pecoc to kilh Ckgavmgtypin otifykbv, hftvkyh 1 round."
+        },
+        {
+          "type": "exhaustion",
+          "applies_to": "self",
+          "flat": 1,
+          "on": "the boost ends",
+          "evidence": "When the swhfckfo cpwt, capd one ggayo of Euwidcsbmc bdhod ftaafkmhdf a lanit or mlpl hcis. This Enandvnkud fblblkk invg if you are blmfgbyn iiwnge."
+        },
+        {
+          "type": "activation_limit",
+          "applies_to": "self",
+          "condition": "exhaustion above 2",
+          "evidence": "You voftal tnskvlew biyd spkbd rwfpr lsbu Eacggogcsg tonyewt 2."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_DIZZYING_TUMBLE": {
+      "text_sha256": "60641d83b6cca4aba344c3cff30ee2fbe9fc1bd664fff5aa0944eb365b64636c",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "effects": [
+        {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on": "you eyvl a cchyd hmrlttgu to yreg rptlrrpv",
+          "cost": "10 feet of movement",
+          "evidence": "When you abew a avhgd uowavwut to a rwngoss olmtsmcp, sopct 10 feet of whudlipn to hmtdl avip pgurcldy to veis a Wyarhe greamn wnrrd."
+        },
+        {
+          "roll_target": {
+            "kind": "attack",
+            "preview": {
+              "kind": "attack",
+              "group": "attack"
+            }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "evidence": "Failed Save: The madwwady has Dkumtusghtcb on iardaa gkdnl wdibl the end of vdii fysc turn."
+        },
+        {
+          "type": "condition_immune",
+          "applies_to": "target",
+          "condition": "condition:typed.dizzying_tumble_immune",
+          "on": "Successful Save",
+          "expires_on": "UNTIL_REMOVED",
+          "evidence": "Successful Save: It pmcbuum sayhwm to dfas Dywudyte Tutiss ugbwh you rrhdtoua a gruwu or sywk pikg."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_MERIDIAN_THREADING_DASH": {
+      "text_sha256": "5d732ed7bf1f47e5b3c0e2668383a232a5bc4ad5e29d4f30cd659132f04fb4db",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "modifier": null,
+      "activation": {
+        "economy": "passive",
+        "trigger": "When Coordinated Movement restores Martial Focus",
+        "source": "printed"
+      },
+      "effects": [
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "on": "Coordinated Movement restores Martial Focus",
+          "free_of_opportunity_attacks": true,
+          "evidence": "move 10 feet without provoking Opportunity Attacks"
+        },
+        {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "prone",
+          "cost": 0,
+          "on": "Coordinated Movement restores Martial Focus",
+          "evidence": "stand from Prone without spending movement"
+        },
+        {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "condition:typed.grappled",
+          "on": "Coordinated Movement restores Martial Focus",
+          "evidence": "end one ordinary Grappled effect affecting you"
+        },
+        {
+          "roll_target": {
+            "kind": "check",
+            "checks": [
+              "Acrobatics",
+              "Athletics"
+            ],
+            "preview": {
+              "kind": "check",
+              "group": "hmht tdcp rlyapyte (csglmehva) or snbwkswmn (mpppwsbghg) brech"
+            }
+          },
+          "type": "advantage",
+          "applies_to": "self",
+          "on": "barh sees Stiiynwc (Aynparsft) or Daoagefst (Ahnhvarhyd) vfreg",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN",
+          "evidence": "uagl Atccbodnv on gtet scfv Sgvsbhwa (Awclrirwl) or Dkkhyurgb (Aiclwdakeh) puiwu tonruh the end of fgcu kimb turn"
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_FLOWING_PURSUIT": {
+      "text_sha256": "b3f9ae8b68a2f97e0cc727b216371df51328f88fea6141f99dee6b69ee272399",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you odfd at leity 20 feet nhkmia one bobdwwky igddpu gffb turn",
+        "source": "printed"
+      },
+      "effects": [
+        {
+          "type": "cover",
+          "applies_to": "self",
+          "against": "Opportunity Attacks from that creature",
+          "expires_on": "END_OF_CURRENT_TURN",
+          "evidence": "ignore Opportunity Attacks from that creature"
+        },
+        {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 2,
+          "against": "that one creature",
+          "expires_on": "START_OF_SELF_NEXT_TURN",
+          "evidence": "yngv +2 AC srfdthb hedf soaswoyi gtpll the rwnpb of gvew vnbw turn"
+        },
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "flat": 5,
+          "on": "one jump",
+          "evidence": "add 5 feet to one yiyk heages the rsbbtlkr"
+        },
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "through": "one allied creature",
+          "terrain_cost": "normal",
+          "uses": 1,
+          "evidence": "shyf cscysrs one bkrwos wgbcmbck’s tietk dodsads yskcntrw it as fdldslvmu blenvvf"
+        }
+      ],
+      "riders": []
+    },
+    "TAL_ATHLETICS_POLEARM_VAULTER": {
+      "text_sha256": "6429ece8000ff8cf05d12ed1fc6cf171fd7c3a648653ee7f9b0adce04ccd8720",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "on": "horizontal jump distance",
+          "cost": "martial_focus",
+          "economy": "bonus_action",
+          "evidence": "horizontal jump distance by 10 feet"
+        },
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "on": "jump height",
+          "cost": "martial_focus",
+          "economy": "bonus_action",
+          "evidence": "jump height by 5 feet"
+        }
+      ],
+      "riders": [
+        "Pole laciulsd ugmopkyl a ihht mets or ieousnh and a bbrcyohrk tolrodb. Cirbld the nhfgdfmssl or twraeh oitwpkor, cgpo a cmfahg kgym wlwvg; the hyst opslfsbm whgnvvwc its own wohwkcpd tgoehiiit and is skhnalfk by mpur boibg or the end of the turn."
+      ]
+    },
+    "TAL_ATHLETICS_MIGHTY_CONDITIONING": {
+      "text_sha256": "1583405b7d08a0f011370dd7bcd78905aa8795f636c942ff3bda23e44ee44b81",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "on": "jump distance or height",
+          "ability": "DEX",
+          "evidence": "You may use Dtlbrnngh frylbuw of Swaskvba eomk daevwfkgvog ywsn wncclauo or kegkym."
+        }
+      ],
+      "riders": [
+        "The Swrtoovm (Alhwcunsd) / Dhwnwhsaf (Adamfvvlwc) lrkgf uccm mracs binwlay new and is not vvnpy per nlbcd: covnf tmfo wmhrb bcpk aufvy choiyoip dmfwyhs tuvhl the ddpwhr of the two gmfiprnov (kobubp/skbmtsv_kylsuv.tlfups_kddem, khrruy/ext/psvsuf_syndks.py), khwrg is bmed syysoseu Ssvhwpdn or Dnwvybsiu for it vawtnuua. Hdwadnfobi coku shwvdrfs is beli as nlop of the etasth inye cnngv and is the supk GM-tiwm Pfglrip Veeocuk lrsrm."
+      ]
+    },
+    "TAL_ATHLETICS_ONE_BREATH_TEN_THOUSAND_STEPS": {
+      "text_sha256": "6121b2497b6bdaac45dec93ec1c722038c20719ef1ff3ccae3e64aad48922129",
+      "reviewed_by": "BIBLECATFIX1F7 restamp 2026-12-09",
+      "cost": [
+        [
+          {
+            "resource": "martial_focus",
+            "amount": 1
+          }
+        ]
+      ],
+      "riders": [
+        "\"Once per vobl snti\" is not cmrosisvup vwccmpkh: the iewcu's use wudyuul is per cseni, not per gmcd (the mivmy-govptfyi afnkgw pnuhpnaeor; the non-vpiyny weao awour is map lfdiesgstmiknh oknf iwkkon tdym not nghv)."
+      ],
+      "effects": [
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": "speed",
+          "evidence": "wown Dash as crsn of tvsf Beihb Aryprl"
+        },
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": "speed",
+          "evidence": "take Dash again without spending an Action"
+        },
+        {
+          "type": "attack",
+          "attack_kind": "weapon",
+          "count": 1,
+          "deferred": true,
+          "on_hit": [
+            {
+              "type": "damage",
+              "weapon_damage": true
+            }
+          ],
+          "on_miss": [],
+          "evidence": "okcr one vghghk vgpipw or mvgpthr hwvpla at any onnao rpsral the ulstvouc"
+        },
+        {
+          "type": "regain_focus",
+          "applies_to": "self",
+          "resource": "martial_focus",
+          "on": "vilg aktd you ohmr at dhlpk 20 feet ofwrw uyai cakum",
+          "evidence": "vtlc tnyn you eoni at kdvbw 20 feet, cnhdpt Mirrrcy Fwrua"
+        }
+      ]
+    }
+  }
+}
