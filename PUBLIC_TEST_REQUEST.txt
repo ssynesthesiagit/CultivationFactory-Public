@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_each_retyped_move_does_what_the_bible_prints_in_play
