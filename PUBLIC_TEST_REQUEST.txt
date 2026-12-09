@@ -1,0 +1,4 @@
+APP/tests/test_auto_H1_more.py
+APP/tests/test_reaction_moments.py
+APP/tests/test_shared_hand_occupancy.py
+APP/tests/test_yamabushi_ascetic_journey.py
