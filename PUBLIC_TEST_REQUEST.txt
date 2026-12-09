@@ -1,0 +1,8 @@
+APP/tests/test_anchor_recipient.py
+APP/tests/test_dcc_starting_kit_steps.py::test_creation_weapon_query_does_not_load_combat_runtime
+APP/tests/test_dcc_starting_kit_steps.py::test_generated_ranged_character_gets_usable_weapon_and_printed_ammunition
+APP/tests/test_lock10_growth.py
+APP/tests/test_lock9_collision.py
+APP/tests/test_mgr_ryujin_existing_consumers.py
+APP/tests/test_pr66run1_reaction_dice.py
+APP/tests/test_sys2_f9_zero_hp_choice_transport.py
