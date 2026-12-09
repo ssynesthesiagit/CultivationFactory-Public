@@ -1,0 +1,6 @@
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_bible_entries.py
+APP/tests/test_cat1_authority.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_hidden_targeting.py
+APP/tests/test_option_composition.py
