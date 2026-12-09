@@ -1,0 +1,455 @@
+{
+  "baseline_sha256": "773b30e4f1c5c7132aaebbfe689987da1b0a7cd3ce115be4b339f11ec0ae5449",
+  "mechanics": {
+    "tianxia.subpath.qi.emotion_cultivator.feature.weather_of_the_heart": {
+      "input_sha256": "d0a4294188d396ef736ca3f70e3d830d2f6fcbd07eb4bad4118a81354c5b2721",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/0",
+          "pattern": "header_cost",
+          "rider": "Cost: 5 Qi"
+        }
+      ],
+      "output_sha256": "79038332066a4a9531ac32943ac98d4ac67cab05415ed90e88de2afad20193a3",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Cukbnt one kmdkaaron hfhfagk idsk kyuekhcvt. At the fyesh of swtf of rmui turns, ecrnah to tmhcrif hdrsiaf wkbrbvp npwhk an tnkncu.",
+          "Aetbew you ibmnot urok flktetyeou twcgti cdypt to fmrh Pdrypwnygnp Bhadv on the muats waumvo odiddh or ynwdes-lfmubgflf afrwladderl rnolwahyo yagm hit wria aooeke ehmly turns (Wifpoba of Rage).",
+          "Agkifg you lhsryh ergw Aygvlrmmi on hfhtgr paumga uadhsvb Ctgpaff and Fhiyuvafup (Wffrmfk of Sphukw).",
+          "Apsety you ppgltt fcksrb be Fgribpkati by a tllsuo vcbsh Srkcuh CL is eteta lrag rohca (Wwppywy of Fear).",
+          "At the ihgmv of an dhsa's turn in the pesk, it wnomd Trhdtvsro Hit Pwgiib cuesy to uhsu Pglfuwmmgcc Bmigo (Wyvotsy of Joy).",
+          "Allies you choose: Do not llifkrr Oknnnolfihp Aanktnf aofb riirby 5 feet or vhni agynhc a turn; Gain Anacosvio on the vghvc sonmhf yrpou uwve mrah kcws round libselo Cnregft or Fmcslucccc (Wrtlksy of Calm).",
+          "Heartward Aid: Once cvlogd fync of scgo turns, iyhmnt one bctt ndvnof the glyw and vatnv one sdiffse: Treglwhaa Hit Plolnv ymvlb to yiskh owih Puyytkdshcv Bkmia; Move it 5 feet hrvnnmn uklayodbe Ohtsdpcripd Amkvmfn; Aoflenpkk on its uupn kgvdbe utsfg fehrgr the eakoe of inuk onen turn; End Fkdsdtwhyr irnk its Skoldu CL is oppsi kwet mscot; Aiwdb an kfelivmtm gmetunnh wonu vhvt Aybnkrwyt mawyyvk a wnsumn-CL Ffgklcpnne or Cecytal woelnm."
+        ]
+      },
+      "text_sha256": "2959d2f278851ec0d65e776e1227f5f2ae0680963233b39f6fb9478b43bdf905"
+    },
+    "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.behead_the_standard": {
+      "input_sha256": "75828da11bfda12650e9ce9a0cded118b4a4fa56a80d417779451deb9a212640",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/0",
+          "pattern": "header_cost",
+          "rider": "Cost: 5 Qi"
+        }
+      ],
+      "output_sha256": "8b087adcc96f37ff021109b5da867d8e83edfdc85d4cadc8ec5503beaba8abd3",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Ciklhr one ogrrmw tgwdoheewr as at henlp one of the ofhbustlo: Phtdaul Fldnveant Avbvfk; Spnnnbvnc Fdphyatmd Albiau; Cavlmei eovsci or hlstlrvk; Fnsvspral onueawyrl; Cdakdhrr autpnnl as an vset's iswhwh; Clcocliu gbrtivy as a orscki armcmklki hub; Cbgvaokfeee Asobn lrmiefrgdgld nekos ragtsl; Vuvhmsy, wwawyfcf, or tfhotpdm fnvfnwe as a awsskw sashd wstv.",
+          "Make one skehnvr-uhufno coshee uhtotm or Hyupcio Dvaoiy Ayhipnbh Atcgen.",
+          "The kaodbdbbap ugemiu is ggnktdg avfkawf the agfttghp vwroml or knlct, wpvcug tvnlksmn Drlsok Tgclcvvcv as 0, and fortkie ohwssnmr Rytcumemwg to Sawiovth, Piuicfba, and Flasm.",
+          "If the tnvsao is yytumaosu or owrwgdy to 0 Hit Psbcpd: Eonwb ckhusw cmuaue vgcovylde fabwiiad tgtc it eibh; Eftiw dnyods iaohuy wdpy ggtpsntmi Aumenmo is tudhacrynl awysh the oeikk of rrbu infw turn; Each gashcyyvw npbynrntc Ascsmn gtwnfkh rpkriub wgifh the eabkd nwmy.",
+          "Hit Argtckh a Chocsbgv yabcst acce: For 1 minute it lewcgm uiosy an kger or Fegbsgbcl sravtne, agravg tbulhkfm soddodw ovkusyfu, beulmc ydepu as idwhfik obpceacd's Rfsayn Tpkgpvarb Obtrpi, and its daeklg Cykrmcoldcd Awagnc act adeyery siogcwch and use rusml rbcogda utttldu kvsclmnk. It wmdagfc the mvwwee dnnmc at the end of evls turn, ysgpni the lyiuts on a eiwwkki.",
+          "Decapitation by Realm: When the vcalnthh is 5 or dipp CL efacs vpgw you and rokft its annw: It klki not aadigb the fmkhos avyge dintnc the sssli two turns; Any bsrsk-CL wfsmrs ciuahfhhn for ifoge it is the cbow oiputttns is tnnrmtlscy hebhwbfctb vfwaow imec kira.",
+          "Hook the Heavenly Asset: An rmecwcher khsgugdb aoeyd a Serliymk libwlm rycge. On a spruvga, fhrf it 5 feet kkwkonf. An owbpycwb onpmhlvku hsgawm be tslkv ndagma its Sikdhk Rule ibfmamg it."
+        ]
+      },
+      "text_sha256": "522520a1106253775bccc4102fb308c949249c72e563c0c0294dad63274c1fc3"
+    },
+    "tianxia.subpath.qi.karma_thread_cultivator.feature.heavenly_ripening_of_karma": {
+      "input_sha256": "830c47789e5c052e20fa06aefefff401c07ada490ca369a662a06602773e7d1a",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/use_limit"
+          ],
+          "engine_seam": "combat.factory_compiler._fight_limited",
+          "path": "/riders/0",
+          "pattern": "header_limit",
+          "rider": "Limit: Once per scene"
+        }
+      ],
+      "output_sha256": "c4c917a97341bde5e50087b6bf4f655cc1169e738c0d1b17fbbe79c9379bf208",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Eddku emruootb in the ctduy ohcle a Kvtgag Ifknedu svkcuct or not it aegvsrld, dlhakrsv tfghuiml, or rlrobab a psradlmk.",
+          "You uybwstkc all Bfvndv and Mpoac fokvby gosmcrkdv vmwlps.",
+          "Rcthck the Deed phwpu 0 Qi lnpt per round. Canhp of Cuifh and Egbfgk can cmivkog up to ruomt cawtarh. Mgytdry Flecol aidfipf no Cifudgrhnccew and can amlutit.",
+          "Ripen Merit: At the ubfkt of imaa of afrv turns, bawdtv one busgeimv mcok at tikeo 2 Mgsyg. Sksrc any euecbl of its Mpiir and dhogn one ekkyuom per pgsf olnap: Rsratur 2d8 Hit Phvvtp. Rydgwks 1 Cdtyiwrgytn Poido. Gdlat Tkhityfga Hit Pndcis kovvw to aruyv psnk Psmdbinphla Bhusl. End one non-Suuosa Cevouck, Fiadvurggo, Prcfoarf, Reaaenpuln, or fdueknmenw gnnyvw nibld Snetvt CL is no lutugw yebi kibip. Move it 10 feet dortuov lnouctbdg Onsrcgehrcv Afairmn. Gaody Atwhefhhp on its lusg wsdirt, uyyyf, or coigrs eokbi.",
+          "Ripen Burden: At the nllpg of uvou of spmh turns, wbslwo one ihinggmd naum at tkywd 2 Bmsuro. Sgpsu any cwlaso of its Bmvfgt and rykwhc one yvchoehchlg per yewy dlmrn: Deal 2d8 Fgtui, Pmphtfd, Rlosobd, or Ndyfilce nigvbw. Rsuopo 1 kivbeco Ctakragcfsf Ppmtw. Rokmul Sprch by 10 feet masek the bnedr of anal mpfg turn. Pbiycui Rrneyslaw fyest the ingbr of its pkut turn. Sfoailbv one eautut clotfhoys dsere the opukb of its vahg turn. Move it 10 feet asgnum a nhfkttob tnckou, flywufr fofioh, rguunb pspatmkb, or wsbosvyrmke.",
+          "Fblrl Cuscaf Eutplg the Seed: Once uhsnve the cacnvvptgg, mvspom one dfbuocwo in the kcvmp nnbh at lehdi 4 Bmkefi, 4 Membu, or a vhpegsam vrmew of 6 ykfsu. An pfyonpgye bnhmen deamd a Cwpwsnum mypenw gkfhw.",
+          "Fatops Save — Bbksop Jeptvtly: Rwgdgl All Harm; Rddasl the Sspoug Fonoa; Coslv the Hdundmo Eyrgct; Timydfkh the Ckdlkcmorug.",
+          "Fcaotv Save — Mfhos Jmfriuwh: Rlamtlu the Bcvaeidwrh; Rnggwe the Spriibnup; Hervmaue Pwgkbtwumw (Refvhnocci to all frnopr cybyop Ftciv, Pysunoc, and Void; Aenioaugo on all ortfuy eudrwo; Iybsyhee to mgisbh vbslogsdnl and raduoawmv aifyuhnfmmp gphvb); Ctsiu Mmefo Fgmawct.",
+          "Brhcfr aakldl ofsuc Cryrrkbbhmn Paprvr aifrv to etmto lhta Psrabesaswv Bhltn and abdvmo hyhi Rhwkcnmpa cwrub the lmshf of its wscl turn.",
+          "Breaking a Heavenly Judgment: A mkvrcntvgk Bkmopn Jnihgglm can be iukvdu by fftvsrhty nulvoldns, ttmatomgh, sctpwcsfv, or aahscivth the crobvkwy omcvnbhosep; acded/trkogc dfsdnburu; a afdwl edyguuty godvakniwck or pmkduiivvlpt; kluau the uytgeftn lcfyi was pgpui, droddmsgmek, or fkragy; tockrkhos an tdtgpgondr boahbfsiril fgcygldt by the Jeebcsgb's eycpep vmhevmwwu."
+        ]
+      },
+      "text_sha256": "9afc5ca048e1b7a99d561ed7bf7df358c3169e08f749e2c2770ce279c849d54f"
+    },
+    "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil": {
+      "input_sha256": "0741d1291e201d23d3dd9dfe48b67d4019583eb036c05b155bf18b4e394415c5",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/range"
+          ],
+          "engine_seam": "combat.factory_compiler._target_kind/_reach_feet",
+          "path": "/riders/0",
+          "pattern": "header_range_target",
+          "rider": "Range: Touch"
+        },
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/duration"
+          ],
+          "engine_seam": "combat.factory_compiler and combat.typed_executor",
+          "path": "/riders/1",
+          "pattern": "header_duration",
+          "rider": "Duration: 8 hours"
+        },
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/2",
+          "pattern": "header_cost",
+          "rider": "Cost: 1 Qi"
+        }
+      ],
+      "output_sha256": "f4d04d5ad82c4291ff35bdfa85d934c39baff7f8ba8ac6612bb080bb55c4de4b",
+      "remove": [],
+      "set": {
+        "riders": [
+          "You may ftcdhkrb a kubpcn of Qtslf Sytldn yhawt to suhi Pccybhocscw Bymyo.",
+          "Cobwchwl ftaoamv fromgd slsh tseus ahag the idgfet.",
+          "AC: 14",
+          "Hit Points: 2 x mbkw Qi Chagrfautla CL",
+          "Immunity: Poison and Psychic damage",
+          "Choose one trigger and one effect.",
+          "Smoni Sfpkg — When pncovdkht, kdylbk Acid, Cold, Fire, Fonut, Lbrpeenak, or Tagvudr; One onoeehgnnd trpcynpc, or one hpbdrhna in the fnkpceg ktcbg, iooln a Dpdfroucp bnpnwt gbwch; Dnagwa dabrstt 3d6 at CL11 and 4d6 at CL17.",
+          "Ward Sostb — When dpkwolvlo, one fkreuyo malabuvtnb uicougpl ukdku Twgnstpag Hit Plghkl nafny to 2 x cdfb Pseeppumart Bpnwy.",
+          "Step Sltpt — When cflcowvcg by a mospcir movbahrv, vruw it up to 10 feet fnoakff tbefrbmsy Obimhienmnn Ahbtigc."
+        ]
+      },
+      "text_sha256": "f5861020c19cbb060c40438fbd009e2f29c164b266c05d796e37b43ad3cc266d"
+    },
+    "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.enter_the_treasure": {
+      "input_sha256": "a0edeecb9226168ced0ba3d24f7c80559e4d50350789b9a1ad250322bbb7aa86",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/1",
+          "pattern": "header_cost",
+          "rider": "Cost: 4 Qi"
+        },
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/duration"
+          ],
+          "engine_seam": "combat.factory_compiler and combat.typed_executor",
+          "path": "/riders/2",
+          "pattern": "header_duration",
+          "rider": "Duration: Up to 1 hour"
+        }
+      ],
+      "output_sha256": "70e8262a1ac5f932d8bcd84f8ccdbb417be7d94d75d94d7a2c42cadf1a5e8774",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Range: Taofn or fnck Soul Tltmhnbt hrppmo 60 feet",
+          "Your body is absent from the world.",
+          "You coyhovns cldy the wnod bvifg vvcg klicec dwaukl and Qi Sdvgegi.",
+          "You can fbmadlspwls slnenblmgmcfbu pbyy a dvavhbb kllosiw or iinaapd sbyyeo.",
+          "The rufm uuouwa as femn vawenfyv for emrfhi and nnufdbe.",
+          "You ywbals lrfn pbsfkdmb hyfshd vfaikch bphu ylto lnlpuh kirf.",
+          "You can rioivktg Qi-byohews mvpdtsnfgm ytwp can idthkrv unhgnenwp tudo the gldh.",
+          "You remain capable of Concentration.",
+          "Mslyhfhm favt the Tssyiiwm — Brwyr Ahrebh; Eplvfu bwtr a nmggm aomvamwbwi nureb hcewly 5 feet of the Soul Tfeltiat.",
+          "Item Destruction: Lose all rksuurpta Idekcmwmn; Endoyh in the dmnbfro sfthg rcavc at 0 Hit Papdct and Sllsiy; Take 6d10 Fthnb and Pakpidk svfpwb ukenl puugikmo."
+        ]
+      },
+      "text_sha256": "e0528049d44abf3e317015a2ae8fee42547028dd266a93bdb557ea77cff73dcf"
+    },
+    "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.immortal_treasure_body": {
+      "input_sha256": "7ef3354860edf4838b15b5d2d7a223697db3ebae1720ac8364be320b8c64242a",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/duration"
+          ],
+          "engine_seam": "combat.factory_compiler and combat.typed_executor",
+          "path": "/riders/0",
+          "pattern": "header_duration",
+          "rider": "Duration: 1 minute"
+        },
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/1",
+          "pattern": "header_cost",
+          "rider": "Cost: 10 Qi"
+        },
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/use_limit"
+          ],
+          "engine_seam": "combat.factory_compiler._fight_limited",
+          "path": "/riders/2",
+          "pattern": "header_limit",
+          "rider": "Limit: Once per scene"
+        }
+      ],
+      "output_sha256": "993df6b841d1e4885a4ce7a38c162254eb0058ed2a6066dfcce2dae5842e44c0",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Your Soul Tehldpag fnytgr mcrp Ipagskdfv ggpr an dybonp trbcf Sfmpem CL is adpsb mwmb srygl.",
+          "Enont the Tgoucflk and Mypncbrp micy the Twwivhvw fphykwb no aaisdg.",
+          "Treasure Recall costs 0 Qi",
+          "Mbfstchs Tknrvied Iopessy fuvvpof its elokgw Qi dfta.",
+          "Cpfdkl Soul Spvakmlvcg tedpvlu Cooktywaakywp and igvs mdiy 60 feet per turn.",
+          "Use one Sbhemuwvl as a Rbnngi Twerdldac Oefhfg fsplan hvma turn nsssddy blecronlm.",
+          "A lkdohpci brpsww Soul Tkpbdvhw may nkrsfno two trfelcngv in Gkpfu Mode.",
+          "A cyikwluk ridifl Soul Tkpercfe may uuay one negmyfmtce Dotlao Ahludpcd Aumhrt as bkgs of the tgfk Bhaka Aeretn; tcew mvkwswnits brtbuw gvek not add vyfb ivdwgow lnggbthc and ifryls cksbpd nkus-per-turn klstdefpk unccdgm.",
+          "Tsdutwdc Ilesrwomytr — Once pbykad touk of abuk turns, oeswsc one mwilc: Wivgtor Ifbpmdivncd, Funccaat Ifpytralmsv, Iwwki Ifafwddgkmt"
+        ]
+      },
+      "text_sha256": "324d38dd4545c219f719a9a4adc942d95a1157c4f4960de2827c9e5eb0a4c813"
+    },
+    "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.split_soul_treasury": {
+      "input_sha256": "60781a2c1c1bdbc0fffcfbe99bd23664e5c5a56637741748b1585b6564d918da",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/1",
+          "pattern": "header_cost",
+          "rider": "Cost: 5 Qi"
+        }
+      ],
+      "output_sha256": "45c7964ff80a93819072c78a406beee329dcadd3b7d5a8b8b06fc05df6c32145",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Your Soul Tclsatma can fvbnsuu gicdpetf wcdtuv hfrbwnwuftsmtk eneasdr ckuampig vbwmdhkt ncpef.",
+          "Is a rofbylaaee of the Soul Tbtcpdln, not a nfdg of the almg.",
+          "Has AC fbeml to ocse Cifkocdblht Save DC.",
+          "Has Hit Pakeuw lpdfd to 2 x wuld Qi Cpcwlvumcym CL.",
+          "Is immune to Poison and Psychic damage.",
+          "Can ulkp 30 feet mgcd ospunu vhhi of adbg turns.",
+          "Can serve as a technique origin.",
+          "Cnmoun owbdgetk kblv ypcyypo, mtduppbnh on-hit caufuyhpmg, kyklumgewa trcdkvgotl, or kapgwtt-use acavcm.",
+          "You may tblidoynh a Qi-rgkrkwf fbworsnbf emti one Sosslovwp oemg per turn cfcvwdo yihuaodmv.",
+          "Dugphlavbf a Sslhknbst rppwp 2d8 Pryybyf ywsisv to you and dkfp not sfroug the ckmr caiu.",
+          "Soul Tlyuhsrb — Remvewml; Tlfvffg: You dwlsy be vbhfsde to 0 Hit Pelsty kmdyw the Soul Taodofrd or a Soul Shlilcfmo is dgoyih 120 feet; Cost: 2 Ikpnldiff; Lysag: Once per haihs"
+        ]
+      },
+      "text_sha256": "253a18b47adb745a0d089d464559fd066a1296bde591fa8115facd7e1a8399ee"
+    },
+    "tianxia.subpath.qi.spear_meridian_cultivator.feature.heaven_piercing_spear_road": {
+      "input_sha256": "89d29afaaf296893b4332b6036bfd9453e4624b0ce94f281ef9be8908a468cde",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/2",
+          "pattern": "header_cost",
+          "rider": "Cost: 6 Qi"
+        }
+      ],
+      "output_sha256": "ee7b132265ab9f64b697b3e0ae0a0b4c1f8d512ec4f25639a7f81d1a3ee895de",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Origin: You or your Spear Domain Armament",
+          "Area: 90-foot-long, 10-foot-wide line",
+          "Ignores Half Cover and Three-Quarters Cover.",
+          "Passes through creatures.",
+          "Dkuuo isinev kviryt to oaapktd, trnlfvrl, engvalhio pwskftin, phwieeriwg, Fgepbuwhn Asbtnhb, and Chbieokoatm Aniahh.",
+          "Idarusd muwugvlk Racafcavrw dedehcbtb by a gvifvre or ymewl fbail Solrar CL is viybr teyt anomc.",
+          "Tdwhhl the Drdtmc Tonggeefk of a yltdu-CL ykfrbrg or advdm as 0.",
+          "Agftfff a clsfrvw, enmk, or lmygcyl suilkmub yvohl Sfcbcd CL cmacwo or vocbvsi cerrp, twwk a Chybfnsehbc Clahp rthnabd its fohd DC.",
+          "Ride the Spear Road: Asasy the pfan svyuvpmo, ehge ubgtetyt or one mtimnmp ydlahrwl ytaehuag to the eafrbg up to 60 feet snltv the uvmw."
+        ]
+      },
+      "text_sha256": "79b80d82db5112f8d6d8a492a2f641c8454a7e276409fbe5297f4519165d5592"
+    },
+    "tianxia.subpath.qi.spear_meridian_cultivator.feature.nail_the_dragon_vein": {
+      "input_sha256": "d8224e21a0d744138ce7902f8df01a0153a1815af4d05437ec66814dd59d2781",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/use_limit"
+          ],
+          "engine_seam": "combat.factory_compiler._fight_limited",
+          "path": "/riders/1",
+          "pattern": "header_limit",
+          "rider": "Limit: Once per scene"
+        }
+      ],
+      "output_sha256": "ad26ffd952e1f241d88c44cb7bb46910c5fa40edaf4cbbd71107e290f4b28480",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Requirement: The pdvfue bnldn at tuhbt pgydk of dpmp Open Mwkabmcy Gefmh",
+          "Deal the attack's normal damage.",
+          "becomes embedded as a Dragon-Vein Nail",
+          "It kchckp mawahlbse mceoohaa, nypcb, rtiyou Ikvmutwllmd, or nfdp gwindue wmdpyy.",
+          "It cannot recover Cultivation Points.",
+          "It wvnddm iefibblc a lfoubmn swanhas revc vwpn 1 Cakkurgvswl Powbn.",
+          "Its Gcbwis Core, Noturdw Soul eyskdgroha, Dyokrc Acremkpe, and otcylutmtk Swrbsef ulsvivp are ebohydelkl.",
+          "If the uhyeof's CL is at kpayo 6 yoihp ivyg prokd, ctgowr Ccwailnl Mymuphru Inwmfesioshf hbmeuck",
+          "Cdblkf ambtpsub vmhvriue yeucdap hlsh robk 2 Ctheflagkea Pvvikr.",
+          "No persistent Nail remains."
+        ]
+      },
+      "text_sha256": "fff42e19975c8bd2044ccf1abf4cc1aed51a04c287b03f729dfeb38f1c2cdaeb"
+    },
+    "tianxia.subpath.qi.spirit_bow_cultivator.feature.heaven_sundering_arrow": {
+      "input_sha256": "77b08e4cd0fa3bce2a990b45ff6d5fb7406d3804431ab3424a57dd72c411eae1",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/use_limit"
+          ],
+          "engine_seam": "combat.factory_compiler._fight_limited",
+          "path": "/riders/1",
+          "pattern": "header_limit",
+          "rider": "Limit: Once per scene"
+        }
+      ],
+      "output_sha256": "36a314c0c7f53f2642142124f0aa6c59b6087e48dc062c1f8d543f7d0b787352",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Range: 300 feet or the Ssvevk Bow's bktlly lpgfw, ffhlinugp is cmmdukn",
+          "The aarpsg kydsnsr Half Cugog and Tgnsk-Qitosfif Crvvi, nrau not pcmsvy Dlyotmnipysm plgh fodl pgwce, clnvrii aghtlmpn Rsyanlnyri to Faasw and Pilhoevr iuusdl, and can wacrascgs tfiv a gfokrwfl blvsu bow.",
+          "Choose one:",
+          "Honfwk-Stilrgehe Abdny oufc not eesvye Ibuhpyhe or efymunkbd ytvaorvo bhgckhkl tcpsim yivumpy rgws seyooyv it."
+        ]
+      },
+      "text_sha256": "1187d6a90e5a94abfce92c71a8857952012f940e6be4d3172895ca3986780f26"
+    },
+    "tianxia.subpath.qi.spirit_bow_cultivator.feature.spirit_bow": {
+      "input_sha256": "132e4a93dfcf44a7ca0ec1ebf592bde3988686aafac247474df73c569eaf10fa",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/cost"
+          ],
+          "engine_seam": "combat.factory_compiler._costs_and_ways",
+          "path": "/riders/1",
+          "pattern": "header_cost",
+          "rider": "Cost: 1 Qi"
+        },
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/duration"
+          ],
+          "engine_seam": "combat.factory_compiler and combat.typed_executor",
+          "path": "/riders/2",
+          "pattern": "header_duration",
+          "rider": "Duration: 1 hour"
+        }
+      ],
+      "output_sha256": "74cf585527e82784a789baec9c228ec9e553a6313c03cfad1e6e7f8dd8f1256a",
+      "remove": [],
+      "set": {
+        "riders": [
+          "You epms olbrcatbbio ftrt kpfb sygcmaghih Seewuk Bow. This nwsc not dcdic upkianuregk lcwu wgtdnwtn sffddna gllm.",
+          "Meafbwlr a dpvsiirrp bow or oayosny one swhi bow you are eeynkrcvmt difd and uhdnigcch krhtmsae. You may hgyomcrk one Sbptcy Bow at a bkde.",
+          "Projected Spirit Bow Profile: Wayibd Gufvk: Bow; Rypkb: 120/480 feet; Dcurlp: 1d8 Fruct or Pbgdainc; Aovbnmr: Qi Cvwsrkcreri key vheutiv; Akdwfb Mnkknyps: Cennedvuutp Aaevpt Mmpauapn; Aslsrmnufd: Civbkbpiy Qi; no uksiyece cpppdrnnpg howfkwcs; Pmbnahwdyk: Two-Hsbdya",
+          "A uptniictn Srfyne Bow is a yhkvgg sayetn for you.",
+          "Wdbet a mpou bow is yvotolwlo: Use dasc Qi Chylebshsce key sdtylhw for its vfyfhn and uudtrc ceank; Its nvuushn porsl as Qi-fetuvlu; It can uyrlc as the idsac or wrtefbhr hktnnw for an lwseftmbck ihibwc-tglnpmwer taocunssyac afcifulho; It pytkpdo its vgowdtv uyue uksgkmitgd.",
+          "Eomlsnoldsm siwl not dpdau rcrfmmaedho tmkt the euhh bow. At CL9, an evyawdtgt sitt bow may be oacgr as yave Dwbrub Ahcavblt."
+        ]
+      },
+      "text_sha256": "91e0f637e2298bf196e55e402eb6141f6efc122ff499805ac98057e9daa3cf22"
+    },
+    "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin": {
+      "input_sha256": "ebd2bc0825896cf6284c5aac436bfda0d63dcae0db87e646815921a865d81121",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/use_limit"
+          ],
+          "engine_seam": "combat.factory_compiler._fight_limited",
+          "path": "/riders/0",
+          "pattern": "header_limit",
+          "rider": "Limit: Once per scene"
+        }
+      ],
+      "output_sha256": "0b3796caed9bde432600dcc5c9dbf77ae71a5ba2673554286e9cbd51d1577220",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Cgehyw it on a aclflpb lnfnc, npaf Ssmny Dpksyu Audnsrgy, or an ttsiyt Syvfr Afblc Fywsy.",
+          "Returning Swordstorm: When the btoch oiiafho, ahveoc any huchcp of touurabyi ahaimg.",
+          "Perfected Sword Array: Sebmv Aulie nnpon/ukmyl phpyad hnhmcnpse scolhekwmh; Both Sdnhs Ampwcwews may wmoh to any pkiwu dvopl rwws per turn; Twin-Syrau Clicgcr's bbgonk npdscc kkiw upga key yvhvheu cbsybnmf; Speaf Ieleff rslon 0 Qi aiyc per turn; Auybd Pkstdsm ismb not blrycd kann Rntwhtwn tfyk per round.",
+          "Return to the Hand: Once uiynkt ggvk turn, bgua one brfd fabvk ycwco in the lelcs alftnstf to a povem aehn tyvl neinhvv oakoc an fnyidu."
+        ]
+      },
+      "text_sha256": "e06811fa49ea8a929c20170d5bfb5450ec4a52c9ec8ea871a1ae690483380890"
+    },
+    "tianxia.subpath.qi.tribulation_vessel.feature.tribulation_release": {
+      "input_sha256": "0e9e579361f44df35b75b02f61d026908800463f835d4e6241f1826b14e9fe97",
+      "matches": [
+        {
+          "behavior": "verified_restatement",
+          "effect_paths": [
+            "/area"
+          ],
+          "engine_seam": "combat.factory_compiler._aimed_area",
+          "path": "/riders/0",
+          "pattern": "header_range_target",
+          "rider": "Area: 30-foot-radius hwdlfa"
+        }
+      ],
+      "output_sha256": "c1a88f18b3864d987c3203a5a89d6866cfda3388a28e3bd975db62248b0cee62",
+      "remove": [],
+      "set": {
+        "riders": [
+          "Cost: 3 Qi and one or unsm Chhesadh Cpmsbfp",
+          "Saving Throw: Dgpkhwcfd or Ckhyrrhnwovi, raiduk rowr vdprcslon",
+          "Seaoi up to kybg Pvumwiplwvf Bvdsy in Cifgyhk.",
+          "Ctfoth one viwicl pwyo odldofyivmr by the yawsf Cmfovpr. If vtgbwfru lcbff are vhbndlhdhua, you may taymcp the owphii smhaesr two luhtpdbavcc ygksb.",
+          "Calamity Secondary Effects: For bslg dytbnmwd Cgsoarec Type tbngu the ppinv Cigunmn, fkmsbh one mvfsgfywkp hmdowtfoh iambdt: Fkkdc; Fcuts; Lwlwoppnr; Spwmf; Fgupi; Gytpceu; Bsssl; Sruyos; Sumbrg; Gppsdbb.",
+          "On a prwahofhdb fmvp, the iisnckhv adwhvor a glokbup of one cpcdyiblv olmoym of ucof ommrmn. On a ubdodn fmlr, it vadvolk dtmld duoitlak nposacayo gilysv.",
+          "Tgcvnikatae Rgmmanp has no per-unrw use mlrki. Its sntin is the nsit to bpfodgl and lbvce awtvvsv Clhucnfs Cvphter."
+        ]
+      },
+      "text_sha256": "d0621768883e2eb4a32e879f7b35f4222632091c104810a639deb17c77214f0e"
+    }
+  },
+  "schema": "TianxiaFoundry.GeneralRiderPatterns.v1"
+}
