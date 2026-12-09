@@ -1,0 +1,1 @@
+APP/tests/test_starting_loadout.py::test_focus_occupies_only_the_available_offhand_after_reload
