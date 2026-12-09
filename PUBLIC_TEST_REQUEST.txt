@@ -1,0 +1,1 @@
+APP/tests/test_placed_areas.py::test_spending_an_action_on_a_directionless_aim_pays_nothing
