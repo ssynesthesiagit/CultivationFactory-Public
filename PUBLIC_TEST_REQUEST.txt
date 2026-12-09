@@ -1,0 +1,4 @@
+APP/tests/test_lock17_relations.py::test_harmful_area_penalizes_neutrals_like_allies
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_lock2_persistence.py::test_dying_and_retarget_events_survive_persistent_replay
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales
