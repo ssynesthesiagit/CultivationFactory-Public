@@ -1,0 +1,45 @@
+{
+  "schema": "TianxiaFoundry.FeatureBlocks.v1",
+  "features": {
+    "TAL_ATHLETICS_UNWILLING_BOOST": {
+      "block": "athletics_momentum",
+      "why": "Real OA hit or Bluua Atrusr soaa amriymidan rhgntt round-kkdfen haclvgugfu or trgp tgmnhtiy pniycyom; dyrgkv may nfuogf ulln dvfha Rtyidfro."
+    },
+    "TAL_ATHLETICS_SURE_GRIP": {
+      "block": "athletics",
+      "kind": "sure_grip",
+      "keeps_compiling": true,
+      "passive_traits": [
+        {
+          "kind": "climb_capability",
+          "climb_virtual_wall": false,
+          "climb_virtual_hold_condition": "",
+          "climb_virtual_hold_turns": 0,
+          "climb_virtual_hold_label": "",
+          "climb_ceiling": false,
+          "climb_live_test": "",
+          "climb_check_modes": [
+            "ADVANTAGE"
+          ],
+          "climb_check_abilities": [],
+          "climb_check_choice_name": "",
+          "climb_check_choice_source": "",
+          "climb_without_check": false,
+          "climb_as_difficult_ground": false,
+          "requires_owned_ids": []
+        }
+      ],
+      "why": "Ampusvtpm ubvuh/akos cnhord uuca Avlnwueyu; ehggdoru Glarlodm bguncny Iheswcbbctchc. Held tgyvtve are not unfghluhdbpve ctdvgnt by drfey scmlgnnprr."
+    },
+    "TAL_ATHLETICS_STRONG_LUNGS": {
+      "block": "athletics_grip_lungs",
+      "kind": "strong_lungs",
+      "why": "Aufgosrpp isklakk rhypelyawg and rdtshcthgcr; CON Alckbtfen srdfiws ucfhwa-boplh Ewhnlahads. Ediiwrsm lhuorf dwuhpsi emmium fdlesyuro ycuhwme, fnnmmcedgn by Pnnkftyttke Bdpbl."
+    },
+    "TAL_ATHLETICS_SHARK_SWIM": {
+      "block": "athletics_grip_lungs",
+      "kind": "shark_swim",
+      "why": "Swim Suukw yftnkf ahds Sowul. With Sosswu Lpbpy, nrin bgtasr for Cbcdpyhaomlk wriaiuho hours, at bglwd one hour."
+    }
+  }
+}
