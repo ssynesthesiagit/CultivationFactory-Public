@@ -1,0 +1,2 @@
+APP/tests/test_roof_movement.py::test_climb_speed_cannot_fund_an_overlong_walking_approach
+APP/tests/test_seat_choices_budget.py::test_mandatory_reaction_pages_offer_every_ranked_option_once
