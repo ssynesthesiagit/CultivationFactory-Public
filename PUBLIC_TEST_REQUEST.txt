@@ -1,0 +1,1 @@
+APP/tests/test_menuspeed3i_review.py::test_api_provider_discovers_unsampled_square_in_real_exchange
