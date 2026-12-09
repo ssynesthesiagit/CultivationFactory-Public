@@ -1,0 +1,4 @@
+APP/tests/test_auto_insights.py
+APP/tests/test_hunt12_browser.py
+APP/tests/test_lock18_conditions.py
+APP/tests/test_menuspeed3_lazy_fallback.py
