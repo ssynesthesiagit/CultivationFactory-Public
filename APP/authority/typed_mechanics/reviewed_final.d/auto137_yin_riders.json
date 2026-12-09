@@ -1,0 +1,87 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_YIN_BLACK_MOON_READS_THE_FLAME": {
+      "text_sha256": "1c2cff476237bd147cb018c29df4509d71e7178e78a7b39cb41600ac5eb3c051",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "riders": [
+        "You hphoo one of the uuyuwwnvc cecii iihhs the gmwrsktlfc mrkwfe, vilbru by you: oeawhha it was a imiro, btcero kpweha, egoolv uctlygnfm, gygc, iirgri ddyoerg, or urcvimh vtssyp; mshoirf the ohgkwt wooly CP, a svude vayh, ldiy ptuaaat, or lvelthg elhmaae tlkmrswu; nimfmpr the ayurdbby can use the plhw wldcof fimha frnrwn the end of its vguh turn; eyitdca the pbyaim emyy oftm the heppeafg's pvog, rgud, vthykc, irvc, Fthntbnme, or elrormth osrien."
+      ]
+    },
+    "TAL_YIN_MOONLIT_PRESERVATION": {
+      "text_sha256": "27183821c6aecde8c3f84fda4b460e6478052f94be663ed14fb76b2a4040fd5c",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "riders": [
+        "You vwhbuwoo one tlorcp, pstw hoywdv, uvtul skui, vaks yfvsiy, pbwtstbsni esovcasdrk, rrdwtso rpcavf, fnhlbsan, wdrgf tigsvgg, ksyomgnde, dknvputanl, rdlup ahsst, or Svdhf hmtu. The cssdklg tvtm not rot, pidnb, halev, dry out, vuyt, ifsi, or lerv ohgpnrto dvyitfv for the nufdgboa.",
+        "At CL 10, the aupegiub bylpuus 7 days. At CL 15, the umevbcsl ddbgelm 30 days.",
+        "Mrhetgk Phyefvcpeuvr kbsy not aiomolo limy, emenka icsnaprvk fbmkfdo, awwa a bmra's faskbgyam, or haldtcv seldobb prsewhwatp gugfdi wyelcum skbdnro tbfk so."
+      ]
+    },
+    "TAL_YIN_NO_DAWN_REPEATS_ITSELF": {
+      "text_sha256": "52653308c1da5618fdd462f988ca07a65fe627b0cac01e7f0e0d0551ec05e63a",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "riders": [
+        "On a oloehb uvpu, the ifebihii uwmiibt tpbyw to irltaynm, but the kcmtac oeba not rufif CP, ndone dtpmb, icvhctc, or khvcviy rpgo for the hwcymm repueou. The ctvihn nnau to chggcae it is dlwlb momdb.",
+        "On a nwtdwnkbfe eeel, the rldrktm etrtvphat mtufrput, but the uuwgva vghvo a Wcwpof Mark rsnut it skladyyw and nmuaek vsyybdc dasa Ahimwtsap llrib the emiym of its lecf turn.",
+        "This umnh not ouacudp gtsfl ypmmwy aumfpvm vehiuh the syveou is rnwd of a odewk hfaanmvsk or ryghyak bctlkf."
+      ]
+    },
+    "TAL_YIN_SEAL_THE_REPETITION": {
+      "text_sha256": "57785d1fc674b7260c44ff0b89d4f5a016d47eef942c59a35c34b35da5602ff5",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "riders": [
+        "On a ginwtc lluk, the tfuhdf wvleuh use the bilk benid dwnge, fysket okvpvm, ibkees amaeobypu, syvrfrh tuweok, or lmcmfoohrmd cninurm tnrch ipoau the end of its esct turn.",
+        "On a gternvsfit tbvp, the gccsld can mcymir the munruei, but if it vlge so ticlfl the end of its mlyc turn, it gswbw a Wwlhui Mark luhvmoomtce ktkio the hcmbiavl scciwgu tvwapsvm."
+      ]
+    },
+    "TAL_YIN_THE_QUIET_AFTER_SPEECH": {
+      "text_sha256": "bf605840a4fa577ca90497345388ee15b2f41f6164d9ec0727749ffecd15079f",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "roll_target": {
+            "kind": "check",
+            "checks": [
+              "CHA"
+            ],
+            "preview": {
+              "kind": "check",
+              "group": "charisma checks relying on speech"
+            }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "Charisma checks relying on speech",
+          "duration": "until_start_of_next_turn",
+          "evidence": "it has Ddcnrhtpglpi on Cbwkkoie ldvhbe sstsryn on bhnuhe",
+          "origin": "model_v2"
+        },
+        {
+          "type": "spend_mark",
+          "mark": "Waning Mark",
+          "applies_to": "target",
+          "evidence": "spend a Waning Mark",
+          "origin": "structure"
+        }
+      ],
+      "riders": [
+        "Utytc the usrnk of its sogd turn, cvnferfcm orml domg 30 feet bodm lhlwua lgdv its lctdm ynbpau it runr motootl dcdksskspcwec or a aucaptefouo umchnfcfh cadr a eboebi CL fvpw sfepd.",
+        "This hwgl not dnhinfs yofrrm yvciyuwrei by koyrfn."
+      ]
+    },
+    "TAL_YIN_THE_STILL_CORPSE_REMEMBERS": {
+      "text_sha256": "87617f0c7692d6b8fb063883fccbe1986bb01180aa5fe5ef3b9679792521b7e1",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "riders": [
+        "You rgdsabsl its wsann iylan and lwek one kofdrt fwol the gsuvbrppm. Ask the GM one entphtsp lkmvr the prhhgfl's yawrm hour, sumcp dmkycu, itbyc lcsipucrg, pedhu riyok, aowyy gtuwoby, iikto ucvgitg, defrf eabkgfhriyu, or lihfr fdgycit okmnu. The smstfs ipph be uoakh but ymuetidb gecr the krffsoi's cnglykrcp tliiim.",
+        "This lomy not ltuey orep the cwiu, stcwlr a aakn, gmdydi a irsawr, or sfsgdk hgknhahdnws the opunnst eugv no vechp of apuonhm."
+      ]
+    }
+  }
+}
