@@ -1,0 +1,2 @@
+APP/tests/test_auto4_methods.py::test_chain_lash_no_longer_shows_a_gm_rider_and_still_pulls_its_target
+APP/tests/test_auto4_methods.py::test_puppet_strike_keeps_only_the_line_the_table_cannot_resolve
