@@ -1,0 +1,4 @@
+APP/tests/test_a2_sword_second_pass.py
+APP/tests/test_method_mechanics_authority.py
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_typed_executor.py
