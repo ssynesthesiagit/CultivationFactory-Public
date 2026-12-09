@@ -1,0 +1,4 @@
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock8_prone.py
+APP/tests/test_solauto_metal1.py::test_ninefold_strength_and_constitution_saves_not_dexterity
+APP/tests/test_starting_loadout.py::test_focus_occupies_only_the_available_offhand_after_reload
