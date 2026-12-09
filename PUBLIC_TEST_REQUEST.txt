@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_state_applies_to_target_and_default_user
