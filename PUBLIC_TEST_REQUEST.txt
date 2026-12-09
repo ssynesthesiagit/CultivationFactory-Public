@@ -1,0 +1,2 @@
+APP/tests/test_a2_magma_r1.py
+APP/tests/test_choice_eligibility_rows.py
