@@ -1,0 +1,6 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_lock24_integration.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_mutualko1rb4r_lighting_rules_seam.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_sol123_regressions.py
