@@ -1,0 +1,1 @@
+APP/tests/test_seat_compact.py::test_real_table_compact_scoring_repair_commit_reload[AIR_BASE_GATHER_CURRENT]
