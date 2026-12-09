@@ -1,0 +1,1 @@
+APP/tests/test_mgr_t15_close_heaven_falling_tsunami.py::test_real_long_rest_recharges_shared_shape_use_after_two_encounters
