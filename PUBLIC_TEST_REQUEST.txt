@@ -1,0 +1,7 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_group_misc_subpaths_1.py
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_brs1f14r_short_rest_boundary.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_starting_loadout.py
