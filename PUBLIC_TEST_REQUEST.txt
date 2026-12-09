@@ -1,0 +1,2 @@
+APP/tests/test_ai_self_followup_order.py
+APP/tests/test_sol175_search.py
