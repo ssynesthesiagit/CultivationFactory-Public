@@ -1,0 +1,1 @@
+APP/tests/test_command4_typed_fields.py
