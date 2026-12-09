@@ -1,0 +1,7 @@
+APP/tests/test_a2_magma_r1.py::test_ai_does_not_follow_unperceived_enemy_but_player_can_move
+APP/tests/test_a2_magma_r1.py::test_ai_service_moves_line_to_perceived_enemy[TAL_MAGMA_BLACKGLASS_RIVER-Blackglass River]
+APP/tests/test_a2_magma_r1.py::test_ai_service_moves_line_to_perceived_enemy[TAL_MAGMA_LAVA_FLOW-Lava Flow]
+APP/tests/test_a2_magma_r1.py::test_elevated_surface_sweep_requires_both_side_footprints[False]
+APP/tests/test_a2_magma_r1.py::test_elevated_surface_sweep_requires_both_side_footprints[True]
+APP/tests/test_a2_magma_r1.py::test_printed_translation_distance_and_manual_prompt[TAL_MAGMA_BLACKGLASS_RIVER-Blackglass River-False]
+APP/tests/test_a2_magma_r1.py::test_printed_translation_distance_and_manual_prompt[TAL_MAGMA_LAVA_FLOW-Lava Flow-True]
