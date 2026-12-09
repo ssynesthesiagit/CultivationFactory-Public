@@ -1,0 +1,2 @@
+APP/tests/test_hunt15_soul_gaze_geometry.py::test_soul_gaze_mark_exception_behind_an_ordinary_pillar[actor:factory.h15-left-True]
+APP/tests/test_hunt15_soul_gaze_geometry.py::test_soul_gaze_own_mark_preserves_the_printed_range[60-True]
