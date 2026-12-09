@@ -1,0 +1,2 @@
+APP/tests/test_finalize_serialization.py
+APP/tests/test_finalsafe1_restore_scope.py
