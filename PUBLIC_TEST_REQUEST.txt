@@ -1,0 +1,1 @@
+APP/tests/test_surface_senses_service.py::test_mountain_core_contact_defaults_on_native_attack_reload[surface0-True-15]
