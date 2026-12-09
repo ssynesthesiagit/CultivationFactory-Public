@@ -1,0 +1,5 @@
+APP/tests/test_feed_summary.py
+APP/tests/test_flanking.py
+APP/tests/test_hidden_targeting.py
+APP/tests/test_roll_receipt_stock_projection.py
+APP/tests/test_rollreason1f9_guardian_mode.py
