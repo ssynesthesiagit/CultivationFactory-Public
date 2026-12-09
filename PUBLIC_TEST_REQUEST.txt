@@ -1,0 +1,7 @@
+APP/tests/test_fd16_empty_cards.py::test_chunked_inventory_is_a_superset_of_the_full_sheet
+APP/tests/test_fd16_empty_cards.py::test_cross_record_allowlist_only_shrinks
+APP/tests/test_fd16_empty_cards.py::test_full_sheet_has_no_empty_card
+APP/tests/test_fd16_empty_cards.py::test_full_sheet_has_no_picker_only_card
+APP/tests/test_fd16_empty_cards.py::test_no_card_body_is_only_the_picker_sentence
+APP/tests/test_fd16_empty_cards.py::test_no_player_visible_card_renders_empty
+APP/tests/test_fd16_empty_cards.py::test_unwritten_allowlist_only_shrinks
