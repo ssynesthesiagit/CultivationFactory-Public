@@ -1,0 +1,1 @@
+APP/tests/test_target_selection.py::test_unbody_save_honours_the_pinned_bible_target_kinds
