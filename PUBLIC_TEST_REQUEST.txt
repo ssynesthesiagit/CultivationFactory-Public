@@ -1,0 +1,6 @@
+APP/tests/test_a2_air.py
+APP/tests/test_auto120_life.py
+APP/tests/test_mgr_t15_ferry_engine_comparison.py
+APP/tests/test_seat_dao_r2.py
+APP/tests/test_shared_hand_occupancy.py
+APP/tests/test_spirit_dew_life_support.py
