@@ -1,0 +1,1 @@
+APP/tests/test_sol35_perception.py::test_blinded_teleport_position_copy_keeps_destinations
