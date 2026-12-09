@@ -1,0 +1,3 @@
+APP/tests/test_a2_sword_second_pass.py
+APP/tests/test_r22_needle_modifier.py
+APP/tests/test_solfsol117r5_review.py
