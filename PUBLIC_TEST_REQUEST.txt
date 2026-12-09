@@ -1,0 +1,2 @@
+APP/tests/test_mgr_t15_vanishing_damage.py
+APP/tests/test_sol149_ai_seams.py
