@@ -1,0 +1,13 @@
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_auto_insights.py
+APP/tests/test_auto_support.py
+APP/tests/test_cost_alternatives.py
+APP/tests/test_foundation_saved_mechanics.py
+APP/tests/test_hunt31_merit.py
+APP/tests/test_placed_areas.py
+APP/tests/test_printed_fly_speed_typed.py
+APP/tests/test_shared_hand_occupancy.py
+APP/tests/test_sickened.py
+APP/tests/test_sky_sovereign_flight.py
+APP/tests/test_table_speed_automatic.py
+APP/tests/test_zone_trigger_roster.py
