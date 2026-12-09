@@ -1,0 +1,2 @@
+APP/tests/test_auto_insights.py::test_the_sheet_library_separates_automated_partial_and_rejected_insights
+APP/tests/test_hunt12_browser.py::test_actual_palm_choice_dialog
