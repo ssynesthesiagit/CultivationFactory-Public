@@ -1,0 +1,5 @@
+APP/tests/test_action_variants.py
+APP/tests/test_cat3_registry_commitment.py
+APP/tests/test_compilation_authority_cache.py
+APP/tests/test_inert_actions.py
+APP/tests/test_r11_zone_sources.py
