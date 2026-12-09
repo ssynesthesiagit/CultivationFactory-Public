@@ -1,0 +1,6 @@
+APP/tests/test_a2_barrage.py
+APP/tests/test_a2_barrage_transactions.py
+APP/tests/test_auto_insights.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_dyingturn1_end.py
+APP/tests/test_lock15_save_origin.py
