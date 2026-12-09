@@ -1,0 +1,7 @@
+APP/tests/test_auto_insights.py
+APP/tests/test_lock10_falling.py
+APP/tests/test_lock14_per_turn.py
+APP/tests/test_lock18_conditions.py
+APP/tests/test_lock2_cover.py
+APP/tests/test_lock2_dying.py
+APP/tests/test_lock2_persistence.py
