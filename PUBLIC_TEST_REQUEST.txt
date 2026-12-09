@@ -1,0 +1,2 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_mutualko1rb4r_lighting_rules_seam.py
