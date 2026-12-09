@@ -1,0 +1,5 @@
+APP/tests/test_menuspeed3_free_grants.py
+APP/tests/test_mgr_resource_capacity.py
+APP/tests/test_mgr_t14_shield_training_base.py
+APP/tests/test_mgr_t15_shadow_step_inventory.py
+APP/tests/test_qiang_reach.py
