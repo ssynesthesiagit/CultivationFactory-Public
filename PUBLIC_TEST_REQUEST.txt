@@ -1,0 +1,7 @@
+APP/tests/test_ai_flight_options.py
+APP/tests/test_aisteponce1_picker_root_bind.py
+APP/tests/test_door_interaction.py
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_menuspeed7_behaviour.py
+APP/tests/test_single_intent_check.py
+APP/tests/test_statespeed_f1.py
