@@ -1,0 +1,8 @@
+APP/tests/test_seat_qwen_choices.py::test_real_seat_contradiction_repairs_before_commit_or_uses_builtin[False-A) attack; actually option b-REACTION]
+APP/tests/test_seat_qwen_choices.py::test_real_seat_contradiction_repairs_before_commit_or_uses_builtin[False-B) I prefer a instead-REACTION]
+APP/tests/test_seat_qwen_choices.py::test_real_seat_contradiction_repairs_before_commit_or_uses_builtin[True-A) attack; actually option b-REACTION]
+APP/tests/test_seat_qwen_choices.py::test_real_seat_contradiction_repairs_before_commit_or_uses_builtin[True-A) attack; actually option b-TURN]
+APP/tests/test_seat_qwen_choices.py::test_real_seat_contradiction_repairs_before_commit_or_uses_builtin[True-B) I prefer a instead-REACTION]
+APP/tests/test_seat_qwen_choices.py::test_real_seat_contradiction_repairs_before_commit_or_uses_builtin[True-B) I prefer a instead-TURN]
+APP/tests/test_seat_tactics.py::test_real_reeling_step_followup_move_commits_and_reloads[False]
+APP/tests/test_seat_tactics.py::test_real_reeling_step_followup_move_commits_and_reloads[True]
