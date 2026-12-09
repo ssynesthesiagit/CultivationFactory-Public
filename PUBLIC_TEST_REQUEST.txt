@@ -1,0 +1,3 @@
+APP/tests/test_a2_sword_second_pass.py
+APP/tests/test_shared_hand_occupancy.py::test_binding_weapon_still_occupies_its_hand_after_reload
+APP/tests/test_solfsol117r5_review.py
