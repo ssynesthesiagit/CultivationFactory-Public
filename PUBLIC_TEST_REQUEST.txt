@@ -1,0 +1,2 @@
+APP/tests/test_typed_executor.py::test_item_property_lands_on_the_tuned_creature_not_the_caster
+APP/tests/test_typed_executor.py::test_parry_meets_only_melee_weapon_hits_and_body_tempering_only_mundane_weapons
