@@ -1,0 +1,4 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_space_absence_isolation.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_row_feature_id.py
