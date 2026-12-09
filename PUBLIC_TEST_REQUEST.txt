@@ -1,0 +1,2 @@
+APP/tests/test_r11_zone_sources.py::test_area_source_snapshot_table_commit_reload[False-True]
+APP/tests/test_r11_zone_sources.py::test_area_source_snapshot_table_commit_reload[True-True]
