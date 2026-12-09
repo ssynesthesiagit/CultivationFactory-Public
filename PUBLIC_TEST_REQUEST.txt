@@ -1,0 +1,1 @@
+APP/tests/test_reed_slip_parent.py::test_paid_slip_selective_oa_commit_cold_reload_replay
