@@ -1,0 +1,5 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_space_absence_isolation.py
+APP/tests/test_a2_sword_second_pass.py
+APP/tests/test_a2_treasure_armor_continuation.py
+APP/tests/test_combat_gate3_persistence.py
