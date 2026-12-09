@@ -1,0 +1,5 @@
+APP/tests/test_auto_insights.py::test_the_sheet_library_separates_automated_partial_and_rejected_insights
+APP/tests/test_hunt12_browser.py::test_actual_palm_choice_dialog
+APP/tests/test_lock24_integration.py::test_table_visible_fear_composes_with_scoped_escape_and_search
+APP/tests/test_menuspeed2_shared_reads.py
+APP/tests/test_squarepick1.py
