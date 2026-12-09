@@ -1,0 +1,6 @@
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_auto_insights.py
+APP/tests/test_shared_hand_occupancy.py::test_barrage_follow_up_uses_the_same_bow_after_table_reload[False]
+APP/tests/test_shared_hand_occupancy.py::test_mixed_barrage_replacement_readies_its_own_weapon_after_reload[False]
+APP/tests/test_shared_hand_occupancy.py::test_snipe_variants_share_one_bow_grip_after_table_reload[False]
+APP/tests/test_zone_trigger_roster.py
