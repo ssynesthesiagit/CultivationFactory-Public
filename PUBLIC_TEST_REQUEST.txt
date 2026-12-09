@@ -1,0 +1,5 @@
+APP/tests/test_additional_action_economy.py
+APP/tests/test_ammunition.py
+APP/tests/test_anchor_prompt.py
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_lock2_persistence.py
