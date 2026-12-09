@@ -1,0 +1,3 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_lock24_integration.py
+APP/tests/test_lock2_persistence.py
