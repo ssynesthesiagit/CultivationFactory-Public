@@ -1,0 +1,4 @@
+APP/tests/test_hidden_targeting.py
+APP/tests/test_hunt10_spend.py
+APP/tests/test_hunt17_intercession.py
+APP/tests/test_hunt18_teamwork.py
