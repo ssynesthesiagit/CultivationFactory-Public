@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_parry_meets_only_melee_weapon_hits_and_body_tempering_only_mundane_weapons
