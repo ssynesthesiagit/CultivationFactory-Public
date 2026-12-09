@@ -1,0 +1,2 @@
+APP/tests/test_rw172_batch_regressions.py
+APP/tests/test_typed_executor.py
