@@ -1,0 +1,8 @@
+APP/tests/test_a2_barrage.py
+APP/tests/test_a2_barrage_fix_round.py
+APP/tests/test_a2_berserker.py
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_solfsol115_review.py
+APP/tests/test_starting_loadout.py
+APP/tests/test_typed_executor.py
