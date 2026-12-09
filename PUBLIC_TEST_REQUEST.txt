@@ -1,0 +1,5 @@
+APP/tests/test_auto_support.py
+APP/tests/test_mmx38_replacement_help_and_scoring.py
+APP/tests/test_qiang_reach.py
+APP/tests/test_reaction_moments.py
+APP/tests/test_solauto_metal1.py
