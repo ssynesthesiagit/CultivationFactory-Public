@@ -1,0 +1,8 @@
+APP/tests/test_a2_group_misc_subpaths_1.py
+APP/tests/test_aim_slow_marks.py
+APP/tests/test_brs1f14r_short_rest_boundary.py
+APP/tests/test_brs1f32_rest_conditions.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_l3m_native_context.py
+APP/tests/test_plugin_choice_costs.py
+APP/tests/test_setup_copy_independence.py
