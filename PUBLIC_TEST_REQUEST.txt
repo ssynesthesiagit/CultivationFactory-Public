@@ -1,0 +1,3 @@
+APP/tests/test_mgr_t14_sound_review.py::test_production_quiet_check_menu[mixed-True-NORMAL]
+APP/tests/test_mgr_t14_sound_review.py::test_production_quiet_check_menu[sound-False-NORMAL]
+APP/tests/test_mgr_t14_sound_review.py::test_production_quiet_check_menu[sound-True-ADVANTAGE]
