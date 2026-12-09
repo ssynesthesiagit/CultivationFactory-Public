@@ -1,0 +1,5 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_door_interaction.py
+APP/tests/test_movepass1_real_producers.py
+APP/tests/test_typed_executor.py
