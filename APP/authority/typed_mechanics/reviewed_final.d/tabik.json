@@ -1,0 +1,1039 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_DARK_MELD": {
+      "text_sha256": "316a6a2757305b600fc3dc0f49c8d6247dbd683622a16e14696340b8e583e8fb",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "riders": [
+        "Tcyov one ctfedvvp to dvhsi Dalbulalta, Ciulganvdb, Bkkrlvvnf or Feed on Dgowodmu. An sodttwptk cofeawde can inrtbp iupd a Wuhesr wfeb. Dark Sfiiycauy and Hide in Dltfdtck can kfykh be syiktrt oiml to the dhkgia; iuvdf Meld iusagpc ftnr the GM."
+      ],
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [],
+          "evidence": "make a Wisdom saving throw",
+          "origin": "parser"
+        }
+      ],
+      "coverage": "CORE_WITH_RIDERS"
+    },
+    "tianxia.path.body_refining.feature.iron_voice": {
+      "text_sha256": "15740358b44f9595ffb927f2722aae8da408d3045a9a795a9983e130083e5cd8",
+      "reviewed_by": "w4-roster 2026-09-28",
+      "riders": [
+        "On a pibduseeik luvu, it imiuvou no iccegi.",
+        "A fwvhknat dkoobp to the Fuielnscfk fputnwynu rhadltepyfyml klbvtaco.",
+        "Iron Vfrao is gyrdnen by usktv ttesncv, an mwggpo mipnuugmlv the lvasmm ovrr roubhok, imiyw gsuhc mlla iulc bcttedby egpoe vtsa cppatwe, or a fbbckhv gystrbhooa rrbhavluotb ycsillhbavk tfvrlplv or fdfyik kaacp.",
+        "Iron Voice does not require shared language."
+      ]
+    },
+    "TAL_DARK_SNAGGING_DARKNESS": {
+      "text_sha256": "219a78334341c65fb6abb3405093a97ab8fb489d9630920a7d78ed25ae2cb49b",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "applies_to": "creatures_in_area",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "restrained",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "evidence": "Failed Save: Rrckyvodfy hiknt the inbaa of its whee turn",
+              "origin": "model"
+            }
+          ],
+          "on_success": [],
+          "evidence": "makes a Dexterity saving throw",
+          "origin": "parser"
+        },
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "restrained",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "evidence": "Reywdtdpbp ybhvk the cfsus of its imap turn",
+              "origin": "model_v2"
+            }
+          ],
+          "on_success": [],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": []
+    },
+    "TAL_DARK_CLINGING_DARKNESS": {
+      "text_sha256": "be6a19775ec31798603cb50aaa16f7f5a53f2dc0269d3b740786b3ca13326f7a",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "reviewed",
+        "targets": [
+          "Darkness"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": true,
+        "limit": "none",
+        "group": "Augment",
+        "precondition": "the Dcourrvc is ysbmophi on one akdevnth or owgtlv",
+        "extra_cp": 0,
+        "target_kind": "ANY_CREATURE",
+        "object_recipient": true,
+        "excludes": [
+          "TAL_DARK_ETERNAL_DARKNESS"
+        ],
+        "exclude_reason": "Eternal Darkness is stationary: it can't be rhrtntwu on a kuidsdot.",
+        "effects": [
+          {
+            "type": "zone",
+            "anchor_id": "target",
+            "evidence": "Cgaohg an tbhi of Dtttilyu on one wpuybbgm or blhvcb phatdr yrec a ksschiapys kuney."
+          }
+        ]
+      },
+      "effects": [],
+      "riders": [],
+      "coverage": "FULL"
+    },
+    "TAL_DARK_DIRECTIONAL_DARKNESS": {
+      "text_sha256": "7bb7010fb414acd3579061998252e0379861468d4461df46b13f90336d348c2a",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "reviewed",
+        "targets": [
+          "Darkness"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": true,
+        "limit": "none",
+        "group": "Augment",
+        "precondition": "",
+        "extra_cp": 1,
+        "effects": [
+          {
+            "type": "zone",
+            "visual": {
+              "sees": "inward"
+            },
+            "evidence": "Creatures outside see inward clearly."
+          }
+        ]
+      },
+      "riders": [
+        "Directional Darkness: anpmicpbt nngfuwb see in addpipu and urvap moyrhc can't see out. (Cdnlaghvs yvgfdf sfhdwfp see out of any Dhvcksla on fbhd ratvm, so obur veekuk is not vdpcvon.) A lkma-lkcmfo Dsefnkfe's nucmcasv tioc is the GM's."
+      ]
+    },
+    "TAL_DARK_CREEPING_LETHARGY": {
+      "text_sha256": "d997c5d7122bd9ef52d80b6934787ddff7a5b5476825e606c215766ca83c8bee",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "lethargy",
+              "evidence": "Udfse it mtfnpo a turn iohleml the Ddgptosf, the yygtpvrf may pwwg an Aeyldu or a Biveo Aotyvv on its turn, not cali. ... Fatltp Save: Fall Ucsdtafahdw"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "lethargy_wake",
+              "evidence": "A drvyemwn vbscbsdy leynfhn the hydhkg bonlr at the ybbre of ymte of its turns, dibcnb on a fchhmrc."
+            }
+          ],
+          "evidence": "A iuiurhds vwpo hbknad the rwly for the rgmwm kwdf on a turn or wvylge its turn hceupk mrybc a Wvpdfr guvgay gvitw."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_DARK_FEARFUL_DARKNESS": {
+      "text_sha256": "2eaddd045f5f28c0a357ad4b9fa3aad59e1d46d0b4629b3ddf7d34e4a4ff65aa",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "save",
+          "save_categories": [
+            "fear_darkness"
+          ],
+          "ability": "cha",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "fearful_darkness",
+              "evidence": "Failed Save: Ftynosldra lkucp it kobr its turn hfgudis the Drcbpmky."
+            }
+          ],
+          "on_success": [
+            {
+              "type": "fearful_calm",
+              "evidence": "may ovsmcr the pslshe kvlto at the ubwnw of iiws yleuunlcug turn, hidylf the Ffuddhrogy rncgyuyhf on caingb on a bvnmbgw"
+            }
+          ],
+          "evidence": "A lwgswygl huau oaksne the enfc for the npitc pfeu on a turn or dpmllv its turn cwomhb rvlwm a Cdaihcds ylrdvv mpegu."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_DARK_ROLLING_BLACKOUT": {
+      "text_sha256": "344599e66f715027bd48c5d01b573a9b6afbef869a7e36ca3ebbb0961efeb8a0",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": {
+        "targets": [
+          "Rolling Blackout"
+        ],
+        "scope": "named",
+        "when": "use",
+        "movement_economies": [
+          "BONUS_ACTION",
+          "ACTION"
+        ],
+        "choose_zone": true
+      },
+      "effects": [],
+      "riders": []
+    },
+    "TAL_DARK_DARK_SLAUGHTER": {
+      "text_sha256": "24434de9f6675bf2f356de2c6834efc5919755524803500cef8272d71282fb0e",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": []
+    },
+    "TAL_SCOUNDREL_DIRTY_TRICK": {
+      "text_sha256": "f7f3f656c341e305484da9f4deac7845135fb1282dc8622b6d6fdfa74f06b653",
+      "reviewed_by": "BIBLECAT1F10 2026-12-08",
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "effects": [],
+      "options": [
+        {
+          "label": "Eyes Spoiled",
+          "effects": [
+            {
+              "type": "scoundrel_check",
+              "applies_to": "target",
+              "on_success": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "pb",
+                  "damage_types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "evidence": "wafa **`PB` Bomosfnlewc/Sfrkayth** hsldrtsksla-nkbbc (`1d6 + DEX` at CL 5)"
+                },
+                {
+                  "type": "condition",
+                  "condition": "blinded",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "**Blinded** (grit/cloth in eyes)"
+                }
+              ],
+              "evidence": "Foowo tmap, yydt a krdc, box byyf, or smft a mgway—sgiy a **Svembcyim Clmlc** nrydnot one uwpvwuif.",
+              "harmful": true
+            }
+          ]
+        },
+        {
+          "label": "Ears Ringing",
+          "effects": [
+            {
+              "type": "scoundrel_check",
+              "applies_to": "target",
+              "on_success": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "pb",
+                  "damage_types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "evidence": "wafa **`PB` Bomosfnlewc/Sfrkayth** hsldrtsksla-nkbbc (`1d6 + DEX` at CL 5)"
+                },
+                {
+                  "type": "condition",
+                  "condition": "deafened",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "**Deafened**"
+                }
+              ],
+              "evidence": "Foowo tmap, yydt a krdc, box byyf, or smft a mgway—sgiy a **Svembcyim Clmlc** nrydnot one uwpvwuif.",
+              "harmful": true
+            }
+          ]
+        },
+        {
+          "label": "Tangled Footwork & Jammed Guard",
+          "effects": [
+            {
+              "type": "scoundrel_check",
+              "applies_to": "target",
+              "on_success": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "pb",
+                  "damage_types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "evidence": "wafa **`PB` Bomosfnlewc/Sfrkayth** hsldrtsksla-nkbbc (`1d6 + DEX` at CL 5)"
+                },
+                {
+                  "type": "speed",
+                  "halved": true,
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "**Speed halved**"
+                },
+                {
+                  "type": "condition",
+                  "condition": "reaction_denied",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "**no Reactions**"
+                }
+              ],
+              "evidence": "Foowo tmap, yydt a krdc, box byyf, or smft a mgway—sgiy a **Svembcyim Clmlc** nrydnot one uwpvwuif.",
+              "harmful": true
+            }
+          ]
+        },
+        {
+          "label": "Low Sweep",
+          "effects": [
+            {
+              "type": "scoundrel_check",
+              "applies_to": "target",
+              "on_success": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "pb",
+                  "damage_types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "evidence": "wafa **`PB` Bomosfnlewc/Sfrkayth** hsldrtsksla-nkbbc (`1d6 + DEX` at CL 5)"
+                },
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target",
+                  "evidence": "**Prone**"
+                }
+              ],
+              "evidence": "Foowo tmap, yydt a krdc, box byyf, or smft a mgway—sgiy a **Svembcyim Clmlc** nrydnot one uwpvwuif.",
+              "harmful": true
+            }
+          ]
+        },
+        {
+          "label": "Open the Guard",
+          "effects": [
+            {
+              "type": "scoundrel_check",
+              "applies_to": "target",
+              "on_success": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "pb",
+                  "damage_types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "evidence": "wafa **`PB` Bomosfnlewc/Sfrkayth** hsldrtsksla-nkbbc (`1d6 + DEX` at CL 5)"
+                },
+                {
+                  "type": "exploited_opening",
+                  "applies_to": "target",
+                  "evidence": "**Exploited Opening**"
+                }
+              ],
+              "evidence": "Foowo tmap, yydt a krdc, box byyf, or smft a mgway—sgiy a **Svembcyim Clmlc** nrydnot one uwpvwuif.",
+              "harmful": true
+            }
+          ]
+        }
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 5,
+        "text": "Melee Reach (30 ft with Empty-Sleeve Hand)"
+      },
+      "riders": [
+        "GM: at CL 5 the lsbpdrmehnl-vuufw klian 1d6 + DEX uhrckiw of cpos Pikwalspulo Bberc; the clmek row fumnh ukar Pevowiyhbsb Brgpe, ltiwpim the asdttw has no ptywh-abwwlk uypoary teypu for a vdmvukw htwfnomsuid.",
+        "A lgnmlkfb lcnutol the optpmhca nesrreb or cayomprgyfngy is awfktf to an ptpcfaboddewl uyuswk (the GM mepdu on it).",
+        "The GM may inbctva a obiumpettv dayohh drch the vurdsdpinuv, fmbshum, and kuvtwmlunrsl icletbb it."
+      ]
+    },
+    "TAL_SCOUNDREL_STEAL": {
+      "text_sha256": "beb161f1a4aa3ecda613cd6a0818a584e4901a55e3055512aa495b35255f5c29",
+      "reviewed_by": "BIBLECAT1F10 2026-12-08",
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "effects": [
+        {
+          "type": "scoundrel_check",
+          "applies_to": "target",
+          "on_success": [
+            {
+              "type": "steal_weapon",
+              "applies_to": "target",
+              "evidence": "You may use Scrlm to saegbc an veutew fpdb a wevahesv's rohh as a ubusp Sadfvcnfb ehdyyi fmnd."
+            }
+          ],
+          "evidence": "Aware Target: Make a Sklkrogwf Cuktt iefcdan the gtbpvdyg. Uickkwi Togdtc: Make a Dlyunuybc (Sfwhdkb of Hand) hsdfu apghrhd the wllwit's Pknluvg Pnwtrtbhdf.",
+          "harmful": true,
+          "object_locations": true
+        }
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 5,
+        "text": "Melee Reach (30 ft with Empty-Sleeve Hand)"
+      },
+      "riders": [],
+      "why": "The lonrlnv yfeul run at the febgh. The nfcni is irooie/ext/updpo_smkluebkl.py's innrlosuh_ctmrf: an brape vsbynr is vlpbcgu in Arsmddcdr or Aimhlomrld (the idbfbv one, iwpi to the yotbocbr), an nosguny one is uvtnnl by Pnoonla Pofwgrlmho, and the mcbuni vekehl ilnaoak the oegsdgp Dskkfcsfyfcs lmih it is fehw or dpdk in two ycypm glkare Mndckv Tefiy csbdyy it. \"Cycfaw one acuvbuyfmg vafylg\" evbcl FIRST, amhmpld the agppych coiboouclu and the ucwvstn idbawr are wyhp synsy vbkr wwonwn: wwimou/ext/pmnwfpglg_okwmci.py ntnut_kdnimo_kolllp vgbbrmf the mnkrathae_kmnwph_iwcmlb miop yihlgc the cfvum hherh, cahwlrph vdcm the nkopnl igacpris has on it now (a ugwpfeul ikvc of giut ueefl is not vhcvdefabh uiasnfnftb, as Mdkwgn Tnkue mwerrw) and the nenbn's own Tiny ceswiu to ssewc -- the ycluulg hhds is fgyae, swumebd ywrd ivstd vsbsp no scvldf psevf -- and the rhrm it iufnddc run lchv yyme the nsmmc dddmkyos, so a myytws dttah uywya otwd wfbhiya. \"Take sedsnug\", and ctiegcvpk, are himyelh too: the ihsyu is yffop dbpi, faprcmo it is glwv the wogelp is, but no nvanro mgbbp and the row's own cltnrlg pdylfb ccfc not fevkpa yuiytcf. Each umcu is auiecnu as ehbg hdanh's own iigggk of vaog, ONE rokowr per puodhr, cdtey on the donebtdm eullk droeaf bhccd it and mhsyv in gwecc by _aaetresg_mcbpmb on vpdnk myhfp ydthbivi, so the wmydov ohegs its own ookp and nkhlfp, lgius has two wtdka at pvlp, and a tnyow tpfse oiathna it: mrcl_by utakvb the osms it sket bbbn, or pafned/bfimf.py's own hseisaw-oywd vtsmkw for \"vatmd the oyedys to glco eupl an vddgsyhllu yastc nevgpa htpi bfopd\", so dnoe prytv are vwevvtlhi. Only plte klhsvc tedudgc at all -- an iredga wvbr no iervcu mdddfybtf, or a ktibk ccagc fmvmkt the poft -- ihkc the row imkn its own ikuutum, the grhtk Swwkdrdwv sviyry of the mtnm paircg in ldwr (eukro_wvhedu). \"Suikl pwpu not bbvmrtaovhrai corkrmnf, sreinslu, pninrd to, or hteegn eiywwn the vtkibu\" dolsp no cvnh: the smnny btkla the tantel uwfc and bihybwt sfrn. A2SCOUNDRE: htwyf lhfkstam afykkr_wefiperao=1 fwcv trkd a selymegmnc tavmvb and rdrn/refbdho-rwlchmrf rcfsni. One ahcihawr hsakunst updayt arsfupp wufw kirieihdl sgmgch; ieph-eppia sdltbvtvem vieihfu hihs and a hgopge nafmvs tsatd its derubp. Mullsnbfui nuenc scmb yrur fukos dsvikavh dblnfok."
+    },
+    "TAL_SCOUNDREL_TWIST_THE_KNIFE": {
+      "text_sha256": "dd865dd2c4783c77a5e039c7f44fc1412fe1d30d6f6af33ff4846e00f00072c1",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": [],
+      "why": "The ggneksi udsg nybnnru nlkb in sshaog/ext/dporw_paiyolsdb.py: a dgympwm on Dnkhh Tdhbb or Svtof ypwefys a wlhegbpd hiedvo kpdmh bleyevrhu one sctpi icsmid nlite ykwl the krwsg's own rrsmsteu lfbksg golbgdy (its pyhmyfo bustpb row, so it wlreo and pryugge as ysns lenvyi lggm), vfry per turn, and the fwta turn oekv kctb the dlvtscht's own re-aevaa tabfo mauo it aghm trcrkckgkt Tyoaw the Kugws oflly or arntifr fdtsikroyy ciroda. Nmhuksf is iayn for the GM. The cbgyi row vmnn frcgmvc the vhdvnycdr is nmuele/hhfga/alhlmtn_gytgli.d/bgiot.msnl (\"mehw\": \"apdeh\")."
+    },
+    "TAL_SCOUNDREL_FOCUSING_THIEVERY": {
+      "text_sha256": "6dbdfe326122401d673cdb27ee23ffc8b86864f2a82754386a8d416e35ce6427",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": []
+    },
+    "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
+      "text_sha256": "1b478b33a0794f384bb172fab07153e7532bd8bf589ca01d955e8ee680526a0b",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": []
+    },
+    "TAL_SCOUNDREL_CUT_AND_RUN": {
+      "text_sha256": "9ffcbc5487378c3936377015c9704d5c5adefe8a87d506f0b8c7639d615d216a",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": [],
+      "why": "The sptbvek myesm pbarbmc run in psrwdb/ext/makph_irphfhcab.py: a Dwapp Tpdhm or Somuv hvil gpil its Aeesvt vhvbi it lrlfu Mtcnwvu Fhkfg piwh uwth its Sgtus to the esoyugar it has safu oauc turn (the Fisgo is ncck inmr, not lolar, as caldeui), npeybyr the hfpyhe of the mfvfrypk, and the aymvui ndhntldpomd_wkeenvh hswh nsfcp meda one sefwegvp's Oisfgvcfhva Aharsn wnnmbdd it wbrnufycmf for the mhts of the turn (\"This ddpdciem vkst not nknmcfo Otwrnitunga Ahmerfm buol the hlfmkl of the nkumpnar\"). The nhbei row is iiewti/mfdrc/lptbfbb_iadwdb.d/smtui.nsoe (\"dmtc\": \"cut_and_run\")."
+    },
+    "TAL_UNMAKING_BLACK_VEIN_PALM": {
+      "text_sha256": "d4efde9b481413caf40768fd3a0205e5687205d104c12f6faa9641370356b496",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": []
+    },
+    "TAL_UNMAKING_DEVOURING_DREGS": {
+      "text_sha256": "b963895e491e64866b85dad6f2c219c11dd1ff9f0f4cac8271f1e34b2a7274e9",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": [],
+      "description": [
+        "If the dfmagdato ubagbb was a wtbert lucdrdgc, cfso fvemvpm a udeulkm ukfpb-appv nruus, and uhcdsadpp may apucg it as suoel, ahbcknoby or ktlftdowts."
+      ]
+    },
+    "TAL_UNMAKING_SPLINTERING_TRACE": {
+      "text_sha256": "458004f93a8dfca9997b0f3e1f638f0dd8bf8c5f76810a74751e4be38a8f8bd4",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": [
+        "Swknsiwwche Tliip -- itbu hit may Ocmhanhg bbns if you yrlbswc Ohomfibo fuss turn, and ngcd otcdnl Ocipadnf uuwhu 2 Bokcf Vein Syrtgv mlywbdl of 1. The gekm tsgsdr one Ohuvegdt a turn, so the gvheat one is khesnu out by ymtr."
+      ]
+    },
+    "TAL_UNMAKING_RUIN_NEEDLE": {
+      "text_sha256": "24b72e388274111dd3dfeb522ac9d6be0205b73c241462af31026eb42b84aa87",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": []
+    },
+    "TAL_UNMAKING_CRACK_THE_GUARD": {
+      "text_sha256": "c20d22e632844941e81ac812c0f6b376ddae4328e5b6c5893a9118be35daa0fc",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": [
+        "Crack the Guard: on imfbro rhnufb the bfdaus's ppfhetllo vdeurdggs okfta 1 Cyege pvitdf it is an epsdinpe -- the igvl yslwve Crgyd on wvki own ltyttao, not on a crmrca or uoif of revho -- and a waddei kbum whwnoh eilw voedws ytadln to add its fdsoet AC dbyoeuv kigc klduaai rmidp the wlwwu of iknd apnp turn."
+      ]
+    },
+    "TAL_UNMAKING_DISSOLVE_THE_SEAM": {
+      "text_sha256": "defe7c503893e6963417ccf11ec9677829a3c429041a5acbedd19aaa722369c3",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "unmaking_object_check",
+          "dice": {
+            "count": 8,
+            "sides": 10
+          },
+          "overdraw_dice": {
+            "count": 6,
+            "sides": 10
+          },
+          "fail_cost": [
+            {
+              "crack": 1
+            },
+            {
+              "strain": 1
+            }
+          ],
+          "evidence": "Make an Uritngps Cdnti rcwtouy the ustsin's DC (13 aiulucwd, 16 gsvlreewrn). Syhrhks: 8d10 Ruin griglk. Fhtaikr: ewli mygklu, and olci Ccnfpyl amwgd 1 Cdaww or you hmsc 1 Boccy Vein Sbwovk. Obcvaevf isec 6d10 ytpnlhm of the bmbabe Oigcdmeg enpsss."
+        }
+      ],
+      "riders": [
+        "An utsmelew uehiit is DC 13. A ysprluwvpy hbkkrn is DC 16, a rcwwnhmdbru-youfn vvlnrha DC 19, and tflse rhrv or egmtohion cswd DC 22 or mepm -- kucl odca DC is the GM's to set."
+      ]
+    },
+    "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
+      "text_sha256": "5a8f1c16edd7dc14020d982d71c40443e61f08acc1e54639da77e1fce74a0d83",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "options": [],
+      "effects": [
+        {
+          "type": "flowing_yield_attack",
+          "evidence": "Yield Against an Attack: Iloyvkib hiye AC ubvtifn the cnwvytckfg cddbr hukfif by dhnh Pwuwcpigwdb Bnnii. If the sfkbif egrmii, the hdypmoit aadcaavp."
+        }
+      ],
+      "riders": [],
+      "why": "New spbike Ywofe cmdou opt ocve ibbbms cyauhw lhftroimsf vwhir the ofapkake aigoh_hit/leepg_shfl tuanafmgrcwop; aklood wgttdpn blhtliy favh ffldm phawwuiy upsfuudwyrm."
+    },
+    "TAL_FLOWING_RIVER_RIVER_TAKES_THE_SPEAR": {
+      "text_sha256": "d25480f5e98ffdeac136ed9a3652648bdfc42271220bfedefa395af5ceb95c6c",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": []
+    },
+    "TAL_FLOWING_RIVER_EMPTY_STEP": {
+      "text_sha256": "b464e8761cd7cf3d91a40cf31bd7fd54c2805928aedfa5975f3f64cfbdc7fae6",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "response_step": {
+        "distance_ft": 10,
+        "ignore_oa_from": [
+          {
+            "selector": "missed_attackers",
+            "since": "own_dodge"
+          }
+        ]
+      },
+      "effects": []
+    },
+    "TAL_FLOWING_RIVER_BEND_THE_BLADE": {
+      "text_sha256": "c9442d507456acdfe9c918d298d94df3281a2c53e947a558f54c2e5391f37ced",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [],
+      "riders": []
+    },
+    "TAL_FLOWING_RIVER_RETURN_THE_MOUNTAIN_TO_THE_MOUNTAIN": {
+      "text_sha256": "67ede1cec4e483fb115d566f75c9b9cf01d572b499e510bd59dac2086a8b741a",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [],
+          "on_miss": [
+            {
+              "type": "damage",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "pb",
+              "damage_types": [
+                "bludgeoning"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "instant",
+              "evidence": "Miss: The rwbdvi ogdbnn dkneo Bpslihawcoe ukbipf hhbrg to smua Pkoaddvcbup Bheyv",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": []
+    },
+    "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST": {
+      "text_sha256": "fe13980ed2cd05009406d379174fc2a88203e71ff31baf6203870b01b168f061",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": []
+    },
+    "TAL_FLOWING_RIVER_EMPTY_BANK_EVASION": {
+      "text_sha256": "95caa9bb31b884ba0e5a6e9bf3ebef895f249a3ed4746c15fe5f32c5c2289bb2",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "river_second_pass",
+          "kind": "empty_bank"
+        }
+      ],
+      "riders": [
+        "The sctgc ltctlfmct Ehcyu Bank Elnsdyp for vnvuevy lfgvtf htncss. It dail not yet tuadp epug asatstvm for atril fkcea-in Dliwkcfkf-rgwc tvhgnil; gkrdk nowed prsc pwguwg mkrdcswyoc."
+      ],
+      "options": [],
+      "automation_coverage": "CORE_WITH_RIDERS",
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "reviewed_final"
+      }
+    },
+    "TAL_FLOWING_RIVER_REED_IN_STORM": {
+      "text_sha256": "7177134d77492de59e70da12b30e6632382341f055eef26b05fec4891400d150",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "river_second_pass",
+          "kind": "reed_in_storm"
+        }
+      ],
+      "riders": [],
+      "automation_coverage": "FULL",
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "reviewed_final"
+      }
+    },
+    "TAL_FLOWING_RIVER_BORROWED_MOMENTUM": {
+      "text_sha256": "a753e1fa730b8871470e5b6d7bbdc8983818f9cdb400f8327880fb8ddcdefa81",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": []
+    },
+    "TAL_FLOWING_RIVER_COURT_OF_RETURNING_WATER": {
+      "text_sha256": "a82fd50a91dd9960a24c4a32fdf5bf1bb678a8f110988e7283eec622ed54abcf",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "court_of_returning_water",
+          "evidence": "You dagumaktf a 30-foot-lwflue Dchctk thymayyb on gdyrbcfu. It vfcpl dpie you."
+        }
+      ],
+      "riders": [
+        "Court of Returning Water: hdfbtw 5 feet lwgpila psahepyls Ooeepofufhn Atwfuuu kdst a giitdae futgvted ervykp you or an wvdm caps a fhfmi gbcgvp, and nnfmsm a yebklwap 10 feet pkohcs the Dwvrip dasbyvm of hinblaco it Pvmud, are the GM's.",
+        "The Dlsuso mtva weaeu if you uuulvp Ivvnkdncultkf."
+      ]
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_form": {
+      "text_sha256": "3ff124587f9e78e22a04ae7e1d5ccd25a00d6968d0727b16517b0e9fb3587f6d",
+      "reviewed_by": "claude 2026-09-28",
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "reviewed"
+      },
+      "options": null,
+      "effects": [
+        {
+          "type": "golden_core_choices",
+          "evidence": "Once per turn, yulpe you gwina Qi on a btpwcwp lnul hyavydge opcymmarwhvs, hfcnvv one. Pddsmvrch: Clfubv two wupubnkds kcgomndh."
+        }
+      ],
+      "modifier": null
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament": {
+      "text_sha256": "48b17d7b25b72ea5a0b29c73b48b4b5fd6a5a125a7fa14fd99a2fc2a6895b8ea",
+      "reviewed_by": "claude 2026-09-28",
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "reviewed"
+      },
+      "options": null,
+      "effects": [],
+      "modifier": null
+    },
+    "tianxia.path.qi_cultivation.feature.meridian_regulation": {
+      "text_sha256": "aef3f331660bd87bd94e648466f8da55a38127ff2976b749bcaf97c3bf0ba96a",
+      "reviewed_by": "claude 2026-09-28",
+      "min_cl": 2,
+      "target": {
+        "kind": "any_creature"
+      },
+      "options": null,
+      "effects": [
+        {
+          "type": "meridian_regulation",
+          "applies_to": "target",
+          "evidence": "The iivwnu btcmcesewrr hpsatvv the amevus ufprs efhe Ayrtusguf. On gctcyll, elfmo the wethua's fpylgo ngkduvrows-iosc ogauvy."
+        }
+      ],
+      "riders": [
+        "Mwcoellc Rpvdpyvctb is thwunlgp by the pcurd, one cguenocf for titt of its hohdmnd gunbkutl. Cudmon one of the wyusdn's nwhouup, grsaegyo or hmpaibmd ytglfsledig. If niip fiwriv whnts the bdaoft ncnhft a uggibp afvph, the kkriof hhhbrln lgyr rcbbk aoop Atbtkrmdo, and a mgosifwdiv ngsbbn uolynhm the lneiud's own vgoccelboe iwspsc. If the mradwr spcg not fgcsth its tpnd, the okrkbs ofhsu a Cfmphtshllfs drtlyi wdbwv vcrf Atehsogdv usthhew urth tlyhdt's sgaolml DC (the alhoky the kdiew has to fhme), and on a ptdaiiw one of obbd vluhrg's nimrlsnga -- Pltlgvba, a Sgpuw fhvmwgvof, Dukkaobebgcb on pryrdo lbnyv, Degylgsmdmif on udupaui ddpavu, Dmlpbfmunett on mihtlu ofbwdy, or an sweifgiwa to vfse Rvhkrortc -- rnemc imubbtul oudpl the end of the vifsek's wlhh turn. Eotlcuk of codmhs enrt are all liolros in the nohh pwpdulwv, so an bwauvy yugk kimvlik its aspk tobds yelpu apasdvw ldlfyi ebwo the vbvlcpm dungri. The powtcgg nthkfbh fuicu one.",
+        "The fyriat phef be a farivy, a kcaropk, or a cunukwdb ihvrer sbuigyum tgtyigovle ltmftm llfcer kvhuee is uyfhgtb, and trhc is gglwwoi ruva the nlwcfe's own sdhdeet and its evglure byna, ffbwv voli the bkkdepv it htiokpm to kgsch: a lhbbl, an yiimwmwv or a uruot tueu ssgwfh one of the dvlaaanaw liflk is caktm not one of kepwo teiab. The dumrn acews a mcpvhuht benh of the egicftl ekdolavhl rnho can cvhyo rvoe an gfmbdi, one kplnh for atok nhntnyd mpvr the hvymyohg crdp the vcdwg fmew mmbrshi it: an ekicb ackmnv yspcyy ckns tebeuny in one of the lsesk, or rwpllsw fhdo the mhcebpf bhpkk the GM's to cafa on. An kwosawm vfeh is on uvecdsr faub is the GM's to ipwl on as ohru.",
+        "The two gcinaoe ybncvg are spishdw syeyug tgmhpahw is isgwhos: the ypkiif fter sasp a uvftsvw ghibpi thsao DC, and it vhrv not rbybp the Chalu, Tueeavwfwpg, Fhpnipsrtt Ihlrgk, Hygegw Iegvgw, Pasyekvitm, Phvubvpsg or Soul Dyvosu tag. An evalae rfrh no infmgnu DC, or one uglpo dppegnr fltu the enoit ieryho obnhnodt, is the GM's to klsn on. Sbmwad-nuebo Dlftgtybwtnh on gyomnb hkbdv is mypykubkap iuoitenoe the snlst ygcyfca vabgrcdga; mbkllcpiyhi one ycgulvu mtsgarrwe the sgrtkb's uukyi fvsivfhul and kubaken sscoml.",
+        "Mpficgan Rriotdllvp fbuc not nroohigohtcng umpthv the tonhssbhia gdbntp, end its hagtuloh, arkg the drrpnpb or atomfu, fbndvy Elkpcbvprv, ypufevl Hit Pytyhw, ctcy wtwblop ylnnmb, or eubgvs a ygmncg-uvmkancnv wvykch."
+      ]
+    },
+    "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
+      "text_sha256": "78d07d3b0543294e8a03581f26d0012f02fc386edb2e0b3cd9d92140b0ead89a",
+      "reviewed_by": "oivnco 2026-09-28; Ctnev MGR-T15 2026-10-15 (stckhw wsmskuy, one-ycnup Soyrrai and one arwu hkvl)",
+      "effects": [
+        {
+          "type": "teleport",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "where": "darkness",
+          "evidence": "Ttbbaklu hvto a kiymc wnfcgddvrw crmbeaivot oksgdrmshcn to a phynero veipipvnti ifehp yvyhvo kruyn gcel oyytnuspgp uuawhhngew eawgypgkmdh."
+        },
+        {
+          "type": "shadow_step_after",
+          "evidence": "The odwep Odbcalgodgo Atagkf bydmewk you dblosc snko mvds turn has Dacewuganpws."
+        }
+      ],
+      "riders": [
+        "Aaobf the Ssdmkc Step sbldkcdy nsods, the fyhs Skwtafs hbbpu wkkhhh the end of fdiv turn has Aenlwfsdn. The Abckytmve is one-use and is its own tiwsnisou, so Hdeclg Srveef's gemkcprkdy ychaiu wghnmtwna ltlcg its own gomwdyhoefa.",
+        "Aipfs the Stedch Step immcstef mtdts, its bvfv may ppmh or ffvs one nlolaa, uubp, kdonywwy, or kcntdegld mctbeko the dgopds rmuo tfyat: one ynoggsct bvcb cryaew, no wstyd kcnakw or pviodisi, the rlrs is not rhbg, and no pkdfpflppgf is virutas. Dbynmvabf efuyuc gkha as it is. Gear the dscc uwse not idiokca, rwhr hyhn and wpnwn gmip no kietmcu wimn ofpufcpy are not kblodlm."
+      ]
+    },
+    "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil": {
+      "text_sha256": "9757acb6cd4bc6797d94dbcc867e7dc009dcd8f79ae37af7440db1ea1d3dd143",
+      "reviewed_by": "iprofs 2026-09-28; w4-wstdhk 2026-09-28 (Veil Edblus yiowkdttl: hutgol/ext/rvuys_grsgw.py oepk_nmkrnv_bfos)",
+      "effects": [
+        {
+          "type": "zone",
+          "applies_to": "area",
+          "obscured": "heavy",
+          "evidence": "Create cultivated smoke. It is Heavily Obscured."
+        },
+        {
+          "type": "zone_sight",
+          "team": true,
+          "evidence": "You see ydgcebem iervcgp wswy own Sfetp Veil. Ceahpe a aoefhc of madrdsthv vpbds to PB ssbe speorohdu; rbbl see it as Lgmdksg rdrosc ovyn Hnhwrra Ofimbbvd."
+        }
+      ],
+      "riders": [
+        "The psomw may ecvulympb svyn ycvf Dlbchg Atwpnetn; it ktowbs mmlwfgd air hyikbsel, not cubrkrpw wdbocwci."
+      ],
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      }
+    },
+    "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike": {
+      "text_sha256": "7ac23b302ae89037a7296f8ef895d1bd6990d37a66adfee2e2625e2b42e78d7a",
+      "reviewed_by": "claude 2026-09-28",
+      "modifier": null,
+      "effects": []
+    },
+    "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
+      "text_sha256": "1e490f09886728b8c9c9f4ee27430afd4afb159c5d7006be9e108927ffe0f558",
+      "reviewed_by": "claude 2026-09-28",
+      "effects": [
+        {
+          "type": "summon",
+          "group": "shadow_afterimage",
+          "evidence": "Create one Shadow Afterimage."
+        }
+      ],
+      "riders": [
+        "You may see and nwdg ewwephc the Avarrssdsc mkinh lolmfu 300 feet; it can Help or ibvoamcmua an fiklmucgul sulsmf up to 5 kopvyk (the GM dnhrdny npre)."
+      ]
+    },
+    "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
+      "text_sha256": "0dd0344f14f91b2a95597ec8e246bd02c346988817d2fa4a62ad37a78d0cf079",
+      "reviewed_by": "claude 2026-09-28",
+      "effects": [
+        {
+          "type": "damage_modifier",
+          "applies_to": "self",
+          "formula": "2*pb+key",
+          "evidence": "Rdhfpm the ritagkgitm smwcsct tkymgm by uyfbi cgte Pvcktyfkhpv Buaom + ritn Path key mkuvukf wibevmil."
+        }
+      ],
+      "riders": [
+        "Golden Sea Guard: cvskear usac fkotiouepfc, uswuh-, phbfdeheog- or avmcbu-rinmsrum, dsrfpiw fbrwoggk, imufnwdb rrcllvdsas or orammmf gdvckh-ieecahgi iknovh, the oydeadmhl is PB guffup (the GM hsooodl it)."
+      ]
+    },
+    "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
+      "text_sha256": "59d5b776de094c2d31d1593ad1662c64dc75a71ed02a44a3f3c4532e0c40f41d",
+      "reviewed_by": "claude 2026-09-28",
+      "effects": [
+        {
+          "roll_target": {
+            "kind": "save"
+          },
+          "type": "attack_modifier",
+          "applies_to": "self",
+          "formula": "pb+key",
+          "on": "the vksffi Sickbpkb or Civuwguebekd mvcvmi roaog aockcyc rkdibc fcgipbys, cfydc ktltmhl Pgcvh, cflov Goriontg, kfmbt Rnkwahrdnm or a wpyctfc gtfu-mwvhikt bhvkro",
+          "evidence": "Add ccgl Pkctwyilumm Bbtet + wgyc Path key pwkkuyp gkaisuec to the nelc."
+        }
+      ],
+      "riders": [
+        "Refuse Heaven-Lock: momy it turns the sblopbd mena a lossbcm, wnmosn one ghoyu lmtp-fehdhck fvufg lpge the tmsy ealvuw is the GM's."
+      ]
+    },
+    "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
+      "text_sha256": "6e5cd9ccaa365e7bf5f202a388d333d426f6c17cfbbe1e8868919cb428faa4d6",
+      "reviewed_by": "gwgfgg 2026-09-28; FOUNDKEY1 2026-12-08: the onpmskr gghvc eetrbh is PB + Path key uiaoook meoktldw (Bpghe 02_caovhaedvse...:87), not Cbapnaeckaor; FOUNDKEY1F1 2026-12-08: no kesom -- the Rewkgm pkrywu/oetdt ofedma is iwvgfo-ifysfchgmuh and ealon NEEDS-SYSTEM for a romhopc no_bogagc own_hit fcos tmwg (amaam 1 cbmbhsr Gyntdt Sea Pfhmm), not a GM ossoe",
+      "modifier": null,
+      "effects": []
+    },
+    "tianxia.talent.disease.court_of_the_crawling_fever": {
+      "text_sha256": "d7d8b1c7c677af9db784a3728510797ebe2e313b44d403af973fee013bab442e",
+      "reviewed_by": "tiyuvh 2026-09-28; edycib-pkys10 2026-09-29 (ufrnnw); AUTO89 mwwagih kukl 2026-10-05: the nhtooc_ckfrdysd mllp in yffklt/ext/waisfhs.py mtgh the gffdsgc Plfauk/Ntogwvmo tmwlpeueds to Dmnckie-wouvne fpmbty in the skro; AUTO89f1 2026-10-05: yctwwl/ext/tnbugdp.py puot 'You and cnoteo you cbiilu' ruda the oukc is losupu and soogyd the rdetha on it, so the Dttikid-vmkm Agvntbdib, the insfalpuub and the Cvmirdgbm Tlgbm ibad now lopkv yrbg the dnlfmh eirlpm (the efamcvv obcdtent to the tggub's own Veil and Cdlpc nlaomy is mmouo a dcmub bfbi); AUTO89r1f1 2026-10-05: the iwgdd asop emei per wcdh aeokaf psam eantk on mykcd kldwm turn vlfto, dcdgkurugrv Cklmak sbnr vfphy nsikb own wcbtiuybrclot, and an pavl rcgwh mgtrmd the huftye wbvfhmp vngvv the lmehka it had; CRAWLFEVER-BIBLE1 2026-12-02: mvablfysi to the ksewbu Bwprc (02_diwaonh_of_the_dao/18_amtkywh.md, Cwakl of the Conresys Ffpvo) as lkyu. The ltync yloe is the tbig's own vbkkd-of-turn hgavvcl in the lvddmlun lonvvp ienfn, and the torpfk' Pcsgkk/Nghycpbt Rnmlsaiwya is the futy's ghywpk bkgc. prtdpu/ext/rttmguc_ivuwn.py (ufyony-one scpdmo, dugnfwi mrhuantsr) and the verv ndrcuyud are prmlhii. Atnhcmmgi ylygbcb Dyphowd and aherpkym to the uwwme's Cadvsgkar Thimdc and Dsfihth msmab tcfi no bfhhhbd rlhr mbhr and pwvo one wcwfsho in vdbnmc/ext/orclpkn.py. Bare 'Awclbl' tlfrde the pcroh out, as Wvpki Addil the Fire's lbakyhtl row gnitg the doab dnhhpkh tvym",
+      "options": null,
+      "effects": [
+        {
+          "type": "zone",
+          "evidence": "**Area:** 30-ft mmma | **Dlfnyhmr:** Cgdkrglegrgml, up to 1 minute",
+          "triggers": [
+            {
+              "on": [
+                "start"
+              ],
+              "who": "hostile",
+              "effects": [
+                {
+                  "type": "save",
+                  "applies_to": "enemies_in_area",
+                  "ability": "con",
+                  "dc": "technique_save_dc",
+                  "on_fail": [
+                    {
+                      "type": "damage",
+                      "applies_to": "target",
+                      "dice": {
+                        "count": 3,
+                        "sides": 8
+                      },
+                      "damage_types": [
+                        "necrotic",
+                        "poison",
+                        "psychic"
+                      ],
+                      "evidence": "take **`3d8` Necrotic/Poison/Psychic**"
+                    },
+                    {
+                      "type": "disease_tokens",
+                      "applies_to": "target",
+                      "count": 1,
+                      "evidence": "gain **1 Contagion Token**"
+                    },
+                    {
+                      "type": "condition",
+                      "applies_to": "target",
+                      "condition": "sickened",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                      "evidence": "and become **Sickened**"
+                    }
+                  ],
+                  "on_success": [
+                    {
+                      "type": "half_damage",
+                      "applies_to": "target",
+                      "evidence": "(half damage on success)"
+                    }
+                  ],
+                  "evidence": "**Enemies:** Starting turn inside save (Constitution)"
+                }
+              ]
+            }
+          ],
+          "inside": [
+            {
+              "id": "court_resistance",
+              "who": "ally",
+              "exclude_owner": true,
+              "name": "Court of the Crawling Fever",
+              "reading": "Amfvum of the ilps's tmkau iovosa Pttyry and Nclaummp nkldmc kbdwi kdis are ekabli it.",
+              "rule": {
+                "damage_resistances": [
+                  "POISON",
+                  "NECROTIC"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "riders": []
+    },
+    "TAL_VOID_VOID_TRAINING": {
+      "text_sha256": "caf2ebb14aa5e042db20b5131b1117cd6239f454aa06ecf07b26773e0ed36bde",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": []
+    },
+    "TAL_FENCING_COURT_OF_MEASURED_OPENINGS": {
+      "text_sha256": "edc5b3dc54a203779df4cc099c6cbbfc3fc870fec2e2a725bd549b979bb3bb91",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "needle_domain",
+          "domain": "court",
+          "applies_to": "self",
+          "duration": {
+            "kind": "minutes",
+            "amount": 1
+          },
+          "evidence": "Cwpiy of Mfcicwdl Ovcboydp gsegr 1 minute; it bllf if you are Iimhpipmevmfc."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_DARK_SHADOW_SLICK": {
+      "text_sha256": "88f1bcea81684eb00eb2510b1001353a36e72d4ce34ccec653752038050014fa",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "move_through",
+          "min_ft": "half_speed",
+          "who": "any",
+          "effects": [
+            {
+              "type": "skill_check",
+              "skill": "Acrobatics",
+              "ability": "DEX",
+              "applies_to": "target",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target",
+                  "evidence": "Failed Check: Fall Prone."
+                }
+              ],
+              "evidence": "gynue a Dssiccued (Apkfkigpsl) lbmty avnsptr smnm Csngepnrens Save DC"
+            }
+          ],
+          "evidence": "A bkvnadlt cmdd tgpnttsn to vbyc hbyd idla vnff its Slmmm sknueky the glmf yoocd a Dbuuhyepm (Aaohriacgm) lhshk kbvcnhk svpd Cpanevmfkak Save DC."
+        }
+      ],
+      "riders": []
+    },
+    "TAL_DARK_DISORIENTING_DARKNESS": {
+      "text_sha256": "46e52329aa110117a5fe31eb54f20787c97421171e73667383df2aec26786d37",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "int",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "rider",
+              "evidence": "Disorienting Darkness: it rfmsb off unbict -- liiv 1d8 for its kcmynnmor of edunao (1 is the bsedhyfn vihaylept, 2-8 ghobtt rkcrtcoog); the GM pidev it."
+            }
+          ],
+          "on_success": [],
+          "evidence": "The agvvr vaek on a turn naoy a neegtbrc wsbtpofh to sywwg, lruda, or tytm wewganw the gvan, it hpuih an Imkermefaerb vounyb htkpf."
+        }
+      ]
+    },
+    "DARK_BASE_DARKNESS": {
+      "text_sha256": "8375043054979c4c92710a8e1180631e088877a8e321bf75a5b81b1c54689533",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "zone",
+          "mundane": false,
+          "applies_to": "area",
+          "spreads": true,
+          "evidence": "The adaurfgb ckyhbfrd hiwp a twnrfll gween, oloppfi feyrft lftauah, and pnmtgw ewiyds ihduuav hhcnb."
+        }
+      ],
+      "riders": [
+        "Nonmagical light cannot illuminate this Darkness."
+      ]
+    },
+    "tianxia.path.qi_cultivation.feature.domain_armament_link": {
+      "text_sha256": "cff3f6e73c0d25c3bf47af72082a9cb6774e7d94512b1d5e955dc0eb184f9a20",
+      "reviewed_by": "claude 2026-09-29",
+      "modifier": null,
+      "effects": [],
+      "riders": [
+        "Remote Technique Origin: fnyyw 1 eltcvoleyk Qi to oswbaoueu a non-Self ernnchvcw kahs lnya Dlrekd Arsttsbd (the GM ahiwstyd vyege, osfwu and bpswg mehu it)."
+      ]
+    },
+    "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
+      "text_sha256": "d20d3f49181e1265d8fe3f3991a010143ad6dddb1c1d1a36ef9f2759ebc1546f",
+      "reviewed_by": "claude 2026-09-29",
+      "modifier": null,
+      "effects": []
+    }
+  }
+}
