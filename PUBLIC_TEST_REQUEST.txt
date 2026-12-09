@@ -1,0 +1,6 @@
+APP/tests/test_a2_r11_review_fixes.py::test_cut_has_one_compiled_route
+APP/tests/test_a2_r11_review_fixes.py::test_mirror_carry_spend_regenerate_spend_same_round[cut]
+APP/tests/test_a2_r11_review_fixes.py::test_mirror_carry_spend_regenerate_spend_same_round[witness]
+APP/tests/test_a2_r11_review_fixes.py::test_sovereign_pairs_drive_and_step_with_one_spend
+APP/tests/test_a2_r11_review_fixes.py::test_strength_check_requires_hostile_body_pressure[hazards1-1-False]
+APP/tests/test_a2_r11_review_fixes.py::test_strength_check_requires_hostile_body_pressure[hazards1-1-True]
