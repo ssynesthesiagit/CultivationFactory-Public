@@ -1,0 +1,6 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_brs1f14r_short_rest_boundary.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_movepass1_real_producers.py
+APP/tests/test_starting_loadout.py
+APP/tests/test_typed_executor.py
