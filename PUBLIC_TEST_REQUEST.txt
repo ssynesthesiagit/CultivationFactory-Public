@@ -1,0 +1,5 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_menuspeed2_shared_reads.py
+APP/tests/test_menuspeed3_lazy_fallback.py::test_range_bound_preserves_large_body_origin_and_altitudes[False]
+APP/tests/test_menuspeed3_lazy_fallback.py::test_range_bound_preserves_large_body_origin_and_altitudes[True]
+APP/tests/test_menuspeed3_lazy_fallback.py::test_table_auto_step_miss_reuses_native_setup
