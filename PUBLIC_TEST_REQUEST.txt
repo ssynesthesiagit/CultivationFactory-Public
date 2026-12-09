@@ -1,0 +1,6 @@
+APP/tests/test_lock10_flight_movement.py
+APP/tests/test_lock10_heights.py
+APP/tests/test_lock13_plugin_paths_integration.py
+APP/tests/test_lock16_prior_line_zone.py
+APP/tests/test_lock17_relations.py
+APP/tests/test_lock18_use_pool_owners.py
