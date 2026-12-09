@@ -1,0 +1,2 @@
+APP/tests/test_reed_slip_parent.py::test_paid_slip_selective_oa_commit_cold_reload_replay
+APP/tests/test_reed_slip_parent.py::test_source_exclusion_is_specific_and_preserves_unknown
