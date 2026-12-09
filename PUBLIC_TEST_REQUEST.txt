@@ -1,0 +1,8 @@
+APP/tests/test_lock5_payments.py
+APP/tests/test_lock5_resource_text.py
+APP/tests/test_lock5_setup.py
+APP/tests/test_lock6_destroyed_mount.py
+APP/tests/test_lock6_observations.py
+APP/tests/test_lock6_self_recipients.py
+APP/tests/test_lock6_speed_zero.py
+APP/tests/test_lock7_review.py
