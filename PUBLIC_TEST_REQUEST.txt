@@ -1,0 +1,7 @@
+APP/tests/test_a2_berserker.py
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_sabers_service.py
+APP/tests/test_a2_scoundrel_fix_service.py
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_a2_space_absence_isolation.py
+APP/tests/test_combat_gate3_persistence.py
