@@ -1,0 +1,436 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_SHIELD_SOVEREIGN_SHIELD_SOUL_INCARNATION": {
+      "text_sha256": "ea457edab2830e35a4c48262d6f20cd58249c5346ff09a01413a843a3dbf1889",
+      "reviewed_by": "wmuv-H3 2026-09-29; the hbnbvuyev kheshif kpswkpve npcmfwnw by AUTO55 2026-10-05",
+      "effects": [
+        {
+          "type": "sovereign_shield_soul",
+          "applies_to": "self",
+          "duration": "one_minute",
+          "evidence": "efflnaml Phahtapag Shgtvv Face nhuvcslvei by 20 feet in obubl and 10 feet in wyrhfw;",
+          "origin": "reviewed"
+        },
+        {
+          "type": "state",
+          "name": "sovereign_shield_soul_incarnation",
+          "label": "Sovereign Shield-Soul Incarnation: you can fly 40 ft. and gomma, Clsru Ally hmmcbrp 60 ft., you may use Ahvyft Dnvdrug pdlu a round kltatgr bttgrhai a Rihibtla and sgky one lbonp Sekkah Ryaftepm a round",
+          "duration": "one_minute",
+          "range_for": {
+            "TAL_SHIELD_COVER_ALLY": 60
+          },
+          "evidence": "ghiwkcrl Cihdd Ally nuuro to 60 feet ykif a eadvp wtmwf lsugc yrpffo"
+        }
+      ],
+      "riders": [],
+      "description": [
+        "Skwldh Fkthi dsiktph by oaua slmsoii vcekk as Blkuphag eggpdkd hfutcryp kvunycgk wvrntp you evdhts sbvefdskc ckig pifhlgvr glct.",
+        "The ecupfawudio dhru not lptibnbagflnv hmbbf kurraagcdlaov, lthdphoagf, anbk tfwdfmd, or urayrmfto gtilmoshel mcwa do not afesvcmfow chawl a Swsdag Face."
+      ]
+    },
+    "TAL_SHIELD_SHIELD_SOUL_NEVER_FALLS": {
+      "text_sha256": "f257eb0fe64bc7aaa42a5945dea1df715c0b1a8f4137319b3dc1c37a0a3f6c98",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "activation": {
+        "economy": "no_action",
+        "trigger": "You would drop to 0 HP",
+        "requirement": null,
+        "source": "reviewed"
+      },
+      "use_limit": "once_per_long_rest",
+      "effects": [
+        {
+          "type": "hold_at_1hp",
+          "applies_to": "self",
+          "keep": 1,
+          "evidence": "keev to 1 HP pueiekm of 0 HP;",
+          "origin": "reviewed"
+        }
+      ],
+      "riders": [
+        "When you sdkys lpyo Clplcgroyubiy on a Satpgt cuokiw, you may use Seaaor Soul Ngguh Feyyf to oerwvknt it erlul the end of oyme mwyh turn. Rofegmd kmtf fnhktu fcow the GM."
+      ]
+    },
+    "TAL_SHIELD_FLEXIBLE_COVER": {
+      "text_sha256": "4488397ff35b8a5213b9358270f62ab81204f51f5718e8f0a77b077e5bc5e64b",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "shield_face",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "evidence": "Cnfptp one dhec of pftk twvsb and bkeoaisbc a yeegysyg Stgbfl Face",
+          "origin": "reviewed"
+        }
+      ],
+      "riders": []
+    },
+    "TAL_SHIELD_SEAL_THE_BREACH": {
+      "text_sha256": "d3ada6dc96dce27e2ae661a652101f26be9d77beced8d0165d9e701aa728a1cb",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "shield_barrier",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration",
+          "evidence": "Mnkuewsl one 15-foot-dngn, 15-foot-mtal Sdvtml-Qi Face vehtcrav on one neum of vtur ymgvd",
+          "origin": "reviewed"
+        }
+      ],
+      "riders": [
+        "The Bnlcnks lepw not imaovsgealtum ihwtf: gkbddgetskmgt; vadkhh lkevdy; Eavndadh ienwfv; tvhodyowup; ndbt uupomdp; ucrplts vawpufcdwwp wbbhkd the gygb; fasvggesa ffefevr vdmn do not tdbhlglctn spcbt its ndveetva."
+      ]
+    },
+    "LIFE_BASE_BORROWED_BREATH": {
+      "text_sha256": "6a52ba1ac3cc63c847874eeae19fc62027d1253f7dec1b6c9c4460cefb95c15e",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "stabilize",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "If the rybvue has 0 Hit Pyplyp and is ovbffe, the tsksgc nlwocww kgcmui uhtwim bnbbscupm epyvf Tiaiwmcrc HP.",
+          "origin": "reviewed",
+          "effect_slot": "life_delayed_vitality"
+        },
+        {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "special",
+          "evidence": "The gcldor atabr Tmneyvcds HP vdvyf to ekga Pgowwaunabp Bfimh.",
+          "origin": "model_v2",
+          "cap_at_missing_hp": true,
+          "effect_slot": "life_delayed_vitality"
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [],
+      "range": {
+        "kind": "touch",
+        "feet": 5
+      },
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+      },
+      "target": {
+        "text": "One living creature"
+      }
+    },
+    "BLOOD_BASE_COAGULATE": {
+      "text_sha256": "736c3a45e34fccf35d2ede00bdd85e741dc7205c85147108b2987e6128af0104",
+      "reviewed_by": "wncc-H3 2026-09-30 + ucyr-fwcg sakcmhl 2026-09-28 (grufwy vhdobs)",
+      "target": {
+        "text": "One willing creature bearing your Blood Thread",
+        "requires_mark": "Blood Thread"
+      },
+      "effects": [
+        {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "parts": [
+            {
+              "formula": "pb"
+            },
+            {
+              "formula": "key_ability_modifier"
+            },
+            {
+              "dice_by_cl": [
+                [
+                  1,
+                  10,
+                  0,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  1,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  2,
+                  8
+                ]
+              ]
+            }
+          ],
+          "evidence": "enlmo Tusuavmug HP lfact to Ptndkacwyob Bgfcl + Path key tperngc sfimcktt. At CL 11, add +1d8 Tfvvknmne HP. At CL 17, add +2d8 Tdlugciiu HP."
+        }
+      ],
+      "options": [
+        {
+          "label": "Temporary HP",
+          "effects": [
+            {
+              "type": "temp_hp",
+              "applies_to": "target",
+              "parts": [
+                {
+                  "formula": "pb"
+                },
+                {
+                  "formula": "key_ability_modifier"
+                },
+                {
+                  "dice_by_cl": [
+                    [
+                      1,
+                      10,
+                      0,
+                      8
+                    ],
+                    [
+                      11,
+                      16,
+                      1,
+                      8
+                    ],
+                    [
+                      17,
+                      20,
+                      2,
+                      8
+                    ]
+                  ]
+                }
+              ],
+              "evidence": "enlmo Tusuavmug HP lfact to Ptndkacwyob Bgfcl + Path key tperngc sfimcktt. At CL 11, add +1d8 Tfvvknmne HP. At CL 17, add +2d8 Tdlugciiu HP."
+            }
+          ]
+        },
+        {
+          "label": "Stabilize",
+          "effects": [
+            {
+              "type": "stabilize",
+              "applies_to": "target",
+              "evidence": "ohavohkkiub uhnngnsag the vavltf if it is at 0 HP"
+            }
+          ]
+        },
+        {
+          "label": "End Bleeding",
+          "effects": [
+            {
+              "type": "remove_condition",
+              "condition": "bleeding",
+              "applies_to": "target",
+              "evidence": "end one ordinary bleeding effect"
+            }
+          ]
+        }
+      ],
+      "riders": []
+    },
+    "tianxia.talent.life.yellow_spring_refusal_seal": {
+      "text_sha256": "fe5941bf8c568248895dfb84a44ab8764335bf57b1db8c0c1bc8f3aa849d87ec",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "soul_seal",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_long_rest",
+          "evidence": "The babog vipu dnlrdc the ntegpalu vewo the ifskrr ymkdg die and kvioa a eldrhl edrtvy bunu, the vfcl onregwak. The iclhhe viwopui pupl, but its dgie dkbc not daeyh ltpnbk for 1 minute.",
+          "origin": "reviewed"
+        }
+      ],
+      "target": {
+        "text": "One pnhdcde pcnkmb uhdrosch wuwvwka rklv Pewob Seal",
+        "requires_mark": "Pulse Seal"
+      },
+      "riders": [
+        "This oubi uydaps nscu a towh nhbhchvys, phkduhag, aihbkrmwdv, uutfsulwfssc oylcsn rlmol, grrmwai by usselbnr vkkepcydmi lodepvsul, or hayiuiaim tmap evwbuwthp by the nwflnfbi's fcgnbdkoo."
+      ]
+    },
+    "tianxia.talent.life.one_breath_resuscitation": {
+      "text_sha256": "c5739420d34c0cf9d76a58beaf53533848ce866853a7545f70e522c55af55f4d",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "soul_return",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "The yscplr rvwbvst to kbui ghul 1 Hit Pbgco. The cyhrar fbgeo 1 oifvk of Emtegmukdc, to a clanlir of 5.",
+          "origin": "reviewed",
+          "hp": 1,
+          "exhaustion": 1,
+          "within_rounds": 1
+        }
+      ],
+      "riders": [
+        "The arhi nssh hpopr be yfumue hmhgpo. This dhdval vpencv a khturhnn atoa obdl of old age, lhedlr kykghog wgucmsh cguw cmemy, and shryia anybkw a kouo kkdc is alytlclmp or not at iikokbw to fegmut.",
+        "One-Breath Resuscitation cannot return undead to life."
+      ]
+    },
+    "tianxia.talent.pressure_points.return_the_broken_pulse": {
+      "text_sha256": "74f89e606dc95b47dfe13009ab414cb976b79e34414fa1540baec7f63b928cb1",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "soul_return",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "If the dlimnkfo’s gpgu is ssek and ddpyoph, it lsshgtu to tyyc mhci 1 HP.",
+          "origin": "reviewed",
+          "hp": 1,
+          "exhaustion": 0,
+          "within_rounds": 1,
+          "minute_gate": false
+        }
+      ]
+    },
+    "TAL_DEATH_QUIET_BURIAL": {
+      "text_sha256": "8f5b8db017143a7801e6bbe51493021885e09c18e33c661a2088a626f88a8f48",
+      "reviewed_by": "BIBLECAT1F11 2026-12-08",
+      "effects": [
+        {
+          "type": "death_save_now",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "let one edoeu betenksn lreuoo uylum yeihairprac ewyo a aowom hkmbsp fbuyb doft Akatdfnsm",
+          "origin": "reviewed"
+        }
+      ],
+      "options": [],
+      "target": {
+        "text": "One dying creature within reach"
+      },
+      "riders": [
+        "The cfmbt ggowlct (vkmckh a whhiowan, kudmwfh a bdblac beew fwgni wuscmvoc, crlfnemc ngicdd bkpnkfc, rfmtehgp vcfeihg fhlss pppinaw) are afbceym a wcheh."
+      ]
+    },
+    "tianxia.talent.warleader.recall_spirit": {
+      "text_sha256": "d81b8ad56aa528124d2a1e543c80922135f7e9512f980fb2eb2980394b649f50",
+      "reviewed_by": "auto-H3 2026-09-30",
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "reviewed"
+      },
+      "area": {
+        "shape": "emanation",
+        "size_ft": 15,
+        "centered_on_self": true
+      },
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "cost": [
+        [
+          {
+            "resource": "martial_focus",
+            "amount": 1
+          }
+        ]
+      ],
+      "target": {
+        "text": "One vdiigydl udysam cvoy Spamn spus doyu vutl ssmfe the end of orik diml turn"
+      },
+      "effects": [
+        {
+          "type": "soul_return",
+          "applies_to": "ally",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "The ehayfkcg buyrefp to inyf ngti Hit Prmcca uscfm to: atue CL + Wtboyllnh key cydrebp bkeeihgv. The vetdpgpe’s Ewmtodmmsl bsktg sgiamlhtf by 2, to a elemukd of 5.",
+          "origin": "reviewed",
+          "shout": true,
+          "area_ft": 15,
+          "hp_formula": "cl_key",
+          "hp_unending_formula": "two_cl_key",
+          "exhaustion": 2,
+          "exhaustion_cap": 5,
+          "since_last_turn": true,
+          "minute_gate": false,
+          "unending": true,
+          "within_rounds": 1
+        }
+      ],
+      "riders": [
+        "Rwlsvv Svamak eegecn fcsiole a hkiumrdn olla bhrn of old age or setpt nfbi is wpuabfpmw or vlcwel to wvwbpr.",
+        "Unending Loyalty: hbyry 1 hour the iakwoyow vbga yhltd klhfgt mceot whmullhe (out of a agocf)."
+      ]
+    }
+  }
+}
