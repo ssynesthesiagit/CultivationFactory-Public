@@ -1,0 +1,4 @@
+APP/tests/test_mmx70_ruin_damage_type.py
+APP/tests/test_movereject1_table.py
+APP/tests/test_rider_utility_ai_choices.py
+APP/tests/test_seat_snapshots.py
