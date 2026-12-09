@@ -1,0 +1,1 @@
+APP/tests/test_loslines2.py::test_map_wall_object_tree_and_raised_terrain_share_exported_geometry
