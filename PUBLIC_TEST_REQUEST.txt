@@ -1,0 +1,5 @@
+APP/tests/test_l41_ai_replay.py::test_ai_fight_matches_cycle_control_bytes[SOL41-REPLAY-0]
+APP/tests/test_l41_ai_replay.py::test_ai_fight_matches_cycle_control_bytes[SOL41-REPLAY-1]
+APP/tests/test_l41_ai_replay.py::test_ai_fight_matches_cycle_control_bytes[SOL41-REPLAY-2]
+APP/tests/test_sol184_policy_capture.py::test_stamped_new_fight_capture_is_pinned_separately
+APP/tests/test_sol184_policy_capture.py::test_unstamped_capture_matches_requested_348e0f79_base
