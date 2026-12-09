@@ -1,0 +1,6 @@
+APP/tests/test_ammunition.py
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_auto_insights.py
+APP/tests/test_bloodless_devouring_table.py
+APP/tests/test_c17_court_reach.py
+APP/tests/test_combat_ai_slices_round2.py
