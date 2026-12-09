@@ -1,0 +1,2 @@
+APP/tests/test_auto112_fate.py
+APP/tests/test_auto112r1_fate.py
