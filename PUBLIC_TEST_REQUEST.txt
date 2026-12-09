@@ -1,0 +1,3 @@
+APP/tests/test_loslines2.py::test_map_wall_object_tree_and_raised_terrain_share_exported_geometry
+APP/tests/test_loslines2.py::test_server_client_segments_and_visible_centres_match[cells1-barrier_face1]
+APP/tests/test_loslines2.py::test_server_client_segments_and_visible_centres_match[cells3-barrier_face3]
