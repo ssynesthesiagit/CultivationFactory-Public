@@ -1,0 +1,1 @@
+APP/tests/test_table_speed_automatic.py::test_each_warm_commit_matches_a_verified_cold_load
