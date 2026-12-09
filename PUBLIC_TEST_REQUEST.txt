@@ -1,0 +1,7 @@
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_combat_gate4_controller.py
+APP/tests/test_controller_journal_write.py
+APP/tests/test_controller_persistence_current.py
+APP/tests/test_snapshot_retained_boundary.py
+APP/tests/test_sol145_journal_reads.py
+APP/tests/test_sol154_occluders.py
