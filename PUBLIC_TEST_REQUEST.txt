@@ -1,0 +1,7 @@
+APP/tests/test_a2_sword_second_pass.py
+APP/tests/test_ai_tiers_tricky.py
+APP/tests/test_auto32_dark.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_c15_healing_choices.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_equipment_hand_requirements.py
