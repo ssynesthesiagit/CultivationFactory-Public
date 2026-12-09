@@ -1,0 +1,1 @@
+APP/tests/test_reed_slip_parent.py::test_source_exclusion_is_specific_and_preserves_unknown[foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard-packets1-True]
