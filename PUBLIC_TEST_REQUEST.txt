@@ -1,0 +1,6 @@
+APP/tests/test_combat_gate3_persistence.py
+APP/tests/test_fight_start_once.py
+APP/tests/test_l41_ai_replay.py
+APP/tests/test_match_start_binding_only.py
+APP/tests/test_opening_turn_once.py
+APP/tests/test_sol184_policy_capture.py
