@@ -1,0 +1,3 @@
+APP/tests/test_lock18_conditions.py
+APP/tests/test_menuspeed2_shared_reads.py
+APP/tests/test_squarepick1.py
