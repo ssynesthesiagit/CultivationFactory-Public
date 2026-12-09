@@ -1,0 +1,1 @@
+APP/tests/test_auto112_fate.py::test_hallow_cl10_ally_saves_against_charm_from_judged_kind
