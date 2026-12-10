@@ -1,0 +1,7 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_hollowed.py
+APP/tests/test_round16_h2h3.py
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_setup_no_deepcopy.py
