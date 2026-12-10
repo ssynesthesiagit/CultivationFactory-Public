@@ -1,0 +1,4 @@
+APP/tests/test_sysv2_objects.py::test_heavens_roar_doubles_the_listed_objects_in_its_cone
+APP/tests/test_sysv2_objects.py::test_ink_lash_object_sibling_takes_only_unattended_objects
+APP/tests/test_sysv2_objects.py::test_primordial_syllable_shattering_doubles_the_listed_objects
+APP/tests/test_sysv2_objects.py::test_shattering_shout_doubles_only_barriers_and_formation_anchors
