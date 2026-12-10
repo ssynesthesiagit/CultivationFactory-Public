@@ -1,0 +1,4 @@
+APP/tests/test_cost_alternatives.py::test_hollow_path_step_reaction_keeps_both_printed_payment_ways
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock4_summary_verification.py::test_terminal_commit_reaction_audit_is_identical_after_service_reload
+APP/tests/test_placed_areas.py::test_terrain_cases
