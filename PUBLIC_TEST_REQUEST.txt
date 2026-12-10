@@ -1,0 +1,8 @@
+APP/tests/test_ash_mercy_runtime_inputs.py
+APP/tests/test_auto_martial.py
+APP/tests/test_cost_alternatives.py
+APP/tests/test_hunt27_table.py
+APP/tests/test_mgr_t14_ling_cautery_sum.py
+APP/tests/test_mgr_t14_ling_trad_nightmare_touch.py
+APP/tests/test_reed_slip_parent.py
+APP/tests/test_solsys_imbuement_properties.py
