@@ -1,0 +1,6 @@
+APP/tests/test_magma_glob_radius.py::test_shape_the_crust_edits_one_square_of_a_glob_radius[cool-Cool Molten Patch-molten]
+APP/tests/test_magma_glob_radius.py::test_shape_the_crust_edits_one_square_of_a_glob_radius[crack-Crack Obsidian Patch-obsidian]
+APP/tests/test_magma_glob_radius.py::test_shape_the_crust_edits_one_square_of_a_glob_radius[move-Move Molten Patch-molten]
+APP/tests/test_magma_glob_radius.py::test_sovereign_molten_patch_snapshots_actual_glob_dice_for_entry
+APP/tests/test_typed_executor.py::test_retyped_already_buried_gate_adds_restrained_only_when_already_buried
+APP/tests/test_typed_executor.py::test_retyped_marked_cover_ignore_and_hit_choice_run_from_data
