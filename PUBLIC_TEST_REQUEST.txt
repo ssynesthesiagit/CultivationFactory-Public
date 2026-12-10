@@ -1,0 +1,1 @@
+APP/tests/test_journey_equipment_projection.py::test_mantis_acquisition_reprojects_check_after_preparing_to_unattune
