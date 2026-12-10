@@ -1,0 +1,2 @@
+APP/tests/test_sysv2_objects.py::test_chains_double_their_damage_against_an_unattended_object_and_the_palm_doubles_barriers
+APP/tests/test_sysv2_objects.py::test_weight_seeking_clod_and_burn_through_damage_objects
