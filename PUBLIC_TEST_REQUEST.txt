@@ -1,0 +1,9 @@
+APP/tests/test_lock2_persistence.py
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[11-2]
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[17-3]
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[5-1]
+APP/tests/test_weapon_dice.py::test_cyclone_cut_deals_half_on_a_successful_save
+APP/tests/test_weapon_dice.py::test_cyclone_cut_rolls_the_die_of_each_weapon_in_the_pair[emei-ci]
+APP/tests/test_weapon_dice.py::test_cyclone_cut_rolls_the_die_of_each_weapon_in_the_pair[hu-die-dao]
+APP/tests/test_weapon_dice.py::test_cyclone_cut_rolls_the_die_of_each_weapon_in_the_pair[jian+bi-shou]
+APP/tests/test_weapon_dice.py::test_cyclone_cut_rolls_the_die_of_each_weapon_in_the_pair[jian+fu]
