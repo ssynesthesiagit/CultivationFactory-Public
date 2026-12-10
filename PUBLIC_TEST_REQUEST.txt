@@ -1,0 +1,2 @@
+APP/tests/test_auto32_second_pass.py::test_night_flight_table_commit_reload_and_concentration_binding[True]
+APP/tests/test_auto32_second_pass.py::test_night_resistance_matches_nonmagical_physical_packets[owned-True-bludgeoning-4]
