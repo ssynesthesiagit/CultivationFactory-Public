@@ -1,0 +1,3 @@
+APP/tests/test_prompt_moment_wording.py
+APP/tests/test_seat_compact.py::test_compact_real_opponent_turn_reaction_reload[False]
+APP/tests/test_seat_compact.py::test_compact_real_opponent_turn_reaction_reload[True]
