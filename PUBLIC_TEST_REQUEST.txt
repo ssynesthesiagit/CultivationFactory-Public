@@ -1,0 +1,5 @@
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_hunt36_hidden_sight.py
+APP/tests/test_r24_perception_integration.py
+APP/tests/test_surface_senses_service.py
+APP/tests/test_typed_executor.py
