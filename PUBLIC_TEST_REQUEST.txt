@@ -1,0 +1,6 @@
+APP/tests/test_automation_truth_plugin_proofs.py
+APP/tests/test_cautery_wounded_bonus.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_ds_reaction_summary.py
+APP/tests/test_sol201_shared_squares.py
+APP/tests/test_sysv2_objects.py
