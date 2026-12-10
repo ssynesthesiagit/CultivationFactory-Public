@@ -1,0 +1,8 @@
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_creator_ability_priority.py
+APP/tests/test_creator_ability_priority_review.py
+APP/tests/test_dcc_linear_s3.py
+APP/tests/test_foundation_hp_tier.py
+APP/tests/test_mgr_t15_close_abyssal_pressure_seal_rb2.py
+APP/tests/test_mmx90_standing_choices.py
+APP/tests/test_rw172_batch_regressions.py
