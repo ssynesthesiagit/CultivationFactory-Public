@@ -1,0 +1,7 @@
+APP/tests/test_mgr_t14_sound_base.py::test_dampen_entire_area_not_just_recipient[area0-True]
+APP/tests/test_mgr_t14_sound_base.py::test_dampen_entire_source_recipient_thunder_geometry[source_at0-target_at0-THUNDER-True]
+APP/tests/test_mgr_t14_sound_base.py::test_dampen_exterior_hearing_requires_inside_source[senses0-actor:factory.worker2-owner-observer_at0-DISADVANTAGE]
+APP/tests/test_mgr_t14_sound_base.py::test_dampen_quiet_movement_is_not_broad_stealth[issues0-True-ADVANTAGE]
+APP/tests/test_mgr_t14_sound_base.py::test_dampen_standing_thunder_uses_live_source_zone_geometry[5-False-True]
+APP/tests/test_mgr_t14_sound_base.py::test_dampen_standing_thunder_uses_live_source_zone_geometry[5-True-True]
+APP/tests/test_placed_areas.py::test_spending_an_action_on_a_directionless_aim_pays_nothing
