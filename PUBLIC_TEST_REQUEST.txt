@@ -1,0 +1,5 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_ds_movement_text.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_mgr_t14_dust_contracts.py
+APP/tests/test_mgr_t15_next_attack_spend.py
