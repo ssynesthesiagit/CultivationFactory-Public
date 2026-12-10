@@ -1,0 +1,5 @@
+APP/tests/test_mgr_t14_sound_base.py
+APP/tests/test_placed_areas.py
+APP/tests/test_rider_value.py
+APP/tests/test_sol129_save_damage.py
+APP/tests/test_typed_executor.py
