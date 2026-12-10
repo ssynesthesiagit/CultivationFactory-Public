@@ -1,0 +1,2 @@
+APP/tests/gm_sheet_renderer_dom.test.mjs
+APP/tests/test_sheet_worn_armour_matches_fight.py
