@@ -1,0 +1,2 @@
+APP/tests/test_log1_attribution.py::test_hit_riders_have_named_sources_after_table_reload
+APP/tests/test_log1_attribution.py::test_open_the_gate_suffix_does_not_misname_movement_as_centerline_damage
