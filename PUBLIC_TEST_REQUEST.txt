@@ -1,0 +1,4 @@
+APP/tests/test_ai_tiers_tricky.py
+APP/tests/test_auto60_guardian.py
+APP/tests/test_mgr_t17_spark_step.py
+APP/tests/test_mgr_t17_spark_step_choices_table.py
