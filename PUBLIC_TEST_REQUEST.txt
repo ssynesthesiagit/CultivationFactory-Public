@@ -1,0 +1,4 @@
+APP/tests/test_mmx90_standing_choices.py
+APP/tests/test_rider_value.py
+APP/tests/test_save_against.py
+APP/tests/test_typed_executor.py
