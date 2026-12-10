@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_bell_ringing_on_event_fires_only_on_counter_palm_hits_against_opened_foes
