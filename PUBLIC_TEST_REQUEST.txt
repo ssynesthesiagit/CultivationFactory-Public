@@ -1,0 +1,3 @@
+APP/tests/test_fright_text.py
+APP/tests/test_reaction_trigger.py
+APP/tests/test_roof_geometry.py
