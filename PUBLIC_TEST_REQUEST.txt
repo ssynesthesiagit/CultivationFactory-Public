@@ -1,0 +1,3 @@
+APP/tests/test_sol88_nested_damage.py::test_periodic_plugin_damage_applies_life_consequences_and_survives_table_reload[dying-damage-adds-failure]
+APP/tests/test_sol88_nested_damage.py::test_periodic_plugin_damage_applies_life_consequences_and_survives_table_reload[dying-massive-damage-kills]
+APP/tests/test_sol88_nested_damage.py::test_periodic_plugin_damage_applies_life_consequences_and_survives_table_reload[standing-massive-excess-kills]
