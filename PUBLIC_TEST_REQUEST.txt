@@ -1,0 +1,6 @@
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_sol146_policy.py
+APP/tests/test_sol149_ai_seams.py
+APP/tests/test_sol175_search.py
+APP/tests/test_solauto_spirit_violent_ghost.py
+APP/tests/test_solfsol117r5_review.py
