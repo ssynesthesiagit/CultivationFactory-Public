@@ -1,0 +1,4 @@
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_mgr_t14_sword_in_hand.py
+APP/tests/test_tabletop_hunt6_disaster.py
+APP/tests/test_unarmed_strike_options.py
