@@ -1,0 +1,2 @@
+APP/tests/test_qiang_reach.py
+APP/tests/test_weapon_dice.py
