@@ -1,0 +1,5 @@
+APP/tests/test_constructed_forged_techniques.py
+APP/tests/test_mmx116_summon_cost.py
+APP/tests/test_mmx38_replacement_help_and_scoring.py
+APP/tests/test_solfmmx104r2.py
+APP/tests/test_unarmed_strike_options.py
