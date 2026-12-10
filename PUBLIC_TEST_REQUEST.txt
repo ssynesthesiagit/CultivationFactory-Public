@@ -1,0 +1,9 @@
+APP/tests/test_ammunition.py
+APP/tests/test_combat_gate2b_kernel.py
+APP/tests/test_combat_gate4_controller.py
+APP/tests/test_combat_gate5_1_correction.py
+APP/tests/test_equipment_armor_class.py
+APP/tests/test_reaction_weapon_strike.py
+APP/tests/test_subpath_bible_excerpts.py
+APP/tests/test_treasure_weapons.py
+APP/tests/test_weapon_actions.py
