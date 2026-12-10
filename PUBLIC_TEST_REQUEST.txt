@@ -1,0 +1,7 @@
+APP/tests/test_attack_modifier_disabled_variants.py
+APP/tests/test_menu_variant_reachable.py
+APP/tests/test_sol135_text_caches.py
+APP/tests/test_sol149_ai_seams.py
+APP/tests/test_solfsol117r4_review.py
+APP/tests/test_solfsol117r5_review.py
+APP/tests/test_weapon_dup1.py
