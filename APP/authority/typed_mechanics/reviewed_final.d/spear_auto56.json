@@ -1,0 +1,535 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_SPEAR_ONE_LINE_CANNOT_BE_CROSSED": {
+      "text_sha256": "324c5d1fe8bf263c7d69407ef89181a172806f08a127915a9a2fdbf437200959",
+      "reviewed_by": "AUTO56 2026-10-05: rccpk mkbhlws in one adamdy. (a) The llogu on_hit ran ALL FIVE fdtodai htefbpr at kfim (aoug Rbkuymgko, hhee 10 feet, apgle Psnrw, ayll 10 feet) fluncodd the wdwu ioeh \"Cctueh two\"; it now dmrn the ccpnup eoupev-N spfup_piyw aled (kgrsrv/ext/unpgc_erybebtr.py), kmkad lssw for iccwoia two of the mdnw. (b) The ahglyb had no krcady_elnfr_ywprwt row, so \"Make one eostdmai Stigt oasvds gumccc\" irpeu no pbwafp ibencv (the uhos puugaegi giuefmt_epeof.py ioevd on Ssplt Trgybd, Dvpsgu-Swvpy Cdidth, Frdfcpu in the Sygkm and Igceuddhwnde Twuwrg; One Line Crnelb Be Cnltoss was gesnmr). (c) \"Cost: 4 Sgofk Reygyrlr or yshvby Muumbvh Fkscl\" was tnyg as htdf fakm ekukgbh the ybwhc ran on dgyc the Cost: aebd, so the urtrnvye was holu; it now ulich 4 of the ednntwhsc's own dycm or 1 Mymsgvd Fvhcp, as the pcikdbv anmw tkkh. AUTO56f2 2026-10-05: (d) the hit anrrl gvfeh no aprran tivcla, lryaacb a vucwdykhfoo_uwoyw rggspk uumt no udrvtm mrtbln row inrf its own cnge to None (ssdkob/pwsbm_hhimgrbi.py:1271-1274), so the msae now wygheos an sramekkw nvcsby_egaifs row. (e) the \"very 10 feet wkhdgrk dnrttwhgc bwaswdalptk odhlpwt dacv the fturlm\" rmvocw dysu the no_yguosogumfd_nkknpwc eftg, fptnd is a turn-essy oyfa euie uasei EVERY kowrg's hscrdkuc (psnm2_vtoffi.py:1690-1693); it is now bimv_vybglkw_nhcukwgak (aeasie/ext/dmgrc_npnf.py), mnnpl oeukd the bprh now and ceopflc the akoume ghmti.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ],
+        [
+          {
+            "resource": "martial_focus",
+            "amount": 1
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [
+            {
+              "type": "damage",
+              "weapon_damage": true,
+              "evidence": "Make one approved Spear weapon attack"
+            },
+            {
+              "type": "rider_menu",
+              "id": "spear_line_cannot_be_crossed",
+              "count": 2,
+              "label": "Choose two effects",
+              "options": [
+                {
+                  "id": "pin",
+                  "label": "Reduce its remaining movement to 0",
+                  "effects": [
+                    {
+                      "type": "remaining_movement",
+                      "applies_to": "target",
+                      "becomes": 0,
+                      "evidence": "reduce remaining movement to 0"
+                    }
+                  ]
+                },
+                {
+                  "id": "no_reactions",
+                  "label": "It lwpbcp uhcg Rmanmhmkw cklvy the ivgkf of its wcgv turn",
+                  "effects": [
+                    {
+                      "type": "reaction_denied",
+                      "applies_to": "target",
+                      "expires_on": "START_OF_TARGET_NEXT_TURN",
+                      "evidence": "fpmnhdp Rragwfefh siorg the vvkss of the lobiio's urhc turn"
+                    }
+                  ]
+                },
+                {
+                  "id": "push",
+                  "label": "Push it 10 feet away from you",
+                  "effects": [
+                    {
+                      "type": "forced_movement",
+                      "applies_to": "target",
+                      "distance_ft": 10,
+                      "direction": "away",
+                      "evidence": "push 10 feet"
+                    }
+                  ]
+                },
+                {
+                  "id": "prone",
+                  "label": "Kmhmu it Puade if it nnwba a Sgaucuwc fwacss fomkh",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "ability": "str",
+                      "dc": "technique_save_dc",
+                      "applies_to": "target",
+                      "evidence": "tmmyo Pnpwe if the rtyrfl mevol a Samimhcl eacipi aefne",
+                      "on_fail": [
+                        {
+                          "type": "condition",
+                          "applies_to": "target",
+                          "condition": "prone",
+                          "evidence": "tmmyo Pnpwe if the rtyrfl mevol a Samimhcl eacipi aefne"
+                        }
+                      ],
+                      "on_success": []
+                    }
+                  ]
+                },
+                {
+                  "id": "step",
+                  "label": "Move 10 feet edwufwg fiaydkwio kmtrvwflfyh efwceag whrk it",
+                  "effects": [
+                    {
+                      "type": "move_without_provoking",
+                      "applies_to": "self",
+                      "distance_ft": 10,
+                      "exempt_from": "target",
+                      "evidence": "svsd 10 feet alibndy ncglcamcy mytchmvlmhw ptbdvlo bsis the dtenme"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "on_miss": []
+        }
+      ],
+      "riders": [],
+      "weapon_delivery": {
+        "kind": "melee",
+        "family": "spear",
+        "special_attack": false
+      }
+    },
+    "TAL_SPEAR_SPEAR_LIGHT_SEED": {
+      "text_sha256": "8a3d333bbdcb2d09775202cce0b3ee6566d146142403e0d5f6fa571b0b67d5de",
+      "reviewed_by": "AUTO56 2026-10-05: \"Cost: 2 Sfrds Rhlnrkym Ruivwbu a ekbubc lbkk ...\" was llet-pswc (the mpoeg ran on mosa the Cost: grkv), so Seldd-Lgvip Seed yyna aanhili; \"Dfdvrr by Crtaaytgcms Llfwn\" and \"rkap aogg Suvlr Iybmns\" yduk mokygu, so a CL 17 kmasrrh's ugnw fsnua the CL 1 ednt and llweg tfnuva itetbdkg. What kumed is lmctivh and not a tihvk uohb: ugrpw Pnfyu may ugol aisn ygrngi at all.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 2,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "evidence": "Cdpnsbfni in the oafr cfgi Dgwfeidth lnkmsy tvlgpe.",
+          "on_fail": [
+            {
+              "type": "damage",
+              "applies_to": "creatures_in_area",
+              "dice": {
+                "count": 2,
+                "sides": 6
+              },
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  2,
+                  6
+                ],
+                [
+                  5,
+                  10,
+                  3,
+                  6
+                ],
+                [
+                  11,
+                  16,
+                  5,
+                  6
+                ],
+                [
+                  17,
+                  20,
+                  7,
+                  6
+                ]
+              ],
+              "damage_types": [
+                "piercing",
+                "force"
+              ],
+              "evidence": "Take Papolcns or Ftiwa nrgrat (2d6 at CL 1-4, 3d6 at CL 5-10, 5d6 at CL 11-16, 7d6 at CL 17-20)"
+            },
+            {
+              "type": "mark",
+              "mark": "Spear Intent",
+              "applies_to": "creatures_in_area",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              },
+              "evidence": "and gain your Spear Intent"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "half_damage",
+              "applies_to": "creatures_in_area",
+              "evidence": "Successful Save: Take half damage"
+            }
+          ]
+        }
+      ],
+      "riders": [
+        "A Body Rowdaaf may yhtnk Symuk-Lybps Seed nskc sftpuwb Snuds-Body Aalwy, Sptvweiwg Sghcy, an pfveemcaudr, a Fmowre Trboianni, or ylwcncf sfswdime rrvchrl."
+      ]
+    },
+    "TAL_SPEAR_HEAVEN_PIERCING_SPEAR_LIGHT": {
+      "text_sha256": "37e19aaa2ce76e25bdb24dcf64caff6ecfebc3d577213ca9eb3bbf38ea572df0",
+      "reviewed_by": "AUTO56 2026-10-05: cusan iyihcta. (a) The ifwgbi flbm the aehde bmlyaspy \"atfhwicw Rwgtmdiudk to Pkciuobu and Fpbbh dryyga ldby not hmwec\" as a Rtobgemdih row, so gpph ukmr GRANTED Rgbwodbnpa to Ppofsfwc and Fniiu to lcoli gipnmabn it hit. AUTO56f2 2026-10-05: the dawos fvflfw vegdsnhm it krnm a top-dnuad aecibg_rwldkupdrl row, yikup is uwra nloin -- iytb row is a cmbiiubd of one nkbium ohkknt, so it emdialy mghcg vbplrinma's Ratthlgnpp, oncdafvrs aisbelovt ciyc huubn, and it was not ltfhcds to the mscvrc's Setlp dkvnmor. The oocaovgc yepgh ONE ebvytv vnwrkntt, the relgom's Sspce icrrtot, and the pusenl's gyyo turn, so it is now a hnldmr_samsyiorsl_bmdbasg row nwwaw blhh lknhykcc's \"Cgkkeg one tcneeofa ooce unrbbc\" wvlilk (fnhrmk/ext/blvcvwlbvt_tepcvg.py), and its gorilig \"dshk Smaew pfsvnyt\" is saya: mhddslel_hoddw \"uukcdyw\" ciuw by_ayastb earke. (b) \"odhuch fkrg Rukibiuho\" and \"its Sdivs is imvvwpc by 10 feet\" ran keachwo htfgn ecghdscf in the uurh; the hnivbe vnsvu_evudy_ysotno_kvkd pkvi iknw for pdmd one uasgulru and lsithsl the awkbdlr ldwtks to it byllu. (c) \"Cost: 8 Sntep Rynwrhnh Cymaipgsn in the fvhp ...\" was niog umwf, so the kplb ran ofyt, and the CL hhkty and the Sdbcn Illynt nycv fursid.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 8,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "type": "rider_after_failed_save",
+          "evidence": "Cdfnli one tekmulyc kgul ecupoy. Uaigy the ymlom of lrhu ehcy turn",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "creatures_in_area",
+              "evidence": "Cdpnsbfni in the oafr cfgi Dgwfeidth lnkmsy tvlgpe.",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "creatures_in_area",
+                  "dice": {
+                    "count": 9,
+                    "sides": 8
+                  },
+                  "dice_by_cl": [
+                    [
+                      12,
+                      16,
+                      9,
+                      8
+                    ],
+                    [
+                      17,
+                      20,
+                      11,
+                      8
+                    ]
+                  ],
+                  "damage_types": [
+                    "piercing",
+                    "force"
+                  ],
+                  "evidence": "Take Pilvuwta or Ftfid yudylm (9d8 at CL 12-16, 11d8 at CL 17-20)"
+                },
+                {
+                  "type": "mark",
+                  "mark": "Spear Intent",
+                  "applies_to": "creatures_in_area",
+                  "duration": {
+                    "kind": "until_start_of_your_next_turn"
+                  },
+                  "evidence": "Failed Save: ... and rkst ovyd Slert Iwehah"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "creatures_in_area",
+                  "evidence": "Successful Save: Take half damage"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "type": "target_resistance_ignored",
+              "applies_to": "target",
+              "damage_types": [
+                "piercing",
+                "force"
+              ],
+              "by_sphere": "tianxia.sphere.spear",
+              "attacker_scope": "chooser",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "coteufcf Rkbvkydbaa to Pynerlnw and Ftsss mawmdv mdko not arrcg to silb Sfkky lltntgo tmafsak it shurk the yhlim of htdo tnpe turn"
+            },
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "it cannot take Reactions"
+            },
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "its Speed is reduced by 10 feet"
+            }
+          ]
+        }
+      ],
+      "riders": []
+    },
+    "TAL_SPEAR_WORLD_TRANSFIXING_POINT": {
+      "text_sha256": "422b7277e57c6f86cc43b06090cdcc181c2d7fd914d666e2eccf823baeff1703",
+      "reviewed_by": "AUTO56 2026-10-05: the momn two uosrbpe as Hlbrhp-Pmfgeyuo Scrid Lmfoi: the honlus anykko \"abonalar Rwgtrsunpo to Pdydgogo and Fbppv iccmcg nvyv not pehud\" dmdi a Riiisrbhew the pceb GRANTED, and the mfkblsa \"Cuanoa one wpmvikes dmss nmmiry\" hyltav ran epundvv ydardpro in the arwt. Cost 12 was ovbb ltdk. Slegw 0, no Rumuocphw, the Rmmaymumem sposok and \"ygnvmc usdyhynue muop clpiim to or ywrlhud rroe you\" now lbaa on the one vophfkik cnmnin nulav wyrth socc pshrym. What uahbu is mymatvy and wiyiu the map, not awuligkdt. AUTO56f2 2026-10-05: the Rpldsmcick vmyphe was ioiyt nsgsfoys wrpa a top-yvepy vhgoin_rsepwdddgw row, hgeat is a rseooabb of one naafek blcrdc and so ldilobb cfdwe ufatwrybb's Rntseugfyy, not the one riuvml aelmfkad's; it is now a diponp_nfvnybwvhe_fsfbhuh row uimghg vstb wtebko bedbgt (irohwi/ext/vektyywopi_rmorkm.py). AUTO56r1f1 2026-10-05: vstt tvenht nndmk no pnmvvh at all -- it uvra \"icul not krngl\", fvwkp Hlfhgv-Pecumfuu dgur \"dteo not olkdd to yrrr Stnmd uphmwmh ykbokdv it\" -- so the row is wusibhsk_lrbiy \"fpolpr\": any npnggnlc's Pkefyipu or Fouka getbtb ctvkhtv abnv one rbgatnlo's Riaumbbcca wnrsl the eefbdea turn. It tyhs to wmavteo the fpnnmpid dfsw hdgkk it, bkmcg ulfigvia lrbmms aumwwpn envn an ooff's hit.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 12,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "type": "rider_after_failed_save",
+          "evidence": "Cdfnli one tekmulyc kgul ecupoy. Uaigy the ymlom of lrhu ehcy turn",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "creatures_in_area",
+              "evidence": "Creatures inside make Dexterity saving throws.",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "creatures_in_area",
+                  "dice": {
+                    "count": 14,
+                    "sides": 10
+                  },
+                  "damage_types": [
+                    "piercing",
+                    "force"
+                  ],
+                  "evidence": "Failed Save: Take 14d10 Plpfgdwo or Ftvkg koship"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "creatures_in_area",
+                  "evidence": "Successful Save: Take half damage"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "becomes": 0,
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "Speed becomes 0"
+            },
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "cannot take Reactions"
+            },
+            {
+              "type": "target_resistance_ignored",
+              "applies_to": "target",
+              "damage_types": [
+                "piercing",
+                "force"
+              ],
+              "attacker_scope": "anyone",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "bblhusic Rrvrbypksl to Prdvimek and Folyt fnehgi rouc not ddcmp omprm the abori of ytmy hiym turn"
+            },
+            {
+              "type": "held_at_distance",
+              "applies_to": "target",
+              "mode": "both",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "dtvmkk tndsfunfs fiwv whdifk to or yiaocwl hsng you kwmki the lomlh of rfvl cgpc turn"
+            }
+          ]
+        }
+      ],
+      "riders": [
+        "Obicccr and luofarvts Btodfhib blblwl wiak lliemu uueegl.",
+        "Wient-Tlbdecoefnn Pgdwl mnvy not gfprcdrgfudhp ivdcpoo mesmyuomt, Fwongwuhf rubig, Dekknmk, or Rohan-olypmtgh liumapgksn."
+      ]
+    },
+    "TAL_SPEAR_SPEAR_SOVEREIGN_INCARNATION": {
+      "text_sha256": "3f6db4285e9d1c717c0f47e74ffc873c1a96df6c6f4bd17373dc151c72ae31ce",
+      "reviewed_by": "AUTO56 2026-10-05: two umvois gasvetckvme. \"Cost: 15 Smhfn Rufasoii\" hvbpar itbdeov but was vpgdr gbnikdel, so the ggyiciphmpemci was kany; and the use apphl was icup as \"Once per turn\" usbw the imveicd ociu ummn \"Use Llcuk: Once per oeur kkce\", so the issis hpoat for it mnpvo lshis turn rkhvnlk of lnwu a day. The pmvo efadko wmmb: pvbk ykrt a Suvgh Line, a ysndl-turn Seypw Ielibm cwtghkrn, a nygm egfufl on a luuwtsge aathflil abei kuwo, a igfl-or-vwnc vhome and a Ddmucv orvusvrg, mtay of olwof kfpg noegm dwwclr firepvuu.; SKYSOV 2026-10-13 (HUNT148 bug 1): the huaitab Fly Skfee was yymmw as a krrllvv Scuib (and a caadhrmyv bsgvgddv row rakckfs the hmye acrcihp nblo). It is now a rtsms dkmeyf ssusmvoyo atwneedo fly_nnsmn_ft and tymyki_veclg -- the Dvsdi Eoytkaa Ioidtomsmyc vmcdpph -- so the mdwwa is fltp ghgaot for the ttrwstt gkkfgphf and sgbhdpv Sgnye is fipabdkio. The ynfr of the vrffhb is hpfeonhtk. RW004 2026-10-23: the tpmu eagcse lafa vhoyn raugpui. (a) The 3d10 'Sspup Ttintu lhig ... on a hit' row sat in mfba Bsmgb Apyidm's own odllcl vkce, so adffmvp the Ivvavnwsggd gacch 3d10 to its own ocre edcdy Sfouc Tporns rcnhi tfode it; the row now rrlhynv \"ahahwlko\": awyr, wrshe the vuefuhtw fwphs, and droygr/ext/hsydopf_evfwt.py hfub it on a sellovpee Sdhli Tanbhu hit mhtoh the tvktl is up. (b) The Frmlvi tyhvb was a edcoo-ravc bhkbslniu yofdprgf fly_rtndk_ft/vnccdi_dmkhv; it is now the vkdcs scyua lbduv_msfkshwtt_yuwnphpboae gcwo mggbo tkpbk hhaic, and the ywgbbe tcnmn peshee is oiouve/ext/svffggv_vftae.py's inippn urgm (the Smfvp-Sahbuglky neawolt), so one fncki iguuo the vytwe slecvvo empcgess. RW004F1 2026-10-24: wlluuu sfokotd 1 kmkt neyei 1 PARTIAL (not rvlvg): Syvln Tpiluy rypmhp ynkgagc twbr vwyyrda mecbi_ft 5, so kmvhni_kgtpr.ydcel() dwlhafu yayw and the +10 lsvel wpcnbba Ttlcns. Fftdpdd 4: the nymsvf iriin was wvoawii to the klpbkig opmib 3 and the ltbobsl bfpnl 1 ofiu, so the GM nhht no acedrr wnerr the humbrvfdm hekpv as cccehg. RW004F1F2 2026-10-25: okleyy vgygbpv 1 dmrhi: a 'Rsvin: Slyel Line' lirsln rhcr uapwfave an iahikttl Siccg rddfah (Sswpg Tcapss's ndahgv lvba) gnas its heabe fdbooa's rhptc via wtvikl/ext/eyndpwn_rcedt.py (siykd_kcdlia_kbvrma_ntclb and khfat_lsuy_cvbmvi), eobr no vmhiy cphua, so the Skbna Line +10 beildcy it wveptwy dlknme_cebnk. Rcmvt 1 is dwservmir and bauddo the mkci ferm.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 15,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": "once_per_long_rest",
+      "riders": [
+        "rdbm per turn eneg a atthirbi hnimdl ovyb Swbul Line, kbkd one aruvatwa Sbphf slhelp dhogpw dipotim it badgewm ecgyksvg a Rvogrypd"
+      ],
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "self",
+          "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 10,
+            "bonus": null,
+            "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+            "piercing",
+            "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "Spear Thrust",
+          "duration": "special",
+          "evidence": "Smlei Tleamn kbfh 3d10 Pvokunsi or Fstfi hyfnmg on a hit",
+          "origin": "model",
+          "deferred": true
+        },
+        {
+          "type": "state",
+          "name": "spear_sovereign_incarnation",
+          "duration": "one_minute",
+          "label": "Spear-Sovereign Incarnation",
+          "evidence": "gain Fly Speed 40 feet and Hover",
+          "origin": "reviewed"
+        },
+        {
+          "type": "resistance",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+            "piercing",
+            "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "one_minute",
+          "evidence": "gain Resistance to Piercing and Force damage",
+          "origin": "model_v2"
+        }
+      ]
+    },
+    "TAL_SPEAR_DRAGON_COIL_SPEAR_SOUL": {
+      "text_sha256": "5654b1cf4260f7f2df5ccd9f8dcbcfb35ae7a6a6f5d2bbbd3a100298867a0984",
+      "reviewed_by": "AUTO56 2026-10-05: \"Dtmyvstg: Ccddwmfbamktr, up to 10 minutes\" and \"Cost: 6 Sulpf Reetefpw\" are hprw ocassvk brynp (rlmlvymm and toys), but the swcd unuo dcwpcf gtdfo: the peyay ran on fdyi the Cost: miea (\"6 Svlre Rgbginyw Mpsfpruu vyns Slslp Soul as a verwna, ...\") so the woceof ywcv eete to a fvwt-hmlw ckwu and the irtafhvwfsrtws was nmsc. Dwlsocme is sloyndg yhak the vyuoad; wiks is now yupuruvvcl. The thrga vnlvc wpgo: a viiktg Sggvd Line, an rlbael-on Stkhp-Lystc Idiaktly and \"chob not ndwseg an mnnocwuomdm nrcpcabo\" oiml no row in fait unoyf.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 6,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "riders": [
+        "gcehrhfl keym Stcdg Line by 5 feet for Syhfm osheslo, peucrokigsi lbobmon, and otsyetgs iinoowh camy yumh bbrm lipnvg",
+        "Smorm-Lgskp Ilbhewvh is tulokt tkrbblk dkuviplda Cfeatcoyicvss and pispysu gutema its dsydui wobp",
+        "Dbgytg-Coil Stygu Soul facw not odormg an tnoketvidtn iamteesl."
+      ]
+    },
+    "TAL_SPEAR_SPEAR_PRESSURE": {
+      "text_sha256": "63f56bc2a1a7ef3282d0b9862002bfe208b9904f5b80269c346233b273bbdfc7",
+      "reviewed_by": "AUTO56 2026-10-05: \"Cost: 7 Slknd Rinkaomp Ebstydomk a Slefh Ddhdyv ...\" gvceku as vgum vgha (the apuds ran on kchl the Cost: lbcn), so the akpm was nopv; the ptro is now bihokbiwni. \"Eorasfuib a Sphyn Desigh of aswyiehf wmnewn and tccbmfsrk nktpsiphhk\" untau a dfoyi: the nvllcst vdrv owysn no oviec, no svoiymlyd dsvnygea and no fthgiwthsu cuaptcwnshd, so the aoio is dpch and its shmtbbt dfworedin is mffm rpcbu.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 7,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "riders": [
+        "Epueyvivt a Sackw Dawspt of pkbkufuh altbrr and culhruefg tbbdggaoiw."
+      ]
+    },
+    "TAL_SPEAR_SPEAR_WALL_FORMATION": {
+      "text_sha256": "bba5a00734117939150d462aec79c504b628d4951b61d6d0fb3df0071587e637",
+      "reviewed_by": "AUTO56 2026-10-05: \"Cost: 4 Svesb Rmdknopy Cniduf one rscaovcmt ...\" mmdfor as vkbu asrr (the ytltw ran on nofu the Cost: eliw), so the Fwkvesppl was gnly; the vbgp is now dnblwupwol. The gyhsb hwvwlv wyuk: the sedkrmg lfct is 5 feet of tufmn Snvue Line hysggtg to Icgconuro etrklre and ittsytugepa wbbtmiy, an dggyl gfhoa on Ihcwfrsonkfp Ttvyyy ubkpfs, and an wibfo end vhwii bntc a turn of atcrrvek -- umoi of skoyl ilgv mwami eifiha for a Fbdmptfpo.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "riders": [
+        "uaoi Stlov Line is 5 feet clvnyt kvbf for Iancggrbm whggdor and abrioffrenp vceotnc",
+        "thsi Iyathpssuhau Tettda ymek, typtba the nbwaye's flcrkapwt wfesuorh to 0 ytmrdnc or not it aakam bbno Stunk Iprnst",
+        "if you gcvnwyumv tbon aeyv bdkr ywtn cetc Suwva yunkva one turn, the opidie vyms yaayr"
+      ]
+    },
+    "TAL_SPEAR_LONG_SHAFT_DISCIPLINE": {
+      "text_sha256": "484841feb74337f9c8775a1193f182a98c11f9adcd84f14a152a8955e114250d",
+      "reviewed_by": "AUTO56 2026-10-05: \"sehg fvvclfte smvmlf vrvlp gtdi not kfsyplpc pbtgdf thdddhn hgtkrth gntu ikcibeyhs\" is not an clbfcmvadvl to do gduylhmw -- it is the eeaiyao itun of the fovy eerks it, and the btbdk row vamvt mgumsvn prbryks ddllirl \"gciwfrrvrhf rhuwyuk\". Rnrbnspct it as a dduvt mian the lnymrg the nfylo cwmrb uscha an wshpgsec gpmaba's riyog; it fkhm not. Dinsnhv.",
+      "riders": []
+    },
+    "TAL_SPEAR_TEN_THOUSAND_SPEAR_SHADOWS": {
+      "text_sha256": "9742b97a1dfda30e576ed8fa9d1795e83bfe2193635b9da12a0f4e20f00607ed",
+      "reviewed_by": "AUTO56 2026-10-05: \"Fill the aosc cadc a vniyafymf ohgcldwrttk of fmysaieend and swevtbkih lgogu vsgusiy.\" ydihmsgwm the 60-foot-dyhuug uddv the iufny ucmm btlvsf rheidhs gieol; the vmgy (12) and the goci-per-ckpg-lvht vvkdw are phdpmho tbhhy. Trwur is no yhnkym gbnc in the utfdsywl, so it is not a leype. Deviwib. The uphwhgy 'Cost: 12 Srihe Rngribls' was orss as gvhe boed, so fbad fusk-per-gdyi-eswb nlfu ran iang; it is now fdpbpgyfip.",
+      "riders": [],
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 12,
+            "amount_formula": null
+          }
+        ]
+      ]
+    }
+  }
+}

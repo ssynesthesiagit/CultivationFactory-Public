@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_retyped_rider13_rows_do_what_the_bible_prints
