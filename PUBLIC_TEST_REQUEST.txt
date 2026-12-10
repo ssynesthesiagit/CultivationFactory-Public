@@ -1,0 +1,3 @@
+APP/tests/test_a2_magma_r1.py
+APP/tests/test_aisteponce1_picker_root_bind.py
+APP/tests/test_menuspeed3i_review.py

@@ -1,0 +1,579 @@
+"""Phased, numeric post-roll saves, shared by ordinary saves and life_state.
+
+No engine post-roll save bonus remains (STRIPALL), so ``adjust`` keeps the roll.
+"""
+from __future__ import annotations
+
+
+def payable(engine, actor, resource_id, amount, *, source_id):
+    """Read-only affordability including the shared prior-event resource veto."""
+    from .activation_payments import prior_event_only
+    return actor.resources.get(resource_id, 0) >= amount and prior_event_only(
+        engine, actor, resource_id, amount, {'source_id': source_id}) is not False
+
+
+def declared_outcome(engine, target, roll):
+    """Read-only: the forced outcome already attached to this exact roll, or None.
+
+    A forced save is recorded at draw time (d20 rewrite) and only consumed by
+    save_result_outcome after the adjustments. Entity-level overrides are not
+    read here: they can outlive the roll that set them.
+    """
+    forced = (getattr(engine, '_d20_forced_native_saves', None) or {}).get(roll.roll_id)
+    if forced and forced.get('target_id') == target.entity_id and forced.get('outcome') in ('success', 'failure'):
+        return forced['outcome']
+    return None
+
+# --- Folded from APP/combat/ext/save_against.py (ENGINLIVE15).
+from types import SimpleNamespace
+from typing import Any
+
+from .typed_executor import is_active_typed_condition
+
+SAVE_AGAINST_CONDITION = "condition:typed.save_against"
+
+
+def save_against(ctx: Any, subject: Any, ability: str, named: Any) -> dict[str, Any] | None:
+    return stored_modes(ctx.engine, subject, ability, named,
+                        support_receipts=getattr(ctx, 'save_support_sources', None))
+
+
+def stored_modes(engine: Any, subject: Any, ability: str, named: Any,
+                 wanted_mode: str | None = None, *, resolve_bonus: bool = True,
+                 support_receipts: list | None = None) -> dict[str, Any] | None:
+    """Consume matching grants, preserving attribution and optional numeric support.
+
+    Mode-only readers never select or spend numeric bonuses. Actual typed saves
+    may also collect their provider receipts before next-save grants disappear.
+    """
+    code = str(ability or "").upper()[:3]
+    wanted = {str(value).lower() for value in named or ()}
+    modes, used, bonus = [], [], 0
+    support_sources = []
+    for instance_id, condition in subject.conditions.items():
+        if not is_active_typed_condition(condition):
+            continue
+        rule = ((condition.data or {}).get("rule") or {}).get("save_against") or {}
+        against, abilities = set(rule.get("against") or []), list(rule.get("abilities") or [])
+        if (not against and not abilities) or (abilities and code not in abilities) or (against and not against & wanted):
+            continue
+        mode = str(rule.get("mode") or "ADVANTAGE")
+        if wanted_mode is not None and mode != wanted_mode:
+            continue
+        modes.append(mode)
+        if mode == 'ADVANTAGE' and condition.source_actor_id and condition.source_definition_id:
+            support_sources.append({'actor_id': condition.source_actor_id,
+                                    'source_id': condition.source_definition_id})
+        if mode == 'ADVANTAGE' and resolve_bonus:
+            from .support_values import condition_purpose, resolve_save_bonus
+            from .typed_executor import condition_rules
+            purpose = condition_purpose(SimpleNamespace(condition_id='', data={'origin_save': {'named': sorted(wanted)}}))
+            provider = engine.state.actors.get(condition.source_actor_id)
+            if (purpose is not None and provider is not None
+                    and not any(code in (row.get('no_save_advantage') or []) for row in condition_rules(subject))):
+                bonus += resolve_save_bonus(engine, provider, subject, condition.source_definition_id, purpose)
+        if rule.get("next"):
+            used.append(instance_id)
+    for instance_id in used:
+        condition = subject.conditions.pop(instance_id)
+        engine._append_event("CONDITION_REMOVED", condition.source_definition_id, actor_id=subject.entity_id, target_ids=(subject.entity_id,),
+                                 payload={"condition_id": SAVE_AGAINST_CONDITION, "instance_id": instance_id, "reason": "CONSUMED"})
+    from .typed_executor import condition_rules
+    if any(code in (row.get('no_save_advantage') or []) for row in condition_rules(subject)):
+        support_sources = []
+    if support_receipts is not None:
+        support_receipts.extend(s for s in support_sources if s not in support_receipts)
+    return {"bonus": bonus, "modes": modes} if modes else None
+
+
+def native_advantage(engine: Any, subject: Any, ability: str, dc: int,
+                     source_id: str, context: dict[str, Any]) -> dict[str, Any] | None:
+    """Native repeated saves honor the same named-condition grants as typed saves.
+
+    Typed next-save grants have already been consumed by their typed wrapper;
+    persistent grants contribute the same mode again to the native mode set.
+    Separate mode callbacks preserve Advantage/Disadvantage cancellation.
+    """
+    from .typed_executor import condition_rules
+    grant = stored_modes(engine, subject, ability, context.get('named') or (),
+                         resolve_bonus=not context.get('mode_only', False))
+    if grant is None:
+        return None
+    if any(ability.upper() in (row.get('no_save_advantage') or []) for row in condition_rules(subject)):
+        grant['modes'] = [mode for mode in grant['modes'] if mode != 'ADVANTAGE']
+    return grant
+
+# --- Folded from APP/combat/ext/save_bonus_status.py (ENGINLIVE15).
+from typing import Any
+
+
+SAVE_BONUS_CONDITION = "condition:typed.save_bonus"
+
+
+def _label(amount: int, abilities: list[str], against: list[str]) -> str:
+    return f"+{amount} to saving throws" + (f" ({'/'.join(abilities)})" if abilities else "") + \
+        (f" against {', '.join(against)}" if against else "")
+
+
+def save_bonus(ctx: Any, eff: dict[str, Any]) -> None:
+    from . import typed_executor
+
+    amount = int(eff.get("flat") or eff.get("amount") or 0)
+    if not amount:
+        return
+    abilities = [str(value).upper()[:3] for value in eff.get("abilities") or [] if str(value).strip()]
+    against = [str(value).lower() for value in eff.get("against") or []]
+    family = str(eff.get("family") or "")
+    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+        if subject is None or not subject.active:
+            continue
+        if family:  # "A creature can benefit from only one Warding Talisman at a time": the new one replaces the old
+            for condition in list(subject.conditions.values()):
+                if condition.condition_id == SAVE_BONUS_CONDITION and \
+                        (((condition.data or {}).get("rule") or {}).get("save_bonus") or {}).get("family") == family:
+                    ctx.engine._remove_condition(subject, condition.condition_id, ctx.source)
+        ctx.engine._apply_condition(
+            subject, SAVE_BONUS_CONDITION, ctx.source, ctx.actor.entity_id,
+            expires_on=typed_executor.effect_expiry(ctx, eff, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
+            data={"rule": {"save_bonus": {"bonus": amount, "abilities": abilities, "against": against, "family": family}},
+                  "label": _label(amount, abilities, against)})
+
+
+def grant_proficiency(ctx: Any, eff: dict[str, Any]) -> None:
+    from .typed_executor import effect_subjects, effect_expiry
+
+    abilities = [str(a).upper() for a in eff.get("abilities") or []]
+    if not abilities or any(a not in ("STR", "DEX", "CON", "INT", "WIS", "CHA") for a in abilities):
+        raise ValueError("save_proficiency requires canonical abilities")
+    for subject in effect_subjects(ctx, eff, harmful=False):
+        if subject is None or not subject.active:
+            continue
+        names = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution",
+                 "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}
+        label = "Proficient in " + "/".join(names[a] for a in abilities) + " saving throws until this effect ends"
+        if eff.get("already_proficient"):
+            label += f" (+{int(eff['already_proficient'])} instead if already proficient)"
+        ctx.engine._apply_condition(subject, SAVE_BONUS_CONDITION, ctx.source, ctx.actor.entity_id,
+            expires_on=effect_expiry(ctx, eff, subject, condition=True),
+            data={"rule": {"save_bonus": {"proficiency": abilities,
+                                          "already_proficient": int(eff.get("already_proficient") or 0)}},
+                  "label": label})
+
+
+def save_bonus_rolls(ctx: Any, subject: Any, ability: str, named: Any) -> dict[str, Any] | None:
+    total = _bonus(ctx.engine, subject, ability, named)
+    return {"bonus": total, "modes": []} if total else None
+
+
+def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
+    code = str(ability or "").upper()[:3]
+    wanted = {str(value).lower() for value in named or ()}
+    from .save_proficiencies import base
+    total, proficiency_bonus = 0, 0
+    for condition in subject.conditions.values():
+        if condition.condition_id != SAVE_BONUS_CONDITION:
+            continue
+        rule = ((condition.data or {}).get("rule") or {}).get("save_bonus") or {}
+        if rule.get("proficiency"):
+            if code in rule["proficiency"]:
+                proficiency_bonus = max(proficiency_bonus, int(rule.get("already_proficient") or 0)
+                                        if base(engine, subject, code) else int(subject.proficiency_bonus))
+            continue
+        abilities, against = list(rule.get("abilities") or []), {str(v).lower() for v in rule.get("against") or []}
+        if (abilities and code not in abilities) or (against and not against & wanted):
+            continue
+        total += int(rule.get("bonus") or 0)
+    return total + proficiency_bonus
+
+
+# Native repeated saving throws do not pass through typed_executor.block_save.
+# Bound the existing status reader to that exact native repeat resolution so a
+# direct typed save (which already adds these bonuses) cannot count them twice.
+from contextvars import ContextVar
+from contextlib import contextmanager
+_REPEAT = ContextVar('save_bonus_status_native_repeat', default=None)
+
+
+@contextmanager
+def native_repeat_scope(engine: Any, resolution: dict[str, Any]):
+    token = _REPEAT.set((engine, resolution['holder_id'], resolution['source_definition_id']))
+    try:
+        yield
+    finally:
+        _REPEAT.reset(token)
+
+
+def native_save_bonus(engine: Any, subject: Any, ability: str, dc: int,
+                      source_id: str, intent: Any) -> int | None:
+    """Apply statuses to repeat/legacy saves; the typed route already applies them."""
+    from .typed_executor import active_save_pending
+
+    if active_save_pending(engine, source_id, subject.entity_id):
+        return None
+    context = engine.d20_context() or {}
+    total = _bonus(engine, subject, ability, context.get("named") or ())
+    return total or None
+
+# --- Folded from APP/combat/ext/repeat_saves.py (ENGINLIVE15).
+from typing import Any
+
+
+DEFAULT_CONDITIONS = ("charmed", "frightened", "deafened")
+PREFIX = "condition:typed."
+
+
+def save_of(condition: Any) -> dict[str, Any] | None:
+    """Return the stored originating/repeated save when it has an ability and DC."""
+    data = condition.data or {}
+    save = data.get("origin_save") or data.get("repeat_save")
+    return save if isinstance(save, dict) and save.get("ability") and save.get("dc") else None
+
+
+def repeatable(subject: Any, names: tuple[str, ...]) -> list[tuple[str, Any]]:
+    """The conditions of subject's that a repeated save could end, easiest DC first (one save is rolled against one of them)."""
+    found = [(iid, c) for iid, c in subject.conditions.items()
+             if c.condition_id.startswith(PREFIX) and c.condition_id[len(PREFIX):] in names and save_of(c) is not None]
+    return sorted(found, key=lambda pair: (int(save_of(pair[1])["dc"]), pair[0]))
+
+
+def ordinary_repeat_ends(condition: Any) -> bool:
+    """Whether the stored source contract is the engine's ordinary end-on-success repeat.
+
+    Meridian Reinforcement uses this conservative check. Origin provenance alone says
+    nothing about removal. Unknown restrictions or progress contracts stay with the GM;
+    only the engine's supported ability/DC/when repeat record is accepted.
+    """
+    data = condition.data or {}
+    repeat = data.get("repeat_save")
+    origin = data.get("origin_save") or {}
+    return (isinstance(repeat, dict) and bool(repeat.get("ability")) and bool(repeat.get("dc"))
+            and set(repeat) <= {"ability", "dc", "when"}
+            and repeat.get("when", "end") in {"start", "end"}
+            and isinstance(origin, dict) and set(origin) <= {"ability", "dc"}
+            and set(data) <= {"origin_save", "repeat_save", "label"})
+
+
+def attempt_repeat(engine: Any, subject: Any, iid: str, condition: Any, source: str, *,
+                   extra_mode: str | None = None) -> Any:
+    """Roll a supported ordinary repeat contract, ending it on success. Returns None for unknown source semantics
+    or when the engine declined to roll. Used by Meridian Reinforcement (combat/ext/meridian_reinforcement.py),
+    whose repeat uses the ORIGINAL ability and DC; the Bell of Clarity effect below keeps its own
+    inline roll because it also has to report a choice of which condition to repeat."""
+    save = save_of(condition)
+    if save is None or iid not in subject.conditions or not ordinary_repeat_ends(condition):
+        return None
+    dc = int(save["dc"])
+    roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, source, extra_mode,
+                             roll_context={"source_actor_id": condition.source_actor_id,
+                                           "named": [condition.condition_id[len(PREFIX):]]})
+    if roll is not None and roll.total >= dc and iid in subject.conditions:
+        subject.conditions.pop(iid)
+        engine._append_event("CONDITION_REMOVED", source, actor_id=subject.entity_id,
+                             target_ids=(subject.entity_id,),
+                             payload={"condition_id": condition.condition_id, "instance_id": iid, "repeat_save": True})
+    return roll
+
+
+# Internal callers keep their spelling; other plug-ins use the public helpers.
+_save_of = save_of
+_repeatable = repeatable
+
+
+def _names(effect_row: dict[str, Any]) -> tuple[str, ...]:
+    return tuple(str(name).lower() for name in (effect_row.get("conditions") or DEFAULT_CONDITIONS))
+
+
+def _in_reach(engine: Any, actor: Any, subject: Any, reach: int, *, any_creature: bool = False) -> bool:
+    return subject.active and (any_creature or subject.team_id == actor.team_id) and (subject is actor or engine._distance_actor_to_actor(actor, subject) <= reach)
+
+
+def _row(action: Any) -> dict[str, Any] | None:
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    return next((row for row in typed.get("effects") or [] if isinstance(row, dict) and row.get("type") == "repeat_save"), None)
+
+
+def bell_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    row = _row(action)
+    if row is None:
+        return None
+    reach = int(getattr(action, "range_ft", None) or 30)
+    if row.get("choose_targets"):
+        return any(_in_reach(engine, actor, subject, reach, any_creature=True) and _repeatable(subject, _names(row))
+                   for subject in engine.state.actors.values())
+    return any(_in_reach(engine, actor, subject, reach) and _repeatable(subject, _names(row))
+               for subject in (engine.state.actors.get(target_id) for target_id in candidate.target_ids) if subject is not None)
+
+
+def bell_choices(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str,
+                 context: dict[str, Any]) -> dict[str, Any] | None:
+    """Only this plug-in's scoped target/save choices; every other checkpoint is inert."""
+    if choice_id not in ("choice:repeat_save.targets", "choice:repeat_save.effect") or not context.get("repeat_save_options"):
+        return None
+    return {"option_ids": context["repeat_save_options"], "minimum_selections": context["minimum"],
+            "maximum_selections": context["maximum"], "allow_decline": True, "automatic_use": True,
+            "preferred_option_ids": context["preferred"]}
+
+
+def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[str, str], *, maximum: int,
+            preferred: list[str], prompt: str, minimum: int = 0) -> list[str]:
+    """Use the documented choice transport, with deterministic defaults for engines without a provider."""
+    if not options:
+        return []
+    fallback = preferred[:maximum]
+    if ctx.intent is None or not hasattr(ctx.engine, "_gate4_reaction_cache"):
+        return fallback
+    # The AI preview pauses TYPED checkpoints; reserve that prefix for player Ask me owners.
+    prefix = "TYPED:" if chooser.entity_id in getattr(ctx.engine, "typed_ask_reactors", ()) else "CHOICE:"
+    checkpoint = f"{prefix}Bell of Clarity {kind}@{ctx.engine.state.event_sequence}:{chooser.entity_id}"
+    context = {"actor_id": ctx.actor.entity_id, "target_id": chooser.entity_id, "ability": ctx.action.display_name,
+               "repeat_save_options": options, "labels": labels, "prompt": prompt, "minimum": minimum,
+               "maximum": min(maximum, len(options)), "preferred": preferred}
+    decision = ctx.engine._reaction_decision(ctx.intent, checkpoint, chooser.entity_id, f"choice:repeat_save.{kind}", context=context)
+    if decision is None:
+        return fallback
+    return [] if decision.selection == "DECLINE" else list(decision.option_ids)
+
+
+def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
+    engine, actor = ctx.engine, ctx.actor
+    names = _names(eff)
+    reach = int(getattr(ctx.action, "range_ft", None) or eff.get("range_ft") or 30)
+    count = max(1, ctx.formula(eff.get("count") or "pb"))
+    aimed = ctx.target if ctx.target is not None else actor
+    others = sorted((other for other in engine.state.actors.values() if other is not aimed and _in_reach(engine, actor, other, reach)),
+                    key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
+    chosen = [subject for subject in [aimed, *others] if _in_reach(engine, actor, subject, reach) and _repeatable(subject, names)][:count]
+    if eff.get("choose_targets"):
+        available = sorted((subject for subject in engine.state.actors.values()
+                            if _in_reach(engine, actor, subject, reach, any_creature=True) and _repeatable(subject, names)),
+                           key=lambda subject: (subject is not aimed, subject.team_id != actor.team_id,
+                                                engine._distance_actor_to_actor(actor, subject), subject.entity_id))
+        selected = _choose(ctx, actor, "targets", [s.entity_id for s in available],
+                           {s.entity_id: s.display_name for s in available}, maximum=count,
+                           preferred=[s.entity_id for s in available if s.team_id == actor.team_id],
+                           prompt=f"{actor.display_name} uses Bell of Clarity: choose up to {count} creatures to offer a repeated save.")
+        chosen = [engine.state.actors[entity_id] for entity_id in selected]
+    if not chosen:
+        ctx.rider("Bell of Clarity: no creatures selected." if eff.get("choose_targets")
+                  else "Bell of Clarity: no creature in range bears a saving-throw effect to repeat.")
+        return
+    for subject in chosen:
+        repeatable = _repeatable(subject, names)
+        if not repeatable:
+            continue  # An earlier recipient's save/reaction may have ended this effect already.
+        if eff.get("choose_targets"):
+            selected = _choose(ctx, subject, "effect", [iid for iid, c in repeatable],
+                               {iid: f"{c.condition_id.removeprefix(PREFIX)} ({_save_of(c)['ability']}, DC {_save_of(c)['dc']})"
+                                for iid, c in repeatable}, maximum=1, minimum=1,
+                               preferred=[repeatable[0][0]],
+                               prompt=f"Bell of Clarity used by {actor.display_name}: {subject.display_name} may repeat one saving throw or decline.")
+            if not selected:
+                continue
+            iid, condition = next(pair for pair in repeatable if pair[0] == selected[0])
+        else:
+            iid, condition = repeatable[0]
+        save = _save_of(condition)
+        dc = int(save["dc"])
+        roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, ctx.source,
+            roll_context={'source_actor_id': condition.source_actor_id,
+                          'named': [condition.condition_id[len(PREFIX):]]})
+        if roll.total >= dc and iid in subject.conditions:
+            subject.conditions.pop(iid)
+            engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=actor.entity_id, target_ids=(subject.entity_id,),
+                                 payload={"condition_id": condition.condition_id, "instance_id": iid, "repeat_save": True, "bell_of_clarity": True})
+
+
+def on_repeat_success(engine: Any, record: dict[str, Any]) -> None:
+    if record.get("way") != "repeat_save":
+        return
+    from . import typed_executor as te
+
+    holder = engine.state.actors.get(record.get("holder") or "")
+    for hold in record.get("holds") or []:
+        action = engine.action_catalog.get(str(hold.get("source") or "").split("#")[0])
+        owner = engine.state.actors.get(hold.get("owner") or "")
+        if action is None or owner is None or holder is None or not holder.active:
+            continue
+        typed = (action.parameters or {}).get("typed") or {}
+        name = str(hold.get("condition_id") or "").removeprefix(PREFIX)
+        rows = next((row["on_repeat_success"] for row in te._walk_rows(typed.get("effects") or [])
+                     if row.get("type") == "condition" and str(row.get("condition") or "").lower() == name
+                     and row.get("repeat_save") and row.get("on_repeat_success")), None)
+        if rows:
+            ctx = te.Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, [holder], holder, {})
+            te.run_effects(ctx, list(rows))
+
+# --- Folded from APP/combat/ext/save_trigger_riders.py (ENGINLIVE15).
+from typing import Any
+
+
+# The modifier scopes this module implements. A row the compiler attaches itself is never seen here.
+SAVE_SCOPES = {"own_path_features"}
+WHEN = "failed_save"
+# Economies factory_compiler.apply_modifiers deliberately skips; a rider on one of these is ours.
+ACTIVATED = ("action", "bonus_action", "reaction")
+RIDER = "save_trigger_rider"          # payload marker on a PASSIVE_TRIGGERED line, and the
+                                     # parameters key on the feature's own compiled action
+TURN_FLAG = "save_trigger_rider_turn"  # owner turn_flags key: "<prefix>:<feature_id>"
+CHOICE_ID = "choice:needle.save_trigger_rider"
+
+
+def _own_path_features(owned: Any) -> list[str]:
+    """The Path/Subpath feature ids this character owns -- the "one of your Path or Subpath features"
+    the print names, resolved once at compile time.
+
+    The three record namespaces count (Path, Subpath, and the Spirit Awakening subpaths filed
+    under ``tianxia.tradition``); an Aspect talent or a Foundation base ability is neither.
+    """
+    from .ext.ability_source import is_path_or_subpath_feature
+
+    return sorted({str(fid) for fid in owned or [] if is_path_or_subpath_feature(fid)})
+
+
+def _rider(action: Any, info: dict[str, Any]) -> dict[str, Any] | None:
+    """The dropped modifier this feature's own action should carry, or None (the common case)."""
+    typed = (action.parameters or {}).get("typed") or {}
+    feature_id = str(typed.get("source") or "").split("#")[0]
+    if not feature_id:
+        return None
+    mechanic = (info.get("mechanics") or {}).get(feature_id) or {}
+    modifier = mechanic.get("modifier")
+    if not modifier or str(modifier.get("when") or "") != WHEN:
+        return None
+    if str(modifier.get("scope") or "named") not in SAVE_SCOPES:
+        return None
+    if str((mechanic.get("activation") or {}).get("economy") or "") not in ACTIVATED:
+        return None  # the compiler attaches this one itself; never a second implementation
+    features = _own_path_features(info.get("owned_ids") or [])
+    return {"feature": feature_id, "name": str(mechanic.get("name") or feature_id),
+            "effects": list(modifier.get("effects") or []), "limit": str(modifier.get("limit") or "none"),
+            "features": features}
+
+
+def carry_save_trigger_rider(action: Any, info: dict[str, Any]) -> Any:
+    """Hang the dropped modifier on the feature's own compiled action, so it is inert (no new
+    button, no AI candidate) and lives exactly where the printed rider belongs."""
+    rider = _rider(action, info)
+    if not rider:
+        return None
+    return action.model_copy(update={"parameters": {**(action.parameters or {}), RIDER: rider}})
+
+
+def _triggered_by(rider: dict[str, Any], source: str) -> bool:
+    """The save must have been made against one of the owner's own Path/Subpath features."""
+    text = str(source or "")
+    return any(text == fid or text.endswith("." + fid) for fid in rider.get("features") or [])
+
+
+def _in_live_area(engine: Any, action: Any, actor: Any, subject: Any) -> bool:
+    """True while ``subject`` stands inside a live area the feature itself created."""
+    from . import zones
+
+    return any(zones._inside(engine, subject, zone) for zone in zones.typed_zones(engine)
+               if zone.source_definition_id == action.source_definition_id and zone.owner_id == actor.entity_id)
+
+
+def _spent(engine: Any, actor: Any, rider: dict[str, Any]) -> bool:
+    limit = str(rider.get("limit") or "none")
+    if limit not in ("once_per_turn", "once_per_round"):
+        return False
+    stamp = f"{engine.state.round_number}:{actor.turns_started}"
+    return actor.turn_flags.get(f"{TURN_FLAG}:{rider['feature']}") == stamp
+
+
+def _options(effect_type: str, actor: Any) -> list[str]:
+    """The options the owner of ``effect_type`` offers a player for it, asked through the
+    ``effect_choice`` hook, in the order to offer them: the character's own standing preference
+    first, then the rest. An empty answer means nothing is chosen between, and nothing is asked."""
+    return []
+
+
+def _words(effect_type: str, option: str | None, target_name: str) -> str:
+    """How one effect reads to a player, asked of the plug-in that owns that effect type through the
+    ``effect_text`` hook. A type nobody describes has no words of its own here."""
+    return ""
+
+
+def _choice(ctx: Any, subject: Any, rider: dict[str, Any], trigger: str) -> str | None:
+    """The player's choice of which effect the free clause imposes on ``subject``, or None when the
+    rider's own effect names its effect.
+
+    Free cost does not make the choice automatic: the player's standing preference is the option
+    offered first rather than applied without asking, and an AI actor answers for itself
+    (``needle.ask`` falls back to that first option when nobody is listening). The answer rides the
+    choice checkpoint, so it is transported, retried and replayed like any other table choice.
+    """
+    from . import needle
+
+    types = [str(row.get("type") or "") for row in rider["effects"]]
+    options: list[str] = []
+    for effect_type in types:
+        for option in _options(effect_type, ctx.actor):
+            if option not in options:
+                options.append(option)
+    if len(options) < 2:
+        return None
+    labels: dict[str, str] = {}
+    for effect_type in types:
+        for option in options:
+            labels.setdefault(option, _words(effect_type, option, subject.display_name) or option)
+    chosen = needle.ask(ctx.engine, ctx.intent,
+                        needle.checkpoint_id(ctx.engine, "SAVE_TRIGGER_RIDER", rider["feature"], subject.entity_id),
+                        ctx.actor, CHOICE_ID, options, labels=labels, preferred=options[:1],
+                        prompt=f"{rider['name']}: {subject.display_name} failed the saving throw against "
+                               f"{trigger} while standing in the area {rider['name']} created. Choose the effect "
+                               f"it suffers. This costs you nothing.",
+                        name=rider["name"], feature_id=rider["feature"], target_id=subject.entity_id)
+    return chosen[0] if chosen else None
+
+
+def _fire(ctx: Any, subject: Any, action: Any, rider: dict[str, Any]) -> None:
+    """Impose the rider's own effects, attributed to the feature, keeping the save that triggered it
+    as the context (so an effect that reads the failed save still sees the right one)."""
+    from .typed_executor import Context, run_effects
+
+    engine, actor = ctx.engine, ctx.actor
+    trigger = str(getattr(ctx.action, "display_name", "") or rider["name"])
+    option = _choice(ctx, subject, rider, trigger)
+    rows = [{**row, **({"option": option} if option else {})} for row in rider["effects"]]
+    said = "; ".join(text for text in (_words(str(row.get("type") or ""), option, subject.display_name)
+                                       for row in rows) if text) or "one effect of your choosing"
+    # PASSIVE_TRIGGERED is the engine's own "something resolved on its own" line (combat/ext/placed.note), so a
+    # saved fight reloads through the ordinary reducer instead of meeting a new event type it cannot rebuild.
+    engine._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
+                         target_ids=(subject.entity_id,),
+                         payload={"text": f"{rider['name']}: {subject.display_name} failed the saving throw against "
+                                          f"{trigger} while standing in the area {rider['name']} created, so at no "
+                                          f"cost it suffers {said}.",
+                                  RIDER: rider["feature"], "feature": rider["feature"]})
+    run_effects(Context(engine, actor, action, ctx.intent, {**ctx.typed, "effects": rows},
+                        [subject], subject, ctx.damage_cache, True, origin_save=ctx.origin_save,
+                        save_geometry=ctx.save_geometry, effect_source=action.source_definition_id),
+                rows)
+    limit = str(rider.get("limit") or "none")
+    if limit in ("once_per_turn", "once_per_round"):
+        actor.turn_flags[f"{TURN_FLAG}:{rider['feature']}"] = f"{engine.state.round_number}:{actor.turns_started}"
+
+
+def free_pressure_on_a_failed_save(ctx: Any, subject: Any, ability: str, named: Any, failed: bool) -> None:
+    """The once-per-turn free ordinary Spiritual Pressure: on your own turn, a creature inside your
+    live area finally fails a saving throw against one of your own Path or Subpath features."""
+    engine = getattr(ctx, "engine", None)
+    actor = getattr(ctx, "actor", None)
+    if not failed or subject is None or actor is None or engine is None:
+        return
+    if not getattr(subject, "active", False):
+        return
+    if engine.state.current_actor_id != actor.entity_id:
+        return  # "Once on each of your turns": a reaction you take on someone else's turn is not a trigger
+    catalog = getattr(engine, "action_catalog", None) or {}
+    for action in catalog.values():
+        rider = (action.parameters or {}).get(RIDER)
+        if not rider or action.owner_id != actor.entity_id:
+            continue
+        if not _triggered_by(rider, ctx.source):
+            continue
+        if not _in_live_area(engine, action, actor, subject) or _spent(engine, actor, rider):
+            continue
+        _fire(ctx, subject, action, rider)
+        return  # "only once during the turn" is the row's limit, not per target
