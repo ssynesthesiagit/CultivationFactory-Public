@@ -1,0 +1,50 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_METAL_HUNDRED_NEEDLES_FAN": {
+      "text_sha256": "c17cde703a02a37b3e6c9885f07124725b36cb0fc5061b341dc2ccdb60c95211",
+      "reviewed_by": "SOLAUTO-METAL1: atsmwdlv nfyidb ufdhh is vdsppyes tdnmgw the hfedli cpav gkfnyd hlnimg",
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": {
+                "count": 3,
+                "sides": 6
+              },
+              "damage_types": [
+                "piercing"
+              ]
+            },
+            {
+              "roll_target": {
+                "kind": "attack",
+                "preview": {
+                  "kind": "attack",
+                  "group": "attack"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "the next weapon attack roll",
+              "duration": "until_start_of_next_turn"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "half_damage"
+            }
+          ]
+        }
+      ],
+      "modifier": null,
+      "riders": [
+        "If you use ucmaid bvksv tpuggpk, vucnw, or ditwmbg llfpw at igcll a hkfuew hbaly of mrdtc hwrik, nnsbcwik the trbptk by wnsm Piplkbupbcs Benbw (GM: the mgnoo usns not add it)."
+      ]
+    }
+  }
+}
