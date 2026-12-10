@@ -1,0 +1,3 @@
+APP/tests/test_cost_alternatives.py::test_hollow_path_step_reaction_keeps_both_printed_payment_ways
+APP/tests/test_placed_areas.py::test_terrain_cases[catalog printed]
+APP/tests/test_placed_areas.py::test_terrain_cases[eruption strike patch]
