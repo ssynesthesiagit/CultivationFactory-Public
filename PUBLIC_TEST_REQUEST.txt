@@ -1,0 +1,1 @@
+APP/tests/test_single_intent_check.py::test_no_immediate_activation_claims_to_store_a_setting
