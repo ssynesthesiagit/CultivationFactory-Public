@@ -1,0 +1,2 @@
+APP/tests/test_auto60_guardian.py::test_actual_successful_patrol_maneuver_restores_focus
+APP/tests/test_auto60_guardian.py::test_maneuver_requires_success_owned_new_row_and_active_patrol
