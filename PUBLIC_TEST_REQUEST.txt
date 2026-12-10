@@ -1,0 +1,6 @@
+APP/tests/test_menuspeed3j_preview.py
+APP/tests/test_menuspeed3k_admission.py
+APP/tests/test_menuspeed7_behaviour.py
+APP/tests/test_speedseam1_one_session.py
+APP/tests/test_tabletop_fog_darkness.py
+APP/tests/test_wind_lash_scatter.py
