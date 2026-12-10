@@ -1,0 +1,4 @@
+APP/tests/test_damage_cache_identity.py
+APP/tests/test_mgr_t14_heavenly_forced_outcome.py
+APP/tests/test_r4m_check_seam.py
+APP/tests/test_rollreason1f9_attack_mode_owner.py
