@@ -1,0 +1,6 @@
+APP/tests/test_c12_kind_recipients.py
+APP/tests/test_ins7ef7_sure_grip_integration.py
+APP/tests/test_lock4_creature_types.py
+APP/tests/test_roof_movement.py
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_setup_no_deepcopy.py
