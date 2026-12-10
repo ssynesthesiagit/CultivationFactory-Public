@@ -1,0 +1,2 @@
+APP/tests/test_auto_wenxue.py
+APP/tests/test_formula_multiplier_rows.py
