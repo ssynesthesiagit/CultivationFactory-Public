@@ -1,0 +1,5 @@
+APP/tests/test_hunt24_analysis.py
+APP/tests/test_ironfistprep1_preview_cost.py
+APP/tests/test_l18_standard_conditions_table.py
+APP/tests/test_lock10_flight_movement.py
+APP/tests/test_lock10_heights.py
