@@ -1,0 +1,2 @@
+APP/tests/test_auto32_second_pass.py
+APP/tests/test_ins7ef3_verification_inputs.py
