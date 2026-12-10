@@ -1,0 +1,3 @@
+APP/tests/test_p20261010_04_height_ai.py::test_hidden_gravity_domain_owner_still_suppresses_unsafe_projected_flight[entry-step]
+APP/tests/test_p20261010_04_height_ai.py::test_hidden_gravity_domain_owner_still_suppresses_unsafe_projected_flight[full-turn]
+APP/tests/test_placed_areas.py::test_spending_an_action_on_a_directionless_aim_pays_nothing
