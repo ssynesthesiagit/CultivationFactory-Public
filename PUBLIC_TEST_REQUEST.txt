@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_thread_through_the_crowd_row_passes_through_as_difficult_without_opportunity_attack
