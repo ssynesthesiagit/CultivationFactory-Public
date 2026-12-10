@@ -1,0 +1,3 @@
+APP/tests/test_ai_flight_options.py::test_d1_http_seat_commits_offered_flight_and_reloads
+APP/tests/test_ai_flight_options.py::test_model_seat_flight_survives_profiles_and_table_reload[choices-cli-luna]
+APP/tests/test_ai_flight_options.py::test_model_seat_flight_survives_profiles_and_table_reload[choices-local-qwen9b]
