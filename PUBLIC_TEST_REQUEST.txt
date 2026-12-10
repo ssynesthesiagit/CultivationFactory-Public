@@ -1,0 +1,1 @@
+APP/tests/test_sysv2_objects.py::test_shattering_shout_doubles_only_barriers_and_formation_anchors
