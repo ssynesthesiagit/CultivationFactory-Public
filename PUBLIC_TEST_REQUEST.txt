@@ -1,0 +1,2 @@
+APP/tests/test_self_ally_targets.py
+APP/tests/test_typed_executor.py
