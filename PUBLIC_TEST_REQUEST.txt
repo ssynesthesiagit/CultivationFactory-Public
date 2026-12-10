@@ -1,0 +1,4 @@
+APP/tests/test_hunt36_hidden_sight.py
+APP/tests/test_reaction_state_requirements.py
+APP/tests/test_typed_executor.py
+APP/tests/test_unarmed_strike_options.py
