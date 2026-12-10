@@ -1,0 +1,15 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_a2_guardian.py
+APP/tests/test_a2_magma_r1.py
+APP/tests/test_beastmastery_training_1.py
+APP/tests/test_c12_kind_recipients.py
+APP/tests/test_expiry_clock.py
+APP/tests/test_journey_equipment_projection.py
+APP/tests/test_journey_unattuned_short_rest.py
+APP/tests/test_mgr_t14_active_defense_reading.py
+APP/tests/test_movepass1_real_producers.py
+APP/tests/test_roof_movement.py
+APP/tests/test_terrain_no_frames.py
+APP/tests/test_trigger_readings.py
+APP/tests/test_unarmed_strike_options.py
+APP/tests/test_yamabushi_ascetic_journey.py
