@@ -1,0 +1,2 @@
+APP/tests/test_c12_kind_recipients.py
+APP/tests/test_setup_copy_independence.py
