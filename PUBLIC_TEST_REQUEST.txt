@@ -1,0 +1,4 @@
+APP/tests/test_ai_tiers_tricky.py
+APP/tests/test_hunt5_player_choices.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_mmx79_committable_offer.py
