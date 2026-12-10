@@ -1,0 +1,4 @@
+APP/tests/test_a2r_battle_musician.py
+APP/tests/test_ds_movement_text.py
+APP/tests/test_mud_lotus_refined_recovery.py
+APP/tests/test_mud_lotus_witness.py
