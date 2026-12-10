@@ -1,0 +1,1 @@
+APP/tests/test_mgr_t14_talisman_replay_guard.py::test_auto10_guard_uses_resolved_mainline_instead_of_historical_digest
