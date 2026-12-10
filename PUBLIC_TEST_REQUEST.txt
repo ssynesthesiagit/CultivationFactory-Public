@@ -1,0 +1,2 @@
+APP/tests/test_r22_needle_modifier.py
+APP/tests/test_ranged_attacks_close_combat_visibility.py
