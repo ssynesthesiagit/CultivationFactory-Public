@@ -1,0 +1,6 @@
+APP/tests/test_round17_reconcile.py
+APP/tests/test_seat_choices.py
+APP/tests/test_seat_local_deadlines.py
+APP/tests/test_seat_primer.py
+APP/tests/test_seat_ranked_records.py
+APP/tests/test_sequence_cursor.py
