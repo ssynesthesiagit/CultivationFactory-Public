@@ -1,0 +1,4 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_menuspeed2_shared_reads.py
+APP/tests/test_menuspeed3i_review.py::test_api_provider_discovers_unsampled_square_in_real_exchange
+APP/tests/test_menuspeed3i_review.py::test_native_vessel_local_auto_raise_and_reposition_reload
