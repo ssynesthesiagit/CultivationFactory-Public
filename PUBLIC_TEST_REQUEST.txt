@@ -1,0 +1,1 @@
+APP/tests/test_sysv2_objects.py::test_void_needle_damages_a_map_object_and_adds_proficiency_bonus_against_a_temporary_barrier
