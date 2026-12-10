@@ -1,0 +1,4 @@
+APP/tests/test_ai_mastermind.py
+APP/tests/test_ai_mastermind_budget_and_bench.py
+APP/tests/test_mgr_t14_talisman_replay_guard.py
+APP/tests/test_sysv2_objects.py
