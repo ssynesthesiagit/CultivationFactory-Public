@@ -1,0 +1,2 @@
+APP/tests/test_hunt74_support.py::test_a_self_cast_heal_never_asks_its_own_caster_to_answer_a_being_targeted_reaction
+APP/tests/test_hunt74_support.py::test_an_allies_heal_of_a_wounded_fighter_does_not_open_a_being_targeted_reaction
