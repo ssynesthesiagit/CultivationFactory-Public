@@ -1,0 +1,473 @@
+"""Typed per-turn usage clocks shared by native turns and typed consumers.
+
+Only explicitly per-turn namespaces participate. Ordinary owner-turn flags,
+round counters and untyped historical modifier gates retain their clocks.
+"""
+
+PER_TURN_PREFIXES = ("typed_once_turn:", "once_per_turn:", "creature_kind_once:")
+
+
+def current_turn_key(engine):
+    """Stable scalar identity for the currently active creature turn."""
+    state = engine.state
+    return f"{state.round_number}:{state.current_slot_index}:{state.current_actor_id}"
+
+
+def modifier_period(mechanic, modifier):
+    """Preserve the printed owner-turn qualification, independent of ability ID."""
+    import re
+    if modifier.get('limit') != 'once_per_turn':
+        return None  # old round/unspecified modifier records keep their existing gate
+    trigger = str((mechanic.get('activation') or {}).get('trigger') or '').lower()
+    return 'owner_turn' if re.search(r'\b(?:each of your turns|your turn|your own turn)\b', trigger) else 'turn'
+
+
+def usage_explanations(typed, names=None, action_name='This action'):
+    """Shared player-facing refresh wording for Table and sheet action descriptions."""
+    rows = set()
+    names = names or {}
+    def visit(node, nested=False):
+        if isinstance(node, list):
+            for child in node:visit(child, nested)
+        elif isinstance(node, dict):
+            label = node.get('source_modifier_name') or names.get(node.get('source_modifier')) or node.get('name')
+            if not label:
+                kinds = node.get('damage_types') or []
+                label = ' and '.join(str(k).replace('_',' ').title() for k in kinds) + ' damage' if kinds else 'This effect'
+            label = label + ' bonus' if nested else action_name
+            period = 'turn' if node.get('once_per_turn') else node.get('modifier_once_period') or node.get('once')
+            if period in ('turn','owner_turn','round'):rows.add((label,period,nested))
+            for key in ('effects','on_hit','on_miss','on_fail','on_success'):visit(node.get(key), True)
+    visit(typed)
+    wording = {'turn': "Once per turn: available again at the start of the next creature's turn.",
+               'owner_turn': "Once on your turn only: available again at the start of your next turn.",
+               'round': "Once per round: available again at the start of the next round."}
+    text = ' '.join(f'{label}: {wording[period]}' for label,period,_ in sorted(rows))
+    if rows and all(nested for _,_,nested in rows):
+        text += ' The underlying action keeps its normal action and reaction rules.'
+    return text
+
+
+def reset_at_turn_start(engine):
+    """Reset all creatures' typed per-turn uses, recording each changed key set.
+
+Called before start-of-turn expiry/triggers, including skipped creature turns.
+No matching flags means no event and no change. Keys are sorted for replay.
+The historical once_per_turn:_round_ namespace belongs to the round clock;
+retain it for old saves as well as current Initiative checkpoints.
+"""
+    for actor_id, actor in sorted(engine.state.actors.items()):
+        keys = sorted(key for key in actor.turn_flags if key.startswith(PER_TURN_PREFIXES)
+                      and not key.startswith('once_per_turn:_round_'))
+        if not keys:
+            continue
+        for key in keys:
+            del actor.turn_flags[key]
+        engine._append_event("PER_TURN_USES_RESET", "system:combat.turn", actor_id=actor_id,
+                             payload={"keys": keys, "turn_actor_id": engine.state.current_actor_id})
+
+
+from typing import Any
+from .hook_queries import actor_action
+
+CONDITION = 'condition:typed.response_round'
+
+
+def available(engine: Any, actor: Any, group: str) -> bool:
+    return not any(c.condition_id == CONDITION and c.data.get('group') == group
+                   and c.data.get('round') == engine.state.round_number for c in actor.conditions.values())
+
+
+def groups(value: Any):
+    if isinstance(value, dict):
+        if value.get('type') == 'response_use' and value.get('group'):
+            yield value['group']
+        for child in value.values():
+            yield from groups(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from groups(child)
+
+
+def consume(engine: Any, actor: Any, group: str, source: str, name: str = 'Response') -> None:
+    """Commit one accepted allowance; callers own admission and other costs."""
+    if not available(engine, actor, group):
+        raise ValueError('This response has already been used this round')
+    from .ext.condition_ownership import remove_instance
+    for iid, c in list(actor.conditions.items()):
+        if c.condition_id == CONDITION and c.data.get('group') == group:
+            remove_instance(engine, actor, iid, source)
+    engine._apply_condition(actor, CONDITION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
+        data={'group': group, 'round': engine.state.round_number,
+              'label': f'{name}: already used this round'})
+
+
+def use(ctx: Any, row: dict) -> None:
+    consume(ctx.engine, ctx.actor, row['group'], ctx.source, row.get('name', 'Response'))
+
+
+def reaction_allowed(engine: Any, actor: Any, row: dict) -> bool | None:
+    return False if any(not available(engine, actor, group) for group in groups(row.get('effects') or [])) else None
+
+
+def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
+    return False if any(not available(engine, actor, group) for group in groups(typed.get('effects') or [])) else None
+
+
+def clear_old_round(engine: Any, event: Any) -> None:
+    """Retire stale display trackers when the next actual round begins."""
+    if event.event_type != 'ROUND_STARTED':
+        return
+    from .ext.condition_ownership import remove_instance
+    for actor in engine.state.actors.values():
+        for iid, c in list(actor.conditions.items()):
+            if c.condition_id == CONDITION and c.data.get('round') != engine.state.round_number:
+                remove_instance(engine, actor, iid, 'system:response_round.expiry')
+
+
+def tracker_status_description(engine: Any, holder: Any, row: dict, data: dict) -> dict | None:
+    """Say on the tracker card which response is spent, and when it comes back. Built from the stored label only."""
+    if str(row.get('condition_id') or '') != CONDITION:
+        return None
+    label = str((data or {}).get('label') or '')
+    name = label.removesuffix(': already used this round').strip() or 'Response'
+    return {'text': f'{name} has already been used this round; it is available again when the next round begins.',
+            'duration': 'until the next round begins'}
+
+
+
+from typing import Any
+
+
+
+_NICK_USED = "weapon_mastery_nick_extra_attack_used"
+
+
+def _is_nick_extra(action: Any) -> bool:
+    """A Nick weapon's off-hand attack, or an action compiled to replace one (typed.replaces_attack provenance)."""
+    typed = (getattr(action, "parameters", {}) or {}).get("typed") or {}
+    replaced = typed.get("replaces_attack") or {}
+    if replaced:
+        source, mastery = str(replaced.get("source_definition_id") or ""), replaced.get("mastery")
+    else:
+        source, mastery = str(getattr(action, "source_definition_id", "")), typed.get("mastery")
+    return "#offhand" in source and mastery == "Nick"
+
+
+def nick_extra_attack_available(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """All Nick off-hand buttons and their replacements share one Attack-action use during the actor's turn."""
+    if _is_nick_extra(action) and actor.turn_flags.get(_NICK_USED):
+        return False
+    return None
+
+
+def spend_nick_extra_attack(engine: Any, actor: Any, action: Any) -> None:
+    """Spend the shared Nick use when its extra attack (or a replacement for it, attack roll or save) is made."""
+    if _is_nick_extra(action):
+        actor.turn_flags[_NICK_USED] = True
+    return None
+
+
+def choose_cleave_target(ctx: Any, effect: dict[str, Any], eligible_targets: list[Any], preferred_target_id: str) -> str | None:
+    """Ask for the optional Cleave target; None for any other effect that uses this seam."""
+    if effect.get("type") != "cleave":
+        return None
+    from .ext.needle import ask, checkpoint_id
+
+    first = ctx.target
+    options = [actor.entity_id for actor in eligible_targets]
+    labels = {actor.entity_id: actor.display_name for actor in eligible_targets}
+    picked = ask(
+        ctx.engine, ctx.intent,
+        checkpoint_id(ctx.engine, "cleave", ctx.actor.entity_id, first.entity_id, ctx.source),
+        ctx.actor, "choice:needle.cleave", options, labels=labels,
+        prompt=(f"After your {ctx.action.display_name} hits {first.display_name}, use Cleave to make one extra attack "
+                "against a different creature within 5 feet of it and within your reach? Cleave works once per turn; "
+                "declining keeps it for a later hit this turn. It costs no extra action or resource."),
+        preferred=[preferred_target_id], allow_decline=True, automatic=True,
+        target_id=first.entity_id, name="Cleave", feature_id=ctx.source,
+        prompt_context={"source_definition_id": ctx.source, "action_name": ctx.action.display_name,
+                       "action_actor_id": ctx.actor.entity_id, "affected_id": first.entity_id})
+    return picked[0] if picked else ""
+
+
+# A benefit "a creature can receive once per Long Rest" (riders lane 4, 2026-09-29: Meridian Stitch's CP restoration, Life-Line
+# Stitch): the ability's typed effects carry a ``mark`` row flagged ``"once_per_creature": true`` that lasts until removed
+# (the fight); a creature that already bears that mark, from anyone, is not a legal target of the ability again.
+#
+# The engine has no rests between fights, so the Long Rest is the fight -- the same reading combat/ext/qi_instability.py takes
+# for Regulated Breathing's "once per short rest".  The mark is an ordinary condition (block_mark), so a saved fight replays it.
+# Hooks: candidate_allowed (an action) and reaction_subject_allowed (a reaction row), which never turn a benefit on.
+# ``once_per_caster`` scopes the same record to the acting cultivator instead of
+# granting target-wide immunity; used by Empty-Lung Edict.
+from typing import Any
+
+
+
+def _walk(rows: Any):
+    for row in rows or []:
+        if isinstance(row, dict):
+            yield row
+            for value in row.values():
+                if isinstance(value, list):
+                    yield from _walk(value)
+
+
+def limited_marks(effects: Any) -> list[str]:
+    return [str(row["mark"]) for row in _walk(effects) if row.get("type") == "mark" and row.get("once_per_creature") and row.get("mark")]
+
+
+def caster_marks(effects: Any) -> list[str]:
+    return [str(row["mark"]) for row in _walk(effects) if row.get("type") == "mark" and row.get("once_per_caster") and row.get("mark")]
+
+
+def _used(holder: Any, effects: Any, owner: Any) -> bool:
+    from .typed_executor import mark_condition_id
+
+    ids = {mark_condition_id(name, owner.entity_id) for name in caster_marks(effects)}
+    return _received(holder, limited_marks(effects)) or any(c.condition_id in ids for c in holder.conditions.values())
+
+
+def _received(holder: Any, names: list[str]) -> bool:
+    from .typed_executor import mark_condition_id
+
+    prefixes = tuple(mark_condition_id(name, "") for name in names)  # every owner's
+    return any(condition.condition_id.startswith(prefixes) for condition in holder.conditions.values())
+
+
+def action_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    effects = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects")
+    if not limited_marks(effects) and not caster_marks(effects):
+        return None
+    for target_id in candidate.target_ids or ():
+        holder = engine.state.actors.get(target_id)
+        if holder is not None and _used(holder, effects, actor):
+            return False
+    return None
+
+
+def once_reaction_allowed(engine: Any, reactor: Any, other: Any, row: dict[str, Any]) -> bool | None:
+    return False if other is not None and _used(other, row.get("effects"), reactor) else None
+
+
+# --- Free uses, moved from combat/ext/free_uses.py (ENGINLIVE12) ---
+"""Use an ability "without an action" while a talent's state is on (rider lane 1, 2026-09-29: "i want everything we can automated").
+
+"Once on each of your turns, you may use Gather Charge without an action" (Court of Charged Paths), "... Lightning Lash or Gather
+Charge without an action" (Lightning Sovereign Incarnation): a free copy of the ability that is offered while the state is running
+and once used is gone for the turn (or the round).  It is declared on the talent's own ``state`` effect (combat/ext/typed_executor.py):
+
+  {"type": "state", "name": "court_of_charged_paths", "duration": "one_minute",
+   "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # "once": "turn" (default) or "round"
+
+A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
+Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (rider lane C4: Void's Court of the Empty
+Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". Without them a copy is as before.
+
+At compile time each named ability of the character (an option of a choose-one ability, "Lightning Lash: Arc", counts as that
+ability) gets a sibling action with no economy ("... (free)") that costs what the ability costs and does what it does.  Every
+sibling of one declaration shares its one use; it is offered only while ``typed_executor.active`` says the state is on
+(``candidate_allowed``), and ``technique_used`` spends the use.
+"""
+
+
+import re
+from typing import Any
+
+
+# Other plug-ins add printed grants this module owns the machinery for. A provider
+# receives compile-time ``info`` and returns declarations with the same keys:
+#   {"of": ["Gather Current"], "once": "turn", "state": "<label>", "key": "<unique>",
+#    "source_record": "<required source id>", "always": True, "available": callable(engine, actor) -> bool}
+# ``source_record`` is required; ``declarations`` adds the ``origin`` tag, not the provider.
+# ``always`` means the grant belongs to an owned feature rather than a running
+# state; ``available`` is an optional pure gate (for example "after the Attack
+# action"). Consumers: combat/ext/br_variants.py. No new hook point is added.
+PROVIDERS: list = []
+PREDICATES: dict = {}
+
+
+def register(provider) -> None:
+    """Register a declaration provider (called once at plug-in import)."""
+    if provider not in PROVIDERS:
+        PROVIDERS.append(provider)
+
+
+def register_predicate(name: str, predicate) -> None:
+    """Register a pure availability gate by name; ``predicate(engine, actor) -> bool``."""
+    PREDICATES[name] = predicate
+
+
+def free_use_available(engine: Any, actor: Any, rule: dict[str, Any]) -> bool:
+    """Public read: is a compiled free-use declaration offered right now? No state change."""
+    return _available_grant(engine, actor, rule) is not None
+
+
+def mark_spent(engine: Any, actor: Any, grant: dict[str, Any]) -> None:
+    """Public: record that this declaration's once-per-turn/round use is spent."""
+    actor.turn_flags[_flag(engine, grant)] = True
+
+
+def provider_origin(provider) -> str:
+    """Stable identity of a registered declaration provider."""
+    return f"{provider.__module__}.{provider.__qualname__}"
+
+
+def declarations(info: dict[str, Any]) -> list[dict[str, Any]]:
+    """Read all owned state and provider grants from compile-time information."""
+    out = []
+    for key in info["owned_ids"]:
+        mechanic = info["mechanics"].get(key) or {}
+        rows = [*(mechanic.get("effects") or []), *(row for option in mechanic.get("options") or [] for row in option.get("effects") or [])]
+        for row in rows:
+            if isinstance(row, dict) and row.get("type") == "state" and row.get("free_use"):
+                # mechanic feeds the funding key; source_record is provenance. Equal here, but distinct fields.
+                out.extend({"state": str(row["name"]), "mechanic": key, "source_record": key, "range_for": row.get("range_for") or {}, **spec, "origin": "state"}
+                           for spec in row["free_use"])
+    for provider in PROVIDERS:
+        out.extend({**spec, "origin": provider_origin(provider)} for spec in provider(info) or [])
+    return out
+
+
+def _live(engine: Any, actor: Any, grant: dict[str, Any]) -> bool:
+    """Whether this grant is running and still has its once-per limit free."""
+    if actor.turn_flags.get(_flag(engine, grant)):
+        return False
+    if grant.get("always"):
+        gate = grant.get("requires")
+        if not gate:
+            return True
+        predicate = PREDICATES.get(gate)  # an unregistered gate fails closed, never raises (BRS1F12R 6)
+        return bool(predicate(engine, actor)) if predicate else False
+    from . import typed_executor
+    return typed_executor.active(engine, actor, grant["state"]) is not None
+
+
+def _free_copies(info: dict[str, Any]) -> list[Any] | None:
+    declared = declarations(info)
+    if not declared:
+        return None
+    from .gate2_runtime_models import EconomyKind
+
+    made = []
+    for index, spec in enumerate(declared):
+        wanted = [str(name) for name in spec.get("of") or []]
+        for action in info["actions"]:
+            name = str(action.display_name)
+            if action.economy == EconomyKind.NONE or not any(name == want or name.startswith(want + ":") for want in wanted):
+                continue
+            typed = dict((action.parameters or {}).get("typed") or {})
+            feet = (spec.get("range_for") or {}).get(typed.get("source"))
+            if feet is not None:
+                typed["range_ft"] = int(feet)
+            # "without spending CP or Stamina" (Void's Empty Step in a Court or Incarnation): the same economy, no cost.
+            costless, keep = bool(spec.get("costless")), bool(spec.get("keep_economy"))
+            made.append(action.model_copy(update={
+                "source_definition_id": f"{action.source_definition_id}+free{index}",
+                "display_name": f"{name} ({'no cost' if costless and keep else 'free'})",
+                "economy": action.economy if keep else EconomyKind.NONE, **({"costs": ()} if costless else {}),
+                "range_ft": int(feet) if feet is not None else action.range_ft,
+                "parameters": {**action.parameters, "typed": typed, "free_use": {"state": spec["state"], "once": spec.get("once") or "turn",
+                                                                  "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,
+                                                                  "source_record": spec["source_record"],
+                                                                  **({"always": True} if spec.get("always") else {}),
+                                                                  **({"title": str(spec["title"])} if spec.get("title") else {}),
+                                                                  **({"requires": spec["requires"]} if spec.get("requires") else {})},
+                               **({"state_range_rule": {"state": spec["state"]}} if feet is not None else {})}}))
+    # A menu row describes an effect, not its grant. Keep independent grants
+    # (and their once-per limits) behind one mechanically identical action.
+    from .canonical import canonical_sha256
+    unique = {}
+    for action in made:
+        parameters = dict(action.parameters)
+        rule = parameters.pop("free_use")
+        # Range-granted rows must not merge with ordinary-range rows. Within
+        # each ranged group, preserve the source gates as alternatives below.
+        range_rule = parameters.pop("state_range_rule", None)
+        identity = action.model_dump(mode="json")
+        identity.pop("source_definition_id")
+        identity["parameters"] = parameters
+        identity["range_requires_grant"] = range_rule is not None
+        key = canonical_sha256(identity)
+        previous = unique.get(key)
+        grants = [rule] if previous is None else [*previous.parameters["free_use"]["grants"], rule]
+        # Range gates belong to their source states, which can differ from the
+        # free-use grant (for example a free copy of a state-range variant).
+        # Keep ranged/unranged rows distinct and union only actual range gates.
+        ranged_states = list((previous.parameters.get("state_range_rule") or {}).get("states", [])) if previous else []
+        if range_rule is not None:
+            ranged_states.extend(range_rule.get("states", [range_rule.get("state")]))
+        ranged_states = list(dict.fromkeys(state for state in ranged_states if state))
+        base = action if previous is None else previous
+        unique[key] = base.model_copy(update={"parameters": {
+            **parameters, "free_use": {**grants[0], "grants": grants},
+            **({'state_range_rule': {'states': ranged_states}} if ranged_states else {})}})
+    return list(unique.values()) or None
+
+
+def _flag(engine: Any, rule: dict[str, Any]) -> str:
+    return f"free_use_{rule['key']}" + (f"_round_{engine.state.round_number}" if rule["once"] == "round" else "")
+
+
+def _available_grant(engine: Any, actor: Any, rule: dict[str, Any]) -> dict[str, Any] | None:
+    return next((grant for grant in rule.get("grants", [rule]) if _live(engine, actor, grant)), None)
+
+
+def _offered_while_the_state_lasts(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    rule = ((action.parameters or {}).get("free_use") if action is not None else None)
+    if not rule:
+        return None
+    return False if _available_grant(engine, actor, rule) is None else None
+
+
+def _spend_the_free_use(ctx: Any) -> None:
+    rule = (ctx.action.parameters or {}).get("free_use")
+    if rule:
+        from .ext.needle import ask
+        available = [grant for grant in rule.get('grants', [rule]) if _live(ctx.engine, ctx.actor, grant)]
+        # Spend the least flexible grant by default; all alternatives remain
+        # available through a journaled choice for human and model seats.
+        preferred = sorted(available, key=lambda g: (len(g.get('of', [])), g['state'], g['key']))
+        selected = ([available[0]['key']] if len(available) == 1 else
+                    ask(ctx.engine, getattr(ctx, 'intent', None), 'free-use:' + ctx.action.source_definition_id,
+                        ctx.actor, CHOICE, [g['key'] for g in available],
+                        preferred=[g['key'] for g in preferred],
+                        labels={g['key']: grant_label(g) +
+                                f' — spend this {g.get("once", "turn")}\'s free use of ' + ' or '.join(g.get('of', [ctx.action.display_name]))
+                                for g in available},
+                        name=ctx.action.display_name,
+                        prompt=f'Choose which free use funds {ctx.actor.display_name}\'s {ctx.action.display_name}.',
+                        prompt_context={'action_name': ctx.action.display_name, 'affected_id': ctx.actor.entity_id}))
+        grant = next((g for g in available if selected and g['key'] == selected[0]), None)
+        if grant is not None:
+            ctx.actor.turn_flags[_flag(ctx.engine, grant)] = True
+
+
+def grant_label(grant: dict) -> str:
+    """Player-facing source name for a grant: its declared title, else its state name in plain words.
+
+    The compiled declaration carries the printed ability name (combat/ext/br_variants.py compiles the
+    variant's picker label as ``title``), so combat reads the name from its own data and never resolves
+    an internal state key against the authoring files (BRS1F25 lead review). The state key itself is an
+    engine identifier (``br_variant:<authority id>``), so it is never shown raw: a grant without a title
+    (a talent's own state, such as "court_of_charged_paths") reads as "Court Of Charged Paths".
+    """
+    title = grant.get('title')
+    if title:
+        return str(title)
+    raw = str(grant.get('state') or '')
+    if raw.startswith('br_variant:'):
+        # No compiled title: describe the ability in plain words; the authority id is never player text.
+        return 'Body Refining variant'
+    state = raw.split(':')[-1]
+    words = re.sub(r'[_\-\s]+', ' ', state).strip()
+    return words.title() if words else 'Active talent state'
+
+
+CHOICE = 'choice:turn_uses.funding'
+
+
+def funding_options(engine, intent, checkpoint, reactor_id, choice_id, context):
+    from .ext.needle import option_spec
+    return option_spec(choice_id, context, CHOICE)
