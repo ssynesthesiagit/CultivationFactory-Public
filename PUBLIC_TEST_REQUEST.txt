@@ -1,0 +1,8 @@
+APP/tests/test_a2_qi_subpaths_3.py
+APP/tests/test_auto32_second_pass.py
+APP/tests/test_mmx108_teleport_map_pick.py
+APP/tests/test_mmx86_paid_teleport_variant.py
+APP/tests/test_pressure.py
+APP/tests/test_sol149_ai_seams.py
+APP/tests/test_sol90_magical_suppression.py
+APP/tests/test_teleport.py
