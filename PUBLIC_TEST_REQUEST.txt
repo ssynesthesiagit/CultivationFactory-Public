@@ -1,0 +1,2 @@
+APP/tests/test_typed_executor.py::test_bell_ringing_on_event_fires_only_on_counter_palm_hits_against_opened_foes
+APP/tests/test_typed_executor.py::test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun
