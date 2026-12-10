@@ -1,0 +1,5 @@
+APP/tests/test_commitspeed2_deferred.py::test_exact_ranking_batches_origins_and_keeps_player_availability
+APP/tests/test_fog_altitude.py
+APP/tests/test_loslines2.py::test_map_wall_object_tree_and_raised_terrain_share_exported_geometry
+APP/tests/test_table_speed_automatic.py::test_each_warm_commit_matches_a_verified_cold_load
+APP/tests/test_viewer_identity.py::test_real_willow_move_reload_and_two_player_views
