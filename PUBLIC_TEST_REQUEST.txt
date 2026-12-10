@@ -1,0 +1,1 @@
+APP/tests/test_sysv2_objects.py::test_heaven_piercing_flame_lance_hits_every_object_in_its_line_for_double
