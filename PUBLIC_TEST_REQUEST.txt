@@ -1,0 +1,5 @@
+APP/tests/test_a2_brute_fix.py
+APP/tests/test_mgr_t14_heavenly_forced_outcome.py
+APP/tests/test_save_against.py
+APP/tests/test_solsys_save_proficiency_migration.py
+APP/tests/test_typed_executor.py
