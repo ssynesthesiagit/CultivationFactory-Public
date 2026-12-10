@@ -1,0 +1,8 @@
+APP/tests/test_a2_magma_r1.py
+APP/tests/test_hook_scans_keyed.py
+APP/tests/test_hunt38_defensive_effects.py
+APP/tests/test_lock10_areas.py
+APP/tests/test_lock24_integration.py
+APP/tests/test_p20261010_04_height_ai.py
+APP/tests/test_r4m_check_seam.py
+APP/tests/test_solauto_metal1.py
