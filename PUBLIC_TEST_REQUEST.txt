@@ -1,0 +1,4 @@
+APP/tests/test_ammunition.py
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_fright_text.py
+APP/tests/test_trigger_readings.py
