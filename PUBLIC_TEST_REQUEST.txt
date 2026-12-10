@@ -1,0 +1,2 @@
+APP/tests/test_ai_tactics_table_rows.py
+APP/tests/test_typed_executor.py
