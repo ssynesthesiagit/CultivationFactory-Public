@@ -1,0 +1,5 @@
+APP/tests/test_auto_body.py
+APP/tests/test_auto_martial.py
+APP/tests/test_auto_support.py
+APP/tests/test_auto_wenxue.py
+APP/tests/test_barrage_hits.py
