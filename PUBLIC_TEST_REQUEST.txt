@@ -1,0 +1,5 @@
+APP/tests/test_brs1f14r_short_rest_boundary.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_setup_copy_independence.py
+APP/tests/test_summons.py
+APP/tests/test_typed_executor.py
