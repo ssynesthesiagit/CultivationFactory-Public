@@ -1,0 +1,1 @@
+APP/tests/test_auto_support.py::test_demon_subduing_tag_is_one_action_with_outcomes_on_the_right_branch
