@@ -1,0 +1,2 @@
+APP/tests/test_lock17_relations.py::test_harmful_area_penalizes_neutrals_like_allies
+APP/tests/test_lock17_relations.py::test_manual_attack_does_not_make_neutral_hostile_and_buffs_survive
