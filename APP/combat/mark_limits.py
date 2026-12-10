@@ -1,0 +1,238 @@
+"""Capacity eviction shared by typed creature marks and Thread object marks.
+
+Each condition instance occupies one slot, even when multiple object connections
+live on one bearer. Placement callers remove their refreshed instances first.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+
+def reserve_mark_slot(engine, condition_ids, capacity, source):
+    """End the oldest excess instances before adding one mark; no cap is inert.
+
+    ``condition_ids`` is the caller's source-owned mark family. Exact-instance
+    removal preserves newer marks of that family on the same bearer and journals
+    the ordinary removal event for lifecycle subscribers and replay.
+    """
+    if not capacity:
+        return
+    placed = sorted(((c.applied_sequence, bearer, c)
+                     for bearer in engine.state.actors.values()
+                     for c in bearer.conditions.values() if c.condition_id in condition_ids),
+                    key=lambda row: row[0])
+    for _, bearer, oldest in placed[:max(0, len(placed) - int(capacity) + 1)]:
+        engine._remove_condition_instance(bearer, oldest.instance_id, source)
+
+# --- Folded from combat.ext.elements_marks (ENGINEIN2D).
+# Generic mark-count caps: "a number of Faultline Marks equal to your Proficiency
+# Bonus". block_mark reads the cap from the mark_caps block; this compile hook
+# resolves "pb"/"key_mod" against the character's own numbers.
+
+def _resolve(value: Any, numbers: dict[str, Any]) -> int:
+    if isinstance(value, str):
+        return int(numbers.get(value, 0) or 0)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
+    if block != "mark_caps":
+        return None
+    caps = {str(name).lower(): _resolve(value, numbers) for name, value in (spec.get("caps") or {}).items()}
+    if not caps:
+        return None
+    return [{**row, "caps": caps}]
+
+
+# --- Folded from combat.ext.mark_choices (ENGINEIN2D).
+# Owner-selected replacement for marks explicitly opting into cap_replacement.
+# Smoke Trace uses this native mark_apply adapter; other mark effects may opt in
+# with cap_replacement='owner'. Expiry, cap numbers and ownership stay the typed
+# executor's own inputs.
+
+def choose_replacement(ctx, effect, subject, expires, data):
+    if effect.get('cap_replacement') != 'owner':
+        return None
+    from .control_flow import CheckpointError
+    from .typed_executor import mark_condition_id, mark_capacity, rules
+    from .ext.condition_ownership import remove_instance
+    from .needle import ask, checkpoint_id
+
+    name = str(effect['mark'])
+    cid = mark_condition_id(name, ctx.actor.entity_id)
+    family = next((members for key, members in (rules().get('mark_families') or {}).items()
+                   if not key.startswith('_') and name.lower() in members), [name.lower()])
+    family_ids = {mark_condition_id(member.title(), ctx.actor.entity_id) for member in family}
+    cap = mark_capacity(ctx, name)
+    existing = [(holder, held) for holder in ctx.engine.state.actors.values()
+                for held in holder.conditions.values() if held.condition_id in family_ids]
+    same = [(holder, held) for holder, held in existing if holder.entity_id == subject.entity_id]
+    # Refreshing an existing subject consumes no new capacity.
+    if not same and cap is not None and len(existing) >= cap:
+        needed = len(existing) - cap + 1
+        options = [held.instance_id for holder, held in existing]
+        selected = ask(ctx.engine, ctx.intent,
+            checkpoint_id(ctx.engine, 'mark_cap_replacement', name, subject.entity_id),
+            ctx.actor, 'choice:needle.mark_cap_replacement', options,
+            labels={held.instance_id: f'End {name} on {holder.display_name}' for holder, held in existing},
+            minimum=needed, maximum=needed, allow_decline=False, automatic=False, default='first',
+            name=name, target_id=subject.entity_id,
+            prompt=f'{name}: {ctx.action.display_name} places {name} on {subject.display_name}, '
+                   f'but your limit is {cap}. Choose {needed} existing mark(s) to end. No extra action or resource cost.')
+        if len(set(selected)) != needed or any(key not in options for key in selected):
+            raise CheckpointError('Choose exactly the required number of existing marks to end')
+        for holder, held in existing:
+            if held.instance_id in selected:
+                remove_instance(ctx.engine, holder, held.instance_id, ctx.source)
+    for holder, held in same:
+        remove_instance(ctx.engine, holder, held.instance_id, ctx.source)
+    ctx.engine._apply_condition(subject, cid, ctx.source, ctx.actor.entity_id, expires_on=expires, data=data)
+    return True
+
+
+# --- Folded from combat.ext.stacking_marks (ENGINEIN2D), kept at main's counted-mark table.
+# Shared counted marks: count and lifetime live together.
+#
+# A typed `mark` row that stacks says so in its own data: `"stacking"` is absent for an
+# ordinary mark (placement refreshes it and spending removes it whole), or `"PB"` (or
+# `{"cap": "PB", "shared": name}`) for a counted mark that keeps at most that many. The Bible
+# print is the source: a mark that says "Maintain up to PB" or "gains one Token" stacks, an
+# ordinary tag does not.
+#
+# Typed placement and consumption use default-inert mark_apply/mark_consume hooks.
+# Real removal removes the count; refresh may add stacks and replace the deadline,
+# while partial spending preserves the old deadline and save/concentration data.
+# Legacy saves without count data read the old owner flag only while a mark exists.
+
+def _stacking(effect: dict[str, Any]) -> Any:
+    """The row's own stacking declaration: absent for an ordinary mark, else its cap."""
+    return effect.get("stacking")
+
+
+def _cap(ctx: Any, stacking: Any) -> int | None:
+    """Resolve a declared cap. The data declares only "PB" (reviewed_final.d): the row's proficiency number."""
+    if stacking != "PB":
+        return None
+    return int((getattr(ctx, "numbers", None) or {}).get("pb") or getattr(ctx.actor, "proficiency_bonus", 0) or 0) or None
+
+
+def _key(name: str, subject: Any) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    return f"_round_marks:{slug}:{subject.entity_id}"
+
+
+def _mark_id(name: str, owner_id: str) -> str:
+    from .typed_executor import mark_condition_id
+    return mark_condition_id(name, owner_id)
+
+
+def _mark(owner: Any, subject: Any, name: str) -> Any | None:
+    return next((c for c in subject.conditions.values() if c.condition_id == _mark_id(name, owner.entity_id)), None) if subject else None
+
+
+def count(engine: Any, owner: Any, subject: Any, name: str) -> int:
+    mark = _mark(owner, subject, name)
+    if mark is None:
+        return 0
+    return max(1, int((mark.data or {}).get("count") or owner.turn_flags.get(_key(name, subject)) or 1))
+
+
+def _set(engine: Any, owner: Any, subject: Any, name: str, number: int, source: str,
+         *, expires: str | None = None, data: dict[str, Any] | None = None) -> None:
+    from .roll_modifiers import remove_instance
+
+    old = _mark(owner, subject, name)
+    lifetime = expires if expires is not None else old.expires_on if old else "UNTIL_REMOVED"
+    kept = dict(data if data is not None else (old.data or {}) if old else {})
+    if old is not None:
+        remove_instance(engine, subject, old.instance_id, source)
+    owner.turn_flags.pop(_key(name, subject), None)
+    if number > 0:
+        origin = source if expires is not None or old is None else old.source_definition_id
+        engine._apply_condition(subject, _mark_id(name, owner.entity_id), origin, owner.entity_id, expires_on=lifetime,
+                                data={**kept, "label": f"{number} {name}{'s' if number > 1 else ''} ({owner.display_name})", "count": number})
+
+
+def add(engine: Any, owner: Any, subject: Any, name: str, number: int, source: str) -> None:
+    if subject is not None and subject.active and number > 0:
+        _set(engine, owner, subject, name, count(engine, owner, subject, name) + number, source)
+
+
+def spend(engine: Any, owner: Any, subject: Any, name: str, source: str, number: int = 1) -> bool:
+    held = count(engine, owner, subject, name)
+    if held < number or number <= 0:
+        return False
+    _set(engine, owner, subject, name, held - number, source)
+    return True
+
+
+def _declared(stacking: Any) -> tuple[Any, str | None]:
+    """A declared cap and the shared pool it counts toward. ``{"cap": ..., "shared": name}`` puts every mark of this
+    owner that declares the same name in one pool (42_karma.md:21, "Maintain up to PB combined Imprints"); a plain
+    cap (true, an integer, "PB") counts only its own mark."""
+    if isinstance(stacking, dict):
+        return stacking.get("cap"), str(stacking.get("shared") or "") or None
+    return stacking, None
+
+
+def _pool(owner: Any, subject: Any, shared: str, *, exclude: str) -> int:
+    """How many of the owner's marks in the pool the subject holds, not counting the mark ``exclude``."""
+    held = [c for c in subject.conditions.values() if c.condition_id != exclude]
+    return sum(max(1, int((c.data or {}).get("count") or 1)) for c in held
+               if (c.data or {}).get("shared") == shared and (c.data or {}).get("owner") == owner.entity_id)
+
+
+def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: dict[str, Any] | None) -> bool | None:
+    stacking = _stacking(effect)
+    if stacking is None:
+        return None
+    name = str(effect.get("mark") or "")
+    cap_value, shared = _declared(stacking)
+    cap = _cap(ctx, cap_value)
+    number = count(ctx.engine, ctx.actor, subject, name) + 1
+    if cap:
+        number = min(number, cap)
+    if shared is None:
+        _set(ctx.engine, ctx.actor, subject, name, number, ctx.source, expires=expires, data=data)
+        return True
+    if cap:
+        number = min(number, cap - _pool(ctx.actor, subject, shared, exclude=_mark_id(name, ctx.actor.entity_id)))
+    # A full pool leaves the held mark as it is; True still answers the caller, so the mark is not placed as an ordinary one.
+    if number > count(ctx.engine, ctx.actor, subject, name):
+        _set(ctx.engine, ctx.actor, subject, name, number, ctx.source, expires=expires,
+             data={**(data or {}), "shared": shared, "owner": ctx.actor.entity_id})
+    return True
+
+
+def _counted(owner: Any, subject: Any, name: str) -> bool:
+    """Whether the mark on the subject is a counted one (placed with a stacking declaration)."""
+    mark = _mark(owner, subject, name)
+    return mark is not None and ("count" in (mark.data or {}) or _key(name, subject) in owner.turn_flags)
+
+
+def spent(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:
+    name = str(effect.get("mark") or "")
+    if not _counted(ctx.actor, subject, name):
+        return None
+    return spend(ctx.engine, ctx.actor, subject, name, ctx.source, max(1, int(effect.get("count") or 1)))
+
+
+def _walk(rows: Any):
+    for row in rows or []:
+        if isinstance(row, dict):
+            yield row
+            for key in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
+                yield from _walk(row.get(key))
+
+
+def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    rows = [r for r in _walk(((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects"))
+            if r.get("type") == "spend_mark" and int(r.get("count") or 1) > 1]
+    target = engine.state.actors.get(next(iter(getattr(candidate, "target_ids", None) or ()), "")) if rows else None
+    if not rows or target is None:
+        return None
+    return None if all(count(engine, actor, target, str(r["mark"])) >= int(r["count"]) for r in rows) else False
