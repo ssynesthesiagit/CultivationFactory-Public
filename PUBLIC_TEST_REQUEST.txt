@@ -1,0 +1,5 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_passage_no_exit.py
+APP/tests/test_rider_repeat_groups.py
+APP/tests/test_solfmmx97r3_bonus_packets.py
+APP/tests/test_typed_executor.py
