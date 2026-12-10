@@ -1,0 +1,2 @@
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_hunt10_spend.py
