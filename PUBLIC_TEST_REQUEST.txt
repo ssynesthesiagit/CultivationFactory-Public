@@ -1,0 +1,6 @@
+APP/tests/test_brs1f14r_short_rest_boundary.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_defensive_discipline_sheet.py
+APP/tests/test_hook_scans_keyed.py
+APP/tests/test_mgr_t14_pressure_legacy_damage.py
+APP/tests/test_mgr_t17_oa_next_shared.py
