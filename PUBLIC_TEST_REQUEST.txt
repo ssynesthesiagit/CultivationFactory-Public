@@ -1,0 +1,12 @@
+APP/tests/test_attack_declaration_no_intent.py
+APP/tests/test_commitspeed2_deferred.py
+APP/tests/test_lock17_relations.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock4_summary_verification.py
+APP/tests/test_mgr_t14_heavenly_forced_outcome.py
+APP/tests/test_mgr_t14_pressure_legacy_damage.py
+APP/tests/test_movereject1_binding.py
+APP/tests/test_movereject1_deferred.py
+APP/tests/test_r4m_check_seam.py
+APP/tests/test_rollreason1f9_attack_mode_owner.py
+APP/tests/test_tabletop_hunt6.py
