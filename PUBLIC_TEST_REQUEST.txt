@@ -1,0 +1,16 @@
+APP/tests/test_a2_air.py
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_guard.py
+APP/tests/test_lock10_flight_movement.py
+APP/tests/test_mgr_t14_sword_in_hand.py
+APP/tests/test_reed_slip_parent.py
+APP/tests/test_reed_slip_public_setup.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_rw003_blackglass_traversal.py
+APP/tests/test_sol117_modifier_choices.py
+APP/tests/test_solfsol117r5_review.py
+APP/tests/test_tabletop_hunt6_disaster.py
+APP/tests/test_typed_amount_contract.py
+APP/tests/test_typed_executor.py
+APP/tests/test_unarmed_strike_options.py
