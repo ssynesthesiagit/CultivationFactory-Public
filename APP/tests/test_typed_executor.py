@@ -1,0 +1,1822 @@
+"""Typed abilities run through the Gate 2 engine from data alone (owner 2026-09-24: combat is modular)."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from combat import typed_executor, typed_reactions
+from combat import mark_limits as stacking_marks
+from combat.typed_executor import slug
+from combat.factory_compiler import compile_character
+from combat.roll_modifiers import ROLL_RECORD, roll_modifiers
+from combat.gate2_engine import Gate2Engine
+from combat.gate2_runtime_content import AN, LEE
+from combat.gate2_runtime_models import ActionDefinition, ActionIntent, ActorState, ConditionInstance, EconomyKind, Position
+
+from tests import hunt36_support as H
+from tests import r1i_service_support as R
+from tests.auto_worker1_support import LEFT, act, fight, reload
+from tests.h1_support import FOE, ME, duel, sheet
+
+ROOT = Path(__file__).resolve().parents[1]
+PALM = {
+    "effects": [{
+        "type": "save", "ability": "str",
+        "on_fail": [
+            {"type": "damage", "dice": {"count": 8, "sides": 8}, "damage_types": ["force"]},
+            {"type": "forced_movement", "distance_ft": 30, "direction": "away"},
+            {"type": "condition", "condition": "prone"},
+        ],
+        "on_success": [{"type": "half_damage"}, {"type": "forced_movement", "distance_ft": 10, "direction": "away"}],
+    }],
+    "riders": ["Temporary Barriers take double damage."],
+    "numbers": {"pb": 6, "save_dc": 30, "attack_bonus": 9, "key_mod": 4},
+    "duration": {"kind": "instant"},
+}
+
+
+def test_shared_static_formulas_match_execution_without_emitting_display_riders():
+    from combat.display_values import display_formula_value
+    from combat.typed_executor import Context, static_formula
+
+    engine, actor_id = _engine_with(PALM, "SHARED-FORMULAS")
+    actor = engine.state.actors[actor_id]
+    action = engine.action_catalog["action:typed.test"]
+    numbers = {"pb": 3, "cl": 5, "key_mod": -2}
+    ctx = Context(engine, actor, action, None, {"numbers": numbers}, [])
+    expected = {None: 0, "none": 0, "pb": 3, "cl": 5, "half_pb": 1,
+                "double_pb": 6, "triple_pb": 9, "cl_x5": 25,
+                "key_ability_modifier": -2, "text:twice your proficiency bonus + your key ability modifier": 4,
+                "text:your key ability modifier, minimum 1": 1}
+    before = len(engine.events)
+    for formula, value in expected.items():
+        assert static_formula(formula, numbers) == (value, "")
+        assert display_formula_value(formula, numbers) == ctx.formula(formula) == value
+    assert len(engine.events) == before
+    assert numbers == {"pb": 3, "cl": 5, "key_mod": -2}
+
+    import pytest
+    assert static_formula("mod:STR", numbers) == (None, "")
+    with pytest.raises(ValueError, match="unresolved display formula"):
+        display_formula_value("mod:STR", numbers)
+    assert ctx.formula("mod:STR") == int(typed_executor.rules()["defaults"].get("unknown_formula_value", 0))
+    assert engine.events[-1].payload["rider"] == "Formula not typed: mod:STR"
+    before = len(engine.events)
+
+    formula = "text:your proficiency bonus and +1 AC"
+    assert display_formula_value(formula, numbers) == 3
+    assert len(engine.events) == before
+    assert ctx.formula(formula) == 3
+    assert engine.events[-1].event_type == "GM_RIDER"
+    assert engine.events[-1].payload["rider"] == "Also: and +1 AC"
+
+    engine._typed_trigger_damage = 99
+    assert ctx.formula("half_trigger_damage") == 25
+    assert ctx.formula("unresolved") == int(typed_executor.rules()["defaults"].get("unknown_formula_value", 0))
+    assert engine.events[-1].payload["rider"] == "Formula not typed: unresolved"
+
+
+def _intent(candidate):
+    return ActionIntent(intent_id="test:typed", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+                        state_version=candidate.state_version, actor_id=candidate.actor_id, target_ids=candidate.target_ids,
+                        destination=candidate.destination)
+
+
+def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:
+    engine = Gate2Engine(ROOT, match_seed=seed)
+    actor = engine.state.actors[engine.state.current_actor_id]
+    action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test", owner_id=actor.entity_id,
+                              economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
+                              range_ft=500, parameters={"typed": typed})
+    engine.action_catalog[action.source_definition_id] = action
+    actor.action_ids = (*actor.action_ids, action.source_definition_id)
+    return engine, actor.entity_id
+
+
+def test_a_typed_save_ability_runs_from_data():
+    engine, actor_id = _engine_with(PALM, "TYPED-PALM")
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    target = engine.state.actors[candidate.target_ids[0]]
+    hp_before, position_before = target.current_hp + target.temporary_hp, target.position
+    engine.execute_intent(_intent(candidate))
+    kinds = [event.event_type for event in engine.events if event.source_definition_id == "action:typed.test"]
+    assert "SAVE_ROLLED" in kinds and "DAMAGE_ROLLED" in kinds
+    # DC 30 cannot be met: full damage, pushed and knocked prone.
+    assert target.current_hp + target.temporary_hp < hp_before or not target.active
+    assert any(c.condition_id == "condition:typed.prone" for c in target.conditions.values()) or not target.active
+    assert target.position != position_before or not target.active
+    assert any(e.event_type == "GM_RIDER" and e.payload.get("rider") == "Temporary Barriers take double damage." for e in engine.events)
+
+
+def test_condition_rules_are_data():
+    rows = typed_executor.rules()["conditions"]
+    assert rows["restrained"]["speed_zero"] is True
+    # Prone (owner 2026-09-26): Advantage only from within 5 ft, Disadvantage beyond; it ends when the creature stands.
+    assert (rows["prone"]["attacked_within_5ft"], rows["prone"]["attacked_beyond_5ft"]) == ("ADVANTAGE", "DISADVANTAGE")
+    # Every block type the parser emits has a building block.
+    for kind in ("save", "attack", "damage", "condition", "forced_movement", "temp_hp", "ac_bonus", "resistance", "advantage"):
+        assert kind in typed_executor.BLOCKS
+
+
+def _condition_rule_actor(rule=None, *, instance="c", source="b", condition="condition:typed.synthetic"):
+    actor = ActorState(
+        entity_id="a", display_name="A", team_id="t", primary_combatant=True, armor_class=10,
+        maximum_hp=10, current_hp=10, position=Position(x=0, y=0), speed_ft=30,
+        movement_remaining_ft=30, initiative_bonus=0, dexterity_score=10, proficiency_bonus=2,
+        saving_throws={}, resources={}, resource_maximums={})
+    return _with_condition(actor, rule or {}, instance=instance, source=source, condition=condition)
+
+
+def _with_condition(actor, rule, *, instance, source, condition="condition:typed.synthetic"):
+    actor.conditions[instance] = ConditionInstance(
+        instance_id=instance, condition_id=condition, source_definition_id="s",
+        source_actor_id=source, target_id=actor.entity_id, applied_sequence=1, data={"rule": rule})
+    return actor
+
+
+def test_numeric_condition_rule_fields_are_read_by_one_general_reader():
+    actor = _condition_rule_actor({"attack_penalty": -2, "check_penalty": -2, "save_penalty": -2, "exhaustion_level": 1})
+    assert typed_executor.condition_attack_penalty(actor) == -2
+    assert typed_executor.condition_check_penalty(actor) == -2
+    assert typed_executor.condition_save_penalty(actor) == -2
+    assert typed_executor.condition_exhaustion_level(actor) == 1
+    assert typed_executor._exhaustion_attack_penalty(None, actor) == -2
+    assert typed_executor._exhaustion_check_penalty(None, actor) == -2
+
+
+def test_two_sources_of_one_condition_do_not_stack_its_rule():
+    actor = _condition_rule_actor({"exhaustion_level": 1}, instance="c1", source="b1")
+    _with_condition(actor, {"exhaustion_level": 1}, instance="c2", source="b2")
+    assert typed_executor.condition_exhaustion_level(actor) == 1
+    # A different condition's rule still adds: the cap is per condition, not on the reader.
+    _with_condition(actor, {"exhaustion_level": 1}, instance="c3", source="b3", condition="condition:typed.other")
+    assert typed_executor.condition_exhaustion_level(actor) == 2
+
+
+def test_a_condition_with_no_numeric_rule_fields_changes_nothing():
+    actor = _condition_rule_actor({})
+    assert typed_executor.condition_attack_penalty(actor) == 0
+    assert typed_executor.condition_check_penalty(actor) == 0
+    assert typed_executor.condition_save_penalty(actor) == 0
+    assert typed_executor.condition_exhaustion_level(actor) == 0
+
+
+def test_a_typed_attack_and_a_self_buff_run_from_data():
+    cut = {"effects": [{"type": "attack", "attack_kind": "saber", "count": 1,
+                        "on_hit": [{"type": "damage", "weapon_damage": True}]}],
+           "numbers": {"pb": 6, "save_dc": 17, "attack_bonus": 30, "key_mod": 4},
+           "weapon": {"damage": {"count": 1, "sides": 8, "modifier": 4}, "damage_type": "SLASHING"},
+           "duration": {"kind": "instant"}}
+    engine, _ = _engine_with(cut, "TYPED-CUT")
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    engine.execute_intent(_intent(candidate))
+    assert any(e.event_type == "ATTACK_ROLLED" or e.event_type.startswith("ATTACK") for e in engine.events if e.source_definition_id == "action:typed.test")
+
+    armor = {"effects": [{"type": "ac_bonus", "amount": 2}, {"type": "resistance", "damage_types": ["slashing"]}],
+             "numbers": {"pb": 6}, "duration": {"kind": "minutes", "amount": 1}}
+    engine, actor_id = _engine_with(armor, "TYPED-ARMOR")
+    action = engine.action_catalog["action:typed.test"]
+    engine.action_catalog["action:typed.test"] = action.model_copy(update={"target_kind": "SELF", "range_ft": None})
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    engine.execute_intent(_intent(candidate))
+    actor = engine.state.actors[actor_id]
+    assert engine._ac_modifier(actor) == 2
+    assert any(m.target_field == "damage_resistance" and m.value == "SLASHING" for m in actor.modifiers.values())
+
+
+def test_a_fixed_amount_with_no_dice_does_not_crash():
+    """'Temporary HP equal to your PB' has no dice (found by the 2026-09-24 tournament: Lian Feng crashed every fight)."""
+    ward = {"effects": [{"type": "temp_hp", "applies_to": "self", "formula": "pb", "dice": {"count": None, "sides": None}}],
+            "numbers": {"pb": 3}, "duration": {"kind": "instant"}}
+    engine, actor_id = _engine_with(ward, "TYPED-FLAT")
+    action = engine.action_catalog["action:typed.test"]
+    engine.action_catalog["action:typed.test"] = action.model_copy(update={"target_kind": "SELF", "range_ft": None})
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    engine.execute_intent(_intent(candidate))
+    assert engine.state.actors[actor_id].temporary_hp == 3
+
+    flat_hit = {"effects": [{"type": "attack", "count": 1, "on_hit": [{"type": "damage", "flat": 2, "damage_types": ["force"]}]}],
+                "numbers": {"pb": 3, "attack_bonus": 40}, "weapon": {"damage": {"count": 1, "sides": 6, "modifier": 0}, "damage_type": "FORCE"},
+                "duration": {"kind": "instant"}}
+    engine, _ = _engine_with(flat_hit, "TYPED-FLAT-HIT")
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    engine.execute_intent(_intent(candidate))  # the attack rolls weapon dice plus the fixed 2
+    assert any(e.event_type == "DAMAGE_COMMITTED" for e in engine.events if e.source_definition_id == "action:typed.test")
+
+
+def test_the_history_feed_spells_out_typed_ability_events():
+    """Owner 2026-09-24: the fight feed records actions and rolls; GM calls must read as text."""
+    from combat.history_feed import format_history_feed
+
+    events = [
+        {"event_type": "GM_RIDER", "actor_id": "a", "target_ids": ["b"], "source_definition_id": "action:typed.x.palm",
+         "payload": {"rider": "Ordinary unsecured objects move automatically."}, "sequence": 1},
+        {"event_type": "HEALING_APPLIED", "actor_id": "a", "target_ids": ["a"], "source_definition_id": "action:typed.x.mend",
+         "payload": {"offered": 7, "before": 10, "after": 17}, "sequence": 2},
+        {"event_type": "SAVE_AUTO_FAILED", "actor_id": "b", "target_ids": [], "source_definition_id": "action:typed.x.palm",
+         "payload": {"ability": "DEX"}, "sequence": 3},
+    ]
+    rows = format_history_feed(events, [], pre_state=None, post_state={}, actor_names={"a": "Lian Feng", "b": "Wu Yun"},
+                               definition_names={"action:typed.x.palm": "Mountain Palm", "action:typed.x.mend": "Mend"})
+    text = [row["summary"] for row in rows]
+    # Every expected word comes from this synthetic event and the renderer's
+    # fixed framing, rather than private source/rules prose. Keep the complete
+    # equality check while distinguishing that framing from the fixture rider.
+    expected_rider = events[0]["payload"]["rider"]
+    expected_summary = (
+        "Lian Feng's Mountain Palm on Wu Yun: additional effect reminder. "
+        "Resolve only effects that the recorded outcomes have not already applied. "
+        "Rule reminder: " + expected_rider)
+    assert text[0] == expected_summary
+    assert "healed Lian Feng for 7; HP 10 → 17" in text[1]
+    assert "automatically failed the DEX save against Mountain Palm" in text[2]
+    assert all("not recorded" not in line for line in text)
+
+
+def test_cl_scaled_dice_roll_the_row_for_the_characters_cl():
+    """Playtest 2026-09-24: Mind Spike's 'listed dice' (a CL table) were untyped, so at CL 10 it dealt only WIS."""
+    spike = {"effects": [{"type": "damage", "dice": "", "dice_by_cl": [[1, 4, 1, 8], [5, 10, 2, 8], [11, 16, 3, 8], [17, 20, 4, 8]],
+                          "damage_types": ["psychic"], "applies_to": "target"}],
+             "numbers": {"pb": 4, "cl": 10, "key_mod": 3}, "duration": {"kind": "instant"}}
+    engine, _ = _engine_with(spike, "TYPED-CL-DICE")
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    engine.execute_intent(_intent(candidate))
+    rolled = [e for e in engine.events if e.source_definition_id == "action:typed.test" and e.event_type == "DAMAGE_ROLLED"]
+    assert rolled and rolled[0].payload["expression"].startswith("2d8")
+
+
+def test_the_parser_reads_both_printed_cl_scaling_forms():
+    from factory_authoring.typed_mechanics import cl_dice_table, dice_for_cl
+
+    table = cl_dice_table("| CL | Damage |\n|---:|---:|\n| 1–4 | `1d8 + Wisdom modifier` |\n| 5–10 | `2d8` |\n| 11–16 | `3d8` |\n| 17–20 | `4d8` |")
+    assert dice_for_cl(table, 10) == {"count": 2, "sides": 8} and dice_for_cl(table, 17) == {"count": 4, "sides": 8}
+    growth = cl_dice_table("The target takes 1d8 bludgeoning damage. The damage increases by 1d8 at CL 5, CL 11, and CL 17.", {"count": 1, "sides": 8})
+    assert dice_for_cl(growth, 4) == {"count": 1, "sides": 8} and dice_for_cl(growth, 11) == {"count": 3, "sides": 8}
+
+
+def _reactor(seed: str, rows: list[dict], resource: str = "resource:core.stamina", amount: int = 5):
+    engine = Gate2Engine(ROOT, match_seed=seed)
+    target = next(a for a in engine.state.actors.values() if a.entity_id != engine.state.current_actor_id)
+    attacker = engine.state.actors[engine.state.current_actor_id]
+    engine.typed_actor_ids.add(target.entity_id)
+    engine.typed_reaction_rows[target.entity_id] = rows
+    target.resource_maximums = {**target.resource_maximums, resource: 10}
+    target.resources = {**target.resources, resource: amount}
+    target.reaction_available = True
+    return engine, attacker, target
+
+
+def test_a_save_rescue_turns_a_near_miss_into_a_success_once():
+    """Owner 2026-09-25: Cultivated/Soulward/Tempered Response (combat/rules/feature_blocks.json)."""
+    from combat import typed_reactions
+
+    row = {"feature_id": "f.rescue", "block": "save_rescue", "resource_id": "resource:core.qi", "abilities": ["DEX"], "cost": 1, "bonus": 3, "reaction": True}
+    engine, _, target = _reactor("RESCUE", [row], "resource:core.qi", 2)
+    roll = engine.roller.d20(modifier=0, actor_id=target.entity_id, reason="t")
+    dc = roll.total + 2  # failed by 2: +3 turns it into a success
+    rescued = typed_reactions.on_save(engine, target, "DEX", dc, roll, "src")
+    assert rescued.total >= dc and target.resources["resource:core.qi"] == 1 and not target.reaction_available
+    # Not for another ability, and not when the bonus cannot reach the DC.
+    target.reaction_available = True
+    assert typed_reactions.on_save(engine, target, "WIS", dc, roll, "src").total == roll.total
+    assert typed_reactions.on_save(engine, target, "DEX", roll.total + 9, roll, "src").total == roll.total
+
+
+def test_damage_soak_rolls_dice_against_a_big_hit():
+    from combat import typed_reactions
+
+    row = {"feature_id": "f.soak", "block": "damage_soak", "resource_id": "resource:core.stamina", "max_spend": 3, "die": 10, "minimum_damage": 5}
+    engine, _, target = _reactor("SOAK", [row])
+    left = typed_reactions.on_damage(engine, target, 30, 0)
+    assert left < 30 and target.resources["resource:core.stamina"] == 2  # 3 spent against 30 damage
+    target.reaction_available = True
+    assert typed_reactions.on_damage(engine, target, 3, 0) == 3  # too small to bother
+
+
+def test_hit_ac_reaction_turns_a_ranged_hit_into_a_miss():
+    from combat import typed_reactions
+
+    row = {"feature_id": "f.qi_armor", "block": "hit_ac", "resource_id": "resource:core.qi", "cost": 2, "ac": 3, "ranged_only": True}
+    engine, attacker, target = _reactor("QIARMOR", [row], "resource:core.qi", 4)
+    assert typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, 16, 12, 15) == (15, True)  # melee: no
+    assert typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": 60}, 20, 15, 15) == (15, True)    # would still hit
+    ac, hit = typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": 60}, 16, 12, 15)
+    assert (ac, hit) == (18, False) and target.resources["resource:core.qi"] == 2 and engine._ac_modifier(target) == 3
+
+
+def test_feature_blocks_compile_from_the_rules_file():
+    from combat.factory_compiler import RESOURCE_IDS
+    from combat.typed_reactions import compile_blocks
+
+    # Ownership overrides are runtime directory inputs. This real Path row
+    # replaces the base declaration; reduced test snapshots must retain it.
+    path_rows = json.loads((ROOT / "combat/rules/feature_blocks.d/auto1_paths_a.json").read_text())["features"]
+    assert path_rows["tianxia.path.body_refining.feature.tempered_response"]["block"] == "save_rescue"
+
+    ids = ["tianxia.path.body_refining.feature.iron_fist", "tianxia.path.body_refining.feature.stamina_guard",
+           "tianxia.path.body_refining.feature.tempered_response", "tianxia.path.qi_cultivation.feature.qi_technique_potency", "unrelated"]
+    blocks = compile_blocks(ids, pb=6, key_mod=5, saves={"STR": 4, "DEX": 1, "CON": 3}, resource_ids=RESOURCE_IDS)
+    by_block = {row["block"]: row for row in blocks["reactions"] + blocks["passives"]}
+    assert by_block["damage_soak"]["max_spend"] == 6 and by_block["damage_soak"]["resource_id"] == "resource:core.stamina"
+    assert by_block["save_rescue"]["abilities"] == ["DEX"] and by_block["save_rescue"]["bonus"] == 6  # weakest listed save
+    assert by_block["technique_potency"]["bonus_value"] == 5 and by_block["natural_weapon"]["dice"] == "1d8"
+    assert "unrelated" not in blocks["automated"] and len(blocks["automated"]) == 4
+
+
+def test_second_wave_blocks_compile_and_extra_attack_scales_with_cl():
+    """Owner 2026-09-25: Extra Attack, Body Tempering, Guard-Cutting Parry, Conductive Strike, Unarmored Defense."""
+    from combat.factory_compiler import RESOURCE_IDS
+    from combat.typed_reactions import compile_blocks
+
+    ids = ["tianxia.path.body_refining.feature.extra_attack", "tianxia.path.body_refining.feature.body_tempering",
+           "tianxia.path.body_refining.feature.unarmored_defense", "tianxia.talent.sabers.guard_cutting_parry", "TAL_LIGHTNING_CONDUCTIVE_STRIKE"]
+    for cl, attacks in ((5, 2), (11, 3), (20, 4)):
+        blocks = compile_blocks(ids, pb=6, key_mod=0, cl=cl, saves={}, resource_ids=RESOURCE_IDS)
+        assert next(row for row in blocks["passives"] if row["block"] == "extra_attack")["attacks"] == attacks
+    by_block = {row["block"]: row for row in blocks["reactions"] + blocks["passives"]}
+    assert by_block["resistance"]["mundane_only"] and "SLASHING" in by_block["resistance"]["damage_types"]
+    assert by_block["damage_reduction"]["bonus"] == 6 and by_block["damage_reduction"]["dice"] == "1d8"
+    assert by_block["on_hit_damage"]["bonus_value"] == 6 and by_block["on_hit_damage"]["once_per_turn"]
+    assert set(blocks["automated"]) == set(ids)  # Unarmored Defense is already in the sheet's AC
+
+
+def test_extra_attacks_each_roll_and_a_once_per_turn_rider_lands_once():
+    cut = {"effects": [{"type": "attack", "attack_kind": "weapon", "count": 3,
+                        "on_hit": [{"type": "damage", "weapon_damage": True},
+                                   {"type": "damage", "dice": {"count": 1, "sides": 6}, "damage_types": ["COLD"]},
+                                   {"type": "damage", "flat": 5, "damage_types": ["LIGHTNING"], "once_per_turn": "f.conductive"}]}],
+           "numbers": {"pb": 6, "save_dc": 17, "attack_bonus": 30, "key_mod": 4},
+           "weapon": {"damage": {"count": 1, "sides": 4, "modifier": 0}, "damage_type": "SLASHING"},
+           "duration": {"kind": "instant"}}
+    engine, _ = _engine_with(cut, "TYPED-EXTRA-ATTACK")
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    engine.execute_intent(_intent(candidate))
+    committed = [e.payload["damage_type"] for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id == "action:typed.test"]
+    cold_rolls = [roll for roll in engine.rolls if roll.reason == "DAMAGE:action:typed.test" and roll.expression.startswith("1d6")]
+    assert committed.count("SLASHING") >= 2 and committed.count("LIGHTNING") == 1  # the rider lands on one hit per turn
+    assert len(cold_rolls) == committed.count("COLD") == committed.count("SLASHING")  # every hit rolls its own on-hit dice
+
+
+def test_deferred_on_hit_bonuses_are_carried_by_their_subject():
+    """An ally-applies row (Weapon Hymn tunes an ally's weapon) is carried by the named ally, so the
+    ally's own hits spend it; an ally row used with no ally named is carried by nobody, never the caster."""
+    from types import SimpleNamespace
+
+    caster, ally = object(), object()
+    rows = [
+        # effect row, the use's chosen target, the expected holder
+        ({"applies_to": "target"}, ally, caster),
+        ({"applies_to": "self"}, None, caster),
+        ({"applies_to": "ally"}, ally, ally),
+        ({"applies_to": "ally"}, None, None),
+    ]
+    for effect, target, expected in rows:
+        ctx = SimpleNamespace(actor=caster, target=target)
+        assert typed_executor._on_hit_holder(ctx, effect) is expected, (effect, target)
+
+
+def test_attack_consumption_phase_is_per_roll_and_inherited_by_late_packets(monkeypatch):
+    from combat.ext import charm_rules, path_riders
+    from tests.h1_support import script
+
+    cut = {'effects': [{'type': 'attack', 'attack_kind': 'weapon', 'count': 2,
+                       'on_hit': [{'type': 'damage', 'weapon_damage': True},
+                                  {'type': 'damage', 'flat': 3, 'damage_types': ['FORCE']}]}],
+           'numbers': {'pb': 6, 'attack_bonus': 30, 'key_mod': 4},
+           'weapon': {'damage': {'count': 1, 'sides': 4}, 'damage_type': 'SLASHING'}}
+    engine, actor_id = _engine_with(cut, 'CONSUMPTION-PHASE')
+    target = next(a for a in engine.state.actors.values() if a.team_id != engine.state.actors[actor_id].team_id)
+    target.armor_class = 0
+    seen = []
+
+    def damage(ctx, target, amount):
+        if ctx.source == 'action:typed.test':
+            seen.append(('damage', ctx.attack_mode_consumption_pending, ctx.attack_damage_context is not None))
+
+    def resolved(ctx, target, hit, effect):
+        if ctx.source == 'action:typed.test':
+            seen.append(('resolved', ctx.attack_mode_consumption_pending, ctx.attack_damage_context is not None))
+
+    # The executor calls these engine readers directly (combat/typed_executor.py _notify_damage_dealt and the
+    # attack's resolved consequence), so they are the probes for the damage report and the attack's resolution.
+    monkeypatch.setattr(charm_rules, 'judged', damage)
+    monkeypatch.setattr(path_riders, 'consume_unarmed_damage', resolved)
+    script(engine, [15] * 100)
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == 'action:typed.test')
+    engine.execute_intent(_intent(candidate))
+    # attack_resolved is the hit's consequence and follows all hit-text packets (on-hit ruling 10-28; hit_settlement).
+    assert seen == [('damage', True, True), ('damage', False, True), ('resolved', False, True)] * 2
+    ctx = typed_executor.Context(engine, engine.state.actors[actor_id],
+                                 engine.action_catalog['action:typed.test'], None, cut, [target], target)
+    assert ctx.attack_mode_consumption_pending is False
+    assert ctx.on_hit_context(target).attack_mode_consumption_pending is False
+
+
+def test_parry_meets_only_melee_weapon_hits_and_body_tempering_only_mundane_weapons():
+    from types import SimpleNamespace
+
+    from combat import typed_reactions
+
+    parry = {"feature_id": "f.parry", "block": "damage_reduction", "resource_id": "", "dice": "1d8", "bonus": 6, "cost": 0,
+             "minimum_damage": 5, "trigger": "melee_weapon_hit"}
+    engine, attacker, target = _reactor("PARRY", [parry])
+    engine.action_catalog["src.blade"] = SimpleNamespace(parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "weapon"}], "range_ft": None, "mundane": True}})
+    engine.action_catalog["src.palm"] = SimpleNamespace(parameters={"typed": {"effects": [{"type": "save"}]}})
+    assert typed_reactions.on_damage(engine, target, 20, 0, "src.palm", attacker.entity_id) == 20  # a technique: no parry
+    left = typed_reactions.on_damage(engine, target, 20, 0, "src.blade", attacker.entity_id)
+    assert 6 <= left <= 13 and not target.reaction_available
+
+    engine.typed_passive_rows[target.entity_id] = [{"feature_id": "f.tempering", "block": "resistance", "damage_types": ["SLASHING"], "mundane_only": True}]
+    assert typed_reactions.resists(engine, target, "SLASHING", "src.blade")
+    assert not typed_reactions.resists(engine, target, "SLASHING", "src.palm") and not typed_reactions.resists(engine, target, "FIRE", "src.blade")
+    hp = target.current_hp
+    engine._commit_damage(target, 10, "SLASHING", "src.blade", attacker.entity_id, None, reaction_depth=0)
+    assert hp - target.current_hp == 5
+
+
+def test_a_dash_effect_grants_movement_equal_to_speed():
+    dash = {"effects": [{"type": "movement", "distance_ft": "speed"}], "numbers": {"pb": 3}, "duration": {"kind": "instant"}}
+    engine, actor_id = _engine_with(dash, "TYPED-DASH")
+    actor = engine.state.actors[actor_id]
+    action = engine.action_catalog["action:typed.test"]
+    before = actor.movement_remaining_ft
+    typed_executor.run_effects(typed_executor.Context(engine, actor, action, None, dash, [], None), dash["effects"])
+    assert actor.movement_remaining_ft == before + engine._effective_speed(actor)
+
+# MOVETYPE1A/AF2: each printed move retyped to the general block (riders_c2/c7, Body Refining, Pressure Points).  One row per move:
+# (typed mechanic, Bible file, Bible heading, pattern capturing the printed distance, row type).  The row of that distance must do
+# what the pinned Bible prints in play: a self step grants the movement free of Opportunity Attacks; a push moves the target that many feet.
+MOVE_AUTHORITY = ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
+MOVE_BODY = ROOT / "authority" / "bible" / "03_paths_and_subpaths" / "01_body_refining_subpaths.md"
+MOVE_PRESSURE = ROOT / "authority" / "bible" / "02_aspects_of_the_dao" / "51_pressure_points.md"
+MOVE_MOVER = "actor:factory.move-mover"
+RETYPED_MOVES = [
+    ("tianxia.talent.pressure_points.stolen_pulse_step", MOVE_PRESSURE, "- **Stolen Pulse Step", r"Move \*\*(\d+) feet\*\*", "movement"),
+    ("tianxia.subpath.body.heaven_binding_chain_body.feature.drag_the_heavens", MOVE_BODY, "#### CL6 - Drag the Heavens", r"move yourself (\d+) feet toward it", "movement"),
+    ("tianxia.subpath.body.nine_star_meridian_body.feature.star_lit_acupoints", MOVE_BODY, "#### CL3 - Star-Lit Acupoints", r"Move (\d+) feet without provoking", "movement"),
+    ("tianxia.subpath.body.nine_star_meridian_body.feature.orbital_body", MOVE_BODY, "#### CL6 - Orbital Body", r"move (\d+) feet without provoking", "movement"),
+    ("tianxia.subpath.body.still_water_draw_body.feature.empty_scabbard_step", MOVE_BODY, "#### CL6 - Empty-Scabbard Step", r"Move (\d+) feet before the attack roll", "movement"),
+    ("tianxia.subpath.body.stone_fist.feature.overwhelming_blow", MOVE_BODY, "#### CL6 - Overwhelming Blow", r"On a successful save, push the target (\d+) feet", "forced_movement"),
+    ("tianxia.subpath.body.sumo.feature.ring_breaker", MOVE_BODY, "#### CL10 - Ring Breaker", r"On a successful save, push it (\d+) feet", "forced_movement"),
+]
+
+
+def _move_engine() -> Gate2Engine:
+    sheet = {
+        "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation",
+                     "key_ability": "INT"},
+        "ability_scores_and_statistics": {
+            "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
+            "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14},
+            "hit_points": {"maximum": 60}, "speed": {"walking_ft": 30},
+            "technique_save_dc": 15, "technique_attack_bonus": 7,
+        },
+        "spheres_and_talents": {"learned_talent_record_ids": []},
+    }
+    bundle = compile_character(sheet, actor_id=MOVE_MOVER, typed_authority={"mechanics": {}})
+    engine = Gate2Engine(
+        ROOT, match_seed="MOVETYPE1AF2", typed_bundles=(bundle,),
+        roster_setup={"primary_actor_ids": [MOVE_MOVER, LEE, AN],
+                      "team_by_actor": {MOVE_MOVER: "team:a", LEE: "team:b", AN: "team:a"}},
+    )
+    engine.typed_actor_ids = {*engine.typed_actor_ids, MOVE_MOVER, LEE, AN}
+    return engine
+
+
+def _move_context(engine: Gate2Engine, actor, target=None) -> typed_executor.Context:
+    action = next(engine.action_catalog[action_id] for action_id in actor.action_ids)
+    return typed_executor.Context(engine, actor, action, None, {"numbers": {}, "effects": []}, [], target=target)
+
+
+def _move_rows(mechanic_id: str) -> list[dict]:
+    found: list[dict] = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("type"):
+                found.append(node)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(json.loads(MOVE_AUTHORITY.read_text())["mechanics"][mechanic_id])
+    return found
+
+
+def _move_printed(bible: Path, heading: str, pattern: str) -> int:
+    text = bible.read_text()
+    start = text.index(heading)
+    end = text.find("\n#### ", start + len(heading))
+    section = text[start:end if end != -1 else len(text)]
+    match = re.search(pattern, section, re.IGNORECASE)
+    assert match, f"the Bible no longer prints {pattern!r} under {heading}"
+    return int(match.group(1))
+
+
+def test_each_retyped_move_does_what_the_bible_prints_in_play():
+    for mechanic_id, bible, heading, pattern, row_type in RETYPED_MOVES:
+        printed = _move_printed(bible, heading, pattern)
+        row = next(r for r in _move_rows(mechanic_id) if r.get("type") == row_type and r.get("distance_ft") == printed
+                   and (r.get("no_opportunity_attacks") is True if row_type == "movement" else r.get("direction") == "away"))
+        engine = _move_engine()
+        if row_type == "movement":
+            mover = engine.state.actors[MOVE_MOVER]
+            before = mover.movement_remaining_ft
+            typed_executor.run_effects(_move_context(engine, mover), [row])
+            assert mover.movement_remaining_ft == before + printed, mechanic_id
+            assert int(mover.turn_flags.get("oa_free_ft") or 0) == printed, mechanic_id
+        else:
+            pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[LEE]
+            pusher.position = Position(x=5, y=5)
+            target.position = Position(x=6, y=5)
+            engine.state.actors[AN].position = Position(x=15, y=15)
+            typed_executor.run_effects(_move_context(engine, pusher, target), [row])
+            assert (target.position.x, target.position.y) == (6 + printed // engine.grid.square_size_ft, 5), mechanic_id
+
+
+# NAMEDSTATE1D: per-ability named states now run as the general state / if_state pair (combat/ext/states.py), one
+# table row per retyped state. The printed form comes from the pinned Bible; the sibling benefit is what its own row
+# grants. The reader is a synthetic setup action, so the checked behaviour is the state, not an ability's add-on.
+BIBLE = ROOT / "authority" / "bible"
+NAMED_STATES = [
+    {
+        "talent": "TAL_WAX_LIVING_WAX_FORM",
+        "sphere": "tianxia.sphere.wax",
+        "cl": 10,
+        "activate": "Living Wax Form: Set Body",
+        "state": "condition:typed.state.living_wax_form",
+        "also": "condition:typed.state.living_wax_form_set_body",
+        "bible": ("02_aspects_of_the_dao/80_wax.md", "Duration:** 1 minute (no Concentration)"),
+        "temporary_hp": 30,  # Set Body: 3 × your Cultivation Level at CL 10
+        "modifiers": [],
+    },
+    {
+        "talent": "tianxia.talent.blood.scarlet_mist_form",
+        "sphere": "tianxia.sphere.blood",
+        "cl": 15,
+        "activate": "Scarlet Mist Form",
+        "state": "condition:typed.state.scarlet_mist_form",
+        "also": "condition:typed.creature_passage",
+        "bible": ("02_aspects_of_the_dao/11_blood.md", "Scarlet Mist Form (Bonus Action, Conc 1 min, 6 CP)"),
+        "temporary_hp": None,
+        "modifiers": [("damage_resistance", kind) for kind in ("BLUDGEONING", "PIERCING", "SLASHING")],
+    },
+]
+
+
+def _named_state(state_id: str) -> str:
+    return state_id.rsplit(".", 1)[-1]
+
+
+def _state_reader(state_id: str):
+    """A synthetic setup action whose damage lands only while `state_id` runs."""
+    return [("State Reader", {
+        "effects": [{
+            "type": "if_state",
+            "names": [_named_state(state_id)],
+            "effects": [{
+                "type": "damage",
+                "applies_to": "target",
+                "flat": 5,
+                "formula": "none",
+                "damage_types": ["force"],
+                "duration": "instant",
+                "evidence": "synthetic state reader",
+            }],
+        }],
+        "target_kind": "HOSTILE_ENTITY",
+        "economy": "NONE",
+    })]
+
+
+def _holds(engine, actor_id: str, condition_id: str) -> bool:
+    return any(c.condition_id == condition_id for c in engine.state.actors[actor_id].conditions.values())
+
+
+def _rounds_until_expiry(combat, table, mid: str, actor_id: str, condition_id: str, bound: int = 60):
+    """End committed table turns until the state expires; return (last round seen, first round gone).
+
+    The printed minute is ten rounds from activation, counted on the engine's round clock, so a check that only says
+    "gone within N turn ends" would pass for an early end too."""
+    from tests.auto_worker1_support import act
+    last_present = None
+    for _ in range(bound):
+        engine = combat._load_session(mid).engine
+        if _holds(engine, actor_id, condition_id):
+            last_present = engine.state.round_number
+        elif last_present is not None:
+            return last_present, engine.state.round_number
+        table.state(mid)
+        result = act(table, mid, "end")
+        assert result["status"] == "COMMITTED", result
+    raise AssertionError(f"{condition_id} did not end within {bound} turn ends")
+
+
+def test_named_states_are_held_read_and_expire_at_the_printed_duration(tmp_path):
+    from tests.auto_worker1_support import LEFT, RIGHT, act, fight, reload, settle, turn
+
+    for row in NAMED_STATES:
+        bible_file, printed = row["bible"]
+        assert printed in (BIBLE / bible_file).read_text(encoding="utf-8")
+
+        folder = tmp_path / _named_state(row["state"])
+        folder.mkdir()
+        combat, table, mid = fight(
+            folder, [row["talent"]], spheres=[row["sphere"]], cl=row["cl"], maximum_rounds=30,
+            extra_actions=_state_reader(row["state"]))
+        engine = reload(combat, mid)
+        assert not _holds(engine, LEFT, row["state"])
+
+        settle(lambda a: act(table, mid, "State Reader", a, target_id=RIGHT))
+        engine = reload(combat, mid)
+        foe_hp = engine.state.actors[RIGHT].current_hp
+
+        settle(lambda a: act(table, mid, row["activate"], a))
+        engine = reload(combat, mid)
+        activated_round = engine.state.round_number
+        assert _holds(engine, LEFT, row["state"])
+        assert _holds(engine, LEFT, row["also"])
+        actor = engine.state.actors[LEFT]
+        if row["temporary_hp"] is not None:
+            assert actor.temporary_hp == row["temporary_hp"]
+        assert set(row["modifiers"]) <= {(m.target_field, m.value) for m in actor.modifiers.values()}
+
+        settle(lambda a: act(table, mid, "State Reader", a, target_id=RIGHT))
+        engine = reload(combat, mid)
+        assert engine.state.actors[RIGHT].current_hp == foe_hp - 5
+
+        last_present, first_gone = _rounds_until_expiry(combat, table, mid, LEFT, row["state"])
+        assert last_present == activated_round + 9, "a one-minute form lasts ten rounds"
+        assert first_gone == activated_round + 10
+        turn(table, mid, LEFT)
+        engine = reload(combat, mid)
+        assert not _holds(engine, LEFT, row["state"])
+
+        settle(lambda a: act(table, mid, "State Reader", a, target_id=RIGHT))
+        assert reload(combat, mid).state.actors[RIGHT].current_hp == foe_hp - 5
+        assert combat._load_session(mid).verify()["status"] == "PASS"
+
+
+# RIDERRET4 CL18: Primordial Dust's retyped resistance row (and its existing flight condition row) do what
+# the Bible prints at the table. The rows are read from the generated authority, so the check follows the
+# data the builder ships; the synthetic probe action only carries them through a real table commit.
+def test_primordial_dust_resistance_and_fly_speed_at_the_table(tmp_path):
+    from tests.auto_worker1_support import LEFT, act, fight, reload
+
+    bible = (BIBLE / "03_paths_and_subpaths/02_qi_cultivation_subpaths.md").read_text()
+    assert "Gain a Fly Speed of 40 feet and Hover." in bible
+    assert "Gain Resistance to all damage except Force, Radiant, and Void." in bible
+    mechanic = json.loads(MOVE_AUTHORITY.read_text())["mechanics"][
+        "tianxia.subpath.qi.dust_cultivator.feature.primordial_dust"]
+    rows = [row for row in mechanic["effects"] if row.get("type") in ("condition", "resistance")]
+    assert [row["type"] for row in rows] == ["condition", "resistance"], rows
+    combat, table, mid = fight(tmp_path, [], cl=18, extra_actions=[("Primordial Dust Probe", {"effects": rows})])
+    act(table, mid, "Primordial Dust Probe")
+    actor = reload(combat, mid).state.actors[LEFT]
+    resisted = {str(m.value) for m in actor.modifiers.values() if m.target_field == "damage_resistance"}
+    assert resisted == {"ACID", "BLUDGEONING", "COLD", "FIRE", "LIGHTNING", "NECROTIC",
+                        "PIERCING", "POISON", "PSYCHIC", "SLASHING", "THUNDER"}
+    flight = [c for c in actor.conditions.values()
+              if c.condition_id == "condition:typed.dust_cultivator_primordial_dust_flight"]
+    assert flight and flight[0].data["fly_speed_ft"] == 40 and flight[0].data["flight_hover"] == 1
+    assert combat._load_session(mid).verify()["status"] == "PASS"
+
+
+# RIDERRET4F1: Fierce Shout adds PB to an ally's first hit (outgoing). The general
+# next_damage_bonus block adds to damage the holder takes (incoming, consumed in defend),
+# so typing this row with it taxed every affected ally instead. No outgoing seam exists yet:
+# the row stays the inert warleader_shout rider (NEEDS-SYSTEM) and must never become
+# next_damage_bonus. Rows come from the generated authority; the probe carries them through
+# a real table commit and reload.
+def test_fierce_shout_never_grants_incoming_damage_bonus_at_the_table(tmp_path):
+    from tests.auto_worker1_support import LEFT, act, fight, reload
+
+    bible = (BIBLE / "02_aspects_of_the_dao/78_warleader.md").read_text()
+    assert "Affected allies add **`+PB` damage** to their first hit" in bible
+    mechanic = json.loads(MOVE_AUTHORITY.read_text())["mechanics"]["WARLEADER_BASE_FIERCE_SHOUT"]
+    rows = mechanic["effects"]
+    assert [row["type"] for row in rows] == ["warleader_shout"], rows
+    combat, table, mid = fight(tmp_path, [], extra_actions=[("Fierce Shout Probe", {"effects": rows})])
+    act(table, mid, "Fierce Shout Probe")
+    state = reload(combat, mid).state
+    marked = [c.condition_id for actor in state.actors.values() for c in actor.conditions.values()
+              if c.condition_id.startswith("condition:typed.mark.next_damage_bonus:")]
+    assert marked == [], marked
+    assert combat._load_session(mid).verify()["status"] == "PASS"
+
+
+# NAMEDSTATE1C rows, folded into this file (RATCHET1: no new test file). One probe per
+# behaviour a player hits in a normal fight; rows are named by id, never by printed prose.
+_NAMED_C_STATE = "condition:typed.state."
+_NAMED_C_MANTLE = "tianxia.talent.destruction.calamity_mantle"
+_NAMED_C_JOINT_LOCK = "tianxia.subpath.body.mantis_style.feature.joint_lock"
+_NAMED_C_SHUT_GATE = "tianxia.talent.pressure_points.shut_the_heaven_gate"
+
+
+def _named_c_mechanics():
+    return json.loads(MOVE_AUTHORITY.read_text())["mechanics"]
+
+
+def _named_c_walk(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from _named_c_walk(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _named_c_walk(child)
+
+
+def _named_c_rows(mechanics, mechanic_id, kind):
+    return [row for row in _named_c_walk(mechanics[mechanic_id]) if row.get("type") == kind]
+
+
+def _named_c_ctx(engine, duration):
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    action = next(a for a in engine.action_catalog.values() if a.owner_id == ME)
+    typed = {"effects": [], "riders": [], "duration": duration,
+             "numbers": {"pb": 4, "cl": 10, "save_dc": 16, "attack_bonus": 5}}
+    return typed_executor.Context(engine, me, action, None, typed, [foe], foe, {}), me, foe
+
+
+def _named_c_rounds(engine, count):
+    for _ in range(count * len(engine.state.initiative_order)):
+        engine.end_turn()
+
+
+def _named_c_modifiers(actor, field):
+    return [m for m in actor.modifiers.values() if m.target_field == field]
+
+
+def _probe_named_c_state_pair_sets_reads_and_expires():
+    engine = duel([_NAMED_C_MANTLE])
+    ctx, me, foe = _named_c_ctx(engine, {"kind": "minutes", "amount": 1})
+    typed_executor.run_effects(ctx, [
+        {"type": "state", "name": "regression_probe", "applies_to": "self",
+         "duration": {"kind": "minutes", "amount": 1}},
+        {"type": "if_state", "names": ["regression_probe"], "effects": [
+            {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute",
+             "evidence": "while the state runs"}]},
+    ])
+    state = next(c for c in me.conditions.values() if c.condition_id == _NAMED_C_STATE + "regression_probe")
+    assert state.expires_on == typed_executor.clock_expiry(engine, "minutes", 1)
+    assert [m.value for m in _named_c_modifiers(foe, "speed_ft")] == [-10]
+    # An if_state of a state that is not running applies nothing.
+    typed_executor.run_effects(ctx, [
+        {"type": "if_state", "names": ["not_running"], "effects": [
+            {"type": "speed", "applies_to": "target", "flat": -5, "duration": "one_minute",
+             "evidence": "while the state runs"}]},
+    ])
+    assert [m.value for m in _named_c_modifiers(foe, "speed_ft")] == [-10]
+    _named_c_rounds(engine, 9)
+    assert any(c.condition_id == _NAMED_C_STATE + "regression_probe" for c in engine.state.actors[ME].conditions.values())
+    _named_c_rounds(engine, 1)
+    assert not any(c.condition_id == _NAMED_C_STATE + "regression_probe" for c in engine.state.actors[ME].conditions.values())
+
+
+def _probe_named_c_mantle_state_ends_when_concentration_ends():
+    mantle = _named_c_mechanics()[_NAMED_C_MANTLE]
+    engine = duel([_NAMED_C_MANTLE])
+    ctx, me, _foe = _named_c_ctx(engine, mantle["duration"])
+    engine._start_concentration(me, ctx.source)
+    typed_executor.run_effects(ctx, mantle["effects"])
+    state = next(c for c in me.conditions.values() if c.condition_id == _NAMED_C_STATE + "calamity_mantle")
+    assert state.expires_on == "CONCENTRATION_END"
+    engine._end_concentration(me, "TEST")
+    assert not any(c.condition_id == _NAMED_C_STATE + "calamity_mantle"
+                   for c in engine.state.actors[ME].conditions.values())
+
+
+def _probe_named_c_joint_lock_restraint_keeps_its_duration():
+    mechanics = _named_c_mechanics()
+    restrained = [row for row in _named_c_rows(mechanics, _NAMED_C_JOINT_LOCK, "condition") if row.get("condition") == "restrained"]
+    assert len(restrained) == 1
+    assert restrained[0]["duration"] == "until_start_of_next_turn"
+    # until_escape would replace that duration with UNTIL_REMOVED (combat/typed_executor.py block_condition).
+    assert "until_escape" not in restrained[0]
+
+
+def _probe_named_c_press_mark_reaches_a_willing_target_without_a_save():
+    effects = _named_c_mechanics()["INK_BASE_PRESS_MARK"]["effects"]
+    assert [row["type"] for row in effects] == ["choose_willing"]
+    willing = effects[0]
+    assert willing["unwilling_save"]["ability"] == "dex"
+    assert [row["type"] for row in willing["effects"]] == ["mark"]
+    assert willing["effects"][0]["mark"] == "Ink Mark"
+
+
+def _probe_named_c_shut_the_heaven_gate_failed_and_successful_save_rows():
+    mechanics = _named_c_mechanics()
+    assert not _named_c_rows(mechanics, _NAMED_C_SHUT_GATE, "pp_heaven_gate")
+    stunned = [row for row in _named_c_rows(mechanics, _NAMED_C_SHUT_GATE, "condition") if row.get("condition") == "stunned"]
+    assert stunned and stunned[0]["applies_to"] == "target"
+    shocked = [row for row in _named_c_rows(mechanics, _NAMED_C_SHUT_GATE, "extra_damage") if row.get("damage_types") == ["force"]]
+    assert shocked and shocked[0]["dice"] == {"count": 4, "sides": 10}
+    dazed = [row for row in _named_c_rows(mechanics, _NAMED_C_SHUT_GATE, "condition") if row.get("condition") == "pp_dazed"]
+    assert dazed and dazed[0]["applies_to"] == "target"
+
+
+NAMED_STATE_C_PROBES = (
+    ("a_state_is_set_read_by_if_state_and_ends_at_the_printed_time", _probe_named_c_state_pair_sets_reads_and_expires),
+    ("calamity_mantle_state_ends_when_concentration_ends", _probe_named_c_mantle_state_ends_when_concentration_ends),
+    ("joint_lock_restraint_keeps_its_printed_duration", _probe_named_c_joint_lock_restraint_keeps_its_duration),
+    ("press_mark_reaches_a_willing_target_without_a_save", _probe_named_c_press_mark_reaches_a_willing_target_without_a_save),
+    ("shut_the_heaven_gate_failed_and_successful_save_rows", _probe_named_c_shut_the_heaven_gate_failed_and_successful_save_rows),
+)
+
+
+@pytest.mark.parametrize("case,probe", NAMED_STATE_C_PROBES, ids=[case for case, _ in NAMED_STATE_C_PROBES])
+def test_named_state_c_rows_behave_by_id(case, probe):
+    probe()
+
+
+# ---------------------------------------------------------------- on_event seam (EVENTSEAM1)
+# One row per event kind the seam handles (typed_reactions.on_event). Each probe runs the real executor block
+# that emits its event: a Shove that lands Prone (condition_gained), a successful save (creature_save_succeeded),
+# a spent mark (spend_mark). Every probe also runs a non-matching act first, which must fire nothing.
+# The mechanics are synthetic: no authority record is read, so the same checks hold on the public copy.
+PRONE = {"type": "condition", "condition": "prone", "applies_to": "target"}
+SAVE_PROBE_MARK = "Save Probe Mark"
+RIVALRY_PROBE_MARK = "Rivalry Probe Mark"
+SPEND_PROBE_MARK = "Spend Probe Mark"
+PROBE_SPEND = {"type": "spend_mark", "mark": SPEND_PROBE_MARK, "applies_to": "target"}
+ON_EVENT_MECHANICS = {
+    "test.on_event.condition": {
+        "mechanic_id": "test.on_event.condition", "name": "Condition Probe",
+        "effects": [{"type": "on_event", "event": "condition_gained", "watcher": "target",
+                     "condition": "prone", "cause": "unarmed.shove_prone",
+                     "effects": [{"type": "extra_targets", "count": 1, "prefer": "hostile_or_decline",
+                                  "choice_name": "Condition Probe",
+                                  "choice_prompt": "Condition Probe: choose one other creature within 5 feet.",
+                                  "within_ft_of_first": 5, "sight": False, "requires_perception": True, "range_from_user": False,
+                                  "effects": [{"type": "save", "ability": "dex",
+                                               "on_fail": [{"type": "condition", "condition": "prone"}], "on_success": []}]}]}],
+    },
+    "test.on_event.save": {
+        "mechanic_id": "test.on_event.save", "name": "Save Probe",
+        "effects": [{"type": "on_event", "event": "creature_save_succeeded", "watcher": "marked",
+                     "mark": SAVE_PROBE_MARK, "cause": "probe.talent",
+                     "effects": [{"type": "mark", "mark": RIVALRY_PROBE_MARK, "applies_to": "self"}]}],
+    },
+    "test.on_event.spend": {
+        "mechanic_id": "test.on_event.spend", "name": "Spend Probe",
+        "effects": [{"type": "on_event", "event": "spend_mark", "watcher": "self", "mark": SPEND_PROBE_MARK,
+                     "limit": "once_per_round", "same_surface": True,
+                     "effects": [{"type": "rider_step", "distance_ft": 5, "no_oa_from_target": True}]}],
+    },
+}
+
+
+def _on_event_context(engine, actor, source_id: str, targets: list):
+    action = ActionDefinition(source_definition_id=source_id, display_name="On-event probe", owner_id=actor.entity_id,
+                              economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
+                              range_ft=500, parameters={"typed": {"effects": [], "numbers": {}, "duration": {"kind": "instant"}}})
+    engine.action_catalog[source_id] = action
+    return typed_executor.Context(engine, actor, action, None, action.parameters["typed"], targets, targets[0])
+
+
+def _on_event_fired(engine, feature_id: str) -> list:
+    return [event for event in engine.events if event.event_type == "PASSIVE_TRIGGERED"
+            and event.source_definition_id == feature_id and event.payload.get("on_event")]
+
+
+def _on_event_install(engine, actor, mechanic_id: str) -> list[dict]:
+    rows = typed_reactions.compile_blocks([mechanic_id], pb=2, key_mod=0, saves={}, resource_ids={},
+                                          mechanics={mechanic_id: ON_EVENT_MECHANICS[mechanic_id]})["passives"]
+    engine.typed_passive_rows[actor.entity_id] = rows
+    engine.typed_actor_ids.add(actor.entity_id)
+    return rows
+
+
+def _probe_condition(engine, actor, foe, bystander) -> None:
+    actor.team_id, foe.team_id, bystander.team_id = "heroes", "foes", "foes"
+    actor.position, foe.position, bystander.position = Position(x=0, y=0, z=0), Position(x=1, y=0, z=0), Position(x=1, y=1, z=0)
+    for other in engine.state.actors.values():
+        if other.entity_id not in (actor.entity_id, foe.entity_id, bystander.entity_id):
+            other.position = Position(x=20, y=20, z=0)
+    typed_executor.block_condition(_on_event_context(engine, actor, "action:typed.hero.unarmed.natural", [foe]), PRONE)
+    assert not _on_event_fired(engine, "test.on_event.condition")  # Prone from anything but the Shove
+    typed_executor.block_condition(_on_event_context(engine, actor, "action:typed.hero.unarmed.shove_prone", [foe]), PRONE)
+    assert _on_event_fired(engine, "test.on_event.condition")
+    # The second creature saves; the Prone one never does.
+    assert [event.actor_id for event in engine.events if event.event_type == "SAVE_ROLLED"] == [bystander.entity_id]
+
+
+def _probe_save(engine, actor, foe, bystander) -> None:
+    engine._apply_condition(foe, typed_executor.mark_condition_id(SAVE_PROBE_MARK, actor.entity_id), "test", actor.entity_id, expires_on="UNTIL_REMOVED")
+    rivalry = typed_executor.mark_condition_id(RIVALRY_PROBE_MARK, actor.entity_id)
+    talent = "action:typed.hero.probe.talent.probe_form"
+
+    def save(source_id: str) -> None:
+        ctx = _on_event_context(engine, actor, source_id, [foe])
+        typed_executor.block_save(ctx, {"type": "save", "ability": "dex", "on_fail": [], "on_success": []})
+
+    foe.saving_throws["DEX"] = -30
+    save(talent)  # a failed save: the printed trigger is a successful one
+    assert not _on_event_fired(engine, "test.on_event.save")
+    foe.saving_throws["DEX"] = 30
+    save("action:typed.hero.other.source")  # a success, but not against your own talent
+    assert not _on_event_fired(engine, "test.on_event.save")
+    assert not any(condition.condition_id == rivalry for condition in actor.conditions.values())
+    save(talent)
+    assert len(_on_event_fired(engine, "test.on_event.save")) == 1  # the save emits one event, carrying its own source
+    assert any(condition.condition_id == rivalry for condition in actor.conditions.values())
+
+
+def _probe_spend(engine, actor, foe, bystander) -> None:
+    # A finite solid column one square wide and 5 ft tall at (1, 0) carries the foe at z=1: a surface of its own,
+    # not the ground the actor stands on. settle keeps the foe up there after the mark lands.
+    engine.grid.blocked.add((1, 0))
+    engine.grid.terrain_heights.setdefault("BLOCKED", {})[(1, 0)] = 5
+    engine.grid.finite_heights = True
+    actor.position, foe.position = Position(x=0, y=0, z=0), Position(x=1, y=0, z=1)
+
+    def mark_then_spend() -> None:
+        ctx = _on_event_context(engine, actor, "action:typed.hero.probe.burden_mark", [foe])
+        typed_executor.block_mark(ctx, {"type": "mark", "mark": SPEND_PROBE_MARK, "applies_to": "target"})
+        typed_executor.block_spend_mark(ctx, PROBE_SPEND)
+
+    mark_then_spend()
+    assert foe.position.z == 1  # still up on the column
+    assert not _on_event_fired(engine, "test.on_event.spend")
+    foe.position = Position(x=2, y=0, z=0)  # onto the ground: the same surface as the actor
+    mark_then_spend()
+    assert len(_on_event_fired(engine, "test.on_event.spend")) == 1
+    mark_then_spend()
+    assert len(_on_event_fired(engine, "test.on_event.spend")) == 1  # the printed once per round
+    engine.state.round_number += 1
+    mark_then_spend()
+    assert len(_on_event_fired(engine, "test.on_event.spend")) == 2
+
+
+def test_on_event_rows_fire_from_real_typed_blocks_and_stay_inert_without_a_row():
+    rows = [
+        ("condition_gained", "test.on_event.condition", _probe_condition),
+        ("creature_save_succeeded", "test.on_event.save", _probe_save),
+        ("spend_mark", "test.on_event.spend", _probe_spend),
+    ]
+    for kind, feature_id, probe in rows:
+        engine = Gate2Engine(ROOT, match_seed=f"ON-EVENT-{kind}")
+        actor = engine.state.actors[engine.state.current_actor_id]
+        assert _on_event_install(engine, actor, feature_id), kind
+        others = [row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id]
+        probe(engine, actor, others[0], others[1])
+    # Default-inert: a character with no on_event row sees the event and nothing changes.
+    engine = Gate2Engine(ROOT, match_seed="ON-EVENT-INERT")
+    actor = engine.state.actors[engine.state.current_actor_id]
+    other = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
+    before = len(engine.events)
+    typed_reactions.on_event(engine, {"kind": "spend_mark", "actor": actor, "subject": other, "mark": SPEND_PROBE_MARK})
+    assert len(engine.events) == before
+
+
+MANTLE_BIBLE = ROOT / "authority/bible/02_aspects_of_the_dao/35_hunger.md"
+MANTLE_MENU = "mantle_benefit"
+
+
+def printed_benefits():
+    """Every basic Mantle benefit name, read from the bullets printed under the Digestive Mantle line."""
+    lines = MANTLE_BIBLE.read_text().splitlines()
+    start = next((i for i, line in enumerate(lines) if "one basic Mantle benefit" in line), None)
+    assert start is not None, "Digestive Mantle prints one basic Mantle benefit"
+    names = []
+    for line in lines[start + 1:]:
+        if not line.startswith("- **"):
+            break
+        names.append(line[len("- **"):].split(":**", 1)[0])
+    assert "Beast Strength" in names and "Thick Hide" in names, names
+    return names
+
+
+def mantle_actions(benefits):
+    """One synthetic activation whose choice is made by the real menu/menu_pick rows."""
+    def pick(label):
+        return {"effects": [{"type": "menu_pick", "menu": MANTLE_MENU, "option": label}]}
+
+    def gated(label, granted):
+        return {"type": "if_state", "names": ["digestive_mantle"],
+                "payload": {"menu_id": MANTLE_MENU, "pick": label},
+                "effects": [{"type": "state", "name": granted}]}
+
+    ignite = {"effects": [
+        {"type": "menu", "id": MANTLE_MENU, "name": "Digestive Mantle", "count": 1,
+         "label": "Choose one benefit", "options": list(benefits)},
+        {"type": "state", "name": "digestive_mantle", "duration": "one_minute"},
+        *[gated(label, f"{slug(label)}_granted") for label in benefits],
+    ]}
+
+    return [
+        (f"Pick {label}", pick(label)) for label in benefits
+    ] + [
+        ("Ignite Mantle", ignite),
+        # A second printed option is its own action with its own source: it must still replace the state.
+        ("Ignite Mantle Again", ignite),
+        ("Plain State", {"effects": [
+            {"type": "state", "name": "plain_state"},
+            {"type": "if_state", "names": ["plain_state"], "effects": [{"type": "state", "name": "plain_granted"}]},
+        ]}),
+    ]
+
+
+def states_named(actor, suffix):
+    return [c for c in actor.conditions.values() if c.condition_id == "condition:typed.state." + suffix]
+
+
+def test_state_records_pick_replaces_it_and_if_state_applies_only_it(tmp_path):
+    benefits = printed_benefits()
+    combat, table, mid = fight(tmp_path, [], extra_actions=mantle_actions(benefits))
+
+    act(table, mid, f"Pick {benefits[1]}")
+    act(table, mid, "Ignite Mantle")
+    actor = reload(combat, mid).state.actors[LEFT]
+    mantle = states_named(actor, "digestive_mantle")
+    assert len(mantle) == 1
+    assert mantle[0].data["payload"] == {"menu_id": MANTLE_MENU, "pick": benefits[1]}
+    assert states_named(actor, "thick_hide_granted")
+    assert not states_named(actor, "beast_strength_granted")
+
+    # Choosing again replaces the payload: one state, the new pick, never a stack.
+    act(table, mid, f"Pick {benefits[0]}")
+    act(table, mid, "Ignite Mantle")
+    actor = reload(combat, mid).state.actors[LEFT]
+    mantle = states_named(actor, "digestive_mantle")
+    assert len(mantle) == 1
+    assert mantle[0].data["payload"] == {"menu_id": MANTLE_MENU, "pick": benefits[0]}
+    assert states_named(actor, "beast_strength_granted")
+
+
+def test_a_different_option_replaces_the_state_never_stacks(tmp_path):
+    benefits = printed_benefits()
+    combat, table, mid = fight(tmp_path, [], extra_actions=mantle_actions(benefits))
+
+    act(table, mid, f"Pick {benefits[0]}")
+    act(table, mid, "Ignite Mantle")
+    act(table, mid, f"Pick {benefits[1]}")
+    act(table, mid, "Ignite Mantle Again")
+    actor = reload(combat, mid).state.actors[LEFT]
+    mantle = states_named(actor, "digestive_mantle")
+    assert len(mantle) == 1
+    assert mantle[0].data["payload"] == {"menu_id": MANTLE_MENU, "pick": benefits[1]}
+    assert states_named(actor, "thick_hide_granted")
+
+
+def test_state_without_payload_is_unchanged(tmp_path):
+    combat, table, mid = fight(tmp_path, [], extra_actions=mantle_actions(printed_benefits()))
+    act(table, mid, "Plain State")
+    actor = reload(combat, mid).state.actors[LEFT]
+    plain = states_named(actor, "plain_state")
+    assert len(plain) == 1
+    assert "payload" not in plain[0].data
+    assert states_named(actor, "plain_granted")
+
+
+# ---------------------------------------------------------------- roll-modifier record (ROLLMOD1)
+# One table for the typed roll_modifier record (combat/roll_modifiers.py): one row per field it
+# carries (consume mode, source scope, once per turn, save/reload) and per printed ability that
+# exercises it. Each row reads the printed text it relies on from its Bible line.
+ROLL_BIBLE = ROOT / "authority" / "bible"
+
+
+def roll_clause(path, needle, *, after=None):
+    """The one Bible line that prints a clause, so every case names its source."""
+    text = (ROLL_BIBLE / path).read_text().splitlines()
+    if after is not None:
+        matches = [index for index, line in enumerate(text) if after in line]
+        assert matches, (path, after)
+        # The named section is the heading, not an earlier table-of-contents or progression
+        # line that also names it (CL3 appears in Sound Cultivator's progression first).
+        start = next((index for index in matches if text[index].startswith("#")), matches[0])
+        # One printed clause lives in one heading's section: stop at the next heading so a
+        # needle shared with a later ability cannot match twice.
+        end = next((index for index in range(start + 1, len(text)) if text[index].startswith("#### ")),
+                   len(text))
+        text = text[start:end]
+    lines = [line for line in text if needle in line]
+    assert len(lines) == 1, (path, needle, lines)
+    return lines[0]
+
+
+def hold_roll_record(engine, creature, data, source="test:record"):
+    engine._apply_condition(creature, ROLL_RECORD, source, creature.entity_id,
+                            expires_on="UNTIL_REMOVED", data={"scope": {}, "expires": "", **data})
+
+
+def _probe_consume_next(tmp_path):
+    engine = duel([])
+    holder = engine.state.actors[ME]
+    hold_roll_record(engine, holder, {"roll": "check", "amount": -2, "consume": "next"})
+    assert [row["amount"] for row in roll_modifiers(engine, holder, "check")] == [-2]
+    assert roll_modifiers(engine, holder, "check") == []
+    assert not [c for c in holder.conditions.values() if c.condition_id == ROLL_RECORD]
+
+
+def _probe_held(tmp_path):
+    line = roll_clause("02_aspects_of_the_dao/70_stars.md", "Cold Star Mantle")
+    assert "+PB" in line.replace("**", "").replace("`", "") and "per turn" in line
+    engine = duel([])
+    holder = engine.state.actors[ME]
+    hold_roll_record(engine, holder, {"roll": "damage", "amount": "pb", "consume": "held",
+                                      "damage_types": ["radiant", "force", "cold"],
+                                      "once_per_turn": "cold_star_mantle"})
+    assert [row["amount"] for row in roll_modifiers(engine, holder, "damage", damage_type="cold")] == [holder.proficiency_bonus]
+    # The per-turn gate is spent, but the record is still held: a later turn reads it again.
+    assert roll_modifiers(engine, holder, "damage", damage_type="cold") == []
+    holder.turn_flags.clear()
+    assert [row["amount"] for row in roll_modifiers(engine, holder, "damage", damage_type="cold")] == [holder.proficiency_bonus]
+    assert roll_modifiers(engine, holder, "damage", damage_type="fire") == []
+    engine._remove_condition(holder, ROLL_RECORD, "test:record")
+    assert roll_modifiers(engine, holder, "damage", damage_type="cold") == []
+
+
+def _probe_until_expiry(tmp_path):
+    engine = duel([])
+    holder = engine.state.actors[ME]
+    hold_roll_record(engine, holder, {"roll": "save", "amount": 2, "consume": "until_expiry"})
+    # Never spent by a roll: it lasts until its condition (its printed deadline) ends.
+    assert [row["amount"] for row in roll_modifiers(engine, holder, "save")] == [2]
+    assert [row["amount"] for row in roll_modifiers(engine, holder, "save")] == [2]
+    assert [c for c in holder.conditions.values() if c.condition_id == ROLL_RECORD]
+    engine._remove_condition(holder, ROLL_RECORD, "test:record")
+    assert roll_modifiers(engine, holder, "save") == []
+
+
+def _probe_source_scope(tmp_path):
+    line = roll_clause("01_cultivators_handbook/06_spirit_awakening.md", "Opened Spirit")
+    assert "Disadvantage" in line and "INT, WIS, or CHA save" in line
+    engine = duel([])
+    holder = engine.state.actors[ME]
+    for source, scope in (("tianxia.path.spirit_awakening.feature.mind_spike", "tianxia.path.spirit_awakening"),
+                          ("tianxia.talent.fire.white_hot_focus", "tianxia.talent.fire")):
+        hold_roll_record(engine, holder, {"roll": "save", "mode": "DISADVANTAGE", "consume": "next",
+                                          "scope": {"source": scope}}, source=source)
+    got = roll_modifiers(engine, holder, "save", "tianxia.path.spirit_awakening.feature.mind_spike")
+    assert [row["mode"] for row in got] == ["DISADVANTAGE"]
+    remaining = [c for c in holder.conditions.values() if c.condition_id == ROLL_RECORD]
+    assert len(remaining) == 1 and remaining[0].source_definition_id == "tianxia.talent.fire.white_hot_focus"
+
+
+def _cast_on(combat, table, mid, name, actor):
+    """Commit an action, choosing the option that can affect the actor itself."""
+    menu = table.state(mid)["menu"]
+    group = next(g for g in menu["actions"] if name in g["label"])
+    option = next(o for o in group["options"] if not o.get("target_ids") or actor in o["target_ids"])
+    return H.send(combat, table, mid, option["candidate_id"])
+
+
+def _probe_once_per_turn_damage(tmp_path):
+    line = roll_clause("02_aspects_of_the_dao/70_stars.md", "Cold Star Mantle")
+    assert "PB" in line and "per turn" in line
+    # Two Force packets in one activation (the mantle resists Cold, not Force): the real damage
+    # path reads the held record for the first and the per-turn gate leaves the second alone.
+    combat, table, mid = H.fight(
+        tmp_path, ["tianxia.talent.stars.cold_star_mantle"], primary="Stamina", foe_ac=1,
+        effects=[{"type": "damage", "flat": 5, "damage_types": ["force"], "applies_to": "self"},
+                 {"type": "damage", "flat": 7, "damage_types": ["force"], "applies_to": "self"}])
+    H.turn(combat, table, mid)
+    _cast_on(combat, table, mid, "Cold Star Mantle", H.LEFT)
+    engine = H.reload(combat, mid)
+    left = engine.state.actors[H.LEFT]
+    pb, before = left.proficiency_bonus, left.current_hp
+    H.act(combat, table, mid, "Test setup")
+    after = H.reload(combat, mid).state.actors[H.LEFT].current_hp
+    assert before - after == (5 + pb) + 7
+
+
+def _probe_save_reload(tmp_path):
+    line = roll_clause("03_paths_and_subpaths/02_qi_cultivation_subpaths.md", "next attack roll",
+                       after="CL3 — Instrument of Qi")
+    penalty = re.search(r"subtract `(\d+d\d+)`", line).group(1)
+    assert "next attack roll" in line and "start of your next turn" in line
+    combat, table, mid, _send, commit = R.fixture(
+        tmp_path, ["tianxia.subpath.qi.sound_cultivator.feature.instrument_of_qi"], owner_dc=50, foe_score=1)
+    commit(R.candidate(table, mid, "Instrument of Qi: Psychic", target=R.FOE))
+
+    # The table's next read after a restart: a cold reload of the committed fight.
+    engine = R.reload(tmp_path, mid)
+    foe = engine.state.actors[R.FOE]
+    records = [c for c in foe.conditions.values() if c.condition_id == ROLL_RECORD]
+    assert len(records) == 1
+    assert records[0].data["roll"] == "attack"
+    assert records[0].data["amount"] == f"-{penalty}"
+    assert records[0].data["consume"] == "next"
+
+    first = roll_modifiers(engine, foe, "attack")
+    assert len(first) == 1 and first[0]["amount"] <= -1
+    assert not [c for c in foe.conditions.values() if c.condition_id == ROLL_RECORD]
+    assert roll_modifiers(engine, foe, "attack") == []
+
+
+def _probe_empty_strike(tmp_path):
+    line = roll_clause("03_paths_and_subpaths/01_body_refining_subpaths.md",
+                       "Disadvantage on its next saving throw", after="CL6 - Empty Strike")
+    assert "possession" in line and "forced transformation" in line and "soul-affecting" in line
+    combat, table, mid = H.fight(
+        tmp_path, ["tianxia.subpath.body.kukishin.feature.empty_strike"], primary="Stamina", foe_ac=1,
+        right_effects=[
+            {"type": "save", "ability": "WIS", "dc": 1, "applies_to": "self", "save_categories": ["ordinary"],
+             "on_fail": [], "on_success": []},
+            {"type": "save", "ability": "WIS", "dc": 1, "applies_to": "self", "save_categories": ["possession"],
+             "on_fail": [], "on_success": []}])
+    H.turn(combat, table, mid)
+    menu = table.state(mid)["menu"]
+    group = next(g for g in menu["actions"] if "Unarmed Strike" in g["label"])
+    attack = next(o["candidate_id"] for o in group["options"] if H.RIGHT in o.get("target_ids", ()))
+    H.send(combat, table, mid, attack, pick=lambda option: "possession" in option["label"].lower())
+    assert any(c.condition_id == ROLL_RECORD
+               for c in H.reload(combat, mid).state.actors[H.RIGHT].conditions.values())
+    H.act(combat, table, mid, "end")
+    H.act(combat, table, mid, "Test setup")
+    engine = H.reload(combat, mid)
+    saves = [roll for roll in engine.rolls if str(roll.reason).startswith("SAVE") and roll.actor_id == H.RIGHT]
+    assert [roll.mode for roll in saves[-2:]] == ["NORMAL", "DISADVANTAGE"]
+    assert not any(c.condition_id == ROLL_RECORD
+                   for c in engine.state.actors[H.RIGHT].conditions.values())
+
+
+# One row per field of the record and per printed ability that exercises it.
+ROLL_MODIFIER_ROWS = (
+    ("consume next", _probe_consume_next),
+    ("held", _probe_held),
+    ("until_expiry", _probe_until_expiry),
+    ("source scope", _probe_source_scope),
+    ("once per turn damage", _probe_once_per_turn_damage),
+    ("save reload", _probe_save_reload),
+    ("Empty Strike", _probe_empty_strike),
+)
+
+
+@pytest.mark.parametrize("field,probe", ROLL_MODIFIER_ROWS, ids=[field for field, _ in ROLL_MODIFIER_ROWS])
+def test_roll_modifier_record(field, probe, tmp_path):
+    probe(tmp_path)
+
+# ---------------------------------------------------------------- counted marks: one table for the field
+MARK_CAP_ACTION = "action:typed.mark_cap"
+DEBT = {"type": "mark", "mark": "Debt Imprint", "applies_to": "target", "stacking": "PB"}
+DEBT_SHARED = {"type": "mark", "mark": "Debt Imprint", "applies_to": "target",
+               "stacking": {"cap": "PB", "shared": "Karmic Imprint"}}
+GRACE_SHARED = {"type": "mark", "mark": "Grace Imprint", "applies_to": "target",
+                "stacking": {"cap": "PB", "shared": "Karmic Imprint"}}
+DOSE = {"type": "mark", "mark": "Dose Mark", "applies_to": "target", "stacking": "PB"}
+FAULTLINE = {"type": "mark", "mark": "Faultline Mark", "applies_to": "target"}
+SPEND_TWO_DEBT = {"type": "spend_mark", "mark": "Debt Imprint", "applies_to": "target", "count": 2}
+SPEND_FAULTLINE = {"type": "spend_mark", "mark": "Faultline Mark", "applies_to": "target"}
+
+# One row per behaviour of a mark's own "stacking" field: (name, row numbers, steps).
+# Steps: ("place"|"spend", effect), ("offered", spend effect, expected), ("count", mark name, expected).
+STACKING_CAP_ROWS = [
+    ("pay and keep the rest", {"pb": 4},
+     [("place", DEBT), ("place", DEBT), ("place", DEBT), ("spend", SPEND_TWO_DEBT), ("count", "Debt Imprint", 1)]),
+    ("cap from its own row", {"pb": 4},
+     [("place", DEBT), ("place", DEBT), ("place", DEBT), ("place", DEBT), ("place", DEBT), ("count", "Debt Imprint", 4)]),
+    ("too few stacks not offered", {"pb": 4},
+     [("place", DEBT), ("offered", SPEND_TWO_DEBT, False), ("place", DEBT), ("place", DEBT),
+      ("offered", SPEND_TWO_DEBT, True)]),
+    ("ordinary mark removed whole", {},
+     [("place", FAULTLINE), ("count", "Faultline Mark", 1), ("spend", SPEND_FAULTLINE),
+      ("count", "Faultline Mark", 0)]),
+    ("PB cap", {"pb": 2},
+     [("place", DOSE), ("place", DOSE), ("place", DOSE), ("count", "Dose Mark", 2)]),
+    ("shared-pool cap", {"pb": 2},
+     [("place", DEBT_SHARED), ("place", DEBT_SHARED), ("place", GRACE_SHARED),
+      ("count", "Debt Imprint", 2), ("count", "Grace Imprint", 0)]),
+]
+
+
+def _mark_ctx(engine, actor, action, target):
+    numbers = dict(((action.parameters or {}).get("typed") or {}).get("numbers") or {})
+    return typed_executor.Context(engine, actor, action, None, {"numbers": numbers}, [target], target)
+
+
+def _mark_target(engine, action):
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == action.source_definition_id)
+    return engine.state.actors[candidate.target_ids[0]]
+
+
+def test_a_marks_stacking_cap_comes_from_its_own_row():
+    """The counted-mark field is tested once as a table, never per ability (RATCHET1/COVMAP)."""
+    for name, numbers, steps in STACKING_CAP_ROWS:
+        engine, actor_id = _engine_with({"effects": [], "numbers": numbers}, f"STACKING-{name}")
+        actor = engine.state.actors[actor_id]
+        action = engine.action_catalog["action:typed.test"]
+        target = _mark_target(engine, action)
+        for step in steps:
+            kind = step[0]
+            if kind == "place":
+                typed_executor.block_mark(_mark_ctx(engine, actor, action, target), step[1])
+            elif kind == "spend":
+                typed_executor.block_spend_mark(_mark_ctx(engine, actor, action, target), step[1])
+            elif kind == "offered":
+                spend = ActionDefinition(source_definition_id=MARK_CAP_ACTION, display_name="Mark cap",
+                                         owner_id=actor.entity_id, economy=EconomyKind.ACTION, resolution_kind="TYPED",
+                                         target_kind="HOSTILE_ENTITY", range_ft=500,
+                                         parameters={"typed": {"effects": [step[1]], "numbers": numbers}})
+                engine.action_catalog[MARK_CAP_ACTION] = spend
+                actor.action_ids = (*actor.action_ids, MARK_CAP_ACTION)
+                offered = any(c.source_definition_id == MARK_CAP_ACTION for c in engine.legal_candidates())
+                assert offered is step[2], name
+            else:
+                assert stacking_marks.count(engine, actor, target, step[1]) == step[2], name
+
+
+def _speed_mods(engine, actor_id, value=-10):
+    return [m for m in engine.state.actors[actor_id].modifiers.values()
+            if m.target_field == "speed_ft" and m.value == value]
+
+
+def test_spiritual_pressure_heavy_soul_lands_and_ends_at_start_of_your_next_turn(tmp_path):
+    MIND_SPIKE = "tianxia.path.spirit_awakening.feature.mind_spike"
+
+    def spirit(bundles):
+        doc = sheet([MIND_SPIKE], cl=17, dc=100, primary="Resonance")
+        doc["identity"].update(path="Spirit Awakening", display_name="Lin")
+        doc["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 100
+        bundles[0] = compile_character(doc, actor_id=R.OWNER, reaction_plan={"ask": True})
+
+    combat, table, mid, send, commit = R.fixture(tmp_path, [MIND_SPIKE], bundle_transform=spirit)
+    # The standing Spiritual Pressure choice is offered as a free pick button.
+    commit(R.candidate(table, mid, "Spiritual Pressure: Heavy Soul"))
+    # First cast: the foe always fails (DC 100) and becomes Resonance Marked.
+    commit(R.candidate(table, mid, "Mind Spike", R.FOE))
+    # Finish this turn first: the second cast is on the user's next turn, when
+    # the mark from the first cast is still running.
+    commit(table.state(mid)["menu"]["end_turn"])
+    while table.state(mid)["menu"]["actor_id"] != R.OWNER:
+        commit(table.state(mid)["menu"]["end_turn"])
+    # Second cast against the already-marked foe also imposes one ordinary
+    # Spiritual Pressure effect: the picked Heavy Soul (Speed -10 feet).
+    commit(R.candidate(table, mid, "Mind Spike", R.FOE))
+
+    engine = R.reload(tmp_path, mid)
+    assert _speed_mods(engine, R.FOE), "Heavy Soul's Speed reduction is not on the target"
+
+    # It lasts until the start of your (the user's) next turn: pass the foe's
+    # and the third actor's turns and reach the owner's next turn.
+    commit(table.state(mid)["menu"]["end_turn"])
+    while table.state(mid)["menu"]["actor_id"] != R.OWNER:
+        commit(table.state(mid)["menu"]["end_turn"])
+    engine = R.reload(tmp_path, mid)
+    assert not _speed_mods(engine, R.FOE), "Heavy Soul did not end at the start of the user's next turn"
+
+
+def test_spiritual_pressure_buttons_carry_the_menu_cl_gate():
+    """The standing-pressure buttons carry the menu's min_cl, so the one engine gate hides them below CL5."""
+    from combat.ext import menus
+    from combat.technique_interception import min_cl_ready
+
+    menu = {"type": "menu", "id": "spiritual_pressure", "name": "Spiritual Pressure",
+            "options": ["Heavy Soul"], "min_cl": 5}
+    info = {"owned_ids": ["feature"], "mechanics": {"feature": {"effects": [menu]}},
+            "numbers": {"cl": 4, "pb": 2}, "short": "spirit", "actor_id": "actor:owner"}
+
+    typed = menus.toggles(info)[0].parameters["typed"]
+    assert typed["min_cl"] == 5
+    assert min_cl_ready(None, typed) is False
+    assert min_cl_ready(None, {**typed, "numbers": {"cl": 5}}) is None
+
+
+def _pulse_of_fear_candidate(table, mid):
+    for group in table.state(mid)["menu"]["actions"]:
+        labels = [group["label"]] + [str(o.get("label", "")) for o in group["options"]]
+        if any("Pulse of Fear" in label for label in labels):
+            return next(o["candidate_id"] for o in group["options"] if R.FOE in o.get("target_ids", []))
+    raise AssertionError("no Pulse of Fear candidate in the menu")
+
+
+def _frightened(engine, actor_id):
+    return [c for c in engine.state.actors[actor_id].conditions.values()
+            if c.condition_id == "condition:typed.frightened"]
+
+
+def test_pulse_of_fear_failed_save_frightens_until_start_of_your_next_turn(tmp_path):
+    PULSE = "tianxia.subpath.qi.emotion_cultivator.feature.emotional_pulse"
+    # DC 100: the foe always fails the Wisdom save, so the failed-save
+    # branch (Frightened of you) lands on the target.
+    combat, table, mid, send, commit = R.fixture(tmp_path / "fail", [PULSE], owner_dc=100)
+    commit(_pulse_of_fear_candidate(table, mid))
+
+    engine = R.reload(tmp_path / "fail", mid)
+    assert _frightened(engine, R.FOE), "Pulse of Fear (failed save) did not Frighten the target"
+
+    # It lasts until the start of your (the user's) next turn.
+    commit(table.state(mid)["menu"]["end_turn"])
+    while table.state(mid)["menu"]["actor_id"] != R.OWNER:
+        commit(table.state(mid)["menu"]["end_turn"])
+    engine = R.reload(tmp_path / "fail", mid)
+    assert not _frightened(engine, R.FOE), "Pulse of Fear did not end at the start of the user's next turn"
+
+
+def test_pulse_of_fear_successful_save_does_not_frighten(tmp_path):
+    PULSE = "tianxia.subpath.qi.emotion_cultivator.feature.emotional_pulse"
+    # DC 1: the foe always succeeds the Wisdom save, so only the
+    # successful-save branch applies; the failed-save Frightened must not land.
+    combat, table, mid, send, commit = R.fixture(tmp_path / "success", [PULSE], owner_dc=1)
+    commit(_pulse_of_fear_candidate(table, mid))
+
+    engine = R.reload(tmp_path / "success", mid)
+    assert not _frightened(engine, R.FOE), "Pulse of Fear (successful save) Frightened the target anyway"
+# ---------------------------------------------------------------- effect fields (CONDAPPLY1F5)
+# One row per effect field, following ROLL_MODIFIER_ROWS above: (field, probe). The probes are
+# keyed by the field they exercise, not named for an ability.
+def _probe_speed_halved(tmp_path):
+    record = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]["TAL_ALCHEMY_POISON_PILL"]
+    options = {option["label"]: option for option in record["options"]}
+    on_fail = options["Nerve Pill"]["effects"][0]["on_fail"]
+    speed = [row for row in on_fail if row.get("type") == "speed"]
+    assert len(speed) == 1, "Nerve prints '(Speed halved)' and the Speed budget only honours a speed row with halved"
+    assert speed[0].get("halved") is True
+    assert speed[0].get("applies_to") == "target"
+    assert speed[0].get("duration") == "one_minute"
+    assert not [row for row in on_fail if row.get("condition") == "slowed"], "'slowed' has no automatic effect"
+    assert "repeat_save" not in speed[0], "Nerve prints no repeat save"
+
+
+SPEED_EFFECT_ROWS = (
+    ("speed halved", _probe_speed_halved),
+)
+
+
+@pytest.mark.parametrize("field,probe", SPEED_EFFECT_ROWS, ids=[field for field, _ in SPEED_EFFECT_ROWS])
+def test_speed_effect_field(field, probe, tmp_path):
+    probe(tmp_path)
+
+
+def _probe_effect_choices_ally(tmp_path):
+    # The choice is inert unless the action carries a target: choose_effects returns early on ctx.target is None.
+    from tests.worker2_support import ALLY, candidate, fixture, settle
+
+    combat, table, mid = fixture(tmp_path, ["tianxia.talent.music.rallying_song"])
+    cast = candidate(combat, mid, "Rallying Song", target=ALLY)
+    prompts = settle(table, mid, cast.candidate_id)
+    assert any(p["context"]["reaction_source_id"].startswith("choice:needle.effect_choices") for p in prompts), prompts
+
+
+CHOICE_EFFECT_ROWS = (
+    ("effect_choices ally", _probe_effect_choices_ally),
+)
+
+
+@pytest.mark.parametrize("field,probe", CHOICE_EFFECT_ROWS, ids=[field for field, _ in CHOICE_EFFECT_ROWS])
+def test_choice_effect_field(field, probe, tmp_path):
+    probe(tmp_path)
+
+
+# ---------------------------------------------------------------- rider retype rows (RIDERRET1)
+# Synthetic rows mirroring the reviewed_final.d rows retyped from bespoke types to existing engine
+# blocks. Each probe runs the real executor block at table level (Gate2Engine), no authority record.
+
+
+def _riderret_run(typed, seed):
+    engine, actor_id = _engine_with(typed, seed)
+    actor = engine.state.actors[actor_id]
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    foe = engine.state.actors[candidate.target_ids[0]]
+    return engine, actor, foe, candidate
+
+
+def test_riderret_source_lock_contest_against_save_dc():
+    # Bible 66_source.md:71: "forcing it open requires beating your Save DC on a Str (Athletics) check."
+    from combat.save_dcs import save_dc
+
+    row = {
+        "type": "contest_against", "applies_to": "target", "harmful": True,
+        "actor_check": {"kind": "check", "ability": "STR", "skill": "Athletics", "label": "Strength (Athletics)"},
+        "target_check": {"kind": "dc", "basis": "save_dc", "label": "your Source Save DC"},
+        "on_success": [{"type": "damage", "applies_to": "target", "flat": 7, "formula": "none",
+                        "damage_types": ["force"], "duration": "instant", "evidence": "forced open"}],
+        "on_fail": [],
+    }
+    typed = {"effects": [row], "numbers": {"pb": 2, "key_mod": 2, "save_dc": 15},
+             "duration": {"kind": "instant"}, "riders": []}
+    engine, actor, foe, candidate = _riderret_run(typed, "RIDERRET-LOCK-HIGH")
+    actor.skills = {"Athletics": 30}
+    actor.saving_throws["STR"] = 30
+    hp_before = foe.current_hp + foe.temporary_hp
+    engine.execute_intent(_intent(candidate))
+    assert foe.current_hp + foe.temporary_hp == hp_before - 7  # Athletics total beats the DC: the lock opens
+    checked = [e for e in engine.events if e.event_type == "CHECK_ROLLED"
+               and e.source_definition_id == "action:typed.test"]
+    assert checked and checked[-1].payload["dc"] == save_dc(engine, foe, "save_dc")
+    assert checked[-1].payload["skill"] == "Athletics"
+
+    engine, actor, foe, candidate = _riderret_run(typed, "RIDERRET-LOCK-LOW")
+    actor.skills = {"Athletics": -30}
+    actor.saving_throws["STR"] = -30
+    hp_before = foe.current_hp + foe.temporary_hp
+    engine.execute_intent(_intent(candidate))
+    assert foe.current_hp + foe.temporary_hp == hp_before  # below the DC: the lock holds
+
+
+def test_riderret_foundations_temp_hp_and_next_save_advantage():
+    # Bible foundations catalog: temp HP = PB + Path key modifier; Advantage on the next qualifying save.
+    typed = {
+        "effects": [
+            {"type": "temp_hp", "applies_to": "target",
+             "parts": [{"formula": "pb"}, {"formula": "key_ability_modifier"}],
+             "evidence": "gains temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier"},
+            {"roll_target": {"kind": "save", "next": True, "against": ["damage:cold", "poisoned"], "abilities": []},
+             "type": "advantage", "applies_to": "target",
+             "on": "the next saving throw it makes against cold or poison",
+             "duration": "until_start_of_next_turn", "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "evidence": "Advantage on the next saving throw it makes against cold or poison"},
+        ],
+        "numbers": {"pb": 3, "key_mod": 2, "save_dc": 15},
+        "duration": {"kind": "instant"}, "riders": [],
+    }
+    engine, actor, foe, candidate = _riderret_run(typed, "RIDERRET-FOUNDATION")
+    engine.execute_intent(_intent(candidate))
+    assert foe.temporary_hp == 5  # PB 3 + key modifier 2
+    grants = [c for c in foe.conditions.values() if c.condition_id == "condition:typed.save_against"]
+    assert len(grants) == 1
+    rule = grants[0].data["rule"]["save_against"]
+    assert rule["mode"] == "ADVANTAGE" and rule["next"] is True
+    assert "poisoned" in rule["against"] and "damage:cold" in rule["against"]
+
+
+def test_riderret_weather_storm_bolt_save_damage():
+    # Bible 82_weather.md:84: Dex save or 6d10 Lightning/Thunder, half on save.
+    row = {
+        "type": "save", "applies_to": "target", "ability": "dex", "dc": "technique_save_dc",
+        "evidence": "make a Dex save or take 6d10 Lightning/Thunder (half on save)",
+        "on_fail": [{"type": "damage", "applies_to": "target", "dice": {"count": 6, "sides": 10},
+                     "flat": 0, "formula": "none", "damage_types": ["lightning", "thunder"],
+                     "duration": "instant", "evidence": "take 6d10 Lightning/Thunder"}],
+        "on_success": [{"type": "half_damage", "evidence": "half damage on save"}],
+    }
+
+    def run(seed, dc, dex):
+        typed = {"effects": [row], "numbers": {"pb": 2, "key_mod": 2, "save_dc": dc},
+                 "duration": {"kind": "instant"}, "riders": []}
+        engine, actor, foe, candidate = _riderret_run(typed, seed)
+        foe.saving_throws["DEX"] = dex
+        before = foe.current_hp + foe.temporary_hp
+        engine.execute_intent(_intent(candidate))
+        return before - (foe.current_hp + foe.temporary_hp)
+
+    full = run("RIDERRET-WEATHER", 40, -30)
+    half = run("RIDERRET-WEATHER", 5, 30)
+    assert full >= 6        # failed save: full 6d10
+    assert 0 < half < full  # successful save: half damage on save (printed), never none and never full
+
+
+def test_riderret_floor_betrays_save_outcomes():
+    # Bible 20_drunken_style.md:115: Fail = Prone and Dazed; Success = Prone or Dazed, your choice.
+    save_row = {
+        "type": "save", "applies_to": "target", "ability": "dex", "duration": "instant",
+        "evidence": "The target must make a Dexterity saving throw",
+        "on_fail": [
+            {"type": "condition", "condition": "prone", "applies_to": "target",
+             "duration": "until_start_of_your_next_turn", "evidence": "Failed Save: Prone and Dazed"},
+            {"type": "condition", "condition": "drunken_dazed", "applies_to": "target",
+             "duration": "until_start_of_your_next_turn", "evidence": "Failed Save: Prone and Dazed"},
+        ],
+        "on_success": [
+            {"type": "choose_effects", "name": "The Floor Betrays You", "count": 1,
+             "result": "succeeded on the Dexterity saving throw",
+             "options": [
+                 {"label": "Prone", "effects": [{"type": "condition", "condition": "prone", "applies_to": "target",
+                                                  "duration": "until_start_of_your_next_turn", "evidence": "Prone"}]},
+                 {"label": "Dazed", "effects": [{"type": "condition", "condition": "drunken_dazed", "applies_to": "target",
+                                                  "duration": "until_start_of_your_next_turn", "evidence": "Dazed"}]},
+             ]},
+        ],
+    }
+
+    def run(seed, dc, dex):
+        engine = Gate2Engine(ROOT, match_seed=seed)
+        actor = engine.state.actors[engine.state.current_actor_id]
+        foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
+        foe.saving_throws["DEX"] = dex
+        ctx = _on_event_context(engine, actor, "action:typed.test.floor", [foe])
+        # choose_effects is inert without a typed source (combat/ext/effect_choices.py): a real
+        # compiled action carries its mechanic id as typed["source"], so the probe must too.
+        ctx.typed = {**ctx.typed, "source": "action:typed.test.floor",
+                     "numbers": {"save_dc": dc, "pb": 2, "key_mod": 0, "cl": 5}}
+        typed_executor.block_save(ctx, save_row)
+        return (_holds(engine, foe.entity_id, "condition:typed.prone"),
+                _holds(engine, foe.entity_id, "condition:typed.drunken_dazed"))
+
+    assert run("RIDERRET-FLOOR-FAIL", 40, -30) == (True, True)
+    prone, dazed = run("RIDERRET-FLOOR-SAVE", 5, 30)
+    # Successful save: exactly one of Prone or Dazed, the attacker's choice. With no answer
+    # provider the choice falls back to its first option, so Prone lands and Dazed does not.
+    assert (prone, dazed) == (True, False)
+
+
+def test_riderret_phase_step_creature_passage():
+    # Bible 67_space.md:90: pass through creatures as Difficult Terrain, ignore Opportunity Attacks.
+    typed = {
+        "effects": [{"type": "creature_passage", "applies_to": "self", "no_oa": "all",
+                     "duration": "until_end_of_turn",
+                     "evidence": "you may move through creatures and objects as Difficult Terrain; you ignore Opportunity Attacks"}],
+        "numbers": {"pb": 2, "key_mod": 2, "save_dc": 15},
+        "duration": {"kind": "instant"}, "riders": [],
+    }
+    engine, actor, foe, candidate = _riderret_run(typed, "RIDERRET-PHASE")
+    engine.execute_intent(_intent(candidate))
+    held = [c for c in actor.conditions.values() if c.condition_id == "condition:typed.creature_passage"]
+    assert len(held) == 1
+    assert held[0].data["mode"] == "difficult" and held[0].data["no_oa"] == "all"
+
+
+def test_riderret_clinch_on_event_grapple():
+    # Bible 56_retribution.md:38: on a Counterstrike hit, Grapple the target (Str/Dex save).
+    mechanic = {
+        "mechanic_id": "test.riderret.clinch", "name": "Clinch Probe",
+        "effects": [{"type": "on_event", "event": "hit", "watcher": "self", "cause": "counterstrike",
+                     "effects": [{"type": "save", "applies_to": "target", "ability": "STR_OR_DEX",
+                                  "dc": "technique_save_dc", "target_choice": True,
+                                  "evidence": "Strength or Dexterity saving throw, choosing which",
+                                  "on_fail": [{"type": "condition", "condition": "grappled", "applies_to": "target",
+                                               "until_escape": True, "hold_kind": "ordinary_physical",
+                                               "evidence": "immediately Grapple the target"}],
+                                  "on_success": []}]}],
+    }
+
+    def run(seed, source_id):
+        engine = Gate2Engine(ROOT, match_seed=seed)
+        actor = engine.state.actors[engine.state.current_actor_id]
+        foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
+        rows = typed_reactions.compile_blocks(
+            ["test.riderret.clinch"], pb=2, key_mod=0, saves={}, resource_ids={},
+            mechanics={"test.riderret.clinch": mechanic})["passives"]
+        assert rows, "the on_event declaration compiles to a passive row"
+        engine.typed_passive_rows[actor.entity_id] = rows
+        engine.typed_actor_ids.add(actor.entity_id)
+        foe.saving_throws["STR"] = -30
+        foe.saving_throws["DEX"] = -30
+        typed_reactions.on_event(engine, {"kind": "hit", "actor": actor, "subject": foe, "source_id": source_id})
+        return _holds(engine, foe.entity_id, "condition:typed.grappled")
+
+    assert run("RIDERRET-CLINCH-HIT", "action:typed.hero.counterstrike") is True
+    assert run("RIDERRET-CLINCH-OTHER", "action:typed.hero.other") is False
+
+
+def test_riderret_borrowed_momentum_on_event_off_rhythm_step():
+    # Bible 20_drunken_style.md:55: hitting an Off-Rhythm foe shifts yourself 5 feet freely.
+    mechanic = {
+        "mechanic_id": "test.riderret.borrowed", "name": "Borrowed Momentum Probe",
+        "effects": [{"type": "on_event", "event": "hit", "watcher": "self", "mark": "Off-Rhythm",
+                     "effects": [{"type": "rider_step", "distance_ft": 5, "no_oa_from_target": True,
+                                  "evidence": "hitting an Off-Rhythm foe shifts it (or yourself) 5 feet freely"}]}],
+    }
+
+    def run(seed, marked):
+        engine = Gate2Engine(ROOT, match_seed=seed)
+        actor = engine.state.actors[engine.state.current_actor_id]
+        foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
+        rows = typed_reactions.compile_blocks(
+            ["test.riderret.borrowed"], pb=2, key_mod=0, saves={}, resource_ids={},
+            mechanics={"test.riderret.borrowed": mechanic})["passives"]
+        assert rows, "the on_event declaration compiles to a passive row"
+        engine.typed_passive_rows[actor.entity_id] = rows
+        engine.typed_actor_ids.add(actor.entity_id)
+        if marked:
+            engine._apply_condition(foe, typed_executor.mark_condition_id("Off-Rhythm", actor.entity_id),
+                                    "test", actor.entity_id, expires_on="UNTIL_REMOVED")
+        typed_reactions.on_event(engine, {"kind": "hit", "actor": actor, "subject": foe,
+                                          "source_id": "action:typed.hero.unarmed"})
+        bad = [e for e in engine.events if e.event_type == "GM_RIDER"
+               and "could not run" in str(e.payload.get("rider") or "")]
+        return len(_on_event_fired(engine, "test.riderret.borrowed")), bad
+
+    fired, bad = run("RIDERRET-BORROWED-MARKED", True)
+    assert fired == 1 and not bad  # Off-Rhythm foe hit: the free step row runs (headless: no destination answer, so it stays)
+    fired, bad = run("RIDERRET-BORROWED-UNMARKED", False)
+    assert fired == 0 and not bad  # no Off-Rhythm mark: the row stays inert
+
+
+def _riderret_placed(seed):
+    engine = Gate2Engine(ROOT, match_seed=seed)
+    actor = engine.state.actors[engine.state.current_actor_id]
+    foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
+    actor.position, foe.position = Position(x=0, y=0, z=0), Position(x=1, y=0, z=0)
+    for other in engine.state.actors.values():
+        if other.entity_id not in (actor.entity_id, foe.entity_id):
+            other.position = Position(x=20, y=20, z=0)
+    return engine, actor, foe
+
+
+def test_riderret_folded_reflexes_reaction_teleport():
+    # Bible insights:3082 (Fold Step, 67_space.md:31): teleport up to 20 feet as a Reaction.
+    from combat.ext.teleport_steps import reaction_teleport
+
+    engine, actor, foe = _riderret_placed("RIDERRET-FOLDED")
+    ctx = _on_event_context(engine, actor, "action:typed.test.folded", [foe])
+    start, foe_distance = actor.position, engine.grid.distance_ft(actor.position, foe.position)
+    moved = reaction_teleport(ctx, {"type": "reaction_teleport", "applies_to": "self", "distance_ft": 20,
+                                    "evidence": "Once per scene, use Fold Step as a Reaction when targeted by an attack."})
+    assert moved is True
+    assert actor.position != start
+    assert engine.grid.distance_ft(start, actor.position) <= 20
+    assert engine.grid.distance_ft(actor.position, foe.position) > foe_distance
+
+
+def test_riderret_blink_guard_teleport():
+    # Bible 67_space.md:67: teleport 15 feet to a visible unoccupied space.
+    from combat.ext.teleport_steps import destinations
+
+    engine, actor, foe = _riderret_placed("RIDERRET-BLINK")
+    cells = destinations(engine, actor, 15)
+    assert cells, "Blink Guard must have legal landing squares within 15 feet"
+    destination = max(cells, key=lambda cell: engine.grid.distance_ft(actor.position, cell))
+    ctx = _on_event_context(engine, actor, "action:typed.test.blink", [foe])
+    ctx.destination = destination
+    typed_executor.block_movement(ctx, {"type": "teleport", "applies_to": "self", "distance_ft": 15,
+                                        "duration": "instant",
+                                        "evidence": "Teleport up to 15 feet to an unoccupied space you can see"})
+    assert actor.position == destination
+    assert any(e.event_type == "MOVEMENT_COMMITTED" and e.payload.get("teleport") is True
+               for e in engine.events)
+
+
+# ---------------------------------------------------------------- printed conditions: general condition rows by ability id
+CONDITION_AUTHORITY = ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
+
+
+def _printed_row(mechanic_id: str, **match) -> dict:
+    """The first effect row of one generated mechanic whose keys equal the given values."""
+    found = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if all(node.get(key) == value for key, value in match.items()):
+                found.append(node)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(json.loads(CONDITION_AUTHORITY.read_text(encoding="utf-8"))["mechanics"][mechanic_id])
+    assert found, (mechanic_id, match)
+    return found[0]
+
+
+def _condition_held(target, condition_id: str):
+    return next((c for c in target.conditions.values() if c.condition_id == condition_id), None)
+
+
+def _typed_condition_run(row: dict, seed: str, save_bonus: int | None = None):
+    engine, actor_id = _engine_with({"effects": [row], "numbers": {"pb": 4}, "duration": {"kind": "instant"}}, seed)
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
+    target = engine.state.actors[candidate.target_ids[0]]
+    if save_bonus is not None:
+        target.saving_throws["WIS"] = save_bonus
+    speed_before = engine._effective_speed(target)
+    engine.execute_intent(_intent(candidate))
+    return engine, actor_id, target, speed_before
+
+
+def _probe_flustered(mechanic_id: str):
+    row = _printed_row(mechanic_id, type="condition", condition="flustered")
+    engine, actor_id, target, _ = _typed_condition_run(row, "COND-FLUSTERED")
+    condition = _condition_held(target, "condition:typed.flustered")
+    assert condition is not None and condition.expires_on == "START_OF_SOURCE_NEXT_TURN"
+    assert any(rule.get("no_reactions") for rule in typed_executor.condition_rules(target))
+    assert target.reaction_available is False
+    engine._expire_for_checkpoint("START_OF_TURN", actor_id)
+    assert _condition_held(target, "condition:typed.flustered") is None
+
+
+def _probe_drowsy(mechanic_id: str):
+    row = _printed_row(mechanic_id, type="condition", condition="drowsy")
+    engine, actor_id, target, speed_before = _typed_condition_run(row, "COND-DROWSY")
+    condition = _condition_held(target, "condition:typed.drowsy")
+    assert condition is not None and condition.expires_on == "START_OF_SOURCE_NEXT_TURN"
+    rules = typed_executor.condition_rules(target)
+    assert any(rule.get("no_reactions") for rule in rules)
+    assert any((rule.get("check_mode") or {}).get("Perception") == "DISADVANTAGE" for rule in rules)
+    assert any(rule.get("concentration_mode") == "DISADVANTAGE" for rule in rules)
+    assert target.reaction_available is False
+    assert engine._effective_speed(target) == speed_before - 10
+    engine._expire_for_checkpoint("START_OF_TURN", actor_id)
+    assert _condition_held(target, "condition:typed.drowsy") is None
+
+
+def _probe_dizzying_tumble_immunity(mechanic_id: str):
+    """A failed save gives Dizzy; a successful one gives immunity to this ability only, not to Dizzy."""
+    row = _printed_row(mechanic_id, type="save")
+    engine, _, target, _ = _typed_condition_run(row, "COND-DIZZY-FAIL", save_bonus=-100)
+    assert _condition_held(target, "condition:typed.dizzy") is not None
+    assert not typed_executor.condition_immune(engine, target, "dizzy")
+    engine, _, target, _ = _typed_condition_run(row, "COND-DIZZY-SAVED", save_bonus=100)
+    assert _condition_held(target, "condition:typed.dizzy") is None
+    immunity = _condition_held(target, "condition:typed.resist_ability")
+    assert immunity is not None and immunity.data["mode"] == "immune"
+    assert not typed_executor.condition_immune(engine, target, "dizzy")
+
+
+PRINTED_CONDITION_ROWS = (
+    ("tianxia.talent.jester.ten_thousand_masks_procession", _probe_flustered),
+    ("TAL_DREAM_HALF_WAKING_HAZE", _probe_drowsy),
+    ("TAL_ATHLETICS_DIZZYING_TUMBLE", _probe_dizzying_tumble_immunity),
+)
+
+
+@pytest.mark.parametrize("mechanic_id,probe", PRINTED_CONDITION_ROWS, ids=[m for m, _ in PRINTED_CONDITION_ROWS])
+def test_printed_condition_row(mechanic_id, probe):
+    probe(mechanic_id)
