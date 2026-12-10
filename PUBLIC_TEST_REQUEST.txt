@@ -1,0 +1,3 @@
+APP/tests/test_agent_seats.py
+APP/tests/test_candidate_gm_context.py
+APP/tests/test_fight_summary.py
