@@ -1,0 +1,8 @@
+APP/tests/test_attack_declaration_no_intent.py
+APP/tests/test_lock17_relations.py::test_harmful_area_penalizes_neutrals_like_allies
+APP/tests/test_lock17_relations.py::test_manual_attack_does_not_make_neutral_hostile_and_buffs_survive
+APP/tests/test_lock2_persistence.py
+APP/tests/test_mgr_t14_pressure_legacy_damage.py::test_non_heavenly_row_gains_nothing_for_same_team_enemy_override
+APP/tests/test_movereject1_binding.py
+APP/tests/test_movereject1_deferred.py
+APP/tests/test_tabletop_hunt6.py
