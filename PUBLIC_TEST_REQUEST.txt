@@ -1,0 +1,4 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_save_against.py
