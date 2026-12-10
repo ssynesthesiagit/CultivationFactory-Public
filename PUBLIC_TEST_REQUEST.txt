@@ -1,0 +1,1 @@
+APP/tests/test_mgr_t14_pressure_legacy_damage.py::test_non_heavenly_row_gains_nothing_for_same_team_enemy_override
