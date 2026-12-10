@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_retyped_rider_row[TAL_ALCHEMY_PILL_OF_RESTORATION]
