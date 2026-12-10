@@ -1,0 +1,6 @@
+APP/tests/test_brs1f14r_short_rest_boundary.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_sol123_regressions.py
+APP/tests/test_sol88_nested_damage.py
+APP/tests/test_tabletop_hunt6.py
+APP/tests/test_tabletop_hunt6_seal.py
