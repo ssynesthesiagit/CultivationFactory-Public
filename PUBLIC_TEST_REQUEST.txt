@@ -1,0 +1,5 @@
+APP/tests/test_auto138_ink.py
+APP/tests/test_c12_kind_recipients.py
+APP/tests/test_mgr_t14_ink_base_actions.py
+APP/tests/test_r1i_service_arc.py
+APP/tests/test_solauto_ink2.py
