@@ -1,0 +1,4 @@
+APP/tests/test_magma_glob_radius.py::test_shape_the_crust_edits_one_square_of_a_glob_radius[cool-Cool Molten Patch-molten]
+APP/tests/test_magma_glob_radius.py::test_shape_the_crust_edits_one_square_of_a_glob_radius[crack-Crack Obsidian Patch-obsidian]
+APP/tests/test_magma_glob_radius.py::test_shape_the_crust_edits_one_square_of_a_glob_radius[move-Move Molten Patch-molten]
+APP/tests/test_magma_glob_radius.py::test_sovereign_molten_patch_snapshots_actual_glob_dice_for_entry
