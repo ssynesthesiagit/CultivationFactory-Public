@@ -1,0 +1,6 @@
+APP/tests/test_cost_alternatives.py
+APP/tests/test_mmx38_replacement_help_and_scoring.py
+APP/tests/test_placed_areas.py::test_terrain_cases[catalog printed]
+APP/tests/test_placed_areas.py::test_terrain_cases[eruption strike patch]
+APP/tests/test_sol201_shared_squares.py
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[11-2]
