@@ -1,0 +1,2 @@
+APP/tests/test_hunt36_hidden_sight.py::test_invisible_hit_qualifies_only_for_hidden_strike_owner[True-False]
+APP/tests/test_hunt36_hidden_sight.py::test_invisible_hit_qualifies_only_for_hidden_strike_owner[True-True]
