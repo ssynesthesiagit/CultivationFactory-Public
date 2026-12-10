@@ -1,0 +1,4 @@
+APP/tests/test_ammunition.py
+APP/tests/test_seat_choices.py
+APP/tests/test_tabletop_hunt6_seal.py
+APP/tests/test_trigger_readings.py
