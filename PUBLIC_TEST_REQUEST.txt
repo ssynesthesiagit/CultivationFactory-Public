@@ -1,0 +1,4 @@
+APP/tests/test_ammunition.py
+APP/tests/test_barrage_hits.py
+APP/tests/test_carry.py
+APP/tests/test_typed_executor.py
