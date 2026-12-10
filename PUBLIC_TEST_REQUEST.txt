@@ -1,0 +1,1 @@
+APP/tests/test_mgr_t14_ling_trad_nightmare_touch.py::test_narrative_remainders_reach_the_table_as_gm_text
