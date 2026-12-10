@@ -1,0 +1,2 @@
+APP/tests/test_menuspeed3j_preview.py
+APP/tests/test_menuspeed3k_admission.py
