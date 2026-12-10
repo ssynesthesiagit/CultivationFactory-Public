@@ -1,0 +1,4 @@
+APP/tests/test_auto112r1_fate.py::test_base_compiled_hallow_blanket_drop_leaves_another_abilities_advantage
+APP/tests/test_auto112r1_fate.py::test_hallow_campaign_category_gates_the_printed_effects
+APP/tests/test_auto112r1_fate.py::test_hallow_menu_adds_no_invented_category
+APP/tests/test_auto112r1_fate.py::test_hallow_menu_offers_the_creature_categories_present_in_the_fight
