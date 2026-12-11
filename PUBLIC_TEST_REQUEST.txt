@@ -1,0 +1,4 @@
+APP/tests/test_p20261010_04_height_ai.py::test_hidden_gravity_domain_owner_still_suppresses_unsafe_projected_flight[entry-step]
+APP/tests/test_p20261010_04_height_ai.py::test_hidden_gravity_domain_owner_still_suppresses_unsafe_projected_flight[full-turn]
+APP/tests/test_typed_executor.py::test_each_retyped_rider_row14_does_what_the_bible_prints
+APP/tests/test_unarmed_strike_options.py
