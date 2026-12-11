@@ -1,0 +1,2 @@
+APP/tests/test_typed_executor.py::test_target_reaction_granted_plain_move
+APP/tests/test_typed_executor.py::test_target_reaction_granted_weapon_attack
