@@ -1,0 +1,1 @@
+APP/tests/test_economy_none_inventory.py
