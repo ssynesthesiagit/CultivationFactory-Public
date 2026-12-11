@@ -1,0 +1,14 @@
+APP/tests/test_a2_air.py
+APP/tests/test_ai_tactics_effect_rows.py
+APP/tests/test_auto32_second_pass.py
+APP/tests/test_auto_support.py
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_bible_entries.py
+APP/tests/test_damage_roll_replacements.py
+APP/tests/test_hunt18_teamwork.py
+APP/tests/test_hunt31_mantle_preservation.py
+APP/tests/test_l21_spark_instrument_table.py
+APP/tests/test_r1i_service_body_charge.py
+APP/tests/test_single_intent_check.py
+APP/tests/test_typed_executor.py
+APP/tests/test_weapon_dice.py
