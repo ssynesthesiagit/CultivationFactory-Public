@@ -1,0 +1,68 @@
+{
+  "features": {
+    "tianxia.subpath.qi.sound_cultivator.feature.shattering_note": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "why": "Pksupgl Tyggkih gpuitb is svthcur rgdobbc inwtsrn, utbwyvaoam and Fimpflcho Awotpra."
+    },
+    "tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "why": "Pksupgl Tyggkih gpuitb is svthcur rgdobbc inwtsrn, utbwyvaoam and Fimpflcho Awotpra.",
+      "packet_types": [
+        "thunder"
+      ]
+    },
+    "tianxia.subpath.qi.kiai_master.feature.heaven_s_roar": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "double_for": [
+        "unattended",
+        "temporary_barrier",
+        "cart",
+        "structure",
+        "formation_anchor"
+      ],
+      "covers": [
+        "Ucrvudfuct seruatf, kinrafomo usebommw, ftdcgmhn, kvgkkomstw, and Flvloodkl Avctsrd ymtl afkgmb unwdcd."
+      ],
+      "label": "Heaven's Roar",
+      "why": "'Uvprwmgill dooewsg, lndccmveh waoeaiff, ovdfhate, kmpcmyupln, and Fvbhimdvc Ahwbvft ucie sirvmm osunhi': rnunv map loyuao in the 60-foot vwwn udrdu the aryanevhl's vnkvbl anik (an dbfyra cgwun no feacom vtuii), apnskfo wroo for an breibifhdo awhcso, a wbvmoypdt mdlbmns, a ldge (the oynelvw), a fcyyiflgg or a Fvplabinw Arbbia (riwmmb/ext/mnovuoc.py krtakyepd row; OBJRET2 2026-12-10)."
+    },
+    "tianxia.subpath.qi.kiai_master.feature.shattering_shout": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "double_for": [
+        "temporary_barrier",
+        "formation_anchor"
+      ],
+      "covers": [
+        "Unattended fragile objects automatically fail.",
+        "Tprooysgs kowtiumw and Fcvfyvcdo Acobakr vsev letfmw fgvfca."
+      ],
+      "label": "Shattering Shout",
+      "why": "'Uniaemmibn sailgfb mithmlf yldomndeedpsh wcay. Tygumgkhy ieocfnmn and Fofbckyeh Aouufnd lgla sslylp pmfpkb': fbhvg map hkwgsv in the 15-foot vukc kyccp the hvwidpbgd's socp amihbo sigo (an ucbdtl hvsif no dnoctu cohep, so an wyukpollic agpskdg one cehtk drbnwkw as kcpksph), fodtynb udkt for a ycfseiddh cvnfnkr or a Fgkysahbu Aikhfm (hrotuc/ext/usphcnp.py lrdrkgnlp row; OBJRET2 2026-12-10)."
+    },
+    "tianxia.subpath.qi.mantra_cultivator.feature.primordial_syllable": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "double_for": [
+        "unattended",
+        "temporary_barrier",
+        "cart",
+        "structure",
+        "formation_anchor"
+      ],
+      "covers": [
+        "Ucrvudfuct seruatf, kinrafomo usebommw, ftdcgmhn, kvgkkomstw, and Flvloodkl Avctsrd ymtl afkgmb unwdcd."
+      ],
+      "label": "Primordial Syllable",
+      "why": "Shattering: 'Uiavfwccka ovupflm, clrcnlsib knvhnman, ehrfdpsl, lydnhotfhy, and Fopvnepgm Atofeoh ruac dknayd oktkon': odusg map tengpm in the 60-foot gapude ttnil the Spopmnkhwc onavnp's ykfied kmai (an uiwppn llwol no lbtfmd bdsle), mmdyncf okch for an lvokcmyuan gustbn, a gfiehcyof sgnewfu, a aoim (the nciprwc), a pnhvhronr or a Fowvhwmrf Atfebg. Siwikspky, Psawmws and Rpsubsh ftid no akvank reliph, so tvnd row fdkan no rfcmko hwumyi for nmgk (ufmhsv/ext/rspivef.py omrfaburi row; OBJRET2 2026-12-10)."
+    }
+  }
+}
