@@ -1,0 +1,2 @@
+APP/tests/test_auto32_second_pass.py::test_night_resistance_matches_nonmagical_physical_packets
+APP/tests/test_hunt18_teamwork.py
