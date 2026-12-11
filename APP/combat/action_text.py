@@ -1,0 +1,1213 @@
+"""Public, read-only action descriptions shared by compilation and tabletop UI.
+
+The compiler uses these descriptions for pre-fight choices; tabletop menus use
+the same interface for contextual plug-in help and printed rules text.
+"""
+from __future__ import annotations
+
+from typing import Any, Callable
+from functools import lru_cache
+from copy import deepcopy
+import functools
+import json
+import re
+
+
+def _resolved(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], str] | None,
+              with_markup: bool) -> str:
+    """The one description resolution every action surface shares.
+
+    ``with_markup`` keeps the printed ``**Label:**`` fields and their line
+    structure so the shared hover layout (combat/hover_text.py) can split them
+    into labelled lines; without it the text is the flattened prose every
+    existing caller already receives, unchanged.
+    """
+    return _composition_note(row, _resolved_base(row, fallback=fallback, with_markup=with_markup))
+
+
+def _composition_note(row: dict[str, Any], text: str) -> str:
+    """Say which turn slot a modified/composed use spends (owner 2026-10-15: "what spent my action?").
+
+    A modifier variant such as "Demon Mark + Daemonic Augment: Bonus Damage" is the base ability with an
+    extra modifier folded into the same use; its button carries no clue that the base spends the Bonus Action
+    and the augment rides along. The card names the base and the slot once, in plain words. Presentation only:
+    nothing is persisted. Inert for a plain ability (no modifier, no " + " in the label).
+    """
+    from .action_economy import SPEND
+    parameters = row.get("parameters") or {}
+    typed = parameters.get("typed") or {}
+    modifier = typed.get("modifier") if isinstance(typed.get("modifier"), dict) else None
+    label_name = str(row.get("display_name") or row.get("label") or row.get("name") or "")
+    if not modifier or not modifier.get("name") or " + " not in label_name:
+        return text
+    base = label_name.split(" + ", 1)[0].strip()
+    slot = SPEND.get(str(row.get("economy") or ""))
+    note = (f"{modifier['name']} rides on {base}: together they spend your {slot}." if slot
+            else f"{modifier['name']} rides on {base}: together they need no action of their own.")
+    return " ".join(part for part in (str(text).strip(), note) if part)
+
+
+def _button_text(row):
+    """A row's own words win over generic record prose: explicit, then the first contextual help."""
+    from .player_text import explain_cp
+    explicit = (row.get("parameters") or {}).get("description")
+    if explicit:
+        return explain_cp(str(explicit))
+    from .ext.ammunition import ammunition_description, projectile_description
+    from .ext.docket_walls import layout_description
+    from .object_interaction import describe_door
+    from .ext.escape_options import _button as escape_button
+    from .mounts import mount_description
+    replies = (control_help(row), ammunition_description(row), projectile_description(row),
+               layout_description(row), describe_door(row), escape_button(row), forged_ability_text(row),
+               mount_description(row), replacement_choice_help(row), summon_action_cost(row), command_help(row))
+    text = next((text for text in replies if isinstance(text, str) and text), "")
+    return explain_cp(str(text or ""))
+
+
+def action_card_text(row, display):
+    """Return (live text, context) without changing the shared reference card.
+
+    Replacement/explicit help describes this button, not the unmodified record.
+    Keep it ahead of the card and in the DOM context, including the turn slot.
+    Each part retains the charged-cost correction even if both have Cost fields.
+    A replacement choice states only its own trade: the base card still promises the save or damage
+    the choice removes, so the card is left out and the source ability is named instead.
+    """
+    from .settings_service import is_setting_action
+    from .option_text import setting_context
+    from .decision_text import cost_as_charged
+    from .player_text import clean, explain_cp
+    own = _button_text(row)
+    context = setting_context(row, own) if is_setting_action(row) else _composition_note(row, own)
+    # The reference HTML explains abbreviations with <abbr>; plain consumers
+    # (including model seats) need the same explanations without that markup.
+    source = f"Source ability: {display['title']}."
+    body = source if is_replacement_choice(row) else f"{display['text']}\n\n{source}"
+    context, body = ("\n".join(clean(explain_cp(line)) for line in text.splitlines())
+                     for text in (context, body))
+    if "costs" in row and not is_setting_action(row):
+        context, body = (cost_as_charged(text, row["costs"]) for text in (context, body))
+    parts = (body, context) if is_setting_action(row) and not (row.get("parameters") or {}).get("inert") else (context, body)
+    return "\n\n".join(part for part in parts if part), context
+
+
+def _resolved_base(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], str] | None,
+                   with_markup: bool) -> str:
+    from .player_text import explain_cp
+    from .status_text import printed_excerpt
+
+    parameters = row.get("parameters") or {}
+    typed = parameters.get("typed") or {}
+    own = _button_text(row)
+    from .settings_service import is_setting_action
+    if is_setting_action(row):
+        from .option_text import setting_text
+        help_text = own or (fallback(row) if fallback else "")
+        return setting_text(row, str(help_text or ""), with_markup=with_markup)
+    if own:
+        return own
+
+    # A selected Meld names a talent different from the shared action source.
+    candidates = [parameters.get("meld_talent"), typed.get("forged_from"), typed.get("source"), typed.get("option_of")]
+    for record in candidates:
+        if record:
+            text = printed_excerpt(str(record), with_markup=with_markup)
+            if text:
+                return explain_cp(text)
+    if fallback:
+        text = fallback(row)
+        if text:
+            return explain_cp(str(text))
+    return ""
+
+
+def describe_action(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], str] | None = None) -> str:
+    """Describe an action row using plug-in context, selected printed text, then fallback.
+
+    ``row`` is a compiled action or a presentation-only row with ``parameters``.
+    The optional fallback lets tabletop add its compiled evidence without making
+    compiler callers depend on tabletop internals.
+    """
+    return _resolved(row, fallback=fallback, with_markup=False)
+
+
+def layout_action(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], str] | None = None,
+                  extra: list[str] | tuple[str, ...] = ()) -> dict[str, Any]:
+    """One record card (or native layout) plus this use's charged cost and clocks.
+
+    Carded rows retain the complete structured ``mechanics`` for decision seats;
+    their default ``text`` and ``player_card`` remain the player-facing overview.
+    Native rows use that same mechanical layout directly.
+    """
+    from .settings_service import is_setting_action
+    from .decision_text import cost_as_charged, costs_text
+    display = action_display(row)
+    markup = _resolved(row, fallback=fallback, with_markup=True)
+    charged = "costs" in row and not is_setting_action(row)
+    if charged:
+        markup = cost_as_charged(markup, row["costs"])
+    subject = str(row.get("display_name") or row.get("label") or row.get("name") or "Ability")
+    mechanics = deepcopy(_layout_resolved(subject, markup, tuple(extra)))
+    if display:
+        markup, context = action_card_text(row, display)
+        from factory_authoring.record_display import record_display
+        params = row.get("parameters") or {}
+        modifier = ((params.get("typed") or {}).get("modifier") or {}).get("id")
+        records = [modifier, *list(params.get("shape_talents") or [])]
+        related = {card["record_id"]: card for key in records if key and (card := record_display(key))
+                   and card["record_id"] != display["record_id"]}
+        cost = costs_text(row["costs"]) if charged else ""
+        return {"text": " ".join(part for part in (markup, *extra) if part),
+                "player_card": display, "related_cards": list(related.values()), "mechanics": mechanics,
+                "context": " ".join(part for part in (context, f"Cost: {cost}." if cost else "", *extra) if part)}
+    return mechanics
+
+
+def action_display(row):
+    """Record presentation for every action/variant/chip, separate from compilation."""
+    from factory_authoring.record_display import record_display
+    from .settings_service import is_setting_action
+    from .option_text import setting_display
+    if is_setting_action(row):
+        return setting_display(row)
+    params = row.get("parameters") or {}
+    typed = params.get("typed") or {}
+    source = str(row.get("source_definition_id") or "")
+    compiled = source.split(".", 2)[-1].split("#", 1)[0].split("+", 1)[0] if source.startswith("action:typed.") else ""
+    # Native stat-block actions carry the summoning ability as provenance, not
+    # as their own record. Their button provider describes the creature's use.
+    # A forged technique is the same: forged_from credits the talent it was forged from, whose card describes a
+    # different delivery (MMX107); the forged-technique provider writes this button's own rule and names the source.
+    if (compiled.startswith("summon.") or typed.get("own_card_text")
+            or typed.get("typing_status") == "forged" or typed.get("forged_from")):
+        # own_card_text: the row names its own printed Basic Pattern in its words, which must not be replaced by the shared Set/Pulse card.
+        return None
+    for record in (params.get("meld_talent"), typed.get("source"), typed.get("option_of"), compiled):
+        display = record_display(record, typed.get("option_label") or "")
+        if display:
+            return display
+    label = str(row.get("display_name") or row.get("label") or row.get("name") or "")
+    feature, _, option = label.partition(":")
+    return record_display(feature.strip(), option.strip())
+
+
+def action_digest(row):
+    """Legacy audit API only; runtime cards use record_display, never digests."""
+    from .tooltip_digest import digest_for
+    params = row.get("parameters") or {}
+    typed = params.get("typed") or {}
+    if params.get("description") or any(typed.get(key) for key in ("variant_of", "modifier", "replacement")):
+        return None
+    if _button_text(row):  # contextual help describes this button instead
+        return None
+    display = action_display(row)
+    label = str(row.get("display_name") or row.get("label") or row.get("name") or "")
+    return digest_for(display["record_id"], label) if display else None
+
+
+@lru_cache(maxsize=2048)
+def _layout_resolved(subject: str, markup: str, extra: tuple[str, ...]) -> dict[str, Any]:
+    """Cache formatting after live rule/plug-in/cost resolution, by all its inputs.
+
+    No row, hook result or authority identity is cached: they resolve on every
+    call. A changed cost, selected source, plug-in sentence or usage explanation
+    changes the resolved strings. The public caller copies mutable hover lists.
+    """
+    from . import hover_text
+    from .status_text import plain
+
+    _lead, fields = hover_text.split_fields(markup)
+    retain_markup = bool(fields) or hover_text.has_structural_blocks(markup)
+    return hover_text.layout(
+        subject=subject, kind="ability", markup=markup if retain_markup else "",
+        summary=hover_text.summary_for(subject, fields),
+        extra=([plain(markup)] if not retain_markup and markup.strip() else []) + list(extra))
+
+
+# ---- folded from combat/ext/action_help.py (ENGINEIN3B) ----
+def control_help(row: dict[str, Any]) -> str | None:
+    from .tabletop import attack_to_hit, damage_text, saving_throw_text
+
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    numbers = typed.get("numbers") or {}
+    effects = typed.get("effects") or []
+    kinds = {eff.get("type") for eff in effects}
+    if "escape_grapple" in kinds:
+        eff = next(eff for eff in effects if eff.get("type") == "escape_grapple")
+        bonus = int(eff.get("bonus", numbers.get("escape_bonus")) or 0)
+        check = f"{eff['check_skill']}" if eff.get("check_skill") else "Strength (Athletics) or Dexterity (Acrobatics), using your better bonus"
+        from .ext.escape_dc_text import DEFAULT_FORMULA
+        # The button cannot see who is holding the reader, so it states the ordinary default
+        # and the ways a hold may differ instead of promising a number (MMX115f1 review: the
+        # owner's default is a default, and some holds set their own DC or repeat a save).
+        return (f"Action: escape a grapple or pin affecting you. Check {check} "
+                f"(1d20{bonus:+d}) against the escape Difficulty Class (DC) that hold was created with. "
+                f"An ordinary grapple uses {DEFAULT_FORMULA}; an ability may set its own DC, or let you repeat a "
+                "saving throw instead of making a check, and the hold's own rule wins. "
+                "By default, a success ends every pin affecting you, or every grapple if you are not pinned; a failure leaves them in place. "
+                "A Pinned creature breaks the pin first and must escape any grapple on a later turn. "
+                "Your Grappled and Pinned statuses show each hold's DC; by default, use the highest DC among your pins, or among your grapples if you are not pinned. "
+                "If an ability lets you choose an individual hold, use only the chosen hold's DC "
+                "and check or saving throw; success ends only that hold. "
+                "Independent bindings and burials stay in place: use Escape the binding or Dig free for those conditions.")
+    if "release_grapple" in kinds:
+        return "No action or cost: let go of a creature you are grappling. Its Grappled condition from your hold ends immediately."
+    if "recover_weapon" in kinds:
+        return "Bonus action: pick your dropped weapon back up. You can attack with it again once it is in your hands."
+    if "take_weapon" in kinds:
+        return "Bonus action: take a dropped weapon within 5 feet. You can use it while holding it; its previous owner cannot recover it from the ground."
+    if "grab_improvised" in kinds:
+        return "Use your free object interaction this turn to grab a loose object as an improvised weapon. It deals 1d4 Bludgeoning damage plus your Strength modifier; you keep it until you throw it."
+    if any(eff.get("type") == "remove_condition" and eff.get("condition") == "burning" for eff in effects) and not typed.get("source"):
+        return "Action: extinguish one Burn affecting you or a creature within 5 feet. No check or cultivation points are required; that Burn stops dealing damage."
+    if "wall_breach" in kinds:
+        opening = any(eff.get("result") == "opening" for eff in effects)
+        bonus = int(numbers.get("check_bonus") or 0)
+        if opening:
+            return (f"Action while adjacent to a Puzzle Wall: make an Intelligence (Investigation) check (1d20{bonus:+d}) against its creator's Cultivation Save DC. "
+                    "Success creates a 5-foot opening until the start of your next turn. Failure leaves it closed; the printed rule also lets its creator move you 5 feet, which the table does not run.")
+        return (f"Action, while Large or larger and adjacent to a Dune Wall: make a Strength (Athletics) check (1d20{bonus:+d}) against its creator's Cultivation Save DC. "
+                "Success collapses the wall's 5-foot section; failure leaves it standing.")
+    if (typed.get("source") in {"improvised_weapon", "unarmed_strike"} or typed.get("unarmed_option")
+            or typed.get("opportunity_of") or str(typed.get("source") or "").startswith("tianxia.mortal.weapon.")):
+        attack = next((eff for eff in effects if eff.get("type") == "attack"), None)
+        save = next((eff for eff in effects if eff.get("type") == "save"), None)
+        option = typed.get("unarmed_option")
+        if save and option:
+            result = {"grapple": "grappled (its Speed becomes 0 until it escapes)",
+                      "shove_push": "pushed 5 feet away", "shove_prone": "knocked Prone"}[option]
+            maneuver = "Grapple" if option == "grapple" else "Shove"
+            text = (f"Action: use {maneuver} in place of one unarmed attack. Target a creature within {row.get('range_ft') or 5} feet, "
+                    f"at most one size larger than you. It makes a {saving_throw_text(save, numbers)}. "
+                    f"On failure it is {result}; on success it is unaffected.")
+            if option == "grapple":
+                text += " You need a free hand to hold it."
+            if attack:
+                count = int(attack.get("count") or 1)
+                # These are the *remaining attacks of the same Attack action*, not extra unarmed strikes: the
+                # 2024 Attack action lets you mix a weapon attack, an Unarmed Strike, a Grapple and a Shove,
+                # one per attack. So describe the delivery the character actually has -- the weapon in hand when
+                # a melee weapon is held, otherwise the unarmed strike.
+                armed = str(attack.get("attack_kind") or "") == "weapon"
+                rest = (f"remaining attack{'s' if count != 1 else ''} with the weapon in your hand" if armed
+                        else f"remaining unarmed attack{'s' if count != 1 else ''}")
+                text += (f" Then make {count} {rest} as part of the same Attack action; "
+                         f"roll 1d20{attack_to_hit(typed):+d} against the target's Armor Class. "
+                         f"Each hit deals {damage_text(typed, int(numbers.get('cl') or 1)) or 'the listed damage'}.")
+            return text
+        if attack:
+            count = int(attack.get("count") or 1)
+            economy = {"REACTION": "Reaction when a visible hostile creature leaves your reach willingly without Disengaging",
+                       "ACTION": "Action", "BONUS_ACTION": "Bonus action", "NONE": "No additional action"}.get(
+                           row.get("economy"), "Using the listed action timing")
+            text = (f"{economy}: make {count} attack{'s' if count != 1 else ''}; roll 1d20{attack_to_hit(typed):+d} "
+                    f"against the target's Armor Class. Each hit deals {damage_text(typed, int(numbers.get('cl') or 1)) or 'the listed weapon damage'}.")
+            parameters = row.get("parameters") or {}
+            if parameters.get("following_strike"):
+                text += (" Following Strike: after your off-hand Paired Strike, make this extra attack as part of the same Bonus action "
+                         "or Attack action if Nick or Ambidexterity moved that strike there; once per turn. "
+                         "Target a different creature from that strike, and your lead weapon must have attacked a third creature this turn.")
+            # A turn flag is a general legality gate, not a paired-strike marker.
+            elif typed.get("pair_role") == "answer" and row.get("economy") == "NONE" and parameters.get("requires_turn_flag"):
+                if typed.get("mastery") == "Nick":
+                    text += " Nick: after attacking with your other qualifying weapon, this off-hand attack is part of the Attack action instead of costing a Bonus action."
+                else:
+                    text += (" Ambidexterity: after attacking with your other qualifying weapon, expend Martial Focus "
+                             "(your held combat focus; it is spent) to make this off-hand attack as part of the Attack action "
+                             "instead of costing a Bonus action; once per turn.")
+            elif typed.get("pair_role") == "answer" and row.get("economy") == "BONUS_ACTION" and parameters.get("requires_turn_flag"):
+                text += " Make this off-hand attack after attacking with your other qualifying weapon as part of the Attack action."
+            if typed.get("long_range_ft"):
+                thrown = ("thrown" in str((typed.get("weapon") or {}).get("properties") or "").lower()
+                          or typed.get("source") == "improvised_weapon")
+                delivery = "Throw it" if thrown else "Fire it"
+                retention = "you no longer hold it afterward" if thrown else "you keep the weapon afterward"
+                if thrown and (typed.get("thrown_equipment") or {}).get("returning_inscription"):
+                    retention = ("Returning Inscription brings it back to your free hand without an action, "
+                                 "unless an area blocks teleportation or extradimensional movement")
+                text += f" {delivery} up to {typed['range_ft']} feet normally, or {typed['long_range_ft']} feet with disadvantage; {retention}."
+            else:
+                text += f" Target a creature within {row.get('range_ft') or 5} feet."
+            if typed.get("source") == "unarmed_strike" and not row.get("costs") and not typed.get("modifier"):
+                text += " An Unarmed Strike is a punch, kick or similar blow: it needs no weapon and costs no Qi, Stamina or other resource."
+            return text
+        if save:
+            result = "grappled (its Speed becomes 0 until it escapes)" if typed.get("unarmed_option") == "grapple" else "pushed 5 feet away or knocked Prone, as selected"
+            return (f"Action: target a creature within {row.get('range_ft') or 5} feet, at most one size larger than you. "
+                    f"It makes a {saving_throw_text(save, numbers)}. On failure it is {result}; on success it is unaffected.")
+    return None
+
+
+# ---- folded from combat/ext/forged_ability_text.py (ENGINEIN3B) ----
+_ECONOMY = {"ACTION": "Action", "BONUS_ACTION": "Bonus Action", "REACTION": "Reaction",
+            "NONE": "No action needed"}
+_SHAPES = {"sphere": "radius", "burst": "radius", "cone": "cone", "line": "line",
+           "square": "square", "cube": "cube", "wall": "wall", "ring": "ring"}
+# The engine's expiry names, in the words the printed rules use for them.
+_WHEN = {"until_start_of_next_turn": "until the start of your next turn",
+         "until_start_of_your_next_turn": "until the start of your next turn",
+         "until_end_of_your_next_turn": "until the end of your next turn",
+         "until_end_of_turn": "until the end of the current turn",
+         "end_of_turn": "until the end of the current turn",
+         "start_of_source_next_turn": "until the start of your next turn",
+         "until_start_of_source_next_turn": "until the start of your next turn",
+         "instant": "immediately"}
+
+
+def _ability(word: Any) -> str:
+    """Use the public save formatter for single abilities and supported alternatives."""
+    from .tabletop import saving_throw_text
+
+    name = str(word or "").strip().lower()
+    if not name or name == "none":
+        return ""
+    return (saving_throw_text({"ability": name}, {}) or "").removesuffix(" save")
+
+
+# Mirror typed_executor's evidence/on turn grammar without reading private engine state.
+_WHOSE = r"(?P<who>your|its|their|his|her|the \w+(?:'|’)s|that \w+(?:'|’)s)"
+_LEAD = r"(?:until|before|expires at|ends at)"
+_TURN_PHRASES = (
+    ("end", re.compile(rf"\b{_LEAD} the end of {_WHOSE} (?:next|following) turn\b", re.I)),
+    ("start", re.compile(rf"\b{_LEAD} (?:the start of )?{_WHOSE} (?:next|following) turn\b", re.I)),
+    ("over", re.compile(r"\b(?:(?:until|before) the end of (?:the current|this|that|the|your|its|their)|(?:for )?the rest of (?:the|this|that)"
+                        r"(?: current)?) turn\b", re.I)),
+)
+
+
+def _stated_turn(effect: dict[str, Any], holder: str) -> str:
+    """First executor-recognized turn phrase, evidence before on; 'your' is the source."""
+    for field in ("evidence", "on"):
+        text = re.sub(r"\s+", " ", str(effect.get(field) or ""))
+        found = [(match.start(), edge, (match.groupdict().get("who") or "").lower())
+                 for edge, pattern in _TURN_PHRASES for match in pattern.finditer(text)]
+        if found:
+            _, edge, whose = min(found)
+            if edge == "over":
+                return "until the end of the current turn"
+            owner = "your" if whose == "your" else holder
+            return f"until the {edge} of {owner} next turn"
+    return ""
+
+
+def _own_header(record: str) -> str:
+    """The source talent's printed NAME (its first heading), never a row id."""
+    from .status_text import printed_rules
+
+    for line in (printed_rules().get(record) or "").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            name = stripped.lstrip("#").strip()
+            return name.split(" - ", 1)[0].strip() or record
+    return ""
+
+
+def _when(effect: dict[str, Any], *, who: str = "it") -> str:
+    """Explicit expiry, then evidence/on turn wording, then generic duration."""
+    holder = "your" if who == "you" else "its"
+    turn_names = {
+        "start_of_target_next_turn": f"until the start of {holder} next turn",
+        "start_of_holder_next_turn": f"until the start of {holder} next turn",
+        "end_of_holder_next_turn": f"until the end of {holder} next turn",
+        "target_next_turn": f"until the end of {holder} next turn",
+        "until_end_of_next_turn": f"until the end of {holder} next turn",
+        "end_of_current_turn": "until the end of the current turn",
+        "concentration_end": "while you maintain Concentration on this technique",
+        "until_removed": "until removed",
+    }
+    for key in ("expires_on", "duration"):
+        if key == "duration":
+            stated = _stated_turn(effect, holder)
+            if stated:
+                return stated
+        value = effect.get(key)
+        name = str(value.get("kind") if isinstance(value, dict) else value or "").strip().lower()
+        if name and name != "instant":
+            if isinstance(value, dict) and name in ("rounds", "minutes"):
+                amount = int(value.get("amount") or 1)
+                return f"for {amount} {name.rstrip('s')}{'s' if amount != 1 else ''}"
+            if isinstance(value, dict) and value.get("text"):
+                return str(value["text"]).strip().rstrip(".")
+            return turn_names.get(name) or _WHEN.get(name, f"for {_words(name)}")
+    return ""
+
+
+def _words(text: Any) -> str:
+    return str(text or "").replace("_", " ").strip()
+
+
+def _condition_name(key: Any) -> str:
+    """A condition's own catalog name when the owner gave it one ("Prone"), else readable words."""
+    from .condition_text import all_conditions
+
+    name = str(key or "").strip()
+    if not name:
+        return ""
+    entry = all_conditions().get(name) or {}
+    return str(entry.get("name") or _words(name)).replace("_", " ").strip()
+
+
+def _amount(effect: dict[str, Any], typed: dict[str, Any]) -> str:
+    """Format carried amounts without losing weapon context or changing compiled rows.
+
+    The shared formatter reads damage rows; healing uses the same dice/formula arithmetic
+    with no damage type. Formula-only amounts use the shared static display lookup.
+    """
+    from .tabletop import damage_text
+    from .display_values import display_formula_value
+
+    numbers = typed.get("numbers") or {}
+    display = {**effect, "type": "damage"}
+    if effect.get("type") in ("healing", "heal"):
+        display["damage_types"] = []
+    amount = damage_text({**typed, "effects": [display]}, int(numbers.get("cl") or 1))
+    if (effect.get("type") in ("healing", "heal", "temp_hp")
+            and not effect.get("dice") and not effect.get("dice_by_cl")
+            and effect.get("formula") not in (None, "", "none")):
+        formula = str(effect["formula"])
+        try:
+            value = int(effect.get("flat") or 0) + display_formula_value(formula, numbers)
+        except ValueError:
+            return f"equal to {_FORMULAS.get(formula, _words(formula))}"
+        types = " ".join(_words(part) for part in display.get("damage_types") or [])
+        return f"{value} {types}".strip()
+    return amount
+
+
+# A formula-only row (a Self-Damage Drawback: "damage equal to your Proficiency Bonus") carries
+# no dice and no flat number, so the shared damage reader has nothing to print for it.
+_FORMULAS = {"pb": "your Proficiency Bonus",
+             "key_ability_modifier": "your Path key ability modifier",
+             "level": "your Cultivation Level"}
+# "you gains" is not a word: the second person takes the plain verb.
+_SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become "),
+                  ("regains ", "regain "), ("moves ", "move "), ("is pushed ", "are pushed "),
+                  ("'s ", "r "))
+
+
+def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") -> str:
+    """One compiled effect row, in the words a player needs: what happens, to whom, for how long.
+
+    Only rows the compiled technique actually carries are described; an Augment's extra die is
+    already inside the dice, so nothing here restates it.
+    """
+    kind = str(effect.get("type") or "")
+    when = _when(effect, who=who)
+
+    if kind == "save":
+        return _save_outcome(effect, typed, who=who)
+    if kind in ("if_marked", "if_not_marked"):
+        raw = effect.get("mark")
+        names = raw if isinstance(raw, list) else [raw]
+        names = [_words(name) for name in names if name]
+        subject = "you" if effect.get("applies_to") == "self" else who
+        children = _outcomes(effect.get("effects"), typed, who=subject)
+        if not names or not children:
+            return ""
+        verb = "bear" if subject == "you" else "bears"
+        if kind == "if_not_marked":
+            verb = "do not already bear" if subject == "you" else "does not already bear"
+        marks = " or ".join(f"your {name} mark" for name in names)
+        return f"if {subject} {verb} {marks}, " + _join(children)
+    if kind == "mark":
+        name = _words(effect.get("mark"))
+        if not name:
+            return ""
+        from .status_text import plain
+        from .tabletop_service import TabletopService
+
+        # The shared catalog's first sentence explains what a mark means. Later
+        # sentences can give its BASE ability's clock; this row owns its deadline.
+        key = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+        reading = plain(TabletopService.MARK_READINGS.get(key, "")).split(". ", 1)[0].rstrip(".")
+        reading = re.sub(r"\s*\([^)]*\)", "", reading)
+        sentence = f"{who} gains your {name} mark{_tail(when)}"
+        return sentence + (f" ({reading})" if reading else "")
+    if kind in ("damage", "extra_damage"):
+        amount = _amount(effect, typed)
+        formula = str(effect.get("formula") or "")
+        types = " ".join(_words(part) for part in effect.get("damage_types") or [])
+        if amount:
+            return f"{who} takes {amount} damage{_tail(when)}"
+        if formula and formula != "none":
+            base = f"{who} takes damage equal to {_FORMULAS.get(formula, _words(formula))}"
+            return f"{base} ({types} damage){_tail(when)}" if types else f"{base}{_tail(when)}"
+        flat = int(effect.get("flat") or 0)
+        return f"{who} takes {flat} {types} damage{_tail(when)}".replace("  ", " ") if flat or types else ""
+    if kind in ("healing", "heal"):
+        amount = _amount(effect, typed)
+        return f"{who} regains {amount} hit points{_tail(when)}" if amount else ""
+    if kind == "condition":
+        condition = _condition_name(effect.get("condition"))
+        if not condition:
+            return ""
+        # Match the executor's target-owned condition expiry, including its default.
+        if str(effect.get("condition") or "").lower() == "prone":
+            when = "until it stands up (standing up costs half its Speed)"
+        elif effect.get("until_escape"):
+            when = "until it escapes"
+        elif not when:
+            duration = typed.get("duration") or {}
+            if duration.get("concentration"):
+                when = "while you maintain Concentration on this technique"
+            elif duration.get("kind") in ("rounds", "minutes"):
+                amount = int(duration.get("amount") or 1)
+                unit = str(duration["kind"]).rstrip("s")
+                when = f"for {amount} {unit}{'s' if amount != 1 else ''}"
+            else:
+                when = "until the end of its next turn"
+        sentence = f"{who} becomes {condition}{_tail(when)}"
+        repeat = effect.get("repeat_save") or {}
+        if repeat:
+            ability = _ability(repeat.get("ability"))
+            checkpoint = "start" if repeat.get("when") == "start" else "end"
+            sentence += (f"; {who} repeats the {ability + ' ' if ability else ''}saving throw "
+                         f"against your Cultivation Save DC at the {checkpoint} of each of its turns, "
+                         f"ending {condition} on a success")
+        return sentence
+    if kind == "speed":
+        possessive = "your" if who == "you" else "its" if who == "it" else f"{who}'s"
+        if effect.get("halved"):
+            return f"{possessive} Speed is halved{_tail(when)}"
+        if effect.get("becomes") is not None:
+            return f"{possessive} Speed becomes {int(effect['becomes'])} feet{_tail(when)}"
+        amount = effect.get("amount") if effect.get("amount") is not None else effect.get("flat")
+        amount = int(amount or 0)
+        if not amount:
+            return ""
+        change = "increases" if amount > 0 else "drops"
+        return f"{possessive} Speed {change} by {abs(amount)} feet{_tail(when)}"
+    if kind == "exhaustion":
+        levels = int(effect.get("amount") or 1)
+        return f"{who} gains {levels} level{'s' if levels != 1 else ''} of Exhaustion"
+    if kind == "temp_hp":
+        formula = str(effect.get("formula") or "")
+        amount = ("equal to your Proficiency Bonus" if formula == "pb" and not effect.get("flat")
+                  else _amount(effect, typed))
+        if not amount:
+            return ""
+        return f"{who} gains Temporary Hit Points {amount}{_tail(when)}"
+    if kind == "resistance":
+        types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "this damage type"
+        return f"{who} gains Resistance to {types} damage{_tail(when)}"
+    if kind == "ignore_resistance":
+        types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "its damage"
+        return f"{who}'s Resistance is ignored by {types} damage from this technique"
+    if kind == "forced_movement":
+        # Keep the carried printed clause verbatim, including its reference point and
+        # restrictions. Do not turn a pull (or a perpendicular push) into a generic push.
+        if effect.get("evidence"):
+            return f"Printed movement rule: {effect['evidence']}"
+        distance = int(effect.get("distance_ft") or effect.get("flat") or 0)
+        direction = effect.get("direction")
+        reference = {None: "away from you", "": "away from you", "away": "away from you",
+                     "toward": "toward you", "toward_center": "toward the area's center",
+                     "away_center": "away from the area's center"}.get(direction)
+        if reference is None:
+            return ""  # Unknown direction has no faithful generated description.
+        verb = "pulled" if direction in ("toward", "toward_center") else "pushed"
+        return f"{who} is {verb} {distance} feet {reference}{_tail(when)}" if distance else ""
+    if kind == "movement":
+        distance = int(effect.get("distance_ft") or 0)
+        if not distance:
+            return ""
+        quiet = " without provoking Opportunity Attacks" if effect.get("no_opportunity_attacks") else ""
+        return f"{who} moves up to {distance} feet{quiet}"
+    if kind == "half_damage":
+        return f"{who} takes half that damage"
+    # An effect kind this plug-in does not name: fall back to the owner's own evidence line for
+    # the row rather than dropping a real effect or inventing one.
+    return f"Printed component rule: {effect['evidence']}" if effect.get("evidence") else ""
+
+
+def _tail(when: str) -> str:
+    return f" {when}" if when else ""
+
+
+def _save_outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str) -> str:
+    """Render a compiled save and both branches, recursively, wherever it is carried."""
+    ability = _ability(effect.get("ability"))
+    sentence = f"{who} makes a {ability + ' ' if ability else ''}saving throw against your Cultivation Save DC"
+    for key, result in (("on_fail", "failure"), ("on_success", "success")):
+        outcomes = _outcomes(effect.get(key), typed, who="it" if who.startswith("Each ") else who)
+        if outcomes:
+            sentence += f". On a {result}, " + _join(outcomes)
+    return sentence
+
+
+def _second_person(sentence: str) -> str:
+    """A row that costs its user is addressed to the reader as "you", not as "it"."""
+    if not sentence.startswith("you "):
+        return sentence
+    rest = sentence[len("you "):]
+    for wrong, right in _SECOND_PERSON:
+        if rest.startswith(wrong):
+            return "you " + right + rest[len(wrong):]
+    return sentence
+
+
+def _outcomes(effects: Any, typed: dict[str, Any], *, who: str = "it") -> list[str]:
+    rows = [_outcome(effect, typed, who=who) for effect in effects or [] if isinstance(effect, dict)]
+    rows = [row for row in rows if row]
+    return [_second_person(row) for row in rows] if who == "you" else rows
+
+
+def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
+    """What the technique does, read only from its compiled rows.
+
+    combat/forged.py builds the delivery as the FIRST row of ``typed.effects`` (an attack, an
+    area save, a Ward's temporary hit points, a movement); the Augments' own saves follow it.
+    """
+    effects = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict)]
+    numbers = typed.get("numbers") or {}
+    cl = int(numbers.get("cl") or 1)
+    area = typed.get("area") or {}
+    size, shape = area.get("size_ft"), str(area.get("shape") or "").lower()
+    where = "centred on you" if area.get("centered_on_self") else "where you choose"
+    lines: list[str] = []
+    first = effects[0] if effects else {}
+
+    if first.get("type") == "save":
+        reach = f"Each creature in a {size}-foot {_SHAPES.get(shape, shape)} {where}" if size and shape else "Each target"
+        creation = "When you create the area: " if typed.get("zone_spec") else ""
+        lines.append(creation + _save_outcome(first, typed, who=reach) + ".")
+    elif first.get("type") == "attack":
+        kind = str(first.get("attack_kind") or "")
+        count = int(first.get("count") or 1)
+        verb = "Make a ranged Cultivation Attack" if "ranged" in kind else "Make a weapon attack"
+        hits = _outcomes(first.get("on_hit"), typed)
+        sentence = f"{verb}{f' {count} times' if count > 1 else ''}."
+        if hits:
+            sentence += " On a hit, " + _join(hits) + "."
+        lines.append(sentence)
+    elif first.get("type") == "temp_hp":
+        feet = row.get("range_ft")
+        near = f"within {int(feet)} feet" if feet else "within range"
+        benefits = [effect for effect in effects if effect.get("applies_to") == "target"
+                    and effect.get("type") != "save"]
+        for index, effect in enumerate(benefits):
+            who = f"You or an ally {near}" if index == 0 else "The protected creature"
+            benefit = _outcome(effect, typed, who=who)
+            if benefit:
+                lines.append(benefit + ".")
+    elif first.get("type") == "movement":
+        lines.append(_outcome(first, typed, who="you").capitalize() + ".")
+
+    # An Augment's own saves: each is a separate roll against a separate target.
+    for effect in effects[1:]:
+        if effect.get("type") == "save":
+            lines.append(_save_outcome(effect, typed, who="Each creature affected") + ".")
+    return lines
+
+
+def _persistent_area_text(typed: dict[str, Any]) -> str:
+    """Quote the owner's component timing, separately from the compiled creation save.
+
+    The form's first sentence contains template size/duration, which augments can change;
+    compiled helpers own those numbers. Only its remaining clauses are quoted. An area
+    made persistent by an augment instead uses that augment's printed rule verbatim.
+    No zone state or trigger effects are added by this presentation helper.
+    """
+    from .forged import rules
+
+    spec = typed.get("zone_spec") or {}
+    if not spec.get("triggers"):
+        return ""
+    table = rules()
+    form = table["forms"].get(str(typed.get("base_form") or "")) or {}
+    if form.get("delivery") == "zone":
+        text = str(form.get("text") or "").partition(". ")[2]
+    else:
+        text = str(table["augments"]["persistent_zone"]["text"])
+    return f"Persistent area — printed component rule: {text}" if text else ""
+
+
+def _self_costs(typed: dict[str, Any]) -> list[str]:
+    """What the technique costs ITS USER: the Drawbacks and Augments that apply to you."""
+    effects = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict)]
+    rows = _outcomes([effect for effect in effects[1:] if effect.get("applies_to") == "self"], typed, who="you")
+    if effects and effects[0].get("applies_to") == "self" and effects[0].get("type") == "movement":
+        rows = _outcomes([effects[0]], typed, who="you") + rows
+    return rows
+
+
+def _reach_line(row: dict[str, Any], typed: dict[str, Any]) -> str:
+    """The technique's OWN reach. A cone or line states its length as its area, and a form that
+    centres on you has no range to place, so neither prints a range it would contradict."""
+    area = typed.get("area") or {}
+    feet = row.get("range_ft")
+    if not feet or area.get("centered_on_self"):
+        return ""
+    if str(area.get("shape") or "").lower() in ("cone", "line") and int(feet) == int(area.get("size_ft") or -1):
+        return ""
+    return f"Range: {int(feet)} feet."
+
+
+def _duration_line(row: dict[str, Any], typed: dict[str, Any]) -> str:
+    """The technique's OWN duration and Concentration (a Zone's minute, a Drawback's
+    Concentration, a Persistent Zone's longer span), never the source talent's."""
+    duration = typed.get("duration") or {}
+    kind = str(duration.get("kind") or "instant").lower()
+    amount = duration.get("amount")
+    concentration = bool(duration.get("concentration") or row.get("concentration"))
+    if kind in ("instant", "", "round") and not concentration:
+        return ""
+    if kind in ("instant", "", "round"):
+        text = "It resolves immediately."
+    elif kind in ("rounds",):
+        text = f"Duration: {int(amount or 1)} round{'s' if int(amount or 1) != 1 else ''}."
+    elif kind in ("minutes",):
+        text = f"Duration: {int(amount or 1)} minute{'s' if int(amount or 1) != 1 else ''}."
+    else:
+        stated = str(duration.get("text") or "").strip().rstrip(".")
+        deadline = stated or (f"{amount} {_words(kind)}" if amount is not None
+                              else _when({"duration": duration}))
+        text = f"Duration: {deadline}." if deadline else ""
+    if concentration:
+        text += " You must concentrate on it for as long as it lasts; it ends if you stop concentrating."
+    return text
+
+
+def _join(rows: list[str]) -> str:
+    """Read a list of clauses as one sentence without repeating the subject."""
+    if not rows:
+        return ""
+    if len(rows) == 1:
+        return rows[0]
+    head, rest = rows[0], [_lower_first(row) for row in rows[1:]]
+    return head + ", and " + ", ".join(rest)
+
+
+def _lower_first(sentence: str) -> str:
+    if sentence.startswith("Printed "):
+        return sentence  # Keep quoted component clauses visibly separate and verbatim.
+    return sentence[:1].lower() + sentence[1:] if sentence else sentence
+
+
+def _cost_line(row: dict[str, Any]) -> str:
+    from .resource_labels import resource_name
+
+    parts = []
+    for entry in row.get("costs") or []:
+        try:
+            resource, amount = entry[0], entry[1]
+        except (TypeError, IndexError):
+            continue
+        amount = int(amount or 0)
+        if amount:
+            parts.append(f"{amount} {resource_name(str(resource))}")
+    return f"Cost: {', '.join(parts)}." if parts else "Cost: none."
+
+
+def technique_text(row: dict[str, Any]) -> str:
+    """The printed rule of one forged/constructed ability, or '' when it owns none."""
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    name = str(row.get("display_name") or "").strip()
+    primary = str(typed.get("forged_from") or "").strip()
+    form = str(typed.get("base_form") or "").strip()
+    if not name or not primary:
+        return ""
+
+    action = _ECONOMY.get(str(row.get("economy") or "").upper(), "")
+    lines = [f"{name} — a technique you forged{form and f' (Base Form: {form})' or ''}."]
+    lead = " ".join(part for part in (
+        f"Action type: {action}." if action else "",
+        _cost_line(row),
+        _reach_line(row, typed),
+    ) if part)
+    if lead:
+        lines.append(lead)
+    for line in _delivery(row, typed):
+        lines.append(line)
+    duration = _duration_line(row, typed)
+    if duration:
+        lines.append(duration)
+    persistent = _persistent_area_text(typed)
+    if persistent:
+        lines.append(persistent)
+
+    costs = _self_costs(typed)
+    if costs:
+        lines.append("It also costs you: " + _join(costs) + ".")
+
+    # Attribution only: the source's complete card advertises uncarried options and delivery.
+    label = _own_header(primary) or "its Primary Aspect Effect"
+    lines.append(f"Primary Aspect Effect — carried from {label}.")
+
+    extras = [str(rider).strip() for rider in (typed.get("riders") or [])
+              if str(rider).strip() and "'" not in str(rider)[:40]]   # drop record dict dumps
+    if extras:
+        lines.append("This technique also: " + "; ".join(extras) + ".")
+    return " ".join(lines)
+
+
+def forged_ability_text(row: dict[str, Any]) -> str | None:
+    """The forged ability's own rule. Inert for every non-forged button."""
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    if str(typed.get("typing_status") or "") != "forged" or not typed.get("forged_from"):
+        return None
+    return technique_text(row) or None
+
+
+# ---- folded from combat/ext/replacement_variants.py (ENGINEIN3B) ----
+def _walk(effects: list[Any]):
+    for effect in effects or []:
+        if isinstance(effect, dict):
+            yield effect
+            for branch in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
+                yield from _walk(effect.get(branch) or [])
+
+
+def _rider_words(effect: dict[str, Any]) -> str:
+    """Name what one rider gives a creature, in words a player who knows only basic D&D can read.
+
+    The subject ("the target gains ...") is left to the caller. Returns "" for an effect with no
+    printed evidence, so an unfamiliar rider is left out of the help rather than described with
+    invented rules.
+    """
+    kind = str(effect.get("type") or "")
+    evidence = str(effect.get("evidence") or "").strip()
+    if evidence:
+        return evidence
+    if kind == "mark":
+        name = str(effect.get("mark") or "Mark")
+        until = " that lasts until something removes it" if (effect.get("duration") or {}).get("kind") == "until_removed" else ""
+        return f"1 {name}{until}"
+    if kind in ("disadvantage", "advantage"):
+        word = "Disadvantage" if kind == "disadvantage" else "Advantage"
+        on = str(effect.get("on") or "").replace("_", " ")
+        return f"{word} on its next {on}" if on else word
+    if kind == "condition" and effect.get("condition"):
+        return str(effect["condition"]).replace("_", " ")
+    return ""
+
+
+def _list_words(words: list[str]) -> str:
+    """Join rider phrases into one clause, dropping the full stops printed evidence already carries."""
+    words = [" ".join(str(word or "").split()).rstrip(" .") for word in words]
+    words = [word for word in words if word]
+    if not words:
+        return ""
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def _sentence(text: str) -> str:
+    """One clean sentence from printed evidence, which already carries its own full stop."""
+    text = " ".join(str(text or "").split()).rstrip(" .")
+    return f"{text}." if text else ""
+
+
+def _kept_damage(typed: dict[str, Any], cl: int) -> str:
+    """The damage this button still deals, preferring the owner's own printed sentence for it."""
+    from .tabletop import damage_text
+
+    evidence = next((str(effect["evidence"]) for effect in _walk(typed.get("effects") or [])
+                     if effect.get("type") == "damage" and effect.get("evidence")), "")
+    return evidence or damage_text(typed, cl)
+
+
+def _identity(effect: dict[str, Any]) -> str:
+    """A stable content key for one compiled effect.
+
+    ``typed["replacement"]`` names the same effect twice: once among everything the replacement
+    removed, and again among the subset a *failed save* used to grant. They are matched by
+    content rather than by object identity, because a button reads them back from serialized
+    data. The split is what keeps a ``replace_healing`` trade -- which removes ordinary healing
+    that no failed save ever provided -- from being described as a lost failed-save benefit
+    (review LUNA74r2 finding 3).
+    """
+    return json.dumps(effect, sort_keys=True, default=str)
+
+
+def _cost_words(row: dict[str, Any]) -> str:
+    """What pressing this button costs, in words rather than resource ids.
+
+    The amounts are read with ``decision_text.costs_text``, the public formatter every other
+    decision prompt and button in the app already uses. It reads both shapes a compiled cost row
+    arrives in -- the ``(resource id, amount)`` pair this button receives from
+    ``ActionDefinition.model_dump(mode="json")``, and the typed dictionary -- so a paid ability's
+    real price is printed instead of a zero from reading a pair as if it were an object.
+    """
+    from .decision_text import costs_text
+
+    timing = {"ACTION": "one Action", "BONUS_ACTION": "one Bonus Action"}.get(str(row.get("economy") or ""), "")
+    parts = [part for part in (timing, costs_text(row.get("costs"))) if part]
+    return " and ".join(parts) if parts else "nothing"
+
+
+def _reviewed_replacement(typed: dict[str, Any]) -> dict[str, Any] | None:
+    """The reviewed ``replace_*`` rule of a native replacement variant, or None.
+
+    A native variant names its modifier in ``typed``; the modifier's reviewed mode says whether it
+    replaces part of its base ability.
+    """
+    modifier = typed.get("modifier") or {}
+    if not (typed.get("variant_of") and modifier.get("id")):
+        return None
+    from .typed_numbers import authority_mechanics
+    reviewed = (authority_mechanics().get(str(modifier["id"])) or {}).get("modifier") or {}
+    return reviewed if str(reviewed.get("when") or "").startswith("replace_") else None
+
+
+def is_replacement_choice(row: dict[str, Any]) -> bool:
+    """Whether this button is an optional replacement whose base card must not stand in for it.
+
+    Decided from typed data only: a compiled replacement summary, or a native variant whose reviewed
+    modifier replaces part of its base. Ordinary modifiers and every other kind of button are not.
+    """
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    return isinstance(typed.get("replacement"), dict) or _reviewed_replacement(typed) is not None
+
+
+def replacement_choice_help(row: dict[str, Any]) -> str | None:
+    """Explain an optional replacement button: what it replaces, keeps, gives up, and costs."""
+    from .status_text import printed_excerpt
+    from .tabletop import saving_throw_text
+
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    summary = typed.get("replacement")
+    if not isinstance(summary, dict):
+        # Native variants retain the modifier's reviewed printed rule instead
+        # of the generic executor's replacement summary. Describe that choice,
+        # never the unmodified base action's save as though it still applied.
+        if _reviewed_replacement(typed) is None:
+            return None
+        modifier = typed.get("modifier") or {}
+        printed = printed_excerpt(str(modifier["id"]), str(modifier.get("name") or ""))
+        return f"{printed}\n\nCost: {_cost_words(row)}." if printed else None
+    numbers = typed.get("numbers") or {}
+    removed = [effect for effect in summary.get("removed") or [] if isinstance(effect, dict)]
+    reliable = [effect for effect in summary.get("reliable") or [] if isinstance(effect, dict)]
+    added = [effect for effect in summary.get("added") or [] if isinstance(effect, dict)]
+    base_name = str(summary.get("base_name") or "").strip() or "this ability"
+    lines: list[str] = []
+
+    saves = [effect for effect in removed if effect.get("type") == "save"]
+    if saves:
+        replaced = _list_words([f"its {saving_throw_text(effect, numbers) or 'saving throw'} removed" for effect in saves])
+        lines.append(f"This is {base_name} with {replaced}. The target is never asked to make that save.")
+    else:
+        lines.append(f"This is {base_name} with part of what it normally does replaced.")
+
+    kept = _kept_damage(typed, int(numbers.get("cl") or 1))
+    if kept:
+        lines.append(f"You still make the same attack, and on a hit {_sentence(kept)}")
+
+    guaranteed = _list_words([_rider_words(effect) for effect in reliable])
+    if guaranteed:
+        lines.append(f"Instead of that, a hit always gives the target {_sentence(guaranteed)} "
+                     "It happens on a hit, with no save to fail.")
+
+    # What this choice does that the base never did. A ``replace_healing`` variant lives here:
+    # it replaces ordinary healing, and without this line the button would only say what is gone.
+    instead = _list_words([_rider_words(effect) for effect in added])
+    if instead:
+        # Printed evidence is a whole sentence, so it already starts with a capital. A phrase
+        # ("the target regains ...") reads best after "Instead, "; a sentence reads best after a
+        # colon. Both say the same thing, so the lead-in follows the evidence it introduces.
+        lead_in = "Instead, " if instead[:1].islower() else "What this choice does instead: "
+        lines.append(f"{lead_in}{_sentence(instead)}")
+
+    # What is given up, split by what a failed save actually granted. Only that subset may be
+    # described as a lost failed-save benefit; the rest is ordinary effect the choice replaces.
+    # A record saved before this change carries no ``save_gated`` key at all, and the engine
+    # loads its catalog straight out of the saved bundle -- so those fights keep the wording
+    # they were saved with rather than being silently re-worded.
+    gated = summary.get("save_gated")
+    legacy = gated is None
+    gated_keys = {_identity(effect) for effect in gated or [] if isinstance(effect, dict)}
+    gave_up = [effect for effect in removed if effect.get("type") != "save"]
+    lost_to_save = _list_words([_rider_words(effect) for effect in gave_up
+                                if legacy or _identity(effect) in gated_keys])
+    lost_otherwise = _list_words([_rider_words(effect) for effect in gave_up
+                                  if not legacy and _identity(effect) not in gated_keys])
+    if lost_to_save:
+        lines.append(f"The target loses what a failed save would have given it: {lost_to_save}.")
+    if lost_otherwise:
+        lines.append(f"You give up the effect it normally has: {lost_otherwise}.")
+
+    lines.append(f"Cost: {_cost_words(row)}.")
+
+    modifier = typed.get("modifier") or {}
+    printed = printed_excerpt(str(modifier.get("id") or ""), str(modifier.get("name") or "")) if modifier.get("id") else ""
+    if printed:
+        lines.append(printed)
+    return "\n\n".join(lines)
+
+
+# ---- folded from combat/ext/summon_ability_costs.py (ENGINEIN3B) ----
+SUMMON_ENTITY = ".summon."
+PRINTS_COST = re.compile(r"\bCost:\s*\S")
+
+
+@functools.lru_cache(maxsize=1)
+def _printed_text(record: str) -> str:
+    from .status_text import plain, printed_rules
+
+    return plain(printed_rules().get(record, ""))
+
+
+@functools.lru_cache(maxsize=1)
+def _owner_data() -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]]]:
+    """The owner's own rows for the two things a summon button can be about.
+
+    ``callers``: creature group -> the ability that calls that group out, its printed name and whether
+    it arrives with its summoner or is called mid-fight.  ``commanders``: command group -> the
+    Bonus Action that commands a group already out.  Both come from ``combat/rules/summons.json``
+    rather than from names written here, so a new summon joins this rule by adding owner data only.
+    """
+    from .summons import rules
+
+    table = rules()
+    creatures = table.get("creatures") or {}
+    callers: dict[str, dict[str, str]] = {}
+    commanders: dict[str, dict[str, str]] = {}
+    for source_id, source in (table.get("sources") or {}).items():
+        if source_id in ("tamer", "rider"):
+            continue  # a Tamer's trained beast and a Rider Package mount are not printed-cost summons
+        ability = str(source.get("ability") or source_id)
+        if not PRINTS_COST.search(_printed_text(ability)):
+            continue  # an ability that prints no cost has no cost for a creature's action to inherit
+        # A "group" reuses a creature's statistics under its own name (combat/summons.py, the Legion's formations).
+        creature = creatures.get(str(source.get("creature") or "")) or {}
+        name = str(source.get("name") or creature.get("name") or "").strip()
+        if name:
+            callers.setdefault(str(source.get("group") or source.get("creature") or ""), {
+                "source": ability, "creature": name, "arrives": str(source.get("arrives") or "start")})
+        group = str(source.get("command_group") or source.get("family") or source.get("group")
+                    or source.get("creature") or "")
+        if group and str(source.get("command") or "bonus_action") == "bonus_action":
+            commanders.setdefault(group, {
+                "name": str(source.get("command_group_name") or source.get("family_name") or name).strip(),
+                "range": str(source.get("command_range_ft") or "")})
+    return {group: row for group, row in callers.items() if group}, commanders
+
+
+def _caller_for(row: dict[str, Any]) -> dict[str, str] | None:
+    """The ability that called the creature behind this button out, or None when there is none."""
+    _, marker, tail = str(row.get("owner_id") or "").partition(SUMMON_ENTITY)
+    if not marker:
+        return None  # an ordinary fighter's button, or a button their summoner owns
+    caller = _owner_data()[0].get(tail.rsplit(".", 1)[0])
+    if caller is None or caller["source"] != str((row.get("parameters") or {}).get("typed", {}).get("source") or ""):
+        return None
+    return caller
+
+
+def _condition_words(condition_id: str) -> str:
+    """A condition's player-facing name ("condition:typed.prone" -> "Prone")."""
+    return str(condition_id or "").rsplit(".", 1)[-1].replace("_", " ").strip().title() or "it"
+
+
+def _rider_text(on_hit: list[dict[str, Any]]) -> str:
+    """What a hit adds beyond its damage, read off the row's own on-hit effects.
+
+    A save for a condition is part of what the attack does, so the help says so rather
+    than leaving the player to discover it on the table.
+    """
+    out: list[str] = []
+    for effect in on_hit:
+        if not isinstance(effect, dict):
+            continue
+        kind = str(effect.get("type") or "")
+        if kind == "save":
+            ability = str(effect.get("ability") or "").title() or "a saving throw"
+            names = [_condition_words(str((row or {}).get("condition") or ""))
+                     for row in effect.get("on_fail") or [] if isinstance(row, dict) and row.get("type") == "condition"]
+            if names:
+                out.append(f"The target then makes {ability} saving throw; on a failure it is {names[0]}.")
+    return (" " + " ".join(out)) if out else ""
+
+
+def _damage_choices(typed: dict[str, Any]) -> str:
+    """A stat block that offers a choice of damage types ("Slashing or Force") is worth saying."""
+    kinds = [str(kind).lower() for kind in ((typed.get("weapon") or {}).get("damage_types") or []) if kind]
+    if len(kinds) < 2:
+        return ""
+    listed = ", ".join(kinds[:-1]) + f" or {kinds[-1]}"
+    if typed.get("creation_damage_choice"):
+        return f" It deals the {listed} damage type its creator chose when creating it; that choice lasts until this painting ends."
+    return f" It may deal any one of {listed} damage; whichever of them lands hardest is what it deals."
+
+
+def _own_action_text(row: dict[str, Any]) -> str:
+    """What the creature's own action does, read from the numbers the engine resolves."""
+    from .tabletop import damage_text
+
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    numbers = typed.get("numbers") or {}
+    attack = next((effect for effect in typed.get("effects") or [] if effect.get("type") == "attack"), None)
+    if attack is None or not numbers.get("attack_bonus"):
+        return "It takes this action from its own stat block."
+    reach = row.get("range_ft") or row.get("reach_ft")
+    distance = f", reach {reach} feet" if reach else ""
+    count = int(attack.get("count") or 1)
+    times = f" {count} times" if count > 1 else ""
+    damage = damage_text(typed, int(numbers.get("cl") or 1))
+    return (f"It attacks{times}{distance}: roll 1d20{int(numbers['attack_bonus']):+d} against the target's "
+            f"Armor Class. On a hit, deal {damage or 'the damage on its stat block'}.{_damage_choices(typed)}"
+            f"{_rider_text(attack.get('on_hit') or [])}")
+
+
+def summon_action_cost(row: dict[str, Any]) -> str | None:
+    """Correct a summon button that shows a cost its action never charges; otherwise stay silent."""
+    if row.get("costs") or (row.get("parameters") or {}).get("requires_resource"):
+        return None  # the action already charges what it shows
+    effects = ((row.get("parameters") or {}).get("typed") or {}).get("effects") or []
+    if any(isinstance(effect, dict) and effect.get("type") == "command_summons" for effect in effects):
+        # summon_command owns the order's economy, per-creature range and Dodge
+        # explanation, including its explicit zero resource cost. Do not shadow
+        # that reading with a second implementation or a group-wide range.
+        return None
+    caller = _caller_for(row)
+    if caller is None:
+        return None  # not a summon this rule knows: another character's button, left alone
+    name = str(row.get("display_name") or "This action")
+    paid = ("was already paid before the fight."
+            if caller["arrives"] == "start"
+            else "is paid once, by the creature that summoned it, at the moment the ability calls it out.")
+    return (f"{caller['creature']} takes its own action, {name}. {_own_action_text(row)} "
+            f"This costs no cultivation points: it is the creature's own action from its stat block, "
+            f"not a new use of the ability that calls it out. That ability's printed cost {paid}")
+
+
+# ---- folded from combat/ext/summon_command.py (ENGINEIN3B) ----
+COST_WORD = {"BONUS_ACTION": "Bonus action", "ACTION": "Action",
+             "REACTION": "Reaction", "NONE": "Free"}
+COST_CLAUSE = {"BONUS_ACTION": "It uses your Bonus action, costs no Qi, Stamina or other resource, and lasts only for this round.",
+               "ACTION": "It uses your Action and lasts only for this round.",
+               "REACTION": "It uses your Reaction and lasts only for this round.",
+               "NONE": "It needs no action, costs no resource, and lasts only for this round."}
+
+
+def _group_words(row: dict[str, Any]) -> str:
+    """The creatures this command reaches, named the way the button names them.
+
+    combat/summons.py builds the label as "Command " + the group's own printed name
+    ("Command Death servants", "Command Bonded Spirit"), so the name is read from the
+    label rather than from the internal group key, which a player must never see.
+    """
+    label = " ".join(str(row.get("display_name") or "").split())
+    if label[:8].lower() == "command ":
+        return label[8:].strip() or "summoned creatures"
+    return "summoned creatures"
+
+
+def command_help(row: dict[str, Any]) -> str | None:
+    """Describe what a command button does, instead of the talent that summoned its group."""
+    effects = ((row.get("parameters") or {}).get("typed") or {}).get("effects") or []
+    if not any(isinstance(effect, dict) and effect.get("type") == "command_summons" for effect in effects):
+        return None
+    economy = str(row.get("economy") or "")
+    group = _group_words(row)
+    # EconomyKind has exactly these four members, so the fallbacks are only a guard
+    # against a malformed row: an unlabelled one is described without claiming a cost.
+    prefix = f"{COST_WORD[economy]}: " if economy in COST_WORD else ""
+    clause = COST_CLAUSE.get(economy, "It lasts only for this round.")
+    # "in range of the order" is the recipient rule itself (each creature has its own
+    # command range), and the Dodge clause covers a creature the order never reached,
+    # so the hover cannot promise an action the command will not buy.
+    return (f"{prefix}Give an order to your {group}. "
+            "Each one in range of the order takes a single action from its own stat block on its turn this round; "
+            f"any that is out of range, or that you do not order, takes the Dodge action instead. {clause}")
