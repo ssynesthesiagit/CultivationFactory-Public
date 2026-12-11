@@ -1,0 +1,3 @@
+APP/tests/test_auto2_protection.py
+APP/tests/test_sysv2_objects.py
+APP/tests/test_typed_executor.py
