@@ -1,0 +1,2 @@
+APP/tests/test_seat_choices.py
+APP/tests/test_seat_compact.py
