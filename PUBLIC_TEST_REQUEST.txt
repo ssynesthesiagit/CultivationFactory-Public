@@ -1,0 +1,6 @@
+APP/tests/test_combat_gate4_controller.py
+APP/tests/test_combat_gate5_1_correction.py
+APP/tests/test_l18_standard_conditions_table.py
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_sol88_nested_damage.py
+APP/tests/test_typed_executor.py
