@@ -1,0 +1,7 @@
+APP/tests/test_flightsight.py
+APP/tests/test_fog_altitude.py
+APP/tests/test_hunt26_exploit.py
+APP/tests/test_loslines2.py
+APP/tests/test_loslines3f1.py
+APP/tests/test_loslines3f8.py
+APP/tests/test_tabletop_hunt6.py
