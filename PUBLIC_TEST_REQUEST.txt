@@ -1,0 +1,9 @@
+APP/tests/test_combat_gate4_controller.py
+APP/tests/test_lock2_persistence.py
+APP/tests/test_lock3_pause.py
+APP/tests/test_menuspeed3_review.py
+APP/tests/test_mmx79_committable_offer.py
+APP/tests/test_placed_areas.py
+APP/tests/test_reaction_ask.py
+APP/tests/test_reaction_hooks.py
+APP/tests/test_table_speed_automatic.py
