@@ -1,0 +1,3 @@
+APP/tests/test_solfsol117r4_review.py::test_later_option_distinct_payments_and_damage_are_option_validated[0]
+APP/tests/test_solfsol117r4_review.py::test_later_option_distinct_payments_and_damage_are_option_validated[1]
+APP/tests/test_weapon_dup1.py
