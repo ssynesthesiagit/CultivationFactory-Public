@@ -1,0 +1,9 @@
+APP/tests/test_auto_support.py
+APP/tests/test_hunt26_exploit.py
+APP/tests/test_mgr_mercury_body.py
+APP/tests/test_mgr_t14_dust_scene.py
+APP/tests/test_mmx19_bitter_trace.py
+APP/tests/test_mmx38_replacement_help_and_scoring.py
+APP/tests/test_tabletop_menu_rank.py
+APP/tests/test_tabletop_robustness.py
+APP/tests/test_yamabushi_ascetic_journey.py
