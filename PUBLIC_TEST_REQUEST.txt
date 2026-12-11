@@ -1,0 +1,3 @@
+APP/tests/test_auto_support.py
+APP/tests/test_mmx115_grapple_escape_dc.py
+APP/tests/test_motion.py
