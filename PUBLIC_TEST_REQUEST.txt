@@ -1,0 +1,3 @@
+APP/tests/test_tabletop_incremental_events.py
+APP/tests/test_unarmed_strike_options.py
+APP/tests/test_viewer_identity.py
