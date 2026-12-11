@@ -1,0 +1,1 @@
+APP/tests/test_fight_start_once.py::test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset
