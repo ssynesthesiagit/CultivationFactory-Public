@@ -1,0 +1,2 @@
+APP/tests/test_typed_executor.py::test_pending_technique_otherwise_denies_reactions_only_without_an_attack_roll
+APP/tests/test_typed_executor.py::test_the_creature_it_lands_on_chooses_to_abandon_or_resolve_then_suffer
