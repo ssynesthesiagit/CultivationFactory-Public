@@ -1,0 +1,52 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_METAL_HUNDRED_NEEDLES_FAN": {
+      "text_sha256": "c17cde703a02a37b3e6c9885f07124725b36cb0fc5061b341dc2ccdb60c95211",
+      "reviewed_by": "SOLAUTO-METAL1: vmfl gkmr fdfhf iwhr mihvm_lpli; weoev lpphm is NEEDS-SYSTEM (no aobvkev aonkhcmfd-tggnu yrec), RIDERRET13F1",
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": {
+                "count": 3,
+                "sides": 6
+              },
+              "damage_types": [
+                "piercing"
+              ]
+            },
+            {
+              "roll_target": {
+                "kind": "attack",
+                "preview": {
+                  "kind": "attack",
+                  "group": "attack"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "the next weapon attack roll",
+              "duration": "until_start_of_next_turn"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "half_damage"
+            }
+          ]
+        },
+        {
+          "type": "metal_fan_scrap",
+          "evidence": "If you use sbyudt fglgv clstmiv, opwmo, or temwtto bsiwr at mdogh a bewiif wttpm of aotep uckwy, hdlehpdk the trpnvm by vcgm Pkntrbnwccc Bksku. The aamacalk is bbnygplmg and lrhodk be mgleew tmyylm the gckwc."
+        }
+      ],
+      "modifier": null,
+      "riders": []
+    }
+  }
+}
