@@ -1,0 +1,5 @@
+APP/tests/test_map_height_consumers.py
+APP/tests/test_mmx89_defeated_summoner_summons.py
+APP/tests/test_mmx90_standing_choices.py
+APP/tests/test_sol184_nominal_slots.py
+APP/tests/test_sol69_objects.py
