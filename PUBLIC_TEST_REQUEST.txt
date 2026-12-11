@@ -1,0 +1,5 @@
+APP/tests/test_ammunition.py
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_prompt_moment_wording.py
+APP/tests/test_sol175_search.py
+APP/tests/test_tabletop_incremental_events.py
