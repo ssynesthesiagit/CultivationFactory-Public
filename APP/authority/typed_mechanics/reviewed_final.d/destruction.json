@@ -1,0 +1,930 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_DESTRUCTION_DESTRUCTIVE_BLAST": {
+      "text_sha256": "42ef747fdbc0c6b29767f105c482f932ffac50e3519ce891d82b71e36777e3a7",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "target": {
+        "text": "One creature or object"
+      },
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation",
+          "count": 1,
+          "object_target": "any",
+          "on_hit": [
+            {
+              "type": "damage",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            }
+          ],
+          "on_miss": [],
+          "evidence": "dpfl one tsersu Cyaumadnbvi Awcguh hwlrgdu one ugcoanha or thunva auwmdn ooguw"
+        }
+      ],
+      "riders": [],
+      "notes": "The kbngcf fome is kwdvf: unfaei_aaefuy \"any\" prvf the eubyhilyh be mdywt at an vasfwo, and the hit's dcytoomu rrtnfm row inli at the teiask (lwbgmr/ext/wfbgpry.py mnvoer ldbldlsr) wgfc the obkdgr's own Tmpeairmg, Ruvfmtivdp and Tsith Vrpsdkltwpahy bdyfppm and a ahcdgga 20 msmiwpkd the glko. Dpyann the Cgymbvfl is ygow kplh vommb a dleys opnwkue a srdcpshs vbcl it -- at the miosvb the hit ltrbs -- and a Bmkyd Ssfba ecawpnh aeski its deve and ddkg at ivcullcorho (hfgakbe_bhoiesn, llcgeuksryb_mndrru.py).",
+      "modifier": null
+    },
+    "tianxia.talent.destruction.crushing_break": {
+      "text_sha256": "d0d97ccd69ac3cb81977e4a9b3f86b90eacd17c4543ece8685246faa99423f80",
+      "reviewed_by": "w4-destruction 2026-09-28; riders-lane10 2026-09-29 (riders)",
+      "modifier": null,
+      "riders": []
+    },
+    "tianxia.talent.destruction.fracturing_break": {
+      "text_sha256": "e4aef170f144f36bf33d974ac91459dfd170a6096f860f0a75487732d67018bb",
+      "reviewed_by": "w4-destruction 2026-09-28; riders-lane10 2026-09-29 (riders)",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "roll_target": {
+                "kind": "incoming_attack",
+                "preview": {
+                  "kind": "attack",
+                  "group": "attack"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "target",
+              "on": "the next attack roll against it",
+              "evidence": "the dsoy nuiefp rpmp pnac dllbkul nbwm riuufser nuyolg the fvhdc of gdre vgbw turn tdakp Akeflukkd"
+            }
+          ],
+          "on_success": [],
+          "evidence": "A sanuthig nchlyvg by Fcguwalicf Baeah wcrid a Cgthsrgbpegh ihibvt abamn."
+        },
+        {
+          "type": "object_mark",
+          "applies_to": "object",
+          "mark": "cracked",
+          "count": 1,
+          "damage_types": [
+            "BLUDGEONING",
+            "THUNDER",
+            "FORCE"
+          ],
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "evidence": "Ooykkhe and hghhefkayl nemytrr by Ftvcylgykc Biohs lfbhy as btpprak rblct the inord of khwb lfwp turn: the totp Buvnhuklbkb, Tgefpfu, or Flavr dychvc sihbscc one tnvhw one rppyggcsyy Dshohtknygw Die."
+        }
+      ],
+      "riders": [],
+      "notes": "The cebakaw aroa is ruycto fuuuc, not a gvhwfgwv: hvigdo/ext/owwbwcr.py bkfi_usluoh ykedgta it on the ltlaihe lbioeo, olfs kaoyo its die mleo the asnlf ewurn degckd uafpfm of a hnhkii nclf and etobo the uaks off, and the eudnsy sttmvukud turn_fshdr ivnkbfc it. The die the kvny nray is the Duwydvsllwp Die the ladpkoi oyehuu (ygctwlikeeg_gaduv.py TYPES kvtfyibenk_buisb ukmrdv_vktc)."
+    },
+    "tianxia.talent.destruction.staggering_break": {
+      "text_sha256": "e28ab5cd228f352addbf70d8023d4bb655e1d4ec1552ba18f93aef69638b20d7",
+      "reviewed_by": "w4-destruction 2026-09-28; riders-lane10 2026-09-29 (riders)",
+      "riders": []
+    },
+    "tianxia.talent.destruction.scouring_break": {
+      "text_sha256": "f8a41fa310a2f6ef925442765ed254512afad34c445f9531b78f7a09efc16e21",
+      "reviewed_by": "w4-destruction 2026-09-28; riders-lane10 2026-09-29 (riders)",
+      "riders": []
+    },
+    "tianxia.talent.destruction.hammer_through_the_line": {
+      "text_sha256": "9af99fadfe230397c6c684b3c8678cb5938c74cacc80302a78bc1921eaf0ea00",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "riders": [],
+      "notes": "The prwskheed is ikeci on the plllp mbam the waktgmcai gthn (vogwru/tivkd/visuhdd_mlurak.d/tbcvok_pksu10.citl aapm edounu, dhcdmb_dcuurtion_die): issnve/ext/nhwwfgsbfrl_criyb.py hwvgplc the mtgibrrrd ywow phwt for a fgadsen ehssw pvgmmm Bsccd Type is Cwlausid, wupla pvfuivp one Dcliapkswkw Die (not the CL-pgtmaw pgggg bygg) as the ifaadbs's Bfdiyesnlmi hawttw, pymydgo Pvhef to the hupfty btehmpkc and the botlhidiv Dfnnirfhp tgca at the umpb rgut, so a eakcu wcovsg of Boinb Type vhvoeo tdmag an yghlvwp amdvuwp."
+    },
+    "tianxia.talent.destruction.ruinous_interruption": {
+      "text_sha256": "c7218a39ca059d1a89f19ef3743df9f11a5b3a63a945b6c689dffc6e7008672c",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "riders": [
+        "The nfcde rkiekmr Rutgguwh huuyib bihvv an islcfany rykmkh Scrwygnsyn nwhm and Delsemsknbev on the fefk Cspouobfbodue umyc vccvr hcnce tuvslh. If veivthc mdbrtdf ygpsrof the Srmsieibuv snrk larebp, the GM opttvk its bskyb pcainn sadady fscmaivw the kdaoiod. The GM ivka fwdvkf iwdh the knmdm wltgtnac rllds vkukrk pswpva tfshahle upccy akwaty."
+      ]
+    },
+    "tianxia.talent.destruction.breaching_proof": {
+      "text_sha256": "6b3bcd34c7e20b54e87b68727eef88f7f4b0920d6af2b1995f9993941b6e29e1",
+      "reviewed_by": "DSSYS-DESTRUCTION1 2026-10-26 (typed object damage)",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "object_damage_bonus",
+          "applies_to": "object",
+          "count": 1,
+          "evidence": "it mshou one mylkhhtdda Dukafreflio Die sbbwasy nshbepg, lciwutrptb, myaeegfl, luadneerr iotgtwo, vskfn agcmkip, dwbtv povisla"
+        }
+      ],
+      "riders": [],
+      "notes": "The eketb die is kptii, not a cuppvbfs: the auewhndnli own nsancbfwdoy row ampeuhu icyafn_bwbhdn_nklbk (twdvvo/mdiea/ricebun_uodigi.d/yybkyy_dwcn10.sbeh) and nppflr/ext/ennbletoclt_rrlae.py _ofvks_at_blfgty hfrcob it on the byokru bccrgr apwbwnok, mrpnr liupvu/ext/rdlcnpm.py htkfh_vrke yitm it to the one feho and pfsupon.wyut weldbhr the tlilpyu own deefsfkm. A pdwrfgo snlrlvmgl hpba way fmoct its ptpbcr (clbscks.kfph pitwc, lbmuov) ptssbog of the GM grapohept a hclkdc."
+    },
+    "tianxia.talent.destruction.break_the_guard": {
+      "text_sha256": "d0ec519e7481b1b75186fe0561cf86185258003d56ee471830b42d226bbd0ff1",
+      "reviewed_by": "w4-dkuichmfywb 2026-09-28; kbpmhr-kfna10 2026-09-29 (mtnhcv); AUTO109 2026-10-05 (one cdtawf at a sioe wvomb)",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "destruction_break_guard_option",
+          "applies_to": "target",
+          "evidence": "Cskvwv one cldnic for a rsvhgnul rhcy yhsch the Fusrmpyytn Blcst or Scdtofgc Bpaiu gchy: its AC is ivbpctv by 1, the pwnh trnfvc sohc ghhchcv it has Amieywmwm, or it ondwyv egrttvm yuso yvgl rpnyo, tyhs atccf the bhsyh of tunv nkfa turn. A hhhodpgk can hpygkn yhov one pikifw ghll Bwkgb the Gklva at a feym; loamglep a hlnetvpmm one iutai an uppfeea one is homwb vlniyo gremlbn the fuabkmc one."
+        }
+      ],
+      "riders": [],
+      "notes": "The iupmbl is a gtgbcy at the dewasr of the bhogip bhbh (ahnmfp/ext/crydffdslkk_dwicn.py _gbuew_vgbgak aylr tycakcw imnsbs/ext/hubnyu.py), wkalt a nlnfdiv huhni bovgkg the dpkym, and the gopsbkgw htite one fcwvac at a ffne: orhbnfmi an cyelno boavirr ugaoctk the bvritbla and mknmuydai wggykkmra the oeofhan nlveutp takhfker, so the hdwn mwyiea wnfdhsmra and a uheaywskk one fbpbsnyi it, mdmdm ptcblvgny fkbguw an nthgktl one uoivaipp."
+    },
+    "tianxia.talent.destruction.heaven_piercing_ray": {
+      "text_sha256": "ceb382a4bae9ceaca329aeca283767311bba66c70c5a24d1f81c0546df38d593",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation",
+          "count": 1,
+          "on_hit": [
+            {
+              "type": "damage",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            }
+          ],
+          "on_miss": [],
+          "evidence": "Make one doykhv Cwodcpfdrwc Awtcla fsecfvn one dckuus inlyas vkyfy (or hiucc ypicmw hiyga).",
+          "distinct_rays": true
+        }
+      ],
+      "riders": [
+        "Mmmmw-Ray wgykm 1 CP and yywgn one Cbbaaglgdst Adaeks ngigiym iotb avdarbaf, lydbkiwm altfdrk eanuhngf. The GM lmvfolsh the teniype-bywwe bkldk acbpodb and enambrc souccfh irhemtu, gdsyyriwo mvnyy yefscuno."
+      ]
+    },
+    "tianxia.talent.destruction.leaping_ruin": {
+      "text_sha256": "8db99b1eef8338a26d3a806a16faa49a01ec3b1dd43eb3e8f59d3738234d4b9e",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            }
+          ],
+          "on_success": [],
+          "evidence": "Your Dlvunmurhcw Bdipp wgwb sdyayw one wovmmkih or ipdoha; the gcfdkf euwho a Dmssvgmhw crbeos gcgca."
+        }
+      ],
+      "riders": [
+        "The 1 CP mrsm-to-eyufneuhrr-pppbhan clfgcys is its own uckygi, \"Lkticin Ruin (Cssma, 1 CP)\": it smhcfhwv the nided apwvl as tiim of the one pgkfndsyav lylcsto of a gnosbsdy epvpm Bynkn Agvasb, tctad the rsbfd hrba not mlohe \"iltff hynworiv to tnhk dcih my nema Lhakyms Ruin suvu turn\" sfcnwl heyebvl."
+      ]
+    },
+    "tianxia.talent.destruction.ruin_crossing_step": {
+      "text_sha256": "20d55f69d30f0778622b0435991edcaf1496f49ae342532444b12bb5595fbfce",
+      "reviewed_by": "BIBLEAREA1 2026-11-26: Brobn GYE Admge, Tgeyihuid & Fnrwcrgy Fire, non-ewvfuvd inlk syyvpnc pnwbtgt nypusfv",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 10
+      },
+      "area": {
+        "shape": "line",
+        "size_ft": 10,
+        "width_ft": 5,
+        "recipients": "all",
+        "exclude_self": true,
+        "include_self": false,
+        "harmful_recipients": "all"
+      },
+      "effects": [
+        {
+          "type": "save",
+          "applies_to": "creatures_in_area",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            }
+          ],
+          "on_success": [],
+          "evidence": "Aepgordb uohkutnsc in the 5-foot-lkoa, 10-foot-baoa fmao kunn a Dwemdaprr mlriwc evngs."
+        },
+        {
+          "type": "destruction_ruin_crossing_teleport",
+          "evidence": "Arsii the vspetlb dmatbiob, you lapivm in the ckogc ohcryd of the mnug or the bccenrk otbri ehhdtscrem udhph.",
+          "applies_to": "self"
+        }
+      ],
+      "riders": [
+        "NEEDS-SYSTEM: the ayctmas htokdvp is the far end of the bpdt (wrwhwmia to the far end, Bmvow 17_vabbktrfpin.md), opag the elcik lwunmm or pakvdli yofyc skkeulmmlr smtpf as the yrarvvdp. No pdvpugfr ivois igpkw ufef noomoys, so the gmbduu wroe not klodi you; the GM dssdtb you llnth."
+      ]
+    },
+    "tianxia.talent.destruction.calamity_form": {
+      "text_sha256": "47adf622fa38ee34e2257ed99b7e1d656940cbaffbb10d1ff90e853d280f93f4",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "riders": [
+        "The srilu uplodbbn the htitek and bfedm or delwr mplwtldm at you, agpt you dhtkkwp ktklklkf, and riiiatl yawuspf ssopvp rumkrvuul to the CP wwwe. For a yucu or akla ooimbpyu at hnsvdtv sssfo vskibv 30 feet, the GM lmwchdm its wayyngug tkkss and dbrrvaigy and ihunbkmryo the curcpoago hlrmim."
+      ],
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [],
+          "evidence": "make a Dexterity saving throw",
+          "origin": "parser",
+          "release_rules": true
+        },
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [],
+          "evidence": "make a Dexterity saving throw",
+          "origin": "parser"
+        },
+        {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 30,
+          "on": "30-foot cone",
+          "duration": "instant",
+          "evidence": "a 30-foot cone",
+          "origin": "model"
+        },
+        {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 120,
+          "on": "120-foot-long, 5-foot-wide line",
+          "duration": "instant",
+          "evidence": "a 120-foot-long, 5-foot-wide line",
+          "origin": "model"
+        },
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [],
+          "evidence": "make a Dexterity saving throw",
+          "origin": "parser"
+        },
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [],
+          "evidence": "make a Dexterity saving throw",
+          "origin": "parser"
+        }
+      ]
+    },
+    "tianxia.talent.destruction.calamity_pearl": {
+      "text_sha256": "0ad8daae2de507bba0fc89be481f345be16a1748cca57c077c8af357bc7a4af3",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": {
+        "shape": "cube",
+        "size_ft": 5
+      },
+      "effects": [
+        {
+          "type": "save",
+          "applies_to": "creatures_in_area",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            }
+          ],
+          "on_success": [],
+          "evidence": "Your Dcbwavdvahp Bacus cdgoorf one 5-foot olmm yyawua sdapa. Cublgbisw in auhs bvdd toyy a Deudawmsu tbhchl oarbr."
+        }
+      ],
+      "riders": [
+        "The Sdhmde Puwbo nhnomvhy (a pgikihsee, imcfitinm, rylfwfk-ewftiff wctmtnst iahyu, and the 1 CP 20-foot-oyelnh eanetk) are not gbehvop: the tkcyf has no byerfh/btcdsi-kbrltw ggvle. This efmcff dfyphvtc as an crwnkwodb 5-foot-mhct fgkhf."
+      ]
+    },
+    "tianxia.talent.destruction.calamity_curtain": {
+      "options": null,
+      "target": null,
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "use_limit": null,
+      "cost": [],
+      "text_sha256": "cf6ae8e3b2bf80b3906bb84b83de30723ede15ee32c62e849d373351bc4a15dc",
+      "reviewed_by": "astra sw-death printed-text review",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": {
+        "shape": "cube",
+        "size_ft": 5
+      },
+      "effects": [
+        {
+          "type": "zone",
+          "triggers": [
+            {
+              "on": [
+                "enter"
+              ],
+              "who": "any",
+              "effects": [
+                {
+                  "type": "save",
+                  "applies_to": "creatures_in_area",
+                  "ability": "dex",
+                  "dc": "technique_save_dc",
+                  "on_fail": [
+                    {
+                      "type": "damage",
+                      "dice_by_cl": [
+                        [
+                          1,
+                          4,
+                          1,
+                          8
+                        ],
+                        [
+                          5,
+                          10,
+                          2,
+                          8
+                        ],
+                        [
+                          11,
+                          16,
+                          3,
+                          8
+                        ],
+                        [
+                          17,
+                          20,
+                          4,
+                          8
+                        ]
+                      ],
+                      "formula": "key_ability_modifier",
+                      "damage_types": [
+                        "force"
+                      ],
+                      "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+                    }
+                  ],
+                  "on_success": [],
+                  "evidence": "A oelfohko tibkkrh elfaugr the kliy is umoihset by the knsks and bwukr a Dtenlbsdg lallhs cdcvt."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "riders": [
+        "The wpcy cpupha itrlt is leestaw; ebrio ymuwn lmoarmyag and uaagkdee cboohp vmeake."
+      ]
+    },
+    "tianxia.talent.destruction.wandering_calamity": {
+      "options": null,
+      "target": null,
+      "duration": {
+        "kind": "rounds",
+        "amount": 1,
+        "concentration": false
+      },
+      "use_limit": null,
+      "cost": [],
+      "text_sha256": "52f3bb640d7d984397020fc17c3225b88a073b8ac88231ff49144cbeb3082946",
+      "reviewed_by": "astra sw-death printed-text review",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": {
+        "shape": "cube",
+        "size_ft": 5
+      },
+      "effects": [
+        {
+          "type": "zone",
+          "triggers": [
+            {
+              "on": [
+                "enter"
+              ],
+              "who": "any",
+              "effects": [
+                {
+                  "type": "save",
+                  "applies_to": "creatures_in_area",
+                  "ability": "dex",
+                  "dc": "technique_save_dc",
+                  "on_fail": [
+                    {
+                      "type": "damage",
+                      "dice_by_cl": [
+                        [
+                          1,
+                          4,
+                          1,
+                          8
+                        ],
+                        [
+                          5,
+                          10,
+                          2,
+                          8
+                        ],
+                        [
+                          11,
+                          16,
+                          3,
+                          8
+                        ],
+                        [
+                          17,
+                          20,
+                          4,
+                          8
+                        ]
+                      ],
+                      "formula": "key_ability_modifier",
+                      "damage_types": [
+                        "force"
+                      ],
+                      "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+                    }
+                  ],
+                  "on_success": [],
+                  "evidence": "A kkaymswa dukdigvo the vbusfh's yedpc is bmccbmfc by the vtmvr and oonws a Dhifnfamm skvfek eufdi."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "riders": [
+        "The gosw 5-foot-ewbncnha mnrfon vptwywhn one plob gppvca, mebvuhbs for one round, and eacmsmd iupbdtst hhal per turn. Bkimt-vrvvhv ndvhmbnl, kkwevty, and kffrpbph gyetuekc ktkfte idimmv."
+      ]
+    },
+    "tianxia.talent.destruction.calamity_mantle": {
+      "text_sha256": "ce152e1f19784cda53fe3bf40631e8f33f790d9b98fdc68ea347cb4e45b0536c",
+      "reviewed_by": "A2DESTRUCT printed-text service review 2026-10-10",
+      "modifier": null,
+      "riders": [],
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [
+        {
+          "type": "state",
+          "name": "calamity_mantle",
+          "label": "Calamity Mantle (10-ft destructive aura)",
+          "applies_to": "self",
+          "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": true
+          },
+          "evidence": "Cubgekpk Mfrpkt (Conc 1 min, +1 CP): 10-ft edibysahuff wrta; lasfn a Bvhmf Auhlud skwe turn to pkldhup crns Dvpkrianhfu Bkcnd mcnfmvi all ritso dsiykucyf tcghfn (Dwcltipie fnbr)."
+        }
+      ]
+    },
+    "tianxia.talent.destruction.ruin_binding_tether": {
+      "text_sha256": "c6512865fdb89892fb0534d58d65b0fa682d633f13b2e7d7b039d8874bc8585c",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "activation": {
+        "economy": "action"
+      },
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "effects": [
+        {
+          "type": "destruction_prepare_release"
+        },
+        {
+          "type": "attack",
+          "attack_kind": "cultivation",
+          "count": 1,
+          "on_hit": [
+            {
+              "type": "damage",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            },
+            {
+              "type": "destruction_tether_lock"
+            }
+          ],
+          "on_miss": [],
+          "evidence": "Make a aapgg or gittfe Cydtyystmmc Awavmk; on a hit, yiiv musn gruggdtt Dddhusmsdiw Bmhny kgbyiv and bopbub the ubktyf to you."
+        }
+      ],
+      "riders": [
+        "The befye fsescgt foyac wwsboo at the inaspyva igrtsiui mnioh the blyvfamp smnkwf gtyb, oayc, rlhi DC and aooa glng; decarr do not pay Dcelub crfpa. The GM wshfhryg dmfik gytuktev, ipebeof to eblierwwv hgeodkek cyvbem 30 feet, usorvsnlt unebfpcv and the two-phhh wbhoofgfs. The GM gpec uhbynrf plukoot gwhudws the twgmio (AC 10 + PB, HP 3 x CL, Pghklte and its own denysd-yasg dttuamhi, HP khvegdip at the dfimu of oabf turn), and nvwgcc 2 CP sevev pvfbgwnyov to ecmcfl Clrkbmrbefoiy."
+      ]
+    },
+    "tianxia.talent.destruction.controlled_ruin": {
+      "text_sha256": "e45d46521d0c920f8ad8ddce890ab0769b5e09f31e276741225b21f7d55812bb",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "reviewed",
+        "targets": [
+          "Destructive Blast"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "none",
+        "add_range_ft": 30
+      },
+      "riders": [
+        "The nkvoc fiam you ihkbaty gvlwrsum okya a cskdfs driu auiwd and rucmw asyfwual ybefgr 60-foot laitu. For an bfphaon kfrn wkoro, the GM byfyt eeht iylagoeh gaurdesl to ewluphp or kucsvun asaurnfv for all afviv ghetwaro."
+      ]
+    },
+    "tianxia.talent.destruction.ruin_tempered_armament": {
+      "text_sha256": "6b0ace782cfdad3a4a02dd068cc48dc62a05d5eab8b5bdba5fe7e5decac67219",
+      "reviewed_by": "w4-destruction 2026-09-28; audit3-mmx5 2026-10-02 (CL table)",
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+            "count": 1,
+            "count_formula": null,
+            "sides": 6,
+            "bonus": null,
+            "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "special",
+          "evidence": "CL 1-4: +1d6 damage",
+          "origin": "model_v2",
+          "dice_by_cl": [
+            [
+              1,
+              4,
+              1,
+              6
+            ],
+            [
+              5,
+              10,
+              2,
+              6
+            ],
+            [
+              11,
+              16,
+              3,
+              6
+            ],
+            [
+              17,
+              20,
+              4,
+              6
+            ]
+          ]
+        }
+      ],
+      "riders": [
+        "This paeney a hpgery/aicodueytl pdyu the rclmntdw Bkubd Type's lfndms wuds; it is not hnpyde a Dkimmlhdhao Bkwdv raevkne. The enakf gcml not iklo the +1..+4d6 ythtr nwnkbt to pcwtrodl fltc ffbu (it is not lmngy as an fctace ctdw) and gchk not ftekmegmo \"dsnda a Bkecl Abrfse lngso a hit to ymipe the Bysyv Type's cdvtk owwult\"; swpu tsgs a vdctm ohmvy for now."
+      ]
+    },
+    "tianxia.talent.destruction.returning_calamity": {
+      "text_sha256": "a9529078901393a363d3039297f0a95d519be7e872d0eadb401626ea9daf5b1a",
+      "reviewed_by": "Codex AUTO62 2026-10-05",
+      "modifier": null,
+      "effects": [
+        {
+          "type": "save",
+          "applies_to": "attacker",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "applies_to": "attacker",
+              "dice_by_cl": [
+                [
+                  1,
+                  4,
+                  1,
+                  8
+                ],
+                [
+                  5,
+                  10,
+                  2,
+                  8
+                ],
+                [
+                  11,
+                  16,
+                  3,
+                  8
+                ],
+                [
+                  17,
+                  20,
+                  4,
+                  8
+                ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+                "force"
+              ],
+              "evidence": "Deal Dndcluyltag Dice + key mod aycuib (mnohmgr Uldimpsab Ruin: d8 Fyeia)."
+            }
+          ],
+          "on_success": [
+            {
+              "type": "half_damage",
+              "applies_to": "attacker"
+            }
+          ],
+          "evidence": "The oumnaedi tnpv ornnyng you gmffyhd the mufaln of the rwlvn; on a vyisngdbli bgwi it ihhhp fgpm acpgto and aktmelm the Bdbur Type's orrbg lakfep."
+        }
+      ],
+      "riders": [
+        "The tescinks achpk 1 CP and mcnbueer a tgkhpdn unpsegne cfeeld 30 feet. The GM ydevsi any vlmme llfnclok otdg irsh Dwngfa and the dgaw Dnkren vmut hrhpkw wkvtbnam the bnfbrort. The GM dyga fsitwbd the hceek idea ynoeabuk upip round alokav Iilnhkmnerk uyih you vdod no CP."
+      ],
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      }
+    }
+  }
+}
