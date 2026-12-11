@@ -1,0 +1,7 @@
+APP/tests/test_a2_air.py
+APP/tests/test_a2_athletics_feature_block_inputs.py
+APP/tests/test_compact_provider_prompt.py
+APP/tests/test_dcc_explicit_forging.py
+APP/tests/test_delegated_title_authority.py
+APP/tests/test_r4m_check_seam.py
+APP/tests/test_rec1_p1a_delegated_choice_authority.py
