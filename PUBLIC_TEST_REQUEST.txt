@@ -1,0 +1,4 @@
+APP/tests/test_typed_executor.py::test_sdmerge37_row[fire_focus_backlash_identity]
+APP/tests/test_typed_executor.py::test_sdmerge37_row[night_resistance_packets]
+APP/tests/test_typed_executor.py::test_sdmerge37_row[yin_patient_expiry_choice]
+APP/tests/test_typed_executor.py::test_sdmerge37_row[yin_twofold_targets_choice]
