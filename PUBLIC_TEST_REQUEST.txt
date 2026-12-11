@@ -1,0 +1,3 @@
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_journey_equipment_projection.py
+APP/tests/test_journey_unattuned_short_rest.py
