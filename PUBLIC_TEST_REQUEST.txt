@@ -1,0 +1,2 @@
+APP/tests/test_journey_equipment_projection.py
+APP/tests/test_journey_unattuned_short_rest.py
