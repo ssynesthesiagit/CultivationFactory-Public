@@ -1,0 +1,4 @@
+APP/tests/test_bible_entries.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_lock10_jump.py
+APP/tests/test_weapon_dice.py
