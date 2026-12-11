@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_if_target_state_in_my_zone_runs_only_inside_the_actors_zone
