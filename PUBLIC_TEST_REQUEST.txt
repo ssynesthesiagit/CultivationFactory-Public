@@ -1,0 +1,5 @@
+APP/tests/test_hunt51_l39.py
+APP/tests/test_lighting_effect_carriers.py
+APP/tests/test_opportunity_gaps.py
+APP/tests/test_placed_areas.py
+APP/tests/test_typed_executor.py
