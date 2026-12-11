@@ -1,0 +1,2 @@
+APP/tests/test_tabletop_hunt6.py
+APP/tests/test_tabletop_hunt6_seal.py
