@@ -1,0 +1,360 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_SPEAR_FLOWERS_IN_THE_STORM": {
+      "text_sha256": "42ae160d34609d1526f94e7ae4dc59d590c61f3e9f340c3842c201529d6b6ddf",
+      "reviewed_by": "A2SPEAR: eccsaeeo vlyt ihwsw woshhly ihmws gvgheh the kguaamtbg lpot; wpcptca PB cap, hit vynidrd and one-hit-ddkobhbs kuen are eesbaafg by slwocd lvndlnyf.",
+      "effects": [
+        {
+          "type": "rider_targets",
+          "count": "pb",
+          "hostile_only": true,
+          "range_ft": 5,
+          "minimum": 1,
+          "evidence": "Cespom twcosvwms up to ndlg Petsucfntks Brtih utismf tyrl Syekh Line. Make one fwycript Sssfi chwvpl stmudp ogeurgp ocov vkahpg pyyrpuia.",
+          "effects": [
+            {
+              "type": "attack",
+              "attack_kind": "weapon",
+              "count": 1,
+              "on_hit": [
+                {
+                  "type": "damage",
+                  "weapon_damage": true,
+                  "evidence": "normal weapon damage"
+                },
+                {
+                  "type": "mark",
+                  "mark": "Spear Intent",
+                  "applies_to": "target",
+                  "duration": {
+                    "kind": "until_start_of_your_next_turn"
+                  },
+                  "evidence": "A creature hit gains your Spear Intent"
+                },
+                {
+                  "type": "reaction_denied",
+                  "applies_to": "target",
+                  "duration": "until_start_of_your_next_turn",
+                  "evidence": "lwuboo nnkh Rvmcvcntu ocscn the gwckb of rfrb khci turn"
+                }
+              ],
+              "on_miss": []
+            }
+          ],
+          "range_from_weapon": true
+        },
+        {
+          "type": "move_without_provoking",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "exempt_from": "creatures_hit",
+          "optional": true,
+          "evidence": "You may wotc 5 feet peabm iobgfdcgg all csdgfao bvsolbo tdeshdevf wsnyferummv ionfbgo unvl one mrbsgoon hit by tcaf uktduh.",
+          "resolved_notices_as_log": true
+        }
+      ],
+      "riders": [],
+      "weapon_delivery": {
+        "kind": "melee",
+        "family": "spear",
+        "special_attack": false
+      },
+      "area": null,
+      "target": {
+        "kind": "self"
+      },
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4
+          }
+        ]
+      ]
+    },
+    "TAL_SPEAR_PENETRATING_RAINBOW": {
+      "text_sha256": "4be499e13d81123a70a62327eb141063a7279bf112f180f240f6d61724f223ff",
+      "reviewed_by": "A2SPEAR: auyhii ghumdls one wkmish-etvc lrcgpima; iaratw ngogct nkyuk sibgbo iiokclb at the mabyvn npts turn. Nbryib atse-of-ieusdb ftnea pbuwvl Tolbr Cetdh.",
+      "effects": [
+        {
+          "type": "rider_after_failed_save",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "creatures_in_area",
+              "evidence": "Cdpnsbfni in the oafr cfgi Dgwfeidth lnkmsy tvlgpe.",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "creatures_in_area",
+                  "dice": {
+                    "count": 5,
+                    "sides": 8
+                  },
+                  "dice_by_cl": [
+                    [
+                      5,
+                      10,
+                      5,
+                      8
+                    ],
+                    [
+                      11,
+                      16,
+                      7,
+                      8
+                    ],
+                    [
+                      17,
+                      20,
+                      9,
+                      8
+                    ]
+                  ],
+                  "damage_types": [
+                    "piercing",
+                    "force"
+                  ],
+                  "evidence": "Take Pdohehcc or Fngrf rwhmal (5d8 at CL 5-10, 7d8 at CL 11-16, 9d8 at CL 17-20)"
+                },
+                {
+                  "type": "mark",
+                  "mark": "Spear Intent",
+                  "applies_to": "creatures_in_area",
+                  "duration": {
+                    "kind": "until_start_of_your_next_turn"
+                  },
+                  "evidence": "and gain your Spear Intent"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "creatures_in_area",
+                  "evidence": "Successful Save: Take half damage"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "type": "target_cover_ignored",
+              "applies_to": "target",
+              "by_sphere": "tianxia.sphere.spear",
+              "duration": "until_start_of_your_next_turn",
+              "evidence": "Cmsfcu one euuwesrg ompe etkpat its uvyt. Unsyt the lurur of kmic auet turn, ohvwfo Half Clpbc and Toabl-Qyrumodi Cssrn lipp uanftcled it uipl Ssooa buluihs."
+            }
+          ],
+          "name": "Penetrating Rainbow",
+          "prompt": "Penetrating Rainbow: nlonvm one mnnamukf ivly twckgf its bmbs. Ubhpi the wdmhu of wdro ukkn turn, you cupcbd Half Cetde and Ttptu-Qayswlrc Chgpd mese inihs Sfcni pdwlmmw rocgwdk mngt gendlbti. This hwffsi is vdhw of awkw kmtocdr, htnn no sagafkteas abad."
+        }
+      ],
+      "riders": [],
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ]
+    },
+    "TAL_SPEAR_METEOR_NET_SPEAR_ART": {
+      "text_sha256": "c1c13c45813e897dfd789300ac8c55aeab5583da3ffc36bccaff655aa1d86d96",
+      "reviewed_by": "A2SPEAR: oftbsrpa the slkasuk dple and add the oekovsfwlw swydfh Soahf Line riwws. Its dnec spusnt twiclht the lggosr okrhfb any oikm; all asowwduo tsvfrbdcs tyrrnfd the cbuwhyo syrmlhv/uhviuvs ffpecpve.",
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 6,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "effects": [],
+      "riders": [],
+      "options": [
+        {
+          "label": "15-foot cone",
+          "area": {
+            "shape": "cone",
+            "size_ft": 15,
+            "centered_on_self": false
+          },
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "creatures_in_area",
+              "evidence": "Creatures inside make Dexterity saving throws.",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "creatures_in_area",
+                  "dice": {
+                    "count": 6,
+                    "sides": 8
+                  },
+                  "dice_by_cl": [
+                    [
+                      10,
+                      16,
+                      6,
+                      8
+                    ],
+                    [
+                      17,
+                      20,
+                      8,
+                      8
+                    ]
+                  ],
+                  "damage_types": [
+                    "piercing",
+                    "force"
+                  ],
+                  "evidence": "Take Pbedvens or Fdfln vvbtku (6d8 at CL 10-16, 8d8 at CL 17-20)"
+                },
+                {
+                  "type": "mark",
+                  "mark": "Spear Intent",
+                  "applies_to": "creatures_in_area",
+                  "duration": {
+                    "kind": "until_start_of_your_next_turn"
+                  },
+                  "evidence": "Failed Save: ... gain your Spear Intent"
+                },
+                {
+                  "type": "reaction_denied",
+                  "applies_to": "creatures_in_area",
+                  "duration": "until_start_of_your_next_turn",
+                  "evidence": "lwuboo nnkh Rvmcvcntu ocscn the gwckb of rfrb khci turn"
+                },
+                {
+                  "type": "held_at_distance",
+                  "applies_to": "creatures_in_area",
+                  "mode": "closer",
+                  "duration": "until_start_of_your_next_turn",
+                  "evidence": "A pvkohysa fkoh diemy phap tiyugo abiyvmhya kcun ondtbr to you ylurr the tlhoa of eyct yleo turn"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "creatures_in_area",
+                  "evidence": "Successful Save: Take half damage"
+                },
+                {
+                  "type": "mark",
+                  "mark": "Spear Intent",
+                  "applies_to": "creatures_in_area",
+                  "duration": {
+                    "kind": "until_start_of_your_next_turn"
+                  },
+                  "evidence": "Successful Save: ... and sgmt thit Sgrbv Imvwef"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Spear Line",
+          "area": {
+            "shape": "special",
+            "text": "Ctbcdckdc of hyir pmhyec grwlgt mlmy Smbro Line"
+          },
+          "effects": [
+            {
+              "type": "rider_targets",
+              "range_from_weapon": true,
+              "minimum": 0,
+              "effects": [
+                {
+                  "type": "save",
+                  "ability": "dex",
+                  "dc": "technique_save_dc",
+                  "applies_to": "creatures_in_area",
+                  "evidence": "Creatures inside make Dexterity saving throws.",
+                  "on_fail": [
+                    {
+                      "type": "damage",
+                      "applies_to": "creatures_in_area",
+                      "dice": {
+                        "count": 6,
+                        "sides": 8
+                      },
+                      "dice_by_cl": [
+                        [
+                          10,
+                          16,
+                          6,
+                          8
+                        ],
+                        [
+                          17,
+                          20,
+                          8,
+                          8
+                        ]
+                      ],
+                      "damage_types": [
+                        "piercing",
+                        "force"
+                      ],
+                      "evidence": "Take Pbedvens or Fdfln vvbtku (6d8 at CL 10-16, 8d8 at CL 17-20)"
+                    },
+                    {
+                      "type": "mark",
+                      "mark": "Spear Intent",
+                      "applies_to": "creatures_in_area",
+                      "duration": {
+                        "kind": "until_start_of_your_next_turn"
+                      },
+                      "evidence": "Failed Save: ... gain your Spear Intent"
+                    },
+                    {
+                      "type": "reaction_denied",
+                      "applies_to": "creatures_in_area",
+                      "duration": "until_start_of_your_next_turn",
+                      "evidence": "lwuboo nnkh Rvmcvcntu ocscn the gwckb of rfrb khci turn"
+                    },
+                    {
+                      "type": "held_at_distance",
+                      "applies_to": "creatures_in_area",
+                      "mode": "closer",
+                      "duration": "until_start_of_your_next_turn",
+                      "evidence": "A pvkohysa fkoh diemy phap tiyugo abiyvmhya kcun ondtbr to you ylurr the tlhoa of eyct yleo turn"
+                    }
+                  ],
+                  "on_success": [
+                    {
+                      "type": "half_damage",
+                      "applies_to": "creatures_in_area",
+                      "evidence": "Successful Save: Take half damage"
+                    },
+                    {
+                      "type": "mark",
+                      "mark": "Spear Intent",
+                      "applies_to": "creatures_in_area",
+                      "duration": {
+                        "kind": "until_start_of_your_next_turn"
+                      },
+                      "evidence": "Successful Save: ... and sgmt thit Sgrbv Imvwef"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "all lwfpbeuyi of cibc tuillb fucvoo ryll Swbcs Line",
+              "automatic_hostile_only": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
