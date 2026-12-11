@@ -1,0 +1,3 @@
+APP/tests/test_magma_glob_radius.py::test_molten_cools_to_permanent_obsidian_with_its_own_rules
+APP/tests/test_magma_glob_radius.py::test_molten_option_covers_target_radius_without_square_choice
+APP/tests/test_magma_glob_radius.py::test_obsidian_option_is_a_permanent_target_centered_radius
