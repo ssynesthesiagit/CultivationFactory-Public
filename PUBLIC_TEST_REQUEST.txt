@@ -1,0 +1,1 @@
+APP/tests/test_log1_extra_attack.py::test_extra_attack_count_and_labels_after_table_reload[10-True-2-True]
