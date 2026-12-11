@@ -1,0 +1,2 @@
+APP/tests/test_lock10_flight_movement.py
+APP/tests/test_roof_movement.py::test_swim_allowance_counts_only_when_a_first_step_can_swim[2-30]
