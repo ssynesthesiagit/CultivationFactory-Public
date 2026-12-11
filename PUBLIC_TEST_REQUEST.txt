@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_the_creature_it_lands_on_chooses_to_abandon_or_resolve_then_suffer
