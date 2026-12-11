@@ -1,0 +1,3 @@
+APP/tests/test_lock2_persistence.py::test_d20_rewrite_through_service_clone_commit_reload
+APP/tests/test_lock2_persistence.py::test_dying_and_retarget_events_survive_persistent_replay
+APP/tests/test_lock2_persistence.py::test_ready_actual_table_use_button_and_persistent_replay
