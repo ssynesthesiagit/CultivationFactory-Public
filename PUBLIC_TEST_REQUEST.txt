@@ -1,0 +1,4 @@
+APP/tests/test_ironfistprep1_preview_cost.py
+APP/tests/test_menuspeed3k_admission.py::test_empty_area_keeps_every_human_and_model_square[MANUAL]
+APP/tests/test_menuspeed3k_admission.py::test_empty_area_keeps_every_human_and_model_square[MODEL]
+APP/tests/test_mmx79_committable_offer.py
