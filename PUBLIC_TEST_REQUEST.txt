@@ -1,0 +1,7 @@
+APP/tests/test_ammunition.py
+APP/tests/test_anchor_range_reference.py
+APP/tests/test_hunt18_teamwork.py
+APP/tests/test_hunt24_analysis.py
+APP/tests/test_log1_extra_attack.py
+APP/tests/test_solauto_spirit_violent_ghost.py
+APP/tests/test_tabletop_hunt6.py
