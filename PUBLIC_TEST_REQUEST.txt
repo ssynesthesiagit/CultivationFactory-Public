@@ -1,0 +1,4 @@
+APP/tests/test_ai_tactics_effect_rows.py
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_bible_entries.py
+APP/tests/test_mgr_t14_signed_incoming_damage.py
