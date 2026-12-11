@@ -1,0 +1,5 @@
+APP/tests/test_combat_gate4_controller.py
+APP/tests/test_hidden_targeting.py
+APP/tests/test_lighting_senses.py
+APP/tests/test_summon_lifetime_saves_and_geometry.py
+APP/tests/test_weapon_actions.py
