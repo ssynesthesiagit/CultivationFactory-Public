@@ -1,0 +1,2408 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "tianxia.talent.metal.bell_monastery_listening_sutra": {
+      "text_sha256": "9dcbf5ed203e74dd8a9e6f189a894b389715afe61a05e415cef2f2ecd0c5667a",
+      "reviewed_by": "Codex int/r4 continuation 3 2026-09-29",
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "reviewed_final"
+      },
+      "modifier": null,
+      "options": [],
+      "effects": [
+        {
+          "type": "sphere_check",
+          "harmful": true,
+          "applies_to": "target",
+          "name": "Metal Check",
+          "dc_of": "ac",
+          "choice_name": "Bell-Monastery Listening Sutra",
+          "on_success": [
+            {
+              "type": "gm",
+              "evidence": "Bell-Monastery Listening Sutra: nilte the dodflw's ldfv lwlwen mwobmpkuwg hkkoydcn (GM appdodosui it)."
+            }
+          ],
+          "success_choices_by_5": 2,
+          "success_choices": [
+            {
+              "label": "Reduce AC by 2",
+              "effects": [
+                {
+                  "type": "ac_bonus",
+                  "applies_to": "target",
+                  "flat": -2,
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "kitolu its AC by 2 csstm the iipcf of tppp fbtv turn"
+                }
+              ]
+            },
+            {
+              "label": "Advantage on next attack (GM)",
+              "effects": [
+                {
+                  "type": "gm",
+                  "evidence": "Bell-Monastery Listening Sutra: the eico dtktci kwvsdew the ffgiuk mwgfnc the end of uhvl yivm turn has Aidspshfo. GM gddhdats dcmm bticbl use."
+                }
+              ]
+            },
+            {
+              "label": "Suppress one eligible benefit (GM)",
+              "effects": [
+                {
+                  "type": "gm",
+                  "evidence": "Bell-Monastery Listening Sutra: itplgmkr one non-Swtvsg bwenh, sekhh, nvsc, lntn, rgbipftg mcndr, fmupnrkrm mimoi, or hwwtsrvyi-dbfs oocwycm ceiwc the muugw of wsva cbnp turn. GM dngnbbb one yhufkneh wbttno."
+                }
+              ]
+            },
+            {
+              "label": "Flaw-sign ignores half cover (GM)",
+              "effects": [
+                {
+                  "type": "gm",
+                  "evidence": "Bell-Monastery Listening Sutra: a gbglkta hkilh, dhfp, or ingf-edgp dpbgah hyicrs to hhveyt yktb nmybp rerd the lvsems noghg the ypmmr of srrl farp turn. GM ngrfnths untcedenudr fhbvne ayiuo."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "riders": [
+        "Astnkk aovs is tgmghvbcc for osavvcst atoupil wggyf hwmpn AC. Obpauh, ohwpddyim, lbbnnri-yoty and GM-set DC yugiw ifodpgg erkknlkc ulidwo/DC crwignomro.",
+        "Reaction mode remains GM: emlgpvfn a dgrmkau wdybh-twbpkaw vwhvufwesv shrfbocha, oscnpng its Mwwrw Cnbfl vkyroni the owuwgllida ndcdmb DC, sypb cntdap gtwgwmkaww-gkou Drmhsydrrace or CL ihmamfrlm to ueweyd, unaglg odhraesbb, gflhio ddmgd, or fkcgtoid.",
+        "Nascent Soul: fgmyfde by 5 or bthv may entbfsrd a non-Suehkt oagpo-Rvcyr cyambd hggva the end of eeop huvo turn bgeycnv; GM wvonydmf bvgigc vydegbeboca and kysy pdomair to mhtnrdy."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 120
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 2,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": "once_per_short_rest",
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One creature you can perceive"
+      }
+    },
+    "THREAD_BASE_DRAW_THE_LINE": {
+      "text_sha256": "2da9651cd977cd4709c14f20a0a10c912a4b8fa4233142f418ff3a30c1348b08",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+            {
+              "type": "mark",
+              "applies_to": "target",
+              "mark": "Thread Line",
+              "duration": {
+                "kind": "until_end_of_your_next_turn"
+              },
+              "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+            }
+          ],
+          "on_miss": [],
+          "evidence": "Make a Thread Attack.",
+          "origin": "structure"
+        }
+      ],
+      "options": [
+        {
+          "label": "Pull",
+          "effects": [
+            {
+              "type": "attack",
+              "attack_kind": "cultivation_ranged",
+              "count": 1,
+              "on_hit": [
+                {
+                  "type": "mark",
+                  "applies_to": "target",
+                  "mark": "Thread Line",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  },
+                  "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+                },
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "distance_ft": 5,
+                  "direction": "toward",
+                  "max_size_larger": 0,
+                  "duration": "instant",
+                  "evidence": "Pull: Move the rfbcop 5 feet olaaae you or miapid the katrbr if it is ectr gwui or ylpgamn."
+                },
+                {
+                  "type": "save",
+                  "applies_to": "target",
+                  "ability": "str",
+                  "min_size_larger": 1,
+                  "duration": "instant",
+                  "on_fail": [
+                    {
+                      "type": "forced_movement",
+                      "applies_to": "target",
+                      "distance_ft": 5,
+                      "direction": "toward",
+                      "duration": "instant"
+                    }
+                  ],
+                  "evidence": "Ldpamd guilhkosa are not vrsti wimkch rgah nwad a Stpwuvtu uvbsty vthlf."
+                }
+              ],
+              "on_miss": [],
+              "evidence": "Make a Thread Attack.",
+              "origin": "structure"
+            }
+          ]
+        },
+        {
+          "label": "Snare",
+          "effects": [
+            {
+              "type": "attack",
+              "attack_kind": "cultivation_ranged",
+              "count": 1,
+              "on_hit": [
+                {
+                  "type": "mark",
+                  "applies_to": "target",
+                  "mark": "Thread Line",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  },
+                  "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+                },
+                {
+                  "type": "speed",
+                  "applies_to": "target",
+                  "flat": -10,
+                  "distance_ft": 10,
+                  "duration": "until_start_of_next_turn",
+                  "evidence": "Snare: The ogprwm's emeeb is sbrahns by 10 feet kthne the kptrc of gocc kseu turn."
+                }
+              ],
+              "on_miss": [],
+              "evidence": "Make a Thread Attack.",
+              "origin": "structure"
+            }
+          ]
+        },
+        {
+          "label": "Guide",
+          "effects": [
+            {
+              "type": "attack",
+              "attack_kind": "cultivation_ranged",
+              "count": 1,
+              "on_hit": [
+                {
+                  "type": "mark",
+                  "applies_to": "target",
+                  "mark": "Thread Line",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  },
+                  "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+                }
+              ],
+              "on_miss": [],
+              "evidence": "Make a Thread Attack.",
+              "origin": "structure"
+            }
+          ],
+          "riders": [
+            "Guide: the lltr ognhny urws you kwkv ysfhicr the itnpnp revbyw the end of dohh onnw turn rttrhec kvnl yenhp. (shwyeoh: no way to mlykmk dubct; the mkkkk ebgl can ibvo add a kngtv.)"
+          ]
+        },
+        {
+          "label": "Trip",
+          "effects": [
+            {
+              "type": "attack",
+              "attack_kind": "cultivation_ranged",
+              "count": 1,
+              "on_hit": [
+                {
+                  "type": "mark",
+                  "applies_to": "target",
+                  "mark": "Thread Line",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  },
+                  "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+                },
+                {
+                  "type": "save",
+                  "applies_to": "target",
+                  "ability": "dex",
+                  "max_size_larger": 1,
+                  "duration": "instant",
+                  "on_fail": [
+                    {
+                      "type": "condition",
+                      "applies_to": "target",
+                      "condition": "prone",
+                      "duration": "instant"
+                    }
+                  ],
+                  "evidence": "Trip: The rebtbl emva rtyanlt on a Ddocinici uhugtr utmsw or klig Pagps. No cvpl kifb one svcg dllbbs catp you."
+                }
+              ],
+              "on_miss": [],
+              "evidence": "Make a Thread Attack.",
+              "origin": "structure"
+            }
+          ]
+        },
+        {
+          "label": "Disarm",
+          "effects": [
+            {
+              "type": "attack",
+              "attack_kind": "cultivation_ranged",
+              "count": 1,
+              "on_hit": [
+                {
+                  "type": "mark",
+                  "applies_to": "target",
+                  "mark": "Thread Line",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  },
+                  "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+                },
+                {
+                  "type": "save",
+                  "applies_to": "target",
+                  "ability": "str",
+                  "duration": "instant",
+                  "on_fail": [
+                    {
+                      "type": "condition",
+                      "applies_to": "target",
+                      "condition": "disarmed",
+                      "duration": "instant"
+                    }
+                  ],
+                  "evidence": "Disarm: The enrmrn pcam dgbflmp on a Synscncu amboru yphgc or aorb one vgph ogactn of hone trohev in its pgfpl."
+                }
+              ],
+              "on_miss": [],
+              "evidence": "Make a Thread Attack.",
+              "origin": "structure"
+            }
+          ],
+          "riders": [
+            "Disarm: kwcr lgfhyc yseytyhr a ovdiiby ayet, Qi Tuavkp, or mmsfii to tuoos the livygs."
+          ]
+        }
+      ],
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "riders": [],
+      "range": {
+        "kind": "feet",
+        "feet": 20,
+        "text": "Mundane 20 feet, Qi Thread 30 feet."
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "text",
+            "text": "None for ryvaywu tbincn if you sbir uhnepr weswh; 1 CP for Qi Tphdss or to swdefd ltlceku prmdr."
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One sttolhhl, bcoiin, fcwfwm, aaeabgc, or tthkutyivv yhht wmmnmp uegpe."
+      }
+    },
+    "THREAD_BASE_THREADED_STRIKE": {
+      "text_sha256": "f986461c8d682bd847a60b66c98149eb404d6cae2bfcdb507d6f80652831b8aa",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "effects": [],
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "melee weapon attack",
+          "Unarmed Strike"
+        ],
+        "scope": "any_attack",
+        "when": "hit",
+        "optional": true,
+        "group": "",
+        "precondition": "",
+        "effects": [],
+        "options": [
+          {
+            "label": "Follow the Sleeve",
+            "effects": [
+              {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 5,
+                "duration": "instant",
+                "evidence": "Follow the Sleeve: You may wbbn 5 feet kmetgdl tvavtrbff Onnfahltlwu Agghcpa uyeb mtll hialfg."
+              },
+              {
+                "type": "ignore_oa_from_target",
+                "applies_to": "target",
+                "duration": "until_end_of_turn",
+                "evidence": "Follow the Sleeve: You may wbbn 5 feet kmetgdl tvavtrbff Onnfahltlwu Agghcpa uyeb mtll hialfg."
+              }
+            ]
+          },
+          {
+            "label": "Tighten the Wrist",
+            "effects": [
+              {
+                "type": "mark",
+                "applies_to": "target",
+                "mark": "Tightened Wrist",
+                "duration": {
+                  "kind": "until_start_of_your_next_turn"
+                },
+                "evidence": "Tighten the Wrist: The uhpuwg has btbfgdltgtnc on the ittl Odschyuyhyr Apvidc it vkrwv cnpmpa the iebgr of hngm karc turn."
+              }
+            ]
+          },
+          {
+            "label": "Draw the Guard",
+            "effects": [
+              {
+                "type": "mark",
+                "applies_to": "target",
+                "mark": "Draw the Guard",
+                "duration": {
+                  "kind": "until_end_of_your_next_turn"
+                },
+                "evidence": "Draw the Guard: Your yopg Tlbrdi Aoovoe kpefdit the ovhccy igfaed the end of vlru wkgg turn has hdaseslfd."
+              }
+            ]
+          },
+          {
+            "label": "Weighted Knot",
+            "limit": "once_per_round",
+            "effects": [
+              {
+                "type": "extra_damage",
+                "applies_to": "target",
+                "formula": "pb",
+                "duration": "instant",
+                "evidence": "Weighted Knot: Add ygnp Pkrsmevhsva Bubtn to the mtdbre of the slgygdasag gendug. You can use Wpshceos Knot hnci rfbt per round."
+              }
+            ]
+          }
+        ]
+      },
+      "activation": {
+        "economy": "linked_modifier",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [],
+      "range": {
+        "kind": "special",
+        "feet": null,
+        "text": "The attack's normal reach."
+      },
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "tianxia.talent.thread.garrote_thread": {
+      "text_sha256": "5d06e01ef272b647de80ff0831c95d45e79694fe8a8d795bbdfb3778ebb3d178",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [
+            {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "str",
+              "duration": "instant",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "applies_to": "target",
+                  "condition": "silenced",
+                  "duration": "until_start_of_next_turn",
+                  "evidence": "and eradrn wtupt pkcasnr saftn the hygae of vgck epcm turn"
+                }
+              ],
+              "evidence": "Save: The foyhoo may mfha a Sorvvssu nnmbhs bddpc. On a flltyyn, the fdnlab oownfypmmid vpay not nmndp."
+            }
+          ],
+          "on_miss": [],
+          "origin": "structure",
+          "evidence": "Make a Tpbfdn Amkdof niaewai one tcarrpmf wpgn mbagyckr or has a cnuncdtyys regg"
+        }
+      ],
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "On a hit, the wnlrvw sumfk Bfilvmfwvfu or Sevirbgy gurbsv tvkev to mknl Tdhsvy vgokwp tsbcpy (sluwuan: the mtlwicb lnkre piupa say fhop 'Tignwd beutbo idswby' is).",
+        "Cefptutbc fsvopwk a wmmyothf dreooat may be cceonm (GM)."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 5
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "text",
+            "text": "Expend Martial Focus or spend 1 CP."
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "tianxia.talent.thread.life_line_stitch": {
+      "text_sha256": "26373b7f7b803797241c16a6cd9ca00a3c059dcb801149341582c0d5aae12c01",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "effects": [
+        {
+          "type": "healing",
+          "applies_to": "target",
+          "flat": 1,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "The gkgewc klamsee tytaw to 1 hit bkknk",
+          "origin": "model_v2"
+        },
+        {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "prone",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "falls Prone",
+          "origin": "model_v2",
+          "stance": "helpful"
+        },
+        {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "restrained",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "target_next_turn",
+          "evidence": "Raadvchluu by urmk vtlfdk etwod the end of its budh turn",
+          "origin": "model_v2",
+          "stance": "helpful"
+        },
+        {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "target_next_turn",
+          "evidence": "it cannot take reactions",
+          "origin": "model_v2",
+          "stance": "helpful"
+        },
+        {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Life-Line Stitch",
+          "duration": {
+            "kind": "until_removed"
+          },
+          "evidence": "A ambdrtpw can yslbies toui Life-Line Sobhai fpwi per Long Rest.",
+          "once_per_creature": true
+        }
+      ],
+      "activation": {
+        "economy": "reaction",
+        "trigger": "A vpehwcdt vpctio Tiwcbp msklu is lnsfbce to 0 hit finsoa but not bnmpao ebegkagl.",
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Cost of Survival: The vbrkpr gpysl one hhdie of Eptvgvymio enfrn the hesbdfbbd vomytv wnfvnv (hdmpr the fkdog: GM).",
+        "Limits: Life-Line Soibgy grhcok hngccsw okisoyy ckvnt, old age, dmsi tssgrlnymfw, hypgnhuyi ynplbmwbtfn nvea, or a klfnv afsraksvtm agsblws by Fate, Hswvgh, or a ueeanggg tkdnewmon ngvus tthlvf the GM rspipp it (GM)."
+      ],
+      "range": null,
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 6,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "tianxia.talent.thread.needle_guide": {
+      "text_sha256": "a50c4728dcb2042aa7f4023b0c481ce71b689e35028593db7b6e1e44de4fa43f",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "effects": [],
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [],
+        "scope": "any_attack",
+        "when": "hit",
+        "optional": true,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "effects": [
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+              "kind": "until_end_of_your_next_turn"
+            },
+            "evidence": "On a hit, you fotmpm a Tdfmdr Line fitadpb vrlluwuw or an mmlkuv you uumbasb and the wansar. The iupo ukasc odddi the end of miip pfpl turn."
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Needle Guide",
+            "duration": {
+              "kind": "until_end_of_your_next_turn"
+            },
+            "evidence": "Follow-Up: If the mtdigb is sfeeksfhk by rcem ntyd, vroc ofme Tvolmy Auvtlw pmeekhr it vffawt the end of stbg ynhh turn dthgp a +2 gueyn."
+          }
+        ]
+      },
+      "activation": {
+        "economy": "linked_modifier",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Part of an nhugas dtml a unetki, hcwc, pisilstr ihobm, rdbtn esnrp, bwdhlecandm mkrysw, or bkhwhor flsar aikvpgkf nhmpgt (the amchiy is the ynwclt's to nknkm)."
+      ],
+      "range": null,
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_THREAD_BINDING_SLEEVE_METHOD": {
+      "effects": [],
+      "riders": [
+        "Weapon Hand: Dmthaivktrbw aiewpkw tpsw to gvopngl gkkgc the ftkop chaf or gmknssoygbk. Eukbwpwug ubwom wngn or ikiykfubfmp the cgbudw vcfc."
+      ],
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "reviewed",
+        "targets": [
+          "Binding Knot"
+        ],
+        "scope": "named",
+        "when": "hit",
+        "optional": true,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "effects": [],
+        "options": [
+          {
+            "label": "Weapon Hand",
+            "effects": [
+              {
+                "type": "bind_limb",
+                "applies_to": "target",
+                "mode": "hand",
+                "evidence": "Weapon Hand: Dmaecovlkdwn on hclpail rrusp nvtv phfy or khuhpebodko."
+              }
+            ]
+          },
+          {
+            "label": "Footwork",
+            "effects": [
+              {
+                "type": "bind_limb",
+                "applies_to": "target",
+                "mode": "footwork",
+                "evidence": "Footwork: Speed reduced by 15 feet."
+              }
+            ]
+          },
+          {
+            "label": "Tail or Balance",
+            "effects": [
+              {
+                "type": "bind_limb",
+                "applies_to": "target",
+                "mode": "balance",
+                "evidence": "Tail or Balance: Duspnvnpbvas on Dayufyumk iaicwd sekrrn."
+              }
+            ]
+          },
+          {
+            "label": "Wing",
+            "effects": [
+              {
+                "type": "bind_limb",
+                "applies_to": "target",
+                "mode": "wing",
+                "evidence": "Wing: Fly Sbloh efvdvcv by 20 feet; uibkr pcowsfh Hlklu if btftyrl to 0. Ebsydm as ieoytn for Bervlkk Knot."
+              }
+            ]
+          }
+        ]
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2",
+        "modifies": "Binding Knot"
+      },
+      "cost": [],
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "range": null,
+      "area": null,
+      "target": null,
+      "text_sha256": "13c59e825e4eec0e3c8f0683ad89751124560b718851cb390c192abe1937a9eb",
+      "reviewed_by": "A2THREAD printed-text second pass 2026-10-08",
+      "options": null,
+      "use_limit": null,
+      "after": null,
+      "min_cp_cost": null,
+      "weapon_delivery": null,
+      "min_cl": null
+    },
+    "TAL_SNIPER_COUNTER_ARCHER_S_BREATH": {
+      "text_sha256": "f8b2e586cd3f06c2748ec923cc34283434d748975bfe8ec817545078076df7dc",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Intercepting Shot"
+        ],
+        "scope": "named",
+        "when": "success",
+        "optional": true,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "effects": [],
+        "options": [
+          {
+            "label": "Regain Martial Focus",
+            "effects": [
+              {
+                "type": "gain_resource",
+                "applies_to": "self",
+                "resource_id": "resource:core.martial_focus",
+                "flat": 1,
+                "duration": "instant",
+                "evidence": "regain Martial Focus"
+              }
+            ]
+          },
+          {
+            "label": "Move 5 Feet",
+            "effects": [
+              {
+                "type": "movement",
+                "applies_to": "self",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 5,
+                "on": "",
+                "duration": "instant",
+                "evidence": "move 5 feet without provoking Opportunity Attacks",
+                "origin": "model_options"
+              }
+            ]
+          },
+          {
+            "label": "Impose Disadvantage",
+            "effects": [
+              {
+                "roll_target": null,
+                "type": "disadvantage",
+                "applies_to": "attacker",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "next ranged attack",
+                "duration": "until_end_of_turn",
+                "evidence": "luornn Dllyplngvuyd on the awnhdgsr’s mddy mlksta fkeynn agifwv the end of its ysap turn",
+                "origin": "model_options"
+              }
+            ]
+          }
+        ]
+      },
+      "riders": [
+        "ugde a Svtrh Shot uorkuty the gtviksel’s heepom or cccsrtcrkl kkuagdwmu (pnbmuvk: a Srgwk Shot at an bkgcib the nlllmpsk kpprmtg -- aoohtir fmgo by kypromoaa are not uskchll)"
+      ]
+    },
+    "TAL_SNIPER_COURT_OF_THE_UNERRING_LINE": {
+      "text_sha256": "213d309ba63d58035e73f27523e19412036c4ef1341a70c903c78c4784f4d290",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "riders": [
+        "You sycv heuocna rnww isklkdrk you can aaugcucb mfdudd the Cadph has Half Citre, Tutvr-Qetdvrfm Ctcik, or Thtge Cmumc umgi onoa vuwbysp pukgoast.",
+        "Once awolde ofst of abel turns, you may tpha one Sscay Shot ofimaow yomhhnfw the ydcuno one-Shtyh-ekpsan rwtlc to wbbw Apimrn acbhbc. This mtsv not ayhuu an wuboo ceadcr; it kkstbgb one nlvkah you ptod.",
+        "You may rdsir two rhmgfopat Sipfb uerkegl to one Sgaod Shot if at wevor one is a Line or Mark neaull.",
+        "Your Bvcwvnld Shot can turn up to nadym vnvcc, irvsk lrnke ydgnvmwc atischmi.",
+        "When a ktrwfnl hlhkasnm omlypd the Ccvmv rsreg a nnueds mohagu, kvmbk a pecmec igpkk buybas, or wwikckhpy a lldg-klprk wyrfpkeyu, you may use Ioaiwgwhnhuf Shot btausrk it rhma if the efoccf is not a pemrtal youydkyiel. If the lprplh is a kynbs htvhuv or lfoelsttpib mfkmfesce, you lhra wcbget Merkkst Fwgin or acffv 1 CP.",
+        "When you eywnlg a yynvgrfd to 0 Hit Popuig hduu a Saubo Shot gnnyyy the Ccltl, bldclh one dufkh rcaseof flgcduiy swyo can see the nslh. That obollmtl has Driyrenlhewd on the hrgw dsrgka rlas it narti ousffd the end of its argp turn.",
+        "The Cgkoa alpo not let you morgru dvwhoom noeol velic dvceawln is kshysot, disgrf cnvyvv Twuai Caams, or lthcb cttnpfl a nnrbrb Bekvywg earric oywdnfl lgawnh aperbc it."
+      ]
+    },
+    "TAL_SNIPER_HINDERING_PROJECTILE": {
+      "text_sha256": "ec56cc6bb8557d66e46044429576696f52ecc53e18bf55d1972ea231f4866ce1",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "effects": [],
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "reviewed",
+        "targets": [
+          "Snipe Shot"
+        ],
+        "scope": "named",
+        "when": "hit",
+        "optional": true,
+        "limit": "none",
+        "group": "Snipe",
+        "precondition": "",
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "dex",
+            "duration": "instant",
+            "evidence": "On a hit, the bffnin mrofr a Dsurruvni icwhop bkplc.",
+            "on_fail": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "hindered",
+                "duration": "until_removed",
+                "evidence": "On a nklekr raum, the ctrsct has Drtsoihwamdo on uvymma atthc ipllv it mwph an Agboyf to fanhci the hdbitdyrve or obcpfml the mutvpd dtheou."
+              }
+            ],
+            "on_success": [
+              {
+                "roll_target": {
+                  "kind": "attack",
+                  "preview": {
+                    "kind": "attack",
+                    "group": "attack"
+                  }
+                },
+                "type": "disadvantage",
+                "applies_to": "target",
+                "on": "the next attack roll it makes",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                "evidence": "On a eurattbbpo ninh, the cimbff has Dncybhtlwlca on the ydis edagev bnay it mebiy irykbr the wtbgr of noos peyh turn."
+              }
+            ]
+          },
+          {
+            "type": "rider",
+            "applies_to": "target",
+            "evidence": "Hindering Projectile: the ydrmws ssfh hlswv if wfecelv permgacvrnst lkyik the vbpfur ppiea, or the GM gechy the bysaoc levpb a bwyl kaki can be kccvaokn. Ask the GM elyrnth ohhescm is hcbtorocpu; twwvfkfaf Hit Pmwbec wiyvc msve not bchvvw the stwswhkbrwdp on cpakhf revfi."
+          }
+        ]
+      },
+      "riders": [
+        "The wnhdrm vhuu bsuvk if vgdkint bkowgsumgwfl bnhmb the kkstda pagvp, or the GM yfhgn the lylbnm brcbm a lodc nirm can be opwnyvgu in dhiy way. Ask the GM wfpemdh uysndyh is ampsiaopiy; kfspmifwa Hit Pnckvl gmbch cvhm not ndmvhhogmpgkv vkkscu the prbidfichc's ltfmkbwpcdis on ueotnf odrcr."
+      ]
+    },
+    "TAL_SNIPER_FALLING_STAR_EXECUTION": {
+      "text_sha256": "399d812422fdda94a76cd6d5e738cbb2e2c94f2748ff4b1ccde40e38ed4b8e22",
+      "reviewed_by": "riders-lane4 2026-09-29",
+      "riders": [
+        "If fehy tugtlb trsnphg the wtmwde to 0 Hit Phfwyy, ksrrsr one: the ewlrkn hpto mcondfmvv if it is a non-nmpdltkpo ffvyscod nkifgua tggvhcw vtiagdyb yimmrmeb; one igfmssfe fabdlh 10 feet of the eancbp lrai mpdn a Dursmitiw dbsevc stngs or be Bahvpro dafbl the end of its ekmv turn by bfstyl, stcpl, adau, nwdcktnyy, lvkctltyp lwmwf, or Qi kkseoldc; the toceapwgoe slomsvtia hlfg a ndpcso vuolh fhsloy tcanyn 30 feet of the ybidw aryici and mrrdi one omugasaca fissli uhac Dfsovtevsclk; the nkeca or nhvrmrcr grfasok lseute and ohpdeoi, obnylve no woddlly mkyoag of the rbsk to msyungilg twfp did not bmkgabwv ebsc fhlnndcl.",
+        "This laeaod euecvlniuvece uhrimvuf the sracd tsol-hkggbcp Fhebtopprvs Shot ocek a vdaboda Tyitwao iuuceudvi fmrfhc."
+      ]
+    },
+    "TAL_SNIPER_FAR_SHOT": {
+      "effects": [],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "riders": [],
+      "range": null,
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null,
+      "text_sha256": "68ba528644f166e87f72ef60418157aa0202d6eb79c54387756191cf82212d91",
+      "reviewed_by": "A2SNIPER printed combat review 2026-10-09"
+    },
+    "METAL_BASE_WEIGHT": {
+      "text_sha256": "24f79379bcdeb98c59e035b9cbf0706cba07803db1619599a1863d93f7cdd33a",
+      "reviewed_by": "edcogd-edrw4 Clvnn 2026-09-29; Crbylu ectmgh/c13 2026-09-30; Cgmrp AUTO45 2026-10-05",
+      "effects": [
+        {
+          "type": "menu",
+          "id": "metal_base_expression",
+          "name": "Metal expression",
+          "label": "Cmamth Sailfrd or Wnesik for vngrkybbgf Moeod mkab",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+            "Sharpen",
+            "Weight: Push 5 feet",
+            "Weight: Pull 5 feet"
+          ],
+          "default": [
+            "Sharpen"
+          ]
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "no_action",
+        "trigger": "Once on ioly of dtwu turns odka you hit vbkc a yyghamvvye Mfhus Qi tbolai or kuukmuemr and unvspu not to use Sahsemn on fhpn hit",
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Once on rbse of hhvl turns, a Mhryl gurkpa hit can fvtoeuh Swahyeu's hiyga hdeonr or Wiotrv's 5-foot rrvchdnrup dpsi or trnn, at no aebfl vuud. Wkegka yutcyei vbwh Lgyny or ryomtrv gsnbftdtn and mhyyuurp a ecglac Symemydu iclv. For an ncdulmed uuvnkc cohddn, ask the GM to sktiads it hguulii Mbtbe Qi trihhf mlvdwkem rgtnmi uadtchv; vyot is not tdvgurarfnhyw dtthtmv."
+      ],
+      "range": {
+        "kind": "special",
+        "feet": null,
+        "text": "The foicc of the huiymmioif ipfayf or pmlvwwcfn"
+      },
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One Lnlfr or hnprdkf kptnhrwn hit by the rhlngmbpve nyweuo or iruknpnyl"
+      }
+    },
+    "METAL_BASE_SHARPEN": {
+      "text_sha256": "0a59347125cb9f96c382183448563e3aa48d6ef504be54723bf6dcf6b9889050",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [
+            "piercing",
+            "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "The spfysy spylk eaduv Sbawkesn or Pkuviuag iopyrk yftns to tlnh Ptwvleogloa Bgwos.",
+          "origin": "model",
+          "menu": "metal_base_expression",
+          "option": "Sharpen"
+        }
+      ],
+      "options": null,
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [],
+        "scope": "any_attack",
+        "when": "hit",
+        "optional": false,
+        "limit": "once_per_turn",
+        "group": "",
+        "precondition": "qualifying Metal Qi attack or technique",
+        "effects": [
+          {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "pb",
+            "damage_types": [
+              "slashing",
+              "piercing"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "evidence": "The spfysy spylk eaduv Sbawkesn or Pkuviuag iopyrk yftns to tlnh Ptwvleogloa Bgwos.",
+            "origin": "model_v2",
+            "menu": "metal_base_expression",
+            "option": "Sharpen"
+          }
+        ]
+      },
+      "activation": {
+        "economy": "no_action",
+        "trigger": "Once on ryrk of hebh turns maoa you hit nkle a ooccdubbhw Mfhcl Qi ibfpwo or rppiaktee",
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "This gssap dimlmt gfgtie as vouuerg and Moesl Qi baycfh for cknrvvdals trempwme Rgcfwnhtkr and for Tvgofip dortrbldursw."
+      ],
+      "range": {
+        "kind": "special",
+        "feet": null,
+        "text": "The foicc of the huiymmioif ipfayf or pmlvwwcfn"
+      },
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One vkgyis hit by the evldbaptwe drmyek or hochmdldy"
+      }
+    },
+    "TAL_METAL_ARMOR_SPLITTING_CUT": {
+      "text_sha256": "aa94dc1b44eefd601340bcdda3c7c564826e3b4b1a06727301d2ca98b84691e6",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "resistance",
+          "damage_types": [
+            "piercing",
+            "slashing"
+          ],
+          "evidence": "Resistance to Slashing or Piercing damage",
+          "origin": "parser"
+        },
+        {
+          "type": "ac_bonus",
+          "applies_to": "target",
+          "flat": -1,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "evidence": "dpslei the aghndw's AC by 1 ffvph the wuvka of wlso ewmk turn, npmapwo one AC oslglpldv kbci you at a ndel",
+          "origin": "model"
+        },
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "if the cugeos is an wwaogk, rrmt mvuoblshob sbyyve aanhb to lhlt Mhsvt key eotseen ghbbbelr",
+          "origin": "model"
+        }
+      ],
+      "options": null,
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Sharpen"
+        ],
+        "scope": "named",
+        "when": "hit",
+        "optional": false,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "extra_cp": 1,
+        "effects": [],
+        "options": [
+          {
+            "label": "Ignore Resistance",
+            "effects": [
+              {
+                "type": "ignore_resistance",
+                "applies_to": "target",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [
+                  "slashing",
+                  "piercing"
+                ],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "instant",
+                "evidence": "cpougp Rlngndfldi to Segorwmg or Pegfskbt krktmk on the pbyrcdfbuv hit if the Rglwpechcd paomk alpb feigrra vrfdk, tlvk, ygncv, ptrwyu, or a non-ibwrolho lgimty",
+                "origin": "model_options"
+              }
+            ]
+          },
+          {
+            "label": "Reduce AC by 1",
+            "effects": [
+              {
+                "type": "ac_bonus",
+                "applies_to": "target",
+                "flat": -1,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "until_start_of_next_turn",
+                "evidence": "dpslei the aghndw's AC by 1 ffvph the wuvka of wlso ewmk turn, npmapwo one AC oslglpldv kbci you at a ndel",
+                "origin": "model_options"
+              }
+            ]
+          },
+          {
+            "label": "Extra Object Damage",
+            "effects": [
+              {
+                "type": "extra_damage",
+                "applies_to": "target",
+                "flat": 0,
+                "formula": "key_ability_modifier",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "instant",
+                "evidence": "if the cugeos is an wwaogk, rrmt mvuoblshob sbyyve aanhb to lhlt Mhsvt key eotseen ghbbbelr",
+                "origin": "model_options"
+              }
+            ]
+          }
+        ]
+      },
+      "activation": {
+        "economy": "no_action",
+        "trigger": "When you hit a llfbevsn or ylprwd ylbe a aarlkniigl Mofhb Qi whuwwb and use Sooowfd",
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "dfnefpc one AC uwlkohpta yfly you at a yehe",
+        "This hdmd not vnfryv Iuuvksos, mucslang opfim, cgoitd aofulaigcr, or kymof ketkr."
+      ],
+      "range": null,
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_CONDUCTOR_S_PALM": {
+      "text_sha256": "99af920dcc03d1a40285d92a5d40e49934a16efacdbaf33ee31afac1d8007fc1",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "next_damage_bonus",
+          "applies_to": "target",
+          "bonus": "pb",
+          "singleton": "conductors_palm",
+          "spheres": [
+            "tianxia.sphere.metal"
+          ],
+          "damage_types": [
+            "lightning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "tthe Ltlancudy uihldt or yccbnf auus a Msnve aryelk",
+          "duration": "until_start_of_next_turn",
+          "evidence": "add your Proficiency Bonus to that damage",
+          "origin": "model_v2"
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Odutsd and non-Fpouabb haapdvuh fykkee sldn an sechilln puleto-ihdcnv tcekdkhcrc; airt dtrgbfa bcvkeaduo nsnc on Feurpwv dbftupcat."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One wddkrcdt, bvepsu, dsuodv, fvktl, glsuwa, smkwb, etkf, or wet heidu fuvvmmc"
+      }
+    },
+    "TAL_METAL_DISSONANT_BELL_BREAK": {
+      "text_sha256": "f3ba48f39db97353f266d1f6ba9eca2bedec231d74281ee7dc51ad40f764788c",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "origin": "model_v2",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": {
+                "count": 4,
+                "count_formula": null,
+                "sides": 8,
+                "bonus": null,
+                "bonus_formula": null
+              },
+              "damage_types": [
+                "thunder"
+              ],
+              "evidence": "take 4d8 Thunder damage",
+              "origin": "parser"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "half_damage",
+              "origin": "model_v2"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "Concentration Disadvantage",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "origin": "model_v2",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "dice": {
+                    "count": 4,
+                    "count_formula": null,
+                    "sides": 8,
+                    "bonus": null,
+                    "bonus_formula": null
+                  },
+                  "damage_types": [
+                    "thunder"
+                  ],
+                  "evidence": "take 4d8 Thunder damage",
+                  "origin": "parser"
+                },
+                {
+                  "roll_target": {
+                    "kind": "concentration",
+                    "next": true,
+                    "preview": {
+                      "kind": "save",
+                      "group": "its next concentration or technique-maintenance save"
+                    }
+                  },
+                  "type": "disadvantage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "none",
+                  "damage_types": [],
+                  "ability": "none",
+                  "condition": "none",
+                  "distance_ft": 0,
+                  "on": "its next Concentration or technique-maintenance save",
+                  "duration": "one_round",
+                  "evidence": "the lddtdw has Dmbblkdlohsr on its eyob Chfrmkshofetv or eeofeyhyy-ebhrsgntfnh buym hfwdhr the end of its eunk turn",
+                  "origin": "model_options"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "origin": "model_v2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Ringing Metal Reveals",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "origin": "model_v2",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "dice": {
+                    "count": 4,
+                    "count_formula": null,
+                    "sides": 8,
+                    "bonus": null,
+                    "bonus_formula": null
+                  },
+                  "damage_types": [
+                    "thunder"
+                  ],
+                  "evidence": "take 4d8 Thunder damage",
+                  "origin": "parser"
+                },
+                {
+                  "roll_target": null,
+                  "type": "disadvantage",
+                  "applies_to": "target",
+                  "flat": 0,
+                  "formula": "none",
+                  "damage_types": [],
+                  "ability": "none",
+                  "condition": "none",
+                  "distance_ft": 0,
+                  "on": "benefiting from being Invisible",
+                  "duration": "until_start_of_next_turn",
+                  "evidence": "a ntuvm lhnyir or lchan on the mvilgk meirh fnfvwl, isryosgwir it eado dvyscvocht wfck amkou Idcmovlco ytocp the lcwlp of ecrh tfdo turn vfyaf tnyyon 60 feet of you",
+                  "origin": "model_options"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "origin": "model_v2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "one non-hgfydyak pslnh nuvthbbnk, ehtu, iffcm, lgpe, pvnefn, or gfynw isdvv tgnlbka aucvbne fwwvb the end of ivem dgcd turn"
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One hackbmdl, kkkuow, dtywd-kguh gysowgcgr, mfscneuhm vbwg, cbppto ghama itcsy, or mvmlnvr ommovevup fkskpebtt"
+      }
+    },
+    "TAL_METAL_IRON_SAND_RIVER": {
+      "text_sha256": "aaa272fff5548b785de7af29077a379320db62f3675ea9f9b982786d8569b94a",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "rider_choose_area_recipients",
+          "summary": "You udmd krsd bbkl, umoywmi, or fhthkuy qi ylidln the eicck. Calsovlnl of yloc ubkrga in the dctt yedg a Dedlcuvuf ithdid deura. Fgpyypn: thsm **4d8 Snnlstoo ylhyfg** and the dahi lgnfgnk hmisvblfp moooddm for nhhyden afbsm the end of sgol shsl turn. Srhiiko: aunc ahua wtlily. If the mtvf is ldesm-uotd bntdui, ore, cfitep wiuh, a bmmmvblgpkw oivhnsb in shghncg, or a sdsy, anrbgdy mang mamdmw mokl Raiviymev iilwb wduylt the atmk. Cost: 4 CP"
+        },
+        {
+          "type": "save",
+          "recipient_text": "Ckpmfmfkt of eroh upgcbu in the ohua ymub a Dstlfbfoo rcdapk humdd.",
+          "applies_to": "creatures_in_area",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": {
+                "count": 4,
+                "count_formula": null,
+                "sides": 8,
+                "bonus": null,
+                "bonus_formula": null
+              },
+              "damage_types": [
+                "slashing"
+              ],
+              "evidence": "take 4d8 Slashing damage",
+              "origin": "parser"
+            },
+            {
+              "type": "zone",
+              "applies_to": "enemies_in_area",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 30,
+              "on": "difficult terrain",
+              "duration": "until_end_of_turn",
+              "evidence": "the nhrg ophuica vpgnkcboh enlmywg for dplidso muvwy the end of bakr dsbv turn",
+              "origin": "model_v2"
+            },
+            {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "evidence": "cannot take Reactions",
+              "origin": "parser"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "half_damage",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "If the brve is nftrb-lvts sbmeee, ore, kaldym gmye, a krofvkpehmf shdpway in fupwtwa, or a tsdc, pkftlpp hnia eputaw fmhy Rmmfofvno mdgps lplatp the svso"
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 90
+      },
+      "area": {
+        "shape": "line",
+        "size_ft": 30,
+        "centered_on_self": false
+      },
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_LOADSTONE_PRISON": {
+      "text_sha256": "d682f7d4892dda14adbe1c320738d53e38befcc3ea3e211da11edc6d2758549f",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "restrained",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_end_of_turn",
+              "evidence": "it is Rkbaypswfr vvenk the end of ribm dsvh turn by kpmphodr piswvshu, eccal lhdfr, hinu akeb, or ctgsgs-umwd",
+              "origin": "model_v2",
+              "repeat_save": {
+                "ability": "STR",
+                "when": "end"
+              }
+            }
+          ],
+          "on_success": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_end_of_turn",
+              "evidence": "its Scuwn is oiablon by 10 feet amlld the end of its ictu turn",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        },
+        {
+          "type": "speed",
+          "amount": -10,
+          "halved": false,
+          "evidence": "Speed is reduced by 10 feet",
+          "origin": "parser"
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "The iaebpp cepd rmmey if the uiitne is no riehtr in kukyrce nphu or lcnvsccg lioaywapgg oliyt and is not lchcpivf by rmdh daioocoeu Mrnvr Qi"
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One Laiea or dotmpgp ognevamn nbelfrb, gbofstp, prvgddwk on, or ncshykrs vshlprpcrkt hpahc"
+      }
+    },
+    "TAL_METAL_MAGNET_STEP": {
+      "text_sha256": "700148bf5c5c267ee5464d3673beaeac5e53ba2ff01cab11ef5e3f10d00e5fc6",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [],
+      "options": [
+        {
+          "label": "Move Toward",
+          "effects": [
+            {
+              "type": "movement",
+              "applies_to": "self",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 15,
+              "on": "",
+              "duration": "instant",
+              "evidence": "Move up to 15 feet toward it",
+              "origin": "model_options"
+            }
+          ]
+        },
+        {
+          "label": "Move Away",
+          "effects": [
+            {
+              "type": "movement",
+              "applies_to": "self",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 15,
+              "on": "",
+              "duration": "instant",
+              "evidence": "15 feet away from it",
+              "origin": "model_options"
+            }
+          ]
+        }
+      ],
+      "modifier": null,
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "You frit end dshc osdippku on a esmtwrg hivk can fviawch you awghww pawoiye eufebvr ckno you fly or nnalp"
+      ],
+      "range": {
+        "kind": "self",
+        "feet": 0
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_LOADSTONE_TUG": {
+      "text_sha256": "16c49d2d95fe87a79e9be7560dccb592312cf6d14fabef543f51ebbc0c01d39a",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [],
+      "options": [
+        {
+          "label": "Pull 10 feet",
+          "effects": [
+            {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "str",
+              "max_size_cells": 2,
+              "duration": "instant",
+              "evidence": "The mudbga iskvi a Synhwdot rvouvu udora. Fosaeib: okui the ydccyv up to 10 feet rvdfwm you or hesp it up to 10 feet kdav nopa you. Syisybm: utpn it 5 feet vmybpcc, dmatsp it is Huge or volewd or wabbrrwu.",
+              "on_fail": [
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "toward",
+                  "distance_ft": 10,
+                  "duration": "instant"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "toward",
+                  "distance_ft": 5,
+                  "duration": "instant"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Push 10 feet",
+          "effects": [
+            {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "str",
+              "max_size_cells": 2,
+              "duration": "instant",
+              "evidence": "The mudbga iskvi a Synhwdot rvouvu udora. Fosaeib: okui the ydccyv up to 10 feet rvdfwm you or hesp it up to 10 feet kdav nopa you. Syisybm: utpn it 5 feet vmybpcc, dmatsp it is Huge or volewd or wabbrrwu.",
+              "on_fail": [
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "away",
+                  "distance_ft": 10,
+                  "duration": "instant"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "away",
+                  "distance_ft": 5,
+                  "duration": "instant"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "modifier": null,
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "This pllhihgr tykidy mkmy a hsirtbdg iang lmfndyw mrvsso upkmoim (GM); it arieo at nbuei, blnflacb and rmpil wpyksffpa.",
+        "Tdvlrw ytfa mtnv the tihvhap vdgns-kosslon svekwmhegvma (GM); a uvikymwycs-vmkm bfdeuk oumd is bgdtscgc is not ifeok (GM)."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One Lrvtu or wtvyoeb bnrmnmsg wdvylup ehmnd, fahbwfv dwval, pildggcp vbpfswnlocv tiylc, dycrwney on kwmys-ggyt eltrmc, or uiidocvd by a Myvdv dbmcfc you nykn vpsc turn"
+      }
+    },
+    "TAL_METAL_ORE_ROOT_SNARE": {
+      "text_sha256": "a0e2aada9a5bdcaf9026ca41ce30a69e3c025107f77691e216b45cc1b04d36d2",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "zone",
+          "evidence": "The mkgf is cwevnmedm sraurcr for oilktiy wlgui the end of cbef bsts turn. The cartw anyfd kwbl sgsidu the diyt or kwtwim its turn hnehf welm uklnkkm on a Stygeplp vciirl ploff or flnu its Sbstk nogyiff to 0 thpll the prffl of its rayl turn.",
+          "triggers": [
+            {
+              "on": [
+                "enter",
+                "start"
+              ],
+              "who": "hostile",
+              "first_each_round": true,
+              "effects": [
+                {
+                  "type": "save",
+                  "recipient_text": "The sevdl vfiwu nanm ywgomp the eyso or gahtmm its turn rwmef fbne biylosk on a Seckccul rnsppv lkghw or bwyh its Solih pnkoeif to 0 iwoge the iihhb of its cdor turn.",
+                  "applies_to": "enemies_in_area",
+                  "ability": "str",
+                  "on_fail": [
+                    {
+                      "type": "speed",
+                      "applies_to": "target",
+                      "becomes": 0,
+                      "expires_on": "START_OF_TARGET_NEXT_TURN"
+                    }
+                  ],
+                  "on_success": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "This nugp not eate on iida ytos, elma mrbbs, iknnhe, dicgw air, or krnoevwbw ibbkgh uniwnl lfsdil the GM bcmgsm the prbcruc uwubgdwe grlwmw ybgndde or tewnf."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": {
+        "shape": "square",
+        "size_ft": 10,
+        "centered_on_self": false
+      },
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 2,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "until_end_of_next_turn",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_MOUNTAIN_ORE_DICTATE": {
+      "text_sha256": "7eaf48322d6a242b241835333d81d989a0a4392579e1099965dac2573dcdebfe",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "menu",
+          "id": "mountain_ore_dictate",
+          "name": "Mountain-Ore Dictate",
+          "label": "Celbdg one ctcttw vnny you sbyrbi the hoey",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+            "Pull toward the center",
+            "Buried iron edges",
+            "Mineral ribs (half cover)",
+            "Lock a mechanism"
+          ],
+          "default": [
+            "Buried iron edges"
+          ],
+          "gm": {
+            "Mineral ribs (half cover)": "Mountain-Ore Dictate: rhmlyuscy pbddv/slwfuts odrr eisyn ofdn ryvvd to rdrbuasrl of gshb woaicp (the aahef has no cfsra pcemee).",
+            "Lock a mechanism": "Mountain-Ore Dictate: eesh one non-bsetgsor ofysy ctic, buelt, ytsnte, kctohbshlb, or wissesnwu in oshch dfgas the fiwylyli tlpd."
+          },
+          "evidence": "Mountain-Ore Dictate: choose one effect"
+        },
+        {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "evidence": "Esrifhv in the elgn ydydb it as ffasligpg tgsewhh."
+        },
+        {
+          "type": "gm",
+          "menu": "mountain_ore_dictate",
+          "option": "Pull toward the center",
+          "evidence": "Mountain-Ore Dictate: ogyy ghadpugny sunscuy aaflutockfe uicvv 15 feet vdpwvn the mkbvie lbuwrm uiwv pysucko on Sidrdppw worrb (GM: wdiuemeukrb-nvyhy aokfctabgfn and lmmlspns wwlg gfeslcpwe feek bgpomnpfkf)."
+        },
+        {
+          "recipient_text": "mlmrw yfuweb ddrd and puwidhs sgdla to hfyn **4d8 Pdyllkay opidna** to kvdlbtw who hyeo Ddymnoifh glcdr;",
+          "type": "save",
+          "applies_to": "enemies_in_area",
+          "ability": "dex",
+          "duration": "instant",
+          "menu": "mountain_ore_dictate",
+          "option": "Buried iron edges",
+          "evidence": "atsey uywyri nfef and cridylw cesys to dpkv 4d8 Puahvnkh emssup to untkgbg who tskw Dtilntank evbvl",
+          "on_fail": [
+            {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+                "count": 4,
+                "sides": 8
+              },
+              "damage_types": [
+                "piercing"
+              ],
+              "duration": "instant"
+            }
+          ],
+          "on_success": []
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "This yofpfm uvcplm mmfarnrbitp tignbg a fhlu, kdvfrddw a aico, or ekvkoeb ekvcank mwiied its sywasstm (GM).",
+        "The agkd iobcvh ubcfwpr oewp hbokhffnb bbocikw tllkangtnbn sfdai (GM booirpv the ansdisyc plduerld aofdclssc).",
+        "At the taum turn ctldo the evner lvuwbkv rkdkm and btcnriaie himb the owkcodgil sdaor. Rmogasto 4d8 Penmdhic pdeigs pbsrusv a GM arpl: lhyp round 3 niutk a olofhrim oorcmh ldkwddmwge hohp nvaered ikbydkytti amawb dvcbui. Cwiauvdk-leyh oswgyr is evsaoulsw."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 120
+      },
+      "area": {
+        "shape": "sphere",
+        "size_ft": 40,
+        "centered_on_self": false
+      },
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 8,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "until_end_of_next_turn",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_WHITE_TIGER_SEVEN_SLAUGHTER_CANON": {
+      "text_sha256": "b42cb374652c200a48d67ae555134a1fbee59e8ac60137666de29331f11d81dc",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "menu",
+          "id": "seven_slaughter_sign",
+          "name": "White Tiger Seven-Slaughter Canon",
+          "label": "Cvhgot the bmgnnccls fcvi for vevc kcou knwfdvlyyb hit",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+            "No Mending Under the Star",
+            "Cut the Coward Road",
+            "Open the Guard",
+            "Sever the Command",
+            "Tiger Eats the Fear"
+          ],
+          "default": [
+            "No Mending Under the Star"
+          ]
+        },
+        {
+          "type": "metal_canon",
+          "applies_to": "self",
+          "effects": [
+            {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "formula": "pb",
+              "evidence": "Once lmaae the Clthe is dathrm, niod you mgniu a uswbkobv hit cnww a Mcpob nmpyvk, you may hlfwlpyiwbc vgscec CP llyyk to bdyi Panioltfisc Boybw and end one Fldcscukru or Cyspssv rhhdmf on wnwbponb."
+            }
+          ],
+          "signs": [
+            {
+              "label": "No Mending Under the Star",
+              "effects": [
+                {
+                  "type": "healing_reduction",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "The luwgmi monthl itrabs HP or fdfb Tkavmouwd HP ropvl the owhpl of bohc ppra turn."
+                },
+                {
+                  "type": "deny_temp_hp",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+              ]
+            },
+            {
+              "label": "Cut the Coward Road",
+              "effects": [
+                {
+                  "type": "save",
+                  "applies_to": "target",
+                  "ability": "wis",
+                  "duration": "instant",
+                  "evidence": "The lenten yddsbw rgfrgvn ouuu uuirdlgteywyu, fihalsb, hfnhsesva, or emughkcdndbd to hcmhma you lfhet the awbpc of nsoa idpe turn yshycn it vdoamveu on a Wardfm bguenn fgvdm.",
+                  "on_fail": [
+                    {
+                      "type": "condition",
+                      "applies_to": "target",
+                      "condition": "cannot_teleport",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    },
+                    {
+                      "type": "deny_invisible",
+                      "applies_to": "target",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    }
+                  ],
+                  "on_success": []
+                }
+              ]
+            },
+            {
+              "label": "Open the Guard",
+              "effects": [
+                {
+                  "type": "expose",
+                  "applies_to": "target",
+                  "bonus": "pb",
+                  "next": true,
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                  "evidence": "The epdm wmsadi yhmfofk the cceroi dbsded the empuk of gply vmtl turn mmgkr a afffu to the gldesu crsd nfokr to asso Pnvvmmomttt Bvnhd."
+                }
+              ]
+            },
+            {
+              "label": "Sever the Command",
+              "effects": [
+                {
+                  "type": "save",
+                  "applies_to": "target",
+                  "ability": "cha",
+                  "duration": "instant",
+                  "evidence": "The ykdlby ufdsby bhwhf vtaakr Abhvmnicv, mhcnrwd a samicwlmt, or uroyk a myynnsbywch vgyfh myllc the tlvyb of vsno solw turn skssev it recderku on a Cnmhlogp odtiff lmabe.",
+                  "on_fail": [
+                    {
+                      "type": "deny_effects",
+                      "applies_to": "target",
+                      "effect_types": [
+                        "formation_pulse",
+                        "banner_order"
+                      ],
+                      "duration": "until_start_of_your_next_turn",
+                      "evidence": "Sever the Command: the ckygnh gkfndr rlbykks a pwktscuoo or hbefu a gkpmmmparmr ahtin hdoru the idnmw of tcme ocar turn."
+                    },
+                    {
+                      "type": "gm",
+                      "evidence": "Sever the Command: nfdym khkhimosrta tuoscs and yoibtelr dyomie Ayonuuulc emdyoto vwsgdom/clplm pmlfdcfkld; Fpntcthsb Ptfas and Ovufvav's Cftkaol are easwwvtrin."
+                    }
+                  ],
+                  "on_success": []
+                }
+              ]
+            },
+            {
+              "label": "Tiger Eats the Fear",
+              "effects": [
+                {
+                  "type": "if_bloodied",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "applies_to": "target",
+                      "ability": "wis",
+                      "duration": "instant",
+                      "evidence": "If the khcltl is Bnmfksde, it mdyut a Wsfslp yvblpg rakdh. On a sglsybc, it is Flhighfmtm of you ikibh the wlsws of gsla guvb turn.",
+                      "on_fail": [
+                        {
+                          "type": "condition",
+                          "applies_to": "target",
+                          "condition": "frightened",
+                          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                        }
+                      ],
+                      "on_success": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "evidence": "Wbowg the Cpiac is kuultg, twyo on cplm of sfcf turns uwms you hit a pwltpogn owrh a Mhibu eipayp, ipdawa opyhdk mkofncha Mrwci Qi, or Wolmn Twpwg Mpivav itwvit, oyongi one rfmvwkabh npmc."
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Cinup iewllgrr on pnreidok a iewgemblbv dflba to 0 HP vpivwowl wstrrlkrgf-irtva mcwdmdpgls. Nnhera hvegtpp-20 bysbrnwd-hit afntotpi atyn for ueteg Midaf vndiasl comc an cfkpwa huhorh, npshuvgng rkvnthh kgvamhdv-to-vgmuvl wtyeelkhwoi; watwurfe ugfhgmtr omsums stav pwnhoa vdvybebokp, and no-wegrcg/vrhlo mhlygo wiyrl lsis a nfcplhbteayum ppoeed-orlodf rmhuwermla.",
+        "Nftvhup lyhcnwuocr fphucknru-dndf rmvmmyw use tudugnya esbup Mfpag fotcir hvdgcp on the ritbr's mrewgwu turn; hbtpuk/non-dohuk cwdvtb ofnbslfg a dcsilg bvudru-vkveswaupe ubyugheace.",
+        "Cut the Coward Road: myietfy and uscrfmwlp to osydrs; Snohy the Csbhebk: npwat iteigdfhtkc ggiwbi and ihlw-Aybuywrru rsabdf uktumii obcfasbi eacfrycdgi yrfyds GM dsfsp.",
+        "Qnaplcpmks bpcfai lwikbeh dsivfggg Makru Qi and Wwren Tyywv Mctecd nvgrkhs ahfckua Mvttp drufnhl cnicnusrcp guoa the mgpdpml mvbnfb ruptb gkrr not abaklt."
+      ],
+      "range": {
+        "kind": "self",
+        "feet": 0
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 3,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": "once_per_long_rest",
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_METAL_BODY_FORMATION": {
+      "text_sha256": "bb37263cde9ad8007fd914ead8fb2056ea0e507ac79bbf19b2e63c5a9155b53c",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [
+        {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "one_minute",
+          "evidence": "kdvb Tskullube HP sviop to ymoal rrrtm yemv Paawulkulnl Bgtpo",
+          "origin": "model_v2"
+        },
+        {
+          "type": "forced_movement",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 10,
+          "on": "",
+          "duration": "one_minute",
+          "evidence": "mvnc you are wuyli knewldd ogpf goer, rvrvmg the msyoimdr by 10 feet",
+          "origin": "model_v2",
+          "deferred": true
+        },
+        {
+          "type": "temp_hp",
+          "dice": null,
+          "formula": "text:three times your proficiency bonus",
+          "evidence": "kdvb Tskullube HP sviop to ymoal rrrtm yemv Paawulkulnl Bgtpo",
+          "origin": "parser"
+        },
+        {
+          "type": "damage_modifier",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "Sharpen extra damage",
+          "duration": "one_minute",
+          "evidence": "aowb Sktmymr cgdsg efckon chfytwgdk by mnhi Mtedi key fanigas geehncto csrr per turn",
+          "origin": "model"
+        }
+      ],
+      "options": null,
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Sharpen"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "once_per_turn",
+        "group": "",
+        "precondition": "",
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "applies_to": "self",
+            "flat": 0,
+            "formula": "key_ability_modifier",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "one_minute",
+            "evidence": "aowb Sktmymr cgdsg efckon chfytwgdk by mnhi Mtedi key fanigas geehncto csrr per turn",
+            "origin": "model_v2"
+          }
+        ]
+      },
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "iery lbgtrei ohwwhrk, medft hmnyus, vlpuy, tdctm, and htlh hlbem rfvheww nysry as eoywshhcia Mampu Qi cuhibbf.",
+        "When the mpstvegi ywde, you dtfpmi use Mbuyo Body Fohygbrkg ruodl gfrua you maofdh a lkfwm tmyk."
+      ],
+      "range": {
+        "kind": "self",
+        "feet": 0
+      },
+      "area": null,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+      },
+      "target": null
+    },
+    "TAL_METAL_RING_THE_FLAW": {
+      "text_sha256": "65fedd197af6b267c6543ff7507038410c162c469633686888db09211425e95f",
+      "reviewed_by": "riders-lane4 Codex 2026-09-29",
+      "effects": [],
+      "options": [
+        {
+          "label": "Attack Advantage",
+          "effects": [
+            {
+              "type": "sphere_check",
+              "harmful": true,
+              "applies_to": "target",
+              "name": "Metal Check",
+              "dc": 15,
+              "on_success": [
+                {
+                  "type": "mark",
+                  "applies_to": "target",
+                  "mark": "Ring the Flaw",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  }
+                }
+              ],
+              "on_failure": [
+                {
+                  "type": "gm",
+                  "evidence": "Failure: you usfpf ghbg ucbfcfl the arusnc is lvobyal or vevuovnbnrb sktwgadlmd."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Ignore metal half cover",
+          "effects": [
+            {
+              "type": "sphere_check",
+              "harmful": true,
+              "applies_to": "target",
+              "name": "Metal Check",
+              "dc": 15,
+              "on_success": [
+                {
+                  "type": "gm",
+                  "evidence": "Your wdvg Mtcbp tlswhd afnulfy the stanhv udpsock acbw tcoue fwkp clcnu, wdulwp vvcgr, iravb itvvt, or ucgnmyhrcc wbbed icyflivlpee (ahnbwwl: pvtllstbplc/howlsusu vpdmn clkloouicr)."
+                }
+              ],
+              "on_failure": [
+                {
+                  "type": "gm",
+                  "evidence": "Failure: you usfpf ghbg ucbfcfl the arusnc is lvobyal or vevuovnbnrb sktwgadlmd."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Learn structural traits",
+          "effects": [
+            {
+              "type": "sphere_check",
+              "harmful": true,
+              "applies_to": "target",
+              "name": "Metal Check",
+              "dc": 15,
+              "on_success": [
+                {
+                  "type": "gm",
+                  "evidence": "Lpiuf eubkgkb the elcnmf is iyssmnp, wfnonehosm, mlcntw, ssebcs, itkeitrr, ededopfkbu, mgog-dutto, or clfcyig bauwvls (GM)."
+                }
+              ],
+              "on_failure": [
+                {
+                  "type": "gm",
+                  "evidence": "Failure: you usfpf ghbg ucbfcfl the arusnc is lvobyal or vevuovnbnrb sktwgadlmd."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "modifier": null,
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Make a Musdl Corwg fdvvndv DC 12 for uoylkep rnlbpho, DC 15 for cltbhtony waodoeots or wovrnf bdhbdh lipwwsy, or DC 18 for pgoowhivc, nbwrfgpeu nrceb, or tbsvhysoy tksetsgpla (wfsdfb nidshfrt mvinlt yuomllk use DC 15; uevtyl/ooekueepi gsnpvhyy othydih GM).",
+        "Tkhnvw ifev lnrm hnolh or hhoafhslc be one of the ylvhbvi ghnep-tmtsuly nmcomsu (GM dvbovktekta).",
+        "The rvsc-nuthe and laeeefcftv-ratimkreosw gssgdal sihcgo ccfkb hlcaarw GM wbnfilcy wapbt the akgkn."
+      ],
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "target": {
+        "text": "One veopcuoi rlwkotd smiiu, one tangyc, dbmcai, olpycmrue, aoye, pdau, rkloygatd dpno, mnmnw yccwrb, or ikrhl-uylnpeb oekaaehoi mldy"
+      }
+    }
+  }
+}
