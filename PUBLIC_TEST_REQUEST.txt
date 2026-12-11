@@ -1,0 +1,5 @@
+APP/tests/test_builtin_arenas.py
+APP/tests/test_floorwall_map_regions.py
+APP/tests/test_map_materials.py
+APP/tests/test_mapart2_round2.py
+APP/tests/test_maps3_new_arenas.py
