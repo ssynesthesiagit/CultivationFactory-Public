@@ -1,0 +1,2 @@
+APP/tests/test_auto2_sand.py
+APP/tests/test_auto50_sand.py
