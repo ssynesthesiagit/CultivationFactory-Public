@@ -1,0 +1,708 @@
+"""The engine's effect kinds: which handler runs a typed effect row whose "type" is not a built-in block.
+
+A typed effect row names its kind (``{"type": "end_effect", ...}``). The built-in blocks live in
+``typed_executor.BLOCKS``; every other kind the engine resolves is listed in ``EFFECTS`` with the function
+that runs it (``handler(ctx, row)``). A kind in neither table is shown to the GM as a rider
+(``typed_executor.block_rider``).
+
+``HARMFUL`` is the harm a kind declares for ``effect_harm.classify_effect``: True harmful, False beneficial
+or harmless. A kind it does not list is unclassified (None) and the row's own words decide. No engine kind
+collects its damage with a hit (``hit_settlement.produces``) or refuses Forge transplanting
+(``forged.secondary_fit``), so there is no table for either.
+
+Readers: combat/typed_executor.py (run_effects), combat/factory_compiler.py (_does_something) and
+combat/effect_harm.py (classify_effect). Import this module lazily, inside a function: it imports the handler
+modules, which import the engine.
+"""
+from __future__ import annotations
+
+from typing import Any, Callable
+
+from . import creature_types, roll_modifiers
+from . import path_numbers, source_authority
+from . import save_adjustments
+from . import defense_conversion, effect_cover, information_results, movement_history, movement_steps, object_placement, posture, recovery_admission, roll_checkpoints, speech
+from .ext import ability_lockout, afflictions, ammunition, approach_lock, area_suppression, ash_talents, attack_modifiers, blood_riders, bound_objects, charm_rules, d20_floor, docket_senses, docket_terrain, docket_walls, effect_choices, end_effect, ends_if_incapacitated, escape_options, exposed, extra_targets, general_combat_riders, life_state, martial_focus_action, menus, mounts, move_attack, named_condition_suppression, next_attack_damage, object_properties, objects, paid_option, rider_outcomes, riders_shared, scoped_checks, scoundrel_riders, surface_areas, tabik_dark, teleport_steps, willing_targets
+from . import carry
+from . import typed_executor
+from . import armour
+from . import save_context
+from . import granted_movement
+from . import zones
+from . import typed_executor as damage_declaration
+from . import typed_executor as flowers_sphere
+from . import zones as lingering_areas
+from . import technique_interception as pending_technique
+from . import typed_executor as restraint_riders
+from . import typed_executor as spatial_absence
+from . import terrain_patches
+from . import concentration
+from . import technique_interception
+from . import penalty_instances
+from . import effect_eligibility
+from . import typed_executor
+from . import observer_information
+from . import zones
+from . import turn_uses
+
+from . import creature_passage, granted_movement, native_reactions
+
+from . import flight
+from . import ability_checks, armour, attack_completion, dynamic_size, light_sources, resource_costs, treasure_equipment, voluntary_movement
+
+
+# ---- folded from combat/ext/after_technique.py ----
+
+import copy
+
+PREFIX = "condition:typed.after_technique."
+
+
+def defer(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import run_effects
+
+    pending = getattr(ctx.engine, "_typed_pending_technique", None) or {}
+    if not pending or ctx.target is None or pending.get("actor") != ctx.target.entity_id:
+        run_effects(ctx, row.get("effects") or [])
+        return
+    intent = ctx.intent or getattr(ctx.engine, "_active_intent", None)
+    if intent is None:
+        # A direct declaration callback is not evidence that the technique completed.
+        return
+    condition_id = PREFIX + str(ctx.engine.state.event_sequence + 1)
+    ctx.engine._apply_condition(ctx.target, condition_id, ctx.source, ctx.actor.entity_id, expires_on="END_OF_CURRENT_TURN",
+                                data={"intent_id": intent.intent_id, "effects": copy.deepcopy(row.get("effects") or []),
+                                      "numbers": dict(ctx.numbers)})
+
+
+def finish(ctx: Any) -> None:
+    from .typed_executor import run_effects
+    from .typed_reactions import _generic_context
+
+    for held in list(ctx.actor.conditions.values()):
+        if not held.condition_id.startswith(PREFIX) or (held.data or {}).get("intent_id") != getattr(ctx.intent, "intent_id", None):
+            continue
+        data = held.data or {}
+        owner = ctx.engine.state.actors.get(held.source_actor_id)
+        with ctx.engine._response_consequence(owner, held.source_definition_id, "after_technique"):
+            ctx.engine._remove_condition(ctx.actor, held.condition_id, "system:after_technique.completed")
+            if owner is None or not owner.active:
+                continue
+            inner = _generic_context(ctx.engine, owner, ctx.actor, {"feature_id": held.source_definition_id,
+                                      "effects": data.get("effects") or [], "numbers": data.get("numbers") or {}}, ctx.intent)
+            run_effects(inner, data.get("effects") or [])
+
+
+# ---- folded from combat/ext/second_attack.py ----
+
+from .typed_executor import effect_rows
+
+SPENT = "_spent_marks"
+
+
+def note_spent(ctx: Any, name: str, subject: Any) -> None:
+    # Only an owner of a compiled second-attack rider needs this history. An
+    # unrelated actor spending another kind of mark must keep its saved flags.
+    if not any(row.get('type') == 'second_attack' and
+               str(row.get('advantage_if_consumed') or '').lower() == str(name).lower()
+               for action_id in ctx.actor.action_ids
+               for row in effect_rows((ctx.engine.action_catalog[action_id].parameters.get('typed') or {}).get('effects'))):
+        return
+    ctx.actor.turn_flags[f"{SPENT}:{str(name).lower()}:{subject.entity_id}"] = True
+
+
+def second_attack(ctx: Any, row: dict[str, Any]) -> None:
+    from dataclasses import replace
+    from .typed_executor import block_attack
+
+    first, engine, actor = ctx.target, ctx.engine, ctx.actor
+    if first is None or not actor.active:
+        return
+    reach, near = int(ctx.action.range_ft or 5), int(row.get("of_first_ft") or 5)
+    others = [other for other in engine.state.actors.values()
+              if other.active and other.team_id != actor.team_id and other.entity_id != first.entity_id
+              and engine._distance_actor_to_actor(first, other) <= near and engine._distance_actor_to_actor(actor, other) <= reach
+              and engine._line_of_sight_actor_to_actor(actor, other)]
+    if not others:
+        return
+    from .ext import needle
+
+    others.sort(key=lambda other: (other.current_hp, other.entity_id))
+    chosen = needle.ask(engine, ctx.intent,
+        needle.checkpoint_id(engine, 'SECOND_ATTACK', ctx.source, first.entity_id), actor,
+        'choice:needle.second_attack', [other.entity_id for other in others],
+        labels={other.entity_id: other.display_name for other in others},
+        prompt=f'Cleaving Arc: after {ctx.action.display_name} hits {first.display_name}, choose the second creature',
+        name='Cleaving Arc', target_id=first.entity_id,
+        preferred=[others[0].entity_id], maximum=1, allow_decline=True)
+    if not chosen:
+        return
+    second = engine.state.actors[chosen[0]]
+    mark = str(row.get("advantage_if_consumed") or "")
+    if mark and actor.turn_flags.get(f"{SPENT}:{mark.lower()}:{first.entity_id}"):
+        engine._add_modifier(actor, ctx.source, "attack_mode", "SET", "ADVANTAGE", "NEXT_ATTACK", expires_on="CONSUMED")
+    # Reuse the ordinary attack interpreter, including declaration reactions,
+    # defender steps and downstream attack hooks. A bare weapon row carries no
+    # Hewing riders or another second_attack effect, so it cannot recurse.
+    attack = {'type':'attack','attack_kind':'weapon','count':1,'on_hit':[]}
+    typed = {key:value for key,value in ctx.typed.items() if key in (
+        'weapon','numbers','source','duration','mundane','proficient','magic_bonus','sphere')}
+    typed['effects'] = [attack]
+    block_attack(replace(ctx,targets=[second],target=second,typed=typed,damage_cache={}),attack)
+
+
+# ---- folded from combat/ext/outcome_gates.py ----
+
+from dataclasses import replace
+
+SNAPSHOT = "_hp_before_attack"
+
+
+def _last(engine: Any, event_type: str, actor_id: str, target_id: str | None = None) -> Any:
+    for event in reversed(engine.events):
+        if event.event_type != event_type:
+            continue
+        if event.actor_id == actor_id and (target_id is None or target_id in (event.target_ids or ())):
+            return event
+    return None
+
+
+def _run(ctx: Any, subject: Any, rows: list[Any]) -> None:
+    import copy
+
+    from .typed_executor import run_effects
+
+    run_effects(replace(ctx, targets=[subject], target=subject), copy.deepcopy(rows or []))
+
+
+def if_missed_by(ctx: Any, row: dict[str, Any]) -> None:
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    if subject is None:
+        return
+    event = _last(ctx.engine, "ATTACK_ROLLED", ctx.actor.entity_id, subject.entity_id)
+    if event is None:
+        return
+    payload = event.payload or {}
+    margin = max(0, int(payload.get("target_ac") or 0) - int(payload.get("modified_total") or 0))
+    if margin <= int(row.get("max") if row.get("max") is not None else 5):
+        _run(ctx, subject, row.get("effects"))
+
+
+def if_failed_by(ctx: Any, row: dict[str, Any]) -> None:
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    if subject is None:
+        return
+    event = _last(ctx.engine, "SAVE_ROLLED", subject.entity_id)
+    if event is None:
+        return
+    payload = event.payload or {}
+    short = int(payload.get("dc") or 0) - int(payload.get("total") or 0)
+    if short >= int(row.get("min") if row.get("min") is not None else 5):
+        _run(ctx, subject, row.get("effects"))
+
+
+def if_size_at_most(ctx: Any, row: dict[str, Any]) -> None:
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    if subject is None or not subject.active:
+        return
+    engine = ctx.engine
+    if row.get("max_size"):
+        # "no larger than Large" is the creature's size right now, so growth counts: a Medium creature changed to
+        # Huge is Huge. dynamic_size.current_category is the public helper that reads a recorded transformation
+        # first and otherwise the sealed footprint width, so a legacy wide footprint counts as its real size too.
+        from .dynamic_size import CATEGORIES, current_category
+
+        if CATEGORIES.index(current_category(engine, subject)) <= CATEGORIES.index(str(row["max_size"]).title()):
+            _run(ctx, subject, row.get("effects"))
+        return
+    larger = int(row.get("larger") if row.get("larger") is not None else 1)
+    if engine._footprint(subject).width_cells <= engine._footprint(ctx.actor).width_cells + larger:
+        _run(ctx, subject, row.get("effects"))
+
+
+def if_size_larger(ctx: Any, row: dict[str, Any]) -> None:
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    if subject is None or not subject.active:
+        return
+    engine = ctx.engine
+    if engine._footprint(subject).width_cells > engine._footprint(ctx.actor).width_cells + int(row.get("than") or 0):
+        _run(ctx, subject, row.get("effects"))
+
+
+def if_on_difficult_ground(ctx: Any, row: dict[str, Any]) -> None:
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    if subject is None or not subject.active:
+        return
+    from . import zones
+
+    if set(ctx.engine._actor_cells(subject)) & zones.difficult_cells(ctx.engine, subject):
+        _run(ctx, subject, row.get("effects"))
+
+
+def snapshot(ctx: Any) -> None:
+    ctx.damage_cache[SNAPSHOT] = {target.entity_id: int(target.current_hp) for target in ctx.targets}
+
+
+def if_dropped_by_attack(ctx: Any, row: dict[str, Any]) -> None:
+    before = ctx.damage_cache.get(SNAPSHOT) or {}
+    for subject in list(ctx.targets):
+        if before.get(subject.entity_id, 0) > 0 and int(subject.current_hp) <= 0:
+            _run(ctx, subject, row.get("effects"))
+
+
+# ---- folded from combat/ext/piercing_areas.py ----
+
+
+def piercing_cover(engine, target, ability, source_id, cover):
+    action = engine.action_catalog.get(source_id)
+    typed = ((action.parameters or {}).get('typed') or {}) if action is not None else {}
+    return 2 if ability == 'DEX' and cover <= 5 and any(
+        e.get('type') == 'piercing_area' and e.get('ignore_partial_cover')
+        for e in typed.get('effects') or []) else None
+
+
+def piercing_area(ctx, row):
+    from copy import deepcopy
+    from . import typed_executor as te
+    from .object_geometry import target_cells
+    from .space import position
+    from .target_knowledge import can_see
+    from .ext.objects import deal, area_reaches
+    from .ext.needle import ask, checkpoint_id
+
+    engine, actor = ctx.engine, ctx.actor
+    from .action_geometry import point
+    origin = point(engine, actor) if row.get('scoped_origin') is True else actor.position
+    aim = ctx.damage_cache.get('_checkpoint_aim') or ctx.destination
+    if aim is None or aim == origin:
+        return
+    area = ctx.typed.get('area') or {}
+    if area.get('shape') != 'line':
+        raise ValueError('piercing_area requires a line')
+    save = deepcopy(row['effects'][0])
+    damage = next(e for e in save['on_fail'] if e['type'] == 'damage')
+    known = [t for t in ctx.targets if t.team_id != actor.team_id and can_see(engine, actor, t)]
+    kinds = [str(k).upper() for k in damage.get('damage_types') or []]
+    if len(kinds) > 1:
+        # Only perceived recipients inform the automatic preference. The line
+        # can later damage a hidden creature without disclosing its defenses
+        # to the choice made before the shot.
+        from .typed_reactions import damage_factor
+        preferred = max(kinds, key=lambda k: (sum(damage_factor(engine,t,k,ctx.source,actor.entity_id) for t in known), -kinds.index(k)))
+        choice = ask(engine, ctx.intent, checkpoint_id(engine, 'piercing_area_type', actor.entity_id), actor,
+            'choice:needle.piercing_area_type', kinds, preferred=[preferred],
+            labels={k:k.title() for k in kinds}, name=ctx.action.display_name,
+            prompt=f'{ctx.action.display_name}: choose the damage type for this shot.')
+        selected = choice[0] if choice else preferred
+        for e in save['on_fail'] + save['on_success']:
+            if e.get('damage_types'):
+                e['damage_types'] = [selected]
+    ctx.damage_cache['_area_targets'] = known
+    # "spreads" here asks only for the mathematical shape, never for around-
+    # corner propagation. Each recipient's current line of effect is tested
+    # below, after the nearer objects have actually taken damage.
+    shape = {**area, 'spreads': True}
+    entries = []
+    for creature in engine.state.actors.values():
+        if creature.active and (row.get('all_creatures') is True or creature.team_id != actor.team_id):
+            cells = [position(p) for p in engine._actor_volume(creature) if te.in_area(engine, origin, aim, position(p), shape)]
+            if cells:
+                entries.append((min(engine.grid.distance_ft(origin, p) for p in cells), 1, creature.entity_id, creature))
+    for obj in engine.state.objects.values():
+        if not obj.destroyed and obj.current_hp is not None and obj.ac is not None:
+            cells = [p for p in target_cells(engine, obj) if te.in_area(engine, origin, aim, p, shape)]
+            if cells:
+                entries.append((min(engine.grid.distance_ft(origin, p) for p in cells), 0, obj.object_id, obj))
+    ctx.damage_cache['_ordered_objects'] = True
+    for _, kind, _, target in sorted(entries, key=lambda e: e[:3]):
+        if kind == 0:
+            if not area_reaches(engine, origin, aim, target, area):
+                continue
+            amount, damage_type = te._damage_roll(ctx, damage)
+            deal(engine, actor, target, [(amount, damage_type)], ctx.source,
+                 multiplier=int(row.get('object_multiplier') or 1))
+        elif target.active and any(te.in_area(engine, origin, aim, position(p), area) for p in engine._actor_volume(target)):
+            # A singleton Context bounds recipient selection, not save scope.
+            # Keep the row's explicit area recipient: defenses must see the
+            # selecting area save even while delivery proceeds nearest first.
+            sub = te.Context(engine, actor, ctx.action, ctx.intent, ctx.typed, [target], target, ctx.damage_cache)
+            te.run_effects(sub, [save])
+
+
+# ---- folded from combat/ext/persist_augment.py ----
+
+import copy
+
+RECORD = "condition:typed.persisted_technique"
+
+
+def _copies(engine: Any, actor: Any, technique: str) -> list[tuple[str | None, Any]]:
+    """(held condition instance id or None for the current one, ConcentrationState), oldest first, of this technique's copies."""
+    from . import concentration
+
+    rows = [(iid, state) for iid, state in concentration.held(actor)]
+    if actor.concentration is not None:
+        rows.append((None, actor.concentration))
+    return [(iid, state) for iid, state in rows
+            if concentration.technique_of(engine, state.source_definition_id) == technique]
+
+
+def _pool(actor: Any) -> str | None:
+    from .roll_modifiers import cp_pool
+
+    return cp_pool(actor)
+
+
+def _cost(engine: Any, actor: Any, eff: dict[str, Any]) -> int:
+    value = int(eff.get("cp", 2))
+    if type(value) is not int or value < 0:
+        raise ValueError("Persistence price must be a nonnegative integer")
+    return value
+
+
+def _start_round(engine: Any, sequence: int) -> int:
+    """The round a copy began in: the last turn start at or before its CONCENTRATION_STARTED."""
+    round_number = int(engine.state.round_number)
+    for event in reversed(engine.events):
+        if int(getattr(event, "sequence", 0) or 0) > int(sequence):
+            continue
+        if event.event_type == "TURN_STARTED":
+            return int((event.payload or {}).get("round") or round_number)
+    return round_number
+
+
+def _expiry(engine: Any, action: Any, started_sequence: int) -> str:
+    """The rest of the technique's printed duration, counted from when its copy began."""
+    from . import typed_executor
+    from .ext import effect_durations
+
+    duration = dict(((getattr(action, "parameters", None) or {}).get("typed") or {}).get("duration") or {})
+    kind = str(duration.get("kind") or "")
+    per_unit = (typed_executor.rules().get("duration_rounds") or {}).get(kind)
+    if isinstance(per_unit, int) and per_unit >= 1:
+        total = max(1, int(duration.get("amount") or 1)) * per_unit
+        left = total - (int(engine.state.round_number) - _start_round(engine, started_sequence))
+        return effect_durations.round_token(engine, max(1, left))
+    return typed_executor.duration_expiry(engine, {**duration, "concentration": False}) or "UNTIL_REMOVED"
+
+
+def persist(ctx: Any, eff: dict[str, Any]) -> None:
+    from . import concentration
+    from .ext.condition_ownership import remove_instance
+
+    engine, actor, technique = ctx.engine, ctx.actor, str(eff.get("technique") or "")
+    copies = _copies(engine, actor, technique)
+    pool, cp = _pool(actor), _cost(engine, actor, eff)
+    if not copies or pool is None or int(actor.resources.get(pool, 0)) < cp:
+        ctx.rider(f"{eff.get('name')}: you are not concentrating on it, or cannot pay {cp} CP.")
+        return
+    held_iid, state = copies[-1]
+    source = state.source_definition_id
+    action = engine.action_catalog.get(source)
+    engine._spend_resource(actor, pool, cp, ctx.source)
+    if eff.get("rounds") is not None:
+        from .ext.effect_durations import round_token
+        expires = round_token(engine, int(eff["rounds"]))
+    else:
+        expires = _expiry(engine, action, int(state.started_sequence))
+    starts = concentration.copies(actor, source)
+    mine = lambda row_id, row: concentration.owner_copy(concentration.made_at(row_id, row), starts) == int(state.started_sequence)  # noqa: E731
+    # 1. Its area stays for its own duration.
+    if state.zone_id and state.zone_id in engine.state.zones:
+        zone = engine.state.zones[state.zone_id]
+        zone.concentration_link = False
+        engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
+        state.zone_id = None
+    # 2. What lasts as long as the copy lasts for the rest of the duration instead.
+    kept: dict[str, list[list[str]]] = {"conditions": [], "modifiers": []}
+    for holder in engine.state.actors.values():
+        before_c, before_m = set(holder.conditions), set(holder.modifiers)
+        for iid, row in list(holder.conditions.items()):
+            data = dict(row.data or {})
+            if row.source_definition_id == source and row.expires_on == "CONCENTRATION_END" and mine(iid, row):
+                # Detach both representations before ending concentration;
+                # otherwise the legacy flag reader removes the kept marker.
+                if data.get("concentration") is True and data.get("source") == source:
+                    data.update(concentration=False, label=str(data.get("label") or "").replace(" (Concentration)", ""))
+                engine._update_condition_data(holder, row, copy.deepcopy(data), ctx.source, expires_on=expires)
+                kept["conditions"].append([holder.entity_id, iid])
+            elif data.get("concentration") is True and data.get("source") == source:  # a legacy concentration-flagged record
+                data.update(concentration=False, label=str(data.get("label") or "").replace(" (Concentration)", ""))
+                engine._update_condition_data(holder, row, data, ctx.source)
+                kept["conditions"].append([holder.entity_id, iid])
+        for mid, row in list(holder.modifiers.items()):
+            if row.source_definition_id == source and row.expires_on == "CONCENTRATION_END" and mine(mid, row):
+                del holder.modifiers[mid]
+                engine._append_event("MODIFIER_REMOVED", ctx.source, actor_id=actor.entity_id, target_ids=(holder.entity_id,),
+                                     payload={"modifier_id": mid, "reason": "PERSISTED"})
+                engine._add_modifier(holder, row.source_definition_id, row.target_field, row.operation, row.value, row.applies_to,
+                                     expires_on=expires)
+        kept["conditions"] += [[holder.entity_id, iid] for iid in sorted(set(holder.conditions) - before_c)]
+        kept["modifiers"] += [[holder.entity_id, mid] for mid in sorted(set(holder.modifiers) - before_m)]
+    # 3. The Concentration ends; what it held stays.
+    name = getattr(action, "display_name", None) or eff.get("name")
+    engine._apply_condition(actor, RECORD, source, actor.entity_id, expires_on=expires,
+                            data={"technique": technique, "source": source, "started": int(state.started_sequence), "kept": kept,
+                                  "label": f"{name}: kept without Concentration ({eff.get('name')})"})
+    if held_iid is None:
+        engine._end_concentration(actor, "PERSISTED")
+    else:
+        remove_instance(engine, actor, held_iid, ctx.source)
+    duration_text = (f"now remains active for {int(eff['rounds']) // 10} minute(s) "
+                     if eff.get("rounds") is not None else "now lasts for the rest of its duration ")
+    engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                         payload={"text": f"{eff.get('name')}: {actor.display_name}'s {name} {duration_text}"
+                                          f"without Concentration ({cp} CP)."})
+
+
+def persisted(engine: Any, actor: Any, technique: str) -> list[tuple[str, Any]]:
+    """(record instance id, record) of this technique's copies kept without Concentration that still stand, oldest first."""
+    rows = [(iid, row) for iid, row in actor.conditions.items() if row.condition_id == RECORD and (row.data or {}).get("technique") == technique]
+    return sorted(rows, key=lambda pair: int((pair[1].data or {}).get("started") or 0))
+
+
+def reapply_ended(ctx: Any, eff: dict[str, Any]) -> None:
+    """"The target suffers one condition you just removed" / "you gain the condition you removed"."""
+    from .typed_executor import default_subjects, effect_expiry
+
+    ended = ctx.damage_cache.get("ended_conditions") or []
+    for subject in default_subjects(ctx, eff, harmful=True) if ended else ():
+        item = ended[-1]
+        ctx.engine._apply_condition(
+            subject, item.condition_id, item.source_definition_id, ctx.actor.entity_id,
+            expires_on=effect_expiry(ctx, eff, subject, condition=True) if eff.get("duration") else item.expires_on,
+            data=copy.deepcopy(item.data))
+
+
+def end_persisted(engine: Any, actor: Any, record_iid: str, source: str, reason: str) -> None:
+    """End one kept copy early: the conditions and modifiers it kept, then its record."""
+    from .ext.condition_ownership import remove_instance
+
+    record = actor.conditions.get(record_iid)
+    if record is None:
+        return
+    kept = (record.data or {}).get("kept") or {}
+    for holder_id, iid in kept.get("conditions") or []:
+        holder = engine.state.actors.get(holder_id)
+        if holder is not None and iid in holder.conditions:
+            remove_instance(engine, holder, iid, source)
+    for holder_id, mid in kept.get("modifiers") or []:
+        holder = engine.state.actors.get(holder_id)
+        if holder is not None and mid in holder.modifiers:
+            del holder.modifiers[mid]
+            engine._append_event("MODIFIER_REMOVED", source, actor_id=actor.entity_id, target_ids=(holder.entity_id,),
+                                 payload={"modifier_id": mid, "reason": reason})
+    remove_instance(engine, actor, record_iid, source)
+
+
+def origin_choice(ctx: Any, row: dict[str, Any]) -> None:
+    """ORIGINCHOICE1 (Karpal 2026-12-11): read by action_geometry.origins when the menu is built; nothing to run."""
+
+
+EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
+    "ability_lockout": ability_lockout.ability_lockout,
+    "affliction": afflictions.run_affliction,
+    "after_technique": defer,
+    "spend_projectiles": ammunition.spend_projectiles,
+    "if_approached": movement_history.if_approached,
+    "held_at_distance": approach_lock.held_at_distance,
+    "suppress_area": area_suppression.suppress_area,
+    "suppress_area_apply": area_suppression.suppress_area_apply,
+    "periodic_damage_state": ash_talents.periodic_damage_state,
+    "move_typed_area": ash_talents.move_typed_area,
+    "reveal_attack_direction": information_results.reveal,
+    "attack_modifier_setting": attack_modifiers.set_choice,
+    "attack_modifier_failed_choice": attack_modifiers.failed_choice,
+    "general_next_opportunity_penalty": native_reactions.penalty,
+    "if_bloodied": effect_eligibility.if_bloodied,
+    "hp_cost": blood_riders.hp_cost,
+    "regain_half_dealt": blood_riders.regain_half_dealt,
+    "heal_to_half": blood_riders.heal_to_half,
+    "ac_becomes": blood_riders.ac_becomes,
+    "rolled_burn": blood_riders.rolled_burn,
+    "if_condition": effect_eligibility.if_condition,
+    "bound_object": bound_objects.bound_object,
+    "creature_bar": charm_rules.creature_bar,
+    "if_perceives": charm_rules.if_perceives,
+    "clear_growth_square": terrain_patches.clear_square,
+    "select_zone_terrain_enemies": terrain_patches.select_terrain_enemies,
+    "limit_concentration_duration": concentration.limit_duration,
+    "contest_against": ability_checks.contest_against,
+    "if_creature_kind": creature_types.if_creature_kind,
+    "creature_passage": creature_passage.start,
+    "cultivation_limit": technique_interception.apply_limit,
+    "d20_floor": d20_floor.grant,
+    "declare_damage_type": damage_declaration.declare,
+    "next_damage_taken_bonus": penalty_instances.apply,
+    "deny_teleport": granted_movement.deny_teleport,
+    "gain_sense": docket_senses.gain_sense,
+    "terrain_patch": docket_terrain.terrain_patch,
+    "if_target": docket_terrain.if_target,
+    "damage_then": docket_terrain.damage_then,
+    "wall_point": docket_walls.wall_point,
+    "wall_clear": docket_walls.wall_clear,
+    "wall_attack": docket_walls.wall_attack,
+    "choose_effects": effect_choices.choose_effects,
+    "deny_effects": effect_eligibility.apply,
+    "end_effect": end_effect.end_effect,
+    "reapply_ended": reapply_ended,
+    "ends_if_incapacitated": ends_if_incapacitated.apply,
+    "equipment_grip": carry.change_grip,
+    "escape_option": escape_options.escape_option,
+    "escape_option_attempt": escape_options.escape_option_attempt,
+    "essence_profile": typed_executor.record_profile,
+    "restore_essence": typed_executor.restore,
+    "rider_deferred_event_damage": typed_executor.deferred,
+    "exposed": exposed.apply,
+    "extra_targets": extra_targets.extra_targets,
+    "damage_recipient_effects": flowers_sphere.damage_recipient_effects,
+    "exhaustion": typed_executor._apply_exhaustion_effect,
+    "conditional_damage": treasure_equipment._conditional_damage,
+    "speed_based_step": general_combat_riders.speed_based_step,
+    "standing_burden": general_combat_riders.standing_burden,
+    "directed_forced_movement": general_combat_riders.directed_forced_movement,
+    "general_flight": flight.grant_flight,
+    "general_rider_step": granted_movement.step,
+    "break_guard": armour.break_guard,
+    "intercept_healing": typed_executor.intercept_healing,
+    "information_source": observer_information.create_source,
+    "soul_return": life_state.soul_return,
+    "stabilize": life_state.stabilize_effect,
+    "soul_seal": life_state.soul_seal,
+    "death_save_now": life_state.death_save_now,
+    "linger_area": lingering_areas.linger,
+    "martial_focus_regain": martial_focus_action.regain,
+    "menu": menus.run_menu,
+    "menu_pick": menus.run_pick,
+    "mount_up": mounts.mount_up,
+    "mount_down": mounts.mount_down,
+    "mount_do": mounts.mount_do,
+    "move_then_attack": move_attack.move,
+    "movement_bar": voluntary_movement.movement_bar,
+    "attack_bar": voluntary_movement.attack_bar,
+    "suppress_named_condition": named_condition_suppression.apply,
+    "hostiles_within": typed_executor.hostiles_within,
+    "next_attack_ac": penalty_instances.next_attack_ac_apply,
+    "next_attack_damage": next_attack_damage.apply,
+    "next_damage_bonus": penalty_instances.next_damage_bonus_apply,
+    "roll_modifier": roll_modifiers.apply,
+    "prepare_next_jump": flight.grant,
+    "displace_object": object_placement.displace_object,
+    "inspect_object": object_properties.inspect,
+    "remove_object_affliction": object_properties.cleanse,
+    "object_mark": objects.object_mark,
+    "object_damage_bonus": objects.object_damage_bonus,
+    "object_attack": objects.object_attack,
+    "object_damage": objects.object_damage,
+    "ongoing": save_context.apply_ongoing,
+    "if_missed_by": if_missed_by,
+    "if_failed_by": if_failed_by,
+    "if_size_at_most": if_size_at_most,
+    "if_size_larger": if_size_larger,
+    "if_on_difficult_ground": if_on_difficult_ground,
+    "if_dropped_by_attack": if_dropped_by_attack,
+    "paid_option": paid_option.run,
+    "move_to_aim": granted_movement.move_to_aim,
+    "path_passive": path_numbers.passive_marker,
+    "path_next_save": path_numbers.next_save,
+    "path_unarmed_advantage": path_numbers.unarmed_advantage,
+    "path_next_unarmed_damage": path_numbers.next_unarmed_damage,
+    "pending_technique_result": pending_technique.apply,
+    "persist_without_concentration": persist,
+    "piercing_area": piercing_area,
+    "origin_choice": origin_choice,
+    "spend_pool_scaled": resource_costs.spend_pool_scaled,
+    "light": light_sources.light_effect,
+    "printed_light_toggle": light_sources.state_light_toggle,
+    "cannot_stand": posture.cannot_stand,
+    "if_near_protected": typed_executor.if_near_protected,
+    "next_d20_mode": roll_checkpoints.next_mode,
+    "source_condition_relief": roll_checkpoints.condition_relief,
+    "choose_zone_viewers": zones.choose_viewers,
+    "move_without_provoking": granted_movement.move_without_provoking,
+    "suppress_regeneration": typed_executor.suppress_regeneration,
+    "repeat_save": save_adjustments.repeat_save,
+    "resist_ability": effect_eligibility.resist_ability,
+    "target_resistance_ignored": defense_conversion.target_resistance_ignored,
+    "resource_capacity": resource_costs.grant,
+    "response_use": turn_uses.use,
+    "rest_completed": typed_executor.rest_completed,
+    "action_restraint": restraint_riders.restrain,
+    "escape_source_restraint": restraint_riders.escape,
+    "unless_grappling_user": restraint_riders.unless_grappling,
+    "rider_damage_state": typed_executor.activate,
+    "rider_defeats": rider_outcomes.defeats,
+    "rider_targets": rider_outcomes.targets,
+    "rider_zone_targets": rider_outcomes.zone_targets,
+    "rider_after_failed_save": rider_outcomes.failed_save_choice,
+    "rider_save": rider_outcomes.save,
+    "rider_menu": rider_outcomes.menu,
+    "rider_replacing": rider_outcomes.replacing,
+    "rider_choose_area_recipients": rider_outcomes.choose_area_recipients,
+    "rider_repeat_group": save_context.group,
+    "rider_step": granted_movement.step,
+    "resistance_next": riders_shared.resistance_next,
+    "singleton_benefit": riders_shared.singleton_benefit,
+    "replace_owned_zones": riders_shared.replace_owned_zones,
+    "expose": riders_shared.expose,
+    "sphere_check": riders_shared.sphere_check,
+    "rolled_condition_rounds": typed_executor.apply,
+    "if_target_state": typed_executor.if_target_state,
+    "if_adjacent": typed_executor.if_adjacent,
+    "cone_passage": typed_executor.cone_passage,
+    "choose_hit_target": typed_executor.choose_hit_target,
+    "save_bonus": save_adjustments.save_bonus,
+    "save_proficiency": save_adjustments.grant_proficiency,
+    "remember_failed_save_recipient": save_context.remember_failed_save_recipient,
+    "choose_failed_save_recipient": save_context.choose_failed_save_recipient,
+    "scene_movement_check": scoped_checks.scene_movement_check,
+    "check_against": scoped_checks.check_against,
+    "contextual_check": scoped_checks.contextual_check,
+    "transfer_object": scoundrel_riders.transfer_object,
+    "second_attack": second_attack,
+    "pull_self": granted_movement.pull_self,
+    "shield_equip": armour.equip,
+    "size_change": dynamic_size.grow,
+    "size_gate": dynamic_size.run,
+    "source_expression": source_authority.expression_effect,
+    "source_protection": source_authority.protection_effect,
+    "spatial_absence": spatial_absence.disappear,
+    "lose_concentration": speech.lose_concentration,
+    "concentration_save": speech.concentration_save,
+    "state": typed_executor.state,
+    "if_state": typed_executor.if_state,
+    "if_moved": typed_executor.if_moved,
+    "if_sphere": typed_executor.if_sphere,
+    "stop_movement": movement_steps.stop_movement,
+    "surface_translation": surface_areas.move_surface,
+    "move_zone": tabik_dark.move_zone,
+    "skill_check": tabik_dark.skill_check,
+    "target_cover_ignored": effect_cover.apply,
+    "reaction_teleport": teleport_steps.reaction_teleport,
+    "repair_terrain_square": terrain_patches.repair_square,
+    "treasure_consumable_spend": treasure_equipment._spend,
+    "weapon_hit_chain": attack_completion.marker,
+    "next_weapon_attack_penalty": penalty_instances.apply_penalty,
+    "choose_willing": willing_targets.choose_willing,
+    "optional_recipient": willing_targets.optional_recipient,
+    "recovery_bonus": recovery_admission.bonus,
+    "zone_view_restriction": zones.restrict,
+}
+
+HARMFUL: dict[str, bool] = {
+    "cultivation_limit": True,
+    "declare_damage_type": False,
+    "essence_profile": False,
+    "restore_essence": False,
+    "object_mark": True,
+    "object_damage_bonus": True,
+    "contextual_check": False,
+    "surface_translation": False,
+    # Declared harmful before HOOKCUT1 (5eb7a783a3) dropped the @effect(harmful=) registry and the ext
+    # effect_harm hook. Without these a sealed payload classifies as unknown and loses its printed seal.
+    "destruction_shape_save": True,
+    "destructive_blast_damage": True,
+    "mantra_silence": True,
+    "qi5_fear_field": True,
+    "thread_heaven_net": True,
+}
