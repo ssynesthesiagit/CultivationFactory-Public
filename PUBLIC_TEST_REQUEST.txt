@@ -1,0 +1,2 @@
+APP/tests/test_mmx115_grapple_escape_dc.py::test_save_style_hold_descriptor_names_the_stored_save
+APP/tests/test_typed_executor.py::test_each_retyped_rider_row14_does_what_the_bible_prints
