@@ -1,0 +1,2 @@
+APP/tests/test_auto2_fire.py::test_focus_resistance_choice_applies_to_one_target_and_keeps_immunity
+APP/tests/test_auto2_fire.py::test_lance_bypasses_only_chosen_creature_on_failed_or_successful_save
