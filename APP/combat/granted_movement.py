@@ -1,0 +1,947 @@
+"""Immediate movement granted by abilities, using native movement and reactions.
+
+Merciful Hand uses a separate distance budget and exempts one named reactor.
+Alchemy's Formula Intensification uses the same budget and exempts all reactors.
+Sky-Treading's Pursuit Without Horizon uses native candidates and commits only
+destinations that are closer to its visible trigger subject.
+Other abilities may reuse the same path/terrain/drag/Speed checks without
+changing the actor's ordinary movement allowance or suppressing every enemy.
+Menus use observed occupancy and the same voluntary destination restrictions as
+ordinary movement. Actual occupancy is checked only by native step execution,
+which records unseen contact. Neither query mutates state or grants information.
+"""
+from contextlib import contextmanager
+from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from .gate2_runtime_models import LegalCandidate, Position
+
+
+@dataclass(frozen=True)
+class Route(Sequence):
+    """Offered path and mode; shared by granted_moves and native validation.
+
+    Query-only value, never stored in fight state. Iteration remains compatible
+    with callers that inspect path positions; pass the route intact to commit.
+    """
+    positions: tuple[Position, ...]
+    mode: str
+
+    def __getitem__(self, index):
+        return self.positions[index]
+
+    def __len__(self):
+        return len(self.positions)
+
+
+@dataclass(frozen=True)
+class CrossingConstraint:
+    """Pure before/inside/after constraint for the native ground/spatial searches.
+
+    inside(cell) tests overlap at an anchor (integer x/y[/z] tuple).
+    A route may enter once, retain entry on interior steps, then exit; it may
+    never re-enter or stop inside. required=False also admits routes that
+    never enter. This constrains paths, not passage permission or terrain cost.
+    Query-only; no creature, event or fight state is changed.
+    """
+    inside: Callable
+    required: bool = True
+
+    def phase(self, cell, previous=0):
+        if self.inside(cell):
+            return None if previous == 2 else 1
+        return 2 if previous else 0
+
+    def accepts(self, phase):
+        return phase == 2 or (phase == 0 and not self.required)
+
+
+def movement_mode(engine, actor, path, mode=None):
+    from . import flight
+    selected = mode or (path.mode if isinstance(path, Route) else None)
+    if selected is None:
+        selected = 'fly' if any(p.z for p in path) and flight.profile(engine, actor).speed_ft else 'walk'
+    if selected not in {'walk', 'fly', 'climb', 'impulse'}:
+        raise ValueError('Granted movement requires walking, flying or climbing (or an explicitly admitted impulse mode)')
+    return selected
+
+
+def _spatial(engine, actor):
+    from . import flight
+    return bool(actor.position.z or flight.profile(engine, actor).speed_ft)
+
+
+@contextmanager
+def granted_pool(engine, actor, feet):
+    """Account one separately granted movement through the shared grant contract.
+
+    Native traversal and the checkpoints it runs price steps against the grant
+    while the creature's unrelated ordinary allowance is hidden. The live
+    ``engine._granted_movement_budget`` is the same transient value the
+    extension grant hooks read: nested effect scopes see the ordinary pool
+    again (a gain or a spend there belongs to ordinary movement), and the
+    shared event hook restores ordinary at the grant's own commit, before
+    later observers, when that commit is a plain system move.
+
+    On exit the ordinary pool keeps everything the grant gained while it
+    resolved -- an award made by a ``MOVEMENT_COMMITTED`` observer, for
+    example -- and the grant itself is discarded. It never restores a stale
+    snapshot over those changes. Used by :func:`resolve_candidate` here and by
+    the extension grant path (Reeling Step, Swaying Guard, Court) in
+    ``combat/ext/granted_movement.py``.
+    """
+    previous = getattr(engine, '_granted_movement_budget', None)
+    grant = int(feet)
+    budget = {'actor': actor, 'ordinary': actor.movement_remaining_ft,
+              'grant': grant, 'exposed': False, 'committed': False}
+    try:
+        engine._granted_movement_budget = budget
+        actor.movement_remaining_ft = grant
+        yield budget
+    finally:
+        if not budget['exposed']:
+            budget['ordinary'] += max(0, int(actor.movement_remaining_ft) - grant)
+        if not budget['committed']:
+            actor.movement_remaining_ft = (0 if getattr(actor, 'life_state', None) is not None
+                                           else budget['ordinary'])
+        engine._granted_movement_budget = previous
+
+
+def routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None):
+    """Separate-budget movement uses the same receipt inventory as native routes."""
+    from .passage_routes import reachable
+    if crossing is None and edge_allowed is None and (mode == 'walk' or not _spatial(engine, actor)):
+        limited = reachable(engine, actor, feet, mode or 'walk')
+        if limited is not None:
+            return limited
+    return _routes(engine, actor, feet, mode, crossing=crossing, edge_allowed=edge_allowed)
+
+
+def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None):
+    """Where a grant of ``feet`` can legally carry this creature: cell -> (path, cost, mode).
+
+    The one reachability query behind :func:`candidates`, and the general seam a movement rule reads when it
+    must know a grant's own reach rather than a route's geometric length (Set Up's endpoint exception). The
+    grant budget is priced exactly as native movement prices a route -- terrain, dragging, footprint, flight
+    and voluntary-movement restrictions -- and the creature's ordinary movement allowance, position and events
+    are left untouched. Read-only; nothing here is stored in fight state.
+
+    ``mode`` (optional) restricts the search to one movement mode (``'walk'`` or ``'fly'``) instead of the
+    default merged every-mode answer, so a rule can price a movement against the mode that actually governs it:
+    a walking grant must not count an endpoint reachable only by flying. Granting is limited to walking and
+    flying (see :func:`movement_mode`), so those are the only two modes that arise here.
+    Elevated walking uses the spatial search, preserving the supporting surface and native volume/cost checks.
+    Optional crossing: CrossingConstraint expands the native search state
+    with before/inside/after progress, so a cheaper detour cannot hide a required
+    transit. It supplies no permission or discount. Optional pure
+    edge_allowed(start, end) prunes edges in both modes. None preserves the
+    ordinary search and tie order. Empty Cup, Flowing Evasion and White Wing use
+    these through their scoped passage helper.
+    """
+    if not actor.active or engine._effective_speed(actor) <= 0:
+        return {}
+    drag = engine._drag_multiplier(actor)
+    from .voluntary_movement import path_allowed
+    from . import flight
+    if mode in {'fly', 'impulse'} or actor.position.z or (mode is None and _spatial(engine, actor)):
+        return {cell: (tuple(path), cost, flown)
+                for cell, (path, cost, flown) in flight.reachable(engine, actor, grant_ft=feet, mode=mode,
+                    crossing=crossing, edge_allowed=edge_allowed).items()
+                if cell != actor.position and path_allowed(engine, actor, path)}
+    from .voluntary_movement import edge_predicate
+    from .movement_costs import surcharge, walk_edge_surcharge
+    from .posture import walking_extra
+    from .creature_passage import geometry
+    occupied, end_blocked, extra_difficult, _ = geometry(engine, actor, observed=True)
+    restriction = edge_predicate(engine, actor)
+    def allowed(a, b):
+        return ((restriction is None or restriction(a, b))
+                and (edge_allowed is None or edge_allowed(a, b)))
+    reachable = engine.grid.reachable(actor.position, movement_ft=feet // drag,
+        extra_step_cost_ft=surcharge(engine, actor),
+        edge_surcharge=walk_edge_surcharge(engine, actor),
+        occupied_cells=occupied, end_blocked_cells=end_blocked,
+        difficult_cells=engine._hostile_difficult_cells(actor) | extra_difficult,
+        footprint=engine._footprint(actor),
+        extra_step_multiplier=walking_extra(engine, actor),
+        crossing=crossing,
+        **({'edge_allowed': allowed} if restriction is not None or edge_allowed is not None else {}))
+    return {cell: (tuple(path), int(cost) * drag, 'walk')
+            for cell, (path, cost) in sorted(reachable.items(), key=lambda item: (item[0].y, item[0].x))
+            if cell != actor.position and cost * drag <= feet and path_allowed(engine, actor, path)}
+
+
+def candidates(engine, actor, feet, intent, source):
+    """Legal separate-budget routes as offered candidates, each stamped with the grant that built it.
+
+    ``metadata['movement_allowance_ft']`` is the grant's own budget, so a whole-route rule consulted for a
+    candidate (``candidate_allowed``) can price itself against the movement actually being made instead of the
+    mover's unrelated ordinary allowance."""
+    if not actor.active or engine._effective_speed(actor) <= 0:
+        return {}
+    spatial = _spatial(engine, actor)
+    out = {}
+    for cell, (path, cost, mode) in routes(engine, actor, feet).items():
+        suffix = f'{cell.x},{cell.y},{cell.z}' if spatial else f'{cell.x},{cell.y}'
+        out[f'step:{suffix}'] = LegalCandidate(candidate_id=f'grant:{suffix}',
+            decision_id=intent.decision_id, state_version=intent.state_version, kind='MOVE',
+            actor_id=actor.entity_id, source_definition_id=source,
+            display_name=f'Move to {cell.z * 5} ft. altitude' if spatial else 'Step',
+            destination=cell, canonical_path=path, movement_cost_ft=cost,
+            metadata={'movement_mode': mode, 'movement_allowance_ft': feet} if spatial
+                     else {'movement_allowance_ft': feet})
+    return out
+
+
+def path_cost(engine, actor, path, *, mode=None):
+    """Granted movement remains limited to walking/flying, never native jumps."""
+    _validate_origin(actor, path)
+    return native_path_cost(engine, actor, path, mode=movement_mode(engine, actor, path, mode))
+
+
+def _validate_origin(actor, path):
+    if not path or any(not isinstance(p, Position) for p in path) or path[0] != actor.position:
+        raise ValueError('Movement must start at the creature\'s current space')
+
+
+def native_path_cost(engine, actor, path, *, mode):
+    """Validate native modes, then price each separately funded transit episode."""
+    return _native_path_cost(engine, actor, path, mode=mode)
+
+
+def _native_path_cost(engine, actor, path, *, mode):
+    """Validate an offered route against observed geometry; return terrain/drag cost.
+
+    Hidden occupancy is deliberately left for native contact handling, which
+    stops safely without charging the blocked step. This query never moves actors.
+    Native route admission/recovery and granted movement share these checks;
+    the granted wrapper restricts modes, native jumps also enforce posture/height.
+    """
+    _validate_origin(actor, path)
+    from .creature_passage import geometry
+    _, _, extra_difficult, _ = geometry(engine, actor, observed=True)
+    difficult = engine._hostile_difficult_cells(actor) | extra_difficult
+    footprint = engine._footprint(actor)
+    from .terrain_materials import profile as material_profile
+    material = material_profile(engine, actor, mode)
+    from .terrain_materials import placement_legal
+    if not placement_legal(engine, actor, path[-1], mode, observed=True):
+        raise ValueError('Movement must end in a free legal space')
+    from . import flight
+    if mode not in {'walk', 'fly', 'impulse', 'jump', 'climb', 'jump_down'} and material is None:
+        raise ValueError('Movement requires walking, flying or jumping')
+    from .posture import allows_jumping
+    if mode == 'jump' and (not allows_jumping(actor) or not flight.valid_jump(engine, actor, path, preview=True)):
+        raise ValueError('This route exceeds the creature\'s jump height or prevents jumping')
+    from .roof_movement import valid_climb, valid_drop, step_mode
+    if mode == 'climb' and not valid_climb(engine, actor, path):
+        raise ValueError('Climbing requires a supported space or existing grip, usable Speed, and an upright creature')
+    if mode == 'jump_down' and not valid_drop(engine, actor, path):
+        raise ValueError('Jump down by stepping off a supported edge into open space')
+    from .voluntary_movement import path_allowed
+    if not path_allowed(engine, actor, path):
+        raise ValueError('Frightened prevents this movement toward a visible source')
+    from .passage_routes import Resources, path_cost
+    if Resources(engine, actor).groups:
+        return path_cost(engine, actor, path, mode)
+    cost = 0
+    for a, b in zip(path, path[1:]):
+        if not flight.step_allowed(engine, actor, a, b, mode=mode, observed=True):
+            raise ValueError('Granted movement requires a legal path of adjacent spaces')
+        cost += flight.step_cost(engine, actor, a, b, mode, difficult)
+        if mode == 'climb' and cost > flight.remaining(engine, actor, step_mode(engine, actor, a, b)):
+            raise ValueError('This climbing route exceeds the remaining movement for one of its walking or climbing steps')
+    return cost
+
+
+def resolve_path(engine, actor, path, source, *, feet, intent=None, provokes=True, ignore_oa_from=(), mode=None, use_movement=False):
+    """Run a rider's route through native steps/OAs; return actual granted feet spent.
+
+    Call inside the accepted action transaction. The caller owns its grant pool,
+    consent and costs. Patrol Responses provoke; Interpose explicitly exempts all
+    reactors. Merciful Hand can exempt one reactor. Ordinary movement is untouched.
+    Player pauses/errors unwind the outer transaction; an interrupted grant spends
+    only the returned distance. The normal recorded path remains authoritative.
+    """
+    if type(feet) is not int or feet < 0 or type(provokes) is not bool:
+        raise ValueError('Granted movement requires a nonnegative distance and an explicit provoking rule')
+    if not isinstance(source, str) or not source:
+        raise ValueError('Granted movement requires its source')
+    ignore_oa_from = tuple(ignore_oa_from)
+    if any(not isinstance(a, str) or a not in engine.state.actors for a in ignore_oa_from):
+        raise ValueError('Granted movement names an unknown exempt creature')
+    mode = movement_mode(engine, actor, path, mode)
+    path = tuple(path)
+    cost = path_cost(engine, actor, path, mode=mode)
+    if cost > feet:
+        raise ValueError('Granted movement exceeds its distance allowance')
+    if len(path) == 1 or not actor.active or engine._effective_speed(actor) <= 0:
+        return 0
+    intent = intent or getattr(engine, '_active_intent', None)
+    if intent is None:
+        raise ValueError('Granted movement requires an active action')
+    candidate = LegalCandidate(candidate_id='grant:path', decision_id=intent.decision_id,
+        state_version=intent.state_version, kind='MOVE', actor_id=actor.entity_id,
+        source_definition_id=source, display_name='Granted movement', destination=path[-1],
+        canonical_path=path, movement_cost_ft=cost, metadata={'movement_mode': mode})
+    return _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, ignore_oa_from, use_movement)
+
+
+def resolve_candidate(engine, actor, candidate, source, *, feet, intent, provokes=True):
+    """Commit an already offered native movement mode with a separate grant.
+
+    Pursuit and future movement-grant consumers can retain native jump/climb
+    metadata instead of flattening a selected candidate to a walk/fly path.
+    Existing resolve_path callers keep their walking/flying-only contract.
+    Default inert: no caller means no changed movement or recorded state.
+    """
+    if (type(feet) is not int or feet < 0 or type(provokes) is not bool
+            or not isinstance(source, str) or not source or intent is None):
+        raise ValueError('Native granted movement requires its source, intent, budget and provoking rule')
+    if candidate.kind != 'MOVE' or candidate.actor_id != actor.entity_id:
+        raise ValueError('Native granted movement requires the moving creature\'s candidate')
+    path = tuple(candidate.canonical_path)
+    mode = candidate.metadata.get('movement_mode', 'walk')
+    ordinary = actor.movement_remaining_ft
+    try:
+        actor.movement_remaining_ft = feet
+        cost = native_path_cost(engine, actor, path, mode=mode)
+    finally:
+        actor.movement_remaining_ft = ordinary
+    if cost > feet:
+        raise ValueError('Native granted movement exceeds its distance allowance')
+    if len(path) < 2 or not actor.active or engine._effective_speed(actor) <= 0:
+        return 0
+    candidate = candidate.model_copy(update={'movement_cost_ft': cost, 'source_definition_id': source})
+    # Native movement consumers still consult the actor's live allowance while
+    # resolving individual steps, even though the grant is independently capped
+    # by ``granted_ft``. The shared grant accounting exposes the grant for this
+    # accepted movement and keeps any movement the mover gains while it
+    # resolves (a completed Bearing's award, for example) in the ordinary pool.
+    with granted_pool(engine, actor, feet):
+        return _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, (), False)
+
+
+def _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, ignore_oa_from, use_movement):
+    """Shared settlement for path grants and full native candidate grants."""
+    exempt = tuple(ignore_oa_from) if provokes else tuple(engine.state.actors)
+    start = len(engine.events)
+    from .reaction_trigger import trigger_scope
+    with trigger_scope(engine, 'LEAVE_REACH', actor_id=actor.entity_id,
+                       target_id=actor.entity_id, source_id=source, roll_kind=''):
+        engine._resolve_movement(actor, candidate, intent, granted_ft=None if use_movement else feet,
+                                 ignore_oa_from=exempt, grant_source=source)
+    receipt = next((e for e in reversed(engine.events[start:]) if e.event_type == 'MOVEMENT_COMMITTED'
+                    and e.actor_id == actor.entity_id and e.source_definition_id == source), None)
+    return int(receipt.payload['cost_ft' if use_movement else 'granted_cost_ft']) if receipt is not None else 0
+
+
+from typing import Any
+
+
+CONDITION = "condition:typed.deny_teleport"
+
+
+def deny_teleport(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import _default_subject, effect_expiry
+
+    for subject in _default_subject(ctx, row, harmful=True):
+        if subject.active:
+            ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id,
+                                        expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
+                                        data={"label": "Cannot teleport"})
+
+
+def gate(ctx: Any, start: Any, destination: Any) -> bool | None:
+    held = any(c.condition_id == CONDITION for c in ctx.actor.conditions.values())
+    if not held:
+        return None
+    from .ext import placed
+
+    placed.note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} cannot teleport: it stays at ({start.x}, {start.y}).")
+    return False
+
+
+
+from contextvars import ContextVar
+from typing import Any
+
+
+_VISIBLE_STEP: ContextVar[tuple[int, str, str] | None] = ContextVar(
+    "general_rider_visible_step", default=None
+)
+
+
+def step(ctx: Any, row: dict[str, Any]) -> None:
+    """Execute a new typed self step; old ``movement`` and ``rider_step`` rows are inert here."""
+
+    token = None
+    try:
+        if row.get("visible_destination"):
+            token = _VISIBLE_STEP.set((id(ctx.engine), ctx.actor.entity_id, ctx.source))
+        _rider_step(ctx, row)
+    finally:
+        if token is not None:
+            _VISIBLE_STEP.reset(token)
+
+
+def visible_destination(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    scope = _VISIBLE_STEP.get()
+    if scope != (id(engine), actor.entity_id, candidate.source_definition_id) \
+            or action is not None or candidate.kind != "MOVE" or candidate.destination is None:
+        return None
+    from . import senses, zones
+
+    p = candidate.destination
+    if not engine._line_of_sight_actor_to_cell(actor, p):
+        return False
+    # Restrict only visibility. Native granted candidates already preserve
+    # altitude, footprint, path and observed occupancy. Re-enumerating teleport
+    # destinations would flatten flight and disclose an unseen occupant.
+    seen = actor.model_copy(update={"position": p, "conditions": {}})
+    blinded_conditions = set(senses.rules().get("blinded_conditions") or [])
+    blinded = any(c.condition_id in blinded_conditions for c in actor.conditions.values())
+    if blinded and not senses.perceives_without_sight(engine, actor, seen):
+        return False
+    return False if zones.hidden_from(engine, actor, seen) else None
+
+
+
+from typing import Any
+
+
+
+def _route(engine: Any, actor: Any, aim: Any, distance: int) -> list[Any] | None:
+    from .movement_routes import routes
+
+    paths = routes(engine, actor, distance)
+    if not paths:
+        return None
+    exact = next((path for path in paths.values() if path[-1] == aim), None)
+    if exact is not None:
+        return exact
+    return min(paths.values(), key=lambda path: (engine.grid.distance_ft(path[-1], aim), len(path), path[-1].y, path[-1].x))
+
+
+def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
+    from .history_feed import note
+    from .movement_routes import step
+
+    engine, actor = ctx.engine, ctx.actor
+    aim = ctx.damage_cache.get("_checkpoint_aim")
+    if aim is not None and aim != actor.position:
+        path = _route(engine, actor, aim, int(row.get("distance_ft") or 0))
+        if path and path[-1] != actor.position and engine.grid.distance_ft(path[-1], aim) < engine.grid.distance_ft(actor.position, aim):
+            step(engine, actor, path, ctx.source)
+        elif path is None:
+            note(engine, ctx.source, actor, f"{ctx.action.display_name}: {actor.display_name} cannot move right now and stays put.")
+    radius = row.get("radius_ft")
+    if radius is None or not actor.active:
+        return
+    ctx.damage_cache["_checkpoint_aim"] = actor.position
+    from .targeting import line_of_effect
+    found = [other for other in sorted(engine.state.actors.values(), key=lambda a: a.entity_id)
+             if other.active and other.entity_id != actor.entity_id
+             and (row.get('chosen_after_arrival') or other.team_id != actor.team_id)
+             and engine._distance_actor_to_actor(actor, other) <= int(radius)
+             and (not row.get('chosen_after_arrival') or line_of_effect(engine, actor, target=other))]
+    if row.get('chosen_after_arrival'):
+        ctx.typed.pop('_area_recipients_preselected', None)
+    ctx.targets = found
+    ctx.target = found[0] if len(found) == 1 else None
+
+
+
+from typing import Any
+
+
+#: The two printed ways a rider says whose opportunity attack is skipped.
+EXEMPT_FROM = ("target", "creatures_hit")
+
+#: One activation's settled hits, in the order they were made (Context.damage_cache; never saved).
+HIT_KEY = "_quiet_step_hits"
+
+
+def remember_a_hit(ctx: Any, target: Any, hit: bool, critical: bool) -> None:
+    """Note every creature this activation actually hit, whatever that hit did to its Hit Points.
+
+    The printed words are "one creature hit by this talent", so a Temporary-HP-only hit and a hit reduced to
+    zero damage both count and a miss does not.
+
+    Inert for an ability that prints no such step: ``has_step`` reads the activation's own typed rows (including
+    the nested option and branch rows) and the hook returns before touching anything else, so a character with no
+    ``move_without_provoking`` row never writes into this list.
+
+    The name recorded is the creature the attack actually settled on.  This hook receives the declared target,
+    which native resolution may have replaced (Guardian Interpose), so a confirmed hit's own provenance names
+    the recipient; the declared target is a fallback for a hit that carries none.
+    """
+    if not hit or not has_step(ctx):
+        return
+    provenance = getattr(ctx, "attack_damage_context", None)
+    recipient = str(getattr(provenance, "target_id", "") or "")
+    if not recipient:
+        if target is None:
+            return
+        recipient = target.entity_id
+    ctx.damage_cache.setdefault(HIT_KEY, []).append(recipient)
+
+
+def _typed_rows(effects: Any) -> Any:
+    """Every effect row this activation can run, a printed option's own rows included.
+
+    ``typed_executor._walk_rows`` descends into the branch containers (``on_hit``, ``on_miss``,
+    ``on_success``, ``on_fail`` and ``effects``) but not into ``options``, and an option is a container the
+    engine really executes: ``rider_menu`` and ``choose_effects`` run ``option["effects"]`` through the
+    executor (``combat/ext/rider_outcomes.py``, ``combat/ext/effect_choices.py``).  One Line Cannot Be
+    Crossed prints its only step inside one of its options, so a walk that stopped at the option would
+    report that talent as printing no step at all, leave its hit unrecorded and hand out no exemption
+    after a confirmed attack.  Options may nest, so this recurses; ``_walk_rows`` stays the shared reader
+    of the branch containers and is not reimplemented here.
+    """
+    from .typed_executor import _walk_rows
+
+    for row in _walk_rows(effects):
+        yield row
+        for option in row.get("options") or []:
+            if isinstance(option, dict):
+                yield from _typed_rows(option.get("effects"))
+
+
+def has_step(ctx: Any) -> bool:
+    """Whether this very activation carries a ``move_without_provoking`` row at all.
+
+    Public so the hit recorder can stay inert for every other character: the check is on the activation's own
+    typed effects, nested option and branch rows included, never on an ability id.
+    """
+    return any(row.get("type") == "move_without_provoking"
+               for row in _typed_rows((ctx.typed or {}).get("effects") or []))
+
+
+def hits_this_activation(ctx: Any) -> list[str]:
+    """The creatures this very activation hit, in order, each once.
+
+    Public so a shared helper (or a test) can ask the question without reading an engine event: a committed hit
+    with no normal-HP loss is still a hit, and a roll that turned out to be a miss is not.
+    """
+    return list(dict.fromkeys(ctx.damage_cache.get(HIT_KEY) or ()))
+
+
+def _choose_exempt(ctx: Any, engine: Any, intent: Any) -> list[str]:
+    """Whose opportunity attack the printed step skips: the ability's target, or one creature it hit."""
+    from .ext import needle
+
+    candidates = [row for row in hits_this_activation(ctx)
+                  if row in engine.state.actors and engine.state.actors[row].active]
+    if len(candidates) <= 1:
+        return candidates
+    picked = needle.ask(engine, intent, needle.checkpoint_id(engine, "quiet_step_creature", ctx.source), ctx.actor,
+                        needle.CHOICE + "quiet_step_creature", candidates,
+                        labels={key: engine.state.actors[key].display_name for key in candidates},
+                        maximum=1, default_count=1, allow_decline=False,
+                        prompt=f"{ctx.action.display_name}: this step avoids the opportunity attack of one creature you "
+                               f"hit. Choose which one.")
+    return list(picked)
+
+
+def _resolved_notice(ctx: Any, spec: dict[str, Any], reading: str) -> None:
+    if spec.get("resolved_notices_as_log"):
+        ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id,
+                                 payload={"log": reading})
+    else:
+        ctx.rider(reading)
+
+
+def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
+    """Walk the printed few feet now, skipping the opportunity attack of the printed creature only."""
+    from .ext import needle
+
+    engine, actor = ctx.engine, ctx.actor
+    feet = int(spec.get("distance_ft") or 0)
+    intent = ctx.intent or getattr(engine, "_active_intent", None)
+    scope = str(spec.get("exempt_from") or "target")
+    if feet <= 0 or intent is None or scope not in EXEMPT_FROM:
+        ctx.rider(f"{ctx.action.display_name}: this step does not say whose opportunity attack it skips, so the GM "
+                  f"resolves whether any creature reacts to it.")
+        return
+    moves = candidates(engine, actor, feet, intent, ctx.source)
+    if not moves:
+        _resolved_notice(ctx, spec, f"{ctx.action.display_name}: {actor.display_name} has no legal {feet}-foot step, so it does not move.")
+        return
+    if scope == "target":
+        exempt = [row.entity_id for row in (ctx.targets or ([ctx.target] if ctx.target else []))]
+    else:
+        exempt = _choose_exempt(ctx, engine, intent)
+    spared = ", ".join(engine.state.actors[key].display_name for key in exempt)
+    hit = hits_this_activation(ctx)
+    if not exempt:
+        _resolved_notice(ctx, spec, f"{ctx.action.display_name}: this step hit no creature, so it skips nobody's opportunity attack.")
+    elif scope == "creatures_hit" and len(hit) > 1:
+        _resolved_notice(ctx, spec, f"{ctx.action.display_name}: only {spared} will not make an opportunity attack against this step; "
+                  f"every other creature still may.")
+    ordered = sorted(moves, key=lambda key: (moves[key].movement_cost_ft, moves[key].destination.y, moves[key].destination.x))
+    picked = needle.ask_movement(engine, intent, needle.checkpoint_id(engine, "quiet_step", ctx.source), actor,
+                        needle.CHOICE + "move_without_provoking",
+                        {moves[key].destination: (moves[key].canonical_path, moves[key].movement_cost_ft) for key in ordered},
+                        option_ids={moves[key].destination: key for key in ordered}, maximum=1,
+                        allow_decline=bool(spec.get("optional")), default="first",
+                        prompt=f"{ctx.action.display_name}: {actor.display_name} may step up to {feet} feet"
+                               + (f" without provoking an opportunity attack from {spared}" if spared else "") + ".",
+                        target_id=exempt[0] if len(exempt) == 1 else None,
+                        name=ctx.action.display_name, feature_id=ctx.source)
+    if not picked:
+        return
+    resolve_path(engine, actor, moves[picked[0]].canonical_path, ctx.source, feet=feet,
+                                  intent=intent, provokes=True, ignore_oa_from=tuple(exempt))
+
+
+from dataclasses import replace
+from typing import Any
+
+
+
+def pull_self(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import _push
+
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    distance = int(row.get("distance_ft") or 0)
+    if subject is None or not subject.active or distance <= 0 or not ctx.actor.active:
+        return
+    from .ext import needle
+
+    chosen = needle.ask(ctx.engine, ctx.intent,
+        needle.checkpoint_id(ctx.engine, 'LODGE_PULL', ctx.source, subject.entity_id), ctx.actor,
+        'choice:needle.lodge_pull', ['pull'], labels={'pull': f'Pull yourself {distance} feet'},
+        prompt=f'Lodged Axe Pull: {ctx.action.display_name} — pull {ctx.actor.display_name} toward {subject.display_name}?',
+        name='Lodged Axe Pull', target_id=subject.entity_id, maximum=1, allow_decline=True)
+    if not chosen:
+        return
+    # _push(ctx, mover, ...) pulls ``mover`` toward ``ctx.actor``: swap the two so the caster is the one that moves.
+    _push(replace(ctx, actor=subject), ctx.actor, distance, pull=True)
+
+
+def declare_hazard_permission(action, info):
+    """Explicit printed GM permission opts into the existing GM choice transport."""
+    from .typed_executor import _walk_rows
+    typed = (action.parameters or {}).get("typed") or {}
+    if not any(row.get("unsafe_destination_requires_gm") for row in _walk_rows(typed.get("effects") or [])):
+        return None
+    return action.model_copy(update={"parameters": {**action.parameters,
+        "typed": {**typed, "gm_adjudication": True}}})
+
+
+def record_policy(engine):
+    for event in engine.events:
+        if event.event_type == "MATCH_CREATED":
+            event.payload["subject_repositioning_policy"] = 1
+            return
+
+
+def enabled(engine):
+    """Read the recorded fight policy; never adopt today's default on reload."""
+    return any(event.event_type == "MATCH_CREATED" and
+               event.payload.get("subject_repositioning_policy") == 1 for event in engine.events)
+
+
+def physical_routes(engine, subject, cells, feet, occupiable=None):
+    """Fewest-square legal routes from subject to each cell, within feet of physical distance.
+
+    Every step validates the full footprint, volumes, roof geometry and observed
+    occupancy the same way the forced resolver does, and every square must be one
+    the subject can occupy (falling.can_occupy unless a predicate is given). Terrain
+    multipliers and Speed are ignored, matching forced movement. Routes are keyed by (x, y, z)
+    and end at the exact requested cell, including vertical/diagonal steps.
+    """
+    from collections import deque
+    from .falling import can_occupy
+    from .gate2_runtime_models import Position
+    if occupiable is None:
+        occupiable = lambda cell: can_occupy(engine, subject, cell)
+    grid = engine.grid
+    budget = max(0, int(feet)) // grid.square_size_ft
+    start = subject.position
+    occupied = engine._occupied_volumes_except(subject.entity_id)
+    footprint = engine._footprint(subject)
+    def key(cell):
+        return (cell.x, cell.y, cell.z)
+    paths = {key(start): (start,)}
+    queue = deque([start])
+    while queue:
+        cell = queue.popleft()
+        path = paths[key(cell)]
+        if len(path) - 1 >= budget:
+            continue
+        for dz in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if (dx, dy, dz) == (0, 0, 0):
+                        continue
+                    nx, ny, nz = cell.x + dx, cell.y + dy, cell.z + dz
+                    if nx < 0 or ny < 0 or nz < 0 or (nx, ny, nz) in paths:
+                        continue
+                    nxt = Position(x=nx, y=ny, z=nz)
+                    if not grid.volume_step_legal(cell, nxt, occupied_cells=occupied, footprint=footprint) or not occupiable(nxt):
+                        continue
+                    paths[key(nxt)] = (*path, nxt)
+                    queue.append(nxt)
+    routes = {}
+    for cell in cells:
+        route = paths.get(key(cell))
+        if route is not None and cell != start and route[-1] == cell:
+            routes[key(cell)] = route
+    return routes
+
+
+def reposition(ctx, row):
+    if row.get("applies_to") not in {"target", "ally", "creatures_in_area", "enemies_in_area"} or not enabled(ctx.engine):
+        return None
+    teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
+    if row.get("choose_subject_destination") is not True:
+        return None  # gates, reductions and ordinary grants retain their semantics
+    from .typed_executor import teleport_blocked, teleport_subject
+    from .movement_paths import resolve
+    from .choice_checkpoints import InvalidChoiceOptions
+    from . import zones
+    from .ext.teleport_steps import destinations, payment_text
+    from .ext import needle
+
+    engine, controller = ctx.engine, ctx.actor
+    token = row.get("distance_ft")
+    feet = (engine._effective_speed(controller) if token == "speed" else
+            engine._effective_speed(controller) // 2 if token == "half_speed" else int(token or 0))
+    for low, high, value in row.get("distance_ft_by_cl") or []:
+        if low <= int(ctx.numbers.get("cl") or 1) <= high:
+            feet = int(value)
+            break
+    subjects = [ctx.target] if ctx.target is not None else list(ctx.targets)
+    for subject in subjects:
+        if subject is None or not subject.active or feet <= 0:
+            continue
+        if row.get("applies_to") == "ally" and subject.team_id != controller.team_id:
+            continue
+        if row.get("applies_to") == "enemies_in_area" and subject.team_id == controller.team_id:
+            continue
+        hop = f"subject:{subject.entity_id}:{ctx.source}:{feet}:{'teleport' if teleport else 'move'}"
+        if hop in ctx.hop_completed:
+            continue
+        if teleport and teleport_blocked(subject, unwilling=bool(row.get("unwilling", row.get("applies_to") == "target"))):
+            ctx.rider(f"{ctx.action.display_name}: {subject.display_name} cannot teleport while sealed.")
+            continue
+        # Only the explicit air-displacement row (destination_requires_sight=false) opens
+        # altitude landings and physical-square routes. Every other subject row keeps
+        # its ground-plane enumeration and terrain-cost routes.
+        altitude = row.get("destination_requires_sight", True) is False
+        requires_sight = not altitude
+        cells = destinations(engine, subject, feet, viewer=controller, requires_sight=requires_sight,
+                             include_altitude=altitude)
+        # A physical reposition needs a legal continuous path, unlike a teleport.
+        routes = {}
+        if not teleport and altitude:
+            routes = physical_routes(engine, subject, cells, feet)
+            cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
+        elif not teleport:
+            for cell in cells:
+                if feet == engine.grid.square_size_ft:
+                    if engine.grid.volume_step_legal(subject.position, cell,
+                            occupied_cells=engine._occupied_volumes_except(subject.entity_id),
+                            footprint=engine._footprint(subject)):
+                        routes[(cell.x, cell.y, cell.z)] = (subject.position, cell)
+                elif subject.position.z == 0:
+                    route = engine.grid.shortest_path(subject.position, cell,
+                        occupied_cells=engine._occupied_cells_except(subject.entity_id),
+                        max_cost_ft=feet, footprint=engine._footprint(subject),
+                        edge_allowed=lambda a, b: engine.grid.volume_step_legal(a, b,
+                            occupied_cells=engine._occupied_volumes_except(subject.entity_id),
+                            footprint=engine._footprint(subject)))
+                    if route is not None:
+                        routes[(cell.x, cell.y, cell.z)] = route[0]
+            cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
+        # The settled save, not an unrelated latest journal roll, owns the
+        # printed failure-margin exception. Absent metadata remains safe-only.
+        margin = (int(ctx.save_dc) - int(ctx.save_result.total)
+                  if ctx.failed_save and ctx.save_dc is not None and ctx.save_result is not None else 0)
+        unsafe_at = row.get("unsafe_on_failure_margin")
+        allow_hazard = type(unsafe_at) is int and unsafe_at > 0 and margin >= unsafe_at
+        if row.get("destination_must_be_safe"):
+            hazard = zones.hazard_test(engine, subject, movement_mode="teleport", immediate_only=True)
+            unsafe = [cell for cell in cells if set(engine._actor_cells(subject, cell)) & engine.grid.qi_hazard
+                      or (hazard and hazard(cell))]
+            permitted = unsafe if allow_hazard else []
+            if permitted and row.get("unsafe_destination_requires_gm"):
+                # This is the printed GM's choice of permitted terrain, not a
+                # confirmation of the player's move. The owner still chooses
+                # the destination below, including every legal safe square.
+                ids = [needle.cell_id(cell) for cell in permitted]
+                allowed = []
+                # ExtensionChoice permits at most 64 selections per answer.
+                # Visit every batch: this is not a cap on legal destinations.
+                for offset in range(0, len(ids), 64):
+                    batch = ids[offset:offset + 64]
+                    allowed.extend(needle.ask(engine, ctx.intent,
+                        needle.checkpoint_id(engine, "hazard_permission", hop, str(offset)),
+                        controller, "choice:needle.hazard_permission", batch,
+                        labels={needle.cell_id(cell): f"Permit the immediate hazard at {cell.x},{cell.y}" for cell in permitted
+                                if needle.cell_id(cell) in batch},
+                        maximum=len(batch), allow_decline=True, automatic=False,
+                        default="decline", gm_adjudication=True,
+                        name=str(ctx.action.display_name), target_id=subject.entity_id,
+                        prompt=f"{ctx.action.display_name}: as GM, choose any hazardous squares in this group into which "
+                               f"{subject.display_name} may be teleported after failing its save by {margin}. "
+                               f"All {len(ids)} hazardous squares are offered in groups of up to 64; "
+                               f"{controller.display_name} then chooses the landing square, or leaves the creature in place. "
+                               "This permission costs no extra action or resource."))
+                permitted = [cell for cell in permitted if needle.cell_id(cell) in allowed]
+            cells = [cell for cell in cells if cell not in unsafe or cell in permitted]
+        if not cells:
+            ctx.rider(f"{ctx.action.display_name}: no legal visible square is available for {subject.display_name}.")
+            continue
+        # Harmful displacement separates the hostile from its allies; a friendly
+        # subject retreats from enemies. Legal cells and deterministic ties only.
+        from .target_knowledge import can_see
+        peers = [other for other in engine.state.actors.values() if other.active
+                 and other.entity_id != subject.entity_id and other.team_id != controller.team_id]
+        peers = [other for other in peers if can_see(engine, controller, other)]
+        def score(cell):
+            return min((engine.grid.distance_ft(cell, other.position) for other in peers),
+                       default=engine.grid.distance_ft(cell, controller.position))
+        order = sorted(cells, key=lambda cell: (-score(cell), cell.y, cell.x, cell.z))
+        verb = "teleport" if teleport else "move"
+        try:
+            chosen = needle.ask(engine, ctx.intent,
+                needle.checkpoint_id(engine, "subject_destination", hop),
+                controller, "choice:needle.subject_destination", [needle.cell_id(cell) for cell in order],
+                labels={needle.cell_id(cell): f"{verb.title()} {subject.display_name} to {cell.x},{cell.y}"
+                    + (f", {cell.z * engine.grid.square_size_ft} feet high" if altitude else "") for cell in order},
+                preferred=[needle.cell_id(order[0])], allow_decline=True,
+                name=str(ctx.action.display_name), target_id=subject.entity_id,
+                prompt_context={"affected_id": subject.entity_id, "action_name": str(ctx.action.display_name)},
+                prompt=f"{ctx.action.display_name}: choose an unoccupied square "
+                       + (f"{controller.display_name} can see " if requires_sight else "") + f"within {feet} feet of "
+                       f"{subject.display_name}'s starting square. {verb.title()} {subject.display_name} there without spending movement"
+                       + (" or provoking Opportunity Attacks" if teleport or row.get("no_opportunity_attacks") else "")
+                       + f", or leave them in place; {payment_text(ctx)}.")
+        except (InvalidChoiceOptions, needle.InvalidCellOption) as exc:
+            # Only typed answer rejections are controller errors; unrelated
+            # ValueErrors retain their original identity and error policy.
+            # An invalid controller destination aborts the whole transaction,
+            # including any already-previewed reaction payment.
+            from .control_flow import CheckpointError
+            raise CheckpointError('Choose a legal destination from the listed squares.') from exc
+        if not chosen:
+            ctx.hop_completed.add(hop)
+            continue
+        destination = needle.position_of(chosen[0])
+        if destination not in cells:
+            continue
+        if teleport:
+            forced = row.get("forced") if isinstance(row.get("forced"), bool) else None
+            teleport_subject(ctx, subject, destination, movement_context="FORCED",
+                             unwilling=bool(row.get("unwilling", row.get("applies_to") == "target")),
+                             forced=forced)
+        else:
+            resolve(engine, subject, routes[(destination.x, destination.y, destination.z)], ctx.source, kind="forced",
+                    feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
+        ctx.hop_completed.add(hop)
+    return True
+
+
+# ---- folded from combat/ext/rider_step.py ----
+from typing import Any
+
+from .typed_executor import cell_choice_id, effect_rows
+
+
+def consumed(ctx: Any, name: str, subject: Any) -> None:
+    if name.lower() == "bite":
+        ctx.damage_cache['_rider_bite_consumed'] = subject.entity_id
+
+
+def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str) -> bool:
+    """Shared "toward it" test for granted steps: whether a destination keeps this creature no farther from ``toward_id``
+    than its own square is, so "toward it" may not be spent walking away. Consumers: this module's ``toward_id`` rows
+    (Unyielding Advance) and daemonic_riders' Consume Fear approach.  A creature that is already adjacent can be followed (there is no closer square than its own),
+    which is the ordinary reading of "move 5 feet toward the creature that entered your reach"."""
+    toward = engine.state.actors.get(str(toward_id))
+    if toward is None:
+        return True  # the creature it stepped toward is gone: ordinary movement
+    return engine.grid.distance_ft(candidate.destination, toward.position) <= engine.grid.distance_ft(actor.position, toward.position)
+
+
+def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
+    from .action_legality import vetoed
+    from .ext import needle
+
+    engine, actor = ctx.engine, ctx.actor
+    intent = ctx.intent or getattr(engine, '_active_intent', None)
+    if row.get('after_attack'):
+        ctx.damage_cache.setdefault('_rider_pending_steps', []).append((ctx.target.entity_id if ctx.target else None, row))
+        return
+    if not actor.active or intent is None:
+        return
+    cl = int(ctx.numbers.get('cl') or 1)
+    feet = next((int(value) for low, high, value in row.get('distance_by_cl') or [] if low <= cl <= high),
+                int(row.get('distance_ft') or 0))
+    if row.get('after_bite_ft') and ctx.target is not None and ctx.damage_cache.get('_rider_bite_consumed') == ctx.target.entity_id:
+        feet = int(row['after_bite_ft'])
+    routes = candidates(engine, actor, feet, intent, ctx.source)
+    options = {key.replace('step:', 'cell:', 1): c for key, c in routes.items()
+               if c.destination != actor.position and not vetoed(engine, actor, c, None)}
+    toward_id = str(row.get('toward_id') or '')
+    if toward_id and options:
+        options = {key: candidate for key, candidate in options.items() if ends_no_farther(engine, actor, candidate, toward_id)}
+    if not options:
+        return
+    stay = cell_choice_id(actor.position)
+    labels = {stay: f'Stay where you are at {actor.position.z * 5} feet altitude; no movement'}
+    for key, candidate in options.items():
+        position = candidate.destination
+        mode = 'Fly' if candidate.metadata.get('movement_mode') == 'fly' else 'Walk'
+        labels[key] = (f'{mode} to {position.x},{position.y} at {position.z * 5} feet altitude '
+                       f'({candidate.movement_cost_ft} feet of movement)')
+    # What set the step off, in rules words: a Reaction names the action that triggered it instead of
+    # repeating its own name, so the prompt names the ability, the triggering action and the creature.
+    # combat/ext/trigger_source supplies the action actually in flight (and who used it) -- the accepted
+    # candidate, else an attack inside the resolution being answered right now, never an earlier turn's;
+    # the row's own phrase is kept and the action is added beside it, so a row that names the printed
+    # reaction still says so. On the user's own turn no other creature's action is in flight, so the step
+    # keeps its own name exactly as before.
+    from . import reaction_trigger
+
+    trigger = reaction_trigger.described(ctx, str(row.get('trigger') or ''),
+                                       label=str(row.get('label') or ctx.action.display_name)) or ctx.action.display_name
+    # A step is exempt from the triggering creature's Opportunity Attack unless the row says otherwise,
+    # so ``no_oa_from_target`` only says so out loud; ``no_oa`` exempts everyone and is unchanged.
+    exempt = (' No opportunity attacks are provoked.' if row.get('no_oa')
+              else (f" {ctx.target.display_name} cannot make an Opportunity Attack against you because of this step."
+                    if row.get('no_oa_from_target') and ctx.target else ''))
+    chosen = needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
+        'choice:needle.rider_step', list(labels), labels=labels, preferred=[stay], allow_decline=True,
+        prompt=f"{row.get('label') or ctx.action.display_name}: after {trigger}"
+               f" against {ctx.target.display_name if ctx.target else actor.display_name},"
+               f" {actor.display_name} may move up to {feet} feet ({feet // 5} square{'' if feet // 5 == 1 else 's'})"
+               + (f" toward {engine.state.actors[toward_id].display_name}"
+                  if toward_id and toward_id in engine.state.actors else "")
+               + ". No extra action, resource or ordinary movement is spent."
+               + exempt,
+        name=row.get('label') or ctx.action.display_name,
+        target_id=ctx.target.entity_id if ctx.target else actor.entity_id)
+    if chosen and chosen[0] in options:
+        ignored = tuple(engine.state.actors) if row.get('no_oa') else ((ctx.target.entity_id,) if ctx.target else ())
+        engine._resolve_movement(actor, options[chosen[0]], intent, granted_ft=feet, ignore_oa_from=ignored)
+
+def after_riders(ctx: Any) -> None:
+    from dataclasses import replace
+
+    for target_id, row in ctx.damage_cache.pop('_rider_pending_steps', []):
+        target = ctx.engine.state.actors.get(target_id)
+        step(replace(ctx, targets=[target] if target else [], target=target), {**row, 'after_attack': False})
+    ctx.damage_cache.pop('_rider_bite_consumed', None)
+
+
+def step_after_a_finishing_hit(ctx: Any, target: Any, kind: str) -> None:
+    # The core omits the target's on-hit effects once it is defeated. Splitting
+    # Step is the attacker's benefit and still applies to that successful hit.
+    if target.active:
+        return
+    for row in effect_rows(ctx.typed.get('effects') or []):
+        if row.get('type') == 'rider_step' and row.get('after_attack'):
+            ctx.damage_cache.setdefault('_rider_pending_steps', []).append((target.entity_id, row))
