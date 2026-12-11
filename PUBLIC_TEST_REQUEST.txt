@@ -1,0 +1,1 @@
+APP/tests/test_seat_choices.py::test_real_opponent_turn_reaction_commit_reload
