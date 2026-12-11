@@ -1,0 +1,3 @@
+APP/tests/test_auto_martial.py::test_dancing_display_and_dizzying_combination_register_their_marker_blocks
+APP/tests/test_auto_martial.py::test_deep_bite_extends_the_bite_mark_past_the_default_expiry
+APP/tests/test_auto_martial.py::test_headsmans_calm_regains_martial_focus_on_an_axe_kill
