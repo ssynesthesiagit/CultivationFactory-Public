@@ -1,0 +1,222 @@
+"""Read shared resource-cost rows in either persisted pair or typed-dictionary form.
+
+Decision text and extension policy hooks both consume compiled cost rows.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import replace
+from typing import Any
+
+
+def parts(cost: Any) -> tuple[Any, Any]:
+    """Return (resource id, amount) from a persisted pair or typed cost mapping."""
+    if isinstance(cost, (tuple, list)):
+        return (cost[0], cost[1]) if len(cost) >= 2 else (None, None)
+    if isinstance(cost, dict):
+        return cost.get("resource_id"), cost.get("amount")
+    return None, None
+
+
+def as_dict(cost: Any) -> dict[str, Any]:
+    """Normalize a cost row for consumers whose policy hooks use typed mappings."""
+    if isinstance(cost, dict):
+        return cost
+    resource, amount = parts(cost)
+    return {"resource_id": resource, "amount": amount}
+
+# --- Folded from combat.ext.cp_pools (ENGINEIN2D).
+# Shared helpers for the pool a printed "CP" belongs to, at build time and in a
+# live fight. "CP" is the game's Path pool, and it is not always Qi: a Body
+# Refining fighter's is Stamina, a Spirit Awakening fighter's is Resonance.
+# In a fight ask the fighter (of/restore_pool); while compiling there is no
+# fighter yet, so build_pool returns None rather than guessing.
+
+QI = "resource:core.qi"
+STAMINA = "resource:core.stamina"
+RESONANCE = "resource:core.resonance"
+
+
+def path_pool_ids() -> tuple[str, ...]:
+    """The pools a printed "CP" may mean, in the fixed tie-break order (the engine's own list)."""
+    from .typed_executor import CP_POOLS
+
+    return tuple(CP_POOLS)
+
+
+def all_of(actor: Any) -> tuple[str, ...]:
+    """Every Path pool this fighter really holds, in the fixed tie-break order."""
+    pools = path_pool_ids()
+    held = getattr(actor, "resources", None) or {}
+    return tuple(pool for pool in pools if pool in held or held.get(pool, 0) > 0)
+
+
+def of(actor: Any, *, at_least: int = 0) -> str | None:
+    """This fighter's Path pool, or None when they have none (or none with at_least to spend)."""
+    held = getattr(actor, "resources", None) or {}
+    if at_least > 0:
+        return next((pool for pool in all_of(actor) if int(held.get(pool, 0)) >= int(at_least)), None)
+    return all_of(actor)[0] if all_of(actor) else None
+
+
+def restore_pool(actor: Any, recorded: Any) -> str | None:
+    """Where a "regain CP" gain belongs: a saved catalog's recorded pool when the fighter has it,
+    else the fighter's own Path pool, else None (the caller declines; it must not invent a pool)."""
+    pool = str(recorded or "")
+    if pool and (pool in (getattr(actor, "resources", None) or {}) or pool in (getattr(actor, "resource_maximums", None) or {})):
+        return pool
+    return of(actor)
+
+
+def build_pool(info: dict[str, Any] | None) -> str | None:
+    """A Path pool the character sheet declares, or None (never a guess)."""
+    from .factory_compiler import RESOURCE_IDS
+
+    pools = (info or {}).get("pools") or {}
+    for name, resource_id in RESOURCE_IDS.items():
+        if name in pools and resource_id in path_pool_ids():
+            return resource_id
+    return None
+
+
+# --- Folded from combat.ext.pool_spend (ENGINEIN2D).
+# Spend from a named pool and scale an ability's dice by everything spent:
+# {"type": "spend_pool_scaled", "resource_id": ..., "counted_cost": 3,
+# "per_unit": {"count": 1, "sides": 10}, "effects": [...]}. Inert for any other action.
+# Without "maximum" the row spends the whole remaining pool ("all current X"); with
+# "maximum" (or "maximum_formula", e.g. "pb") it spends 0 to maximum-counted_cost more,
+# never more than held, chosen through the shared choice transport. The total spent is
+# published to the nested effects as the formula variable "pool_spent".
+
+def _scale(rows: Any, sides: int, extra: int) -> None:
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        dice = row.get("dice")
+        if row.get("type") in ("damage", "extra_damage") and isinstance(dice, dict) and int(dice.get("sides") or 0) == sides \
+                and dice.get("count") is not None:
+            row["dice"] = {**dice, "count": int(dice["count"]) + extra}
+        for key in ("on_fail", "on_success", "on_hit", "on_miss", "effects"):
+            _scale(row.get(key), sides, extra)
+
+
+def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
+    """How many units beyond the counted cost this use spends: the player's answer through the shared
+    choice transport, the largest amount for an automated actor, and never above the cap."""
+    if cap <= 0:
+        return 0
+    from .ext.needle import ask, checkpoint_id
+    from .resource_labels import resource_name
+
+    pool = resource_name(resource)
+    options = [str(amount) for amount in range(1, cap + 1)]
+    picked = ask(ctx.engine, ctx.intent,
+                 checkpoint_id(ctx.engine, "variable_spend", ctx.source, resource),
+                 ctx.actor, "choice:needle.variable_spend", options,
+                 labels={option: f"Spend {option} more {pool}" for option in options},
+                 preferred=[str(cap)], allow_decline=True,
+                 prompt=f"{name}: choose how many more {pool} to spend (up to {cap}).",
+                 name=name, feature_id=ctx.source)
+    return int(picked[0]) if picked else 0
+
+
+def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import run_effects
+
+    resource = str(row["resource_id"])
+    left = int(ctx.actor.resources.get(resource, 0) or 0)
+    counted = int(row.get("counted_cost") or 0)
+    bounded = "maximum" in row or row.get("maximum_formula")
+    if bounded:
+        maximum = int(row.get("maximum") or 0)
+        if row.get("maximum_formula"):
+            maximum = int(ctx.formula(str(row["maximum_formula"])) or 0)
+        extra = _choose_extra(ctx, resource, max(0, min(maximum - counted, left)), str(ctx.action.display_name))
+    else:
+        extra = left
+    if extra > 0:
+        ctx.engine._spend_resource(ctx.actor, resource, extra, ctx.source)
+    spent = counted + extra
+    per = row.get("per_unit") or {}
+    rows = copy.deepcopy(row.get("effects") or [])
+    _scale(rows, int(per.get("sides") or 0), int(per.get("count") or 1) * spent)
+    # Publish the total to the nested effects as the formula variable ``pool_spent`` in their context
+    # numbers (a child context, so the caller's numbers and any later effects keep their own values).
+    run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": spent}}), rows)
+
+
+# --- Folded from combat.ext.resource_capacity (ENGINEIN2D).
+# Temporary represented-pool capacity, bound to an explicit condition anchor.
+
+STATE = 'condition:typed.resource_capacity'
+
+
+def grant(ctx, spec):
+    """Positive capacity only; independent sources stack; a source is idempotent.
+
+    An anchor row grows the maximum only while that named anchor condition is
+    held and is withdrawn when it goes; a counted duration row with no anchor
+    is the ordinary timed grant. The removal snapshot supplies the original base
+    even when no grants remain.
+    """
+    actor, engine = ctx.actor, ctx.engine
+    pool = spec['resource_id']
+    anchor = spec.get('anchor')
+    if anchor:
+        amount = int(spec['amount'])
+        if amount <= 0 or pool not in actor.resources:
+            return
+        if not any(c.condition_id == anchor for c in actor.conditions.values()):
+            return
+    else:
+        # Timed grant: the printed duration decides, and it must be one the engine removes.
+        if pool not in actor.resource_maximums or type(spec['bonus']) is not int or spec['bonus'] <= 0:
+            raise ValueError('A temporary capacity grant requires an existing pool and positive integer bonus')
+        amount = int(spec['bonus'])
+        from .typed_executor import effect_expiry
+        expiry = effect_expiry(ctx, spec, actor, condition=True)
+        if not expiry:
+            raise ValueError('A temporary capacity grant requires a recognized expiry')
+    held = [c for c in actor.conditions.values() if c.condition_id == STATE and c.data['resource_id'] == pool]
+    if any(c.source_definition_id == ctx.source for c in held):
+        return
+    from .resource_labels import resource_name
+    base = int(held[0].data['base']) if held else actor.resource_maximums[pool]
+    if anchor:
+        expires_on, label = 'UNTIL_REMOVED', f'Maximum {resource_name(pool)} increases by {amount} while its source is active'
+    else:
+        expires_on = expiry
+        label = f'Maximum {resource_name(pool)} +{amount} for the duration'
+    data = {'resource_id': pool, 'amount': amount, 'base': base, 'label': label}
+    if anchor:
+        data['anchor'] = anchor
+    engine._apply_condition(actor, STATE, ctx.source, actor.entity_id, expires_on=expires_on, data=data)
+
+
+def synchronize(engine, event_type, kwargs):
+    if event_type not in {'CONDITION_APPLIED', 'CONDITION_REMOVED'}:
+        return
+    from .penalty_instances import drop_condition
+    removed = (kwargs.get('payload') or {}).get('gate3_condition_before') or {}
+    for actor in engine.state.actors.values():
+        pools = {}
+        withdrawn = (removed.get('data') or {}) if (removed.get('condition_id') == STATE
+                      and removed.get('target_id') == actor.entity_id) else {}
+        if withdrawn:
+            pools[withdrawn['resource_id']] = []
+        for iid, c in list(actor.conditions.items()):
+            if c.condition_id == STATE:
+                pools.setdefault(c.data['resource_id'], []).append((iid, c))
+        for pool, held in pools.items():
+            base = int(held[0][1].data['base'] if held else withdrawn['base'])
+            # An anchored ledger counts only while its anchor is held; a timed grant
+            # has no anchor and stays active for as long as the condition exists.
+            active = [(iid, c) for iid, c in held
+                      if c.data.get('anchor') is None
+                      or any(a.condition_id == c.data['anchor'] for a in actor.conditions.values())]
+            maximum = base + sum(int(c.data['amount']) for iid, c in active)
+            source = held[0][1].source_definition_id if held else removed['source_definition_id']
+            engine._set_resource_maximum(actor, pool, maximum, source)
+            for iid, c in held:
+                if not any(iid == kept for kept, _ in active):
+                    drop_condition(engine, actor, iid, c.source_definition_id)
