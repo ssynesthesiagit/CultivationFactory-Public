@@ -1,0 +1,4 @@
+APP/tests/test_damage_roll_replacements.py
+APP/tests/test_mmx19_bitter_trace.py
+APP/tests/test_mmx90_standing_choices.py
+APP/tests/test_son198_object_catalog_engine.py
