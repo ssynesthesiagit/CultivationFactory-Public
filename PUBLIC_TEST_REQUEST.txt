@@ -1,0 +1,4 @@
+APP/tests/test_hunt51_stunned_grapple.py
+APP/tests/test_mgr_t17_spark_step_range_table.py
+APP/tests/test_mmx115_grapple_escape_dc.py
+APP/tests/test_mmx90_standing_choices.py
