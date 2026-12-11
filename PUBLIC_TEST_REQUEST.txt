@@ -1,0 +1,4 @@
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_damage_roll_replacements.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_typed_executor.py
