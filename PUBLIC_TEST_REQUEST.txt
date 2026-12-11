@@ -1,0 +1,3 @@
+APP/tests/test_mmx108_teleport_map_pick.py
+APP/tests/test_sol90_magical_suppression.py
+APP/tests/test_typed_executor.py
