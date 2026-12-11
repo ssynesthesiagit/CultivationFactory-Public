@@ -1,0 +1,3 @@
+APP/tests/test_anchor_prompt.py
+APP/tests/test_tabletop_hunt6.py
+APP/tests/test_unarmed_strike_options.py
