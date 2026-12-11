@@ -1,0 +1,4 @@
+APP/tests/test_lock4_creature_types.py
+APP/tests/test_target_selection.py
+APP/tests/test_typed_executor.py
+APP/tests/test_unbody_sustainer.py
