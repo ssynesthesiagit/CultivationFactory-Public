@@ -1,0 +1,5 @@
+APP/tests/test_cautery_wounded_bonus.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_roof_movement.py
+APP/tests/test_sol201_shared_squares.py
+APP/tests/test_sysv2_objects.py
