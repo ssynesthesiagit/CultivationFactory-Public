@@ -1,0 +1,105 @@
+# Chapter 2: Character Creation
+
+You can create a Tianxia character in two ways:
+- **Standard Cultivator Creation (CL 1 or higher):** Build a ready-to-play cultivator directly at the campaign's starting CL. This is the default for most campaigns.
+- **Level 0 Mortal Start (Optional Prologue):** Start as an uninitiated mortal before the Sect Trial, then transition to CL 1 after completing the trial.
+
+---
+
+## Step-by-Step Creation (CL 1+)
+
+### 1. Concept & Species
+Write a brief concept: who you were before cultivation, what drives you, and how you fight or solve problems.
+
+All standard starting characters are **Human**:
+- **Creature Type:** Humanoid | **Size:** Medium | **Speed:** 30 feet.
+- Humans receive no separate species ability score increase; your starting increases come from your Background.
+
+### 2. Ability Scores (27-Point Buy)
+Start with **8** in all six abilities and spend **27 points** using the standard 5.5e table (scores before Background bonuses range from 8 to 15):
+
+| Score | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Point Cost** | 0 | 1 | 2 | 3 | 4 | 5 | 7 | 9 |
+
+### 3. Background (Mandatory)
+Choose **one Background** from Chapter 13. Your Background gives you:
+- **Ability Increase:** Add `+2` to one of the Background's three listed abilities, or `+1` each to two of them (cannot exceed **20** at creation).
+- **Skills:** 2 fixed skill proficiencies.
+- **Tools / Languages / Trades:** As listed in the Background.
+- **Background Aspect & Background Talent:** One Aspect and one starting talent from that Aspect.
+  - **Active Background Aspects** are known and fully usable at CL 1.
+  - **Dormant or Preparatory Background Aspects** record your entitlement; they activate at CL 1 once you have documented compatible support (such as your Path, Method, teacher, or GM-approved story trigger).
+- **Background Starting Equipment:** Your printed personal gear and trinkets.
+
+### 4. Origin Insight (Mandatory)
+Choose **exactly one Origin Insight** from Chapter 14. Your Origin Insight represents the mortal truth or instinct you carry into cultivation.
+- It grants its printed benefit and skill choice (if it duplicates a skill you already have, you **may** turn that skill into **Expertise**, doubling your Proficiency Bonus on checks with it).
+- Your Origin Insight stays with you permanently across all Realms.
+
+### 5. Method & Path Initiation
+Every character starts with all three Paths (**Body Refining, Qi Cultivation, Spirit Awakening**) at **level 0**. Level 0 Paths grant no features.
+
+Your **Primary Method** initiates you into cultivation and determines how your Attainment Points (AP) route into your Paths:
+- **Default Sect-Trained Method:** If you do not pick a specific Method from *Book 4: Cultivation Methods & Foundations*, sect-trained cultivators begin with the **Outer Gate Root Method**, which initiates and routes AP to **Qi Cultivation**.
+- Choosing a Body Refining, Spirit Awakening, or Multi-Path Method initiates the corresponding Path(s) to **level 1**.
+- For **Body Refining**, choose **Strength**, **Dexterity**, or **Constitution** as your permanent Key Ability. For **Qi Cultivation**, choose **Intelligence** or **Charisma** as your permanent Key Ability.
+
+For each Path you attain above level 0, gain:
+- **2 Skill Proficiencies** chosen from that Path's skill list (excluding skills you already have).
+- **Armor & Weapon Training** granted by that Path.
+- **Core Path Features** up to that Path's attained level, plus a **Subpath** at Path level 3 (and Subpath features at 6, 10, 14, and 18).
+
+### 6. Sect-Trial Dao Aspect & Baseline Talents (CL 1)
+Entering CL 1 awakens your **Sect-Trial Dao Aspect** (traditionally triggered by the sect's Initiation Pill):
+- Choose **one legal player-facing Aspect** as your Sect-Trial Dao Aspect. You automatically learn its **Base Abilities** and **one talent** from it.
+- You also gain your **CL 1 Level Talent** from any Aspect you know.
+
+> **CL 1 Talent Count:** With an active Background Aspect, a CL 1 character starts with **3 free talents**:
+> 1. Your **Background Talent**
+> 2. Your **Sect-Trial Aspect Talent**
+> 3. Your **CL 1 Level Talent**
+>
+> *(If your Sect-Trial Aspect is the same as your Background Aspect, you know that Aspect once and simply pick a non-duplicate talent from it.)*
+
+### 7. Advancing to Higher Starting CLs (CL 2–20)
+If you are building directly above CL 1, apply each new Overall CL up to your target CL:
+
+| Milestone | What You Gain |
+|---|---|
+| **Every new Overall CL (`n`)** | **+1 Level Talent** from any Aspect you currently know. Total baseline free talents = **`n + 2`** (with active Background). |
+| **Up to 3 Trained Choices per CL** | Optional downtime training choices per CL (learning a new Aspect, training an extra talent, or learning a Recorded Art). Learning any **genuinely new Aspect** automatically grants its Base Abilities **plus 1 free first talent** from that Aspect. |
+| **Overall CL 4, 8, 12, 16, 19** | **ASI or Cultivation Insight** (once per character, never per Path): either `+2` to one ability / `+1` to two abilities (up to your Realm cap), **or** 1 Cultivation Insight + `+1` to one of its listed abilities. |
+| **Overall CL 5+** | **Foundation Required:** Standard builds at CL 5+ must choose **1 legal Foundation** from *Book 4* (formed during the Foundation Realm breakthrough). |
+| **Overall CL 15+** | **Immortal Arts Unlock:** Gain **1 Immortal Art** at CL 15, and **+1 new Immortal Art at each CL from 15 onward** (6 total by CL 20). |
+| **Forged Techniques** | You may hold up to **your Proficiency Bonus** Forged Techniques at once, subject to Realm Complexity caps (Mortal 2, Foundation 4, Core Formation 6, Nascent Soul 8, Immortal 10). |
+
+### 8. Equipment, Starting Kits & Treasure Budget
+Every starting CL 1+ character receives:
+1. **Your Background Equipment** (from Chapter 13).
+2. **One Path Starting Kit** (Option A gear bundle **or** Option B Silver Taels allowance, using your highest Path; see Chapter 12).
+3. **Treasure Budget (CL 1+ Campaigns):** Higher-CL characters may outfit themselves using the Realm Treasure Budget modified by Background wealth tier (Chapter 12), respecting Realm grade caps (Mortal: Spiritual; Foundation: Saint; Core Formation: Sovereign; Nascent Soul: Imperial; Immortal Artifacts are story-only).
+
+---
+
+## Starting Statistics Quick Reference
+
+| Statistic | Level 0 Mortal | CL 1 Cultivator |
+|---|---|---|
+| **Proficiency Bonus** | +0 | +2 |
+| **Hit Dice** | 1d6 | 1d12 (Body) or 1d8 (Qi / Spirit) |
+| **Starting Hit Points** | `6 + CON mod` (min 1) | Max Hit Die + `CON mod` (min 1) *(replaces Level 0 HP)* |
+| **Saving Throw Proficiencies** | None | None from orthodox Paths (Paths grant active defensive features instead) |
+| **CP Pool** | None | Active per attained Path |
+| **Skills** | 2 Background + 1 Origin | +2 per attained Path |
+| **Baseline Free Talents** | Background Talent (mortal scale only) | 3 (Background + Sect-Trial + CL 1 Level Talent) |
+
+---
+
+## Optional: Level 0 Prologue & Sect Trial
+
+If your group starts at Level 0:
+1. Complete Steps 1–4 above (Concept, Human, 27-Point Buy, Background, Origin Insight).
+2. Use the **Level 0 Mortal** column above (`1d6` HP, `+0` PB, no Path, no CP, no Method, no Foundation).
+3. Your Background Aspect works only at **mortal scale** (mundane skill, recognition, tools, non-CP practice). You cannot spend CP or use supernatural techniques until initiation.
+4. Upon passing the Sect Trial and taking the Initiation Pill, replace your Level 0 Hit Die and HP with your CL 1 Path values, raise PB to `+2`, activate your Method and Path, and awaken your Sect-Trial Dao Aspect and CL 1 talents.
