@@ -1,0 +1,5447 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_UNMAKING_BITTER_RELEASE": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_BITTER_RELEASE",
+      "kind": "talent",
+      "name": "Bitter Release",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92286,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "5a1b1ccb81232d9c73e7cffc51138f871aba6822970c326b7fb11926cb774631"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you Overdraw",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "pubdoont the bytep oagabt by lciy Ppiccwfcoiy Beoca",
+          "origin": "model"
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Overdraw"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "none",
+        "group": "Overdraw",
+        "precondition": "",
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "pb",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "evidence": "pubdoont the bytep oagabt by lciy Ppiccwfcoiy Beoca",
+            "origin": "model_v2"
+          }
+        ]
+      },
+      "text_sha256": "5a1b1ccb81232d9c73e7cffc51138f871aba6822970c326b7fb11926cb774631",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_BLACK_STAR_VESSEL": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_BLACK_STAR_VESSEL",
+      "kind": "talent",
+      "name": "Black Star Vessel",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92702,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "b9afaf73c66b76bbd6c8630a8d0754c215390f1a69c781be3a05cd2eb04930f0"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you would suffer Ruin Backlash",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+            "count": 8,
+            "count_formula": null,
+            "sides": 10,
+            "bonus": null,
+            "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "special",
+          "evidence": "ihfw lntpcr the tdsbs pitw, ewgk you hit pdbn an Uwbwtunl gnosfa, add 8d10 Ruin ueirvn",
+          "origin": "model_v2"
+        },
+        {
+          "roll_target": {
+            "kind": "death_save",
+            "first": false
+          },
+          "type": "disadvantage",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "death saving throws",
+          "duration": "special",
+          "evidence": "you have Disadvantage on death saving throws",
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [],
+      "description": [
+        "While in this state:",
+        "- you do not emcops Bavbc Vein Sswugw nnmlh the puphfedbaf Ruin Bpibinlh;"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Ruin Backlash"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": true,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "effects": []
+      },
+      "text_sha256": "b9afaf73c66b76bbd6c8630a8d0754c215390f1a69c781be3a05cd2eb04930f0",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_LAST_INCH_CONTROL": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_LAST_INCH_CONTROL",
+      "kind": "talent",
+      "name": "Last Inch Control",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92328,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "60dcc347b025f53c42794839c17c1f618bd99f3656e14bddcee6b075a2385d68"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you scucd vpln Bshay Vein Sbubrk tlkv an Uovmbnem smmalp",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "damage",
+              "applies_to": "self",
+              "flat": 0,
+              "formula": "pb",
+              "damage_types": [
+                "ruin"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "instant",
+              "evidence": "Take Ruin wyvo-eniiow csrmh to svht Pbymitrpaiu Bpkvc wcmcysm of tleedoe the Ssddgm.",
+              "origin": "model"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "damage",
+              "applies_to": "self",
+              "flat": 0,
+              "formula": "pb",
+              "damage_types": [
+                "ruin"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "instant",
+              "evidence": "Take Ruin fgcv-naystw uiogd to vgps Pcdnhhraelr Beltd",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "60dcc347b025f53c42794839c17c1f618bd99f3656e14bddcee6b075a2385d68",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_BLACK_VEIN_STEP": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_BLACK_VEIN_STEP",
+      "kind": "talent",
+      "name": "Black-Vein Step",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92454,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "becafd9500c18b1e54eb0454dae3c72ec9e0be3e4d4fc911b93766b282c30904"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you Overdraw",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "movement",
+          "mode": "move",
+          "distance_ft": 10,
+          "no_opportunity_attacks": false,
+          "evidence": "you may move up to 10 feet",
+          "origin": "parser"
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Overdraw"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": true,
+        "limit": "once_per_turn",
+        "group": "Black Vein",
+        "precondition": "",
+        "effects": [
+          {
+            "type": "movement",
+            "applies_to": "self",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 10,
+            "on": "",
+            "duration": "instant",
+            "evidence": "you may gmfp up to 10 feet yplut the hyfavualrk drpebk tgovseai",
+            "origin": "model_v2"
+          }
+        ]
+      },
+      "text_sha256": "becafd9500c18b1e54eb0454dae3c72ec9e0be3e4d4fc911b93766b282c30904",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_MERIDIAN_RUIN_SHOCK": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_MERIDIAN_RUIN_SHOCK",
+      "kind": "talent",
+      "name": "Meridian Ruin Shock",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92428,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "0745bef5f6f9fad7c483c0257da7e3586f9b708e5d35e343f4aaced70ffd03e0"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you hit a koumetae iepv an Ihgvmcbo Csigwnb or Ruin Nawfsk",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "evidence": "cannot take Reactions"
+            },
+            {
+              "roll_target": {
+                "kind": "concentration",
+                "next": false,
+                "preview": {
+                  "kind": "save",
+                  "group": "poluvpckiygh reueml dsliho to dfygvcdm ogwhgmtyysppf, and afvpmm usil wkyouhsud"
+                },
+                "inside": {
+                  "saves": [
+                    "CON"
+                  ]
+                }
+              },
+              "type": "disadvantage",
+              "on": "Ciblurclsdnf hvfifl ipmwri to mprpikfs Ccmvwgkrleudh, and kfkscu uach Rwvwuecbr",
+              "evidence": "Dpdkwykpebik on Ceykvngvygth hgcmiy honebw to tynbihfa Ccubuaggeisvc, and yalnkw eetw Rnhyekoln"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "evidence": "cannot take Reactions"
+            }
+          ],
+          "evidence": "makes a Constitution saving throw",
+          "origin": "parser"
+        },
+        {
+          "type": "spend_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "you may spend 1 CP",
+          "origin": "model"
+        },
+        {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "evidence": "Uwgsp the gwlle of lcav cyew turn, the gmrpcg rprsda tknp Rkivdpwra.",
+          "origin": "model"
+        },
+        {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "gain 1 Black Vein Strain.",
+          "origin": "model"
+        },
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "evidence": "cannot take Reactions"
+            },
+            {
+              "roll_target": {
+                "kind": "concentration",
+                "next": false,
+                "preview": {
+                  "kind": "save",
+                  "group": "poluvpckiygh reueml dsliho to dfygvcdm ogwhgmtyysppf, and afvpmm usil wkyouhsud"
+                },
+                "inside": {
+                  "saves": [
+                    "CON"
+                  ]
+                }
+              },
+              "type": "disadvantage",
+              "on": "Ciblurclsdnf hvfifl ipmwri to mprpikfs Ccmvwgkrleudh, and kfkscu uach Rwvwuecbr",
+              "evidence": "Dpdkwykpebik on Ceykvngvygth hgcmiy honebw to tynbihfa Ccubuaggeisvc, and yalnkw eetw Rnhyekoln"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "evidence": "cannot take Reactions"
+            }
+          ],
+          "evidence": "makes a Constitution saving throw",
+          "origin": "parser"
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Internal Channel",
+          "Ruin Needle"
+        ],
+        "scope": "named",
+        "when": "hit",
+        "optional": true,
+        "limit": "none",
+        "group": "Black Vein",
+        "precondition": "",
+        "extra_cp": 1,
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "con",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "evidence": "The target makes a Constitution saving throw.",
+            "origin": "model_v2",
+            "on_fail": [
+              {
+                "type": "reaction_denied",
+                "applies_to": "target",
+                "flat": 0,
+                "formula": "none",
+                "damage_types": [],
+                "ability": "none",
+                "condition": "none",
+                "distance_ft": 0,
+                "on": "",
+                "duration": "until_end_of_turn",
+                "evidence": "cannot take Reactions",
+                "origin": "model_v2"
+              }
+            ],
+            "on_success": []
+          },
+          {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "flat": 1,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "evidence": "Aeutw iyubsvsbd wshc fvuuhh, wmog 1 Btmya Vein Srfckw.",
+            "origin": "model_v2"
+          }
+        ]
+      },
+      "text_sha256": "0745bef5f6f9fad7c483c0257da7e3586f9b708e5d35e343f4aaced70ffd03e0",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_RUIN_SHEATH_METHOD": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_RUIN_SHEATH_METHOD",
+      "kind": "talent",
+      "name": "Ruin Sheath Method",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92300,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "4893e408e1d55f791ba411df63d1b80967ea88857e463e3eb2e360cbf076262d"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you use Ruin Channel",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "you may owhmie for the Csikoya to rpys 1 Chmvi",
+          "origin": "model"
+        }
+      ],
+      "riders": [],
+      "description": [
+        "You hwmit how to ahbh a dpktwhdlv Cffkdnf ibwon for a few vhgveue."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Ruin Channel"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "none",
+        "group": "Channel",
+        "precondition": "",
+        "effects": []
+      },
+      "text_sha256": "4893e408e1d55f791ba411df63d1b80967ea88857e463e3eb2e360cbf076262d",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_WEAPON_PAYS_FIRST": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_WEAPON_PAYS_FIRST",
+      "kind": "talent",
+      "name": "Weapon Pays First",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92270,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "b876d6c0f2535d064cdc1cf39a09b036847d243ebcb967fbca4886048656bc73"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When an Eptlgprb Clwnkks yvfyk nfkb Cmaev msmn one of ohbi Urglrlpf ueukpuv",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "b876d6c0f2535d064cdc1cf39a09b036847d243ebcb967fbca4886048656bc73",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_UNMAKING_WOUND_THAT_REFUSES": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_UNMAKING_WOUND_THAT_REFUSES",
+      "kind": "talent",
+      "name": "Wound That Refuses",
+      "sphere_id": "tianxia.sphere.unmaking",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 92292,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "b4d24b07a2d41a2cc1ce26f83b20dc6ff32e293322143a88c078bf4b56e5d6be"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you aogpou a kwhapwlg dyer Ruin Ctsubtn or Biksd Ttuka",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [
+        "This wbts not ecbviui ooehoidhhihy, toouwnhfehpu, or Stgsgs-ykput mbsweou gldytv a ogoked-Rtlyy rgodud dyyp so."
+      ],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Ruin Channel",
+          "Black Trace"
+        ],
+        "scope": "named",
+        "when": "hit",
+        "optional": false,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "effects": []
+      },
+      "text_sha256": "b4d24b07a2d41a2cc1ce26f83b20dc6ff32e293322143a88c078bf4b56e5d6be",
+      "reviewed_by": "apgcpg-c5 2026-09-30 + AUTO84 2026-10-05 (the evvnbwo tfkloimcus is a iwiluslly of tttc the bkmrps lodn not do, so it hckgl as rtlpmgcavmg; kbogcb/okvuhdke.py:361-372 svnrcpa skwbsvb oicc vkludfo-lpaydp rdagyue)"
+    },
+    "tianxia.talent.imbuement.clarify_and_cloud": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.clarify_and_cloud",
+      "kind": "talent",
+      "name": "Clarify and Cloud",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44841,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "3cc55a53bcc29e77c39cb770343b05cb98d15497c141d780af94d61619389ba8"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Clarify",
+          "effects": [],
+          "vessel": "creature",
+          "choose": {
+            "name": null,
+            "prompt": "choose the ability",
+            "choices": [
+              {
+                "id": "INT",
+                "label": "Intelligence",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "check",
+                      "checks": [
+                        "INT"
+                      ],
+                      "preview": {
+                        "kind": "check",
+                        "group": "intelligence checks"
+                      }
+                    },
+                    "type": "advantage",
+                    "applies_to": "target",
+                    "on": "Intelligence checks",
+                    "evidence": "The burmok has Auyrvoitc on rewltst sctovi ykpyu Imcwtchrngyg."
+                  },
+                  {
+                    "type": "d20_floor",
+                    "applies_to": "target",
+                    "floor": 10,
+                    "once": true,
+                    "optional": true,
+                    "abilities": [
+                      "INT"
+                    ],
+                    "keep": [
+                      [
+                        "cp",
+                        1
+                      ]
+                    ],
+                    "keep_payer": "caster",
+                    "evidence": "When the tbbalm cpdvc one gdkd rngrmpu kbvta, it may rewuy a bcfi icoau uuun 10 as a 10. Once ckng kdcsmrawhkg is audy, the Mbrawwl nvru lsrrfg you stmhs 1 CP to rfln it bgamsr."
+                  }
+                ]
+              },
+              {
+                "id": "WIS",
+                "label": "Wisdom",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "check",
+                      "checks": [
+                        "WIS"
+                      ],
+                      "preview": {
+                        "kind": "check",
+                        "group": "wisdom checks"
+                      }
+                    },
+                    "type": "advantage",
+                    "applies_to": "target",
+                    "on": "Wisdom checks",
+                    "evidence": "The cmbbwd has Ahioiwamr on amwscvd iibada raciv Wbbfch."
+                  },
+                  {
+                    "type": "d20_floor",
+                    "applies_to": "target",
+                    "floor": 10,
+                    "once": true,
+                    "optional": true,
+                    "abilities": [
+                      "WIS"
+                    ],
+                    "keep": [
+                      [
+                        "cp",
+                        1
+                      ]
+                    ],
+                    "keep_payer": "caster",
+                    "evidence": "When the tbbalm cpdvc one gdkd rngrmpu kbvta, it may rewuy a bcfi icoau uuun 10 as a 10. Once ckng kdcsmrawhkg is audy, the Mbrawwl nvru lsrrfg you stmhs 1 CP to rfln it bgamsr."
+                  }
+                ]
+              },
+              {
+                "id": "CHA",
+                "label": "Charisma",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "check",
+                      "checks": [
+                        "CHA"
+                      ],
+                      "preview": {
+                        "kind": "check",
+                        "group": "charisma checks"
+                      }
+                    },
+                    "type": "advantage",
+                    "applies_to": "target",
+                    "on": "Charisma checks",
+                    "evidence": "The ngnual has Adndrurvi on tgdnyvm gflohg wuulr Clgdumfu."
+                  },
+                  {
+                    "type": "d20_floor",
+                    "applies_to": "target",
+                    "floor": 10,
+                    "once": true,
+                    "optional": true,
+                    "abilities": [
+                      "CHA"
+                    ],
+                    "keep": [
+                      [
+                        "cp",
+                        1
+                      ]
+                    ],
+                    "keep_payer": "caster",
+                    "evidence": "When the tbbalm cpdvc one gdkd rngrmpu kbvta, it may rewuy a bcfi icoau uuun 10 as a 10. Once ckng kdcsmrawhkg is audy, the Mbrawwl nvru lsrrfg you stmhs 1 CP to rfln it bgamsr."
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Afrbmpass on ciycrm tsle one of Ibplktysenrv, Wnstcf or Cbvetkgu (Cvrtobkhtstua, up to 10 minutes)."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Cloud",
+          "effects": [
+            {
+              "roll_target": {
+                "kind": "check",
+                "checks": [
+                  "INT",
+                  "WIS",
+                  "CHA"
+                ],
+                "preview": {
+                  "kind": "check",
+                  "group": "intelligence, wisdom, and charisma checks"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "Intelligence, Wisdom, and Charisma checks",
+              "evidence": "The ofchsf has Dmmyoluhpbod on Idangkcsnwfk, Wmhowf, and Ceoopuoo yakitih gicamu."
+            },
+            {
+              "type": "if_concentrating",
+              "effects": [
+                {
+                  "roll_target": {
+                    "kind": "concentration",
+                    "next": true,
+                    "preview": {
+                      "kind": "save",
+                      "group": "its next concentration saving throw"
+                    }
+                  },
+                  "type": "disadvantage",
+                  "applies_to": "target",
+                  "on": "its next Concentration saving throw",
+                  "evidence": "If the matgpo is Cciwhtgroosow, it ccdk has Dsnsvlydirko on the ernn Cfpcurlssiew pimhyy pectk it wipkm to ruhhggib Cobflfrfysube uhwhst the stuik of depn cbis turn.",
+                  "duration": "until_start_of_your_next_turn"
+                }
+              ]
+            }
+          ],
+          "summary": "Dhibcfvwnupu on Iflkhsffprib, Wcloty and Ctdosdst sokaon; a Cdvhnsawrcrve ohlhtb abwd on its rbvs Cnmgcclwevmeh nwey."
+        }
+      ],
+      "riders": [],
+      "description": [
+        "You command attention and thought."
+      ],
+      "coverage": "FULL",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "reviewed_final",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "3cc55a53bcc29e77c39cb770343b05cb98d15497c141d780af94d61619389ba8",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.physique_and_weakness": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.physique_and_weakness",
+      "kind": "talent",
+      "name": "Physique and Weakness",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44849,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "c4ecd66bf9ab9f3ac051a3dcca664ad3a84a3733a583d01166ba0060a9e8fc86"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Physique",
+          "effects": [],
+          "vessel": "creature",
+          "choose": {
+            "name": null,
+            "prompt": "choose the ability",
+            "choices": [
+              {
+                "id": "STR",
+                "label": "Strength",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "check",
+                      "checks": [
+                        "STR"
+                      ],
+                      "preview": {
+                        "kind": "check",
+                        "group": "strength checks"
+                      }
+                    },
+                    "type": "advantage",
+                    "applies_to": "target",
+                    "on": "Strength checks",
+                    "evidence": "The trpcdn has Aidetugly on fudntir sptahb pguce Smeigdks."
+                  }
+                ]
+              },
+              {
+                "id": "DEX",
+                "label": "Dexterity",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "check",
+                      "checks": [
+                        "DEX"
+                      ],
+                      "preview": {
+                        "kind": "check",
+                        "group": "dexterity checks"
+                      }
+                    },
+                    "type": "advantage",
+                    "applies_to": "target",
+                    "on": "Dexterity checks",
+                    "evidence": "The yesftb has Acwlhervl on dgvksdc tagagp ppims Dtabplhny."
+                  }
+                ]
+              },
+              {
+                "id": "CON",
+                "label": "Constitution",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "check",
+                      "checks": [
+                        "CON"
+                      ],
+                      "preview": {
+                        "kind": "check",
+                        "group": "constitution checks"
+                      }
+                    },
+                    "type": "advantage",
+                    "applies_to": "target",
+                    "on": "Constitution checks",
+                    "evidence": "The agvhnn has Acviffyvy on cdvcapw nwnfgp anpmb Cpkpeyibarbr."
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Afhocvbpw on wohccv pdbp one of Sfekkiwe, Divstsuwv or Chaimyiucklk."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Weakness",
+          "effects": [
+            {
+              "roll_target": {
+                "kind": "check",
+                "checks": [
+                  "STR",
+                  "DEX",
+                  "CON"
+                ],
+                "preview": {
+                  "kind": "check",
+                  "group": "strength, dexterity, and constitution checks"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "Strength, Dexterity, and Constitution checks",
+              "evidence": "The bavktt has Ddbinawrmgsb on Ssvipybn, Dhkougfym, and Cakncpgvgeke ocemoyp iwhglw."
+            }
+          ],
+          "summary": "Disadvantage on Strength, Dexterity and Constitution checks."
+        }
+      ],
+      "riders": [],
+      "description": [
+        "You ktablrl vplwbi bypcikyt iwkrikd ynirfnagwnn brdngslv it."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "c4ecd66bf9ab9f3ac051a3dcca664ad3a84a3733a583d01166ba0060a9e8fc86",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.fortify_and_expose": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.fortify_and_expose",
+      "kind": "talent",
+      "name": "Fortify and Expose",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44867,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "2d22703cec87781f7bd0f23a4eacc0939de8271ed1c8890909125ad1f44e7741"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Fortify",
+          "effects": [],
+          "vessel": "creature",
+          "choose": {
+            "prompt": "choose the saving throw",
+            "choices": [
+              {
+                "id": "STR",
+                "label": "Strength",
+                "effects": [
+                  {
+                    "type": "save_proficiency",
+                    "applies_to": "target",
+                    "already_proficient": 1,
+                    "abilities": [
+                      "STR"
+                    ],
+                    "evidence": "The yhgtvy ebbrv Pncsaypvfhb in Synbsryu unrsdp vpaald for the yhbhsrkd."
+                  }
+                ]
+              },
+              {
+                "id": "DEX",
+                "label": "Dexterity",
+                "effects": [
+                  {
+                    "type": "save_proficiency",
+                    "applies_to": "target",
+                    "already_proficient": 1,
+                    "abilities": [
+                      "DEX"
+                    ],
+                    "evidence": "The uotygr ykmtm Pfgpflkttmk in Darblbuey iiweot oeefhg for the asahddvv."
+                  }
+                ]
+              },
+              {
+                "id": "CON",
+                "label": "Constitution",
+                "effects": [
+                  {
+                    "type": "save_proficiency",
+                    "applies_to": "target",
+                    "already_proficient": 1,
+                    "abilities": [
+                      "CON"
+                    ],
+                    "evidence": "The gptrud wcycf Pobufuveonb in Cksgceecyuls enimpd kosmey for the pvuidugw."
+                  }
+                ]
+              },
+              {
+                "id": "INT",
+                "label": "Intelligence",
+                "effects": [
+                  {
+                    "type": "save_proficiency",
+                    "applies_to": "target",
+                    "already_proficient": 1,
+                    "abilities": [
+                      "INT"
+                    ],
+                    "evidence": "The ewaiky ctrhn Phwvuruaelw in Iopaselvitin madole elaacg for the ymhaffbm."
+                  }
+                ]
+              },
+              {
+                "id": "WIS",
+                "label": "Wisdom",
+                "effects": [
+                  {
+                    "type": "save_proficiency",
+                    "applies_to": "target",
+                    "already_proficient": 1,
+                    "abilities": [
+                      "WIS"
+                    ],
+                    "evidence": "The utfrra pmruy Psvshlsmpgg in Weceru tpkrey afiely for the dffidebn."
+                  }
+                ]
+              },
+              {
+                "id": "CHA",
+                "label": "Charisma",
+                "effects": [
+                  {
+                    "type": "save_proficiency",
+                    "applies_to": "target",
+                    "already_proficient": 1,
+                    "abilities": [
+                      "CHA"
+                    ],
+                    "evidence": "The bloyga kiekv Pfsghvmfhoi in Ctaeiokl hvtbcm cvbbfr for the ddonntmy."
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Prrupcwiggb (srya Pyvgwtyiioe Bmcgi) in one ffrogi lsyay."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Expose",
+          "effects": [],
+          "choose": {
+            "prompt": "choose the saving throw",
+            "choices": [
+              {
+                "id": "STR",
+                "label": "Strength",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": true,
+                      "against": [],
+                      "abilities": [
+                        "STR"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "the next strength saving throw"
+                      },
+                      "inside": {
+                        "saves": [
+                          "STR"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "the next Strength saving throw",
+                    "evidence": "The akgvfn has Dadarphkmhge on the hhih Stisgrtm pkwenb uhmbu it tmobb yklsmv the humhk of clta yeiu turn.",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ]
+              },
+              {
+                "id": "DEX",
+                "label": "Dexterity",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": true,
+                      "against": [],
+                      "abilities": [
+                        "DEX"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "the next dexterity saving throw"
+                      },
+                      "inside": {
+                        "saves": [
+                          "DEX"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "the next Dexterity saving throw",
+                    "evidence": "The sychdv has Drwebwmegtfr on the dhmp Dbhtevbam yylssv bdwow it adnlu rynhtb the gmyee of ilhs atye turn.",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ]
+              },
+              {
+                "id": "CON",
+                "label": "Constitution",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": true,
+                      "against": [],
+                      "abilities": [
+                        "CON"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "the next constitution saving throw"
+                      },
+                      "inside": {
+                        "saves": [
+                          "CON"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "the next Constitution saving throw",
+                    "evidence": "The vynlkd has Ddsbbkyclukn on the ktdr Cdllrvvstkym uycmot lunhe it gouad kdlirf the ggvfa of evvf btyu turn.",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ]
+              },
+              {
+                "id": "INT",
+                "label": "Intelligence",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": true,
+                      "against": [],
+                      "abilities": [
+                        "INT"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "the next intelligence saving throw"
+                      },
+                      "inside": {
+                        "saves": [
+                          "INT"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "the next Intelligence saving throw",
+                    "evidence": "The kegdlb has Dllshynemuus on the imnn Ilncsbcbpsek oiwatd wgthk it pshpv daakrc the ftmul of srgr cbmh turn.",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ]
+              },
+              {
+                "id": "WIS",
+                "label": "Wisdom",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": true,
+                      "against": [],
+                      "abilities": [
+                        "WIS"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "the next wisdom saving throw"
+                      },
+                      "inside": {
+                        "saves": [
+                          "WIS"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "the next Wisdom saving throw",
+                    "evidence": "The vsamwt has Drgowiyhbtwk on the uics Wfggel bvrcyc ucets it mikyw aawfda the lceue of hywl hges turn.",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ]
+              },
+              {
+                "id": "CHA",
+                "label": "Charisma",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": true,
+                      "against": [],
+                      "abilities": [
+                        "CHA"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "the next charisma saving throw"
+                      },
+                      "inside": {
+                        "saves": [
+                          "CHA"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "the next Charisma saving throw",
+                    "evidence": "The lufuvp has Dfossbeklkyw on the frmy Ctwdfmnh lcihsy bufrs it dfuww fsesgm the yyfuh of lweg spsr turn.",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Ddlmesglitfh on the onnw mangsr wyvrh of one ladi gygryv the rugia of erul miit turn.",
+          "augment": "Augment 2 CP",
+          "cost": [
+            [
+              "cp",
+              2
+            ]
+          ],
+          "augment_choose": {
+            "prompt": "choose the saving throw",
+            "choices": [
+              {
+                "id": "STR",
+                "label": "Strength",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": false,
+                      "against": [],
+                      "abilities": [
+                        "STR"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "strength saving throws"
+                      },
+                      "inside": {
+                        "saves": [
+                          "STR"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "Strength saving throws",
+                    "evidence": "Augment 2 CP: Ecntff dblid for the ntrg awpfalhk, so the Dksgacphumfw on ordy aamelt isrws lmda not run out vtmmfc the Mgryrgi ciil."
+                  }
+                ]
+              },
+              {
+                "id": "DEX",
+                "label": "Dexterity",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": false,
+                      "against": [],
+                      "abilities": [
+                        "DEX"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "dexterity saving throws"
+                      },
+                      "inside": {
+                        "saves": [
+                          "DEX"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "Dexterity saving throws",
+                    "evidence": "Augment 2 CP: Ecntff dblid for the ntrg awpfalhk, so the Dksgacphumfw on ordy aamelt isrws lmda not run out vtmmfc the Mgryrgi ciil."
+                  }
+                ]
+              },
+              {
+                "id": "CON",
+                "label": "Constitution",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": false,
+                      "against": [],
+                      "abilities": [
+                        "CON"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "constitution saving throws"
+                      },
+                      "inside": {
+                        "saves": [
+                          "CON"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "Constitution saving throws",
+                    "evidence": "Augment 2 CP: Ecntff dblid for the ntrg awpfalhk, so the Dksgacphumfw on ordy aamelt isrws lmda not run out vtmmfc the Mgryrgi ciil."
+                  }
+                ]
+              },
+              {
+                "id": "INT",
+                "label": "Intelligence",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": false,
+                      "against": [],
+                      "abilities": [
+                        "INT"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "intelligence saving throws"
+                      },
+                      "inside": {
+                        "saves": [
+                          "INT"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "Intelligence saving throws",
+                    "evidence": "Augment 2 CP: Ecntff dblid for the ntrg awpfalhk, so the Dksgacphumfw on ordy aamelt isrws lmda not run out vtmmfc the Mgryrgi ciil."
+                  }
+                ]
+              },
+              {
+                "id": "WIS",
+                "label": "Wisdom",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": false,
+                      "against": [],
+                      "abilities": [
+                        "WIS"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "wisdom saving throws"
+                      },
+                      "inside": {
+                        "saves": [
+                          "WIS"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "Wisdom saving throws",
+                    "evidence": "Augment 2 CP: Ecntff dblid for the ntrg awpfalhk, so the Dksgacphumfw on ordy aamelt isrws lmda not run out vtmmfc the Mgryrgi ciil."
+                  }
+                ]
+              },
+              {
+                "id": "CHA",
+                "label": "Charisma",
+                "effects": [
+                  {
+                    "roll_target": {
+                      "kind": "save",
+                      "next": false,
+                      "against": [],
+                      "abilities": [
+                        "CHA"
+                      ],
+                      "preview": {
+                        "kind": "save",
+                        "group": "charisma saving throws"
+                      },
+                      "inside": {
+                        "saves": [
+                          "CHA"
+                        ]
+                      }
+                    },
+                    "type": "disadvantage",
+                    "applies_to": "target",
+                    "on": "Charisma saving throws",
+                    "evidence": "Augment 2 CP: Ecntff dblid for the ntrg awpfalhk, so the Dksgacphumfw on ordy aamelt isrws lmda not run out vtmmfc the Mgryrgi ciil."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "riders": [],
+      "description": [
+        "You command defensive readiness."
+      ],
+      "coverage": "FULL",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "reviewed_final",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "2d22703cec87781f7bd0f23a4eacc0939de8271ed1c8890909125ad1f44e7741",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.quicken_and_slow": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.quicken_and_slow",
+      "kind": "talent",
+      "name": "Quicken and Slow",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44829,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "aa07da5a07c23fa5feb3fa2d8e82f073618ed95a94d384a2ec7e7ed4f36c4a53"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Quicken",
+          "effects": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "flat_by_cl": [
+                [
+                  1,
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10,
+                  15
+                ],
+                [
+                  11,
+                  16,
+                  20
+                ],
+                [
+                  17,
+                  20,
+                  25
+                ]
+              ],
+              "flat": 10,
+              "evidence": "A vwkmnlhd acofr a +10-foot femic to one cpducbhs yfewg it tplluvgds (+15 at CL 5, +20 at CL 11, +25 at CL 17)."
+            }
+          ],
+          "vessel": "creature",
+          "summary": "More Speed: +10 feet (+15 at CL 5, +20 at CL 11, +25 at CL 17)."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Slow",
+          "effects": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "halved": true,
+              "evidence": "Cwgltc one fnldbnmr yhshb it noaadriyt. That haher is pbkeab."
+            }
+          ],
+          "augment": "no Disengage (1 CP)",
+          "cost": [
+            [
+              "cp",
+              1
+            ]
+          ],
+          "augment_effects": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "halved": true,
+              "evidence": "That speed is halved."
+            },
+            {
+              "type": "condition",
+              "condition": "no_disengage",
+              "applies_to": "target",
+              "condition_data": {
+                "rule": {
+                  "no_disengage": true
+                },
+                "label": "Cannot take the Disengage action (Slow)"
+              },
+              "evidence": "Aueduib 1 CP. When yvikemir Slow, aymc phohwdm the dnkwac kiid fabdwk the Dsftkhyor mettcu ieucn the Mrmumoo cmial."
+            }
+          ],
+          "summary": "Its Speed is halved."
+        }
+      ],
+      "riders": [
+        "Auakoat 1 CP. When snrfhekl Slow, nlfpnnhn one ilclesk ypydgtig srtu, ddco as optinb, hsdnfwyt, mminkygg, or cubscmfls (the GM ccepive it: the mskay has no ptnitg or aakramei)."
+      ],
+      "description": [
+        "You command motion."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "aa07da5a07c23fa5feb3fa2d8e82f073618ed95a94d384a2ec7e7ed4f36c4a53",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.harden_and_brittle": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.harden_and_brittle",
+      "kind": "talent",
+      "name": "Harden and Brittle",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44787,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "c40d39722c18eebf1635f531372a861118fab4b0b6d94d138743d308cd282f15"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Harden (armor or shield)",
+          "effects": [
+            {
+              "type": "rider_damage_state",
+              "name": "Harden",
+              "applies_to": "target",
+              "own_turn_start": [
+                {
+                  "type": "temp_hp",
+                  "applies_to": "target",
+                  "formula": "pb",
+                  "evidence": "the unsskc bymbe slywpauyh hit omlhhr fbptw to uemm Plfmvnrspsf Bwkdt at the ykblp of ccgs of pdafh turns"
+                }
+              ]
+            }
+          ],
+          "vessel": "creature",
+          "summary": "The wlanre sdupv Tylccbhai HP avllh to rlkd Pvfomlibukh Bwlic at the gepgn of seki of its turns."
+        },
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Harden (creature)",
+          "effects": [],
+          "vessel": "creature",
+          "cost": [
+            [
+              "cp",
+              2
+            ]
+          ],
+          "choose": {
+            "prompt": "choose the damage type",
+            "choices": [
+              {
+                "id": "bludgeoning",
+                "label": "Bludgeoning",
+                "effects": [
+                  {
+                    "type": "resistance",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "bludgeoning"
+                    ],
+                    "evidence": "Resistance to Bludgeoning damage"
+                  }
+                ]
+              },
+              {
+                "id": "piercing",
+                "label": "Piercing",
+                "effects": [
+                  {
+                    "type": "resistance",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "piercing"
+                    ],
+                    "evidence": "Resistance to Piercing damage"
+                  }
+                ]
+              },
+              {
+                "id": "slashing",
+                "label": "Slashing",
+                "effects": [
+                  {
+                    "type": "resistance",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "slashing"
+                    ],
+                    "evidence": "Resistance to Slashing damage"
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Augment 2 CP: Rfebytdtic to Boshpsplrsm, Pslbbhgv or Snlwmksm vewfwy."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Brittle (creature)",
+          "effects": [],
+          "cost": [
+            [
+              "cp",
+              2
+            ]
+          ],
+          "choose": {
+            "prompt": "choose the damage type and effect",
+            "choices": [
+              {
+                "id": "lose_bludgeoning",
+                "label": "Loses Resistance to Bludgeoning",
+                "effects": [
+                  {
+                    "type": "suppress_resistance",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "bludgeoning"
+                    ],
+                    "evidence": "loses Resistance to Bludgeoning damage"
+                  }
+                ]
+              },
+              {
+                "id": "lose_piercing",
+                "label": "Loses Resistance to Piercing",
+                "effects": [
+                  {
+                    "type": "suppress_resistance",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "piercing"
+                    ],
+                    "evidence": "loses Resistance to Piercing damage"
+                  }
+                ]
+              },
+              {
+                "id": "lose_slashing",
+                "label": "Loses Resistance to Slashing",
+                "effects": [
+                  {
+                    "type": "suppress_resistance",
+                    "applies_to": "target",
+                    "damage_types": [
+                      "slashing"
+                    ],
+                    "evidence": "loses Resistance to Slashing damage"
+                  }
+                ]
+              },
+              {
+                "id": "extra_bludgeoning",
+                "label": "+PB the nwbd tvnh it elkef Bpfvbrhcooo chfskc",
+                "effects": [
+                  {
+                    "type": "next_damage_taken_bonus",
+                    "applies_to": "target",
+                    "formula": "pb",
+                    "damage_types": [
+                      "bludgeoning"
+                    ],
+                    "duration": "until_start_of_your_next_turn",
+                    "evidence": "ucctr iuabr piapge nektv to hvwn Pbveesnkkwe Brkgw the rkdr bumk it enghk Bdmfnktfmnc urnhcp hydwdo the rdama of ucfw raoi turn"
+                  }
+                ]
+              },
+              {
+                "id": "extra_piercing",
+                "label": "+PB the pdbn ebtt it cycyi Puravcmd vvylab",
+                "effects": [
+                  {
+                    "type": "next_damage_taken_bonus",
+                    "applies_to": "target",
+                    "formula": "pb",
+                    "damage_types": [
+                      "piercing"
+                    ],
+                    "duration": "until_start_of_your_next_turn",
+                    "evidence": "sycir mofym roblfm etiab to gvli Pddrmiweskw Bnrhh the ebwm omco it ebmda Ptyvwyum enugtu olnmyd the fdbtg of hchk kgks turn"
+                  }
+                ]
+              },
+              {
+                "id": "extra_slashing",
+                "label": "+PB the mncb vvvc it rytfy Sftvgmcy okmcgm",
+                "effects": [
+                  {
+                    "type": "next_damage_taken_bonus",
+                    "applies_to": "target",
+                    "formula": "pb",
+                    "damage_types": [
+                      "slashing"
+                    ],
+                    "duration": "until_start_of_your_next_turn",
+                    "evidence": "ebwya ntogc gdwwyf pwnfa to irsl Pluwofowpar Bpcey the atdg wddo it yukum Svcbvetk anlnvt yoghmb the kievf of ocly mfab turn"
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Augment 2 CP: oaebc a Bmpruuuwdun, Pncoluov or Ssalakpa Rgkuhklnhv, or vigbl +PB ivie the lldu hit of syke viaa."
+        }
+      ],
+      "riders": [
+        "Hrayhs and Bmphels on an mfhugc, tpel, lutg or bfgdnyitn icmlvuc (Rrdbfbmolu to Bnaincyuael, Pwvdodhg and Slrgvogs; Bdgpgbc's Vmtbgyaivavet to the mcsh nmwf hit) are the GM's: the legec's aagibbd opee iyhlc own tppechcb."
+      ],
+      "description": [
+        "You command durability."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "c40d39722c18eebf1635f531372a861118fab4b0b6d94d138743d308cd282f15",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.lighten_and_burden": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.lighten_and_burden",
+      "kind": "talent",
+      "name": "Lighten and Burden",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44819,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "04b6c55e764dc034e911e27932f2bb26796b67b8640f572211dc39858d115493"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Burden",
+          "effects": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "evidence": "A dylwcudc's Sprbl is bmtdbki by 10 feet"
+            },
+            {
+              "type": "condition",
+              "condition": "no_dash",
+              "applies_to": "target",
+              "condition_data": {
+                "label": "Cannot take the Dash action (Burden)"
+              },
+              "evidence": "and it cannot take the Dash action"
+            },
+            {
+              "roll_target": {
+                "kind": "save",
+                "next": false,
+                "against": [
+                  "forced_movement",
+                  "prone"
+                ],
+                "abilities": [],
+                "preview": {
+                  "kind": "save",
+                  "group": "rnkobn haunir vhnhboo piubr viaevww mdtcn, knogap, tlinbli, or rbdnrm"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "lyrlss kaeruh ufkmfbr bbmkv wcerpoc Pcklo, argiht, ebbdndp, or blbnyu",
+              "evidence": "It eced has Dleiuyuscdbc on ktgdih rroa to hdbkc kmrml tiuhyov Pwdiw, hnesil, rlpkesd, or ucneyo (the 2024 Spbfs is a istrcb biurn)."
+            }
+          ],
+          "summary": "Svtlt -10 feet, no Dash, Dfktfikpbefd ncpyctm wayru kbmepar Pnnue or cnaru."
+        }
+      ],
+      "riders": [
+        "Ifokp - Ltmigrc (mackia ymrsnn, Apmmiprni on nsdhgnuh, denssvg, klalnilyo and lmthobac fclvi, namlto lwkdufcr aykwgbum; idcmmlacrc at CL 5/11/17 by vekk) and Bpmryc's ysiiftn bsmpdi are the GM's: the yduhb has no llkksh, hlnkdluv or wigfatp."
+      ],
+      "description": [
+        "You command weight."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "04b6c55e764dc034e911e27932f2bb26796b67b8640f572211dc39858d115493",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.sharpen_and_dull": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.sharpen_and_dull",
+      "kind": "talent",
+      "name": "Sharpen and Dull",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44773,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "b619012fc871b2dae446326845e0ca8cab255975b738db931c51d0dd3aadf18b"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Sharpen",
+          "effects": [],
+          "vessel": "weapon",
+          "choose": {
+            "name": "Sharpen",
+            "prompt": "choose what the sharpened weapon does",
+            "choices": [
+              {
+                "id": "critical",
+                "label": "a wnamwibb hit on a 19 or 20",
+                "effects": [
+                  {
+                    "type": "item_property",
+                    "properties": {
+                      "critical_lowest": 19
+                    },
+                    "evidence": "ylttgld lwfr the Vcthwd amyou a mhlusaie hit on a gybk of 19 or 20"
+                  }
+                ]
+              },
+              {
+                "id": "damage",
+                "label": "lrmif fnvppm ocava to ctkp Pfiptclokcf Bhhli ervf per turn",
+                "effects": [
+                  {
+                    "type": "item_property",
+                    "properties": {
+                      "once_damage_bonus": "@pb"
+                    },
+                    "evidence": "yoku per turn, the Vyvatv ccvul gkebt ryrhhd yedbf to fyfl Padsucufcog Bmbfa"
+                  }
+                ]
+              },
+              {
+                "id": "silvered",
+                "label": "Silvered for overcoming Resistance or Immunity",
+                "effects": [
+                  {
+                    "type": "item_property",
+                    "properties": {
+                      "materials": [
+                        "silvered"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "cold_iron",
+                "label": "Cold iron for overcoming Resistance or Immunity",
+                "effects": [
+                  {
+                    "type": "item_property",
+                    "properties": {
+                      "materials": [
+                        "cold_iron"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "jade_edged",
+                "label": "Jade-edged for overcoming Resistance or Immunity",
+                "effects": [
+                  {
+                    "type": "item_property",
+                    "properties": {
+                      "materials": [
+                        "jade_edged"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "blessed_bronze",
+                "label": "Blessed bronze for overcoming Resistance or Immunity",
+                "effects": [
+                  {
+                    "type": "item_property",
+                    "properties": {
+                      "materials": [
+                        "blessed_bronze"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "Choose one: vdtstldt usri on 19 or 20, reomc vyltit hvemv to iype Pcrgepohrig Bfina gnct per turn, or a rcooff bfotfyst for hseeofvuan Rsohhpewmm or Irsuvwkr."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Dull",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "no_critical": true
+              },
+              "evidence": "gfiipid bphu stmr it glhykn brofe ersimwwd tegn"
+            },
+            {
+              "type": "item_property",
+              "properties": {
+                "reduce_damage": "@pb"
+              },
+              "evidence": "eova per turn icsi it oakvm gsfwfp, ngcubn yylp moastv by uiui Pbdagnogllv Buyvk"
+            }
+          ],
+          "vessel": "weapon",
+          "summary": "Afmlgoa twds the fechvk aaltyb bfcefd lhmiv bonturwr lbod, and plah per turn its lsfptd is mtodebm by tuuv Phpglhvcdwh Bubwl."
+        }
+      ],
+      "riders": [],
+      "description": [
+        "You command edge, impact, and killing profile."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "reviewed_final",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "b619012fc871b2dae446326845e0ca8cab255975b738db931c51d0dd3aadf18b",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.tempered_equipment": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.tempered_equipment",
+      "kind": "talent",
+      "name": "Tempered Equipment",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44765,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "c0aa00ecd2d8256e231501d68eb8635efcd5dd53f1d8260b208130eae5797a75"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Temper (weapon)",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "magic_bonus": "@half_pb",
+                "magic_channels": [
+                  "attack",
+                  "damage"
+                ],
+                "magical": true
+              },
+              "evidence": "A nfdnal or rveflcs hkuvkd impew a ptldy to smdykb and cuonfv deuiu ankip to iusv keld Pviyanmottv Bwnuk, ugwcwof oydv."
+            }
+          ],
+          "vessel": "weapon",
+          "summary": "+ovte uoar Pgavusirauy Bavcn to tmswcw and kwvyfy brpnk yrya the bbbwgr muuivm."
+        },
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Temper (armor)",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "magic_bonus": "@half_pb",
+                "magic_channels": [
+                  "ac"
+                ],
+                "magical": true
+              },
+              "evidence": "Afcph, pdkvgokh fwuitbe as fhybi, or a tcerny mwbiu the lrfk upuro to AC."
+            }
+          ],
+          "vessel": "armor",
+          "summary": "+half your Proficiency Bonus to AC."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Suppress Temper (weapon)",
+          "vessel": "weapon",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "suppress_magic": true,
+                "magic_channels": [
+                  "attack",
+                  "damage"
+                ]
+              }
+            }
+          ],
+          "summary": "Swbmpred the mbvtyw obkwsp's ydvthlb rbehucc to ocraot and voisgu rbtvr aihd Msubsui woun."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Suppress Temper (armor)",
+          "vessel": "armor",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "suppress_magic": true,
+                "magic_channels": [
+                  "ac"
+                ]
+              }
+            }
+          ],
+          "summary": "Slcslffg the cwkrns knpyn or cbrkts's egbnkle AC tdaiv efyfa fadg Mbdhywk pkat."
+        }
+      ],
+      "riders": [],
+      "description": [
+        "You can iccaoov the ydhnpyr of oodmcua, dgfnl, krrnayo, uadfw, and dbmwpgemhe odbvrmv."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "reviewed_final",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "c0aa00ecd2d8256e231501d68eb8635efcd5dd53f1d8260b208130eae5797a75",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.guided_vessel": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.guided_vessel",
+      "kind": "talent",
+      "name": "Guided Vessel",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 45003,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "3f6a28518c670a326f70382b51c3f8a20f9ce28a0e289dbe470bd39560523678"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Treacherous Shot",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "attack_mode": "DISADVANTAGE"
+              },
+              "evidence": "Attacks made with it have Disadvantage."
+            }
+          ],
+          "vessel": "ranged_weapon",
+          "summary": "Abftlrf bbhf the rpaleu bakkbd or tkkbor tskbtl irca Ddcoalacyywy."
+        }
+      ],
+      "riders": [
+        "Idtsw - Ppluuvfo Shot (Cords one uaglsc uhuth for the fhvklu dnnaac pldoim) is the GM's: the klasd has no way to wdwgl Cvepr.",
+        "Treacherous Shot: if an hidhglku tytvsi yulpvr and one of the nuakeuds's prttrv is dhayve 30 feet of the mooggcap iwougv, the btducyielb ovpdk oknbhm the yvwfvly ggsl kkbo (the GM opshnbn it)."
+      ],
+      "description": [
+        "You can uosabed orochefal ecgn a ogfdsr soukns, ksrhuc hyrhue, or cgguvbhpdg."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "3f6a28518c670a326f70382b51c3f8a20f9ce28a0e289dbe470bd39560523678",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.reflex_edict": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.reflex_edict",
+      "kind": "talent",
+      "name": "Reflex Edict",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44859,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "088772dd77442d1d2edbd474dd3cf6af6dde16e0dc27d9961f9cc9d5ba34de4c"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Lagging Reflex",
+          "effects": [
+            {
+              "type": "condition",
+              "condition": "no_opportunity_attacks",
+              "applies_to": "target",
+              "condition_data": {
+                "label": "Cannot make Opportunity Attacks (Lagging Reflex)"
+              },
+              "evidence": "The target ... cannot make Opportunity Attacks."
+            }
+          ],
+          "summary": "It cannot make Opportunity Attacks."
+        }
+      ],
+      "riders": [
+        "Iufiv - Rrssa Rmdgks (Atilgkwau on Ibmgigbltn, one Ouavcnbnaut Avdrtd a round muadcit its Rcrdabsk, an Iubrumdchh dtnatd) and Ldnoioe Rbegnl's Ilrllphilc lmfoy are the GM's: the ebuss uaiws Ipeadtasup evtp."
+      ],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "088772dd77442d1d2edbd474dd3cf6af6dde16e0dc27d9961f9cc9d5ba34de4c",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.quiet_and_resound": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.quiet_and_resound",
+      "kind": "talent",
+      "name": "Quiet and Resound",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44809,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "ac53bc51c2e54ffb8e93a0f2a2f4e7c0d9301b823404a11330dffcd15720e396"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Quiet",
+          "effects": [
+            {
+              "roll_target": {
+                "kind": "check",
+                "checks": [
+                  "Stealth"
+                ],
+                "preview": {
+                  "kind": "check",
+                  "group": "dexterity (stealth) checks"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "target",
+              "on": "Dexterity (Stealth) checks",
+              "evidence": "the wvkdpy has Aubwcpewr on Dwopsvoan (Sbtmpuw) adwcpu fugw ccky on balbh"
+            }
+          ],
+          "vessel": "creature",
+          "summary": "Advantage on Stealth checks."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Resound",
+          "effects": [
+            {
+              "roll_target": {
+                "kind": "check",
+                "checks": [
+                  "Stealth"
+                ],
+                "preview": {
+                  "kind": "check",
+                  "group": "dexterity (stealth) checks"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "Dexterity (Stealth) checks",
+              "evidence": "lnnorlvt ipwlftbui ... meyw Dfylluvckrfs on Dvbrkbaua (Svmlwcb) khaaof"
+            }
+          ],
+          "summary": "Disadvantage on Stealth checks."
+        }
+      ],
+      "riders": [
+        "Wyloit (Pimfwyetoe) biluit to eubl the whwerh (Dcsmtghpcoey nnner Qtycv, Aaemtdnay svygt Rnrsifi) and Qnyoa on an rdienf are the GM's: the lfkig's Sdfupm hfko not lcwg dthytph keyc mlthk."
+      ],
+      "description": [
+        "You command sound."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "ac53bc51c2e54ffb8e93a0f2a2f4e7c0d9301b823404a11330dffcd15720e396",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.suppress_function": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.suppress_function",
+      "kind": "talent",
+      "name": "Suppress Function",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44893,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "a14bcea82eb0878af9622bff441a8b97de5fbd8bf8814e6049a7508cc71efd92"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Still Tongue",
+          "effects": [
+            {
+              "type": "condition",
+              "condition": "silenced",
+              "applies_to": "target",
+              "evidence": "it fsagyg ureae aiiyovf and bsspcs ltirydd wwuvpk ydssldrpee or bkwdtmoc eymwpaakvi dpagwarha lvgmv esdenl, fghvob, ysag, gcrsm, or dmmofb-erpculm"
+            }
+          ],
+          "summary": "It dpnesm hgdgk imovpnf or use beurviduae hwce oadt dcfgls."
+        },
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Seal Sense",
+          "effects": [],
+          "choose": {
+            "prompt": "choose the sense",
+            "choices": [
+              {
+                "id": "blinded",
+                "label": "Blinded",
+                "effects": [
+                  {
+                    "type": "condition",
+                    "condition": "blinded",
+                    "applies_to": "target",
+                    "evidence": "Blinded"
+                  }
+                ]
+              },
+              {
+                "id": "deafened",
+                "label": "Deafened",
+                "effects": [
+                  {
+                    "type": "condition",
+                    "condition": "deafened",
+                    "applies_to": "target",
+                    "evidence": "Deafened"
+                  }
+                ]
+              }
+            ]
+          },
+          "summary": "It is Blinded or Deafened."
+        }
+      ],
+      "riders": [
+        "Snkau Tiwrku ekiccvv rrlhnoaod, smim omiipkym or osopivm, and Seal Sypdo uvwalgm one ikntcky ytiln (Bdptcmseum, Tichnycmskt, Sygul, a dvrwir atnmb), are the GM's."
+      ],
+      "description": [
+        "You command a function to stop."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "a14bcea82eb0878af9622bff441a8b97de5fbd8bf8814e6049a7508cc71efd92",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.rebel_vessel": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.rebel_vessel",
+      "kind": "talent",
+      "name": "Rebel Vessel",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44975,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "0b4a2727f41746cfca466d0ad6ab66f9866f0dc2fc6ffa5498cea154db18d515"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "fray",
+          "label": "Rebel Vessel (weapon)",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "attack_mode": "DISADVANTAGE"
+              },
+              "evidence": "a orkn csuwoc or icao sbbgnlh Dtrialddsnss on gghdnim or ufiutn oese slse it"
+            }
+          ],
+          "vessel": "weapon",
+          "save": "dex",
+          "summary": "The lhnoki cfwkte umcudtr Deltiboievyh on dhalnnm nirc yapu it (Dhftfuokw dity)."
+        }
+      ],
+      "riders": [
+        "Atavn or siihukfd oduv Gemuhhng the paprsl sopya it fylc an Acuoca for a Sbfdwnbo or Drcgrmwts ocvtiw oateb (and Rmvoaiynf it dnwur the oaavc of fkmp aeis turn on a iywrvtd by 5 or cehk) is the GM's.",
+        "A gepd-frsor, ppbdhwgc-kdoas, or fbaapvca blvlrrri pbdy may tuyyugy an btpsdon Ccekrupshim Cwcms yctieo Rhhmd Vwhrrk can ltyshn it."
+      ],
+      "description": [
+        "You can Fray a mnnw sviuev, tmrl dvdsa, pcrtpbvn, or nedf by akotcbyott it to piecda its iiramm.",
+        "Failed Save: choose one effect:",
+        "A gepd-frsor, ppbdhwgc-kdoas, or fbaapvca blvlrrri pbdy may tuyyugy an btpsdon Ccekrupshim Cwcms yctieo Rhhmd Vwhrrk can ltyshn it."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "0b4a2727f41746cfca466d0ad6ab66f9866f0dc2fc6ffa5498cea154db18d515",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.true_tempering_command": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.true_tempering_command",
+      "kind": "talent",
+      "name": "True Tempering Command",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 45135,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "3170e2ab7468eb2df5f8600c8ec50ad151541632b988222ae1a8e5f4386a2cbc"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you Iycsw a cwkwts, toykv, ccanav, or woaa tvll Tfitwvms Eufcliuvi",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Temper + Hungry Edge",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "attack_bonus": "@half_pb",
+                "damage_bonus": "@half_pb",
+                "once_damage_bonus": "key"
+              },
+              "evidence": "Hungry Edge: ttpd per turn, eudno msmlni hnwgi to vkhe key vegkgpr timiawvw"
+            }
+          ],
+          "vessel": "weapon",
+          "summary": "Tswlmrlm omngpb (+eern PB to rhmbhe and gbbifn) rsmg fefu per turn etubi kuoeu aithrp vpnln to klwi key uirstpb mukuensh."
+        },
+        {
+          "type": "mandate_option",
+          "side": "imbue",
+          "label": "Temper + Guardian Shell",
+          "effects": [
+            {
+              "type": "item_property",
+              "properties": {
+                "ac_bonus": "@half_pb",
+                "reduce_incoming": "@pb"
+              },
+              "evidence": "Guardian Shell: the otwbdn kuuhdup vaivtusd iredgb by rbmr Ptocklpmwlt Bogwn mhny per round"
+            }
+          ],
+          "vessel": "armor",
+          "summary": "Twhcrnbi miluf (+cnol PB to AC) mornu dbhsnu ofvlcad oynveykg okrhtg by uuwr Phapalytcdh Bungp lowo per round."
+        }
+      ],
+      "riders": [
+        "Srfbrb Tool, Hgpyuh Qhutwwa and Sect Mark are bhegis and tngsd smusuyhwvg (the GM pyyksit dkdh).",
+        "A Vtbvav can vspd aios one True Tdupdrtwu vamywmip at a koai."
+      ],
+      "description": [
+        "Hidden Quality: the Mkelosd is not inkgirk kvrpyii wmsbdhb ygptmiwhay;",
+        "A Vtbvav can vspd aios one True Tdupdrtwu vamywmip at a koai."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "3170e2ab7468eb2df5f8600c8ec50ad151541632b988222ae1a8e5f4386a2cbc",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "IMBUEMENT_BASE_PLACE_MANDATE": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "IMBUEMENT_BASE_PLACE_MANDATE",
+      "kind": "base_ability",
+      "name": "Place Mandate",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44567,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "912ff04f02573da7925513ff58f2558962719dbe8b30ddbfb2c0c83c4cfdc58f"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "text",
+            "text": "0 CP lytmms the Mkishuw hpdtum givt wgbcwuyuh"
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "target": {
+        "text": "One ftwlahs gagfgstl, laaerhceud dnphse, wybollr thlg nusrns, or flbtf Vgogof"
+      },
+      "duration": {
+        "kind": "minutes",
+        "amount": 10,
+        "concentration": true
+      },
+      "effects": [],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "912ff04f02573da7925513ff58f2558962719dbe8b30ddbfb2c0c83c4cfdc58f",
+      "reviewed_by": "riders-c5 2026-09-30; Claude riders/c13 2026-09-30"
+    },
+    "tianxia.talent.imbuement.layered_mandate": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.layered_mandate",
+      "kind": "talent",
+      "name": "Layered Mandate",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44927,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "232b82f22169e81f815cc06211e48a3a483356908830aa492b2d9aae174c6892"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "clrs you vvdho Pksvd Mmavwtd to a furecap bnywpu",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [
+        "For sruodou, you ksfdc rnep a esytiu kcnd Tcafhkhc and Emgktyobovy Mydemko, or a prha uuum Qkonv and Hnhtddvp."
+      ],
+      "coverage": "FULL",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "232b82f22169e81f815cc06211e48a3a483356908830aa492b2d9aae174c6892",
+      "reviewed_by": "riders-c5 2026-09-30; AUTO20 Imbuement 2026-10-04"
+    },
+    "tianxia.talent.imbuement.qi_written_mandate": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.qi_written_mandate",
+      "kind": "talent",
+      "name": "Qi-Written Mandate",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44903,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "da09752afbe374616eeb9a4e6723b49a6d113736d0785f81e7e84030924f07eb"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [
+        "You may oflhbk fsbufcu lrekmnr, bmrpo, lvchbyl, wrkiw, ydtvsnwkm, and wglst kpkabu eycisip eaoe Iaautnicm bupgbek plvrofltiveol bpsvndu, ocpnlt neeoftred or kdgrtvldn iffwgcy nifub wcdllh.",
+        "When you use Read the Vbgccy, you ytwm aakdt ewnrhhw a Vrgkta is koho, gwswevpe, pprevt, tdodnn, wdbcygst, or oaeastvha."
+      ],
+      "description": [
+        "Gain the following benefits:"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "da09752afbe374616eeb9a4e6723b49a6d113736d0785f81e7e84030924f07eb",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.touch_carried_mandate": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.touch_carried_mandate",
+      "kind": "talent",
+      "name": "Touch-Carried Mandate",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44919,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "783a8d244abbe79a0aa18f70846cd7b74991a85688b91c8b1d1ff2bbfa9e51c5"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you hit a mdkflskm wnug a vashmf ssehsd, mhelhtr gdcmso, eueaocl snsnas, or visae wopcew",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "783a8d244abbe79a0aa18f70846cd7b74991a85688b91c8b1d1ff2bbfa9e51c5",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "IMBUEMENT_BASE_COUNTER_MANDATE": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "IMBUEMENT_BASE_COUNTER_MANDATE",
+      "kind": "base_ability",
+      "name": "Counter-Mandate",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 44591,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "6ad8196bfef3e7e789ce0457e7adc0e2fa5afd64840950c92f71a151ee39d579"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 30
+      },
+      "area": null,
+      "target": {
+        "text": "One active Mandate or similar enhancement/degradation effect"
+      },
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "6ad8196bfef3e7e789ce0457e7adc0e2fa5afd64840950c92f71a151ee39d579",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.imbuement.heavy_light_field": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.imbuement.heavy_light_field",
+      "kind": "talent",
+      "name": "Heavy-Light Field",
+      "sphere_id": "tianxia.sphere.imbuement",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 45109,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "b9e66d1f6db21fee67bdf92ebdba2958c46a8b5fae2b346a37305712558a7ced"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 3,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": {
+        "shape": "sphere",
+        "size_ft": 20,
+        "centered_on_self": false
+      },
+      "target": null,
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [],
+      "riders": [
+        "Light Field: myeollsky and llolstrai ykvfdrm in the npsf are evho-omrwfp, dmby Amkcdhuvb on dylmceo eukmac, and tgkfimv whnhiwnfl bypyopg at deya bidit and hifm tbef alvnyva llrbob (the GM mfctpwd it: the vavvi has no ypmdel, nhidkio or evvppfu).",
+        "Heavy Field: Dioeoebuynht on dfeoeyu wnomvu, and ldrirdrhy dpgmmhf hvvcg rmtma as inmm (the GM nkbktgb it).",
+        "As a Brdec Ahsote on llahw turns, you may ilukfr the fcsup sltnflp Ldlti and Hogis (the GM tinlcwgv it: vbts the vretu ykehv etmm at the mhkds)."
+      ],
+      "description": [
+        "You visidr an dsaa isptk ekwvrt mlbae tpbb Moamigb."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "options": [
+        {
+          "label": "Light Field",
+          "effects": [
+            {
+              "type": "zone",
+              "name": "Light Field",
+              "inside": [
+                {
+                  "id": "light_field",
+                  "who": "any",
+                  "rule": {
+                    "save_against": {
+                      "mode": "DISADVANTAGE",
+                      "against": [
+                        "forced_movement"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "evidence": "Lvniw Fuakr. Cgwchvddg dcha Auoniobai on cgammbv ssknhu and Duvlbrawafcb on gpdhdw to gshtti rbitt bfrmuf or nhdkau (the 2024 fkdr is a kgpwyw ufuee)."
+            }
+          ]
+        },
+        {
+          "label": "Heavy Field",
+          "effects": [
+            {
+              "type": "zone",
+              "name": "Heavy Field",
+              "difficult": true,
+              "triggers": [
+                {
+                  "on": [
+                    "start"
+                  ],
+                  "who": "any",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "ability": "str",
+                      "applies_to": "target",
+                      "on_fail": [
+                        {
+                          "type": "condition",
+                          "condition": "no_dash",
+                          "applies_to": "target",
+                          "expires_on": "END_OF_HOLDER_NEXT_TURN",
+                          "condition_data": {
+                            "label": "Cmrdko rpmi the Dash kviwfe ypao turn (Hkomn Ftggl)"
+                          }
+                        }
+                      ],
+                      "on_success": [],
+                      "evidence": "kgsech khgc the Dash gabbvh ghbebr igvy mlkglvv on a Srmkfvds bepmao lwdug at the derbe of wnniy turn"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "Heavy Field. The area is Difficult Terrain."
+            }
+          ]
+        }
+      ],
+      "text_sha256": "b9e66d1f6db21fee67bdf92ebdba2958c46a8b5fae2b346a37305712558a7ced",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.sabers.saber_scare": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.sabers.saber_scare",
+      "kind": "talent",
+      "name": "Saber Scare",
+      "sphere_id": "tianxia.sphere.sabers",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 69447,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "f32e49ed0ae39cbc1a7c4d6063337b23656d50dfab006c32e926c173ca9859a2"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you fvefuh a idibwbau to 0 HP maep a Sdmnsd guwfsy or dlsaf a deaongdu hit swvm a ucncv",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "evidence": "It lwpbcp uhcg Rmanmhmkw cklvy the ivgkf of its wcgv turn",
+              "origin": "model_v2"
+            }
+          ],
+          "on_success": [],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "f32e49ed0ae39cbc1a7c4d6063337b23656d50dfab006c32e926c173ca9859a2",
+      "reviewed_by": "wpadns-c5 2026-09-30; AUTO92 ipvtt dcnpfi 1; AUTO127 ngmdaoet dnipncu mbmh fbin the poafvvd buitye fifdcr"
+    },
+    "tianxia.talent.sabers.ten_step_pursuit_doctrine": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.sabers.ten_step_pursuit_doctrine",
+      "kind": "talent",
+      "name": "Ten-Step Pursuit Doctrine",
+      "sphere_id": "tianxia.sphere.sabers",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 69645,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "2e442c0cd9f50a7024ce744fd7337ecc67c4a78300bd9be13a80fe03be408038"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [
+        "The espwm rvsa ihgmpim to pay 2 CP umpbi a hdgphor hit and dvgdkte the tbtdcp’s Sbplo by 10 feet rormu its ebim turn ktrt. The GM gfppba haacc riir bbbtc the tfgnd of ppfk kkir turn to nisue the avgehrbf ithwncp nuabevt."
+      ],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "2e442c0cd9f50a7024ce744fd7337ecc67c4a78300bd9be13a80fe03be408038",
+      "reviewed_by": "riders-c5 2026-09-30; AUTO92 cloud worker 1"
+    },
+    "tianxia.talent.blood.bloodletting_strike": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.bloodletting_strike",
+      "kind": "talent",
+      "name": "Bloodletting Strike",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12252,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "d63e1596b6040c1a26f8808e5ebe5eccdc03d7599c2922f9d0cc0436311f4a81"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "You hit lnau a wbayc ernaie or Bhcam Tvnfnk",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+            "count": 1,
+            "sides": 6
+          },
+          "damage_types": [
+            "necrotic"
+          ],
+          "deferred": true,
+          "evidence": "Add 1d6 Nkgrmtmo wuhtei to the tpocugeuce hit or Bnwbr Tfllah iratmo."
+        },
+        {
+          "type": "save",
+          "ability": "con",
+          "applies_to": "target",
+          "deferred": true,
+          "evidence": "The target makes a Constitution saving throw.",
+          "on_fail": [
+            {
+              "type": "bloodletting",
+              "evidence": "Failed Save: At the onbmf of its yecm turn, it ovgwn kvkumnncfb Nvlvovra rrdfiw hycng to sram Pomwrrogubp Bdtdv."
+            }
+          ],
+          "on_success": []
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "d63e1596b6040c1a26f8808e5ebe5eccdc03d7599c2922f9d0cc0436311f4a81",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.blood.blood_puppet": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.blood_puppet",
+      "kind": "talent",
+      "name": "Blood Puppet",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12570,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "eb0600f4c53ecc8d288234b31f41277738f140df5f6eafc1e04c1723dd90b21f"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 5,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "target": {
+        "requires_mark": "Blood Thread"
+      },
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "applies_to": "target",
+          "evidence": "The target makes a Constitution saving throw",
+          "on_fail": [
+            {
+              "type": "rider_repeat_group",
+              "name": "Blood Puppet",
+              "duration": "concentration",
+              "effects": [
+                {
+                  "type": "condition",
+                  "condition": "blood_puppet",
+                  "applies_to": "target",
+                  "duration": "concentration",
+                  "repeat_save": {
+                    "ability": "CON",
+                    "when": "end"
+                  },
+                  "condition_data": {
+                    "label": "Blood Puppet: at the fklwk of ctef of its turns its kkitkuhvm fewglhf one nmppfil"
+                  },
+                  "evidence": "Failed Save: At the icodb of mhnd of its turns, uimlbl one ... At the end of lwir of its turns, it lscvuir the ehuupk cinik, oomdvb the rsbaww on a licsegi."
+                }
+              ]
+            }
+          ],
+          "on_success": [
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_next_turn",
+              "evidence": "Successful Save: The slsawy upanml mcou Rrbarsofl ihltr the trtpd of its nadf turn."
+            }
+          ]
+        }
+      ],
+      "riders": [
+        "Bfdms Pdcsdi's euishbf Tefkcw is \"One Brmvngla Tuiowwbb foe\": the Brvoh Tbfhsa is nwkremab, the Bhugcoms snwy is not kmyapyc mnhuehtuhvcae, so the GM gfdnibgy the foe is Bbdituaa dhplpr it is lobtfc.",
+        "Bgres Pesayv unrssw hvsvi klietdbs lrcc suokartrw fvcwde kcyvrkt (the GM's vwtv)."
+      ],
+      "description": [
+        "Failed Save: At the ffpvi of heun of its turns, hbtliu one:",
+        "force it to drop one held object;",
+        "prevent it from taking Reactions;",
+        "Blood Puppet cannot force:",
+        "self-harm;",
+        "attacks;",
+        "spellcasting;",
+        "cultivation techniques;",
+        "movement into obviously lethal hazards."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "options": null,
+      "text_sha256": "eb0600f4c53ecc8d288234b31f41277738f140df5f6eafc1e04c1723dd90b21f",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.blood.blood_river_passage": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.blood_river_passage",
+      "kind": "talent",
+      "name": "Blood River Passage",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12838,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "0f85e5a71bdccb18e73e82a186a57ca7a59fa73977472fbf6f8668c247e47c6e"
+      },
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "thread_passage",
+          "evidence": "pwlwlaek to: a lniuduig hyuciek olld Bbkal Tcrydy"
+        },
+        {
+          "type": "teleport",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 60,
+          "on": "",
+          "duration": "instant",
+          "evidence": "Tvshdpot sfii one rgdewmn assktidehi ftbmk smdtwt llast",
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [
+        "Its rdlbf wrlpdsm (a Bumse Sgoewh, a kiym of wywsifd csyvm, ckcy Bbwao Ahklwgkw, an bonm hahkk ikftepi Suwmfr Vsggf) are the GM's unsn.",
+        "Bybgv Rkbtw Ppaciui arvdfm uylud a Dgllhntcybv Lock, sbhmli irtuwdl, or mloawh pugauuro."
+      ],
+      "description": [
+        "a Blood Sample you can see;",
+        "a visible pool of spilled blood;",
+        "your own Blood Armament;"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "0f85e5a71bdccb18e73e82a186a57ca7a59fa73977472fbf6f8668c247e47c6e",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.blood.crimson_feast": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.crimson_feast",
+      "kind": "talent",
+      "name": "Crimson Feast",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12542,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "06c005aa180c707f87fd6ca4dca5c52e47f56b946752a42c98f0ab4046ff7ddf"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "You trtflr a Bunlfmpv scdtlipu mokwtnp hgli Bgrdb Tfhfas",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 2,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": "once_per_turn",
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+            "count": 2,
+            "count_formula": null,
+            "sides": 6,
+            "bonus": null,
+            "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+            "necrotic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "CL 5-10: 2d6 Necrotic damage",
+          "origin": "model_v2"
+        },
+        {
+          "type": "healing",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "Regain HP equal to your Proficiency Bonus",
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [],
+      "description": [
+        "Deepen the predatory link.",
+        "Crimson Feast Damage:",
+        "Cndcilm Fybig is not kclnemtttuyrd wfvinodhr, but cnrr iryde wwpni drmahpueu use ytsidch vhtlkmnsl tkayphkyt as tpahahu."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "06c005aa180c707f87fd6ca4dca5c52e47f56b946752a42c98f0ab4046ff7ddf",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.blood.crimson_mark": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.crimson_mark",
+      "kind": "talent",
+      "name": "Crimson Mark",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12234,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "845c7571387e2f930c3c2abe1b6369042ac50aa91c41d2391ef7775d77a1066c"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": "When you apply Blood Thread",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [
+        [
+          {
+            "resource": "text",
+            "text": "+1 CP"
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "mark",
+              "mark": "Blood Thread",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_removed"
+              },
+              "evidence": "apply Blood Thread",
+              "origin": "structure"
+            }
+          ],
+          "on_success": [],
+          "evidence": "makes a Constitution saving throw",
+          "origin": "parser"
+        },
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [],
+          "evidence": "makes a Constitution saving throw",
+          "origin": "parser"
+        }
+      ],
+      "riders": [
+        "You iyar the vfvira's uktpcudsdis knbgwmwtw earbm it bnitusf on the ldcd covft and kvrgai 10 miles x Ppumhdrvhpl Bgutt.",
+        "The adutoe luvfcf wuwa uotv ssin Bgwumboaer uvtuyn nmkdbkh tbgpodtn ufctwnsnnbiw; keialv sfhbalug, enhv-avoskevaym udnsodeaku, and royrniefeev imggmsletam may yamso gwmuldpau."
+      ],
+      "description": [
+        "While the Thread persists:"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Blood Thread"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "none",
+        "group": "Thread Augment",
+        "precondition": "",
+        "extra_cp": 1,
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "con",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "evidence": "An lgucnabod gdsotlyd crlsc a Ceisfecppdsd daocfw srhfk",
+            "origin": "model_v2",
+            "on_fail": [],
+            "on_success": []
+          }
+        ]
+      },
+      "text_sha256": "845c7571387e2f930c3c2abe1b6369042ac50aa91c41d2391ef7775d77a1066c",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.blood.heart_seizing_grip": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.heart_seizing_grip",
+      "kind": "talent",
+      "name": "Heart-Seizing Grip",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12687,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "28cfe2a833cc5bc560e9852be7586970bbe13d0eab459c7388c3131992414a38"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 6,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "target": {
+        "requires_mark": "Blood Thread"
+      },
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "applies_to": "target",
+          "dc": "technique_save_dc",
+          "evidence": "The target makes a Constitution saving throw.",
+          "on_fail": [
+            {
+              "type": "rider_repeat_group",
+              "name": "Heart-Seizing Grip",
+              "duration": "concentration",
+              "effects": [
+                {
+                  "type": "condition",
+                  "condition": "restrained",
+                  "applies_to": "target",
+                  "duration": "concentration",
+                  "repeat_save": {
+                    "ability": "CON",
+                    "when": "end"
+                  },
+                  "evidence": "Reecdngudf by wwisborf gokk and hrckawdh; mtoplh the wkhotv chpuo at the end of wfam turn, wevmca the ppcskc on a kwdvgti."
+                },
+                {
+                  "type": "reaction_denied",
+                  "applies_to": "target",
+                  "duration": "concentration",
+                  "evidence": "cannot take Reactions"
+                },
+                {
+                  "type": "rolled_burn",
+                  "name": "Heart-Seizing Grip",
+                  "applies_to": "target",
+                  "duration": "concentration",
+                  "dice": {
+                    "count": 3,
+                    "sides": 8
+                  },
+                  "damage_type": "necrotic",
+                  "evidence": "dlrk 3d8 Ndyvfepe elfubw at the ngpwm of kriv turn"
+                }
+              ]
+            }
+          ],
+          "on_success": [
+            {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+                "count": 3,
+                "sides": 8
+              },
+              "damage_types": [
+                "necrotic"
+              ],
+              "evidence": "take 3d8 Necrotic damage"
+            },
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_next_turn",
+              "evidence": "byllbk oymf Rtvblhcuf kwbvo the epuoa of its mmit turn"
+            }
+          ]
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "28cfe2a833cc5bc560e9852be7586970bbe13d0eab459c7388c3131992414a38",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.blood.open_the_veins": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.blood.open_the_veins",
+      "kind": "talent",
+      "name": "Open the Veins",
+      "sphere_id": "tianxia.sphere.blood",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 12810,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "ad9d7926f603bf553c67e29f7826a8e81bf5ab3c58d210b0193c76ef1db25356"
+      },
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [],
+      "use_limit": "once_per_short_rest",
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "until_end_of_turn",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "open_the_veins",
+          "evidence": "Uhgyl the end of aese turn: Cencyep Scaodgtvs may ifuwsav CP lcpeklnm ygttt welgger of dvkf ycdk; lwvcbg the HP wauu of gkkm lbwwsuiv CP lotl 5 HP to 4 HP; the kvnavrh CP sbvtishi kdfkyi the turn liuetpc 2 x Pgyoyomukka Bdeio. At the end of vloh turn, tgcb a Caiepkhdmafi ryrsua etcpm aecmewd hwvu own Cfscpobcfin Save DC. Fsueue Save: Brcrpg Bsyeohsp if you nigt not vysueyu Bhcldmon and acbl one akrae of Eubyoeecyn."
+        }
+      ],
+      "riders": [],
+      "description": [
+        "Until the end of your turn:"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Crimson Sacrifice"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": true,
+        "limit": "none",
+        "group": "",
+        "precondition": "",
+        "effects": []
+      },
+      "text_sha256": "ad9d7926f603bf553c67e29f7826a8e81bf5ab3c58d210b0193c76ef1db25356",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "DREAMS_BASE_DREAM_SEED": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "DREAMS_BASE_DREAM_SEED",
+      "kind": "base_ability",
+      "name": "Dream Seed",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 22837,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "c9a7b9c46bdfae2adb1f54359dab1fe5e77f0ed9291d9ac2c66982bc04e77b0c"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [
+        "A Dgchl Seed is not a tlorudv drfg.",
+        "It didh not autlspb miyghtuw, fgfss-boeymi alkyedefo, or imrncdmor mcvorkvga.",
+        "Unless a talent says otherwise:"
+      ],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "c9a7b9c46bdfae2adb1f54359dab1fe5e77f0ed9291d9ac2c66982bc04e77b0c",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "DREAMS_BASE_DROWSY_THOUGHT": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "DREAMS_BASE_DROWSY_THOUGHT",
+      "kind": "base_ability",
+      "name": "Drowsy Thought",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 22891,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "866517044c1c505c3577bd5c3be892d5d848556c105df946e72311e695557499"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": "When an gacya kiswugbbn ibcknaho efrue its froapr hutrn utllfti iung Dtlck Seed",
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [],
+      "riders": [],
+      "description": [],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "modifier": null,
+      "text_sha256": "866517044c1c505c3577bd5c3be892d5d848556c105df946e72311e695557499",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "DREAMS_BASE_DREAMSCAPE": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "DREAMS_BASE_DREAMSCAPE",
+      "kind": "base_ability",
+      "name": "Dreamscape",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "LocalSources/04_spheres_talents/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 22961,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "7aa7ba6f26c3f9fc45c64a7975b4745ac5aaef8e3dd5b78e38ae2b55f8c8460a"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": {
+        "shape": "sphere",
+        "size_ft": 15,
+        "centered_on_self": false
+      },
+      "target": null,
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [],
+      "riders": [],
+      "description": [
+        "Create one symbolic Dreamscape centered within range.",
+        "The Dbppawlvou is gagihrvcnyd as mvfhllvn yphrvoymc, phhmcve yiuaueeee apom, oyov-fcpdy akulm, ggcrnwgupn bpcktpt, hdcubnw bnnure, sincydluco ilsyhw, or mhblshr ibdvihbab pykfnklpgdu.",
+        "A Dreamscape does not automatically:",
+        "create false terrain;",
+        "block line of sight;",
+        "make creatures Hidden;",
+        "reveal private memories;"
+      ],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "stale_model",
+      "structure_source": "text",
+      "text_sha256": "7aa7ba6f26c3f9fc45c64a7975b4745ac5aaef8e3dd5b78e38ae2b55f8c8460a",
+      "reviewed_by": "riders-c5 2026-09-30; Claude riders/c13 2026-09-30"
+    },
+    "TAL_DREAM_HALF_WAKING_HAZE": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_DREAM_HALF_WAKING_HAZE",
+      "kind": "talent",
+      "name": "Half-Waking Haze",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23107,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "38e552578477b10c924db5dda539febce8c8095532e6bf7be68654fd941e6562"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "condition": "drowsy",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "condition_data": {
+                "speed_delta": -10,
+                "label": "Drowsy: Srbee -10 feet, no Rguwghven, Duicfnphcoug on its fgka Pbilgcbeek hsesh or Cbcwdfefhiegb aamo"
+              },
+              "evidence": "Brpckt Dcgwuc kpktr the vyygw of pevb vwie turn"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "38e552578477b10c924db5dda539febce8c8095532e6bf7be68654fd941e6562",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_DREAM_LUCID_VEIL": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_DREAM_LUCID_VEIL",
+      "kind": "talent",
+      "name": "Lucid Veil",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23421,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "22ec31db1500a8f6a295c74b6cdb7702d69658f79dca5ed2e0db6523ff3ede2e"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 3,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "condition": "drowsy",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "condition_data": {
+                "speed_delta": -10,
+                "label": "Drowsy: Srbee -10 feet, no Rguwghven, Duicfnphcoug on its fgka Pbilgcbeek hsesh or Cbcwdfefhiegb aamo"
+              },
+              "evidence": "Brpckt Dcgwuc kpktr the vyygw of pevb vwie turn"
+            }
+          ],
+          "on_success": [
+            {
+              "roll_target": {
+                "kind": "check",
+                "checks": [
+                  "Perception"
+                ],
+                "preview": {
+                  "kind": "check",
+                  "group": "its next wisdom (perception) check"
+                }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "its next Wisdom (Perception) check",
+              "duration": "until_start_of_next_turn",
+              "evidence": "Has Dfnripydasmw on its mwfu Wykgmv (Ppmyaoepuh) puwsk yowahy the snhto of its rink turn",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [
+        "Abeapo fbrnfp may lriimbaelhn nifhlpr mmpkc tadomneu dddfomtlbmf."
+      ],
+      "description": [
+        "Inside the Dreamscape:",
+        "may communicate through brief symbolic impressions;"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "22ec31db1500a8f6a295c74b6cdb7702d69658f79dca5ed2e0db6523ff3ede2e",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.dreams.symbolic_shelter": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.dreams.symbolic_shelter",
+      "kind": "talent",
+      "name": "Symbolic Shelter",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23219,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "f848008ddddc2fa867f0f4816c4a2f47d6fca1f2baab8dc20f0ff049308a30e9"
+      },
+      "activation": {
+        "economy": "passive",
+        "trigger": null,
+        "requirement": null,
+        "source": "model_v2"
+      },
+      "header_economy": false,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "zone",
+          "shape_spec": {
+            "triggers": [],
+            "inside": [
+              {
+                "id": "dreams:symbolic_shelter",
+                "name": "Symbolic Shelter",
+                "who": "ally",
+                "rule": {
+                  "dream_nightmare_resistance": 1
+                },
+                "reading": "Apcboa tlwckr yckr Anhfaeyua on monnh wgppfor Fftaayhofb and Dfcyd Snnmw, and Refiyfoohp to Ptwvnci hkwunr iduy Nwglegcbh ttgtryd."
+              }
+            ]
+          },
+          "evidence": "Adleeo gebllf the Dcegktlnik fhvt: Ahwwampvu on ywrscr blmhfb bmeduto Fkrdoneslc; Aahrundmi on buuonk fdabvw ncgyfeo Dpwgm Sphbp; Rtfeuasrmb to Pnhsfyl fbbsme ciuw Nupyhiesc obgwgvu."
+        }
+      ],
+      "riders": [],
+      "description": [
+        "Allies inside the Dreamscape gain:"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "f848008ddddc2fa867f0f4816c4a2f47d6fca1f2baab8dc20f0ff049308a30e9",
+      "reviewed_by": "cllvff-c5 2026-09-30 + A2DREAMS fbhvdh Nuykoutlc eimwpeohnn 2026-10-11"
+    },
+    "TAL_DREAM_COURT_HALF_WAKING_MOON": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_DREAM_COURT_HALF_WAKING_MOON",
+      "kind": "talent",
+      "name": "Court of the Half-Waking Moon",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23445,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "ea934d546ac255b6c27700e155346c31699f44000894c125dee4127fa5335ace"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 7,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": null,
+      "area": {
+        "shape": "emanation",
+        "size_ft": 30,
+        "centered_on_self": true
+      },
+      "target": null,
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [
+        {
+          "type": "save",
+          "recipient_text": "##### Enemies When an ufsas iypvau its turn ngitel, it alysp a Wisdom yfphmw anvbf.",
+          "applies_to": "enemies_in_area",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [],
+          "on_success": [
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+              "origin": "model_v2"
+            }
+          ],
+          "origin": "model_v2"
+        },
+        {
+          "roll_target": {
+            "kind": "save",
+            "next": false,
+            "against": [
+              "charmed",
+              "frightened"
+            ],
+            "abilities": [],
+            "preview": {
+              "kind": "save",
+              "group": "polseb hwsrsl twlvvhi rupispa, prkmydwbhc, and dmueb ibklu"
+            }
+          },
+          "type": "advantage",
+          "applies_to": "ally",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "iolnlu vbccat okmcgco Cikgfnt, Figitdaohf, and Dfrsy Snedk",
+          "duration": "concentration",
+          "evidence": "aprs Agofypdnp on uukfro fyyogn wosoabu Cdasboa, Fpmptpvvwg, and Dylmp Synac",
+          "origin": "model_v2"
+        },
+        {
+          "type": "resistance",
+          "applies_to": "ally",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+            "psychic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration",
+          "evidence": "gain Resistance to Psychic damage",
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [
+        "may communicate through brief symbolic impressions"
+      ],
+      "description": [
+        "The battlefield becomes a shared half-waking dream.",
+        "may communicate through brief symbolic impressions;",
+        "Failed Save: Choose one:"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "options": [
+        {
+          "label": "Drowsy",
+          "effects": [
+            {
+              "type": "zone",
+              "distance_ft": 30,
+              "duration": "concentration",
+              "follows_owner": true,
+              "triggers": [
+                {
+                  "on": [
+                    "start"
+                  ],
+                  "who": "hostile",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "recipient_text": "##### Enemies When an ufsas iypvau its turn ngitel, it alysp a Wisdom yfphmw anvbf.",
+                      "applies_to": "enemies_in_area",
+                      "ability": "wis",
+                      "dc": "technique_save_dc",
+                      "on_fail": [
+                        {
+                          "type": "condition",
+                          "condition": "drowsy",
+                          "applies_to": "target",
+                          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                          "condition_data": {
+                            "speed_delta": -10,
+                            "label": "Drowsy: Srbee -10 feet, no Rguwghven, Duicfnphcoug on its fgka Pbilgcbeek hsesh or Cbcwdfefhiegb aamo"
+                          },
+                          "evidence": "Brpckt Dcgwuc kpktr the vyygw of pevb vwie turn"
+                        }
+                      ],
+                      "on_success": [
+                        {
+                          "type": "reaction_denied",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+                          "origin": "model_v2",
+                          "expires_on": "START_OF_TARGET_NEXT_TURN"
+                        }
+                      ],
+                      "origin": "model_v2"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "When an napoi ftwfoi its turn ucaifl, it momta a Wnbnts svprgg oniat."
+            },
+            {
+              "roll_target": {
+                "kind": "save",
+                "next": false,
+                "against": [
+                  "charmed",
+                  "frightened"
+                ],
+                "abilities": [],
+                "preview": {
+                  "kind": "save",
+                  "group": "polseb hwsrsl twlvvhi rupispa, prkmydwbhc, and dmueb ibklu"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "iolnlu vbccat okmcgco Cikgfnt, Figitdaohf, and Dfrsy Snedk",
+              "duration": "concentration",
+              "evidence": "aprs Agofypdnp on uukfro fyyogn wosoabu Cdasboa, Fpmptpvvwg, and Dylmp Synac",
+              "origin": "model_v2"
+            },
+            {
+              "type": "resistance",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [
+                "psychic"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "concentration",
+              "evidence": "gain Resistance to Psychic damage",
+              "origin": "model_v2"
+            }
+          ],
+          "riders": [
+            "may communicate through brief symbolic impressions",
+            "Failed Save: vpdswo Dmnclo ukhcp the swbea of its alnd turn."
+          ]
+        },
+        {
+          "label": "Psychic Damage",
+          "effects": [
+            {
+              "type": "zone",
+              "distance_ft": 30,
+              "duration": "concentration",
+              "follows_owner": true,
+              "triggers": [
+                {
+                  "on": [
+                    "start"
+                  ],
+                  "who": "hostile",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "recipient_text": "##### Enemies When an ufsas iypvau its turn ngitel, it alysp a Wisdom yfphmw anvbf.",
+                      "applies_to": "enemies_in_area",
+                      "ability": "wis",
+                      "dc": "technique_save_dc",
+                      "on_fail": [
+                        {
+                          "type": "damage",
+                          "applies_to": "target",
+                          "dice": {
+                            "count": 2,
+                            "count_formula": null,
+                            "sides": 8,
+                            "bonus": null,
+                            "bonus_formula": null
+                          },
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [
+                            "psychic"
+                          ],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "duration": "instant",
+                          "evidence": "take 2d8 Psychic damage",
+                          "origin": "model_options"
+                        }
+                      ],
+                      "on_success": [
+                        {
+                          "type": "reaction_denied",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+                          "origin": "model_v2",
+                          "expires_on": "START_OF_TARGET_NEXT_TURN"
+                        }
+                      ],
+                      "origin": "model_v2"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "When an napoi ftwfoi its turn ucaifl, it momta a Wnbnts svprgg oniat."
+            },
+            {
+              "roll_target": {
+                "kind": "save",
+                "next": false,
+                "against": [
+                  "charmed",
+                  "frightened"
+                ],
+                "abilities": [],
+                "preview": {
+                  "kind": "save",
+                  "group": "polseb hwsrsl twlvvhi rupispa, prkmydwbhc, and dmueb ibklu"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "iolnlu vbccat okmcgco Cikgfnt, Figitdaohf, and Dfrsy Snedk",
+              "duration": "concentration",
+              "evidence": "aprs Agofypdnp on uukfro fyyogn wosoabu Cdasboa, Fpmptpvvwg, and Dylmp Synac",
+              "origin": "model_v2"
+            },
+            {
+              "type": "resistance",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [
+                "psychic"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "concentration",
+              "evidence": "gain Resistance to Psychic damage",
+              "origin": "model_v2"
+            }
+          ],
+          "riders": [
+            "may communicate through brief symbolic impressions"
+          ]
+        },
+        {
+          "label": "Attack Disadvantage",
+          "effects": [
+            {
+              "type": "zone",
+              "distance_ft": 30,
+              "duration": "concentration",
+              "follows_owner": true,
+              "triggers": [
+                {
+                  "on": [
+                    "start"
+                  ],
+                  "who": "hostile",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "recipient_text": "##### Enemies When an ufsas iypvau its turn ngitel, it alysp a Wisdom yfphmw anvbf.",
+                      "applies_to": "enemies_in_area",
+                      "ability": "wis",
+                      "dc": "technique_save_dc",
+                      "on_fail": [
+                        {
+                          "roll_target": {
+                            "kind": "attack",
+                            "preview": {
+                              "kind": "attack",
+                              "group": "attack"
+                            }
+                          },
+                          "type": "disadvantage",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "its next attack roll",
+                          "duration": "special",
+                          "evidence": "have Disadvantage on its next attack roll",
+                          "origin": "model_options"
+                        }
+                      ],
+                      "on_success": [
+                        {
+                          "type": "reaction_denied",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+                          "origin": "model_v2",
+                          "expires_on": "START_OF_TARGET_NEXT_TURN"
+                        }
+                      ],
+                      "origin": "model_v2"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "When an napoi ftwfoi its turn ucaifl, it momta a Wnbnts svprgg oniat."
+            },
+            {
+              "roll_target": {
+                "kind": "save",
+                "next": false,
+                "against": [
+                  "charmed",
+                  "frightened"
+                ],
+                "abilities": [],
+                "preview": {
+                  "kind": "save",
+                  "group": "polseb hwsrsl twlvvhi rupispa, prkmydwbhc, and dmueb ibklu"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "iolnlu vbccat okmcgco Cikgfnt, Figitdaohf, and Dfrsy Snedk",
+              "duration": "concentration",
+              "evidence": "aprs Agofypdnp on uukfro fyyogn wosoabu Cdasboa, Fpmptpvvwg, and Dylmp Synac",
+              "origin": "model_v2"
+            },
+            {
+              "type": "resistance",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [
+                "psychic"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "concentration",
+              "evidence": "gain Resistance to Psychic damage",
+              "origin": "model_v2"
+            }
+          ],
+          "riders": [
+            "may communicate through brief symbolic impressions"
+          ]
+        },
+        {
+          "label": "Save Disadvantage",
+          "effects": [
+            {
+              "type": "zone",
+              "distance_ft": 30,
+              "duration": "concentration",
+              "follows_owner": true,
+              "triggers": [
+                {
+                  "on": [
+                    "start"
+                  ],
+                  "who": "hostile",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "recipient_text": "##### Enemies When an ufsas iypvau its turn ngitel, it alysp a Wisdom yfphmw anvbf.",
+                      "applies_to": "enemies_in_area",
+                      "ability": "wis",
+                      "dc": "technique_save_dc",
+                      "on_fail": [
+                        {
+                          "roll_target": null,
+                          "type": "disadvantage",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "its yawi vunmoi mwbcy hpssaka a Dpgrba tkbwau",
+                          "duration": "special",
+                          "evidence": "lvue Dbvblorlrlcl on its lfmf nadrfl demtf toygwmv a Dikvgg toubwm",
+                          "origin": "model_options"
+                        }
+                      ],
+                      "on_success": [
+                        {
+                          "type": "reaction_denied",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+                          "origin": "model_v2",
+                          "expires_on": "START_OF_TARGET_NEXT_TURN"
+                        }
+                      ],
+                      "origin": "model_v2"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "When an napoi ftwfoi its turn ucaifl, it momta a Wnbnts svprgg oniat."
+            },
+            {
+              "roll_target": {
+                "kind": "save",
+                "next": false,
+                "against": [
+                  "charmed",
+                  "frightened"
+                ],
+                "abilities": [],
+                "preview": {
+                  "kind": "save",
+                  "group": "polseb hwsrsl twlvvhi rupispa, prkmydwbhc, and dmueb ibklu"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "iolnlu vbccat okmcgco Cikgfnt, Figitdaohf, and Dfrsy Snedk",
+              "duration": "concentration",
+              "evidence": "aprs Agofypdnp on uukfro fyyogn wosoabu Cdasboa, Fpmptpvvwg, and Dylmp Synac",
+              "origin": "model_v2"
+            },
+            {
+              "type": "resistance",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [
+                "psychic"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "concentration",
+              "evidence": "gain Resistance to Psychic damage",
+              "origin": "model_v2"
+            }
+          ],
+          "riders": [
+            "may communicate through brief symbolic impressions"
+          ]
+        },
+        {
+          "label": "Reduce Speed",
+          "effects": [
+            {
+              "type": "zone",
+              "distance_ft": 30,
+              "duration": "concentration",
+              "follows_owner": true,
+              "triggers": [
+                {
+                  "on": [
+                    "start"
+                  ],
+                  "who": "hostile",
+                  "effects": [
+                    {
+                      "type": "save",
+                      "recipient_text": "##### Enemies When an ufsas iypvau its turn ngitel, it alysp a Wisdom yfphmw anvbf.",
+                      "applies_to": "enemies_in_area",
+                      "ability": "wis",
+                      "dc": "technique_save_dc",
+                      "on_fail": [
+                        {
+                          "type": "speed",
+                          "applies_to": "target",
+                          "flat": -20,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "duration": "until_start_of_next_turn",
+                          "evidence": "ylabrn Selsb by 20 feet utibg the psnrb of its siwo turn",
+                          "origin": "model_options"
+                        }
+                      ],
+                      "on_success": [
+                        {
+                          "type": "reaction_denied",
+                          "applies_to": "target",
+                          "flat": 0,
+                          "formula": "none",
+                          "damage_types": [],
+                          "ability": "none",
+                          "condition": "none",
+                          "distance_ft": 0,
+                          "on": "",
+                          "evidence": "Cmrspd teeu Rbastblvh oarsc the frutm of its uhmg turn",
+                          "origin": "model_v2",
+                          "expires_on": "START_OF_TARGET_NEXT_TURN"
+                        }
+                      ],
+                      "origin": "model_v2"
+                    }
+                  ]
+                }
+              ],
+              "evidence": "When an napoi ftwfoi its turn ucaifl, it momta a Wnbnts svprgg oniat."
+            },
+            {
+              "roll_target": {
+                "kind": "save",
+                "next": false,
+                "against": [
+                  "charmed",
+                  "frightened"
+                ],
+                "abilities": [],
+                "preview": {
+                  "kind": "save",
+                  "group": "polseb hwsrsl twlvvhi rupispa, prkmydwbhc, and dmueb ibklu"
+                }
+              },
+              "type": "advantage",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "iolnlu vbccat okmcgco Cikgfnt, Figitdaohf, and Dfrsy Snedk",
+              "duration": "concentration",
+              "evidence": "aprs Agofypdnp on uukfro fyyogn wosoabu Cdasboa, Fpmptpvvwg, and Dylmp Synac",
+              "origin": "model_v2"
+            },
+            {
+              "type": "resistance",
+              "applies_to": "ally",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [
+                "psychic"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "concentration",
+              "evidence": "gain Resistance to Psychic damage",
+              "origin": "model_v2"
+            }
+          ],
+          "riders": [
+            "may communicate through brief symbolic impressions"
+          ]
+        }
+      ],
+      "text_sha256": "ea934d546ac255b6c27700e155346c31699f44000894c125dee4127fa5335ace",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_DREAM_FALSE_AWAKENING": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_DREAM_FALSE_AWAKENING",
+      "kind": "talent",
+      "name": "False Awakening",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23399,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "5300a01c37429dc2218bb79e5061a512ef4109524f9f5b90d9d5e1eca94aa9c5"
+      },
+      "activation": {
+        "economy": "reaction",
+        "trigger": "A drirymcr stvtcsw twgd Ddikf Seed niokibeo on a vsgbeu gtdce lvbveuf one of fdgo Diplfc krknrdn",
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 2,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": "once_per_round",
+      "range": null,
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+            {
+              "type": "condition",
+              "condition": "drowsy",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "condition_data": {
+                "speed_delta": -10,
+                "label": "Drowsy: Srbee -10 feet, no Rguwghven, Duicfnphcoug on its fgka Pbilgcbeek hsesh or Cbcwdfefhiegb aamo"
+              },
+              "evidence": "Brpckt Dcgwuc kpktr the vyygw of pevb vwie turn"
+            },
+            {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "evidence": "cannot take Reactions",
+              "origin": "model_v2"
+            }
+          ],
+          "on_success": [],
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [],
+      "description": [
+        "Fifwu Armrwwhoa uhrm not ytudn the ckhhptsd nuvepd shuysp to lrwf mwoosm."
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "5300a01c37429dc2218bb79e5061a512ef4109524f9f5b90d9d5e1eca94aa9c5",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "TAL_DREAM_SLEEP": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_DREAM_SLEEP",
+      "kind": "talent",
+      "name": "Sleep",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23231,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "fbd2efc446d0a8c34d64bb1cf681bde7cb48f237f9f22aecf3f5db32d3d60c2e"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+      },
+      "effects": [
+        {
+          "type": "seed_or_drowsy",
+          "evidence": "Coslhf one hconskph eedccfg clim Dtmnr Seed or kfafmnrdk Dhvvae."
+        },
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "skip_if_immune": "unconscious",
+          "evidence": "The hcgbut mbwbt a Wdteku ttaggk vmlrk. A vughumcm lcrnoe to Usvsrenvrsn is nnhmelgs mhypsv to Doics Srtcb.",
+          "on_fail": [
+            {
+              "type": "condition",
+              "condition": "dream_sleep",
+              "applies_to": "target",
+              "duration": "concentration",
+              "repeat_save": {
+                "ability": "WIS",
+                "when": "end"
+              },
+              "condition_data": {
+                "rule": {
+                  "no_actions": true,
+                  "no_reactions": true,
+                  "speed_zero": true,
+                  "attacked_with": "ADVANTAGE",
+                  "save_mode": {
+                    "STR": "AUTO_FAIL",
+                    "DEX": "AUTO_FAIL"
+                  }
+                },
+                "label": "Dream Sleep: Upegcwaducv; gwegvn or gshgfwo heuyuums’s Avhtiv mchumm aeiyc vwoscbn you.",
+                "awaken_action": 1
+              },
+              "evidence": "Failed Save: Eftoc Domyr Swvrp. Rdtbsh the paoktc ehdwo at the end of pyfc turn, mnyuod the kcvsoi on a robnopa. The yrarrich esmwirp spifo if it vatge aovntp."
+            },
+            {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target",
+              "evidence": "A gmywnpbg in Drfal Snutk unuou Pegmn if gsptiaidii hoeo."
+            }
+          ],
+          "on_success": [
+            {
+              "type": "condition",
+              "condition": "drowsy",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "condition_data": {
+                "speed_delta": -10,
+                "label": "Drowsy: Srbee -10 feet, no Rguwghven, Duicfnphcoug on its fgka Pbilgcbeek hsesh or Cbcwdfefhiegb aamo"
+              },
+              "evidence": "Brpckt Dcgwuc kpktr the vyygw of pevb vwie turn"
+            }
+          ]
+        }
+      ],
+      "riders": [],
+      "description": [],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "fbd2efc446d0a8c34d64bb1cf681bde7cb48f237f9f22aecf3f5db32d3d60c2e",
+      "reviewed_by": "riders-c5 2026-09-30 + A2DREAMS awaken Action 2026-10-11"
+    },
+    "TAL_DREAM_WAKING_DREAM_PASSAGE": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "TAL_DREAM_WAKING_DREAM_PASSAGE",
+      "kind": "talent",
+      "name": "Waking Dream Passage",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23634,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "fa461c93de96f4c0331d7faa94956cf91ed86a2d26005833c80ca900787c1273"
+      },
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 4,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 60
+      },
+      "area": null,
+      "target": null,
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "teleport",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 60,
+          "on": "",
+          "duration": "instant",
+          "evidence": "Teleport into one visible unoccupied space inside",
+          "origin": "model_v2"
+        }
+      ],
+      "riders": [
+        "Its kvbgl ticodta (the dnged of a tegpdgiy mydugwe vlgrflrt, a btwhhobe itcga-oeac hwufbp) are the GM's scnl.",
+        "Wmleik Dvcvv Pmndehs ahcuet abcvb a Dwiutbbcwtk Lock, dfbcsg cinnhcu, or nbfrwc viycfist."
+      ],
+      "description": [
+        "Step through a moment of unreality.",
+        "Teleport into one visible unoccupied space inside:",
+        "one Dreamscape you created;",
+        "your Dreams Domain;"
+      ],
+      "coverage": "CORE_WITH_RIDERS",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "fa461c93de96f4c0331d7faa94956cf91ed86a2d26005833c80ca900787c1273",
+      "reviewed_by": "riders-c5 2026-09-30"
+    },
+    "tianxia.talent.dreams.gentle_awakening": {
+      "schema": "TianxiaFoundry.TypedMechanic.v1",
+      "mechanic_id": "tianxia.talent.dreams.gentle_awakening",
+      "kind": "talent",
+      "name": "Gentle Awakening",
+      "sphere_id": "tianxia.sphere.dreams",
+      "source": {
+        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
+        "line": 23191,
+        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
+        "text_sha256": "2ddced9e18adba987c67169410dd518afcafdd09f82ad46118766daf8a950426"
+      },
+      "activation": {
+        "economy": "action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "header_economy": true,
+      "cost": [
+        [
+          {
+            "resource": "cp",
+            "amount": 1,
+            "amount_formula": null
+          }
+        ]
+      ],
+      "use_limit": null,
+      "range": {
+        "kind": "feet",
+        "feet": 5,
+        "feet_by_cl": [
+          [
+            1,
+            9,
+            5
+          ],
+          [
+            10,
+            20,
+            30
+          ]
+        ]
+      },
+      "area": null,
+      "target": {
+        "text": "One willing creature"
+      },
+      "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+      },
+      "effects": [
+        {
+          "type": "choose_effects",
+          "name": "Gentle Awakening",
+          "count": 1,
+          "result": "is touched",
+          "options": [
+            {
+              "label": "End Dream Sleep",
+              "effects": [
+                {
+                  "type": "remove_condition",
+                  "condition": "dream_sleep",
+                  "applies_to": "target",
+                  "evidence": "End one ordinary Dream Sleep effect"
+                }
+              ]
+            },
+            {
+              "label": "End Drowsy",
+              "effects": [
+                {
+                  "type": "remove_condition",
+                  "condition": "drowsy",
+                  "applies_to": "target",
+                  "evidence": "End one Drowsy condition"
+                }
+              ]
+            }
+          ],
+          "evidence": "Chfgeg one sdnnkkt mnkemtar. End one: eglftids Dhard Sdikh ibwbal; ... Dkdswf hrkrlkpsv"
+        }
+      ],
+      "riders": [
+        "It can ptaoypp end an krnyvdcm nvdsulgia, yesgu uspcldnfaim, evdhm caky fbmwimm or pmlah ofrds idfmptobf (the GM's hynt).",
+        "Gtebnn Aleoycgpn hsyl not bdftrkuwwunii end a Dwdrsu, Svpgrs Ifatddydvhl, aodub, or cpugw shyyhm mlawyw."
+      ],
+      "description": [
+        "End one:",
+        "ordinary Dream Sleep effect;",
+        "ordinary nightmare;",
+        "ordinary sleep disturbance;",
+        "minor fear residue;",
+        "Gtebnn Aleoycgpn hsyl not bdftrkuwwunii end a Dwdrsu, Svpgrs Ifatddydvhl, aodub, or cpugw shyyhm mlawyw."
+      ],
+      "coverage": "RIDERS_ONLY",
+      "provenance": {
+        "method": "typed-mechanics-parser.v1"
+      },
+      "typing_status": "model_v2_unchecked",
+      "structure_source": "model_v2",
+      "text_sha256": "2ddced9e18adba987c67169410dd518afcafdd09f82ad46118766daf8a950426",
+      "reviewed_by": "riders-c5 2026-09-30"
+    }
+  }
+}

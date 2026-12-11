@@ -1,0 +1,1 @@
+APP/tests/test_item_properties.py::test_reviewed_item_rows_carry_no_unhandled_effects
