@@ -1,0 +1,2 @@
+APP/tests/sol217_wall_runs.test.mjs
+APP/tests/sol219_roofs.test.mjs
