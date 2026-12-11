@@ -1,0 +1,1 @@
+APP/tests/test_tabletop_fog_blinded.py::test_blinded_viewer_has_no_ordinary_fog_vision
