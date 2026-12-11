@@ -1,0 +1,1 @@
+APP/tests/test_bible_entries.py::test_every_mechanic_source_path_exists_or_is_allowlisted
