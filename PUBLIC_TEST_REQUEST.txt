@@ -1,0 +1,2 @@
+APP/tests/test_menuspeed6_queries.py::test_movement_speed_checked_once_per_origin_and_revision
+APP/tests/test_tabletop_event_sync.py
