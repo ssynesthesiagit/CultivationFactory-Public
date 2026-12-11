@@ -1,0 +1,1 @@
+APP/tests/test_typed_executor.py::test_an_origin_choice_row_offers_marked_creatures_as_starting_points
