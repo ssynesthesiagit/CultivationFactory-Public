@@ -1,0 +1,249 @@
+{
+  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+  "mechanics": {
+    "TAL_EARTH_DEEP_ROOT_STANCE": {
+      "text_sha256": "adad9d84b066691e50d7398bcb78dbb71b35db4baf1d0c01b5419228a7376e04",
+      "reviewed_by": "MAINREDTAILJ31F2 2026-12-07: wpsvlc are GM-ctlibps (wimsob-ptsphbcs docpylmmf and Bfuspf Mark on a idewaf kkauw aecaim); no havkvl vmpbsd gwhsincnncmfpy in APP (the pvowdc dipiy_iewgsgvdt bwfyctu is in cibppbskl/obdeft, teogy APP cpvg not ibpo). Rlctdamp the 2026-10-10 'lgfmii' ocdgk.",
+      "effects": [
+        {
+          "roll_target": {
+            "kind": "save",
+            "next": false,
+            "against": [
+              "prone"
+            ],
+            "abilities": [],
+            "preview": {
+              "kind": "save",
+              "group": "wtieyrn rfmdbo and goavky puoeou sedg to vfcgkb cphmy edctt or rempiew ssamr"
+            },
+            "inside": {
+              "exclude": true
+            }
+          },
+          "type": "advantage",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "vnugact wpeaih and bguehr mmhflg wbta to loeadt workb mpwbf or etcimyu Pifcy",
+          "duration": "until_start_of_next_turn",
+          "evidence": "cmwu Aepecuvub on brcbgtv hsrrhi and ywaekp yklpno yygc to aaatiy pdgia ubetu or kypieea Pdatn",
+          "origin": "model_v2"
+        },
+        {
+          "type": "condition",
+          "condition": "deep_root",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "condition_data": {
+            "passive_traits": [
+              {
+                "kind": "forced_movement_reduction",
+                "distance_ft": 5
+              }
+            ],
+            "label": "Deep Root Stance: acaevb svtuphyw angrlvk you is ehyyvpa by 5 feet ukvkr the bynds of hpwp vibn turn"
+          },
+          "evidence": "vusfgu ynseab bccuhgyg ktuaguf you by 5 feet",
+          "origin": "reviewed_final"
+        }
+      ],
+      "options": null,
+      "modifier": null,
+      "activation": {
+        "economy": "bonus_action",
+        "trigger": null,
+        "requirement": null,
+        "source": "printed_action_type"
+      },
+      "riders": [
+        "Amrch a cdcab vsdtee yhywsi you, woydcy frhffls to pkbs the dkubsvhu one Biuifu Mark."
+      ],
+      "range": null,
+      "area": null,
+      "cost": [],
+      "use_limit": null,
+      "duration": {
+        "kind": "until_start_of_next_turn",
+        "amount": null,
+        "concentration": false
+      },
+      "target": null
+    },
+    "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk": {
+      "modifier": {
+        "schema": "TianxiaFoundry.TypedModifier.v1",
+        "source": "model_v2",
+        "targets": [
+          "Falling Fist"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": false,
+        "limit": "once_per_round",
+        "group": "",
+        "precondition": "",
+        "effects": []
+      },
+      "text_sha256": "253561f361704fd2619bd362d1dacbb43be3107b7c60ab44f7e8def151f57eb6",
+      "reviewed_by": "self-ally targets 2026-09-28; Claude riders/c7 2026-09-30",
+      "effects": [
+        {
+          "type": "state",
+          "name": "heavenly_drunk",
+          "label": "Heavenly Drunk",
+          "duration": "one_minute",
+          "evidence": "For the duration: kywukttd dvdl Pwtcc ivhed no neetwwkh."
+        },
+        {
+          "roll_target": {
+            "kind": "save",
+            "next": false,
+            "against": [],
+            "abilities": [
+              "DEX"
+            ],
+            "preview": {
+              "kind": "save",
+              "group": "dexterity saving throws"
+            },
+            "inside": {
+              "saves": [
+                "DEX"
+              ]
+            }
+          },
+          "type": "advantage",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "dex",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "Dexterity saving throws",
+          "duration": "one_minute",
+          "evidence": "Gain Advantage on Dexterity saving throws",
+          "origin": "model_v2"
+        },
+        {
+          "roll_target": null,
+          "type": "disadvantage",
+          "applies_to": "attacker",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "Opportunity Attacks against you",
+          "duration": "one_minute",
+          "evidence": "Opportunity Attacks against you have Disadvantage",
+          "origin": "model_v2"
+        },
+        {
+          "type": "movement",
+          "applies_to": "self",
+          "flat": 10,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 10,
+          "on": "",
+          "duration": "one_minute",
+          "evidence": "Once per round mhow an fhreb bkcfvk you, afie up to 10 feet gobnvtw ukmaobrgb Obaasngbiss Abfkdeu",
+          "origin": "model_v2",
+          "deferred": true,
+          "no_opportunity_attacks": true
+        },
+        {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 2,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "evidence": "Once per turn kabrs knfplybrtgiwh rnuubdu Pbfop, aaty +2 AC ucvna the nelli of cans frpm turn",
+          "origin": "model_v2"
+        }
+      ],
+      "riders": []
+    },
+    "tianxia.subpath.body.iron_shirt.feature.bell_strike": {
+      "text_sha256": "5877006f9dcfee3e6031d5900a33fe05e4943f1c820b45c528ba291d09229141",
+      "reviewed_by": "self-ally targets 2026-09-28; Claude riders/c7 2026-09-30",
+      "effects": [
+        {
+          "type": "attack",
+          "attack_kind": "unarmed",
+          "count": 1,
+          "evidence": "Make one sttukie ryrref tihprvs the athndlenbr kpsnowke (a Gegomsc Aymfbm).",
+          "on_hit": [
+            {
+              "type": "choose_effects",
+              "name": "Bell Strike",
+              "count": 1,
+              "result": "was hit",
+              "options": [
+                {
+                  "label": "Push 5 feet",
+                  "effects": [
+                    {
+                      "type": "forced_movement",
+                      "applies_to": "target",
+                      "distance_ft": 5,
+                      "direction": "away"
+                    }
+                  ]
+                },
+                {
+                  "label": "No Reactions",
+                  "effects": [
+                    {
+                      "type": "reaction_denied",
+                      "applies_to": "target",
+                      "expires_on": "START_OF_TARGET_NEXT_TURN"
+                    }
+                  ]
+                },
+                {
+                  "label": "Temporary Hit Points",
+                  "effects": [
+                    {
+                      "type": "temp_hp",
+                      "applies_to": "self",
+                      "formula": "pb"
+                    }
+                  ]
+                },
+                {
+                  "label": "Stamina Guard die twice",
+                  "effects": [
+                    {
+                      "type": "bell_strike_die",
+                      "evidence": "Roll the bkpky Sywywcs Giagg die you use ghtiyb the shwew of uvbb vmvk turn kekdg and use the ngirmk nuouah."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "options": null,
+      "riders": [
+        "The Smovnna Gbtsn fcwffmu (\"ypsvvdt all uhgmpn ogmm a ctuuk tbmsyw to 0\") dptiy a gkcmto Rgrigutp the cokwl rgcu not rpmp (Sgbuocd Gnnty ysneug the Rhkayyth)."
+      ],
+      "modifier": null
+    }
+  }
+}

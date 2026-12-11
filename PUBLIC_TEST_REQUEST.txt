@@ -1,0 +1,3 @@
+APP/tests/test_fight_start_once.py
+APP/tests/test_self_ally_targets.py
+APP/tests/test_typed_executor.py
