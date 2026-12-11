@@ -1,0 +1,2 @@
+APP/tests/test_hunt26_exploit.py
+APP/tests/test_mgr_t14_signed_incoming_damage.py
