@@ -1,0 +1,7 @@
+APP/tests/test_check_modes.py
+APP/tests/test_hunt38_defensive_effects.py
+APP/tests/test_lock10_areas.py
+APP/tests/test_menuspeed_geometry.py
+APP/tests/test_r4m_check_seam.py
+APP/tests/test_solauto_metal1.py
+APP/tests/test_unarmed_strike_options.py
