@@ -1,0 +1,4 @@
+APP/tests/sol217_wall_runs.test.mjs
+APP/tests/sol219_roofs.test.mjs
+APP/tests/test_map_materials.py
+APP/tests/test_mapart2_round2.py
