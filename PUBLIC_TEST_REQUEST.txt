@@ -1,0 +1,1 @@
+APP/tests/test_self_ally_targets.py
