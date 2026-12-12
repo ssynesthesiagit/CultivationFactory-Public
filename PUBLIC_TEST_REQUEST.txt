@@ -1,0 +1,4 @@
+APP/tests/test_auto_martial.py
+APP/tests/test_forged_expiry.py
+APP/tests/test_hunt74_support.py
+APP/tests/test_sol90_magical_suppression.py
