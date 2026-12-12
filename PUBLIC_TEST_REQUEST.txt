@@ -1,0 +1,1 @@
+APP/tests/test_roof_movement.py::test_owned_sure_grip_compiles_one_climb_capability_row_and_advantage_after_reload[False]
