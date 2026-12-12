@@ -1,0 +1,5 @@
+APP/tests/test_aisteponce1_picker_root_bind.py
+APP/tests/test_fog_altitude.py
+APP/tests/test_menuspeed3_review.py
+APP/tests/test_speedseam1_one_session.py
+APP/tests/test_wind_lash_scatter.py
