@@ -1,0 +1,1 @@
+APP/tests/test_trigger_readings.py::test_every_unsupported_reaction_has_a_reading_tied_to_its_current_trigger
