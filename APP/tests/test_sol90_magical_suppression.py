@@ -1,0 +1,119 @@
+"""SOL90: explicit magic classification, real table commits, and legacy opt-out.
+
+Fixture suppressors opt into magical_only to exercise the general seam without
+inventing a magical-only restriction for Lattice Unraveling's printed rules.
+"""
+from types import SimpleNamespace
+
+import pytest
+
+from combat import zone_sources
+from combat.canonical import canonical_sha256
+from combat.ext import area_suppression
+from combat.gate5_service import CombatService
+from tests.h1_support import ROOT, mechanics
+from tests.r1i_service_support import OWNER, FOE, fixture
+
+LATTICE = 'TAL_UNMAKING_LATTICE_UNRAVELING'
+WALL = 'TAL_MAGMA_LAVA_WALL'
+NEEDLES = ['TAL_FENCING_EMPTY_HAND_OPEN_MERIDIAN', 'TAL_FENCING_SHADOW_STRIKE', 'TAL_FENCING_SOUL_STRIKE']
+
+
+def fresh(tmp_path, mid):
+    session = CombatService(ROOT, tmp_path)._load_session(mid)
+    assert session.verify()['status'] == 'PASS'
+    assert session.mechanical.replay()['status'] == 'PASS'
+    return session.engine
+
+
+@pytest.mark.parametrize('classification', ['magical', 'mundane', 'legacy'])
+def test_magical_area_eligibility_and_suppression_survive_table_reload(tmp_path, classification):
+    def setup(bundles):
+        for bundle in bundles:
+            for action in bundle['action_catalog']:
+                typed = action['parameters'].get('typed') or {}
+                for row in typed.get('effects') or []:
+                    if row.get('type') == 'suppress_area':
+                        row['magical_only'] = True
+                        row.pop('check', None)  # eligibility and expiry, independent of check luck
+                if typed.get('source') == WALL:
+                    profile = typed['zone_spec']['source_profile']
+                    if classification == 'mundane':
+                        profile['mundane'] = 1
+                    elif classification == 'legacy':
+                        profile.pop('mundane', None)
+            bundle.pop('bundle_sha256', None)
+            bundle['bundle_sha256'] = canonical_sha256(bundle)
+
+    combat, table, mid, send, commit = fixture(tmp_path, [LATTICE], foe_talents=[WALL],
+        positions={OWNER: {'x': 3, 'y': 6}, FOE: {'x': 14, 'y': 6},
+                   'actor:factory.r1i-second': {'x': 16, 'y': 10}}, bundle_transform=setup)
+
+    def turn(actor):
+        while table.state(mid)['menu']['actor_id'] != actor:
+            commit(table.state(mid)['menu']['end_turn'])
+
+    def cell_candidate(name, at):
+        return next(c for c in combat._load_session(mid).engine.legal_candidates()
+                    if c.display_name.startswith(name) and c.destination is not None
+                    and (c.destination.x, c.destination.y) == at)
+
+    turn(FOE)
+    commit(cell_candidate('Lava Wall', (8, 5)).candidate_id)
+    turn(OWNER)
+    engine = fresh(tmp_path, mid)
+    wall = next(z for z in engine.state.zones.values() if z.owner_id == FOE)
+    assert area_suppression.magical(wall) is {'magical': True, 'mundane': False, 'legacy': None}[classification]
+    original = wall.model_dump(mode='json')
+    action = next(a for a in engine.action_catalog.values()
+                  if a.owner_id == OWNER and a.parameters.get('typed', {}).get('source') == LATTICE)
+    probe = SimpleNamespace(destination=wall.affected_cells[0])
+    assert area_suppression.only_where_something_is(engine, engine.state.actors[OWNER], probe, action) is (classification == 'magical')
+    assert area_suppression.ai_only_against_foes(engine, engine.state.actors[OWNER], probe, action) is (classification == 'magical')
+    available = [c for c in engine.legal_candidates() if c.display_name.startswith('Lattice Unraveling')]
+    if classification != 'magical':
+        assert not available
+        assert area_suppression.areas_at(engine, wall.affected_cells[0])
+        assert not area_suppression.areas_at(engine, wall.affected_cells[0], magical_only=True)
+        return
+    chosen = available[0]
+    commit(chosen.candidate_id)
+    engine = fresh(tmp_path, mid)
+    suppressed = engine.state.zones[wall.zone_id]
+    assert not suppressed.affected_cells and area_suppression.suppressed(suppressed)
+    assert suppressed.trigger_profile['source_profile']['mundane'] == 0
+    assert type(suppressed.trigger_profile['source_profile']['mundane']) is int
+    commit(table.state(mid)['menu']['end_turn'])
+    turn(OWNER)
+    restored = fresh(tmp_path, mid).state.zones[wall.zone_id]
+    assert restored.model_dump(mode='json') == original
+
+
+@pytest.mark.parametrize('rows,expected', [
+    ([{'type': 'zone', 'mundane': False}], True),
+    ([{'type': 'zone', 'mundane': True}], False),
+    ([{'type': 'zone'}], None),
+    ([{'type': 'zone', 'mundane': False}, {'type': 'zone', 'mundane': True}], None),
+    ([{'type': 'zone', 'mundane': False}, {'type': 'zone'}], None),
+])
+def test_zone_magic_is_explicit_and_unanimous_never_inferred_from_fire_flavour(rows, expected):
+    typed = {'sphere': 'tianxia.sphere.fire', 'effects': rows}
+    profile = zone_sources.compile_profile(typed, {}, {})
+    zone = SimpleNamespace(trigger_profile={'source_profile': profile, 'visual': {'material': 'fire'}})
+    assert area_suppression.magical(zone) is expected
+    if expected is None:
+        assert 'mundane' not in profile
+
+
+def test_three_gm_classification_riders_are_replaced_by_explicit_typed_flags():
+    for ability in NEEDLES:
+        row = mechanics()[ability]
+        assert all(effect['mundane'] is False for effect in row['effects'])
+        assert not any('for the GM' in rider for rider in row['riders'])
+
+
+def test_nested_classification_can_override_parent_and_action_defaults():
+    assert zone_sources.mundane_rows([{'type': 'save', 'on_fail': [{'type': 'condition'}]}], False) is False
+    assert zone_sources.mundane_rows([{'type': 'save', 'mundane': False,
+                                      'on_fail': [{'type': 'condition', 'mundane': True}]}]) is None
+    assert zone_sources.mundane_rows([{'type': 'condition', 'mundane': 'false'}]) is None
