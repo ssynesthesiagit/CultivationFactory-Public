@@ -1,0 +1,6 @@
+APP/tests/test_sol175_search.py
+APP/tests/test_solauto_spirit_violent_ghost.py
+APP/tests/test_tabletop_event_sync.py
+APP/tests/test_tabletop_hunt6.py
+APP/tests/test_tabletop_hunt6_disaster.py
+APP/tests/test_tabletop_hunt6_seal.py
