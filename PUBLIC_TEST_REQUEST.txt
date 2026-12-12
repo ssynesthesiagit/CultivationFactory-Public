@@ -1,0 +1,4 @@
+APP/tests/test_door_interaction.py
+APP/tests/test_sol201_shared_squares.py
+APP/tests/test_sol69_objects.py
+APP/tests/test_sysv2_objects.py

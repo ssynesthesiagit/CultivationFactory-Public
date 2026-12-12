@@ -1,0 +1,563 @@
+"""One evented free-interaction budget shared by ordinary doors and weapon grabs.
+
+The existing once-per-turn receipt is an integer and replays through the reducer;
+the existing turn-start reset removes it. No state changes until a consumer claims it.
+"""
+
+from __future__ import annotations
+
+from itertools import product
+
+from .history_feed import note
+from .object_rules import label, simple_door_state
+
+SCOPE = 'system:object_interaction'
+FLAG = 'once_per_turn:' + SCOPE
+
+
+def used(actor):
+    """Whether this actor has spent its free object interaction this turn."""
+    return actor.turn_flags.get(FLAG) == actor.turns_started
+
+
+def claim(engine, actor, source):
+    """Record the same persisted receipt regardless of which interaction used it."""
+    if used(actor):
+        raise ValueError('Your free object interaction has already been used this turn.')
+    actor.turn_flags[FLAG] = int(actor.turns_started)
+    engine._append_event('ONCE_PER_TURN_CLAIMED', source, actor_id=actor.entity_id,
+                         payload={'scope': SCOPE, 'turns_started': int(actor.turns_started)})
+
+
+
+def install_doors(engine):
+    from .gate2_runtime_models import ActionDefinition
+    rows = (getattr(engine, 'battlefield_document', None) or {}).get('map_objects') or []
+    if not any(simple_door_state(row) is not None for row in rows):
+        return
+    for operation, payment in product(('open', 'close'), ('free', 'utilize')):
+        source = f'system:door.{operation}.{payment}'
+        engine.action_catalog[source] = ActionDefinition(
+            source_definition_id=source,
+            display_name=f'{operation.title()} Door ({"free interaction" if payment == "free" else "Utilize action"})',
+            owner_id='*', economy='NONE' if payment == 'free' else 'ACTION',
+            resolution_kind='TYPED', target_kind='OBJECT', range_ft=5,
+            parameters={'door_interaction': operation, 'door_payment': payment, 'player_only': True,
+                        # Match-start catalog entries bypass the compiler's owned-builder seal.
+                        'free_primary': payment == 'free',
+                        'description': f'{operation.title()} an unlocked, unstuck door within 5 feet. '
+                        + ('Uses your one free object interaction this turn.' if payment == 'free'
+                           else 'Uses your Action because your free object interaction is already used.')})
+
+
+def offer_doors(engine, actor):
+    return [source for source in ('system:door.open.free', 'system:door.close.free',
+                                 'system:door.open.utilize', 'system:door.close.utilize')
+            if source in engine.action_catalog and door_targets(engine, actor, engine.action_catalog[source])]
+
+
+def describe_door(action):
+    params = action.get('parameters') or {}
+    return params.get('description') if params.get('door_interaction') else None
+
+
+def door_targets(engine, actor, action):
+    params = action.parameters or {}
+    operation = params.get('door_interaction')
+    if not operation:
+        return []
+    if used(actor) != (params['door_payment'] == 'utilize'):
+        return []
+    result = []
+    for obj in engine.state.objects.values():
+        state = simple_door_state(obj.component or {})
+        if (state is None or obj.destroyed or state['door_locked'] or state['door_jammed']
+                or bool(state['door_open']) == (operation == 'open')
+                or (operation == 'close' and closing_blocked(engine, obj))):
+            continue
+        result.append(obj.object_id)
+    return result
+
+
+def interact(engine, actor, action, obj, candidate, intent):
+    params = action.parameters or {}
+    if not params.get('door_interaction'):
+        return None
+    if obj.object_id not in door_targets(engine, actor, action):
+        raise ValueError('This door interaction is no longer available.')
+    opening = params['door_interaction'] == 'open'
+    change_door(engine, actor, obj, opening, action.source_definition_id)
+    if params['door_payment'] == 'free':
+        claim(engine, actor, action.source_definition_id)
+    note(engine, action.source_definition_id, actor,
+         f'{actor.display_name} {"opens" if opening else "closes"} {label(obj)} '
+         f'using {"their free object interaction" if params["door_payment"] == "free" else "their Utilize action"}.',
+         targets=(obj.object_id,))
+    return True
+
+
+def closing_blocked(engine, obj):
+    """A closing door must not occupy a creature or another standing object."""
+    from .object_geometry import target_cells
+    cells = {(p.x, p.y) for p in target_cells(engine, obj)}
+    return (any(cells.intersection(engine.grid.footprint_cells(a.position, engine._footprint(a)))
+                for a in engine.state.actors.values() if a.active)
+            or any(cells.intersection((p.x, p.y) for p in target_cells(engine, other))
+                   and (obj.position.z == other.position.z
+                        or (obj.position.z * 5 < other.position.z * 5 + (other.height_ft or 5)
+                            and other.position.z * 5 < obj.position.z * 5 + (obj.height_ft or 5)))
+                   for other in engine.state.objects.values()
+                   if other.object_id != obj.object_id and not other.destroyed))
+
+
+def change_door(engine, actor, obj, opening, source):
+    """Event the integer door state and immediately rebuild movement/sight/effect blockers."""
+    from . import zones
+    state = simple_door_state(obj.component or {})
+    if state is None or obj.destroyed:
+        raise ValueError("This is not a simple door.")
+    if state['door_locked']:
+        raise ValueError("Locked: this door cannot be opened or closed by simple interaction.")
+    if state['door_jammed']:
+        raise ValueError("Stuck: this door cannot be opened or closed by simple interaction.")
+    if not opening and closing_blocked(engine, obj):
+        raise ValueError("There is no space to close this door: a creature or object is in the opening.")
+    component = {**obj.component, 'door_open': int(opening), 'blocks': not opening}
+    engine._update_object(obj.model_copy(update={'component': component}), source, actor.entity_id)
+    zones.sync_walls(engine)
+
+
+"""Shared sealed object properties: inspection evidence and removable afflictions.
+
+Consumers: objects.seed and tabletop map normalization use map_object_components;
+talismans' Read the Script uses the shared evidence/learn helpers, and
+talisman_preparation.library_read_mode uses evidence for its family check.
+Purifying Talisman uses the generic
+remove_object_affliction typed effect. Future readers/cleansers use these same
+hooks and effects, not a second object store. All mutations use OBJECT_UPDATED.
+
+Map input properties.inspection={kind,dc?,facts:{key:string|integer},...} records world
+evidence, never a player's desired answer. Additional inspection fields remain
+private and are not automatically revealed. afflictions={id:{kind,grade,...}}
+records independent contaminants/curses/etc. Missing metadata means unknown,
+not a fabricated clean object. JSON values are strings, integers, lists/dicts.
+Learned facts use information_results' private, owner-only replay journal.
+"""
+from copy import deepcopy
+
+
+
+def _json_value(value):
+    if type(value) in (int, str):
+        return True
+    if isinstance(value, list):
+        return all(_json_value(v) for v in value)
+    return isinstance(value, dict) and all(isinstance(k, str) and _json_value(v) for k, v in value.items())
+
+
+def properties(engine, row):
+    row = row.get("properties") or {}
+    if not isinstance(row, dict):
+        raise ValueError("object properties must be a dictionary")
+    out = {}
+    for key in ("inspection", "afflictions"):
+        if key not in row:
+            continue
+        value = row[key]
+        if not isinstance(value, dict) or not _json_value(value):
+            raise ValueError(key + " requires string/integer JSON object properties")
+        if key == "inspection":
+            if not isinstance(value.get("kind"), str) or not isinstance(value.get("facts"), dict):
+                raise ValueError("inspection requires kind and facts")
+            if "dc" in value and (type(value["dc"]) is not int or value["dc"] < 0):
+                raise ValueError("inspection dc must be a nonnegative integer")
+            if "proficiencies" in value and (not isinstance(value["proficiencies"], list)
+                    or any(not isinstance(v, str) or not v for v in value["proficiencies"])):
+                raise ValueError("inspection proficiencies must name relevant checks")
+            if any(type(v) not in (str, int) for v in value["facts"].values()):
+                raise ValueError("inspection facts must be strings or integers")
+        elif any(not isinstance(v, dict) or not all(isinstance(v.get(k), str) for k in ("kind", "grade"))
+                 for v in value.values()):
+            raise ValueError("afflictions require kind and grade")
+        out[key] = deepcopy(value)
+    return out or None
+
+
+def evidence(obj, kind=None):
+    """World evidence for a reader (Talismans), not an observer projection."""
+    value = (obj.component or {}).get("inspection")
+    return value if isinstance(value, dict) and (kind is None or value.get("kind") == kind) else None
+
+
+def learn(ctx, obj, facts):
+    """Retain exactly the reader's allowlisted findings for its actor, privately."""
+    from .information_results import private_records, record_private
+    feature = str(ctx.typed.get("source") or ctx.source)
+    old = private_records(ctx.engine, ctx.actor, feature, "object_inspection").get(obj.object_id)
+    known = dict(old["public"]["facts"]) if old else {}
+    known.update(facts)
+    record_private(ctx.engine, ctx.actor, ctx.source, feature, "object_inspection", obj.object_id,
+                   {"kind": "object_inspection", "ability": ctx.action.display_name,
+                    "object_id": obj.object_id, "facts": known})
+
+
+def findings(engine, observer):
+    # Own journal only: never project sealed object facts or another reader's results.
+    from .information_results import private_records
+    from .object_rules import label
+    from .senses import perceives_object
+    features = {row.get("feature") for event in engine.events
+                if (row := event.payload.get("private_information") or {}).get("owner") == observer.entity_id
+                and row.get("kind") == "object_inspection"}
+    labels = {"family": "Formula family", "rank": "Rank", "activation": "Activation",
+              "integrity": "Condition of the writing", "connection": "Connected to",
+              "safe_touch": "Safe to touch", "trigger_avoidance": "Safe way to avoid triggering"}
+    out = []
+    for feature in sorted(features):
+        for record in private_records(engine, observer, feature, "object_inspection").values():
+            result = record["public"]
+            def describe(key, value):
+                if key == "safe_touch" and type(value) is int:
+                    value = "yes" if value else "no"
+                return labels.get(key, key) + ": " + str(value)
+            obj = engine.state.objects.get(result["object_id"])
+            subject = label(obj) if obj is not None and perceives_object(engine, observer, obj) else "The writing"
+            out.append({**result, "text": subject + ": " + "; ".join(
+                describe(k, v) for k, v in result["facts"].items())})
+    return out
+
+
+def _rows(action):
+    return ((action.parameters or {}).get("typed") or {}).get("effects") or []
+
+
+def _matching(obj, row):
+    return [key for key, value in ((obj.component or {}).get("afflictions") or {}).items()
+            if value.get("kind") in row.get("kinds", []) and value.get("grade") == row.get("grade")]
+
+
+def inspection_target(action, info):
+    if any(row.get("type") == "inspect_object" for row in _rows(action)):
+        return action.model_copy(update={"target_kind": "OBJECT"})
+    return None
+
+
+def targets(engine, actor, action):
+    if action.owner_id != actor.entity_id:
+        return []
+    rows = [row for row in _rows(action) if row.get("type") in {"inspect_object", "remove_object_affliction"}]
+    if not rows:
+        return []
+    from .senses import perceives_object
+    return [obj.object_id for obj in engine.state.objects.values() if not obj.destroyed and any(
+        (row.get("type") == "inspect_object" and evidence(obj, row.get("kind")) is not None
+         and perceives_object(engine, actor, obj))
+        or (row.get("type") == "remove_object_affliction" and _matching(obj, row)) for row in rows)]
+
+
+def inspect(ctx, row):
+    selected = ctx.damage_cache.get("_object")
+    if selected is None:
+        raise ValueError("inspection needs an actual object")
+    obj = ctx.engine.state.objects.get(selected.object_id)
+    if obj is None or obj.destroyed:
+        return
+    raise ValueError("inspection requires exactly one owning reader")
+
+
+def cleanse(ctx, row):
+    obj = ctx.damage_cache.get("_object")
+    if obj is None:
+        return  # creature delivery has its own typed condition effects
+    obj = ctx.engine.state.objects[obj.object_id]
+    matches = sorted(_matching(obj, row))
+    if not matches:
+        return
+    from .ext.needle import ask, checkpoint_id, CHOICE
+    from .object_rules import label
+    from .senses import perceives_object
+    subject = label(obj) if perceives_object(ctx.engine, ctx.actor, obj) else "this object"
+    chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "object_affliction", obj.object_id),
+                 ctx.actor, CHOICE + "object_affliction", matches,
+                 labels={key: "Remove " + obj.component["afflictions"][key]["grade"] + " "
+                              + obj.component["afflictions"][key]["kind"].replace("_", " ") for key in matches},
+                 preferred=matches[:1], name=ctx.action.display_name, target_id=obj.object_id,
+                 prompt=ctx.action.display_name + ": which " + str(row.get("grade") or "") +
+                        " contamination do you end on " + subject + "? " +
+                        str(row.get("cost_label") or "Uses the action and resource cost displayed for this ability."))
+    if not chosen:
+        return
+    afflictions = dict(obj.component["afflictions"])
+    del afflictions[chosen[0]]
+    ctx.engine._update_object(obj.model_copy(update={"component": {**obj.component, "afflictions": afflictions}}),
+                              ctx.source, ctx.actor.entity_id)
+
+
+def resolve(engine, actor, action, obj, candidate, intent):
+    rows = [row for row in _rows(action) if row.get("type") in {"inspect_object", "remove_object_affliction"}]
+    if not rows:
+        return None
+    from .typed_executor import Context, activation_reactions, run_effects
+    from .paid_relocation import technique_completed
+    ctx = Context(engine, actor, action, intent, action.parameters["typed"], [], None)
+    ctx.damage_cache["_object"] = obj
+    from .ext.objects import _technique_start_refused
+
+    if _technique_start_refused(engine, actor, action):
+        return True
+    if not activation_reactions(ctx):
+        return True
+    run_effects(ctx, rows)
+    from .typed_executor import _technique_used
+
+    _technique_used(ctx)
+    technique_completed(ctx)
+    return True
+
+
+"""Objects an effect makes and depends on: prisons, shells, cages, shelters (rider lane C12, 2026-09-30 -- shared helper).
+
+Many printed effects make an object with its own numbers and tie the effect to it: "The shell is also an object with AC 12 +
+your Proficiency Bonus and Hit Points equal to 10 + twice your Cultivation Level. If the shell is destroyed, the effect ends"
+(Ice Coffin), Thousand-Facet Prison, Void Prison, Glass Prison, Glass Coffin Without Death, Stone-Lung Shelter. Objects
+already exist on the table (RuntimeObjectState, combat/object_rules.py, "Attack an object" in combat/ext/objects.py); what
+was missing was one shared way for a typed ability to say which effect the object guards. This module is that helper; any
+plug-in may call ``place`` directly, typed data uses the ``bound_object`` effect.
+
+Typed row (put it right after the condition row or zone row it guards, inside the same save branch):
+
+  {"type": "bound_object", "name": "Ice Coffin shell", "material": "ice", "ac": "12+pb", "hp": "10+2*cl",
+   "guards": ["restrained"],              condition names (typed conditions) on the held creature this activation just
+                                          applied; the newest instance of each, from this user and this ability
+   "guards_zone": false,                  true: the area this activation just made (the newest of this user and ability)
+   "native_lifecycle": true,              opt in to native state_event cleanup; missing keeps the old Gate4 lifecycle
+   "at": "holder",                        "holder" (the held creature's space), "zone" (the area's centre), "self"
+   "resist": ["FORCE"], "vulnerable": ["FIRE"], "immune": [...]   besides the Poison/Psychic immunity every object has
+   "on_destroyed": [typed rows]}          run as the user against the held creature when the object is destroyed
+                                          (Glass Prison: "the target is freed and takes Piercing damage equal to your PB")
+
+Formulas use the user's numbers: whole numbers, "pb", "half_pb" (rounded down), "cl", "save_dc", "key_mod", joined with "+"
+and "*" ("20+3*cl", "15+half_pb").
+
+Lifecycle (both directions are evented, so a saved fight replays them):
+  destroyed first    any damage that brings the object to 0 HP (Attack an object, an area that damages objects, ...) ends
+                     exactly the guarded condition instances and areas, runs ``on_destroyed``, and says so in the log;
+                     the held creature's freedom is reported to combat/ext/hold_escapes.py (``destroyer``: who broke it)
+  effect ends first  when none of the guarded instances/areas is left (a successful repeat save, Concentration lost,
+                     expiry), the object is removed (destroyed, no damage), so nothing is left standing on the map
+
+The object is unattended, never blocks its square (the held creature stands in it) and is a legal target of "Attack an
+object" for anyone who can reach it -- the held creature included, as the printed prisons allow. Nothing here runs for a
+creature or ability that has no ``bound_object`` row: the event hook returns at once when the fight has no bound object.
+Stored data is strings and integers only.
+"""
+
+import re
+from typing import Any
+
+from .history_feed import note
+
+KEY = "bound"
+SOURCE = "system:bound_object"
+_TERM = re.compile(r"\d+|pb|half_pb|cl|save_dc|key_mod")
+
+
+def formula(text: Any, numbers: dict[str, Any]) -> int | None:
+    """"12+pb", "10+2*cl", "save_dc", "10*pb" with the user's numbers; None when the text is not such a formula."""
+    if text is None:
+        return None
+    if isinstance(text, int) and not isinstance(text, bool):
+        return text
+    total = 0
+    for term in str(text).replace(" ", "").lower().split("+"):
+        value = 1
+        for factor in term.split("*"):
+            if not _TERM.fullmatch(factor or ""):
+                return None
+            if factor == "half_pb":  # "half your Proficiency Bonus, rounded down" (the Way of Chains's Chain Object AC)
+                value *= int(numbers.get("pb") or 0) // 2
+            else:
+                value *= int(factor) if factor.isdigit() else int(numbers.get(factor) or 0)
+        total += value
+    return total
+
+
+def _condition_id(name: str) -> str:
+    name = str(name).strip()
+    return name if name.startswith("condition:") else f"condition:typed.{name.lower()}"
+
+
+def bound(obj: Any) -> dict[str, Any] | None:
+    """The guarded-effect record of a bound object, or None for any other object."""
+    component = getattr(obj, "component", None) or {}
+    record = component.get(KEY)
+    return record if isinstance(record, dict) else None
+
+
+def _newest_instances(holder: Any, names: list[str], source: str, owner_id: str) -> list[str]:
+    found = []
+    for name in names:
+        wanted = _condition_id(name)
+        rows = [(int(c.applied_sequence or 0), iid) for iid, c in holder.conditions.items()
+                if c.condition_id == wanted and c.source_definition_id == source and c.source_actor_id == owner_id]
+        if rows:
+            found.append(max(rows)[1])
+    return found
+
+
+def _newest_zone(engine: Any, source: str, owner_id: str) -> Any | None:
+    zones = [zone for zone in engine.state.zones.values()
+             if zone.active and zone.source_definition_id == source and zone.owner_id == owner_id]
+    return max(zones, key=lambda zone: (int(zone.created_round or 0), zone.zone_id)) if zones else None
+
+
+def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: list[str] = (), zone_ids: list[str] = (),
+          position: Any = None) -> Any | None:
+    """Make one bound object for ``spec`` (the typed row's shape) guarding the given condition instances on ``holder`` and
+    the given areas. Returns the object, or None when the printed numbers are missing or nothing is guarded."""
+    from . import object_rules
+    from .gate2_runtime_models import RuntimeObjectState
+
+    numbers = dict(ctx.numbers)
+    ac, hp = formula(spec.get("ac"), numbers), formula(spec.get("hp"), numbers)
+    if ac is None or hp is None or hp <= 0 or not (instance_ids or zone_ids) or position is None:
+        return None
+    from .object_rules import creation_bonus
+    hp += creation_bonus(ctx, str(spec.get("creation_kind") or spec.get("kind") or "object"))
+
+    engine = ctx.engine
+    name = str(spec.get("name") or "Prison")
+    immune = sorted({str(kind).upper() for kind in [*object_rules.rules().get("immune", []), *(spec.get("immune") or [])]})
+    keep = {key: int(numbers[key]) for key in ("pb", "cl", "save_dc", "key_mod") if isinstance(numbers.get(key), int)}
+    record = {"holder": getattr(holder, "entity_id", "") or "", "owner": ctx.actor.entity_id, "source": ctx.source,
+              "conditions": sorted(instance_ids), "zones": sorted(zone_ids), "numbers": keep,
+              "on_destroyed": list(spec.get("on_destroyed") or [])}
+    if spec.get("native_lifecycle"):
+        record["native_lifecycle"] = 1
+    object_id = f"object:bound.{engine.state.event_sequence + 1}"
+    obj = RuntimeObjectState(object_id=object_id, object_kind="BOUND_" + re.sub(r"\W+", "_", str(spec.get("kind") or "prison")).upper(),
+                             position=position, unattended=True, flammable=bool(spec.get("flammable")), ac=ac, current_hp=hp,
+                             maximum_hp=hp, damage_immunities=tuple(immune), damage_threshold=None, destroyed=False,
+                             component={"name": name, "material": str(spec.get("material") or "magical"), "size": "medium",
+                                        "blocks": bool(spec.get("blocks")), "structure": False, "resilient": False, "artifact": False,
+                                        "kind": "bound", "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
+                                        "vulnerable": sorted({str(k).upper() for k in spec.get("vulnerable") or []}), KEY: record})
+    engine._update_object(obj, ctx.source, ctx.actor.entity_id)
+    note(engine, ctx.source, ctx.actor, f"{name}: an object with AC {ac} and {hp} hit points. Any creature that can reach it "
+         f"(the one held inside too) can attack it; destroying it ends the effect.", targets=[holder] if holder is not None else ())
+    return obj
+
+
+def bound_object(ctx: Any, row: dict[str, Any]) -> None:
+    names = [str(name) for name in row.get("guards") or []]
+    at = str(row.get("at") or ("zone" if row.get("guards_zone") and not names else "holder"))
+    zone = _newest_zone(ctx.engine, ctx.source, ctx.actor.entity_id) if row.get("guards_zone") else None
+    zone_ids = [zone.zone_id] if zone is not None else []
+    holders = [subject for subject in ([ctx.target] if ctx.target is not None else list(ctx.targets)) if subject is not None] if names else []
+    if not names:
+        place(ctx, row, zone_ids=zone_ids, position=zone.center if (zone is not None and at == "zone") else ctx.actor.position)
+        return
+    for holder in holders:
+        instance_ids = _newest_instances(holder, names, ctx.source, ctx.actor.entity_id)
+        if not instance_ids:
+            continue  # it saved, or an immunity kept the condition off: no object
+        position = {"holder": holder.position, "self": ctx.actor.position}.get(at, zone.center if zone is not None else holder.position)
+        place(ctx, row, holder=holder, instance_ids=instance_ids, zone_ids=zone_ids, position=position)
+
+
+def _guarded_left(engine: Any, record: dict[str, Any]) -> bool:
+    holder = engine.state.actors.get(record.get("holder") or "")
+    conditions = [iid for iid in record.get("conditions") or [] if holder is not None and iid in holder.conditions]
+    zones = [zid for zid in record.get("zones") or [] if zid in engine.state.zones and engine.state.zones[zid].active]
+    return bool(conditions or zones)
+
+
+def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
+    """The object was destroyed: end exactly what it guarded, then its printed consequence."""
+    from . import typed_executor, zones
+    from .ext.condition_ownership import remove_instance
+
+    from .ext.hold_escapes import escaped
+
+    holder = engine.state.actors.get(record.get("holder") or "")
+    owner = engine.state.actors.get(record.get("owner") or "")
+    name = str((obj.component or {}).get("name") or "The object")
+    freed = [holder.conditions[iid] for iid in record.get("conditions") or [] if holder is not None and iid in holder.conditions]
+    for iid in record.get("conditions") or []:
+        if holder is not None and iid in holder.conditions:
+            remove_instance(engine, holder, iid, SOURCE)
+    for zone_id in record.get("zones") or []:
+        zone = engine.state.zones.get(zone_id)
+        if zone is not None and zone.active:
+            zones.remove(engine, zone, "OBJECT_DESTROYED")
+    note(engine, record.get("source") or SOURCE, owner or record.get("owner"),
+         f"{name} is destroyed, so its effect ends" + (f" and {holder.display_name} is free." if holder is not None else "."),
+         targets=[holder] if holder is not None else ())
+    if holder is not None and freed:
+        by = destroyer(engine, obj)  # the held creature breaking its own prison, or someone breaking it from outside
+        escaped(engine, holder, freed, "physical" if by in (None, holder.entity_id) else "outside_assistance", by=by or holder,
+                source=record.get("source") or SOURCE, way="object", object_id=obj.object_id)
+    rows = record.get("on_destroyed") or []
+    action = engine.action_catalog.get(record.get("source") or "")
+    if rows and owner is not None and action is not None and holder is not None and holder.active:
+        typed = {"numbers": dict(record.get("numbers") or {}), "source": record.get("source"), "effects": rows, "riders": []}
+        ctx = typed_executor.Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, [holder], holder)
+        typed_executor.run_effects(ctx, rows)
+
+
+def destroyer(engine: Any, obj: Any) -> str | None:
+    """Who brought a destroyed object to 0 hit points: the actor of its newest OBJECT_UPDATED that shows it destroyed."""
+    for event in reversed(engine.events):
+        if event.event_type == "OBJECT_UPDATED" and obj.object_id in (event.target_ids or ()):
+            if ((event.payload or {}).get("object") or {}).get("destroyed") and event.source_definition_id != SOURCE:
+                return event.actor_id
+    return None
+
+
+def _sweep(engine: Any, *, native_only: bool = False) -> None:
+    objects = [obj for obj in engine.state.objects.values() if bound(obj) is not None
+               and bool(bound(obj).get("native_lifecycle") == 1) == native_only]
+    if not objects:
+        return
+    for obj in objects:
+        record = bound(obj)
+        if obj.destroyed:
+            if not record.get("ended"):
+                # Destroyed by damage (objects.deal): end the effect once, and remember that it was done.
+                done = obj.model_copy(update={"component": {**obj.component, KEY: {**record, "ended": 1}}})
+                engine._update_object(done, SOURCE, record.get("owner"))
+                _end_guarded(engine, obj, record)
+            continue
+        if not _guarded_left(engine, record):
+            # The effect ended first (a successful save, Concentration lost, expiry): the object goes with it.
+            gone = obj.model_copy(update={"destroyed": True, "current_hp": 0,
+                                          "component": {**obj.component, KEY: {**record, "ended": 1}}})
+            engine._update_object(gone, SOURCE, record.get("owner"))
+            note(engine, record.get("source") or SOURCE, record.get("owner"),
+                 f"{(obj.component or {}).get('name') or 'The object'} is gone: the effect it held has ended.")
+
+
+def _event(engine: Any, event_type: str, kwargs: Any) -> None:
+    if event_type in ("OBJECT_UPDATED", "CONDITION_REMOVED", "ZONE_REMOVED", "CONCENTRATION_ENDED", "TURN_STARTED",
+                      "TURN_ENDED", "ENTITY_DEFEATED"):
+        if engine.__dict__.get("_bound_sweeping"):
+            return
+        engine.__dict__["_bound_sweeping"] = True
+        try:
+            _sweep(engine)
+        finally:
+            engine.__dict__["_bound_sweeping"] = False
+
+
+def native_lifecycle(engine: Any, event: Any) -> None:
+    """Newly sealed objects also expire at native lifecycle checkpoints."""
+    if event.event_type not in ("OBJECT_UPDATED", "CONDITION_REMOVED", "ZONE_REMOVED",
+                               "CONCENTRATION_ENDED", "TURN_STARTED", "TURN_ENDED", "ENTITY_DEFEATED"):
+        return
+    if engine.__dict__.get("_bound_sweeping"):
+        return
+    engine.__dict__["_bound_sweeping"] = True
+    try:
+        _sweep(engine, native_only=True)
+    finally:
+        engine.__dict__["_bound_sweeping"] = False
