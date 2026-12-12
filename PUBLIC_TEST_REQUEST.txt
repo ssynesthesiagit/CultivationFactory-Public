@@ -1,0 +1,3 @@
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[11-2]
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[17-3]
+APP/tests/test_tabletop_hunt6.py::test_spear_infusion_waits_for_a_weapon_hit_and_scales[5-1]
