@@ -1,0 +1,11 @@
+APP/tests/test_hunt18_teamwork.py::test_extended_beast_reach_after_spending_reaction_at_table[10]
+APP/tests/test_hunt18_teamwork.py::test_soul_gaze_offers_visible_enemy_without_hostile_effect
+APP/tests/test_hunt18_teamwork.py::test_teamwork_recipient_and_single_attack_lifetime[ordinary_ally-False-False]
+APP/tests/test_hunt18_teamwork.py::test_teamwork_recipient_and_single_attack_lifetime[ordinary_ally-False-True]
+APP/tests/test_hunt18_teamwork.py::test_teamwork_recipient_and_single_attack_lifetime[ordinary_ally-True-False]
+APP/tests/test_hunt18_teamwork.py::test_teamwork_recipient_and_single_attack_lifetime[ordinary_ally-True-True]
+APP/tests/test_prompt_moment_wording.py::test_unbroken_pursuit_moves_reactor_closer_without_opportunity_attack
+APP/tests/test_seat_choices.py::test_real_opponent_turn_reaction_commit_reload[False-False]
+APP/tests/test_seat_choices.py::test_real_opponent_turn_reaction_commit_reload[False-True]
+APP/tests/test_seat_choices.py::test_real_opponent_turn_reaction_commit_reload[True-False]
+APP/tests/test_seat_choices.py::test_real_opponent_turn_reaction_commit_reload[True-True]
