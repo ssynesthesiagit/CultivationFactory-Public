@@ -1,0 +1,7 @@
+APP/tests/test_lock10_heights.py
+APP/tests/test_lock13_plugin_paths_integration.py
+APP/tests/test_lock16_prior_line_zone.py
+APP/tests/test_lock18_use_pool_owners.py
+APP/tests/test_lock4_creature_types.py
+APP/tests/test_log1_extra_attack.py
+APP/tests/test_log1_flowing_attribution.py
