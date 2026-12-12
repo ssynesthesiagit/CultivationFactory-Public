@@ -1,0 +1,7 @@
+APP/tests/test_ai_flight_options.py::test_d1_http_seat_commits_offered_flight_and_reloads
+APP/tests/test_ai_flight_options.py::test_model_seat_flight_survives_profiles_and_table_reload
+APP/tests/test_final_compiler_v2.py::test_source_matches_its_release_pin
+APP/tests/test_lock10_flight_movement.py
+APP/tests/test_seat_choices.py::test_real_opponent_turn_reaction_commit_reload
+APP/tests/test_seat_compact.py::test_mandatory_reaction_pages_offer_every_ranked_option_once
+APP/tests/test_seat_compact.py::test_paged_no_primer_near_cap_dispatches
