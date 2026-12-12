@@ -1,0 +1,6 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_fight_start_once.py
+APP/tests/test_mmx90_standing_choices.py
+APP/tests/test_roof_movement.py
+APP/tests/test_summon_lifetime_saves_and_geometry.py
+APP/tests/test_sysv2_objects.py
