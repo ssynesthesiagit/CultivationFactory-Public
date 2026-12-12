@@ -1,0 +1,1 @@
+APP/tests/test_seat_compact.py::test_mandatory_reaction_pages_offer_every_ranked_option_once
