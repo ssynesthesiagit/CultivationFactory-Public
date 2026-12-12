@@ -1,0 +1,3 @@
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_l21_spark_instrument_table.py
+APP/tests/test_mmx61_false_obstruction_table_price.py
