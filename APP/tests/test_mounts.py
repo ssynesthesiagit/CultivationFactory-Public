@@ -1,0 +1,472 @@
+"""Mounted combat (combat/ext/mounts.py; owner 2026-09-29: "a mount is a larger token; its rider's token shares the space and sits on
+top").  Each case compiles a real Rider Package character (Beastmastery, the base ability carried by the sheet's automatic components),
+builds the fight with the engine and plays it: the steed is a 2x2 Warhorse the rider starts on, the mount follows the rider's move, mounting
+and dismounting cost half the rider's Speed, a mount moved against its will or knocked Prone makes the rider save DC 10 Dexterity or fall
+off Prone, and the mount Dashes, Disengages and Dodges.  Every rule's source is in the plug-in's docstring.  The stripped
+Beastmastery mount talents (Skillful Riding, Mounted Maneuvers, Overrun, Trampling Line, Shared Saddle Rhythm, Mounted
+Offense, One Rider One Beast, Beastback Relay, Great Beast Charge) keep their tests in reference/addons/tests/test_mounts.py.
+"""
+import copy
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from combat import typed_executor
+from combat.factory_compiler import compile_character
+from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
+from combat.ext import mounts
+from tests import review_sw_beastmastery_support as bm
+
+ROOT = Path(__file__).resolve().parents[1]
+
+ME, FOE, MOUNT = bm.ME, bm.AN, "actor:factory.probe.summon.mount.warhorse.1"
+TALENTS = ["TAL_BEASTMASTERY_MOUNTED_MANEUVERS", "TAL_BEASTMASTERY_SKIRMISH_RIDER", "TAL_BEASTMASTERY_RUN_DOWN", "TAL_BEASTMASTERY_TRAMPLING_LINE",
+           "TAL_BEASTMASTERY_SHARED_SADDLE_RHYTHM", "tianxia.talent.beastmastery.mounted_offense", "tianxia.talent.beastmastery.acrobatic_mount"]
+
+
+def rider_bundle(talents=(), dc=bm.FAILS, plan=None):
+    stats = {**bm.SHEET["ability_scores_and_statistics"], "technique_save_dc": dc}
+    sheet = {**bm.SHEET, "equipment": [], "ability_scores_and_statistics": stats,
+             "spheres_and_talents": {"sphere_record_ids": [bm.BEASTMASTERY], "learned_talent_record_ids": list(talents),
+                                     "automatic_sphere_component_record_ids": ["BEASTMASTERY_BASE_RIDER_PACKAGE"]}}
+    return compile_character(sheet, actor_id=ME, summon_plan=plan)
+
+
+@pytest.fixture(scope="module")
+def plain_bundle():
+    return rider_bundle()
+
+
+@pytest.fixture(scope="module")
+def full_bundle():
+    return rider_bundle(TALENTS)
+
+
+def fight(b, foe_at=(4, 6), seed="MOUNTS"):
+    return bm.engine(b, foe_at=foe_at, seed=seed)
+
+
+def actors(e):
+    return e.state.actors[ME], e.state.actors[MOUNT], e.state.actors[FOE]
+
+
+def cells(e, actor):
+    return set(e._actor_cells(actor))
+
+
+def names(e):
+    return {c.display_name for c in e.legal_candidates()}
+
+
+def take(e, name, target=None):
+    picks = [c for c in e.legal_candidates() if c.display_name == name and (target is None or c.target_ids == (target,))]
+    assert picks, f"{name} is not offered: " + ", ".join(sorted(n for n in names(e) if not n.startswith("Move to")))
+    c = picks[0]
+    e.execute_intent(ActionIntent(intent_id=name, decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+                                  actor_id=e.state.current_actor_id, target_ids=c.target_ids, destination=c.destination))
+    return c
+
+
+def walk(e, dest):
+    c = next(c for c in e.legal_candidates() if c.display_name == f"Move to {dest[0]},{dest[1]}")
+    e.execute_intent(ActionIntent(intent_id="walk", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+                                  actor_id=ME, target_ids=c.target_ids, destination=c.destination))
+
+
+def riders(e, since=0):
+    # Resolved mount effects use plain notices; skipped mechanics retain GM riders.
+    return [ev.payload.get("rider") or ev.payload.get("text", "") for ev in e.events[since:]
+            if ev.event_type in {"GM_RIDER", "PASSIVE_TRIGGERED"}]
+
+
+def saves(e, total):
+    """The fall save (and only that) totals ``total``."""
+    real = e._roll_save
+
+    def roll(target, ability, dc, source_id, *args, **kwargs):
+        if source_id == mounts.SRC:
+            return SimpleNamespace(total=total, natural_result=total)
+        return real(target, ability, dc, source_id, *args, **kwargs)
+
+    e._roll_save = roll
+
+
+def push_mount(e, distance=5):
+    me, mount, foe = actors(e)
+    action = ActionDefinition(source_definition_id="action:test.shove", display_name="Test push", owner_id=FOE, economy=EconomyKind.NONE,
+                              resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5)
+    intent = ActionIntent(intent_id="t", decision_id="d", candidate_id="c", state_version=0, actor_id=FOE, target_ids=(MOUNT,), destination=None)
+    ctx = typed_executor.Context(e, foe, action, intent, {"numbers": {"save_dc": 10}}, [mount], mount)
+    typed_executor.run_effects(ctx, [{"type": "forced_movement", "distance_ft": distance, "direction": "away", "applies_to": "target"}])
+
+
+def failed_lines(e):
+    return [line for line in riders(e) if " failed: " in line]
+
+
+# ---------------------------------------------------------------- the pair
+def test_the_rider_starts_on_a_2x2_mount_sharing_its_space(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    assert len(cells(e, mount)) == 4 and cells(e, me) < cells(e, mount)
+    assert mounts.mount_of(e, me) is mount and mounts.rider_of(e, mount) is me and mounts.controlled(mount)
+    e._assert_invariants()
+    assert not failed_lines(e)
+
+
+def test_a_riderless_character_has_no_mount():
+    b = bm.bundle(bm.BEASTMASTERY, [])
+    e = bm.engine(b)
+    assert not [a for a in e.state.actors.values() if (a.summon or {}).get("mountable")]
+
+
+def test_the_mount_follows_the_riders_move_at_the_mounts_speed(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    assert me.movement_remaining_ft == 60  # the Warhorse's Speed, not the rider's 30
+    walk(e, (3, 9))
+    assert (me.position.x, me.position.y) == (3, 9) and cells(e, me) < cells(e, mount)
+    assert me.movement_remaining_ft == 45
+    e._assert_invariants()
+    assert not failed_lines(e)
+
+
+def test_a_route_the_mount_cannot_take_is_not_offered(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    assert "Move to 3,0" in names(e) or "Move to 3,1" in names(e)
+    assert "Move to 0,6" not in names(e)  # the mount's 2x2 body would leave the map's left edge
+    assert not failed_lines(e)
+
+
+def test_a_frightened_rider_selects_a_legal_dismount_space(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, foe = actors(e)
+    spot = mounts._landing(e, me, mount)
+    assert spot is not None
+    source = next((x, y) for x in range(e.grid.width) for y in range(e.grid.height)
+                  if e.grid.distance_ft(spot, (x, y)) < e.grid.distance_ft(me.position, (x, y)))
+    foe.position = type(me.position)(x=source[0], y=source[1])
+    e._apply_condition(me, "condition:typed.frightened", "test:mount-fear", foe.entity_id,
+                       expires_on="UNTIL_REMOVED")
+    candidate = SimpleNamespace(target_ids=())
+    action = next(a for a in e.action_catalog.values() if a.source_definition_id.endswith(".mount.down"))
+    selected = mounts._landing(e, me, mount, fear_legal=True)
+    assert selected is not None
+    assert mounts.fear_allows_saddle_choice(e, me, candidate, action) is True
+    assert e.grid.distance_ft(selected, foe.position) >= e.grid.distance_ft(me.position, foe.position)
+
+
+def test_a_controlled_mount_takes_no_turn_of_its_own(plain_bundle):
+    e = fight(plain_bundle)
+    order = []
+    for _ in range(4):
+        order.append(bm.next_turn(e))
+    assert MOUNT not in order
+
+
+# ---------------------------------------------------------------- mount and dismount
+def test_dismounting_and_mounting_cost_half_the_riders_speed(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    take(e, "Dismount")
+    assert mounts.mount_of(e, me) is None and not (cells(e, me) & cells(e, mount))
+    assert me.movement_remaining_ft == 15  # min(60, 30) - 15
+    e._assert_invariants()
+    assert any("half of its Speed: 15 ft" in line for line in riders(e))
+    take(e, "Mount")
+    assert mounts.mount_of(e, me) is mount and cells(e, me) < cells(e, mount)
+    assert me.movement_remaining_ft == 60  # a Controlled Mount: the mount's Speed
+    e._assert_invariants()
+
+
+def test_mounting_needs_half_a_move_left(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    take(e, "Dismount")
+    me.movement_remaining_ft = 14
+    assert "Mount" not in names(e)
+    me.movement_remaining_ft = 15
+    assert "Mount" in names(e)
+
+
+# ---------------------------------------------------------------- falling off
+def test_a_mount_pushed_against_its_will_drops_a_rider_who_fails_the_dc10_save(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    saves(e, 9)
+    push_mount(e)
+    assert mounts.mount_of(e, me) is None
+    assert any(c.condition_id == mounts.PRONE for c in me.conditions.values())
+    assert not (cells(e, me) & cells(e, mount))
+    assert e.grid.distance_between_cell_sets_ft(cells(e, me), cells(e, mount)) <= 5
+    e._assert_invariants()
+    assert any("fails the DC 10 Dexterity save" in line for line in riders(e)) and not failed_lines(e)
+
+
+def test_a_rider_who_passes_the_save_is_carried_along(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    before = (mount.position.x, mount.position.y)
+    saves(e, 10)
+    push_mount(e)
+    assert mounts.mount_of(e, me) is mount and (mount.position.x, mount.position.y) != before
+    assert cells(e, me) < cells(e, mount) and not any(c.condition_id == mounts.PRONE for c in me.conditions.values())
+    e._assert_invariants()
+    assert any("makes the DC 10 Dexterity save" in line for line in riders(e)) and not failed_lines(e)
+
+
+def test_a_mount_knocked_prone_makes_its_rider_save(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    saves(e, 3)
+    e._apply_condition(mount, mounts.PRONE, "test", FOE, expires_on="STAND_UP")
+    assert mounts.mount_of(e, me) is None and any(c.condition_id == mounts.PRONE for c in me.conditions.values())
+    e._assert_invariants()
+
+
+def test_a_rider_knocked_prone_makes_the_save_too(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    saves(e, 10)
+    e._apply_condition(me, mounts.PRONE, "test", FOE, expires_on="STAND_UP")
+    assert mounts.mount_of(e, me) is mount
+    saves(e, 1)
+    e._apply_condition(me, mounts.PRONE, "test", FOE, expires_on="STAND_UP")
+    assert mounts.mount_of(e, me) is None
+    e._assert_invariants()
+
+
+def test_a_riderless_mount_pushed_makes_no_save(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    take(e, "Dismount")
+    n = len(e.events)
+    push_mount(e)
+    assert not [line for line in riders(e, n) if "Dexterity save to stay" in line]
+
+
+def test_the_mounts_defeat_leaves_the_rider_on_foot(plain_bundle):
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    e._defeat(mount, "test")
+    assert mounts.mount_of(e, me) is None and not [c for c in me.conditions.values() if c.condition_id == mounts.MOUNTED]
+    e._assert_invariants()
+
+
+# ---------------------------------------------------------------- (Skillful Riding's tests live in reference/)
+
+
+
+
+
+
+
+
+# ---------------------------------------------------------------- the mount's own actions
+def test_mount_dash_disengage_and_dodge_are_offered_once_and_the_riders_own_dash_is_not(full_bundle):
+    e = fight(full_bundle)
+    me, mount, _ = actors(e)
+    menu = names(e)
+    assert {"Mount: Dash", "Mount: Disengage", "Mount: Dodge"} <= menu
+    assert "Dash" not in menu and "Disengage" not in menu
+    before = me.movement_remaining_ft
+    take(e, "Mount: Dash")
+    assert me.movement_remaining_ft == before + 60
+    menu = names(e)
+    assert not {"Mount: Dash", "Mount: Disengage", "Mount: Dodge"} & menu  # one action a turn
+
+    e = fight(full_bundle)
+    me, mount, _ = actors(e)
+    take(e, "Mount: Disengage")
+    assert me.turn_flags.get("disengaged") and "Mount: Disengage" not in names(e)
+
+
+def test_mount_dodge_puts_dodge_on_the_mount(full_bundle):
+    e = fight(full_bundle)
+    _, mount, _ = actors(e)
+    take(e, "Mount: Dodge")
+    assert any(c.condition_id == "condition:core.dodge" for c in mount.conditions.values())
+
+
+
+
+def test_a_mount_that_is_not_the_riders_to_command_takes_no_mount_actions(full_bundle):
+    e = fight(full_bundle)
+    _, mount, _ = actors(e)
+    mount.summon["trained"] = False  # an independent mount goes its own way
+    menu = names(e)
+    assert not {"Mount: Dash", "Mount: Dodge", "Mount: Disengage"} & menu and not [n for n in menu if n.startswith("Move to")]
+
+
+# ---------------------------------------------------------------- (stripped mount talents keep their tests in reference/)
+
+
+def test_the_plug_in_never_logs_a_failure(full_bundle):
+    e = fight(full_bundle)
+    take(e, "Mount: Dodge")
+    walk(e, (3, 9))
+    push_mount(e)
+    take(e, "Dismount") if mounts.mount_of(e, e.state.actors[ME]) else None
+    assert not failed_lines(e)
+
+
+def test_a_saved_mounted_fight_reloads_with_its_2x2_mount_and_replays(tmp_path):
+    """The service creates a fight through the persistence layer (base engine, no plug-in events) and rebuilds the engine from the
+    compiled bundle on reload: the bond is in the saved starting state, the mount is still 2x2 after the reload, and the replay of a
+    move and a dismount verifies."""
+    from combat.gate4_persistence import Gate4Persistence
+
+    b = rider_bundle(TALENTS)
+    session = Gate4Persistence(ROOT, tmp_path).create_match(
+        match_seed="MOUNT-SAVED", typed_bundles=(copy.deepcopy(b),),
+        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
+    e = session.engine
+    assert mounts.mount_of(e, e.state.actors[ME]) is e.state.actors[MOUNT]
+    assert e._footprint(MOUNT).width_cells == 2
+    while e.state.current_actor_id != ME:
+        take_on(session, "End turn")
+    take_on(session, "Move to 5,6")
+    take_on(session, "Dismount")
+    reloaded = Gate4Persistence(ROOT, tmp_path).load_match(session.match_id)
+    assert reloaded.engine._footprint(MOUNT).width_cells == 2
+    assert reloaded.engine.state.actors[MOUNT].position == e.state.actors[MOUNT].position
+    assert mounts.mount_of(reloaded.engine, reloaded.engine.state.actors[ME]) is None
+    reloaded.engine._assert_invariants()
+    assert reloaded.verify()["status"] == "PASS"
+    assert not [text for text in riders(reloaded.engine) if " failed: " in text]
+
+
+def take_on(session, name):
+    e = session.engine
+    c = next(c for c in e.legal_candidates() if c.display_name == name)
+    session.mechanical.execute_intent(ActionIntent(
+        intent_id=f"{name}-{e.state.state_version}", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+        actor_id=e.state.current_actor_id, target_ids=c.target_ids, destination=c.destination))
+
+
+def test_the_sheets_mount_pick_chooses_the_steed_or_none(tmp_path):
+    """The Companions panel's Mount pick (combat/tabletop.py save_summons): a listed steed is kept and used in the next fight,
+    "" is a rider on foot, an unlisted one is refused."""
+    from combat.tabletop import ButtonStore, TabletopError
+
+    stats = {**bm.SHEET["ability_scores_and_statistics"], "technique_save_dc": bm.FAILS}
+    sheet = {**bm.SHEET, "equipment": [], "ability_scores_and_statistics": stats,
+             "spheres_and_talents": {"sphere_record_ids": [bm.BEASTMASTERY], "learned_talent_record_ids": [],
+                                     "automatic_sphere_component_record_ids": ["BEASTMASTERY_BASE_RIDER_PACKAGE"]}}
+    options = compile_character(sheet, actor_id=ME)["summon_options"]
+    assert options["mount"] == "warhorse" and {row["key"] for row in options["mounts"]} >= {"warhorse", "tiger"}
+    store = ButtonStore(tmp_path)
+    saved = store.save_summons("0123abcd-0123", {"counts": {}, "mount": "tiger"}, options)["summons"]
+    assert saved["mount"] == "tiger"
+    tiger = compile_character(sheet, actor_id=ME, summon_plan=saved)
+    assert tiger["summon_options"]["mount"] == "tiger" and [row["summon"]["group"] for row in tiger["summons"]] == ["mount.tiger"]
+    afoot = compile_character(sheet, actor_id=ME, summon_plan=store.save_summons("0123abcd-0123", {"counts": {}, "mount": ""}, options)["summons"])
+    assert afoot["summon_options"]["mount"] == "" and not afoot["summons"]
+    with pytest.raises(TabletopError):
+        store.save_summons("0123abcd-0123", {"counts": {}, "mount": "dragon"}, options)
+    # A save that says nothing about the mount keeps the saved one.
+    assert store.save_summons("0123abcd-0123", {"counts": {}}, options)["summons"]["mount"] == ""
+
+
+# ---------------------------------------------------------------- Dragon-Felling Chop against a mounted target
+def load_athletics():
+    from tests import athletics_sweep_support
+    return athletics_sweep_support
+
+
+
+
+@pytest.mark.parametrize('mode', ['walk', 'fly'])
+def test_a_mounted_rider_keeps_their_own_slowing_on_top_of_the_mounts_speed(mode):
+    """Dragon-Felling Chop slows its target (5 ft on a saved throw): the mounted rider's Speed is the mount's less that, not the mount's."""
+    from combat.gate2_runtime_models import ActionIntent as Intent
+    from combat.gate4_engine import Gate4ControllerEngine
+
+    ath = load_athletics()
+    axe = ath._bundle(ath.AXES, ["TAL_AXES_DRAGON_FELLING_CHOP"], ath.AXE_KIT, dc=ath.PASS, actor_id=ath.ME)
+    e = Gate4ControllerEngine(ROOT, match_seed="MOUNT-SLOWED", typed_bundles=(axe, rider_bundle([])),
+                              roster_setup={"primary_actor_ids": [ath.ME, ME], "team_by_actor": {ath.ME: "team:a", ME: "team:b"},
+                                            "starting_positions": {ath.ME: {"x": 3, "y": 6}, ME: {"x": 4, "y": 6}}})
+    e.state.current_slot_index = e.state.initiative_order.index(ath.ME)
+    e.state.current_actor_id = ath.ME
+    e._system_start_turn()
+    c = next(c for c in e.legal_candidates() if c.display_name == ath.STRIKE + "Drive + Dragon-Felling Chop" and c.target_ids == (ME,))
+    typed = e.action_catalog[c.source_definition_id].parameters["typed"]
+    typed["numbers"] = {**typed["numbers"], "attack_bonus": 40}
+    start = len(e.events)
+    e.execute_intent(Intent(intent_id="x", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+                            actor_id=ath.ME, target_ids=c.target_ids, destination=c.destination))
+    saves_made = [ev.payload for ev in e.events[start:] if ev.event_type == "SAVE_ROLLED"]
+    # Owner text: "If the target is mounted, climbing, or flying by wings ... it has Disadvantage on the save."
+    assert saves_made and all(p.get("mode") == "DISADVANTAGE" for p in saves_made), saves_made
+    rider = e.state.actors[ME]
+    assert mounts.mount_of(e, rider) is not None
+    assert e._effective_speed(rider) == 55, e._effective_speed(rider)  # the Warhorse's 60 less the 5 ft
+    assert not failed_lines(e)
+    # A keyed penalty belongs to the mode's mounted base, not the rider's
+    # smaller unmounted base. Another mode must not slow steering at all.
+    mid = e._add_modifier(rider, 'test:mode', 'speed_ft', 'ADD', -40, 'ALWAYS',
+                          expires_on='END_OF_CURRENT_TURN', movement_mode=mode)
+    assert e._effective_speed(rider) == (15 if mode == 'walk' else 55)
+    rider.modifiers[mid].value = -100
+    assert e._effective_speed(rider) == (0 if mode == 'walk' else 55)
+
+
+def test_dragon_felling_chop_gives_no_disadvantage_against_an_unmounted_target():
+    from combat.gate2_runtime_models import ActionIntent as Intent
+    from combat.gate4_engine import Gate4ControllerEngine
+
+    ath = load_athletics()
+    axe = ath._bundle(ath.AXES, ["TAL_AXES_DRAGON_FELLING_CHOP"], ath.AXE_KIT, dc=ath.PASS, actor_id=ath.ME)
+    e = Gate4ControllerEngine(ROOT, match_seed="MOUNT-ON-FOOT", typed_bundles=(axe, rider_bundle([], plan={"counts": {}, "mount": ""})),
+                              roster_setup={"primary_actor_ids": [ath.ME, ME], "team_by_actor": {ath.ME: "team:a", ME: "team:b"},
+                                            "starting_positions": {ath.ME: {"x": 3, "y": 6}, ME: {"x": 4, "y": 6}}})
+    assert mounts.mount_of(e, e.state.actors[ME]) is None  # the same target on foot
+    e.state.current_slot_index = e.state.initiative_order.index(ath.ME)
+    e.state.current_actor_id = ath.ME
+    e._system_start_turn()
+    c = next(c for c in e.legal_candidates() if c.display_name == ath.STRIKE + "Drive + Dragon-Felling Chop" and c.target_ids == (ME,))
+    typed = e.action_catalog[c.source_definition_id].parameters["typed"]
+    typed["numbers"] = {**typed["numbers"], "attack_bonus": 40}
+    start = len(e.events)
+    e.execute_intent(Intent(intent_id="x", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+                            actor_id=ath.ME, target_ids=c.target_ids, destination=c.destination))
+    assert [ev.payload.get("mode") for ev in e.events[start:] if ev.event_type == "SAVE_ROLLED"] == ["NORMAL"]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# (Beastback Relay / Great Beast Charge constants for the stripped tests live in
+# reference/addons/tests/test_mounts.py; the Dragon-Felling Chop tests above use
+# the athletics helper module's own STRIKE.)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
