@@ -1,0 +1,4 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_combat_ext_imports.py
+APP/tests/test_fight_start_once.py
+APP/tests/test_rider_utility_ai_choices.py
