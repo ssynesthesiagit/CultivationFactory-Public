@@ -1,0 +1,2 @@
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_single_intent_check.py
