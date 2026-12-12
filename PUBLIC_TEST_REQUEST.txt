@@ -1,0 +1,4 @@
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_lock10_areas.py
+APP/tests/test_opportunity_gaps.py
+APP/tests/test_qiang_reach.py
