@@ -1,0 +1,3 @@
+APP/tests/test_fixed_damage_roll.py
+APP/tests/test_hunt12_critical.py
+APP/tests/test_hunt36_nullifying_weapons.py
