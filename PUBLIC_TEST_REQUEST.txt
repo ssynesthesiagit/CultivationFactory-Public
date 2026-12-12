@@ -1,0 +1,15 @@
+APP/tests/test_a2r_battle_musician.py
+APP/tests/test_a2r_bone_general.py
+APP/tests/test_auto3_foundations.py
+APP/tests/test_auto_elements.py
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_choice_eligibility_rows.py
+APP/tests/test_dcc_linear_s4.py
+APP/tests/test_expiry_fixes_data.py
+APP/tests/test_local_provider_correction.py
+APP/tests/test_manual_ai_choice_model.py
+APP/tests/test_mmx116_martial_focus.py
+APP/tests/test_mmx89_defeated_summoner_summons.py
+APP/tests/test_placed_areas.py
+APP/tests/test_rw003_blackglass_traversal.py
+APP/tests/test_sysv2_objects.py
