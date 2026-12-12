@@ -1,0 +1,2 @@
+APP/tests/test_damage_roll_replacements.py
+APP/tests/test_lock10_areas.py
