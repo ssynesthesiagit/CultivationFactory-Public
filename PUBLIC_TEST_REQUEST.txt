@@ -1,0 +1,2 @@
+APP/tests/test_foglook.py::test_foglook_software_raster[static/tabletop/fog_memory_board.test.mjs]
+APP/tests/test_region_wall_rendering_node.py::test_region_wall_rendering_node[static/tabletop/fog_memory_board.test.mjs]
