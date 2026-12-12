@@ -1,0 +1,2 @@
+APP/tests/test_fog_altitude.py
+APP/tests/test_placement_support.py::test_click_and_engine_place_the_zone_on_the_same_square
