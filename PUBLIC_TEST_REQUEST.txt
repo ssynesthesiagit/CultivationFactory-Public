@@ -1,0 +1,1 @@
+APP/tests/test_unarmed_strike_options.py::test_a_mounted_talent_that_shoves_with_a_weapon_uses_the_mounts_strength_and_keeps_that_weapon
