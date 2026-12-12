@@ -1,0 +1,2 @@
+APP/tests/test_mgr_t14_sword_in_hand.py
+APP/tests/test_unarmed_strike_options.py
