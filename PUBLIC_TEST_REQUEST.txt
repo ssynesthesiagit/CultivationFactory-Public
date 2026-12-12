@@ -1,0 +1,2 @@
+APP/tests/test_a2_brute.py
+APP/tests/test_combat_ext_imports.py
