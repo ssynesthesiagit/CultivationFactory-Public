@@ -1,0 +1,14 @@
+APP/tests/test_automation_truth_effects.py
+APP/tests/test_bible_background_catalog.py
+APP/tests/test_bible_card_format.py
+APP/tests/test_c12_kind_recipients.py
+APP/tests/test_command4_selected_source_domains.py
+APP/tests/test_concurrent_compilation_context.py
+APP/tests/test_damage_roll_replacements.py
+APP/tests/test_fixed_damage_roll.py
+APP/tests/test_floorwall_map_regions.py
+APP/tests/test_hunt12_critical.py
+APP/tests/test_hunt36_nullifying_weapons.py
+APP/tests/test_l21_spark_instrument_table.py
+APP/tests/test_menuspeed7_behaviour.py
+APP/tests/test_rider_value.py
