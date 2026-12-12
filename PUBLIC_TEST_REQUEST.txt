@@ -1,0 +1,7 @@
+APP/tests/test_hidden_targeting.py::test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range[TAL_THE_HIDDEN_EYE_TRUE_SIGHT-truesight-left_at1-right_at1-approach1-60]
+APP/tests/test_hidden_targeting.py::test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range[tianxia.path.spirit_awakening.feature.spiritual_sense-spiritual_sense-left_at0-right_at0-approach0-5]
+APP/tests/test_hidden_targeting.py::test_redundant_strike_disadvantage_is_narrated_once_after_table_reload
+APP/tests/test_hidden_targeting.py::test_seen_target_attack_allows_known_square_under_owner_targeting_ruling[blindsight-Sight Beyond Sight: Blindsight (expend Martial Focus)-True-False]
+APP/tests/test_hidden_targeting.py::test_seen_target_attack_allows_known_square_under_owner_targeting_ruling[blindsight-Sight Beyond Sight: Blindsight (expend Martial Focus)-True-True]
+APP/tests/test_hidden_targeting.py::test_sense_activation_still_targets_moved_hidden_creature_after_table_reload[blindsight-Sight Beyond Sight: Blindsight (expend Martial Focus)-True]
+APP/tests/test_hidden_targeting.py::test_sense_activation_still_targets_moved_hidden_creature_after_table_reload[tremorsense-Sight Beyond Sight: Tremorsense-False]
