@@ -1,0 +1,7 @@
+APP/tests/test_ai_flight_options.py
+APP/tests/test_door_interaction.py
+APP/tests/test_lock10_areas.py
+APP/tests/test_lock24_availability_batch.py
+APP/tests/test_r4m_check_seam.py
+APP/tests/test_solauto_metal1.py
+APP/tests/test_unarmed_strike_options.py
