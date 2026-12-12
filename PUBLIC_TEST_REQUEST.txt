@@ -1,0 +1,6 @@
+APP/tests/test_hunt17_intercession.py
+APP/tests/test_hunt18_teamwork.py
+APP/tests/test_hunt19_types.py
+APP/tests/test_hunt24_analysis.py
+APP/tests/test_l18_standard_conditions_table.py
+APP/tests/test_lock10_flight_movement.py
