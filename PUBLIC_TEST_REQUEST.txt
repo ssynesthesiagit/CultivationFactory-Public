@@ -1,0 +1,6 @@
+APP/tests/test_check_modes.py
+APP/tests/test_lock10_areas.py
+APP/tests/test_menuspeed_geometry.py
+APP/tests/test_path_body_costs_dice_bible.py
+APP/tests/test_solauto_metal1.py
+APP/tests/test_unarmed_strike_options.py
