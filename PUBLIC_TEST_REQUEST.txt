@@ -1,0 +1,5 @@
+APP/tests/test_a2_air.py
+APP/tests/test_auto_support.py
+APP/tests/test_l21_spark_instrument_table.py
+APP/tests/test_sol212_new_maps.py
+APP/tests/test_weapon_dice.py
