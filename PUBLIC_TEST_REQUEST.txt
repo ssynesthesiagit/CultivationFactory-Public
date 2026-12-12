@@ -1,0 +1,2 @@
+APP/tests/test_auto_support.py
+APP/tests/test_sol142_area_knowledge.py
