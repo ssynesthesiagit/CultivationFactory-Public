@@ -1,0 +1,14 @@
+APP/tests/test_a2_scoundrel_service.py
+APP/tests/test_a2_water.py
+APP/tests/test_agent_seats.py
+APP/tests/test_armor_class_consumers.py
+APP/tests/test_auto38_water.py
+APP/tests/test_auto_wenxue.py
+APP/tests/test_bible_entries.py
+APP/tests/test_compiler_selection_authority.py
+APP/tests/test_path_feature_statistics.py
+APP/tests/test_public_ci_shard_guard.py
+APP/tests/test_r6_6_7_combat_presentation_architecture.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_save_against.py
+APP/tests/test_sol175_search.py

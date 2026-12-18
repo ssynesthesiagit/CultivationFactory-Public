@@ -131,15 +131,17 @@ def test_wave_burst_chooses_recipients_and_pushes_once_from_center(tmp_path,succ
     zones=[z for z in e.state.zones.values() if z.active and z.owner_id==OWNER]
     area=e.action_catalog[zones[0].source_definition_id].parameters['typed']['area']
     # 244b8d237 binds the printed recipient choice to each harmful payload: the scopes are keyed by payload content hash.
-    # Assert only the printed policy keys, not the whole dict. This forged
-    # area is unsealed (a modifier's area is never sealed and the base Shape
-    # Current area carries no seal), so its bookkeeping keys
+    # Assert only the printed policy keys, not the whole dict. Shape Current
+    # affects enemies (79_water.md:30) and Wave Burst is a 10-ft radius
+    # (79_water.md:47); the compiled typed area restates those printed terms.
+    # This forged area is unsealed (a modifier's area is never sealed and the
+    # base Shape Current area carries no seal), so its bookkeeping keys
     # (harmful_recipient_override, chosen_harmful_recipients, payload scopes)
     # are read from printed prose at compile time and only restate
     # harmful_recipients; the behaviour asserts above (foe soaked, ally not,
     # push positions, one save) guard the same ground.
     scopes=area.get('harmful_payload_scopes') or {}
-    policy={'shape':'sphere','size_ft':10,'recipients':'all','harmful_recipients':'all',
+    policy={'shape':'sphere','size_ft':10,'recipients':'all','harmful_recipients':'hostile',
             'include_self':True,'exclude_self':False}
     assert len(zones)==1 and all(area.get(key)==value for key,value in policy.items())
     assert set(scopes.values())<={'all','hostile'}

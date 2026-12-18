@@ -31,6 +31,39 @@ from path_method_authority import CANONICAL_PATH_IDS
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 
+EXPECTED_NOT_BACKED_FOUNDATION_IDS = frozenset({
+    'FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR',
+    'ancient_desolate_sacred_body_v0_2C',
+    'ash_born_remnant_core_v0_2B',
+    'beast_echo_marrow_v0_2A',
+    'divine_king_body_v0_2B',
+    'dragon_wind_vessel_v0_2E',
+    'dream_mirror_soul_anchor_v0_2B',
+    'furnace_heart_record_v0_2B',
+    'glass_heart_meridian_v0_2A',
+    'golden_mandate_seal_v0_2B',
+    'heaven_devouring_shedding_womb_v0_2B',
+    'heaven_tyrant_body_v0_2D',
+    'heavenly_body_v0_2F',
+    'innate_sacred_body_dao_embryo_v0_2B',
+    'iron_oath_skin_v0_2B',
+    'jade_furnace_meridian_v0_2B',
+    'karma_knot_root_v0_2B',
+    'moon_mirror_still_water_v0_2B',
+    'mud_lotus_dantian_v0_2A',
+    'nine_bitter_heartfire_v0_2B',
+    'origin_spirit_body_v0_2B',
+    'red_lotus_ash_returning_v0_2B',
+    'seven_star_sword_heart_v0_2B',
+    'star_sovereign_core_imprint_v0_2B',
+    'sword_bones_v0_2B',
+    'taiyin_lunar_body_v0_2B',
+    'true_blackblood_physique_v0_2C',
+    'verdant_returning_spring_v0_2B',
+    'weak_reed_tendons_v0_2B',
+    'white_crane_cloud_step_v0_2B',
+})
+
 
 def _content_lock() -> dict:
     return {
@@ -152,16 +185,20 @@ def test_real_pinned_index_is_compiler_backed_and_excludes_known_unbacked_choice
     methods = pinned_authority["method_choice"]
     foundations = pinned_authority["foundation_choice"]
     assert "METHOD-002" in methods["compiler_backed_ids"]
-    assert "heavenly_body_v0_2F" in foundations["compiler_backed_ids"]
     method = methods["records"]["METHOD-002"]
     assert method["source_path"] == method_corpus_release.SOURCE_MEMBER
     assert method["normalized_canonical_name"] in normalize_canonical_option_name(method["source_text"])
     assert method["source_excerpt_sha256"] == sha256(method["source_text"].encode("utf-8")).hexdigest()
-    foundation = foundations["records"]["heavenly_body_v0_2F"]
-    assert foundation["source_path"] in {
-        row["source_path"] for row in pinned_authority["source_authority"]["active_source_index"]
-    }
-    assert foundation["classification"] == "tianxia_rules"
+    # The methods release used by this fixture (include_complete_foundations=False)
+    # publishes no complete foundation sources: every current foundation record is unbacked.
+    assert set(foundations["records"]) == EXPECTED_NOT_BACKED_FOUNDATION_IDS
+    assert foundations["compiler_backed_ids"] == []
+    for foundation_id in EXPECTED_NOT_BACKED_FOUNDATION_IDS:
+        foundation = foundations["records"][foundation_id]
+        assert foundation["classification"] == "unbacked"
+        assert foundation["selectable"] is False
+        assert foundation["source_path"] is None
+        assert foundation["reason_code"] == NOT_COMPILER_BACKED_CODE
     assert "METHOD-081" in methods["compiler_backed_ids"]
     assert "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR" not in foundations["compiler_backed_ids"]
     assert methods["records"]["METHOD-081"]["source_path"] == method_corpus_release.SOURCE_MEMBER
@@ -368,8 +405,8 @@ def test_production_service_freezes_compiler_gate_and_never_calls_provider(facto
             path: sha256(path.read_bytes()).hexdigest()
             for path in (
                 factory_environment["settings"].vendor_dir / "factory_adapter.json",
-                factory_environment["root"] / "05_COMPILER" / "compile_character.py",
-                factory_environment["root"] / "09_RULES" / "Tianxia_Canonical_Rules_Corpus_P2A.zip",
+                factory_environment["root"] / "factory_authoring" / "final_compiler" / "compile_character_v2.py",
+                factory_environment["root"] / "authority" / "bible" / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md",
             )
         }
         class ForbiddenProvider:
