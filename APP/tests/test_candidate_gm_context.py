@@ -370,16 +370,12 @@ def _core_legacy_method_record(method_id: str, pack_version: str) -> dict:
         "id": method_id,
         "number": method["number"],
         "name": method["name"],
-        "type": source_text["type"],
-        "common_users": source_text["common_users"],
-        "compatible_themes": source_text["compatible_themes"],
         "resource_shape": source_text["resource_shape"],
         "resource_shape_key": source_text["resource_shape_key"],
         "breakthrough_shape": source_text["breakthrough_shape"],
         "breakthrough_shape_key": source_text["breakthrough_shape_key"],
         "foundation_shape": source_text["foundation_shape"],
         "foundation_shape_key": source_text["foundation_shape_key"],
-        "use_as": source_text["use_as"],
         "source_file": "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md",
     }
     record = {

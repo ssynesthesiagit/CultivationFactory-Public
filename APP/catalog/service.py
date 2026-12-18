@@ -275,7 +275,6 @@ def _summary(raw: dict[str, Any], keys: tuple[str, ...] = ()) -> str:
         "identity",
         "full_rules_text",
         "description",
-        "use_as",
     ):
         value = raw.get(key)
         if isinstance(value, str) and value.strip():
