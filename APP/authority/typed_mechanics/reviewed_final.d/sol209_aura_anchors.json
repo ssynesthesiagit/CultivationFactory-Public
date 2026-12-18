@@ -155,40 +155,11 @@
    "effects": [],
    "options": [
     {
-     "effects": [
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "spend_resource"
-      }
-     ],
+     "effects": [],
      "label": "Gain Resistance"
     },
     {
      "effects": [
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "spend_resource"
-      },
       {
        "ability": "none",
        "applies_to": "self",
@@ -209,20 +180,6 @@
     {
      "effects": [
       {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "spend_resource"
-      },
-      {
        "ability": "wis",
        "applies_to": "attacker",
        "condition": "none",
@@ -239,21 +196,21 @@
        "type": "save"
       }
      ],
-     "label": "Dream Image"
+     "label": "Dream Images"
     }
    ],
    "activation": {
-    "economy": "bonus_action",
+    "economy": "reaction",
+    "trigger": "When targeted by an attack or hostile effect",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed_action_type"
    },
    "cost": [
     [
      {
-      "amount": 10,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "nightmare_essence",
+      "amount": 1,
+      "amount_formula": null
      }
     ]
    ],

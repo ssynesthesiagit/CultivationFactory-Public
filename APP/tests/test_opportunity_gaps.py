@@ -161,7 +161,7 @@ def activate(combat, table, mid, mechanic, destination):
                                if c.source_definition_id == toggle))
         engine = combat._load_session(mid).engine
         sources = {a.source_definition_id for a in engine.action_catalog.values()
-                   if a.owner_id == OWNER and "Free 5-Foot Move" in a.display_name
+                   if a.owner_id == OWNER and "Shift 5 Feet Freely" in a.display_name
                    and (a.parameters.get("typed") or {}).get("attack_modifier_family", "").endswith(".improvised.attack")}
         chosen = next(c.candidate_id for c in engine.legal_candidates()
                       if c.source_definition_id in sources and c.target_ids == (FOE,))
