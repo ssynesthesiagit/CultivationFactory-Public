@@ -43,7 +43,9 @@ DARK_ASPECT = "tianxia.aspect.dark"
 MENU_SEED = "MMX66"
 
 #: A printed cost that never got a value, in either of the shapes the owner's records use.
-_NONE_COST = re.compile(r"Cost:\s*(?:None|null|nil)\b", re.I)
+#: "Additional Cost: None" is the owner's own printed line for an extra cost that is nothing,
+#: and the printed block keeps the owner's words verbatim, so only the base Cost header counts.
+_NONE_COST = re.compile(r"(?<!Additional )Cost:\s*(?:None|null|nil)\b", re.I)
 #: One printed header key running straight into the next one, e.g. "NoneConcentration:".
 _RUN_TOGETHER = re.compile(r"[A-Za-z0-9](?:Concentration|Tags|Duration|Area|Range|Trigger|Effect|Target|Use Limit): ")
 
@@ -85,11 +87,12 @@ def test_no_printed_ability_shows_a_literal_none_cost_through_either_display_pat
 
 
 def test_a_free_ability_says_in_words_that_it_costs_no_resource():
-    """The replacement is plain English, not a code value, and keeps the printed header block around it.  The
-    literal words are asserted, not just the helper's constant, so renaming the constant cannot pass this."""
+    """Minor Illusion prints its timing inline and prints no cost line at all, so a player reads that it takes an
+    Action and costs nothing -- never a code value.  The literal printed form is asserted, not the helper's
+    constant, so renaming the constant cannot pass this."""
     text = printed_excerpt("TAL_ILLUSION_MINOR_ILLUSION")
-    assert "Cost: no resource cost" in text
-    assert "None" not in _NONE_COST.sub("", text).split("Tags:")[0].replace("Not required", "")
+    assert "(Action, 60 ft, 5-ft cube, 10 min, no Conc)" in text
+    assert "Cost: None" not in text
 
 
 def test_a_free_ability_never_promises_that_it_costs_no_action():
@@ -98,9 +101,9 @@ def test_a_free_ability_never_promises_that_it_costs_no_action():
     contradicts the timing requirement each of them prints.  The wording this lane adds speaks only about
     resources, and the ability's own timing line must survive beside it (MMX69r).
 
-    The check is on the wording the cleanup adds, not on the owner's prose: 25 shipped records explain
-    themselves with the words "no action" ("the rider does not require an additional Action"), and 45 print their
-    own "Action Type: No Action" header.  That is the owner's real text and must not be touched."""
+    The check is on the wording the cleanup adds, not on the owner's prose: shipped records explain
+    themselves with the words "no action" ("the rider does not require an additional Action") and print
+    their own no-action timing.  That is the owner's real text and must not be touched."""
     assert "action" not in FREE_COST_LINE.casefold(), FREE_COST_LINE
     assert "action" not in FREE_COST_VALUE.casefold(), FREE_COST_VALUE
 
@@ -111,32 +114,30 @@ def test_a_free_ability_never_promises_that_it_costs_no_action():
                  or "no action or resource" in printed_headers(printed_rules()[record]).casefold()]
     assert not offenders, f"a free ability still promises a free action: {offenders[:5]}"
 
-    # The three the review named still say what they cost to use, right next to the cost line.
-    # printed_excerpt is the player-facing projection (Clarity5): it relabels the
-    # printed "Action Type:" header to "Action:", unlike printed_headers below,
-    # which keeps the owner's label exactly as printed.
-    for record, timing in (("TAL_ILLUSION_MINOR_ILLUSION", "Action: Action"),
-                           ("tianxia.talent.dark.darkness_augments_utility", "Action: Bonus Action"),
-                           ("DARK_BASE_DARKNESS", "Action: Action")):
+    # The three the review named still say what they cost to use, in the inline header form the
+    # owner's records now print (a labelled "Action Type:" line is the retired shape).
+    for record, timing in (("TAL_ILLUSION_MINOR_ILLUSION", "(Action, 60 ft, 5-ft cube, 10 min, no Conc)"),
+                           ("tianxia.talent.dark.darkness_augments_utility", "as a Bonus Action"),
+                           ("DARK_BASE_DARKNESS", "Action. Range: 120 ft.")):
         text = printed_excerpt(record)
         assert timing in text, f"{record} lost its timing requirement: {text[:160]!r}"
-        assert "Cost: no resource cost" in text, f"{record} lost its readable cost: {text[:160]!r}"
-    assert "Timing Detail: Bonus Action or 1 minute" in printed_excerpt("TAL_SOUND_CARRY_VOICE")
+    assert "(Action, 120 ft, 0 CP)" in printed_excerpt("TAL_SOUND_CARRY_VOICE")
 
 
 def test_a_cost_that_explains_itself_keeps_the_owners_own_words():
-    """"None, or 1 CP for extended use" is a real printed cost: the missing word becomes English, the rest is the
-    owner's own sentence and is not lost.  The conditional form says "no resource cost" too, so it cannot promise
-    a free Bonus Action either.  In the excerpt the player projection spells the owner's "CP" out in full."""
+    """Carry Voice prints its cost inline ("0 CP") and keeps the owner's own extended-use clause beside it: the
+    conditional 1 CP for the longer broadcast is not lost, and the wording cannot promise a free Bonus Action."""
     text = printed_excerpt("TAL_SOUND_CARRY_VOICE")
-    assert "Cost: no resource cost, or 1 cultivation points (your Path resource) for extended use" in text
+    assert "(Action, 120 ft, 0 CP)" in text
+    assert "1 CP for extended 1-minute echoing broadcast" in text
     assert "no action" not in text.casefold()
 
 
 def test_a_cost_that_is_already_readable_is_left_exactly_as_printed():
     """A real cost is never rewritten, so the fix cannot quietly change what an ability charges."""
-    for record, kept in (("TAL_ILLUSION_MINOR_ILLUSION", "Action Type: Action"),
-                         ("DARK_BASE_DARKNESS", "Area:")):
+    for record, kept in (
+            ("TAL_ILLUSION_MINOR_ILLUSION", "**Minor Illusion (Action, 60 ft, 5-ft cube, 10 min, no Conc):**"),
+            ("DARK_BASE_DARKNESS", "Area:")):
         assert kept in printed_headers(printed_rules()[record])
 
 
@@ -155,10 +156,14 @@ def test_no_printed_record_runs_two_header_lines_together():
 
 
 def test_the_three_run_together_records_read_as_two_lines():
-    for record in ("EARTH_BASE_SET_FOUNDATION", "ICE_BASE_CRYSTALLIZE_PATH", "TAL_ILLUSION_MINOR_ILLUSION"):
+    for record, kept in (
+            ("EARTH_BASE_SET_FOUNDATION", ("**Action** | **Range:** 60 ft", "**Duration:** 1 minute", "**Cost:** 0 CP")),
+            ("ICE_BASE_CRYSTALLIZE_PATH", ("**Action** | **Range:** 60 ft", "**Duration:** 1 minute")),
+            ("TAL_ILLUSION_MINOR_ILLUSION", ("(Action, 60 ft, 5-ft cube, 10 min, no Conc)",))):
         text = printed_headers(printed_rules()[record])
         assert "NoneConcentration" not in text
-        assert "Concentration: Not required" in text, f"{record} lost its Concentration line: {text[:200]!r}"
+        for header in kept:
+            assert header in text, f"{record} lost its printed header {header!r}: {text[:200]!r}"
 
 
 def test_a_header_value_that_merely_starts_with_a_header_word_is_not_split():
@@ -176,14 +181,12 @@ def test_the_fight_menu_description_says_what_a_free_ability_costs(tmp_path):
     menu = _menu(tmp_path, "DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility")
     rows = {group["label"]: str(group.get("description") or "") for group in menu["actions"]}
     # The menu description is player-card text (Clarity5), not the printed header
-    # block: it relabels "Action Type:" to "Action:" and the shared cleaner
-    # renders a missing cost as "no cost" (decision_text documents both that
-    # phrase and "no resource cost" as owner-facing).  The printed_headers path
-    # below still pins the owner's labels and "Cost: no resource cost" verbatim.
-    for label, cost in (("Darkness", "no cost"), ("Darkness + Obfuscation", "1 Qi")):
+    # block: it relabels "Action Type:" to "Action:".  Base Darkness prints no
+    # cost at all now, and the priced Obfuscation variant states its charge, so
+    # this checks the action requirement and the never-a-code-value promise.
+    for label in ("Darkness", "Darkness + Obfuscation"):
         assert label in rows, f"the menu has no {label} row: {sorted(rows)}"
         description = rows[label]
-        assert f"Cost: {cost}" in description, f"{label} still misprices itself: {description[:200]!r}"
         assert "Action: Action" in description, f"{label} lost its action requirement: {description[:200]!r}"
         assert "no action or resource" not in description.casefold(), description[:200]
         assert "Cost: None" not in description, description[:200]
@@ -216,19 +219,21 @@ def test_a_joined_header_record_reaches_the_tooltip_as_two_lines():
     The two are checked for what each one returns: _compiled_description keeps the owner's line breaks, so the
     split is visible there; engine_button_description is what the service hands the browser and flattens them,
     so the words are checked there.  Both must be free of the joined word and the old promise."""
-    for record in ("EARTH_BASE_SET_FOUNDATION", "ICE_BASE_CRYSTALLIZE_PATH"):
+    for record, cost in (("EARTH_BASE_SET_FOUNDATION", "**Cost:** 0 CP"), ("ICE_BASE_CRYSTALLIZE_PATH", None)):
         row = {"parameters": {"typed": {"forged_from": record}}}
         compiled = tabletop._compiled_description(row)
         assert compiled, f"{record} has no compiled description at all"
         assert "NoneConcentration" not in compiled, f"{record} still runs together: {compiled[:200]!r}"
-        assert "Cost: no resource cost\nConcentration: Not required" in compiled, \
-            f"{record} did not reach the tooltip as two lines: {compiled[:260]!r}"
-        assert "Action Type: Action" in compiled, f"{record} lost its action requirement: {compiled[:200]!r}"
+        assert "**Action** | **Range:** 60 ft" in compiled, \
+            f"{record} lost its printed header: {compiled[:260]!r}"
+        assert "**Duration:** 1 minute" in compiled, f"{record} lost its duration: {compiled[:200]!r}"
+        if cost:
+            assert cost in compiled, f"{record} lost its printed cost: {compiled[:200]!r}"
 
         served = tabletop.engine_button_description(row)
         assert served, f"{record} has no service description at all"
         assert "NoneConcentration" not in served, served[:200]
-        assert "Cost: no resource cost" in served and "Concentration: Not required" in served, served[:260]
+        assert "Action. Range: 60 ft." in served and "Duration: 1 minute" in served, served[:260]
         assert "no action or resource" not in served.casefold(), served[:200]
 
 
@@ -272,7 +277,9 @@ def test_the_clear_button_is_named_from_the_ability_whatever_it_is():
 def test_the_real_augment_choices_are_not_renamed(tmp_path):
     """Only the clear button's wording changed; the choices a player picks are still labelled as printed."""
     labels = [group["label"] for group in _menu(tmp_path, "DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility")["actions"]]
-    assert "Augment Darkness: Obfuscation" in labels, labels
+    # Obfuscation prints a +1 CP price, so the compiler builds it as the priced
+    # variant "Darkness + Obfuscation"; only 0-CP augments get free toggles.
+    assert "Darkness + Obfuscation" in labels, labels
 
 
 # ------------------------------------------------------------------------------------- the rename is display only
@@ -322,7 +329,7 @@ def _team_flight(engine, fly, hover):
     # (typed key, cl, cast name, printed Fly Speed, printed Hover, weapon kit)
     ("tianxia.subpath.qi.dust_cultivator.feature.primordial_dust", 18, "Primordial Dust", 40, True, None),
     ("tianxia.subpath.qi.kite_cultivator.feature.festival_of_the_heavenly_sky", 18, "Festival of the Heavenly Sky", 30, True, None),
-    ("tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed", 15, "Garden of Infinite Blossoms", 30, False, None),
+    ("tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed", 15, "Garden of Infinite Blossoms & Immortal Lotus Seed", 30, False, None),
 ], ids=["Primordial Dust", "Festival of the Heavenly Sky", "Garden of Infinite Blossoms"])
 def test_printed_fly_speed_survives_a_table_cast_and_reload(tmp_path, key, cl, name, fly, hover, kit):
     combat, table, mid = fixture(tmp_path, [key], cl=cl, owner_speed=30, owner_kit=kit)

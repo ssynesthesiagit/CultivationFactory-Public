@@ -177,7 +177,7 @@
           "quantity": 1
         },
         {
-          "printed": "a small knife",
+          "printed": "small knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
@@ -189,25 +189,25 @@
           "quantity": 1
         },
         {
-          "printed": "a bedroll",
+          "printed": "bedroll",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.bedroll",
           "quantity": 1
         },
         {
-          "printed": "a hidden pouch",
+          "printed": "hidden pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
         },
         {
-          "printed": "three days of poor rations",
+          "printed": "3 days poor rations",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rations",
           "quantity": 3
         },
         {
-          "printed": "one keepsake from the life you lost or never had",
+          "printed": "1 keepsake",
           "kind": "trinket"
         }
       ],
@@ -233,23 +233,23 @@
           "quantity": 1
         },
         {
-          "printed": "a family or shrine token",
+          "printed": "shrine token",
           "kind": "trinket"
         },
         {
-          "printed": "a small bell",
+          "printed": "small bell",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.bell",
           "quantity": 1
         },
         {
-          "printed": "a pouch of offerings",
+          "printed": "offering pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
         },
         {
-          "printed": "a copied list of names",
+          "printed": "copied list of names",
           "kind": "trinket"
         }
       ],
@@ -276,13 +276,13 @@
           "fallback_index": 0
         },
         {
-          "printed": "a measuring cord",
+          "printed": "measuring cord",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.string",
           "quantity": 1
         },
         {
-          "printed": "chalk or charcoal",
+          "printed": "chalk/charcoal",
           "kind": "trinket"
         },
         {
@@ -290,11 +290,11 @@
           "kind": "trinket"
         },
         {
-          "printed": "a half-finished object",
+          "printed": "half-finished object",
           "kind": "trinket"
         },
         {
-          "printed": "a promise owed to or by your teacher",
+          "printed": "teacher's promise",
           "kind": "trinket"
         }
       ],
@@ -310,13 +310,13 @@
           "quantity": 1
         },
         {
-          "printed": "a hunting knife",
+          "printed": "hunting knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
         },
         {
-          "printed": "a simple ranged weapon or spear",
+          "printed": "simple ranged weapon or spear",
           "kind": "choice",
           "options": [
             {
@@ -332,7 +332,7 @@
           "fallback_index": 0
         },
         {
-          "printed": "trapper’s tools or leatherworker’s tools",
+          "printed": "Leatherworker's/Trapper's Tools",
           "kind": "choice",
           "options": [
             {
@@ -348,20 +348,20 @@
           "fallback_index": 0
         },
         {
-          "printed": "a coil of cord",
+          "printed": "cord",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rope",
           "quantity": 1
         },
         {
-          "printed": "trail rations",
+          "printed": "rations",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rations",
           "quantity": 1,
           "quantity_printed": false
         },
         {
-          "printed": "a trophy from a beast you survived",
+          "printed": "beast trophy",
           "kind": "trinket"
         }
       ],
@@ -377,7 +377,7 @@
           "quantity": 1
         },
         {
-          "printed": "a shortbow or simple ranged weapon",
+          "printed": "shortbow or simple ranged weapon",
           "kind": "choice",
           "options": [
             {
@@ -393,27 +393,27 @@
           "fallback_index": 0
         },
         {
-          "printed": "a map case",
+          "printed": "map case",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.case_map_or_scroll",
           "quantity": 1
         },
         {
-          "printed": "chalk or trail markers",
+          "printed": "chalk/trail markers",
           "kind": "trinket"
         },
         {
-          "printed": "a weather cloak",
+          "printed": "weather cloak",
           "kind": "trinket"
         },
         {
-          "printed": "five days of rations",
+          "printed": "5 days rations",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rations",
           "quantity": 5
         },
         {
-          "printed": "a warning token from a border post",
+          "printed": "border warning token",
           "kind": "trinket"
         }
       ],
@@ -423,17 +423,17 @@
       "display_name": "Clan Heir",
       "entries": [
         {
-          "printed": "quality clothes",
+          "printed": "Fine clothes",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.clothes_fine",
           "quantity": 1
         },
         {
-          "printed": "a clan token",
+          "printed": "clan token",
           "kind": "trinket"
         },
         {
-          "printed": "writing tools",
+          "printed": "ink & pen",
           "kind": "bundle",
           "items": [
             {
@@ -449,15 +449,15 @@
           ]
         },
         {
-          "printed": "a family letter",
+          "printed": "family letter",
           "kind": "trinket"
         },
         {
-          "printed": "a signet or seal",
+          "printed": "signet seal",
           "kind": "trinket"
         },
         {
-          "printed": "a small inherited keepsake",
+          "printed": "inherited keepsake",
           "kind": "trinket"
         }
       ],
@@ -479,17 +479,17 @@
           "quantity": 1
         },
         {
-          "printed": "a small knife",
+          "printed": "small knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
         },
         {
-          "printed": "a coded token",
+          "printed": "coded token",
           "kind": "trinket"
         },
         {
-          "printed": "a concealed pouch",
+          "printed": "concealed pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
@@ -499,7 +499,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "one sealed message you were never supposed to read",
+          "printed": "1 sealed unread message",
           "kind": "trinket"
         }
       ],
@@ -515,15 +515,15 @@
           "quantity": 1
         },
         {
-          "printed": "a hooded cloak",
+          "printed": "hooded cloak",
           "kind": "trinket"
         },
         {
-          "printed": "a family token",
+          "printed": "family token",
           "kind": "trinket"
         },
         {
-          "printed": "a charm meant to hide or suppress your mark",
+          "printed": "mark-hiding charm",
           "kind": "trinket"
         },
         {
@@ -543,7 +543,7 @@
           ]
         },
         {
-          "printed": "a small weapon",
+          "printed": "small weapon",
           "kind": "choice",
           "options": [
             {
@@ -566,7 +566,7 @@
           "quantity": 1
         },
         {
-          "printed": "a dream journal",
+          "printed": "dream journal",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.book",
           "quantity": 1
@@ -578,7 +578,7 @@
           "quantity": 1
         },
         {
-          "printed": "a sleeping mat",
+          "printed": "sleeping mat",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.bedroll",
           "quantity": 1
@@ -588,11 +588,11 @@
           "kind": "trinket"
         },
         {
-          "printed": "a small charm against nightmares",
+          "printed": "anti-nightmare charm",
           "kind": "trinket"
         },
         {
-          "printed": "one strange object you do not remember obtaining",
+          "printed": "1 unexplained object",
           "kind": "trinket"
         }
       ],
@@ -608,11 +608,11 @@
           "quantity": 1
         },
         {
-          "printed": "a concealed family token",
+          "printed": "concealed family token",
           "kind": "trinket"
         },
         {
-          "printed": "a small weapon",
+          "printed": "small weapon",
           "kind": "choice",
           "options": [
             {
@@ -623,11 +623,11 @@
           "fallback_index": 0
         },
         {
-          "printed": "a letter you have not decided whether to destroy",
+          "printed": "an undestroyed letter",
           "kind": "trinket"
         },
         {
-          "printed": "enough coin to look respectable once",
+          "printed": "purse (1d20 GT)",
           "kind": "coin",
           "roll": {
             "count": 1,
@@ -649,7 +649,7 @@
           "quantity": 1
         },
         {
-          "printed": "a staff or simple weapon",
+          "printed": "staff or simple weapon",
           "kind": "choice",
           "options": [
             {
@@ -665,31 +665,31 @@
           "fallback_index": 0
         },
         {
-          "printed": "an herbalism kit",
+          "printed": "Herbalism Kit",
           "kind": "item",
           "item_id": "tianxia.mortal.tool.herbalism_kit",
           "quantity": 1
         },
         {
-          "printed": "a waterskin",
+          "printed": "waterskin",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.waterskin",
           "quantity": 1
         },
         {
-          "printed": "a bedroll",
+          "printed": "bedroll",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.bedroll",
           "quantity": 1
         },
         {
-          "printed": "five days of trail rations",
+          "printed": "5 days rations",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rations",
           "quantity": 5
         },
         {
-          "printed": "a pouch of useful herbs",
+          "printed": "herb pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
@@ -711,7 +711,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a simple tool from your trade",
+          "printed": "trade tool",
           "kind": "choice",
           "options": [
             {
@@ -722,17 +722,17 @@
           "fallback_index": 0
         },
         {
-          "printed": "a waterskin",
+          "printed": "waterskin",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.waterskin",
           "quantity": 1
         },
         {
-          "printed": "a whetstone or chalk line",
+          "printed": "whetstone or chalk line",
           "kind": "trinket"
         },
         {
-          "printed": "a scar from work that should have broken you",
+          "printed": "work scar",
           "kind": "trinket"
         }
       ],
@@ -748,7 +748,7 @@
           "quantity": 1
         },
         {
-          "printed": "an herbalism kit",
+          "printed": "Herbalism Kit",
           "kind": "item",
           "item_id": "tianxia.mortal.tool.herbalism_kit",
           "quantity": 1
@@ -764,19 +764,19 @@
           "kind": "trinket"
         },
         {
-          "printed": "a gathering knife",
+          "printed": "gathering knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
         },
         {
-          "printed": "a field pouch",
+          "printed": "field pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
         },
         {
-          "printed": "a packet of common medicinal herbs",
+          "printed": "common medicinal herbs",
           "kind": "trinket"
         }
       ],
@@ -798,7 +798,7 @@
           "quantity": 1
         },
         {
-          "printed": "a writing brush",
+          "printed": "brush & ink",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.ink_pen",
           "quantity": 1
@@ -810,11 +810,11 @@
           "quantity": 1
         },
         {
-          "printed": "a seal or school token",
+          "printed": "school seal/token",
           "kind": "trinket"
         },
         {
-          "printed": "a copybook of laws or histories",
+          "printed": "law/history copybook",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.book",
           "quantity": 1
@@ -836,11 +836,11 @@
           "quantity": 1
         },
         {
-          "printed": "prayer beads or a meditation cord",
+          "printed": "prayer beads or meditation cord",
           "kind": "trinket"
         },
         {
-          "printed": "an herbalism kit",
+          "printed": "Herbalism Kit",
           "kind": "item",
           "item_id": "tianxia.mortal.tool.herbalism_kit",
           "quantity": 1
@@ -850,13 +850,13 @@
           "kind": "trinket"
         },
         {
-          "printed": "a small ritual text",
+          "printed": "ritual text",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.book",
           "quantity": 1
         },
         {
-          "printed": "a satchel of medicinal roots",
+          "printed": "satchel of medicinal roots",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
@@ -880,7 +880,7 @@
           "quantity": 1
         },
         {
-          "printed": "writing tools",
+          "printed": "ink & pen",
           "kind": "bundle",
           "items": [
             {
@@ -896,11 +896,11 @@
           ]
         },
         {
-          "printed": "a merchant token",
+          "printed": "merchant token",
           "kind": "trinket"
         },
         {
-          "printed": "a purse of mixed coin",
+          "printed": "purse of mixed coin",
           "kind": "coin",
           "roll": {
             "count": 1,
@@ -910,11 +910,11 @@
           "note": "The printed kit names coin without an amount; owner ruling 2026-09-22 sets 1d20 Gold Taels."
         },
         {
-          "printed": "a trade sample",
+          "printed": "trade sample",
           "kind": "trinket"
         },
         {
-          "printed": "one letter of introduction",
+          "printed": "letter of introduction",
           "kind": "trinket"
         }
       ],
@@ -941,17 +941,17 @@
           "fallback_index": 0
         },
         {
-          "printed": "a bedroll",
+          "printed": "bedroll",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.bedroll",
           "quantity": 1
         },
         {
-          "printed": "a whetstone",
+          "printed": "whetstone",
           "kind": "trinket"
         },
         {
-          "printed": "a unit token or old insignia",
+          "printed": "unit insignia",
           "kind": "trinket"
         },
         {
@@ -980,11 +980,11 @@
           "quantity": 1
         },
         {
-          "printed": "prayer beads or training beads",
+          "printed": "prayer/training beads",
           "kind": "trinket"
         },
         {
-          "printed": "a begging bowl",
+          "printed": "begging bowl",
           "kind": "trinket"
         },
         {
@@ -992,7 +992,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a copied verse",
+          "printed": "copied verse",
           "kind": "trinket"
         }
       ],
@@ -1008,7 +1008,7 @@
           "quantity": 1
         },
         {
-          "printed": "a shortbow or simple weapon",
+          "printed": "shortbow or simple weapon",
           "kind": "choice",
           "options": [
             {
@@ -1024,15 +1024,15 @@
           "fallback_index": 0
         },
         {
-          "printed": "a riding kit",
+          "printed": "riding kit",
           "kind": "trinket"
         },
         {
-          "printed": "a weather cloak",
+          "printed": "weather cloak",
           "kind": "trinket"
         },
         {
-          "printed": "a clan token",
+          "printed": "clan token",
           "kind": "trinket"
         },
         {
@@ -1043,7 +1043,7 @@
           "quantity_printed": false
         },
         {
-          "printed": "a horsehair charm",
+          "printed": "horsehair charm",
           "kind": "trinket"
         }
       ],
@@ -1079,11 +1079,11 @@
           "quantity": 1
         },
         {
-          "printed": "a small puppet or doll",
+          "printed": "small puppet/doll",
           "kind": "trinket"
         },
         {
-          "printed": "a repair kit",
+          "printed": "repair kit",
           "kind": "trinket"
         }
       ],
@@ -1099,7 +1099,7 @@
           "quantity": 1
         },
         {
-          "printed": "a fishing line or net",
+          "printed": "fishing line or net",
           "kind": "choice",
           "options": [
             {
@@ -1115,7 +1115,7 @@
           "fallback_index": 0
         },
         {
-          "printed": "a river knife",
+          "printed": "river knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
@@ -1125,11 +1125,11 @@
           "kind": "trinket"
         },
         {
-          "printed": "a small charm for safe crossings",
+          "printed": "crossing charm",
           "kind": "trinket"
         },
         {
-          "printed": "a coil of rope",
+          "printed": "coil of rope",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rope",
           "quantity": 1
@@ -1141,19 +1141,19 @@
       "display_name": "Sect Servant",
       "entries": [
         {
-          "printed": "plain sect-issued clothes",
+          "printed": "Plain sect clothes",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.clothes_traveler_s",
           "quantity": 1
         },
         {
-          "printed": "a work knife",
+          "printed": "work knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
         },
         {
-          "printed": "a cleaning or cooking kit",
+          "printed": "cleaning/cooking kit",
           "kind": "choice",
           "options": [
             {
@@ -1169,15 +1169,15 @@
           "fallback_index": 0
         },
         {
-          "printed": "a copied schedule",
+          "printed": "copied schedule",
           "kind": "trinket"
         },
         {
-          "printed": "a hidden scrap of overheard instruction",
+          "printed": "overheard instruction scrap",
           "kind": "trinket"
         },
         {
-          "printed": "a servant token",
+          "printed": "servant token",
           "kind": "trinket"
         }
       ],
@@ -1204,13 +1204,13 @@
           "fallback_index": 0
         },
         {
-          "printed": "a climbing cord",
+          "printed": "climbing cord",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rope",
           "quantity": 1
         },
         {
-          "printed": "a poisoner’s kit",
+          "printed": "Poisoner's Kit",
           "kind": "item",
           "item_id": "tianxia.mortal.tool.poisoner_s_kit",
           "quantity": 1
@@ -1222,7 +1222,7 @@
           "quantity": 1
         },
         {
-          "printed": "smoke pellets with no combat effect unless a printed rule allows",
+          "printed": "mundane smoke pellets",
           "kind": "trinket"
         },
         {
@@ -1246,7 +1246,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a bell or spirit token",
+          "printed": "bell or spirit token",
           "kind": "choice",
           "options": [
             {
@@ -1262,17 +1262,17 @@
           "fallback_index": 0
         },
         {
-          "printed": "chalk or ash",
+          "printed": "chalk/ash",
           "kind": "trinket"
         },
         {
-          "printed": "a pouch of offerings",
+          "printed": "offering pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
         },
         {
-          "printed": "a charm given by someone who believed you",
+          "printed": "charm from a believer",
           "kind": "trinket"
         }
       ],
@@ -1300,7 +1300,7 @@
           "quantity": 1
         },
         {
-          "printed": "practice talisman scraps with no supernatural effect",
+          "printed": "practice scraps",
           "kind": "trinket"
         },
         {
@@ -1310,11 +1310,11 @@
           "quantity": 1
         },
         {
-          "printed": "a straightedge",
+          "printed": "straightedge",
           "kind": "trinket"
         },
         {
-          "printed": "a sealed lesson you cannot yet read",
+          "printed": "sealed unreadable lesson",
           "kind": "trinket"
         }
       ],
@@ -1344,17 +1344,17 @@
           "kind": "trinket"
         },
         {
-          "printed": "a temple token",
+          "printed": "temple token",
           "kind": "trinket"
         },
         {
-          "printed": "a small ritual text",
+          "printed": "ritual text",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.book",
           "quantity": 1
         },
         {
-          "printed": "a charm against misfortune",
+          "printed": "ward charm",
           "kind": "trinket"
         }
       ],
@@ -1370,11 +1370,11 @@
           "quantity": 1
         },
         {
-          "printed": "a costume piece or mask",
+          "printed": "costume piece or mask",
           "kind": "trinket"
         },
         {
-          "printed": "one instrument or performer’s kit",
+          "printed": "1 musical instrument or performer's kit",
           "kind": "choice",
           "options": [
             {
@@ -1393,17 +1393,17 @@
           "kind": "trinket"
         },
         {
-          "printed": "a small blade",
+          "printed": "small blade",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
         },
         {
-          "printed": "a collection bowl",
+          "printed": "collection bowl",
           "kind": "trinket"
         },
         {
-          "printed": "a rumor learned from an audience member who thought you were not listening",
+          "printed": "overheard rumor",
           "kind": "trinket"
         }
       ],
@@ -1419,7 +1419,7 @@
           "quantity": 1
         },
         {
-          "printed": "a farming tool or staff",
+          "printed": "farming tool or staff",
           "kind": "choice",
           "options": [
             {
@@ -1447,23 +1447,23 @@
           "quantity": 1
         },
         {
-          "printed": "a waterskin",
+          "printed": "waterskin",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.waterskin",
           "quantity": 1
         },
         {
-          "printed": "five days of simple food",
+          "printed": "5 days food",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rations",
           "quantity": 5
         },
         {
-          "printed": "a village charm",
+          "printed": "village charm",
           "kind": "trinket"
         },
         {
-          "printed": "a small gift from someone who hoped you would return",
+          "printed": "parting gift",
           "kind": "trinket"
         }
       ],
@@ -1479,7 +1479,7 @@
           "quantity": 1
         },
         {
-          "printed": "a healer’s kit or herbalism kit",
+          "printed": "Healer's or Herbalism Kit",
           "kind": "choice",
           "options": [
             {
@@ -1500,23 +1500,23 @@
           "kind": "trinket"
         },
         {
-          "printed": "needle and thread",
+          "printed": "needle & thread",
           "kind": "trinket"
         },
         {
-          "printed": "a small knife",
+          "printed": "small knife",
           "kind": "item",
           "item_id": "tianxia.mortal.weapon.bi_shou",
           "quantity": 1
         },
         {
-          "printed": "a medicine pouch",
+          "printed": "medicine pouch",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.pouch",
           "quantity": 1
         },
         {
-          "printed": "a list of patients you could not save",
+          "printed": "list of lost patients",
           "kind": "trinket"
         }
       ],
@@ -1538,7 +1538,7 @@
           "quantity": 1
         },
         {
-          "printed": "a small weapon",
+          "printed": "small weapon",
           "kind": "choice",
           "options": [
             {
@@ -1549,24 +1549,24 @@
           "fallback_index": 0
         },
         {
-          "printed": "a family keepsake",
+          "printed": "family keepsake",
           "kind": "trinket"
         },
         {
-          "printed": "travel rations",
+          "printed": "rations",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.rations",
           "quantity": 1,
           "quantity_printed": false
         },
         {
-          "printed": "a waterskin",
+          "printed": "waterskin",
           "kind": "item",
           "item_id": "tianxia.mortal.gear.waterskin",
           "quantity": 1
         },
         {
-          "printed": "something you carried from home when you should have dropped it",
+          "printed": "1 sentimental burden from home",
           "kind": "trinket"
         }
       ],
@@ -1593,7 +1593,7 @@
           "fallback_index": 0
         },
         {
-          "printed": "chalk or measuring string",
+          "printed": "chalk/measuring string",
           "kind": "choice",
           "options": [
             {
@@ -1609,15 +1609,15 @@
           "fallback_index": 0
         },
         {
-          "printed": "a repair kit",
+          "printed": "repair kit",
           "kind": "trinket"
         },
         {
-          "printed": "a half-finished project",
+          "printed": "half-finished project",
           "kind": "trinket"
         },
         {
-          "printed": "a debt or promise owed to your teacher",
+          "printed": "debt/promise to teacher",
           "kind": "trinket"
         }
       ],

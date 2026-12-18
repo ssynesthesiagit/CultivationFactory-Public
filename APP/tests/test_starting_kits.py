@@ -34,7 +34,7 @@ def test_explicit_weapon_pick_for_abandoned_orphan_qi_cultivator() -> None:
     names = [(item["name"], item["quantity"], item["source"]) for item in kit["items"]]
     assert ("Thieves’ Tools", 1, "background") in names and ("Rations", 3, "background") in names
     assert ("Gun (Staff)", 1, "path") in names and ("Lacquered Leather", 1, "path") in names
-    assert [t["text"] for t in kit["trinkets"]] == ["one keepsake from the life you lost or never had"]
+    assert [t["text"] for t in kit["trinkets"]] == ["1 keepsake"]
     assert kit["coin_cc"] == 50 and not any(choice["fallback_used"] for choice in kit["choices"])
 
 

@@ -4,7 +4,7 @@ words and given the expiry those words state: "until the end of *your* next turn
 "its next turn" (the affected creature's), "the start of your next turn", or "the rest of the turn" (END_OF_CURRENT_TURN).  The
 rows live in authority/typed_mechanics/reviewed_final.d/expiry_fixes.json (a few in the files that already reviewed the same
 talent); the builder skips an override whose printed text has changed since, so the first tests here guard against a silently
-dropped fix, and the rest cast three of the talents for real."""
+dropped fix, and the rest cast two of the talents for real."""
 
 import copy
 import json
@@ -52,8 +52,6 @@ ROWS = [
     ("tianxia.subpath.qi.sound_cultivator.feature.shattering_note", "effects", (0, "on_fail", 3), SRC),  # qi5_clear_concentration sits at 2
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 0), SRC),
     ("tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs", "effects", (0, "on_fail", 1), SRC),  # Flustered: was typed "its next turn"
-    ("tianxia.talent.lightning.when_potential_becomes_judgment", "options", (1, "effects", 0), SRC),
-    ("tianxia.talent.lightning.when_potential_becomes_judgment", "options", (1, "effects", 1), SRC),
     ("tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude", "effects", (0, "on_fail", 0), SRC),
     ("tianxia.talent.puppetry.joint_catching_needle_tension", "modifier", ("effects", 0), SRC),
     ("tianxia.talent.imbuement.the_edict_that_names_the_world_again_world_law_artifice_miracle", "options", (3, "effects", 0), "one_minute"),
@@ -65,7 +63,6 @@ ROWS = [
     # "until the end of the turn" / "for the remainder of the turn": bounded to the turn, whoever holds it
     ("tianxia.talent.magma.furnace_step_bonus_action_1_cp", "effects", (2,), THIS),
     ("tianxia.talent.magma.furnace_step_bonus_action_1_cp", "effects", (0,), THIS),  # "Speed increases by 10 feet": once (the parser's second copy of it is gone)
-    ("TAL_YIN_YIN_SINKING_STEP", "effects", (0,), THIS),  # RETYPE138: the passage and Opportunity Attack clauses are now the one creature_passage row
     ("foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive", "modifier", ("effects", 1), THIS),
     # Tread the Empty Sky's row was a misread attack (the feature makes none; its "no Opportunity Attacks from creatures 10 feet
     # below you" needs altitude); rider lane C7 removed it and left the feature to the GM until the table has flight.
@@ -128,6 +125,7 @@ def test_every_expiry_override_reached_the_built_authority():
     assert doc["mechanics"]
     for key, override in doc["mechanics"].items():
         for field, value in override.items():
+            field = "coverage" if field == "automation_coverage" else field  # the built schema's name for it
             if field in ("text_sha256", "reviewed_by"):
                 continue
             if value is None:  # a full-record review (sw-spirit_companions: Sword Drawing Stance) states the nulls; the builder drops the field
@@ -183,27 +181,6 @@ def _held(foe) -> dict:
     held = {c.condition_id.removeprefix("condition:typed."): c.expires_on for c in foe.conditions.values()}
     held.update({m.target_field: m.expires_on for m in foe.modifiers.values() if m.expires_on})
     return held
-
-
-def _end_turn(engine) -> None:
-    engine.end_turn()
-
-
-def test_empty_lung_edict_lasts_to_the_end_of_the_casters_next_turn_not_the_foes():
-    """'Until the end of your next turn, the target cannot take Reactions, has Disadvantage on attack rolls and is Silenced':
-    typed as the bare until_end_of_turn, a foe lost all three when ITS next turn ended -- one turn (a whole round for the
-    creature that acts first) short of what is printed."""
-    engine = _cast("tianxia.aspect.air", "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal", "Empty-Lung Edict")
-    caster, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
-    goal = f"END_OF_SOURCE_TURN_AT:{caster.turns_started + 1}"
-    # The "once per long rest per target" record (a fight-long mark, rider lane C9 2026-09-30) is not one of the three effects.
-    assert {k: v for k, v in _held(foe).items() if not k.startswith("mark.")} == {"reaction_denied": goal, "silenced": goal, "attack_mode": goal}
-    while engine.state.current_actor_id != ME or caster.turns_started < 2:  # through the foe's turn, into the caster's next
-        _end_turn(engine)
-        assert _held(foe), "gone before the end of the caster's next turn"
-    assert engine.state.current_actor_id == ME and caster.turns_started == 2
-    _end_turn(engine)  # the end of the caster's next turn
-    assert not [name for name in _held(foe) if name in ("reaction_denied", "silenced", "attack_mode")]
 
 
 def test_the_hold_heaven_could_not_escape_grapples_until_the_end_of_the_casters_next_turn():

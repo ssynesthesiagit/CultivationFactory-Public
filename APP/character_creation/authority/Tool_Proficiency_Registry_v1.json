@@ -9,8 +9,7 @@
     "one artisan's tool": {
       "selector": "artisan",
       "printed_as": [
-        "one artisan's tool",
-        "one artisan's tool of your choice"
+        "one artisan's tool"
       ]
     }
   },
@@ -582,7 +581,7 @@
     {
       "trade_id": "tianxia.trade_proficiency.service_trade",
       "display_name": "service trade",
-      "printed_phrase": "one service trade proficiency",
+      "printed_phrase": "one Service Trade",
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",
@@ -599,7 +598,7 @@
     {
       "trade_id": "tianxia.trade_proficiency.meditation_breath_or_discipline_practice",
       "display_name": "meditation, breath, or discipline practice",
-      "printed_phrase": "meditation, breath, or discipline practice as a trade proficiency",
+      "printed_phrase": "Meditation/Breath Practice",
       "printed_in": [
         {
           "source_path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",

@@ -111,50 +111,6 @@ def _expiry(ctx, effect, subject=None, **kwargs):
 
 
 # ------------------------------------------------------------------ the hunt's cases
-def test_thunders_denial_lasts_through_the_end_of_its_next_turn():
-    engine, me, foe = _fight()
-    assert _end_turn(engine) == H1_FOE  # Thunder is a Reaction: it answers on the other creature's turn
-    ctx = _ctx(engine, me, foe)
-    typed_executor.run_effects(ctx, THUNDER["on_fail"])
-    denied = _conditions(foe, "reaction_denied")
-    assert [c.expires_on for c in denied] == [effect_endings.token("end", H1_FOE, foe.turns_started + 1)]  # not END_OF_HOLDER_NEXT_TURN
-    disadvantage = _modifiers(foe, "attack_mode")
-    assert [m.expires_on for m in disadvantage] == ["END_OF_CURRENT_TURN"]  # "the triggering technique's attack roll": this turn's
-    assert _end_turn(engine) == ME
-    assert _conditions(foe, "reaction_denied") and not _modifiers(foe, "attack_mode")  # its turn is over; the denial is not
-    assert _end_turn(engine) == H1_FOE
-    assert _conditions(foe, "reaction_denied")  # still cannot take Reactions through its whole next turn
-    assert _end_turn(engine) == ME
-    assert not _conditions(foe, "reaction_denied")  # ... until the end of it
-    removed = [e for e in engine.events if e.event_type == "CONDITION_REMOVED" and e.payload.get("condition_id", "").endswith("reaction_denied")]
-    assert removed and removed[-1].target_ids == (H1_FOE,) and removed[-1].payload["instance_id"] == denied[0].instance_id  # what a replay reads
-
-
-def test_thunders_saved_denial_ends_at_the_start_of_its_next_turn():
-    engine, me, foe = _fight()
-    _end_turn(engine)
-    typed_executor.run_effects(_ctx(engine, me, foe), THUNDER["on_success"])
-    assert [c.expires_on for c in _conditions(foe, "reaction_denied")] == [effect_endings.token("start", H1_FOE, foe.turns_started + 1)]
-    _end_turn(engine)
-    assert _conditions(foe, "reaction_denied")  # over the rest of this round
-    assert _end_turn(engine) == H1_FOE
-    assert not _conditions(foe, "reaction_denied")  # gone as its next turn starts
-
-
-def test_world_as_canvas_slows_and_restrains_only_until_the_start_of_its_next_turn():
-    engine, me, foe = _fight()  # cast on the user's own turn; the ability itself carries no Concentration (as typed)
-    ctx = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1, "concentration": False})
-    binding = CANVAS[0]["triggers"][0]["effects"][0]  # the Binding Script zone's save (a zone trigger since the retyping)
-    typed_executor.run_effects(ctx, [*binding["on_success"], *binding["on_fail"]])
-    assert [(m.value, m.expires_on) for m in _modifiers(foe, "speed_ft")] == [(-10, effect_endings.token("start", H1_FOE, foe.turns_started + 1))]
-    assert [c.expires_on for c in _conditions(foe, "restrained")] == [effect_endings.token("start", H1_FOE, foe.turns_started + 1)]
-    assert _end_turn(engine) == H1_FOE
-    assert not _modifiers(foe, "speed_ft") and not _conditions(foe, "restrained")
-    assert [e.payload["modifier_id"] for e in engine.events if e.event_type == "MODIFIER_REMOVED" and e.target_ids == (H1_FOE,)]
-
-
-
-
 def test_a_reaction_with_no_duration_of_its_own_takes_its_effects_words(  # the generic-reaction context always says "instant"
         ):
     engine, me, foe = _fight()

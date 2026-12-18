@@ -415,7 +415,7 @@ def test_lucky_funds_leave_omission_advisory_and_actual_purchase_accepted() -> N
     seed = next(
         f"concept-shell-seed-{index}"
         for index in range(200)
-        if seeded_roll(f"concept-shell-seed-{index}", f"coin:{background}:a purse of mixed coin:0", 20) >= 5
+        if seeded_roll(f"concept-shell-seed-{index}", f"coin:{background}:purse of mixed coin:0", 20) >= 5
     )
     gear = owner_named_gear("A fighter wearing a Mountain-Pattern Grand Shell")
     plan = {"path_option": "option_b", "picks": {}, "purchases": [shell]}
@@ -444,7 +444,7 @@ def test_lucky_alternative_kit_does_not_make_gear_mandatory() -> None:
     seed = next(
         f"concept-shell-alternative-{index}"
         for index in range(200)
-        if seeded_roll(f"concept-shell-alternative-{index}", f"coin:{background}:a purse of mixed coin:0", 20) >= 5
+        if seeded_roll(f"concept-shell-alternative-{index}", f"coin:{background}:purse of mixed coin:0", 20) >= 5
     )
     gear = owner_named_gear("A fighter wearing a Mountain-Pattern Grand Shell")
     run = {"request": {}, "_derived_owner_gear_warnings": []}

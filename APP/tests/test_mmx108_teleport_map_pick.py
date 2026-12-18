@@ -31,7 +31,7 @@ from tests.h1_support import ROOT, sheet
 
 OWNER = "actor:factory.mmx108-owner"
 FOE = "actor:factory.00000000-0000-0000-0000-000000000108"
-EMPTY_STEP = "TAL_VOID_EMPTY_STEP"
+EMPTY_STEP = "tianxia.talent.void.empty_step_bonus_action_20_ft_1_cp_stamina"
 
 
 def _write(doc, aid, tmp_path):
