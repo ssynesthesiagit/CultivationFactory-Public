@@ -1,6 +1,6 @@
 {
   "grant_source": "foundation.ash_born_remnant_core_v0_2B.remnant_core_reserve",
-  "grant_sha256": "6a0353becdad07541ebac96c5dde412d6098b73a9dfde75f220f99cd40464720",
+  "grant_sha256": "8a9797f8b4ace78bf5679e44c36bbe54b8b3e1d660bdd4664a73b67e4cc420a0",
   "grant_quote": "may count as Foundation-aligned only when they clearly express ash",
   "allowed_aspects": [
     "tianxia.aspect.ash", "tianxia.aspect.death", "tianxia.aspect.fire",

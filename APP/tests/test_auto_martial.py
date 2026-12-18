@@ -88,14 +88,14 @@ def test_hewing_strike_bite_deals_the_axe_s_own_damage():
 
 
 def test_close_haft_strike_does_not_double_the_axe_s_weapon_damage():
-    """The talent's own flat 1d4+mod bludgeoning replaces normal weapon damage; the shared _deliver_with_weapons
+    """The talent's own flat 1d6+mod bludgeoning replaces normal weapon damage; the shared _deliver_with_weapons
     fix must drop the axe's own weapon_damage hit rather than stacking both (the free-power bug this fixed)."""
     bundle = _bundle("tianxia.aspect.axes", ["TAL_AXES_HEWING_STRIKE", "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew"], AXE_KIT)
     row = next(row for row in bundle["action_catalog"] if row["display_name"] == "Close Haft Strike: Push (loses Bite)")
     on_hit = row["parameters"]["typed"]["effects"][0]["on_hit"]
     damage_hits = [e for e in on_hit if e["type"] == "damage"]
-    assert len(damage_hits) == 1  # not the axe's weapon_damage hit AND the talent's own 1d4 both landing
-    assert damage_hits[0].get("dice", {}).get("sides") == 4 and not damage_hits[0].get("weapon_damage")
+    assert len(damage_hits) == 1  # not the axe's weapon_damage hit AND the talent's own 1d6 both landing
+    assert damage_hits[0].get("dice", {}).get("sides") == 6 and not damage_hits[0].get("weapon_damage")
 
 
 # ------------------------------------------------------------------------------------------------ Spear weapon delivery

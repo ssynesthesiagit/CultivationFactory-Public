@@ -262,7 +262,7 @@ def test_weapon_delivered_technique_spends_stock_and_exhausts(tmp_path, monkeypa
     combat, table, match_id = table_fight(tmp_path, talents, cl=11, kit=kit(ammo=ARROWS))
     technique = next(row for row in combat._load_session(match_id).engine.action_catalog.values()
                      if "thousand_spark_volley" in row.source_definition_id.lower())
-    answer_action(table, match_id, "THOUSAND_SPARK_VOLLEY")
+    answer_action(table, match_id, technique.source_definition_id)
     loaded = combat._load_session(match_id)
     assert any(event.event_type == "ATTACK_ROLLED" and event.source_definition_id == technique.source_definition_id
                for event in loaded.engine.events)

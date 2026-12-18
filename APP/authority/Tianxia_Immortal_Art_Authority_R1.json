@@ -7009,15 +7009,15 @@
       "anchor": "line:1",
       "line_start": 1,
       "line_end": 1151,
-      "file_sha256": "7177432d547a7985f20b5c9d0df537cb98337f6b5d23733c0a966e649aae92ae",
-      "source_hash": "7177432d547a7985f20b5c9d0df537cb98337f6b5d23733c0a966e649aae92ae",
-      "section_sha256": "c2c0b4403700def257860467cd93074cf714aa8f7dc35b8d8a36ae8f1ab1cb2b",
+      "file_sha256": "d6ef7043306f2e8258d1dbf2d8eb862ef68339558a41073d478aca0ccdcbf3b9",
+      "source_hash": "d6ef7043306f2e8258d1dbf2d8eb862ef68339558a41073d478aca0ccdcbf3b9",
+      "section_sha256": "6b01daf317c5d0c1b94bbf937a7dbea85c6262d77eaf33cdc7b719f92dea5d42",
       "source_id": "source.dao_aspect.opening"
     }
   },
   "pack_id": "tianxia.immortal_art_authority.r1",
   "schema_version": "TianxiaFoundry.ImmortalArtAuthority.v1",
-  "seal_sha256": "5614788b40ef353520c41f0b13dcdd18609130eef96bba30f1888f75244131d5",
+  "seal_sha256": "e18e34bbcfcac0e25c6212425ef2e4d9eb511573dc230f5da94dadcb8ef3db24",
   "shared_rules": {
     "action_surface_fields": [
       "action_type",

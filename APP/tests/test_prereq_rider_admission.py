@@ -43,7 +43,7 @@ def test_cl_header_requires_catalog_and_action_admission():
 
 def test_authority_build_promotes_only_enforced_headers():
     mechanics = build(include_general_riders=False)["mechanics"]
-    reviewed = mechanics["tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile"]
+    reviewed = mechanics["tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes"]
     assert reviewed["min_cl"] == 5
     assert reviewed["coverage"] == "FULL"
     assert not reviewed["riders"]

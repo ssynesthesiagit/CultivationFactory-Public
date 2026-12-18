@@ -119,7 +119,7 @@ def test_lash_minor_link_once_per_turn_and_weight_does_not_double_key(tmp_path, 
         left_attack_bonus=100, bundle_edit=lash_setup,
         positions={LEFT: {'x': 3, 'y': 6}, RIGHT: {'x': 4, 'y': 6}})
     start = cold(tmp_path, mid).state.actors[RIGHT].position
-    resolve(lambda answers: act(table, mid, 'Chain Lash: Push 5 Feet', answers, target_id=RIGHT))
+    resolve(lambda answers: act(table, mid, 'Chain Lash: Push 5 feet', answers, target_id=RIGHT))
     engine = cold(tmp_path, mid)
     assert engine.grid.distance_ft(start, engine.state.actors[RIGHT].position) == distance
     packets = [e for e in engine.events if e.event_type == 'DAMAGE_COMMITTED' and e.actor_id == LEFT]
@@ -127,7 +127,7 @@ def test_lash_minor_link_once_per_turn_and_weight_does_not_double_key(tmp_path, 
     rolls = [r for r in engine.rolls if str(r.reason).startswith('DAMAGE:')]
     assert rolls[-1].modifier == 2
     first = engine.state.actors[RIGHT].position
-    resolve(lambda answers: act(table, mid, 'Chain Lash: Push 5 Feet', answers, target_id=RIGHT))
+    resolve(lambda answers: act(table, mid, 'Chain Lash: Push 5 feet', answers, target_id=RIGHT))
     assert cold(tmp_path, mid).state.actors[RIGHT].position == first
 
 
@@ -201,7 +201,7 @@ def test_clone_help_manual_prompt_names_benefit_and_deadline(tmp_path):
     ('tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison', 17, 120)])
 def test_prison_statistics_persist(tmp_path, talent, ac, hp):
     combat, table, mid = fight(tmp_path, [talent])
-    name = 'Shackling Chain' if talent.endswith('shackling_chain') else 'Chain Prison'
+    name = 'Shackling Chain' if talent.endswith('shackling_chain_tether_prison') else 'Chain Prison'
     assert act(table, mid, name, target_id=RIGHT)['status'] == 'COMMITTED'
     objects = list(cold(tmp_path, mid).state.objects.values())
     prison, = [o for o in objects if o.object_kind == 'BOUND_CHAIN']
@@ -400,7 +400,7 @@ def test_ai_area_excludes_unperceived_enemy_inside_radius(tmp_path):
     result=table.auto_step(mid,table.state(mid)['last_sequence']);assert result['status']=='COMMITTED',result
     cold=CombatService(S.ROOT,tmp_path);assert cold.replay(mid)['status']=='PASS'
     engine=S.engine(cold,mid)
-    saves=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'EVERYTHING_IN_THE_WRONG_PLACE' in e.source_definition_id]
+    saves=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'everything_in_the_wrong_place' in e.source_definition_id]
     assert {e.actor_id for e in saves}=={S.VICTIM}
     assert not engine.state.actors[S.RIVAL].conditions and not engine.state.actors[S.ALLY].conditions
 

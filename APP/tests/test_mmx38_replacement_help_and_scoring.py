@@ -49,7 +49,7 @@ def test_a_paid_replacement_button_prints_its_real_resource_cost():
     row, text = _variant_row(engine, "Mend the Pulse")
     assert row["costs"] == [["resource:core.qi", 2]]
     cost_line = next(line for line in text.splitlines() if line.startswith("Cost:"))
-    assert cost_line == "Cost: one Action and 2 Qi."
+    assert cost_line == "Cost: one Action and 2 Qi. Greater Mend rides on Mend the Pulse: together they spend your Action."
 
 
 def test_a_free_replacement_still_reads_as_free_rather_than_inventing_a_price():

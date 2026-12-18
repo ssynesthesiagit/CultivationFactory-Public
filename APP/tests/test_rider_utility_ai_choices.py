@@ -45,11 +45,10 @@ FOE = "an_eui_early_book1_cl5"
 POISON_MIDS = ["tianxia.talent.poison.bitter_trace"]
 #: A printed "Regain Martial Focus" action: a refill whose pool the compiler cannot read.
 REFILL_MIDS = ["tianxia.talent.beastmastery.focusing_connection_bonus_action"]
-#: A Sand wielder. "Scouring Hand" is one printed action with three printed options and
-#: the same average damage each: deny Opportunity Attacks, reduce the target's Speed by
-#: 10 feet, and impose Perception disadvantage. Only the Speed option's printed rider is
-#: a supported consequence, so only that option earns a published hint, and the hint is
-#: what puts it first.
+#: A Sand wielder. "Scouring Hand" is one printed action with two printed options and
+#: the same average damage each: deny Opportunity Attacks, or reduce the target's Speed
+#: by 5 feet. Only the Speed option's printed rider is a supported consequence, so only
+#: that option earns a published hint, and the hint is what puts it first.
 SAND_MIDS = ["tianxia.talent.sand.core_dune_glass_arts#glass_prison"]
 SPEED_HAND = "SCOURING_HAND#opt1"
 #: The three printed control actions every fighter owns, in the order they are listed here.
@@ -125,29 +124,29 @@ def _row(context, needle):
 def test_the_published_hint_is_the_ability_the_controller_takes_and_it_lands():
     """Review finding 2: the hint has to be what makes the choice, not a bystander.
 
-    "Scouring Hand" is one action with three printed options and the same average
-    damage each. The Speed option's printed rider is a 10-foot speed reduction, the one
+    "Scouring Hand" is one action with two printed options and the same average
+    damage each. The Speed option's printed rider is a 5-foot speed reduction, the one
     consequence in the supported set, so it is the only option the estimator publishes;
-    with the hint it outscores its siblings and the controller takes it, and without the
-    hint all three are worth the same and the controller takes one of the others. Then
-    the ability it really took is really run, and the speed reduction it was promoted
-    for is really on the creature it struck."""
+    with the hint it outscores its sibling and the controller takes it, and without the
+    hint both are worth the same and the controller takes the other. Then the ability
+    it really took is really run, and the speed reduction it was promoted for is really
+    on the creature it struck."""
     _choice, context, picked = _decide(_duel(_bundle(SAND_MIDS)))
     _quiet_choice, quiet, quiet_picked = _decide(_duel(_bundle(SAND_MIDS, hints=False)))
     options = {row.source_definition_id: row for row in context.legal_candidates if "SCOURING_HAND#opt" in row.source_definition_id}
-    assert len(options) == 3, f"the fixture needs the three printed options, got {sorted(options)}"
+    assert len(options) == 2, f"the fixture needs the two printed options, got {sorted(options)}"
     assert SPEED_HAND in picked.source_definition_id, (
         f"the published hint must be what the controller takes; it took {picked.source_definition_id}")
     assert picked.metadata.get("rider_utility") == 1
     assert SPEED_HAND not in quiet_picked.source_definition_id, (
-        f"without the published hint the three options are worth the same, so the choice is the "
+        f"without the published hint both options are worth the same, so the choice is the "
         f"engine's own; it took {quiet_picked.source_definition_id}")
     assert [quiet_picked.metadata.get("rider_utility")] == [None]
     published_scores, quiet_scores = _scores(context), _scores(quiet)
     ranked = sorted(options, key=lambda source: -published_scores[source][0])
     assert ranked[0] == picked.source_definition_id
     assert len({quiet_scores[source][0] for source in options}) == 1, (
-        "the paired ranking: with the hint one option leads, without it all three tie")
+        "the paired ranking: with the hint one option leads, without it both tie")
     assert published_scores[picked.source_definition_id][0] - max(
         quiet_scores[source][0] for source in options) == 10, (
         "the generic policy weighs a published rider point as immediate effect")
@@ -162,9 +161,9 @@ def test_the_published_hint_is_the_ability_the_controller_takes_and_it_lands():
     assert "INTENT_ACCEPTED" in written and "SAVE_ROLLED" in written
     assert any(row.event_type == "DAMAGE_COMMITTED" for row in engine.events[before:])
     imposed = [row for row in engine.state.actors[FOE].modifiers.values()
-               if row.target_field == "speed_ft" and row.value == -10]
+               if row.target_field == "speed_ft" and row.value == -5]
     assert imposed, (
-        "the promoted ability's printed rider, a 10-foot speed reduction on the creature it "
+        "the promoted ability's printed rider, a 5-foot speed reduction on the creature it "
         f"struck, must really be on that creature; its modifiers were "
         f"{list(engine.state.actors[FOE].modifiers)}")
     assert imposed[0].expires_on == "START_OF_SOURCE_NEXT_TURN", (

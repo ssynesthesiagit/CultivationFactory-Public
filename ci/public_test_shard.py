@@ -253,6 +253,10 @@ def main():
                 result['error'] = 'Test process produced no JUnit report'
         collected = {} if a.node else collection_results(progress, selected)
         result['files'] = file_results(selected, result['tests'], result['exit_code'], seconds, set(ids), collected)
+        # The pipe names a red run's files from the job log; node --test writes only JUnit, so name them here.
+        for row in result['files']:
+            if row['status'] in ('FAIL', 'ERROR', 'NOT_RUN'):
+                print('FAILED', row['file'].removeprefix('APP/'), flush=True)
         # pytest 5 ("no tests collected") is clean only when every selected file was collected and empty.
         if not a.node and result['exit_code'] == 5 and result['files'] and all(
                 row['status'] == 'EMPTY' for row in result['files']):

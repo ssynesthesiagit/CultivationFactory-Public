@@ -24,6 +24,7 @@ def test_hard_draw_cuts_wound_rider_is_worded_for_any_character_and_reaches_the_
     bundle = _bundle([HARD_DRAW_CUT], _authority()[HARD_DRAW_CUT]["aspect_id"])
     action = next(row for row in bundle["action_catalog"] if row["display_name"] == "Hard Draw Cut")
     riders = action["parameters"]["typed"]["riders"]
-    assert len(riders) == 1 and riders[0].startswith("If you practice Cruel Edge Method")
+    assert len(riders) == 1 and riders[0].startswith("Hard Draw Cut")
+    assert "Your next saber hit this turn" in riders[0]
+    assert "Cruel Edge" in riders[0]
     assert "Wen Xue" not in riders[0] and " her" not in riders[0]
-    assert "GM call" in riders[0]  # the table tracks no Saber Wounds or Method, so the branch is left to the GM

@@ -54,7 +54,7 @@ def test_generic_creature_aspect_hits_ally_and_replays_after_reload(tmp_path):
     saves = [event.actor_id for event in loaded.engine.events
              if event.event_type == "SAVE_ROLLED" and "tianxia.talent.stars.core_stellar_arts" in (event.source_definition_id or "")]
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
-    assert set(saves) == {ALLY, RIGHT}
+    assert set(saves) == {LEFT, ALLY, RIGHT}
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
@@ -71,7 +71,7 @@ def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_pa
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "SAND_BURIAL_OF_THE_NAMELESS_ARMY" in (event.source_definition_id or "")]
+             if event.event_type == "SAVE_ROLLED" and "burial_of_the_nameless_army" in (event.source_definition_id or "")]
     assert saves == [RIGHT]  # Printed text: “Hostile creatures of your choice in the area make a Strength saving throw.”
     assert loaded.mechanical.replay()["status"] == "PASS"
 
@@ -158,7 +158,7 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "BLINDING_FLASH" in (event.source_definition_id or "")]
+             if event.event_type == "SAVE_ROLLED" and "blinding_flash" in (event.source_definition_id or "")]
     assert saves == [ALLY]
     assert loaded.mechanical.replay()["status"] == "PASS"
 
@@ -327,7 +327,7 @@ def test_legacy_area_save_follows_roster_unless_print_restricts_or_includes(tmp_
     engine = combat._load_session(mid).engine
     actor = engine.state.actors[LEFT]
     action = next(action for action in engine.action_catalog.values()
-                  if action.owner_id == LEFT and "DAWN_CLEANSING_WAVE" in action.source_definition_id)
+                  if action.owner_id == LEFT and "dawn_cleansing_wave" in action.source_definition_id)
     # Probe the legacy save's own roster, not Dawn Wave's separate reviewed
     # hostile packet. Supply all possible subjects to test the save's filter.
     save = {"type": "save", "ability": "con", "recipient_text": phrase,

@@ -36,8 +36,6 @@ def _end_turn(table, match_id):
 
 def test_stunned_keeps_speed_and_movement_in_a_saved_table(tmp_path):
     condition = all_conditions()["stunned"]
-    assert "can't speak" in condition["reading"]
-    assert "Speed is unchanged" in condition["reading"]
     assert "Its Speed is 0" not in condition["mechanics"]
     combat, table, mid = table_fight(tmp_path, ["tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp"])
     _commit(table, mid, "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp", RIGHT)

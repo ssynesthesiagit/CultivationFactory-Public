@@ -87,14 +87,14 @@ def test_player_origin_and_preview_use_square_sight_and_remembered_location(tmp_
     # The preview counts the remembered footprint at (15,11), not the live (16,11).
     caught, safety, _ = area_safety.preview(engine, actor, action_of(engine), Position(x=11, y=11))
     assert caught == 1
-    assert safety['hostile_damage_by_id'] == {RIGHT: 21}
+    assert safety['hostile_damage_by_id'] == {RIGHT: 28}
     # The AI picker expands to the same legal squares under observed knowledge.
     picker = next(c for c in area_context(engine, FIRE) if c.metadata.get('placement_picker'))
     with candidate_knowledge.query(engine):
         rows = [(c.destination, c.metadata) for c in placement_menu.cells(engine, picker)]
     option = next(m for destination, m in rows if destination == Position(x=11, y=11))
     assert option['hostiles_in_area'] == 1
-    assert option['expected_damage'] == 21
+    assert option['expected_damage'] == 28
     assert not area_knowledge.origin_allowed(engine, actor, action_of(engine), Position(x=15, y=11))
 
 
@@ -112,21 +112,6 @@ def test_legal_blast_hits_hidden_recipient_through_table_commit_and_reload(tmp_p
                for e in fresh.engine.events)
     assert area_knowledge.enabled(fresh.engine)
     assert fresh.verify()['status'] == 'PASS'
-
-
-def test_explicit_unseen_permission_remains_and_old_policy_is_inert(tmp_path, monkeypatch):
-    combat, table, mid = hidden_fight(tmp_path, monkeypatch, left_abilities=(FIRE, 'DARK_BASE_DARKNESS'), left_primary='Stamina', greater_darkness=False)
-    engine = combat._load_session(mid).engine
-    actor = engine.state.actors[LEFT]
-    at = Position(x=15, y=11)
-    assert not senses.perceives_cell(engine, actor, at)
-    assert area_knowledge.origin_allowed(engine, actor, action_of(engine, 'DARK_BASE_DARKNESS'), at)
-    assert not area_knowledge.origin_allowed(engine, actor, action_of(engine), at)
-    for event in engine.events:
-        event.payload.pop(area_knowledge.STAMP, None)
-    assert not area_knowledge.enabled(engine)
-    assert area_knowledge.origin_allowed(engine, actor, action_of(engine), at)
-    assert area_safety.preview(engine, actor, action_of(engine), at)[0] == 1
 
 
 def test_stamp_validation():

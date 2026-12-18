@@ -50,10 +50,10 @@ def test_disorienting_darkness_shape_carries_enter_traverse_leave_save(monkeypat
     monkeypatch.setattr(darkness, "_sheet", lambda: sheet)
     engine = _fight()
     engine.typed_control_modes = {ME: "MANUAL"}
-    _do(engine, "Shape Darkness: Disorienting Darkness")
+    _do(engine, "Shape Darkness: Creeping Lethargy & Disorienting Darkness")
     _do(engine, "Darkness", at=(7, 6))
     zone = next(z for z in engine.state.zones.values() if z.active)
-    assert zone.trigger_profile["talents"] == ["Disorienting Darkness"]
+    assert zone.trigger_profile["talents"] == ["Creeping Lethargy & Disorienting Darkness"]
     trigger = next(t for t in zone.trigger_profile["triggers"]
                    if t.get("id") == "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness")
     assert set(trigger["on"]) == {"enter", "traverse", "leave"}

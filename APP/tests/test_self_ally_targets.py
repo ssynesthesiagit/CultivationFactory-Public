@@ -102,10 +102,10 @@ def test_an_ally_buff_is_an_ally_form_at_its_printed_range():
 
 
 def test_abilities_that_reach_a_foe_stay_hostile_forms():
-    # Formation-Extinguishing Edict targets a formation node or construct, not a creature (Lightning review; objects system).
-    assert _target_kind(AUTH["tianxia.talent.lightning.current_beyond_the_skin_chain_bolt"]) == ("HOSTILE_ENTITY", 90)
-    # Heavenly Needle Sutra: up to PB enemies, each a Dexterity save held inside an extra_targets wrapper.
-    assert _target_kind(AUTH["tianxia.talent.metal.heavenly_needle_sutra"]) == ("HOSTILE_ENTITY", 90)
+    # Chain Bolt is the printed action child at 90 ft; the parent talent is a passive self form.
+    assert _target_kind(AUTH["tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt"]) == ("HOSTILE_ENTITY", 90)
+    # Heavenly Needle Sutra now modifies Needle Flick, which reaches a foe at 60 ft.
+    assert _target_kind(AUTH["TAL_METAL_NEEDLE_FLICK"]) == ("HOSTILE_ENTITY", 60)
 
 
 def test_which_rows_make_an_ability_hostile():

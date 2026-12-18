@@ -12,7 +12,7 @@ in the SIGFIX1 lane report.
 """
 import pytest
 from tests.auto_worker1_support import LEFT, RIGHT, fight, act, reload, action_sender, settle, turn
-P = 'tianxia.talent.destruction.'
+P = 'tianxia.talent.destruction.blast_shapes#'
 POOL = 'resource:core.qi'
 
 

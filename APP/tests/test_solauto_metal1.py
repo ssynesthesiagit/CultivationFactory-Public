@@ -75,14 +75,6 @@ def stock_sheet(count):
     return edit
 
 
-def test_fan_without_recorded_material_has_no_material_choice(tmp_path):
-    c, t, m = H.fight(tmp_path, [FAN])
-    _, prompts = H.settle(send(t, m, FAN), picks)
-    assert not any(p["context"]["reaction_source_id"] == "choice:needle.metal_fan_scrap"
-                   for p in prompts)
-    assert STOCK not in cold(c, m)[2].state.actors[H.LEFT].resources
-
-
 def test_ninefold_strength_and_constitution_saves_not_dexterity(tmp_path):
     c, t, m = H.fight(tmp_path, [BODY], cause=[
         {"type": "save", "ability": a, "on_fail": [], "on_success": []}

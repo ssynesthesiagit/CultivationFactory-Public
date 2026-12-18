@@ -8,7 +8,7 @@ from tests.h1_support import ALLY, FOE, ME, amount, attack, duel, force_save, gi
 FORTUNE = "tianxia.talent.fate.fortune_reversal_steal_the_auspicious_hour_reactions"
 BELL = "tianxia.talent.sound.bell_shell_guard_reaction_when_you_ally_within_30_ft_takes_thunder_damage_deafened_or_sonic_concentration_loss_1_cp_focus"
 COUNTER = "tianxia.subpath.body.heaven_answering_adaptive_body.feature.perfect_counter_evolution"
-CHAIN_BREAKER = "tianxia.talent.chains.chain_breaker_s_lesson"
+CHAIN_BREAKER = "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson"
 FAMINE = "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.famine_saint_intercession"
 GRAPPLED = CONDITION_PREFIX + "grappled"
 DC = 16  # every saving throw modifier is +2

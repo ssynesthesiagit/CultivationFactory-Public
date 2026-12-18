@@ -128,7 +128,7 @@ def _counter(engine: Gate4ControllerEngine, mechanic_id: str) -> str:
 def test_the_once_per_short_rest_per_creature_counter_never_runs_out(printed):
     """The model works by widening the ability's use counter, so the count itself never stops a use and the real
     limit is the per-creature list. Read on the compiled actor, which is where the 1/1 came from."""
-    assert "Once per Short Rest per creature" in printed[KINDLE]
+    assert "1/SR per ally" in printed[KINDLE]
     engine = _fight(KINDLE, (ALLY_A, ALLY_B), seed="H76-KINDLE-COUNTER")
     owner = engine.state.actors[OWNER]
     counter = _counter(engine, KINDLE)
@@ -143,7 +143,7 @@ def test_a_once_per_long_rest_per_target_edict_is_refused_on_the_same_creature_a
     cost at all and nothing could ever run out (hunt 76 finding 2).
 
     Per target means one creature per use: the same breath-dependent creature is refused, a different one is not."""
-    assert "Once per long rest per target" in printed[EDICT], "the printed text changed; re-check this row"
+    assert "1/LR per target" in printed[EDICT], "the printed text changed; re-check this row"
     label = _label(EDICT)
     engine = _fight(EDICT, foes=(FOE_A, FOE_B), seed="H76-EDICT")
     assert {FOE_A, FOE_B} <= _offered(engine, label), "the edict was never offered against both creatures"
@@ -159,17 +159,19 @@ def test_a_once_per_long_rest_per_target_edict_is_refused_on_the_same_creature_a
 def test_a_saved_against_still_spends_the_per_creature_use_on_that_creature(printed):
     """The printed limit is spent when the use is made, hit or miss. Empty-Lung Edict is a **Constitution
     saving throw**, not an attack, so raising the target's armor class proves nothing about it: this scripts the
-    die, forces the save to *succeed*, and asserts the successful-save outcome actually landed -- only then is the
-    use accounting below saying something about a creature that got past the save."""
-    assert "The target makes a Constitution saving throw." in printed[EDICT], "the printed text changed; re-check this row"
+    die, forces the save to *succeed*, and asserts the successful-save outcome actually landed, including the
+    round of Silenced -- only then is the use accounting below saying something about a creature that got past the save."""
+    assert ("Constitution save: **Fail** = **`10d10` Force damage**, **Incapacitated and Silenced** until "
+            "the end of its next turn (half damage and Silenced for 1 round on success).") in printed[EDICT], \
+        "the printed text changed; re-check this row"
     label = _label(EDICT)
     engine = _fight(EDICT, foes=(FOE_A, FOE_B), seed="H76-EDICT-SAVE")
     script(engine, [20] * 8)  # a d20 of 20 always beats the printed save DC
     _use(engine, label, FOE_A)
 
     target_conditions = {c.condition_id for c in engine.state.actors[FOE_A].conditions.values()}
-    assert "condition:typed.silenced" not in target_conditions, \
-        "the save was expected to succeed, but the target was silenced: the scripted die did not take effect"
+    assert "condition:typed.silenced" in target_conditions, \
+        f"the successful-save outcome never landed Silenced; conditions are {sorted(target_conditions)}"
     assert "condition:typed.concentration_mode" in target_conditions, \
         f"the successful-save outcome never landed; conditions are {sorted(target_conditions)}"
 
@@ -215,56 +217,95 @@ def _counter_for(engine, actor_id, mechanic_id) -> str:
 
 
 # ------------------------------------------------------------------ one model for every printed per-creature record
+_INLINE_PER_CREATURE = re.compile(
+    r"\b(\d+/(?:SR|LR|Realm|turn|Long Rest)\s+per\s+(?:creature|target|ally|foe)|1/creature/(?:SR|LR))\b")
+_USE_LIMIT = re.compile(r"\*\*Use Limit:\*\*\s*([^|\n]+)")
+_ABILITY_HEADER = re.compile(r"^\s*-\s*\*\*(.*?):\*\*")
+
+
 def limit_line(text: str) -> str:
-    """The printed "Use Limit:" line, if the record has one."""
-    found = re.search(r"^\s*(?:Use )?Limit\s*:\s*(.+)$", text or "", re.I | re.M)
-    return found.group(1).strip() if found else ""
+    """The printed per-creature limit in an ability header, inline or as a legacy Use Limit field."""
+    for line in (text or "").splitlines():
+        header = _ABILITY_HEADER.search(line)
+        if header:
+            inline = _INLINE_PER_CREATURE.search(header.group(1))
+            if inline:
+                return inline.group(1)
+        legacy = _USE_LIMIT.search(line)
+        if legacy:
+            value = legacy.group(1).strip()
+            if re.search(r"per (?:creature|target|ally|foe)\b", value, re.I):
+                return value
+    return ""
 
 
 # Written out by hand from the owner's own sheets, NOT derived from the detector under test: a record printed
 # here that the model does not recognise is one use for the whole fight again, and a record printed in the rules
 # that is missing from this table is a record no test would ever look at.
 PRINTED_PER_CREATURE = {
-    "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal": "Once per long rest per target",
-    "tianxia.talent.brute.soul_sunder_manhandle": "Once per creature per long rest",
-    "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": "Once per Long Rest per creature",
-    "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": "Once per long rest per creature",
-    "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": "Once per Realm per creature",
-    "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": "Once per turn per creature",
-    "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#quivering_gate_strike": "Once per creature per long rest",
-    "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique": "Once per long rest per creature",
-    "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent": "Once per long rest per creature",
-    "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike": "Once per creature per short rest",
-    "tianxia.talent.wrestling.core_clinch_supremacy#meridian_wrenching_lock": "Once per creature per short rest",
-    "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally": "Once per Short Rest per creature",
-    "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure": "Once per Long Rest per creature",
-    "tianxia.talent.blood.bloodline_ascension": "Once per Realm per creature",
+    "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal": "1/LR per target",
+    "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension": "1/Realm per creature",
+    "tianxia.talent.brute.soul_sunder_manhandle": "Once per creature per Long Rest",
+    "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": "1/LR per ally",
+    "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": "1/LR per creature",
+    "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": "1/Realm per ally",
+    "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": "1/LR per ally",
+    "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": "1/turn per foe",
+    "tianxia.talent.guardian.punishing_rebuke_1_turn_per_foe": "1/turn per foe",
+    "tianxia.talent.iron_fist.sovereign_empty_hand_techniques": "1/creature/LR",
+    "tianxia.talent.life.purification_mastery_resuscitation": "1/LR per target",
+    "tianxia.talent.scoundrel.core_conceptual_robberies": "1/LR per target",
+    "tianxia.talent.scoundrel.sovereign_heists": "1/LR per target",
+    "tianxia.talent.sword.severing_flying_formations_sword_step": "1/SR per target",
+    "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally": "1/SR per ally",
+    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally": "1/SR per ally",
+    "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites": "1/Long Rest per target",
+    "tianxia.talent.wrestling.core_clinch_supremacy": "1/SR per foe",
+    "tianxia.talent.yang.core_noon_supremacy": "1/LR per ally",
+    "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally": "1/SR per ally",
+    "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": "1/SR per ally",
+}
+
+# A printed card can hold several actions, so the model types each action as its own part record while the
+# printed limit lives on the card that contains them.
+PRINTED_PART_TYPED = {
+    "tianxia.talent.iron_fist.sovereign_empty_hand_techniques": "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#quivering_gate_strike",
+    "tianxia.talent.scoundrel.core_conceptual_robberies": "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent",
+    "tianxia.talent.scoundrel.sovereign_heists": "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique",
+    "tianxia.talent.sword.severing_flying_formations_sword_step": "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike",
+    "tianxia.talent.wrestling.core_clinch_supremacy": "tianxia.talent.wrestling.core_clinch_supremacy#meridian_wrenching_lock",
+    "tianxia.talent.yang.core_noon_supremacy": "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure",
 }
 
 # The printed limits that are not a rest, scene or fight a character takes one use per. A realm, a month or a turn
 # is not a per-fight budget, so the model deliberately leaves them on the compiler's own counter.
 NOT_FIGHT_SHAPED = {
-    "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": "Once per Realm per creature",
-    "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": "Once per turn per creature",
-    "tianxia.talent.blood.bloodline_ascension": "Once per Realm per creature",
+    "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension": "1/Realm per creature",
+    "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": "1/Realm per ally",
+    "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": "1/turn per foe",
+    "tianxia.talent.guardian.punishing_rebuke_1_turn_per_foe": "1/turn per foe",
 }
 
 # Per-creature limits this lane deliberately does **not** execute, so they must not grow a widened counter:
 # a 99-wide counter that nothing records would be unlimited, a worse bug than the one being fixed.
 REACTION_OR_PASSIVE = {
-    "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure": "a Reaction",
+    "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": "a Reaction",
     "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": "a Reaction",
-    "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent": "a passive talent",
-    # already enforced per creature by combat/ext/fate_riders.py, which owns Borrowed Lifespan's limit
-    "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": "enforced by combat/ext/fate_riders.py",
+    "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": "a passive talent",
+    "tianxia.talent.life.purification_mastery_resuscitation": "a passive talent",
+    "tianxia.talent.scoundrel.core_conceptual_robberies": "a passive talent",
+    "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally": "a special activation",
+    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally": "a passive talent",
+    "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites": "a Reaction",
+    "tianxia.talent.yang.core_noon_supremacy": "a Reaction",
+    "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": "a Reaction",
 }
 
 
 def test_the_list_of_printed_per_creature_records_is_the_whole_of_them(printed):
-    """Every printed "Use Limit" line that names a creature or a target, and no others, is the table above. A
-    newly printed per-creature record that nobody added here fails this test instead of slipping through."""
-    found = {mid: limit_line(text) for mid, text in printed.items()
-             if re.search(r"per (creature|target)\b", limit_line(text), re.I)}
+    """Every printed ability-header limit that names a creature, target, ally or foe, and no others, is the table
+    above. A newly printed per-creature record that nobody added here fails this test instead of slipping through."""
+    found = {mid: limit_line(text) for mid, text in printed.items() if limit_line(text)}
     only_here = sorted(set(found) - set(PRINTED_PER_CREATURE))
     missing_here = sorted(set(PRINTED_PER_CREATURE) - set(found))
     reworded = {mid: found[mid] for mid in sorted(set(found) & set(PRINTED_PER_CREATURE))
@@ -284,7 +325,8 @@ def test_every_fight_shaped_per_creature_limit_is_typed_for_the_one_model(printe
             f"{mechanic_id} no longer prints {printed_limit!r}; the table above needs updating"
         if mechanic_id in NOT_FIGHT_SHAPED or mechanic_id in REACTION_OR_PASSIVE:
             continue
-        use_limit = typed[mechanic_id]["use_limit"]
+        typed_id = PRINTED_PART_TYPED.get(mechanic_id, mechanic_id)
+        use_limit = typed[typed_id]["use_limit"]
         assert target_limits.per_target_limit({"use_limit": use_limit}), \
             f"{mechanic_id} prints {printed_limit!r} but is typed {use_limit!r}, which the model does not read, " \
             f"so it compiles to one use for the whole fight"
@@ -292,10 +334,10 @@ def test_every_fight_shaped_per_creature_limit_is_typed_for_the_one_model(printe
 
 @pytest.mark.parametrize("mechanic_id", sorted(REACTION_OR_PASSIVE))
 def test_a_non_action_per_creature_record_carries_the_printed_limit_without_a_widened_counter(mechanic_id, printed):
-    """These print a per-creature limit but are a Reaction or a passive, so the action ledger never records a use
-    for them. The record carries the printed limit where that is the whole fix, and the counter is left at one
-    rather than widened: a 99-wide counter that nothing records would be unlimited, which is a worse bug than
-    the one being fixed."""
+    """These print a per-creature limit but are a Reaction, a passive or a special activation, so the action ledger
+    never records a use for them. The record carries the printed limit where that is the whole fix, and the counter
+    is left at one rather than widened: a 99-wide counter that nothing records would be unlimited, which is a
+    worse bug than the one being fixed."""
     assert mechanic_id in PRINTED_PER_CREATURE, f"{mechanic_id} is listed as an exception but prints no per-creature limit"
     bundle = compile_character(sheet([mechanic_id], cl=15), actor_id=OWNER)
     counters = {row["resource_id"]: (row["initial"], row["maximum"])

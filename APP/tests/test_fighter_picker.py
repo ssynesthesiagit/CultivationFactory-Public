@@ -45,7 +45,7 @@ def test_character_rows_carry_the_card_fields_and_fights_their_dates(tmp_path):
     service = CombatService(ROOT, tmp_path)
     [row] = service.factory_characters()
     assert row["subpath"] == "Iron Body Disciple"
-    assert row["aspects"] == ["Brute", "Sabers"]  # the rules' names, not record ids
+    assert row["aspects"] == ["Way of the Brute", "Way of the Saber"]  # the rules' names, not record ids
     assert row["edited_at"] and row["edited_at"].endswith("Z")
     first = row["edited_at"]
     # A change made at the table (here a rename) counts as an edit, and the cached row follows it.

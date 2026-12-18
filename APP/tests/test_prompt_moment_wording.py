@@ -156,7 +156,7 @@ def test_grave_tax_heal_prompt_at_the_table_reads_as_plain_english(monkeypatch, 
     Grave Tax's printed trigger is "A creature within 60 feet regains HP or gains Temporary HP", so
     the healed creature is never the healer.
     """
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue"], ask=True, ally_talents=[])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax"], ask=True, ally_talents=[])
 
     def heal_foe(engine):
         from combat import typed_reactions
@@ -167,7 +167,7 @@ def test_grave_tax_heal_prompt_at_the_table_reads_as_plain_english(monkeypatch, 
     result = act(table, mid, HOLD)
     assert result["status"] == "REACTION_REQUIRED"
     prompt = result["reaction"]
-    assert prompt["context"]["reaction_source_id"] == "reaction:typed.tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue"
+    assert prompt["context"]["reaction_source_id"] == "reaction:typed.tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax"
     moment = prompt["moment"]
     assert moment == "Right regained hit points.", moment
     assert "healed" not in moment and " from " not in moment
@@ -194,7 +194,7 @@ def test_every_runnable_trigger_kind_builds_a_readable_sentence():
 
 def test_build_decision_text_reports_the_same_sentence_for_a_healed_prompt():
     """The table's one decision builder is the only place the sentence is produced."""
-    context = {"reactor_id": "actor:owner", "reaction_source_id": "reaction:typed.tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue",
+    context = {"reactor_id": "actor:owner", "reaction_source_id": "reaction:typed.tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax",
                "checkpoint": "TYPED:HEALED@205", "recent_events": [],
                "choice_trigger": {"actor_id": "actor:healed", "affected_id": "actor:healed"}}
     prompt = {"reactor": "Ding Shanlan", "reaction": "Grave Tax", "moment": "healed",

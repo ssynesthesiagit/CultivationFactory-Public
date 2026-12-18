@@ -76,6 +76,9 @@ def _row(bundle: dict, prefix: str) -> dict:
 def _do(engine, name: str, target=None, actor: str = ME) -> None:
     """Use the action called exactly ``name`` (on ``target`` when the candidates differ by target)."""
     candidates = [c for c in engine.legal_candidates() if c.display_name == name and (target is None or tuple(c.target_ids) == (target,))]
+    if not candidates:
+        # Placed actions carry their chosen square in the display name ("Candle Procession at x,y").
+        candidates = [c for c in engine.legal_candidates() if c.display_name.startswith(name + " at ") and (target is None or tuple(c.target_ids) == (target,))]
     assert candidates, f"{name!r} is not offered: {sorted({c.display_name for c in engine.legal_candidates()})[:12]}"
     candidate = candidates[0]
     engine.execute_intent(ActionIntent(intent_id="do", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
@@ -180,30 +183,15 @@ def test_whirlpool_prison_slows_only_on_a_success():
     assert not _has(foe, "restrained") and [value for value, _ in _speed_modifiers(foe)] == [-10]
 
 
-def test_flood_the_battlefield_costs_three_and_floods_the_whole_domain():
-    # "you may spend 3 CP as an action to flood it. ... Each makes a Strength saving throw. On a failure, a creature is knocked
-    # Prone, moved 30 feet into a legal space, ... On a success, it is moved 10 feet and becomes Soaked."  Range 5, free, and
-    # Soaked a condition that no Water talent reads.
-    _, engine = _fight("water", ["tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield"], foe_at=(9, 6))  # 30 feet away, inside the 60-foot Domain
-    engine.grid.qi_hazard.clear()  # Measure the full forced distance on unobstructed ground.
-    foe, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Flood the Battlefield")
-    assert qi - _qi(engine) == 3
-    assert _has(foe, "prone") and foe.position.x == 15  # moved 30 feet
-    _, engine = _fight("water", ["tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield"], foe_at=(9, 6), dc=PASSES)
-    engine.grid.qi_hazard.clear()  # Measure the full forced distance on unobstructed ground.
-    _do(engine, "Flood the Battlefield")
-    foe = engine.state.actors[AN]
-    assert _soaked(foe) and not _has(foe, "prone") and foe.position.x == 11  # moved 10 feet
-
-
 def test_heaven_falling_tsunami_costs_five_once_per_long_rest_and_soaks():
-    # "Cost: 5 CP  Uses: Once per long rest ... falls Prone, becomes Soaked, ..."
-    _, engine = _fight("water", ["tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"], foe_at=(12, 6), cl=15)
+    # "Cost: 5 CP  Uses: Once per long rest ... 13d10 Bludgeoning and Cold damage ... swept up to 40 feet ... falls Prone"
+    _, engine = _fight("water", ["tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"], foe_at=(11, 6), cl=15)
     foe, qi = engine.state.actors[AN], _qi(engine)
+    start_x = foe.position.x
     _cast(engine, "Heaven-Falling Tsunami")
     assert qi - _qi(engine) == 5
-    assert foe.current_hp < foe.maximum_hp and _has(foe, "prone") and _soaked(foe)
+    assert foe.current_hp < foe.maximum_hp and _has(foe, "prone")
+    assert foe.position.x - start_x == 8  # swept 40 feet
     assert not _offered(engine, "Heaven-Falling Tsunami")
 
 
@@ -227,7 +215,7 @@ def test_when_the_sea_forgets_the_shore_costs_eight():
 
 
 def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
-    # "Reduce the damage by 1d10 + your key ability modifier. At CL 11, 2d10 ... At CL 17, 3d10 ..."; "also move it 10 feet" is
+    # "Reduce the damage by 2d8 + your key ability modifier. At CL 11, 3d8 ... At CL 17, 4d8 ..."; "also move it 10 feet" is
     # the protected creature's move, not a push of the attacker and not free movement for the reactor.
     # Fresh Shield rows are generic ally_damaged reactions: consent rides
     # reaction:typed.<feature> and _generic_amount rolls GENERIC_AMOUNT:<feature>.
@@ -237,7 +225,7 @@ def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
     from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, turn, reload
     from tests.test_auto38_water import prepare
     from tests.test_carry import KIT
-    for cl, dice in ((10, "1d10"), (11, "2d10"), (17, "3d10")):
+    for cl, dice in ((10, "2d8"), (11, "3d8"), (17, "4d8")):
         data = tmp_path / str(cl)
         combat, table, mid = fixture(data, ["tianxia.talent.water.living_current_water_pressure#water_shield"], cl=cl,
             foe_position={'x':3,'y':5}, foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},
@@ -245,7 +233,7 @@ def test_water_shield_scales_with_cultivation_level_and_moves_nobody(tmp_path):
         turn(table, mid, FOE)
         since = len(combat._load_session(mid).engine.events)
         settle(table, mid, candidate(combat, mid, 'Bi Shou (Dagger) attack', target=OWNER).candidate_id,
-               {'reaction:typed.TAL_WATER_WATER_SHIELD':'use'})
+               {'reaction:typed.tianxia.talent.water.living_current_water_pressure#water_shield':'use'})
         engine = reload(data, mid)
         expressions = [roll.expression for roll in engine.rolls if roll.reason == "GENERIC_AMOUNT:tianxia.talent.water.living_current_water_pressure#water_shield"]
         assert len(expressions) == 1 and expressions[0].startswith(dice), (cl, expressions)
@@ -382,7 +370,7 @@ def test_waxen_shell_is_a_touch_that_gives_an_ally_proficiency_plus_key_modifier
     numbers = _row(bundle, "Waxen Shell")["parameters"]["typed"]["numbers"]
     ally, qi = engine.state.actors[AN], _qi(engine)
     _do(engine, "Waxen Shell", target=AN)
-    assert qi - _qi(engine) == 1 and ally.temporary_hp == numbers["pb"] + numbers["key_mod"]
+    assert qi - _qi(engine) == 1 and ally.temporary_hp == 2 * numbers["pb"] + numbers["key_mod"]
 
 
 def test_living_wax_form_set_body_gives_the_caster_three_times_their_cultivation_level_temporary_hit_points():

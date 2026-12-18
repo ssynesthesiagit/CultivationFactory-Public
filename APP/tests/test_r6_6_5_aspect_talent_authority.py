@@ -12,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "catalog/aspect_talent_authority_v1.json"
 
 TARGET_ASPECTS = {
-    "Air", "Athletics", "Brute", "Earth", "The Piercing Needle", "Glass", "Metal", "Sand",
-    "Spear", "Sword", "Universal Martial", "Water", "Weather", "Wrestling",
+    "Way of Air", "Way of Athletics", "Way of the Brute", "Way of Earth",
+    "Way of the Piercing Needle", "Way of Glass", "Way of Metal", "Way of Sand",
+    "Way of the Spear", "Way of the Sword", "Universal Martial", "Way of Water",
+    "Way of Weather", "Way of Wrestling",
 }
 SUSPICIOUS = {
     "Body Refining", "Qi Cultivation", "Spirit Awakening", "Benefit", "Allies", "Enemies",
@@ -82,7 +84,7 @@ def test_spear_and_all_fourteen_reported_aspects_have_honest_source_dispositions
         assert coverage["talent_count"] > 0, name
     assert index["audit"]["owner_hidden_source_authority_gap_ids"] == []
 
-    spear_ids = index["by_aspect"][aspects["Spear"]["choice_id"]]
+    spear_ids = index["by_aspect"][aspects["Way of the Spear"]["choice_id"]]
     spear_names = {talents[record_id].get("canonical_name") or talents[record_id]["name"] for record_id in spear_ids}
     assert {"Intercepting Thrust", "Spear Guard", "Pinning Strike"} <= spear_names
     assert not {"TAL_SPEAR_KEEP_AWAY", "TAL_SPEAR_SET_CHARGE", "TAL_SPEAR_SWEEP_TRIP"} & set(talents)

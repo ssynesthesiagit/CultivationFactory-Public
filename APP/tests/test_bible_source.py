@@ -362,7 +362,6 @@ TYPED_ROWS_VS_BIBLE = [
     ("tianxia.talent.alchemy.poison_pill_recipe_volatile", "02_aspects_of_the_dao/02_alchemy.md", "Poison Pill", "Nerve Pill", ("dice_by_cl",)),
     ("tianxia.talent.alchemy.poison_pill_recipe_volatile", "02_aspects_of_the_dao/02_alchemy.md", "Poison Pill", "Rotting Pill", ("dice_by_cl",)),
     ("TAL_FORCE_SET_ANCHOR", "02_aspects_of_the_dao/28_force.md", "Set Anchor", None, ("mark",)),
-    ("TAL_FORCE_DISMISS_ANCHOR", "02_aspects_of_the_dao/28_force.md", "Set Anchor", None, ("spend_mark",)),
     # RETYPE106: Dawn Ward is parked, not retyped. The Bible bullet (55_radiance.md:48) prints
     # 1d10 + key mod (3d8 at CL 10) and Disadvantage on an Unclean attacker's next attack, while
     # the bound catalog text prints CL-band 1d8/2d8/3d8 dice and a +PB clause for Necrotic,
@@ -485,11 +484,6 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         cap = authority["resources"]["pressure anchor"]
         assert cap["kind"] == "mark" and cap["max"] == "pb", cap
 
-    if "spend_mark" in checks:
-        spends = [node for node in record["effects"] if node.get("type") == "spend_mark"]
-        assert spends and spends[0].get("mark") == "Pressure Anchor", talent_id
-        assert record["activation"]["economy"] == "bonus_action", talent_id
-
     if "dawn_ward_parked" in checks:
         # Parked state (RETYPE106): the Bible line still prints its own dice, which the typed
         # record does not carry, so this row deliberately uses its own check name instead of
@@ -502,7 +496,7 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         effects = record["effects"]
         assert [node.get("type") for node in effects] == ["damage_modifier", "damage_modifier"], talent_id
         assert all(node.get("applies_to") == "ally" for node in effects), talent_id
-        assert effects[0].get("dice_by_cl") == [[1, 10, 1, 8], [11, 16, 2, 8], [17, 20, 3, 8]], talent_id
+        assert effects[0].get("dice_by_cl") == [[1, 9, 1, 10], [10, 20, 3, 8]], talent_id
         assert effects[0].get("formula") == "key_ability_modifier", talent_id
         assert effects[1].get("formula") == "pb", talent_id
         assert effects[1].get("only_damage_types") == ["necrotic", "radiant"], talent_id
@@ -561,7 +555,6 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
 RETYPE92_BUILD_ROWS = [
     "tianxia.talent.weapons.arsenal_student_repeatable",
     "SOURCE_BASE_SOURCE_TRAINING",
-    "tianxia.talent.weapons.qi_conduit_method",
     "insight.expanded-dantian",
 ]
 
@@ -594,7 +587,7 @@ def test_olddata_landed_fate_glass_clauses():
     assert twist["die_by_cl"] == [[1, 4, 4], [5, 9, 6], [10, 14, 8], [15, 20, 10]]
 
     # Rewrite the Disaster: +1 Heaven's Notice (shared CL 15 heading), not 2.
-    gains = [node for node in nodes("tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster") if node.get("type") == "gain_resource"]
+    gains = [node for node in nodes("tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#rewrite_the_disaster") if node.get("type") == "gain_resource"]
     assert [node.get("flat") for node in gains] == [1]
 
     # Purity Edict: aura grows 10/15/20/25 at CL 1/5/11/17 and the Wisdom/death-save
@@ -665,7 +658,7 @@ def test_background_catalog_uses_the_authority_rows_own_printed_section(tmp_path
 # pinned Bible file itself, never copied here.
 SOURCE_PATH_REBOUND = [
     ("tianxia.talent.air.clear_the_air_flowing_step", "02_aspects_of_the_dao/01_air.md", 91),
-    ("tianxia.talent.ink.combat_strokes_mobility#ink_cloud", "02_aspects_of_the_dao/39_ink.md", 51),
+    ("tianxia.talent.ink.combat_strokes_mobility#ink_cloud", "02_aspects_of_the_dao/39_ink.md", 46),
     ("AIR_BASE_GATHER_CURRENT", "02_aspects_of_the_dao/01_air.md", 31),
     ("DREAMS_BASE_DREAMSCAPE", "02_aspects_of_the_dao/19_dreams.md", 43),
     ("FLOWERS_BASE_FRAGRANCE", "02_aspects_of_the_dao/26_flowers.md", 40),
@@ -723,13 +716,13 @@ def test_text_at_line_resolves_each_printed_block_kind():
 
 
 def test_a_normal_force_sheet_receives_set_and_dismiss_anchor():
-    """Ownership (SETANCHOR1F1): the catalog has no Set Anchor row, so the two anchor
-    records grant with the Force base abilities the catalog does grant automatically
+    """Ownership (SETANCHOR1F1): the catalog has no Set Anchor row, so the anchor
+    record grants with the Force base abilities the catalog does grant automatically
     (`granted_with` in base_ability_sources.json, read into the mechanics by the
     builder and admitted by the factory compiler when a parent id is owned). A sheet
     carrying only those automatic ids -- what the creator writes for a character who
-    learns Force -- must compile to both actions; without the grant a player could
-    never place or dismiss an anchor."""
+    learns Force -- must compile to the Set Anchor action; without the grant a player
+    could never place an anchor."""
     from combat.factory_compiler import compile_character
 
     catalog_path = TYPED_APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
@@ -763,12 +756,12 @@ def test_a_normal_force_sheet_receives_set_and_dismiss_anchor():
     }
     bundle = compile_character(sheet, actor_id="actor:test.setanchor")
     rows = bundle["action_catalog"]
-    for wanted in ("TAL_FORCE_SET_ANCHOR", "TAL_FORCE_DISMISS_ANCHOR"):
-        assert any(
-            str(row.get("source_definition_id") or "").endswith(wanted)
-            or ((row.get("parameters") or {}).get("typed") or {}).get("source") == wanted
-            for row in rows
-        ), f"{wanted} never reaches a normal Force sheet"
+    wanted = "TAL_FORCE_SET_ANCHOR"
+    assert any(
+        str(row.get("source_definition_id") or "").endswith(wanted)
+        or ((row.get("parameters") or {}).get("typed") or {}).get("source") == wanted
+        for row in rows
+    ), f"{wanted} never reaches a normal Force sheet"
 
 
 def test_base_ability_printed_as_bold_bullet_in_base_section_is_kept():
@@ -881,10 +874,15 @@ def rules_text():
     return json.loads((TYPED_APP / "authority/typed_mechanics/rules_text.json").read_text(encoding="utf-8"))
 
 
+def _rules_span(rules_text, key):
+    """Split children read their parent passage: rules_text is keyed by parent ids."""
+    return rules_text[key.split("#")[0]]
+
+
 @pytest.mark.parametrize("key", ECONOMY_TABLE)
 def test_typed_economy_matches_printed_own_word(key, rules_text):
     record = _typed_mechanics()[key]
-    resolved = resolve_bible(key, rules_text[key])
+    resolved = resolve_bible(key, _rules_span(rules_text, key))
     assert resolved is not None, f"{key}: no Bible span"
     words = printed_words(resolved[0], record.get("name") or "")
     assert words is not None, f"{key}: no own printed economy word"
@@ -926,7 +924,6 @@ AUGMENT_RESTORED_ROWS = [
     "tianxia.talent.life.purification_mastery_resuscitation#greater_purification",
     "tianxia.talent.life.purification_mastery_resuscitation#meridian_unbinding",
     "tianxia.talent.life.purification_mastery_resuscitation#mind_cooling_pulse",
-    "tianxia.talent.protection.greater_barrier",
     "tianxia.talent.force.hammerfall_impact_augment_1_cp",
     "tianxia.talent.dark.pure_darkness_pitch_black",
 ]
@@ -974,14 +971,14 @@ def test_protected_power_reads_bible_title_and_typed_tags(key, rules_text):
 
     record = _typed_mechanics()[key]
     typed = {"tags": record.get("tags") or []}
-    assert protected_power(typed, rules_text[key]), f"{key}: protected power read as ordinary"
+    assert protected_power(typed, _rules_span(rules_text, key)), f"{key}: protected power read as ordinary"
 
 
 # OLDDATAOD20: reviewed finals are keyed to their Bible passage (typing text and
 # evidence locator), including split children keyed to the parent passage and a
 # native Path feature. One row per mechanic id; no printed prose is quoted here.
 REKEYED_ROWS = [
-    ("tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill", "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill"),
+    ("tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill", "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action"),
     ("TAL_YANG_KINDLED_RESPONSES#complete_breath", "TAL_YANG_KINDLED_RESPONSES"),
     ("tianxia.path.qi_cultivation.feature.qi_armor", "tianxia.path.qi_cultivation.feature.qi_armor"),
     ("tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line", "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation"),
