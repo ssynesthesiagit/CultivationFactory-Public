@@ -116,7 +116,7 @@ def test_abysseal_failed_save_deals_damage_and_restrains(tmp_path):
     """
     combat, _table, mid = fixture(tmp_path, [COURT, ABYSSAL], foe_position=FOE_START)
     engine = combat._load_session(mid).engine
-    aid = next(a for a in engine.action_catalog if 'ABYSSAL' in a)
+    aid = next(a for a in engine.action_catalog if ABYSSAL in a)
     effects = (engine.action_catalog[aid].parameters or {})['typed']['effects']
     save = next(e for e in effects if e.get('type') == 'save')
 

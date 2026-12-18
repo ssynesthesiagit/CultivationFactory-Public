@@ -233,9 +233,9 @@ def test_sealed_scope_matches_prose_scope_for_every_shipped_harmful_area():
     from pathlib import Path
 
     from combat.area_recipients import _harmful
-    from tools.build_typed_mechanics_authority import source_texts
+    from tools.build_typed_mechanics_authority import bible_rules_texts
 
-    texts = source_texts()
+    texts = bible_rules_texts()
     path = Path(__file__).resolve().parents[1] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
     mechanics = json.loads(path.read_text(encoding="utf-8"))["mechanics"]
     mismatched = []

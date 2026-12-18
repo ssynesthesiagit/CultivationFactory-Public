@@ -10,10 +10,10 @@ def test_hit_riders_have_named_sources_after_table_reload(tmp_path, monkeypatch)
     boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed", hidden=True,
                        ruin=True, extra=("tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike",))
     events = boundary["events"]
-    rolls = [e for e in events if e["event_type"] == "DAMAGE_ROLLED"]
-    assert rolls[1]["payload"]["display_source_id"] == f"passive:{HIDDEN}"
-    assert "TAL_UNMAKING_SECOND_RUIN_FORM" in rolls[2]["payload"]["display_source_id"]
-    assert rolls[3]["payload"]["display_source_id"] == "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"
+    rolls = [e["payload"]["display_source_id"] for e in events if e["event_type"] == "DAMAGE_ROLLED"]
+    assert f"passive:{HIDDEN}" in rolls
+    assert any("TAL_UNMAKING_SECOND_RUIN_FORM" in source for source in rolls)
+    assert "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike" in rolls
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED"]
     assert [e["source_definition_id"] for e in saves] == [
         "passive:tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike", "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"]

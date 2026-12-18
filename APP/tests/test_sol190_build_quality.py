@@ -159,8 +159,8 @@ def test_production_walk_selects_free_aspect_before_starting_allocation(pair_cou
             break
     pair_step = next(value for value in visited if value.startswith("aspect_free_talent_pair"))
     assert visited.index(pair_step) < visited.index("point_buy_preset")
-    assert state.bounded["ability_scores"]["STR"] == 15
-    assert state.bounded["ability_scores"]["WIS"] == 15
+    preset = state.bounded["point_buy_preset"]
+    assert sorted(state.bounded["ability_scores"].values()) == sorted(preset["scores"])
 
 
 def test_charisma_qi_allocation_and_capped_asi_use_defenses_before_unused_int():

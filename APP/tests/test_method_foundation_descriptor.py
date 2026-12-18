@@ -22,23 +22,13 @@ _FOUNDATION_MECHANICS = json.loads(
     (_APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]
 _FOUNDATION_IDS = sorted(key for key in _FOUNDATION_MECHANICS if key.startswith("foundation."))
 
-# COVMAP2FF1 (review of COVMAP2F): five printed-vs-typed disagreements await an
-# owner ruling, so their ids carry a strict xfail. The assertions still run:
+# COVMAP2FF1 (review of COVMAP2F): one printed-vs-typed disagreement awaits an
+# owner ruling, so its id carries a strict xfail. The assertions still run:
 # a failure is the expected xfail, and a pass (the row fixed without removing
-# the mark) fails the run, forcing the mark off. Four gate rows: the Bible
-# groups each entry under its Awakened heading while the typed stage (from the
-# catalog's Available At, as in rules_text) is Common Expression. Glass Heart:
-# the Bible entry prints no CP cost while the typed row charges 2 CP (the
-# catalog's Cost). Remove a mark only with the ruling that settles its row.
+# the mark) fails the run, forcing the mark off. Glass Heart: the Bible entry
+# prints no CP cost while the typed row charges 2 CP (the catalog's Cost).
+# Remove a mark only with the ruling that settles its row.
 _XFAIL_REASONS = {
-    "foundation.dream_mirror_soul_anchor_v0_2B.mirror_root_reserve":
-        "owner ruling pending: Bible Awakened group heading vs typed Common Expression for foundation.dream_mirror_soul_anchor_v0_2B.mirror_root_reserve",
-    "foundation.iron_oath_skin_v0_2B.oath_skin_frame":
-        "owner ruling pending: Bible Awakened group heading vs typed Common Expression for foundation.iron_oath_skin_v0_2B.oath_skin_frame",
-    "foundation.karma_knot_root_v0_2B.karmic_root_reserve":
-        "owner ruling pending: Bible Awakened group heading vs typed Common Expression for foundation.karma_knot_root_v0_2B.karmic_root_reserve",
-    "foundation.star_sovereign_core_imprint_v0_2B.old_light_core_reserve":
-        "owner ruling pending: Bible Awakened group heading vs typed Common Expression for foundation.star_sovereign_core_imprint_v0_2B.old_light_core_reserve",
     "foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction":
         "owner ruling pending: Bible entry prints no CP cost vs typed 2 CP for foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction",
 }

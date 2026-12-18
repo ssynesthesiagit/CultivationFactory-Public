@@ -186,10 +186,11 @@ def test_reviewed_bible_switch_and_gap(tmp_path, monkeypatch):
     profiles = mappings.with_name("native_art_profiles.json")
     profiles.write_text("{}", encoding="utf-8")
     monkeypatch.setattr(builder, "NATIVE_PROFILES", profiles)
-    # The corpus-wide Method, tool and Background registration reads the real pinned
-    # Bible and registry, which this synthetic tree does not carry. It is covered on
-    # real data by tests/test_bible_section_store.py.
+    # The corpus-wide Method, tool, Background and Immortal Art registration reads
+    # the real pinned Bible and registry, which this synthetic tree does not carry.
+    # It is covered on real data by tests/test_bible_section_store.py.
     monkeypatch.setattr(builder, "compile_catalog_sections", lambda sections: None)
+    monkeypatch.setattr(builder, "compile_immortal_feature_sections", lambda sections: None)
 
     assert builder.main() == 0
     assert len(gathers) == 1

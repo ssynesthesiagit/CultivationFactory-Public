@@ -5,6 +5,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.lock2_support import act
+from tests.placement_support import PLACEMENT_SQUARE, square_of
 from tests.tabletop_support import LEFT, RIGHT, table_fight
 
 
@@ -25,7 +26,13 @@ def _commit(table, match_id, source, target=None):
         prompt = result["reaction"]
         answer = {**prompt["context"], "selection": "USE"}
         if prompt.get("choice"):
-            answer["option_ids"] = [x["id"] for x in prompt["choice"]["options"][:1]]
+            options = prompt["choice"]["options"][:1]
+            if prompt["context"].get("reaction_source_id") == PLACEMENT_SQUARE:
+                position = table.combat._load_session(match_id).engine.state.actors[RIGHT].position
+                options = [x for x in prompt["choice"]["options"]
+                           if square_of(x) == (position.x, position.y, position.z)]
+                assert options, (position, [x["id"] for x in prompt["choice"]["options"]])
+            answer["option_ids"] = [x["id"] for x in options]
         answers.append(answer)
     raise AssertionError("too many reaction prompts")
 

@@ -378,7 +378,8 @@ def test_dreamweaver_stage2_rejects_coherently_rederived_dependency_drift(dreamw
 def test_immortal_record_and_projection_accept_exact_terminal_source_newline(immortal_environment):
     env = immortal_environment
     factory_root = installed_factory_root(env["creator"].db.settings.vendor_dir)
-    assert env["art"]["source"]["published_text"].endswith("\n")
+    source_text = env["art"]["source"]["published_text"]
+    assert source_text and source_text == source_text.strip()
     validated = validate_constructed_art_record(
         env["record"],
         root_dir=ROOT,
@@ -733,7 +734,7 @@ def test_command4_immortal_proof_rejects_identity_and_acquisition_drift(immortal
 def test_runtime_rejects_coherent_exact_source_drift(immortal_environment, mutation_name):
     """A rehashed payload cannot replace the installed bounded source section."""
     mutations = {
-        "trimmed_published_text": lambda row: row.update(published_text=row["published_text"].strip()),
+        "trimmed_published_text": lambda row: row.update(published_text=row["published_text"][:-1]),
         "section_hash_drift": lambda row: row["progression"]["source"].update(section_sha256="0" * 64),
         "file_hash_drift": lambda row: row["progression"]["source"].update(source_file_sha256="0" * 64),
     }

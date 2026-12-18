@@ -448,5 +448,7 @@ def test_freedom_word_gives_advantage_on_the_ordinary_escape_only(tmp_path, monk
     roll = escape_rolls(service, match, victim)[-1]
     assert roll["actor"]["mode"] == "ADVANTAGE", f"ordinary escape rolled without Freedom Word: {roll['actor']}"
     assert len(roll["actor"]["dice"]) == 2
-    assert roll["actor"]["total"] == 14 and roll["dc"] == 12 and roll["success"] is True
+    assert roll["actor"]["dice"] == [14, 14]
+    assert roll["actor"]["total"] == 24 and roll["actor"]["modifier"] == 10
+    assert roll["dc"] == 12 and roll["success"] is True
     assert held_conditions(service, match, victim) == [], "the advantaged escape did not free the creature"

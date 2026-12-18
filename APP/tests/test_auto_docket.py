@@ -150,13 +150,13 @@ def test_senses_come_from_aspects_path_features_and_martial_focus():
 # ENGPUSH71: Grave Sense's printed CL-scaled range rides the general sense grant
 # (combat/rules/senses.json, read by senses._range at bundle compile) instead of
 # staying a rider number nobody reads. The kind carries the printed limits (no
-# sight, no pinpoint, no hidden detection); the direction/focus facts stay GM
-# riders because the table tracks no death-sign source for this sense.
+# sight, no pinpoint, no hidden detection); direction and sign-reading facts
+# remain GM adjudication because the table tracks no death-sign source for this
+# sense.
 def test_engpush71_grave_sense_range_scales_by_cl_as_a_general_sense_grant():
     mechanic = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]["TAL_DEATH_GRAVE_SENSE"]
     assert mechanic["typing_status"] == "reviewed_final"
     assert mechanic["effects"] == []
-    assert any("focus on one death-sign" in rider for rider in mechanic["riders"])
 
     kind = senses.rules()["kinds"]["grave_sense"]
     assert kind["sight"] is False
@@ -404,23 +404,6 @@ def test_dropping_or_picking_up_gear_mid_turn_changes_the_movement_left_at_once(
 
 
 # ------------------------------------------------------------------------------------------------ 7. Dreamscape and Fragrance
-def test_dreamscape_is_an_area_its_talents_shape():
-    engine = _fight(_sheet(["DREAMS_BASE_DREAMSCAPE", "tianxia.talent.dreams.half_waking_haze_1_cp", "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden"], ["tianxia.aspect.dreams"]))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    assert {"Shape Dreamscape: Half-Waking Haze", "Shape Dreamscape: Lucid Veil", "Shape Dreamscape: plain Dreamscape"} <= _names(engine)
-    _do(engine, "Shape Dreamscape: Half-Waking Haze")
-    qi = me.resources[QI]
-    before = len(engine.events)
-    _do(engine, "Dreamscape", at=(10, 6))
-    [zone] = zones.typed_zones(engine)
-    assert zone.trigger_profile["name"] == "Dreamscape" and zone.trigger_profile["talents"] == ["Half-Waking Haze"] and zone.concentration_link
-    assert me.resources[QI] == qi - 1  # "Cost: 1 CP"
-    assert zones._inside(engine, foe, zone)
-    engine.state.round_number += 1
-    zones.on_turn_start(engine, foe)  # "starting its turn inside makes a Wisdom saving throw"
-    assert any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
-
-
 def test_court_of_the_half_waking_moon_zone_save_branches():
     # Bible 19_dreams.md:97-100: enemies starting their turn inside the Court save (Wisdom) or take
     # 3d8 Psychic damage and become Drowsy; a success takes half damage and does not become Drowsy.

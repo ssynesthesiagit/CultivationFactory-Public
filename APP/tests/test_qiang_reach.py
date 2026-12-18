@@ -7,7 +7,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, ME, FOE, sheet
 
 QIANG = "tianxia.mortal.weapon.qiang"
-TALENTS = ["TAL_BERSERKER_BATTER", "TAL_BERSERKER_ADVANCING_CARNAGE",
+TALENTS = ["TAL_BERSERKER_BATTER", "TAL_BERSERKER_MERIDIAN_RENDING_BLOW",
            "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus"]
 
 

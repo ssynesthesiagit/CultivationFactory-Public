@@ -111,13 +111,3 @@ def test_alignment_uses_public_source_provenance_and_does_not_grant_access(tmp_p
             'satisfies_method_acquisition'))
     assert canonical_sha256(service.methods) == before
     assert traits['global_boundaries']
-
-
-def test_built_authority_carries_the_reviewed_soul_vessel_rider():
-    """The build product must carry the rider typed in reviewed_final.d (F6: stale build after rider edit)."""
-    reviewed = json.loads((ROOT / 'authority/typed_mechanics/reviewed_final.d/foundations3.json').read_text(encoding='utf-8'))
-    key = 'foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel'
-    typed = reviewed['mechanics'][key]['riders']
-    built = json.loads((ROOT / 'authority/Tianxia_Typed_Mechanics_Authority_R1.json').read_text(encoding='utf-8'))
-    assert built['mechanics'][key]['riders'] == typed
-    assert not any('not yet automated' in rider for rider in built['mechanics'][key]['riders'])

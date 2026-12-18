@@ -174,7 +174,7 @@ def _fragrance_zone(engine):
 
 def _mirage_conditions(engine, actor):
     return [c for c in actor.conditions.values()
-            if c.source_definition_id.split(".")[-1] == MIRAGE and (c.data or {}).get("rule")]
+            if c.source_definition_id.endswith(f"{MIRAGE}#fragrant_mirage") and (c.data or {}).get("rule")]
 
 
 def flower_lines(document):
