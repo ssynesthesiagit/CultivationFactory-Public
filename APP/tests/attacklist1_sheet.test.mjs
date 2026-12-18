@@ -77,7 +77,7 @@ function harness({rows: attackRows = rows, legal = null, reasons = {}, showUnava
   vm.runInContext([
     "const isCombatish = b => b && (b.kind === 'combat' || b.kind === 'combo');",
     extract("function h(tag, attrs, ...kids)", "function icon("),
-    extract("// ------------------------------------------------------------------ ATTACKLIST1: attacks grouped by weapon", "// Hover text (owner 2026-09-25)"),
+    extract("// ------------------------------------------------------------------ ATTACKLIST1: attacks grouped by weapon", "// Hover text shows the description of an action, so the player can know what they are doing.  Rules text comes from the library."),
     extract("function applyLegal()", "function economyPips("),
     extract("function onMessage(msg)", "// ------------------------------------------------------------------ activation"),
   ].join("\n"), context);

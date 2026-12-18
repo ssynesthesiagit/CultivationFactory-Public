@@ -12,7 +12,7 @@ from character_creation.path_attainment import (
 )
 from character_creation.service import CharacterCreationExecutionService
 from non_aspect_authority.service import CANONICAL_TO_COMPACT, _TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND
-from tests.test_ns1r_non_aspect_authority import authority, insert_project
+from tests.test_ns1r_non_aspect_authority import _authority_template_db, authority, insert_project
 
 
 def policy_request():

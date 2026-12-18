@@ -28,7 +28,8 @@ from combat.gate5_service import CombatService
 from combat.typed_executor import Context, resolve_opposed_check
 from factory_authoring.rider_patterns_flight_skills import convert
 from tests.test_auto_docket import ME, _my_turn, _sheet
-from tools.build_typed_mechanics_authority import build, source_texts
+from tools.build_typed_mechanics_authority import build
+from tools.typed_mechanics_helpers import source_texts
 from tools.convert_rider_patterns import conversions
 
 ROOT = Path(__file__).resolve().parents[1]

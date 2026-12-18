@@ -214,7 +214,7 @@ def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
 @pytest.mark.parametrize("ability,label,destination,expected", [
     ("tianxia.subpath.qi.dust_cultivator.feature.sandstorm_field", "Sandstorm Field", {"x": 4, "y": 2}, {RIGHT}),
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
-    ("tianxia.talent.radiance.sovereign_dawn_arts", "Sovereign Dawn Arts", {"x": 3, "y": 7}, {ALLY, RIGHT}),
+    ("tianxia.talent.radiance.sovereign_dawn_arts#world_of_revealed_morning", "World of Revealed Morning", {"x": 3, "y": 7}, {RIGHT}),
     ("tianxia.subpath.qi.iron_cloth_cultivator.feature.silken_prison", "Silken Prison", {"x": 4, "y": 4}, {LEFT, ALLY, RIGHT}),
     ("TAL_BRUTE_EARTHQUAKE_STOMP", "Earthquake Stomp", None, {ALLY, RIGHT}),
     ("tianxia.subpath.body.black_thorn_demon_body.feature.impaling_garden", "Impaling Garden", None, {RIGHT}),
@@ -244,8 +244,8 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
         state = table.state(mid)
         result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], answers)
     assert result["status"] == "COMMITTED", result
-    if ability.endswith("sandstorm_field"):
-        # Creatures already inside have not entered; the field triggers on the
+    if ability.endswith(("sandstorm_field", "world_of_revealed_morning")):
+        # Creatures already inside have not entered; the zone triggers on the
         # hostile's next turn start, not when it is created.
         from tests.worker2_support import settle
         for _ in range(3):
@@ -253,7 +253,7 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
             if table.state(mid)["menu"]["actor_id"] == RIGHT:
                 break
         else:
-            pytest.fail("Right did not start a turn inside Sandstorm Field")
+            pytest.fail("Right did not start a turn inside the zone")
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = {event.actor_id for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id}
     assert saves == expected

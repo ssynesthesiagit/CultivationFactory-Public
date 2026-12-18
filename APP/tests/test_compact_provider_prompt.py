@@ -2114,10 +2114,10 @@ def test_provider_contract_exposes_mandatory_acquisition_counts_and_legal_first_
     request = _request(with_free_grant=True)
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
-    assert contract["acquisition_intent_required_keys"] == [
+    assert sorted(contract["acquisition_intent_required_keys"]) == [
+        "aspect_free_talent_pairs",
         "insight_occurrences",
         "ordinary_talent_ids",
-        "aspect_free_talent_pairs",
     ]
     assert contract["expected_acquisition_counts"] == {
         "insight_occurrences": 1,

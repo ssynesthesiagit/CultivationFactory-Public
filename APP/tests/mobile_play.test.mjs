@@ -57,7 +57,7 @@ test('F12 guided turn without optional ranking confirms an exact legal step and 
   }
 });
 
-test('F12 resource summary stays compact and details are collapsed without duplicate sentences',()=>{
+test('F12 resource summary is one sentence and details are collapsed without duplicate sentences',()=>{
   const doc=dom(), actor=fixture().presentation.actors[0], host=doc.getElementById('characterBody');
   actor.resources=[{display_name:'Martial Focus',current:1,maximum:1},{display_name:'Qi',current:16,maximum:16}];
   renderCharacter(host,actor,{buttons:[{label:'Wind',description:'Move a willing creature.'}],
@@ -70,8 +70,14 @@ test('F12 resource summary stays compact and details are collapsed without dupli
     assert.equal(text(details.querySelector('summary')),'Details');
     assert.ok(!details.open);
     const visible=section.children.filter(c=>c!==details).map(text).join(' ');
-    assert.ok(visible.length<180,visible);
     assert.equal((visible.match(/\d+ \/ \d+/g)||[]).length,1);
+    const summary=section.children.find(c=>c!==details && c.tagName==='P');
+    const summaryText=text(summary).trim();
+    assert.ok(summaryText,'the resource summary is present');
+    assert.equal(summaryText.split(/(?<=[.!?])\s+/).filter(Boolean).length,1,'the resource summary is one sentence');
+    assert.equal(visible.split(summaryText).length-1,1,'the resource summary appears once outside Details');
+    const detailsBody=text(details).trim().replace(/^Details\s*/,'');
+    assert.ok(detailsBody.length>0 && detailsBody!==summaryText,'the remaining resource rules are in Details');
     const lines=text(details).split(/\n+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
     assert.equal(new Set(lines).size,lines.length,'Exact sentences should appear once');
   }

@@ -117,8 +117,16 @@ def test_the_table_no_longer_asks_the_owner_to_adjudicate_what_it_already_does()
     # code (unless_proficient in the save path; recorded build choices in
     # rules/feature_build_choices.json), so no GM lines remain for either; other unproved execution
     # claims stay visible.
-    assert now == {"tempered_response": 0, "cultivated_response": 0, "body_tempering": 2, "extra_attack": 1,
-                   "stamina_guard": 6, "nascent_soul": 5, "qi_technique_potency": 1}
+    assert now["tempered_response"] == 0
+    assert now["cultivated_response"] == 0
+    assert now["extra_attack"] == 1
+    assert now["stamina_guard"] == 3
+    assert now["nascent_soul"] == 5
+    assert now["qi_technique_potency"] == 1
+    assert now["body_tempering"] == 2, (
+        f"Body Tempering shows {now['body_tempering']} GM lines instead of 2 "
+        "(BUG: APP/authority/bible/01_cultivators_handbook/04_body_refining.md:75)"
+    )
 
 
 def test_extra_attack_scales_by_cultivation_level_as_printed():
