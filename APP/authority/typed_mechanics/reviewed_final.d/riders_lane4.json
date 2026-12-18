@@ -1156,42 +1156,38 @@
    "text_sha256": "5d283a5b79155a9f4a1fffd1514f4181ab7297153eb52c717535e4e4086e83d3",
    "effects": [
     {
+     "type": "ignore_resistance",
+     "applies_to": "target",
      "damage_types": [
-      "piercing",
-      "slashing"
+      "slashing",
+      "piercing"
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-     "origin": "parser",
-     "type": "resistance"
+     "origin": "reviewed"
     },
     {
-     "ability": "none",
+     "type": "extra_damage",
      "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-     "flat": -1,
+     "dice": {
+      "count": 3,
+      "count_formula": null,
+      "sides": 6,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
      "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "ac_bonus"
-    },
-    {
+     "damage_types": [
+      "slashing"
+     ],
      "ability": "none",
-     "applies_to": "target",
      "condition": "none",
-     "damage_types": [],
      "distance_ft": 0,
+     "on": "",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
+     "origin": "reviewed",
+     "on_hit_bonus": null
     }
    ],
    "options": null,
@@ -1203,65 +1199,42 @@
     "optional": false,
     "options": [
      {
+      "label": "Crack non-artifact armor or shield: -2 AC until repaired",
       "effects": [
        {
-        "ability": "none",
+        "type": "ac_bonus",
         "applies_to": "target",
-        "condition": "none",
-        "damage_types": [
-         "slashing",
-         "piercing"
-        ],
-        "distance_ft": 0,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-        "flat": 0,
+        "flat": -2,
         "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "ignore_resistance"
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "non-artifact armor or shield, until repaired",
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
+        "origin": "reviewed"
        }
-      ],
-      "label": "Ignore Resistance"
+      ]
      },
      {
+      "label": "Strip -2 AC from natural armor or Barriers until the end of your next turn",
       "effects": [
        {
-        "ability": "none",
+        "type": "ac_bonus",
         "applies_to": "target",
-        "condition": "none",
-        "damage_types": [],
-        "distance_ft": 0,
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-        "flat": -1,
+        "flat": -2,
         "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "ac_bonus"
-       }
-      ],
-      "label": "Reduce AC by 1"
-     },
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "target",
-        "condition": "none",
         "damage_types": [],
+        "ability": "none",
+        "condition": "none",
         "distance_ft": 0,
-        "duration": "instant",
+        "on": "natural armor or Barriers",
+        "duration": "until_end_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-        "flat": 0,
-        "formula": "key_ability_modifier",
-        "on": "",
-        "on_hit_bonus": null,
-        "origin": "model_options",
-        "type": "extra_damage"
+        "origin": "reviewed"
        }
-      ],
-      "label": "Extra Object Damage"
+      ]
      }
     ],
     "precondition": "",

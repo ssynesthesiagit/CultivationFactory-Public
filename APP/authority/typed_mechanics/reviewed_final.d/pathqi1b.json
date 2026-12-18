@@ -1518,7 +1518,7 @@
        "type": "temp_hp"
       }
      ],
-     "label": "Gain Temp HP"
+     "label": "Gain Temporary Hit Points"
     },
     {
      "effects": [
