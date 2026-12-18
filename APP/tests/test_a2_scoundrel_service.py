@@ -49,7 +49,7 @@ def test_ai_wrong_place_affects_enemies_and_excludes_allies_in_range(tmp_path):
     response = table.auto_step(mid, table.state(mid)['last_sequence'])
     assert response['status'] == 'COMMITTED', response
     engine = S.engine(combat, mid)
-    saves = [e for e in engine.events if e.event_type == 'SAVE_ROLLED' and 'EVERYTHING_IN_THE_WRONG_PLACE' in e.source_definition_id]
+    saves = [e for e in engine.events if e.event_type == 'SAVE_ROLLED' and 'everything_in_the_wrong_place' in e.source_definition_id]
     assert {e.actor_id for e in saves} == {S.VICTIM,S.RIVAL}
     assert not engine.state.actors[S.ALLY].conditions
     assert not engine.state.actors[S.THIEF].conditions
@@ -118,14 +118,14 @@ def test_player_and_ai_recipient_count_is_capped_by_proficiency(tmp_path):
     else:
         pytest.fail('Capped manual area did not commit')
     manual = cold(combat,mid)
-    assert len([e for e in manual.events if e.event_type=='SAVE_ROLLED' and 'EVERYTHING_IN_THE_WRONG_PLACE' in e.source_definition_id]) == 4
+    assert len([e for e in manual.events if e.event_type=='SAVE_ROLLED' and 'everything_in_the_wrong_place' in e.source_definition_id]) == 4
     combat,table,mid,enemies=crowd(S.scratch(tmp_path/'ai'))
     cid=S.candidate(table,mid,LABEL)
     force_ai_candidate(combat,mid,S.THIEF,cid)
     response=table.auto_step(mid,table.state(mid)['last_sequence'])
     assert response['status']=='COMMITTED',response
     engine=cold(combat,mid)
-    saves=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'EVERYTHING_IN_THE_WRONG_PLACE' in e.source_definition_id]
+    saves=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'everything_in_the_wrong_place' in e.source_definition_id]
     assert len(saves)==4 and len({e.actor_id for e in saves})==4
     assert {e.actor_id for e in saves} <= set(enemies)
     assert not engine.state.actors[S.ALLY].conditions

@@ -8,12 +8,55 @@ from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from tests.test_hidden_targeting import table_fight, turn, LEFT, RIGHT, ROOT, hidden_fight
+from tests.test_hidden_targeting import table_fight, turn, LEFT, RIGHT, ROOT
 
 
 def context(engine):
     policy, _ = PolicyLibrary(ROOT).for_actor(engine.state.current_actor_id)
     return build_decision_context(engine, policy, for_ai=True)
+
+
+def _cast_at(combat, table, mid, name, at):
+    from tests.placement_support import PLACEMENT_SQUARE, square_of
+    from tests.r10_fixup_support import cast_sender, commit
+
+    target = (at[0], at[1], at[2] if len(at) > 2 else 0)
+
+    def select(prompt):
+        if prompt["context"].get("reaction_source_id") == PLACEMENT_SQUARE:
+            option = next(o for o in prompt["choice"]["options"] if square_of(o) == target)
+            return option["id"], True
+        required = prompt.get("choice") and not prompt["choice"].get("allow_decline", True)
+        return None, bool(required)
+
+    commit(cast_sender(combat, table, mid, name), selections=select)
+
+
+def _hidden_move_fight(tmp_path, monkeypatch, *, right_at=(15, 11)):
+    from combat import senses, stealth
+    from tests.lock2_support import act
+    from tests.r10_fixup_support import cast_sender, commit, fixed_dice
+    from tests.test_hidden_targeting import move_to
+
+    combat, table, mid = table_fight(tmp_path, right_at=right_at)
+    turn(table, mid, RIGHT)
+    for name in ('Augment Darkness: Greater Darkness', 'Augment Darkness: Persistent Darkness',
+                 'Shape Darkness: Pure Darkness'):
+        commit(cast_sender(combat, table, mid, name))
+    _cast_at(combat, table, mid, 'Darkness + Persistent Darkness + Greater Darkness', right_at)
+    assert act(table, mid, 'end')['status'] == 'COMMITTED'
+    turn(table, mid, RIGHT)
+    fixed_dice(monkeypatch, [100] * 60)
+    commit(cast_sender(combat, table, mid, 'Hide'))
+    move_to(table, mid, (right_at[0] + 1, right_at[1]))
+    assert act(table, mid, 'end')['status'] == 'COMMITTED'
+    turn(table, mid, LEFT)
+    engine = combat._load_session(mid).engine
+    actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]
+    assert stealth.hidden(target)
+    assert not stealth.sees(engine, actor, target)
+    assert not senses.sees_hidden(engine, actor, target) and not senses.pinpoints(engine, actor, target)
+    return combat, table, mid
 
 
 def yard(tmp_path, disconnected=False):
@@ -138,7 +181,7 @@ def test_search_keeps_existing_stand_up_priority(tmp_path):
 
 
 def test_remembered_place_then_widen_without_following_hidden_movement(tmp_path, monkeypatch):
-    combat, _, mid = hidden_fight(tmp_path, monkeypatch, move=True)
+    combat, _, mid = _hidden_move_fight(tmp_path, monkeypatch)
     e = combat._load_session(mid).engine
     c = context(e)
     assert c.search_move_candidate_id
@@ -168,7 +211,7 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     for name in ('Augment Darkness: Greater Darkness', 'Augment Darkness: Persistent Darkness',
                  'Shape Darkness: Pure Darkness'):
         commit(cast_sender(combat, table, mid, name))
-    commit(cast_sender(combat, table, mid, 'Darkness + Greater Darkness + Persistent Darkness', at=(15, 11)))
+    _cast_at(combat, table, mid, 'Darkness + Persistent Darkness + Greater Darkness', (15, 11))
     assert act(table, mid, 'end')['status'] == 'COMMITTED'
     turn(table, mid, RIGHT)
     fixed_dice(monkeypatch, [100] * 60)
