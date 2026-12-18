@@ -262,16 +262,7 @@
   },
   "SHIELD_BASE_SHIELD_TRAINING": {
    "text_sha256": "2855a4aa0de2e6fe1c96ecc372fb247c9a4f481fce264571e03a0e3979af3ed1",
-   "effects": [
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 2,
-     "formula": "none",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:30"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
