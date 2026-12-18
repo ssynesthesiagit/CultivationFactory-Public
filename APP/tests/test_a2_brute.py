@@ -164,7 +164,7 @@ def test_clap_compiled_costs_offer_martial_focus_and_4cp(tmp_path):
     costs={tuple(a.costs) for a in e.action_catalog.values()
            if a.display_name.startswith('Thunderous Clap')}
     assert (('resource:core.martial_focus',1),) in costs
-    assert (('resource:core.cp',4),) in costs
+    assert (('resource:core.qi',4),) in costs
 
 
 def test_ward_compiled_radius_scales_by_realm(tmp_path):

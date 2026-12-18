@@ -41,10 +41,10 @@ def test_w5_p1r_owner_aspect_surface_is_complete_and_truthful(catalog_environmen
 
     assert all(row["creator_ready"] for row in aspects)
 
-    assert by_name["Ice"]["selectable_talent_count"] == 32
-    assert by_name["Ash"]["selectable_talent_count"] == 24
-    assert by_name["The Piercing Needle"]["selectable_talent_count"] == 39
-    assert "Fencing" in by_name["The Piercing Needle"].get("aliases", [])
+    assert by_name["Way of Ice"]["selectable_talent_count"] == 17
+    assert by_name["Way of Ash"]["selectable_talent_count"] == 24
+    assert by_name["Way of the Piercing Needle"]["selectable_talent_count"] == 21
+    assert "Fencing" in by_name["Way of the Piercing Needle"].get("aliases", [])
 
     for talent in talents:
         assert talent["owning_canonical_aspect_id"]
@@ -59,7 +59,7 @@ def test_w5_p1r_planning_preferences_never_become_canonical_grants(catalog_envir
     service = CharacterBuilderService(db)
     options = service.options()
     categories = _categories(options)
-    ice = next(row for row in categories["aspect_priorities"]["choices"] if row["name"] == "Ice")
+    ice = next(row for row in categories["aspect_priorities"]["choices"] if row["name"] == "Way of Ice")
     ice_talents = [
         row for row in categories["advancement_skeleton"]["choices"]
         if row["owning_canonical_aspect_id"] == ice["choice_id"] and row["planning_priority_available"]
@@ -96,7 +96,7 @@ def test_w5_p1r_planning_preferences_never_become_canonical_grants(catalog_envir
     assert locks["character_sheet.planning_preferences"] == sheet["planning_preferences"]
     assert locks["character_sheet.canonical_grant_plan"]["acquired_canonical_aspect_ids"] == []
 
-    beauty = next(row for row in categories["aspect_priorities"]["choices"] if row["name"] == "Beauty")
+    beauty = next(row for row in categories["aspect_priorities"]["choices"] if row["name"] == "Way of Beauty")
     assert beauty["creator_ready"] is True
     beauty_talents = [
         row for row in categories["advancement_skeleton"]["choices"]

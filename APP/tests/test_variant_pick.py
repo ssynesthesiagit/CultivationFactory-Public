@@ -24,7 +24,7 @@ def versions(tmp_path, monkeypatch):
         rules = {
             **status_text.printed_rules(),
             GREATER: "### Greater Darkness - Augment\nAugment - 1 CP: Increase the radius to 30 feet.",
-            PERSISTENT: "### Persistent Darkness\nAugment - 2 CP: Darkness persists without Concentration.",
+            PERSISTENT: "- **Persistent Darkness (+2 CP):** Remove Concentration (may apply on your turn after casting, no Action).",
         }
         status_text.RULES_TEXT_PATH.write_text(json.dumps(rules))
         combat, table, mid = fight(tmp_path, map_document(10, 8, ambient=ambient_light("day")),

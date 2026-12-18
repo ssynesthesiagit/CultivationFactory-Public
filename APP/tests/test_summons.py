@@ -82,12 +82,12 @@ def test_the_painted_beast_is_called_and_leaves_with_concentration():
     assert not beast.active and beast.summon["status"] == "waiting"
     owner = engine.state.actors[OWNER]
     _turn_of(engine, OWNER)
-    _use(engine, OWNER, ".tianxia.talent.ink.painted_beast")
+    _use(engine, OWNER, ".tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast")
     assert beast.active and beast.summon["status"] == "present" and beast.current_hp == beast.maximum_hp
     assert engine.grid.distance_ft(beast.position, owner.position) <= 30
     assert owner.armor_class == 14  # the beast's AC is no longer given to Ning Kai
     owner.action_available = True
-    assert not any(c.source_definition_id.endswith(".ink.painted_beast") for c in engine.legal_candidates())  # already out
+    assert not any(c.source_definition_id.endswith(".tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast") for c in engine.legal_candidates())  # already out
     assert any(c.source_definition_id.endswith(".command.painted_beast") for c in engine.legal_candidates())
     engine._end_concentration(owner, "TEST")
     assert not beast.active and beast.summon["status"] == "dismissed"
@@ -150,7 +150,7 @@ def test_animated_shadow_gives_the_lurk_its_commanded_strike():
     strike_id = next(a.source_definition_id for a in engine.action_catalog.values()
                      if a.owner_id == lurk.entity_id and "Shadow Strike" in a.display_name)
     _turn_of(engine, OWNER)
-    _use(engine, OWNER, "shadow.shadow_lurk")
+    _use(engine, OWNER, "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk")
     assert lurk.active and lurk.summon["status"] == "present"
     engine.state.actors[AN].position = Position(x=lurk.position.x + 1, y=lurk.position.y, z=lurk.position.z)
     _turn_of(engine, lurk.entity_id)  # uncommanded: the free scout acts, but cannot strike
