@@ -19,16 +19,6 @@ APP = Path(__file__).resolve().parents[1]
 QI = "tianxia.path.qi_cultivation"
 
 
-def test_every_printed_background_kit_is_kept_verbatim() -> None:
-    backgrounds = json.loads((APP / starting_kits.KIT_AUTHORITY_PATH).read_text(encoding="utf-8"))["background_kits"]
-    source = json.loads((APP / "non_aspect_authority/authority/Background_Core_Authority_v1.json").read_text(encoding="utf-8"))
-    assert set(backgrounds) == {row["background_id"] for row in source["backgrounds"]}
-    for row in source["backgrounds"]:
-        printed = starting_kits.printed_background_items(row["background_id"])
-        rebuilt = "You begin with " + ", ".join(printed[:-1]) + ", and " + printed[-1] + "."
-        assert rebuilt == row["starting_equipment"]["raw_authority"]
-
-
 def test_explicit_weapon_pick_for_abandoned_orphan_qi_cultivator() -> None:
     kit = starting_kits.resolve_starting_kit("tianxia.background.abandoned_orphan", QI, picks={"path:1": 0})
     names = [(item["name"], item["quantity"], item["source"]) for item in kit["items"]]

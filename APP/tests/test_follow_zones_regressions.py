@@ -698,8 +698,8 @@ def test_prop_attack_commits_printed_damage_and_cost_then_reloads(tmp_path, monk
     assert len(attacks) == 1 and attacks[0].payload['mode'] == 'DISADVANTAGE'
     damage = [event for event in loaded.engine.events
               if event.event_type == 'DAMAGE_ROLLED' and event.source_definition_id == action.source_definition_id]
-    # CL10: the prop's own 3d6 + key modifier, rather than the bow's 1d8.
-    assert damage and damage[-1].payload['expression'] == '3d6+2'
+    # CL10: the prop's own 4d6 + key modifier, rather than the bow's 1d8.
+    assert damage and damage[-1].payload['expression'] == '4d6+2'
     assert loaded.engine.state.actors[_HID_LEFT].resources['resource:core.qi'] == qi - 1
     assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
 

@@ -13,12 +13,12 @@ Accepted debt (STRIPALL) for the removed id.
 """
 import pytest
 
-from tests.test_h212_fix1 import L, prepare, events
+from tests.test_h212_fix1 import prepare, events
 from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, reload, turn
 
-BODY = L + "LIGHTNING_GOD_BODY"
-MANTLE = L + "TRUE_LIGHTNING_GOD_MANTLE"
-CONDUCTIVE = L + "CONDUCTIVE_STRIKE"
+BODY = "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body"
+MANTLE = "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle"
+CONDUCTIVE = "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit"
 
 
 def mantle_rolls(engine):
@@ -57,16 +57,15 @@ def method_hit(combat, table, mid, tmp_path):
 
 @pytest.mark.parametrize("strike", ["Conductive Strike"])
 def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike):
-    # "Your first Electric Fist Method or Conductive Strike hit each turn
-    # deals additional lightning damage equal to 1d8." The Electric Fist
-    # half is cut above (stripped hook); the Conductive half stays live.
+    # 44_lightning.md:95 registers the once-per-turn +1d8 Lightning bonus;
+    # the Conductive Strike producer below is a qualifying hit.
     combat, table, mid = fixture(tmp_path, [BODY, MANTLE, CONDUCTIVE], owner_kit={"starting_kit": {
         "items": [{"item_id": "tianxia.mortal.weapon.dao"}]}},
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MANTLE-" + strike)
     settle(table, mid, candidate(combat, mid, "Lightning-God Body + True Lightning-God Mantle").candidate_id)
     engine = reload(tmp_path, mid)
     assert not mantle_rolls(engine), "Mantle never rolls targetless damage on activation"
-    assert any(m.target_field == "typed_on_hit" and "Your first" in str(m.value)
+    assert any(m.target_field == "typed_on_hit" and "44_lightning.md:95" in str(m.value)
                for m in engine.state.actors[OWNER].modifiers.values())
     turn(table, mid, FOE)
     turn(table, mid, OWNER)

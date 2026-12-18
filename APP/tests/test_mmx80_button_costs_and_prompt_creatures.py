@@ -117,38 +117,40 @@ def _charged_amount(costs) -> int:
 
 # ------------------------------------------------------------------ a button shows the cost it charges
 def test_a_composed_augment_button_shows_the_cost_it_is_charged(tmp_path):
-    """The bug as an owner sees it: buttons charging 1, 2 and 4 Qi all read "Cost: no resource cost",
-    the free base ability's printed wording.  Every composed-augment button now states its own charge,
-    and states it once."""
+    """A composition whose augments add +0 CP prints no Cost line, as the Bible gives Darkness no Cost
+    field; a composition that is charged states its own figure, once and in the pool the log names."""
     charges = _charges_by_label("DARK_BASE_DARKNESS", *AUGMENTS)
     menu = _menu(tmp_path, "DARK_BASE_DARKNESS", *AUGMENTS)
     composed = [group for group in menu["actions"] if " + " in group["label"]]
     assert composed, f"the menu offered no composed-augment button: {[g['label'] for g in menu['actions']]}"
 
-    charged_seen = 0
+    charged_seen = free_seen = 0
     for group in composed:
         shown = _printed_cost(group.get("description"))
-        assert len(shown) == 1, f"{group['label']} states its cost {len(shown)} times: {shown}"
         charged = _charged_amount(charges.get(group["label"]))
         if charged <= 0:
+            free_seen += 1
+            assert shown == [], f"{group['label']} is free (+0 CP) but states a cost: {shown}"
             continue
         charged_seen += 1
+        assert len(shown) == 1, f"{group['label']} states its cost {len(shown)} times: {shown}"
         figure = _cost_figure(group["description"])
         assert figure, f"{group['label']} shows no figure for the {charged} it is charged: {group['description'][:200]!r}"
         assert figure[0] == charged, f"{group['label']} says {figure} but is charged {charged}"
         hover_figure = _cost_figure(group["hover"]["text"])
         assert hover_figure == figure, "the structured hover and flat menu must state the same charge"
+    assert free_seen, "no free (+0 CP) composed-augment button in this menu to check"
     assert charged_seen, "no composed-augment button in this menu carries a resource charge to check"
 
 
 def test_the_base_button_keeps_its_own_free_cost(tmp_path):
-    """The base ability really is free, so its button must not have been given a cost by the same rule:
-    a free button that grew a cost would be the next version of this bug."""
+    """The base ability prints no Cost field, so its button must not have grown one (nor the old
+    "no resource cost" prose)."""
     groups = {group["label"]: group for group in _menu(tmp_path, "DARK_BASE_DARKNESS")["actions"]}
     description = str(groups["Darkness"].get("description") or "")
-    assert _printed_cost(description) == ["Cost:"], description[:200]
+    assert _printed_cost(description) == [], description[:200]
     assert _cost_figure(description) is None, description[:200]
-    assert re.search(r"\bCost:\s*no (?:resource )?cost\b", description, re.IGNORECASE), description[:200]
+    assert not re.search(r"no (?:resource )?cost", description, re.IGNORECASE), description[:200]
 
 
 # ------------------------------------------------------------------ the CP / pool name gap

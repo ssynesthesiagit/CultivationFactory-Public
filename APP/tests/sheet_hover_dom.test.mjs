@@ -119,7 +119,7 @@ test('legacy rules keep their whole effect and missing action metadata; unrelate
   const {doc, fire} = setup();
   const control = new Element('button'); control.textContent = 'Spend Qi'; doc.body.append(control);
   fire('pointerover', control);
-  assert.match(control.getAttribute('title'), /Qi is the Qi Cultivation energy pool/);
+  assert.match(control.getAttribute('title'), /Cultivation Points: Qi \(Qi CL × Key Mod/);
 });
 test('resource and condition cards, nested labels and custom map cards never get glossary titles', () => {
   const {doc, fire} = setup();
@@ -130,7 +130,7 @@ test('resource and condition cards, nested labels and custom map cards never get
     const child = new Element('span'); child.textContent = 'Resonance'; target.append(child); doc.body.append(target);
     fire('pointerover', child); fire('focusin', child);
     assert.equal(child.hasAttribute('title'), false); assert.equal(target.hasAttribute('title'), false);
-    if (marker === 'data-tip') assert.match(target.dataset.tip, /Short rest: regain your Spirit Awakening/);
+    if (marker === 'data-tip') assert.match(target.dataset.tip, /Cultivation Points: Resonance/);
   }
 });
 
@@ -162,7 +162,7 @@ test('SOL187 fix: glossary help for named terms appears once in the one app card
   doc.body.append(target);
   fire('pointerover', target);
   const text = card.node.textContent;
-  assert.equal(text.split('Qi is the Qi Cultivation energy pool').length - 1, 1, text);
+  assert.equal(text.split('Cultivation Points: Qi (Qi CL × Key Mod').length - 1, 1, text);
   assert.equal(text.split('Martial Focus is one available use').length - 1, 1, text);
   assert.equal(target.hasAttribute('title'), false);
 });

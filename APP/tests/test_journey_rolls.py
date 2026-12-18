@@ -33,9 +33,11 @@ def game(tmp_path, monkeypatch, *, talents=(), aspects=(), automatic=False, wisd
     for aspect in aspects:
         table.add_advancement(PID, 'aspect', aspect, gm=True)
     for talent in talents:
-        table.add_advancement(PID, 'talent', talent, gm=True)
+        # A part id is a lookup handle for the rider it names; advancement is recorded on the parent talent.
+        parent = talent.split('#', 1)[0]
+        table.add_advancement(PID, 'talent', parent, gm=True)
         if both_owners:
-            table.add_advancement(QID, 'talent', talent, gm=True)
+            table.add_advancement(QID, 'talent', parent, gm=True)
     table.save_reactions(PID, {'mode': 'ask'})
     monkeypatch.setattr('combat.journey.secrets.token_hex', lambda n: '190000000000000000000001')
     arena = {'stable_id': 'rolls:hall', 'display_name': 'Hall', 'width_squares': 10, 'height_squares': 8,

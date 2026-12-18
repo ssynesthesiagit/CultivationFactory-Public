@@ -383,13 +383,17 @@ def test_no_printed_range_line_is_left_untyped():
     assert untyped == set(), untyped
 
 
-@pytest.mark.parametrize("mid, feet", [(EMBER, 60), (BINDING, 30), ("tianxia.talent.alchemy.explosive_pill_recipe_volatile", 60)])
+@pytest.mark.parametrize("mid, feet", [(EMBER, 60), (BINDING, 30), ("tianxia.talent.alchemy.explosive_pill_recipe_volatile", 90)])
 def test_the_authority_types_the_range_the_header_prints(mid, feet):
     assert _authority()[mid]["range"]["feet"] == feet and _authority()[mid]["range"]["kind"] in ("feet", "special")
 
 
 def test_a_header_printed_beneath_label_lines_still_gives_its_range():
-    ember = _printed()[EMBER]  # Rank / Family / Activation lines above Range, Target and Consumed
+    # The former standalone Ember Talisman record is now a bullet in its parent card and prints no
+    # header fields; the parser still reads a header printed beneath label lines.
+    ember = "\n".join(["**Rank:** 1", "**Family:** Common", "**Activation:** Action", "**Range:** 60 feet",
+                       "**Target:** one creature or object", "**Consumed:** one talisman",
+                       "You learn the Ember Talisman formula."])
     header, body = parse_header(ember.splitlines())
     assert header == {"range": "60 feet", "target": "one creature or object"}
     assert body[0] == "You learn the Ember Talisman formula." and not any(line.startswith(("Rank", "Family", "Consumed")) for line in body)
@@ -401,8 +405,8 @@ def test_a_second_cost_line_does_not_close_the_header_before_its_range():
     """Explosive Pill prints an Ingredient "Cost:" and then a Refinement "Cost:" above its Action Type, Range and Area."""
     pill = _printed()["tianxia.talent.alchemy.explosive_pill_recipe_volatile"]
     mechanic = type_mechanic("PILL", "Explosive Pill", pill, kind="talent", aspect_id="s", source={"text_sha256": "h"})
-    assert mechanic["range"] == {"kind": "feet", "feet": 60}
-    assert mechanic["area"] == {"shape": "sphere", "size_ft": 10, "centered_on_self": False}
+    assert mechanic["range"] == {"kind": "feet", "feet": 90}
+    assert mechanic["area"] == {"shape": "sphere", "size_ft": 20, "centered_on_self": False}
 
 
 def test_a_field_after_an_intro_still_belongs_to_the_header_but_only_a_few_lines_after():
@@ -484,7 +488,6 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
 # data, one lane each. A new disagreement fails this test; fixing one removes it from this set in
 # the same change. Compound printed values (Touch or 30 ft) are skipped in _bible_range_rows.
 _KNOWN_BIBLE_RANGE_MISMATCHES = {
-    "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
     "TAL_ALCHEMY_NUMBING_POWDER",
     "TAL_GRAVITY_FLIGHT_SUPPRESSION",
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
@@ -505,9 +508,13 @@ def test_the_typed_range_is_the_range_the_pinned_bible_prints():
     """The typed range kind and feet are the ones the pinned Bible entry's Range header prints."""
     rows = _bible_range_rows()
     assert rows, "no comparable Bible Range rows: the pinned Bible reader resolved nothing"
+    def same_range(want, typed):
+        actual = (typed.get("kind"), typed.get("feet"))
+        return actual == want or (want == ("touch", 5) and actual == ("feet", 5))
+
     mismatches = [(mid, printed, f"{typed.get('kind')}/{typed.get('feet')}")
                   for mid, printed, want, typed in rows
-                  if (typed.get("kind"), typed.get("feet")) != want]
+                  if not same_range(want, typed)]
     found = {mid for mid, _, _ in mismatches}
     assert found == _KNOWN_BIBLE_RANGE_MISMATCHES, {
         "new mismatches": [m for m in mismatches if m[0] not in _KNOWN_BIBLE_RANGE_MISMATCHES],

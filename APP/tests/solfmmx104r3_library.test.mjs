@@ -74,7 +74,7 @@ for (const entry of entries) test(`library retains sections and associated rules
   assert.equal(find(ruleNode, "ul").length, bulletRuns, "one list per consecutive bullet run");
   const renderedItems = find(ruleNode, "li").map(textOf);
   for (const line of bulletLines) {
-    const title = line.match(/^\s*(?:[-*•]|\d+\.)\s+\*\*(.+)\*\*:?/);
+    const title = line.match(/^\s*(?:[-*•]|\d+\.)\s+\*\*(.+?)\*\*:?/);
     if (!title) continue;
     const words = title[1].replace(/[*`]/g, "").replace(/:\s*$/, "").trim();
     assert.ok(renderedItems.some(item => item.includes(words)), `bullet title ${words} missing from render`);

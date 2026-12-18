@@ -34,7 +34,7 @@ ASPECTS = [
     "tianxia.aspect.dark",
 ]
 FREE_GRANTS = {
-    "tianxia.aspect.beauty": "tianxia.talent.beauty.admiring_crowd_method",
+    "tianxia.aspect.beauty": "tianxia.talent.beauty.tears_like_pearls",
     "tianxia.aspect.ash": "tianxia.talent.ash.ash_ward",
     "tianxia.aspect.athletics": "tianxia.talent.athletics.wall_stunt_sure_grip_technique",
     "tianxia.aspect.blood": "tianxia.talent.blood.blood_armament",
@@ -51,7 +51,7 @@ UNRESOLVED_ASPECT = "tianxia.aspect.qiweaving"
 UNRESOLVED_FREE_TALENT = "TAL_QIWEAVING_ADDITIONAL_QIWEAVING_PACKAGE"
 RESTRICTED_INITIAL = "tianxia.talent.blood.blood_puppet_forbidden_thread"
 PRIORITY_FIXTURES = [
-    ("Beauty", "tianxia.talent.beauty.admiring_crowd_method"),
+    ("Beauty", "tianxia.talent.beauty.tears_like_pearls"),
     ("Ash", "tianxia.talent.ash.burial_ground"),
     ("Athletics", "tianxia.talent.athletics.wall_stunt_sure_grip_technique"),
     ("Athletics", "TAL_ATHLETICS_AIR_STUNT"),
@@ -820,7 +820,7 @@ def run(*, root: Path, data: Path, output: Path, browser: str, screenshot_dir: P
                 "real_linux_chromium_loopback_http": True,
                 "real_backend_http_no_application_endpoint_mocking": True,
                 "normal_wizard_form_used": True,
-                "formerly_empty_beauty_priority_selected": "tianxia.talent.beauty.admiring_crowd_method" in selected_priority_ids,
+                "formerly_empty_beauty_priority_selected": "tianxia.talent.beauty.tears_like_pearls" in selected_priority_ids,
                 "cl7_foundation_talent_selected": "tianxia.talent.ash.burial_ground" in selected_priority_ids,
                 "prerequisite_chain_selected_and_legal": selected_dispositions["TAL_ATHLETICS_AIR_STUNT"]["selectable_now"] is True,
                 "sparrow_exact_chain_selected_and_legal": selected_dispositions[SPARROW]["selectable_now"] is True,

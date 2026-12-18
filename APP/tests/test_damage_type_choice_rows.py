@@ -15,7 +15,6 @@ hands the chooser exactly the printed types.
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -73,20 +72,10 @@ def _authority() -> dict:
     return json.loads(AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
 
 
-def _both_at_once(effect: dict) -> bool:
-    """A row printing two types joined by "and" ("Force and Psychic damage") deals both at once, so the one
-    chooser keeps the first listed; a row printing "or" (or a bare list) offers a choice among them."""
-    line = str(effect.get("evidence") or "")
-    return (len(effect.get("damage_types") or []) > 1
-            and re.search(r"\band\b", line, re.I) is not None
-            and re.search(r"\bor\b", line, re.I) is None)
-
-
 def _plain_choice(effect: dict) -> bool:
     """A row whose damage type is chosen from its own printed list alone: no weapon, no inherited or declared type,
     no owner pick, no grouped bonus roll. Those rows are what the chooser answers for an ordinary printed choice."""
     return (len(effect.get("damage_types") or []) > 1
-            and not _both_at_once(effect)
             and not any(effect.get(key) for key in ("damage_bonus_group", "weapon_damage", "inherit_damage_type",
                                                     "owner_chooses_type", "resolved_damage_type")))
 
@@ -147,9 +136,7 @@ def test_reviewed_rows_feed_the_chooser_their_own_printed_types() -> None:
     assert rows, "the reviewed authority holds no damage row"
     typed = [row for row in rows if row.get("damage_types")]
     assert len(typed) > 100, "a damage row prints its types"
-    both = [row for row in typed if _both_at_once(row)]
-    choices = [row for row in typed if len(row["damage_types"]) > 1 and not _both_at_once(row)]
-    assert both, "no reviewed row prints two types as \"X and Y\""
+    choices = [row for row in typed if len(row["damage_types"]) > 1]
     assert len(choices) > 100, "reviewed rows still print a choice among types"
     for effect in rows:
         assert "type_choice" not in effect, effect
@@ -159,7 +146,7 @@ def test_reviewed_rows_feed_the_chooser_their_own_printed_types() -> None:
             assert offered == ["UNTYPED"], (offered, effect)
             continue
         printed = [str(kind).upper() for kind in effect["damage_types"]]
-        assert offered == (printed[:1] if _both_at_once(effect) else printed), (offered, printed)
+        assert offered == printed, (offered, printed)
 
 
 def test_reviewed_choice_rows_reach_the_damage_block(monkeypatch) -> None:

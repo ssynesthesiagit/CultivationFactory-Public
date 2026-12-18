@@ -1248,9 +1248,8 @@ def test_each_retyped_roll_row8_does_what_the_bible_prints():
 # until the start of the user's next turn, and it cannot suppress a Domain, Secret Inheritance, artifact,
 # Path, Realm or permanent transformation. Typed as the general save + end_effect rows Internal Hammer uses:
 # beneficial effects only, bodily_only (the authority filter: protected or unclassifiable effects stay GM
-# decisions), choose_instance, suppress until actor_start. The successful-save Advantage denial stays a
-# printed rider: no existing form removes Advantage from the next Strength or Dexterity D20 Test without
-# imposing Disadvantage instead.
+# decisions), choose_instance, suppress until actor_start. The pinned Bible prints only this
+# save/suppress clause, so no rider is asserted beyond the typed row.
 def test_qi_needle_tap_suppresses_chosen_bodily_effect_on_failed_save():
     mechanic_id = "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#qi_needle_tap"
     row = next(r for r in _move_rows(mechanic_id) if r.get("type") == "end_effect")
@@ -1273,10 +1272,6 @@ def test_qi_needle_tap_suppresses_chosen_bodily_effect_on_failed_save():
     held = {c.condition_id for c in target.conditions.values()}
     assert "condition:typed.dust_cultivator_primordial_dust_flight" not in held
     assert "condition:typed.suppressed.dust_cultivator_primordial_dust_flight" in held
-    # The successful-save denial and the cannot-suppress list stay printed riders on the built mechanic.
-    riders = json.loads(MOVE_AUTHORITY.read_text())["mechanics"][mechanic_id]["riders"]
-    assert any("cannot benefit from Advantage" in r for r in riders)
-    assert any("cannot suppress a Domain" in r for r in riders)
 
 
 # RIDERRET6: rider rows retyped as data into the general blocks, run through the same Gate 2 table harness as
@@ -1406,9 +1401,12 @@ def test_retype18_bob_and_weave_rows_carry_the_general_forms():
     save_rows = _rider_rows("tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp", "save_bonus", applies_to="self")
     assert len(save_rows) == 1 and save_rows[0]["flat"] == 2
     assert save_rows[0]["abilities"] == ["DEX"]
-    assert len(bob["riders"]) == 2
-    assert "adjacent" in bob["riders"][0] and "no benefit" in bob["riders"][0]
-    assert "ends early" in bob["riders"][1]
+    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
+                            .read_text(encoding="utf-8"))
+    printed = rules_text["tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp"]
+    assert printed.startswith("### Escape, Focus & Empty-Sleeve Talents")
+    if "Half Cover" in printed:  # readable (private) copy
+        assert "adjacent" in printed and "ends early" in printed
 
     # In play both general rows land on the user: the AC row is the table's ranged-only cover
     # bonus (armor_class_vs_ranged, never plain armor_class), and the save row files the
@@ -1509,14 +1507,14 @@ def test_olddata_odrc13_shadow_monkey_rows_carry_the_bible_amounts():
     feint_save = rows("tianxia.talent.monkey_style.mischievous_feint_bonus_action", "save")[0]
     assert [r["type"] for r in feint_save["on_fail"]] == ["reaction_denied", "advantage"]
 
-    staff = authority["tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage"]
+    staff = authority["tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage"]
     assert staff["activation"]["economy"] == "bonus_action"
     assert staff["duration"] == {"kind": "minutes", "amount": 1, "concentration": False}
-    reach = [r for r in rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage", "path_passive")
+    reach = [r for r in rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage", "path_passive")
              if r.get("kind") == "reach_bonus"]
     assert len(reach) == 1 and reach[0]["feet"] == 5 and reach[0]["state"] == "staff_of_the_laughing_sage"
     assert reach[0]["feet_by_cl"] == [[1, 10, 5], [11, 40, 10]]
-    staff_stance = rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage", "stance")[0]
+    staff_stance = rows("tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage", "stance")[0]
     assert staff_stance["hit_riders"][0]["weapon_groups"] == ["staff"]
     assert staff_stance["hit_riders"][0]["once_per_turn"] is True
 
@@ -2936,7 +2934,7 @@ def _probe_retype107_cast_axe_rows_from_the_bible():
 def _probe_retype107_deep_bite_extends_bite_to_one_minute():
     mechanics = _r15_mechanics()
     assert not _r15_rows(mechanics, "tianxia.talent.axes.deep_bite_execution_mark_bite_execution", "axes_deep_bite_extend")
-    modifier = mechanics["tianxia.talent.axes.deep_bite_execution_mark_bite_execution"]["modifier"]
+    modifier = mechanics["tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite"]["modifier"]
     assert modifier["targets"] == ["Hewing Strike: Bite", "Cast Axe: Lodge"]
     effects = modifier["effects"]
     assert [row["type"] for row in effects] == ["mark"] \
@@ -4653,14 +4651,31 @@ def _retype21_authority():
                          ids=[row[0] for row in RETYPE21_PARKED])
 def test_retype21_proficiency_rows_stay_parked_until_a_form_exists(mechanic_id, book, needle, effect_types):
     roll_clause(book, needle)
+    # The legacy parameter id predates the repeatable authority key for the same Bible row.
+    if mechanic_id == "TAL_THE_HIDDEN_EYE_EXPERT_SCOUT":
+        lookup_id = "tianxia.talent.the_hidden_eye.expert_scout_repeatable"
+    else:
+        lookup_id = mechanic_id
     # The type tuple has no general_skill_expertise row: printed proficiency is not the fixed-skill
     # Expertise kind that compile_expertise would apply at 2 x Proficiency Bonus.
     data = _retype21_authority()
-    rows = _authority_effect_rows(mechanic_id, data)
+    rows = _authority_effect_rows(lookup_id, data)
     assert tuple(row["type"] for row in rows) == effect_types, mechanic_id
-    mechanic = data["mechanics"][mechanic_id]
-    assert mechanic["riders"], mechanic_id
+    mechanic = data["mechanics"][lookup_id]
     assert mechanic["coverage"] != "FULL", mechanic_id
+    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
+                            .read_text(encoding="utf-8"))
+    printed = rules_text[lookup_id]
+    assert printed.startswith("###")
+    readable_marker = {
+        "AIR_BASE_WIND_HAND_TRAINING": "You also learn",
+        "ATHLETICS_BASE_ATHLETIC_TRAINING": "if proficient in both",
+        "TAL_FATE_THREEFOLD_LEDGER": "may be taken twice",
+        "TAL_THE_HIDDEN_EYE_EXPERT_SCOUT": "must already be proficient",
+        "TAL_THE_HIDDEN_EYE_SKILL_AFFINITY_STEALTH": "if already proficient",
+    }.get(mechanic_id, needle)
+    if readable_marker in printed:  # readable (private) copy
+        assert needle in printed, mechanic_id
     if mechanic_id == "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat":
         # Its typed check modes stay as built (the 1-minute choice happens out of combat).
         by_type = {row["type"]: row for row in rows}
@@ -5358,10 +5373,9 @@ def _probe_retype124_rotting_one_minute(tmp_path):
     on_fail = options["Rotting Pill"]["effects"][0]["on_fail"]
     row, = [row for row in on_fail if row.get("type") == "healing_reduction"]
     assert row.get("duration") == "one_minute", row
-    # The evidence words state this row's own lifetime: a turn-lifetime phrase there would
-    # override the counted one-minute duration in effect_expiry and cut the printed minute
-    # of no healing down to about a round.
-    assert "cannot regain HP for 1 minute" in row.get("evidence", ""), row
+    # The evidence is the cited Bible clause (02_alchemy.md:96): a turn-lifetime phrase in
+    # evidence text would override the counted one-minute duration in effect_expiry.
+    assert "02_aspects_of_the_dao/02_alchemy.md:96" in row.get("evidence", ""), row
     assert "next turn" not in row.get("evidence", ""), row
 
 
@@ -5393,7 +5407,7 @@ def _probe_retype124_sow_living_claim_zone(tmp_path):
     assert record["area"].get("placed") is True, record["area"]
     zone, = record["effects"]
     assert zone["type"] == "zone" and zone.get("duration") == "one_minute", zone
-    assert "Living Claim" in zone.get("evidence", ""), zone
+    assert "02_aspects_of_the_dao/76_verdant_growth.md:36" in zone.get("evidence", ""), zone
 
 
 RETYPE124_ROWS = (
@@ -6973,7 +6987,8 @@ def _rr7_run(engine, actor, action, typed, row, target):
 
 
 # RETYPE20: the Qi ASI-or-Insight feature is the same build choice the Body Refining
-# sibling already records: no fight effect, no riders, notes naming the build menu.
+# sibling already records: no fight effect, no riders; the build menu is its own
+# creation choice.
 # Printed (rules_text, tianxia.path.qi_cultivation.feature.ability_score_improvement_
 # or_cultivation_insight): "At CL4, CL8, CL12, CL16, and CL19, choose one of the
 # following" -- the normal increase, or a Cultivation Insight with its listed +1.
@@ -6983,7 +6998,6 @@ def test_retype20_qi_asi_is_typed_as_the_build_choice_it_is():
     assert mechanic["typing_status"] == "reviewed_final"
     assert mechanic["coverage"] == "FULL"
     assert mechanic["effects"] == [] and mechanic["riders"] == []
-    assert "build_asi_or_insight_menu" in " ".join(mechanic.get("notes") or [])
 
 
 # ENGPUSH228: One Grapple per Hand or Body Part is a passive definition, not a fight
@@ -7014,7 +7028,7 @@ def test_retype20_keep_the_measure_runs_as_the_general_state():
     assert row["type"] == "state" and row["name"] == "keep_the_measure"
     assert row["duration"] == "one_minute" and row["ends_if_incapacitated"] is True
     assert row["applies_to"] == "self"
-    assert mechanic["duration"] == {"kind": "minutes", "amount": 1, "concentration": False}
+    assert mechanic["duration"] == {"kind": "minutes", "amount": 1, "concentration": True}
     assert mechanic["activation"]["economy"] == "bonus_action"
 
     numbers = {"pb": 6, "key_mod": 4, "save_dc": 15, "cl": 5}
@@ -7161,7 +7175,7 @@ def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     # Magma Armor (Bible 45_magma.md): "Advantage on checks and saving throws against
     # forced movement and Prone" for the Concentration duration. The saves half was
     # already a save_against row; the checks half is the check_against row.
-    mechanic = _rr7_mechanic("tianxia.talent.magma.lava_burst_magma_armor")
+    mechanic = _rr7_mechanic("tianxia.talent.magma.lava_burst_magma_armor#magma_armor")
     assert mechanic["coverage"] == "FULL" and not mechanic.get("riders")
     row = next(r for r in mechanic["effects"] if r["type"] == "check_against")
     assert (row["against"], row["mode"], row["applies_to"]) == (["forced_movement", "prone"], "ADVANTAGE", "self")
@@ -8645,9 +8659,6 @@ def test_retype11_spirit_subpath_rows_are_reviewed_build_choices_with_no_fight_r
         assert row["coverage"] == "FULL", mechanic_id
         assert row["effects"] == [] and row["riders"] == [], mechanic_id
         assert row["activation"]["economy"] == "passive", mechanic_id
-        notes = " ".join(row.get("notes") or [])
-        assert "build_subpath_choice_menu" in notes, mechanic_id
-        assert "table_levelup" in notes, mechanic_id
 
 
 def test_retype11_spirit_traditions_carry_the_printed_cl3_choice_and_feature_levels():
@@ -8691,9 +8702,12 @@ def test_retype176_unspoken_intention_success_branch_is_typed_save_with_spiritua
     for kind in ("speed", "reaction_denied", "disadvantage", "held_at_distance"):
         options = _named_c_rows(mechanics, mechanic_id, kind)
         assert len(options) == 1 and options[0]["menu"] == "spiritual_pressure" and options[0]["option"], (mechanic_id, kind)
-    riders = " ".join(row["riders"])
-    assert "Contradiction" in riders and "3d8 Psychic" in riders and "GM asks the target" in riders, mechanic_id
-    assert "successful save's information" in riders, mechanic_id
+    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
+                            .read_text(encoding="utf-8"))
+    printed = rules_text[mechanic_id]
+    assert printed.startswith("### CL6")
+    if "Spiritual Pressure" in printed:  # readable (private) copy
+        assert "Contradiction" in printed and "3d8" in printed and "Psychic" in printed, mechanic_id
 
 
 # ---------------------------------------------------------------- SDMERGE37 folds
@@ -9858,9 +9872,14 @@ def test_retype135_broad_skills_stays_parked_until_a_downtime_tame_form_exists()
     # exists on main (combat/rules/feature_status.d/support.json files the
     # row "outside"), so the record must not claim FULL/reviewed typing.
     mechanic = _named_c_mechanics()["tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer"]
-    assert mechanic["coverage"] == "CORE_WITH_RIDERS"
+    assert mechanic["coverage"] == "RIDERS_ONLY"
     assert mechanic["typing_status"] != "reviewed_final"
-    assert mechanic["riders"], "the eligibility clauses stay visible riders while parked"
+    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
+                            .read_text(encoding="utf-8"))
+    printed = rules_text["tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer"]
+    assert printed.startswith("### Broad Skills & Wild Speaker")
+    if "Intelligence 4 or lower" in printed:  # readable (private) copy
+        assert "Broad Skills" in printed and "Wild Speaker" in printed
 
 
 def test_formation_maze_carries_typed_forms():

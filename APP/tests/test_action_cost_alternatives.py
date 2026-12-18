@@ -1,10 +1,10 @@
 """Action cost alternatives (fix/action-cost-alternatives, hunt 3 bug 2).
 
-"Cost: 15 Stamina or 15 CP" (Monkey Style's Great Sage Equal to Heaven, and 82 more actions, bonus actions and reactions) is paid in
+"Cost: 12 Stamina or 12 CP" (Monkey Style's Great Sage Equal to Heaven, and 82 more actions, bonus actions and reactions) is paid in
 ONE of the printed ways.  ``_costs`` used to read only the first, so a character without that pool -- Jia Fengshan (Qi), Jiang Xi
 (Resonance), Shi Xunyun -- got a row it could never pay and forced fight F3-07 offered only END_TURN.  The compiler now reads every
 printed way: the character pays in whichever it holds pools for.  A character that holds the pools for more than one way gets one row
-per way (the first printed way keeps the ability's name and id, the others are suffixed "(15 Qi)", "(2 Stamina)", "(Martial Focus)"
+per way (the first printed way keeps the ability's name and id, the others are suffixed "(12 Qi)", "(2 Stamina)", "(Martial Focus)"
 like the modifier rows of test_cost_alternatives.py), because the engine pays a row's costs all together and a row cannot choose
 between pools when it is used; a character with one pool, or whose ways all cost the same there, still gets one row.
 
@@ -25,7 +25,7 @@ SPEAR_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.qiang
 POOLS = ("qi", "stamina", "resonance", "martial_focus")
 
 GREAT_SAGE_KEY, GREAT_SAGE = "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form", "Great Sage Equal to Heaven"
-GREAT_SAGE_QI = GREAT_SAGE + " (15 Qi)"
+GREAT_SAGE_QI = GREAT_SAGE + " (12 Qi)"
 ROOT_HEWING_KEY = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility"
 SEVER_KEY, SEVER = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility", "Sever the Standard"
 
@@ -59,33 +59,33 @@ def _great_sage(**kw):
 @pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina"), (RESONANCE_ONLY, "resonance")],
                          ids=["qi-only", "stamina-only", "resonance-only"])
 def test_great_sage_is_legal_and_paid_in_the_pool_a_single_pool_character_holds(primary, pool):
-    """"15 Stamina or 15 CP": a Qi or Resonance character has no Stamina, so it pays the 15 CP (hunt 3: it was never legal); a Stamina
-    character pays the 15 Stamina.  One pool, one row, no suffix."""
+    """"12 Stamina or 12 CP": a Qi or Resonance character has no Stamina, so it pays the 12 CP (hunt 3: it was never legal); a Stamina
+    character pays the 12 Stamina.  One pool, one row, no suffix."""
     bundle = _great_sage(primary=primary)
-    assert _ways(bundle, GREAT_SAGE) == {GREAT_SAGE: [(pool, 15)]}
+    assert _ways(bundle, GREAT_SAGE) == {GREAT_SAGE: [(pool, 12)]}
     engine = _engine(bundle)
     assert GREAT_SAGE in _legal(engine)
     lost, events = _lost(engine, GREAT_SAGE)
-    assert lost == {pool: 15}
+    assert lost == {pool: 12}
     assert {event.payload.get("resource_id", "").split(".")[-1] for event in events} >= {pool}
 
 
 def test_a_character_with_both_pools_gets_a_row_per_way_and_each_pays_only_its_own():
-    """The first printed way (Stamina) keeps the name; the CP way is "(15 Qi)" for a character whose CP is Qi."""
+    """The first printed way (Stamina) keeps the name; the CP way is "(12 Qi)" for a character whose CP is Qi."""
     bundle = _great_sage()
-    assert _ways(bundle, GREAT_SAGE) == {GREAT_SAGE: [("stamina", 15)], GREAT_SAGE_QI: [("qi", 15)]}
-    assert _lost(_engine(bundle), GREAT_SAGE)[0] == {"stamina": 15}
-    assert _lost(_engine(bundle), GREAT_SAGE_QI)[0] == {"qi": 15}
+    assert _ways(bundle, GREAT_SAGE) == {GREAT_SAGE: [("stamina", 12)], GREAT_SAGE_QI: [("qi", 12)]}
+    assert _lost(_engine(bundle), GREAT_SAGE)[0] == {"stamina": 12}
+    assert _lost(_engine(bundle), GREAT_SAGE_QI)[0] == {"qi": 12}
 
 
 @pytest.mark.parametrize("held,legal", [
     ({}, {GREAT_SAGE, GREAT_SAGE_QI}),
     ({"qi": 0}, {GREAT_SAGE}),
     ({"stamina": 0}, {GREAT_SAGE_QI}),
-    ({"qi": 14}, {GREAT_SAGE}),
-    ({"stamina": 14}, {GREAT_SAGE_QI}),
+    ({"qi": 11}, {GREAT_SAGE}),
+    ({"stamina": 11}, {GREAT_SAGE_QI}),
     ({"qi": 0, "stamina": 0}, set()),
-], ids=["both", "no-qi", "no-stamina", "14-qi", "14-stamina", "neither"])
+], ids=["both", "no-qi", "no-stamina", "11-qi", "11-stamina", "neither"])
 def test_only_the_ways_the_actor_can_afford_are_legal(held, legal):
     """The menu (and the AI) only ever sees the ways that can be paid now; draining one pool leaves the other way."""
     assert {name for name in _legal(_engine(_great_sage(), **held)) if name.startswith(GREAT_SAGE)} == legal
@@ -153,7 +153,7 @@ def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
         bundle = _bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, primary=primary, cl=15)
         assert all("capped" not in row for row in bundle["modifiers"]), label
         seen[label] = _augmented(bundle)
-    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 11
+    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 17
     both = _ways(_bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, cl=15), "")
     assert both["Demon Seed"] == [("qi", 1)] and both["Demon Seed (1 Stamina)"] == [("stamina", 1)]
     assert both["Demon Seed + Daemonic Augment: Add +PB damage"] == [("qi", 2)]

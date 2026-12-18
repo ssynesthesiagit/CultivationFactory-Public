@@ -115,7 +115,8 @@ def test_the_printed_menu_is_carried_and_the_first_option_is_the_default():
         "Turn the failed saving throw into a success",
         "Negate the Critical Hit completely (taking 0 damage from the triggering blow)"]
     assert MECH["options"][0]["effects"][0] == {"type": "hold_at_1hp", "applies_to": "self", "keep": 50,
-                                                "evidence": "Drop to 50 HP instead of 0 HP.", "origin": "auto129"}
+                                                "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+                                                "origin": "model_options"}
     assert MECH["cost"] == [[{"resource": "cp", "amount": 14, "amount_formula": None}]]
     assert MECH["use_limit"] == "once_per_week"
 
@@ -223,4 +224,4 @@ def test_the_printed_choose_one_menu_is_offered_on_the_zero_hp_trigger(tmp_path)
     labels = ' '.join(str(o.get('label', '')) for prompt in prompts
                       for o in ((prompt.get('choice') or {}).get('options') or []))
     assert 'Drop to 50 HP instead of 0 HP' in labels, prompts
-    assert 'Succeed on the triggering saving throw' in labels, prompts
+    assert 'Turn the failed saving throw into a success' in labels, prompts

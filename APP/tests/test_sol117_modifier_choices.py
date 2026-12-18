@@ -5,7 +5,7 @@ from tests.hunt36_support import LEFT, RIGHT, fight, turn, reload
 IRON = 'tianxia.path.body_refining.feature.iron_fist'
 
 
-@pytest.mark.parametrize('rider', ['tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#rising_knee', 'TAL_IRON_FIST_CENTERED_BREATH'])
+@pytest.mark.parametrize('rider', ['tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#rising_knee'])
 def test_free_ask_on_hit_riders_do_not_gate_the_composed_attack(tmp_path, rider):
     combat, table, mid = fight(tmp_path, [IRON, rider], cl=5, seed='PAYALT-FREE')
     turn(combat, table, mid)

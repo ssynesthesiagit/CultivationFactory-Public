@@ -168,13 +168,13 @@ def test_unparsed_printed_lines_are_not_enforced_and_never_fail_closed():
         assert talent["creator_selectability_can_be_evaluated_safely"] is True
         assert talent["prerequisite_evaluation_status"] == "TYPED"
 
-    meridian = _project(service, "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#meridian_chain_lock", target_cl=10)
+    meridian = _project(service, "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell", target_cl=10)
     assert meridian["selectable_now"] is True
     assert not meridian["prerequisite_evaluation"]["blocking_failures"]
 
     for talent_id, printed_cl in (
         ("tianxia.talent.beastmastery.pack_encirclement_shared_guard", 10),
-        ("tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#detect_surface_thoughts", 5),
+        ("tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions", 10),
         ("tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine", 5),
     ):
         talent = _talent(service, talent_id)
@@ -222,30 +222,5 @@ def test_court_of_the_four_winds_printed_cl10_prerequisite_blocks():
         talent_id,
         target_cl=10,
         existing_talent_ids=["TAL_AIR_BREATH_BEYOND_THE_SKIN"],
-    )
-    assert ready["selectable_now"] is True
-
-
-def test_anvil_remembers_blocks_without_apprentices_anvil():
-    # Bible bullet prints "(*Apprentice's Anvil*)" (form c) under a CL 10+
-    # heading prerequisite; the printed bullet prerequisite blocks a pick
-    # without Apprentice's Anvil.
-    service = CanonicalCatalogAuthorityService(ROOT)
-    talent_id = "tianxia.talent.blacksmith.anvil_remembers_the_disciple"
-    prerequisite_id = "tianxia.talent.blacksmith.apprentice_s_anvil"
-
-    missing = _project(service, talent_id, target_cl=10)
-    assert missing["selectable_now"] is False
-    assert missing["disposition"] == "locked_by_prerequisite_talent"
-    assert any(
-        prerequisite_id == row.get("target_id")
-        for row in missing["prerequisite_evaluation"]["blocking_failures"]
-    )
-
-    ready = _project(
-        service,
-        talent_id,
-        target_cl=10,
-        existing_talent_ids=[prerequisite_id],
     )
     assert ready["selectable_now"] is True

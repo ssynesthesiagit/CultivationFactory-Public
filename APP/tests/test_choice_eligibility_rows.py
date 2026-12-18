@@ -373,14 +373,14 @@ def test_smoke_trace_places_a_timed_mark_once_per_round_not_invisibility():
     assert mark["mark"] == "Smoke Trace"
     assert mark["applies_to"] == "target"
     assert mark["duration"] == {"kind": "until_end_of_your_next_turn"}
-    assert any("Once per round, you may place a Smoke Trace" in rider for rider in mechanic["riders"])
+    assert "place 1/round for free" in _bible("02_aspects_of_the_dao/63_smoke.md")
 
 
 # Steal Identity (Scoundrel talent, CL5+): on a successful Steal the thief may expend Martial Focus
 # instead of taking an object and gains Advantage on Charisma (Deception) checks to impersonate that
 # creature for 1 hour. That choice and its payment are the modifier's own fields; the old record also
-# carried the same advantage as a loose top-level parser row. The two printed limits (a disguise may
-# still be needed; no private memories are granted) stay riders as out-of-combat adjudication.
+# carried the same advantage as a loose top-level parser row. The pinned Bible prints only the
+# one-line rule, so the record carries no riders.
 
 def test_steal_identity_is_an_optional_focus_choice_on_a_successful_steal():
     mechanic = _mechanics()["tianxia.talent.scoundrel.reliances_reversals#steal_identity"]
@@ -400,7 +400,4 @@ def test_steal_identity_is_an_optional_focus_choice_on_a_successful_steal():
     assert effect["duration"] == "one_hour"
     assert effect["roll_target"]["checks"] == ["Deception"]
 
-    assert mechanic["riders"] == [
-        "A disguise, transformation, illusion, or Forged Technique may still be needed to reproduce physical appearance.",
-        "Steal Identity does not grant private memories, passwords, cultivation secrets, or perfect knowledge of relationships.",
-    ]
+    assert mechanic["riders"] == []

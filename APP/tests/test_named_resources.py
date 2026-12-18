@@ -118,8 +118,9 @@ def _yin_yang_engine():
 
     authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
     mechanics = authority["mechanics"]
-    base = [key for key in ("TAL_YIN_MARKING_A_CREATURE", "TAL_YIN_SPENDING_A_WANING_MARK",
-                            "TAL_YANG_APPLYING_A_RISING_MARK", "TAL_YANG_KINDLED_RESPONSES", "TAL_YANG_OVERKINDLED_RESPONSES") if key in mechanics]
+    base = [key for key in ("YIN_BASE_MARK_THE_WANING", "YIN_BASE_RECEIVE_OVEREXTENSION", "YIN_BASE_WITHDRAWING_THREAD",
+                            "TAL_YIN_SPENDING_A_WANING_MARK", "YANG_BASE_KINDLE_THE_RISING", "YANG_BASE_RISING_THREAD",
+                            "YANG_BASE_FORCE_THE_RISING", "TAL_YANG_KINDLED_RESPONSES", "TAL_YANG_OVERKINDLED_RESPONSES") if key in mechanics]
     sheet = {**SHEET, "aspects_and_talents": {"learned_talent_record_ids": [], "automatic_aspect_component_record_ids": base}}
     bundle = compile_character(sheet, actor_id=ACTOR)
     engine = Gate2Engine(ROOT, match_seed="YIN-YANG", typed_bundles=(bundle,),
@@ -155,7 +156,7 @@ def test_yang_kindled_mark_completes_your_force_and_overkindled_mark_overheats_a
 
     bundle, engine = _yin_yang_engine()
     actor, foe = engine.state.actors[ACTOR], engine.state.actors[AN]
-    _use(engine, bundle, "Kindle the Rising", actor)
+    _use(engine, bundle, "Kindle The Rising", actor)
     assert bears_mark(actor, ACTOR, "Kindled Mark")
     hp = foe.current_hp
     typed_reactions.on_own_event(engine, actor, foe, "own_hit", ranged=False)

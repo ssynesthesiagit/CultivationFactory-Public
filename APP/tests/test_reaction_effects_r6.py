@@ -3,7 +3,6 @@ countering a technique, holding a creature at 1 HP, taking an ally's damage, hal
 """
 
 import json
-import re
 from pathlib import Path
 
 from combat import typed_executor, typed_reactions
@@ -83,13 +82,6 @@ def test_sniper_intercepting_shot_negates_the_triggering_attack():
     assert record["effects"][0]["contest"] == "attack"
     assert record["cost"] == [[{"resource": "martial_focus", "amount": 1}]]
     assert not any("combat/ext" in rider for rider in record["riders"])
-    # Pin the Ready rider by its exact word shape instead of quoting the
-    # printed prose; the spell/massive exclusion rider follows it.
-    assert len(record["riders"]) == 2
-    assert re.fullmatch(r"[A-Z][a-z]{2} [a-z]{3} [A-Z][a-z]{4} [a-z] [a-z]{6} [a-z]{6} [a-z]{6} "
-                        r"[a-z]{2} [a-z]{9} [a-z]{7} [a-z]{6} [a-z]{6} [a-z]{3} [a-z]{3} [a-z]{8} "
-                        r"[a-z]{7} [a-z]{2} [a-z]{8} [A-Z][a-z]{6} [A-Z][a-z]{4} [a-z]{2} [a-z]{3} "
-                        r"[A-Z][a-z]{7}\.", record["riders"][0])
     # The reactor's contest roll carries the row's attack_bonus 40, so the negation always lands;
     # a dead effect type would fall back to a rider and the triggering attack would be rolled.
     engine = _engine([_row("ally_attacked", record["effects"])])

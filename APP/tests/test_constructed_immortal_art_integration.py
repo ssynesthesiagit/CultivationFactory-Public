@@ -744,7 +744,7 @@ def test_runtime_rejects_coherent_exact_source_drift(immortal_environment, mutat
     with pytest.raises(FoundryError) as excinfo:
         validate_constructed_art_record(record, root_dir=ROOT, factory_root=factory_root)
     assert excinfo.value.code == "CONSTRUCTED_ART_RECORD_INVALID"
-    assert "exact hash-verified installed published section" in excinfo.value.message
+    assert "exact hash-verified published Bible section" in excinfo.value.message
 
 
 def test_projection_rejects_coherently_rederived_tampered_source_id(immortal_environment):

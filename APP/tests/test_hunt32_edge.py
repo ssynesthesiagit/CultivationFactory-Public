@@ -116,7 +116,7 @@ def reload(combat, tmp_path, mid):
 
 
 @pytest.mark.parametrize("mode", ["MANUAL", "LOCAL_AUTO"])
-@pytest.mark.parametrize("cl,count", [(1, 1), (4, 1), (5, 2), (10, 2), (11, 3), (16, 3), (17, 4), (20, 4)])
+@pytest.mark.parametrize("cl,count", [(1, 1), (4, 1), (5, 2), (10, 3), (11, 3), (16, 4), (17, 4), (20, 4)])
 def test_edge_table_level_dice_keep_modifier_at_zero_qi(tmp_path, cl, count, mode):
     combat, table, mid = match(tmp_path, [EDGE], cl=cl, mode=mode)
     if mode == "MANUAL":

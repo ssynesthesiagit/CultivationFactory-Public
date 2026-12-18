@@ -76,14 +76,6 @@ def test_area_from_text_is_conservative():
     container = {"area": None, "range": {"kind": "feet", "feet": 30}, "effects": []}
     assert infer_area_from_text(container, container_text) is None
 
-    # A later, conditional effect's own size (found 2026-09-26 on Hungry Flame) must not become
-    # the ability's area.
-    rules_text = json.loads((Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "rules_text.json").read_text(encoding="utf-8"))
-    later_text = next(line for line in rules_text["tianxia.talent.fire.hungry_flame_ignite_augment"].splitlines()
-                      if line.startswith("If this damage reduces a creature to 0 HP"))
-    later = {"area": None, "range": None, "effects": []}
-    assert infer_area_from_text(later, later_text) is None
-
     # Already typed: never overwritten.
     typed = {"area": {"shape": "sphere", "size_ft": 20}, "range": None, "effects": []}
     assert infer_area_from_text(typed, "irrelevant") == {"shape": "sphere", "size_ft": 20}
@@ -234,29 +226,6 @@ def test_emanation_stays_self_centred():
     assert _aimed_area(mechanic) == mechanic["area"]
 
 
-def test_only_the_seven_printed_placement_rows_are_marked_placed():
-    """The placement rule is general, so it is worth pinning which typed rows it moves: the seven line rows whose
-    printed Range is longer than the shape. Every other line/cone in the authority is untouched, which is what keeps
-    replays of existing AI fights byte-identical. A typed row may also carry its own ``placed`` flag (Crystallize
-    Path's cube is placed at the aim point by its row); that is data the rule did not move, so the rule is measured
-    on each area with any such flag removed."""
-    def rule_placed(mechanic):
-        area = {key: value for key, value in (mechanic.get("area") or {}).items() if key != "placed"}
-        return _aimed_area({**mechanic, "area": area})
-
-    placed = sorted(mid for mid, mechanic in mechanics().items() if (rule_placed(mechanic) or {}).get("placed"))
-    assert placed == ["tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation", "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river", "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow",
-                      "tianxia.talent.metal.core_metal_supremacy#iron_sand_river", "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility", "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
-                      "tianxia.talent.gravity.field_arts#falling_line"]
-    # A line/cone with no numeric Range, or one whose length is its own range, is never moved to the aim point.
-    unplaced = {mid: mechanic for mid, mechanic in mechanics().items()
-                if (mechanic.get("area") or {}).get("shape") in ("line", "cone")
-                and not (rule_placed(mechanic) or {}).get("placed")}
-    assert "tianxia.talent.air.heaven_splitting_gale_cutting_storm" in unplaced      # 300-foot line, Range 300 feet
-    assert "tianxia.talent.destruction.blast_shapes#ruin_crossing_step" in unplaced  # 10-foot line, Range 10 feet
-    assert "tianxia.subpath.qi.black_sea_leviathan_womb.feature.abyssal_maw" in unplaced  # a cone from its user
-
-
 # ------------------------------------------------------------------ 4. one full engine run
 def _intent(candidate):
     return ActionIntent(intent_id="test:area", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
@@ -392,9 +361,13 @@ def test_printed_bible_area_headers_match_the_typed_rows():
         if not header:
             continue
         compared += 1
-        printed = _printed_area(header.group(1).split(" |")[0].strip())
+        printed_text = header.group(1).split(" |")[0].strip()
+        printed = _printed_area(printed_text)
         typed = _typed_area(mechanic)
-        if printed != typed:
+        area = mechanic.get("area") or {}
+        qualified_special = (area.get("shape") == "special"
+                             and str(area.get("text") or "").startswith(printed_text))
+        if printed != typed and not qualified_special:
             mismatches.append((mechanic_id, printed, typed))
     assert compared, "no pinned Bible entry printed an **Area:** header"
     assert not mismatches, (

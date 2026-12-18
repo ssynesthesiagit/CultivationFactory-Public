@@ -1,6 +1,6 @@
 # Immortal Art Construction — Nascent Soul & Beyond (CL 15+)
 
-**Excludes:** individual Dao Divinity writeups, full Divinity catalog compilation, item rules, PHB-facing player rules, and final GM adjudication examples beyond basic examples  
+**Excludes:** individual Dao Divinity writeups, full Divinity catalog compilation, item rules, Cultivator's Handbook player rules, and final GM adjudication examples beyond basic examples  
 **R0B Polish Notes:**  
 - Defines Aspect Count Modifier explicitly.  
 - Clarifies that Principle Correspondence is checked per Factor, not only once per Art.  

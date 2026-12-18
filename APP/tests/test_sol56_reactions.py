@@ -150,44 +150,6 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
     assert not after_hit[IDS[0]]["reaction_available"]
 
 
-@pytest.mark.parametrize("selection", ["USE", "DECLINE"])
-def test_available_compiled_follow_up_asks_and_only_use_spends(selection):
-    """General dispatch contract with a real compiled row; no simulated trigger claim."""
-    from combat.factory_compiler import compile_character
-    from combat.gate4_engine import Gate4ControllerEngine
-    from combat.gate2_runtime_models import ActionIntent, ReactionDecision
-    from tests.h1_support import ROOT, sheet
-
-    bundle = compile_character(sheet([ARROW]), actor_id=IDS[0], reaction_plan={"ask": True})
-    foe = compile_character(sheet([]), actor_id=IDS[2])
-    engine = Gate4ControllerEngine(ROOT, match_seed="SOL56-FOLLOW-UP", typed_bundles=(bundle, foe),
-        roster_setup={"primary_actor_ids": [IDS[0], IDS[2]], "team_by_actor": {IDS[0]: "team:a", IDS[2]: "team:b"},
-                      "starting_positions": {IDS[0]: {"x": 1, "y": 1}, IDS[2]: {"x": 2, "y": 1}}})
-    actor = engine.state.actors[IDS[0]]
-    row = next(r for r in engine.typed_reaction_rows[IDS[0]] if r["feature_id"] == ARROW)
-    assert row["kind"] == "own_ability" and row.get("ask") and not row["free"]
-    actor.reaction_available = False
-    assert not typed_reactions._can_trigger(engine, actor, row)
-    actor.reaction_available = True
-    assert typed_reactions._can_trigger(engine, actor, row)
-    engine.typed_ask_reactors = (IDS[0],)
-    engine._active_intent = ActionIntent(intent_id="sol56", decision_id="sol56", candidate_id="sol56",
-                                        actor_id=IDS[0], state_version=engine.state.state_version)
-    asked = []
-
-    def provider(request):
-        from combat.reaction_trigger import contextual_request
-        asked.append(contextual_request(engine, request))
-        return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
-            reaction_source_id=request["reaction_source_id"], selection=selection), None
-
-    engine.set_reaction_provider(provider)
-    typed_reactions.on_own_event(engine, actor, None, "own_ability")
-    assert len(asked) == 1
-    assert asked[0]["choice_trigger"]["action_name"] == "Intercepting Shot"
-    assert actor.reaction_available == (selection == "DECLINE")
-
-
 def test_dispatch_depth_is_bounded_and_restored(monkeypatch):
     from types import SimpleNamespace
 

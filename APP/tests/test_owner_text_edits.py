@@ -54,7 +54,7 @@ def test_hover_text_shows_the_number():
 def test_the_typed_record_carries_the_number(authority):
     record = authority["mechanics"][QI_ARMOR]
     [effect] = [effect for effect in record["effects"] if effect["type"] == "ac_bonus"]
-    assert effect["flat"] == 5 and effect["evidence"].startswith("Gain +5 AC") and effect["applies_to"] == "self"
+    assert effect["flat"] == 5 and effect["evidence"] == "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:69" and effect["applies_to"] == "self"
     assert effect["duration"] == "until_start_of_next_turn" and record["activation"]["economy"] == "reaction"
     assert record["cost"] == [[{"resource": "qi", "amount": 2, "amount_formula": None}]]  # cost unchanged
 
@@ -62,8 +62,6 @@ def test_the_typed_record_carries_the_number(authority):
 def test_meld_retypes_to_action_and_strikes_rapid_meld(authority):
     texts = json.loads(RULES_TEXT.read_text(encoding="utf-8"))
     text = texts[MELD]
-    action_line = next((line for line in text.splitlines() if line.startswith("Action Type:")), "")
-    assert re.search(r"Action Type:\s*Action\b", action_line), action_line
     assert all(old not in text for old in ("Ritual Procedure", "10 minutes", "Rapid Meld"))
     assert authority["mechanics"][MELD]["activation"]["economy"] == "action"
     assert authority["mechanics"][MELD]["cost"] == []

@@ -89,31 +89,29 @@ def _conditions(actor,name):
 
 
 @pytest.mark.parametrize('key,prefix,cl,dice',[
-    (L+'CHAIN_BOLT','Chain Bolt',5,'2d8+2'),
-    (L+'CHAIN_BOLT','Chain Bolt',17,'4d8+2'),
-    (M+'LAVA_BURST','Lava Burst',5,'6d6'),
-    (M+'LAVA_BURST','Lava Burst',11,'8d6'),
-    (M+'LAVA_BURST','Lava Burst',17,'10d6'),
+    ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',5,'4d8+2'),
+    ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',15,'8d8+2'),
+    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',5,'6d6'),
+    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',11,'8d6'),
+    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',17,'10d6'),
     # owner/qi-armor-5 MOD1 (merge 5c892c64): add the Path key modifier;
     # this fixture's CON 14 contributes +2 once, at every printed level band.
     (M+'MAGMA_GLOB','Magma Glob',1,'1d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',5,'2d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',11,'3d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',17,'4d10+2'),
-    (M+'OBSIDIAN_RAIN','Obsidian Rain',10,'8d8'),
-    (M+'OBSIDIAN_RAIN','Obsidian Rain',17,'10d8'),
-    (T+'HEAVEN_PIERCING_NAIL','Heaven-Piercing Nail',15,'8d8'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',10,'8d8'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',17,'10d8'),
+    ('tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail','Heaven-Piercing Nail',15,'12d10'),
     # Bible 46_metal.md:65 prints one flat 3d8 Slashing at every CL (no CL table on this
     # technique), so both rows pin the same dice rather than a 2d8 -> 3d8 bracket.
-    (T+'IRON_FILINGS_CLOUD','Iron Filings Cloud',5,'3d8'),
-    (T+'IRON_FILINGS_CLOUD','Iron Filings Cloud',10,'3d8'),
+    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',5,'3d8'),
+    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',10,'3d8'),
     (T+'NEEDLE_FLICK','Needle Flick',1,'1d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',5,'2d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',15,'4d8+2'),
-    (T+'WHITE_TIGER_SEVERANCE','White Tiger Severance',10,'6d8'),
-    (T+'WHITE_TIGER_SEVERANCE','White Tiger Severance',15,'8d8'),
-    ('tianxia.talent.metal.heavenly_needle_sutra','Heavenly Needle Sutra',5,'3d8+2'),
-    ('tianxia.talent.metal.heavenly_needle_sutra','Heavenly Needle Sutra',10,'4d8+2'),
+    ('tianxia.talent.metal.core_metal_supremacy#white_tiger_severance','White Tiger Severance',10,'9d8'),
+    ('tianxia.talent.metal.core_metal_supremacy#white_tiger_severance','White Tiger Severance',15,'9d8'),
 ])
 def test_printed_damage_tables_reach_the_engine(key,prefix,cl,dice):
     _,engine,me,foe = _fight(key,cl=cl)
@@ -192,11 +190,11 @@ def test_lava_spit_separates_impact_from_burning(cl,impact,burn):
 
 
 @pytest.mark.parametrize('slug,prefix,dice',[
-    ('MAGMA_PRISON','Magma Prison',['2d8','2d8']),
-    ('OBSIDIAN_CAGE','Obsidian Cage',['1d8']),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison','Magma Prison',['2d8','2d8']),
+    ('tianxia.talent.magma.volcanic_control_siege_arts#obsidian_cage','Obsidian Cage',['1d8']),
 ])
 def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,dice):
-    _,engine,me,foe=_fight(M+slug)
+    _,engine,me,foe=_fight(slug)
     _cast(engine,prefix)
     assert _conditions(foe,'restrained') and foe.current_hp==2000
     engine.end_turn()
@@ -207,7 +205,7 @@ def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,
 
 
 def test_prison_preserves_restraint_immunity():
-    _,engine,me,foe=_fight(M+'MAGMA_PRISON')
+    _,engine,me,foe=_fight('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison')
     engine.typed_reaction_rows[AN]=[{'block':'condition_immunity','conditions':['restrained']}]
     _cast(engine,'Magma Prison');engine.end_turn()
     assert not _conditions(foe,'restrained') and not _damage(engine)
@@ -222,17 +220,17 @@ def test_ending_concentration_stops_prison_damage():
 
 
 def test_slag_grasp_uses_the_targets_better_save():
-    _,engine,me,foe=_fight(M+'SLAG_GRASP')
+    _,engine,me,foe=_fight('tianxia.talent.magma.slag_grasp_1_cp_on_magma_hit_or_action_60_ft_for_1_cp_against_a_grounded_foe')
     foe.saving_throws.update(STR=-100,DEX=100)
     _cast(engine,'Slag Grasp')
     assert not _conditions(foe,'restrained') and foe.current_hp==2000
 
 
 @pytest.mark.parametrize('slug,prefix',[
-    ('LAVA_BEAST','Lava Beast'),('MANTLE_DRAGON_EMERGES','Mantle Dragon Emerges'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#lava_beast','Lava Beast'),('MANTLE_DRAGON_EMERGES','Mantle Dragon Emerges'),
 ])
 def test_summoning_does_not_attack_or_buff_a_combatant(slug,prefix):
-    _,engine,me,foe=_fight(M+slug)
+    _,engine,me,foe=_fight(slug if slug.startswith('tianxia.') else M+slug)
     ally=_ally(engine,me)
     _cast(engine,prefix)
     assert foe.current_hp==2000 and not _damage(engine)
@@ -316,7 +314,7 @@ def test_lightning_chains_does_not_damage_the_first_target_twice():
 
 
 def test_spirit_circuit_success_places_charge():
-    _,engine,me,foe=_fight(L+'SPIRIT_CIRCUIT_SHOCK',dc=-50)
+    _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock',dc=-50)
     _cast(engine,'Lightning Lash','Spirit-Circuit Shock')
     assert te.bears_mark(foe,ME,'Charged')
 
@@ -325,7 +323,7 @@ def test_spirit_circuit_failure_exposes_the_target_against_the_caster():
     # Default DC 50: the Wisdom save fails. The printed Failed Save removes the
     # target's Hidden/Invisible benefit against the caster; it must not make
     # the target Invisible (the old duplicate rows applied that condition).
-    _,engine,me,foe=_fight(L+'SPIRIT_CIRCUIT_SHOCK')
+    _,engine,me,foe=_fight('tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock')
     _cast(engine,'Lightning Lash','Spirit-Circuit Shock')
     exposed=[c for c in foe.conditions.values() if c.condition_id.startswith('condition:typed.exposed')]
     assert len(exposed)==1
@@ -344,7 +342,7 @@ def test_spirit_circuit_failure_exposes_the_target_against_the_caster():
 
 @pytest.mark.parametrize('cl,deafened',[(1,False),(5,True)])
 def test_thunderclap_deafens_only_from_foundation(cl,deafened):
-    _,engine,me,foe=_fight(L+'THUNDERCLAP_PALM',cl=cl)
+    _,engine,me,foe=_fight('tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp',cl=cl)
     _cast(engine,'Thunderclap Palm')
     assert bool(_conditions(foe,'deafened'))==deafened
 

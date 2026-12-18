@@ -14,16 +14,15 @@ from tools.sheet_qa import audit_character, browser_capture, library_entries, ma
 
 def fixture_sheet():
     rules = json.loads((Path(__file__).resolve().parents[1] / "authority/typed_mechanics/rules_text.json").read_text())
-    ids = ["EQUIPMENT_BASE_ONE_FREE_EQUIPMENT_TALENT", "EQUIPMENT_BASE_FITTED_ARMOR_DESIGNATION"]
-    components = [{"component_id": rid, "display_name": name, "player_rules_text": rules[rid]}
-                  for rid, name in zip(ids, ["One free Equipment talent", "Fitted Armor designation"])]
+    rid = "EQUIPMENT_BASE_ARMAMENTS_TRAINING"
+    components = [{"component_id": rid, "display_name": "Armaments Training", "player_rules_text": rules[rid]}]
     return {"identity": {"display_name": "Armor student"},
         "aspects_and_talents": {"automatic_aspect_components": components,
             "learned_talent_record_ids": ["chosen-talent"]},
         "selected_record_sections": {
             "aspects": [{"record_id": "aspect", "display_name": "Equipment"}],
             "aspect_automatic_components": [{"record_id": c["component_id"], "display_name": c["display_name"],
-                "full_description": "Fitted Armor" if "DESIGNATION" in c["component_id"] else c["player_rules_text"],
+                "full_description": c["player_rules_text"],
                 "parent_aspect_id": "aspect"} for c in components],
             "talents": [{"record_id": "chosen-talent", "display_name": "Reinforced Robes", "full_description": "Your robes protect you.", "parent_aspect_id": "aspect"}]}}
 
@@ -32,11 +31,10 @@ def test_owner_sheet_library_excludes_grant_keeps_concrete_choice_and_fitting_ru
     sheet = fixture_sheet(); sealed = deepcopy(sheet)
     library = sheet_library(sheet, [], set())
     entries = {r.get("id"): r for _, r in library_entries(library)}
-    assert "EQUIPMENT_BASE_ONE_FREE_EQUIPMENT_TALENT" not in entries
     assert "chosen-talent" in entries
-    fitted = entries["EQUIPMENT_BASE_FITTED_ARMOR_DESIGNATION"]
-    assert fitted["status"] == "info" and fitted["kind"] == "Equipment reference"
-    assert "10 minutes" in fitted["text"] and "at a time" in fitted["text"]
+    training = entries["EQUIPMENT_BASE_ARMAMENTS_TRAINING"]
+    assert training["status"] == "gm" and training["kind"] == "Base ability"
+    assert "Fitted Armor" in training["text"] and "Mortal Way of Armaments talent" in training["text"]
     assert sheet == sealed
 
 
@@ -45,8 +43,8 @@ def test_factory_overlay_retains_sealed_provenance_and_is_idempotent():
     overlay = lambda s: overlay_owner_current_rules(s,
         authenticated_rules_block=lambda s,r: ("", ""), factory_root=lambda: None)
     display = overlay(sheet)
-    assert display["selected_record_sections"]["aspect_automatic_components"] == []
-    assert display["build_provenance"]["grant_instructions"][0]["record_id"] == "EQUIPMENT_BASE_ONE_FREE_EQUIPMENT_TALENT"
+    assert display["selected_record_sections"]["aspect_automatic_components"] == sealed["selected_record_sections"]["aspect_automatic_components"]
+    assert "build_provenance" not in display
     assert sheet == sealed and overlay(display) == display
     assert present_build_provenance(json.loads(json.dumps(display))) == display
 
@@ -73,8 +71,8 @@ def test_table_service_sheet_retains_fight_compilation_and_reload(tmp_path, monk
     project_id = "0badc0de-0000-4000-8000-000000000189"
     result = table.sheet(project_id)
     rows = {r.get("id"): r for _, r in library_entries(result["library"])}
-    assert "EQUIPMENT_BASE_ONE_FREE_EQUIPMENT_TALENT" not in rows
-    assert rows["EQUIPMENT_BASE_FITTED_ARMOR_DESIGNATION"]["status"] == "info"
+    assert rows["EQUIPMENT_BASE_ARMAMENTS_TRAINING"]["status"] == "gm"
+    assert rows["EQUIPMENT_BASE_ARMAMENTS_TRAINING"]["kind"] == "Base ability"
     assert path.read_text() == json.dumps(sealed)
     assert TabletopService(combat, tmp_path).sheet(project_id)["library"] == result["library"]
 
@@ -119,10 +117,15 @@ def test_qa_requires_actual_owned_recorded_grant_not_any_same_aspect_talent():
 
 def test_qa_detects_original_screenshot_and_player_text_errors():
     sheet = fixture_sheet()
+    stale = {"aspects_and_talents": {"automatic_aspect_components": [
+        {"component_id": "legacy-free-talent", "display_name": "One free Equipment talent",
+         "player_rules_text": "When you learn this aspect, choose one talent and gain it for free."},
+        {"component_id": "legacy-fitted-armor", "display_name": "Fitted Armor designation",
+         "player_rules_text": "Spend 10 minutes or a Long Rest fitting one suit of armor at a time."}]}}
     legacy = {"groups": [{"key": "aspects", "entries": [
         {"id": c["component_id"], "name": c["display_name"], "text": c["player_rules_text"], "status": "gm"}
-        for c in sheet["aspects_and_talents"]["automatic_aspect_components"]]}]}
-    codes = [r["code"] for r in audit_character(sheet, ledger(), legacy)]
+        for c in stale["aspects_and_talents"]["automatic_aspect_components"]]}]}
+    codes = [r["code"] for r in audit_character(stale, ledger(), legacy)]
     assert "build_instruction_as_ability" in codes
     assert codes.count("misleading_not_automated_badge") == 2
     library = {"groups": [{"key": "test", "entries": [
@@ -169,9 +172,9 @@ def test_generic_player_text_removes_build_identity_and_keeps_real_rules():
     assert "Record identity" not in out and "record source hash" not in out
     assert "tianxia.constructed" not in out and "Factory Combat Bucket" not in out
     assert "Split Candidate Buckets" not in out and "Canonical Action Type" not in out
-    assert "60 feet" in out and "1d6 Fire damage" in out and "2 cultivation points" in out
+    assert "60 feet" in out and "1d6 Fire damage" in out and "2 CP" in out
     named = clean("Source rule: tianxia.path.qi_cultivation.feature.qi_armor. Cost: 2 CP.")
-    assert "tianxia." not in named and "Qi Armor" in named and "2 cultivation points" in named
+    assert "tianxia." not in named and "Qi Armor" in named and "2 CP" in named
 
 
 def test_actual_card_renderer_formats_rules_and_cleans_metadata_without_browser():

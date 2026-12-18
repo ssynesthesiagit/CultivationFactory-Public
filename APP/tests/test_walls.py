@@ -140,8 +140,8 @@ def test_wall_sizes_and_entering_a_wind_wall():
         rows = [row if isinstance(row, dict) else row.model_dump() for row in (catalog.values() if isinstance(catalog, dict) else catalog)]
         return next(row["parameters"]["typed"]["zone_spec"] for row in rows if (row["parameters"].get("typed") or {}).get("zone_spec", {}).get("wall"))
 
-    assert spec("tianxia.aspect.earth", "TAL_EARTH_HUMBLE_WALL", 4)["size_ft"] == 10
-    assert spec("tianxia.aspect.earth", "TAL_EARTH_HUMBLE_WALL", 12)["size_ft"] == 20  # four sections at CL 11
+    assert spec("tianxia.aspect.earth", "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp", 4)["size_ft"] == 10
+    assert spec("tianxia.aspect.earth", "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp", 12)["size_ft"] == 20  # four sections at CL 11
     assert spec("tianxia.aspect.earth", "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step", 10)["size_ft"] == 30  # six sections
     wind = spec("tianxia.aspect.air", "tianxia.talent.air.wind_wall_guard_current", 10)
     # "A creature that enters the wall for the first time on a turn or starts its turn there" (Air review, sw-air).
