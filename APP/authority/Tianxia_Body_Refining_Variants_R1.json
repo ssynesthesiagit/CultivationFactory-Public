@@ -4389,7 +4389,6 @@
     ]
    ],
    "printed_names": [
-    "Shoulder-and-Bone Dao",
     "Heavy Dao Body"
    ],
    "access": {
@@ -6275,7 +6274,6 @@
     ]
    ],
    "printed_names": [
-    "Weapon as Limb",
     "Grip, Bone, Weight"
    ],
    "access": {
@@ -6698,7 +6696,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
     "line": 281,
     "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7",
-    "printed_prerequisite": "Prerequisite: Body Refining, Ash aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
   "insight.blooming-body": {
@@ -6743,7 +6741,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
     "line": 156,
     "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5",
-    "printed_prerequisite": "Prerequisite: Body Refining, Flowers aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, Flowers, CL 4+"
    }
   },
   "insight.force-tempered-body": {
@@ -6788,7 +6786,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
     "line": 159,
     "file_sha256": "a606c4174772e7c8d56c6714e5fcc423e96ee6bfde9a661f078bccf5e7931e28",
-    "printed_prerequisite": "Prerequisite: Body Refining, Force aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, Force, CL 4+"
    }
   },
   "insight.furnace-body": {
@@ -6833,7 +6831,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
     "line": 259,
     "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c",
-    "printed_prerequisite": "Prerequisite: Body Refining, Fire aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
   "insight.graft-bodied-cultivator": {
@@ -6878,7 +6876,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
     "line": 148,
     "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
-    "printed_prerequisite": "Prerequisite: Verdant Growth aspect, Body Refining Path, CL 6+"
+    "printed_prerequisite": "Body Refining, CL 6+"
    }
   },
   "insight.iron-ape-frame": {
@@ -6923,7 +6921,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
     "line": 142,
     "file_sha256": "f3b3cfd74e921322d6d26f4e97f332ab5954d1b3a1738a36ee91d8aecebb5607",
-    "printed_prerequisite": "Prerequisite: Body Refining, Monkey Style, CL 4+"
+    "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
   "insight.iron-blood-body": {
@@ -6968,7 +6966,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
     "line": 178,
     "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48",
-    "printed_prerequisite": "Prerequisite: Body Refining, Blood aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, Blood, CL 4+"
    }
   },
   "insight.living-bulwark-body": {
@@ -7013,7 +7011,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
     "line": 138,
     "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80",
-    "printed_prerequisite": "Prerequisite: Body Refining, Protection aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
   "insight.lucid-dream-body": {
@@ -7058,7 +7056,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 173,
     "file_sha256": "fe32ca0a3dfee3ca6e1b62412d91f6a811f4bd8a18f40b761da45493a24d33d7",
-    "printed_prerequisite": "Prerequisite: Body Refining, Dreams aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, Dreams, CL 4+"
    }
   },
   "insight.night-bound-body": {
@@ -7103,7 +7101,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
     "line": 177,
     "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
-    "printed_prerequisite": "Prerequisite: Body Refining, Dark aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, Darkness, CL 4+"
    }
   },
   "insight.shadow-bound-body": {
@@ -7148,7 +7146,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
     "line": 139,
     "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0",
-    "printed_prerequisite": "Prerequisite: Body Refining, Shadow aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
   "insight.sword-body-adept": {
@@ -7193,7 +7191,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
     "line": 139,
     "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7",
-    "printed_prerequisite": "Prerequisite: Body Refining, Sword aspect, CL 4+"
+    "printed_prerequisite": "Body Refining, Sword, CL 4+"
    }
   },
   "insight.venom-body": {

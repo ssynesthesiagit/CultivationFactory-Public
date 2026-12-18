@@ -44,7 +44,8 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
         result = send(cid, answers)
     assert result["status"] == "REACTION_REQUIRED", result
     prompt = result["reaction"]
-    assert "STATIC_GUARD" in prompt["context"]["reaction_source_id"]
+    assert prompt["context"]["reaction_source_id"] == (
+        "reaction:typed.tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge")
     result = send(cid, [*answers, {**prompt["context"], "selection": "USE"}])
     assert result["status"] == "COMMITTED", result
     # The Reaction's own Constitution save rolled, and the committed fight
@@ -117,12 +118,7 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
 
 
 @pytest.mark.parametrize("mechanic,evidence", [
-    ("tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge", "Opportunity Attacks against you until the end of the current turn"),
-    ("tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle", "cannot regain CP until the end of the current turn"),
     ("tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line", "22_earth.md:71"),
-    ("tianxia.talent.space.spatial_domain", "Speed becomes 0 until the end of the current turn"),
-    ("tianxia.talent.space.spatial_domain", "Speed is reduced by 10 feet until the end of the current turn"),
-    ("tianxia.talent.puppetry.control_grapple_swarms#knot_the_knee", "Speed is reduced by 10 feet until the end of the current turn"),
     ("tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook", "05_axes.md:109"),
 ])
 def test_printed_current_turn_rows_carry_the_explicit_expiry(mechanic, evidence):

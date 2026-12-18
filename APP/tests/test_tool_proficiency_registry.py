@@ -240,11 +240,11 @@ def test_entry_typing_is_checked_structurally_and_by_membership_under_the_same_r
 
 LISTEN_WHILE_SERVING = "tianxia.origin_insight.listen_while_serving"
 LISTEN_WHILE_SERVING_TEXT = (
-    "You gain proficiency in Insight, Perception, or one service trade proficiency. "
+    "You gain proficiency in Insight, Perception, or one Service Trade. "
     "If you already have proficiency in the chosen option, gain expertise in it."
 )
 BREATH_BEFORE_THOUGHT_TEXT = (
-    "You gain proficiency in Insight, Perception, or meditation, breath, or discipline practice as a trade proficiency. "
+    "You gain proficiency in Insight, Perception, or Meditation/Breath Practice. "
     "If you already have proficiency in the chosen option, gain expertise in it."
 )
 FAMILY_NAME = "tianxia.origin_insight.family_name"
@@ -266,7 +266,7 @@ def test_printed_trade_phrases_and_language_categories_type_the_last_five_origin
         "record_id": "o.breath", "summary": BREATH_BEFORE_THOUGHT_TEXT,
         "source_evidence": [{"source_path": "x.md", "source_anchor": "a", "source_hash": "0" * 64}],
     })
-    # The phrase's own commas and "or" do not split it into fake options.
+    # The printed trade phrase is lifted out whole and typed, not split into fake options.
     assert breath["allowed_values"] == ["Insight", "Perception", "meditation, breath, or discipline practice"]
     assert breath["option_kinds"]["meditation, breath, or discipline practice"] == "trade"
     assert breath["tool_authority"]["trade_ids"] == {

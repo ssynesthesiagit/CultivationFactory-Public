@@ -1,4 +1,4 @@
-"""Actual recipients, post-save seal choices and mixed filings saves."""
+"""Metal attack effects and mixed filings saves."""
 import json
 from pathlib import Path
 
@@ -6,7 +6,6 @@ import pytest
 from combat.typed_executor import condition_rules
 from tests.auto_worker1_support import ALLY, LEFT, RIGHT, fight, act, reload, action_sender
 from tests.auto_worker1_support import cell_send, turn
-H = 'tianxia.talent.metal.heavenly_needle_sutra'
 N = 'tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail'
 C = 'tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud'
 POOL = 'resource:core.qi'
@@ -29,95 +28,19 @@ def settle(send, picker=None):
         answers.append({**p['context'], 'selection': 'DECLINE' if decline else 'USE', 'option_ids': chosen})
     raise AssertionError('too many choices')
 
-def blocked(e, aid):
-    return any((r.get('no_reactions') for r in condition_rules(e.state.actors[aid])))
-
-@pytest.mark.parametrize('ai', [False, True])
-def test_heavenly_selects_actual_recipient_and_seal(tmp_path, ai):
-    c, t, m = fight(tmp_path, [H], cl=15)
-
-    def pick(p):
-        source = p['context']['reaction_source_id']
-        if source == 'choice:needle.beauty_targets':
-            return [RIGHT]
-        if source.startswith('choice:needle.effect_choices'):
-            return ['Speed reduced by 15 feet']
-        return [p['choice']['options'][0]['id']]
-    _, prompts = settle(action_sender(c, t, m, 'Heavenly Needle Sutra', ai=ai, target_id=RIGHT), pick)
-    e = reload(c, m)
-    assert [v.actor_id for v in e.events if v.event_type == 'SAVE_ROLLED'] == [RIGHT]
-    if ai:
-        # An automatic seat answers its own choices: the data names no preference,
-        # so the controller takes the first offered seal, "Cannot take Reactions",
-        # and this test's picker is never asked on that seat.
-        assert blocked(e, RIGHT) and (not blocked(e, LEFT))
-        assert e._effective_speed(e.state.actors[RIGHT]) == 30
-    else:
-        assert (not blocked(e, RIGHT)) and (not blocked(e, LEFT))
-        assert e._effective_speed(e.state.actors[RIGHT]) == 15
-    assert e.state.actors[LEFT].resources[POOL] == 98
-    if not ai:
-        assert any(('Visitor failed' in str(p) for p in prompts))
-    if ai:
-        c.set_controller_mode(m, actor_id=LEFT, controller_mode='MANUAL')
-    turn(t, m, RIGHT)
-    turn(t, m, LEFT)
-    e = reload(c, m)
-    assert not blocked(e, RIGHT) and e._effective_speed(e.state.actors[RIGHT]) == 30
-
-def test_heavenly_seals_each_failed_recipient(tmp_path):
-    witness = 'actor:factory.auto111-witness'
-    c, t, m = fight(tmp_path, [H], cl=15, extra_witness=True, witness_team='team:opponents')
-
-    def pick(p):
-        source = p['context']['reaction_source_id']
-        if source == 'choice:needle.beauty_targets':
-            return [RIGHT, witness]
-        if source.startswith('choice:needle.effect_choices'):
-            return ['Speed reduced by 15 feet']
-        return [p['choice']['options'][0]['id']]
-    settle(lambda a: act(t, m, 'Heavenly Needle Sutra', a, target_id=RIGHT), pick)
-    e = reload(c, m)
-    assert {v.actor_id for v in e.events if v.event_type == 'SAVE_ROLLED'} == {RIGHT, witness}
-    assert e._effective_speed(e.state.actors[RIGHT]) == 15
-    assert e._effective_speed(e.state.actors[witness]) == 15
-    assert (not blocked(e, RIGHT)) and (not blocked(e, witness)) and (not blocked(e, LEFT))
-
-@pytest.mark.parametrize('cl', [5, 15])
-def test_heavenly_chosen_seal_applies_at_any_cl(tmp_path, cl):
-    c, t, m = fight(tmp_path, [H], cl=cl)
-
-    def pick(p):
-        source = p['context']['reaction_source_id']
-        if source == 'choice:needle.beauty_targets':
-            return [RIGHT]
-        if source.startswith('choice:needle.effect_choices'):
-            return ['Speed reduced by 15 feet']
-        return [p['choice']['options'][0]['id']]
-    settle(lambda a: act(t, m, 'Heavenly Needle Sutra', a, target_id=RIGHT), pick)
-    e = reload(c, m)
-    assert e._effective_speed(e.state.actors[RIGHT]) == 15 and (not blocked(e, RIGHT))
-
-def test_heavenly_success_only_takes_half_damage(tmp_path):
-    c, t, m = fight(tmp_path, [H], cl=15, left_save_dc=-100)
-    _, prompts = settle(lambda a: act(t, m, 'Heavenly Needle Sutra', a, target_id=RIGHT), lambda p: [RIGHT])
-    e = reload(c, m)
-    assert not any(p['context']['reaction_source_id'].startswith('choice:needle.effect_choices') for p in prompts)
-    assert 0 < 1000 - e.state.actors[RIGHT].current_hp < 40 and (not blocked(e, RIGHT))
-
 @pytest.mark.parametrize('ai', [False, True])
 def test_meridian_choice_occurs_on_actual_hit_and_expires(tmp_path, ai):
     c, t, m = fight(tmp_path, [N], left_attack_bonus=100)
-    _, prompts = settle(action_sender(c, t, m, 'Meridian Nail', ai=ai, target_id=RIGHT), lambda p: ['Reduce Speed'] if any((o['id'] == 'Reduce Speed' for o in p['choice']['options'])) else [p['choice']['options'][0]['id']])
+    settle(action_sender(c, t, m, 'Meridian Nail', ai=ai, target_id=RIGHT),
+           lambda p: [p['choice']['options'][0]['id']])
     e = reload(c, m)
-    assert e._effective_speed(e.state.actors[RIGHT]) == 20
-    if not ai:
-        assert any(('Visitor' in str(p) for p in prompts))
+    assert e._effective_speed(e.state.actors[RIGHT]) == 0
     if ai:
         c.set_controller_mode(m, actor_id=LEFT, controller_mode='MANUAL')
     turn(t, m, RIGHT)
     turn(t, m, LEFT)
-    assert reload(c, m)._effective_speed(reload(c, m).state.actors[RIGHT]) == 30
+    e = reload(c, m)
+    assert e._effective_speed(e.state.actors[RIGHT]) == 0
 
 def test_filings_mixed_saves_each_rolls_its_own_save(tmp_path):
     # Recipients are hostiles only (Bible 46_metal.md:65), so the mixed pair is

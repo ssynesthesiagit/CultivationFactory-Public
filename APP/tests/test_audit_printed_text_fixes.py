@@ -89,11 +89,8 @@ NOT_COMPILED_TO_AN_ACTION = {
 # the schema/engine cannot express them without charging or rolling the wrong
 # thing.  See MMX5.report.md ("Review fixes (MMX25)").
 DEFERRED_NEEDS_ENGINE_SUPPORT = {
-    "tianxia.talent.music.song_of": "the print assigns the save choice to the GM; the '_OR_' pattern picks "
-                                    "the target's better save, an unauthorized substitution",
     f"{GREATBOW}.brace_the_heavens": "two independently payable 1 Qi sub-costs (Greatbow Conduction's "
                                      "additional cost and Fix the Star's on-hit cost) on one bonus action",
-    f"{SWORDS}.twin_sword_refinement": "the second attack's CL table on a payload shared by both attacks",
 }
 
 
@@ -386,21 +383,10 @@ _NOT_TYPED = object()
 # fixes unsafe, so a record cannot come back marked "unchecked" while carrying
 # the payload this lane rejected.  Dotted path -> the value it must have.
 DEFERRED_BASELINE = {
-    "tianxia.talent.music.song_of": {
-        # must stay a plain Wisdom save: "WIS_OR_CHA" is the one this lane tried
-        # and backed out, because the print hands the choice to the GM.
-        "effects.0.ability": "wis",
-    },
     f"{GREATBOW}.brace_the_heavens": {
         # the printed feature carries two separate 1 Qi sub-costs; one blanket
         # cost on the shared bonus action would charge the free stance.
         "cost": [],
-    },
-    f"{SWORDS}.twin_sword_refinement": {
-        # the second attack's table; on this shared payload it also raised the
-        # first attack, which the print does not say.
-        "effects.0.on_hit.0.dice_by_cl": _NOT_TYPED,
-        "effects.0.count": 2,
     },
 }
 

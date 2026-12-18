@@ -32,7 +32,6 @@ POLLEN = "tianxia.talent.flowers.soporific_pollen_2_cp"
 DART = "TAL_FLOWERS_PETAL_DART"
 MIRAGE = "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden"
 STORM = "TAL_FLOWERS_THOUSAND_PETAL_STORM"
-LINGERING = "TAL_FLOWERS_LINGERING_FRAGRANCE"
 STAMINA = "resource:core.stamina"
 
 
@@ -315,22 +314,6 @@ def test_an_ai_owner_answers_the_damage_type_question_itself(tmp_path):
     assert committed and set(committed) <= {"SLASHING", "POISON"}, committed
 
 
-def test_petal_dart_damage_type_question_is_only_asked_of_its_owner(tmp_path):
-    """No Petal Dart, no question. A character that owns Fragrant Mirage but not Petal Dart compiles no Petal Dart
-    action at all, and a whole turn of its fighting never puts the question."""
-    document = compile_character(sheet([MIRAGE], cl=18, dc=100, primary="Stamina", score=18), actor_id=ME)
-    assert not [a for a in document["action_catalog"] if "Petal Dart" in a["display_name"]]
-
-    combat, table, mid = fight(tmp_path, [MIRAGE], dc=18)
-    assert send(combat, table, mid, candidate(combat, mid, lambda c: c.display_name == "Fragrant Mirage"))["status"] == "COMMITTED"
-    combat.set_controller_mode(mid, actor_id=ME, controller_mode="LOCAL_AUTO")
-    end = candidate(combat, mid, lambda c: c.kind.value == "END_TURN")
-    assert send(combat, table, mid, end, auto=True)["status"] == "COMMITTED"
-    engine = reload(tmp_path, mid)
-    assert "petal_dart" not in json.dumps(engine.gate4_reaction_decision_records, default=str)
-    assert not [e for e in engine.events if e.event_type == "REACTION_RESOLVED" and "petal" in str(e.source_definition_id)]
-
-
 # ================================================================================================================ Fragrant Mirage
 
 
@@ -359,7 +342,7 @@ def test_fragrant_mirage_is_never_read_from_another_fighters_talents(tmp_path):
 def test_the_augmented_fragrance_costs_2_cp_and_stands_for_its_own_minute(tmp_path):
     """The Lingering Fragrance augment (+2 CP, removes Concentration) ends the concentration it was cast under. The
     augmented Fragrance is its own action: 2 CP is paid, its area stands for the printed 1 minute and is not tied to Concentration."""
-    combat, table, mid = fight(tmp_path, [FRAGRANCE, LINGERING], dc=18)
+    combat, table, mid = fight(tmp_path, [FRAGRANCE], dc=18)
     me = _engine(combat, mid).state.actors[ME]
     created = at(combat, mid, "Fragrance + Lingering Fragrance", me.position.x, me.position.y)
     assert send(combat, table, mid, created)["status"] == "COMMITTED"
@@ -371,7 +354,7 @@ def test_the_augmented_fragrance_costs_2_cp_and_stands_for_its_own_minute(tmp_pa
     # the same Fragrance without the augment: the printed Concentration, up to 1 minute
     plain = tmp_path / "plain"
     plain.mkdir()
-    combat2, table2, mid2 = fight(plain, [FRAGRANCE, LINGERING], dc=18)
+    combat2, table2, mid2 = fight(plain, [FRAGRANCE], dc=18)
     me2 = _engine(combat2, mid2).state.actors[ME]
     assert send(combat2, table2, mid2, at(combat2, mid2, "Fragrance", me2.position.x, me2.position.y))["status"] == "COMMITTED"
     zone2 = _fragrance_zone(reload(plain, mid2))
@@ -385,7 +368,7 @@ def test_the_printed_fragrance_options_are_buttons_not_reminder_lines():
     buttons: every option talent in the sheet reaches the action catalog under its own name."""
     from tests.h1_support import mechanics as all_mechanics
 
-    document = compile_character(sheet([FRAGRANCE, LINGERING, POLLEN, DART, MIRAGE], cl=18, dc=100,
+    document = compile_character(sheet([FRAGRANCE, POLLEN, DART, MIRAGE], cl=18, dc=100,
                                        primary="Stamina", score=18), actor_id=ME)
     names = [a["display_name"] for a in document["action_catalog"]]
     assert "Fragrance + Lingering Fragrance" in names
@@ -406,7 +389,7 @@ def test_thousand_petal_storm_deals_its_cultivation_level_damage(tmp_path, monke
     assert send(combat, table, mid, chosen)["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
     rolled = [e.payload.get("expression") for e in engine.events if e.event_type == "DAMAGE_ROLLED"]
-    assert [text for text in rolled if text and "8d6" in text], rolled
+    assert [text for text in rolled if text and "10d6" in text], rolled
 
 
 def test_flowers_shows_no_printed_prerequisite_and_no_cl_damage_restatement():

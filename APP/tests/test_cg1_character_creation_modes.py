@@ -915,7 +915,7 @@ def test_guaranteed_gear_budget_assembly_submission_reload(
             return kit
         monkeypatch.setattr(starting_kits, "background_kit", fixture_background)
     coin_index = next(index for index, entry in enumerate(starting_kits.background_kit(background)["entries"])
-                      if entry.get("printed") == "a purse of mixed coin")
+                      if entry.get("printed") == "purse of mixed coin")
     picks = {f"background:{coin_index}": 1} if coin_case == "pinned" else {}
     assert starting_kits.deterministic_kit_coin_cc(background, path, "option_b", picks=picks) == (1650 if coin_case == "lucky" else 2050)
     if coin_case == "pinned":
@@ -952,7 +952,7 @@ def test_guaranteed_gear_budget_assembly_submission_reload(
     if coin_case == "pinned":
         assert decision["picks"][f"background:{coin_index}"] == 1
     seed = next(f"guaranteed-gear-{index}" for index in range(200)
-                if starting_kits.seeded_roll(f"guaranteed-gear-{index}", f"coin:{background}:a purse of mixed coin:0", 20) >= 5)
+                if starting_kits.seeded_roll(f"guaranteed-gear-{index}", f"coin:{background}:purse of mixed coin:0", 20) >= 5)
     assert starting_kits.resolve_starting_kit(background, path, path_option="option_b", picks=picks, seed=seed)["coin_cc"] >= 2000
 
     def response_for(kit_decision):

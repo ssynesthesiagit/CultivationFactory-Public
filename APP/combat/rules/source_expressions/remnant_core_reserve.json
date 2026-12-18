@@ -12,13 +12,13 @@
     {
       "source_id": "ASH_BASE_CINDER_BRAND",
       "text_sha256": "ef28e0fbbd4c073bdea9da34cbeb8b9fe53175956defc7103cf53d89e350b34d",
-      "quote": "Release a streak of clinging ash.",
+      "quote": "Hurl a streak of clinging cinders at one creature.",
       "expression": "ash"
     },
     {
       "source_id": "ASH_TAL_ASHEN_BURIAL",
       "text_sha256": "4d9605e59c14a10a4d784ee1ef94713a736843d02e90e376add66721debcf8e5",
-      "quote": "Restrained by accumulated ash.",
+      "quote": "Swarm a creature in crushing funeral ash.",
       "expression": "ash"
     }
   ]
