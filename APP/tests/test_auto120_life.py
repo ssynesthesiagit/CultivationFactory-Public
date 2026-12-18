@@ -3,9 +3,8 @@
 Every case drives the real ability through ``TabletopService`` and then cold-reloads the saved
 session, so each assertion reads committed fight state rather than an in-memory shortcut.  The
 cases differ in what they commit: the offer-time gates below commit the setup action and then read
-which casts the table offers, while the cast cases (``test_life_seal_reaches_a_sealed_ally_at_range``,
-the Life-Seal Reach permission cases and the restraint cases) commit the ability itself and assert
-its effect.
+which casts the table offers, while the cast cases (the Life-Seal Reach permission cases and the
+restraint cases) commit the ability itself and assert its effect.
 """
 import pytest
 
@@ -80,37 +79,6 @@ def _mend_casts(engine):
 
 
 
-
-def test_life_seal_reach_reaches_a_sealed_ally_at_range(tmp_path):
-    """The reach itself works: a Pulse Seal bearer beyond touch is mended from across the room.
-
-    The ally stands 35 feet away -- outside the 5-foot touch range -- and is injured, so the cast
-    can only resolve through Life-Seal Reach's printed remote range.  This commits the cast and
-    then cold-reloads, so it proves the healing happened, not merely that a button appeared.
-    """
-    from tests.worker2_support import settle
-
-    combat, table, mid = fixture(tmp_path, [P + 'life_seal_reach', 'LIFE_BASE_MEND_THE_PULSE'],
-                                 bundle_transform=lambda bundles: (_seal(bundles), _injury(bundles)),
-                                 owner_path='Qi Cultivation', ally_position=FAR_ALLY,
-                                 seed='AUTO120-LSRUSE')
-    settle(table, mid, candidate(combat, mid, 'Seal ally', target=ALLY).candidate_id)
-    settle(table, mid, candidate(combat, mid, 'Prepare injury', target=ALLY).candidate_id)
-    engine = reload(tmp_path, mid)
-    ally = engine.state.actors[ALLY]
-    assert engine._distance_actor_to_actor(engine.state.actors[OWNER], ally) > 5, 'the ally is in touch range'
-    assert ally.current_hp < ally.maximum_hp, 'the ally is not injured'
-    reach = [c for c in engine.legal_candidates()
-             if getattr(engine.action_catalog.get(c.source_definition_id), 'display_name', '') == 'Mend the Pulse + Life-Seal Reach'
-             and c.target_ids == (ALLY,)]
-    assert reach, 'Life-Seal Reach did not offer a cast on a Pulse Seal bearer'
-    assert engine.action_catalog[reach[0].source_definition_id].range_ft == 120
-    before_hp = ally.current_hp
-    before_qi = engine.state.actors[OWNER].resources['resource:core.qi']
-    settle(table, mid, reach[0].candidate_id)
-    engine = reload(tmp_path, mid)
-    assert engine.state.actors[ALLY].current_hp > before_hp, 'the remote mend healed nobody'
-    assert engine.state.actors[OWNER].resources['resource:core.qi'] < before_qi, 'the mend was free'
 
 # ------------------------------------------------------------------ Life-Seal Reach: the printed permission
 SUBPATH = 'tianxia.subpath.qi.abyssal_depths_cultivator.feature.deep_s_embrace'

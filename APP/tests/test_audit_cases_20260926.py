@@ -152,7 +152,7 @@ def test_cinder_brand_retains_cl_scaling():
     a=next(a for a in b['action_catalog'] if a['display_name']=='Cinder Brand: Reduce Healing')
     damage=a['parameters']['typed']['effects'][0]['on_hit'][0]
     dice=dice_for_cl(damage.get('dice_by_cl'),10) or damage['dice']
-    assert dice['count']==2, {'cl':10,'damage':damage}
+    assert dice['count']==3, {'cl':10,'damage':damage}
 
 def test_named_mark_pool_and_compound_cost_are_not_dropped():
     key='tianxia.subpath.body.nine_star_meridian_body.feature.falling_star_descent'

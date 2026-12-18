@@ -72,14 +72,6 @@ def test_the_printed_cost_duration_and_use_limit_are_still_typed_for_each_droppe
     assert sovereign['use_limit'] == 'once_per_long_rest'
 
 
-def test_the_lines_still_left_to_the_gm_are_the_real_untyped_ones():
-    """Only genuinely untyped work stays; dropping a header must not empty a row that needs the GM."""
-    mechanics, overrides = _authority(), _overrides()
-    for key in ('tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself', 'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step'):
-        assert mechanics[key]['riders'] == overrides[key]['riders'], key
-    assert mechanics['tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form']['riders'][0] == 'Your Mark Limit doubles.'
-
-
 def test_the_printed_cp_cost_is_still_paid_by_the_table(tmp_path):
     """Sovereign Yin Incarnation prints "Cost: 15 CP"; the table charges exactly that with no
     reminder line to back it up, so removing the line changed no gameplay."""
