@@ -41,12 +41,9 @@ jobs:
       - id: resolve
         # Resolve once so every shard compares the same public snapshot.
         run: |
-          # A branch built on an older main names it in its label ("-b<12 hex>", Konishi 2026-10-17): its replays then
-          # compare with that main's kept public snapshot (replay-base/<12 hex>); otherwise with test/main.
-          ref=refs/heads/test/main
-          if [[ "${GITHUB_REF_NAME}" =~ -b([0-9a-f]{12})$ ]]; then ref="refs/heads/replay-base/${BASH_REMATCH[1]}"; fi
-          sha=$(git ls-remote "https://github.com/${{ github.repository }}.git" "$ref" | awk '{print $1}')
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "Publish the reviewed test/main snapshot first (no $ref)"; exit 1; }
+          # Replays compare with public main: the pipe pushes every landed main there.
+          sha=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | awk '{print $1}')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "no public main"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
   pytest:
     needs: baseline
@@ -83,7 +80,7 @@ jobs:
         if: matrix.needs_rsvg
       - name: Resolve public snapshot replay baseline
         # Both trees are parentless public snapshots. Never fetch private Git
-        # history. Publish reviewed main to test/main before any lane snapshot.
+        # history. The baseline is public main, the last landed main.
         run: |
           git fetch --depth=1 "https://github.com/${{ github.repository }}.git" '${{ needs.baseline.outputs.sha }}'
           base=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
