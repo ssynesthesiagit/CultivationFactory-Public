@@ -3622,13 +3622,13 @@
     "effects": [],
     "options": [
      {
-      "label": "Free 5-Foot Move",
+      "label": "Shift 5 Feet Freely",
       "effects": [
        {
         "type": "rider_step",
         "distance_ft": 5,
         "no_oa_from_target": true,
-        "label": "Ridiculous Weapon: Free 5-Foot Move",
+        "label": "Ridiculous Weapon: Shift 5 Feet Freely",
         "trigger": "your improvised weapon hits",
         "applies_to": "self",
         "flat": 0,
@@ -3644,33 +3644,38 @@
       ]
      },
      {
-      "label": "Opportunity Attack Disadvantage",
+      "label": "Flustered (Wisdom save)",
       "effects": [
        {
-        "roll_target": null,
-        "type": "disadvantage",
+        "type": "save",
         "applies_to": "target",
         "flat": 0,
         "formula": "none",
         "damage_types": [],
-        "ability": "none",
+        "ability": "wis",
         "condition": "none",
         "distance_ft": 0,
-        "on": "next Opportunity Attack",
-        "duration": "until_start_of_next_turn",
+        "on": "",
+        "duration": "instant",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:52",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Set the Scene: Strike the Fool",
-      "effects": [
-       {
-        "type": "jester_foil",
-        "proposition": "Strike the Fool",
-        "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:52"
+        "origin": "reviewed",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "flustered",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:52",
+          "origin": "reviewed"
+         }
+        ],
+        "on_success": []
        }
       ]
      }

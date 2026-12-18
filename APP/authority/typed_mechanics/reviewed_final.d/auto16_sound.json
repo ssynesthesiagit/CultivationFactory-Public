@@ -1352,6 +1352,38 @@
        "on_fail": []
       }
      ]
+    },
+    {
+     "label": "Force a Concentration save",
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Sound Check"
+       },
+       "target_check": {
+        "options": [
+         {
+          "kind": "cultivation",
+          "label": "Sound Check"
+         }
+        ]
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:57",
+       "on_success": [
+        {
+         "type": "concentration_save",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:57",
+         "origin": "reviewed"
+        }
+       ],
+       "on_fail": []
+      }
+     ]
     }
    ],
    "effects": [],

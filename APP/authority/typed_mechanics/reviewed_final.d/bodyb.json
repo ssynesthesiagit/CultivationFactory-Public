@@ -1807,60 +1807,29 @@
   },
   "MUSIC_BASE_OPENING_PHRASE": {
    "text_sha256": "14dc7ec2033b49184b2f9bb65ce0d0530aa0ee84be0acee4a221cd833d94dbf6",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Bonus Speed",
-     "effects": [
-      {
-       "type": "speed",
-       "applies_to": "ally",
-       "flat": 5,
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
-      }
-     ]
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "formula": "pb+key",
+     "flat": 0,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31",
+     "origin": "reviewed"
     },
     {
-     "label": "Temporary HP",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "ally",
-       "formula": "pb",
-       "flat": 0,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
-      }
-     ]
-    },
-    {
-     "label": "Save vs Charmed/Frightened",
-     "effects": [
-      {
-       "type": "roll_modifier",
-       "applies_to": "ally",
-       "roll": "save",
-       "amount": "pb",
-       "consume": "next",
-       "against": [
-        "charmed",
-        "frightened"
-       ],
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
-      }
-     ]
-    },
-    {
-     "label": "Concentration Save",
-     "effects": [
-      {
-       "type": "music_opening_save",
-       "applies_to": "ally",
-       "concentration": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
-      }
-     ]
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "its next attack roll or saving throw before the start of your next turn",
+     "duration": "until_start_of_your_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31",
+     "origin": "reviewed"
     }
    ],
    "activation": {
@@ -1880,7 +1849,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "One willing creature that can perceive your Measure"
+    "text": "One ally within 30 feet"
    },
    "automation_coverage": "FULL"
   },
