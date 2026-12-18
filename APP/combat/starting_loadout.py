@@ -11,7 +11,7 @@ import re
 from types import SimpleNamespace
 from typing import Any
 
-from .ext.hand_occupancy import resting_hands, weapon_requirement
+from .carry import resting_hands, weapon_requirement
 from .weapon_delivery import physical_weapon_id, weapon_variant_base
 from .treasure_equipment import given_item_key
 

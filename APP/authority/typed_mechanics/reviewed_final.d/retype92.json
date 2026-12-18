@@ -1,0 +1,79 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.weapons.arsenal_student_repeatable": {
+   "text_sha256": "a09da248546dae6ee4793d3211b0316beb1448a83f30b96c0957d4b06193176c",
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY",
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "SOURCE_BASE_SOURCE_TRAINING": {
+   "text_sha256": "e07362802e092cdcf36ae865d29dbd25d342faa3e127721b0229988b8f824895",
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY",
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "0"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "insight.expanded-dantian": {
+   "text_sha256": "5680885f664a97133c195428eb71b4bcf681e19f4cd20156954c3fb1281e95fb",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "RIDERS_ONLY"
+  }
+ }
+}

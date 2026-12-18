@@ -11,7 +11,7 @@ import copy
 from functools import lru_cache
 from typing import Any
 
-from non_sphere_authority import foundation_mechanics as fm
+from non_aspect_authority import foundation_mechanics as fm
 from stage2.formulas import evaluate_formula
 from . import table_advance as ta
 
@@ -33,7 +33,7 @@ def available(sheet: dict[str, Any], cl: int) -> bool:
 
 def status(record: dict[str, Any], paths: list[str], method_id: str, authority: Any) -> dict[str, Any]:
     """Use the builder's Path containment and the existing Method resolver."""
-    from non_sphere_authority.service import COMPACT_TO_CANONICAL
+    from non_aspect_authority.service import COMPACT_TO_CANONICAL
     reasons = []
     supported = {COMPACT_TO_CANONICAL[p] for p in record["compatible_path_ids"]}
     unsupported = [p for p in paths if p not in supported]
@@ -71,7 +71,7 @@ def menu(sheet: dict[str, Any], cl: int, paths: list[str], method_id: str, autho
                     "hp": [m["formula"]["root"] for m in mechanics["hp_maximum_modifiers"]],
                     "resource": [m["formula"]["root"] for m in mechanics["resource_modifiers"]
                                  if m["resource_id"] == resource_id]}
-        rows.append({"id": key, "name": record["display_name"], "summary": record["summary"],
+        rows.append({"id": key, "name": record["display_name"], "summary": fm.foundation_summary(record),
                      "stage_options": record["stage"].split(" or "), "preview_by_stage": previews, **check})
     return {"options": rows, "acquisition_cl": fm.INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]}
 
@@ -114,7 +114,7 @@ def install(sheet: dict[str, Any], choice: dict[str, Any], cl: int, authority: A
         sheet["explicit_none_systems"].pop("foundation", None)
     sheet["foundation"] = {
         **fm.installed_foundation_state(mechanics, checked["id"], f"table.level.{cl}.foundation"),
-        "display_name": record["display_name"], "summary": record["summary"],
+        "display_name": record["display_name"], "summary": fm.foundation_summary(record),
         "mechanics": mechanics, "mechanical_projection": True, "table_acquired": True, "acquisition_cl": cl,
     }
 

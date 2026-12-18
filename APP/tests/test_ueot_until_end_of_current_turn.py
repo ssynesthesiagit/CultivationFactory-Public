@@ -21,7 +21,7 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
     against you until the end of the current turn. That is the turn the Reaction was used on -- the
     attacker's own turn -- not the attacker's next turn."""
     combat, table, mid, send, commit = fixture(
-        tmp_path, ["TAL_LIGHTNING_STATIC_GUARD"], owner_ac=0, owner_dc=1,
+        tmp_path, ["tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge"], owner_ac=0, owner_dc=1,
         foe_talents=["tianxia.path.body_refining.feature.iron_fist"], foe_score=50)
     # Charge the owner (a bonus action) so Static Guard's "If you are Charged"
     # gate opens; then the foe's Iron Fist hits the owner and the defender's
@@ -52,7 +52,7 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
     session = combat._load_session(mid)
     engine = session.engine
     assert any(e.event_type == "SAVE_ROLLED"
-               and e.payload.get("reason") == "SAVE:TAL_LIGHTNING_STATIC_GUARD:CON"
+               and e.payload.get("reason") == "SAVE:tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge:CON"
                for e in engine.events)
     assert CombatService(ROOT, tmp_path)._load_session(mid).mechanical.replay()["status"] == "PASS"
 
@@ -65,7 +65,7 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
     # rider's own.)
     owner, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
-    static_guard = authority["mechanics"]["TAL_LIGHTNING_STATIC_GUARD"]
+    static_guard = authority["mechanics"]["tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge"]
     def find_reaction_denied(node):
         if isinstance(node, dict):
             if node.get("type") == "reaction_denied" and "Opportunity Attacks" in str(node.get("on") or ""):
@@ -117,13 +117,13 @@ def test_static_guard_no_opportunity_attacks_ends_at_the_turn_it_was_used(tmp_pa
 
 
 @pytest.mark.parametrize("mechanic,evidence", [
-    ("TAL_LIGHTNING_STATIC_GUARD", "Opportunity Attacks against you until the end of the current turn"),
-    ("TAL_LIGHTNING_CHARGED_NEEDLE", "cannot regain CP until the end of the current turn"),
-    ("TAL_EARTH_EARTHBIND_LINE", "Speed is reduced by 10 feet until the end of the turn"),
+    ("tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge", "Opportunity Attacks against you until the end of the current turn"),
+    ("tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle", "cannot regain CP until the end of the current turn"),
+    ("tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line", "22_earth.md:71"),
     ("tianxia.talent.space.spatial_domain", "Speed becomes 0 until the end of the current turn"),
     ("tianxia.talent.space.spatial_domain", "Speed is reduced by 10 feet until the end of the current turn"),
-    ("tianxia.talent.puppetry.knot_the_knee", "Speed is reduced by 10 feet until the end of the current turn"),
-    ("TAL_AXES_ARMOR_JOINT_HOOK", "your next attack roll against the target gains a +2 bonus"),
+    ("tianxia.talent.puppetry.control_grapple_swarms#knot_the_knee", "Speed is reduced by 10 feet until the end of the current turn"),
+    ("tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook", "05_axes.md:109"),
 ])
 def test_printed_current_turn_rows_carry_the_explicit_expiry(mechanic, evidence):
     """Every row that prints "the current/this turn" and is typed ``until_end_of_turn`` carries the

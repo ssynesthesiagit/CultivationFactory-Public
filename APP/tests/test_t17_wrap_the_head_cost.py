@@ -1,9 +1,7 @@
 """T17 / RIDERWIRE1: Wrap the Head, Return the Edge pays its printed 1 Edge Momentum.
 
-Printed (authority/typed_mechanics/rules_text.json): "Action Type: Reaction / Trigger: A melee attack misses
-you, or you reduce melee damage with Guard-Cutting Parry / Cost: 1 Edge Momentum / Make one saber attack
-against the triggering creature. Hit: Deal normal damage and make the target Guard Pressured until the start
-of your next turn."
+Printed: a Reaction when a melee attack misses you, costing 1 Edge Momentum, for one saber attack
+against the triggering creature; on a hit, normal damage and Guard Pressured until your next turn.
 
 The reviewed row (authority/typed_mechanics/reviewed_final.d/wenxue.json) now states that printed cost itself,
 in the authority's own cost shape (a list of alternatives), so the reaction compiles payable-or-blocked on the
@@ -20,7 +18,7 @@ from combat.typed_executor import bears_mark
 from tests import test_auto_wenxue as W
 
 ROOT = Path(__file__).resolve().parents[1]
-TALENT = "tianxia.talent.sabers.wrap_the_head_return_the_edge"
+TALENT = "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum"
 EDGE = "resource:named.edge_momentum"
 MISS = {"attack_kind": "weapon", "range_ft": 5}
 PRINTED_COST = [[{"resource": "text", "text": "1 Edge Momentum"}]]

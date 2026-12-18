@@ -1,0 +1,85 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.nine_bitter_heartfire_v0_2B.perfected_nine_bitter_heartfire_mandala": {
+   "text_sha256": "12da9589e7637b44855be9128b2a26112c2ddda6dfec9239b6f0dcf4a316e5d5",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:963",
+     "flat": 0,
+     "formula": "text:your cultivation level + your path key ability modifier",
+     "on": "",
+     "origin": "parser",
+     "type": "temp_hp"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "fire",
+      "psychic",
+      "radiant"
+     ],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:963",
+     "flat": 0,
+     "formula": "pb",
+     "on": "your Foundation-aligned hits against hostile creatures",
+     "on_hit_bonus": null,
+     "origin": "model_v2",
+     "type": "extra_damage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:963",
+     "flat": 0,
+     "formula": "none",
+     "on": "saving throws against fear, despair, shame-pressure, and heart-demon temptation",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn while conscious and the Foundation is Perfected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  }
+ }
+}

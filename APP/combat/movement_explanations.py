@@ -13,14 +13,16 @@ def label(engine, source, fallback):
 
 
 def describe(engine, actor_id, destination=None):
-    from . import ext
     from .typed_executor import condition_rules
     from .target_knowledge import actors_for
     actor = engine.state.actors[actor_id]
     if destination is not None and not isinstance(destination, Position):
         raise TypeError('destination must be a Position or None')
     observed = {a.entity_id:a for a in actors_for(engine, actor)}
-    speed = max(0, engine._effective_speed(actor))
+    from .movement_speeds import can_move, speed as mode_speed
+    speed_reading = mode_speed(engine, actor, 'walk')
+    speed = max(0, int(speed_reading))
+    other_speed = speed == 0 and can_move(engine, actor)
     reasons = []
     def add(code, message, *, blocks=False, **details):
         reasons.append({'code':code, 'message':message, 'blocks_destination':blocks, **details})
@@ -60,13 +62,15 @@ def describe(engine, actor_id, destination=None):
                 **({'destination_distance_ft':engine.grid.distance_ft(destination,fear.position)}
                    if destination is not None else {}))
     for m in actor.modifiers.values():
-        if m.target_field == 'speed_ft' and m.operation == 'ADD' and int(m.value) < 0:
+        if m.target_field == 'speed_ft' and m.movement_mode in (None, 'walk') and m.operation == 'ADD' and int(m.value) < 0:
             name = label(engine,m.source_definition_id,'A movement effect'); causes.append(name)
-            add('SPEED_PENALTY', f'{name} reduces Speed by {-int(m.value)} feet.',
+            affected = 'Walking Speed' if m.movement_mode == 'walk' else 'Speed'
+            add('SPEED_PENALTY', f'{name} reduces {affected} by {-int(m.value)} feet.',
                 delta_ft=int(m.value), source_id=m.source_definition_id)
-        if m.target_field == 'speed_halved' and not m.consumed:
+        if m.target_field == 'speed_halved' and m.movement_mode in (None, 'walk') and not m.consumed:
             name = label(engine,m.source_definition_id,'A movement effect'); causes.append(name)
-            add('SPEED_HALVED', f'{name} halves Speed.', source_id=m.source_definition_id)
+            affected = 'Walking Speed' if m.movement_mode == 'walk' else 'Speed'
+            add('SPEED_HALVED', f'{name} halves {affected}.', source_id=m.source_definition_id)
     # Grouped condition penalties use maximum-per-group semantics. Explain the
     # live contribution once per group, using the winning instance as provenance.
     from .motion import grouped_speed_penalty
@@ -82,29 +86,25 @@ def describe(engine, actor_id, destination=None):
         causes.append(name)
         add('SPEED_PENALTY', f'{name} reduces Speed by {amount} feet.', delta_ft=-amount,
             source_id=condition.source_definition_id)
-    from . import ext
-    for contribution in ext.run('speed', engine, actor):
+    from .condition_text import speed as affliction_speed
+    from .mounts import mounted_speed
+    for contribution in (affliction_speed(engine, actor), mounted_speed(engine, actor)):
         for source, name, delta in getattr(contribution, 'sources', ()):
             if delta < 0:
                 causes.append(name)
                 add('SPEED_PENALTY', f'{name} reduces Speed by {-delta} feet.',
                     delta_ft=delta, source_id=source)
-    for rows in ext.run('speed_explanation', engine, actor):
-        for row in rows:
-            delta = int(row['delta_ft'])
-            if delta < 0:
-                name = str(row['label']); causes.append(name)
-                add('SPEED_PENALTY', f'{name} reduces Speed by {-delta} feet while the effect lasts.',
-                    delta_ft=delta, source_id=row.get('source_id'))
     if speed == 0:
         cause = ', '.join(dict.fromkeys(causes))
-        message = 'Speed is 0; no movement is available.'
+        message = 'Walking Speed is 0.' if other_speed else 'Speed is 0; no movement is available.'
         if cause: message += ' Caused by: '+cause+'.'
-        elif actor.speed_ft == 0: message += ' This creature has no walking Speed.'
-        elif actor.life_state is None: message += ' Active movement effects reduce its Speed to 0.'
-        add('SPEED_ZERO', message, blocks=True, base_speed_ft=actor.speed_ft)
+        elif actor.speed_ft == 0 and not other_speed: message += ' This creature has no walking Speed.'
+        elif actor.life_state is None and not other_speed: message += ' Active movement effects reduce its Speed to 0.'
+        add('SPEED_ZERO', message, blocks=not other_speed, base_speed_ft=actor.speed_ft)
     if actor.movement_remaining_ft <= 0:
-        add('MOVEMENT_SPENT', 'No movement remains this turn.', blocks=True)
+        from .flight import budget
+        if not other_speed or budget(engine, actor).available_ft <= 0:
+            add('MOVEMENT_SPENT', 'No movement remains this turn.', blocks=True)
     # Check if destination is too far given remaining movement (including modifiers like crawling).
     # Add a TOO_FAR reason with blocks_destination=True so it surfaces as the primary explanation.
     # Only check when the actor has some effective movement capability.

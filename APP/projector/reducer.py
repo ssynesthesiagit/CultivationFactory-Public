@@ -180,7 +180,8 @@ class EffectiveStateReducer:
         version = next(iter(versions), None)
         if version == "TianxiaFoundry.AdvancementEvent.v3":
             from projector.v3_bridge import reduce_v3
-            return reduce_v3(root_dir=self.registry.root_dir, registry=self.registry, project=project, events=events, locked_records=locked_records, choice_snapshot=choice_snapshot, state_type=ReducedProjectionState, locked_target_rows=locked_target_rows, factory_root=factory_root)
+            # Bible quoting reads from the app root; a caller-supplied extracted-pack root is never used.
+            return reduce_v3(root_dir=self.registry.root_dir, registry=self.registry, project=project, events=events, locked_records=locked_records, choice_snapshot=choice_snapshot, state_type=ReducedProjectionState, locked_target_rows=locked_target_rows, factory_root=None if factory_root is None else self.registry.root_dir)
         if version != "TianxiaFoundry.AdvancementEvent.v1":
             raise FoundryError("PROJECTION_EVENT_SCHEMA_UNSUPPORTED", "Projection does not support this homogeneous event schema.", details={"schema_version": version})
         self._validate_v1_chain(events)

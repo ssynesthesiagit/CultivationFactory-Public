@@ -1,0 +1,212 @@
+{
+ "mechanics": {
+  "tianxia.talent.magma.sovereign_mantle_techniques#heaven_falling_meteor": {
+   "text_sha256": "dad159fb8ac6777a2fd992202869c6d80b4faa3a45bb906860ed547c81663ef3",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 16,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+       "origin": "model_v2"
+      },
+      {
+       "type": "magma_heat_pressure",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:109",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 180,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "0c34f0d0ffc2c7f4488b1cba48cd59b3716c16794c0000e60d675db334333d6d": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.magma.volcanic_smoke_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
+   "text_sha256": "45dbc057fd8b77f25ec6405a4a1f3f664ecdd0779b0385b4abc24f67f932fbda",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "disadvantage",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks relying on sight",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:51",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "min_cl": 10,
+         "ability": "CON",
+         "on_fail": [
+          {
+           "type": "magma_heat_pressure",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "29fab3c8c90668ab1f1022120c442fb4773b8c91cbb830df69f10672b6cb9800": "hostile",
+      "d74acfea84a18171a2544338469f57d7d6d439ecafc56bbef2c012d0bc17b319": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 15
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  }
+ }
+}

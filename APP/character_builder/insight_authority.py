@@ -9,7 +9,7 @@ from typing import Any
 INSIGHT_AUTHORITY_TYPES = (
     "General",
     "General Cultivation",
-    "Sphere",
+    "Aspect",
     "Path",
     "Technique-Forging",
     "Metatechnique",
@@ -97,7 +97,7 @@ def classify_insight_authority(
     explicit_type = _text(raw.get("insight_authority_type"))
     explicit_group = raw.get("insight_group") if isinstance(raw.get("insight_group"), dict) else {}
     explicit_hierarchy = raw.get("hierarchy_path") or explicit_group.get("hierarchy_path") or []
-    explicit_spheres = raw.get("owning_canonical_sphere_ids") or []
+    explicit_aspects = raw.get("owning_canonical_aspect_ids") or []
     if explicit_type in INSIGHT_AUTHORITY_TYPES and explicit_type not in {"General", "Method", "Foundation", "Background-Origin", "Item-Equipment", "Special", "Unresolved"}:
         bindings.append({
             "authority_type": explicit_type,
@@ -112,13 +112,13 @@ def classify_insight_authority(
                 "binding_id": _text(explicit_group["owning_group"]),
                 "binding_role": "controlling",
             })
-        for sphere_id in explicit_spheres if isinstance(explicit_spheres, list) else [explicit_spheres]:
-            if _text(sphere_id):
+        for aspect_id in explicit_aspects if isinstance(explicit_aspects, list) else [explicit_aspects]:
+            if _text(aspect_id):
                 bindings.append({
-                    "authority_type": "Sphere" if explicit_type == "Sphere" else explicit_type,
-                    "field": "owning_canonical_sphere_ids",
-                    "binding_id": _text(sphere_id),
-                    "binding_role": "facet" if explicit_type != "Sphere" else "controlling",
+                    "authority_type": "Aspect" if explicit_type == "Aspect" else explicit_type,
+                    "field": "owning_canonical_aspect_ids",
+                    "binding_id": _text(aspect_id),
+                    "binding_role": "facet" if explicit_type != "Aspect" else "controlling",
                 })
         prerequisite_text = raw.get("source_prerequisites_text") or raw.get("prerequisites")
         if isinstance(prerequisite_text, list):
@@ -136,7 +136,7 @@ def classify_insight_authority(
             "reason": "CAT3 R2 compiler metadata supplies the authoritative Insight type, hierarchy, and source-bound ownership.",
             "hierarchy_path": [str(item) for item in explicit_hierarchy if _text(item)],
             "insight_group": deepcopy(explicit_group),
-            "owning_canonical_sphere_ids": [str(item) for item in explicit_spheres if _text(item)] if isinstance(explicit_spheres, list) else ([_text(explicit_spheres)] if _text(explicit_spheres) else []),
+            "owning_canonical_aspect_ids": [str(item) for item in explicit_aspects if _text(item)] if isinstance(explicit_aspects, list) else ([_text(explicit_aspects)] if _text(explicit_aspects) else []),
             "source_reference": {
                 "source_file": _text((source_reference or {}).get("source_file")) or _text(raw.get("source_file")),
                 "source_status": _text((source_reference or {}).get("source_status")) or _text(raw.get("source_status")),
@@ -147,7 +147,7 @@ def classify_insight_authority(
             },
         }
     field_types = (
-        ("sphere", "Sphere"),
+        ("aspect", "Aspect"),
         ("path", "Path"),
         ("method", "Method"),
         ("foundation", "Foundation"),

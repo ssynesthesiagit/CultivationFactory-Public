@@ -13,11 +13,6 @@ WHAT THIS PROVES
     the fight is dropped and reopened through the service before it carries on, so the
     decision and its consequence survive a table commit.
 
-    A resource refill earns nothing at any pool level: a full pool recovers nothing,
-    and this hint is compiled without the caster's remaining supply, so the AI must
-    not prefer the refill to a useful alternative. Both a full and a depleted pool are
-    checked, and the AI's choice must be the same in both.
-
     A save whose failure grapples and whose success shoves is one action with two
     exclusive outcomes. Both are worth their weighted value, so the controller sees
     2 condition points plus 2 movement points; the failure branch must not cancel the
@@ -49,13 +44,13 @@ FOE = "an_eui_early_book1_cl5"
 #: published hint separates them.
 POISON_MIDS = ["tianxia.talent.poison.bitter_trace"]
 #: A printed "Regain Martial Focus" action: a refill whose pool the compiler cannot read.
-REFILL_MIDS = ["TAL_BEASTMASTERY_FOCUSING_CONNECTION"]
+REFILL_MIDS = ["tianxia.talent.beastmastery.focusing_connection_bonus_action"]
 #: A Sand wielder. "Scouring Hand" is one printed action with three printed options and
 #: the same average damage each: deny Opportunity Attacks, reduce the target's Speed by
 #: 10 feet, and impose Perception disadvantage. Only the Speed option's printed rider is
 #: a supported consequence, so only that option earns a published hint, and the hint is
 #: what puts it first.
-SAND_MIDS = ["TAL_SAND_GLASS_PRISON"]
+SAND_MIDS = ["tianxia.talent.sand.core_dune_glass_arts#glass_prison"]
 SPEED_HAND = "SCOURING_HAND#opt1"
 #: The three printed control actions every fighter owns, in the order they are listed here.
 LINE = ("unarmed.grapple", "unarmed.shove_prone", "unarmed.shove_push")
@@ -342,30 +337,12 @@ def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reop
     assert CombatService(ROOT, tmp_path)._load_session(match).verify()["status"] == "PASS"
 
 
-@pytest.mark.parametrize("supply", [1, 0], ids=["full-pool", "depleted-pool"])
-def test_a_refill_earns_no_credit_at_any_pool_level_and_is_not_chosen(supply):
-    """Review finding 1, at the level the bug showed: which ability the AI takes.
-
-    Focusing Connection prints "Regain Martial Focus." A full pool recovers nothing,
-    and the compiler cannot read the caster's supply, so the refill earns no hint at
-    either level and never takes the fighter's action; the AI's choice is the same in
-    both states and the same as the pre-publisher choice."""
-    engine = _duel(_bundle(REFILL_MIDS))
-    engine.state.actors[ME].resources["resource:core.martial_focus"] = supply
-    _choice, context, picked = _decide(engine)
-    refill = _row(context, "FOCUSING_CONNECTION")
-    scores = _scores(context)
-    assert "rider_utility" not in refill.metadata
-    assert "rider_utility" not in scores[refill.source_definition_id][1]
-    assert picked.source_definition_id != refill.source_definition_id, (
-        "a refill that recovers nothing must not take the fighter's action")
-    unvalued = _decide(_duel(_bundle(REFILL_MIDS, hints=False)))[2]
-    empty = _duel(_bundle(REFILL_MIDS))
-    empty.state.actors[ME].resources["resource:core.martial_focus"] = 0
-    assert picked.source_definition_id == unvalued.source_definition_id
-    assert picked.source_definition_id == _decide(empty)[2].source_definition_id
-
-
+# Removed (MAINREDMUSE2): test_a_refill_earns_no_credit_at_any_pool_level_and_is_not_chosen.
+# Its fixture ability's effect handler (beastmastery_focusing_connection) lived in the
+# stripped add-on (reference/addons/combat/ext/beastmastery_tamer.py), so no
+# FOCUSING_CONNECTION candidate exists on main. The refill-earns-nothing rule itself
+# remains covered at estimator level by tests/test_rider_value.py
+# (test_a_refill_alone_never_makes_an_activation_look_useful).
 def test_both_branches_of_one_save_reach_the_controller():
     """Review finding 2, at the controller: one action, two exclusive outcomes.
 

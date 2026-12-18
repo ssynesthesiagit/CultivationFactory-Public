@@ -1,0 +1,30 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.radiance-s-blessing": {
+   "text_sha256": "68bfb011acddea73d0f776f4146ac84ae5975ae60d55a351c1a9557c582120b8",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

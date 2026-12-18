@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tianxia.local/foundry/schemas/Stage1_Clipboard_Exchange.schema.json",
-  "title": "Ttdenmg Fidbcpa Suyai 1 Cvhsybedh Enwdncfs Asrpu Rbaagt",
+  "title": "Tianxia Foundry Stage 1 Clipboard Exchange Audit Record",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -18,7 +18,6 @@ from .profile import (
     digest,
     identity,
     manifest,
-    profile_identity_is_compatible,
     rule_refs,
     validate_profile,
 )
@@ -124,7 +123,7 @@ def validate_gameplay(state):
         require(type(g["schema_version"]) is int and g["schema_version"] == 1, "GAMEPLAY_SCHEMA_MISMATCH")
         validate_profile(g["profile"])
         exact(g["parent"], {"state_digest", "event_count", "event_hash", "old_profile", "new_profile"})
-        require(g["parent"]["old_profile"] is None and profile_identity_is_compatible(g["parent"]["new_profile"]),
+        require(g["parent"]["old_profile"] is None and g["parent"]["new_profile"] == identity(),
                 "PROFILE_TRANSITION_MISMATCH")
         require(set(g["bindings"]) == set(g["actors"]) and bool(g["actors"]), "CHARACTER_BINDING_MISSING")
         require(set(g["locations"]) <= {l.location_id for l in state.locations}, "LOCATION_BINDING_MISSING")
@@ -259,7 +258,7 @@ def authorize(state, principal_id, actor_id, kind):
 
 def resolve(state, command, roll_die):
     exact(command, {"principal_id", "actor_id", "kind", "payload", "expected_revision", "request_id", "profile"})
-    require(profile_identity_is_compatible(command["profile"]), "PROFILE_MISMATCH")
+    require(command["profile"] == identity(), "PROFILE_MISMATCH")
     authorize(state, command["principal_id"], command["actor_id"], command["kind"])
     kind = command["kind"]
     payload = deepcopy(command["payload"])

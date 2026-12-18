@@ -1,0 +1,89 @@
+{
+  "audit_rows_runtime_consumed": false,
+  "counts": {
+    "backgrounds": 31,
+    "exact_overrides": 22,
+    "methods": 102,
+    "orthodox_foundations": 30,
+    "paths": 3,
+    "subpaths_and_traditions": 156,
+    "theoretical_chakra_foundations": 0
+  },
+  "files": {
+    "Background_Core_Authority_v1.json": {
+      "sha256": "d7e3fa67133ea7e8df1ca53a2b4bc0c801dde5383a4367c321ea10075dc342aa",
+      "size": 35275
+    },
+    "Exact_Named_Method_Foundation_Overrides_v0_6.json": {
+      "sha256": "fd16c59072d872c12552ea08331beb084892730f82d116b80614d3f13f58bba0",
+      "size": 20362
+    },
+    "Foundation_Runtime_Authority_v0_4C.json": {
+      "sha256": "104d8bdec60ad9123c899f6e2602bf975fb1d54bee38b5eb7b81a57a1bcad0fb",
+      "size": 592508
+    },
+    "Foundation_Trait_Reference_v0_6.json": {
+      "sha256": "560ca4f864eac86393eccd60c263d4b6cd7086dc358476a10dfd4f3ec7f9bafe",
+      "size": 4303328
+    },
+    "Tianxia_Compatibility_Result_v0_6.schema.json": {
+      "sha256": "70faa29f349a360cb4e010252bf01ca527b78ef670de11fdc6ea08ced191e963",
+      "size": 1256
+    },
+    "Tianxia_Exact_Named_Overrides_v0_6.schema.json": {
+      "sha256": "6a8a68b465accf7cf4f649001cb2ee38f897d4b905550070010b604deab5b0ca",
+      "size": 2629
+    },
+    "Tianxia_Foundation_Traits_v0_6.schema.json": {
+      "sha256": "d00d2ef365ad1e3795899c5e782adb669083fc937a649356424725521ba26239",
+      "size": 1529
+    },
+    "Tianxia_Foundations_Unified_Transparent_GM_Screen_Catalog_v0_4C.md": {
+      "sha256": "3a8e8528474807782ab42f6a848e80c5e7cecfec2b8fc61123b94b8abacccc3a",
+      "size": 266197
+    },
+    "Tianxia_Method_Compatibility_Traits_v0_6.schema.json": {
+      "sha256": "47c347356a10b9767a83689c95b50750980ecba34f91c06ec7fffa0fd912a272",
+      "size": 1630
+    },
+    "Tianxia_Method_Registry_v0_6.schema.json": {
+      "sha256": "56782527027576f2bea44a535764eb46709d6a32f516a19abb75896f07b62e18",
+      "size": 2594
+    },
+    "Tianxia_Methods_Typed_Registry_v0_6.json": {
+      "sha256": "25cb61dcfcc86a91d0d5caf4b4aad05051da92b675e7ac7ed375a11aabb04290",
+      "size": 2333525
+    },
+    "Tianxia_Path_Index_Master_P2A.json": {
+      "sha256": "6e7c80656b8dab9e5f080c4c0757e515facb7cf91f61c041f97989fc3ae5a00f",
+      "size": 65556
+    },
+    "Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
+      "sha256": "ae582a087f0a2ad0772047397f47011fd72565797784ba5d56513450df10158b",
+      "size": 2057375
+    },
+    "Tianxia_Trait_Provenance_v0_6.schema.json": {
+      "sha256": "f7aaa96f4438cef62c9c9fd8951597a431e22dc73d1e67d086569292c9d50f62",
+      "size": 1539
+    },
+    "body_refining.path_index.p2a.json": {
+      "sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9",
+      "size": 30341
+    },
+    "open_ended_compatibility_resolver.py": {
+      "sha256": "c1d421d768adf8ee3b4e22f044ec1520128a19469909476c3a0fad6bcf6a3fac",
+      "size": 8864
+    },
+    "qi_cultivation.path_index.p2a.json": {
+      "sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574",
+      "size": 35808
+    },
+    "spirit_awakening.path_index.p2a.json": {
+      "sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4",
+      "size": 30159
+    }
+  },
+  "operative_pairwise_authority_rows": 0,
+  "schema": "Tianxia.NS1RAuthorityIdentity.v1",
+  "status": "NS1R_AUTHORITY_INPUTS_AUTHENTICATED"
+}

@@ -45,15 +45,20 @@ def _binding(engine, name, reader):
                           lambda: (events, reader(events)))[1]
 
 
-RULES_TEXT = 'authority/typed_mechanics/rules_text.json'
 # (resolved path, st_mtime_ns, st_size) -> binding for that file version. One
 # entry: a changed file replaces it. Callers always receive a fresh copy.
 _BINDINGS = {}
 
 
-def printed_rules(source_root):
-    """Read prose only while binding a new fight, never during targeting."""
-    return json.loads((Path(source_root) / RULES_TEXT).read_text())
+def printed_rules(source_root=None):
+    """The printed rules through the one loader (combat/status_text.printed_rules).
+
+    ``source_root`` is kept for callers that bind from a fight's source root;
+    the loader reads the checkout's generated rules text, change-aware.
+    """
+    from . import status_text
+
+    return status_text.printed_rules()
 
 
 def origin_permissions_from_prose(prose):
@@ -69,6 +74,22 @@ def origin_permissions_from_prose(prose):
     return permissions
 
 
+def _nonfull_ids(source_root):
+    """Mechanic ids whose typed coverage is not FULL, from the authority beside the rules text.
+
+    FULL records never enter the prose scan: their typed actions carry any
+    origin permission, and no FULL printed text grants an unseen origin.
+    Returns None when the authority cannot be read (the scan then keeps today).
+    """
+    path = Path(source_root) / 'authority/Tianxia_Typed_Mechanics_Authority_R1.json'
+    try:
+        mechanics = json.loads(path.read_text()).get('mechanics') or {}
+    except (OSError, ValueError):
+        return None
+    return {mid for mid, row in mechanics.items()
+            if isinstance(row, dict) and row.get('coverage') != 'FULL'}
+
+
 def bind_origin_permissions(source_root):
     """Sparse source permission map: absent sources require sight by default.
 
@@ -78,12 +99,24 @@ def bind_origin_permissions(source_root):
     construction asks, and the prose is large. The stat runs before the read, so
     a file rewritten during the read is picked up by the next call.
     """
-    path = (Path(source_root) / RULES_TEXT).resolve()
+    from . import status_text
+
+    path = status_text.RULES_TEXT_PATH.resolve()
     stat = path.stat()
-    key = (str(path), stat.st_mtime_ns, stat.st_size)
+    authority_path = Path(source_root) / 'authority/Tianxia_Typed_Mechanics_Authority_R1.json'
+    try:
+        astat = authority_path.stat()
+        authority_key = (str(authority_path), astat.st_mtime_ns, astat.st_size)
+    except OSError:
+        authority_key = None
+    key = (str(path), stat.st_mtime_ns, stat.st_size, authority_key)
     if key not in _BINDINGS:
         _BINDINGS.clear()
-        _BINDINGS[key] = origin_permissions_from_prose(printed_rules(source_root))
+        prose = printed_rules(source_root)
+        allowed = _nonfull_ids(source_root)
+        if allowed is not None:
+            prose = {mid: text for mid, text in prose.items() if mid in allowed}
+        _BINDINGS[key] = origin_permissions_from_prose(prose)
     return dict(_BINDINGS[key])
 
 
@@ -148,3 +181,11 @@ def preview_engine(engine, actor):
     cache.clear()
     cache[key] = (engine.state, view)
     return view
+
+
+def record_area_knowledge_policy(engine):
+    for event in engine.events:
+        if event.event_type == 'MATCH_CREATED':
+            event.payload[STAMP] = 1
+            event.payload[ORIGIN_AUTHORITY] = bind_origin_permissions(engine.source_root)
+            return

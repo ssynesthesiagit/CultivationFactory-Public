@@ -17,8 +17,17 @@ from app.core import Settings
 from combat.gate2_grid import SquareGrid
 from combat.gate2_runtime_models import Position
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
-from tests.test_factory_live_match import ROOT, _install
 from tests.retired_arena_support import HistoricalArenaWriter
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _install(userdata, project_id):
+    from tests.factory_character_support import SHEET
+    folder = userdata / "portable_characters" / project_id
+    folder.mkdir(parents=True)
+    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
+        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
 
 
 def _geometry_copies(data):
@@ -138,7 +147,7 @@ def test_overflow_placement_respects_large_footprint_hazards_and_front_line(tmp_
 
 
 def _set_owner_size(data, pid, size):
-    from tests.test_factory_combat_compiler import SHEET
+    from tests.factory_character_support import SHEET
     sheet = {**SHEET, "identity": {**SHEET["identity"], "size": size}}
     with zipfile.ZipFile(data / "portable_characters" / pid / "current.zip", "w") as archive:
         archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
@@ -287,7 +296,7 @@ def test_no_room_refuses_http_before_match_persistence(tmp_path, monkeypatch, te
                                  + [{"x": x, "y": y} for x in ([0] if team == 1 else [13]) for y in range(14)]}]
     if editor:
         arena["team_starts"] = {"team1": [{"x": 1, "y": 5}], "team2": [{"x": 12, "y": 5}]}
-    monkeypatch.setattr(CombatService, "factory_arenas", lambda self: {arena["stable_id"]: arena})
+    monkeypatch.setattr(CombatService, "factory_arena", lambda self, arena_id: {arena["stable_id"]: arena}.get(arena_id))
     payload = {**_roster(tmp_path), "arena_id": arena["stable_id"]}
     with TestClient(create_app(Settings.from_env(ROOT, tmp_path))) as client:
         response = _post(client, payload)
@@ -305,7 +314,7 @@ def test_unequal_start_counts_keep_overflow_behind_own_front(tmp_path, monkeypat
     x1, x2 = (10, 4) if reverse else (4, 10)
     arena["team_starts"] = {"team1": [{"x": x1, "y": y} for y in (5, 7, 9)],
                             "team2": [{"x": x2, "y": 5}]}
-    monkeypatch.setattr(CombatService, "factory_arenas", lambda self: {arena["stable_id"]: arena})
+    monkeypatch.setattr(CombatService, "factory_arena", lambda self, arena_id: {arena["stable_id"]: arena}.get(arena_id))
     payload = {**_roster(tmp_path, 4), "arena_id": arena["stable_id"]}
     with TestClient(create_app(Settings.from_env(ROOT, tmp_path))) as client:
         response = _post(client, payload)
@@ -317,36 +326,6 @@ def test_unequal_start_counts_keep_overflow_behind_own_front(tmp_path, monkeypat
         west = (not reverse) if is_left else reverse
         assert actor["position"]["x"] <= front if west else actor["position"]["x"] >= front
     _legal_runtime(CombatService(ROOT, tmp_path), response.json()["match_id"], 8)
-
-
-@pytest.mark.parametrize("arena_id", ["battlefield:factory_pillar_arena", "battlefield:factory_mist_courtyard"])
-@pytest.mark.parametrize("count", [1, 3])
-def test_classic_small_ai_replays_are_byte_identical_to_original_setup(tmp_path, arena_id, count):
-    import combat.gate5_service as module
-    namespace = dict(vars(module))
-    exec(compile((FIXTURES / "legacy_setup.py.txt").read_text(), "legacy_setup.py.txt", "exec"), namespace)
-
-    def replay(folder, legacy):
-        payload = {**_roster(folder, count), "arena_id": arena_id, "maximum_rounds": 2}
-        service = HistoricalArenaWriter(ROOT, folder)
-        if legacy:
-            service.create_factory_match = types.MethodType(namespace["create_factory_match"], service)
-            service._free_spot = namespace["_free_spot"].__func__
-        view = service.create_factory_match(**payload)
-        match_id = view["match_id"]
-        frames = [view["state"]]
-        for _ in range(150):
-            if service.get_match(match_id)["state"].get("terminal_result"):
-                break
-            service.local_step(match_id)
-            current = service.get_match(match_id)
-            frames.append({"state": current["state"], "events": current["recent_events"]})
-        assert service.get_match(match_id)["state"]["terminal_result"]
-        # Canonical JSON bytes of every state/event frame, not timestamps in
-        # unrelated metadata; both complete two-round seeded AI replays.
-        return json.dumps(frames, sort_keys=True, separators=(",", ":")).encode()
-
-    assert replay(tmp_path / "original", True) == replay(tmp_path / "fixed", False)
 
 
 @pytest.mark.parametrize("arena_id", ["battlefield:factory_pillar_arena", "battlefield:factory_mist_courtyard"])

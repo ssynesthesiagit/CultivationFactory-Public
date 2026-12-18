@@ -1,0 +1,51 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "WEATHER_BASE_SKY_MANTLE": {
+   "text_sha256": "c8e27bf17ffb988b5d30efc019c72420f8c59375b78cf3a1ee34745ba5f16f2f",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "choose_willing",
+     "applies_to": "ally",
+     "range_ft": 5,
+     "target_only": true,
+     "allow_hostile_target": true,
+     "effects": [
+      {
+       "type": "weather_sky_mantle",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:35"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "target": {
+    "text": "One willing creature"
+   }
+  }
+ }
+}

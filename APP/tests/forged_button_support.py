@@ -11,10 +11,10 @@ import zipfile
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
-from tests.test_lock2_persistence import act
-from tests.test_tabletop_hunt6 import LEFT, RIGHT, PROJECTS
+from tests.lock2_support import act
+from tests.tabletop_support import LEFT, RIGHT, PROJECTS
 
-PRIMARY = "TAL_AIR_DOWNBURST_SEAL"
+PRIMARY = "tianxia.talent.air.downburst_seal_storm"
 MARKDOWN_TALENT = "TAL_UNMAKING_BLACK_TRACE"   # "**Action Type:**", "**Range:**", "**Target:**", "**Cost:** None"
 TARGET_TALENT = "AIR_BASE_WIND_LASH"           # a bare "Target:" line, then "Cost: None" after it
 
@@ -24,7 +24,7 @@ def _technique(name="Destruction Cone of Air", form="cone", cp=9, talent=PRIMARY
     return {
         "technique_id": f"tianxia.constructed.forged_technique.test.{name.replace(' ', '_')}",
         "name": name, "action_type": "bonus_action", "base_form": {"form_id": form},
-        "primary_sphere_effect": {"talent_id": talent}, "secondary_sphere_effects": [],
+        "primary_aspect_effect": {"talent_id": talent}, "secondary_aspect_effects": [],
         "augments": [{"augment_id": name_} for name_ in augments],
         "drawbacks": [{"drawback_id": name_} for name_ in drawbacks],
         "table_choices": {},

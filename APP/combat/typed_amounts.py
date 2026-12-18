@@ -16,7 +16,7 @@ _FORMULA_TERM = re.compile(r"(?:(twice|three times|\d+)\s*(?:[x×*]\s*)?)?(?:you
 
 
 def text_formula(text: str, numbers: dict[str, Any]) -> tuple[int | None, str]:
-    """A printed amount the typing kept as text (owner 2026-09-29: "twice your proficiency bonus", "your proficiency bonus +
+    """A printed amount the typing kept as text (e.g. "twice your proficiency bonus", "your proficiency bonus +
     your path key ability modifier", "`5 × pb`"): the leading sum of PB, CL and the key ability modifier, each optionally
     multiplied; (None, text) when it doesn't start with one. What follows the sum ("and may move 5 feet ...") is returned."""
     rest = text.strip().strip("`").strip()
@@ -63,6 +63,9 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return int(numbers.get(name, 0)), None
     if name == 'half_pb':
         return int(numbers.get('pb', 0)) // 2, None
+    if name == 'half_pb_up':
+        # "½ PB rounds (rounded up)": the printed rounding up of half a Proficiency Bonus
+        return (int(numbers.get('pb', 0)) + 1) // 2, None
     if name in {'double_pb', 'triple_pb'}:
         return int(numbers.get('pb', 0)) * (2 if name == 'double_pb' else 3), None
     if name == 'cl_x5':
@@ -124,13 +127,13 @@ def static_bonus(effect, numbers=None, *, ability_mods=None, weapon=None):
     """
     formula = str(effect.get('formula') or 'none')
     if formula.startswith('text:'):
-        return int(effect.get('flat') or 0)
+        return effect_flat(effect, numbers or {})
     bonus, _notice = formula_value(
         formula, numbers or {},
         attack_ability_modifier=(weapon or {}).get('ability_modifier'),
         ability_mods=ability_mods,
     )
-    return bonus + int(effect.get('flat') or 0)
+    return bonus + effect_flat(effect, numbers or {})
 
 
 # --- Query-side intervals over inputs the caller did not supply ----------------------
@@ -144,7 +147,7 @@ def static_bonus(effect, numbers=None, *, ability_mods=None, weapon=None):
 # bounds each absent input instead, using only what the rules fix.
 _LEVEL_INPUTS = frozenset({'pb', 'cl'})
 """Progression inputs: a Proficiency Bonus and a Cultivation Level are derived from level and are
-never negative (spheres5e, D&D 5.5e). ``[0, +inf)`` is that rule, not an invented magnitude."""
+never negative (aspects5e, D&D 5.5e). ``[0, +inf)`` is that rule, not an invented magnitude."""
 
 
 def _sum(left, right):
@@ -172,6 +175,14 @@ def _name_values(numbers=None, ability_mods=None, weapon=None, *, execution=Fals
     values = {'pb': convert(numbers.get('pb', default)), 'cl': convert(numbers.get('cl', default)),
               'key': convert(numbers.get('key_mod', default)), 'key_mod': convert(numbers.get('key_mod', default)),
               'con': convert(numbers.get('con_mod', default)), 'con_mod': convert(numbers.get('con_mod', default))}
+    # ``pool_spent`` is the variable a spend_pool_scaled row publishes to its nested effects
+    # (combat/resource_costs.py puts it in those effects' numbers), and ``speed`` is the one the
+    # movement and target-count readers supply from the actor's effective Speed. Each resolves only
+    # when supplied: absent, it stays unknown here exactly as an untyped name does, never a silent zero.
+    if 'pool_spent' in numbers:
+        values['pool_spent'] = convert(numbers['pool_spent'])
+    if 'speed' in numbers:
+        values['speed'] = convert(numbers['speed'])
     for ability, value in (ability_mods or {}).items():
         values[str(ability).lower()] = convert(value)
     return values
@@ -344,12 +355,15 @@ def effect_dice(effect, numbers):
     return base
 
 
+def by_cl(rows, numbers, default):
+    """A printed "at <Realm> it becomes ..." value: rows are [low CL, high CL, value]."""
+    return next((value for low, high, value in rows or []
+                 if low <= int(numbers.get('cl') or 1) <= high), default)
+
+
 def effect_flat(effect, numbers):
-    """Only Temporary HP currently supports a level-specific flat grant."""
-    if effect.get('type') == 'temp_hp':
-        return next((int(value) for low, high, value in effect.get('flat_by_cl') or []
-                     if low <= int(numbers.get('cl') or 1) <= high), int(effect.get('flat') or 0))
-    return int(effect.get('flat') or 0)
+    """A flat amount; ``flat_by_cl`` picks it by Cultivation Level band."""
+    return int(by_cl(effect.get('flat_by_cl'), numbers, effect.get('flat') or 0))
 
 
 def average_amount(effect, numbers, *, trigger_damage=0, unknown=0):

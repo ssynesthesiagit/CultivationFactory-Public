@@ -117,7 +117,44 @@ def build_decision_context(
     END_TURN candidate. This default-inert safety fallback uses the normal
     controller choice, journal and turn-end path; it invents no action and never
     applies to reaction/choice windows or a nonempty menu.
+
+    One read-only decision pass (read_queries.candidate_pass) spans the whole
+    context: candidate generation, the filters below, the flight annotations and
+    the placement previews. A caller that already opened the pass for this same
+    state (CombatService's AI step and player menu) joins it instead of paying
+    for a second one, and callers outside Gate 5 (gate4_cli, gate4_runner,
+    ai_lookahead, menu_rank, placement_menu, replay recovery) now get a pass of
+    their own. Nothing survives the context and execution is unchanged.
     """
+    from .read_queries import candidate_pass
+    # One read-only pass over this exact state. A pass the caller already opened
+    # (an AI step, a player menu) is joined, so the whole decision shares its
+    # declared invariant answers; nothing here survives the context.
+    with candidate_pass(engine):
+        return _decision_context(
+            engine, policy, recent_event_limit=recent_event_limit,
+            no_progress_signals=no_progress_signals, for_ai=for_ai,
+            own_profile=own_profile, ai_veto=ai_veto,
+            include_item_actions=include_item_actions,
+            prepared_candidates=prepared_candidates, known_actors=known_actors,
+            placement_previews=placement_previews)
+
+
+def _decision_context(
+    engine: Gate2Engine,
+    policy: LocalControllerPolicy,
+    *,
+    recent_event_limit: int = 12,
+    no_progress_signals: tuple[str, ...] = (),
+    for_ai: bool = False,
+    own_profile: bool = True,
+    ai_veto: bool = True,
+    include_item_actions: bool = False,
+    prepared_candidates: tuple[LegalCandidate, ...] | None = None,
+    known_actors=None,
+    placement_previews: bool = True,
+) -> DecisionContext:
+    """The context body, run inside one read-only decision pass."""
     # Internal read-only seam: callers may supply the complete native query for
     # this exact state/view (observed generation for AI, canonical for players).
     # No authority is issued here; execution still validates the native intent.
@@ -141,10 +178,16 @@ def build_decision_context(
     ordinary = ordinary_turn(raw_candidates)
     filtered: list[LegalCandidate] = []
     recovery_cache = {}  # local to this immutable decision query
-    from . import ext
+    from .target_knowledge import movement_hazards, observation_frame, walking_attacks
+    from .ai_tactics import restraint
+    from .area_safety import ai_only_against_foes
+    from .carry import ai_grip_choice
+    from .life_state import dead_ai
+    from .mounts import offered_ai
+    from .spatial_areas import useful_translation
 
     # The built-in AI's own restraint (combat/ext/ai_restraint.py); ai_veto=False for a ranking-only projection.
-    ai_vetoes = for_ai and ai_veto and ext.has("ai_candidate_allowed")
+    ai_vetoes = for_ai and ai_veto
     for candidate in raw_candidates:
         actor = engine.state.actors[candidate.actor_id]
         action = engine.action_catalog.get(candidate.source_definition_id)
@@ -157,7 +200,13 @@ def build_decision_context(
                           for aid in candidate.target_ids if aid in engine.state.actors):
             continue
         if (ai_vetoes and not candidate.metadata.get('placement_picker')
-                and ext.any_false("ai_candidate_allowed", engine, actor, candidate, action)):
+                and any(reply is False for reply in (
+                    restraint(engine, actor, candidate, action),
+                    ai_only_against_foes(engine, actor, candidate, action),
+                    ai_grip_choice(engine, actor, candidate, action),
+                    dead_ai(engine, actor, candidate, action),
+                    offered_ai(engine, actor, candidate, action),
+                    useful_translation(engine, actor, candidate, action)))):
             continue  # e.g. casting again what is still up (fight audit 2026-09-29); a player keeps the choice
         # Utility actions may need an empty destination (for example moving a
         # persistent zone). Opt-in is generic and does not expose unseen cells:
@@ -192,7 +241,7 @@ def build_decision_context(
                 **candidate.metadata, 'compiled_costs': [[rid, cost] for rid, cost in action.costs]}})
         if action is not None:
             if for_ai and ai_veto:
-                from .ext.ai_restraint import free_setting_metadata
+                from .ai_tactics import free_setting_metadata
                 setup = free_setting_metadata(actor, candidate, action)
                 if setup:
                     candidate = candidate.model_copy(update={'metadata': {**candidate.metadata, **setup}})
@@ -240,8 +289,7 @@ def build_decision_context(
             annotation_budget = WorkBudget(FLIGHT_STEPS)
         from .ai_tactics import annotate_flight
         candidates = annotate_flight(engine, candidates, actor_id, known_actors, budget=annotation_budget)
-    own_frame = (next(iter(ext.run_strict('ai_observation_frame', engine, viewer, candidates, policy)), None)
-                 if for_ai else None)
+    own_frame = observation_frame(engine, viewer, candidates, policy) if for_ai else None
     visible_actors = tuple(_visible_actor(a, engine) for a in sorted(known_actors, key=lambda a: a.entity_id))
     behavior = derive_team_behavior(engine, actor_id, known_actors=known_actors)
     if own_frame is not None:
@@ -250,9 +298,7 @@ def build_decision_context(
         # statistics, never an enemy's actual sheet or teammates' remote view.
         from .gate2_runtime_models import Position
         personal = {a.entity_id: a for a in own_frame.creatures}
-        hazard_metadata = {}
-        for answer in ext.run_strict('ai_movement_hazards', engine, viewer, candidates, own_frame):
-            hazard_metadata.update(answer)
+        hazard_metadata = movement_hazards(engine, viewer, candidates, own_frame) or {}
         candidates = tuple(c.model_copy(update={'metadata': {**c.metadata,
             **hazard_metadata.get(c.candidate_id, {}),
             'reaction_exposure': [aid for aid in c.metadata.get('reaction_exposure', ()) if aid in personal]}})
@@ -278,19 +324,39 @@ def build_decision_context(
         # Pure decision annotations only: providers may add scoring metadata,
         # never remove a candidate or grant an execution permission.
         annotations = {}
-        for answer in ext.run_strict('ai_decision_annotations', engine, viewer, candidates,
-                                     known_actors, own_frame, policy):
-            for candidate_id, metadata in answer.items():
-                annotations.setdefault(candidate_id, {}).update(metadata)
+        for candidate_id, metadata in (walking_attacks(engine, viewer, candidates, known_actors,
+                                                       own_frame, policy) or {}).items():
+            annotations.setdefault(candidate_id, {}).update(metadata)
+        # Spent turns in base contact must not pace (same distance, no progress).
+        # Use the planner's footprint/height-aware distance, not anchor distance,
+        # so Large/vertical contact is measured by the body. Retreats (distance
+        # increases) and hazard escapes are not pacing and stay legal.
+        if not viewer.action_available and not viewer.bonus_action_available:
+            from .ai_search import paces_in_contact
+            # Same hostile set search_move sees below: the personal projection
+            # when own_frame is set, otherwise the known actors.
+            hostile_pool = visible_actors if own_frame is not None else known_actors
+            hostiles = [a for a in hostile_pool if a.active and relation(engine, viewer, a) == ENEMY]
+            if hostiles:
+                before = {a.entity_id: engine._distance_actor_to_actor(viewer, a) for a in hostiles}
+                for c in candidates:
+                    if c.kind != 'MOVE' or c.destination is None:
+                        continue
+                    if (c.metadata.get('flight_tactics') or {}).get('flight_ending'):
+                        continue
+                    if paces_in_contact(can_act=False, hostiles=hostiles, allow_retreat=True,
+                                        before_ft=lambda a, b=before: b[a.entity_id],
+                                        after_ft=lambda a, d=c.destination: engine._distance_actor_to_actor(
+                                            viewer, a, actor_position=d)):
+                        annotations.setdefault(c.candidate_id, {})['pacing_in_contact'] = True
         if annotations:
             candidates = tuple(c.model_copy(update={'metadata': {
                 **c.metadata, **annotations[c.candidate_id]}})
                 if c.candidate_id in annotations else c for c in candidates)
-    from .private_information import readings
     from .information_results import for_observer
     from .ai_tactics import owned_profile, preparation_budget
     context = DecisionContext(
-        private_information=tuple(readings(engine, viewer)),
+        private_information=(),
         # Only Gate 5's player decision model omits this: menu, preview and
         # manual commit do not use an AI chooser. Recovery keeps the default.
         tactics=owned_profile(engine, viewer, known_actors, candidates, own_frame=own_frame) if own_profile else {},
@@ -352,9 +418,8 @@ def build_reaction_context(
         "reaction_source_id": request["reaction_source_id"],
         "event_sequence": engine.state.event_sequence,
     }
-    from .private_information import readings
     return ReactionContext(
-        private_information=tuple(readings(engine, reactor)),
+        private_information=(),
         match_id=engine.state.match_id,
         state_version=engine.state.state_version,
         decision_id=f"reaction-decision:{canonical_sha256(decision_payload)[:24]}",

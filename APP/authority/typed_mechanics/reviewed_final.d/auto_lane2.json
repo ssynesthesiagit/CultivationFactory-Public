@@ -1,0 +1,309 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.flowers.lotus_step_bonus_action_1_cp": {
+   "text_sha256": "a5ddc0991be7206e4fe38e44174beede37cd8eb490ad55abefcc9537a74d5d29",
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "ignore_difficult",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:62",
+     "origin": "reviewed"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:62",
+     "origin": "reviewed",
+     "mode": "move",
+     "no_opportunity_attacks": true
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_end_of_turn"
+   }
+  },
+  "tianxia.talent.sniper.shift_position_bonus_action": {
+   "text_sha256": "16c385c457ab88ade23136df309e92c6a80476cf55aaf512f9daaffe28a2b210",
+   "effects": [
+    {
+     "type": "hold_position",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:51",
+     "origin": "reviewed",
+     "max_ft": 5
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:51",
+     "origin": "reviewed",
+     "resource_id": "resource:core.martial_focus"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0": {
+   "text_sha256": "c5030c70a59e84876e28de38b274239ce03d99e1ee59648314ba1bf78dd33ac2",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": "While grappling one creature",
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "becomes": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:56",
+     "origin": "reviewed"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:56",
+     "origin": "reviewed",
+     "resource_id": "resource:core.martial_focus"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#stone_womb_preservation": {
+   "text_sha256": "e2223c41aead3d3fc8bf57204256de7d7482510e494c4907ad66dd09136f8145",
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "stone_shell",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:100",
+     "origin": "reviewed"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:100",
+     "origin": "reviewed"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "target": {
+    "text": "A willing creature at 0 Hit Points or a willing Incapacitated creature"
+   },
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.iron_cloth_cultivator.feature.silken_whip": {
+   "text_sha256": "1994439da3a2652757e0d342c3e2db7380f1af8792d29260ac43f4383584711a",
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "silken_whip",
+     "distance_ft": 0,
+     "on": "",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:958",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "hours"
+   }
+  },
+  "tianxia.subpath.qi.paper_cultivator.feature.paper_dragon": {
+   "text_sha256": "e3f13d73b8c866029337b420cafe0589706465ebbf3135d607983a90d9a593a4",
+   "effects": [
+    {
+     "type": "summon",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "minutes",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8929",
+     "origin": "reviewed",
+     "group": "paper_dragon"
+    }
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ]
+  }
+ }
+}

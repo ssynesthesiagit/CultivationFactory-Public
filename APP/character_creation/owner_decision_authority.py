@@ -216,16 +216,16 @@ def _acquired_ids(
     acquired: dict[str, set[str]] = {
         "path": set(value for value in _selected_values(proposal_selected_by_slot, "path_choice") if isinstance(value, str)),
         "subpath": set(value for value in _selected_values(proposal_selected_by_slot, "subpath_choice") if isinstance(value, str)),
-        "sphere": set(),
+        "aspect": set(),
         "insight": set(),
     }
-    for key in ("acquired_sphere_ids", "sphere_ids", "acquired_canonical_sphere_ids"):
+    for key in ("acquired_aspect_ids", "aspect_ids", "acquired_canonical_aspect_ids"):
         values = proposal_acquisition.get(key)
         if isinstance(values, list):
-            acquired["sphere"].update(value for value in values if isinstance(value, str))
-    for row in proposal_acquisition.get("sphere_free_talent_pairs") or []:
-        if isinstance(row, dict) and isinstance(row.get("sphere_id"), str):
-            acquired["sphere"].add(row["sphere_id"])
+            acquired["aspect"].update(value for value in values if isinstance(value, str))
+    for row in proposal_acquisition.get("aspect_free_talent_pairs") or []:
+        if isinstance(row, dict) and isinstance(row.get("aspect_id"), str):
+            acquired["aspect"].add(row["aspect_id"])
     for row in proposal_acquisition.get("insight_occurrences") or []:
         if (
             isinstance(row, dict)

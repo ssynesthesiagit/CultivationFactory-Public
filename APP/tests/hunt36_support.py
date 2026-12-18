@@ -11,11 +11,16 @@ from combat.gate4_adapters import ManualControllerAdapter
 from tests.h1_support import ROOT, sheet
 from tests.menu_identity import action_group
 from tests.placement_support import place
-from tests.test_carry import KIT
+from tests.synthetic_character_support import KIT
 
 LEFT, RIGHT = "actor:factory.36000001", "actor:factory.36000002"
 HIDDEN = "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike"
 VEIL = "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil"
+# Nullifying Strike attack-modifier helpers, verbatim from
+# tests/test_sol117_attack_modifiers.py (slated for deletion in the ruthless
+# test cut; this file already provides the ``send`` they use).
+NULL = 'tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike'
+IRON = 'tianxia.path.body_refining.feature.iron_fist'
 
 
 def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, foe_hp=1000, foe_ac=1, right=(), primary="Qi",
@@ -34,7 +39,10 @@ def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, f
             archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
         bundle = compile_character(document, actor_id=aid, reaction_plan={"ask": aid == LEFT})
         # Bind scenario traits into genesis so table reloads and mechanical replay see the same actors.
-        bundle["actor_template"].update((actor_template_overrides or {}).get(aid, {}))
+        override = (actor_template_overrides or {}).get(aid, {})
+        if callable(override):
+            override = override(bundle["actor_template"])
+        bundle["actor_template"].update(override)
         if aid == RIGHT:
             # Scenario AC controls hit/miss cases, rather than the worn kit's
             # now-authoritative armour calculation replacing this test value.
@@ -80,7 +88,7 @@ def reload(combat, mid):
     return loaded.engine
 
 
-def send(combat, table, mid, cid, *, ai=False, pick=None, decline=None):
+def send(combat, table, mid, cid, *, ai=False, pick=None, decline=None, reload_after=True, return_engine=False):
     if ai:
         real = combat.controller
         class SelectedController:
@@ -96,8 +104,8 @@ def send(combat, table, mid, cid, *, ai=False, pick=None, decline=None):
         menu = state["menu"]
         result = table.auto_step(mid, state["last_sequence"], answers) if ai else table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
         if result["status"] == "COMMITTED":
-            reload(combat, mid)
-            return prompts
+            engine = reload(combat, mid) if reload_after else None
+            return (prompts, engine) if return_engine else prompts
         assert result["status"] == "REACTION_REQUIRED", result
         prompt = result["reaction"]
         prompts.append(prompt)
@@ -121,11 +129,11 @@ def act(combat, table, mid, label, **kwargs):
     return send(combat, table, mid, cid, **kwargs)
 
 
-def turn(combat, table, mid, actor=LEFT):
+def turn(combat, table, mid, actor=LEFT, *, reload_after=True):
     for _ in range(3):
         if table.state(mid)["menu"]["actor_id"] == actor:
             return
-        act(combat, table, mid, "end")
+        act(combat, table, mid, "end", reload_after=reload_after)
     raise AssertionError("turn did not advance")
 
 
@@ -147,3 +155,12 @@ def setup_hidden(tmp_path, *, smoke=False, owned=True, right=(), extra=(), **kwa
 
 def weapon(combat, mid):
     return next(c for c in combat._load_session(mid).engine.legal_candidates() if ".weapon." in c.source_definition_id and "#" not in c.source_definition_id and tuple(c.target_ids) == (RIGHT,))
+
+
+def setting(combat, table, mid, parent, field, value):
+    engine = combat._load_session(mid).engine
+    source = next(a.source_definition_id for a in engine.action_catalog.values()
+        if (a.parameters.get('attack_modifier_setting') or {}) == {
+            'family': parent, 'modifier': NULL, 'name': 'Nullifying Strike', 'field': field, 'value': value})
+    cid = next(c.candidate_id for c in engine.legal_candidates() if c.source_definition_id == source)
+    send(combat, table, mid, cid)

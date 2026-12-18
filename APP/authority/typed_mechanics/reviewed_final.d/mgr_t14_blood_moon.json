@@ -1,0 +1,111 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.write_the_first_sentence": {
+   "text_sha256": "7b865b4236a481fbfe224de168ef232314b2c3f43efab0f7d2388b0f525d44cc",
+   "activation": {
+    "economy": "passive",
+    "trigger": "You hit with a saber-family weapon or saber-delivered cultivation technique"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.sever_the_returning_breath": {
+   "text_sha256": "3effcdf490c7d1e247f647720af0d1d84d7476246702250e027e21b29f7eefc2",
+   "activation": {
+    "economy": "passive",
+    "trigger": "You hit a marked creature with a saber-family weapon"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.execution_threshold": {
+   "text_sha256": "287fcb33485bdcfa13965cca722000a93327c2a0cf0855d9fa0a15245be93b85",
+   "activation": {
+    "economy": "passive"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 5
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.sever_body_and_cultivation": {
+   "text_sha256": "bdc8c293204c59c0137c8dfca82435b980477ea344d251980eba2730919eac1f",
+   "activation": {
+    "economy": "passive",
+    "trigger": "Moon-Edged Sentence hits a Condemned target"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.blood_moon_falls_on_the_condemned": {
+   "text_sha256": "fe0079a461a4bbd2537ed389d9678571ede4b26f3e692147c36ecf987a39bac1",
+   "activation": {
+    "economy": "action"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 8
+     }
+    ]
+   ],
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "Saber reach or 60 feet from a floating bound Execution Saber"
+   },
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

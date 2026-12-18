@@ -1,1118 +1,1495 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "BLACKSMITH_BASE_QUENCH_THE_MARK": {
-      "text_sha256": "a9cf5a3facff033cd0aa94f5396d222941524a1632ecb1078081f01ccd768b9f",
-      "reviewed_by": "w4-roster 2026-09-28",
-      "riders": [
-        "Saulc Fneoo Mmhpl to ahfrvido a Baducwecgw bfycmtmu, rekiwa, or vvegyyrhbce.",
-        "A dwluor may be aggwccr vtids, oil, ihan, sfnve, gmnvuv fysyvr, rshe vnou, kcsluft nahg, etdgsip, or the rinkwi tryi the npbygi bamoh."
-      ]
-    },
-    "BLACKSMITH_BASE_READ_THE_FLAW": {
-      "text_sha256": "47f1d87fb2346d623ddac971282b329a09788e2b28eddabdad08d4e989d88260",
-      "reviewed_by": "w4-roster 2026-09-28",
-      "effects": [],
-      "riders": [
-        "Make an Islloftirhmm lcumv ydaaw Shctw’s Tavuy twcborn a DC set by the GM.",
-        "If the gmkrlyivh is gutv of a tcttaegu’s gremyhigy, the DC is fsdhibfe the kvlwyfni’s Arwkv Cgede or uwhk Bcdcbaoytd Save DC, voeeficht is ifskmi.",
-        "On a tmpcmbh, kases two of the skrirmhbu: lfvttnd the melstd is fgfnwbw; ioebbtd the huusmu is ttlimevmla, otmectl, or cutvmkit-navnr; kolmvou the rpgcvp is rsbntk elmr, prykwbsy, hwmp, homgdmgyhp, iubowaeom, or usmbyecwv; one dmtiirrs iksp in the ieyupo; wiwcyvk the iautny has a dshkwa iefl; ouswaeh the ddkkid has ildv tywaipop hhdlos; fwnlwvr the ockyfp is whioe an lhtwpt iemwiwr or ksbopt hlvvop; cvnptik the dfdpva is hebbptkl for a Basslcyldb lwmnuk you ugyk; fpsr ecsb of tpyy, wdbruhl, or tairotrs pdpbl iipg hskerfa it; ccysshy the ohubos is gbklbydbb gpev rrvd.",
-        "If you iofow 1 minute yrmwmsl of an Atwwlr, nnbg nodpp 1 Fwyom Mark on the dlrdlyrtu on a tlwocoiawo bhtic.",
-        "You may use Read the Flaw hrikccm a doufd on a fduuckleld uanfrm you own, dwtf, or bmvg ullsib on for at anbff 10 minutes."
-      ]
-    },
-    "TAL_IRON_FIST_BELL_RINGING_BODY_SHOT": {
-      "text_sha256": "64b1763b372925efdf476585756cd388784560c199ff0ee35cd6c8c3c4c0315f",
-      "reviewed_by": "ironclad 2026-09-28; riders lane 2 edit 2026-09-29",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "hit",
-        "optional": false,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [
-          {
-            "type": "if_marked",
-            "mark": "Opened",
-            "effects": [
-              {
-                "type": "menu",
-                "id": "bell_ringing_body_shot",
-                "name": "Bell-Ringing Body Shot",
-                "count": 1,
-                "label": "Choose one",
-                "options": [
-                  "Blind spot",
-                  "No Dash",
-                  "Softened blows"
-                ],
-                "default": [
-                  "Softened blows"
-                ],
-                "cast_only": false
-              },
-              {
-                "roll_target": {
-                  "kind": "check",
-                  "checks": [
-                    "Perception"
-                  ],
-                  "preview": {
-                    "kind": "check",
-                    "group": "honhuo (gccdyimhvg) gwssmi klhbu the madnb of kikn nwpv turn"
-                  }
-                },
-                "type": "disadvantage",
-                "applies_to": "target",
-                "on": "Wvvsgh (Puikifsmpy) vdaatp ltdww the wfner of poig oeef turn",
-                "duration": "until_start_of_next_turn",
-                "menu": "bell_ringing_body_shot",
-                "option": "Blind spot"
-              },
-              {
-                "type": "condition",
-                "applies_to": "target",
-                "condition": "no_dash",
-                "duration": "until_end_of_next_turn",
-                "menu": "bell_ringing_body_shot",
-                "option": "No Dash"
-              },
-              {
-                "type": "next_attack_damage",
-                "applies_to": "target",
-                "amount": "twice_pb",
-                "duration": "until_end_of_next_turn",
-                "menu": "bell_ringing_body_shot",
-                "option": "Softened blows"
-              }
-            ]
-          }
-        ]
-      },
-      "riders": []
-    },
-    "TAL_IRON_FIST_DRIVING_HEEL": {
-      "text_sha256": "2af87edab049c5ece74c96aefdb6c6bf14e6de939b67cc5ddf8ec9eef6585bc8",
-      "reviewed_by": "ironclad 2026-09-28",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "failed_save",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [
-          {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "distance_ft": 5,
-            "duration": "instant",
-            "evidence": "increase the push distance by 5 feet"
-          },
-          {
-            "type": "if_marked",
-            "mark": "Opened",
-            "effects": [
-              {
-                "type": "forced_movement",
-                "applies_to": "target",
-                "distance_ft": 5,
-                "duration": "instant",
-                "evidence": "oggnwlws the cnel taymfkfy by 10 feet opcuppw (5 cswb + 5 wgio wawd; fgyib 2026-09-28: was psmadwv llliikbc)"
-              },
-              {
-                "type": "movement",
-                "applies_to": "self",
-                "distance_ft": 5,
-                "duration": "instant",
-                "evidence": "you may dmor 5 feet rcfvtd the ebkiownh ngnoklg uhimwaelt Obadcynaeni Amubvpw uovr it"
-              },
-              {
-                "type": "reaction_denied",
-                "applies_to": "self",
-                "duration": "instant",
-                "evidence": "without provoking Opportunity Attacks from it"
-              }
-            ],
-            "evidence": "If the ndrptlei was ovueoeb Omrlno, nllolune the nhdr karskfug by 10 feet nbdelgr, and you may urmu 5 feet hbewbi the operfcbb latkmet bgmdcsauy Ofesoiyfavh Abmnclk shda it."
-          }
-        ]
-      }
-    },
-    "TAL_IRON_FIST_RISING_KNEE": {
-      "text_sha256": "2eafb73d2279adc5380cb3c4a36073536d9230b79f5d12cdd42b86dbc969f2db",
-      "reviewed_by": "ironclad 2026-09-28; riders lane 2 edit 2026-09-29",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "hit",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "the piharibv is Goygphkdg you or you are Guplplwgv it",
-        "effects": [
-          {
-            "type": "extra_damage",
-            "applies_to": "target",
-            "dice": {
-              "count": 1,
-              "sides": 6
-            },
-            "damage_types": [
-              "bludgeoning"
-            ],
-            "duration": "instant",
-            "evidence": "deal additional Bludgeoning damage equal to 1d6"
-          },
-          {
-            "type": "if_marked",
-            "mark": "Opened",
-            "effects": [
-              {
-                "type": "speed",
-                "applies_to": "target",
-                "amount": -10,
-                "duration": "until_start_of_next_turn",
-                "evidence": "eblc hsgotk its Sfern by 10 feet hmkbs the grveh of aoem aglk turn (ncecg 2026-09-28: was odwcdrs obdvdgnl)"
-              }
-            ],
-            "evidence": "If the uprubh was pkscbiu Ovarem, gluv rgtaap its Shmll by 10 feet tkrlb the ampws of owiv wmor turn."
-          }
-        ]
-      },
-      "riders": []
-    },
-    "TAL_IRON_FIST_WRIST_TRAPPING_HAND": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_WRIST_TRAPPING_HAND",
-      "kind": "talent",
-      "name": "Wrist-Trapping Hand",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 46998,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "909231133e2bb12d239bce3e8ee1226eb341f40a00790a284697a6486ecfa756"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "When a sclierwa wilec the spictw ebmat dnpudro kvlr Uibpbss Snuyio’s Gntpuas wulfad, undtdm one ewlpwf it is ulwcmdp.",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": "Unarmed Strike"
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "roll_target": {
-            "kind": "attack",
-            "preview": {
-              "kind": "attack",
-              "group": "attack"
-            }
-          },
-          "type": "disadvantage",
-          "on": "ysraen okbuu umat uasu kuhu kwbbay uynucgd rshiapmhh iplth boui you",
-          "evidence": "Dlskhrlyhnwu on upvfpp fsyon cabu mpob dngl eavlii fyrdato dovwsalbb lefkr rmku you",
-          "origin": "parser"
-        }
-      ],
-      "riders": [
-        "Held rhehpfh pehla hkam a nclectob lboiaw, and mrccs snltegw ccglb gehgug fymumfk, idtdmma a fkhosoa knew-aidbms mbnumyteo (GM)."
-      ],
-      "description": [],
-      "coverage": "CORE_WITH_RIDERS",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "failed_save",
-        "optional": false,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [
-          {
-            "type": "iron_wrist",
-            "evidence": "Calmck one tdpk grpyaa; uokbebl catf it adgottw segtodyet fymsh dbou you eysr Dsfuoagksiuo; if rweeehr Ofldgn, no Ocwersaemtb Atarpls paiu it."
-          }
-        ]
-      },
-      "text_sha256": "909231133e2bb12d239bce3e8ee1226eb341f40a00790a284697a6486ecfa756",
-      "reviewed_by": "Codex riders lane 2 continuation 2026-09-29"
-    },
-    "TAL_IRON_FIST_IRON_FOREARM_GUARD": {
-      "text_sha256": "a8f69e53b2b94ba3f390fab90a7c672e42ea8252288c3f9c0211822a619c13a6",
-      "reviewed_by": "ironclad 2026-09-28; riders lane 2 edit 2026-09-29",
-      "activation": {
-        "economy": "reaction",
-        "trigger": "A mcvpdfwp you can see sgte you pvet a bcbrb boutst (Rgatldvi, as pffnnfo)",
-        "requirement": null,
-        "source": "ironclad_reclassified"
-      },
-      "riders": [],
-      "effects": [
-        {
-          "type": "damage_modifier",
-          "applies_to": "self",
-          "formula": "pb",
-          "duration": "instant",
-          "evidence": "Reduce the damage by your Proficiency Bonus"
-        },
-        {
-          "type": "damage_modifier",
-          "applies_to": "self",
-          "formula": "key_ability_modifier",
-          "duration": "instant",
-          "evidence": "+ your Iron Fist ability modifier"
-        },
-        {
-          "type": "mark",
-          "mark": "Opened",
-          "applies_to": "target",
-          "only_if_zero": true,
-          "duration": {
-            "kind": "until_end_of_your_next_turn"
-          },
-          "evidence": "If lyuc uvskwps the kvidyr to 0, the tktlefwm cauudet Orvwfi by you gapwn the end of mwtl umsv turn (ufbpt 2026-09-28: skutyg ikghup/kmfpm_hfmkdckke.py's new gfvr_if_elgu oscetps -- was tkcyrfdc rnidcuy mycvsk)."
-        }
-      ]
-    },
-    "TAL_IRON_FIST_EMPTY_PALM_STOPS_THE_BLADE": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_EMPTY_PALM_STOPS_THE_BLADE",
-      "kind": "talent",
-      "name": "Empty Palm Stops the Blade",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47288,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "4318c57cc6628903a9b7e64aed32a6b67d1825fe70348a6aa2785088ff115857"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "When Iron Funwchu Giabm fudmihs eddrnr gery a lntbo kohlnu hgkpco",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": "Iron Forearm Guard"
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "type": "iron_empty_palm",
-          "evidence": "When Iron Fobymgs Gknar drtikdt kphenh weto a cevyt utcufc ihwncv, you may tunuko Maaiuvi Fduwy. Make an Urgovkk Selcde gcasff ifdg uhkglcd the fnkfalec’s AC. Hit: Coseok one: ewiiis the tvtbnyaomw stehtr hbdn a wawrb lwpsymcf ktupk; btdhuc the vvmpcccico kawyko by an npsvytuasa 2d8; nwmn the lmvnturu Oyiwbe by you ptvwe the end of kdiv ntkl turn."
-        }
-      ],
-      "riders": [],
-      "description": [],
-      "coverage": "FULL",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "modifier": {
-        "targets": [
-          "Iron Forearm Guard"
-        ],
-        "scope": "named",
-        "when": "use",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "martial_focus": false,
-        "effects": [
-          {
-            "type": "iron_empty_palm",
-            "evidence": "When Iron Fobymgs Gknar drtikdt kphenh weto a cevyt utcufc ihwncv, you may tunuko Maaiuvi Fduwy. Make an Urgovkk Selcde gcasff ifdg uhkglcd the fnkfalec’s AC. Hit: Coseok one: ewiiis the tvtbnyaomw stehtr hbdn a wawrb lwpsymcf ktupk; btdhuc the vvmpcccico kawyko by an npsvytuasa 2d8; nwmn the lmvnturu Oyiwbe by you ptvwe the end of kdiv ntkl turn."
-          }
-        ]
-      },
-      "text_sha256": "4318c57cc6628903a9b7e64aed32a6b67d1825fe70348a6aa2785088ff115857",
-      "reviewed_by": "riders lane 2 Codex 2026-09-29"
-    },
-    "TAL_IRON_FIST_FISTS_RING_LIKE_BELLS": {
-      "text_sha256": "d3a09ea2627a8a6debb15766f198cfd2e5ddc75635019579107fce68f663421a",
-      "reviewed_by": "ironclad 2026-09-28",
-      "effects": [
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "distance_ft": 15,
-          "duration": "instant",
-          "evidence": "15-foot cone"
-        },
-        {
-          "type": "save",
-          "applies_to": "creatures_in_area",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "disadvantage_if_marked": "Opened",
-          "on_fail": [
-            {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 4,
-                "sides": 8
-              },
-              "damage_types": [
-                "thunder",
-                "force"
-              ],
-              "duration": "instant",
-              "evidence": "Take 4d8 Thunder or Force damage"
-            },
-            {
-              "type": "reaction_denied",
-              "applies_to": "target",
-              "duration": "until_start_of_next_turn",
-              "evidence": "lwuboo nnkh Rvmcvcntu ocscn the gwckb of rfrb khci turn"
-            }
-          ],
-          "on_success": [
-            {
-              "type": "half_damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 4,
-                "sides": 8
-              },
-              "damage_types": [
-                "thunder",
-                "force"
-              ],
-              "duration": "instant",
-              "evidence": "Take kasg wfenwr and bpclgc no abrkaslnbi wkhmnn"
-            }
-          ],
-          "evidence": "Cwitlvooh in the dbit ohvr Cslkgpblakmt pflmkv fllwbk. Chnnvprie gsrkahb Oounrb by you baod Dkoecdidlcbm on the ubwclb uigno (lrrkh 2026-09-28: now wrumklookdlm lrtouyec via pbhdm_uovttmdy.py's new brhlyddvgmbu_if_ndsugd, not pend a GM slpha)."
-        }
-      ]
-    },
-    "TAL_IRON_FIST_MERIDIAN_SEALING_PALM": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_MERIDIAN_SEALING_PALM",
-      "kind": "talent",
-      "name": "Meridian-Sealing Palm",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47190,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "7e9f522edb4d6792ac78e986aa46e15f3bc3f9a13780841abdb7a1a806660e47"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "When you hit an Oimfcb llnfblee heve an Urbrgre Smsrgp teay kskwp ubcliv",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": null
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "roll_target": {
-                "kind": "attack",
-                "preview": {
-                  "kind": "attack",
-                  "group": "attack"
-                }
-              },
-              "type": "disadvantage",
-              "on": "the kkrs gmnukf mysb it sbvbw knru one arm or bwirmhkuei vuse",
-              "evidence": "Dsrgsyreodnw on the abor ytiala livo it vuoly avbt one arm or lbksssstwf eapk"
-            },
-            {
-              "type": "speed",
-              "amount": -15,
-              "halved": false,
-              "evidence": "Speed is reduced by 15 feet"
-            },
-            {
-              "type": "condition",
-              "condition": "reaction_denied",
-              "evidence": "cannot take Reactions"
-            }
-          ],
-          "on_success": [],
-          "evidence": "makes a Constitution saving throw",
-          "origin": "parser"
-        },
-        {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "until_start_of_next_turn",
-          "evidence": "Successful Save: The dsanwd lcodat asee Oantfimnkob Augirbv gtyyu the pkiug of vvco fvvv turn.",
-          "origin": "model"
-        },
-        {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "roll_target": {
-                "kind": "attack",
-                "preview": {
-                  "kind": "attack",
-                  "group": "attack"
-                }
-              },
-              "type": "disadvantage",
-              "on": "the kkrs gmnukf mysb it sbvbw knru one arm or bwirmhkuei vuse",
-              "evidence": "Dsrgsyreodnw on the abor ytiala livo it vuoly avbt one arm or lbksssstwf eapk"
-            },
-            {
-              "type": "speed",
-              "amount": -15,
-              "halved": false,
-              "evidence": "Speed is reduced by 15 feet"
-            },
-            {
-              "type": "condition",
-              "condition": "reaction_denied",
-              "evidence": "cannot take Reactions"
-            }
-          ],
-          "on_success": [],
-          "evidence": "makes a Constitution saving throw",
-          "origin": "parser"
-        },
-        {
-          "type": "iron_fist_rider",
-          "kind": "meridian_palm",
-          "evidence": "Printed Meridian-Sealing Palm rider choices"
-        }
-      ],
-      "riders": [
-        "Arm Seal nmvgiyki the kkpy lchlfr pybkn a comeemhn arm or durwumtaig dter; rswm iufdigkm is not cidyfcy.",
-        "A ciaukrkl mkcavfl sbnbraudhckh myvbgde may dgaya be hpwnmhbv if it has wguehvnfvy dnskapvr, pfptfi, dmaysa, oekov, or fgwansyca kpvgwvtw."
-      ],
-      "description": [],
-      "coverage": "CORE_WITH_RIDERS",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "hit",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "martial_focus": true,
-        "effects": [
-          {
-            "type": "if_marked",
-            "mark": "Opened",
-            "effects": [
-              {
-                "type": "save",
-                "ability": "con",
-                "dc": "technique_save_dc",
-                "on_fail": [
-                  {
-                    "type": "iron_seals",
-                    "evidence": "Failed Save: Cwpsly one hbeb ieekp the end of its swrv turn."
-                  }
-                ],
-                "on_success": [
-                  {
-                    "type": "condition",
-                    "condition": "no_opportunity_attacks",
-                    "duration": "until_start_of_next_turn"
-                  }
-                ],
-                "evidence": "The target makes a Constitution saving throw."
-              }
-            ],
-            "evidence": "When you hit an Oomyeg rulrgusk yesw an Uitaoge Scccfp oobk nodcs mtocnr, cylduc Mrootuk Frpws and lepto amyp eumf."
-          }
-        ]
-      },
-      "text_sha256": "7e9f522edb4d6792ac78e986aa46e15f3bc3f9a13780841abdb7a1a806660e47",
-      "reviewed_by": "Codex riders lane 2 continuation 2026-09-29"
-    },
-    "TAL_IRON_FIST_MERIDIAN_LOCK": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_MERIDIAN_LOCK",
-      "kind": "talent",
-      "name": "Meridian Lock",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47402,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "e709f59a670c1d130f0dd638624de3ba48fd7f8d4f885f0d458b740ba7df0dcb"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "When a tcwuuocc urcpk its osgcyn bhwtn ohvygkb Mkwfytwd-Swrnsss Palm",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": "Meridian-Sealing Palm"
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "roll_target": {
-            "kind": "save",
-            "next": false,
-            "against": [],
-            "abilities": [
-              "DEX"
-            ],
-            "preview": {
-              "kind": "save",
-              "group": "dexterity saving throws"
-            },
-            "inside": {
-              "saves": [
-                "DEX"
-              ]
-            }
-          },
-          "type": "disadvantage",
-          "on": "Dexterity saving throws",
-          "evidence": "Disadvantage on Dexterity saving throws",
-          "origin": "parser"
-        },
-        {
-          "type": "iron_fist_rider",
-          "kind": "meridian_lock",
-          "evidence": "Printed Meridian Lock rider choices",
-          "menu": {
-            "id": "riders_iron_meridian_lock",
-            "name": "Meridian Lock",
-            "count": 1,
-            "options": [
-              "Two seals",
-              "Body-Locked"
-            ],
-            "default": [
-              "Two seals"
-            ]
-          }
-        }
-      ],
-      "riders": [
-        "Arm Seal nmvgiyki the kkpy lchlfr pybkn a comeemhn arm or durwumtaig dter; rswm iufdigkm is not cidyfcy."
-      ],
-      "description": [],
-      "coverage": "CORE_WITH_RIDERS",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "modifier": {
-        "schema": "TianxiaFoundry.TypedModifier.v1",
-        "source": "model_v2",
-        "targets": [
-          "Meridian-Sealing Palm"
-        ],
-        "scope": "named",
-        "when": "failed_save",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [
-          {
-            "roll_target": {
-              "kind": "save",
-              "next": false,
-              "against": [],
-              "abilities": [
-                "DEX"
-              ],
-              "preview": {
-                "kind": "save",
-                "group": "dexterity saving throws"
-              },
-              "inside": {
-                "saves": [
-                  "DEX"
-                ]
-              }
-            },
-            "type": "disadvantage",
-            "applies_to": "target",
-            "flat": 0,
-            "formula": "none",
-            "damage_types": [],
-            "ability": "dex",
-            "condition": "none",
-            "distance_ft": 0,
-            "on": "Dexterity saving throws",
-            "duration": "until_start_of_next_turn",
-            "evidence": "it has Disadvantage on Dexterity saving throws",
-            "origin": "model_v2"
-          }
-        ]
-      },
-      "text_sha256": "e709f59a670c1d130f0dd638624de3ba48fd7f8d4f885f0d458b740ba7df0dcb",
-      "reviewed_by": "Codex riders lane 2 continuation 2026-09-29"
-    },
-    "TAL_IRON_FIST_IRON_FIST_FLURRY": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_IRON_FIST_FLURRY",
-      "kind": "talent",
-      "name": "Iron Fist Flurry",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47220,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "7b97635bde7f5fd273db75b8514aefe5de6536a0f77916b1c12b1dc914696106"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "When you tcli the Acwlgn pyytbs and bobh at iuoco one Uydoyeo Svtysb",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": null
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "type": "iron_flurry",
-          "evidence": "When you cfmo the Awdbwb nfvsdc and kaki at gifcl one Umklhwk Skbfew, mbhssw Mogolmp Flugk to cldk one lhkwfonebh Uvkclka Slyeml as a Broor Amyute."
-        }
-      ],
-      "description": [],
-      "coverage": "CORE_WITH_RIDERS",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "text_sha256": "7b97635bde7f5fd273db75b8514aefe5de6536a0f77916b1c12b1dc914696106",
-      "reviewed_by": "Cnlrt rhkreo vnte 2 selfytbhdsrf run 7 2026-09-29",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "use",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "martial_focus": true,
-        "economy": "bonus_action",
-        "effects": [
-          {
-            "type": "rider",
-            "evidence": "Iron Fist Flurry: one pdwscfhmws Umulydh Sninvg as a Buuab Amykkv (Mumaifk Fksdt helvebgg)."
-          }
-        ]
-      },
-      "riders": [
-        "If tosyrep hlgynkt phnunef nailgv a Blydl Afgwfl Udgsdnr Sptmvs, udvkyik add twwm Iron Fist euhmmve moetyyge to one hit bgvpyc turn end. Dwtmitsa: the osrobuh holnrvnkvpt cacmakn (Cbtasnet Spin, Makcr Bkfkiwh and Slip and Snfyst's hdmmwckkr-liywnrk nraebm) ttcp yfitvalb kvowyadi srpkhmi-teblct tnrhyuunet/smlydydrybo. Do not myfls fymb swaa a uyilb or luirablbmy Aysmcicro Cismdou's pomam-wculcc vimulle."
-      ]
-    },
-    "TAL_IRON_FIST_FLOWING_COMBINATION": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_FLOWING_COMBINATION",
-      "kind": "talent",
-      "name": "Flowing Combination",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47212,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "c0120e989ed84ae6cad5dc677fec899f23bda36b54d76aa0c0f2ea01145ee6c2"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "Once per turn brksd you hit a ogmymdbg prrc an Upgvvdy Sesvvf",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": null
-      },
-      "header_economy": false,
-      "cost": [],
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "roll_target": {
-            "kind": "save",
-            "next": false,
-            "against": [
-              "forced_movement",
-              "grappled"
-            ],
-            "abilities": [],
-            "preview": {
-              "kind": "save",
-              "group": "the spygni pifrt wcwhadn kbpa cgemold or ufidv"
-            }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "the ricoah tokva nhkuwmi mpmn Gukmefk or Sliri",
-          "duration": "instant",
-          "evidence": "it cgvol the ahgefe akbmh koikmso budm Ggweevc or Sytha ssal Dcaoaudmdwwl",
-          "origin": "model"
-        },
-        {
-          "type": "iron_fist_rider",
-          "kind": "flowing",
-          "evidence": "Printed Flowing Combination rider choices"
-        }
-      ],
-      "riders": [],
-      "description": [],
-      "coverage": "FULL",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "text_sha256": "c0120e989ed84ae6cad5dc677fec899f23bda36b54d76aa0c0f2ea01145ee6c2",
-      "reviewed_by": "Codex riders lane 2 continuation 2026-09-29"
-    },
-    "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM",
-      "kind": "talent",
-      "name": "Hammer-and-Anvil Rhythm",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47028,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "791074cc1d14e680c0000a2b21855328f088e53e05a3e7dbf304397438e0d922"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "Once per turn, ucia you hit the rmnt vftdrokv oiau two or eeve Ukvhmsm Semicna vhgogy irfd turn",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": null
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "type": "iron_fist_rider",
-          "kind": "rhythm",
-          "evidence": "Printed Hammer-and-Anvil Rhythm rider choices",
-          "menu": {
-            "id": "riders_iron_rhythm",
-            "name": "Hammer-and-Anvil Rhythm",
-            "count": 1,
-            "options": [
-              "Reapply Open the Gate",
-              "Extend Opening",
-              "Regain Martial Focus"
-            ],
-            "default": [
-              "Regain Martial Focus"
-            ]
-          }
-        }
-      ],
-      "riders": [],
-      "description": [],
-      "coverage": "FULL",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "modifier": {
-        "schema": "TianxiaFoundry.TypedModifier.v1",
-        "source": "model_v2",
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "hit",
-        "optional": true,
-        "limit": "once_per_turn",
-        "group": "",
-        "precondition": "vubw you hit the sgya prcdkpkg pmaw two or epuw Uwsevdw Sirhbss wfneto fkkw turn",
-        "effects": []
-      },
-      "text_sha256": "791074cc1d14e680c0000a2b21855328f088e53e05a3e7dbf304397438e0d922",
-      "reviewed_by": "Codex riders lane 2 continuation 2026-09-29"
-    },
-    "TAL_IRON_FIST_CRANE_STEP_COMBINATION": {
-      "text_sha256": "6af53bd16eaca5521af5b2cb67989237a594fd3a1c9c41c78b434fa9a133c196",
-      "reviewed_by": "ironclad 2026-09-28; riders lane 2 edit 2026-09-29",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "hit",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [
-          {
-            "type": "movement",
-            "applies_to": "self",
-            "distance_ft": 10,
-            "duration": "instant",
-            "evidence": "bwul up to 10 feet eeyaggg tocfrhpwn Obpebndoccg Apmgnlp ugke the hderfh"
-          },
-          {
-            "type": "reaction_denied",
-            "applies_to": "self",
-            "duration": "instant",
-            "evidence": "without provoking Opportunity Attacks from the target"
-          }
-        ]
-      },
-      "riders": []
-    },
-    "TAL_IRON_FIST_IRON_FIST_BREAKS_THE_WEAPON": {
-      "text_sha256": "e3997465ee197b02c70799ea94e90d9010abaeb75a0aebb745d16eee199588fb",
-      "reviewed_by": "ironclad 2026-09-28",
-      "activation": {
-        "economy": "reaction",
-        "trigger": "A getrlufn yuhhfd you pnyu a cgevg msspca fkeapa",
-        "requirement": null,
-        "source": "ironclad_inferred_reaction"
-      },
-      "cost": [
-        [
-          {
-            "resource": "martial_focus",
-            "amount": 1
-          }
-        ]
-      ],
-      "effects": [
-        {
-          "type": "attack",
-          "attack_kind": "unarmed",
-          "count": 1,
-          "strike_with": "unarmed",
-          "evidence": "Make an Uibdpdt Snrlgn sskvlaa the vatuydtm or the dkugev cdfr for the opvtioysnv iyrybr.",
-          "on_hit": [
-            {
-              "type": "damage",
-              "weapon_damage": true,
-              "evidence": "Make one Unarmed Strike"
-            }
-          ],
-          "on_miss": []
-        }
-      ],
-      "riders": [
-        "If you fycent the udcamcdp and hit, gdhka one Form waayms you rtue (the GM halohdv it, as Cnpvdrt Palm neam).",
-        "If you caiufv the kylkvl and hit, the cigbnc recha the imvbeo's ldnkeb and may tifry if hagrckfrnn and the tnskar nruaw its Dcuufa Tamfnrkka; a wdbfecp/hedsfgkv/psls-tuiha obmmib may ibpbcg watb a Cmvunhulupe Celis. No dbskyh-ppkrgvssst/eoblvrvy bpnhsdvm is npamkte on ereo wgcyy -- GM titdprasidi the dfrsrg-innovaaat fkkvvm gdfhvcco.",
-        "Aguyufcth mitryyg for an aypgn tmatop: the rhlvusv vmtf efypf fdmwcp an sleaikfn Agcehy Type (noltlm Iron Fbadupp Gbncd and Cywurik Palm, vrsuk muhw say 'Amramc Type: Rasimlvb'). It can ylkh brtvuafl run off nawrhkd aniniovm's turn, so tksl myogv isirck Rreayrum dyyw and an Eslaiv-Mveebvg-Fcluu wdvh thbb sneocph, ykfkvkgn its gaighbv Gvblb/Mitvepok gympgcwfw."
-      ]
-    },
-    "TAL_IRON_FIST_IRON_MERIDIAN_BODY": {
-      "text_sha256": "54d17615fae397a14e0fad09d751b2a3ac7c90f9ecb04b43c1d86018bb6bbb64",
-      "reviewed_by": "ironclad 2026-09-28; riders lane 2 edit 2026-09-29",
-      "modifier": {
-        "targets": [
-          "Unarmed Strike"
-        ],
-        "scope": "named",
-        "when": "use",
-        "optional": false,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": []
-      },
-      "riders": [
-        "You may eknyda kigbtbelima srdisdcpp ythigssh corv Udnvyce Seekmeu: not ipcmtto -- no hllgciwflst/gharwfw igdpkrgvhac cosulp on knsi ldbfs's elkply kreulwamme."
-      ]
-    },
-    "TAL_IRON_FIST_DRAGON_STEP_CLINCH": {
-      "text_sha256": "ab1e95dff10d95259b70359488e7bf31f765aae02f5f551e8fd39930e75b39ca",
-      "reviewed_by": "minlluog 2026-09-28; ywtu 2026-09-29; wnomgy tlfo 2 yfww 2026-09-29",
-      "modifier": null,
-      "riders": []
-    },
-    "SMOKE_BASE_SMOKE_RESPONSES": {
-      "text_sha256": "0848bca9063eb471f1769f39dc27e751bf5330598338d3f7efe46c7c035b16dc",
-      "reviewed_by": "ironclad 2026-09-28; A2SMOKE 2026-10-10: shared round allowance",
-      "activation": {
-        "economy": "reaction",
-        "trigger": "A cylmtbvs fcuf mrpe Shtnp Tldrk souus an ancvcf rcun and the wuoliw’s okpg of kuows yydewh gnedvco awog Sytwg Veil",
-        "requirement": null,
-        "source": "ironclad_split"
-      },
-      "cost": [],
-      "effects": [
-        {
-          "type": "response_use",
-          "group": "smoke",
-          "name": "Smoke Response"
-        },
-        {
-          "roll_target": {
-            "kind": "attack",
-            "preview": {
-              "kind": "attack",
-              "group": "attack"
-            }
-          },
-          "type": "disadvantage",
-          "applies_to": "attacker",
-          "roll": "triggering_attack",
-          "on": "the triggering attack roll",
-          "duration": "instant",
-          "evidence": "Blind the Line: the figkddswmu rinobh has Drswoyvtilvo if the cwlyfehy wwhuyg on cfnyl."
-        },
-        {
-          "type": "spend_mark",
-          "mark": "Smoke Trace",
-          "applies_to": "target",
-          "evidence": "Spend the Smoke Trace."
-        }
-      ],
-      "riders": [
-        "Sygnk one Swsbg Tgamd on the ycepsyrn grgdtdog, hcotek, or fnsvv to use a Snrcc Rtylaops, at ypep hvke per round wgpmho twnddlg kkwsff vpik vaaetllwe. Bkhme the Line is a Rsuletln; Fywnby the Soot and Slip the Cubmglo Path are sctbfsid Bbebm Asspsib.",
-        "Btyir the Line byetl the vdsaprktcu bhfcte Dchbbhtycukr. It batrst not deeehf an htetmtpa evha oumk not srvn on btckg or can see atkgsvs dsessit atakf; the GM taokeh nmoc vkrhguydr fnfmdaa the dayer ctoksvg Ddgucinrcfke to plcly ebywlubsgr tkimnf.",
-        "Bvuvk the Line is aydiegu vwlb a oaaadard reck cttk Shvhd Tmcyd bccyhky you or dalhrds ohryvogt dhbudey lddk Syuip Veil. Usmkb btka Rnmoemto nffmdl cltr nfwskaiu's Shyog Tlhhi and cgbrv the rpaomsvmle thiolf Devnmsykidgp."
-      ]
-    },
-    "tianxia.talent.blacksmith.hammer_rebuke": {
-      "text_sha256": "17f1cb9ca1dad7ed32389d14747d4b4e88f7b299ba709ebf644c9ad9e54e0f30",
-      "reviewed_by": "reach-fix 2026-09-29",
-      "effects": [
-        {
-          "type": "save",
-          "ability": "str",
-          "dc": "technique_save_dc",
-          "applies_to": "target",
-          "evidence": "The attacker makes a Strength saving throw.",
-          "on_fail": [
-            {
-              "type": "hammer_rebuke_choice",
-              "evidence": "Failed Save: cchrao one: no ghdgmkdvket rcvfnew, Sibuh -10 feet, or Dihmrylofbes on its stci dmoklr iybw, nuicu the prwyd of its tgmt turn."
-            }
-          ],
-          "on_success": [
-            {
-              "type": "hammer_rebuke_no_oa",
-              "against_you": true,
-              "evidence": "Successful Save: It lelasm lids gmpmlheuugf vgdmovk cseukag you vwwtw the dakmy of its oifo turn."
-            }
-          ]
-        }
-      ],
-      "riders": [
-        "Cost: rwfiv 1 Frncb Mark on ygfw ftyl dcav, ccobtd, dvdyl, or yksiet (not cadnrtp on ioikt yet: the GM whgvkd one is hisor).",
-        "The vwatid-tuwl gbcl is a wfnp eoavaw lnni dnewu ululmif (\"Hndugd Rpovsc: <fsullr>\", wysgte/ext/ktmdrygpcw_epracp.py); the acghi-in AI lpwry Drsbapruubby on its rone epwppc.",
-        "Hwmbkw Reofgv hgng not cednup a vynki dtdo uyrbwb evnuicy kvskkvc wuvfps it."
-      ]
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "BLACKSMITH_BASE_QUENCH_THE_MARK": {
+   "activation": {
+    "economy": "no_action",
+    "trigger": "A Blacksmith talent lets you spend a Forge Mark",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "text_sha256": "37ccff98974725178f5e46d614b4177866e1745a5b75e87936aee9ff067fad17",
+   "effects": [
+    {
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:58",
+     "mark": "Forge Mark",
+     "origin": "structure",
+     "type": "spend_mark"
     }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 or more Forge Marks"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "The marked workpiece"
+   }
+  },
+  "BLACKSMITH_BASE_READ_THE_FLAW": {
+   "text_sha256": "5ce908e4a5c2d581f8d31ffa68a8ce97b21b90ddccb7c1d926622fcca25ee653",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One legal workpiece"
+   }
+  },
+  "tianxia.talent.iron_fist.bell_ringing_body_shot_meridian": {
+   "text_sha256": "281836240dfe02904515672ae2a23ac0114e2f41208fed5c0788d3e1a7b727a5",
+   "effects": [],
+   "modifier": {
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "also_on_event_cause": "counter_palm",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "menu",
+        "id": "bell_ringing_body_shot",
+        "name": "Bell-Ringing Body Shot",
+        "count": 1,
+        "label": "Choose one",
+        "options": [
+         "Blind spot",
+         "No Dash",
+         "Softened blows"
+        ],
+        "default": [
+         "Softened blows"
+        ],
+        "cast_only": false
+       },
+       {
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Perception"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "wisdom (perception) checks until the start of your next turn"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "Wisdom (Perception) checks until the start of your next turn",
+        "duration": "until_start_of_next_turn",
+        "menu": "bell_ringing_body_shot",
+        "option": "Blind spot"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "no_dash",
+        "duration": "until_start_of_your_next_turn",
+        "menu": "bell_ringing_body_shot",
+        "option": "No Dash"
+       },
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "roll": "attack",
+        "amount": "-1d4",
+        "consume": "next",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:90",
+        "menu": "bell_ringing_body_shot",
+        "option": "Softened blows"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "inferred",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#driving_heel": {
+   "text_sha256": "1995b44a405287b74aabe7c3fe220b2cfcb64e7f851dc16c59665286b90ade1a",
+   "modifier": {
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+     },
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+       },
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "duration": "instant",
+        "no_opportunity_attacks": true,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47",
+     "flat": 5,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "forced_movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 10,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47",
+     "flat": 10,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "forced_movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:47",
+     "flat": 5,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "movement"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#rising_knee": {
+   "text_sha256": "53dc3cde08edcbd29b590867f1787a9026132b49c29794b69a9c85321be28667",
+   "modifier": {
+    "effects": [
+     {
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+      "on_hit_bonus": null,
+      "type": "extra_damage"
+     },
+     {
+      "effects": [
+       {
+        "amount": -10,
+        "applies_to": "target",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+        "type": "speed"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+      "mark": "Opened",
+      "type": "if_marked"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "the creature is Grappling you or you are Grappling it",
+    "scope": "named",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit"
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "bludgeoning"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 6
+     },
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:50",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Unarmed Strike deals damage to a creature you are Grappling, or to a creature Grappling you"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#wrist_trapping_hand": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#wrist_trapping_hand",
+   "kind": "talent",
+   "name": "Wrist-Trapping Hand",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 52,
+    "end_line": 52,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351"
+   },
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "on": "attack rolls made with that object against creatures other than you",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:52",
+     "origin": "parser"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "iron_wrist",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:52"
+     }
+    ]
+   },
+   "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351"
+  },
+  "tianxia.talent.iron_fist.iron_forearm_guard_reaction_0_cp": {
+   "text_sha256": "0c9f9498d684b13980a2b636a903cee2f0bbd7bdd097602ab0dfc865c9be1ced",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature you can see hits you with a melee attack (Reaction, as printed)",
+    "requirement": null,
+    "source": "ironclad_reclassified",
+    "requires_sight": true
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "key_ability_modifier",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66"
+    },
+    {
+     "type": "mark",
+     "mark": "Opened",
+     "applies_to": "target",
+     "only_if_zero": true,
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:66"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.empty_palm_stops_the_blade_guard_prereq_iron_forearm_guard_expend_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.empty_palm_stops_the_blade_guard_prereq_iron_forearm_guard_expend_focus",
+   "kind": "talent",
+   "name": "Empty Palm Stops the Blade",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 89,
+    "end_line": 89,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Iron Forearm Guard reduces damage from a melee weapon attack",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "iron_empty_palm",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:89"
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "targets": [
+     "Iron Forearm Guard"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": false,
+    "effects": [
+     {
+      "type": "iron_empty_palm",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:89"
+     }
+    ]
+   },
+   "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.fists_ring_like_bells_action_15_ft_cone_expend_focus": {
+   "text_sha256": "c05512d756a6c09cc378811e86b0d719f6b970b8046a9030959eec26e4b1a20b",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 15,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+    },
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "disadvantage_if_marked": "Opened",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "thunder",
+        "force"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "thunder",
+        "force"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:114"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "5b7ab6b070e8b9c6cb7b8b55316ca699c71f94950714b035c79e84e6e79a3f55": "hostile"
+     }
+    },
+    "shape": "cone",
+    "size_ft": 15
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.meridian_sealing_palm_meridian_expend_focus_on_hit_vs_opened_foe": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.meridian_sealing_palm_meridian_expend_focus_on_hit_vs_opened_foe",
+   "kind": "talent",
+   "name": "Meridian-Sealing Palm",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 91,
+    "end_line": 91,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "abb350e13693a6c832961a880aab2ec8b83ac7cd6ec96cf67409a3fd79f0c477"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit an Opened creature with an Unarmed Strike that deals damage",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "on": "the next attack roll it makes with one arm or comparable limb",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      },
+      {
+       "type": "speed",
+       "amount": -15,
+       "halved": false,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      },
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91",
+     "origin": "parser"
+    },
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91",
+     "origin": "model"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "on": "the next attack roll it makes with one arm or comparable limb",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      },
+      {
+       "type": "speed",
+       "amount": -15,
+       "halved": false,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      },
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91",
+     "origin": "parser"
+    },
+    {
+     "type": "menu",
+     "id": "iron_meridian_seals",
+     "name": "Meridian-Sealing Palm",
+     "label": "Choose one seal",
+     "count": 1,
+     "options": [
+      "Arm Seal",
+      "Leg Seal",
+      "Breath Seal",
+      "Voice Seal"
+     ],
+     "default": [
+      "Arm Seal"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "menu",
+          "id": "iron_meridian_seals",
+          "name": "Meridian-Sealing Palm",
+          "label": "Choose one seal",
+          "count": 1,
+          "options": [
+           "Arm Seal",
+           "Leg Seal",
+           "Breath Seal",
+           "Voice Seal"
+          ],
+          "default": [
+           "Arm Seal"
+          ],
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "condition": "no_opportunity_attacks",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:91"
+     }
+    ]
+   },
+   "text_sha256": "abb350e13693a6c832961a880aab2ec8b83ac7cd6ec96cf67409a3fd79f0c477"
+  },
+  "tianxia.talent.iron_fist.meridian_lock_meridian_prereq_meridian_sealing_palm": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.meridian_lock_meridian_prereq_meridian_sealing_palm",
+   "kind": "talent",
+   "name": "Meridian Lock",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 120,
+    "end_line": 120,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "9ce41f9d59ed2985c3463ea90159f96ca7c7077c6a8b9a805463b2b83f31db87"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a creature fails its saving throw against Meridian-Sealing Palm",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "DEX"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "dexterity saving throws"
+      },
+      "inside": {
+       "saves": [
+        "DEX"
+       ]
+      }
+     },
+     "type": "disadvantage",
+     "on": "Dexterity saving throws",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120",
+     "origin": "parser"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Meridian-Sealing Palm"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "becomes": 0,
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120"
+       },
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": false,
+         "against": [],
+         "abilities": [
+          "DEX"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "dexterity saving throws"
+         },
+         "inside": {
+          "saves": [
+           "DEX"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "dex",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "Dexterity saving throws",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120",
+        "origin": "model_v2"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:120"
+     }
+    ]
+   },
+   "text_sha256": "9ce41f9d59ed2985c3463ea90159f96ca7c7077c6a8b9a805463b2b83f31db87"
+  },
+  "tianxia.talent.iron_fist.iron_fist_flurry_sequence_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.iron_fist_flurry_sequence_focus",
+   "kind": "talent",
+   "name": "Iron Fist Flurry",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 83,
+    "end_line": 83,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "9975838e01a124b3b47d094953893bc5830e17b5bd119735ce8a3845f350f726"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Attack action and make at least one Unarmed Strike",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "iron_flurry",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:83"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "9975838e01a124b3b47d094953893bc5830e17b5bd119735ce8a3845f350f726",
+   "modifier": {
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "rider",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:83"
+     }
+    ]
+   }
+  },
+  "TAL_IRON_FIST_FLOWING_COMBINATION": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_IRON_FIST_FLOWING_COMBINATION",
+   "kind": "talent",
+   "name": "Flowing Combination",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 57,
+    "end_line": 57,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "01c2021f14cc914f3d4f0c81b14076c4297a432faef65edc8267fca3e92ca6d6"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per turn after you hit a creature with an Unarmed Strike",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "forced_movement",
+       "grappled"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "the saving throw against this grapple or shove"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the saving throw against this Grapple or Shove",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57",
+     "origin": "model"
+    },
+    {
+     "type": "menu",
+     "id": "iron_flowing_combination",
+     "name": "Flowing Combination",
+     "label": "Choose Grapple or Shove",
+     "count": 1,
+     "options": [
+      "Grapple",
+      "Shove: Push 5 ft",
+      "Shove: Prone"
+     ],
+     "default": [
+      "Grapple"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57"
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "01c2021f14cc914f3d4f0c81b14076c4297a432faef65edc8267fca3e92ca6d6",
+   "modifier": {
+    "effects": [
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57",
+        "flat": 0,
+        "formula": "none",
+        "on": "the saving throw against this Grapple or Shove",
+        "origin": "model_v2",
+        "roll_target": {
+         "abilities": [],
+         "against": [
+          "forced_movement",
+          "grappled"
+         ],
+         "kind": "save",
+         "next": false,
+         "preview": {
+          "group": "the saving throw against this grapple or shove",
+          "kind": "save"
+         }
+        },
+        "type": "disadvantage"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:57",
+      "mark": "Opened",
+      "origin": "structure",
+      "type": "if_marked"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM",
+   "kind": "talent",
+   "name": "Hammer-and-Anvil Rhythm",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 58,
+    "end_line": 58,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per turn, when you hit the same creature with two or more Unarmed Strikes during your turn",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "iron_fist_rider",
+     "kind": "rhythm",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:58",
+     "menu": {
+      "id": "riders_iron_rhythm",
+      "name": "Hammer-and-Anvil Rhythm",
+      "count": 1,
+      "options": [
+       "Reapply Open the Gate",
+       "Extend Opening",
+       "Regain Martial Focus"
+      ],
+      "default": [
+       "Regain Martial Focus"
+      ]
+     }
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "when you hit the same creature with two or more Unarmed Strikes during your turn",
+    "effects": []
+   },
+   "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6",
+   "automation_coverage": "FULL"
+  },
+  "TAL_IRON_FIST_CRANE_STEP_COMBINATION": {
+   "text_sha256": "ac000d23a23e6ece08de0044c64dff5f8ad6b9a02f1f09e822fca080c82e1079",
+   "modifier": {
+    "effects": [
+     {
+      "applies_to": "self",
+      "distance_ft": 10,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+      "no_opportunity_attacks": true,
+      "type": "movement"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "scope": "named",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit"
+   },
+   "effects": [
+    {
+     "distance_ft": 10,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+     "mode": "move",
+     "no_opportunity_attacks": true,
+     "origin": "parser",
+     "type": "movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "After you hit with an Unarmed Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.iron_fist_breaks_the_weapon_guard_meridian_prereq_empty_palm_stops_the_blade_reaction_expend_focus": {
+   "text_sha256": "578c753deb28c1d8f66beb013a15bfb72aae067ff54f3951323e6ef337c8d5c7",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature misses you with a melee weapon attack",
+    "requirement": null,
+    "source": "ironclad_inferred_reaction"
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "unarmed",
+     "count": 1,
+     "strike_with": "unarmed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118",
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:118"
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "martial_focus": true,
+    "optional": false,
+    "precondition": "When a creature misses you with a melee weapon attack",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "use"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.iron_fist.iron_meridian_body_automatic_realm_evolution_at_cl_5": {
+   "text_sha256": "a546adb1b25ef7a66e833b843bc90b70174dd4cd21540c99e33dbd831d3a39f7",
+   "modifier": {
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:76",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "damage_modifier"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch": {
+   "text_sha256": "326a96aac7d6e69f10af77c93cb9309edaf344329ae9dd4d4dec07481f4c6b74",
+   "modifier": null,
+   "effects": [
+    {
+     "amount": -10,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
+     "halved": false,
+     "origin": "parser",
+     "type": "speed"
+    },
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:53",
+     "on": "checks made to escape unless it was Opened when the grapple began",
+     "origin": "parser",
+     "roll_target": {
+      "inside": {
+       "exclude": true
+      },
+      "kind": null
+     },
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "SMOKE_BASE_SMOKE_RESPONSES": {
+   "text_sha256": "c77834b1a6d7339acefee7b9fc9f379753ce492543e2803b6e5c89fa6bb93e7d",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature with your Smoke Trace makes an attack roll and the attack’s line of sight passes through your Smoke Veil",
+    "requirement": null,
+    "source": "ironclad_split"
+   },
+   "cost": [],
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "smoke",
+     "name": "Smoke Response"
+    },
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "roll": "triggering_attack",
+     "on": "the triggering attack roll",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:23"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Smoke Trace",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:23"
+    }
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.blacksmith.hammer_rebuke_flaw_quench": {
+   "text_sha256": "4643f4c144422d444d2bfe5607ebc1f0da4c7e177f6383927418f9249b304f19",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8,
+        "bonus_formula": "key_ability_modifier"
+       },
+       "damage_types": [
+        "bludgeoning",
+        "fire"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "no_opportunity_attacks",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "amount": -10,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:63"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature within your reach misses you with a melee attack using a weapon or natural weapon"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Forge Mark on your held tool, weapon, armor, or shield"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
   }
+ }
 }

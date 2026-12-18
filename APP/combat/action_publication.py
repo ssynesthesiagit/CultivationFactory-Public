@@ -7,31 +7,32 @@ import re
 
 
 def grant_heading(record, text, mechanics):
-    """A grant-only parent with separately typed child headings is not an action."""
+    """A grant-only parent with separately typed child headings is not an action.
+
+    Children are the headings deeper than the parent heading (old ``####``
+    children under ``###``, Bible ``###`` children under ``##``); every child
+    heading must name a separately typed sibling in the same aspect.
+    """
     if record.get('effects') or record.get('riders') or record.get('options'):
         return False
-    parts = re.split(r'^####\s+', text or '', flags=re.MULTILINE)
-    if len(parts) < 2:
+    headings = [(len(m[1]), m[2].strip()) for m in re.finditer(r'(?m)^(#{2,6})\s+(.+)$', text or '')]
+    if len(headings) < 2:
         return False
-    intro = re.sub(r'^###\s+[^\n]+\n?', '', parts[0]).strip()
-    if not re.fullmatch(r'When you learn [^\n]+, gain [^\n]+\.', intro):
+    parent_level = headings[0][0]
+    children = [title for level, title in headings[1:] if level > parent_level]
+    if not children:
         return False
     names = {row.get('name') for key, row in mechanics.items()
-             if key != record.get('mechanic_id') and row.get('sphere_id') == record.get('sphere_id')}
-    children = [part.splitlines()[0].strip() for part in parts[1:]]
-    return all(name in names and name in intro for name in children)
+             if key != record.get('mechanic_id') and row.get('aspect_id') == record.get('aspect_id')}
+    return all(name in names for name in children)
 
 
 def has_resolution(action, statuses, info):
-    """Keep executable rows, reviewed manual rules, and explicit plug-in claims.
+    """Keep executable rows and reviewed manual rules.
 
 The compiler calls this after all action transforms. Automatically copied
 gm_text alone is not a claim: every empty row used to receive that text.
 """
-    # A compile_action plug-in may mark a generic row it replaces. Do not
-    # publish the duplicate to either the fight or the character sheet.
-    if action.parameters.get('replaced_by_plugin'):
-        return False
     if action.resolution_kind != 'TYPED':
         return True
     typed = action.parameters.get('typed') or {}
@@ -42,7 +43,4 @@ gm_text alone is not a claim: every empty row used to receive that text.
         return True
     if (statuses.get(source) or {}).get('status') == 'table':
         return True
-    if action.parameters.get('gm_only') or action.parameters.get('manual'):
-        return True
-    from . import ext
-    return any(reply is True for reply in ext.run_strict('empty_action_implemented', action, info))
+    return bool(action.parameters.get('gm_only') or action.parameters.get('manual'))

@@ -1,0 +1,55 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_DREAM_DREAM_WARD": {
+   "text_sha256": "de007e02e39086e2aeff55b4f9764ea5b66e0d3089b4ae68e05875d4b792d225",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "allies": true,
+      "conditions": [
+       "charmed",
+       "frightened"
+      ],
+      "includes_self": true,
+      "kind": "creature_d20",
+      "range_ft": 30,
+      "rolls": [
+       "save"
+      ]
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": true,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

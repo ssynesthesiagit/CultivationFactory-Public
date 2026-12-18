@@ -3,4 +3,4 @@
 Historical evidence may retain older hashes; operative services import these values.
 """
 GM_SCREEN_FILENAME = "HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
-GM_SCREEN_SHA256 = "c7e5b4e32ff27808a3caa03d56105910620b578bc80d8f0b1c117d52919903b4"
+GM_SCREEN_SHA256 = "44fed32e03375bcd81fef1d9c4d050894293f0de2c14f082fab6b7171b69a522"

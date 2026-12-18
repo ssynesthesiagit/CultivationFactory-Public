@@ -5,7 +5,7 @@ import pytest
 
 from app.core import FoundryError
 from combat import table_advance as ta, table_levelup as lu
-from non_sphere_authority import foundation_mechanics as fm
+from non_aspect_authority import foundation_mechanics as fm
 from tests.grow5_support import PID, QI, BODY, TALENTS, service, choices, _reach, _add_payload, baseline, install
 
 ANCHOR = "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR"
@@ -56,7 +56,7 @@ def test_acquire_stage_preview_commit_cold_reload_sheet_combat_and_undo(tmp_path
     cold = service(tmp_path)
     assert cold.combat._factory_owner_sheet(PID) == preview
     # The combat sheet exposes the same stage and pool to the existing compiler.
-    from non_sphere_authority.foundation_features import features_for_stage
+    from non_aspect_authority.foundation_features import features_for_stage
     assert features_for_stage(foundation["foundation_id"], foundation["stage"])
     before = deepcopy(preview)
     cold.level_up(PID, pick(cold.advancement(PID), 4))

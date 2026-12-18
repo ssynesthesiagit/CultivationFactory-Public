@@ -1,6 +1,6 @@
 """The public event cursor is shared by manual and automatic commit writers."""
 from combat.tabletop_service import TabletopService
-from tests.test_lock2_persistence import act, table_match
+from tests.lock2_support import act, table_match
 
 
 def assert_sequences(response, after):

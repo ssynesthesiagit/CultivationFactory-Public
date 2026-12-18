@@ -3,17 +3,26 @@ import json
 
 import pytest
 
-from combat import area_knowledge, area_safety, senses, target_knowledge
+from combat import area_knowledge, area_safety, candidate_knowledge, placement_menu, senses, target_knowledge
 from combat.gate2_runtime_models import Position
+from combat.gate4_context import build_decision_context
+from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.placement_support import PLACEMENT_SQUARE, square_of
 from tests.h1_support import ROOT
 from tests.r10_fixup_support import cast_sender, commit
 from tests.test_hidden_targeting import hidden_fight, LEFT, RIGHT
-from tests.test_sol142_area_knowledge import area_context
 
 FIRE = 'FIRE_TAL_FIREBALL_ART'
+
+
+def area_context(engine, ability):
+    # Verbatim from tests/test_sol142_area_knowledge.py, slated for deletion
+    # in the ruthless test cut; this file is its only importer.
+    policy, _ = PolicyLibrary(ROOT).for_actor(LEFT)
+    return [candidate for candidate in build_decision_context(engine, policy, for_ai=True).legal_candidates
+            if ability in candidate.source_definition_id]
 
 
 def action_of(engine, source=FIRE):
@@ -62,13 +71,30 @@ def test_player_origin_and_preview_use_square_sight_and_remembered_location(tmp_
     state = table.state(mid)
     group = next(g for g in state['menu']['actions'] if g['label'] == 'Fireball Art')
     assert group['options']
-    remembered_option = next(o for o in group['options'] if o['destination'] == {'x': 11, 'y': 11})
-    assert remembered_option['expected_damage'] == 21
-    for option in group['options']:
-        assert senses.perceives_cell(engine, actor, Position(**option['destination']))
-    option = next(c for c in area_context(engine, FIRE) if c.destination == Position(x=11, y=11))
-    assert option.metadata['hostiles_in_area'] == 1
-    assert option.metadata['expected_damage'] == 21
+    # The table menu is lazy: one picker root carries no destination, and its
+    # squares are offered by the saved square-choice prompt (placement_support).
+    result = table.act(mid, group['options'][0]['candidate_id'], state['menu']['decision_id'],
+                       state['menu']['state_version'], state['last_sequence'], [])
+    assert result['status'] == 'REACTION_REQUIRED'
+    prompt = result['reaction']
+    assert prompt['context']['reaction_source_id'] == PLACEMENT_SQUARE
+    offered = [square_of(o) for o in prompt['choice']['options']]
+    assert (11, 11, 0) in offered
+    assert (15, 11, 0) not in offered
+    for x, y, z in offered:
+        assert senses.perceives_cell(engine, actor, Position(x=x, y=y, z=z))
+    assert table.cancel_placement(mid, **prompt['cancel_action'])['status'] == 'CANCELLED'
+    # The preview counts the remembered footprint at (15,11), not the live (16,11).
+    caught, safety, _ = area_safety.preview(engine, actor, action_of(engine), Position(x=11, y=11))
+    assert caught == 1
+    assert safety['hostile_damage_by_id'] == {RIGHT: 21}
+    # The AI picker expands to the same legal squares under observed knowledge.
+    picker = next(c for c in area_context(engine, FIRE) if c.metadata.get('placement_picker'))
+    with candidate_knowledge.query(engine):
+        rows = [(c.destination, c.metadata) for c in placement_menu.cells(engine, picker)]
+    option = next(m for destination, m in rows if destination == Position(x=11, y=11))
+    assert option['hostiles_in_area'] == 1
+    assert option['expected_damage'] == 21
     assert not area_knowledge.origin_allowed(engine, actor, action_of(engine), Position(x=15, y=11))
 
 
@@ -141,7 +167,14 @@ def test_source_change_cannot_change_saved_origins_through_table_commit_reload(t
             if path.name != excluded:
                 (source / parent / path.name).symlink_to(path, target_is_directory=path.is_dir())
     prose = json.loads((ROOT / rules_relative).read_text())
+    # Synthetic initial prose through the one loader seam (status_text.RULES_TEXT_PATH):
+    # the printed Darkness text no longer carries the unseen-origin sentence (OLDDATAOD10).
+    prose['DARK_BASE_DARKNESS'] = 'Create Darkness centered anywhere within range.'
+    prose[FIRE] = 'Create fire at a point you can see within range.'
     rules_path.write_text(json.dumps(prose))
+    from combat import status_text
+    monkeypatch.setattr(status_text, 'RULES_TEXT_PATH', rules_path)
+    status_text.printed_rules.cache_clear()
     from tests import test_hidden_targeting
     monkeypatch.setattr(test_hidden_targeting, 'ROOT', source)
     data = tmp_path / 'data'
@@ -189,3 +222,39 @@ def test_missing_or_invalid_saved_origin_binding_is_not_reinferred():
     with pytest.raises(ValueError, match='invalid'):
         area_knowledge.saved_origin_permissions([{'event_type': 'MATCH_CREATED',
             'payload': {area_knowledge.ORIGIN_AUTHORITY: {'source': False}}}])
+
+
+def test_folded_suppression_lazy_imports_resolve_and_run():
+    """ENGINLIVE20F1: folded suppression code must not import collapsed .ext<module> names.
+
+    Moved here from test_sol90_magical_suppression.py in ENGINEINR1RB2:
+    main deleted that file (owner test cuts) while the branch had added
+    this check; main's delete stands and the new test lives on here.
+    """
+    import ast
+    import importlib
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    engine = SimpleNamespace(state=SimpleNamespace(zones={}, round_number=1, current_slot_index=0))
+    by = SimpleNamespace(entity_id='actor:x', turns_started=2, display_name='X')
+    assert area_safety._until(engine, by, {'rounds': 1})[1] == 'for 1 rounds'
+    area_safety.binding_restores(engine, 'CONDITION_REMOVED', {})
+    area_safety.sweep(engine)  # every turn start: a bad lazy import here kills the fight
+
+    # The multi-area choice in suppress_area is not reached above, so check every
+    # lazy relative import in this file resolves to a real module and name.
+    tree = ast.parse(Path(area_safety.__file__).read_text(encoding='utf-8'))
+    checked = 0
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.ImportFrom) or node.level != 1:
+            continue
+        dotted = 'combat.' + node.module if node.module else 'combat'
+        module = importlib.import_module(dotted)
+        for alias in node.names:
+            if alias.name == '*':
+                continue
+            if not hasattr(module, alias.name):
+                importlib.import_module(f'{dotted}.{alias.name}')
+        checked += 1
+    assert checked > 0

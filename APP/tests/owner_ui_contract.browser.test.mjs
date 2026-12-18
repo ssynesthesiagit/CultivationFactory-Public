@@ -2,24 +2,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {createRequire} from 'node:module';
-import {homedir} from 'node:os';
 import {readFile} from 'node:fs/promises';
 import {resolve, extname} from 'node:path';
 import {flightStaticHandler, appRoot} from './flight_ui_static_server.mjs';
+import {launch} from './playwright.mjs';
 
 test('owner UI: real hit testing, left/right travel, scroll, refresh and one height badge', {
   skip: process.env.RUN_UIREGRESS_BROWSER !== '1',
 }, async () => {
-  const require = createRequire(import.meta.url);
-  const {chromium} = require(require.resolve('playwright', {paths: [
-    process.env.PLAYWRIGHT_MODULES || homedir() + '/Projects/hermes-agent/node_modules',
-  ]}));
   const server = createServer(flightStaticHandler());
   let browser;
   try {
     await new Promise((done, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', done); });
-    browser = await chromium.launch({executablePath: '/usr/bin/chromium', args: ['--no-sandbox']});
+    browser = await launch();
     const page = await browser.newPage({viewport: {width: 1200, height: 700}});
     await page.goto(`http://127.0.0.1:${server.address().port}`);
     await page.evaluate(async () => {

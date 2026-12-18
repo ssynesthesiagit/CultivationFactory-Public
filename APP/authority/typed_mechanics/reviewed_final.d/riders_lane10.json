@@ -1,0 +1,6930 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.athletics.spider_s_touch_shark_swim_realm_evolution#spider_s_touch": {
+   "text_sha256": "59dc062154d00e0a9ee320eb3bdd4676b267ef25cb78ea5d6506956573058611",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "MUSIC_BASE_KEEP_THE_MEASURE": {
+   "text_sha256": "6c552327ac7d61f470ddf42120f15489ad95a2dd4e8b839329c31aaf24ddd8d0",
+   "effects": [
+    {
+     "type": "state",
+     "name": "keep_the_measure",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "ends_if_incapacitated": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:30"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp": {
+   "text_sha256": "c039786d2f2d664fc5d91b4b939407a32db90ada66742511108b0c5e24a21f5d",
+   "effects": [
+    {
+     "type": "rider_choose_area_recipients"
+    },
+    {
+     "type": "save",
+     "recipient_text": "Creatures of your choice inside the area make Constitution saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "blinded",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:45",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:45",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": [
+    {
+     "area": {
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "chosen": true,
+       "cues": {
+        "allies": false,
+        "choice": true,
+        "enemy": false,
+        "in_area": false,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "96add2e2078e4788213a3ddda4d023a6b5a46943c80fb6a64015d187bda61e28": "all"
+       }
+      },
+      "shape": "cone",
+      "size_ft": 15
+     },
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients"
+      },
+      {
+       "ability": "con",
+       "applies_to": "creatures_in_area",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "applies_to": "creatures_in_area",
+         "condition": "blinded",
+         "duration": "until_end_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:45",
+         "type": "condition"
+        }
+       ],
+       "on_success": [
+        {
+         "applies_to": "creatures_in_area",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:45",
+         "type": "reaction_denied"
+        }
+       ],
+       "recipient_text": "Creatures of your choice inside the area make Constitution saving throws.",
+       "type": "save"
+      }
+     ],
+     "label": "15-Foot Cone"
+    },
+    {
+     "area": {
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "chosen": true,
+       "cues": {
+        "allies": false,
+        "choice": true,
+        "enemy": false,
+        "in_area": false,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "96add2e2078e4788213a3ddda4d023a6b5a46943c80fb6a64015d187bda61e28": "all"
+       }
+      },
+      "shape": "emanation",
+      "size_ft": 10
+     },
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients"
+      },
+      {
+       "ability": "con",
+       "applies_to": "creatures_in_area",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "applies_to": "creatures_in_area",
+         "condition": "blinded",
+         "duration": "until_end_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:45",
+         "type": "condition"
+        }
+       ],
+       "on_success": [
+        {
+         "applies_to": "creatures_in_area",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:45",
+         "type": "reaction_denied"
+        }
+       ],
+       "recipient_text": "Creatures of your choice inside the area make Constitution saving throws.",
+       "type": "save"
+      }
+     ],
+     "label": "10-Foot Emanation"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "cone",
+    "size_ft": 15,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike": {
+   "text_sha256": "34e7caa85fe8247dc694d08e0f4902125cc7b9e5b144874f2ca1a87f4da1feed",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:48",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:48",
+     "origin": "needle-review"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_FENCING_EXPERT_FEINT": {
+   "text_sha256": "d8230dfd6a29a3c0eb2ffcd217629fe97172b805a65dfe7c8bbb459f6fb76fba",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Feint"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Feint"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#face_strike": {
+   "text_sha256": "526373be06521e1402e39d1c88f5b9a3c71f9ea5a16f862d8a97d2b4712c99e0",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "forbids_physiology": {
+      "any": [
+       "vulnerable_face"
+      ]
+     },
+     "physiology_note": "{name} does not rely on a vulnerable face, eyes, or comparable organs to see, so Face Strike has nothing to affect.",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:52",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "blinded",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:52",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.the_piercing_needle.fatal_opening_feint": {
+   "text_sha256": "9d0f8502ffe42002c56fe111f1d1c2ef8643b56d799978fe2b4e9536ddf3ecaa",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "weapon",
+     "count": 1,
+     "on_hit": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:62",
+     "origin": "parser"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "weapon",
+     "count": 1,
+     "on_hit": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:62",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Feint"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "When you make an attack roll with Advantage granted by your own Feint",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_FENCING_FEINT": {
+   "text_sha256": "9738955683daa86206ed50b84c5291f3c4a4f21241e4e99efb079654496446d4",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the next attack roll you make against that enemy",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:30",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "advantage",
+     "on": "an attack roll against an enemy, whether you aid yourself or an ally, you perform a Feint against that enemy",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:30",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Feint"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.fencing_focus_feint": {
+   "text_sha256": "d0787d4f1562c287d03e653aeb07f68546c48582725ee193931eb96aa15fbb5f",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:64"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Feint",
+     "Disarm"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "After performing a Feint against a valid enemy or winning a Disarm attempt",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.group_cover_footwork": {
+   "text_sha256": "de5c3884a0a6622faa99929db47120afb04efcae13f6de7a9c8b9356a41f642f",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.greater_feint_feint_expend_focus": {
+   "text_sha256": "7c86efc37cacdff487994b8ed7909ba853a861cd70cc24f0bf48ae850b9537ae",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:65",
+     "origin": "parser"
+    },
+    {
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the first attack roll made by each creature against the target",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:65",
+     "origin": "model"
+    },
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:65",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Feint"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "wis",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:65",
+      "origin": "model_v2",
+      "on_fail": [],
+      "on_success": []
+     },
+     {
+      "roll_target": {
+       "kind": "incoming_attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "The first attack roll made by each creature against the target",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:65",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you perform a Feint against an enemy",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Feint"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.core_needle_arts#meridian_sealing_bind": {
+   "text_sha256": "d465b36af7dafc8e6d088b0d1da099e01631725e254bba0aea9255d44ceb56e0",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Bind Weapon"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "options": [
+     {
+      "label": "No Reactions",
+      "effects": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_removed",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:109",
+        "origin": "model_options"
+       }
+      ]
+     },
+     {
+      "label": "Disadvantage attacking anyone other than you",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "attack rolls against creatures other than you",
+        "duration": "until_removed",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:109",
+        "origin": "model_options"
+       }
+      ]
+     },
+     {
+      "label": "−2 to Concentration saves",
+      "effects": []
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "a creature fails to escape your Bind Weapon",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Bind Weapon"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#no_space_between_thought_and_steel": {
+   "text_sha256": "0c88eddbe528e54ef36555dba9a08ae374182c4663a4123b3e6fc47354059355",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Vacuum Cut"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "add_range_ft": 30,
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Vacuum Cut",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Vacuum Cut"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#returning_point": {
+   "text_sha256": "9d861dda6ac61c8889ae5bbe2f5760349d6a1eb2cf2f4007c8eb93387ede89c4",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:85",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "Exploit",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 5,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:85",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "after you apply an Exploit to a creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.the_one_opening_beneath_heaven_duelist_single_target_execution": {
+   "text_sha256": "f1681e3207030ec9cf61ab7cd82642a108d9ad3f132a944b36a936a7192a117f",
+   "effects": [
+    {
+     "type": "menu",
+     "id": "needle_one_opening",
+     "movement": {
+      "type": "move_then_attack",
+      "distance_ft": "speed",
+      "no_oa": true,
+      "ignore_nonmagical_difficult": false,
+      "hostile_spaces": 0,
+      "attack_during": false
+     },
+     "name": "The One Opening Beneath Heaven",
+     "label": "Choose three consequences",
+     "count": 3,
+     "cast_only": true,
+     "options": [
+      "No Reactions",
+      "Speed 0",
+      "Disadvantage on attack rolls",
+      "Lose weapon Resistance",
+      "End a Stance or Guard",
+      "Apply an Exploit",
+      "Move 20 feet"
+     ],
+     "default": [
+      "No Reactions",
+      "Speed 0",
+      "Disadvantage on attack rolls"
+     ],
+     "gm": {
+      "End a Stance or Guard": "end one Stance, Guard, Domain, or comparable temporary martial effect affecting the target, subject to GM approval.",
+      "Apply an Exploit": "Apply three Exploits at once, as the printed Hit says (GM applies it)."
+     }
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#three_step_feint": {
+   "text_sha256": "4cff7947f1330a0b6d18a6333905b03d2aa0b0e43f4a7cb4a095025825cf3ff3",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:83",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Feint"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "Feint",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you perform a Feint as a Bonus Action",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Feint"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.traitorous_blade_guard": {
+   "text_sha256": "4d0221fe819539d5d8dbe58fd3e77f636ef4a562c0ea67f07b6f32012962b5dc",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "weapon",
+     "count": 1,
+     "on_hit": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:68",
+     "origin": "parser"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you win a Disarm attempt",
+    "requirement": "winning a Disarm attempt with a free hand",
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut": {
+   "text_sha256": "081975c8aa9a8b895cd8a0c2d284c4150dcdb66e51f2e89f6dc2a62dac71aa07",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "on_hit": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:89",
+     "origin": "parser"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "on_hit": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:89",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Realm Evolution",
+    "precondition": "you draw or otherwise equip the weapon used for that attack",
+    "martial_focus": true,
+    "add_range_ft": 30,
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Attack action and make a melee weapon attack during the same turn that you draw or otherwise equip the weapon used for that attack",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.the_piercing_needle.core_needle_arts#vacuum_slice": {
+   "text_sha256": "838e4cd1ae3450b0a1cfd18857958f0e17bba340ac2d5907f975dcb6bbe885e5",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Vacuum Cut"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Realm Evolution",
+    "precondition": "",
+    "area_size_ft": 30,
+    "area_shape": "line",
+    "effects": []
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage": {
+   "text_sha256": "f975134eef2759ca445040adba8d67b60c7108e7b9aea5a7c668519be0787662",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Set Anchor"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp": {
+   "text_sha256": "8c11712b9b5cdacad1690365e1306529fb71afc4cc9471006b6bf3b2f19cc821",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "effects": [],
+    "extra_cp": 1,
+    "group": "Impact Talent",
+    "limit": "once_per_turn",
+    "optional": true,
+    "options": [
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "direction": "away",
+        "distance_ft": 5,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:54",
+        "flat": 0,
+        "force_limit": true,
+        "formula": "none",
+        "on": "",
+        "origin": "model_options",
+        "type": "forced_movement"
+       }
+      ],
+      "label": "Push 5 ft"
+     },
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ],
+        "distance_ft": 0,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:54",
+        "flat": 0,
+        "formula": "pb",
+        "on": "",
+        "on_hit_bonus": null,
+        "origin": "model_options",
+        "type": "extra_damage"
+       }
+      ],
+      "label": "Add +PB Force or Bludgeoning"
+     },
+     {
+      "label": "Deal double damage to an object/Barrier",
+      "effects": []
+     }
+    ],
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "You hit with one melee weapon attack, unarmed strike, or natural weapon attack",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.force.clinging_anchor_anchor_augment_1_cp_conc_1_min": {
+   "text_sha256": "19be303fe99b4af781fe1db14dde9894caac6445a6a13b94d722d0dec9ceb3e6",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:55",
+     "origin": "parser"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:55",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Impact"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "a creature that does not exceed your Force Limit",
+    "extra_cp": 1,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:55",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Pressure Anchor",
+        "applies_to": "target",
+        "duration": {
+         "kind": "concentration"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Pressure Anchor",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Impact hits a creature that does not exceed your Force Limit",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Impact"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "TAL_FORCE_CUSHION_THE_BLOW": {
+   "text_sha256": "3595f86bd0254a40de736cc29689a6391532c86bd77a1917d942e982c15e240b",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 10,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:43",
+     "origin": "model_v2",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       10
+      ],
+      [
+       5,
+       9,
+       2,
+       10
+      ],
+      [
+       10,
+       14,
+       3,
+       10
+      ],
+      [
+       15,
+       20,
+       4,
+       10
+      ]
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Counterpressure"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall": {
+   "text_sha256": "69ec07aa5a89d6c53720b40ef3bfa61fb1646c61bcde7eb0a23beded64cd9fc5",
+   "effects": [
+    {
+     "type": "force_geometry",
+     "feature": "tianxia.talent.force.compression_field_pressure_pin_force_wall",
+     "reach_ft": 60,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:83"
+    },
+    {
+     "type": "zone",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:83",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#heaven_crushing_palm": {
+   "text_sha256": "2de18bb30f031e08820988e2bb217e8ee8e443da44fc5ac12ccbf14d24241fa9",
+   "effects": [
+    {
+     "type": "save",
+     "recipient_text": "Creatures and objects inside make Strength saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 15,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:125",
+       "origin": "model_v2"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 25,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 25,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:125",
+       "origin": "model_v2",
+       "direction": "away_center",
+       "force_limit": true
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:125",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:125",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 30,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.immovable_anchor_pressure_sense#immovable_anchor": {
+   "text_sha256": "ca3f275b5fc4e8b2d17cd97a6df4ce340cda1a212093c141f5e4dba9cafef2cf",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "forced_movement"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws and contested checks made to resist forced movement"
+      },
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws and contested checks made to resist forced movement",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:56",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#kinetic_reservoir": {
+   "text_sha256": "f0c3ae5708d683ee2e33572e14ed922e228fbf3627208f182646a5dd5782acbb",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Counterpressure reduces damage",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.compression_field_pressure_pin_force_wall#pressure_pin": {
+   "text_sha256": "69ec07aa5a89d6c53720b40ef3bfa61fb1646c61bcde7eb0a23beded64cd9fc5",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
+       "origin": "model_v2",
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:82",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 70
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#rebounding_passage": {
+   "text_sha256": "f0c3ae5708d683ee2e33572e14ed922e228fbf3627208f182646a5dd5782acbb",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:111",
+     "origin": "model_v2",
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:111",
+     "origin": "model_v2",
+     "no_opportunity_attacks": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.force.barriers_counters_movement#recoil_ward": {
+   "text_sha256": "b7bc61d35436d65a8dc40c4ffb1af5c2232d393bbdabb8c5aec4c72d02af2aab",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 5,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:61",
+       "origin": "model"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "attacker",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 5,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:61",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:61",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Counterpressure reduces damage dealt by a creature within 30 feet of the protected target",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_FORCE_REFUSE_THE_MOVEMENT": {
+   "text_sha256": "9b7c95e534d6486850cf99ece063db9fba79959bbaa3e632c8e1b67b698f99f8",
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:44",
+     "origin": "model_v2",
+     "distance_ft_by_cl": [
+      [
+       1,
+       4,
+       10
+      ],
+      [
+       5,
+       10,
+       15
+      ],
+      [
+       11,
+       16,
+       20
+      ],
+      [
+       17,
+       20,
+       30
+      ]
+     ]
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "prone"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "one saving throw or contested check made to resist that prone condition"
+      },
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "one saving throw or contested check made to resist that Prone condition",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:44",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.returning_impact_counter_augment": {
+   "text_sha256": "2e68ec9de8f3e23e74f034935582b07945fe691ee710a2d09d14182e36955b06",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:68",
+       "origin": "reviewed"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "attacker",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:68",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "attacker",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:68",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Counterpressure reduces damage from a melee attack, ranged weapon attack, thrown weapon attack, collision, or other physical impact caused by a creature",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "name": "Returning Impact *(Counter Augment — Rides Counterpressure)*"
+  },
+  "tianxia.talent.force.force_mantle_anchored_passage_rising_step#rising_step": {
+   "text_sha256": "f975134eef2759ca445040adba8d67b60c7108e7b9aea5a7c668519be0787662",
+   "effects": [
+    {
+     "type": "movement",
+     "mode": "move",
+     "distance_ft": 30,
+     "no_opportunity_attacks": false,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:89",
+     "origin": "parser"
+    },
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:89",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Pressure Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:89",
+      "origin": "model_v2"
+     },
+     {
+      "type": "movement",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:89",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When using Pressure Step",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Pressure Step"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp": {
+   "text_sha256": "27a8d33074981707241380f8d91974a54543a1cc11d58ec895f984c1ae5aef19",
+   "effects": [
+    {
+     "type": "origin_choice",
+     "mark": "Pressure Anchor",
+     "reach_ft": 60,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:51"
+    },
+    {
+     "type": "rider_choose_area_recipients"
+    },
+    {
+     "type": "save",
+     "recipient_text": "Creatures of your choice inside the area make Strength saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:51",
+       "origin": "model",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         3,
+         6
+        ],
+        [
+         5,
+         9,
+         5,
+         6
+        ],
+        [
+         10,
+         14,
+         7,
+         6
+        ],
+        [
+         15,
+         20,
+         9,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:51",
+       "origin": "model_v2",
+       "direction": "away_center",
+       "force_limit": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:51",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "force_shockwave_objects",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:51"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.force.barriers_counters_movement#single_breath_foothold": {
+   "text_sha256": "1488684b60674c49269761e8df4820e915250c88259ba44114c8de2dcc1834a0",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:60",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or one willing creature within 5 feet of yourself or one Pressure Anchor you can perceive within 60 feet begins falling",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#ten_thousand_rebounds": {
+   "text_sha256": "2de18bb30f031e08820988e2bb217e8ee8e443da44fc5ac12ccbf14d24241fa9",
+   "effects": [
+    {
+     "type": "force_arm_rebounds",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
+     "response": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "attacker",
+         "dice": {
+          "count": 6,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "force"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
+         "origin": "model_v2"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "attacker",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 15,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
+         "origin": "model_v2",
+         "direction": "away_center",
+         "force_limit": true
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "attacker",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
+         "origin": "model_v2"
+        }
+       ],
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You activate Counterpressure",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {
+   "text_sha256": "842658b0026abdb5748b406448596914094688c195ac3b7e4ef51b52b5e95b94",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:68",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "linked_modifier",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend a Monkey Link"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": {
+   "text_sha256": "93769c1f3f118712cc4b9bc35042c92d8d27d39ab018d843c8a189d1a440d050",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Capering Footwork"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [],
+    "cost": [
+     [
+      {
+       "resource": "stamina",
+       "amount": 1,
+       "amount_formula": null
+      }
+     ],
+     [
+      {
+       "resource": "cp",
+       "amount": 1,
+       "amount_formula": null
+      }
+     ]
+    ]
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "special",
+    "amount": null,
+    "concentration": false,
+    "text": "Until the end of your current turn"
+   },
+   "target": null
+  },
+  "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance": {
+   "text_sha256": "37719463b63b01e17850ee645ff0a4d8fc4b91629656b1e94564411d7086cdd6",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:67",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks made to escape Grappled",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:67",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:67",
+     "origin": "model",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.monkey_style.high_branch_guard_reaction": {
+   "text_sha256": "d8f70ab6d1bc3c4833179d90cc901893da685a7020bb87b13d22d34b62e2646f",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_your_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:50",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:50",
+     "origin": "model",
+     "only_if_miss": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When that creature misses you with a melee attack",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON": {
+   "text_sha256": "ce776748a0d04e910b1b35c77246cb4aa8f3d5c7fe53670b08e5e418d83d1413",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 6,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:41",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "text_v1",
+    "targets": [
+     "base Finish"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:41",
+      "origin": "model"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "base Finish"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique": {
+   "text_sha256": "4fff8c6e110d92cccced9076498d747419697b598c8f3e4218e966e225fb5572",
+   "effects": [
+    {
+     "type": "monkey_mirror",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
+   "text_sha256": "756c18440c18e2f3f78889b1b7ee5e8a79f747719e0866fea0badd5226e5bcc3",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:52"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "your next attack",
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:52",
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       }
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 15
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_MONKEY_STYLE_MONKEY_GRIP": {
+   "text_sha256": "df9ab0f0a6c324ae588b2044297c2884acf6e9abfd42df397b2bfd11788518fb",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Athletics",
+       "Acrobatics"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "strength (athletics) and dexterity (acrobatics) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "strength (athletics) and dexterity (acrobatics) checks to climb, balance, or keep your footing",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:36",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp": {
+   "text_sha256": "f8f073b57718520215cc80d0a21f5d7a8f72f2a26d97fc22ceba9cc6dd94c3b5",
+   "effects": [],
+   "options": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "riders-lane10",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "Finish: end your Monkey chain on a hit",
+    "cost": [
+     [
+      {
+       "resource": "stamina",
+       "amount": 1
+      }
+     ],
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:49"
+       }
+      ],
+      "on_success": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:49"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "linked_modifier",
+    "trigger": "Finish: end your Monkey chain on a hit",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": {
+   "text_sha256": "93769c1f3f118712cc4b9bc35042c92d8d27d39ab018d843c8a189d1a440d050",
+   "effects": [
+    {
+     "type": "state",
+     "name": "staff_of_the_laughing_sage",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "ends_if_incapacitated": true,
+     "label": "Staff of the Laughing Sage: staff reach +5 feet for 1 minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:63"
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 5,
+     "feet_by_cl": [
+      [
+       1,
+       10,
+       5
+      ],
+      [
+       11,
+       40,
+       10
+      ]
+     ],
+     "attacks": {
+      "group": "staff"
+     },
+     "state": "staff_of_the_laughing_sage",
+     "label": "Staff of the Laughing Sage",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:63"
+    },
+    {
+     "type": "stance",
+     "name": "Staff of the Laughing Sage",
+     "rounds": 10,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:63",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "weapon"
+       ],
+       "weapon_groups": [
+        "staff"
+       ],
+       "once_per_turn": true,
+       "label": "+2d6 damage and knocked 10 feet",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:63"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "direction": "away",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:63"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "monkey link",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    []
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#ambush_from_below": {
+   "text_sha256": "945fa69e6d05f9f02260f4864196485d1b427c5a5689dccff80e1f4bd5ccfbb1",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "psychic",
+        "necrotic",
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:66",
+       "origin": "model",
+       "dice_by_cl": [
+        [
+         5,
+         9,
+         3,
+         8
+        ],
+        [
+         10,
+         14,
+         5,
+         8
+        ],
+        [
+         15,
+         20,
+         7,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:66",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:66",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#animated_shadow": {
+   "text_sha256": "ab7b4d1b1b19d7694ed0e9d0770e148229726a2465f370b4e9aed01879e090e7",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shadow Lurk"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.court_of_the_second_silhouette_domain": {
+   "text_sha256": "30e22b8078da8a02f7423c32b916ffd04325f29da344320a3d53766625ac000d",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 30,
+     "duration": "concentration",
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "shadow_court_outcome",
+           "label": "Court of the Second Silhouette: failed Dexterity save",
+           "count": 1,
+           "options": [
+            {
+             "id": "reactions",
+             "label": "Prevent Reactions until its next turn starts",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            },
+            {
+             "id": "mark",
+             "label": "Apply Shadow Mark",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Shadow Mark",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_start_of_your_next_turn"
+               }
+              }
+             ]
+            },
+            {
+             "id": "damage",
+             "label": "Deal 3d8 Psychic, Necrotic, or Slashing damage",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 3,
+                "sides": 8
+               },
+               "damage_types": [
+                "psychic",
+                "necrotic",
+                "slashing"
+               ]
+              }
+             ]
+            },
+            {
+             "id": "speed",
+             "label": "Reduce Speed by 10 feet until its next turn starts",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:80",
+     "inside": [
+      {
+       "id": "shadow_court_stealth",
+       "name": "Court of the Second Silhouette",
+       "who": "ally",
+       "rule": {
+        "check_mode": {
+         "Stealth": "ADVANTAGE"
+        },
+        "step_after_enemy_miss_ft": 5
+       },
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "id": "shadow_court_enemy_pressure",
+       "name": "Court of the Second Silhouette",
+       "who": "hostile",
+       "rule": {
+        "suppress_hide_invisibility_against_source": true,
+        "check_mode": {
+         "Stealth": "DISADVANTAGE"
+        },
+        "hazards": [
+         "visual_concealment"
+        ]
+       }
+      }
+     ],
+     "difficult": null
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.shadow.core_shadow_arts#core_shadow_arts": {
+   "text_sha256": "202363b71c82837fd6433c5c6cbdfb8b6ca671b4326822ff049a8382b3f29e2e",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "1 mile"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.core_shadow_arts#seize_the_second_body": {
+   "text_sha256": "6167b4f90bc500dc6ccedf9c70eca98ea7eb7afa1a27873abd3ea7c29edacb14",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": [
+    {
+     "label": "Yank 20 Feet Via Its Shadow",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "gm",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:90"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_v2"
+      }
+     ]
+    },
+    {
+     "label": "Speed to 0 and No Reactions",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:90"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_start_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:90",
+         "origin": "model_options"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_v2"
+      }
+     ]
+    },
+    {
+     "label": "Prone and 5d8 Damage",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "prone",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:90",
+         "origin": "model_options"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "psychic",
+          "necrotic"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:90"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "requires_mark": "Shadow Mark"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette": {
+   "text_sha256": "0f6690d1132961f642c01bd13348546fd42ec45b3dbb88bd6619e55b6e6c5a3d",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "psychic",
+        "necrotic",
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:109",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:109",
+       "origin": "model_v2"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:109"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:109",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:109",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "requires_mark": "Shadow Mark"
+   },
+   "coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.core_shadow_arts#shadowless_reversal": {
+   "text_sha256": "367078c6ae339d6e2714d12592ba7ef8c2b689b1b169919e3847d8276e9bae69",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": "half_speed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:92"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 5,
+     "only_if_attack_misses": true,
+     "placed_at": "departure",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:92",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "first_each_round": true,
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "psychic",
+            "necrotic"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:92"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:92"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You are hit by an attack",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_bind": {
+   "text_sha256": "fa9d5e613b59acfa948a8d706e0cb62054e06681ab5810ddb7e9cb79e9958544",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:67",
+       "origin": "model_v2",
+       "repeat_save": {
+        "ability": "DEX",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:67",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger": {
+   "text_sha256": "c0e8a27797e4463bd0cb84e48094219e6da1e95bfe6956e4f5d6b18008437e89",
+   "effects": [
+    {
+     "type": "summon",
+     "group": "shadow_twin",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:91"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange": {
+   "text_sha256": "363eec91c4468f7aced68644da8e91c0b3c68c0c9cfaabf99af23656ffd6ab23",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "choose_subject_destination": true,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:70",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an ally within 60 feet is hit by an attack",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle": {
+   "text_sha256": "63ca452387923ae0f2c5bdc58b0068072be675b0b08187a8368baa8fc60a524f",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:73",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "psychic",
+      "necrotic"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:73",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth) checks",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:73",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "opportunity_attack",
+      "side": "target",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Opportunity Attacks made against you",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:73",
+     "origin": "model_v2"
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex": {
+   "text_sha256": "ea349ea3271c0c430130e432d0aa9774682af38b64f1fa47d756a7cab060b4b0",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:98",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "psychic",
+      "necrotic",
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:98",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth) checks",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:98"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "name": "Shadow-Sovereign Incarnation *(Phantom Subterfuge Apex — Shadow-Step)*"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#step_behind_the_body": {
+   "text_sha256": "b4f6997714f2e1328d71359eb6dba71e46d93268e48998c59f3ac0b7776aff59",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Shadow Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": null,
+    "extra_cp": 1,
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "your next melee attack against that creature",
+      "duration": "until_end_of_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:68",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a creature bears your Shadow Mark",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shadow Step"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#two_shadows_crossing": {
+   "text_sha256": "023d32409ea12d9f97fb93a15cf6329ae472db035917c71ced80e44a96b05220",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Shadow Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "extra_cp": 2,
+    "effects": []
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "TAL_SHADOW_UNWILLING_CREATURE": {
+   "text_sha256": "fb3a013c4cc9074c672b9b42e6b0f577c3b608394202b739ffa0fb5359603e76",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Shadow Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:33",
+       "origin": "structure"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_SHADOW_WILLING_CREATURE": {
+   "text_sha256": "5d7e77bccfdce248b5879938e0da28ce5ab2ddebf8f244e1973de9c33349de2d",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Shadow Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "one_minute"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:32",
+     "origin": "structure"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.sovereign_silhouette_techniques#world_of_living_shadows": {
+   "text_sha256": "02dad74e0cf0264fcca10c6aaa8c4faa2ff60d5e3596668fe5f93061f85809fc",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "60-foot-radius sphere within 120 feet",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:108",
+     "origin": "model_v2",
+     "difficult": "hostile",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "applies_to": "target",
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "psychic",
+            "necrotic",
+            "slashing"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:108",
+           "origin": "model_v2"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "restrained",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:108",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "psychic",
+            "necrotic",
+            "slashing"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:108",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "shadow_world_stealth",
+       "name": "World of Living Shadows",
+       "who": "ally",
+       "rule": {
+        "check_mode": {
+         "Stealth": "ADVANTAGE"
+        }
+       },
+       "reading": "Advantage on Dexterity (Stealth) checks while inside the World of Living Shadows."
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.destruction.blast_type_refinements#ashen_denial": {
+   "text_sha256": "58613f67f2419fa8f60a1307bfb2d5b7e652f9b9306e8303746aad943891e435",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": "Withering Break, Foundation Realm",
+    "source": "model_v2",
+    "modifies": "Withering Break"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#catastrophe_engine": {
+   "text_sha256": "f17c7e48fd354965168925bc99ad901920a3031036975f38a19d02f60a16bb27",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per turn when you spend CP on Deepen the Calamity",
+    "requirement": "Core Formation Realm",
+    "source": "model_v2",
+    "modifies": "Deepen the Calamity"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact": {
+   "text_sha256": "ae16696c7fd545a0a2f4a1783f82bac7039afbff28bd64b893e10e0955f900e6",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 60,
+     "duration": "concentration",
+     "follows_owner": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Destructive Blast"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "once_per_round",
+    "group": "Domain",
+    "precondition": "",
+    "add_range_ft": 60,
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127",
+      "origin": "model_v2"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": "Destructive Domain: Field of Falling Forms, Nascent Soul Realm",
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain": {
+   "text_sha256": "a6ca384ccd35fd72dc7c3c0f357fe391ddaa0a2cb8d7b0fe34f8814d9936df36",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:92",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Destructive Blast"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "Domain",
+    "precondition": "",
+    "add_range_ft": 30,
+    "effects": []
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": "Core Formation Realm",
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#heaven_cracking_release": {
+   "text_sha256": "b3c230c2854a5e64f36c813e596474c15f3e48287945a101c309b11a9b115add",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Deepen the Calamity",
+    "requirement": "Nascent Soul Realm",
+    "source": "model_v2",
+    "modifies": "Deepen the Calamity"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.destruction.unmaking_pressure_blast_type": {
+   "text_sha256": "638491d139ff00b38f2271485eb7997318d3b88cb157d72e3e9efe37f33ed9d0",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": "d6",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:97",
+       "origin": "model"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": "Core Formation Realm",
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.destruction.blast_types#withering_break": {
+   "text_sha256": "a7a9f48cb07511def8f57fbe78a4e9ab69f330a965879b27832c18f190aa9641",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": "d6",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:55",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.disease.coughing_breath_1_cp_on_fever_seed_hit": {
+   "text_sha256": "9144f4c6f0d49362616418366e124ad476be2170dfa1db814f2cc89cdb79c680",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+      },
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "concentration saving throws"
+        }
+       },
+       "type": "disadvantage",
+       "on": "concentration saving throws",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+      }
+     ],
+     "on_success": [
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": true,
+        "preview": {
+         "kind": "save",
+         "group": "the next concentration saving throw it makes before the start of your next turn"
+        }
+       },
+       "type": "disadvantage",
+       "on": "the next concentration saving throw it makes before the start of your next turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55",
+     "origin": "parser"
+    },
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55",
+     "origin": "model"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+      },
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "concentration saving throws"
+        }
+       },
+       "type": "disadvantage",
+       "on": "concentration saving throws",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+      }
+     ],
+     "on_success": [
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": true,
+        "preview": {
+         "kind": "save",
+         "group": "the next concentration saving throw it makes before the start of your next turn"
+        }
+       },
+       "type": "disadvantage",
+       "on": "the next concentration saving throw it makes before the start of your next turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Sow the Fever Seed"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Seed",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "on_fail": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "roll_target": {
+         "kind": "concentration",
+         "next": false,
+         "preview": {
+          "kind": "save",
+          "group": "concentration saving throws"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "concentration saving throws",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "roll_target": {
+         "kind": "concentration",
+         "next": true,
+         "preview": {
+          "kind": "save",
+          "group": "the next concentration saving throw it makes"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next concentration saving throw it makes",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:55"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit a creature with Sow the Fever Seed",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Sow the Fever Seed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath": {
+   "text_sha256": "6439e2556e0b0f13551a3b5c7bb4ae1d701fa0df8332fd9a94e57fa0d6beab29",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "concentration saving throws"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "concentration saving throws",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:125",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature bearing at least two of your Contagion Tokens spends CP",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "min_cl": 15,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.disease.spreading_infection_1_round_2_cp": {
+   "text_sha256": "a693abaaaa0a51d7570dbcdbe07363d07b8d6f2839f43bb16d388958aa9e6b31",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Contagion Token",
+       "stacking": "PB",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:79",
+       "origin": "structure"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "A creature bearing one or more of your Contagion Tokens starts its turn within 10 feet of another creature.",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "min_cl": 5,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague": {
+   "text_sha256": "f676ffeea5d5170a2b54a4d3ca107f3f81beecc5200dfdb7a69ad2f7595872f6",
+   "effects": [
+    {
+     "type": "menu",
+     "id": "thousand_symptoms",
+     "name": "Thousand-Symptom Plague",
+     "label": "Choose two symptoms (Failed Save) or one (Successful Save)",
+     "count": 2,
+     "cast_only": true,
+     "options": [
+      "No Reactions",
+      "Speed 0",
+      "Healing halved",
+      "Attack Disadvantage",
+      "Dexterity save Disadvantage",
+      "Wisdom save Disadvantage",
+      "Two Contagion Tokens",
+      "Poisoned",
+      "Frightened"
+     ],
+     "default": [
+      "No Reactions",
+      "Attack Disadvantage"
+     ]
+    },
+    {
+     "type": "rider_choose_area_recipients"
+    },
+    {
+     "type": "save",
+     "recipient_text": "Creatures of your choice inside the area make Constitution saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 12,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "necrotic",
+        "poison",
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:120",
+       "origin": "model_v2"
+      },
+      {
+       "type": "affliction",
+       "applies_to": "target",
+       "menu": "thousand_symptoms",
+       "name": "Thousand-Symptom Plague",
+       "duration": "until_start_of_your_next_turn",
+       "parts": {
+        "No Reactions": {
+         "rule": {
+          "no_reactions": true
+         }
+        },
+        "Speed 0": {
+         "speed": -200
+        },
+        "Healing halved": {
+         "rule": {
+          "healing_halved": true
+         }
+        },
+        "Attack Disadvantage": {
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
+         }
+        },
+        "Dexterity save Disadvantage": {
+         "rule": {
+          "save_mode": {
+           "DEX": "DISADVANTAGE"
+          }
+         }
+        },
+        "Wisdom save Disadvantage": {
+         "rule": {
+          "save_mode": {
+           "WIS": "DISADVANTAGE"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "disease_tokens",
+       "applies_to": "target",
+       "count": 2,
+       "menu": "thousand_symptoms",
+       "option": "Two Contagion Tokens"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "poisoned",
+       "duration": "until_start_of_your_next_turn",
+       "menu": "thousand_symptoms",
+       "option": "Poisoned"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "frightened",
+       "duration": "until_start_of_your_next_turn",
+       "menu": "thousand_symptoms",
+       "option": "Frightened"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 12,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "necrotic",
+        "poison",
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:120",
+       "origin": "model_v2"
+      },
+      {
+       "type": "affliction",
+       "applies_to": "target",
+       "menu": "thousand_symptoms",
+       "name": "Thousand-Symptom Plague",
+       "duration": "until_start_of_your_next_turn",
+       "parts": {
+        "No Reactions": {
+         "rule": {
+          "no_reactions": true
+         }
+        },
+        "Speed 0": {
+         "speed": -200
+        },
+        "Healing halved": {
+         "rule": {
+          "healing_halved": true
+         }
+        },
+        "Attack Disadvantage": {
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
+         }
+        },
+        "Dexterity save Disadvantage": {
+         "rule": {
+          "save_mode": {
+           "DEX": "DISADVANTAGE"
+          }
+         }
+        },
+        "Wisdom save Disadvantage": {
+         "rule": {
+          "save_mode": {
+           "WIS": "DISADVANTAGE"
+          }
+         }
+        }
+       },
+       "menu_success": true
+      },
+      {
+       "type": "disease_tokens",
+       "applies_to": "target",
+       "count": 2,
+       "menu": "thousand_symptoms",
+       "option": "Two Contagion Tokens",
+       "menu_success": true
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "poisoned",
+       "duration": "until_start_of_your_next_turn",
+       "menu": "thousand_symptoms",
+       "option": "Poisoned",
+       "menu_success": true
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "frightened",
+       "duration": "until_start_of_your_next_turn",
+       "menu": "thousand_symptoms",
+       "option": "Frightened",
+       "menu_success": true
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 30,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "min_cl": 15,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#weakening_sickness": {
+   "text_sha256": "b522bcf202de46eb5d193617996416dd9ad21e78c93c743af77151e629dccd96",
+   "effects": [
+    {
+     "type": "menu",
+     "id": "weakening_sickness",
+     "name": "Weakening Sickness",
+     "label": "Choose one symptom",
+     "count": 1,
+     "cast_only": true,
+     "options": [
+      "Sickened",
+      "Feverish",
+      "Trembling",
+      "Exhausting"
+     ],
+     "default": [
+      "Sickened"
+     ]
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "necrotic",
+        "poison",
+        "psychic"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:71"
+      },
+      {
+       "type": "affliction",
+       "applies_to": "target",
+       "menu": "weakening_sickness",
+       "name": "Weakening Sickness",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "parts": {
+        "Sickened": {
+         "rule": {
+          "check_mode": {
+           "CON": "DISADVANTAGE"
+          },
+          "concentration_mode": "DISADVANTAGE",
+          "healing_halved": true
+         }
+        },
+        "Feverish": {
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
+         }
+        },
+        "Trembling": {
+         "speed": -15,
+         "rule": {
+          "no_reactions": true
+         }
+        },
+        "Exhausting": {
+         "rule": {
+          "check_mode": {
+           "STR": "DISADVANTAGE",
+           "DEX": "DISADVANTAGE",
+           "CON": "DISADVANTAGE"
+          }
+         }
+        }
+       },
+       "repeat_save": {
+        "ability": "con",
+        "ends": "all"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "affliction",
+       "applies_to": "target",
+       "menu": "weakening_sickness",
+       "name": "Weakening Sickness",
+       "duration": "until_start_of_your_next_turn",
+       "parts": {
+        "Sickened": {
+         "rule": {
+          "check_mode": {
+           "CON": "DISADVANTAGE"
+          },
+          "concentration_mode": "DISADVANTAGE",
+          "healing_halved": true
+         }
+        },
+        "Feverish": {
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
+         }
+        },
+        "Trembling": {
+         "speed": -15,
+         "rule": {
+          "no_reactions": true
+         }
+        },
+        "Exhausting": {
+         "rule": {
+          "check_mode": {
+           "STR": "DISADVANTAGE",
+           "DEX": "DISADVANTAGE",
+           "CON": "DISADVANTAGE"
+          }
+         }
+        }
+       },
+       "choose_success": true,
+       "menu_success": true,
+       "choice_labels": {
+        "Sickened": "Sickened: Disadvantage on Constitution checks and concentration saves, healing halved",
+        "Feverish": "Feverish: Disadvantage on attacks",
+        "Trembling": "Trembling: Speed -15 feet and no Reactions",
+        "Exhausting": "Exhausting: Disadvantage on Strength, Dexterity and Constitution checks"
+       }
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:71"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "min_cl": 5,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath": {
+   "text_sha256": "526bbd26de6a42b53ce3a4756240529283198ffc6265bf4742f9085f6fb03ab3",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75"
+      },
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75",
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus": {
+   "text_sha256": "39e3f7e45c8483499d548d5ce84381546a6e0cf3707e548c43ac6a98f9e6cd57",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Rallying Song",
+     "count": 1,
+     "options": [
+      {
+       "label": "End Frightened",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "frightened",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "label": "Temporary HP and stand from Prone",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "remove_condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:47"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "kind": "creature",
+    "text": "Up to PB allies within 30 feet"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure": {
+   "text_sha256": "526bbd26de6a42b53ce3a4756240529283198ffc6265bf4742f9085f6fb03ab3",
+   "effects": [
+    {
+     "type": "music_mark",
+     "mark": "music_shared_measure",
+     "range_ft": 30,
+     "count": "pb",
+     "label": "Shared Measure",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75"
+    },
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:75",
+     "origin": "model_v2",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.core_concertos_heart_sound_palace#soul_stirring_refrain": {
+   "text_sha256": "4c84fe914f325f1ff8c6a8ce32e46bc873a9c2bf9fe00967c32329872c3b34ba",
+   "effects": [],
+   "options": [
+    {
+     "label": "Fear",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 60,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "variant_suffix": " (any creature)",
+       "unwilling_save": {
+        "ability": "WIS",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+       },
+       "consent_text": "A willing target may choose to fail its Wisdom saving throw.",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "frightened",
+         "base_condition": "frightened",
+         "applies_to": "target",
+         "duration": "concentration",
+         "repeat_save": {
+          "ability": "WIS",
+          "timing": "END_OF_TURN"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Sorrow",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 60,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "variant_suffix": " (any creature)",
+       "unwilling_save": {
+        "ability": "WIS",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+       },
+       "consent_text": "A willing target may choose to fail its Wisdom saving throw.",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "music_sorrow",
+         "applies_to": "target",
+         "duration": "concentration",
+         "rule": {},
+         "repeat_save": {
+          "ability": "WIS",
+          "timing": "END_OF_TURN"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Courage",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 60,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "variant_suffix": " (any creature)",
+       "unwilling_save": {
+        "ability": "WIS",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+       },
+       "consent_text": "A willing target may choose to fail its Wisdom saving throw.",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "music_courage",
+         "applies_to": "target",
+         "duration": "concentration",
+         "rule": {
+          "condition_immunities": [
+           "frightened"
+          ]
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91",
+         "repeat_save": {
+          "ability": "WIS",
+          "timing": "END_OF_TURN"
+         }
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 1,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "concentration",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "frightened"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Fury",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 60,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "variant_suffix": " (any creature)",
+       "unwilling_save": {
+        "ability": "WIS",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+       },
+       "consent_text": "A willing target may choose to fail its Wisdom saving throw.",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "music_fury",
+         "applies_to": "target",
+         "duration": "concentration",
+         "rule": {
+          "music_fury": true
+         },
+         "repeat_save": {
+          "ability": "WIS",
+          "timing": "END_OF_TURN"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91",
+         "origin": "auto72"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Calm",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 60,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "variant_suffix": " (any creature)",
+       "unwilling_save": {
+        "ability": "WIS",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+       },
+       "consent_text": "A willing target may choose to fail its Wisdom saving throw.",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "charmed",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "frightened"
+        },
+        {
+         "roll_target": {
+          "kind": "concentration",
+          "next": false,
+          "preview": {
+           "kind": "save",
+           "group": "saving throws made to maintain concentration"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "Concentration saving throws",
+         "duration": "concentration",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:91"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "Choose one emotion."
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song": {
+   "text_sha256": "eed12ca0c1cbc5f584216b311a906d7dceb7bcedb067c729ff0521660f1402a7",
+   "effects": [
+    {
+     "type": "music_mark",
+     "mark": "music_war_song",
+     "range_ft": 45,
+     "label": "War Song",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:64",
+     "rule": {
+      "music_speed": 10,
+      "music_weapon_attack": 1,
+      "save_against": {
+       "mode": "ADVANTAGE",
+       "against": [
+        "frightened"
+       ]
+      }
+     }
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp": {
+   "text_sha256": "6789f7d4bf3f028bbbdbe46b26e206989240177d3a8e3d8d7139730ad922dae6",
+   "effects": [],
+   "options": [
+    {
+     "effects": [
+      {
+       "applies_to": "ally",
+       "damage_types": [
+        "thunder"
+       ],
+       "deferred": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         5,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         20,
+         2,
+         6
+        ]
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:53",
+       "on_hit_bonus": {
+        "attach_to_attack": true,
+        "bound": false,
+        "clause": " with a weapon, unarmed strike, or natural weapon",
+        "limit": "once_per_turn",
+        "named": false,
+        "trigger": "hit"
+       },
+       "type": "extra_damage"
+      }
+     ],
+     "label": "Thunder"
+    },
+    {
+     "effects": [
+      {
+       "applies_to": "ally",
+       "damage_types": [
+        "psychic"
+       ],
+       "deferred": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         5,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         20,
+         2,
+         6
+        ]
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:53",
+       "on_hit_bonus": {
+        "attach_to_attack": true,
+        "bound": false,
+        "clause": " with a weapon, unarmed strike, or natural weapon",
+        "limit": "once_per_turn",
+        "named": false,
+        "trigger": "hit"
+       },
+       "type": "extra_damage"
+      }
+     ],
+     "label": "Psychic"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence": {
+   "text_sha256": "e396ca26f806b988065c87c638d3d5a45b230bc13d4e4f11f009e7485273d596",
+   "effects": [
+    {
+     "type": "menu",
+     "id": "poison_virulent_presence",
+     "count": 1,
+     "name": "Virulent Presence",
+     "label": "Failed Save: choose one",
+     "options": [
+      "4d8 damage",
+      "Poisoned",
+      "No Reactions",
+      "Healing halved"
+     ],
+     "default": [
+      "4d8 damage"
+     ],
+     "cast_only": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:116"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "While Venom-Sovereign Incarnation is active, when an enemy starts its turn within 20 feet of you",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.radiance.foundation_exorcism_dawn_arts#dawn_step": {
+   "text_sha256": "89bba3075ec9bf06aff437bd57ee04b7cc20fa8a1e0405a35aa595a1a6d3e93d",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 40,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:69",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 40
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.radiance.expose_false_form_mark_revelation_1_cp_on_dawnmark": {
+   "text_sha256": "e34da49e98bb367fe82a88a085223d9117db72f3ccd242205f05e5ce865363aa",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you apply Dawnmark to a creature",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Dawnmark"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.radiance.halo_of_the_merciful_sovereign": {
+   "text_sha256": "9d8756c14ae0a1d01f2aea729ad4ff8665f0b1f3200e63291c3600e89d749ee5",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "merciful_halo",
+     "applies_to": "target",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "necrotic"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "charmed",
+       "frightened"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against charmed, frightened, possession, and corruption"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against Charmed, Frightened, possession, and corruption",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One willing creature"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.radiance.heavenly_radiance": {
+   "text_sha256": "c3451878c5faf35d4dc136531571fee72d2850eace644d5a3d4c78b409909b13",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "necrotic",
+      "fire",
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "radiant"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+    },
+    {
+     "type": "condition",
+     "condition": "radiance_heavenly_flight",
+     "applies_to": "self",
+     "condition_data": {
+      "fly_speed_ft": 60,
+      "flight_hover": 1,
+      "label": "Heavenly Radiance: fly 60 feet and hover for 1 minute"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 30,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102",
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "min_cl": 15
+  },
+  "tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart": {
+   "text_sha256": "53a61690baebdeebbd803da72fd80527afb584c74295b0ffcc15fb7ffb64b41d",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "necrotic",
+      "psychic"
+     ],
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:71"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "target",
+     "conditions": [
+      "frightened",
+      "possession"
+     ],
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:71"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "curse"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against curses"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:71"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One willing creature"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.clinging_silhouette_imprint_1_cp": {
+   "text_sha256": "c06f1befef162affd104ddecda6a005888d7232f82ceb75896ae1b794b76e4f2",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shadow.grasping_silhouette_imprint_1_cp_on_shadow_mark": {
+   "text_sha256": "af8e73171111a2d85fb9d408569b88b12a492241ba5f4a1111b3410c03778c3b",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Shadow Mark"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:52"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you apply Shadow Mark (+1 CP)",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shadow Mark"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.lingering_trace_imprint_1_cp": {
+   "text_sha256": "0a3b92f8e1fe0faa91f807b2d311e2614a5de17f01c832984ec5422bebbd970e",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Second Silhouette"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "shadow_lingering_trace",
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:53"
+     }
+    ],
+    "extra_cp": 1
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.shadow.shadow_fang": {
+   "text_sha256": "1d0b1cbce35ce54da72dfd673011be31c49fe8fd68ab0cd3975faa3b376947bd",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "psychic",
+        "necrotic",
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:39",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Shadow Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:39"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
+   "text_sha256": "bf276cb51972c8ee9e69d3c0a9bc2fc91afe497a2d04b38642ce60b647b8addb",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 300,
+     "on": "detach the target's Cast Shadow as a loyal scout",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:71",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.shadow.shadow_ward_reaction_when_you_or_ally_within_30_ft_takes_damage_1_cp": {
+   "text_sha256": "25c70c0970c22b89a19888527b8772ec4d2b8681f9ebb88fc3d814a474a20a73",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier",
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       1,
+       8
+      ],
+      [
+       11,
+       16,
+       2,
+       8
+      ],
+      [
+       17,
+       20,
+       3,
+       8
+      ]
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:56"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an ally within 30 feet takes damage",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.silhouette_veil_bonus_action_conc_1_min_2_cp": {
+   "text_sha256": "db81645fb3fcec46ddd3627e3fc9fbeb6743a078de59ed9dbcc1eca5bab2d192",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks in dim light or darkness"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth) checks in Dim Light or Darkness",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:57",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "first opportunity attack made against you each round",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:57",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks made to identify your exact position"
+      },
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "Wisdom (Perception) checks made to identify your exact position",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:57",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.force.immovable_anchor_pressure_sense#pressure_sense": {
+   "text_sha256": "ca3f275b5fc4e8b2d17cd97a6df4ce340cda1a212093c141f5e4dba9cafef2cf",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  }
+ }
+}

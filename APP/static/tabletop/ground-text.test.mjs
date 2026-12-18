@@ -1,6 +1,5 @@
 // node --test APP/static/tabletop/ground-text.test.mjs
-// The ground hover card (owner 2026-09-30: "hovering over the types of ground ... should bring up the
-// type of material and its effects on movement or anything else"). The pure builder: a square's kinds
+// The ground hover card. The pure builder: a square's kinds
 // are named and their effects listed, in the words the server catalog supplies, and a kind the catalog
 // does not know stays quiet rather than guessing a rule.
 //

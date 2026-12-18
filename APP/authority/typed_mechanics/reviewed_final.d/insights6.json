@@ -1,0 +1,194 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.meridian-breath-discipline": {
+   "text_sha256": "5e847b93a9618fc8d5f184a5f364b3e0e1a498ff3a197be590254efc44cddcc7",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.meridian-economy": {
+   "text_sha256": "609e477baa2d8118a84951f99434b9cc0c905b83992d3c26cf719e16b9e2d175",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.meridian-pincer-method": {
+   "text_sha256": "3d7649ba2b60fcf001d625bf0a25cbd22e911a9865e32e300a6431dd7177399d",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.null-script-adept": {
+   "text_sha256": "010b1dcbcaa7c3710c39f51cce547ea37904571c63fa8abdf9eee49c3aaefe92",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.one-breath-discipline": {
+   "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.logging-breath-body": {
+   "text_sha256": "818c57e52aa930426222315f81944d2bcaeaedad796c7865286ea8eea52a278f",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.mountain-forged-frame": {
+   "text_sha256": "a9c51674ffe62a46a8696847c3babc262caeee549389a07e1a7e0a310e9e6e70",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.nightmare-feaster": {
+   "text_sha256": "7c4ee130fc4bb11fdb01096754c6f3290c58b011bf7eb64041589a45886c41de",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.living-siege-engine": {
+   "text_sha256": "d333fa64503ac41787ab3e92a567bd1a0d645b5a0f37d12cb80cada9360730db",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

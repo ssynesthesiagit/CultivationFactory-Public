@@ -4,8 +4,103 @@ Only the withheld initial allowance is restored. Movement already spent, Dash,
 and separate granted movement are never refunded by removing a condition.
 """
 
-WITHHELD = 'movement_withheld_ft'
+from typing import Any
 
+from .canonical import canonical_sha256
+
+WITHHELD = 'movement_withheld_ft'
+FLAG = "movement_safety_blocked"
+
+
+def edge_key(path):
+    """Full 3D first-step identity, independent of a route's final destination."""
+    if len(path) < 2:
+        return None
+    return FLAG + ':edge:' + '>'.join(f'{p.x},{p.y},{p.z}' for p in path[:2])
+
+
+def _movement_state(engine: Any) -> str:
+    """Fingerprint mechanical inputs, excluding counters and our own vetoes.
+
+    Include all actors' conditions, resources and flags: reactions and movement
+    plug-ins can depend on them, not just Speed. Grid terrain and persisted
+    zones/objects cover occupancy and path changes. A changed input permits a
+    fresh attempt; a new decision/event number alone must not permit a retry.
+    This is computed only for interrupted routes and stores a string, not state.
+    """
+    actors = {key: actor.model_dump(mode="json") for key, actor in engine.state.actors.items()}
+    for actor in actors.values():
+        actor["turn_flags"] = {key: value for key, value in actor["turn_flags"].items()
+                               if not key.startswith(FLAG + ":")}
+    grid = engine.grid
+    return canonical_sha256({
+        "actors": actors,
+        "zones": {key: zone.model_dump(mode="json") for key, zone in engine.state.zones.items()},
+        "objects": {key: obj.model_dump(mode="json") for key, obj in engine.state.objects.items()},
+        "grid": {"width": grid.width, "height": grid.height, "square_size_ft": grid.square_size_ft,
+                 "blocked": sorted(grid.blocked), "opaque": sorted(grid.opaque),
+                 "cover": sorted(grid.cover), "qi_hazard": sorted(grid.qi_hazard),
+                 "costs": sorted((x, y, cost) for (x, y), cost in grid.base_movement_cost.items())},
+    })
+
+
+def movement_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if candidate.kind.value != "MOVE":
+        return None
+    # Speed has no destination/path dependency. Keep projected actors/origins
+    # separate and reuse only inside the unchanged, pure candidate pass.
+    from .read_queries import invariant_memo
+    from .hook_queries import actor_action
+    actor_key = actor_action(engine, actor, None, None)
+    if invariant_memo(engine, ('movement_safety_speed', actor_key),
+                      lambda: engine._effective_speed(actor)) <= 0:
+        return False
+    # Suppress only unchanged failures. Legacy integer flags lack the blocking
+    # state and cannot safely forbid a recovered route in an old saved fight.
+    destination = candidate.destination
+    key = f"{FLAG}:{actor.position.x},{actor.position.y}>{destination.x},{destination.y}"
+    blocked_state = actor.turn_flags.get(key)
+    failures = {value for name, value in actor.turn_flags.items()
+                if name.startswith(FLAG + ':') and isinstance(value, str)}
+    if not failures:
+        return None
+    state = invariant_memo(engine, ('movement_safety_state', actor_key),
+                           lambda: _movement_state(engine))
+    if isinstance(blocked_state, str) and blocked_state == state:
+        return False
+    edge = edge_key(candidate.canonical_path)
+    if edge is not None and actor.turn_flags.get(edge) == state:
+        return False
+    return None
+
+
+def interrupted_movement(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != "MOVEMENT_COMMITTED":
+        return
+    payload = kwargs.get("payload") or {}
+    if not payload.get("interrupted") or payload.get("cost_ft") != 0 or len(payload.get("path") or []) > 1:
+        return
+    actor = engine.state.actors.get(kwargs.get("actor_id"))
+    intent = getattr(engine, "_active_intent", None)
+    destination = getattr(intent, "destination", None)
+    if actor is not None and destination is not None:
+        # A recorded interruption sequence stops this move, not future moves.
+        # Do not turn a paid, one-shot response into a persistent route veto.
+        # Older receipts from another action retain the normal safety policy.
+        accepted = next((event for event in reversed(engine.events)
+                         if event.event_type == 'INTENT_ACCEPTED'
+                         and event.trigger_or_intent_id == getattr(intent, 'intent_id', None)
+                         and event.actor_id == actor.entity_id), None)
+        interrupted_at = int(actor.turn_flags.get('movement_interrupted_sequence') or 0)
+        if accepted is not None and accepted.sequence < interrupted_at <= engine.state.event_sequence:
+            return
+        key = f"{FLAG}:{actor.position.x},{actor.position.y}>{destination.x},{destination.y}"
+        state = _movement_state(engine)
+        actor.turn_flags[key] = state
+        candidate = getattr(engine, '_active_candidate', None)
+        edge = edge_key(candidate.canonical_path) if candidate is not None else None
+        if edge is not None:
+            actor.turn_flags[edge] = state
 
 def condition_speed(engine, actor):
     """Composed Speed, or None when immobilization owns the pool contract."""
@@ -46,21 +141,25 @@ def speed_changed(engine, actor, change, source, *, reason='speed', current_turn
 
 
 def turn_allowance(engine, actor, speed):
-    """Let a movement owner replace the initial allowance, not grant extra feet."""
-    from . import ext
-    values = ext.run_strict('turn_movement_allowance', engine, actor, speed)
-    if any(type(value) is not int or value < 0 for value in values) or len(values) > 1:
+    """Let a movement owner (a controlled mount) replace the initial allowance, not grant extra feet."""
+    from .mounts import mounted_allowance
+    value = mounted_allowance(engine, actor, speed)
+    if value is None:
+        return speed
+    if type(value) is not int or value < 0:
         raise ValueError('one turn_movement_allowance provider may return nonnegative integer feet')
-    return values[0] if values else speed
+    return value
 
 
 def limit(engine, actor, available):
-    """Apply independent movement-owner ceilings without increasing a pool."""
-    from . import ext
-    values = ext.run_strict('ordinary_movement_limit', engine, actor)
-    if any(type(value) is not int or value < 0 for value in values):
+    """Apply independent movement-owner ceilings (a controlled mount's ledger) without increasing a pool."""
+    from .mounts import mounted_remaining
+    value = mounted_remaining(engine, actor)
+    if value is None:
+        return available
+    if type(value) is not int or value < 0:
         raise ValueError('ordinary_movement_limit requires nonnegative integer feet')
-    return min([available, *values])
+    return min(available, value)
 
 
 def start_turn(engine, actor):

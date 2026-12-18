@@ -13,7 +13,7 @@ from combat.gate3_reducer import Gate3EventReducer, enrich_committed_events
 from tests.test_auto_docket import ME, _do, _my_turn
 from tests.test_concentration_modifiers import ARMOR, SPEED, _concentrate, _removed, _stamped
 from tests.test_effect_durations import LASTING, _ctx, _fight, _modifiers
-from tests.test_multi_concentration import _engine, capped_capacity
+from tests.multi_concentration_support import _engine, capped_capacity
 
 DARKNESS = "Darkness"
 

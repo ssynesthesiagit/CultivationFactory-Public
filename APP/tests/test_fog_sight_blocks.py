@@ -5,7 +5,7 @@ from combat import zones, senses
 from combat.gate2_runtime_models import Position
 from tests.h1_support import FOE as H1_FOE
 from combat.tabletop_service import TabletopService
-from tests.test_auto_tabik import ME, _do, _engine
+from tests.dark_duel_support import ME, _do, _engine
 
 
 def test_the_enemy_cannot_see_into_tabiks_darkness_but_its_owner_can():
@@ -45,3 +45,26 @@ def test_a_reactions_standing_choice_is_listed_as_a_free_choice_not_an_action():
     assert button["group"] == "no_action" and "choice" in button["tags"]
     assert "Flowing Response" in button["description"]
     assert button["description"].endswith("Choosing this option takes no action and costs nothing; it stays selected until you change it.")
+
+
+def test_a_typed_attack_row_is_grouped_as_an_attack_whatever_its_source():
+    """The Attacks group follows what the typed row is, not where it came from: a talisman/ability attack
+    (Baili Mengyan's Lightning Lash, whose source segment is the talent id) belongs with weapon and natural
+    attacks, and a row with no attack effect keeps its economy group."""
+    from combat.tabletop import auto_buttons
+
+    attack = [{"type": "attack", "count": 1}]
+    rows = [
+        ("action:typed.eff2854975.TAL_LIGHTNING_LIGHTNING_LASH#opt0", "Lightning Lash: Charge", "ACTION", attack, "attacks"),
+        ("action:typed.x.weapon.jian", "Jian attack", "ACTION", attack, "attacks"),
+        ("action:typed.x.natural.unarmed_strike", "Unarmed Strike attack", "ACTION", attack, "attacks"),
+        ("action:typed.x.TAL_SOME_ZONE", "Some Zone", "ACTION", [{"type": "mark", "mark": "Charged"}], "actions"),
+        ("action:typed.x.TAL_SOME_BONUS", "Some Bonus", "BONUS_ACTION", [{"type": "mark", "mark": "Charged"}], "bonus"),
+    ]
+    catalog = [{"source_definition_id": source, "display_name": label, "economy": economy,
+                "target_kind": "HOSTILE_ENTITY", "costs": [],
+                "parameters": {"typed": {"effects": effects, "numbers": {}, "riders": []}}}
+               for source, label, economy, effects, _group in rows]
+    buttons = {button["label"]: button for button in auto_buttons({"action_catalog": catalog}, {"cultivation_level": 5})}
+    for _source, label, _economy, _effects, group in rows:
+        assert buttons[label]["group"] == group, label

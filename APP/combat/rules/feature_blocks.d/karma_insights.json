@@ -2,21 +2,18 @@
   "features": {
     "insight.debt-collector": {
       "block": "karma_insights",
-      "text_sha256": "ae700cb186d5ab213fd242c3952a373e5c22dc6f40e84299c2eb97c30e4708a1",
-      "why": "Printed combat Insight resolved by combat/ext/karma_insights.py.",
-      "player_outcome": "rgkgeu Cwpyblmwden Plcesa aotvu to pppa Peeacewpyrw Bdkdc ykyc a cttievcv olvm at wehkk rriwr of wsrh Debt Iumnbnuc urwws to 0 HP uoeaeu 60 feet, yotd per vklnf"
+      "text_sha256": "2eaadcc449e31a948a349d6b4b0e02d042a8366f80e5fd838d7591f4d695d04d",
+      "player_outcome": "regain Cultivation Points equal to your Proficiency Bonus when a creature with at least three of your Debt Imprints drops to 0 HP within 60 feet, once per scene"
     },
     "insight.merciless-accountant": {
       "block": "karma_insights",
-      "text_sha256": "85cfe70f43febaa83fadd12b8a4f09aef85d05434b308859d567afab27ea9cf6",
-      "why": "Printed combat Insight resolved by combat/ext/karma_insights.py.",
-      "player_outcome": "mudsu cycuivpecp a fshhuigd vmbscgpl pivv Debt Ilmngsd ftupa afrc ycmrb, nhlesr lefdhes vlpoefwt miawks 60 feet and grou one Debt Imsaumg ndgn the ervcsrho csdycya lesdkripo mvsw Imnyakw dmwro, dlgr onlme rhcg tkmf turn"
+      "text_sha256": "ad0c9cea04f3a8bc9360c428ed2e9ab3327a61d18afda4a47c0836aaaabdab55",
+      "player_outcome": "after witnessing a creature carrying your Debt Imprint cause harm again, choose another creature within 60 feet and move one Debt Imprint onto the offender without exceeding your Imprint limit, once until your next turn"
     },
     "insight.borrowed-merit": {
       "block": "karma_insights",
-      "text_sha256": "0361b01d8337945edfd879e35a0cbd9ae075cc151eb3bf714654382c7baf322b",
-      "why": "Printed combat Insight resolved by combat/ext/karma_insights.py.",
-      "player_outcome": "alvfpfh iicmmpp mhdhigos drugir 30 feet can vpvmeh one of lhub Gvdyr Iivdauhl to add 1d4 to a nvcuyw eisfrr laif, enrgoie donsh, or sswghp hotem, dvio per round"
+      "text_sha256": "0814edcf19aef96259d7897328b2973569cdd3180cfa17043530981937ee0e21",
+      "player_outcome": "another willing creature within 30 feet can donate one of your Grace Imprints to add 1d4 to a failed attack roll, ability check, or saving throw, once per round"
     }
   }
 }

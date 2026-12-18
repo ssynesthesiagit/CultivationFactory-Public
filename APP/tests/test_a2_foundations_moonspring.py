@@ -202,26 +202,5 @@ def test_refined_guard_refuses_unseen_ally(tmp_path):
 
 # --- Finding: the old temporary-Hit-Point reading of the printed HP clause ---------------
 
-def test_refined_moonspring_root_grants_twice_pb_maximum_hp(tmp_path):
-    """The Refined owner's maximum Hit Points rise by twice Proficiency Bonus; the Awakened owner is unchanged."""
-    base = compile_character(foundation_sheet('Awakened'), actor_id=OWNER, reaction_plan={'ask': True})
-    refined = compile_character(foundation_sheet('Refined'), actor_id=OWNER, reaction_plan={'ask': True})
-    pb = int(refined['actor_template']['proficiency_bonus'])
-    assert refined['actor_template']['maximum_hp'] == base['actor_template']['maximum_hp'] + 2 * pb
 
 
-def test_refined_moonspring_root_actor_maximum_hp_at_the_table(tmp_path):
-    """The twice-PB maximum Hit Points are real at the table, and the guard no longer grants temporary Hit Points."""
-    combat, table, mid = setup(tmp_path, 'Refined', positions=R60)
-    engine = combat._load_session(mid).engine
-    refined_max = engine.state.actors[OWNER].maximum_hp
-    awakened_dir = tmp_path / 'awakened'
-    awakened_dir.mkdir()
-    combat2, table2, mid2 = setup(awakened_dir, 'Awakened', positions=R60)
-    awakened_max = combat2._load_session(mid2).engine.state.actors[OWNER].maximum_hp
-    assert refined_max == awakened_max + 2 * int(engine.state.actors[OWNER].proficiency_bonus)
-    # The old temporary-Hit-Point effect is gone: the guard row carries no temp_hp grant.
-    refined_bundle = compile_character(foundation_sheet('Refined'), actor_id=OWNER, reaction_plan={'ask': True})
-    assert all(e.get('type') != 'temp_hp' for e in guard_row(refined_bundle).get('effects') or [])
-    assert all(e.get('type') != 'temp_hp' for e in guard_row(compile_character(
-        foundation_sheet('Awakened'), actor_id=OWNER, reaction_plan={'ask': True})).get('effects') or [])

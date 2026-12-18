@@ -13,21 +13,17 @@ per attack, so those follow-ups keep the template's complete delivery -- its to-
 ability and its mastery -- rather than an unrelated number. Only the save is the option's own.
 
 These tests drive the real table (candidate preview, commit, reload from disk) and pin that delivery, the
-number of remaining attacks, the save, the size limit, the three outcomes, the help text a player reads, and a
-talent that shoves while its owner carries a weapon -- one that is genuinely *active*, which for Mounted Maneuvers
-means its owner is actually riding the steed whose Strength answers the save.
+number of remaining attacks, the save, the size limit, the three outcomes, and the help text a player reads.
 """
 import pytest
-from combat.ability_checks import ability_modifier
 from combat.action_text import describe_action
-from combat.ext import mounts
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests import h1_support
 from tests.h1_support import ROOT
 from tests.hunt12_support import FOE, ME, candidate, hit_dice, reload, send
-from tests.test_lock2_persistence import act
+from tests.lock2_support import act
 
 # A dao in hand: this fighter is not trained with a martial blade, so the blade's own to-hit is Strength only
 # (+4) and deliberately different from the unarmed bonus (+8). Every other number is the default synthetic
@@ -40,23 +36,7 @@ UNARMED_DAMAGE = {"count": 1, "sides": 2, "modifier": 0}
 EXTRA_ATTACK = "tianxia.path.body_refining.feature.extra_attack"
 # "Driving Heel" (Iron Fist talent): "when a creature fails the saving throw against your Unarmed Strike's
 # Grapple or Shove option ... increase the push distance by 5 feet" -- a talent that changes the Grapple itself.
-DRIVING_HEEL = "TAL_IRON_FIST_DRIVING_HEEL"
-# "Mounted Maneuvers" (Beastmastery talent) is a reviewed modifier on the Shove itself. Its owner keeps the dao
-# as the delivery template, so it is a talent that shoves with a weapon in hand.
-MOUNTED = "TAL_BEASTMASTERY_MOUNTED_MANEUVERS"
-# ...but the talent only means anything to a rider who is actually in the saddle: its rule is "When you Shove while
-# mounted, use the mount's Strength modifier" (combat/ext/mounts.py ``mounted_shove_dc`` returns early with no
-# mount). The Rider Package rides a warhorse from the first turn (combat/rules/summons.json "mount_default"), a
-# Large beast with Strength 18.
-WARHORSE = "warhorse"
-MOUNT = f"{ME}.summon.mount.{WARHORSE}.1"
-MOUNT_STR_MOD = 4
-# A second Beastmastery talent, so the control fighter below owns the same Rider Package and rides the same steed
-# but *not* Mounted Maneuvers: the mount on its own must not move the save DC.
-RIDER_TALENT = "TAL_BEASTMASTERY_SKIRMISH_RIDER"
-# The rider tested against: Strength 10, so its own +0 cannot be mistaken for the warhorse's +4. It is still not
-# trained with a dao, so the blade's to-hit is its Strength alone and the dao's damage carries the same +0.
-RIDER_STR_SCORE, RIDER_STR_MOD = 10, 0
+DRIVING_HEEL = "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#driving_heel"
 # This fighter's ordinary Attack action: three attacks, plus one more from Extra Attack. A Grapple or Shove spends
 # exactly one of them, so three are left to deliver.
 ORDINARY_ATTACKS = 4
@@ -277,59 +257,61 @@ def test_a_talent_that_changes_the_grapple_still_applies(tmp_path, monkeypatch):
                and e.payload.get("reason") == "OUT_OF_REACH" for e in engine.events)
 
 
-def _committed_shove(tmp_path, monkeypatch, mids, *, mount=None, str_score=None, name="Shove: Prone", seed="SHAVE"):
-    """Build the fight, commit ``name`` through the real table, reload it from disk, and report both what the
-    maneuver was compiled to and what it actually rolled. Every number below is read off the reloaded fight."""
-    combat, table, mid = fight(tmp_path, mids=mids, mount=mount, str_score=str_score, kit=DAO, seed=seed)
-    row = typed(combat, mid, name)
-    chosen = candidate(combat, mid, lambda c: c.display_name == name and tuple(c.target_ids) == (FOE,))
+def test_driving_heel_opened_branch_pushes_further_steps_free_and_never_collides(tmp_path, monkeypatch):
+    """RETYPE131: Driving Heel's already-Opened branch (+10 feet of push in total, then a free 5-foot step
+    toward the creature) is typed data on the compiled Grapple, and no push row carries on_collision --
+    the printed "not an Impact Collision" boundary. The non-Opened +5 feet is pinned by
+    test_a_talent_that_changes_the_grapple_still_applies; this row pins the branch that test never reaches,
+    both as compiled shape and by driving the save through the executor with the target already Opened
+    (RETYPE131F1: the review asked for the branch to be exercised, not only walked)."""
+    from combat import typed_executor
+    from combat.gate2_runtime_models import ConditionInstance
+
+    combat, _, mid = fight(tmp_path, mids=[DRIVING_HEEL])
+    grapple = action(combat, mid, "Grapple")
+    grapple_typed = grapple.parameters["typed"]
+    attempt = next(e for e in grapple_typed["effects"] if e.get("type") == "save")
+    on_fail = attempt["on_fail"]
+
+    def walk(node):
+        if isinstance(node, dict):
+            yield node
+            for value in node.values():
+                yield from walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from walk(value)
+
+    rows = list(walk(on_fail))
+    pushes = [row for row in rows if row.get("type") == "forced_movement"]
+    assert sorted(int(row.get("distance_ft") or 0) for row in pushes) == [5, 5], \
+        "base +5 feet plus the already-Opened +5 more (10 feet instead) must both compile onto the Grapple"
+    assert all("on_collision" not in row for row in pushes), \
+        "Driving Heel's push must never create an Impact Collision"
+    steps = [row for row in rows if row.get("type") == "movement" and row.get("applies_to") == "self"]
+    assert steps and all(int(row.get("distance_ft") or 0) == 5 for row in steps)
+    assert all(row.get("no_opportunity_attacks") is True for row in steps), \
+        "the follow-up step must not provoke Opportunity Attacks from the pushed creature"
+
+    # Drive the compiled save with FOE already Opened by ME: the branch must push 5 feet further than the
+    # non-Opened case (15 feet apart in total, not the 10 feet pinned above) and grant ME a free 5-foot step.
+    engine = combat._load_session(mid).engine
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    foe.conditions["opened-test"] = ConditionInstance(
+        instance_id="opened-test",
+        condition_id=typed_executor.mark_condition_id("Opened", ME),
+        source_definition_id="test:opened", source_actor_id=ME, target_id=FOE, applied_sequence=1)
+    assert typed_executor.bears_mark(foe, ME, "Opened")
+    movement_before = me.movement_remaining_ft
     hit_dice(monkeypatch, save_roll=3)
-    assert send(combat, table, mid, chosen)["status"] == "COMMITTED"
-    engine = reload(tmp_path, mid)
-    source = chosen.source_definition_id
-    return {"engine": engine, "row": row,
-            "save_dc": rolls(engine, source, "SAVE_ROLLED")[0].payload["dc"],
-            "attacks": rolls(engine, source, "ATTACK_ROLLED"),
-            "damage": rolls(engine, source, "DAMAGE_ROLLED"),
-            "hurt": rolls(engine, source, "DAMAGE_COMMITTED"),
-            "prone": any(c.condition_id == "condition:typed.prone" for c in engine.state.actors[FOE].conditions.values())}
-
-
-def test_a_mounted_talent_that_shoves_with_a_weapon_uses_the_mounts_strength_and_keeps_that_weapon(tmp_path, monkeypatch):
-    """Mounted Maneuvers: "When you Shove while mounted, use the mount's Strength modifier." The talent is only live
-    on a real riding bond -- its hook returns early with no mount -- so this fighter owns it *and* rides the
-    warhorse, and holds a dao besides. The save is then the mount's to answer (8 + PB + the warhorse's +4, not the
-    rider's +0), while the attacks that follow the shove stay the dao's own: committed through the real table, then
-    read back after a reload from disk.
-
-    The control fighter owns a different Beastmastery talent -- same Rider Package, same steed, same numbers, no
-    Mounted Maneuvers -- and its shove is answered at the rider's own Strength. The mount alone therefore does not
-    move the DC, and the difference above is the talent's doing."""
-    rider = _committed_shove(tmp_path, monkeypatch, [EXTRA_ATTACK, MOUNTED], mount=WARHORSE,
-                             str_score=RIDER_STR_SCORE, seed="SHAVE-RIDER")
-    engine, horse = rider["engine"], rider["engine"].state.actors[MOUNT]
-    assert mounts.mount_of(engine, engine.state.actors[ME]) is horse, \
-        "Mounted Maneuvers is inert off the saddle: this fighter has to actually be riding for the talent to mean anything"
-    assert ability_modifier(horse, "STR") == MOUNT_STR_MOD != ability_modifier(engine.state.actors[ME], "STR"), \
-        "the mount's Strength must differ from the rider's, or the substitution proves nothing"
-    # The option is still compiled with the rider's own DC; the mount's Strength is applied when the save is made.
-    assert rider["row"]["numbers"]["save_dc"] == 8 + PB + RIDER_STR_MOD
-    assert rider["save_dc"] == 8 + PB + MOUNT_STR_MOD, "the mount's Strength modifier must answer the Shove's save"
-    assert rider["prone"], "the failed save must still knock the target Prone"
-    # The talent changed the save, not the delivery: the attacks that follow the shove are still the dao's own.
-    assert len(rider["attacks"]) == ORDINARY_ATTACKS - 1
-    assert {e.payload["expression"] for e in rider["attacks"]} == {f"1d20+{RIDER_STR_MOD}"}, \
-        "the dao's own to-hit, not the rider's unarmed bonus"
-    assert {e.payload["expression"] for e in rider["damage"]} == {f"1d10+{RIDER_STR_MOD}"}, \
-        "the dao's own damage, dealt by the same weapon the save came from"
-    assert {e.payload["damage_type"] for e in rider["hurt"]} == {"SLASHING"}
-
-    control = _committed_shove(tmp_path, monkeypatch, [EXTRA_ATTACK, RIDER_TALENT], mount=WARHORSE,
-                               str_score=RIDER_STR_SCORE, seed="SHAVE-CONTROL")
-    assert mounts.mount_of(control["engine"], control["engine"].state.actors[ME]) is control["engine"].state.actors[MOUNT], \
-        "the control must ride the same steed, or it is not a control"
-    assert control["save_dc"] == 8 + PB + RIDER_STR_MOD, \
-        "without Mounted Maneuvers the mount leaves the Shove's DC alone"
+    ctx = typed_executor.Context(engine, me, grapple, None, grapple_typed, [foe], foe, {})
+    typed_executor.block_save(ctx, attempt)
+    assert engine._distance_actor_to_actor(me, foe) == 15, \
+        "an already-Opened target is pushed the talent's base 5 feet plus 5 more (10 feet instead)"
+    assert me.movement_remaining_ft == movement_before + 5, \
+        "the follow-up step toward the creature must be granted"
+    assert me.turn_flags.get("oa_free_ft") == 5, \
+        "the granted step must be free of Opportunity Attacks"
 
 
 def test_a_creature_more_than_one_size_larger_is_never_even_attempted(tmp_path):

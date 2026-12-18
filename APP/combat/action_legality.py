@@ -8,7 +8,9 @@ same context-local observer; diagnostics never change candidate identity.
 from contextvars import ContextVar
 from contextlib import contextmanager
 from copy import deepcopy
+from typing import Any
 from .read_queries import candidate_pass
+from . import action_variants, armour, light_sources, mark_limits, treasure_equipment, voluntary_movement
 
 _QUERY = ContextVar('action_availability', default=None)
 
@@ -86,13 +88,239 @@ def deny(source, code, reason, *, stage=0, details=None):
     return []
 
 
+def action_vetoed(engine, actor, action):
+    """Whether an actor-and-ability rule refuses every candidate of this action.
+
+    Only the rules that never read the candidate run here (see the partition in
+    ``_candidate_rules``), so the candidate argument is None. A loop over one
+    action's candidates asks this once before the loop and passes the answer to
+    ``vetoed`` for each candidate, instead of repeating the same checks for
+    every target or square.
+    """
+    return any(rule(engine, actor, None, action) is False for rule in _action_rules())
+
+
+def vetoed(engine, actor, candidate, action, *, action_blocked=None):
+    """Whether an engine rule leaves this candidate out of what the fighter is offered now.
+
+    The rules are asked in their fixed order and stop at the first refusal. No
+    candidate rule records a refusal reason (none calls ``deny``, ``plugin_denial``
+    or ``cannot_pay``): the caller records it after this returns, so observe()
+    reasons are the same either way. Shared by attack_declaration.can_target and
+    flight_decision.native_attack_candidates.
+
+    ``action_blocked`` is the ``action_vetoed`` answer a candidate loop computed
+    once for this actor and action. True refuses the candidate at once; False
+    asks only the candidate-level rules (in their usual relative order); None,
+    the default for single-candidate callers, asks every rule as before.
+    """
+    if action_blocked is True:
+        return True
+    if action_blocked is False:
+        return any(rule(engine, actor, candidate, action) is False
+                   for rule in _candidate_only_rules())
+    return any(rule(engine, actor, candidate, action) is False for rule in _candidate_rules())
+
+
+_CANDIDATE_RULES = None
+_ACTION_RULES = None
+_CANDIDATE_ONLY_RULES = None
+
+
+def _candidate_rules():
+    """The candidate rules, in their fixed order (one list, shared by vetoed/vetoing).
+
+    Built once and bound for the life of the process: the plug-in rule
+    functions are fixed at import, so rebuilding the tuple on every call was
+    pure waste (7,669 calls per cold menu in the owner's profile).
+
+    The same build partitions the list for ``action_vetoed``: the action-level
+    rules are the ones that never read the candidate (actor and ability only),
+    and every other rule stays candidate-level because it reads the target,
+    the square, the path, the candidate kind or its options. A rule that reads
+    the candidate for only some actions stays candidate-level whole.
+    """
+    global _CANDIDATE_RULES, _ACTION_RULES, _CANDIDATE_ONLY_RULES
+    if _CANDIDATE_RULES is not None:
+        return _CANDIDATE_RULES
+    from . import factory_compiler, granted_movement, object_rules
+    from . import alternative_payments, creature_types, movement_budget, speech, targeting
+    from . import (
+        carry, recipients, loadout, prepared_actions, action_text as escape_options,
+        critical_attacks as attack_modifiers, effect_cover as docket_walls, ability_checks, attack_reach,
+        spatial_areas, posture, action_availability, area_safety, paid_relocation, life_state, relations, mounts,
+        objects, effect_endings, equipment_properties as ammunition,
+    )
+    from . import save_adjustments
+    from . import typed_executor
+    from . import zones
+    from . import technique_interception as activation_requirements
+    from . import zones as lingering_areas
+    from . import turn_uses as once_per_creature
+    from . import typed_executor as restraint_riders
+    from . import typed_executor as spatial_absence
+    from . import terrain_patches
+    from . import technique_interception
+    from . import effect_eligibility
+    from . import item_uses
+    from . import penalty_instances
+    from . import physiology
+    from . import turn_uses
+    _CANDIDATE_RULES = (
+        action_availability.barred,
+        activation_requirements.candidate_ready,
+        ammunition.ammunition_choice,
+        ammunition.projectiles_payable,
+        area_safety.only_where_something_is,
+        attack_modifiers.enabled_variant,
+        attack_modifiers.possessed_setting,
+        relations.gate,
+        terrain_patches.clear_allowed,
+        creature_types.kind_candidate_allowed,
+        creature_types.candidate_allowed,
+        technique_interception.candidate_alignment,
+        dazed_one_action,
+        dazed_move_blocked,
+        docket_walls.wall_candidates,
+        effect_eligibility.candidate_allowed,
+        effect_endings.offered_only_against_something_to_end,
+        carry.require_free_hands,
+        escape_options._allowed,
+        turn_uses._offered_while_the_state_lasts,
+        granted_movement.visible_destination,
+        posture.hide_grapple_without_part,
+        item_uses.destroyed_delivery,
+        life_state.dead_candidates,
+        lingering_areas.offered,
+        prepared_actions.regain_allowed,
+        mounts.offered,
+        mounts.fear_allows_saddle_choice,
+        voluntary_movement.gate,
+        movement_budget.movement_allowed,
+        penalty_instances.supported_targets,
+        no_bonus_actions,
+        summon_requires_command,
+        no_dash,
+        object_rules.expression_permission,
+        objects.candidate_allowed,
+        once_per_creature.action_allowed,
+        alternative_payments.legacy_option_admission,
+        physiology.physiology_candidate_allowed,
+        zones.a_line_aimed_at_its_user_own_square,
+        light_sources.state_light_allowed,
+        attack_reach.offered,
+        save_adjustments.bell_candidate,
+        effect_eligibility.offered,
+        turn_uses.candidate_allowed,
+        restraint_riders.escape_allowed,
+        ability_checks.relevant_scene_check,
+        ability_checks.active_escape_choice,
+        armour.equip_allowed,
+        spatial_absence.candidates,
+        action_variants.rest_left,
+        speech.voiceless,
+        mark_limits.needs_enough,
+        typed_executor.state_range_candidates,
+        spatial_areas.surface_target,
+        spatial_areas.moving_surface,
+        targeting.mark_target_admission,
+        factory_compiler.not_twice_on_one_creature,
+        paid_relocation.player_candidate,
+        terrain_patches.repair_allowed,
+        loadout.offered,
+        treasure_equipment._stock_gate,
+        turn_uses.nick_extra_attack_available,
+        targeting.nonally_willing_candidates,
+    )
+    # Action-level partition (see the docstring above): each rule here takes
+    # its answer from the engine, the actor and the action alone, and never
+    # reads its candidate argument. Checked rule by rule against the bodies
+    # in combat/ (ext/ and the engine modules that now own the folded rules);
+    # a rule that reads the candidate for any action (a target, a
+    # destination, the candidate kind, a path) is not listed. Each name here
+    # is the exact object in _CANDIDATE_RULES above.
+    action_level = {
+        action_availability.barred,
+        activation_requirements.candidate_ready,
+        ammunition.ammunition_choice,
+        ammunition.projectiles_payable,
+        attack_modifiers.enabled_variant,
+        attack_modifiers.possessed_setting,
+        terrain_patches.clear_allowed,
+        technique_interception.candidate_alignment,
+        dazed_one_action,
+        effect_eligibility.candidate_allowed,
+        carry.require_free_hands,
+        turn_uses._offered_while_the_state_lasts,
+        posture.hide_grapple_without_part,
+        item_uses.destroyed_delivery,
+        lingering_areas.offered,
+        prepared_actions.regain_allowed,
+        light_sources.state_light_allowed,
+        turn_uses.candidate_allowed,
+        restraint_riders.escape_allowed,
+        ability_checks.relevant_scene_check,
+        ability_checks.active_escape_choice,
+        armour.equip_allowed,
+        action_variants.rest_left,
+        speech.voiceless,
+        typed_executor.state_range_candidates,
+        terrain_patches.repair_allowed,
+        loadout.offered,
+        turn_uses.nick_extra_attack_available,
+        summon_requires_command,
+    }
+    _ACTION_RULES = tuple(rule for rule in _CANDIDATE_RULES if rule in action_level)
+    _CANDIDATE_ONLY_RULES = tuple(rule for rule in _CANDIDATE_RULES if rule not in action_level)
+    return _CANDIDATE_RULES
+
+
+def _action_rules():
+    """The action-level subset of ``_candidate_rules``, in the same relative order."""
+    _candidate_rules()
+    return _ACTION_RULES
+
+
+def _candidate_only_rules():
+    """The candidate-level subset of ``_candidate_rules``, in the same relative order."""
+    _candidate_rules()
+    return _CANDIDATE_ONLY_RULES
+
+
+def vetoing(engine, actor, candidate, action):
+    """Sorted qualified names of the candidate rules that refuse this candidate now.
+
+    The diagnostic behind gate4_engine's empty-menu recovery receipt and the
+    movement-preview refusal report: same rules, same order of asking, as
+    ``vetoed``; only the names of the False answers are kept.
+    """
+    refused = []
+    for rule in _candidate_rules():
+        if rule(engine, actor, candidate, action) is False:
+            refused.append(f"{rule.__module__}.{rule.__name__}")
+    return tuple(sorted(set(refused)))
+
+
 def plugin_denial(point, engine, actor, action, *args, stage=1):
-    """Ask only the denied permission's adjacent pure explanatory providers."""
-    from . import ext
+    """Record the denied permission's plain refusal reason during an explanation query.
+
+    ``point`` names the refused permission (candidate_unavailability or
+    recipient_unavailability). Only a refused candidate
+    has engine explanations (weapon hands, Martial Focus, a special attack's rest);
+    every refusal otherwise records the general reason.
+    """
     query = _QUERY.get()
     if query is None or action is None or action.source_definition_id not in query:
         return
-    replies = ext.run_strict(point, engine, actor, *args, action)
+    replies = []
+    if point == 'candidate_unavailability':
+        from .carry import explain_weapon_hands
+        from .prepared_actions import regain_refused
+        from .action_variants import rest_left_explained
+        replies = [reply for reply in (explain_weapon_hands(engine, actor, *args, action),
+                                       regain_refused(engine, actor, *args, action),
+                                       rest_left_explained(engine, actor, *args, action))
+                   if reply is not None]
     for reply in replies:
         if not isinstance(reply, str) or not reply.strip():
             raise ValueError(f'{point} requires a nonempty player-facing string or None')
@@ -222,13 +450,18 @@ def query_targets(engine, actor_id, source_target_pairs):
 def _answer_targets(engine, actor_id, pairs, available, observations):
     """Apply the shared object-target policy to cached or isolated observations."""
     actor = engine.state.actors.get(actor_id)
-    from . import ext
+    from .object_interaction import door_targets
+    from .object_interaction import targets as property_targets
+    from .object_rules import expression_targets
+    from .objects import object_targets
     sources = {source for source, _ in pairs}
     targets_by_source = {}
     for source_id in sources:
         action = engine.action_catalog.get(source_id)
-        targets_by_source[source_id] = ({target_id for targets in ext.run('object_targets', engine, actor, action)
-                                         for target_id in targets}
+        targets_by_source[source_id] = ({target_id for targets in (
+                                             door_targets(engine, actor, action), property_targets(engine, actor, action),
+                                             expression_targets(engine, actor, action), object_targets(engine, actor, action))
+                                         if targets is not None for target_id in targets}
                                         if actor is not None and action is not None else set())
     source_wide = {}
     # These restrictions are checked before target enumeration and apply to
@@ -375,3 +608,118 @@ def range_reason(engine, actor, action):
     if melee(action):
         return f'No target within reach ({limit} ft); the nearest is {nearest} ft away{height}.'
     return f'Out of range: the nearest target you know of is {nearest} ft away (range {limit} ft){height}.'
+
+# --- Folded from combat.ext.dazed_restriction, combat.ext.no_bonus_actions and combat.ext.no_dash (ENGINEIN2D).
+
+# Every condition id a printed Daze uses in the game today.
+DRUNKEN_DAZED = "condition:typed.drunken_dazed"
+PRESSURE_POINT_DAZED = "condition:typed.pp_dazed"
+BRUTE_DAZED = "condition:typed.brute_dazed"
+IDS = (DRUNKEN_DAZED, PRESSURE_POINT_DAZED, BRUTE_DAZED)
+
+
+def holds(actor: Any) -> bool:
+    """Whether ``actor`` currently bears any printed Daze."""
+    return any(row.condition_id in IDS for row in (getattr(actor, "conditions", None) or {}).values())
+
+
+def _move_or_action_only(engine: Any, actor: Any) -> bool:
+    """Whether a borne Daze carries the printed move-or-action restriction.
+
+    Printed Dazes differ: most allow an Action or a Bonus Action, but the
+    Brute Daze (Crushing Collision, Bible 12_brute.md:86) allows only Move
+    or Action. The condition's own rule row in typed_conditions.json says
+    which (``move_or_action_only``), read through the general condition
+    reader, so a new printed Daze variant is data, not a new gate.
+    """
+    from .typed_executor import condition_rules
+
+    return any(rule.get("move_or_action_only") for rule in condition_rules(actor))
+
+
+def _has_moved(engine: Any, actor: Any) -> bool:
+    """Whether the actor has spent any of this turn's movement on a willing move."""
+    speed = int(engine._effective_speed(actor))
+    return int(getattr(actor, "movement_remaining_ft", speed) or 0) < speed
+
+
+def dazed_one_action(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A Dazed creature may take either an Action or a Bonus Action, not both.
+
+    A move-or-action Daze (see ``_move_or_action_only``) instead allows only
+    its Move or its Action: no Bonus Action, and no Action once it has moved.
+    """
+    if action is None or not holds(actor):
+        return None
+    economy = str(getattr(getattr(action, "economy", None), "value", getattr(action, "economy", "")) or "")
+    if economy.endswith("REACTION"):
+        return False
+    if _move_or_action_only(engine, actor):
+        if economy.endswith("BONUS_ACTION"):
+            return False
+        if economy.endswith("ACTION") and _has_moved(engine, actor):
+            return False
+        return None
+    if economy.endswith("BONUS_ACTION") and not actor.action_available:
+        return False
+    if economy.endswith("ACTION") and not economy.endswith("BONUS_ACTION") and not actor.bonus_action_available:
+        return False
+    return None
+
+
+def dazed_move_blocked(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A move-or-action Dazed creature that has taken its Action cannot also move.
+
+    Dash and Disengage are Actions, and moving on the movement they grant is
+    that one Action choice being spent, so those moves stay legal: the
+    engine stamps ``dash_used`` / ``disengaged`` on the turn when they resolve
+    (gate2_engine).
+    """
+    kind = str(getattr(getattr(candidate, "kind", None), "value", getattr(candidate, "kind", "")) or "")
+    if kind != "MOVE" or not holds(actor) or not _move_or_action_only(engine, actor):
+        return None
+    flags = getattr(actor, "turn_flags", None) or {}
+    if flags.get("dash_used") or flags.get("disengaged"):
+        return None
+    return False if not actor.action_available else None
+
+
+def dazed_no_reaction(engine: Any, reactor: Any, other: Any) -> bool | None:
+    """A Dazed creature cannot take Reactions."""
+    return False if holds(reactor) else None
+
+
+CONDITION = "condition:typed.no_bonus_actions"
+
+
+def no_bonus_actions(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if str(getattr(candidate, "kind", "")) != "BONUS_ACTION" or not actor.conditions:
+        return None
+    return False if any(row.condition_id == CONDITION for row in actor.conditions.values()) else None
+
+
+def summon_requires_command(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A stat-block attack an improvement lets its creature make only under its owner's command this round
+    (the ``summon_requires_command`` parameter combat/summons.py stamps from an attack row's
+    ``requires_command``: Animated Shadow's strike is made "on your Bonus Action"). Withheld from the
+    menu until the command lands; the creature's other actions keep their own economy."""
+    if action is None or not (getattr(action, "parameters", None) or {}).get("summon_requires_command"):
+        return None
+    record = getattr(actor, "summon", None) or {}
+    return None if record.get("commanded") else False
+
+
+_BARRED = {"system:combat.dash": "no_dash", "system:combat.disengage": "no_disengage"}
+
+
+def no_dash(engine: Any, actor: Any, candidate: Any, action: Any) -> bool:
+    rule_name = _BARRED.get(candidate.source_definition_id)
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    if any(row.get("distance_ft") == "dash_reach" and row.get("applies_to") in (None, "self")
+           for row in typed.get("effects") or []):
+        rule_name = "no_dash"
+    if rule_name is None:
+        return True
+    from .typed_executor import condition_rules
+
+    return not any(rule.get(rule_name) for rule in condition_rules(actor))

@@ -1,0 +1,60 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.heaven_answering_adaptive_body.feature.perfect_counter_evolution": {
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Return the Lesson"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "damage_type": "force",
+    "effects": []
+   },
+   "text_sha256": "0144eb5a2cd4eeab040d57b8fa05ecc312ea9270d1dcabd52f5e4b54434b7898",
+   "effects": [
+    {
+     "type": "path_passive",
+     "dice": {
+      "count": 4,
+      "sides": 8
+     },
+     "damage_types": [
+      "force"
+     ],
+     "kind": "adaptation",
+     "role": "counter",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3272"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take a valid unadapted damage type or fail a save imposing an eligible condition."
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.kensei.feature.flowing_blade_stance": {
+   "text_sha256": "7ab79f5bc68faf647dc340520f7b48cc2c93cb1590116ddde6d5b1283e67e75c",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "flowing_blade_stance",
+     "label": "Flowing Blade Stance",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1011"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 1,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1011"
+    }
+   ],
+   "options": null,
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

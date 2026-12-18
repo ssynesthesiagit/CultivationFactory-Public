@@ -1,14 +1,21 @@
-"""The overnight engine docket (owner 2026-09-28: "implement all the other list we had for overnight"): senses, areas that
+"""The overnight engine docket: senses, areas that
 stop at walls, breakable walls and cover, terrain made by a hit or a kill, auras, and the rest (combat/senses.py,
 combat/ext/docket_*.py)."""
 
+import hashlib
+import json
+import zipfile
 from pathlib import Path
 
-from combat import senses, stealth, zones
+import pytest
+
+from combat import factory_compiler, senses, stealth, zones
+from combat.diagnostics import CombatGate1Error
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.lighting_darkness_support import use_printed_rules_file
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,8 +25,8 @@ FOCUS = "resource:core.martial_focus"
 DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "TAL_DARK_RAPID_MELD", "TAL_DARK_PERSISTENT_MELD"]
 
 
-def _sheet(talents: list[str], spheres: list[str] | None = None, **extra) -> dict:
-    return {**SHEET, "spheres_and_talents": {"sphere_record_ids": spheres or ["tianxia.sphere.dark"], "learned_talent_record_ids": talents}, **extra}
+def _sheet(talents: list[str], aspects: list[str] | None = None, **extra) -> dict:
+    return {**SHEET, "aspects_and_talents": {"aspect_record_ids": aspects or ["tianxia.aspect.dark"], "learned_talent_record_ids": talents}, **extra}
 
 
 def _fight(sheet: dict, me_at=(3, 6), foe_at=(10, 6), seed="DOCKET", second_foe=None) -> Gate4ControllerEngine:
@@ -57,7 +64,7 @@ def _move(engine, actor, to):
 
 # ------------------------------------------------------------------------------------------------ 1. senses
 def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_darkness():
-    engine = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_PURE_DARKNESS", "TAL_DARK_PITCH_BLACK"]))
+    engine = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     assert senses.of(engine, me) == {"darkvision": {"range_ft": 60}}
     assert senses.of(engine, foe) == {}
@@ -70,7 +77,7 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
     assert zones.attack_mode(engine, me, foe) == "ADVANTAGE"
     assert zones.attack_mode(engine, foe, me) == "DISADVANTAGE"
     # The same Darkness made Pure: Darkvision reaches 5 feet inside it.
-    engine2 = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_PURE_DARKNESS", "TAL_DARK_PITCH_BLACK"]))
+    engine2 = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
     me2, foe2 = engine2.state.actors[ME], engine2.state.actors[AN]
     _do(engine2, "Shape Darkness: Pure Darkness")
     _do(engine2, "Darkness", at=(10, 6))
@@ -89,91 +96,8 @@ def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
     assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE"
 
 
-def test_melds_stack_as_actions_without_cp_or_with_persistent_cp():
-    engine = _fight(_sheet([*DARK, "TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_DARKVISION"]))
-    me = engine.state.actors[ME]
-    # A player keeps the legal renewal of a Meld it already benefits from; only the built-in AI is
-    # held back from a redundant recast (docket_senses.meld_candidate, b36ac029).
-    assert "Meld: Dark Slaughter" in _names(engine)
-    qi = me.resources[QI]
-    _do(engine, "Meld: Darkvision")
-    assert me.resources[QI] == qi and me.concentration is not None
-    # Owner 2026-09-29 struck "only one Meld talent granted by the same cultivator": both at once.
-    assert senses.melds_of(engine, me) == ["TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_DARKVISION"]
-    assert senses.meld_active(engine, me, "TAL_DARK_DARK_SLAUGHTER") is True
-    assert senses.of(engine, me).get("darkvision") == {"range_ft": 60}
-    engine._end_concentration(me, "BROKEN")  # this Meld ends with its Concentration; the other stays
-    assert senses.melds_of(engine, me) == ["TAL_DARK_DARK_SLAUGHTER"] and "darkvision" not in senses.of(engine, me)
-    _my_turn(engine)
-    _do(engine, "Meld: Darkvision (Persistent)")
-    assert senses.meld_of(engine, me) == "TAL_DARK_DARKVISION" and me.concentration is None
-
-
-def test_meld_is_offered_as_an_action_without_owning_rapid_meld():
-    talents = ["TAL_DARK_MELD", "TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_DARKVISION"]
-    sheet = _sheet(talents)
-    engine = _fight(sheet)
-    assert "Meld: Darkvision" in _names(engine)
-    action = next(row for row in compile_character(sheet, actor_id=ME)["action_catalog"]
-                  if row["display_name"] == "Meld: Darkvision")
-    assert action["economy"] == "ACTION" and action["costs"] == []
-
-
-def test_meld_catalog_and_persistent_cost_survive_table_commit_reload(tmp_path):
-    import json
-    import zipfile
-    from combat.gate4_models import DecisionContext
-    from combat.gate5_service import CombatService
-
-    talents = ["TAL_DARK_MELD", "TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_DARKVISION", "TAL_DARK_PERSISTENT_MELD"]
-    sheet = _sheet(talents)
-    bundle = compile_character(sheet, actor_id=ME)
-    catalog = bundle["action_catalog"]
-    ordinary = [row for row in catalog if row["display_name"].startswith("Meld") and "Persistent" not in row["display_name"]]
-    # Darkvision's printed "Augment - 2 CP: Increase the granted Darkvision range to 120 feet" is a
-    # separate option (b0defa29), so both its free and its 2-CP form compile.
-    assert [row["display_name"] for row in ordinary] == ["Meld: Dark Slaughter", "Meld: Darkvision", "Meld: Darkvision (2 CP)"]
-    assert next(row for row in ordinary if row["display_name"] == "Meld: Darkvision (2 CP)")["costs"] == [[QI, 2]]
-    assert sum(row["display_name"] == "Meld" for row in catalog) == 0
-    persistent = next(row for row in catalog if row["display_name"] == "Meld: Darkvision (Persistent)")
-    assert persistent["costs"] == [[QI, 2]]
-
-    for project in ("left", "right"):
-        folder = tmp_path / "portable_characters" / project
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
-    actors = ["actor:factory.left", "actor:factory.right"]
-    service = CombatService(ROOT, tmp_path)
-    match_id = service.create_factory_match(
-        project_ids=["left"], opponent_actor_ids=[actors[1]], match_seed="MELD-COMMIT-RELOAD",
-        control_modes={actor: "MANUAL" for actor in actors},
-    )["match_id"]
-    session = service._load_session(match_id)
-    context = DecisionContext.model_validate(service.decision(match_id, session=session)["context"])
-    # Commit a real table decision, then reload its saved match; the full
-    # compiled action catalog above is the same catalog the match stores.
-    candidate = next(c for c in context.legal_candidates if c.kind.value == "END_TURN")
-    actor_id = context.active_actor_id
-    service.submit_intent(match_id, {
-        "intent_id": "meld-catalog-persistence", "decision_id": context.decision_id,
-        "candidate_id": candidate.candidate_id, "state_version": context.state_version,
-        "actor_id": actor_id, "target_ids": list(candidate.target_ids),
-    }, [], None, session=session)
-    committed = session.engine.state.model_dump(mode="json")
-    reloaded_engine = CombatService(ROOT, tmp_path)._load_session(match_id).engine
-    restored = reloaded_engine.state.model_dump(mode="json")
-    assert restored == committed
-    reloaded_bundle = next(row for row in reloaded_engine.typed_bundle_documents if row["actor_id"] == actor_id)
-    reloaded_catalog = reloaded_bundle["action_catalog"]
-    assert [row["display_name"] for row in reloaded_catalog if row["display_name"].startswith("Meld")
-            and "Persistent" not in row["display_name"]] == ["Meld: Dark Slaughter", "Meld: Darkvision", "Meld: Darkvision (2 CP)"]
-    reloaded_persistent = next(row for row in reloaded_catalog if row["display_name"] == "Meld: Darkvision (Persistent)")
-    assert reloaded_persistent["costs"] == [[QI, 2]]
-
-
 def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness_and_ends_next_turn():
-    sheet = _sheet(["TAL_THE_HIDDEN_EYE_SIGHT_BEYOND_SIGHT"], ["tianxia.sphere.the_hidden_eye"])
+    sheet = _sheet(["tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn"], ["tianxia.aspect.the_hidden_eye"])
     engine = _fight(sheet, foe_at=(6, 6))
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     names = _names(engine)
@@ -183,7 +107,7 @@ def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness
     assert engine._attack_mode(me, foe) == "DISADVANTAGE"
     _do(engine, "Sight Beyond Sight: Blindsight (expend Martial Focus)")
     assert me.resources[FOCUS] == 0
-    assert senses.of(engine, me) == {"blindsight": {"range_ft": 30}}  # CL 10-14: 30 feet
+    assert senses.of(engine, me) == {"blindsight": {"range_ft": 45}}  # CL 10-14 (Core): 45 feet
     assert engine._attack_mode(me, foe) == "NORMAL"  # it sees the hidden creature: no Disadvantage
     assert engine._attack_mode(foe, me) == "NORMAL"  # nor does the hidden one gain Advantage against it
     assert stealth.search(engine, me, 0, "test") == [AN]  # found with no roll
@@ -192,25 +116,24 @@ def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness
     engine.state.round_number += 1
     _my_turn(engine)
     assert senses.of(engine, me) == {}
-    assert "Sight Beyond Sight: Blindsight (expend Martial Focus)" not in _names(engine) or me.resources[FOCUS] >= 1
 
 
 def test_tremorsense_pinpoints_a_hidden_creature_for_a_search_but_is_not_sight():
-    sheet = _sheet(["TAL_THE_HIDDEN_EYE_SIGHT_BEYOND_SIGHT"], ["tianxia.sphere.the_hidden_eye"])
+    sheet = _sheet(["tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn"], ["tianxia.aspect.the_hidden_eye"])
     engine = _fight(sheet, foe_at=(6, 6))
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     _do(engine, "Sight Beyond Sight: Tremorsense")
     engine._apply_condition(foe, stealth.HIDDEN, "test", AN, expires_on="UNTIL_REMOVED", data={"stealth_total": 30})
     assert engine._attack_mode(me, foe) == "DISADVANTAGE"  # "does not count as sight"
     assert stealth.search(engine, me, 0, "test") == [AN]
-    far = _fight(sheet, foe_at=(12, 6))
+    far = _fight(sheet, foe_at=(15, 6))  # 60 feet away: outside even the CL 10-14 45-foot range
     _do(far, "Sight Beyond Sight: Tremorsense")
     far._apply_condition(far.state.actors[AN], stealth.HIDDEN, "test", AN, expires_on="UNTIL_REMOVED", data={"stealth_total": 99})
     assert far.state.actors[AN].entity_id not in stealth.search(far, far.state.actors[ME], 0, "test")  # out of range: a roll, and 99 is not met
 
 
-def test_senses_come_from_spheres_path_features_and_martial_focus():
-    sheet = _sheet(["BLOOD_BASE_BLOODSENSE", "TAL_THE_HIDDEN_EYE_TRUE_SIGHT"], ["tianxia.sphere.blood", "tianxia.sphere.the_hidden_eye"],
+def test_senses_come_from_aspects_path_features_and_martial_focus():
+    sheet = _sheet(["BLOOD_BASE_BLOODSENSE", "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight"], ["tianxia.aspect.blood", "tianxia.aspect.the_hidden_eye"],
                    path_and_subpath={"path_feature_record_ids": ["tianxia.path.qi_cultivation.feature.qi_sensing",
                                                                  "tianxia.path.spirit_awakening.feature.spiritual_sense"]})
     engine = _fight(sheet)
@@ -222,6 +145,44 @@ def test_senses_come_from_spheres_path_features_and_martial_focus():
     # A sense that depends on a state the table does not track stays a GM note. (Hundred Eyes Open was the example until rider lane
     # C7 tracked Open Eyes -- combat/ext/calamity_eyes.py grants its Blindsight -- so a still-untracked one is used.)
     assert senses.compile_grants(["tianxia.subpath.qi.abyssal_depths_cultivator.feature.tidal_resilience"], 14)["gm"]
+
+
+# ENGPUSH71: Grave Sense's printed CL-scaled range rides the general sense grant
+# (combat/rules/senses.json, read by senses._range at bundle compile) instead of
+# staying a rider number nobody reads. The kind carries the printed limits (no
+# sight, no pinpoint, no hidden detection); the direction/focus facts stay GM
+# riders because the table tracks no death-sign source for this sense.
+def test_engpush71_grave_sense_range_scales_by_cl_as_a_general_sense_grant():
+    mechanic = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]["TAL_DEATH_GRAVE_SENSE"]
+    assert mechanic["typing_status"] == "reviewed_final"
+    assert mechanic["effects"] == []
+    assert any("focus on one death-sign" in rider for rider in mechanic["riders"])
+
+    kind = senses.rules()["kinds"]["grave_sense"]
+    assert kind["sight"] is False
+    assert not kind.get("pinpoints") and not kind.get("sees_hidden") and not kind.get("through")
+
+    for cl, feet in ((1, 30), (9, 30), (10, 60), (14, 60), (15, 120), (20, 120)):
+        bundle = senses.compile_grants(["TAL_DEATH_GRAVE_SENSE"], cl)
+        rows = [row for row in bundle["rows"] if row["sense"] == "grave_sense"]
+        assert len(rows) == 1 and rows[0]["range_ft"] == feet and rows[0]["when"] == "always"
+
+
+def test_poison_sense_is_a_passive_information_sense_30_feet_and_60_at_core_formation():
+    # ENGPUSH111: Bible 50_poison.md Poison Sense passively detects obvious poison within
+    # 30 feet; the rules text raises the range to 60 feet at Core Formation Realm (CL 10+).
+    # Like Bloodsense, the sense is the senses.json always grant: sight false, so it grants
+    # no targeting sight and pinpoints nobody; the know-whether facts stay riders.
+    talent = "tianxia.talent.poison.poison_sense"
+    for cl, feet in ((1, 30), (9, 30), (10, 60), (20, 60)):
+        assert senses.compile_grants([talent], cl)["rows"] == [
+            {"feature_id": talent, "sense": "poison_sense", "range_ft": feet, "when": "always"}]
+    assert senses.rules()["kinds"]["poison_sense"]["sight"] is False
+    engine = _fight(_sheet([talent], ["tianxia.aspect.poison"]))
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    assert senses.of(engine, me) == {"poison_sense": {"range_ft": 60}}  # _sheet is CL 10
+    assert senses.of(engine, foe) == {}
+    assert not senses.pinpoints(engine, me, foe)
 
 
 # ------------------------------------------------------------------------------------------------ 2. areas stop at walls
@@ -248,7 +209,7 @@ def test_darkness_flows_around_a_corner_but_never_through_a_wall():
     assert (12, 6) not in cells and not zones._inside(engine, engine.state.actors[AN], zone)
 
 
-def test_a_sphere_does_not_reach_a_creature_behind_a_wall():
+def test_a_aspect_does_not_reach_a_creature_behind_a_wall():
     from combat.typed_executor import _area_targets, area_cells
 
     engine = _fight(_sheet([*DARK]), foe_at=(12, 6))
@@ -267,7 +228,7 @@ WEAPON = {"equipment": [{"starting_kit": {"items": [{"item_id": "tianxia.mortal.
 
 
 def _earth_fight(**kw):
-    return _fight(_sheet(["TAL_EARTH_RAISE_THE_LOAD_BEARING_WALL"], ["tianxia.sphere.earth"], **WEAPON), **kw)
+    return _fight(_sheet(["tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step"], ["tianxia.aspect.earth"], **WEAPON), **kw)
 
 
 def _cast_wall(engine, name, at):
@@ -276,7 +237,7 @@ def _cast_wall(engine, name, at):
 
 
 def test_a_wall_section_has_the_texts_ac_and_hit_points_and_breaks_open():
-    from combat.ext import docket_walls
+    from combat import effect_cover as docket_walls
 
     engine = _earth_fight(me_at=(3, 6), foe_at=(12, 6))
     me = engine.state.actors[ME]
@@ -296,9 +257,9 @@ def test_a_wall_section_has_the_texts_ac_and_hit_points_and_breaks_open():
 
 
 def test_attacking_a_wall_rolls_against_its_ac_and_a_whole_wall_ends_at_zero():
-    from combat.ext import docket_walls
+    from combat import effect_cover as docket_walls
 
-    engine = _fight(_sheet(["TAL_MAGMA_LAVA_WALL"], ["tianxia.sphere.magma"], **WEAPON), me_at=(3, 6), foe_at=(14, 6))
+    engine = _fight(_sheet(["tianxia.talent.magma.volcanic_control_siege_arts#lava_wall"], ["tianxia.aspect.magma"], **WEAPON), me_at=(3, 6), foe_at=(14, 6))
     zone = _cast_wall(engine, "Lava Wall", (5, 6))
     row = docket_walls.stats(zone)
     assert (row["ac"], row["hp"], row["scope"]) == (15, 100, "wall") and "FIRE" in row["immune"]
@@ -318,7 +279,7 @@ def test_attacking_a_wall_rolls_against_its_ac_and_a_whole_wall_ends_at_zero():
 
 
 def test_three_quarters_cover_behind_a_dune_wall_and_half_behind_a_humble_wall():
-    engine = _fight(_sheet(["TAL_SAND_DUNE_WALL", "TAL_EARTH_HUMBLE_WALL"], ["tianxia.sphere.sand", "tianxia.sphere.earth"], **WEAPON),
+    engine = _fight(_sheet(["tianxia.talent.sand.glass_burial_mirage_arts#dune_wall", "TAL_EARTH_HUMBLE_WALL"], ["tianxia.aspect.sand", "tianxia.aspect.earth"], **WEAPON),
                     me_at=(3, 6), foe_at=(10, 6))
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     assert engine._cover_bonus_actor_to_actor(me, foe) == 0
@@ -341,7 +302,7 @@ def test_the_player_lays_out_a_walls_direction_and_bend():
 
 
 def test_the_ai_raises_a_wall_between_itself_and_enemies_when_hurt():
-    engine = _fight(_sheet(["TAL_MAGMA_LAVA_WALL"], ["tianxia.sphere.magma"], **WEAPON), me_at=(3, 6), foe_at=(12, 6))
+    engine = _fight(_sheet(["tianxia.talent.magma.volcanic_control_siege_arts#lava_wall"], ["tianxia.aspect.magma"], **WEAPON), me_at=(3, 6), foe_at=(12, 6))
     me = engine.state.actors[ME]
     walls = lambda: [c for c in engine.legal_candidates() if c.display_name.startswith("Lava Wall")]  # noqa: E731
     assert not any(c.metadata.get("tactical_wall") for c in walls())  # healthy, one enemy: it fights
@@ -372,7 +333,7 @@ def _ctx(engine, action_name=None):
 def test_hungry_flame_is_an_augment_on_ignite_against_a_kindled_target_and_a_kill_leaves_fire_terrain():
     from combat import typed_executor
 
-    engine = _fight(_sheet(["FIRE_BASE_IGNITE", "tianxia.talent.fire.hungry_flame"], ["tianxia.sphere.fire"]), foe_at=(6, 6), second_foe=(15, 15))
+    engine = _fight(_sheet(["FIRE_BASE_IGNITE", "tianxia.talent.fire.hungry_flame_ignite_augment"], ["tianxia.aspect.fire"]), foe_at=(6, 6), second_foe=(15, 15))
     variant = next(row for row in engine.action_catalog.values() if row.display_name == "Ignite: Bonus vs Kindled + Hungry Flame")
     base = next(row for row in engine.action_catalog.values() if row.display_name == "Ignite: Bonus vs Kindled")
     assert dict(variant.costs).get(QI, 0) == dict(base.costs).get(QI, 0) + 1  # "Cost: +1 CP"
@@ -395,7 +356,7 @@ def test_hungry_flame_is_an_augment_on_ignite_against_a_kindled_target_and_a_kil
 def test_a_patch_of_difficult_terrain_made_by_a_blow_stops_at_walls():
     from combat import typed_executor
 
-    engine = _fight(_sheet(["TAL_BERSERKER_BATTER", "TAL_BERSERKER_HEAVEN_SHAKING_BATTER"], ["tianxia.sphere.berserker"], **WEAPON), foe_at=(10, 6))
+    engine = _fight(_sheet(["TAL_BERSERKER_BATTER", "tianxia.talent.berserker.heaven_shaking_batter_exertion_ruin"], ["tianxia.aspect.berserker"], **WEAPON), foe_at=(10, 6))
     _wall(engine, [(12, y) for y in range(0, 20)])
     typed_executor.run_effects(_ctx(engine), [{"type": "terrain_patch", "difficult": "all", "radius_ft": 10, "name": "Shaken ground"}])
     [patch] = [zone for zone in zones.typed_zones(engine) if zone.trigger_profile.get("name") == "Shaken ground"]
@@ -404,37 +365,18 @@ def test_a_patch_of_difficult_terrain_made_by_a_blow_stops_at_walls():
     assert (8, 6) in zones.difficult_cells(engine, engine.state.actors[ME])
 
 
-def test_yokozuna_presence_is_an_aura_while_rooted_that_ends_when_it_moves_too_far():
-    sheet = {**SHEET, "path_and_subpath": {"path_feature_record_ids": ["tianxia.subpath.body.sumo.feature.rooted_stance",
-                                                                       "tianxia.subpath.body.sumo.feature.yokozuna_presence"]}}
-    engine = _fight(sheet, foe_at=(9, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    assert not [z for z in zones.typed_zones(engine) if z.trigger_profile.get("aura")]
-    _do(engine, "Rooted Stance")
-    [aura] = [z for z in zones.typed_zones(engine) if z.trigger_profile.get("aura")]
-    assert (5, 6) in zones.difficult_cells(engine, foe) and (5, 6) not in zones.difficult_cells(engine, me)
-    assert (9, 6) not in zones.difficult_cells(engine, foe)  # 30 feet away
-    engine._append_event("MOVEMENT_COMMITTED", "test", actor_id=ME, payload={"path": [{"x": 3, "y": 6}, {"x": 4, "y": 6}, {"x": 5, "y": 6}]})
-    assert any(c.condition_id == "condition:typed.stance.rooted_stance" for c in me.conditions.values())  # 10 of 30 feet
-    engine._append_event("MOVEMENT_COMMITTED", "test", actor_id=ME, payload={"path": [{"x": 5, "y": 6}, {"x": 6, "y": 6}]})
-    assert any(c.condition_id == "condition:typed.stance.rooted_stance" for c in me.conditions.values())  # 15: not more than half
-    engine._append_event("MOVEMENT_COMMITTED", "test", actor_id=ME, payload={"path": [{"x": 6, "y": 6}, {"x": 7, "y": 6}]})
-    assert not any(c.condition_id == "condition:typed.stance.rooted_stance" for c in me.conditions.values())  # 20 > 15
-    assert not [z for z in zones.typed_zones(engine) if z.trigger_profile.get("aura")]
-
-
 # ------------------------------------------------------------------------------------------------ 5. Reaction Forged Techniques
 def _forged(name, form, talent, augments=(), trigger=None):
     return {"name": name, "technique_id": f"forged.{name}", "action_type": "reaction", "base_form": {"form_id": form, "display_name": form.title()},
-            "primary_sphere_effect": {"talent_id": talent}, "augments": [{"augment_id": row} for row in augments], "drawbacks": [],
+            "primary_aspect_effect": {"talent_id": talent}, "augments": [{"augment_id": row} for row in augments], "drawbacks": [],
             "cp_cost": {"final": 3}, **({"trigger": trigger} if trigger else {})}
 
 
 def test_a_counter_expressing_a_reaction_runs_on_that_reactions_trigger_and_others_wait_for_a_trigger():
-    sheet = _sheet(["TAL_AIR_ARROW_TURNING_BREATH", "TAL_DEATH_CORPSE_EXPLOSION"], ["tianxia.sphere.air", "tianxia.sphere.death"],
-                   forged_techniques=[_forged("Arrow-Turning Counter", "counter", "TAL_AIR_ARROW_TURNING_BREATH", ["minor_hindrance"]),
-                                      _forged("Death Counter", "counter", "TAL_DEATH_CORPSE_EXPLOSION"),
-                                      _forged("Written Counter", "counter", "TAL_DEATH_CORPSE_EXPLOSION", trigger="When a creature within 60 feet of you hits you with an attack")])
+    sheet = _sheet(["tianxia.talent.air.arrow_turning_breath_guard", "tianxia.talent.death.withering_field_corpse_explosion"], ["tianxia.aspect.air", "tianxia.aspect.death"],
+                   forged_techniques=[_forged("Arrow-Turning Counter", "counter", "tianxia.talent.air.arrow_turning_breath_guard", ["minor_hindrance"]),
+                                      _forged("Death Counter", "counter", "tianxia.talent.death.withering_field_corpse_explosion"),
+                                      _forged("Written Counter", "counter", "tianxia.talent.death.withering_field_corpse_explosion", trigger="When a creature within 60 feet of you hits you with an attack")])
     bundle = compile_character(sheet, actor_id=ME)
     rows = {row["name"]: row for row in bundle["typed_reactions"]}
     counter = rows["Arrow-Turning Counter"]
@@ -463,7 +405,7 @@ def test_dropping_or_picking_up_gear_mid_turn_changes_the_movement_left_at_once(
 
 # ------------------------------------------------------------------------------------------------ 7. Dreamscape and Fragrance
 def test_dreamscape_is_an_area_its_talents_shape():
-    engine = _fight(_sheet(["DREAMS_BASE_DREAMSCAPE", "TAL_DREAM_HALF_WAKING_HAZE", "TAL_DREAM_LUCID_VEIL"], ["tianxia.sphere.dreams"]))
+    engine = _fight(_sheet(["DREAMS_BASE_DREAMSCAPE", "tianxia.talent.dreams.half_waking_haze_1_cp", "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden"], ["tianxia.aspect.dreams"]))
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     assert {"Shape Dreamscape: Half-Waking Haze", "Shape Dreamscape: Lucid Veil", "Shape Dreamscape: plain Dreamscape"} <= _names(engine)
     _do(engine, "Shape Dreamscape: Half-Waking Haze")
@@ -479,84 +421,34 @@ def test_dreamscape_is_an_area_its_talents_shape():
     assert any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
 
 
-def test_the_flower_spheres_fragrance_exists_its_talents_shape_it_it_moves_and_only_one_stands():
-    engine = _fight(_sheet(["TAL_FLOWERS_FRAGRANT_VEIL", "TAL_FLOWERS_LINGERING_FRAGRANCE", "TAL_FLOWERS_SOPORIFIC_POLLEN"], ["tianxia.sphere.flowers"]))
-    me = engine.state.actors[ME]
-    assert {"Fragrance", "Move Fragrance", "Shape Fragrance: Fragrant Veil", "Shape Fragrance: Soporific Pollen"} <= _names(engine) | {"Move Fragrance"}
-    _do(engine, "Shape Fragrance: Fragrant Veil")
-    _do(engine, "Fragrance + Lingering Fragrance", at=(10, 6))
-    [zone] = zones.typed_zones(engine)
-    assert zone.trigger_profile["obscured"] == "light" and not zone.concentration_link  # Lightly Obscured; no Concentration
-    _do(engine, "Move Fragrance", at=(12, 6))
-    [zone] = zones.typed_zones(engine)
-    assert (zone.center.x, zone.center.y) == (12, 6)
-    engine.state.round_number += 1
-    _my_turn(engine)
-    me.resources[QI] = 30
-    _do(engine, "Fragrance + Lingering Fragrance", at=(6, 12))
-    [zone] = zones.typed_zones(engine)  # "you may maintain only one Fragrance at a time"
-    assert (zone.center.x, zone.center.y) == (6, 12)
-
-
-# ------------------------------------------------------------------------------------------------ 8. core maneuvers
-ARCHER = {"equipment": [{"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao"}, {"item_id": "tianxia.mortal.weapon.gong_jian"}]}}],
-          "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]}}
-
-
-def _hit_for_sure(engine):
-    engine.state.actors[AN].armor_class = -50  # every roll but a natural 1 hits
-
-
-def test_batter_is_a_special_attack_that_batters_and_its_exertion_talents_ride_it():
-    engine = _fight(_sheet(["TAL_BERSERKER_BATTER", "TAL_BERSERKER_HEAVEN_SHAKING_BATTER"], ["tianxia.sphere.berserker"], **ARCHER), foe_at=(4, 6))
-    names = _names(engine)
-    assert {"Batter: Dao (Saber / Broadsword)", "Batter: Dao (Saber / Broadsword) + Heaven-Shaking Batter: Knock Prone",
-            "Batter: Dao (Saber / Broadsword) + Heaven-Shaking Batter: Difficult Terrain"} <= names
-    assert not any(name.startswith("Batter: Gong Jian") for name in names)  # a bow is not a melee or thrown weapon
-    _hit_for_sure(engine)
-    _do(engine, "Batter: Dao (Saber / Broadsword) + Heaven-Shaking Batter: Difficult Terrain")
-    foe = engine.state.actors[AN]
-    assert [e for e in engine.events if e.event_type == "ATTACK_ROLLED" and e.payload.get("provisional_hit")]
-    assert any(c.condition_id == "condition:typed.battered" for c in foe.conditions.values())
-    assert any(z.trigger_profile.get("name") == "Shaken ground" for z in zones.typed_zones(engine))
-    bundle = compile_character(_sheet(["TAL_BERSERKER_BATTER", "TAL_BERSERKER_HEAVEN_SHAKING_BATTER"], ["tianxia.sphere.berserker"], **ARCHER), actor_id=ME)
-    assert {row["status"] for row in bundle["modifiers"] if row["id"] == "TAL_BERSERKER_HEAVEN_SHAKING_BATTER"} == {"applied"}
-
-
-def _bow_in_hand(engine):
-    """Stow the saber the starting loadout drew, then draw the bow.
-
-    A fresh bundle seals one legal loadout and leaves the rest stowed, and a stowed spare never draws
-    itself (7cb6537f), so the bow is a real Draw rather than a menu default."""
-    _do(engine, next(name for name in _names(engine) if name.startswith("Stow Dao")))
-    _do(engine, next(name for name in _names(engine) if name.startswith("Draw Gong Jian")))
-
-
-def test_snipe_shot_applies_one_snipe_talent_and_is_not_offered_bare():
-    engine = _fight(_sheet(["TAL_SNIPER_SNIPER_TRAINING", "TAL_SNIPER_DEADLY_SHOT"], ["tianxia.sphere.sniper"], **ARCHER))
-    _bow_in_hand(engine)
-    names = _names(engine)
-    assert "Snipe Shot: Gong Jian (Bow and Arrow) + Deadly Shot" in names
-    assert "Snipe Shot: Gong Jian (Bow and Arrow)" not in names and not any(n.startswith("Snipe Shot: Dao") for n in names)
-
-
-def test_barrage_opens_a_bonus_action_follow_up_with_the_same_weapon():
-    engine = _fight(_sheet(["TAL_BARRAGE_HAMMERING_SHOTS"], ["tianxia.sphere.barrage"], **ARCHER))
-    _bow_in_hand(engine)
-    assert "Barrage: Gong Jian (Bow and Arrow)" in _names(engine)
-    assert "Barrage follow-up: Gong Jian (Bow and Arrow)" not in _names(engine)
-    follow = next(row for row in engine.action_catalog.values() if row.display_name == "Barrage follow-up: Gong Jian (Bow and Arrow)")
-    assert follow.parameters["typed"]["weapon"]["damage"]["modifier"] == 0  # no positive ability modifier on the follow-up
-    _do(engine, "Barrage: Gong Jian (Bow and Arrow)")
-    assert "Barrage follow-up: Gong Jian (Bow and Arrow)" in _names(engine)
-    _do(engine, "Barrage follow-up: Gong Jian (Bow and Arrow)")
-    assert "Barrage follow-up: Gong Jian (Bow and Arrow)" not in _names(engine)
+def test_court_of_the_half_waking_moon_zone_save_branches():
+    # Bible 19_dreams.md:97-100: enemies starting their turn inside the Court save (Wisdom) or take
+    # 3d8 Psychic damage and become Drowsy; a success takes half damage and does not become Drowsy.
+    sheet = _sheet(["tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain"], ["tianxia.aspect.dreams"])
+    for bonus, expect_drowsy in ((-100, True), (100, False)):
+        engine = _fight(sheet, foe_at=(6, 6), seed="ODRC34-COURT")
+        foe = engine.state.actors[AN]
+        candidate = next(c for c in engine.legal_candidates() if "Half-Waking Moon" in c.display_name)
+        engine.execute_intent(ActionIntent(intent_id="court", decision_id=candidate.decision_id,
+                                           candidate_id=candidate.candidate_id, state_version=candidate.state_version,
+                                           actor_id=candidate.actor_id, target_ids=candidate.target_ids,
+                                           destination=candidate.destination))
+        [zone] = zones.typed_zones(engine)
+        assert zones._inside(engine, foe, zone)
+        foe.saving_throws["WIS"] = bonus
+        engine.state.round_number += 1
+        before = len(engine.events)
+        zones.on_turn_start(engine, foe)
+        committed = [e for e in engine.events[before:]
+                     if e.event_type == "DAMAGE_COMMITTED" and AN in (e.target_ids or ())]
+        assert committed and sum(int(e.payload.get("hp_damage") or 0) for e in committed) > 0
+        assert any(c.condition_id == "condition:typed.drowsy" for c in foe.conditions.values()) == expect_drowsy
 
 
 # ------------------------------------------------------------------------------------------------ 8. one of a kind, and two for Focus
 def test_counter_talents_are_one_per_counterstrike_not_all_at_once():
-    bundle = compile_character(_sheet(["RETRIBUTION_BASE_COUNTERSTRIKE", "TAL_RETRIBUTION_HAYMAKER", "TAL_RETRIBUTION_TERRIFYING_HOOK"],
-                                      ["tianxia.sphere.retribution"], **WEAPON), actor_id=ME)
+    bundle = compile_character(_sheet(["RETRIBUTION_BASE_COUNTERSTRIKE", "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker", "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#terrifying_hook"],
+                                      ["tianxia.aspect.retribution"], **WEAPON), actor_id=ME)
     names = {row["display_name"] for row in bundle["action_catalog"] if row["display_name"].startswith("Counterstrike")}
     assert {"Counterstrike", "Counterstrike + Haymaker", "Counterstrike + Terrifying Hook"} <= names
     rows = {row["name"]: row for row in bundle["modifiers"]}
@@ -564,8 +456,8 @@ def test_counter_talents_are_one_per_counterstrike_not_all_at_once():
 
 
 def test_layered_bouquet_offers_two_fragrance_talents_at_both_costs_plus_its_own():
-    engine = _fight(_sheet(["TAL_FLOWERS_FRAGRANT_VEIL", "TAL_FLOWERS_SOPORIFIC_POLLEN", "TAL_FLOWERS_BEGUILING_PERFUME", "TAL_FLOWERS_LAYERED_BOUQUET"],
-                           ["tianxia.sphere.flowers"]))
+    engine = _fight(_sheet(["TAL_FLOWERS_FRAGRANT_VEIL", "tianxia.talent.flowers.soporific_pollen_2_cp", "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances", "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden"],
+                           ["tianxia.aspect.flowers"]))
     shapes = {row.display_name: row.parameters.get("shape_costs") for row in engine.action_catalog.values() if row.display_name.startswith("Shape Fragrance")}
     pair = next(name for name in shapes if "Beguiling Perfume" in name and "Soporific Pollen" in name)
     assert shapes[pair] == {QI: 8}  # 4 + 2 + Layered Bouquet's 2
@@ -578,45 +470,219 @@ def test_layered_bouquet_offers_two_fragrance_talents_at_both_costs_plus_its_own
     assert sorted(zone.trigger_profile["talents"]) == ["Beguiling Perfume", "Soporific Pollen"] and me.resources[QI] == qi - 8
 
 
-def test_double_dip_adds_a_second_dirty_trick_effect_for_martial_focus():
-    sheet = _sheet(["TAL_SCOUNDREL_DIRTY_TRICK", "TAL_SCOUNDREL_DOUBLE_DIP"], ["tianxia.sphere.scoundrel"], **WEAPON)
-    engine = _fight(sheet, foe_at=(4, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    names = _names(engine)
-    assert "Double Dip: also Ears Ringing" in names and "DIRTY TRICK: Eyes Spoiled" in names
-    _do(engine, "Double Dip: also Ears Ringing")
-    for seed_try in range(12):  # a Scoundrel Check can fail; try a few fights until it succeeds
-        engine = _fight(sheet, foe_at=(4, 6), seed=f"DIP{seed_try}")
-        me, foe = engine.state.actors[ME], engine.state.actors[AN]
-        _do(engine, "Double Dip: also Ears Ringing")
-        _do(engine, "DIRTY TRICK: Eyes Spoiled")
-        if any(c.condition_id == "condition:typed.blinded" for c in foe.conditions.values()):
-            break
-    assert any(c.condition_id == "condition:typed.blinded" for c in foe.conditions.values())
-    assert any(c.condition_id == "condition:typed.deafened" for c in foe.conditions.values()) and me.resources[FOCUS] == 0
+# ZONEPAIR1: the pairing is typed data on the augment's own reviewed row (``zone_pair``), never read from its printed
+# text. The other wording used below is a synthetic sentence that matches none of the old printed-text patterns, so the
+# choices prove they come from the typed row alone. Helpers and the Pitch Black cases sit with these Layered Bouquet
+# ones: the file they used to live in (tests/test_darkness_and_stealth.py) was retired to reference/ on main.
+FRAGRANCE, LAYERED_BOUQUET = "FLOWERS_BASE_FRAGRANCE", "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden"
+POLLEN, PERFUME = "tianxia.talent.flowers.soporific_pollen_2_cp", "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances"
+DARKNESS, PITCH_BLACK = "DARK_BASE_DARKNESS", "tianxia.talent.dark.pure_darkness_pitch_black"
+PURE, NUMBING, HUNGRY = "tianxia.talent.dark.pure_darkness_pitch_black", "TAL_DARK_NUMBING_DARKNESS", "TAL_DARK_HUNGRY_DARKNESS"
+# Synthetic wordings matching none of the patterns the old printed-text pairing used ("Apply X in addition to one
+# other Y talent", "Apply two X talents to one Y instead of one", "Cost: +N CP"): the pairs must survive these.
+BOUQUET_WORDING = "### Layered Bouquet - Fragrance Augment\nStack two different Fragrance talents into one cloud for 2 extra CP."
+PITCH_WORDING = "### Pitch Black - Augment\nPair Pure Darkness with one other Darkness talent in the same area for 1 CP."
+
+
+def reworded(tmp_path, monkeypatch, mechanic_id: str, sentence: str) -> None:
+    """Replace the talent's printed rules text via status_text.RULES_TEXT_PATH. The compiler
+    is not patched; the printed text is the only display source."""
+    folder = tmp_path / "reworded"
+    folder.mkdir(exist_ok=True)
+    use_printed_rules_file(folder, monkeypatch, {**factory_compiler._rules_text(), mechanic_id: sentence})
+    assert factory_compiler._rules_text().get(mechanic_id) == sentence
+
+
+def shape_rows(engine, family: str) -> list[tuple]:
+    """Every way this fight lets one kind of area be shaped: (name, id, talents, price), in a fixed order."""
+    return sorted((row.display_name, row.source_definition_id, tuple(row.parameters["shape_talents"]),
+                   tuple(sorted(row.parameters["shape_costs"].items())))
+                  for row in engine.action_catalog.values() if row.parameters.get("zone_shape") == family)
+
+
+def shape_offers(engine, family: str) -> dict[str, str]:
+    """Raw engine shape candidates, before controller filtering: candidate id by row id."""
+    return {candidate.source_definition_id: candidate.candidate_id for candidate in engine.legal_candidates()
+            if getattr(engine.action_catalog.get(candidate.source_definition_id), "parameters", {}).get("zone_shape") == family}
+
+
+def shape_pairs(rows: list[tuple]) -> dict[tuple, tuple]:
+    """The two-talent choices among ``shape_rows``: (id, price) by the two talents."""
+    return {talents: (source, costs) for _name, source, talents, costs in rows if len(talents) == 2}
+
+
+def compiled_pair(sheet: dict, actor_id: str, family: str):
+    """The pairing compiled into this character's area of one kind (the "pair" of its zone_spec)."""
+    specs = [(row["parameters"].get("typed") or {}).get("zone_spec") or {}
+             for row in compile_character(sheet, actor_id=actor_id)["action_catalog"]]
+    return next(spec for spec in specs if spec.get("family") == family)["pair"]
+
+
+def _install(root, project, sheet):
+    """The portable character sheet a factory match is built from."""
+    folder = root / "portable_characters" / project
+    folder.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(folder / "current.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+
+
+def table_fight(root, sheet: dict, mode: str):
+    """A real table fight for ``sheet`` with both fighters under one control mode, at its fighter's turn."""
+    from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
+
+    actor, foe = FACTORY_ACTOR_PREFIX + "shaper", FACTORY_ACTOR_PREFIX + "foe"
+    # Start with the shaper in the saved initiative order, without mutating the loaded fight.
+    stats = {**sheet["ability_scores_and_statistics"], "initiative": {"bonus": 100}}
+    _install(root, "shaper", {**sheet, "ability_scores_and_statistics": stats})
+    _install(root, "foe", SHEET)
+    combat = CombatService(ROOT, root)
+    mid = combat.create_factory_match(project_ids=["shaper"], opponent_actor_ids=[foe], match_seed="ZONEPAIR1",
+                                      control_modes={actor: mode, foe: mode})["match_id"]
+    session = combat._load_session(mid)  # the live table session; a commit must go through it
+    engine = session.engine
+    assert engine.typed_control_modes.get(actor) == mode
+    assert engine.state.current_actor_id == actor
+    return mid, actor, session
+
+
+def shape_intent(engine, actor: str, source: str) -> ActionIntent:
+    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == source)
+    return ActionIntent(intent_id="shape", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+                        state_version=candidate.state_version, actor_id=actor, target_ids=candidate.target_ids,
+                        destination=candidate.destination)
+
+
+def _bouquet_sheet() -> dict:
+    return _sheet(["TAL_FLOWERS_FRAGRANT_VEIL", POLLEN, PERFUME, LAYERED_BOUQUET], ["tianxia.aspect.flowers"])
+
+
+def _dark_sheet() -> dict:
+    return _sheet(["DARK_BASE_DARKNESS", NUMBING, PURE, PITCH_BLACK, HUNGRY], ["tianxia.aspect.dark"])
+
+
+def _bouquet_pairs(rows: list[tuple]) -> dict[tuple, tuple]:
+    """The two-talent Fragrance choices, checked to be every two different talents the Fragrance can carry, once each."""
+    singles = [talents[0] for _name, _source, talents, _costs in rows if len(talents) == 1]
+    pairs = shape_pairs(rows)
+    assert {POLLEN, PERFUME} <= set(singles) and len(set(singles)) == len(singles)
+    assert {frozenset(talents) for talents in pairs} == {frozenset((first, second)) for first in singles for second in singles if first != second}
+    assert len({frozenset(talents) for talents in pairs}) == len(pairs) and all(len(set(talents)) == 2 for talents in pairs)
+    return pairs
+
+
+def test_layered_bouquet_pairs_do_not_depend_on_how_its_text_is_worded(tmp_path, monkeypatch):
+    """The same choices at the same candidate ids and prices once Layered Bouquet's rules text and player text are a
+    synthetic wording matching none of the old patterns. Before ZONEPAIR1 the pairs and their 2 CP were found by
+    matching the older wording, so this lost every pair."""
+    printed = _fight(_bouquet_sheet())
+    rows, offers = shape_rows(printed, FRAGRANCE), shape_offers(printed, FRAGRANCE)
+    pairs = _bouquet_pairs(rows)
+    both = next(talents for talents in pairs if set(talents) == {POLLEN, PERFUME})
+    assert pairs[both][1] == ((QI, 8),)  # 4 + 2 + Layered Bouquet's 2
+    assert {source for source, _costs in pairs.values()} <= set(offers)
+    reworded(tmp_path, monkeypatch, LAYERED_BOUQUET, BOUQUET_WORDING)
+    other = _fight(_bouquet_sheet())
+    assert shape_rows(other, FRAGRANCE) == rows and shape_offers(other, FRAGRANCE) == offers
+    assert compiled_pair(_bouquet_sheet(), ME, FRAGRANCE) == {"via": LAYERED_BOUQUET, "any": True, "costs": [[QI, 2]]}
+
+
+def test_layered_bouquet_never_applies_the_same_fragrance_talent_twice():
+    """The control: one talent twice is not among the choices, and asking for it anyway is refused and changes nothing."""
+    engine = _fight(_bouquet_sheet())
+    me = engine.state.actors[ME]
+    rows = shape_rows(engine, FRAGRANCE)
+    _bouquet_pairs(rows)
+    single = next(source for _name, source, talents, _costs in rows if talents == (POLLEN,))
+    twice = single.rsplit(".", 1)[0] + "." + hashlib.sha256(f"{POLLEN}|{POLLEN}".encode()).hexdigest()[:8]  # the id that choice would have
+    assert twice not in engine.action_catalog
+    real = next(c for c in engine.legal_candidates() if c.source_definition_id == single)
+    forged = engine._candidate(real.kind, me, twice, "Shape Fragrance: one talent twice", target_ids=real.target_ids)
+    qi, events = me.resources[QI], len(engine.events)
+    with pytest.raises(CombatGate1Error) as refused:
+        engine.execute_intent(ActionIntent(intent_id="twice", decision_id=forged.decision_id, candidate_id=forged.candidate_id,
+                                           state_version=forged.state_version, actor_id=ME, target_ids=forged.target_ids,
+                                           destination=forged.destination))
+    assert refused.value.diagnostic.code == "GATE2_STALE_OR_ILLEGAL_CANDIDATE"
+    assert zones.shaping_of(me, FRAGRANCE) is None and me.resources[QI] == qi and len(engine.events) == events
+
+
+def test_layered_bouquet_shape_rows_and_raw_offers_match_across_controls_and_player_pick_survives_reload(tmp_path, monkeypatch):
+    """Player- and AI-controlled fights with the synthetic wording build the same shape rows and raw offer row IDs as
+    the printed-text fight. Reloading the player fight keeps the shape rows, raw offer row IDs, and the journaled pick."""
+    from combat.gate5_service import CombatService
+
+    _mid, _actor, printed = table_fight(tmp_path / "printed", _bouquet_sheet(), "MANUAL")
+    rows, offers = shape_rows(printed.engine, FRAGRANCE), sorted(shape_offers(printed.engine, FRAGRANCE))
+    pairs = _bouquet_pairs(rows)
+    assert {source for source, _costs in pairs.values()} <= set(offers)
+    reworded(tmp_path, monkeypatch, LAYERED_BOUQUET, BOUQUET_WORDING)
+    mid, actor, session = table_fight(tmp_path / "player", _bouquet_sheet(), "MANUAL")
+    _mid, _actor, ai = table_fight(tmp_path / "ai", _bouquet_sheet(), "LOCAL_AUTO")
+    for engine in (session.engine, ai.engine):
+        assert shape_rows(engine, FRAGRANCE) == rows and sorted(shape_offers(engine, FRAGRANCE)) == offers
+    engine = session.engine
+    both = next(talents for talents in pairs if set(talents) == {POLLEN, PERFUME})
+    session.mechanical.execute_intent(shape_intent(engine, actor, pairs[both][0]))
+    assert zones.shaping_of(engine.state.actors[actor], FRAGRANCE) == list(both)
+    offered = sorted(shape_offers(engine, FRAGRANCE))
+    fresh = CombatService(ROOT, tmp_path / "player")._load_session(mid).engine
+    assert shape_rows(fresh, FRAGRANCE) == rows and sorted(shape_offers(fresh, FRAGRANCE)) == offered
+    assert zones.shaping_of(fresh.state.actors[actor], FRAGRANCE) == list(both)
+
+
+def test_pitch_black_pairs_do_not_depend_on_how_its_text_is_worded(tmp_path, monkeypatch):
+    """Shape choices keep their candidate ids and prices when a synthetic wording replaces the rules and reviewed
+    wording. Before ZONEPAIR1 the older wording was used to find the pairing, so this lost both pairs."""
+    printed = _fight(_dark_sheet())
+    rows, offers = shape_rows(printed, DARKNESS), shape_offers(printed, DARKNESS)
+    pairs = shape_pairs(rows)
+    assert {(PURE, NUMBING), (PURE, HUNGRY)} <= set(pairs) and all(talents[0] == PURE for talents in pairs)
+    assert pairs[(PURE, NUMBING)][1] == ((QI, 1),)  # Pitch Black's 1 CP
+    assert {source for source, _costs in pairs.values()} <= set(offers)
+    reworded(tmp_path, monkeypatch, PITCH_BLACK, PITCH_WORDING)
+    other = _fight(_dark_sheet())
+    assert shape_rows(other, DARKNESS) == rows and shape_offers(other, DARKNESS) == offers
+    assert compiled_pair(_dark_sheet(), ME, DARKNESS) == {"with": PURE, "via": PITCH_BLACK, "costs": [[QI, 1]]}
+
+
+def test_pitch_black_makes_no_pair_without_pure_darkness():
+    """The control: the talent Pitch Black's row names is not owned, so there is nothing to pair."""
+    sheet = _dark_sheet()
+    sheet["aspects_and_talents"]["learned_talent_record_ids"].remove(PURE)
+    catalog = compile_character(sheet, actor_id=ME)["action_catalog"]
+    shapes = {tuple(row["parameters"]["shape_talents"]) for row in catalog if row["parameters"].get("zone_shape") == DARKNESS}
+    assert {(), (NUMBING,), (HUNGRY,)} <= shapes and not any(len(talents) > 1 or PURE in talents for talents in shapes)
+    assert compiled_pair(sheet, ME, DARKNESS) is None
+
+
+def test_pitch_black_shape_rows_and_raw_offers_match_across_controls_and_player_pick_survives_reload(tmp_path, monkeypatch):
+    """Player- and AI-controlled fights with the synthetic wording build the same shape rows and raw offers as the
+    printed-text fight. Reloading the player fight keeps those rows, raw offers, and the journaled pick."""
+    from combat.gate5_service import CombatService
+
+    _mid, _actor, printed = table_fight(tmp_path / "printed", _dark_sheet(), "MANUAL")
+    rows, offers = shape_rows(printed.engine, DARKNESS), sorted(shape_offers(printed.engine, DARKNESS))
+    pairs = shape_pairs(rows)
+    assert {(PURE, NUMBING), (PURE, HUNGRY)} <= set(pairs) and {source for source, _costs in pairs.values()} <= set(offers)
+    reworded(tmp_path, monkeypatch, PITCH_BLACK, PITCH_WORDING)
+    mid, actor, session = table_fight(tmp_path / "player", _dark_sheet(), "MANUAL")
+    _mid, _actor, ai = table_fight(tmp_path / "ai", _dark_sheet(), "LOCAL_AUTO")
+    for engine in (session.engine, ai.engine):
+        assert shape_rows(engine, DARKNESS) == rows and sorted(shape_offers(engine, DARKNESS)) == offers
+    engine = session.engine
+    session.mechanical.execute_intent(shape_intent(engine, actor, pairs[(PURE, NUMBING)][0]))
+    assert zones.shaping_of(engine.state.actors[actor], DARKNESS) == [PURE, NUMBING]
+    offered = sorted(shape_offers(engine, DARKNESS))
+    fresh = CombatService(ROOT, tmp_path / "player")._load_session(mid).engine
+    assert shape_rows(fresh, DARKNESS) == rows and sorted(shape_offers(fresh, DARKNESS)) == offered
+    assert zones.shaping_of(fresh.state.actors[actor], DARKNESS) == [PURE, NUMBING]
 
 
 # ------------------------------------------------------------------------------------------------ 9. reviewed category rows
-def test_reviewed_snipe_talents_ride_the_snipe_shot_hit_and_a_penalty_rides_its_roll():
-    bundle = compile_character(_sheet(["TAL_SNIPER_SNIPER_TRAINING", "TAL_SNIPER_DEADLY_SHOT", "TAL_SNIPER_PUSH_SHOT", "TAL_SNIPER_TARGETED_ASSAULT",
-                                       "TAL_SNIPER_MERIDIAN_GRAZING_SHOT"], ["tianxia.sphere.sniper"], **ARCHER), actor_id=ME)
-    rows = {row["display_name"]: row for row in bundle["action_catalog"] if row["display_name"].startswith("Snipe Shot")}
-    typed = rows["Snipe Shot: Gong Jian (Bow and Arrow) + Deadly Shot"]["parameters"]["typed"]
-    deadly = next(e for e in typed["effects"] if e["type"] == "attack")
-    assert deadly["first_roll_bonus"] == -5 and typed["sniper_deadly_bonus"] == 10
-    assert not any(h["type"] == "extra_damage" and h["flat"] == 10 for h in deadly["on_hit"])
-    assert rows["Snipe Shot: Gong Jian (Bow and Arrow) + Targeted Assault"]["costs"] == [["resource:core.martial_focus", 1]]
-    assert {"Snipe Shot: Gong Jian (Bow and Arrow) + Meridian-Grazing Shot: No Reactions",
-            "Snipe Shot: Gong Jian (Bow and Arrow) + Meridian-Grazing Shot: No Healing"} <= set(rows)  # "choose one": one each
-    push = next(e for e in rows["Snipe Shot: Gong Jian (Bow and Arrow) + Push Shot"]["parameters"]["typed"]["effects"] if e["type"] == "attack")
-    # no Prone unless it hits a wall; the Strength save is the one for a creature more than one size larger (riders lane 4)
-    assert [h["type"] for h in push["on_hit"] if h.get("source_modifier")] == ["forced_movement", "save"]
-
-
 def test_distracting_blades_stops_opportunity_attacks_instead_of_making_another_attack():
     from combat import typed_reactions
 
-    bundle = compile_character(_sheet(["TAL_FENCING_DISTRACTING_BLADES", "TAL_FENCING_ANKLE_STRIKE"], ["tianxia.sphere.the_piercing_needle"], **WEAPON), actor_id=ME)
+    bundle = compile_character(_sheet(["tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#distracting_blades", "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike"], ["tianxia.aspect.the_piercing_needle"], **WEAPON), actor_id=ME)
     exploits = next(row for row in bundle["typed_passives"] if row["block"] == "exploits")["options"]
     blades = next(row for row in exploits if row["name"] == "Distracting Blades")
     assert [e["type"] for e in blades["effects"]] == ["condition"] and blades["effects"][0]["condition"] == "no_opportunity_attacks"

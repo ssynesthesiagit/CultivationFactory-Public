@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import functools
 import json
 import os
+import subprocess
+import threading
 import zipfile
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -14,6 +18,7 @@ from character_sheet.service import CharacterSheetService
 from portable_character.service import PortableCharacterPackageService
 
 
+APP = Path(__file__).resolve().parents[1]
 PROJECT_ID = "project.complete-character"
 PROJECTION_ID = "projection.complete-character"
 
@@ -82,7 +87,7 @@ def _surface_document(member: str, *, display_name: str) -> dict:
         return {
             "rows": [
                 {"tab_id": "paths-subpaths", "value": {"path": "Fire Qi"}},
-                {"tab_id": "spheres-talents", "value": {"talents": ["Cinder Touch"]}},
+                {"tab_id": "aspects-talents", "value": {"talents": ["Cinder Touch"]}},
                 {"tab_id": "insights", "value": {"insights": ["Insight 1"]}},
                 {"tab_id": "martial-manuals-recorded-arts", "value": {"manuals": []}},
             ]
@@ -877,7 +882,7 @@ def test_complete_method_surface_preserves_activation_and_source_profiles() -> N
 
 
 def test_complete_foundation_surface_retains_source_conditions_and_initial_currency() -> None:
-    from non_sphere_authority.foundation_mechanics import (
+    from non_aspect_authority.foundation_mechanics import (
         installed_foundation_state, resolve_initial_foundation_mechanics, verified_foundation_records,
     )
 
@@ -902,6 +907,27 @@ def test_complete_foundation_surface_retains_source_conditions_and_initial_curre
     ]
     assert "resource_modifiers" not in projected["mechanics"]
     assert "unknown_private_metadata" not in projected
+
+
+def test_foundation_printed_chapter_splits_at_bible_headings() -> None:
+    from non_aspect_authority.foundation_mechanics import (
+        installed_foundation_state, resolve_initial_foundation_mechanics, verified_foundation_records,
+    )
+
+    record = verified_foundation_records()["karma_knot_root_v0_2B"]
+    mechanics = resolve_initial_foundation_mechanics(record, ["tianxia.path.body_refining", "tianxia.path.spirit_awakening"])
+    foundation = {
+        **installed_foundation_state(mechanics, record["foundation_id"], "event.foundation"),
+        "mechanical_projection": True, "mechanics": mechanics,
+    }
+    chapter = sheet_module._foundation_printed_chapter(foundation)
+    assert chapter is not None
+    headings = [card["heading"] for card in chapter]
+    assert headings[0] == "Profile"
+    assert "Resource" in headings
+    assert "Features" in headings
+    assert all(card["text"] for card in chapter)
+    assert all("\n### " not in card["text"] for card in chapter)
 
 
 def _selected_record_cards() -> dict[str, dict[str, object]]:
@@ -1054,3 +1080,77 @@ def test_leveling_joins_all_same_event_path_occurrences_without_backdating_subpa
     )
     filtered = surfaces["leveling"]["data"]["levels"][0]
     assert filtered["earned_feature_occurrences"][0]["occurrence_id"] == "path.1a"
+
+
+@pytest.mark.skipif(os.getenv("SHEETHOVER_BROWSER") != "1",
+                    reason="Lead must run Chromium outside the sandbox")
+def test_sheet_hover_real_row_screenshot(tmp_path):
+    from playwright.sync_api import sync_playwright, expect
+
+    fixture = json.loads(subprocess.check_output(
+        ["node", str(APP / "tests/sheet_hover_render_source.cjs")], text=True))
+
+    class Handler(SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(APP)))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+            try:
+                # Screenshot's sheet occupies about 720 px; the rest leaves room for its card.
+                width = int(os.getenv("SHEETHOVER_SHEET_WIDTH", "720"))
+                page = browser.new_page(viewport={"width": width + 400, "height": 850})
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(f"http://127.0.0.1:{server.server_port}/static/themes.css")
+                page.set_content(f'''<link rel="stylesheet" href="/static/themes.css">
+                  <link rel="stylesheet" href="/static/tabletop/hovercard.css">
+                  <link rel="stylesheet" href="/static/tabletop/sheet.css">
+                  <main class="sheet" style="width:{width}px;max-width:{width}px;margin:0">
+                    <h1>Chain Adept</h1><section class="agroup"><h3>Bonus Actions</h3>
+                    <div id="rows"></div></section></main>''')
+                page.evaluate('''async source => {
+                  document.documentElement.dataset.theme = 'lacquer';
+                  const {actionHoverText, actionTipCard, cleanRules, uniqueRuleBlocks} = await import('/static/tabletop/rules.js');
+                  const {layoutText} = await import('/static/tabletop/presentation.js');
+                  const {installGlossary} = await import('/static/tabletop/newcomer.js');
+                  const {createHoverCard, bindTipTargets} = await import('/static/tabletop/hovercard.js');
+                  // Execute the actual sheet actionRow/h/describe functions, not an imitation.
+                  const paint = new Function('actionHoverText', 'actionTipCard', 'cleanRules', 'layoutText', 'uniqueRuleBlocks', source +
+                    '\\n document.querySelector("#rows").append(actionRow(row));');
+                  paint(actionHoverText, actionTipCard, cleanRules, layoutText, uniqueRuleBlocks);
+                  installGlossary(); bindTipTargets(createHoverCard(), document);
+                }''', fixture["source"])
+                row = page.locator('[data-button-id="act:lantern-parade"]')
+                row.locator('.arow-sub').hover()
+                card = page.locator('.tt-hovercard')
+                expect(card).to_be_visible()
+                # Wait beyond the native tooltip delay and hover a nested cost label.
+                page.wait_for_timeout(1800)
+                assert page.locator('[data-tip][title]:not([title=""]), [data-hover-card][title]:not([title=""]), [data-tip] [title]:not([title=""])').count() == 0
+                assert fixture["row"]["hover"]["player_card"]
+                rules = card.locator('details')
+                expect(rules).to_have_count(1)
+                assert rules.get_attribute('open') is None
+                text = card.inner_text()
+                for part in ('A test lantern glows around the bearer', '7 Resonance',
+                             'Until the next bell', 'Partly automated:'):
+                    assert text.count(part) == 1
+                definition = page.evaluate("async () => (await import('/static/tabletop/newcomer.js')).glossaryDefinitions('Resonance', false)[0]")
+                assert definition not in text
+                out = Path(os.getenv('SHEETHOVER_SCREENSHOT_DIR', str(tmp_path)))
+                out.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(out / 'SOL187-sheet-hover.png'))
+                row.focus()
+                expect(card).to_be_visible()
+                assert not errors, errors
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)

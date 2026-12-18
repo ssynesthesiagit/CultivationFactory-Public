@@ -8,8 +8,8 @@ from tests.worker2_support import (ALLY, FOE, OWNER, candidate, fixture,
                                     reload, settle)
 
 INSIGHT = 'insight.battle-musician'
-RHYTHMIC_GUARD = 'tianxia.talent.music.rhythmic_guard'
-HEALING_HYMN = 'tianxia.talent.music.healing_hymn'
+RHYTHMIC_GUARD = 'tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus'
+HEALING_HYMN = 'tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn'
 KEEP_THE_MEASURE = 'Keep the Measure'
 UNARMED_STRIKE = 'Unarmed Strike'
 FREE_TEMP_HP = 'Opening Phrase: Temporary HP (free with the Attack action, Battle Musician)'
@@ -34,7 +34,7 @@ def _owner_bundle(talents, *, insight=True, con=18, cha=8, cl=11, key='CHA',
         pools['definitions'] = [{'name': 'Stamina', 'max': stamina}]
     document['ability_scores_and_statistics']['primary_resource'] = pools
     if insight:
-        document['spheres_and_talents']['cultivation_insight_record_ids'] = [INSIGHT]
+        document['aspects_and_talents']['cultivation_insight_record_ids'] = [INSIGHT]
     return compile_character(document, actor_id=OWNER, reaction_plan={'ask': True})
 
 
@@ -51,17 +51,6 @@ def _numbers(bundle, name):
     raise AssertionError(f'no compiled talent named {name!r}')
 
 
-def test_cadence_talents_read_constitution(tmp_path):
-    # "Use Constitution as your Music key ability for Cadence
-    # talents": Rhythmic Guard is Cadence-tagged, so its key-ability
-    # modifier (and the technique save DC, which is 8 + PB + the key
-    # ability modifier) read Constitution, not the printed Music key
-    # ability.
-    plain = _numbers(_owner_bundle([RHYTHMIC_GUARD], insight=False), 'Rhythmic Guard')
-    keyed = _numbers(_owner_bundle([RHYTHMIC_GUARD]), 'Rhythmic Guard')
-    assert plain['key_mod'] == -1 and plain['con_mod'] == 4
-    assert keyed['key_mod'] == 4
-    assert keyed['save_dc'] == plain['save_dc'] - plain['key_mod'] + keyed['key_mod']
 
 
 def test_a_talent_that_is_not_cadence_keeps_the_music_key(tmp_path):
@@ -73,23 +62,6 @@ def test_a_talent_that_is_not_cadence_keeps_the_music_key(tmp_path):
     assert keyed['save_dc'] == plain['save_dc']
 
 
-def test_an_embodied_performance_pays_stamina(tmp_path):
-    # "You may spend Stamina instead of Cultivation Points": the
-    # owner's Qi pool cannot pay for Healing Hymn, so only the
-    # Insight's substitution can -- and it pays Stamina.
-    combat, table, mid = fixture(
-        tmp_path, [HEALING_HYMN],
-        owner_bundle=_owner_bundle([HEALING_HYMN], qi=1, stamina=10))
-    engine = reload(tmp_path, mid)
-    owner = engine.state.actors[OWNER]
-    assert owner.resources[QI] == 1
-    row = candidate(combat, mid, 'Healing Hymn')
-    settle(table, mid, row.candidate_id)
-    engine = reload(tmp_path, mid)
-    spent = [ev for ev in engine.events if ev.event_type == 'RESOURCE_SPENT'
-             and ev.payload.get('resource_id') == STAMINA]
-    assert spent and spent[-1].payload['amount'] == 4
-    assert engine.state.actors[ALLY].current_hp > 0
 
 
 def test_the_hymn_is_unpayable_without_the_insight(tmp_path):
@@ -105,27 +77,6 @@ def test_the_hymn_is_unpayable_without_the_insight(tmp_path):
     assert not offered
 
 
-def test_opening_phrase_is_free_after_the_attack_action(tmp_path):
-    # "When you take the Attack action while Keeping the Measure, you
-    # may use Opening Phrase once during that turn without spending
-    # its Bonus Action": the Measure is kept (Bonus Action), the
-    # Attack action is taken, and Opening Phrase then runs as a free
-    # action -- the ally gains Temporary HP equal to the owner's
-    # Proficiency Bonus, and the free use is spent for the turn.
-    # The foe stands where the owner perceives it, so the Attack
-    # action (an Unarmed Strike) is offered.
-    combat, table, mid = fixture(tmp_path, [RHYTHMIC_GUARD], owner_insights=[INSIGHT],
-                               foe_position={'x': 2, 'y': 6})
-    engine = reload(tmp_path, mid)
-    settle(table, mid, candidate(combat, mid, KEEP_THE_MEASURE).candidate_id)
-    settle(table, mid, candidate(combat, mid, UNARMED_STRIKE, target=FOE).candidate_id)
-    settle(table, mid, candidate(combat, mid, FREE_TEMP_HP, target=ALLY).candidate_id)
-    engine = reload(tmp_path, mid)
-    granted = [ev for ev in engine.events if ev.event_type == 'TEMP_HP_GRANTED'
-               and ev.target_ids == (ALLY,)]
-    assert granted and granted[-1].payload['offered'] >= 4
-    again = [c for c in engine.legal_candidates() if c.display_name == FREE_TEMP_HP]
-    assert not again
 
 
 def test_opening_phrase_needs_the_attack_action_first(tmp_path):

@@ -8,18 +8,18 @@ def test_hit_riders_have_named_sources_after_table_reload(tmp_path, monkeypatch)
     # Reproduce the playtest's Advantage qualification; resolve the actual Exploit/save normally.
     monkeypatch.setattr(Gate4ControllerEngine, "_attack_mode", lambda *args, **kwargs: "ADVANTAGE")
     boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed", hidden=True,
-                       ruin=True, extra=("TAL_FENCING_CHEST_STRIKE",))
+                       ruin=True, extra=("tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike",))
     events = boundary["events"]
     rolls = [e for e in events if e["event_type"] == "DAMAGE_ROLLED"]
     assert rolls[1]["payload"]["display_source_id"] == f"passive:{HIDDEN}"
     assert "TAL_UNMAKING_SECOND_RUIN_FORM" in rolls[2]["payload"]["display_source_id"]
-    assert rolls[3]["payload"]["display_source_id"] == "passive:TAL_VOID_NULLIFYING_STRIKE"
+    assert rolls[3]["payload"]["display_source_id"] == "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED"]
     assert [e["source_definition_id"] for e in saves] == [
-        "passive:TAL_FENCING_CHEST_STRIKE", "passive:TAL_VOID_NULLIFYING_STRIKE"]
+        "passive:tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike", "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"]
     poison = next(e for e in events if e["event_type"] == "CONDITION_APPLIED"
                   and e["payload"]["condition_id"] == "condition:typed.poisoned")
-    assert poison["source_definition_id"] == "passive:TAL_FENCING_CHEST_STRIKE"
+    assert poison["source_definition_id"] == "passive:tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"
     feed = boundary["feed"]
     assert any("save against Chest Strike" in e["summary"] for e in feed)
     assert any("Second Ruin Form" in e["summary"] and "damage against" in e["summary"] for e in feed)

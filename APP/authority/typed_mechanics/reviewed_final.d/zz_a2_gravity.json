@@ -1,0 +1,55 @@
+{
+ "mechanics": {
+  "insight.crushing-focus": {
+   "text_sha256": "078732478c78dcaec0decd0ea2a83bdf616907bfccc1d635986cd8de4efd8937",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "insight.mountain-stance": {
+   "text_sha256": "b8f7d6e431533dcad20a08840b75e0cbeda4b4dd9b953183d0fd6b87a9d298c6",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  }
+ },
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1"
+}

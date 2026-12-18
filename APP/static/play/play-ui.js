@@ -197,7 +197,7 @@ export function renderCharacter(host, actor, sheet, conditionInfo = {}) {
   if (!actor.conditions?.length) host.append(node(doc, 'p', 'No conditions.'));
   for (const condition of (actor.conditions || []).filter(c=>!c.hidden)) {
     const info = conditionInfo[String(condition.condition_id || '').split('.').pop()] || {};
-    const text = condition.detail || condition.description || condition.rules_text || [(info.mechanics || []).join('; '),info.reading].filter(Boolean).join('. ');
+    const text = condition.detail || condition.description || [(info.mechanics || []).join('; '),info.reading].filter(Boolean).join('. ');
     const display = condition.hover?.player_card || info.player_card;
     const duration = condition.expires_on ? `Duration: ${durationText(condition.expires_on)}.` : "";
     appendRules(`${text}\n${duration}`, `${condition.display_name || 'Condition'}${condition.stacks > 1 ? ` ×${condition.stacks}` : ''}`,
@@ -207,9 +207,9 @@ export function renderCharacter(host, actor, sheet, conditionInfo = {}) {
   if (!sheet) host.append(node(doc, 'p', 'Character rules are unavailable. Try reopening Character.'));
   for (const group of sheet?.library?.groups || []) {
     host.append(node(doc, 'h3', group.name || group.label || 'Character abilities'));
-    for (const sphere of group.spheres || []) {
-      appendRules(layoutText(sphere.hover) || sphere.text || sphere.summary, sphere.name);
-      for (const entry of sphere.entries || []) appendRules(layoutText(entry.hover) || entry.text || entry.summary, entry.name);
+    for (const aspect of group.aspects || []) {
+      appendRules(layoutText(aspect.hover) || aspect.text || aspect.summary, aspect.name);
+      for (const entry of aspect.entries || []) appendRules(layoutText(entry.hover) || entry.text || entry.summary, entry.name);
     }
     for (const entry of group.entries || []) appendRules(layoutText(entry.hover) || entry.text || entry.summary, entry.name);
   }

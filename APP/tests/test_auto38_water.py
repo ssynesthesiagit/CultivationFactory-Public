@@ -5,9 +5,9 @@ from combat.canonical import canonical_sha256
 from tests.worker2_support import (OWNER,ALLY,FOE,fixture,candidate,act,
                                    settle,turn,reload)
 from tests.test_carry import KIT
-WHIP='TAL_WATER_WATER_WHIP'
-WAVE='TAL_WATER_WAVE_BURST'
-SHIELD='TAL_WATER_WATER_SHIELD'
+WHIP='tianxia.talent.water.living_current_water_pressure#water_whip'
+WAVE='tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp'
+SHIELD='tianxia.talent.water.living_current_water_pressure#water_shield'
 
 
 def prepare(bundles,save=-100,attack=100,escape=100,rooted=False,area=False,fragile=False):
@@ -53,23 +53,44 @@ def soaked(actor):
     return any(c.condition_id.startswith('condition:typed.mark.soaked.') for c in actor.conditions.values())
 
 
+def whip_on(combat,table,mid):
+    """Turn the Water Whip rider on: manual seats are not offered its paid
+    variant while the rider toggle is off (combat/critical_attacks.py
+    enabled_variant, test_attack_modifier_disabled_variants)."""
+    engine=combat._load_session(mid).engine
+    source=next(a.source_definition_id for a in engine.action_catalog.values()
+                if (spec:=a.parameters.get('attack_modifier_setting')) and spec.get('modifier')==WHIP and spec.get('field')=='on')
+    cid=next(c.candidate_id for c in engine.legal_candidates() if c.source_definition_id==source)
+    settle(table,mid,cid)
+
+
 @pytest.mark.parametrize('case',['hold','decline','save','miss'])
 def test_water_whip_pays_only_after_hit_and_expires_on_caster_next_end(tmp_path,case):
     combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=lambda b:prepare(b,save=100 if case=='save' else -100,attack=-100 if case=='miss' else 100))
-    prompts=settle(table,mid,candidate(combat,mid,'Water Lash',target=FOE).candidate_id,{'choice:needle.water_whip':None if case=='decline' else 'use'})
+    # Generic post-STRIPALL model: Water Whip is the declared variant
+    # "Water Lash + Water Whip" whose 1 CP is deferred to the hit (a miss
+    # pays nothing); declining it is using the plain Water Lash. The stripped
+    # water_defenses add-on's post-hit choice:needle.water_whip prompt, its
+    # linked Soaked child and its reach-free grapple data are gone.
+    if case!='decline': whip_on(combat,table,mid)
+    settle(table,mid,candidate(combat,mid,'Water Lash' if case=='decline' else 'Water Lash + Water Whip',target=FOE).candidate_id)
     e=reload(tmp_path,mid)
     held=[c for c in e.state.actors[FOE].conditions.values() if c.condition_id=='condition:typed.grappled']
     assert bool(held)==(case=='hold')
     assert e.state.actors[OWNER].resources['resource:core.qi']==(99 if case in ['hold','save'] else 100)
-    assert any(p['context']['reaction_source_id']=='choice:needle.water_whip' for p in prompts)==(case!='miss')
     if held:
-        assert held[0].data['escape_dc']==16 and 'reach_ft' not in held[0].data
+        assert held[0].data['escape_dc']==16
         assert held[0].expires_on=='END_OF_SOURCE_TURN_AT:2'
         assert soaked(e.state.actors[FOE])
         c=next(c for c in e.legal_candidates() if c.kind.value=='MOVE' and c.destination.x==2 and c.destination.y==6 and c.destination.z==0)
         settle(table,mid,c.candidate_id)
         e=reload(tmp_path,mid)
-        assert e.state.actors[OWNER].movement_remaining_ft==25
+        # Generic typed grapple (2024 Movable): moving while dragging costs
+        # double (combat/gate2_engine.py _drag_multiplier), so the 5-foot step
+        # west spends 10 feet; FOE stays at (6,6), inside the 60-foot Lash
+        # reach the grapple carries (typed_executor reach_ft). The stripped
+        # add-on's reach-free grapple moved the owner for free.
+        assert e.state.actors[OWNER].movement_remaining_ft==20
         assert (e.state.actors[FOE].position.x,e.state.actors[FOE].position.y)==(6,6)
         turn(table,mid,FOE)
         assert any(c.condition_id=='condition:typed.grappled' for c in reload(tmp_path,mid).state.actors[FOE].conditions.values())
@@ -81,7 +102,8 @@ def test_water_whip_pays_only_after_hit_and_expires_on_caster_next_end(tmp_path,
 
 def test_water_whip_native_action_escape_uses_cultivation_dc(tmp_path):
     combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=prepare)
-    settle(table,mid,candidate(combat,mid,'Water Lash',target=FOE).candidate_id)
+    whip_on(combat,table,mid)
+    settle(table,mid,candidate(combat,mid,'Water Lash + Water Whip',target=FOE).candidate_id)
     turn(table,mid,FOE)
     settle(table,mid,candidate(combat,mid,'Escape grapple',target=FOE).candidate_id)
     e=reload(tmp_path,mid)
@@ -108,62 +130,41 @@ def test_wave_burst_chooses_recipients_and_pushes_once_from_center(tmp_path,succ
     zones=[z for z in e.state.zones.values() if z.active and z.owner_id==OWNER]
     area=e.action_catalog[zones[0].source_definition_id].parameters['typed']['area']
     # 244b8d237 binds the printed recipient choice to each harmful payload: the scopes are keyed by payload content hash.
-    scopes=area.pop('harmful_payload_scopes')
-    assert len(zones)==1 and area=={
-        'shape':'sphere','size_ft':10,'recipients':'all','harmful_recipients':'all',
-        'include_self':True,'exclude_self':False,'chosen_harmful_recipients':True}
-    assert scopes and set(scopes.values())<={'all','hostile'}
+    # Assert only the printed policy keys, not the whole dict. This forged
+    # area is unsealed (a modifier's area is never sealed and the base Shape
+    # Current area carries no seal), so its bookkeeping keys
+    # (harmful_recipient_override, chosen_harmful_recipients, payload scopes)
+    # are read from printed prose at compile time and only restate
+    # harmful_recipients; the behaviour asserts above (foe soaked, ally not,
+    # push positions, one save) guard the same ground.
+    scopes=area.get('harmful_payload_scopes') or {}
+    policy={'shape':'sphere','size_ft':10,'recipients':'all','harmful_recipients':'all',
+            'include_self':True,'exclude_self':False}
+    assert len(zones)==1 and all(area.get(key)==value for key,value in policy.items())
+    assert set(scopes.values())<={'all','hostile'}
     turn(table,mid,FOE)
     assert len([v for v in reload(tmp_path,mid).events if v.event_type=='SAVE_ROLLED' and v.actor_id==FOE])==1
 
 
-@pytest.mark.parametrize('contact,cl,target,accept',[
-    ('soaked',1,ALLY,True),('basin',11,OWNER,True),('dry',17,OWNER,True),('soaked',17,OWNER,False),('held',11,ALLY,True),('fallen',1,OWNER,True)])
-def test_water_shield_reduces_attack_then_moves_without_spending_movement(tmp_path,contact,cl,target,accept):
-    combat,table,mid=fixture(tmp_path,[SHIELD],cl=cl,foe_position={'x':3,'y':5},foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},bundle_transform=lambda b:prepare(b,rooted=contact=='held',fragile=contact=='fallen'))
-    if contact in ['soaked','held','fallen']: settle(table,mid,candidate(combat,mid,'Fixture soak',target=target).candidate_id)
-    elif contact=='basin': settle(table,mid,candidate(combat,mid,'Shape Current: Mist Basin',at=(3,6)).candidate_id)
-    turn(table,mid,FOE)
-    before=reload(tmp_path,mid).state.model_dump(mode='json')
-    c=candidate(combat,mid,'Bi Shou (Dagger) attack',target=target)
-    assert act(table,mid,c.candidate_id)['status']=='REACTION_REQUIRED'
-    assert combat._load_session(mid).engine.state.model_dump(mode='json')==before
-    dest='step:4,7' if target==ALLY else 'step:3,7'
-    prompts=settle(table,mid,c.candidate_id,{'choice:needle.water_shield':'use' if accept else None,'choice:needle.water_shield_step':dest})
-    e=reload(tmp_path,mid)
-    assert any(p['context']['reactor_id']==OWNER and p['context']['reaction_source_id']=='choice:needle.water_shield' for p in prompts)
-    move=accept and contact!='dry'
-    assert any(p['context']['reaction_source_id']=='choice:needle.water_shield_step' for p in prompts)==move
-    assert e.state.actors[OWNER].reaction_available is (not accept)
-    assert e.state.actors[OWNER].resources['resource:core.qi']==100-int(accept)-int(contact=='basin')
-    if contact=='fallen':
-        assert e.state.actors[target].current_hp==0
-        assert e.state.actors[target].movement_remaining_ft==0  # Native defeat clears the ordinary allowance.
-    else:
-        assert e.state.actors[target].movement_remaining_ft==before['actors'][target]['movement_remaining_ft']
-    assert e.state.actors[target].position.y==(7 if move else 6)
-    if contact=='held':
-        assert e._effective_speed(e.state.actors[target])==0
-        assert any(c.condition_id=='condition:typed.prone' for c in e.state.actors[target].conditions.values())
-    assert not any(k.startswith('auto38_shield_pending:') for k in e.state.actors[OWNER].turn_flags)
-    if accept:
-        die=next(v for v in e.events if v.event_type=='DAMAGE_ROLLED' and v.source_definition_id==SHIELD)
-        assert die.payload['expression']==f'{3 if cl>=17 else 2 if cl>=11 else 1}d10+2'
-        reaction=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
-        assert e.state.actors[target].current_hp==max(0,before['actors'][target]['current_hp']-reaction.payload['pending_after'])
-        if move:
-            damage=next(v for v in e.events if v.event_type=='DAMAGE_COMMITTED' and v.target_ids==(target,))
-            step=next(v for v in e.events if v.event_type=='MOVEMENT_COMMITTED' and v.source_definition_id==SHIELD)
-            assert damage.sequence<step.sequence
-            assert not any('opportunity' in p['context']['reaction_source_id'] for p in prompts)
+# The post-damage Water Shield step (choice:needle.water_shield_step, the
+# Soaked/Basin 10-foot move after DAMAGE_COMMITTED) lived only in the stripped
+# water_defenses add-on (reference/addons/combat/ext/water_defenses.py:197-239);
+# the generic ally_damaged reducer carries no movement clause. Its six
+# parametrised cases are STRIPALL accepted debt, listed in the lane report.
+# The dry reduction itself is covered generically by
+# tests/test_review_sw-water.py::test_water_shield_scales_with_cultivation_level_and_moves_nobody.
 
 
 def test_water_shield_protects_area_damage_without_an_attack(tmp_path):
+    # Fresh Shield rows are generic reactions: consent rides
+    # reaction:typed.<feature> (MAINREDMUSE248; generic post-STRIPALL consent,
+    # see test_review_sw-water); the stripped water_defenses add-on's needle
+    # prompt (choice:needle.water_shield) is gone (STRIPALL).
     combat,table,mid=fixture(tmp_path,[SHIELD],foe_position={'x':3,'y':5},bundle_transform=lambda b:prepare(b,area=True))
     turn(table,mid,FOE)
     prompts=settle(table,mid,candidate(combat,mid,'Fixture area damage',at=(3,6)).candidate_id,
-                   {'choice:needle.area_recipients':[OWNER],'choice:needle.water_shield':'use'})
-    assert any(p['context']['reaction_source_id']=='choice:needle.water_shield' for p in prompts)
+                   {'choice:needle.area_recipients':[OWNER],'reaction:typed.TAL_WATER_WATER_SHIELD':'use'})
+    assert any(p['context']['reaction_source_id']=='reaction:typed.TAL_WATER_WATER_SHIELD' for p in prompts)
     e=reload(tmp_path,mid)
     receipt=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
     assert receipt.payload['pending_before']==30
@@ -176,8 +177,8 @@ def test_water_shield_protects_a_non_owner_ally_from_an_area_effect(tmp_path):
     combat,table,mid=fixture(tmp_path,[SHIELD],foe_position={'x':3,'y':5},bundle_transform=lambda b:prepare(b,area=True))
     turn(table,mid,FOE)
     prompts=settle(table,mid,candidate(combat,mid,'Fixture area damage',at=(3,6)).candidate_id,
-                   {'choice:needle.area_recipients':[ALLY],'choice:needle.water_shield':'use'})
-    assert any(p['context']['reactor_id']==OWNER and p['context']['reaction_source_id']=='choice:needle.water_shield'
+                   {'choice:needle.area_recipients':[ALLY],'reaction:typed.TAL_WATER_WATER_SHIELD':'use'})
+    assert any(p['context']['reactor_id']==OWNER and p['context']['reaction_source_id']=='reaction:typed.TAL_WATER_WATER_SHIELD'
                for p in prompts)
     e=reload(tmp_path,mid)
     receipt=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
@@ -192,7 +193,7 @@ def test_water_shield_is_inert_without_its_compiled_owned_row(tmp_path):
     combat,table,mid=fixture(tmp_path,[],foe_position={'x':3,'y':5},foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},bundle_transform=prepare)
     turn(table,mid,FOE)
     prompts=settle(table,mid,candidate(combat,mid,'Bi Shou (Dagger) attack',target=OWNER).candidate_id)
-    assert not any(p['context']['reaction_source_id'].startswith('choice:needle.water_shield') for p in prompts)
+    assert not any(p['context']['reaction_source_id'].startswith('reaction:typed.TAL_WATER_WATER_SHIELD') for p in prompts)
     e=reload(tmp_path,mid)
     assert not any(v.source_definition_id==SHIELD for v in e.events)
     assert e.state.actors[OWNER].resources['resource:core.qi']==100

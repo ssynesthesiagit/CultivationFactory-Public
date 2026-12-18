@@ -1,6 +1,6 @@
 """Sealed synthetic setup actions, never replacements for production mechanics.
 
-Worker review and sphere tests use these to prepare wounds, concealment and
+Worker review and aspect tests use these to prepare wounds, concealment and
 other triggers through actual table transactions before exercising shipped rows.
 """
 from combat.canonical import canonical_sha256

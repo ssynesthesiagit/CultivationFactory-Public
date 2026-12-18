@@ -8,12 +8,12 @@ from combat.gate2_runtime_models import Position, ZoneState
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, script
-from tests import test_tabletop_hunt6 as H
-from tests.test_lock2_persistence import act
+from tests import tabletop_support as H
+from tests.lock2_support import act
 from tests.r10_fixup_support import cast_sender, commit
 
-CANOPY = 'TAL_VERDANT_GROWTH_CANOPY_OF_TEN_THOUSAND_LEAVES'
-BREATH = 'TAL_DAEMONIC_CULTIVATION_HUNGER_REFINING_BREATH'
+CANOPY = 'tianxia.talent.verdant_growth.core_botanical_mastery#canopy_of_ten_thousand_leaves'
+BREATH = 'tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger'
 AUGMENT = 'TAL_DAEMONIC_CULTIVATION_DAEMONIC_AUGMENT'
 GUARD = 'tianxia.path.body_refining.feature.stamina_guard'
 
@@ -38,9 +38,9 @@ def cold(data, mid):
 ])
 def test_canopy_ranged_crossing_table_cold_reload(monkeypatch, tmp_path, resolver, delivery, attacker_at, target_at, expected):
     combat, table, mid = H.table_fight(tmp_path, [CANOPY],
-        ally_talents=['POISON_BASE_DELIVER_THE_DOSE', 'tianxia.talent.poison.corrosive_dose'])
+        ally_talents=['POISON_BASE_DELIVER_THE_DOSE', 'tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#corrosive_dose'])
     # Create the actual compiled canopy through the player's placement picker.
-    commit(cast_sender(combat, table, mid, 'Canopy of Ten Thousand Leaves'),
+    commit(cast_sender(combat, table, mid, 'Canopy of Ten Thousand Leaves', at=(3, 4)),
            lambda p: ('cell:3,4,0', True) if p.get('choice') else (None, False))
     combat, table, engine = cold(tmp_path, mid)
     canopy = next(z for z in zones.typed_zones(engine) if z.trigger_profile['name'] == 'Canopy of Ten Thousand Leaves')
@@ -111,7 +111,7 @@ def test_own_breath_does_not_damage_caster_or_offer_own_guard_after_reload(tmp_p
     from combat.area_projection import cells
     assert origin not in cells(before, origin, aim, area)
     assert origin in cells(before, origin, aim, {**area, 'include_origin': True})
-    send = cast_sender(combat, table, mid, 'Hunger-Refining Breath', at=(8, 4), contains='Bonus Damage')
+    send = cast_sender(combat, table, mid, 'Hunger-Refining Breath', at=(8, 4), contains='Add +PB damage')
     prompts = commit(send, lambda p: ('cell:8,4,0', True) if p.get('choice') and 'square' in p['context']['reaction_source_id'] else (None, False))
     _, _, e = cold(tmp_path, mid)
     assert not any(p.get('reaction') == 'Stamina Guard' for p in prompts)
@@ -129,7 +129,7 @@ def test_hostile_breath_guard_prompt_names_actual_source_and_target_after_reload
     def breath(e):
         caster, target = e.state.actors[H.ALLY], e.state.actors[H.LEFT]
         action = next(a for a in e.action_catalog.values() if a.owner_id == H.ALLY
-                      and BREATH in a.source_definition_id and 'Bonus Damage' in a.display_name)
+                      and BREATH in a.source_definition_id and 'Add +PB damage' in a.display_name)
         script(e, [1] * 100)
         intent = SimpleNamespace(destination=Position(x=3, y=3), target_ids=(), option_ids=())
         te.resolve_typed(e, caster, None, action, intent, e._active_intent)

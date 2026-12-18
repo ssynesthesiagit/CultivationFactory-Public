@@ -1,0 +1,1517 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_LIGHTNING_LIGHTNING_LASH": {
+   "text_sha256": "461de9ac49db726d336aba2c68f494f9b4c7f8f031c635addc692c0796fec176",
+   "effects": [],
+   "options": [
+    {
+     "label": "Charge",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "object_target": "unattended",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "structure",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Charged",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "charge-review"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+       "origin": "structure"
+      }
+     ]
+    },
+    {
+     "label": "Jolt",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "object_target": "unattended",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "structure",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "on": "against you",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "model_options"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+       "origin": "structure"
+      }
+     ]
+    },
+    {
+     "label": "Flash",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "object_target": "unattended",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "structure",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "roll_target": {
+          "kind": "incoming_attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "attacker",
+         "on": "attacks against the target",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "model_options"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+       "origin": "structure"
+      }
+     ]
+    },
+    {
+     "label": "Arc",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "object_target": "unattended",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "structure",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "arc",
+         "talent": "lash",
+         "range_ft": 5,
+         "effects": [
+          {
+           "type": "arc_damage",
+           "basis": "pb"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+         "origin": "riders-lane1"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:33",
+       "origin": "structure"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature or unattended object you can see"
+   }
+  },
+  "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit": {
+   "text_sha256": "79f5dda595b0ebf3e7c1bf1b56395aba74ea2e406cf68290c86a60d652c2e5bf",
+   "effects": [
+    {
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:46",
+     "on_hit": [],
+     "origin": "parser",
+     "type": "attack"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "lightning"
+     ],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:46",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "lightning"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 8
+     },
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:46",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    },
+    {
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:46",
+     "on_hit": [],
+     "origin": "parser",
+     "type": "attack"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "lightning"
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:46",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "Imbuement, Shock",
+    "limit": "once_per_turn",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you make a melee weapon attack, unarmed strike, or thrown weapon attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow": {
+   "text_sha256": "f5fdd45ace4c1024b70f96825dd4ce8c540096bdd2b511d92faaeb129a0395c5",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+        "mark": "Charged",
+        "origin": "charge-review",
+        "type": "spend_mark"
+       },
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+        "flat": 0,
+        "formula": "none",
+        "on_hit_bonus": null,
+        "origin": "model_v2",
+        "type": "extra_damage"
+       },
+       {
+        "choice_name": "Crackling Arrow",
+        "choice_prompt": "Crackling Arrow: after {actor}'s {action} hits {first}, choose one other creature within 5 feet of {first} (15 feet at CL 11). It takes lightning damage equal to your Proficiency Bonus. You may decline.",
+        "count": 1,
+        "effects": [
+         {
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+          "formula": "pb",
+          "origin": "RETYPE16",
+          "type": "damage"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+        "origin": "RETYPE16",
+        "prefer": "hostile_or_decline",
+        "range_from_user": false,
+        "sight": false,
+        "type": "extra_targets",
+        "within_ft_of_first": 5,
+        "within_ft_of_first_by_cl": [
+         [
+          11,
+          20,
+          15
+         ]
+        ]
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+      "mark": "Charged",
+      "origin": "charge-review",
+      "type": "if_marked"
+     }
+    ],
+    "group": "Imbuement, Arc",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "charge-review",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you make a ranged weapon attack with ammunition or a thrown weapon"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle": {
+   "text_sha256": "f5fdd45ace4c1024b70f96825dd4ce8c540096bdd2b511d92faaeb129a0395c5",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "charge-review",
+    "targets": [],
+    "scope": "attack_or_aspect_technique",
+    "scope_filter": {
+     "implement_ids": [
+      "tianxia.mortal.weapon.fei_biao"
+     ],
+     "attack_flags": [
+      "needle"
+     ],
+     "weapon_families": [
+      "Projectile / Throwing Dart Proficiency"
+     ],
+     "aspect_ids": [
+      "tianxia.aspect.pressure_points"
+     ]
+    },
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Imbuement, Shock",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "charged_needle_choice",
+      "place": [
+       {
+        "type": "mark",
+        "mark": "Charged",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        },
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+        "origin": "charge-review"
+       }
+      ],
+      "consume": [
+       {
+        "type": "spend_mark",
+        "mark": "Charged",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+        "origin": "charge-review"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "distance_ft": 0,
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "no_cp_regain",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+          "origin": "elements-review"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "condition": "no_cp_regain",
+          "applies_to": "target",
+          "duration": "until_end_of_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+          "origin": "elements-review",
+          "expires_on": "END_OF_CURRENT_TURN"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+        "origin": "elements-review"
+       }
+      ]
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:50",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Gather Charge",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit with a needle attack or successfully apply a pressure-point technique"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge": {
+   "text_sha256": "3a9c94ea9622ef33e1cb9b91d8c7de7e17dbe3a4e3f77adb0cbb25b17f421573",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "attacker",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "lightning"
+     ],
+     "distance_ft": 5,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+     "origin": "model_v2"
+    },
+    {
+     "type": "if_marked",
+     "mark": "Charged",
+     "applies_to": "self",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Charged",
+       "applies_to": "self",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+       "origin": "charge-review"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "attacker",
+       "distance_ft": 0,
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "attacker",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+         "origin": "model_v2"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "attacker",
+         "on": "Opportunity Attacks against you",
+         "duration": "until_end_of_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+         "origin": "charge-review",
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+       "origin": "charge-review"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:51",
+     "origin": "charge-review"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature within 5 feet hits you with a melee attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.ozone_reading_arc_primer": {
+   "text_sha256": "7f1a8a92a695429a609f31b60f88071814c6fa5e8be4abf14a8d4cbca2af3748",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Lightning Lash",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Lightning Lash hits and you choose its Arc rider"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
+   "text_sha256": "01fd669c7b6dd2bfb689130ec0b9721a7701b0a5ee0ab804b07bc5c2e01018e5",
+   "effects": [
+    {
+     "type": "arc_begin",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+     "origin": "riders-lane1"
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "sides": 8
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+       "origin": "model_v2"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Charged",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+       "origin": "charge-review"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "sides": 8
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+       "origin": "model_v2"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Charged",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+       "origin": "charge-review"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "arc",
+     "talent": "one_circuit_under_heaven",
+     "range_ft": 300,
+     "anchor": "actor",
+     "count": "double_pb",
+     "count_offset": -1,
+     "needs_mark": [
+      "Charged"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+         "origin": "model_v2"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+         "origin": "model_v2"
+        },
+        {
+         "type": "spend_mark",
+         "mark": "Charged",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+         "origin": "charge-review"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+         "origin": "model_v2"
+        },
+        {
+         "type": "spend_mark",
+         "mark": "Charged",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+         "origin": "charge-review"
+        }
+       ],
+       "origin": "model_v2"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:118",
+     "origin": "riders-lane1"
+    }
+   ],
+   "target": {
+    "text": "A Charged creature you can see within range",
+    "requires_mark": "Charged"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 300,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
+   "text_sha256": "37027dd2c24e59445e1fea1d40ddf86bbacddb510927108fb2c7d642b897571b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Meridian-Stopping Spark",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature fails a saving throw against Meridian-Stopping Spark"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure": {
+   "text_sha256": "8c8d3782655d0a22fbb7b7d829c2a41c66e76d6da55a0d015470f8ee77fc35c1",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature you can see within 60 feet uses a reaction, counter, parry, interception, opportunity attack, or comparable immediate defensive technique",
+    "requirement": null,
+    "source": "printed_action_type",
+    "classification": {
+     "kinds": [
+      "reaction_used"
+     ],
+     "range_ft": 60,
+     "requires_sight": true
+    }
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "countermeasure_penalty",
+       "applies_to": "target",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:78",
+       "origin": "charge-review"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "spend_mark",
+       "mark": "Charged",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:78",
+       "origin": "charge-review"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine": {
+   "text_sha256": "a034f5b4c2e8697a1b425f0a53340d8c37d9acd3f6784917299673b645dbc369",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Once per turn when you consume a Charge to empower a Lightning talent"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body": {
+   "text_sha256": "66f6e5b4ef1d184f2f868acbea39817aa93fa5cac0309432b7a86b47a6b97adb",
+   "effects": [
+    {
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+     "flat": 15,
+     "formula": "none",
+     "origin": "model_v2",
+     "type": "speed"
+    },
+    {
+     "applies_to": "target",
+     "damage_types": [
+      "lightning"
+     ],
+     "deferred": true,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+     "flat": 0,
+     "formula": "pb",
+     "on": "unarmed strike, melee weapon attack, or Lightning Lash",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " with an unarmed strike, melee weapon attack, or Lightning Lash",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "origin": "model_v2",
+     "type": "extra_damage"
+    },
+    {
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+     "on": "saving throws against paralysis and effects that reduce Speed",
+     "origin": "model_v2",
+     "roll_target": {
+      "abilities": [],
+      "against": [
+       "paralyzed"
+      ],
+      "kind": "save",
+      "next": false,
+      "preview": {
+       "group": "saving throws against paralysis and effects that reduce speed",
+       "kind": "save"
+      }
+     },
+     "type": "advantage"
+    },
+    {
+     "duration": "one_minute",
+     "ends_if_incapacitated": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+     "name": "lightning_god_body",
+     "origin": "riders-lane1",
+     "type": "state"
+    }
+   ],
+   "modifier": {
+    "damage_type": "lightning",
+    "effects": [
+     {
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68",
+      "flat": 0,
+      "formula": "pb",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "hits with an unarmed strike, melee weapon attack, or Lightning Lash",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.court_of_charged_paths_domain": {
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "text_sha256": "57a9d35d03a937042ab3682968d0ce1d5b1a2305ba56245feff6313c09168133",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "distance_ft": 30,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:84",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "ally",
+     "on": "saving throws against lightning and thunder effects you create",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:84",
+     "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "court_of_charged_paths",
+     "ends_if_incapacitated": true,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:84",
+     "origin": "riders-lane1",
+     "free_use": [
+      {
+       "of": [
+        "Gather Charge"
+       ],
+       "once": "turn"
+      }
+     ]
+    }
+   ],
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "area": {
+    "centered_on_self": true,
+    "shape": "emanation",
+    "size_ft": 60
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin": {
+   "text_sha256": "bf6d6b488200a1bfb20504903626911e9d1df372008d2d36c77a2cf778dc7047",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Gather Charge",
+     "Lightning Lash",
+     "Arc"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Charge",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_ICE_AVALANCHE_WRITING": {
+   "text_sha256": "24a26ed13c494f693c4aeeca2814604ee517e846d27e65ec778fc4fa7992df79",
+   "effects": [
+    {
+     "type": "lattice_spaces",
+     "formula": "pb",
+     "cap_exempt": true,
+     "duration": {
+      "kind": "until_end_of_next_turn"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
+     "origin": "charge-review"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature falls Prone, is pushed, pulled, knocked back, or moved by one of your Ice features",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.ice.immortal_winter_crucible_glacial_architect_apex": {
+   "text_sha256": "15987132a982c7e3893c5d7e3e8551ee43c2262427e00463f53e9ab4da553146",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "piercing",
+      "slashing",
+      "fire"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:108",
+     "origin": "model_v2"
+    },
+    {
+     "type": "ice_winter_crucible",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:108"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "name": "Immortal Winter Crucible *(Glacial Architect Apex — Frost-Bridge Stride)*"
+  },
+  "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line": {
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "use_limit": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "area": {
+    "shape": "line",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "modifier": null,
+   "options": null,
+   "text_sha256": "f896e8314816fc4df535479b3ad80b4e75a17193b1dae1d95e7e533a50102f44",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "cross"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_marked",
+         "mark": "Burden Mark",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "distance_ft": 0,
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
+             "origin": "model_v2"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_end_of_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
+             "origin": "model",
+             "expires_on": "END_OF_CURRENT_TURN"
+            }
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
+           "origin": "charge-review"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
+         "origin": "charge-review"
+        },
+        {
+         "type": "if_not_marked",
+         "mark": "Burden Mark",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Burden Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
+           "origin": "charge-review"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:71",
+         "origin": "charge-review"
+        }
+       ]
+      }
+     ],
+     "recipient_text": "enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** and **Restrained** until your next turn)"
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method": {
+   "text_sha256": "5dd24bc9687d92fa196e915f63998ca400314b1709480aaccf672469fc5e3135",
+   "effects": [
+    {
+     "type": "spark_instrument_choice",
+     "range_ft": 5,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:55"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "spark-instrument-review",
+    "targets": [
+     "Thunderclap Palm",
+     "Lightning Lash"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "If the target is Charged",
+    "damage_type": "thunder",
+    "effects": [
+     {
+      "type": "spark_instrument_choice",
+      "range_ft": 5,
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:55",
+      "origin": "spark-instrument-review"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "typed-review"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "EARTH_BASE_SET_FOUNDATION": {
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "use_limit": null,
+   "cost": [],
+   "area": {
+    "shape": "special",
+    "size_ft": null,
+    "text": "Up to two 5-foot Foundation Spaces"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "modifier": null,
+   "options": null,
+   "text_sha256": "0a19345fda7301aaecdb8a7d361fa258cbea7b854b1c47c0f52642cf7e0c6d27",
+   "effects": [
+    {
+     "type": "zone",
+     "move_through": {
+      "min_ft": 10,
+      "inclusive": true,
+      "who": "any",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Burden Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:37"
+       }
+      ]
+     }
+    }
+   ],
+   "automation_coverage": "FULL"
+  }
+ }
+}

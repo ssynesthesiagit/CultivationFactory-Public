@@ -1,5 +1,4 @@
-// Groups an ability's preset option pickers under the ability they belong to (owner 2026-10-12: "Blossom: Medicinal
-// Blossom (1 CP)" and its siblings sat as separate top-level rows; they should be indented under "Cultivate Blossom").
+// Groups an ability's preset option pickers under the ability they belong to.
 // The server marks each picker with `parent`, the source_definition_id of its ability: a menu group carries it as
 // `parent`, a sheet button as `parent` too (tabletop._auto_buttons, from a row's parameters.menu_parent). Used by the
 // sheet Actions list (sheet.js) and the table action bar (tabletop.js renderActionBar). A picker still selects through

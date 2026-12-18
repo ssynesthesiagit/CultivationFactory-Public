@@ -7,16 +7,13 @@ spend ordinary movement; granted paths use an explicit pool without spending it.
 Forced paths require a source actor and apply the usual forced-movement reactions
 once, then ignore Speed, difficult terrain, Frightened and Opportunity Attacks.
 All modes validate full footprints at every step and record their actual path.
-A forced path given the caller's resolution Context also runs the moved
-creature's forced_movement_reduction hooks on it, in the same order and scope a
-typed push or pull uses (typed_executor._push).
 """
 from .gate2_runtime_models import Position
 
 
 def resolve(engine, actor, path, source, *, kind='willing', feet=None, intent=None,
             provokes=True, ignore_oa_from=(), source_actor_id=None, ctx=None):
-    from .ext import CheckpointError
+    from .control_flow import CheckpointError
     try:
         return _resolve(engine, actor, path, source, kind=kind, feet=feet, intent=intent,
             provokes=provokes, ignore_oa_from=ignore_oa_from, source_actor_id=source_actor_id, ctx=ctx)
@@ -62,7 +59,6 @@ def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignor
     with trigger_scope(engine, 'FORCED_MOVEMENT', actor_id=source_actor_id,
                        target_id=actor.entity_id, source_id=source, roll_kind=''):
         remaining = typed_reactions.on_forced_movement(engine, actor, engine.state.actors[source_actor_id], min(feet, maximum))
-    remaining = _reduced_by_hook(actor, ctx, remaining)
     if actor.position != path[0] or not actor.active:
         return 0
     count = max(0, remaining // engine.grid.square_size_ft)
@@ -74,25 +70,6 @@ def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignor
     return (len(actual)-1) * engine.grid.square_size_ft
 
 
-def _reduced_by_hook(actor, ctx, remaining):
-    """The moved creature's own reductions, exactly as typed_executor._push applies them: the hooks run on
-    the caller's resolution Context while ``ctx.forced_movement_distance_ft`` holds the distance left after
-    the ordinary forced-movement reactions, and the Context's field is restored whatever happens. Without a
-    caller Context (engine.move_path) no reduction hook can run and the distance is unchanged.
-    """
-    if ctx is None:
-        return remaining
-    from . import ext
-    try:
-        ctx.forced_movement_distance_ft = remaining
-        after = max(0, remaining - sum(int(n or 0) for n in ext.run('forced_movement_reduction', ctx, actor)))
-    finally:
-        ctx.forced_movement_distance_ft = None
-    if ext.run_strict('forced_movement_reduced', ctx, actor, remaining, after):
-        raise ValueError('forced_movement_reduced providers must return None')
-    return after
-
-
 def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=True):
     """Shared drag/push landing: typed areas, map hazards and legacy zones.
 
@@ -102,11 +79,10 @@ def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=T
     zone stops, displacement, death and the end of combat still interrupt them.
     """
     from . import zones
+    from .movement_speeds import can_move
     from .typed_executor import condition_rules
-    from .movement_steps import landed
-    landed(engine, actor, previous, destination, getattr(engine, '_active_intent', None), forced=True)
     before = len(engine.events)
-    speed = engine._effective_speed(actor)
+    mobile_before = interrupt_drag and can_move(engine, actor)
     rules = condition_rules(actor)
     stopped = zones.on_step(engine, actor, previous, destination, forced=True,
                             interrupt_harm=interrupt_drag)
@@ -117,7 +93,7 @@ def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=T
     new_rules = condition_rules(actor)
     return (stopped or not actor.active or actor.position != destination
         or (engine.state.terminal_result is not None and not getattr(engine, '_final_rider_active', False))
-        or (interrupt_drag and ((speed > 0 and engine._effective_speed(actor) <= 0)
+        or (interrupt_drag and ((mobile_before and not can_move(engine, actor))
         or any(not any(row.get(key) for row in rules) and any(row.get(key) for row in new_rules)
                for key in ('no_actions', 'ends_on_stand_up'))
         or any(ev.event_type == 'DAMAGE_COMMITTED' and actor.entity_id in ev.target_ids
@@ -174,24 +150,10 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
             break
     if blocked is not None and report_contact:
         engine._record_movement_collision(actor, blocked)
-    # Native causes are opt-in: unrelated actors and historical saves preserve
-    # their existing event bytes. Never infer a causer from the active turn.
-    # One query per forced route (not per provider): the providers answer for this
-    # mover and source, and the route records the causer only if one opts in.
-    from . import ext
-    recorded_source = {}
-    if source_actor_id is not None:
-        replies = ext.run_strict('movement_source_requested', engine, actor, source)
-        if any(type(reply) is not bool for reply in replies):
-            raise ValueError('movement_source_requested requires bool or None')
-        if any(replies):
-            if source_actor_id not in engine.state.actors:
-                raise ValueError('movement source must be a native actor')
-            recorded_source['source_actor_id'] = source_actor_id
     engine._append_event('MOVEMENT_COMMITTED', source, actor_id=actor.entity_id, payload={
         'destination': actor.position.model_dump(mode='json'),
         'path': [p.model_dump(mode='json') for p in path], 'cost_ft': 0, 'forced': True,
-        **recorded_source, **({'interruptions': interruptions} if interruptions else {})})
+        **({'interruptions': interruptions} if interruptions else {})})
     if len(path) > 1 and actor.active:
         zones.on_moved(engine, actor, path[0], actor.position, forced=True, triggers=False)
     return path, blocked

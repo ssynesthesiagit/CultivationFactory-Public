@@ -75,8 +75,7 @@ def test_a_ruled_piece_is_ordinary_cover_or_difficult_terrain():
         assert regions(styled) == regions(plain)
 
 
-# ---------------------------------------------------------------- through the real engine (owner 2026-10-08: "make
-# sure everything is tied into the game engine as well"): a map saved the way the editor saves it, a fight started from
+# ---------------------------------------------------------------- through the real engine: a map saved the way the editor saves it, a fight started from
 # it the way the table starts one, the engine's own grid asked, then one committed table action and a cold reload.
 import pytest  # noqa: E402
 

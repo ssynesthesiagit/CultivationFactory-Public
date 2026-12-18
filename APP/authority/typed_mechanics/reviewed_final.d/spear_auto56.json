@@ -1,0 +1,951 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.spear.core_piercing_supremacy#one_line_cannot_be_crossed": {
+   "text_sha256": "4e1006ca901aad00a7981140b18bceb934fc8d59442f64c3dcecaf46041b9606",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "3 Resource or Focus"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+      },
+      {
+       "type": "rider_menu",
+       "id": "spear_line_cannot_be_crossed",
+       "count": 2,
+       "label": "Choose two effects",
+       "options": [
+        {
+         "id": "pin",
+         "label": "Reduce its remaining movement to 0",
+         "effects": [
+          {
+           "type": "remaining_movement",
+           "applies_to": "target",
+           "becomes": 0,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+          }
+         ]
+        },
+        {
+         "id": "no_reactions",
+         "label": "It cannot take Reactions until the start of its next turn",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+          }
+         ]
+        },
+        {
+         "id": "push",
+         "label": "Push it 10 feet away from you",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "direction": "away",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+          }
+         ]
+        },
+        {
+         "id": "prone",
+         "label": "Knock it Prone if it fails a Strength saving throw",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "prone",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "id": "step",
+         "label": "Move 10 feet without provoking opportunity attacks from it",
+         "effects": [
+          {
+           "type": "move_without_provoking",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "exempt_from": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "weapon_delivery": {
+    "kind": "melee",
+    "family": "spear",
+    "special_attack": false
+   },
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "One creature bearing your Spear Intent moves willingly inside your Spear Line or attacks one ally adjacent to you",
+    "trigger_events": [
+     {
+      "kind": "ally_attacked",
+      "range_ft": 5,
+      "requires_mark": "Spear Intent"
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft_wide_2_resource": {
+   "text_sha256": "48f4c097039d62c9aa47889064da4517a0a995d6592f17cf5f5e33afc665e21c",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "creatures_in_area",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:49",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         6
+        ],
+        [
+         5,
+         10,
+         3,
+         6
+        ],
+        [
+         11,
+         16,
+         5,
+         6
+        ],
+        [
+         17,
+         20,
+         7,
+         6
+        ]
+       ],
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:49"
+      },
+      {
+       "type": "mark",
+       "mark": "Spear Intent",
+       "applies_to": "creatures_in_area",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:49"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:49"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "60-foot line, 5 feet wide"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:49",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "bf30f9ad296e1b173a51a4d83b7bf26d204ccf0692471d520c62a32682fc0582": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 60,
+    "source": "text",
+    "width_ft": 5
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.spear.core_piercing_supremacy#heaven_piercing_spear_light": {
+   "text_sha256": "78fda6fcab80000bd4452d19b6ca547c3cdb6450bfca2b0ce35176e1554dd4b9",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "7 Resource"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "rider_after_failed_save",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "creatures_in_area",
+         "dice": {
+          "count": 9,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           12,
+           16,
+           9,
+           8
+          ],
+          [
+           17,
+           20,
+           11,
+           8
+          ]
+         ],
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
+        },
+        {
+         "type": "mark",
+         "mark": "Spear Intent",
+         "applies_to": "creatures_in_area",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "creatures_in_area",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
+        }
+       ]
+      }
+     ],
+     "after": [
+      {
+       "type": "target_resistance_ignored",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "by_aspect": "tianxia.aspect.spear",
+       "attacker_scope": "chooser",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "150-foot line, 5 feet wide"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:83",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "a1528fdaf06a3fed820717fb07306865d127efacd5699d2f2a8af9cc08a033a9": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 150,
+    "source": "text",
+    "width_ft": 5
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spear.sovereign_army_breaking_arts#world_transfixing_point": {
+   "text_sha256": "ca1cb5ea9f20140220958f7e1fed3a765c07bf753f92e3b3b57ea5d7ad886348",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "11 Resource"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "rider_after_failed_save",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "creatures_in_area",
+         "dice": {
+          "count": 16,
+          "sides": 10
+         },
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "creatures_in_area",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+        }
+       ]
+      }
+     ],
+     "after": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+      },
+      {
+       "type": "target_resistance_ignored",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "attacker_scope": "anyone",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+      },
+      {
+       "type": "held_at_distance",
+       "applies_to": "target",
+       "mode": "both",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "300-foot line, 5 feet wide"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "987df34809a755b90a16a18fe587ef2c93ac0b87ea90de62b33338ee6a6ae651": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 300,
+    "source": "text",
+    "width_ft": 5
+   },
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spear.spear_sovereign_zenith_martial_mastery_apex": {
+   "text_sha256": "411671aa7b1436a14b1459e4a8d414a98a6d8879dea011f38355f795af3c5cf1",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "10 Resource"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "piercing",
+      "force"
+     ],
+     "deferred": true,
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 3,
+      "count_formula": null,
+      "sides": 10
+     },
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
+     "flat": 0,
+     "formula": "none",
+     "on": "Spear Thrust",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    },
+    {
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
+     "label": "Spear-Sovereign Incarnation",
+     "name": "spear_sovereign_incarnation",
+     "origin": "reviewed",
+     "type": "state"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "piercing",
+      "force"
+     ],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "resistance"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "piercing",
+       "force"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 3,
+       "count_formula": null,
+       "sides": 10
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Spear Thrust"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "name": "Spear-Sovereign Zenith *(Martial Mastery Apex — Grounded Dragon-Spear)*"
+  },
+  "tianxia.talent.spear.core_piercing_supremacy#dragon_coil_spear_soul": {
+   "text_sha256": "018cb6b4abc229cd16f1975393fa7fa0c2487de4b346827590059d4a28bb7f12",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:82",
+     "flat": 0,
+     "formula": "none",
+     "on": "checks against Disarm",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "deferred": true,
+     "distance_ft": 0,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:82",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " a creature bearing your Spear Intent",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "origin": "model_v2",
+     "type": "extra_damage"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 5,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:82",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "movement"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "direction": "away",
+      "distance_ft": 5,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:82",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "forced_movement"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Intercepting Thrust"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "duration": {
+    "amount": 10,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.spear.spear_pressure_domain": {
+   "text_sha256": "42106e3e665f869c5dbcf305f5e36c71ec4af0324f618879fbbc9bf6e9bf0f95",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "6 Resource"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:73",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.spear.charges_nets_spear_light#spear_wall_formation": {
+   "text_sha256": "c95e4393562f8a7736ff076f1188c65849753c57790a20ade7f0f6e5c74e0e28",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Intercepting Thrust"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "min_cl": 7
+  },
+  "TAL_SPEAR_LONG_SHAFT_DISCIPLINE": {
+   "text_sha256": "57a832571c7f99a9d983ff0c24e574f70a8d2b567f77fb5add6971f6ec0cfeff",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:48",
+     "flat": 5,
+     "formula": "none",
+     "on": "opportunity attacks",
+     "origin": "model",
+     "roll_target": null,
+     "type": "attack_modifier"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:48",
+     "flat": -5,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "speed"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:48",
+      "flat": -5,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "speed"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "a creature that moved into, out of, or through your Spear Line during that movement",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Intercepting Thrust"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When wielding a two-handed approved Spear weapon with Reach"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spear.sovereign_army_breaking_arts#ten_thousand_spear_shadows": {
+   "text_sha256": "1a46dcda672f46e3588e94cfbfaba357f93444eca16c0d93da80756fd48dd4f4",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "10 Resource"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "creatures_in_area",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 60,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:100",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 60
+   },
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

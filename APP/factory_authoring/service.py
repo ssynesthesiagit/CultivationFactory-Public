@@ -13,10 +13,10 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json
+from app.core import Database, FoundryError, canonical_json, resolve_stored_data_path, sha256_bytes, sha256_file, sha256_json, stored_data_path
 from ai_provider.service import GM_TACTICAL_AUTHORING_PURPOSE, LOCAL_GM_AUTHORING_MAX_OUTPUT_TOKENS
-from non_sphere_authority.foundation_mechanics import has_acquired_foundation
-from non_sphere_authority.method_mechanics import has_acquired_method
+from non_aspect_authority.foundation_mechanics import has_acquired_foundation
+from non_aspect_authority.method_mechanics import has_acquired_method
 from character_sheet.service import CharacterSheetService
 from factory_authoring.command4_actions import (
     Command4ActionProducer,
@@ -273,7 +273,7 @@ class FactoryAuthoringWorkspaceService:
         ) or sorted(selected_ids)
         thematic_ids = sorted(
             record_id for record_id, card in cards.items()
-            if str(card.get("section") or "") in {"path_subpath", "spheres", "talents", "path_features"}
+            if str(card.get("section") or "") in {"path_subpath", "aspects", "talents", "path_features"}
         ) or sorted(selected_ids)
         unsigned = {
             "schema_version": "TianxiaFoundry.GMTacticalAuthoringProfile.v1",
@@ -560,7 +560,7 @@ class FactoryAuthoringWorkspaceService:
                 "one_line_description",
                 "subsection",
                 "acquisition_route",
-                "parent_sphere_id",
+                "parent_aspect_id",
                 "acquisition_cl",
             ):
                 value = record.get(key)
@@ -1952,7 +1952,7 @@ class FactoryAuthoringWorkspaceService:
         command1 = {
             "Build_Request.json": {"schema_version": "TianxiaFoundry.C2B2BuildRequest.v1", "project_id": project["project_id"], "project_revision": project["revision"], "character_name": identity["display_name"], "target_cl": identity["cultivation_level"], "target_realm": identity["realm"], "requested_boundary": "GM tactical authoring and Command 1–4 workspace inputs only", "command5_authorized": False, "command6_authorized": False},
             "Inspiration_Source_Evidence.json": {"schema_version": "TianxiaFoundry.C2B2SourceEvidence.v1", "canonical_project": self._portable_identity(sheet_response["provenance"]["advancement_projection"]), "owner_sheet": self._portable_identity(sheet_response["sheet_artifact"]), "selected_record_bindings": self._bound_records(sorted(cards), cards), "gm_authoring_profile": {"profile_id": profile["profile_id"], "sha256": profile_sha}},
-            "Character_Blueprint.json": {"schema_version": "TianxiaFoundry.C2B2CharacterBlueprint.v1", "identity": deepcopy(identity), "background_origin": deepcopy(snapshot["background_and_origin"]), "path_subpath": deepcopy(snapshot["path_and_subpath"]), "sphere_talent_ids": deepcopy(snapshot["spheres_and_talents"]), "authority":"canonical advancement and owner locks"},
+            "Character_Blueprint.json": {"schema_version": "TianxiaFoundry.C2B2CharacterBlueprint.v1", "identity": deepcopy(identity), "background_origin": deepcopy(snapshot["background_and_origin"]), "path_subpath": deepcopy(snapshot["path_and_subpath"]), "aspect_talent_ids": deepcopy(snapshot["aspects_and_talents"]), "authority":"canonical advancement and owner locks"},
             "Selection_Plan.json": {"schema_version": "TianxiaFoundry.C2B2SelectionPlan.v1", "owner_choice_locks": deepcopy(snapshot["advancement_history"]["owner_choice_locks"]), "selected_record_ids": sorted(cards), "gm_authoring_additions": ["training sources", "Dao/I Ching", "descriptive AI behavior"]},
             "Surface_Coverage_Plan.json": {"schema_version": "TianxiaFoundry.C2B2SurfaceCoveragePlan.v1", "capability_rows": capability_rows, "gm_display": "SUPPORTED", "combat_execution": "NOT_ATTEMPTED_OR_UNSUPPORTED", "pending_execution_surfaces": deepcopy(snapshot["capability_status"]["pending_execution_surfaces"])},
             "Open_Questions.json": {"schema_version": "TianxiaFoundry.C2B2OpenQuestions.v1", "resolved_for_c2b2": [], "deferred": workspace_profile["later_combat_execution_fields"], "blocking_for_c2b2": []},
@@ -2332,7 +2332,7 @@ class FactoryAuthoringWorkspaceService:
                     "gm_selected_record_content_sha256": artifact_binding.get("selected_record_content_sha256"),
                     "gm_owner_decision_id": artifact_binding.get("owner_decision_id"),
                 })
-        root.mkdir(parents=True,exist_ok=True); pointer_tmp=root/"current.json.tmp"; _write_json(pointer_tmp,pointer); pointer_tmp.replace(self._pointer(project_id))
+        root.mkdir(parents=True,exist_ok=True); pointer_tmp=root/"current.json.tmp"; _write_json(pointer_tmp,{**pointer,"workspace_path":stored_data_path(pointer["workspace_path"],self.db.settings.data_dir)}); pointer_tmp.replace(self._pointer(project_id))
         return {**pointer,"artifact_hashes":file_hashes,"readiness":workspace_profile["semantics"],"legacy_boundaries":workspace_profile["legacy_boundaries"]}
 
     def author_command4(self, project_id: str, provider: Any) -> dict[str, Any]:
@@ -2422,7 +2422,8 @@ class FactoryAuthoringWorkspaceService:
             return {"project_id":project_id,"workspace_status":"NOT_ATTEMPTED","available":False,"command5_invoked":False,"command6_invoked":False,"gm_export_available":False}
         try:
             payload=self._gm_read_json(pointer, code="FACTORY_WORKSPACE_POINTER_INVALID")
-            workspace=Path(payload.get("workspace_path") or "")
+            workspace=resolve_stored_data_path(str(payload.get("workspace_path") or ""), self.db.settings.data_dir)
+            payload={**payload,"workspace_path":str(workspace)}
             if not workspace.is_dir():
                 raise FoundryError("FACTORY_WORKSPACE_STALE", "The recorded Factory workspace directory is missing.")
             manifest=workspace/"Workspace_Manifest.json"

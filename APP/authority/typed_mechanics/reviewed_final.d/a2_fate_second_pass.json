@@ -1,0 +1,44 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#lone_lantern_auspice": {
+   "text_sha256": "98fc23abbc58d263e936c845d6aed50afba5ee5ac5188a32da7e54975e5c8dc0",
+   "activation": {
+    "economy": "action",
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "fate_lone_lantern",
+     "applies_to": "target",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:62"
+    }
+   ],
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One willing creature"
+   },
+   "modifier": null,
+   "options": []
+  }
+ }
+}

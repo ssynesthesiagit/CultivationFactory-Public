@@ -1,0 +1,72 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden": {
+   "text_sha256": "bbc4104dbffe0e708edbf328783641a619eca99be29d6283c67ff0d4fbb6f8eb",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "modifier": null,
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:270",
+     "origin": "model_v2"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "text:your cultivation level + your path key ability modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:270",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn after the Foundation is Perfected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:270",
+    "shape": "emanation",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "target": {
+    "text": "Self and chosen creatures in the emanation"
+   }
+  }
+ }
+}

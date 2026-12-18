@@ -1,0 +1,79 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.athletics.mighty_conditioning_strong_lungs_technique": {
+   "text_sha256": "ce3939ab970ef9b2a89b8af1047ee65f94e97359da0e30738f4c313805eba835",
+   "activation": {
+    "economy": "passive",
+    "trigger": "Whenever you make a Strength (Athletics) or Dexterity (Acrobatics) check"
+   },
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against inhalation effects and suffocation",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:70",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "exhaustion"
+      ],
+      "abilities": [
+       "CON"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "constitution saving throws against exhaustion from forced march"
+      },
+      "inside": {
+       "saves": [
+        "CON"
+       ]
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "con",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Constitution saving throws against exhaustion from forced march",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:70",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "on": "jump distance or height",
+     "ability": "DEX",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:69"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card)."
+   ]
+  }
+ }
+}

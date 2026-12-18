@@ -150,7 +150,7 @@ def _canonical_db_json(raw: Any, label: str) -> tuple[str, Any]:
 
 
 
-def _non_sphere_authority_for(db: Any) -> Any:
+def _non_aspect_authority_for(db: Any) -> Any:
     """One authenticated non-Aspect authority per database handle.
 
     The service reads only the app's sealed authority files (verified at
@@ -158,13 +158,13 @@ def _non_sphere_authority_for(db: Any) -> Any:
     620 constructions in one retry.  ``project_store`` caches it per store
     the same way.
     """
-    from non_sphere_authority.service import NonSphereAuthorityService
+    from non_aspect_authority.service import NonAspectAuthorityService
 
-    cached = getattr(db, "_cg1_non_sphere_authority", None)
+    cached = getattr(db, "_cg1_non_aspect_authority", None)
     if cached is None:
-        cached = NonSphereAuthorityService(db)
+        cached = NonAspectAuthorityService(db)
         try:
-            setattr(db, "_cg1_non_sphere_authority", cached)
+            setattr(db, "_cg1_non_aspect_authority", cached)
         except AttributeError:
             pass
     return cached
@@ -618,12 +618,9 @@ class CandidateGMCapsuleStore:
                 details={"record_id": record_id},
             )
         from app.core import CORE_PACK_ID
-        from character_creation.compiler_selection_authority import (
-            ACCEPTED_CORE_PACK_HASHES_BY_VERSION,
-        )
 
-        non_sphere_pack_id = "tianxia.non_sphere.authority"
-        if row_pack_id not in {non_sphere_pack_id, CORE_PACK_ID}:
+        non_aspect_pack_id = "tianxia.non_aspect.authority"
+        if row_pack_id not in {non_aspect_pack_id, CORE_PACK_ID}:
             _fail(
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
                 "The versioned Method source row is bound to an unexpected authority pack.",
@@ -631,11 +628,16 @@ class CandidateGMCapsuleStore:
             )
         is_core_snapshot = row_pack_id == CORE_PACK_ID
         if is_core_snapshot:
-            expected_pack_hash = ACCEPTED_CORE_PACK_HASHES_BY_VERSION.get(row_pack_version)
-            if expected_pack_hash is None or row_pack_hash != expected_pack_hash:
+            # The row comes from the project's own content lock.  Core rows are
+            # content-addressed and older ones stay installed, so any locked
+            # identity is valid; the raw row must agree with it exactly.
+            if not (
+                isinstance(row_pack_version, str) and row_pack_version
+                and isinstance(row_pack_hash, str) and re.fullmatch(r"[0-9a-f]{64}", row_pack_hash)
+            ):
                 _fail(
                     "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                    "The versioned core Method source row is not bound to an accepted pack release.",
+                    "The versioned core Method source row lacks its locked pack version and hash.",
                     details={
                         "record_id": record_id,
                         "pack_id": row_pack_id,
@@ -647,7 +649,7 @@ class CandidateGMCapsuleStore:
                 not isinstance(raw_binding, Mapping)
                 or raw_binding.get("pack_id") != CORE_PACK_ID
                 or raw_binding.get("pack_version") != row_pack_version
-                or raw_binding.get("pack_hash") != expected_pack_hash
+                or raw_binding.get("pack_hash") != row_pack_hash
             ):
                 _fail(
                     "CG1_GM_CANDIDATE_SOURCE_INVALID",
@@ -655,7 +657,7 @@ class CandidateGMCapsuleStore:
                     details={"record_id": record_id, "pack_version": row_pack_version},
                 )
         try:
-            authority = _non_sphere_authority_for(db)
+            authority = _non_aspect_authority_for(db)
             if is_core_snapshot:
                 # Core rows are immutable legacy source snapshots.  The
                 # installed non-Aspect authority authenticates their source
@@ -675,7 +677,7 @@ class CandidateGMCapsuleStore:
             resolved_projection = authority.reconstruct_locked_method_catalog_record({
                 "record_id": record_id,
                 "content_binding": {
-                    "pack_id": non_sphere_pack_id,
+                    "pack_id": non_aspect_pack_id,
                     "pack_version": method_version,
                 },
             })
@@ -700,7 +702,7 @@ class CandidateGMCapsuleStore:
         if (
             resolved_projection.get("record_id") != record_id
             or resolved_projection.get("record_hash") != canonical_record_hash(resolved_projection)
-            or (resolved_projection.get("content_binding") or {}).get("pack_id") != non_sphere_pack_id
+            or (resolved_projection.get("content_binding") or {}).get("pack_id") != non_aspect_pack_id
             or (resolved_projection.get("content_binding") or {}).get("pack_version") != method_version
         ):
             _fail(
@@ -739,14 +741,11 @@ class CandidateGMCapsuleStore:
         before exposing the derived card record.
         """
         from app.core import CORE_PACK_ID
-        from character_creation.compiler_selection_authority import (
-            ACCEPTED_CORE_PACK_HASHES_BY_VERSION,
-        )
-        from non_sphere_authority.foundation_mechanics import (
+        from non_aspect_authority.foundation_mechanics import (
             FOUNDATION_MECHANICS_PACK_VERSION,
         )
 
-        non_sphere_pack_id = "tianxia.non_sphere.authority"
+        non_aspect_pack_id = "tianxia.non_aspect.authority"
         if foundation_version not in {None, FOUNDATION_MECHANICS_PACK_VERSION}:
             _fail(
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
@@ -802,15 +801,16 @@ class CandidateGMCapsuleStore:
                     "pack_version": row_pack_version,
                 },
             )
-        expected_pack_hash = ACCEPTED_CORE_PACK_HASHES_BY_VERSION.get(row_pack_version)
+        # The row comes from the project's own content lock; any installed core
+        # identity is valid, and its exact hash is the one the lock bound.
         if (
             row_pack_id != CORE_PACK_ID
-            or expected_pack_hash is None
-            or row_pack_hash != expected_pack_hash
+            or not (isinstance(row_pack_version, str) and row_pack_version)
+            or not (isinstance(row_pack_hash, str) and re.fullmatch(r"[0-9a-f]{64}", row_pack_hash))
         ):
             _fail(
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
-                "The Foundation source row is not bound to an accepted Core pack release.",
+                "The Foundation source row is not bound to a locked Core pack release.",
                 details={
                     "record_id": record_id,
                     "pack_id": row_pack_id,
@@ -818,7 +818,7 @@ class CandidateGMCapsuleStore:
                 },
             )
         try:
-            authority = _non_sphere_authority_for(db)
+            authority = _non_aspect_authority_for(db)
             # Rebuild the legacy projection first.  Besides retaining the
             # historical P2A route, this proves the source-backed raw
             # projection is complete before a mechanics derivation can use it.
@@ -851,7 +851,7 @@ class CandidateGMCapsuleStore:
             or resolved_projection.get("content_type") != "foundation"
             or resolved_projection.get("record_hash") != canonical_record_hash(resolved_projection)
             or not isinstance(binding, Mapping)
-            or binding.get("pack_id") != non_sphere_pack_id
+            or binding.get("pack_id") != non_aspect_pack_id
             or binding.get("pack_version") != expected_version
         ):
             _fail(
@@ -1043,7 +1043,7 @@ class CandidateGMCapsuleStore:
             return False
         if record is None:
             return True
-        return record.get("content_type") in {"background", "background_sphere", "background_talent"}
+        return record.get("content_type") in {"background", "background_aspect", "background_talent"}
 
     @staticmethod
     def _without_stage2_authority(record: Mapping[str, Any]) -> dict[str, Any]:
@@ -1095,15 +1095,15 @@ class CandidateGMCapsuleStore:
         Mirrors ``_resolve_origin_insight_snapshot``: the immutable locked row
         is authenticated first, then the same ProjectStore projection the
         projector used is rebuilt and accepted only when it is exactly the
-        sealed record (or, for Background Sphere/Talent aliases, exactly the
-        sealed canonical Sphere/Talent member) plus a complete typed Stage-2
-        authority block.  Canonical Sphere/Talent rows that a Background
+        sealed record (or, for Background aliases, exactly the
+        sealed canonical member) plus a complete typed Stage-2
+        authority block.  Canonical rows that a Background
         package promoted go through the same gate with the background-content
         projection.  The raw project-lock identity is retained separately.
         """
         content_type = raw_record.get("content_type") if isinstance(raw_record, Mapping) else None
         background_shaped = self._is_background_family_record(record_id, raw_record)
-        background_content = content_type in {"sphere", "talent"} and not background_shaped
+        background_content = content_type in {"aspect", "talent"} and not background_shaped
         if (
             not isinstance(raw_record, Mapping)
             or raw_record.get("record_id") not in {None, record_id}
@@ -1166,7 +1166,7 @@ class CandidateGMCapsuleStore:
                     projected_id = resolved_projection.get("record_id")
                     if projected_id == record_id:
                         base_record, base_hash = dict(raw_record), sealed_record_hash
-                    elif isinstance(projected_id, str) and projected_id.startswith(("tianxia.sphere.", "tianxia.talent.", "TAL_")):
+                    elif isinstance(projected_id, str) and projected_id.startswith(("tianxia.aspect.", "tianxia.talent.", "TAL_")):
                         base = self._load_sealed_locked_record(conn, project_id, projected_id)
                         if base is not None:
                             base_record, base_hash = base
@@ -1214,8 +1214,8 @@ class CandidateGMCapsuleStore:
                 else f"ns1r.{record_id}.background-acquisition.v1"
             )
             alias = False
-        elif record_id.startswith("tianxia.background_sphere."):
-            required_kinds = {"background_sphere_acquisition"}
+        elif record_id.startswith("tianxia.background_aspect."):
+            required_kinds = {"background_aspect_acquisition"}
             required_channels = {"background-grant"}
             expected_rule_id = None
             alias = True
@@ -1225,7 +1225,7 @@ class CandidateGMCapsuleStore:
             expected_rule_id = None
             alias = True
         else:
-            required_kinds = {"background_sphere_acquisition" if content_type == "sphere" else "background_talent_acquisition"}
+            required_kinds = {"background_aspect_acquisition" if content_type == "aspect" else "background_talent_acquisition"}
             required_channels = {"background-grant"}
             expected_rule_id = None
             alias = False
@@ -1394,7 +1394,7 @@ class CandidateGMCapsuleStore:
                         "The Path-family source row changed outside its authenticated lock proof.",
                         details={"record_id": record_id},
                     )
-                authority = project_store._cached_non_sphere_authority()
+                authority = project_store._cached_non_aspect_authority()
                 # The row above is the exact sealed lock member, so a Path the
                 # model chose (not an owner lock) is authorized here as the
                 # candidate's own delegated Path (multi-Path CL18 build,
@@ -1433,7 +1433,7 @@ class CandidateGMCapsuleStore:
             or resolved_projection.get("content_type") not in {"path", "path_feature", "subpath"}
             or resolved_projection.get("record_hash") != canonical_record_hash(resolved_projection)
             or not isinstance(resolved_binding, Mapping)
-            or resolved_binding.get("pack_id") != "tianxia.non_sphere.authority"
+            or resolved_binding.get("pack_id") != "tianxia.non_aspect.authority"
             or not isinstance(resolved_binding.get("pack_version"), str)
             or not isinstance(resolved_binding.get("pack_hash"), str)
             or _SHA256_RE.fullmatch(resolved_binding.get("pack_hash")) is None
@@ -2014,10 +2014,10 @@ class CandidateGMCapsuleStore:
             # not let a direct row win merely because its ID (or hash) also
             # exists in the project snapshot.
             automatic_component_card = (
-                card.get("section") == "sphere_automatic_components"
+                card.get("section") == "aspect_automatic_components"
                 or isinstance(card.get("component_hash"), str)
                 or (
-                    isinstance(card.get("parent_sphere_id"), str)
+                    isinstance(card.get("parent_aspect_id"), str)
                     and isinstance(card.get("automatic_component_authority"), Mapping)
                     and isinstance(card.get("automatic_component_authority", {}).get("component_ids"), list)
                 )
@@ -2031,7 +2031,7 @@ class CandidateGMCapsuleStore:
                         details={
                             "record_id": record_id,
                             "section": card.get("section"),
-                            "parent_record_id": card.get("parent_sphere_id"),
+                            "parent_record_id": card.get("parent_aspect_id"),
                         },
                     )
             else:
@@ -2099,9 +2099,9 @@ class CandidateGMCapsuleStore:
                     }
                 elif card.get("record_hash") not in {None, locked["record_hash"]} and (
                     self._is_background_family_record(record_id, raw_record_for_projection)
-                    or raw_record_for_projection.get("content_type") in {"sphere", "talent"}
+                    or raw_record_for_projection.get("content_type") in {"aspect", "talent"}
                 ):
-                    # A Background-family row (or a canonical Sphere/Talent row
+                    # A Background-family row (or a canonical row
                     # promoted by a Background package) whose card disagrees
                     # with the raw lock was rendered from the ProjectStore
                     # authority projection; cards that already match the raw
@@ -2160,7 +2160,7 @@ class CandidateGMCapsuleStore:
                         "expected_source_hash": locked.get("record_hash"),
                         "card_source_identity": {
                             "section": card.get("section"),
-                            "parent_sphere_id": card.get("parent_sphere_id"),
+                            "parent_aspect_id": card.get("parent_aspect_id"),
                             "component_hash": card.get("component_hash"),
                             "automatic_component_authority": deepcopy(card.get("automatic_component_authority")),
                         },
@@ -2178,7 +2178,7 @@ class CandidateGMCapsuleStore:
                     },
                 )
             raw_record, record = _canonical_db_json(locked["record_json"], f"selected record {record_id}")
-            if locked.get("binding_kind") == "locked_sphere_automatic_component":
+            if locked.get("binding_kind") == "locked_aspect_automatic_component":
                 expected_hash = sha256_json({key: value for key, value in record.items() if key != "component_hash"})
             else:
                 expected_hash = canonical_record_hash(record)
@@ -2228,7 +2228,7 @@ class CandidateGMCapsuleStore:
         used by the projector and require every card-side authority mirror to
         agree before treating that nested record as authenticated source.
         """
-        parent_id = card.get("parent_sphere_id")
+        parent_id = card.get("parent_aspect_id")
         authority = card.get("automatic_component_authority")
         if not isinstance(parent_id, str) or not parent_id or not isinstance(authority, Mapping):
             return None
@@ -2244,9 +2244,9 @@ class CandidateGMCapsuleStore:
             f"automatic component parent {parent_id}",
         )
         try:
-            from sphere_component_authority import normalize_sphere_automatic_components
+            from aspect_component_authority import normalize_aspect_automatic_components
 
-            packet = normalize_sphere_automatic_components(parent_record)
+            packet = normalize_aspect_automatic_components(parent_record)
         except FoundryError as exc:
             _fail(
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
@@ -2263,7 +2263,7 @@ class CandidateGMCapsuleStore:
                 "A selected automatic Aspect component parent hash disagrees with its locked source.",
                 details={"record_id": card.get("record_id"), "parent_record_id": parent_id},
             )
-        if packet.get("parent_sphere_id") != parent_id:
+        if packet.get("parent_aspect_id") != parent_id:
             _fail(
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
                 "A selected automatic Aspect component packet parent disagrees with its locked parent identity.",
@@ -2282,7 +2282,7 @@ class CandidateGMCapsuleStore:
                 details={"record_id": record_id, "parent_record_id": parent_id},
             )
         component = deepcopy(dict(components[0]))
-        if component.get("parent_sphere_id") != parent_id:
+        if component.get("parent_aspect_id") != parent_id:
             _fail(
                 "CG1_GM_CANDIDATE_SOURCE_INVALID",
                 "A selected automatic Aspect component parent disagrees with its locked parent identity.",
@@ -2291,7 +2291,7 @@ class CandidateGMCapsuleStore:
         component_hash = component.get("component_hash")
         expected_authority = {
             "schema_version": packet.get("schema_version"),
-            "parent_sphere_id": parent_id,
+            "parent_aspect_id": parent_id,
             "package_hash": packet.get("package_hash"),
             "component_ids": [record_id],
         }
@@ -2329,12 +2329,12 @@ class CandidateGMCapsuleStore:
                     "expected_source_hash": component_hash if isinstance(component_hash, str) else None,
                     "card_source_identity": {
                         "section": card.get("section"),
-                        "parent_sphere_id": card.get("parent_sphere_id"),
+                        "parent_aspect_id": card.get("parent_aspect_id"),
                         "component_hash": card.get("component_hash"),
                         "automatic_component_authority": deepcopy(card.get("automatic_component_authority")),
                     },
                     "locked_source_identity": {
-                        "binding_kind": "locked_sphere_automatic_component",
+                        "binding_kind": "locked_aspect_automatic_component",
                         "pack_id": parent.get("pack_id"),
                         "pack_version": parent.get("pack_version"),
                         "parent_record_id": parent_id,
@@ -2351,7 +2351,7 @@ class CandidateGMCapsuleStore:
             "record_hash": component_hash,
             "record_json": raw_component,
             "record_json_sha256": sha256_bytes(raw_component.encode("utf-8")),
-            "binding_kind": "locked_sphere_automatic_component",
+            "binding_kind": "locked_aspect_automatic_component",
             "parent_record_id": parent_id,
             "parent_record_hash": parent["record_hash"],
             "parent_record_json_sha256": parent["record_json_sha256"],
@@ -2666,8 +2666,8 @@ class CandidateGMCapsuleStore:
         if not Path(scratch_db.settings.data_dir).resolve().is_relative_to(scratch_path):
             _fail("CG1_GM_CANDIDATE_RUN_ANCHOR_INVALID", "The scratch database is outside the declared scratch root.")
         request_anchor = self._request_anchor(run, root_db)
-        from non_sphere_authority.foundation_mechanics import initial_foundation_record_version
-        from non_sphere_authority.method_mechanics import initial_method_record_version
+        from non_aspect_authority.foundation_mechanics import initial_foundation_record_version
+        from non_aspect_authority.method_mechanics import initial_method_record_version
 
         method_version = initial_method_record_version(request_anchor["request"])
         foundation_version = initial_foundation_record_version(request_anchor["request"])

@@ -1,10 +1,9 @@
-"""Default-inert paid self-relocation restrictions and causal activation scopes.
+"""Causal activation scopes for accepted transactions.
 
 The engine knows actual assignments and payments, not ability names or which
-resources a rule calls CP. A pure extension supplies an immutable Restriction
-at assignment time. Its resource set is matched against positive payments by
-that exact activation, including payments made after an earlier assignment.
-Nothing in this module is serialized. See combat.ext's public contract.
+resources a rule calls CP. The activation tracker is engine behaviour: live play
+always had it on (an ability guard happened to switch it on), so an accepted
+transaction installs it unconditionally. Nothing in this module is serialized.
 """
 from __future__ import annotations
 
@@ -13,11 +12,10 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Any
 
-from . import ext
-from .position_observers import observe
+from .control_flow import CheckpointError, ControllerPause
 
 
-class RelocationVeto(ext.CheckpointError):
+class RelocationVeto(CheckpointError):
     """A paid relocation is illegal; even observational hooks must roll back."""
 
 
@@ -28,10 +26,10 @@ class Restriction:
 
     def __post_init__(self):
         if not isinstance(self.reason, str) or not self.reason.strip():
-            raise ext.CheckpointError("A relocation restriction needs a readable reason.")
+            raise CheckpointError("A relocation restriction needs a readable reason.")
         if (not isinstance(self.resource_ids, frozenset) or not self.resource_ids
                 or any(not isinstance(value, str) or not value for value in self.resource_ids)):
-            raise ext.CheckpointError("A relocation restriction needs a nonempty frozenset of resource IDs.")
+            raise CheckpointError("A relocation restriction needs a nonempty frozenset of resource IDs.")
 
 
 @dataclass(frozen=True)
@@ -52,7 +50,6 @@ class _Activation:
     actor: Any
     source_id: str
     payments: dict[str, int] = field(default_factory=dict)
-    restrictions: list[Restriction] = field(default_factory=list)
     refunds: dict[str, int] = field(default_factory=dict)
     payment_sources: dict[tuple[str, str], int] = field(default_factory=dict)
     refunded_sources: dict[tuple[str, str], int] = field(default_factory=dict)
@@ -60,10 +57,6 @@ class _Activation:
     def view(self):
         return ActivationView(getattr(self.actor, "entity_id", None), self.source_id,
                               tuple(sorted(self.payments.items())), tuple(sorted(self.refunds.items())))
-
-    def check(self, restriction):
-        if any(self.payments.get(resource_id, 0) > 0 for resource_id in restriction.resource_ids):
-            raise RelocationVeto(restriction.reason)
 
 
 @dataclass(frozen=True)
@@ -86,7 +79,6 @@ class _Tracker:
         self.completed_techniques = []
         self.completed_context_ids = set()
         self.sampling = False
-        self.querying = False
 
     def bound(self, actor):
         return self.state.actors.get(getattr(actor, "entity_id", None)) is actor
@@ -116,27 +108,8 @@ class _Tracker:
         finally:
             self.sampling = False
 
-    def before_assignment(self, actor, previous, destination):
-        if not self.bound(actor) or previous == destination:
-            return
-        if self.querying:
-            raise ext.CheckpointError("paid_relocation_guard must not mutate positions.")
-        owner = self.owner
-        if owner is None or owner.actor is not actor:
-            return
-        self.querying = True
-        try:
-            replies = ext.run_checkpoint("paid_relocation_guard", self.engine, actor, previous, destination)
-        finally:
-            self.querying = False
-        for restriction in replies:
-            if not isinstance(restriction, Restriction):
-                raise ext.CheckpointError("paid_relocation_guard must return Restriction or None.")
-            owner.check(restriction)
-            # Keep the rule as it applied BEFORE this assignment; a later cost
-            # may occur after the effect has removed the restricting condition.
-            if restriction not in owner.restrictions:
-                owner.restrictions.append(restriction)
+
+_TRACKER = ContextVar("combat_paid_relocation", default=None)
 
 
 _TRACKER = ContextVar("combat_paid_relocation", default=None)
@@ -169,7 +142,7 @@ def _copy_pending(value, memo):
         result = type(value)(value)
         memo[key] = result
         return result
-    return value
+
 
 
 def _tracker(engine):
@@ -194,23 +167,18 @@ def technique_completed(ctx):
     tracker = _tracker(ctx.engine)
     if (tracker is not None and tracker.owner is not None
             and id(ctx) not in tracker.completed_context_ids
-            and tracker.owner.source_id == ctx.action.source_definition_id
-            and True in ext.run_strict("technique_resolution_enabled", ctx)):
+            and tracker.owner.source_id == ctx.action.source_definition_id):
         tracker.completed_context_ids.add(id(ctx))
         tracker.completed_techniques.append((ctx, tracker.owner))
 
 
 def settle_techniques(engine, *, current_only=False):
-    """Notify strict consumers after effects, attached riders and late falls."""
+    """Drain the just-completed queue (no technique_resolved consumer remains)."""
     tracker = _tracker(engine)
     if tracker is None:
         return
-    pending = [(ctx, owner) for ctx, owner in tracker.completed_techniques
-               if not current_only or owner is tracker.owner]
     tracker.completed_techniques = [(ctx, owner) for ctx, owner in tracker.completed_techniques
                                     if current_only and owner is not tracker.owner]
-    for ctx, owner in pending:
-        ext.run_strict("technique_resolved", ctx, owner.view())
 
 
 def settle_activation(engine, source_id, intent):
@@ -230,12 +198,10 @@ def settle_activation(engine, source_id, intent):
 
 @contextmanager
 def completion_scope(engine, receipt, source_id, intent=None):
-    """Resume a deferred technique's accounting through its final event phase.
+    """Resume a deferred technique's owner through its final event phase.
 
     Callers retain capture(engine) beside their existing deferred effect using
-    retain/take; receipts stay transient. Normal completion settles effects and
-    refunds before subsequent independent callbacks. Pauses/errors propagate
-    without publishing success. With no accounting consumer this is inert.
+    retain/take; receipts stay transient. Pauses/errors propagate.
     """
     owner = getattr(receipt, "owner", None)
     with engine._response_consequence(owner.actor if owner is not None else None,
@@ -255,7 +221,7 @@ def retain(engine, key, receipt):
     tracker = _tracker(engine)
     if tracker is not None:
         if receipt is not None and (not isinstance(receipt, _CapturedOwner) or receipt.tracker is not tracker):
-            raise ext.CheckpointError("A deferred effect belongs to a different transaction.")
+            raise CheckpointError("A deferred effect belongs to a different transaction.")
         tracker.retained[key] = receipt
 
 
@@ -297,7 +263,7 @@ def retain_effect(engine, effect, receipt):
     tracker = _tracker(engine)
     if tracker is not None:
         if not isinstance(receipt, _CapturedOwner) or receipt.tracker is not tracker:
-            raise ext.CheckpointError("A deferred effect belongs to a different transaction.")
+            raise CheckpointError("A deferred effect belongs to a different transaction.")
         tracker.retained[("effect_owner", id(effect))] = (effect, receipt)
 
 
@@ -327,21 +293,19 @@ def observe_falls(engine):
 
 @contextmanager
 def transaction(engine, actor, source_id):
-    """Own the entire accepted transaction, including its final settlement."""
-    accounting = ext.run_strict("activation_accounting", engine)
-    if any(type(value) is not bool for value in accounting):
-        raise ext.CheckpointError("activation_accounting must return bool or None")
-    if not ext.has("paid_relocation_guard") and True not in accounting:
-        yield
-        return
+    """Own the entire accepted transaction, including its final settlement.
+
+    The tracker is engine behaviour (live play always had it on), so it is
+    installed unconditionally; a failed or paused transaction rolls back the
+    deferred bindings enrolled through preserve_pending.
+    """
     tracker = _Tracker(engine, actor, source_id)
     token = _TRACKER.set(tracker)
     try:
         # The native deferred queue may legitimately be absent or None.
         preserve_pending(engine, "_typed_after_commit")
         tracker.sample(baseline=True)
-        with observe(tracker.before_assignment):
-            yield
+        yield
     except BaseException:
         for pending_engine, attribute, previous in tracker.pending_before.values():
             if previous is _MISSING:
@@ -370,10 +334,10 @@ def _owned(tracker, owner):
         try:
             tracker.sample()
         except BaseException as sampling_error:
-            if (isinstance(original, (ext.CheckpointError, ext.ControllerPause))
+            if (isinstance(original, (CheckpointError, ControllerPause))
                     or not isinstance(original, Exception)):
                 raise original from sampling_error
-            raise ext.CheckpointError("Could not retain falling ownership after an activation failed.") from sampling_error
+            raise CheckpointError("Could not retain falling ownership after an activation failed.") from sampling_error
         raise
     else:
         tracker.sample()
@@ -396,7 +360,7 @@ def activation(engine, actor, source_id, *, independent=True, continuation=False
         yield None
         return
     if actor is not None and not tracker.bound(actor):
-        raise ext.CheckpointError("An activation must bind the exact live actor object.")
+        raise CheckpointError("An activation must bind the exact live actor object.")
     owner = tracker.owner
     if (owner is not None and owner.actor is actor
             and (continuation or (not independent and owner.source_id == source_id))):
@@ -414,7 +378,7 @@ def causal_scope(engine, receipt):
         yield
         return
     if receipt is not None and (not isinstance(receipt, _CapturedOwner) or receipt.tracker is not tracker):
-        raise ext.CheckpointError("A deferred effect belongs to a different transaction.")
+        raise CheckpointError("A deferred effect belongs to a different transaction.")
     with _owned(tracker, receipt.owner if receipt is not None else None):
         yield
 
@@ -445,8 +409,6 @@ def payment(engine, actor, resource_id, amount, source_id=None):
     owner.payments[resource_id] = owner.payments.get(resource_id, 0) + amount
     key = (resource_id, owner.source_id if source_id is None else source_id)
     owner.payment_sources[key] = owner.payment_sources.get(key, 0) + amount
-    for restriction in owner.restrictions:
-        owner.check(restriction)
 
 
 def refund(engine, actor, resource_id, amount, cost_source_id):
@@ -461,3 +423,432 @@ def refund(engine, actor, resource_id, amount, cost_source_id):
         if actual:
             owner.refunded_sources[key] = owner.refunded_sources.get(key, 0) + actual
             owner.refunds[resource_id] = owner.refunds.get(resource_id, 0) + actual
+
+# --- Folded from APP/combat/ext/teleport_steps.py (ENGINLIVE20).
+from typing import Any, NamedTuple
+
+from .destination_labels import destination_label, same_square_heights
+
+#: What a destination question produced. ``square`` is the chosen cell, or None to stay put; ``asked`` says a
+#: player was actually put on the spot (True for both using a square and declining to). A caller that has to word
+#: its "nothing happened" line needs to tell a decline apart from a fight nobody is answering in, and only the
+#: transport knows that: ``needle.ask`` returns an empty list for both.
+Destination = NamedTuple("Destination", [("square", Any), ("asked", bool)])
+
+#: The choice ids this module asks a square through, so a table picks the square on the map (see ``map_pick``).
+DESTINATION_CHOICES = ("choice:needle.teleport_destination", "choice:needle.reaction_teleport", "choice:needle.shadow_slip_spot",
+                       "choice:needle.subject_destination")
+
+
+def destinations(engine: Any, actor: Any, feet: int, *, where: str | None = None, action: Any = None,
+                 viewer: Any = None, requires_sight: bool = True,
+                 include_altitude: bool = False) -> list[Any]:
+    """The picker's query: landings() kept only where the owning candidate restrictions allow the action there."""
+    return [cell for cell in landings(engine, actor, feet, where=where, action=action, viewer=viewer,
+                                      requires_sight=requires_sight, include_altitude=include_altitude)
+            if _candidate_allows(engine, actor, cell, action)]
+
+
+def landings(engine: Any, actor: Any, feet: int, *, where: str | None = None, action: Any = None,
+             viewer: Any = None, requires_sight: bool = True,
+             include_altitude: bool = False) -> list[Any]:
+    """Legal landings for actor's body/origin, visible to viewer (default actor), by landing_allowed alone.
+
+    Gate4's AI menu uses this and applies candidate_allowed once, to each real offered candidate, in its own filter;
+    destinations() adds that hook for the picker and every other caller.
+
+    Self menus and subject_repositioning share this query. requires_sight
+    defaults to True for every existing caller. Physical subject movement may
+    explicitly waive sight when its printed rule only requires a legal space;
+    geometry, occupancy and footprint checks still apply. include_altitude opts
+    subject menus into full-volume landings at every height within range that the subject can occupy
+    (falling.can_occupy: ground, a supported surface, or a Hover, suspension or grip hold).
+    Without include_altitude the self-teleport query walks the same standing
+    levels as Gate4's menu (range(altitude_ceiling_z + 1) on a finite-height map,
+    ground only otherwise). A raised square is offered only when falling.can_stand
+    accepts it: a solid top or roof, never free air. One rule feeds the picker,
+    the reaction teleport, the AI menu and the canonical menu.
+    """
+    from .gate2_runtime_models import Position
+    from .falling import can_occupy, can_stand
+    from .candidate_knowledge import active as observed_query
+    reach = max(0, int(feet)) // engine.grid.square_size_ft
+    occupied = engine._occupied_volumes_except(actor.entity_id, observed=observed_query(engine))
+    ys = range(max(0, actor.position.y - reach), min(engine.grid.height, actor.position.y + reach + 1))
+    xs = range(max(0, actor.position.x - reach), min(engine.grid.width, actor.position.x + reach + 1))
+    heights = range(max(0, actor.position.z - reach), actor.position.z + reach + 1) if include_altitude else standing_levels(engine)
+    anchors = landing_cells(engine, actor, action)
+    if anchors is None:
+        spots = ((x, y, z) for y in ys for x in xs for z in heights)
+    else:  # a printed anchor rule: walk only its cells, in the same (y, x, z) order
+        spots = sorted((c for c in anchors if c[1] in ys and c[0] in xs and c[2] in heights), key=lambda c: (c[1], c[0], c[2]))
+    out = []
+    for x, y, z in spots:
+        cell = Position(x=x, y=y, z=z)
+        if not engine.grid.volume_legal(cell, footprint=engine._footprint(actor), occupied_cells=occupied):
+            continue
+        if include_altitude and not can_occupy(engine, actor, cell):
+            continue
+        if not include_altitude and cell.z and not can_stand(engine, actor, cell):
+            continue  # a raised landing needs a solid top; free air is never a landing
+        if landing_allowed(engine, actor, cell, feet, where=where, action=action, viewer=viewer,
+                           requires_sight=requires_sight, volume_checked=True, anchors_checked=True):
+            out.append(cell)
+    return out
+
+
+def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
+    """The finite set of (x, y, z) cells printed anchor rules allow this teleport to land in, or None (no anchor rule).
+
+    A ``teleport_landing_cells`` provider answers for its own ability ("lands only next to a creature bearing your
+    Blood Thread") with the (x, y, z) cells that rule allows, or None; cells past the map edge are dropped here, once. The landing queries then walk only those cells instead
+    of every square in reach; several answers intersect.
+    """
+    return None
+
+
+def anchor_denial(engine: Any, actor: Any, action: Any, base: Any) -> list[Any]:
+    """An anchor rule that leaves no landing refuses the action as its candidate restriction, as the veto it replaced."""
+    from .action_legality import plugin_denial
+    plugin_denial("candidate_unavailability", engine, actor, action, base, stage=2)
+    return []
+
+
+def standing_levels(engine: Any) -> range:
+    """Altitude indexes a self-teleport may land on: Gate4's menu levels, shared by every menu."""
+    if not getattr(engine.grid, "finite_heights", False):
+        return range(1)
+    return range(int(engine.grid.altitude_ceiling_z) + 1)
+
+
+def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str | None = None,
+                    action: Any = None, occupied_cells=None, viewer: Any = None, requires_sight: bool = True,
+                    volume_checked: bool = False, anchors_checked: bool = False) -> bool:
+    """Pure geometry/perception query, without dispatching candidate hooks.
+
+    Player candidate validation uses this with the original action, so its
+    landing policy survives rechecks without recursively validating candidates.
+    Query-only projected footprints are never registered, mutated or persisted.
+    requires_sight=False (physical subject movement whose printed rule only needs a legal space) skips the sight,
+    blindness and hiding checks; geometry, occupancy and footprint checks still apply. volume_checked means the
+    caller already ran the full-volume placement check; anchors_checked means it walked only landing_cells().
+    """
+    from . import falling, senses, zones, motion
+    if cell is None or cell == actor.position or engine.grid.distance_ft(actor.position, cell) > feet:
+        return False
+    if not anchors_checked and (anchors := landing_cells(engine, actor, action)) is not None \
+            and (cell.x, cell.y, cell.z) not in anchors:
+        return False
+    if not volume_checked:
+        if occupied_cells is None:
+            from .candidate_knowledge import active as observed_query
+            legal = engine.grid.volume_legal(cell, footprint=engine._footprint(actor),
+                                             occupied_cells=engine._occupied_volumes_except(
+                                                 actor.entity_id, observed=observed_query(engine)))
+        else:
+            legal = engine.grid.placement_legal(cell, footprint=engine._footprint(actor),
+                                                occupied_cells=occupied_cells)
+        if not legal:
+            return False
+    # A free volume is not yet a standing place: an aerial square needs support or a
+    # means to stay aloft. The one landing rule is falling.can_stand, shared with the menu.
+    if not falling.can_stand(engine, actor, cell):
+        return False
+    viewer = actor if viewer is None else viewer
+    # General seam (Void Step and any other printed destination rule): an
+    # ability that states its own "visible or precisely known" condition owns
+    # the perception half of this query after reach and occupancy. True admits
+    # a cell the shared sight rule would reject, False refuses one it would
+    # accept; None keeps the shared sight rule unchanged.
+    admitted = False
+    if requires_sight and not admitted:
+        if not engine._line_of_sight_actor_to_cell(viewer, cell):
+            return False
+        seen = actor.model_copy(update={"position": cell, "conditions": {}})
+        blinded_conditions = set(senses.rules().get("blinded_conditions") or [])
+        blinded = any(c.condition_id in blinded_conditions for c in viewer.conditions.values())
+        if blinded and not senses.perceives_without_sight(engine, viewer, seen):
+            return False
+        if zones.hidden_from(engine, viewer, seen):
+            return False
+    if where == "darkness" and not (motion.obscured(engine, actor) and motion.obscured_at(engine, cell)):
+        return False
+    return True
+
+
+def destination_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str | None = None,
+                        action: Any = None, occupied_cells=None, viewer: Any = None, requires_sight: bool = True,
+                        volume_checked: bool = False) -> bool:
+    """Single-cell picker query: pure landing rules plus owning candidate restrictions."""
+    if not landing_allowed(engine, actor, cell, feet, where=where, action=action,
+                           occupied_cells=occupied_cells, viewer=viewer, requires_sight=requires_sight,
+                           volume_checked=volume_checked):
+        return False
+    return _candidate_allows(engine, actor, cell, action)
+
+
+def _candidate_allows(engine: Any, actor: Any, cell: Any, action: Any) -> bool:
+    """The owning candidate restrictions for a self action landing on cell (always True for other actions)."""
+    if action is not None and action.target_kind == "SELF":
+        # Reuse each owning plug-in's pure menu restrictions (anchors, arrays,
+        # conditions). Do not regenerate candidates after payment: their economy
+        # gates would incorrectly remove the action that is already resolving.
+        from .action_legality import vetoed
+        from .gate2_runtime_models import CandidateKind
+        kind = {"BONUS_ACTION": CandidateKind.BONUS_ACTION, "REACTION": CandidateKind.REACTION,
+                "NONE": CandidateKind.OPTIONAL_RIDER}.get(str(action.economy), CandidateKind.ACTION)
+        candidate = engine._candidate(kind, actor, action.source_definition_id, action.display_name,
+                                      target_ids=(actor.entity_id,), destination=cell,
+                                      metadata={"teleport": True, "expected_damage": 0})
+        if vetoed(engine, actor, candidate, action):
+            return False
+    return True
+
+
+def player_controls(engine: Any, actor: Any) -> bool:
+    """Use the native explicit-player control modes; headless/AI replays are inert."""
+    return getattr(engine, "typed_control_modes", {}).get(actor.entity_id) in {
+        "MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}
+
+
+def bound_destination(ctx: Any, row: dict[str, Any], reach: int) -> Destination | None:
+    """A menu-bound square is a candidate default, not the player's answer."""
+    if not player_controls(ctx.engine, ctx.actor):
+        return None
+    answer = ask_destination(ctx, reach, name=str(ctx.action.display_name))
+    if not answer.asked and getattr(ctx.engine, "_gate4_reaction_provider", None) is None:
+        return None  # no player transport: preserve explicit headless/replay binding
+    # No legal landing cell must never fall back to the stale candidate default.
+    return Destination(answer.square, True)
+
+
+def player_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """Narrow player self-teleport menus through the same query as the picker.
+
+    Gate4 owns AI/canonical enumeration; this hook rechecks explicit players.
+    """
+    if (not player_controls(engine, actor) or not (candidate.metadata or {}).get("teleport")
+            or not self_teleport_action(action)):
+        return None
+    from .typed_executor import teleport_reach
+    reach = teleport_reach(engine, actor, action)
+    if reach is None:
+        return None
+    typed = (action.parameters or {}).get("typed") or {}
+    return landing_allowed(engine, actor, candidate.destination, reach,
+                           where=teleport_requirement(typed), action=action)
+
+
+def self_teleport_action(action: Any) -> bool:
+    """Actual self teleports, excluding the shared picks_destination placement flag.
+
+    Domain Armament and summon commands use that flag too; placing another
+    creature/object must keep its native placement rather than submit a default.
+    """
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    return any(isinstance(row, dict) and row.get("applies_to") in (None, "self")
+               and (row.get("type") == "teleport" or
+                    (row.get("type") == "movement" and row.get("mode") == "teleport"))
+               for row in typed.get("effects") or [])
+
+
+def action_destination_choice(engine: Any, action: Any) -> bool | None:
+    """Ordinary player self teleports choose in resolution, once, on the map."""
+    actor = engine.state.actors.get(action.owner_id)
+    if actor is None or not player_controls(engine, actor) or not self_teleport_action(action):
+        return None
+    from .typed_executor import teleport_reach
+    return True if teleport_reach(engine, actor, action) is not None else None
+
+
+def hop_reach(ctx: Any, row: dict[str, Any], reach: int) -> int:
+    """Resolve a range-only parser duplicate to one unambiguous self-teleport.
+
+    Explicit distances retain their own identities. A null-distance ``within_range``
+    movement row represents the explicit teleport only when all self teleport rows
+    agree on its reach; ambiguous multi-hop actions keep separate identities.
+    """
+    if (row.get("type") != "movement" or row.get("mode") != "teleport"
+            or row.get("distance_ft") is not None or not row.get("within_range")):
+        return reach
+    reaches = set()
+    for other in ctx.typed.get("effects") or []:
+        if other.get("type") != "teleport" or other.get("applies_to") not in (None, "self"):
+            continue
+        token = other.get("distance_ft")
+        if token == "speed":
+            reaches.add(ctx.engine._effective_speed(ctx.actor))
+        elif token == "half_speed":
+            reaches.add(ctx.engine._effective_speed(ctx.actor) // 2)
+        elif str(token or "").isdigit():
+            reaches.add(int(token))
+    return next(iter(reaches)) if len(reaches) == 1 else reach
+
+
+def teleport_requirement(typed: dict[str, Any]) -> str | None:
+    """Read the bound-menu contract: top-level requirement takes precedence."""
+    return typed.get("teleport_where") or next(
+        (row.get("where") for row in typed.get("effects") or []
+         if row.get("type") == "teleport" and row.get("where")), None)
+
+
+def hop_key(ctx: Any, reach: int) -> str:
+    """The identity of one represented hop, so its answer is asked once and shared.
+
+    Empty Step, Sand Burrow Step and Fold Step each carry a ``teleport`` row *and* the parser's
+    ``movement(mode=teleport)`` row for one hop; the compiler copies both (combat/factory_compiler.py) and the
+    executor runs both rows of one Context, so a question per row asks twice and, with the answer, teleports twice
+    for one payment. The key is the use (intent), the creature that moves, the ability, the reach and the aimed
+    target: every row spelling out the same teleport for that use shares it, and a second, genuinely different hop
+    (the same ability again for a different target) does not.
+    """
+    intent = getattr(ctx, "intent", None) or getattr(getattr(ctx, "engine", None), "_active_intent", None)
+    actor = getattr(ctx, "actor", None)
+    return ":".join(["teleport_hop", str(getattr(intent, "intent_id", "") or ""),
+                     str(getattr(actor, "entity_id", "") or ""), str(getattr(ctx, "source", "") or ""),
+                     str(int(reach or 0)),
+                     ",".join(str(getattr(target, "entity_id", "")) for target in (getattr(ctx, "targets", None) or []))])
+
+
+def payment_text(ctx: Any) -> str:
+    """Describe the compiled economy slot and resource pools paid for this use."""
+    action = ctx.action
+    economy = str(action.economy)
+    slot = {"ACTION": "the Action", "BONUS_ACTION": "the Bonus Action", "REACTION": "the Reaction"}.get(economy)
+    paid = [slot] if slot else []
+    for resource, amount in action.costs:
+        if amount > 0:
+            name = resource.rsplit(".", 1)[-1].replace("_", " ").title()
+            paid.append(f"{amount} {name} from its resource pool")
+    return (" and ".join(paid) + (" remains" if len(paid) == 1 else " remain") + " spent either way") if paid else "no action or resource is spent"
+
+
+def map_pick(engine: Any, choice: dict, context: dict) -> dict | None:
+    """A teleport's landing square is picked by clicking the map, not from a list of squares.
+
+    A teleport is the one decision whose options are *places* rather than creatures or
+    consequences, so the main map already draws them: the table highlights every legal square and the player
+    clicks one, the same way Darkness and the other area placements are placed (Esc cancels).
+
+    This is a presentation vote, not a rule: the squares, their option ids, their labels and the
+    stay-put option are the transport's, and the answer rides the same candidate/destination binding as
+    before, so nothing about what is legal or what happens next changes. It fires only for the registered
+    destination questions this module asks (``DESTINATION_CHOICES``), so it is inert for every other choice
+    in the game, for an AI combatant (which is never asked at all) and for any table that does not run this
+    plug-in. The general seam lives in ``combat/choice_presentation.py`` ``map_pick``.
+    """
+    if str((context or {}).get("reaction_source_id") or "") not in DESTINATION_CHOICES:
+        return None
+    if (context or {}).get("reaction_source_id") == "choice:needle.subject_destination":
+        subject = engine.state.actors.get((context or {}).get("affected_id"))
+        name = subject.display_name if subject is not None else "the affected creature"
+        return {"instruction": f"Click a highlighted square to move {name} there, or press Esc to leave them in place.",
+                "cancel_label": "Leave them here"}
+    return {"instruction": "Click a highlighted square to land there, or press Esc to stay where you are.",
+            "cancel_label": "Stay here"}
+
+
+def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter: Any = None,
+                    payment_on_accept: bool = False) -> "Destination":
+    """Ask who is asking where to land; ``Destination`` says the square and whether anyone was asked.
+
+    Shared by every self-teleport: combat/typed_executor.py ``block_movement`` calls it when a self-scoped
+    teleport row has no square bound to the action. The question is asked through the bounded choice transport, so
+    it is a real player decision: it pauses, it is labelled with the ability and the creature, and a reaction that
+    interrupts between paying the cost and choosing does not drop it. Only a person answers it -- an AI combatant,
+    an engine with no recorded control mode, no transport, and an ability with nowhere legal to land all keep the
+    caller's own behaviour, so saved fights replay unchanged. Declining stays put; payment_on_accept says the
+    caller pays only if the destination is accepted, rather than spending the cost either way.
+    ``asked`` tells the caller which of the two happened, so it can word its line for the case that really occurred.
+    One hop is asked once, however many rows spell it out (see ``hop_key``).
+    """
+    from .needle import CHOICE, answered, ask, cell_id, checkpoint_id, position_of
+
+    engine, actor = getattr(ctx, "engine", None), getattr(ctx, "actor", None)
+    hops = getattr(ctx, "hop_destination", None)
+    key = hop_key(ctx, reach)
+    if isinstance(hops, dict) and key in hops:
+        return hops[key]  # another row already spelled out this same hop; the one answer stands
+    nothing = Destination(None, False)
+    if engine is None or actor is None or not getattr(actor, "active", False) or int(reach or 0) <= 0:
+        return nothing
+    # Only a person answers this question. An AI combatant keeps whatever automatic choice it already had, and an
+    # engine with no recorded control mode (a headless replay, the built-in AI) keeps the old behaviour, so saved
+    # fights replay unchanged. Same test combat/gate2_engine.py uses for "explicit player movement".
+    if not player_controls(engine, actor):
+        return nothing
+    cells = destinations(engine, actor, int(reach), where=teleport_requirement(ctx.typed), action=ctx.action)
+    if destination_filter is not None:
+        cells = [cell for cell in cells if destination_filter(cell)]
+    if not cells:
+        return nothing
+    order = sorted(cells, key=lambda cell: (cell.y, cell.x))
+    options = [cell_id(cell) for cell in order]
+    label = name or str(getattr(getattr(ctx, "action", None), "display_name", "") or "Teleport")
+    choice_id = CHOICE + "teleport_destination"
+    checkpoint = checkpoint_id(engine, "teleport_destination", actor.entity_id)
+    heights = same_square_heights(order)
+    labels = {cell_id(cell): destination_label(f"Teleport to {cell.x},{cell.y}", cell,
+                                               levels=heights[(cell.x, cell.y)]) for cell in order}
+    chosen = ask(engine, ctx.intent, checkpoint, actor, choice_id, options,
+                 labels=labels,
+                 preferred=options[:1], allow_decline=True, name=label, default="decline",
+                 target_id=actor.entity_id, prompt_context={"affected_id": actor.entity_id, "action_name": label},
+                 prompt=(f"{label}: {actor.display_name} chooses a highlighted, unoccupied square up to {reach} feet "
+                         f"away that meets this ability's destination rules, and teleports there, or stays where it is. "
+                         f"A teleport costs no movement; "
+                         f"{'declining spends nothing' if payment_on_accept else payment_text(ctx)}."))
+    answer = Destination(position_of(chosen[0]) if chosen else None, answered(engine, checkpoint, actor, choice_id))
+    if isinstance(hops, dict):
+        hops[key] = answer
+    return answer
+
+
+def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
+    """Resolve the shared hop; return whether a legal destination was accepted.
+
+    Optional grants may commit their own cost/allowance only after True. A
+    declined landing or absence of visible legal squares returns False.
+    Ordinary effect callers may ignore the result; their behavior is unchanged.
+    """
+    from dataclasses import replace
+
+    from .typed_executor import run_effects
+    from .needle import CHOICE, ask, cell_id, checkpoint_id, position_of
+
+    feet = int(row.get("distance_ft") or 0)
+    actor = ctx.actor
+    if not actor.active or feet <= 0:
+        return False
+    cells = destinations(ctx.engine, actor, feet, where=row.get("where"))
+    if not cells:
+        return False
+    away = ctx.target if ctx.target is not None and ctx.target is not actor else None
+    order = sorted(cells, key=lambda cell: (-(ctx.engine.grid.distance_ft(cell, away.position) if away is not None else 0), cell.y, cell.x))
+    if not player_controls(ctx.engine, actor):
+        order = order[:16]  # retain the historical AI choice inputs exactly
+    options = [cell_id(cell) for cell in order]
+    name = str(row.get("name") or ctx.action.display_name)
+    # A hop granted by a Reaction names what set it off, in the printed words, so the question names the
+    # ability, the triggering action and the creature.  The row's own ``trigger`` is kept when it has one.
+    # combat/ext/trigger_source names the action actually in flight and the creature that used it, so the
+    # question says "after Mo Ruo's Sever the Standard" instead of the row's own generic phrase.  A row with
+    # no ``trigger`` is still named by the real action in flight; without one in flight the row keeps its
+    # own words exactly as before.
+    from . import reaction_trigger
+
+    trigger = reaction_trigger.described(ctx, str(row.get("trigger") or ""), label=name, with_creature=True)
+    opening = f"{name}: after {trigger}," if trigger else f"{name}:"
+    heights = same_square_heights(order)
+    labels = {cell_id(cell): destination_label(f"Teleport to {cell.x},{cell.y}", cell,
+                                               levels=heights[(cell.x, cell.y)]) for cell in order}
+    chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "reaction_teleport", actor.entity_id), actor, CHOICE + "reaction_teleport",
+                 options, labels=labels, preferred=options[:1], allow_decline=True,
+                 name=name, prompt=f"{opening} {actor.display_name} may teleport up to {feet} feet to a square it can see (or stay where it is).")
+    if not chosen:
+        return False
+    moved = replace(ctx, destination=position_of(chosen[0]))
+    if player_controls(ctx.engine, actor):
+        moved.hop_destination[hop_key(moved, feet)] = Destination(moved.destination, True)
+    run_effects(moved, [{"type": "teleport", "applies_to": "self", "distance_ft": feet, "evidence": row.get("evidence") or f"teleport up to {feet} feet"}])
+    return True

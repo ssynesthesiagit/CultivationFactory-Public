@@ -95,6 +95,35 @@ def reload(tmp_path, mid):
     return loaded.engine
 
 
+def resolve(combat, mid, send, cid, picks, *, auto=False):
+    """Commit one candidate through table prompts, answering each reaction from ``picks``.
+
+    ``picks`` maps a reaction_source_id to an option id (or "$first"); a source
+    with no pick is declined. The state must not change while a prompt is open,
+    and re-sending with no new answer must re-offer the same prompt.
+    """
+    before = combat._load_session(mid).engine.state.model_dump(mode="json")
+    answers, prompts = [], []
+    for _ in range(16):
+        result = send(cid, answers, auto=auto)
+        if result["status"] == "COMMITTED":
+            return before, prompts
+        assert result["status"] == "REACTION_REQUIRED", result
+        p = result["reaction"]
+        prompts.append(p)
+        assert combat._load_session(mid).engine.state.model_dump(mode="json") == before
+        assert send(cid, answers, auto=auto)["reaction"] == p
+        picked = picks.get(p["context"]["reaction_source_id"])
+        if picked == "$first":
+            picked = p["choice"]["options"][0]["id"]
+        answer = {**p["context"], "selection": "USE" if picked else "DECLINE"}
+        if picked:
+            assert picked in [o["id"] for o in p["choice"]["options"]], p
+            answer["option_ids"] = [picked]
+        answers.append(answer)
+    raise AssertionError("too many prompts")
+
+
 def candidate(table, mid, label, target=None):
     return next(o["candidate_id"] for g in table.state(mid)["menu"]["actions"] if label in g["label"]
                 for o in g["options"] if target is None or target in o.get("target_ids", []))
@@ -102,7 +131,7 @@ def candidate(table, mid, label, target=None):
 
 def place(table, mid, label, destination, reactions=()):
     """Commit an exact square through the real eager menu or lazy map picker."""
-    from combat.ext.needle import cell_id
+    from combat.needle import cell_id
     from combat.gate2_runtime_models import Position
     from combat.placement_menu import CHOICE
 

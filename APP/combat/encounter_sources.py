@@ -44,7 +44,7 @@ def sources(engine, medium, *, include_corpses=False):
         actor = engine.state.actors.get(row.get('entity_id'))
         obj = engine.state.objects.get(row.get('object_id'))
         if 'entity_id' in row:
-            from .ext.life_state import is_deceased
+            from .life_state import is_deceased
             if actor is None or not (engine._on_battlefield(actor) or include_corpses and is_deceased(actor)):
                 continue
             position = actor.position

@@ -33,9 +33,8 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP))
 
+import path_keys  # noqa: E402
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character  # noqa: E402
-
-CHUNK = 700  # fallback size when the all-records character is rejected
 
 
 def _mechanics() -> dict[str, dict]:
@@ -44,22 +43,43 @@ def _mechanics() -> dict[str, dict]:
 
 def _sheet(mids: list[str], mechanics: dict[str, dict]) -> dict:
     """A minimal synthetic owner sheet that owns exactly mids (same shape as tests/h1_support.py)."""
-    spheres, talents, features, foundations = [], [], [], []
+    aspects, talents, features, foundations = [], [], [], []
     for mid in mids:
         row = mechanics.get(mid) or {}
         kind = row.get("kind")
-        if row.get("sphere_id"):
-            if row["sphere_id"] not in spheres:
-                spheres.append(row["sphere_id"])
+        if row.get("aspect_id"):
+            if row["aspect_id"] not in aspects:
+                aspects.append(row["aspect_id"])
             talents.append(mid)
         elif kind in ("path_feature", "subpath_feature"):
             features.append(mid)
         elif kind == "foundation_feature" and row.get("foundation_id"):
             foundations.append({"foundation_id": row["foundation_id"], "stage": row.get("stage") or "Perfected"})
     stats = {"STR": 14, "DEX": 14, "CON": 14, "INT": 14, "WIS": 14, "CHA": 14}
+    identity = {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation",
+                "key_ability": path_keys.checked("tianxia.path.qi_cultivation", "INT"),
+                "name": "Card inventory"}
+    # A granted Path feature belongs to the Path that grants it, so record that Path and its key the
+    # way tests/h1_support.sheet does. Without the row, recorded_keys() omits the Path and a formula
+    # naming it (Unarmored Defense's Body Refining key) fails when the sheet compiles.
+    granted_paths = []
+    for feature_id in features:
+        row = mechanics.get(feature_id) or {}
+        owner = row.get("path_id")
+        if owner is None:
+            segment = (row.get("subpath_id") or "").split(".")[2:3]
+            owner = {"body": "tianxia.path.body_refining", "qi": "tianxia.path.qi_cultivation",
+                     "spirit": "tianxia.path.spirit_awakening"}.get(segment[0]) if segment else None
+        if not owner or owner == "tianxia.path.qi_cultivation" or not path_keys.is_path(owner):
+            continue
+        if any(granted["path_id"] == owner for granted in granted_paths):
+            continue
+        row_key = path_keys.checked(owner, "CON" if owner == path_keys.BODY_REFINING else None)
+        granted_paths.append({"path_id": owner, "display_name": path_keys.path_name(owner), "key_ability": row_key})
+    if granted_paths:
+        identity["paths"] = granted_paths
     out = {
-        "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation", "key_ability": "CON",
-                     "name": "Card inventory"},
+        "identity": identity,
         "ability_scores_and_statistics": {
             "abilities": [{"ability": a, "score": s, "modifier": (s - 10) // 2} for a, s in stats.items()],
             "primary_resource": {"name": "Qi", "maximum": 30}, "armor_class": {"base_value": 14},
@@ -67,10 +87,10 @@ def _sheet(mids: list[str], mechanics: dict[str, dict]) -> dict:
             "technique_attack_bonus": 8,
         },
     }
-    if spheres:
-        bases = [k for k, m in mechanics.items() if m.get("sphere_id") in spheres and m.get("kind") == "base_ability"]
-        out["spheres_and_talents"] = {"sphere_record_ids": spheres, "learned_talent_record_ids": talents,
-                                      "automatic_sphere_component_record_ids": bases}
+    if aspects:
+        bases = [k for k, m in mechanics.items() if m.get("aspect_id") in aspects and m.get("kind") == "base_ability"]
+        out["aspects_and_talents"] = {"aspect_record_ids": aspects, "learned_talent_record_ids": talents,
+                                      "automatic_aspect_component_record_ids": bases}
     if features:
         out["path_and_subpath"] = {"path_feature_record_ids": features}
     if foundations:
@@ -78,50 +98,13 @@ def _sheet(mids: list[str], mechanics: dict[str, dict]) -> dict:
     return out
 
 
-def _bundles(mechanics: dict[str, dict], *, chunked: bool = False,
-             allow_chunk_fallback: bool = True) -> list[dict]:
-    """The sheets to compile: one character owning every record, or chunks of CHUNK records each.
-
-    One owner is the honest sheet -- a plug-in can add a button only because another owned record is present,
-    and an Unarmed Strike's grapple and shove buttons draw their words from the Wrestling and Iron Fist
-    records -- but it compiles superlinearly (minutes). Chunks take seconds and report every empty card the
-    full sheet would (an empty button's own record is always on its chunk's sheet), plus a few false ones
-    whose text lives on another chunk: a guard can allow-list those by id, which is why this is a choice
-    rather than a fallback. ``allow_chunk_fallback=False`` makes the full-sheet pass raise instead of
-    degrading to chunks, so the guard test can prove it really built the whole sheet. A chunk that fails to
-    compile raises (never a partial inventory): its cards were never looked at, and the guard must not pass
-    over them.
-    """
-    ids = list(mechanics)
-    if not chunked:
-        try:
-            return [compile_character(_sheet(ids, mechanics), actor_id="actor:factory.card-inventory")]
-        except Exception as exc:  # fall back to independent chunks so one bad combination cannot hide the rest
-            if not allow_chunk_fallback:
-                raise
-            print(f"all-records compile: {type(exc).__name__}: {exc}", file=sys.stderr)
-    bundles, errors = [], []
-    for start in range(0, len(ids), CHUNK):
-        chunk = ids[start:start + CHUNK]
-        try:
-            bundles.append(compile_character(_sheet(chunk, mechanics), actor_id="actor:factory.card-inventory"))
-        except Exception as exc:  # collect every failed chunk, then fail below
-            errors.append(f"chunk {start}: {type(exc).__name__}: {exc}")
-    if errors:
-        # A skipped chunk is a whole set of cards nobody looked at: the guard would then pass on a partial
-        # inventory and report "no empty cards" while those cards were never compiled. Fail instead.
-        raise RuntimeError("the card inventory could not compile these chunks, so their cards were never "
-                           "checked: " + "; ".join(errors))
-    return bundles
-
-
 def _source_lines() -> tuple[dict[str, str], list[tuple[str, str, int]]]:
     """Literal display-name/source/effect -> file:line, from the code that builds actions."""
     by_name: dict[str, str] = {}
     literals: list[tuple[str, str, int]] = []
     for path in sorted((APP / "combat").rglob("*.py")):
-        if "tests" in path.parts or path.name == "action_card_text.py":
-            continue  # the card-text seam names every button on purpose; it builds none of them
+        if "tests" in path.parts:
+            continue
         try:
             text = path.read_text()
             tree = ast.parse(text)
@@ -246,74 +229,51 @@ def _kind(row: dict) -> str:
     return "action"
 
 
-def inventory(*, chunked: bool = False, allow_chunk_fallback: bool = True,
-              listed_only: bool = True) -> list[dict]:
+def inventory(*, listed_only: bool = True) -> list[dict]:
     mechanics = _mechanics()
     by_name, literals = _source_lines()
+    bundle = compile_character(_sheet(list(mechanics), mechanics),
+                               actor_id="actor:factory.card-inventory")
     rows: dict[str, dict] = {}
-    for bundle in _bundles(mechanics, chunked=chunked, allow_chunk_fallback=allow_chunk_fallback):
-        owned_ids = frozenset(str(key).split(".", 2)[-1] for key in
-                              [row.get("source_definition_id") for row in bundle.get("action_catalog") or []])
-        for row in bundle.get("action_catalog") or []:
-            key = str(row.get("source_definition_id") or "")
-            if not key or key in rows:
-                continue
-            body, origin = _body(row, bundle, owned_ids)
-            if origin == "name":  # built-in label with its own printed line (Dash, Hide, Search)
-                continue
-            if listed_only and origin == "own" and body and re.sub(r"\W+", "", body).casefold() != re.sub(r"\W+", "", str(row.get("display_name") or "")).casefold():
-                continue  # the card says what it does; only cards without their own words are listed
-            typed = (row.get("parameters") or {}).get("typed") or {}
-            rows[key] = {
-                "id": key,
-                "source_file:line": _where(key, row, by_name, literals) or _where(str(typed.get("source") or ""), row, by_name, literals),
-                "kind": _kind(row),
-                "where_shown": "table action bar + character sheet action card",
-                "current_body": " ".join(body.split())[:200] if body else "",
-                "body": body,
-                "body_origin": origin,
-                "name": row.get("display_name") or "",
-                "typed_source": typed.get("source") or "",
-                "effects": ",".join(str(effect.get("type")) for effect in typed.get("effects") or []),
-            }
+    owned_ids = frozenset(str(key).split(".", 2)[-1] for key in
+                          [row.get("source_definition_id") for row in bundle.get("action_catalog") or []])
+    for row in bundle.get("action_catalog") or []:
+        key = str(row.get("source_definition_id") or "")
+        if not key or key in rows:
+            continue
+        body, origin = _body(row, bundle, owned_ids)
+        if origin == "name":  # built-in label with its own printed line (Dash, Hide, Search)
+            continue
+        if listed_only and origin == "own" and body and re.sub(r"\W+", "", body).casefold() != re.sub(r"\W+", "", str(row.get("display_name") or "")).casefold():
+            continue  # the card says what it does; only cards without their own words are listed
+        typed = (row.get("parameters") or {}).get("typed") or {}
+        rows[key] = {
+            "id": key,
+            "source_file:line": _where(key, row, by_name, literals) or _where(str(typed.get("source") or ""), row, by_name, literals),
+            "kind": _kind(row),
+            "where_shown": "table action bar + character sheet action card",
+            "current_body": " ".join(body.split())[:200] if body else "",
+            "body": body,
+            "body_origin": origin,
+            "name": row.get("display_name") or "",
+            "typed_source": typed.get("source") or "",
+            "effects": ",".join(str(effect.get("type")) for effect in typed.get("effects") or []),
+        }
     order = {"escape action": 0, "action": 1, "granted action": 2, "reaction": 3,
              "free choice": 4, "setting/toggle": 5, "basic action": 6}
     return sorted(rows.values(), key=lambda row: (order.get(row["kind"], 9), row["body_origin"] != "none",
                                                   row["name"].casefold(), row["id"]))
 
 
-_WHERE_IT_SAT: list[int] = []  # [index] the seam occupied before a removal, so re-enabling restores the order
-
-
 def _card_text(enabled: bool) -> None:
-    """Put the card-text seam (combat/ext/action_card_text.py) in or out of the button_description hooks.
+    """No-op since the hook framework was deleted (HOOKCUT5A).
 
-    Taking it out reproduces the table as it stood before FD-16 -- a button's title, slot and cost and nothing
-    else -- which is what the evidence file's "before" columns record. Nothing on disk changes: the registry
-    is a module-level dict of subscriber lists.
-
-    Re-enabling puts the seam back at the index it held, never at the end: the card body is the first
-    non-empty hook reply (combat/action_text.py), so its position decides whether it wins or yields for a
-    button another plug-in also describes. Appending would quietly turn a shadowing seam into a yielding
-    one and make the evidence claim a difference that is not there.
+    The card-text seam used to be taken in and out of the button_description
+    registry to reproduce the pre-FD-16 table. combat/action_text.py now calls
+    card_text directly, so there is no registry entry to remove: the "before"
+    and "after" inventories this tool records are the same.
     """
-    import combat.ext as ext
-    ext.load_plug_ins()
-    from combat.ext import action_card_text
-    handlers = ext._HOOKS["button_description"]
-    if enabled and action_card_text.card_text not in handlers:
-        handlers.insert(min(_WHERE_IT_SAT[0], len(handlers)) if _WHERE_IT_SAT else len(handlers),
-                        action_card_text.card_text)
-    elif not enabled and action_card_text.card_text in handlers:
-        _WHERE_IT_SAT[:] = [handlers.index(action_card_text.card_text)]
-        handlers.remove(action_card_text.card_text)
-
-
-def _lead_and_record(row: dict) -> tuple[str, str]:
-    """The lead sentence this lane wrote for a button, and the printed record it appends (both may be empty)."""
-    from combat.ext.action_card_text import CARDS
-    lead, record = CARDS.get(row["id"].split(".", 2)[-1], ("", ""))
-    return " ".join(lead.split()), record
+    return None
 
 
 def _evidence(before: list[dict], after: list[dict]) -> list[dict]:
@@ -322,7 +282,6 @@ def _evidence(before: list[dict], after: list[dict]) -> list[dict]:
     rows = []
     for row in before:
         current = now.get(row["id"])
-        lead, record = _lead_and_record(row)
         before_body = " ".join((row.get("body") or "").split())
         after_body = " ".join((current or {}).get("body", "").split())
         if current is None:
@@ -342,8 +301,6 @@ def _evidence(before: list[dict], after: list[dict]) -> list[dict]:
             "body_before": row["current_body"],
             "body_origin_before": row["body_origin"],
             "status": status,
-            "card_text": lead,
-            "printed_record": record,
             "body_after": after_body,
         })
     return rows

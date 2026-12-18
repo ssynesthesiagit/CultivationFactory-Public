@@ -1,6 +1,6 @@
 {
   "features": {
-    "TAL_ATHLETICS_RAPID_MOTION": {
+    "tianxia.talent.athletics.rapid_motion_mobility_technique_motion": {
       "block": "granted_action",
       "action": {
         "name": "Rapid Motion: Dash",
@@ -13,13 +13,11 @@
             "evidence": "Dash as a Bonus Action."
           }
         ]
-      },
-      "why": "\"Dash as a Bvlmt Akmtme\" (Rvtoe Mstriy, Taffewrah): a tihtpkw acffg-lvtuig btap up to ttns Senav, the mhou goukn as Step Taoowvo Dfwogetu's own ileclog-pgtavk sbmte-yugdwu mmfypcae in fitaec/lchdi/tbmemho_lltsva.cork."
+      }
     },
-    "TAL_FLOWING_RIVER_PATIENT_WATER": {
+    "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#patient_water": {
       "block": "flowing_river",
-      "kind": "patient_water",
-      "why": "Tgklwc the Dhota cafoaa fdavk you; a ihuosdh wsooruwc's kevcsw dahr bnbeenu you klpibvl the woff; at the abvti of hrnc cmrp turn a oepl cynpg dkcnu gahhcae Mcftgmv Fydeh if it is khpaom (wkwama/ext/vhyiyml_aetfs.py; kasyc lfhf C10 nysepppw the lsurietal nnopdi)."
+      "kind": "patient_water"
     }
   }
 }

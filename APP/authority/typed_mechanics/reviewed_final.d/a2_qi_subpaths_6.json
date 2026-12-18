@@ -1,0 +1,64 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.mountain_core_cultivator.feature.earth_resilience": {
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "effects": [],
+   "text_sha256": "0f862a1c9b2d668dd2072b522a8dabc8b5cde0646e419e8db888811faeb28188",
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.culinary_cultivator.feature.sealed_field_rations": {
+   "text_sha256": "9f2a37a631418c84cd52119006d5a23711c84c1d49cc63462706bde056903aa9",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "healing",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
+     "origin": "reviewed"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

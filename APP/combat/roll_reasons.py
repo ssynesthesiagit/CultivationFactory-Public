@@ -3,6 +3,8 @@
 Receipts live in the current engine d20 frame, so nested reactions cannot borrow
 the outer roll's reasons. Readers never resolve, consume or alter a roll mode.
 """
+from contextvars import ContextVar
+from typing import Any
 
 MODES = {'ADVANTAGE', 'DISADVANTAGE'}
 ABILITIES = dict(STR='Strength', DEX='Dexterity', CON='Constitution', INT='Intelligence', WIS='Wisdom', CHA='Charisma', ALL='all')
@@ -49,18 +51,6 @@ def remember(engine, rows):
         for row in rows:
             if row and row not in receipts:
                 receipts.append(row)
-
-
-def remember_reaction(engine, reactor_id, reaction_id, target):
-    """Receipts for an accepted Reaction's roll effect, supplied by plug-ins (ext hook reaction_roll_reasons).
-
-    Core only records that the Reaction was accepted; the owning plug-in names the
-    effect, owner and reason. Rows go into the current d20 frame like remember().
-    """
-    from . import ext
-    rows = [row for reply in ext.run_strict('reaction_roll_reasons', engine, reactor_id, reaction_id, target)
-            for row in reply]
-    remember(engine, rows)
 
 
 def later_source(engine, row):
@@ -124,7 +114,7 @@ def attach(engine, roll):
 
 
 def standing(engine, actor):
-    from .ext.standard_conditions import roll_rules
+    from .condition_requirements import roll_rules
     rows = []
     fields = {'attacks_have': 'Your attacks', 'melee_attacks_have': 'Your melee attacks',
               'attacks_others_have': 'Your attacks against creatures other than your grappler',
@@ -151,9 +141,6 @@ def standing(engine, actor):
             rows.append('Your ' + ('next ' if rule.get('next') else '') + 'saving throw to maintain Concentration: '
                         + text(mode, [source(engine, mode, effect=effect_name(engine, condition.source_definition_id),
                                             why='while this effect lasts')]))
-    from . import ext
-    for reply in ext.run_strict('standing_roll_reasons', engine, actor):
-        rows.extend(reply)
     for modifier in actor.modifiers.values():
         if not modifier.consumed and modifier.target_field in ('attack_mode', 'incoming_attack_mode', 'attack_mode_vs'):
             mode, _, target_id = str(modifier.value).partition(':')
@@ -188,7 +175,7 @@ def attack_preview(engine, actor, target, action):
     ranged = is_ranged(profile, typed.get('range_ft', getattr(action, 'range_ft', None)), typed.get('weapon'))
     rows = []
     from . import attack_modes
-    from .ext.ability_source import combine_modes
+    from .source_expressions import combine_modes
     removed = attack_modes.removed(engine, actor, target, ranged, (action.source_definition_id, attack))
     modes = set()
     engine._attack_mode(actor, target, ranged=ranged, reasons=rows, contributions=modes,
@@ -212,3 +199,23 @@ def attack_preview(engine, actor, target, action):
     return {'mode': mode, 'mode_sources': rows,
             'text': (text(mode, rows) or 'Normal roll: no Advantage or Disadvantage')
                     + '. Action-specific effects, reactions and choices may change this.'}
+
+
+_description: ContextVar[tuple[Any, str, str, str] | None] = ContextVar("combat_roll_description", default=None)
+
+
+def described_d20(engine: Any, *, description: str, **kwargs: Any) -> Any:
+    """Roll normally, exposing description only to this engine/actor/reason's d20 hooks."""
+    token = _description.set((engine, kwargs["actor_id"], kwargs["reason"], description))
+    try:
+        return engine.roller.d20(**kwargs)
+    finally:
+        _description.reset(token)
+
+
+def roll_description(engine: Any, roll: Any) -> str | None:
+    """Return the current matching description, or None for an ordinary roll."""
+    current = _description.get()
+    if current is not None and current[0] is engine and current[1:3] == (roll.actor_id, roll.reason):
+        return current[3]
+    return None

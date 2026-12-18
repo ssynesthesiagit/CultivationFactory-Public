@@ -30,7 +30,7 @@ def test_garden_native_fixture_inputs_are_shipped():
 
 def garden_bundle(cl=5, key_score=8, stage="Perfected", actor_id=OWNER):
     """A Perfected Ash-Returning character: CL ``cl``, CON ``key_score`` (8 -> -1)."""
-    doc = sheet([GARDEN], cl=cl, key="CON", score=key_score, foundation={
+    doc = sheet([GARDEN], cl=cl, key="INT", score=key_score, foundation={
         "foundation_id": FOUNDATION, "stage": stage})
     return compile_character(doc, actor_id=actor_id, reaction_plan={"ask": True})
 
@@ -93,7 +93,7 @@ G_OWNER, G_FOE, G_SECOND = "actor:mgrt14-owner", "actor:mgrt14-foe", "actor:mgrt
 
 def compiled_garden():
     """The compiled Perfected Garden action and its stored zone_spec (None before the clock fix)."""
-    doc = sheet([GARDEN], cl=5, key="CON", score=8, foundation={
+    doc = sheet([GARDEN], cl=5, key="INT", score=8, foundation={
         "foundation_id": FOUNDATION, "stage": "Perfected"})
     bundle = compile_character(doc, actor_id="actor:factory.material_compile")
     for action in bundle["action_catalog"]:
@@ -133,7 +133,7 @@ def fresh(combat, mid):
 
 def garden_match(tmp_path, *, maximum_rounds=10, seed="MGR-T14-GARDEN-CLOCK"):
     """A real Factory match through the native table service, like tests/r1i_service_support."""
-    docs = [sheet([GARDEN], cl=5, key="CON", score=8, foundation={
+    docs = [sheet([GARDEN], cl=5, key="INT", score=8, foundation={
         "foundation_id": FOUNDATION, "stage": "Perfected"}), sheet([], cl=5), sheet([], cl=5)]
     ids = [G_OWNER, G_FOE, G_SECOND]
     for aid, doc in zip(ids, docs):

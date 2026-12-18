@@ -2,11 +2,13 @@
 """Rebuild the single Method/Foundation descriptor from accepted source inputs.
 
 This is a release-authoring operation, not a runtime trust-on-first-use path.
-Review descriptor + generated release_trust.py together. The original base
-corpus and compiler trust identities remain fixed; source/registry/member/
-record/projection commitments are derived, never copied into consumers.
-Foundation registry source locators are regenerated from the accepted book;
-its gameplay fields are not rewritten.
+The base corpus is derived from the pinned Bible (Book 4) sources; the old
+Factory zip corpus is never read. The compiler pin points at the repo compiler
+(factory_authoring/final_compiler/compile_character_v2.py) and the corpus pin
+at the Bible methods catalog. No release_trust.py pin is written.
+source/registry/member/record/projection commitments are derived, never copied
+into consumers. Foundation registry source locators are regenerated from the
+accepted book; its gameplay fields are not rewritten.
 """
 from __future__ import annotations
 
@@ -21,9 +23,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from character_creation import release_descriptor as releases
 
 
-def rebuild_descriptor(app_root, template, base):
+REPO_COMPILER_PATH = "factory_authoring/final_compiler/compile_character_v2.py"
+
+
+def rebuild_descriptor(app_root, template):
     data = json.loads(json.dumps(template))
-    trust = releases.TrustRoot(Path(app_root), Path(app_root) / "release.json", "")
+    trust = releases.TrustRoot(Path(app_root), Path(app_root) / "release.json")
     for key in ("methods", "foundations"):
         row = data["releases"][key]
         raw = releases.relative_path(app_root, row["source_path"]).read_bytes()
@@ -32,15 +37,16 @@ def rebuild_descriptor(app_root, template, base):
         if key == "foundations":
             registry = json.loads(registry_path.read_bytes())
             text = raw.decode()
-            headings = list(re.finditer(r"^# (\d+)\. (.+)$", text, re.M))
-            if len(headings) != 62 or len(registry["orthodox"]) != 30:
+            headings = list(re.finditer(r"^## (\d+)\. (.+)$", text, re.M))
+            if len(headings) != 30 or len(registry["orthodox"]) != 30:
                 raise releases.invalid("The complete playable Foundation source inventory changed.", kind=key)
             changed = False
             for number, record in enumerate(registry["orthodox"], 1):
-                heading, following = headings[number - 1:number + 1]
+                heading = headings[number - 1]
+                following = headings[number] if number < len(headings) else None
                 if heading.group(1) != str(number) or heading.group(2) != record["display_name"]:
                     raise releases.invalid("A Foundation heading does not match its stable record.", kind=key)
-                section = (text[heading.start():following.start()].rstrip() + "\n").encode()
+                section = text[heading.start():following.start() if following else len(text)].rstrip().encode()
                 source = {**record["source"], "artifact_sha256": row["source_sha256"],
                           "section_sha256": sha256(section).hexdigest(), "section_number": number}
                 changed |= source != record["source"]
@@ -48,11 +54,20 @@ def rebuild_descriptor(app_root, template, base):
             if changed:
                 registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
         row["registry_sha256"] = sha256(registry_path.read_bytes()).hexdigest()
+    methods_row = data["releases"]["methods"]
+    data["compiler"] = {
+        # Kept only while the materializer still names the extracted bundle;
+        # no code in this release chain reads the Factory zip.
+        "factory_archive_sha256": template["compiler"]["factory_archive_sha256"],
+        "compiler_relative_path": REPO_COMPILER_PATH,
+        "compiler_sha256": sha256(releases.relative_path(app_root, REPO_COMPILER_PATH).read_bytes()).hexdigest(),
+        "corpus_relative_path": methods_row["source_path"],
+        "corpus_sha256": methods_row["source_sha256"],
+    }
+    data.pop("legacy_method_member", None)
     descriptor = releases.Descriptor(trust, releases.freeze(data))
     sources = {k: releases.verified_sources(descriptor.release(k)) for k in ("methods", "foundations")}
-    if sha256(base).hexdigest() != data["releases"]["base"]["corpus_sha256"]:
-        raise releases.invalid("The release builder requires the authenticated base corpus.")
-    payload = base
+    payload = releases.derive_base_corpus_bytes(descriptor)
     for key in ("base", "methods", "foundations"):
         descriptor = releases.Descriptor(trust, releases.freeze(data))
         release = descriptor.release(key)
@@ -73,25 +88,20 @@ def rebuild_descriptor(app_root, template, base):
     return data
 
 
-def write_descriptor(path, data, trust_module):
+def write_descriptor(path, data):
     encoded = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
     Path(path).write_bytes(encoded)
-    digest = sha256(encoded).hexdigest()
-    Path(trust_module).write_text(
-        '"""Generated descriptor commitment; rebuild with tools/build_method_foundation_release.py."""\n'
-        + f'DESCRIPTOR_SHA256 = "{digest}"\n')
-    return digest
+    return sha256(encoded).hexdigest()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--app-root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--base-corpus", type=Path, required=True)
     args = parser.parse_args()
     path = args.app_root / "character_creation/method_foundation_release.json"
     template = json.loads(path.read_bytes())
-    data = rebuild_descriptor(args.app_root, template, args.base_corpus.read_bytes())
-    digest = write_descriptor(path, data, path.with_name("release_trust.py"))
+    data = rebuild_descriptor(args.app_root, template)
+    digest = write_descriptor(path, data)
     print(f"Method/Foundation descriptor rebuilt: {digest}")
 
 

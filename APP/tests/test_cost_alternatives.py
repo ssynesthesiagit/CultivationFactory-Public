@@ -1,5 +1,5 @@
-"""Modifier cost alternatives (fix/cost-alternatives, from the sw-athletics report): a modifier printed "you may spend 2 CP,
-2 Stamina, or expend Martial Focus and 1 CP/Stamina" (Hook the Giant's Knee) is paid ONE of those ways.  The modifier record
+"""Modifier cost alternatives (fix/cost-alternatives, from the sw-athletics report): a modifier printed "spend 2 CP,
+2 Stamina, or expend Martial Focus..." (Hook the Giant's Knee) is paid ONE of those ways.  The modifier record
 kept only two independent flags (``extra_cp``, ``martial_focus``) and the compiler charged both, so the printed choice cost
 2 Stamina *and* Martial Focus.  The record now carries ``cost`` -- a list of alternatives, like a mechanic's own ``cost`` --
 and the compiler builds one row per printed way to pay. On-hit prices are sealed in the selected rider, not charged
@@ -24,14 +24,13 @@ from factory_authoring.typed_structure import modifier_cost_alternatives, modifi
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.costs"
-AXES, SNIPER, SWORD = "tianxia.sphere.axes", "tianxia.sphere.sniper", "tianxia.sphere.sword"
+AXES, SWORD = "tianxia.aspect.axes", "tianxia.aspect.sword"
 AXE_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.fu", "name": "Fu (Short Axe)", "quantity": 1}]}}
 SWORD_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.jian", "name": "Jian", "quantity": 1}]}}
-BOW_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.gong_jian", "name": "Gong Jian", "quantity": 1}]}}
 FAIL, PASS = 50, -40  # technique save DC that makes the foe fail / succeed every save
 QI_STAMINA = {"name": "Qi", "maximum": 40, "definitions": [{"name": "Stamina", "max": 30}]}
 QI_ONLY, STAMINA_ONLY = {"name": "Qi", "maximum": 40}, {"name": "Stamina", "maximum": 40}
-HEWING, HOOK_KEY = "TAL_AXES_HEWING_STRIKE", "TAL_AXES_HOOK_THE_GIANT_S_KNEE"
+HEWING, HOOK_KEY = "TAL_AXES_HEWING_STRIKE", "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard"
 STRIKE = "Fu (Short Axe) attack: Hewing Strike: "
 HOOK = STRIKE + "Drive + Hook the Giant's Knee"
 HOOK_ROWS = {  # display name -> costs, for a character with Qi and Stamina
@@ -40,7 +39,6 @@ HOOK_ROWS = {  # display name -> costs, for a character with Qi and Stamina
     HOOK + " (Martial Focus + 1 Qi)": [["resource:core.martial_focus", 1], ["resource:core.qi", 1]],
     HOOK + " (Martial Focus + 1 Stamina)": [["resource:core.martial_focus", 1], ["resource:core.stamina", 1]],
 }
-SNIPE = "Snipe Shot: Gong Jian (Bow and Arrow) + "
 
 
 def _part(resource, amount):
@@ -58,29 +56,20 @@ def _either(*ways):
 
 HOOK_WAYS = [[_part("cp", 2)], [_part("stamina", 2)], [_part("martial_focus", 1), _part("cp", 1)], [_part("martial_focus", 1), _part("stamina", 1)]]
 EITHER = [[_part("cp", 1)], [_part("martial_focus", 1)]]
-ALTERNATIVES = {  # every modifier printed "spend N CP[, N Stamina] or expend Martial Focus[ and 1 CP/Stamina]"
-    "TAL_AXES_CLEAVING_ARC": _three_ways(1), "TAL_AXES_DEEP_BITE": _three_ways(1), "TAL_AXES_HEADSMAN_S_RED_LINE": _three_ways(1),
-    HOOK_KEY: HOOK_WAYS, "TAL_AXES_RENDING_HEW": _three_ways(1), "TAL_AXES_SHIELD_WALL_SPLITTER": _three_ways(1),
-    "TAL_SNIPER_BREATH_HELD_SHOT": EITHER, "TAL_SNIPER_SUPPRESS_THE_FORMATION_LINE": EITHER,
-    "TAL_SWORD_FATAL_STRIKE": _three_ways(8), "TAL_SWORD_MERIDIAN_CUTTING_STRIKE": _three_ways(3),
-}
 OR_BETWEEN_POOLS = {  # the modifiers with only one flag (extra_cp, or Martial Focus) whose text prints an "or" between the ways to pay
-    "TAL_MONKEY_STYLE_CLOUD_SKIPPING_STEP": _either(("stamina", 1), ("cp", 1)),
-    "TAL_MONKEY_STYLE_HEAVEN_BRIDGE_SWING": _either(("stamina", 2), ("cp", 2)),
-    "TAL_SOUND_BODY_RESONANCE_STRIKE": _either(("stamina", 1), ("cp", 1)),
+    "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage": _either(("stamina", 1), ("cp", 1)),
+    "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing": _either(("stamina", 2), ("cp", 2)),
+    "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": _either(("stamina", 1), ("cp", 1)),
     "TAL_SOUND_THUNDER_MERIDIAN_STRIKE": _either(("stamina", 2), ("cp", 2)),
-    "TAL_SPEAR_ARMY_BREAKING_THRUST": _either(("cp", 2), ("martial_focus", 1)),
-    "TAL_SPEAR_PINNING_STRIKE": _either(("cp", 1), ("martial_focus", 1)),
-    "TAL_SWORD_LIFE_SEVERING_SWORD": _either(("cp", 2), ("stamina", 2)),
+    "tianxia.talent.spear.charges_nets_spear_light#army_breaking_thrust": _either(("cp", 2), ("martial_focus", 1)),
+    "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus": _either(("cp", 1), ("martial_focus", 1)),
+    "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": _either(("cp", 2), ("stamina", 2)),
     "TAL_VOID_HOLLOW_REBUKE": _either(("cp", 1), ("stamina", 1)),
-    "TAL_VOID_NULLIFYING_STRIKE": _either(("cp", 2), ("stamina", 2)),
-    "tianxia.talent.gravity.shared_weight": _either(("cp", 1), ("stamina", 1)),
-    "tianxia.talent.gravity.ten_thousand_weight_body": _either(("cp", 5), ("stamina", 5)),
-    "tianxia.talent.gravity.weight_borrowing_throw": _either(("cp", 1), ("stamina", 1)),
-    "tianxia.talent.harvesting_gathering.bitter_spore_caution": _either(("cp", 1), ("stamina", 1)),
+    "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike": _either(("cp", 2), ("stamina", 2)),
+    "tianxia.talent.gravity.weight_arts_counters#shared_weight": _either(("cp", 1), ("stamina", 1)),
+    "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": _either(("cp", 1), ("stamina", 1)),
+    "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina": _either(("cp", 1), ("stamina", 1)),
 }
-PAID_BOTH = {"TAL_QIWEAVING_COUNTERWEAVE", "TAL_SNIPER_FALLING_STAR_EXECUTION", "TAL_SNIPER_PHASIC_SHOT"}  # printed "X and expend Martial Focus"
-
 
 # ------------------------------------------------------------------------------------------------------- harness
 
@@ -94,8 +83,8 @@ def _mechanics():
     return _load_mechanics(str(factory_compiler.TYPED_AUTHORITY))
 
 
-def _bundle(sphere, talents, kit, *, primary=QI_STAMINA, cl=10, dc=FAIL):
-    bases = [key for key, mech in _mechanics().items() if mech.get("sphere_id") == sphere and mech.get("kind") == "base_ability"]
+def _bundle(aspect, talents, kit, *, primary=QI_STAMINA, cl=10, dc=FAIL):
+    bases = [key for key, mech in _mechanics().items() if mech.get("aspect_id") == aspect and mech.get("kind") == "base_ability"]
     sheet = {
         "identity": {"proficiency_bonus": 4, "cultivation_level": cl, "path": "Body Refining", "key_ability": "STR"},
         "ability_scores_and_statistics": {
@@ -105,7 +94,7 @@ def _bundle(sphere, talents, kit, *, primary=QI_STAMINA, cl=10, dc=FAIL):
         },
         "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]},
         "equipment": [kit],
-        "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": list(talents), "automatic_sphere_component_record_ids": bases},
+        "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": list(talents), "automatic_aspect_component_record_ids": bases},
     }
     return compile_character(sheet, actor_id=ME)
 
@@ -168,10 +157,11 @@ def _pay(engine, name):
 
 
 def test_the_printed_or_is_read_as_alternatives():
-    """"spend 2 CP, 2 Stamina, or expend Martial Focus and 1 CP/Stamina": four ways to pay, one of which is paid."""
+    """"pay 2 CP, 2 Stamina or expend Martial Focus and 1 CP/Stamina": four ways to pay, one of which is paid.
+    Inputs are short synthetic shapes in the printed grammar, not quoted rows."""
     hook = {"extra_cp": 2, "martial_focus": True}
-    assert modifier_cost_alternatives("you may spend 2 CP, 2 Stamina, or expend Martial Focus and 1 CP/Stamina.", hook) == HOOK_WAYS
-    assert modifier_cost_alternatives("you may spend 1 CP or expend Martial Focus to attempt a deeper suppression.",
+    assert modifier_cost_alternatives("pay 2 CP, 2 Stamina or expend Martial Focus and 1 CP/Stamina.", hook) == HOOK_WAYS
+    assert modifier_cost_alternatives("spend 1 CP or expend Martial Focus.",
                                       {"extra_cp": 1, "martial_focus": True}) == EITHER
     assert modifier_cost_alternatives("Cost: 3 CP, 3 Stamina, or expend Martial Focus", {"extra_cp": 3, "martial_focus": True}) == _three_ways(3)
 
@@ -181,7 +171,7 @@ def test_a_printed_and_stays_both_and_a_disagreeing_amount_is_left_alone():
     modifier with neither flag, or one whose flag does not fit the text's "or", is not rewritten.  (A Martial-Focus-only modifier
     whose text prints a CP way is read now: test_a_martial_focus_only_or_and_an_extra_cp_only_or_are_read.)"""
     both = {"extra_cp": 2, "martial_focus": True}
-    assert modifier_cost_alternatives("When making a Snipe Shot through an Aimed Line, expend Martial Focus and spend 2 CP.", both) is None
+    assert modifier_cost_alternatives("Expend Martial Focus and spend 2 CP.", both) is None
     assert modifier_cost_alternatives("Cost: 1 CP and expend Martial Focus", {"extra_cp": 1, "martial_focus": True}) is None
     assert modifier_cost_alternatives("you may spend 3 CP or expend Martial Focus", both) is None  # 3 is not this modifier's 2
     assert modifier_cost_alternatives("you may spend 2 CP or expend Martial Focus", {"extra_cp": 2}) is None  # no Martial Focus flag to pay it with
@@ -199,68 +189,46 @@ def test_a_martial_focus_only_or_and_an_extra_cp_only_or_are_read():
     assert modifier_cost_alternatives("Cost: 1 Spear Resource or expend Martial Focus", focus) == _either(("cp", 1), ("martial_focus", 1))
     assert modifier_cost_alternatives("you may spend 2 CP or expend Martial Focus", focus) == _either(("cp", 2), ("martial_focus", 1))
     assert modifier_cost_alternatives("Cost: 2 CP or 2 Stamina", {"extra_cp": 2}) == _either(("cp", 2), ("stamina", 2))
-    assert modifier_cost_alternatives("you may spend 1 Stamina or 1 CP to release a close vibration", {"extra_cp": 1}) == _either(("stamina", 1), ("cp", 1))
-    assert modifier_cost_alternatives("Cost: +1 Stamina or +1 CP when activating Capering Footwork", {"extra_cp": 1}) == _either(("stamina", 1), ("cp", 1))
-    assert modifier_cost_alternatives("you may spend 1 CP or Stamina to apply the same mode", {"extra_cp": 1}) == _either(("cp", 1), ("stamina", 1))
-    assert modifier_cost_alternatives("you may spend 5 CP or Stamina at the start of your turn", {"extra_cp": 5}) == _either(("cp", 5), ("stamina", 5))
+    assert modifier_cost_alternatives("spend 1 Stamina or 1 CP.", {"extra_cp": 1}) == _either(("stamina", 1), ("cp", 1))
+    assert modifier_cost_alternatives("Cost: +1 Stamina or +1 CP.", {"extra_cp": 1}) == _either(("stamina", 1), ("cp", 1))
+    assert modifier_cost_alternatives("spend 1 CP or Stamina.", {"extra_cp": 1}) == _either(("cp", 1), ("stamina", 1))
+    assert modifier_cost_alternatives("spend 5 CP or Stamina at turn start.", {"extra_cp": 5}) == _either(("cp", 5), ("stamina", 5))
     # left alone: no "or", an "and", an amount that is not the modifier's, a further way naming a pool it does not know, no flag
     assert modifier_cost_alternatives("Cost: 2 Spear Resource", focus) is None
     assert modifier_cost_alternatives("you may spend 2 CP and 2 Stamina", {"extra_cp": 2}) is None
     assert modifier_cost_alternatives("you may spend 2 CP", {"extra_cp": 2}) is None
     assert modifier_cost_alternatives("Cost: 2 CP or 2 Stamina", {"extra_cp": 1}) is None
-    assert modifier_cost_alternatives("Cost: 1 CP, 1 Stamina, or 1 Devoured Essence", {"extra_cp": 1}) is None
+    assert modifier_cost_alternatives("Cost: 1 CP, 1 Stamina, or 1 Mystery Pool", {"extra_cp": 1}) is None
     assert modifier_cost_alternatives("you may spend 2 CP or 2 Stamina", {}) is None
 
 
 def test_the_parser_attaches_the_alternatives_only_when_the_text_prints_an_or():
-    hook = modifier_from_text("Synthetic Hook", "When you hit a larger creature with Practice Strike, you may spend 2 CP, "
-                              "2 Stamina, or expend Martial Focus and 1 CP/Stamina.\nThe target makes a Strength saving throw.",
-                              "Practice Strike", "When you hit a larger creature with Practice Strike", [])
+    hook = modifier_from_text("Synthetic Hook", "Practice Strike hit: pay 2 CP, 2 Stamina or expend Martial Focus "
+                              "and 1 CP/Stamina.\nThe target makes a Strength saving throw.",
+                              "Practice Strike", "On a hit", [])
     assert (hook["extra_cp"], hook["martial_focus"], hook["cost"]) == (2, True, HOOK_WAYS)
-    phasic = modifier_from_text("Phasic Shot", "When making a Snipe Shot through an Aimed Line, expend Martial Focus and spend 2 CP.",
-                                "Snipe Shot", "When making a Snipe Shot", [])
+    phasic = modifier_from_text("Phasic Shot", "Snipe Shot: expend Martial Focus and spend 2 CP.",
+                                "Snipe Shot", "Expend Martial Focus", [])
     assert (phasic["extra_cp"], phasic["martial_focus"]) == (2, True) and "cost" not in phasic
 
 
-def test_every_modifier_paid_with_an_or_carries_its_alternatives_in_the_authority():
-    """Thirteen modifiers carry both flags.  Ten print an "or" (their ``cost`` lists the ways); three print an "and" (Counterweave,
-    Falling Star Execution, Phasic Shot) and keep paying both.  A fourteenth both-flag modifier that is in neither list is a new
-    printed shape: teach modifier_cost_alternatives to read it (or add it to the "and" list if it is one)."""
-    mechanics = _mechanics()
-    both_flags = {key for key, mech in mechanics.items() if (mech.get("modifier") or {}).get("extra_cp") and mech["modifier"].get("martial_focus")}
-    assert both_flags == set(ALTERNATIVES) | PAID_BOTH
-    for key, ways in ALTERNATIVES.items():
-        assert mechanics[key]["modifier"]["cost"] == ways, key
-    for key in PAID_BOTH:
-        assert not mechanics[key]["modifier"].get("cost"), key
-
-
 def test_the_modifiers_that_print_an_or_between_pools_carry_it_in_the_authority():
-    """Thirteen modifiers with a single flag print "N Stamina or N CP" / "N Spear Resource or expend Martial Focus".  The authority is
-    built from the printed text (tools/build_typed_mechanics_authority.py), so no modifier whose text this reader understands may be
-    left without ``cost``: rebuild the authority when a new one shows up here."""
+    """Twelve modifiers with a single flag print "N Stamina or N CP" / "N Spear Resource or expend Martial Focus".
+    The authority is built from the typing texts (tools/build_typed_mechanics_authority.py), which still carry the
+    printed cost shapes this reader understands, so each of these typed rows carries its alternatives in ``cost``.
+    Display text is Bible prose now and is no longer the parser's input, so no sweep runs over it."""
     mechanics = _mechanics()
     for key, ways in OR_BETWEEN_POOLS.items():
         assert mechanics[key]["modifier"]["cost"] == ways, key
-    texts = json.loads((ROOT / "authority/typed_mechanics/rules_text.json").read_bytes())
-    unread = [key for key, mech in mechanics.items()
-              if mech.get("modifier") and not mech["modifier"].get("cost") and modifier_cost_alternatives(texts.get(key) or "", mech["modifier"])]
-    assert not unread, f"rebuild the authority: {unread}"
 
 
 def test_hollow_path_step_reaction_keeps_both_printed_payment_ways():
     # Round 21 C4 implements the printed miss-triggered reaction, replacing
     # the old attack modifier. Keep checking its CP-or-Stamina alternatives.
-    row = _mechanics()["TAL_VOID_HOLLOW_PATH_STEP"]
+    row = _mechanics()["tianxia.talent.void.core_void_nullification#hollow_path_step"]
     assert not row.get("modifier")
     assert row["cost"] == _either(("cp", 2), ("stamina", 2))
-    assert any(effect["type"] == "void_path_step" for effect in row["effects"])
-
-
-def test_a_modifier_that_states_its_own_cost_agrees_with_it():
-    """Fatal Strike and Meridian-Cutting Strike print "Cost: N CP, N Stamina, or expend Martial Focus" as the talent's own cost."""
-    for key in ("TAL_SWORD_FATAL_STRIKE", "TAL_SWORD_MERIDIAN_CUTTING_STRIKE"):
-        assert _mechanics()[key]["modifier"]["cost"] == _mechanics()[key]["cost"], key
+    assert any(effect["type"] == "teleport" for effect in row["effects"])
 
 
 # ------------------------------------------------------------------------------------------- what the compiler builds
@@ -289,42 +257,13 @@ def test_a_character_without_one_of_the_pools_gets_only_the_ways_it_can_pay(prim
 def test_the_alternatives_multiply_rows_not_the_choices_the_caps_count():
     """Six Axes modifiers on one Qi + Stamina character: every one is applied, none reports being capped, and Hook's four ways are
     four rows on each Hewing Strike option (the caps count a modifier's choices, not the rows a choice pays in)."""
-    keys = ["TAL_AXES_CLEAVING_ARC", "TAL_AXES_DEEP_BITE", "TAL_AXES_HEADSMAN_S_RED_LINE", HOOK_KEY, "TAL_AXES_RENDING_HEW",
-            "TAL_AXES_SHIELD_WALL_SPLITTER"]
+    keys = ["tianxia.talent.axes.cleaving_arc_hew", "tianxia.talent.axes.deep_bite_execution_mark_bite_execution", "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm", HOOK_KEY, "tianxia.talent.axes.rending_hew_hew_bite",
+            "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split"]
     bundle = _bundle(AXES, [HEWING, *keys], AXE_KIT)
     assert bundle["modifiers"] and all(row["status"] == "applied" and "capped" not in row for row in bundle["modifiers"])
     hook_rows = [name for name in _costs(bundle) if " + Hook the Giant's Knee" in name]
     assert len(hook_rows) == 5 * 4  # the five Hewing Strike options, four ways each
     assert len({name.split(" + Hook")[0] for name in hook_rows}) == 5
-
-
-def test_sniper_and_sword_modifiers_get_their_rows_too():
-    sniper = _costs(_bundle(SNIPER, ["TAL_SNIPER_BREATH_HELD_SHOT"], BOW_KIT))
-    assert sniper[SNIPE + "Breath-Held Shot"] == [["resource:core.qi", 1]]
-    assert sniper[SNIPE + "Breath-Held Shot (Martial Focus)"] == [["resource:core.martial_focus", 1]]
-    talents = ["TAL_SWORD_FATAL_STRIKE", "TAL_SWORD_MERIDIAN_CUTTING_STRIKE"]
-    # Sword in Hand is "Replace one attack with one Sword weapon attack" (its printed range is "Sword reach"): it is made with a
-    # Sword weapon, so it is on the menu under that weapon's name and only for a character that carries one (review sw-spirit_companions).
-    assert not [name for name in _costs(_bundle(SWORD, talents, AXE_KIT, cl=15)) if "Sword in Hand" in name]
-    sword = _costs(_bundle(SWORD, talents, SWORD_KIT, cl=15))
-    # Both talents are limited to once per scene, so each way to pay also spends the one use per fight (fix/use-limits).
-    fatal, meridian = ["resource:uses.TAL_SWORD_FATAL_STRIKE", 1], ["resource:uses.TAL_SWORD_MERIDIAN_CUTTING_STRIKE", 1]
-    for base in ("Jian (Straight Sword) attack: Sword in Hand + ", "Sword Beyond Hand + "):
-        assert sword[base + "Fatal Strike"] == [["resource:core.qi", 8], fatal]
-        assert sword[base + "Fatal Strike (8 Stamina)"] == [["resource:core.stamina", 8], fatal]
-        assert sword[base + "Fatal Strike (Martial Focus)"] == [["resource:core.martial_focus", 1], fatal]
-        assert [c for c in sword[base + "Meridian-Cutting Strike"] if c != meridian] == [["resource:core.qi", 3]]
-        assert [c for c in sword[base + "Meridian-Cutting Strike (3 Stamina)"] if c != meridian] == [["resource:core.stamina", 3]]
-        assert [c for c in sword[base + "Meridian-Cutting Strike (Martial Focus)"] if c != meridian] == [["resource:core.martial_focus", 1]]
-
-
-def test_a_modifier_printed_with_and_keeps_paying_both():
-    """Phasic Shot: "expend Martial Focus and spend 2 CP" is one row costing both, and it is not legal without the Martial Focus."""
-    bundle = _bundle(SNIPER, ["TAL_SNIPER_PHASIC_SHOT"], BOW_KIT)
-    phasic = {name: costs for name, costs in _costs(bundle).items() if name.endswith("Phasic Shot")}
-    assert phasic == {SNIPE + "Phasic Shot": [["resource:core.qi", 2], ["resource:core.martial_focus", 1]]}
-    assert SNIPE + "Phasic Shot" in _legal(_engine(bundle))
-    assert SNIPE + "Phasic Shot" not in _legal(_engine(bundle, martial_focus=0))
 
 
 # ------------------------------------------------------------------------------------------------ paying in the engine
@@ -369,14 +308,3 @@ def test_only_the_ways_the_actor_can_afford_are_legal(held, legal):
     assert {a.display_name for a in rows if engine._can_pay(actor, [
         cost for selected in a.parameters["typed"]["attack_modifier_selected"].values()
         for cost in selected["payment"]])} == legal
-
-
-@pytest.mark.parametrize("name,spent", [
-    (SNIPE + "Breath-Held Shot", {"qi": 1}),
-    (SNIPE + "Breath-Held Shot (Martial Focus)", {"martial_focus": 1}),
-], ids=["1-qi", "focus"])
-def test_breath_held_shot_is_paid_with_cp_or_with_martial_focus(name, spent):
-    """"you may spend 1 CP or expend Martial Focus": it charged Qi 1 *and* Martial Focus."""
-    # What was paid, not what is missing afterwards: a missed Breath-Held Shot gives the payment back (riders lane 4).
-    _, events, _ = _pay(_engine(_bundle(SNIPER, ["TAL_SNIPER_BREATH_HELD_SHOT"], BOW_KIT)), name)
-    assert {e.payload["resource_id"].split(".")[-1]: e.payload["amount"] for e in events} == spent

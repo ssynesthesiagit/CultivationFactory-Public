@@ -37,8 +37,8 @@ CUSTOM_TRAINING_SOURCE_ROUTES = frozenset(
     }
 )
 CUSTOM_TRAINING_TYPE_TO_CONTENT_TYPE = {
-    "new_sphere": "sphere",
-    "known_sphere_talent": "talent",
+    "new_aspect": "aspect",
+    "known_aspect_talent": "talent",
     "recorded_art": "recorded_art",
 }
 

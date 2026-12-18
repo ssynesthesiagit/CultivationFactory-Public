@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "companion_record.schema.json",
+  "title": "HF05ZVK-R1F persistent companion, spirit, and beast character-sheet record",
+  "type": "object",
+  "required": [
+    "companion_id",
+    "name",
+    "companion_type",
+    "companion_category",
+    "descriptive_profile",
+    "stat_block",
+    "creature_origin",
+    "progression_profile",
+    "training_and_commands",
+    "care_and_sustenance",
+    "equipment_loadout",
+    "injury_and_recovery",
+    "forms_and_evolutions",
+    "owner_relationship",
+    "turn_control_model",
+    "relationship",
+    "action_economy",
+    "feature_ids_expected",
+    "source_rule_ids",
+    "source_packet_ids",
+    "source_cl",
+    "realm_suppression",
+    "display_surfaces"
+  ],
+  "properties": {
+    "companion_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "title": {
+      "type": "string"
+    },
+    "companion_type": {
+      "enum": [
+        "bonded_spirit",
+        "created_spirit",
+        "ancestor",
+        "beast",
+        "construct",
+        "manifestation",
+        "asset_companion",
+        "item_spirit",
+        "mount",
+        "other"
+      ]
+    },
+    "companion_category": {
+      "enum": [
+        "bonded_spirit",
+        "spirit_companion",
+        "beast_companion",
+        "beastmaster_beast",
+        "tame_beast",
+        "awakened_beast",
+        "ancestral_companion",
+        "construct_or_puppet",
+        "item_spirit",
+        "summoned_entity",
+        "temporary_controlled_creature",
+        "mount",
+        "familiar_scale_companion",
+        "other"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "manifested",
+        "deployed",
+        "resting",
+        "dormant",
+        "injured",
+        "incapacitated",
+        "destroyed",
+        "absent",
+        "released",
+        "other"
+      ]
+    },
+    "descriptive_profile": {
+      "type": "object",
+      "required": [
+        "short_description",
+        "species_or_nature",
+        "appearance",
+        "personality",
+        "relationship_summary"
+      ],
+      "properties": {
+        "short_description": {
+          "type": "string",
+          "minLength": 40
+        },
+        "species_or_nature": {
+          "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+        },
+        "appearance": {
+          "type": "string",
+          "minLength": 20
+        },
+        "distinguishing_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "personality": {
+          "type": "string",
+          "minLength": 20
+        },
+        "temperament": {
+          "type": "string"
+        },
+        "voice_and_habits": {
+          "type": "string"
+        },
+        "relationship_summary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "origin_story": {
+          "type": "string"
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fears": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loyalties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "taboos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "out_of_combat_behavior": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "stat_block": {
+      "type": "object",
+      "required": [
+        "size",
+        "creature_type",
+        "ac",
+        "hp_current",
+        "hp_max",
+        "speed",
+        "ability_scores",
+        "saving_throws",
+        "skills",
+        "senses",
+        "languages",
+        "proficiency_bonus",
+        "companion_cl",
+        "effective_cl",
+        "resources",
+        "conditions"
+      ],
+      "properties": {
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creature_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ac": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hp_current": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hp_max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hit_dice": {
+          "type": "string"
+        },
+        "speed": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "ability_scores": {
+          "$ref": "common_defs.schema.json#/$defs/abilityMap"
+        },
+        "saving_throws": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "skills": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "senses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "communication": {
+          "type": "string"
+        },
+        "resistances": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "immunities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulnerabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proficiency_bonus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "companion_cl": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effective_cl": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "current",
+              "maximum"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "current": {
+                "type": "number"
+              },
+              "maximum": {
+                "type": "number"
+              },
+              "recovery": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "injuries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "creature_origin": {
+      "type": "object",
+      "required": [
+        "origin_type",
+        "acquisition_method",
+        "acquisition_cl"
+      ],
+      "properties": {
+        "origin_type": {
+          "type": "string"
+        },
+        "base_creature": {
+          "type": "string"
+        },
+        "acquisition_method": {
+          "type": "string"
+        },
+        "acquisition_cl": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_or_location": {
+          "type": "string"
+        },
+        "consent_or_training_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "progression_profile": {
+      "type": "object",
+      "required": [
+        "progression_method",
+        "current_stage"
+      ],
+      "properties": {
+        "progression_method": {
+          "type": "string"
+        },
+        "current_stage": {
+          "type": "string"
+        },
+        "companion_archetype": {
+          "type": "string"
+        },
+        "nature_expression": {
+          "type": "string"
+        },
+        "realm_evolutions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_progression": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "training_and_commands": {
+      "type": "object",
+      "required": [
+        "trained_commands",
+        "autonomous_behavior",
+        "handling_or_command_rule"
+      ],
+      "properties": {
+        "trained_commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "autonomous_behavior": {
+          "type": "string"
+        },
+        "handling_or_command_rule": {
+          "type": "string"
+        },
+        "command_cues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contested_control": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "care_and_sustenance": {
+      "type": "object",
+      "required": [
+        "ordinary_needs",
+        "special_needs"
+      ],
+      "properties": {
+        "ordinary_needs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "special_needs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offerings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diet": {
+          "type": "string"
+        },
+        "shelter": {
+          "type": "string"
+        },
+        "neglect_consequences": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "equipment_loadout": {
+      "type": "object",
+      "required": [
+        "carried_items",
+        "equipped_items"
+      ],
+      "properties": {
+        "carried_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "equipped_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "barding_or_harness": {
+          "type": "string"
+        },
+        "carrying_capacity": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "injury_and_recovery": {
+      "type": "object",
+      "required": [
+        "zero_hp_behavior",
+        "healing",
+        "restoration_or_replacement"
+      ],
+      "properties": {
+        "zero_hp_behavior": {
+          "type": "string"
+        },
+        "healing": {
+          "type": "string"
+        },
+        "restoration_or_replacement": {
+          "type": "string"
+        },
+        "death_or_destruction": {
+          "type": "string"
+        },
+        "current_injuries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "forms_and_evolutions": {
+      "type": "object",
+      "required": [
+        "current_form",
+        "available_forms",
+        "evolutions"
+      ],
+      "properties": {
+        "current_form": {
+          "type": "string"
+        },
+        "available_forms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evolutions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transformation_rules": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "owner_relationship": {
+      "type": "object",
+      "required": [
+        "owner_character_id",
+        "relationship_type",
+        "trust_state",
+        "distance_rule"
+      ],
+      "properties": {
+        "owner_character_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "relationship_type": {
+          "type": "string"
+        },
+        "trust_state": {
+          "type": "string"
+        },
+        "distance_rule": {
+          "type": "string"
+        },
+        "bond_benefits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bond_strain": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "turn_control_model": {
+      "type": "object",
+      "required": [
+        "initiative_model",
+        "default_behavior",
+        "command_cost",
+        "independent_turn",
+        "independent_actions",
+        "owner_incapacitated_behavior"
+      ],
+      "properties": {
+        "initiative_model": {
+          "type": "string"
+        },
+        "default_behavior": {
+          "type": "string"
+        },
+        "command_cost": {
+          "type": "string"
+        },
+        "independent_turn": {
+          "type": "boolean"
+        },
+        "independent_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "owner_incapacitated_behavior": {
+          "type": "string"
+        },
+        "distance_or_line_of_effect_limits": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "bond_type",
+        "reciprocal_obligations",
+        "crisis_conditions"
+      ],
+      "properties": {
+        "bond_type": {
+          "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+        },
+        "reciprocal_obligations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "crisis_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "action_economy": {
+      "type": "object",
+      "required": [
+        "turn_model",
+        "command_requirement",
+        "independent_actions"
+      ],
+      "properties": {
+        "turn_model": {
+          "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+        },
+        "command_requirement": {
+          "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+        },
+        "independent_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "feature_ids_expected": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common_defs.schema.json#/$defs/id"
+      }
+    },
+    "source_rule_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common_defs.schema.json#/$defs/id"
+      }
+    },
+    "source_packet_ids": {
+      "$ref": "common_defs.schema.json#/$defs/packetRefs"
+    },
+    "source_cl": {
+      "$ref": "source_cl_realm_suppression_export.schema.json#/$defs/sourceCL"
+    },
+    "realm_suppression": {
+      "$ref": "source_cl_realm_suppression_export.schema.json#/$defs/realmSuppression"
+    },
+    "display_surfaces": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+      }
+    }
+  },
+  "additionalProperties": true
+}

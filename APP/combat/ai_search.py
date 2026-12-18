@@ -9,6 +9,8 @@ candidates remain the authority for occupancy, hazards and movement costs.
 """
 from collections import Counter, deque
 
+from .target_knowledge import OBSERVATIONS_AFTER
+
 KEY = 'ai_search_policy'
 VERSION = 1
 
@@ -87,7 +89,7 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
         # Legacy callers share team receipts. Projected callers supply their
         # own scope; team sightings must never replace its position or time.
         if sightings is None:
-            for key in ('observations', 'observations_after'):
+            for key in ('observations', OBSERVATIONS_AFTER):
                 for actor_id, cell in event.payload.get(key, {}).get(viewer.team_id, {}).items():
                     observations[actor_id] = ((cell['x'], cell['y']), event.sequence)
         if event.actor_id == viewer.entity_id and event.event_type == 'MOVEMENT_COMMITTED':
@@ -199,27 +201,39 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
     return best
 
 
-def _paces_in_contact(engine, viewer, hostiles, destination):
+def paces_in_contact(*, can_act: bool, hostiles, before_ft, after_ft,
+                     allow_retreat: bool = False) -> bool:
     """True when a spent turn in base contact would only pace, not close.
 
     A hostile already in base contact is not found by walking. Once nothing
     but movement is left, a search step must actually close on a contacted
-    creature; a step that leaves it just as far away (a remembered square it
-    may have left, or a corner the sight ray clips) only paces the same spot
+    creature; a step that leaves it no closer (a remembered square it may
+    have left, or a corner the sight ray clips) only paces the same spot
     instead of ending the turn (owner 2026-10-20: do not shuffle once in
-    reach). While the creature still has an action or bonus action, its
-    planner chooses normally. Contact is measured with the same footprint- and
-    height-aware ``_distance_actor_to_actor`` the movement planner reports
-    (gate2_engine), not the remembered anchor cell's point distance: a Large
-    body, or a flier at another height, is in contact while its anchor is 10 ft
-    away. ``destination`` is the step's own endpoint, so the comparison is
-    before versus after, per contacted hostile.
+    reach). That strict "close or take nothing" rule is the default and
+    guards the search path. The gate4_context annotation passes
+    ``allow_retreat=True``: there a step that increases distance is a real
+    retreat, not pacing, so only a step that leaves every contacted hostile
+    at exactly the same distance is marked. While the creature still has an
+    action or bonus action, its planner chooses normally. Distances are
+    supplied by the caller so every path uses the planner's footprint- and
+    height-aware metric.
     """
-    if viewer.action_available or viewer.bonus_action_available:
+    if can_act:
         return False
-    before = {a.entity_id: engine._distance_actor_to_actor(viewer, a) for a in hostiles}
-    in_contact = [a for a in hostiles if before[a.entity_id] <= 5]
+    in_contact = [a for a in hostiles if before_ft(a) <= 5]
     if not in_contact:
         return False
-    return not any(engine._distance_actor_to_actor(viewer, a, actor_position=destination) < before[a.entity_id]
-                   for a in in_contact)
+    if allow_retreat:
+        return all(after_ft(a) == before_ft(a) for a in in_contact)
+    return not any(after_ft(a) < before_ft(a) for a in in_contact)
+
+
+def _paces_in_contact(engine, viewer, hostiles, destination):
+    """Engine-backed wrapper: distances use the footprint/height-aware planner metric."""
+    return paces_in_contact(
+        can_act=viewer.action_available or viewer.bonus_action_available,
+        hostiles=hostiles,
+        before_ft=lambda a: engine._distance_actor_to_actor(viewer, a),
+        after_ft=lambda a: engine._distance_actor_to_actor(viewer, a, actor_position=destination),
+    )

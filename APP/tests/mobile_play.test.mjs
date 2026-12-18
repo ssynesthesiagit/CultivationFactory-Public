@@ -282,7 +282,7 @@ test('character panel shows live HP/resources, condition mechanics and full prin
     detail:`${card.text}\n\n${context}`,expires_on:'until_end_of_turn',hover:{player_card:card,context}};
   actor.conditions=[{condition_id:'condition:typed.prone',display_name:'Prone',expires_on:'until_end_of_turn'}, selected, selected];
   actor.resources=[{display_name:'Stamina',current:7,maximum:10}];
-  renderCharacter(doc.getElementById('characterBody'),actor,{buttons:[],library:{groups:[{name:'Air',spheres:[{name:'Wind',text:'Full source rules.',entries:[{name:'Lift',text:'Lift a willing creature for one turn.'}]}]}]}},
+  renderCharacter(doc.getElementById('characterBody'),actor,{buttons:[],library:{groups:[{name:'Air',aspects:[{name:'Wind',text:'Full source rules.',entries:[{name:'Lift',text:'Lift a willing creature for one turn.'}]}]}]}},
     {prone:{mechanics:['Crawl to move'],reading:'Attacks nearby have Advantage.'}});
   const content=text(doc.getElementById('characterBody'));
   for(const value of ['HP 20 / 30','Stamina','7 / 10','Crawl to move','Full source rules.','Lift a willing creature','until the end of the current turn']) assert.ok(content.includes(value),value);

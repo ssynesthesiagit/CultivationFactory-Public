@@ -14,7 +14,7 @@ NAMES = {IDS[0]: "First Grappler", IDS[1]: "Second Grappler", IDS[2]: "Held Figh
 def fight(tmp_path, name, *, six=False, heavenquake=False, dragon_clinch=False,
           concentration=False, ask=True, fixture_conditions=(), heaven_clinch=False,
           equipment=(), talents=(), owner_items=None, legacy_weapon_metadata=False, saved_bundle=None,
-          actor_scores=None, share_weapons=False, legacy_delivery_metadata=False, wielded=()):
+          actor_scores=None, share_weapons=False, wielded=()):
     user = tmp_path / name
     user.mkdir()
     app = Path(__file__).resolve().parents[1]
@@ -26,11 +26,11 @@ def fight(tmp_path, name, *, six=False, heavenquake=False, dragon_clinch=False,
     for index, actor_id in enumerate(ids):
         mids = []
         if heavenquake and actor_id == IDS[3]:
-            mids.append("TAL_IRON_FIST_ONE_INCH_HEAVENQUAKE")
+            mids.append("tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp")
         if dragon_clinch and actor_id == IDS[0]:
-            mids.append("TAL_IRON_FIST_DRAGON_STEP_CLINCH")
+            mids.append("tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch")
             if heaven_clinch:
-                mids.append("TAL_IRON_FIST_HEAVEN_SEIZING_CLINCH")
+                mids.append("tianxia.talent.iron_fist.sovereign_empty_hand_techniques#heaven_seizing_clinch")
         if concentration and actor_id == IDS[0]:
             mids.append("FIRE_TAL_BURNING_WEAPON")
         score = 30 if index < len(ids) // 2 or (heavenquake and actor_id == IDS[3]) else 10
@@ -56,9 +56,6 @@ def fight(tmp_path, name, *, six=False, heavenquake=False, dragon_clinch=False,
         if legacy_weapon_metadata:
             for action in bundle["action_catalog"]:
                 action["parameters"].pop("requires_hands", None)
-        if legacy_delivery_metadata:
-            for action in bundle["action_catalog"]:
-                action["parameters"].get("typed", {}).pop("weapon_source_id", None)
         # Synthetic condition actions exercise the shipped typed-condition pipeline,
         # not a test-only event dispatch or a claim about an invented ability.
         if actor_id in (IDS[0], IDS[3]):
@@ -134,3 +131,13 @@ def verify_reloaded(user, service, match):
     assert fresh.verify()["status"] == "PASS"
     assert fresh.mechanical.replay()["status"] == "PASS"
     assert fresh.engine.state.model_dump(mode="json") == service._load_session(match).engine.state.model_dump(mode="json")
+
+
+def holds(engine, source):
+    return [row for actor in engine.state.actors.values() for row in actor.conditions.values()
+            if row.condition_id == "condition:typed.grappled" and row.source_actor_id == source]
+
+
+def reload(user, service, match):
+    verify_reloaded(user, service, match)
+    return CombatService(service.source_root, user)._load_session(match).engine

@@ -1,15 +1,11 @@
-"""Owned recipes released through a base technique's native compilation.
+"""Optional payment substitutions on an owned recipe release's variants.
 
-compile_recipe_options(frozenset(owned_ids), copied_mechanics) returns None or a
-list of RecipeOption. Providers supply effects/target geometry, never actions or
-costs. Both records must be owned. The compiler owns IDs, base economy, payment,
-range, resource resolution and optional modifiers. Contributions are sorted by
-record IDs; duplicates/invalid replies fail compilation instead of disappearing.
-No contribution changes an existing action. Old stored bundles are not rebuilt.
+A recipe release is a base technique variant whose typed record carries a
+``recipe_id``. The compiler owns IDs, base economy, payment, range, resource
+resolution and optional modifiers. Old stored bundles are not rebuilt.
 """
 from dataclasses import dataclass
 from typing import Any
-import copy
 
 
 @dataclass(frozen=True)
@@ -19,28 +15,6 @@ class RecipeOption:
     effects: list[dict[str, Any]]
     target_kind: str
     area: dict[str, Any] | None = None
-
-
-def contributions(owned, mechanics):
-    from . import ext
-    result, seen = [], set()
-    records = {key: copy.deepcopy(mechanics[key]) for key in owned if key in mechanics}
-    for rows in ext.run_strict('compile_recipe_options', frozenset(owned), records):
-        if not isinstance(rows, list):
-            raise ValueError('Recipe options must be a list')
-        for row in rows:
-            if (not isinstance(row, RecipeOption) or row.base_id not in owned or row.recipe_id not in owned
-                    or row.base_id == row.recipe_id or not isinstance(row.effects, list) or not row.effects
-                    or any(not isinstance(effect, dict) or not effect.get('type') for effect in row.effects)
-                    or row.target_kind not in {'SELF', 'ANY_CREATURE', 'HOSTILE_ENTITY', 'ALLY_OR_SELF', 'CELL'}
-                    or (row.area is not None and not isinstance(row.area, dict))):
-                raise ValueError('A recipe option requires owned records, effects and a valid target')
-            key = row.base_id, row.recipe_id
-            if key in seen:
-                raise ValueError('Duplicate recipe release')
-            seen.add(key)
-            result.append(copy.deepcopy(row))
-    return sorted(result, key=lambda row: (row.base_id, row.recipe_id))
 
 
 def compose_payment_variants(base, payments, apply_modifier):

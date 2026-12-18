@@ -35,7 +35,7 @@ CHANGE_SET_SCHEMA = "TianxiaFoundry.ContentChangeSet.v1"
 MIGRATION_RECEIPT_SCHEMA = "TianxiaFoundry.CharacterContentMigrationReceipt.v1"
 
 LIFECYCLES = {"ACTIVE", "RETIRED", "QUARANTINED"}
-CHOICE_KINDS = {"path", "method", "foundation", "background", "origin", "sphere", "talent", "insight", "milestone", "item", "action"}
+CHOICE_KINDS = {"path", "method", "foundation", "background", "origin", "aspect", "talent", "insight", "milestone", "item", "action"}
 CHANGE_CLASSES = {"DISPLAY", "MECHANICS", "SEMANTICS", "AUTHORITY", "DEPENDENCIES", "LIFECYCLE"}
 MIGRATION_RESULTS = {"MIGRATED", "BLOCKED"}
 REQUIRED_MIGRATION_SURFACES = frozenset({"actions", "final_package"})

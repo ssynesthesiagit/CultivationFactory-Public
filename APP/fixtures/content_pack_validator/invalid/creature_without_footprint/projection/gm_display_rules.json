@@ -3,10 +3,10 @@
   "rules": [
     {
       "gm_fields": {
-        "group": "Apvcmhb",
+        "group": "Aspects",
         "priority": 10
       },
-      "record_id": "tianxia.sphere.fire.fixture",
+      "record_id": "tianxia.aspect.fire.fixture",
       "rule_id": "tianxia.gm.fire.fixture",
       "rule_version": "1.0.0",
       "source_binding": {

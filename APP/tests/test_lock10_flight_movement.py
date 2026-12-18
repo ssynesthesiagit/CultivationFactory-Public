@@ -3,8 +3,8 @@ from combat import flight
 from combat.gate2_runtime_models import ActionIntent, Position, ReactionDecision
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, ME, FOE, duel
-from tests.test_tabletop_hunt6 import table_fight, on_hold, HOLD, LEFT
-from tests.test_lock2_persistence import act
+from tests.tabletop_support import table_fight, on_hold, HOLD, LEFT
+from tests.lock2_support import act
 
 
 def grant(engine, actor, speed=30, **data):

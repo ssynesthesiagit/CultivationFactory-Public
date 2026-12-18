@@ -1,0 +1,913 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.unmaking.core_unraveling_execution#lattice_unraveling": {
+   "effects": [
+    {
+     "type": "suppress_area",
+     "check": {
+      "name": "Unmaking Check"
+     },
+     "section": "all",
+     "until": "start_of_your_next_turn",
+     "until_by_5": "end_of_your_next_turn",
+     "on_failure": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
+      }
+     ],
+     "construct": {
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "ruin"
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
+       },
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "STR",
+          "DEX",
+          "CON",
+          "INT",
+          "WIS",
+          "CHA"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "the next strength, dexterity, constitution, intelligence, wisdom or charisma saving throw it makes"
+         },
+         "inside": {
+          "saves": [
+           "STR",
+           "DEX",
+           "CON",
+           "INT",
+           "WIS",
+           "CHA"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next Strength, Dexterity, Constitution, Intelligence, Wisdom or Charisma saving throw it makes",
+        "duration": "until_end_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
+       }
+      ],
+      "on_failure": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "ruin"
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
+       },
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.black_vein_strain",
+        "flat": 1,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
+       }
+      ]
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "square",
+    "size_ft": 5,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:95",
+    "source": "riders-c14"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One visible formation node, ward, talisman effect, barrier, summoned construct, or ongoing non-Secret technique-state"
+   },
+   "text_sha256": "e39db74bb5b09065924a527551dafa8a835a289fc4b935586ee31657ceaff9e5",
+   "coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point",
+   "kind": "talent",
+   "name": "Technique-Closing Point",
+   "aspect_id": "tianxia.aspect.pressure_points",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
+    "line": 101,
+    "end_line": 101,
+    "file_sha256": "e149378af31b8f6b787c40d488d9a3ba4ed29e56a1a0a281b10cb62c1a15476f",
+    "text_sha256": "a17a5ce0c9f20db06253b57775a25d88ead5858ca666b4da4a96e228a6567130"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "You close a Seal through Touch the Point",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "special",
+    "amount": null,
+    "concentration": false,
+    "text": "Until the end of the target's next turn"
+   },
+   "effects": [
+    {
+     "type": "ability_lockout",
+     "applies_to": "target",
+     "pick": "seen",
+     "mode": "choose",
+     "excludes": [
+      "domain",
+      "path"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
+    },
+    {
+     "type": "save",
+     "ability": "con_or_wis",
+     "target_choice": true,
+     "name": "Technique-Closing Point",
+     "choice_text": "On a failed save, {subject} cannot use the chosen ability until the end of its next turn.",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "ability_lockout",
+       "applies_to": "target",
+       "pick": "chosen",
+       "mode": "barred",
+       "duration": "until_end_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "ability_lockout",
+       "applies_to": "target",
+       "pick": "chosen",
+       "mode": "watch",
+       "when": "before",
+       "duration": "until_start_of_your_next_turn",
+       "reuse_text": "it has Disadvantage on the first attack roll of that use",
+       "on_reuse": [
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "the next attack roll",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "Seal, Meridian",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "a17a5ce0c9f20db06253b57775a25d88ead5858ca666b4da4a96e228a6567130"
+  },
+  "tianxia.talent.smoke.core_incense_smothering_arts#smothering_mandate": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.smoke.core_incense_smothering_arts#smothering_mandate",
+   "kind": "talent",
+   "name": "Smothering Mandate",
+   "aspect_id": "tianxia.aspect.smoke",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
+    "line": 92,
+    "end_line": 92,
+    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14",
+    "text_sha256": "c927ffd9a145a169e4b9c3f66996fb871917988aee0e3c8f9f97338c9b4e2da8"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a creature fails its saving throw against Smother the Breath",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Smother the Breath"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "group": "Breath",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Smothering Mandate",
+      "count": 1,
+      "result": "failed its saving throw",
+      "options": [
+       {
+        "label": "Disadvantage on its next Constitution saving throw before the end of its next turn",
+        "effects": [
+         {
+          "roll_target": {
+           "kind": "save",
+           "next": true,
+           "against": [],
+           "abilities": [
+            "CON"
+           ],
+           "preview": {
+            "kind": "save",
+            "group": "the next constitution saving throw"
+           },
+           "inside": {
+            "saves": [
+             "CON"
+            ]
+           }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "con",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "the next Constitution saving throw",
+          "duration": "until_end_of_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:92",
+          "origin": "model_v2"
+         }
+        ]
+       },
+       {
+        "label": "It cannot speak above a whisper until the end of its next turn",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "silenced",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:92"
+         }
+        ]
+       },
+       {
+        "label": "It cannot use this breath or voice technique again until the end of its next turn",
+        "effects": [
+         {
+          "type": "ability_lockout",
+          "applies_to": "target",
+          "pick": "triggering",
+          "mode": "barred",
+          "duration": "until_end_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:92"
+         }
+        ]
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:92"
+     }
+    ]
+   },
+   "text_sha256": "c927ffd9a145a169e4b9c3f66996fb871917988aee0e3c8f9f97338c9b4e2da8",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#flaw_within_the_golden_technique": {
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Faultline Mark",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:126"
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Flaw Within the Golden Technique",
+         "count": 1,
+         "result": "failed its saving throw",
+         "options": [
+          {
+           "label": "Reduce the triggering effect's damage against all targets by 4d8",
+           "effects": [
+            {
+             "type": "damage_modifier",
+             "applies_to": "creatures_in_area",
+             "dice": {
+              "count": 6,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:126",
+             "origin": "model_v2"
+            }
+           ]
+          },
+          {
+           "label": "It cannot use the same feature again until the end of its next turn",
+           "effects": [
+            {
+             "type": "ability_lockout",
+             "applies_to": "target",
+             "pick": "triggering",
+             "mode": "barred",
+             "duration": "until_end_of_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:126"
+            }
+           ]
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:126"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature with a Faultline Mark uses a Domain, Realm Evolution, major forged technique, or other high-cost supernatural feature within 60 feet",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "253b00de0fe9a046dbec0a8ebd8c78e48dcc13ae948a4039f88aaba8962ad262"
+  },
+  "tianxia.talent.dark.eclipse_of_the_black_sun_midnight": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dark.eclipse_of_the_black_sun_midnight",
+   "kind": "talent",
+   "name": "Eclipse of the Black Sun & Midnight",
+   "aspect_id": "tianxia.aspect.dark",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 146,
+    "end_line": 146,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "text_sha256": "963b5a9000816503bba6c03612905ebe6f7eb9da3775959439ab8c6075437016"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Darkness"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [],
+    "add_area_ft": 10545,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:146"
+   },
+   "text_sha256": "b6315e9dc37276cd426661e7120ac295993ba6c1d1d35f94fa439952148672c3",
+   "notes": [
+    "Not typed in this row: Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR) (authority/bible/02_aspects_of_the_dao/15_dark.md:145)."
+   ]
+  },
+  "tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation": {
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "forced_movement",
+       "frightened",
+       "prone"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against being pushed, pulled, knocked prone, disarmed, or frightened by non-secret effects"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against being pushed, pulled, knocked Prone, disarmed, or frightened by non-Secret effects",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:158",
+     "origin": "model_v2"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Consuming Bite deals +5d10 extra damage",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:158",
+     "origin": "model"
+    },
+    {
+     "type": "state",
+     "name": "mountain_felling_axe_body",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:158"
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 10,
+     "attacks": {
+      "group": "axe"
+     },
+     "state": "mountain_felling_axe_body",
+     "label": "Mountain-Felling Axe Body",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:158"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "text_sha256": "f7654c93a3f2977351e63f026651b0c8523099a6064461be793d46ddef6c7b85",
+   "range": null,
+   "area": null,
+   "target": null
+  },
+  "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.death.grave_formation_bone_general_corpse_command",
+   "kind": "talent",
+   "name": "Grave Formation & Bone General *(Corpse, Command)*",
+   "aspect_id": "tianxia.aspect.death",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
+    "line": 23,
+    "end_line": 23,
+    "file_sha256": "296bc7e18c74441938f298cdeaebb39ca6942f0e7b9c2abbac076e97bf71163d",
+    "text_sha256": "78455ee9395d576ceb47aec179fd7aa25ad33a0618526680d5755277a344012b"
+   },
+   "activation": {
+    "economy": "ritual",
+    "trigger": null,
+    "requirement": "You must have enough unused Death Control Limit to maintain the formation, and the remains must be sufficient to support its chosen size.",
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "target": {
+    "text": "A pile of corpses, battlefield remains, ossuary, mass grave, or prepared corpse array"
+   },
+   "duration": {
+    "kind": "hours",
+    "amount": 24,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "f43e58de62915e197078430fa95a6e6709529fb78522f5296fb5e78a1801adb0",
+   "preparation_time": "1 hour",
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Bone General (authority/bible/02_aspects_of_the_dao/16_death.md:112)."
+   ]
+  },
+  "TAL_DEATH_GRAVE_FORMATION_STAT_BLOCK": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DEATH_GRAVE_FORMATION_STAT_BLOCK",
+   "kind": "talent",
+   "name": "Grave Formation Stat Block",
+   "aspect_id": "tianxia.aspect.death",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
+    "line": 52,
+    "end_line": 52,
+    "file_sha256": "296bc7e18c74441938f298cdeaebb39ca6942f0e7b9c2abbac076e97bf71163d",
+    "text_sha256": "58013fb2aed849b113fa69352a68901a08d20638c072e2f1069c787553791dac"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning",
+        "slashing",
+        "necrotic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:52",
+       "origin": "model_v2"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "poison"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:52",
+     "origin": "model_v2"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 12,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:52",
+     "origin": "model"
+    },
+    {
+     "type": "healing",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:52",
+     "origin": "model"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "58013fb2aed849b113fa69352a68901a08d20638c072e2f1069c787553791dac",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead",
+   "kind": "talent",
+   "name": "Legion of the Restless Dead",
+   "aspect_id": "tianxia.aspect.death",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
+    "line": 151,
+    "end_line": 151,
+    "file_sha256": "296bc7e18c74441938f298cdeaebb39ca6942f0e7b9c2abbac076e97bf71163d",
+    "text_sha256": "9445b0eabea2e3b2222cd7167a8894528ffff7aefa24860b14b69644cba17963"
+   },
+   "activation": {
+    "economy": "ritual",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "Battlefield, graveyard, ossuary, tomb complex, or mass-death site"
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 24,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "9445b0eabea2e3b2222cd7167a8894528ffff7aefa24860b14b69644cba17963",
+   "preparation_time": "1 hour"
+  },
+  "tianxia.talent.death.corpse_servant_corpse_command": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.death.corpse_servant_corpse_command",
+   "kind": "talent",
+   "name": "Corpse Servant *(Corpse, Command)*",
+   "aspect_id": "tianxia.aspect.death",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
+    "line": 80,
+    "end_line": 83,
+    "file_sha256": "296bc7e18c74441938f298cdeaebb39ca6942f0e7b9c2abbac076e97bf71163d",
+    "text_sha256": "fac884020b49b11dace61ca0c4aacb5457a9a8ff98525c121283fcf9c16b3266"
+   },
+   "activation": {
+    "economy": "ritual",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "4 CPControl Load: 1"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "target": {
+    "text": "One Common or Notable corpse"
+   },
+   "duration": {
+    "kind": "special",
+    "amount": null,
+    "concentration": false,
+    "text": "Until destroyed or dismissed"
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "fac884020b49b11dace61ca0c4aacb5457a9a8ff98525c121283fcf9c16b3266",
+   "preparation_time": "1 hour"
+  }
+ }
+}

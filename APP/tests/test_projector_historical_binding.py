@@ -98,7 +98,7 @@ def _subpath_event() -> dict:
         "source_evidence": [{
             "source_id": "source.historical-subpath",
             "source_hash": "e" * 64,
-            "source_path": "09_RULES/Indexes/Subpaths/index.json",
+            "source_path": "authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md",
         }],
     }
 

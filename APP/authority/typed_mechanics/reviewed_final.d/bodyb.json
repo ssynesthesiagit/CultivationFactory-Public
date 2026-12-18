@@ -1,0 +1,2314 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#capoeira_spin": {
+   "text_sha256": "46d7311b091a0d3fb1d620fa31f3c8349a90338ba5301b572016d58eaedaabc1",
+   "effects": [
+    {
+     "type": "capoeira_spin",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:58"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you start your turn Prone"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training": {
+   "text_sha256": "b5f6e61e4a824837df5e8f441cab5088f74df944a2a55fe8e43fa861e6920603",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#multiple_motions": {
+   "text_sha256": "36429ecb66c58c95e9605a099537431df8101e9365ce57c6a33fd26985b53226",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When moving"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.athletics.scale_foe_close_quarters_technique": {
+   "text_sha256": "51cf05515651b8f64f65547738c1e3713424840cb8a89a4887127eafa5d5ec3e",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "on": "attacks made against you",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:65"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "notes": [
+    "Not typed in this row: Close Quarters Training (authority/bible/02_aspects_of_the_dao/04_athletics.md:66)."
+   ]
+  },
+  "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
+   "text_sha256": "bb146659f1757a3eddf81425c4c8bf7bb83c859700164f1272e4b605f13dcab8",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Athletics"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "athletics checks made to climb or prevent falling"
+      },
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "Athletics checks made to climb or prevent falling",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:62"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "notes": [
+    "Not typed in this row: Wall Stunt (authority/bible/02_aspects_of_the_dao/04_athletics.md:61)."
+   ]
+  },
+  "TAL_ATHLETICS_THE_STEP_TAKEN_BEFORE_INTENTION": {
+   "text_sha256": "3d727f8f9a00d2724f48ea86b9d0aa54cceeeb87b2e49c04c54cec70223f408e",
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": "2*speed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 30,
+     "expires_on": "END_OF_HOLDER_NEXT_TURN",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
+    }
+   ],
+   "options": [
+    {
+     "label": "Advantage on the Save",
+     "effects": [
+      {
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "against": [],
+        "abilities": [
+         "DEX"
+        ],
+        "preview": {
+         "kind": "save",
+         "group": "the triggering dexterity saving throw"
+        },
+        "inside": {
+         "saves": [
+          "DEX"
+         ]
+        }
+       },
+       "type": "advantage",
+       "applies_to": "self",
+       "roll": "triggering_save",
+       "on": "the triggering Dexterity saving throw",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
+      }
+     ]
+    },
+    {
+     "label": "Disadvantage on the Attack",
+     "effects": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "attacker",
+       "roll": "triggering_attack",
+       "on": "the triggering attack roll",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "use_limit": "text:once per week",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 17
+  },
+  "tianxia.talent.athletics.unbroken_pursuit_motion": {
+   "text_sha256": "d66a5486688fb30b8e0552283d319a020a124c6884fdedd5e0e168820c4c8392",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature within your Speed moves willingly",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "moved"
+    }
+   },
+   "range_scale": "speed",
+   "subject_relation": "any",
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "toward",
+     "distance_ft": "speed",
+     "no_opportunity_attacks": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:128"
+    }
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 10
+  },
+  "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#unwilling_boost": {
+   "text_sha256": "3557bf5d73ee8e32c376b820d57ad00a0395d328830365296350fe46884b55ea",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:78"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#whirlwind_flip": {
+   "text_sha256": "36429ecb66c58c95e9605a099537431df8101e9365ce57c6a33fd26985b53226",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "regain_focus",
+     "applies_to": "self",
+     "on": "successful Tumble check against a hostile creature",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:74"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Whenever you succeed on a Tumble check against a hostile creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#sudden_flank": {
+   "text_sha256": "9f396d940716a49636c69088b988d240adb18444a34455c4f4942d22e6b89ad5",
+   "modifier": null,
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "next attack against the hostile creature you successfully Tumble through",
+     "expires_on": "END_OF_CURRENT_TURN",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:53"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you successfully Tumble through a hostile creature's space"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#circular_throw": {
+   "text_sha256": "37eb2d6c4e936a83689af0b01ad4337873dcb999f45aff62cf962a32fe72ffd0",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "Response",
+    "precondition": "against a creature within reach",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
+       }
+      ]
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds against a creature within reach"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.draw_past_redirection": {
+   "text_sha256": "cd1067a9bd746e94f4f994205996eb705bf160689c4b69d4a2c75659d52a77e9",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "Response",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:45",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "toward",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:45"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   "effects": [],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_FLOWING_RIVER_LOW_RIVER_STANCE": {
+   "text_sha256": "10ee23b5d28b404bb07cbba68deaee86fd2fa0488cdfa931cf3e81e22ad1a00e",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "While Prone",
+    "effects": []
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#river_crossing_step": {
+   "text_sha256": "ddf42eb19f206f8392619aee10d9e8778136eaa1104e189d6efe42a856976a7f",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Footwork",
+    "precondition": "",
+    "effects": []
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Flowing Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Flowing Response lets you move"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_FLOWING_RIVER_WATER_WEARS_STONE": {
+   "text_sha256": "fdfd54e1bca609b8d95bfacad41b54f54f046b4ec87560c85ad0b52559ee3297",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "Response",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:50"
+     }
+    ]
+   },
+   "effects": [],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Your Flowing Response succeeds"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#wave_breaker": {
+   "text_sha256": "3cb030bbb160eb96d5947b39077b166985dc2fe177473d3658d4567dac1415f2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response",
+     "Yield Against an Attack"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Response",
+    "precondition": "a creature you can see makes a ranged weapon attack against you",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:73"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Flowing Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "a creature you can see makes a ranged weapon attack against you"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_FLOWING_RIVER_TURNING_GUARD": {
+   "effects": [
+    {
+     "type": "river_second_pass",
+     "kind": "turning_guard"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "text_sha256": "8cd922cc823b171e218c27d74da6e337841b46ea36b27944a2598fceddccfd1d",
+   "modifier": null,
+   "options": [],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
+   "text_sha256": "37eb2d6c4e936a83689af0b01ad4337873dcb999f45aff62cf962a32fe72ffd0",
+   "modifier": {
+    "effects": [
+     {
+      "ability": "STR_OR_DEX",
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
+      "on_fail": [
+       {
+        "count": 1,
+        "id": "return_the_grip",
+        "label": "Return the Grip after a failed save",
+        "options": [
+         {
+          "effects": [
+           {
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 10,
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
+            "type": "forced_movement"
+           }
+          ],
+          "id": "push",
+          "label": "Push 10 feet"
+         },
+         {
+          "effects": [
+           {
+            "applies_to": "target",
+            "condition": "prone",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
+            "type": "condition"
+           }
+          ],
+          "id": "prone",
+          "label": "Knock Prone"
+         },
+         {
+          "effects": [
+           {
+            "applies_to": "target",
+            "condition": "grappled",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
+            "expires_on": "START_OF_SELF_NEXT_TURN",
+            "grappling_part": true,
+            "type": "condition"
+           }
+          ],
+          "id": "grapple",
+          "label": "Grapple"
+         }
+        ],
+        "type": "rider_menu"
+       }
+      ],
+      "on_success": [
+       {
+        "applies_to": "target",
+        "condition": "reaction_denied",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
+        "type": "condition"
+       }
+      ],
+      "type": "save"
+     }
+    ],
+    "group": "Response",
+    "limit": "none",
+    "optional": false,
+    "precondition": "against a Grapple or Shove attempt",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "when": "success"
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Our Flow Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds against a Grapple or Shove attempt"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWING_RIVER_TURN_THE_FOOT": {
+   "text_sha256": "d233c53df47b1167b840e538259f2a01bba9d460f6bcf4bb50a6528a8f6a7c7f",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "Response",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:49",
+      "on_fail": [
+       {
+        "type": "rider_menu",
+        "id": "turn_the_foot",
+        "count": 1,
+        "label": "Turn the Foot after a failed save",
+        "options": [
+         {
+          "id": "slow",
+          "label": "Speed -10 feet",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:49"
+           }
+          ]
+         },
+         {
+          "id": "oa",
+          "label": "Disadvantage on its next Opportunity Attack",
+          "effects": [
+           {
+            "roll_target": {
+             "kind": "opportunity_attack",
+             "next": true
+            },
+            "type": "disadvantage",
+            "on": "the next Opportunity Attack it makes",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:49"
+           }
+          ]
+         },
+         {
+          "id": "prone",
+          "label": "Prone (if it moved 10+ feet)",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "if_moved_ft": 10,
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:49"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#soft_body_hard_floor": {
+   "effects": [
+    {
+     "type": "rider_menu",
+     "id": "soft_floor",
+     "count": 1,
+     "options": [
+      {
+       "id": "speed",
+       "label": "Speed becomes 0",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      },
+      {
+       "id": "dash",
+       "label": "Cannot take Dash",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "no_dash",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      },
+      {
+       "id": "stand",
+       "label": "Cannot stand from Prone",
+       "effects": [
+        {
+         "type": "cannot_stand",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "label": "Soft Body, Hard Floor: cannot stand until your next turn starts"
+        }
+       ]
+      }
+     ],
+     "label": "Soft Body, Hard Floor after a failed Response saving throw",
+     "final_save": true
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_save",
+    "when": "failed_save",
+    "optional": false,
+    "limit": "none",
+    "group": "Response",
+    "precondition": "When a foe fails any Response save",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "text_sha256": "f00d499530dceaf3b93f3b88791b3777772d695e04e3896460b823bcc74c914c",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp": {
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "effects": [
+     {
+      "applies_to": "self",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
+      "flat": 5,
+      "type": "speed"
+     },
+     {
+      "applies_to": "self",
+      "deferred": true,
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
+      "formula": "pb",
+      "on_hit_bonus": {
+       "attach_to_attack": true,
+       "bound": false,
+       "clause": " with an approved weapon, unarmed strike, or natural weapon",
+       "limit": "once_per_turn",
+       "named": false,
+       "trigger": "hit"
+      },
+      "once_per_turn": "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp",
+      "type": "extra_damage"
+     },
+     {
+      "applies_to": "ally",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "flat": 5,
+      "type": "speed"
+     }
+    ],
+    "group": "Cadence",
+    "limit": "none",
+    "optional": true,
+    "precondition": "When you Keep the Measure through breath, footwork, chant, weapon impacts, drum, bell, or another approved martial method",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "bodyb 2026-09-29",
+    "targets": [
+     "Keep the Measure"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "06311c1380c7243c7ea728327a4d7e44c12005441b59d2cacc83aa55ea3619d6"
+  },
+  "tianxia.talent.music.bell_of_warning": {
+   "text_sha256": "5d990e12fc5094b57589fe1c4c70f7a72b090ff195a4b61d3da5cb50cbd715ec",
+   "cost": [],
+   "effects": [],
+   "options": null,
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When Initiative is rolled",
+    "trigger_events": [
+     {
+      "kind": "initiative"
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "requires_hearing": false
+  },
+  "tianxia.talent.music.core_concertos_heart_sound_palace#bell_that_reveals_false_notes": {
+   "text_sha256": "afd250b379c4ed913f877e5d2975c74437319bb9dfa931657c8e7e607ee1f7ae",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "concentration",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 30,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:94"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "ally",
+     "on": "checks to notice disguised voices, false commands, illusory sounds, supernatural music, hidden speakers, possession speaking through a host, concealed listeners, or emotional manipulation carried by sound",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:94"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "shape": "emanation",
+    "size_ft": 30
+   }
+  },
+  "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "music_distracted",
+       "applies_to": "target",
+       "duration": "concentration",
+       "speed_delta": -10,
+       "rule": {
+        "no_reactions": true,
+        "check_mode": {
+         "Perception": "DISADVANTAGE"
+        }
+       },
+       "repeat_save": {
+        "ability": "WIS",
+        "timing": "END_OF_TURN"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "reaction_denied",
+       "expires_on": "START_OF_SELF_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:51"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:51"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "concentration",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "a4496791ceeb8fbf8105defdf879ef746909b520111d34a7fa8c35d787de8c23",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath": {
+   "effects": [],
+   "options": [
+    {
+     "label": "No Reactions",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           10,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "reaction_denied",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           10,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+      }
+     ]
+    },
+    {
+     "label": "Speed 0",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           10,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93",
+         "becomes": 0
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           10,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+      }
+     ]
+    },
+    {
+     "label": "Disadvantage on Concentration",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           10,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        },
+        {
+         "roll_target": {
+          "kind": "concentration",
+          "next": true,
+          "preview": {
+           "kind": "save",
+           "group": "the next concentration saving throw before the end of its next turn"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "the next Concentration saving throw before the end of its next turn",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           10,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:93"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "a5c0fd6b2fbd8281ea43bccf532be069c8292e7c7b5b28f9d93455773f03d8a5",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.court_of_resonant_measure_domain": {
+   "text_sha256": "7f6cf7bd4b757067793faaaf3fee7bfba1dc70216aeefcb8c268c955b48f9a26",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [],
+   "options": [
+    {
+     "label": "Harmonious Court",
+     "effects": [
+      {
+       "type": "zone",
+       "distance_ft": 30,
+       "duration": "concentration",
+       "follows_owner": true,
+       "inside": [
+        {
+         "id": "harmonious",
+         "who": "ally",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "charmed",
+            "frightened"
+           ]
+          },
+          "music_ac": 1,
+          "music_speed": 10
+         }
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81"
+      }
+     ]
+    },
+    {
+     "label": "Dissonant Court",
+     "effects": [
+      {
+       "type": "zone",
+       "distance_ft": 30,
+       "duration": "concentration",
+       "follows_owner": true,
+       "difficult": true,
+       "inside": [
+        {
+         "id": "dissonant",
+         "who": "hostile",
+         "rule": {
+          "no_reactions": true,
+          "concentration_mode": "DISADVANTAGE"
+         }
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Dissonant Court",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81",
+           "on_fail": [
+            {
+             "roll_target": {
+              "kind": "attack",
+              "preview": {
+               "kind": "attack",
+               "group": "attack"
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "its next attack roll",
+             "expires_on": "START_OF_SELF_NEXT_TURN",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "centered_on_self": true
+   }
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony": {
+   "effects": [],
+   "options": [
+    {
+     "label": "Disadvantage on Concentration",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "roll_target": {
+          "kind": "concentration",
+          "next": true,
+          "preview": {
+           "kind": "save",
+           "group": "its next concentration saving throw"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next Concentration saving throw",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+      }
+     ]
+    },
+    {
+     "label": "No Reactions",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "reaction_denied",
+         "expires_on": "START_OF_SELF_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+      }
+     ]
+    },
+    {
+     "label": "Speed -10",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "expires_on": "START_OF_SELF_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "05ab29927438ed96ecc0c899a8a8541662510b7be3675869a5b60dc1867576a6"
+  },
+  "tianxia.talent.music.dissonant_note_action_60_ft_1_cp": {
+   "text_sha256": "0f8c2275946c53a073d72439631f69994ab568a062787fc5b7392309ecd17c2c",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         2,
+         6
+        ],
+        [
+         11,
+         16,
+         4,
+         6
+        ],
+        [
+         17,
+         20,
+         6,
+         6
+        ]
+       ],
+       "damage_types": [
+        "psychic"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+      },
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "the next attack roll",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         2,
+         6
+        ],
+        [
+         11,
+         16,
+         4,
+         6
+        ],
+        [
+         17,
+         20,
+         6,
+         6
+        ]
+       ],
+       "damage_types": [
+        "psychic"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer": {
+   "text_sha256": "7eb36d5dd7e06482030953c96d0796e46111a804cc969761524a24074a3e5818",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "concentration",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   }
+  },
+  "tianxia.talent.music.harmonizing_breath_action_or_short_rest": {
+   "text_sha256": "ec7ed59e9ab4bfdceff9129478b082c5f18e0deb321a147466109596da75a26d",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "formula": "pb",
+     "flat": 0,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
+    }
+   ],
+   "options": [
+    {
+     "label": "End Frightened",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "frightened",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
+      }
+     ]
+    },
+    {
+     "label": "End Charmed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "charmed",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
+      }
+     ]
+    },
+    {
+     "label": "Temporary HP",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "formula": "double_pb",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:52"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.music.mocking_rhythm_reaction_when_enemy_within_60_ft_misses_or_fails_a_check_1_cp": {
+   "text_sha256": "aa36183e511524f4027d3685184709a23327c579802c6149bd30152fa16351b4",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "the first attack roll it makes against a creature other than you",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:55"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:55"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "MUSIC_BASE_OPENING_PHRASE": {
+   "text_sha256": "14dc7ec2033b49184b2f9bb65ce0d0530aa0ee84be0acee4a221cd833d94dbf6",
+   "effects": [],
+   "options": [
+    {
+     "label": "Bonus Speed",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "ally",
+       "flat": 5,
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
+      }
+     ]
+    },
+    {
+     "label": "Temporary HP",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "formula": "pb",
+       "flat": 0,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
+      }
+     ]
+    },
+    {
+     "label": "Save vs Charmed/Frightened",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "ally",
+       "roll": "save",
+       "amount": "pb",
+       "consume": "next",
+       "against": [
+        "charmed",
+        "frightened"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
+      }
+     ]
+    },
+    {
+     "label": "Concentration Save",
+     "effects": [
+      {
+       "type": "music_opening_save",
+       "applies_to": "ally",
+       "concentration": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One willing creature that can perceive your Measure"
+   },
+   "automation_coverage": "FULL"
+  },
+  "MUSIC_BASE_RESONANT_NOTE": {
+   "text_sha256": "b3be9064fc5ebb08185ad9f47ed22194eb6a551f52359acf7a7da551c249e832",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "thunder",
+        "psychic"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:33"
+      }
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:33"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature or unattended object that can be reached by your sound, rhythm, or spiritual resonance"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
+   "effects": [],
+   "options": [
+    {
+     "label": "Prevent Invisibility",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "deny_invisible",
+         "applies_to": "target",
+         "condition": "invisible",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "reaction_denied",
+         "expires_on": "START_OF_SELF_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+      }
+     ]
+    },
+    {
+     "label": "Disadvantage on Next Attack",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "expires_on": "CONCENTRATION_END",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "reaction_denied",
+         "expires_on": "START_OF_SELF_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "95bbc24f57d137e274997d1864cfb46a1f1762e7ebf9d386bdd67e7cf3a56144"
+  },
+  "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
+   "effects": [
+    {
+     "type": "menu",
+     "id": "music_symphony",
+     "name": "Symphony of Heaven and Earth",
+     "label": "Choose two movements when activating the Symphony",
+     "count": 2,
+     "options": [
+      "Movement of War",
+      "Movement of Mercy",
+      "Movement of Ruin",
+      "Movement of Silence",
+      "Movement of Courage"
+     ],
+     "default": [
+      "Movement of War",
+      "Movement of Ruin"
+     ],
+     "cast_only": true
+    },
+    {
+     "type": "zone",
+     "distance_ft": 60,
+     "follows_owner": true,
+     "inside": [],
+     "menu_parts": [
+      {
+       "menu": "music_symphony",
+       "option": "Movement of War",
+       "inside": [
+        {
+         "id": "war",
+         "who": "ally",
+         "rule": {
+          "music_weapon_attack": 2,
+          "music_speed": 10,
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Mercy",
+       "inside": [
+        {
+         "id": "mercy",
+         "who": "ally",
+         "rule": {}
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Ruin",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Movement of Ruin",
+         "effects": [
+          {
+           "type": "save",
+           "recipient_text": "When an enemy starts its turn inside, it makes a Constitution saving throw.",
+           "applies_to": "enemies_in_area",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "damage_types": [
+              "thunder",
+              "psychic"
+             ],
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:102"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Silence",
+       "inside": [
+        {
+         "id": "silence",
+         "who": "hostile",
+         "rule": {
+          "no_reactions": true,
+          "concentration_mode": "DISADVANTAGE"
+         }
+        }
+       ]
+      },
+      {
+       "menu": "music_symphony",
+       "option": "Movement of Courage",
+       "inside": [
+        {
+         "id": "courage",
+         "who": "ally",
+         "rule": {
+          "condition_immunities": [
+           "charmed",
+           "frightened"
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:102"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "30c29f16f00d0b7664b0f229606b08406474d28f066ef08adc1389f07caad8af",
+   "name": "Symphony of Heaven and Earth *(Court Maestro Apex — Grounded)*"
+  },
+  "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
+   "text_sha256": "ea90add858c2c180d4b07cd04537e14b2af5ae9c62830e96eb0d4ae32c55ec08",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "creatures_in_area",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:69",
+     "flat": 0,
+     "formula": "none",
+     "on": "ranged attacks that pass through at least two of its cubes if the attacker relies on sight",
+     "origin": "model",
+     "roll_target": null,
+     "type": "disadvantage"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "attacker",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:69",
+      "flat": 0,
+      "formula": "none",
+      "on": "ranged attacks that pass through at least two of its cubes",
+      "origin": "model_v2",
+      "roll_target": null,
+      "type": "disadvantage"
+     }
+    ],
+    "group": "Veil",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Smoke Veil"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Smoke Veil",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you create Smoke Veil"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
+   "text_sha256": "a1c9c07048e005edd0b654b39040d627f795f8ac4235255784357c9471da134e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -25,16 +25,16 @@ ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.selfally"
 AUTH = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
 
-COAGULATE = ("BLOOD_BASE_COAGULATE", "tianxia.sphere.blood")
-DEEP_ROOT = ("TAL_EARTH_DEEP_ROOT_STANCE", "tianxia.sphere.earth")
-DEMON_EMPEROR = ("TAL_DAEMONIC_CULTIVATION_DEMON_EMPEROR_INCARNATION", "tianxia.sphere.daemonic_cultivation")
-RADIANT_AEGIS = ("tianxia.talent.radiance.radiant_aegis_of_the_heart", "tianxia.sphere.radiance")
+COAGULATE = ("BLOOD_BASE_COAGULATE", "tianxia.aspect.blood")
+DEEP_ROOT = ("tianxia.talent.earth.deep_root_stance_body_bonus_action", "tianxia.aspect.earth")
+DEMON_EMPEROR = ("tianxia.talent.daemonic_cultivation.demon_emperor_incarnation_sovereign_form", "tianxia.aspect.daemonic_cultivation")
+RADIANT_AEGIS = ("tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart", "tianxia.aspect.radiance")
 
 
 def _bundle(pair, *, cl=10):
-    talent, sphere = pair
+    talent, aspect = pair
     sheet = {**SHEET, "identity": {**SHEET["identity"], "cultivation_level": cl}, "equipment": [],
-             "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": [talent]}}
+             "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent]}}
     return compile_character(sheet, actor_id=ME)
 
 
@@ -82,8 +82,8 @@ def _cast(pair, name, *, cl=10):
 # ---------------------------------------------------------------- bug 3: what an ability is aimed at
 @pytest.mark.parametrize("key", [
     DEEP_ROOT[0], DEMON_EMPEROR[0],
-    "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk", "tianxia.talent.gravity.moon_weight_incarnation",
-    "TAL_UNMAKING_FOURTH_RUIN_FORM_BLACK_VEIN_BODY"])  # the last one's row is damage to "the attacker": a retaliation, not an aim
+    "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk", "tianxia.talent.gravity.moon_weight_incarnation_sovereign_form",
+    "tianxia.talent.unmaking.third_fourth_ruin_forms#fourth_ruin_form_black_vein_body"])  # the last one's row is damage to "the attacker": a retaliation, not an aim
 def test_a_self_stance_is_a_self_form(key):
     assert _target_kind(AUTH[key]) == ("SELF", None)
 
@@ -91,9 +91,9 @@ def test_a_self_stance_is_a_self_form(key):
 def test_the_creature_of_your_choice_is_still_aimed_at():
     # The speed/terrain stance targets its user. Its plug-in separately asks
     # which creature's Opportunity Attacks this movement ignores.
-    assert _target_kind(AUTH["TAL_MAGMA_FURNACE_STEP"]) == ("SELF", None)
+    assert _target_kind(AUTH["tianxia.talent.magma.furnace_step_bonus_action_1_cp"]) == ("SELF", None)
     assert any(row.get('type') == 'magma_furnace_step'
-               for row in AUTH["TAL_MAGMA_FURNACE_STEP"]['effects'])
+               for row in AUTH["tianxia.talent.magma.furnace_step_bonus_action_1_cp"]['effects'])
 
 
 def test_an_ally_buff_is_an_ally_form_at_its_printed_range():
@@ -103,7 +103,9 @@ def test_an_ally_buff_is_an_ally_form_at_its_printed_range():
 
 def test_abilities_that_reach_a_foe_stay_hostile_forms():
     # Formation-Extinguishing Edict targets a formation node or construct, not a creature (Lightning review; objects system).
-    assert _target_kind(AUTH["TAL_LIGHTNING_CHAIN_BOLT"]) == ("HOSTILE_ENTITY", 90)
+    assert _target_kind(AUTH["tianxia.talent.lightning.current_beyond_the_skin_chain_bolt"]) == ("HOSTILE_ENTITY", 90)
+    # Heavenly Needle Sutra: up to PB enemies, each a Dexterity save held inside an extra_targets wrapper.
+    assert _target_kind(AUTH["tianxia.talent.metal.heavenly_needle_sutra"]) == ("HOSTILE_ENTITY", 90)
 
 
 def test_which_rows_make_an_ability_hostile():
@@ -129,6 +131,11 @@ def test_which_rows_make_an_ability_hostile():
     # no reach: the same benefit is a self form
     assert kind(gain, rng=None) == ("SELF", None)
     assert kind({"type": "condition", "applies_to": "creatures_in_area", "condition": "frightened"}, rng=None) == ("SELF", None)
+    # an extra_targets wrapper lands on nobody itself: a hostile pool is aimed at a foe whatever its nested rows are typed
+    assert kind({"type": "extra_targets", "who": "hostile", "effects": [{"type": "save", "ability": "dex"}]}) == ("HOSTILE_ENTITY", 30)
+    assert kind({"type": "extra_targets", "who": "hostile", "effects": [{"type": "temp_hp", "applies_to": "target"}]}) == ("HOSTILE_ENTITY", 30)
+    assert kind({"type": "extra_targets", "who": "ally", "effects": [{"type": "save", "ability": "dex"}]}) == ("ALLY_OR_SELF", 30)
+    assert kind({"type": "extra_targets", "effects": [{"type": "save", "ability": "dex"}]}) == ("ALLY_OR_SELF", 30)
 
 
 def test_stances_are_offered_and_cast_with_no_foe_within_reach():
@@ -138,7 +145,7 @@ def test_stances_are_offered_and_cast_with_no_foe_within_reach():
         engine, events = _cast(pair, name)
         foe = engine.state.actors[AN]
         # the buff lands on the caster; the foe was neither knocked prone nor forced to save (Deep Root Stance put Prone on
-        # a foe, Demon Emperor Incarnation forced a DC 17 Wisdom save on one)
+        # a foe; Demon Emperor Incarnation prints no save on a foe)
         assert not foe.conditions, (name, [c.condition_id for c in foe.conditions.values()])
         assert not [e for e in events if e.event_type in {"SAVE_ROLLED", "DAMAGE_COMMITTED"}], name
         assert any(e.event_type in {"CONDITION_APPLIED", "MODIFIER_APPLIED"} and e.target_ids == (ME,) for e in events), name
@@ -172,7 +179,11 @@ def test_a_stance_cast_with_no_movement_left_takes_effect():
     events = engine.events[before:]
     assert me.movement_remaining_ft == 0
     assert any(e.event_type == "CONDITION_APPLIED" and e.target_ids == (ME,) for e in events)
-    assert any(e.event_type == "GM_RIDER" and "forced movement" in str(e.payload.get("rider")) for e in events)
+    # Bible 02_aspects_of_the_dao/22_earth.md:52: "reduce forced movement by **5 feet**" until your next turn.
+    # The forced-movement clause is typed data now (MOVEPERM1), not a GM rider, so it
+    # reads 15 -> 10 through on_forced_movement instead of a rider event.
+    from combat import typed_reactions
+    assert typed_reactions.on_forced_movement(engine, me, None, 15) == 10
 
 
 # ---------------------------------------------------------------- bug 4: a cast on the caster reaches the caster
@@ -329,7 +340,7 @@ def test_bell_strike_keeps_its_attack_when_it_no_longer_carries_a_hit_point_mark
     assert not mechanic.get("options")
     attack = mechanic["effects"][0]
     assert attack["type"] == "attack"
-    # rider lane C7 (Iron Shirt): the hit's "choose one" is an asked menu (path_results) of the printed results
+    # rider lane C7 (Iron Shirt): the hit's "choose one" is an asked menu (choose_effects, RIDERRET13) of the printed results
     [menu] = attack["on_hit"]
-    assert menu["type"] == "path_results"
+    assert menu["type"] == "choose_effects"
     assert {row["type"] for option in menu["options"] for row in option["effects"]} >= {"forced_movement", "reaction_denied", "temp_hp"}

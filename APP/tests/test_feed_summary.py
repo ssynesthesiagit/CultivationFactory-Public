@@ -143,8 +143,7 @@ def _talent_events():
 
 
 def test_talents_and_reactions_say_what_happened_and_who_caused_it():
-    """FEEDSUMMARY1F1 (owner 2026-11-13: "i need to see how much is communicated"; "we need to avoid large blocks of
-    text"): damage and named conditions keep their causes when the headline does not name them, and the summary
+    """FEEDSUMMARY1F1: damage and named conditions keep their causes when the headline does not name them, and the summary
     reports what changed, not what was offered or how a rule works. The reminders and reactions are still in detail."""
     events, rolls = _talent_events()
     rows = _feed(events, rolls, TALENT_NAMES, TALENT_DEFS)

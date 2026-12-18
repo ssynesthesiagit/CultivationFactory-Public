@@ -20,7 +20,7 @@ import pytest
 from combat import journal_feed
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from tests.test_lock2_persistence import ROOT, act, table_match
+from tests.lock2_support import ROOT, act, table_match
 
 
 def full_parse(match_dir: Path, after: int) -> tuple[list[dict], list[dict], int, int]:

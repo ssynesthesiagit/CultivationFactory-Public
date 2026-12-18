@@ -50,6 +50,25 @@ export function ruleTerrainEntriesAt(rows, x, y, floorStyle) {
   return found;
 }
 
+// Map features (combat/tabletop.py _features): one authored shape each, a band with round ends and joins or a
+// closed outline, in squares. traceFeature fills it opaque, widened by `grow`; featureBox is the squares it touches.
+// Which squares count is the server's rule (feature_coverage); nothing here decides it.
+export function traceFeature(pen, feature, grow = 0) {
+  pen.lineCap = pen.lineJoin = "round";
+  pen.fillStyle = pen.strokeStyle = "#000";
+  pen.beginPath();
+  (feature.path || feature.area).forEach(([x, y], index) => index ? pen.lineTo(x, y) : pen.moveTo(x, y));
+  if (feature.area) { pen.closePath(); pen.fill(); }
+  if (feature.path || grow) { pen.lineWidth = (feature.width || 0) + 2 * grow; pen.stroke(); }
+}
+
+export function featureBox(feature, width, height) {
+  const points = feature.path || feature.area, pad = (feature.width || 0) / 2 + 0.1;
+  const xs = points.map(point => point[0]), ys = points.map(point => point[1]);
+  return {x0: Math.max(0, Math.floor(Math.min(...xs) - pad)), x1: Math.min(width, Math.ceil(Math.max(...xs) + pad)),
+          y0: Math.max(0, Math.floor(Math.min(...ys) - pad)), y1: Math.min(height, Math.ceil(Math.max(...ys) + pad))};
+}
+
 export function ruleTerrainTransform(x, y) {
   return `translate(${x} ${y}) scale(${1 / CELL})`;
 }
@@ -124,8 +143,8 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   viewport.classList.add("tt-viewport");
   const board = el("div", "tt-board", viewport);
   const bg = el("div", "tt-bg", board);
-  const floor = el("canvas", "tt-bg-floor", bg);  // built-in painted floor (textures.js)
   const bgImage = el("img", "tt-bg-image", bg);
+  const floor = el("canvas", "tt-bg-floor", bg);  // painted floor or transparent feature overlay
   bgImage.alt = "";
   bgImage.decoding = "async";
   // Zones (owner 2026-09-27) sit in three bands: the material painted on the ground (under the
@@ -257,6 +276,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         seen.add(x + "," + y);
         const key = x + "," + y;
         ruleTerrainAt.set(key, ruleTerrainEntriesAt(indexedRows, x, y, map.background?.style));
+        if (row.from_features && !rulesOverlay) return;  // its feature is drawn as a shape (below and the floor)
         const node = svg("g", {transform: ruleTerrainTransform(x, y)}, terrainSvg);
         node.innerHTML = terrainCellMarkup(type, terrainLook({...row, type}, map.background?.style), rulesOverlay, 1 + Math.abs((x * 73856093) ^ (y * 19349663)) % 997, row.rotation);
       };
@@ -266,6 +286,24 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         if (!explicit.get(type).has(x + "," + y)) paint(cell);
       }
     }
+    // A feature's area look (water debris, roots, rubble) is scattered inside its own shape, never one per square.
+    const features = map.features || [];
+    if (!rulesOverlay) features.forEach((feature, index) => {
+      if (!feature.look || !feature.terrain) return;
+      const id = `${roofPrefix}-feature-${index}`, {x0, x1, y0, y1} = featureBox(feature, map.width, map.height);
+      const mask = svg("mask", {id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: map.width, height: map.height}, terrainSvg);
+      // The shape in white; every later feature (a boardwalk on top) in black, so no piece lies on it.
+      features.slice(index).forEach((shape, later) => svg(shape.area ? "polygon" : "polyline", {points: (shape.path || shape.area).join(" "),
+        fill: shape.area ? (later ? "#000" : "#fff") : "none", stroke: later ? "#000" : "#fff", "stroke-width": shape.width || 0,
+        "stroke-linecap": "round", "stroke-linejoin": "round"}, mask));
+      const group = svg("g", {mask: `url(#${id})`}, terrainSvg);
+      for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
+        const seed = 1 + Math.abs((x * 73856093) ^ (y * 19349663)) % 997;
+        if (seed % 3) continue;  // sparse: about one piece in three squares
+        svg("g", {transform: `translate(${x + (seed % 7) / 10 - 0.2} ${y + (seed % 5) / 10 - 0.1}) scale(${0.6 / CELL})`}, group)
+          .innerHTML = terrainCellMarkup(feature.terrain, terrainLook(feature), false, seed);
+      }
+    });
   }
 
   function applyView() {
@@ -304,14 +342,37 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     const display = map.display || {};
     const detail = display.detail ?? 1;
     const background = map.background || {};
-    const floors = (map.floors || []).filter(row => row && row.style && (row.cells || []).length);
+    // A feature's floor cells are rules and hover text only: the feature draws its own shape below.
+    const floors = (map.floors || []).filter(row => row && row.style && (row.cells || []).length && !row.from_features);
+    const features = map.features || [];
     // REMEMBERART review (finding 2): rebuilt every setMap call, independent of whether the procedural canvas
     // is repainted below -- a plain background with its patches removed must stop reporting them (floorAt).
     floorStyleGrid.clear();
     for (const row of floors) for (const [x, y] of row.cells) floorStyleGrid.set(`${x},${y}`, row.style);
     const blend = Math.max(0, Math.min(1, Number(display.blend) || 0));
     const plainPalette = background.style === 'plain' ? plainGroundPalette(bg, detail) : null;
-    const floorKey = background.url ? "" : `${background.style || "flagstone"}:${background.seed || 1}:${width}x${height}:${blend}:${JSON.stringify(floors)}:${JSON.stringify(plainPalette)}`;
+    const drawFeatures = (context, pps) => {
+      // Each feature as authored, in order (a later one lies on top): a thin dark rim, then its floor's texture,
+      // so a square it only partly covers shows the shape crossing it.
+      const shape = document.createElement("canvas");
+      if (features.length) { shape.width = floor.width; shape.height = floor.height; }
+      const pen = shape.getContext("2d");
+      for (const feature of features) {
+        for (const [grow, fill] of [[0.07, "rgba(24, 22, 14, 0.55)"], [0, paintFloor(feature.floor, background.seed || 1, width, height, {patch: true})]]) {
+          pen.globalCompositeOperation = "source-over";
+          pen.setTransform(1, 0, 0, 1, 0, 0);
+          pen.clearRect(0, 0, shape.width, shape.height);
+          pen.setTransform(pps, 0, 0, pps, 0, 0);
+          traceFeature(pen, feature, grow);
+          pen.setTransform(1, 0, 0, 1, 0, 0);
+          pen.globalCompositeOperation = "source-in";
+          if (typeof fill === "string") { pen.fillStyle = fill; pen.fillRect(0, 0, shape.width, shape.height); }
+          else pen.drawImage(fill, 0, 0, shape.width, shape.height);
+          context.drawImage(shape, 0, 0);
+        }
+      }
+    };
+    const floorKey = background.url ? "" : `${background.style || "flagstone"}:${background.seed || 1}:${width}x${height}:${blend}:${JSON.stringify(floors)}:${JSON.stringify(features)}:${JSON.stringify(plainPalette)}`;
     if (background.url) {
       const requestedUrl = background.url;
       bgImage.onload = () => {
@@ -323,8 +384,17 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       if (bgImage.getAttribute("src") !== background.url) bgImage.src = background.url;
       bgImage.hidden = false;
       bgImage.style.objectFit = background.fit === "stretch" ? "fill" : "cover";
-      floor.hidden = true;
-      inexactFloorCells = new Set(); // no procedural floor at all; floorRecordAt captures from bgImage instead
+      floor.hidden = !features.length;
+      const overlayKey = `upload:${width}x${height}:${background.seed || 1}:${JSON.stringify(features)}`;
+      if (features.length && floor.dataset.key !== overlayKey) {
+        const pps = Math.max(10, Math.min(36, Math.floor(1500 / Math.max(width, height))));
+        floor.width = width * pps;
+        floor.height = height * pps;
+        drawFeatures(floor.getContext("2d"), pps);
+        floor.dataset.key = overlayKey;
+      }
+      backgroundComposed = null;
+      inexactFloorCells = new Set(); // uploaded ground is captured as a composition
     } else {
       bgImage.hidden = true;
       bgImage.onload = null;
@@ -370,7 +440,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         for (const [x, y] of row.cells) {
           if (isFullyCrisp(x, y)) continue;
           const sides = crispSides.get(`${x},${y}`) || {};
-          // The painter clips each blurred cell to growth < one square on its
+          // The painter clips each cell's growth to < one square on its
           // soft sides, then punches artificial destinations, including corners.
           for (let dy = sides.top ? 0 : -1; dy <= (sides.bottom ? 0 : 1); dy++) {
             for (let dx = sides.left ? 0 : -1; dx <= (sides.right ? 0 : 1); dx++) {
@@ -378,6 +448,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
             }
           }
         }
+      }
+      for (const feature of features) {  // a shape crosses these squares, so capture what is on screen
+        const {x0, x1, y0, y1} = featureBox(feature, width, height);
+        for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) inexactFloorCells.add(`${x},${y}`);
       }
       if (!floor.hidden && floor.dataset.key !== floorKey) {
         const ppsPlain = Math.max(10, Math.min(36, Math.floor(1500 / Math.max(width, height))));
@@ -417,7 +491,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
           for (const [x, y] of hard) context.drawImage(patch, x * pps, y * pps, pps, pps, x * pps, y * pps, pps, pps);
           const soft = row.cells.filter(([x, y]) => !isFullyCrisp(x, y));
           if (!soft.length) continue;
-          // Each soft cell blends only on its non-crisp sides: clip the blurred fill to a rect grown on the soft
+          // Each soft cell blends only on its non-crisp sides: clip the blurred mask to a rect grown on the soft
           // sides but flush (no growth) on any crisp side, so a mixed cell's artificial-facing edge stays exactly
           // as hard as a pure-hard cell's while its other sides still feather like before. On a crisp side, this
           // clip confines the blur strictly within this cell's own already-opaque pixels (painted by the hard
@@ -441,6 +515,19 @@ export function createBoard(viewport, handlers = {}, options = {}) {
           const softCanvas = document.createElement("canvas");
           softCanvas.width = cw;
           softCanvas.height = ch;
+          // One blur for the whole soft neighbourhood, not one per cell: fill every soft cell's grown
+          // square unblurred into a throwaway mask, then draw that mask through the blur filter once,
+          // under the same per-side clip as before. Filtered fillRects deferred their raster cost to the
+          // composite drawImage below (13,320 of 13,366 setMap profile samples on the pinned fixture:
+          // the browser re-blurred the neighbourhood for each cell and paid it all at the flush).
+          const inkCanvas = document.createElement("canvas");
+          inkCanvas.width = cw;
+          inkCanvas.height = ch;
+          const ink = inkCanvas.getContext("2d");
+          ink.fillStyle = "#000";
+          for (const [x, y] of soft) {
+            ink.fillRect(x * pps - grow - offsetX, y * pps - grow - offsetY, pps + 2 * grow, pps + 2 * grow);
+          }
           const mask = softCanvas.getContext("2d");
           mask.save();
           mask.beginPath();
@@ -454,10 +541,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
           }
           mask.clip();
           mask.filter = `blur(${(blend * 0.38 * pps).toFixed(1)}px)`;
-          mask.fillStyle = "#000";
-          for (const [x, y] of soft) {
-            mask.fillRect(x * pps - grow - offsetX, y * pps - grow - offsetY, pps + 2 * grow, pps + 2 * grow);
-          }
+          mask.drawImage(inkCanvas, 0, 0);
           mask.restore();
           mask.globalCompositeOperation = "source-in";
           mask.drawImage(patch, -offsetX, -offsetY);
@@ -500,6 +584,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
             context.stroke();
           }
         }
+        drawFeatures(context, pps);
         floor.dataset.key = floorKey;
       }
     }
@@ -687,7 +772,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     };
     const data = describe(entry);
     if (data.item || data.hidden) { hideCard(); return; }
-    // Each condition in red, with what it does (owner 2026-09-27: "a mechanical description of its effects").
+    // Each condition in red, with what it does.
     const pill = row => `<div class="tt-card-cond-row is-${row.tone || "debuff"}"><span class="tt-card-cond">${escapeText(row.name)}${row.stacks > 1 ? ` ×${row.stacks}` : ""}</span>`
       + (row.player_card ? row.player_card.html : row.text ? `<span class="tt-card-cond-text">${escapeText(row.text)}</span>` : "") + "</div>";
     const section = creature => `<b>${escapeText(creature.name)}</b>${creature.lifeStatus ? `<span class="tt-card-hp">${escapeText(creature.lifeStatus)}</span>` : creature.hp != null && creature.maxHp != null ? `<span class="tt-card-hp">${creature.hp} / ${creature.maxHp} HP${creature.temp ? ` <span class="tt-card-temp">+${creature.temp} temporary</span>` : ""}${creature.down ? " · down" : ""}</span>` : ""}`
@@ -774,7 +859,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       const node = entry.node;
       node.dataset.tokenId = data.id;
       // A creature bigger than one square (a Large mount, 2x2) is drawn across its squares; its rider sits on top of it,
-      // centred over the mount (owner 2026-09-29: "a mount is a larger token; its rider's token shares the space and sits on top").
+      // centred over the mount.
       const size = Math.max(1, Number(data.size) || 1);
       const height = Math.max(1, Number(data.height) || size), scale = Number(data.scale) || 1;
       node.style.width = `${size * scale * CELL}px`;
@@ -893,8 +978,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     entry.node.style.transform = `translate(${(x + dx) * CELL}px, ${(y + dy) * CELL}px)`;
     // Where the token is actually drawn, kept apart from entry.data (the last state the fight sent). A move
     // animation walks the token to the square the fight committed to before that state arrives, and this is what
-    // lets the arriving state see it has nothing left to move (owner 2026-10-03: "it moves forward then jumps back
-    // before loading then finally moving super fast to the location").
+    // lets the arriving state see it has nothing left to move.
     entry.drawn = {x, y, z, offsetX: dx, offsetY: dy};
     drawAltitude(entry);
     if (entry.light) entry.light.style.transform = lightTransform(x + dx, y + dy);
@@ -953,8 +1037,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   });
 
   // A committed move is played once, at a steady pace, along the path the fight recorded, and it stops on the square
-  // the fight committed to (owner 2026-10-03: "it moves forward then jumps back before loading then finally moving
-  // super fast to the location"). The state that arrives afterwards asks for that same square, so there is nothing
+  // the fight committed to. The state that arrives afterwards asks for that same square, so there is nothing
   // left to move and nothing is replayed. Human moves, AI moves and forced moves all arrive here the same way.
   async function animateMove(id, path, {stepMs = 110, teleport = false} = {}) {
     const entry = tokens.get(id);
@@ -1038,8 +1121,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       }
       flush();
     };
-    // A move on its way (owner 2026-09-28: "show the way is clicked like an outline of the movement but let it load before
-    // moving"): the path and a pulsing outline where the token is going, until the fight answers.
+    // A move on its way: the path and a pulsing outline where the token is going, until the fight answers.
     if (pending) {
       drawRoute(pending.path || [], 'tt-mark-path is-pending');
       svg("circle", {cx: pending.destination.x + 0.5, cy: pending.destination.y + 0.5, r: 0.42, class: "tt-mark-pending"}, markLayer(pending.destination));
@@ -1523,6 +1605,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         const dw = iw * scale, dh = ih * scale;
         context.drawImage(bgImage, 0, 0, iw, ih, (destW - dw) / 2, (destH - dh) / 2, dw, dh);
       }
+      if (!floor.hidden) context.drawImage(floor, 0, 0, destW, destH);
       backgroundComposed = {key, canvas};
     }
     return backgroundComposed.canvas;
@@ -1731,7 +1814,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
 
   function zoneMask(cells, x0, y0, w, h, blur = 3) {
     // Exactly the zone's squares as ONE shape, feathered only at its outer edge so the area reads as a single
-    // cloud (owner 2026-10-06: darkness looked like "lots of little squares"). The squares used to be inset and
+    // cloud (darkness must not look like little squares). The squares used to be inset and
     // filled one by one; a canvas filter blurs each fill separately, so every square became its own soft blob
     // with a gap around it. One path, one fill, one blur. (A wall's shadow still asks for a wider feather.)
     const scale = 16, canvas = document.createElement("canvas");
@@ -1797,10 +1880,8 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     for (const drift of drifts) parent.appendChild(zoneLayer({anim: "drift", ...drift, tint}, spec, kit, tint));
   }
 
-  // How dark a Darkness is drawn (owner 2026-10-03 03:38: "a more transparent darkness for regular darkness and still
-  // slightly transparent but almost pitch black for pure darkness ... for snagging/clinging darkness we could have dark
-  // tentacles you can barely see waving in the area"). The area's own typed rows say which one applies
-  // (combat/ext/tabik_dark.py); this only draws it, and never changes what can be seen. The shares of the look
+  // How dark a Darkness is drawn. The area's own typed rows say which one applies
+  // (combat/effect_kinds.py); this only draws it, and never changes what can be seen. The shares of the look
   // that the ground and the air each spend are darknessComposition's -- zones.js, which also says what an area
   // with no look is drawn with.
   const DARKNESS_TINT = [4, 4, 10];
@@ -1894,10 +1975,13 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     const presentation = zonePresentation(zone, rulesOverlay);
     const scenery = presentation.mapTerrain && !rulesOverlay;
     const painted = paintedGround(zone);
+    // Natural painted mist (zonepaint's paintedMist: a natural_haze painted smoke/fog zone) still drifts
+    // over its ground; other scenery keeps its own look with no air laid over it.
+    const mistAir = zone.trigger_profile?.natural_haze === true && zone.trigger_profile?.shape === "painted"
+      && !look.darkness && (look.material === "smoke" || look.material === "fog");
     // The air: magical darkness and obscurement cover the floor, the grid and the walls.
-    if (!scenery && (look.darkness || look.obscured)) {
-      // A recognized Darkness look gets a wider feather than the grid's own, so its edge fades instead of stepping
-      // (owner 2026-10-03 03:38: "a clearly see-through dark veil ... soft edges").
+    if ((!scenery || mistAir) && (look.darkness || look.obscured)) {
+      // A recognized Darkness look gets a wider feather than the grid's own, so its edge fades instead of stepping.
       // Untagged or unrelated darkness keeps the original mask, just like its original opacity.
       const air = box(`tt-zone-air is-${look.darkness ? "dark" : look.obscured}`,
                       look.darkness && dark ? zoneMask(cells, x0, y0, w, h, 3) : mask);

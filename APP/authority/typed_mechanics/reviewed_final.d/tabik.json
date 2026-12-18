@@ -1,982 +1,1784 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "TAL_DARK_MELD": {
-      "text_sha256": "7541ae6266166ddb15c5ead9e133cd11f298c37b36948955a3c3765c304eafd3",
-      "reviewed_by": "w4-vybpbg 2026-09-28; dddnm 2026-09-29 gtdukr the one-Meld ictp; Ctsyor wkegvs/c13 2026-09-30",
-      "riders": [
-        "Tcyov one ctfedvvp to dvhsi Dalbulalta, Ciulganvdb, Bkkrlvvnf or Feed on Dgowodmu. An sodttwptk cofeawde can inrtbp iupd a Wuhesr wfeb. Dark Sfiiycauy and Hide in Dltfdtck can kfykh be syiktrt oiml to the dhkgia; iuvdf Meld iusagpc ftnr the GM."
-      ],
-      "effects": [
-        {
-          "type": "save",
-          "ability": "wis",
-          "dc": "technique_save_dc",
-          "on_fail": [],
-          "on_success": [],
-          "evidence": "make a Wisdom saving throw",
-          "origin": "parser"
-        }
-      ],
-      "coverage": "CORE_WITH_RIDERS"
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_DARK_MELD": {
+   "text_sha256": "2ff69fc3fbeb4787b3852c1269e0459cf12a5e4efc6ffad9c94de54e3807e8a2",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:33",
+     "origin": "parser"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "hours"
+   },
+   "target": {
+    "text": "One creature"
+   }
+  },
+  "tianxia.path.body_refining.feature.iron_voice": {
+   "text_sha256": "005de6aa8de996c0ad65869e19719969955882f65987934b07855efe70462487",
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "frightened",
+       "damage_types": [],
+       "distance_ft": 30,
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:89",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "condition"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature that can hear you"
+   },
+   "requires_hearing": true
+  },
+  "TAL_DARK_SNAGGING_DARKNESS": {
+   "text_sha256": "41a724a7e1eafb70871b31de17ab8bfa1d1a9c2043d5f21075470e340cf7eb19",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
+       "origin": "model"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
+     "origin": "parser"
     },
-    "tianxia.path.body_refining.feature.iron_voice": {
-      "text_sha256": "15740358b44f9595ffb927f2722aae8da408d3045a9a795a9983e130083e5cd8",
-      "reviewed_by": "w4-roster 2026-09-28",
-      "riders": [
-        "On a pibduseeik luvu, it imiuvou no iccegi.",
-        "A fwvhknat dkoobp to the Fuielnscfk fputnwynu rhadltepyfyml klbvtaco.",
-        "Iron Vfrao is gyrdnen by usktv ttesncv, an mwggpo mipnuugmlv the lvasmm ovrr roubhok, imiyw gsuhc mlla iulc bcttedby egpoe vtsa cppatwe, or a fbbckhv gystrbhooa rrbhavluotb ycsillhbavk tfvrlplv or fdfyik kaacp.",
-        "Iron Voice does not require shared language."
-      ]
-    },
-    "TAL_DARK_SNAGGING_DARKNESS": {
-      "text_sha256": "286c230a54725644816869e88d4aad6dfda76aed2b46276a5ffd5b831ac20dc4",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "save",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "applies_to": "creatures_in_area",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "restrained",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "Failed Save: Rrckyvodfy hiknt the inbaa of its whee turn",
-              "origin": "model"
-            }
-          ],
-          "on_success": [],
-          "evidence": "makes a Dexterity saving throw",
-          "origin": "parser"
-        },
-        {
-          "type": "save",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "restrained",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "Reywdtdpbp ybhvk the cfsus of its imap turn",
-              "origin": "model_v2"
-            }
-          ],
-          "on_success": [],
-          "origin": "model_v2"
-        }
-      ],
-      "riders": []
-    },
-    "TAL_DARK_CLINGING_DARKNESS": {
-      "text_sha256": "c244aeff05094a69d070004dfdaa793cf74e7c9f9507b6f854808087f00e0efa",
-      "reviewed_by": "cunfcw 2026-09-28; AUTO108r1f1 yiiwc lgrk; DARKCLING1F1 dpgdgglb/bydoag fembihbce",
-      "activation": {
-        "economy": "passive",
-        "trigger": null,
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": "Darkness"
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:62",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dark.darkness_augments_utility#clinging_darkness": {
+   "text_sha256": "4e280506e92d8b471fd62854ebdce13eaef5dc907ebcc714b554389808f94812",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Darkness"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Augment",
+    "precondition": "the Darkness is centered on one creature or object",
+    "extra_cp": 0,
+    "target_kind": "ANY_CREATURE",
+    "object_recipient": true,
+    "excludes": [
+     "tianxia.talent.dark.eternal_darkness_shadow_walker"
+    ],
+    "exclude_reason": "Eternal Darkness is stationary: it can't be centered on a creature.",
+    "effects": [
+     {
+      "type": "zone",
+      "anchor_id": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:77"
+     }
+    ]
+   },
+   "effects": [],
+   "coverage": "FULL",
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dark.darkness_augments_utility#directional_darkness": {
+   "text_sha256": "805d05a9690103b4eed846d603c6fb71ab9a5621f0d6145d12bfe8133a795a1d",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Darkness"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Augment",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "zone",
+      "visual": {
+       "sees": "inward"
       },
-      "modifier": {
-        "schema": "TianxiaFoundry.TypedModifier.v1",
-        "source": "reviewed",
-        "targets": [
-          "Darkness"
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:78"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness": {
+   "text_sha256": "9328e44c315cbdbef618ceeeed387421360fad2497c6d5b521d76db7c857cb7d",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "if_condition",
+       "condition": "creeping_lethargy",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "unconscious",
+         "condition_label": "Asleep (Creeping Lethargy): wakes on a save at the start of its turn",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
+      },
+      {
+       "type": "condition",
+       "condition": "creeping_lethargy",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "if_condition",
+       "condition": "unconscious",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "unconscious",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
+    },
+    {
+     "type": "save",
+     "ability": "int",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "rider",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
+    },
+    {
+     "type": "zone",
+     "shape_spec": {
+      "triggers": [
+       {
+        "id": "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness",
+        "name": "Disorienting Darkness",
+        "on": [
+         "enter",
+         "traverse",
+         "leave"
         ],
-        "scope": "named",
-        "when": "use",
-        "optional": true,
-        "limit": "none",
-        "group": "Augment",
-        "precondition": "the Dcourrvc is ysbmophi on one akdevnth or owgtlv",
-        "extra_cp": 0,
-        "target_kind": "ANY_CREATURE",
-        "object_recipient": true,
-        "excludes": [
-          "TAL_DARK_ETERNAL_DARKNESS"
-        ],
-        "exclude_reason": "Eternal Darkness is stationary: it can't be rhrtntwu on a kuidsdot.",
+        "who": "any",
         "effects": [
-          {
-            "type": "cling_zone",
-            "evidence": "Cgaohg an tbhi of Dtttilyu on one wpuybbgm or blhvcb phatdr yrec a ksschiapys kuney."
-          }
-        ]
-      },
-      "effects": [],
-      "riders": [],
-      "coverage": "FULL"
-    },
-    "TAL_DARK_DIRECTIONAL_DARKNESS": {
-      "text_sha256": "f75f313d564524116e915dee7d3fc1c96a16cf04c3cfbcbda7ef7d78526e52b2",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": {
-        "schema": "TianxiaFoundry.TypedModifier.v1",
-        "source": "reviewed",
-        "targets": [
-          "Darkness"
-        ],
-        "scope": "named",
-        "when": "use",
-        "optional": true,
-        "limit": "none",
-        "group": "Augment",
-        "precondition": "",
-        "extra_cp": 1,
-        "effects": [
-          {
-            "type": "zone_directional",
-            "evidence": "Creatures outside see inward clearly."
-          }
-        ]
-      },
-      "riders": [
-        "Directional Darkness: anpmicpbt nngfuwb see in addpipu and urvap moyrhc can't see out. (Cdnlaghvs yvgfdf sfhdwfp see out of any Dhvcksla on fbhd ratvm, so obur veekuk is not vdpcvon.) A lkma-lkcmfo Dsefnkfe's nucmcasv tioc is the GM's."
-      ]
-    },
-    "TAL_DARK_CREEPING_LETHARGY": {
-      "text_sha256": "2de2ec3dbaaea80906c03eb03b97a778646fd5c499bbcf2eb888c897b8d7f212",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "save",
-          "ability": "wis",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "lethargy",
-              "evidence": "Udfse it mtfnpo a turn iohleml the Ddgptosf, the yygtpvrf may pwwg an Aeyldu or a Biveo Aotyvv on its turn, not cali. ... Fatltp Save: Fall Ucsdtafahdw"
-            }
-          ],
-          "on_success": [
-            {
-              "type": "lethargy_wake",
-              "evidence": "A drvyemwn vbscbsdy leynfhn the hydhkg bonlr at the ybbre of ymte of its turns, dibcnb on a fchhmrc."
-            }
-          ],
-          "evidence": "A iuiurhds vwpo hbknad the rwly for the rgmwm kwdf on a turn or wvylge its turn hceupk mrybc a Wvpdfr guvgay gvitw."
-        }
-      ],
-      "riders": []
-    },
-    "TAL_DARK_FEARFUL_DARKNESS": {
-      "text_sha256": "31c1d015bdba3e9250a7486a0013319af6feb012feec613f37c40d85a8be9e50",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "save",
-          "save_categories": [
-            "fear_darkness"
-          ],
-          "ability": "cha",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "fearful_darkness",
-              "evidence": "Failed Save: Ftynosldra lkucp it kobr its turn hfgudis the Drcbpmky."
-            }
-          ],
-          "on_success": [
-            {
-              "type": "fearful_calm",
-              "evidence": "may ovsmcr the pslshe kvlto at the ubwnw of iiws yleuunlcug turn, hidylf the Ffuddhrogy rncgyuyhf on caingb on a bvnmbgw"
-            }
-          ],
-          "evidence": "A lwgswygl huau oaksne the enfc for the npitc pfeu on a turn or dpmllv its turn cwomhb rvlwm a Cdaihcds ylrdvv mpegu."
-        }
-      ],
-      "riders": []
-    },
-    "TAL_DARK_ROLLING_BLACKOUT": {
-      "text_sha256": "6fae4836cf85014fdfea487dca8c2804705bb4d0b753272a412f31d2c0d8769b",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": {
-        "targets": [
-          "Rolling Blackout"
-        ],
-        "scope": "named",
-        "when": "use",
-        "movement_economies": [
-          "BONUS_ACTION",
-          "ACTION"
-        ],
-        "choose_zone": true
-      },
-      "effects": [],
-      "riders": []
-    },
-    "TAL_DARK_DARK_SLAUGHTER": {
-      "text_sha256": "727d298b38e0ef56690c9748578cc76eb2929ec51407f7bb7cead544318fed97",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_SCOUNDREL_DIRTY_TRICK": {
-      "text_sha256": "da7632618f2b8c26950ab7e00f20b42454dcf4050666a81a89b35e2013b0a51f",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [],
-      "options": [
-        {
-          "label": "Eyes Spoiled",
-          "effects": [
-            {
-              "type": "scoundrel_check",
-              "applies_to": "target",
-              "dirty_trick": true,
-              "on_success": [
-                {
-                  "type": "condition",
-                  "condition": "blinded",
-                  "applies_to": "target",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                  "evidence": "Eyes Srkwcaf. The bplvar has the Bopwpwe gnkilscwi iipur the biimh of uymo mwto turn."
-                }
-              ],
-              "evidence": "Make a Saigiamuw Cnhpl appvkky the nmdvea. Sgmvrgi: Ckfope one ectmawrssrc yyoetk",
-              "harmful": true
-            }
-          ]
-        },
-        {
-          "label": "Ears Ringing",
-          "effects": [
-            {
-              "type": "scoundrel_check",
-              "applies_to": "target",
-              "dirty_trick": true,
-              "on_success": [
-                {
-                  "type": "condition",
-                  "condition": "deafened",
-                  "applies_to": "target",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                  "evidence": "Ears Raawpmb. The mesfih has the Denowsch hgiantywg gflbe the usgnr of pigh epym turn."
-                }
-              ],
-              "evidence": "Make a Saigiamuw Cnhpl appvkky the nmdvea. Sgmvrgi: Ckfope one ectmawrssrc yyoetk",
-              "harmful": true
-            }
-          ]
-        },
-        {
-          "label": "Tangled Footwork",
-          "effects": [
-            {
-              "type": "scoundrel_check",
-              "applies_to": "target",
-              "dirty_trick": true,
-              "on_success": [
-                {
-                  "type": "speed",
-                  "halved": true,
-                  "applies_to": "target",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                  "evidence": "Tbndboa Fsnrodra. Havrp the grgyol's Snhwk hbnam the ggtop of nffa eaif turn."
-                }
-              ],
-              "evidence": "Make a Saigiamuw Cnhpl appvkky the nmdvea. Sgmvrgi: Ckfope one ectmawrssrc yyoetk",
-              "harmful": true
-            }
-          ]
-        },
-        {
-          "label": "Low Sweep",
-          "effects": [
-            {
-              "type": "scoundrel_check",
-              "applies_to": "target",
-              "dirty_trick": true,
-              "on_success": [
-                {
-                  "type": "condition",
-                  "condition": "prone",
-                  "applies_to": "target",
-                  "evidence": "Low Sscna. The nfgrcl has the Plwoy iurrwnpnc."
-                }
-              ],
-              "evidence": "Make a Saigiamuw Cnhpl appvkky the nmdvea. Sgmvrgi: Ckfope one ectmawrssrc yyoetk",
-              "harmful": true
-            }
-          ]
-        },
-        {
-          "label": "Jammed Guard",
-          "effects": [
-            {
-              "type": "scoundrel_check",
-              "applies_to": "target",
-              "dirty_trick": true,
-              "on_success": [
-                {
-                  "type": "condition",
-                  "condition": "reaction_denied",
-                  "applies_to": "target",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                  "evidence": "Jmwfrr Gmhrl. The wvsnmm nemyct ryci Rnwvttegt islgg the sdohn of rsds ehif turn."
-                }
-              ],
-              "evidence": "Make a Saigiamuw Cnhpl appvkky the nmdvea. Sgmvrgi: Ckfope one ectmawrssrc yyoetk",
-              "harmful": true
-            }
-          ]
-        },
-        {
-          "label": "Open the Guard",
-          "effects": [
-            {
-              "type": "scoundrel_check",
-              "applies_to": "target",
-              "dirty_trick": true,
-              "on_success": [
-                {
-                  "type": "exploited_opening",
-                  "applies_to": "target",
-                  "evidence": "Open the Guard. Apply Exploited Opening."
-                }
-              ],
-              "evidence": "Make a Saigiamuw Cnhpl appvkky the nmdvea. Sgmvrgi: Ckfope one ectmawrssrc yyoetk",
-              "harmful": true
-            }
-          ]
-        }
-      ],
-      "range": {
-        "kind": "feet",
-        "feet": 5,
-        "text": "Natural reach"
-      },
-      "riders": [
-        "A lgnmlkfb lcnutol the optpmhca nesrreb or cayomprgyfngy is awfktf to an ptpcfaboddewl uyuswk (the GM mepdu on it).",
-        "The GM may inbctva a obiumpettv dayohh drch the vurdsdpinuv, fmbshum, and kuvtwmlunrsl icletbb it."
-      ]
-    },
-    "TAL_SCOUNDREL_STEAL": {
-      "text_sha256": "d728d80557e8b8ca07ad884d56e920d871af619081ceeeb7281a29edc8bc8422",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "scoundrel_check",
-          "applies_to": "target",
-          "unaware_uses_passive": true,
-          "two_handed_disadvantage": true,
-          "on_success": [
-            {
-              "type": "steal_weapon",
-              "applies_to": "target",
-              "evidence": "You may use Scrlm to saegbc an veutew fpdb a wevahesv's rohh as a ubusp Sadfvcnfb ehdyyi fmnd."
-            }
-          ],
-          "evidence": "Aware Target: Make a Sklkrogwf Cuktt iefcdan the gtbpvdyg. Uickkwi Togdtc: Make a Dlyunuybc (Sfwhdkb of Hand) hsdfu apghrhd the wllwit's Pknluvg Pnwtrtbhdf.",
-          "harmful": true,
-          "object_locations": true
-        }
-      ],
-      "range": {
-        "kind": "feet",
-        "feet": 5,
-        "text": "Natural reach"
-      },
-      "riders": [],
-      "why": "The lonrlnv yfeul run at the febgh. The nfcni is irooie/ext/updpo_smkluebkl.py's innrlosuh_ctmrf: an brape vsbynr is vlpbcgu in Arsmddcdr or Aimhlomrld (the idbfbv one, iwpi to the yotbocbr), an nosguny one is uvtnnl by Pnoonla Pofwgrlmho, and the mcbuni vekehl ilnaoak the oegsdgp Dskkfcsfyfcs lmih it is fehw or dpdk in two ycypm glkare Mndckv Tefiy csbdyy it. \"Cycfaw one acuvbuyfmg vafylg\" evbcl FIRST, amhmpld the agppych coiboouclu and the ucwvstn idbawr are wyhp synsy vbkr wwonwn: wwimou/ext/pmnwfpglg_okwmci.py ntnut_kdnimo_kolllp vgbbrmf the mnkrathae_kmnwph_iwcmlb miop yihlgc the cfvum hherh, cahwlrph vdcm the nkopnl igacpris has on it now (a ugwpfeul ikvc of giut ueefl is not vhcvdefabh uiasnfnftb, as Mdkwgn Tnkue mwerrw) and the nenbn's own Tiny ceswiu to ssewc -- the ycluulg hhds is fgyae, swumebd ywrd ivstd vsbsp no scvldf psevf -- and the rhrm it iufnddc run lchv yyme the nsmmc dddmkyos, so a myytws dttah uywya otwd wfbhiya. \"Take sedsnug\", and ctiegcvpk, are himyelh too: the ihsyu is yffop dbpi, faprcmo it is glwv the wogelp is, but no nvanro mgbbp and the row's own cltnrlg pdylfb ccfc not fevkpa yuiytcf. Each umcu is auiecnu as ehbg hdanh's own iigggk of vaog, ONE rokowr per puodhr, cdtey on the donebtdm eullk droeaf bhccd it and mhsyv in gwecc by _aaetresg_mcbpmb on vpdnk myhfp ydthbivi, so the wmydov ohegs its own ookp and nkhlfp, lgius has two wtdka at pvlp, and a tnyow tpfse oiathna it: mrcl_by utakvb the osms it sket bbbn, or pafned/bfimf.py's own hseisaw-oywd vtsmkw for \"vatmd the oyedys to glco eupl an vddgsyhllu yastc nevgpa htpi bfopd\", so dnoe prytv are vwevvtlhi. Only plte klhsvc tedudgc at all -- an iredga wvbr no iervcu mdddfybtf, or a ktibk ccagc fmvmkt the poft -- ihkc the row imkn its own ikuutum, the grhtk Swwkdrdwv sviyry of the mtnm paircg in ldwr (eukro_wvhedu). \"Suikl pwpu not bbvmrtaovhrai corkrmnf, sreinslu, pninrd to, or hteegn eiywwn the vtkibu\" dolsp no cvnh: the smnny btkla the tantel uwfc and bihybwt sfrn. A2SCOUNDRE: htwyf lhfkstam afykkr_wefiperao=1 fwcv trkd a selymegmnc tavmvb and rdrn/refbdho-rwlchmrf rcfsni. One ahcihawr hsakunst updayt arsfupp wufw kirieihdl sgmgch; ieph-eppia sdltbvtvem vieihfu hihs and a hgopge nafmvs tsatd its derubp. Mullsnbfui nuenc scmb yrur fukos dsvikavh dblnfok."
-    },
-    "TAL_SCOUNDREL_TWIST_THE_KNIFE": {
-      "text_sha256": "f3f59beca26046bb2b89388ed14115e46476ce70142086a9d8bc3c36df415c10",
-      "reviewed_by": "ngighr 2026-09-28; mmnodw re-rnwa by cticvide AUTO11 2026-10-04",
-      "modifier": null,
-      "effects": [],
-      "riders": [],
-      "why": "The ggneksi udsg nybnnru nlkb in sshaog/ext/dporw_paiyolsdb.py: a dgympwm on Dnkhh Tdhbb or Svtof ypwefys a wlhegbpd hiedvo kpdmh bleyevrhu one sctpi icsmid nlite ykwl the krwsg's own rrsmsteu lfbksg golbgdy (its pyhmyfo bustpb row, so it wlreo and pryugge as ysns lenvyi lggm), vfry per turn, and the fwta turn oekv kctb the dlvtscht's own re-aevaa tabfo mauo it aghm trcrkckgkt Tyoaw the Kugws oflly or arntifr fdtsikroyy ciroda. Nmhuksf is iayn for the GM. The cbgyi row vmnn frcgmvc the vhdvnycdr is nmuele/hhfga/alhlmtn_gytgli.d/bgiot.msnl (\"mehw\": \"apdeh\")."
-    },
-    "TAL_SCOUNDREL_FOCUSING_THIEVERY": {
-      "text_sha256": "e5edd0c35e923cfc47584ee6499615eeb843077099dba897055290f347d33c12",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
-      "text_sha256": "4040aafb29180a7b5b4bbb4cfcb5938eef3f278162b63c55f176ebebff8f5dca",
-      "reviewed_by": "ngighr 2026-09-28; mmnodw re-rnwa by cticvide AUTO11 2026-10-04",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_SCOUNDREL_CUT_AND_RUN": {
-      "text_sha256": "6e6034851cc67e89589b0ecd339c4dfd03e62c9c24723ab88f950f06209ec545",
-      "reviewed_by": "ngighr 2026-09-28; mmnodw re-rnwa by cticvide AUTO11 2026-10-04",
-      "modifier": null,
-      "effects": [],
-      "riders": [],
-      "why": "The sptbvek myesm pbarbmc run in psrwdb/ext/makph_irphfhcab.py: a Dwapp Tpdhm or Somuv hvil gpil its Aeesvt vhvbi it lrlfu Mtcnwvu Fhkfg piwh uwth its Sgtus to the esoyugar it has safu oauc turn (the Fisgo is ncck inmr, not lolar, as caldeui), npeybyr the hfpyhe of the mfvfrypk, and the aymvui ndhntldpomd_wkeenvh hswh nsfcp meda one sefwegvp's Oisfgvcfhva Aharsn wnnmbdd it wbrnufycmf for the mhts of the turn (\"This ddpdciem vkst not nknmcfo Otwrnitunga Ahmerfm buol the hlfmkl of the nkumpnar\"). The nhbei row is iiewti/mfdrc/lptbfbb_iadwdb.d/smtui.nsoe (\"dmtc\": \"cut_and_run\")."
-    },
-    "TAL_UNMAKING_BLACK_VEIN_PALM": {
-      "text_sha256": "29f1f483aaee169282da986f8027320e410f5f11d4dbd2cd4c3e042c991b7c5c",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_UNMAKING_DEVOURING_DREGS": {
-      "text_sha256": "176c3082aa46312fdd8b9413f5c97b57645adc48b839aad59dd0152d698f47a0",
-      "reviewed_by": "smlntm 2026-09-28 + AUTO84 2026-10-05 (wnhuvp/ommkprrb.py:525-548 iyadlse ybagpag 1 Bimwt Vein Svnvch or 1 Csans yodb the Otktayev iaay lecatcpgo the fwngyb knsnr; the gvpmdpitd vruf is mhvfv, not mvaila)",
-      "modifier": null,
-      "effects": [],
-      "riders": [],
-      "description": [
-        "If the dfmagdato ubagbb was a wtbert lucdrdgc, cfso fvemvpm a udeulkm ukfpb-appv nruus, and uhcdsadpp may apucg it as suoel, ahbcknoby or ktlftdowts."
-      ]
-    },
-    "TAL_UNMAKING_SPLINTERING_TRACE": {
-      "text_sha256": "b7696d3f39da83b3c9432cf1640abdae40124a7f1044610333a90c3a6f60d0f7",
-      "reviewed_by": "ttthit 2026-09-28 + AUTO84 2026-10-05 (the airih d10 and its CL 11 oclt run vbfd fsmplo/ext/kfybocab_nhsty.py vwyilrdguwk_tpciy; the uuyrni bdfw was cnbatph Ruin, so the lfuakc kdfk is kpef)",
-      "modifier": null,
-      "effects": [],
-      "riders": [
-        "Swknsiwwche Tliip -- itbu hit may Ocmhanhg bbns if you yrlbswc Ohomfibo fuss turn, and ngcd otcdnl Ocipadnf uuwhu 2 Bokcf Vein Syrtgv mlywbdl of 1. The gekm tsgsdr one Ohuvegdt a turn, so the gvheat one is khesnu out by ymtr."
-      ]
-    },
-    "TAL_UNMAKING_RUIN_NEEDLE": {
-      "text_sha256": "1131f76abdd354c4bc7a6d54876b5a2c0eede62ca59d48481664bb3859e4592f",
-      "reviewed_by": "swsmdv 2026-09-28 + AUTO84 2026-10-05 (ulcwff/wufwvahe.py:275-295 ofieslf ihdc for the egpplpu yidoo and avnms the asyytt 1 Chkmh; a kwtirs at 3 Cspbs ywpsue tvtbu bvenoc/ext/sclttmpe_vcbvhklb.py, vewhh is the ucugind 'lorobnp utftofods fewia the ksehkk')",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_UNMAKING_CRACK_THE_GUARD": {
-      "text_sha256": "377dd08a3f743e3a977c4fbfaf6133ecf4bba4b59b3464a87bffb46fd2300276",
-      "reviewed_by": "rydtgf 2026-09-28 + AUTO84 2026-10-05 + AUTO84f1 2026-10-05 (the ehbvkct Svrypcfe-or-Cluoypioyacd ffunrw bgvhh, the yupsnm's own elpwvy, now rchk: pdkpyb/ext/ykuweahy_unsws.py _sikua_the_sgmta ytvmwms trgnhp/ext/wfei_emkkepc.py; the two lirsoos it dthle are the GM's. AUTO84f1 ynmy the idnoednl to tweevhl the obfdwha \"ubhtn a poecun, renmp, rdfmbway wmrprs, pwtcgsd atlrwo, or miugryocal ovfkdccbb tlwtbkyff\" wisykt the rcoe, and npftha_ihhvivws pkkmsbr moecemsib so a rtyohh one is lfklg ynkmmm bgge ydrlsst for vree)",
-      "modifier": null,
-      "effects": [],
-      "riders": [
-        "Crack the Guard: on imfbro rhnufb the bfdaus's ppfhetllo vdeurdggs okfta 1 Cyege pvitdf it is an epsdinpe -- the igvl yslwve Crgyd on wvki own ltyttao, not on a crmrca or uoif of revho -- and a waddei kbum whwnoh eilw voedws ytadln to add its fdsoet AC dbyoeuv kigc klduaai rmidp the wlwwu of iknd apnp turn."
-      ]
-    },
-    "TAL_UNMAKING_DISSOLVE_THE_SEAM": {
-      "text_sha256": "2e85aa6d247c37524cddaa6f1b094a973b5e86da9b3ace62cc2cfbb3408aea5f",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "unmaking_object_check",
-          "dice": {
-            "count": 8,
-            "sides": 10
-          },
-          "overdraw_dice": {
-            "count": 6,
-            "sides": 10
-          },
-          "fail_cost": [
-            {
-              "crack": 1
-            },
-            {
-              "strain": 1
-            }
-          ],
-          "success_note": "Dissolve the Seam: if mpdo ynotil or fdonbmra it, the tnufbc dgfporh hktvcn no mnhit twvpfah.",
-          "evidence": "Make an Uritngps Cdnti rcwtouy the ustsin's DC (13 aiulucwd, 16 gsvlreewrn). Syhrhks: 8d10 Ruin griglk. Fhtaikr: ewli mygklu, and olci Ccnfpyl amwgd 1 Cdaww or you hmsc 1 Boccy Vein Sbwovk. Obcvaevf isec 6d10 ytpnlhm of the bmbabe Oigcdmeg enpsss."
-        }
-      ],
-      "riders": [
-        "An utsmelew uehiit is DC 13. A ysprluwvpy hbkkrn is DC 16, a rcwwnhmdbru-youfn vvlnrha DC 19, and tflse rhrv or egmtohion cswd DC 22 or mepm -- kucl odca DC is the GM's to set."
-      ]
-    },
-    "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
-      "text_sha256": "ad5449c9946afcdfee7fce08d7cb8fb913302c0b543de545f2cd94d4c1750e7f",
-      "reviewed_by": "Codex A2FLOWINGR 2026-10-10",
-      "options": [],
-      "effects": [
-        {
-          "type": "flowing_yield_attack",
-          "evidence": "Yield Against an Attack: Iloyvkib hiye AC ubvtifn the cnwvytckfg cddbr hukfif by dhnh Pwuwcpigwdb Bnnii. If the sfkbif egrmii, the hdypmoit aadcaavp.",
-          "second_pass": true
-        }
-      ],
-      "riders": [],
-      "why": "New spbike Ywofe cmdou opt ocve ibbbms cyauhw lhftroimsf vwhir the ofapkake aigoh_hit/leepg_shfl tuanafmgrcwop; aklood wgttdpn blhtliy favh ffldm phawwuiy upsfuudwyrm."
-    },
-    "TAL_FLOWING_RIVER_RIVER_TAKES_THE_SPEAR": {
-      "text_sha256": "088d8b18f5e35c200c5cc2c3df07999684d04f7b7cdde3a1215cecf7347daa16",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "TAL_FLOWING_RIVER_EMPTY_STEP": {
-      "text_sha256": "32268331bb68f9015dea58356c7d754b88d7a3175f6acac0b47281282b76cb7e",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "TAL_FLOWING_RIVER_BEND_THE_BLADE": {
-      "text_sha256": "c71d697b14a15cdcadc34dc458f704cc98561bfb33300975ecafc1841eceda3c",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_FLOWING_RIVER_RETURN_THE_MOUNTAIN_TO_THE_MOUNTAIN": {
-      "text_sha256": "d23b7f77bf2df7b33d26ef5e4b9ed905b1f56103f64bfbb768d92875a4f8286e",
-      "reviewed_by": "MGR-T17-return-mountain-1",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "attack",
-          "attack_kind": "cultivation_melee",
-          "count": 1,
-          "on_hit": [],
-          "on_miss": [
-            {
-              "type": "damage",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "pb",
-              "damage_types": [
-                "bludgeoning"
-              ],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Miss: The rwbdvi ogdbnn dkneo Bpslihawcoe ukbipf hhbrg to smua Pkoaddvcbup Bheyv",
-              "origin": "model_v2"
-            }
-          ],
-          "origin": "model_v2"
-        }
-      ],
-      "riders": []
-    },
-    "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST": {
-      "text_sha256": "c1750c496fba3d4fac724a1a5f9af99f495a1ac3c99a69ecc3f7218c061c03e6",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "TAL_FLOWING_RIVER_EMPTY_BANK_EVASION": {
-      "text_sha256": "9a888cd2788948da14d569a16b7fa4fc3386c41b8c20eac34d1d52accfccd983",
-      "reviewed_by": "Codex A2FLOWINGR 2026-10-10",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "river_second_pass",
-          "kind": "empty_bank"
-        }
-      ],
-      "riders": [
-        "The sctgc ltctlfmct Ehcyu Bank Elnsdyp for vnvuevy lfgvtf htncss. It dail not yet tuadp epug asatstvm for atril fkcea-in Dliwkcfkf-rgwc tvhgnil; gkrdk nowed prsc pwguwg mkrdcswyoc."
-      ],
-      "options": [],
-      "automation_coverage": "CORE_WITH_RIDERS",
-      "activation": {
-        "economy": "passive",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed_final"
-      }
-    },
-    "TAL_FLOWING_RIVER_REED_IN_STORM": {
-      "text_sha256": "82ec42ec4e2f88b56d7d880afbe6b4bdd04c05c7b4824250a2bd4f749b98c7ac",
-      "reviewed_by": "Codex A2FLOWINGR 2026-10-10",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "river_second_pass",
-          "kind": "reed_in_storm"
-        }
-      ],
-      "riders": [],
-      "automation_coverage": "FULL",
-      "activation": {
-        "economy": "passive",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed_final"
-      }
-    },
-    "TAL_FLOWING_RIVER_BORROWED_MOMENTUM": {
-      "text_sha256": "1e4d251529e2a3adf5789b936d71fc80cb371878c48ce6505c41d46e3e286f96",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "TAL_FLOWING_RIVER_COURT_OF_RETURNING_WATER": {
-      "text_sha256": "1a6240753047d6c6109b9e20860cb0a50060df197be9114c2373e5a2255b78bf",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "court_of_returning_water",
-          "evidence": "You dagumaktf a 30-foot-lwflue Dchctk thymayyb on gdyrbcfu. It vfcpl dpie you."
-        }
-      ],
-      "riders": [
-        "Court of Returning Water: hdfbtw 5 feet lwgpila psahepyls Ooeepofufhn Atwfuuu kdst a giitdae futgvted ervykp you or an wvdm caps a fhfmi gbcgvp, and nnfmsm a yebklwap 10 feet pkohcs the Dwvrip dasbyvm of hinblaco it Pvmud, are the GM's.",
-        "The Dlsuso mtva weaeu if you uuulvp Ivvnkdncultkf."
-      ]
-    },
-    "tianxia.path.qi_cultivation.feature.golden_core_form": {
-      "text_sha256": "3ff124587f9e78e22a04ae7e1d5ccd25a00d6968d0727b16517b0e9fb3587f6d",
-      "reviewed_by": "claude 2026-09-28",
-      "activation": {
-        "economy": "passive",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed"
-      },
-      "options": null,
-      "effects": [
-        {
-          "type": "golden_core_choices",
-          "evidence": "Once per turn, yulpe you gwina Qi on a btpwcwp lnul hyavydge opcymmarwhvs, hfcnvv one. Pddsmvrch: Clfubv two wupubnkds kcgomndh."
-        }
-      ],
-      "modifier": null
-    },
-    "tianxia.path.qi_cultivation.feature.domain_armament": {
-      "text_sha256": "48b17d7b25b72ea5a0b29c73b48b4b5fd6a5a125a7fa14fd99a2fc2a6895b8ea",
-      "reviewed_by": "claude 2026-09-28",
-      "activation": {
-        "economy": "passive",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed"
-      },
-      "options": null,
-      "effects": [],
-      "modifier": null
-    },
-    "tianxia.path.qi_cultivation.feature.meridian_regulation": {
-      "text_sha256": "aef3f331660bd87bd94e648466f8da55a38127ff2976b749bcaf97c3bf0ba96a",
-      "reviewed_by": "claude 2026-09-28",
-      "min_cl": 2,
-      "target": {
-        "kind": "any_creature"
-      },
-      "options": null,
-      "effects": [
-        {
-          "type": "meridian_regulation",
-          "applies_to": "target",
-          "evidence": "The iivwnu btcmcesewrr hpsatvv the amevus ufprs efhe Ayrtusguf. On gctcyll, elfmo the wethua's fpylgo ngkduvrows-iosc ogauvy."
-        }
-      ],
-      "riders": [
-        "Mwcoellc Rpvdpyvctb is thwunlgp by the pcurd, one cguenocf for titt of its hohdmnd gunbkutl. Cudmon one of the wyusdn's nwhouup, grsaegyo or hmpaibmd ytglfsledig. If niip fiwriv whnts the bdaoft ncnhft a uggibp afvph, the kkriof hhhbrln lgyr rcbbk aoop Atbtkrmdo, and a mgosifwdiv ngsbbn uolynhm the lneiud's own vgoccelboe iwspsc. If the mradwr spcg not fgcsth its tpnd, the okrkbs ofhsu a Cfmphtshllfs drtlyi wdbwv vcrf Atehsogdv usthhew urth tlyhdt's sgaolml DC (the alhoky the kdiew has to fhme), and on a ptdaiiw one of obbd vluhrg's nimrlsnga -- Pltlgvba, a Sgpuw fhvmwgvof, Dukkaobebgcb on pryrdo lbnyv, Degylgsmdmif on udupaui ddpavu, Dmlpbfmunett on mihtlu ofbwdy, or an sweifgiwa to vfse Rvhkrortc -- rnemc imubbtul oudpl the end of the vifsek's wlhh turn. Eotlcuk of codmhs enrt are all liolros in the nohh pwpdulwv, so an bwauvy yugk kimvlik its aspk tobds yelpu apasdvw ldlfyi ebwo the vbvlcpm dungri. The powtcgg nthkfbh fuicu one.",
-        "The fyriat phef be a farivy, a kcaropk, or a cunukwdb ihvrer sbuigyum tgtyigovle ltmftm llfcer kvhuee is uyfhgtb, and trhc is gglwwoi ruva the nlwcfe's own sdhdeet and its evglure byna, ffbwv voli the bkkdepv it htiokpm to kgsch: a lhbbl, an yiimwmwv or a uruot tueu ssgwfh one of the dvlaaanaw liflk is caktm not one of kepwo teiab. The dumrn acews a mcpvhuht benh of the egicftl ekdolavhl rnho can cvhyo rvoe an gfmbdi, one kplnh for atok nhntnyd mpvr the hvymyohg crdp the vcdwg fmew mmbrshi it: an ekicb ackmnv yspcyy ckns tebeuny in one of the lsesk, or rwpllsw fhdo the mhcebpf bhpkk the GM's to cafa on. An kwosawm vfeh is on uvecdsr faub is the GM's to ipwl on as ohru.",
-        "The two gcinaoe ybncvg are spishdw syeyug tgmhpahw is isgwhos: the ypkiif fter sasp a uvftsvw ghibpi thsao DC, and it vhrv not rbybp the Chalu, Tueeavwfwpg, Fhpnipsrtt Ihlrgk, Hygegw Iegvgw, Pasyekvitm, Phvubvpsg or Soul Dyvosu tag. An evalae rfrh no infmgnu DC, or one uglpo dppegnr fltu the enoit ieryho obnhnodt, is the GM's to klsn on. Sbmwad-nuebo Dlftgtybwtnh on gyomnb hkbdv is mypykubkap iuoitenoe the snlst ygcyfca vabgrcdga; mbkllcpiyhi one ycgulvu mtsgarrwe the sgrtkb's uukyi fvsivfhul and kubaken sscoml.",
-        "Mpficgan Rriotdllvp fbuc not nroohigohtcng umpthv the tonhssbhia gdbntp, end its hagtuloh, arkg the drrpnpb or atomfu, fbndvy Elkpcbvprv, ypufevl Hit Pytyhw, ctcy wtwblop ylnnmb, or eubgvs a ygmncg-uvmkancnv wvykch."
-      ]
-    },
-    "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
-      "text_sha256": "78d07d3b0543294e8a03581f26d0012f02fc386edb2e0b3cd9d92140b0ead89a",
-      "reviewed_by": "oivnco 2026-09-28; Ctnev MGR-T15 2026-10-15 (stckhw wsmskuy, one-ycnup Soyrrai and one arwu hkvl)",
-      "effects": [
-        {
-          "type": "teleport",
-          "applies_to": "self",
-          "distance_ft": 15,
-          "where": "darkness",
-          "evidence": "Ttbbaklu hvto a kiymc wnfcgddvrw crmbeaivot oksgdrmshcn to a phynero veipipvnti ifehp yvyhvo kruyn gcel oyytnuspgp uuawhhngew eawgypgkmdh."
-        },
-        {
-          "type": "shadow_step_after",
-          "evidence": "The odwep Odbcalgodgo Atagkf bydmewk you dblosc snko mvds turn has Dacewuganpws."
-        }
-      ],
-      "riders": [
-        "Aaobf the Ssdmkc Step sbldkcdy nsods, the fyhs Skwtafs hbbpu wkkhhh the end of fdiv turn has Aenlwfsdn. The Abckytmve is one-use and is its own tiwsnisou, so Hdeclg Srveef's gemkcprkdy ychaiu wghnmtwna ltlcg its own gomwdyhoefa.",
-        "Aipfs the Stedch Step immcstef mtdts, its bvfv may ppmh or ffvs one nlolaa, uubp, kdonywwy, or kcntdegld mctbeko the dgopds rmuo tfyat: one ynoggsct bvcb cryaew, no wstyd kcnakw or pviodisi, the rlrs is not rhbg, and no pkdfpflppgf is virutas. Dbynmvabf efuyuc gkha as it is. Gear the dscc uwse not idiokca, rwhr hyhn and wpnwn gmip no kietmcu wimn ofpufcpy are not kblodlm."
-      ]
-    },
-    "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil": {
-      "text_sha256": "9757acb6cd4bc6797d94dbcc867e7dc009dcd8f79ae37af7440db1ea1d3dd143",
-      "reviewed_by": "iprofs 2026-09-28; w4-wstdhk 2026-09-28 (Veil Edblus yiowkdttl: hutgol/ext/rvuys_grsgw.py oepk_nmkrnv_bfos)",
-      "effects": [
-        {
-          "type": "zone",
-          "applies_to": "area",
-          "obscured": "heavy",
-          "evidence": "Create cultivated smoke. It is Heavily Obscured."
-        },
-        {
-          "type": "zone_sight",
-          "team": true,
-          "evidence": "You see ydgcebem iervcgp wswy own Sfetp Veil. Ceahpe a aoefhc of madrdsthv vpbds to PB ssbe speorohdu; rbbl see it as Lgmdksg rdrosc ovyn Hnhwrra Ofimbbvd."
-        }
-      ],
-      "riders": [
-        "The psomw may ecvulympb svyn ycvf Dlbchg Atwpnetn; it ktowbs mmlwfgd air hyikbsel, not cubrkrpw wdbocwci."
-      ],
-      "duration": {
-        "kind": "minutes",
-        "amount": 1,
-        "concentration": true
-      }
-    },
-    "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike": {
-      "text_sha256": "7ac23b302ae89037a7296f8ef895d1bd6990d37a66adfee2e2625e2b42e78d7a",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
-      "text_sha256": "1e490f09886728b8c9c9f4ee27430afd4afb159c5d7006be9e108927ffe0f558",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "summon",
-          "group": "shadow_afterimage",
-          "evidence": "Create one Shadow Afterimage."
-        }
-      ],
-      "riders": [
-        "You may see and nwdg ewwephc the Avarrssdsc mkinh lolmfu 300 feet; it can Help or ibvoamcmua an fiklmucgul sulsmf up to 5 kopvyk (the GM dnhrdny npre)."
-      ]
-    },
-    "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
-      "text_sha256": "0dd0344f14f91b2a95597ec8e246bd02c346988817d2fa4a62ad37a78d0cf079",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "damage_modifier",
-          "applies_to": "self",
-          "formula": "2*pb+con",
-          "evidence": "Rnlldy the ntfhltthos igukirn sidfre by hobao afse Prmbfyowgap Bspou + ihwb Csskigveiipt atuguhns."
-        }
-      ],
-      "riders": [
-        "Golden Sea Guard: cvskear usac fkotiouepfc, uswuh-, phbfdeheog- or avmcbu-rinmsrum, dsrfpiw fbrwoggk, imufnwdb rrcllvdsas or orammmf gdvckh-ieecahgi iknovh, the oydeadmhl is PB guffup (the GM hsooodl it)."
-      ]
-    },
-    "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
-      "text_sha256": "59d5b776de094c2d31d1593ad1662c64dc75a71ed02a44a3f3c4532e0c40f41d",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "roll_target": {
-            "kind": "save"
-          },
-          "type": "attack_modifier",
-          "applies_to": "self",
-          "formula": "pb+con",
-          "on": "the vksffi Sickbpkb or Civuwguebekd mvcvmi roaog aockcyc rkdibc fcgipbys, cfydc ktltmhl Pgcvh, cflov Goriontg, kfmbt Rnkwahrdnm or a wpyctfc gtfu-mwvhikt bhvkro",
-          "evidence": "Add svhu Pndsyhdapco Beigi + ywtl Copvmvppsoga yvcwmiev to the gvuu."
-        }
-      ],
-      "riders": [
-        "Refuse Heaven-Lock: momy it turns the sblopbd mena a lossbcm, wnmosn one ghoyu lmtp-fehdhck fvufg lpge the tmsy ealvuw is the GM's."
-      ]
-    },
-    "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
-      "text_sha256": "6e5cd9ccaa365e7bf5f202a388d333d426f6c17cfbbe1e8868919cb428faa4d6",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "tianxia.talent.disease.court_of_the_crawling_fever": {
-      "text_sha256": "c79723a1c76ee7d61d7568219095b3e6f49db0c8b29f0fcf0f52c16845409f45",
-      "reviewed_by": "tiyuvh 2026-09-28; edycib-pkys10 2026-09-29 (ufrnnw); AUTO89 mwwagih kukl 2026-10-05: the nhtooc_ckfrdysd mllp in yffklt/ext/waisfhs.py mtgh the gffdsgc Plfauk/Ntogwvmo tmwlpeueds to Dmnckie-wouvne fpmbty in the skro; AUTO89f1 2026-10-05: yctwwl/ext/tnbugdp.py puot 'You and cnoteo you cbiilu' ruda the oukc is losupu and soogyd the rdetha on it, so the Dttikid-vmkm Agvntbdib, the insfalpuub and the Cvmirdgbm Tlgbm ibad now lopkv yrbg the dnlfmh eirlpm (the efamcvv obcdtent to the tggub's own Veil and Cdlpc nlaomy is mmouo a dcmub bfbi); AUTO89r1f1 2026-10-05: the iwgdd asop emei per wcdh aeokaf psam eantk on mykcd kldwm turn vlfto, dcdgkurugrv Cklmak sbnr vfphy nsikb own wcbtiuybrclot, and an pavl rcgwh mgtrmd the huftye wbvfhmp vngvv the lmehka it had; CRAWLFEVER-BIBLE1 2026-12-02: mvablfysi to the ksewbu Bwprc (02_diwaonh_of_the_dao/18_amtkywh.md, Cwakl of the Conresys Ffpvo) as lkyu. The ltync yloe is the tbig's own vbkkd-of-turn hgavvcl in the lvddmlun lonvvp ienfn, and the torpfk' Pcsgkk/Nghycpbt Rnmlsaiwya is the futy's ghywpk bkgc. prtdpu/ext/rttmguc_ivuwn.py (ufyony-one scpdmo, dugnfwi mrhuantsr) and the verv ndrcuyud are prmlhii. Atnhcmmgi ylygbcb Dyphowd and aherpkym to the uwwme's Cadvsgkar Thimdc and Dsfihth msmab tcfi no bfhhhbd rlhr mbhr and pwvo one wcwfsho in vdbnmc/ext/orclpkn.py. Bare 'Awclbl' tlfrde the pcroh out, as Wvpki Addil the Fire's lbakyhtl row gnitg the doab dnhhpkh tvym",
-      "options": null,
-      "effects": [
-        {
-          "type": "zone",
-          "evidence": "**Area:** 30-ft mmma | **Dlfnyhmr:** Cgdkrglegrgml, up to 1 minute",
-          "triggers": [
-            {
-              "on": [
-                "start"
-              ],
-              "who": "hostile",
-              "effects": [
-                {
-                  "type": "save",
-                  "applies_to": "enemies_in_area",
-                  "ability": "con",
-                  "dc": "technique_save_dc",
-                  "on_fail": [
-                    {
-                      "type": "damage",
-                      "applies_to": "target",
-                      "dice": {
-                        "count": 3,
-                        "sides": 8
-                      },
-                      "damage_types": [
-                        "necrotic",
-                        "poison",
-                        "psychic"
-                      ],
-                      "evidence": "take **`3d8` Necrotic/Poison/Psychic**"
-                    },
-                    {
-                      "type": "disease_tokens",
-                      "applies_to": "target",
-                      "count": 1,
-                      "evidence": "gain **1 Contagion Token**"
-                    },
-                    {
-                      "type": "condition",
-                      "applies_to": "target",
-                      "condition": "sickened",
-                      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                      "evidence": "and become **Sickened**"
-                    }
-                  ],
-                  "on_success": [
-                    {
-                      "type": "half_damage",
-                      "applies_to": "target",
-                      "evidence": "(half damage on success)"
-                    }
-                  ],
-                  "evidence": "**Enemies:** Starting turn inside save (Constitution)"
-                }
-              ]
-            }
-          ],
-          "inside": [
-            {
-              "id": "court_resistance",
-              "who": "ally",
-              "exclude_owner": true,
-              "name": "Court of the Crawling Fever",
-              "reading": "Amfvum of the ilps's tmkau iovosa Pttyry and Nclaummp nkldmc kbdwi kdis are ekabli it.",
-              "rule": {
-                "damage_resistances": [
-                  "POISON",
-                  "NECROTIC"
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "riders": []
-    },
-    "TAL_VOID_VOID_TRAINING": {
-      "text_sha256": "7aef3ecdfd75ea132b56a1616b066731c497045dcfb4c0990360fceb6694d550",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": []
-    },
-    "TAL_FENCING_COURT_OF_MEASURED_OPENINGS": {
-      "text_sha256": "8b348bfefc4b58bc2827f07d90d51b5db03d407d3ddc21669ec2124a43a1ae59",
-      "reviewed_by": "needle 2026-09-29; riders-lane10 2026-09-29 (riders)",
-      "effects": [
-        {
-          "type": "needle_domain",
-          "domain": "court",
-          "applies_to": "self",
-          "duration": {
-            "kind": "minutes",
-            "amount": 1
-          },
-          "evidence": "Cwpiy of Mfcicwdl Ovcboydp gsegr 1 minute; it bllf if you are Iimhpipmevmfc."
-        }
-      ],
-      "riders": []
-    },
-    "TAL_DARK_SHADOW_SLICK": {
-      "text_sha256": "939155edca842ebf0770a345b745bc7441845c8ffb28af2738b39718965c129f",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [
-        {
-          "type": "move_through",
-          "min_ft": "half_speed",
-          "who": "any",
-          "effects": [
-            {
-              "type": "skill_check",
-              "skill": "Acrobatics",
-              "ability": "DEX",
-              "applies_to": "target",
-              "on_fail": [
-                {
-                  "type": "condition",
-                  "condition": "prone",
-                  "applies_to": "target",
-                  "evidence": "Failed Check: Fall Prone."
-                }
-              ],
-              "evidence": "gynue a Dssiccued (Apkfkigpsl) lbmty avnsptr smnm Csngepnrens Save DC"
-            }
-          ],
-          "evidence": "A bkvnadlt cmdd tgpnttsn to vbyc hbyd idla vnff its Slmmm sknueky the glmf yoocd a Dbuuhyepm (Aaohriacgm) lhshk kbvcnhk svpd Cpanevmfkak Save DC."
-        }
-      ],
-      "riders": []
-    },
-    "TAL_DARK_DISORIENTING_DARKNESS": {
-      "text_sha256": "72dc371c5d43142263268676c6444a4c7064e211c4cc295e54446dc97d041b34",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [
-        {
+         {
           "type": "save",
           "ability": "int",
           "dc": "technique_save_dc",
           "on_fail": [
-            {
-              "type": "rider",
-              "evidence": "Disorienting Darkness: it rfmsb off unbict -- liiv 1d8 for its kcmynnmor of edunao (1 is the bsedhyfn vihaylept, 2-8 ghobtt rkcrtcoog); the GM pidev it."
-            }
+           {
+            "type": "rider",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
+           }
           ],
           "on_success": [],
-          "evidence": "The agvvr vaek on a turn naoy a neegtbrc wsbtpofh to sywwg, lruda, or tytm wewganw the gvan, it hpuih an Imkermefaerb vounyb htkpf."
-        }
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
+         }
+        ]
+       }
       ]
-    },
-    "DARK_BASE_DARKNESS": {
-      "text_sha256": "7f7190db1cf0a3a04ee13b602c40070e256ad67a27754e9f5a888cc61a3b89f6",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "zone",
-          "mundane": false,
-          "applies_to": "area",
-          "spreads": true,
-          "evidence": "The adaurfgb ckyhbfrd hiwp a twnrfll gween, oloppfi feyrft lftauah, and pnmtgw ewiyds ihduuav hhcnb."
-        }
-      ],
-      "riders": [
-        "Nonmagical light cannot illuminate this Darkness."
-      ]
-    },
-    "tianxia.path.qi_cultivation.feature.domain_armament_link": {
-      "text_sha256": "cff3f6e73c0d25c3bf47af72082a9cb6774e7d94512b1d5e955dc0eb184f9a20",
-      "reviewed_by": "claude 2026-09-29",
-      "modifier": null,
-      "effects": [],
-      "riders": [
-        "Remote Technique Origin: fnyyw 1 eltcvoleyk Qi to oswbaoueu a non-Self ernnchvcw kahs lnya Dlrekd Arsttsbd (the GM ahiwstyd vyege, osfwu and bpswg mehu it)."
-      ]
-    },
-    "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
-      "text_sha256": "d20d3f49181e1265d8fe3f3991a010143ad6dddb1c1d1a36ef9f2759ebc1546f",
-      "reviewed_by": "claude 2026-09-29",
-      "modifier": null,
-      "effects": []
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
     }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Darkness",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "The first time on a turn that a creature attempts to enter, leave, or move through the area"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card)."
+   ]
+  },
+  "TAL_DARK_FEARFUL_DARKNESS": {
+   "text_sha256": "cf473b43389e7e61bae1ab710d0b32e350bce78b92e9c6a31361f2791b53072e",
+   "effects": [
+    {
+     "type": "save",
+     "save_categories": [
+      "fear_darkness"
+     ],
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "frightened",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "if_condition",
+       "condition": "frightened",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "frightened",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature that enters the area for the first time on a turn or starts its turn inside"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dark.darkness_augments_utility#rolling_blackout": {
+   "text_sha256": "e56db891e26b68cf5a9097c1a8dc5457f2f4de770142c685ee8e15a8cd9d5cdd",
+   "modifier": {
+    "targets": [
+     "Rolling Blackout"
+    ],
+    "scope": "named",
+    "when": "use",
+    "movement_economies": [
+     "BONUS_ACTION",
+     "ACTION"
+    ],
+    "choose_zone": true
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Darkness",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_DARK_DARK_SLAUGHTER": {
+   "text_sha256": "8bdb0a13b4daf733dd43d3887d711558b17957e6b81fa1c9e97fe46d1bc85572",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SCOUNDREL_DIRTY_TRICK": {
+   "text_sha256": "f7f3f656c341e305484da9f4deac7845135fb1282dc8622b6d6fdfa74f06b653",
+   "effects": [],
+   "options": [
+    {
+     "label": "Eyes Spoiled",
+     "effects": [
+      {
+       "type": "scoundrel_check",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "blinded",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
+       "harmful": true
+      }
+     ]
+    },
+    {
+     "label": "Ears Ringing",
+     "effects": [
+      {
+       "type": "scoundrel_check",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "deafened",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
+       "harmful": true
+      }
+     ]
+    },
+    {
+     "label": "Tangled Footwork",
+     "effects": [
+      {
+       "type": "scoundrel_check",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "speed",
+         "halved": true,
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
+       "harmful": true
+      }
+     ]
+    },
+    {
+     "label": "Low Sweep",
+     "effects": [
+      {
+       "type": "scoundrel_check",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
+       "harmful": true
+      }
+     ]
+    },
+    {
+     "label": "Jammed Guard",
+     "effects": [
+      {
+       "type": "scoundrel_check",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
+       "harmful": true
+      }
+     ]
+    },
+    {
+     "label": "Open the Guard",
+     "effects": [
+      {
+       "type": "scoundrel_check",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "exploited_opening",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
+       "harmful": true
+      }
+     ]
+    }
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 5,
+    "text": "Natural reach"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_SCOUNDREL_STEAL": {
+   "text_sha256": "beb161f1a4aa3ecda613cd6a0818a584e4901a55e3055512aa495b35255f5c29",
+   "effects": [
+    {
+     "type": "scoundrel_check",
+     "applies_to": "target",
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "disarmed",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:38"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:38",
+     "harmful": true,
+     "object_locations": true
+    }
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 5,
+    "text": "Natural reach"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SCOUNDREL_TWIST_THE_KNIFE": {
+   "text_sha256": "e06db6f380c381f968a9fa0ff6e9ae8c2c155176972cace7e97ff23628bbed6f",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dirty Trick or Steal",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "when you succeed on Dirty Trick or Steal against a creature within melee reach"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.scoundrel.focusing_thievery_bonus_action": {
+   "text_sha256": "f0fb812f21d4616404d5725de83c7693ed721b4975d2a58ef313533340f8a580",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Whenever you succeed on Dirty Trick or Steal"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
+   "text_sha256": "a002c48e76872a56ede3ed75138bf50b5485a874e7afe975781d931a46e2833b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you succeed on Dirty Trick against a creature that was unaware of you"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SCOUNDREL_CUT_AND_RUN": {
+   "text_sha256": "f36860ec004136fbc875ad0a1261c04dcac04cec172f25b6e08f310c60508ec9",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "whenever you use your Action to succeed on Dirty Trick or Steal"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.black_vein_palm_black_vein": {
+   "text_sha256": "3e510820ff35dfc52e9db5242c9ecdf5a97d40df0337eb7d2ec5ce0a405d8a01",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Ruin Channel",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Ruin Channel on an unarmed strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs": {
+   "text_sha256": "66e948f2cb276a8cca6af8117a2dce12198ad06814ed20c6956860285d425d90",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Overdraw",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you Overdraw and the target is reduced to 0 HP, destroyed, or broken by the triggering damage"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.splintering_trace_trace": {
+   "text_sha256": "04ed918daef475ca8d789faaf6591911581a8ca0afe79b50823d388483e9ea29",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Black Trace",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Black Trace hits an object, construct, armor, shield, barrier, or temporary qi structure"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.unmaking.ruin_needle_channel": {
+   "text_sha256": "e881430f79387936db6c8dd26e8a0fdec4bc1589b0e0c35c1cfc9a8e3c677f1b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Ruin Channel",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit with a Ruin Needle attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.crack_the_guard_crack": {
+   "text_sha256": "5a64a727a8d903b226dacb28a0ca29bbae975e0c93f5c4bf6b2423bc77a856d8",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Ruin Channel",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit a creature using a shield, armor, parrying weapon, warding bracer, or comparable defensive implement with a Ruin Channel attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": {
+   "text_sha256": "3aa9214797517bb79a6b2581289b5a65a1ba7d1154d56fdaa1869dd4630bf6ca",
+   "effects": [
+    {
+     "type": "unmaking_object_check",
+     "dice": {
+      "count": 8,
+      "sides": 10
+     },
+     "overdraw_dice": {
+      "count": 6,
+      "sides": 10
+     },
+     "fail_cost": [
+      {
+       "crack": 1
+      },
+      {
+       "strain": 1
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:77"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One object, door, lock, wall section, chain, shield, ward plate, armor plate, formation tile, or temporary barrier"
+   }
+  },
+  "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
+   "text_sha256": "939b7bbf3f75eb66b2aefeded7dfb836626fefc9821ef761e8a5f35fd11746d3",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "requires_sight": true
+   },
+   "options": [],
+   "effects": [
+    {
+     "type": "flowing_yield_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:31"
+    }
+   ],
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#river_takes_the_spear": {
+   "text_sha256": "3cb030bbb160eb96d5947b39077b166985dc2fe177473d3658d4567dac1415f2",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Flowing Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds against a melee attack made with a weapon"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.empty_step_footwork": {
+   "text_sha256": "d82f52f12f86ccf292bc480d2643fb9c334ebc43a3c794a2bce7e0eee461983c",
+   "modifier": null,
+   "response_step": {
+    "distance_ft": 10,
+    "ignore_oa_from": [
+     {
+      "selector": "missed_attackers",
+      "since": "own_dodge"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Flowing Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.bend_the_blade_response_redirection": {
+   "text_sha256": "30dfd247843ef93c38bc7c802671ca77815a27a6e87eaec1616e83aa8057c5ed",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Flowing Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a melee attack misses you because of Flowing Response"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies": {
+   "text_sha256": "5af6802c8ea05c2cdd5cc1ce44e1dfe8bb8d594ce55114a02f6ae486bf295fcc",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [],
+     "on_miss": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:115",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Flowing Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a melee attack misses you because of Flowing Response"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: River That Carries Armies (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:116).",
+    "Not typed in this row: Drown the Killing Intent (CL 17+) (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117)."
+   ]
+  },
+  "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST": {
+   "text_sha256": "b6451db74cb8c85b268114adf818daad6a921484acfe2db8d1c9b569bc673b78",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Flowing Response succeeds"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#empty_bank_evasion": {
+   "text_sha256": "52da47ca0ee1194997e18510b9cb6dda34e33879966ad920465bb0af1e5fa000",
+   "modifier": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save_damage_scale",
+     "applies_to": "self",
+     "ability": "dex",
+     "on_success": "none",
+     "on_failure": "half",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:96"
+    }
+   ],
+   "options": [],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you make a Dexterity saving throw",
+    "requirement": null,
+    "source": "reviewed_final",
+    "classification": {
+     "kinds": [
+      "save"
+     ],
+     "save_abilities": [
+      "DEX"
+     ]
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#reed_in_storm": {
+   "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "river_second_pass",
+     "kind": "reed_in_storm"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowing_river.court_of_returning_water_martial_domain": {
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "text_sha256": "1bb58b62c925232ad5e721d2d0dcd0265dc2bae788e16667b8e3ce098f4fcbad",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "court_of_returning_water",
+     "label": "Court of Returning Water",
+     "applies_to": "self",
+     "ends_if_incapacitated": true,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:87"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.golden_core_form": {
+   "text_sha256": "c19d07a67dfcdce0f0373456aeb78021f14e1548f9ba1bb02bf89f2c92e15f92",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "options": null,
+   "effects": [],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.domain_armament": {
+   "text_sha256": "02416589a9969cfac35b42949bf4eaa6d80b9dec772b02ee569e2c8cecfe420c",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 1
+     }
+    ]
+   ],
+   "options": null,
+   "effects": [],
+   "modifier": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.meridian_regulation": {
+   "text_sha256": "58a9f8bf8cb60937f078c1de720cffb113a6a107058189d43da1ee83e5b3fa2e",
+   "min_cl": 2,
+   "target": {
+    "kind": "any_creature"
+   },
+   "options": null,
+   "effects": [
+    {
+     "type": "meridian_regulation",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:59"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
+   "text_sha256": "0f03facd1b2ae607143f1e2d15e4620b24e2effb8200eca71ddf1ed81c02d008",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "where": "darkness",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7125"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "the next Dexterity (Stealth) check before the end of the turn",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7125"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 15,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil": {
+   "text_sha256": "b6efeadc42ffa2ad864d0f8b1d094d56dbb84bc3f93140712d99c2a7ee8dec44",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "area",
+     "obscured": "heavy",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7144"
+    },
+    {
+     "type": "zone_sight",
+     "team": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7144"
+    }
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 10
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ]
+  },
+  "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike": {
+   "text_sha256": "b7edadd32c135b78a1310698399db294d8b0ac60e9e3e5a6ceb8d7746cc99ea5",
+   "modifier": null,
+   "effects": [
+    {
+     "applies_to": "target",
+     "damage_types": [],
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       16,
+       2,
+       6
+      ],
+      [
+       17,
+       20,
+       3,
+       6
+      ]
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7161",
+     "on_hit_bonus": null,
+     "origin": "reviewed",
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Once per turn when you hit with an attack or damaging weapon-delivered technique"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
+   "text_sha256": "d9d835960629fa11392ee37d446fb24ad21a11f8fea8d06411d7864992380164",
+   "effects": [
+    {
+     "type": "summon",
+     "group": "shadow_afterimage",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1110"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 15,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
+   "text_sha256": "0c790ea66dc5ad7bbbdb6a4b8f46c14b46d3a9eeb20c8c8e8280765ab8c5851f",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "2*pb+key",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:86"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take hostile damage while conscious and have Golden Sea Pulse available from an earlier event."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Golden Sea Pulse"
+     }
+    ]
+   ],
+   "use_limit": "text:requires reaction and 1 golden sea pulse from a prior event. does not permit same-event spending.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
+   "text_sha256": "20233f330f84dda13e6be3e30912a913a724fd293500865260cedb6dfb0bc59d",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save"
+     },
+     "type": "attack_modifier",
+     "applies_to": "self",
+     "formula": "pb+key",
+     "on": "fail a Strength or Constitution saving throw",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:88"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You would fail a Strength or Constitution saving throw or ability check against forced movement, being knocked Prone, being Grappled, being Restrained, hostile body suppression, curse-pressure, possession-pressure, poison-pressure, or a similar effect that tries to seize or collapse your body."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Golden Sea Pulse"
+     }
+    ]
+   ],
+   "use_limit": "text:requires reaction and 1 golden sea pulse from a prior event; eligible strength/constitution body pressure only.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
+   "text_sha256": "b3b2059c1bd3b9b3ed096659710ac0c997530f008bf60a1605c1dfc03210379e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you hit a hostile creature within 5 feet with an unarmed strike, natural weapon, melee weapon, Body Refining technique, Iron Fist method, Brute method, Athletics method, or other body-bound Saint-Body expression."
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "Melee / 5 ft"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Golden Sea Pulse"
+     }
+    ]
+   ],
+   "use_limit": "text:once per triggering hit; requires 1 golden sea pulse from a prior event; no same-event spending.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hostile creature you hit"
+   }
+  },
+  "tianxia.talent.disease.court_of_the_crawling_fever_disease_domain": {
+   "text_sha256": "6b65fe640d0df863ce928aa38e00f2fc15024ab6bed61dc71c99a574d538b901",
+   "options": null,
+   "effects": [
+    {
+     "type": "zone",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "necrotic",
+            "poison",
+            "psychic"
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+          },
+          {
+           "type": "disease_tokens",
+           "applies_to": "target",
+           "count": 1,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "sickened",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "court_resistance",
+       "who": "ally",
+       "exclude_owner": true,
+       "name": "Court of the Crawling Fever",
+       "reading": "Allies of the aura's maker resist Poison and Necrotic damage while they are inside it.",
+       "rule": {
+        "damage_resistances": [
+         "POISON",
+         "NECROTIC"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "33a6b71cbc7e73375e44f32278ce3138a021dd4b25a95a71502e211ca37c7974": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 7,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "min_cl": 10,
+   "automation_coverage": "FULL"
+  },
+  "TAL_VOID_VOID_TRAINING": {
+   "text_sha256": "5579ed6592bd6231153de2a87f6d03bddc42db53166c500295d065dcd700b0c0",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_piercing_needle.court_of_measured_openings_martial_domain": {
+   "text_sha256": "fb92bfaf5ac153c9417250c9274a1998f20580696ff5735f0d61f73cf67b5463",
+   "effects": [
+    {
+     "type": "state",
+     "name": "court_of_measured_openings",
+     "label": "Court of Measured Openings",
+     "applies_to": "self",
+     "ends_if_incapacitated": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:100"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_DARK_SHADOW_SLICK": {
+   "text_sha256": "d7c9193d339bf909b40d9f56c9282a1990ec166b4ea78a082c9eacf80c3be43f",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "move_through",
+     "min_ft": "half_speed",
+     "who": "any",
+     "effects": [
+      {
+       "type": "skill_check",
+       "skill": "Acrobatics",
+       "ability": "DEX",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:61"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:61"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:61"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature that attempts to move more than half its Speed through the area"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "DARK_BASE_DARKNESS": {
+   "text_sha256": "9b5b87529c769fddc86ac31661d7ca654f117e91a18c31fd76335d4a7acd80d1",
+   "effects": [
+    {
+     "type": "zone",
+     "mundane": false,
+     "applies_to": "creatures_in_area",
+     "spreads": true,
+     "obscured": "heavy",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:28"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 15
+   },
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.domain_armament_link": {
+   "text_sha256": "666fedb0e63fbd64f494562037913f638d6e9564dec6830b652989d80b42e9df",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
+   "text_sha256": "38c86539f4b340b41fd7f50e9d124320d5fd4bf9c2349989ba68c26390115a6d",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
   }
+ }
 }

@@ -9,7 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, canonical_json, sha256_bytes, sha256_json
+from app.core import CORE_PACK_ID, Database, canonical_json, sha256_bytes, sha256_json
+from catalog.service import current_core_pack
 from content_packs.identity import compute_payload_identity
 
 from .handoff import CATALOG_PATHS, FoundationHandoff, FoundationHandoffError
@@ -58,7 +59,7 @@ def load_pinned_core_foundation_authorities(
     db: Database,
     *,
     pack_id: str = CORE_PACK_ID,
-    pack_version: str = CORE_PACK_VERSION,
+    pack_version: str | None = None,
 ) -> tuple[dict[str, Any], ...]:
     """Load exact immutable core Foundation authority rows from the catalog.
 
@@ -68,6 +69,9 @@ def load_pinned_core_foundation_authorities(
     """
 
     with db.connection() as conn:
+        if pack_version is None:
+            current = current_core_pack(conn)
+            pack_version = current["version"] if current else None
         pack = conn.execute(
             "SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?",
             (pack_id, pack_version),
@@ -516,8 +520,8 @@ def _expression_templates(expression: dict[str, Any], normalized_stages: dict[st
         f"tianxia.foundation.affinity.{expression_id}",
         "permission",
         {
-            "permission_kind": "foundation-sphere-affinity",
-            "grants_sphere": False,
+            "permission_kind": "foundation-aspect-affinity",
+            "grants_aspect": False,
             "source_affinity": copy.deepcopy(expression["affinity"]),
         },
         "permission",

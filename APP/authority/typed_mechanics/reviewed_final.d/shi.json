@@ -1,0 +1,1432 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.karma_knot_root_v0_2B.ledger_witness": {
+   "text_sha256": "aa03833561a74f544e30f793b912211a366e0299b357980ee3503e003bc1744e",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "roll_target": {
+       "kind": "save"
+      },
+      "type": "attack_modifier"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1613",
+      "flat": 1,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "spend_resource"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "roll must be inside Fixed Karma Knot Scope",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Spend 1 Karmic Due after rolling but before the outcome"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Karmic Due"
+     }
+    ]
+   ],
+   "use_limit": "text:spend 1 karmic due; roll must be inside fixed karma knot scope.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "TAL_YANG_RADIANT_OVERPRESSURE": {
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You spend an Overkindled Mark",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:72",
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "bdd14be77b7ac97ed81a755e515c83ab0f42d87c9acc3b0c7b95801b7bd7f3a3",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "riders lane 2",
+    "targets": [
+     "Overheat Force",
+     "Overexpose",
+     "Overcommit Step",
+     "Overgrown Recovery",
+     "Overstrain Technique"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "benefits": "invisible",
+      "against": "anyone",
+      "requires_visible_light": true,
+      "light": "TAL_YANG_RADIANT_OVERPRESSURE",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:72",
+      "origin": "riders lane 2"
+     }
+    ],
+    "extra_cp": 2
+   }
+  },
+  "tianxia.talent.yang.core_noon_supremacy#meridian_overcompletion": {
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "91354d8972e4a9efba4af26c582a2fd97eb5b12a46933a12bc9175919aacd66d",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "riders lane 2",
+    "targets": [
+     "Overstrain Technique"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire",
+           "radiant",
+           "force"
+          ],
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:91",
+          "origin": "riders lane 2"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:91",
+          "origin": "riders lane 2"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:91",
+        "origin": "riders lane 2"
+       }
+      ]
+     }
+    ],
+    "extra_cp": 4
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.pressure_points.grip_severing_point": {
+   "text_sha256": "e94962f2e8a9acfbb12a215d0914c207553d8b74bb6de17ce9a116f12e5398f4",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "Point",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49"
+       }
+      ],
+      "on_success": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next attack roll, ability check, or activation using that object",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "You apply a Pressure Point through Touch the Point",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "cost": []
+  },
+  "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#soft_paralysis_tap": {
+   "text_sha256": "b6c7ef5105e96d43d2a86897e47f12a1b1158d48430b1b38a05b8b619ea130b2",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:81",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "Meridian",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:81",
+      "origin": "model_v2",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "restrained",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:81",
+        "origin": "model_v2"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "becomes": 0,
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You close a Seal through Touch the Point"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_start_of_next_turn"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#needle_meets_blade": {
+   "text_sha256": "bc3b958fe4081f6d6d2f4e30dbe012b8e0561eec4de7dcf61a03b9e384f86c70",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:86",
+     "origin": "model_v2",
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       1,
+       8
+      ],
+      [
+       11,
+       16,
+       2,
+       8
+      ],
+      [
+       17,
+       20,
+       3,
+       8
+      ]
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature bearing one of your Pressure Points hits you with a melee attack"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#qi_needle_tap": {
+   "text_sha256": "c3a874993d1e60d9fa3752b89a2be31cfdeccc5f2152f2776bf089286593b395",
+   "activation": {
+    "economy": "passive",
+    "trigger": "You apply a Pressure Point through Touch the Point",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "bodily_only": true,
+       "choose_instance": true,
+       "on_success": "suppress",
+       "success_rounds": 1,
+       "until": "actor_start",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:79",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:79",
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:79",
+      "origin": "model_v2",
+      "on_fail": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "bodily_only": true,
+        "choose_instance": true,
+        "on_success": "suppress",
+        "success_rounds": 1,
+        "until": "actor_start",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:79",
+        "origin": "model_v2"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   "cost": []
+  },
+  "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip": {
+   "weapon_delivery": null,
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:51",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         6
+        ],
+        [
+         5,
+         9,
+         3,
+         6
+        ],
+        [
+         10,
+         14,
+         4,
+         6
+        ],
+        [
+         15,
+         20,
+         5,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "monkey_finish",
+       "finish": "ricochet",
+       "effects": [
+        {
+         "type": "monkey_ricochet"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:51"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30,
+    "long_feet": 90,
+    "overrides_weapon": true
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "e1cfd27ce551b5d3f478eb3166db3a2d329790ebbe1cc0d5cf3bc2167797dc79",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive#permanent_control": {
+   "text_sha256": "7e8f9ab4436f355a3033cfb5987381170024b4777bfd6525741f70feb2bc5d5c",
+   "effects": [
+    {
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "model_v2",
+     "type": "save"
+    },
+    {
+     "ability": "cha",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:127",
+     "flat": 0,
+     "formula": "none",
+     "on": "saving throw",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "ritual",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature currently affected by Beast Tamer"
+   },
+   "preparation_time": "8 hours"
+  },
+  "TAL_MONKEY_STYLE_CAPERING_FOOTWORK": {
+   "text_sha256": "586986f3c317b28838ee2b3d5de2019d40f4ffecc43721b3896514b569fb5474",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 15,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "disadvantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "opportunity attacks against you",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Acrobatics"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "the next dexterity (acrobatics) check you make"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "dex",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the next Dexterity (Acrobatics) check you make",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
+     "origin": "model_v2"
+    },
+    {
+     "type": "monkey_caper",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Stamina or 1 CP through an explicit non-Body access feature"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of your current turn"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.tradition.spirit.last_inch_palm.feature.nothing_crosses_unanswered": {
+   "text_sha256": "d81efae397a1e273244ded7f8ba08295290a4df1cb41206a8a02c2a41ecb0611",
+   "effects": [
+    {
+     "type": "spirit_tradition",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7116"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Your Handspan Subject within 15 feet targets you or a willing creature adjacent to you with a melee attack, Grapple, Shove, touch-range hostile technique, possession entry, or other effect that requires bodily or spiritual contact",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "tianxia.tradition.spirit.last_inch_palm.feature.palm_across_emptiness": {
+   "text_sha256": "1caaab477688dd38cd37c68acfa49159f9bed43d8e213b8bc36290f39c402f7d",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "origin": "model_v2",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "ability": "wis",
+       "damage_types": [
+        "psychic",
+        "force"
+       ],
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "failed save",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+       "origin": "model"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "psychic",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "label": "Draw Into the Palm",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "origin": "model_v2",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "ability": "wis",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "failed save",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model"
+        },
+        {
+         "type": "if_size_larger",
+         "than": 1,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "toward",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+            }
+           ],
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 30,
+             "direction": "toward",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+            }
+           ]
+          }
+         ],
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "if_size_at_most",
+         "larger": 1,
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 30,
+           "direction": "toward",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+          }
+         ],
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "handspan_protected_save",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model_v2"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cast Beyond Contact",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "origin": "model_v2",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "ability": "wis",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "failed save",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 20,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model_options",
+         "direction": "away"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model_v2"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Hold at the Last Inch",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "origin": "model_v2",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "ability": "wis",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "failed save",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
+         "origin": "model_v2"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Touch the Spirit, Not the Flesh",
+     "effects": [
+      {
+       "type": "handspan_select_touch",
+       "applies_to": "target"
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "psychic",
+          "force"
+         ],
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "handspan_touch",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "handspan_designate",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": "Line of effect",
+    "source": "model_v2"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Your Handspan Subject or one creature bearing your Resonance Mark"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp": {
+   "text_sha256": "3575bb9ca010d79770290152bb2dbc6fbb153af54e17014209f859a845b3db51",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "shi-review",
+    "targets": [
+     "Lightning Lash",
+     "Conductive Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "arc",
+      "talent": "flash_reveal",
+      "range_ft": 10,
+      "needs_mark": [
+       "Charged"
+      ],
+      "min_cl": 5,
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "incoming_attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "advantage",
+        "applies_to": "attacker",
+        "on": "attacks against the target",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
+        "origin": "shi-review"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:52",
+      "origin": "riders-lane1"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit a creature with Lightning Lash or Conductive Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "foundation.karma_knot_root_v0_2B.red_cord_guard": {
+   "text_sha256": "a8c8e43f0e157a0b94c98211faa607d5be39e0f57f52be85c0c43a2cee9f53ea",
+   "effects": [
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1612",
+     "origin": "shi-review"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb+key",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1612",
+     "origin": "shi-review"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When You or an Ally Within 30 Feet Takes Damage"
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Karmic Due + Reaction"
+     }
+    ]
+   ],
+   "use_limit": "text:spend 1 karmic due and reaction.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one ally within 30 ft"
+   }
+  },
+  "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#grip_seal": {
+   "text_sha256": "1da3c97fa1b6fa13d2d14642e32dc1d08cc5d38ab8cb2deead123ad21843013f",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:59",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "disarmed",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:59"
+      }
+     ],
+     "on_success": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "the next attack roll or ability check it makes with that object",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:59",
+       "origin": "shi-review"
+      }
+     ],
+     "origin": "shi-review"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "str",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:59",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [],
+      "on_success": [],
+      "origin": "model_v2",
+      "type": "save"
+     }
+    ],
+    "group": "Seal",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Touch the Point",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You close a Seal through Touch the Point"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of the target's next turn"
+   }
+  }
+ }
+}

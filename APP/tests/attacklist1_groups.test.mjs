@@ -165,6 +165,21 @@ test("an attack that is not a weapon is grouped by its source", () => {
   assert.equal(unarmed.name, "Unarmed Strike");
   assert.equal(unarmed.copiesTotal, 1);
   assert.equal(attackGroupView(unarmed).chips.length, 1);
+  // A talisman/ability attack's option rows: the source segment is the talent and the id token is only
+  // the option index, so the group takes the ability's name and each chip its own option_label.
+  const root = "action:typed.eff2854975.TAL_LIGHTNING_LIGHTNING_LASH";
+  const lash = ["Charge", "Jolt", "Flash", "Arc"].map((label, index) => ({
+    id: `act:${root}#opt${index}`, label: `Lightning Lash: ${label}`, group: "attacks", kind: "combat",
+    economy: "ACTION", option_label: label,
+    combat: {source_definition_id: `${root}#opt${index}`},
+    detail: {to_hit: "+6", attacks: 1, damage: "2d8+5", range: "60 ft"},
+  }));
+  const [talisman] = groupAttackRows(lash);
+  assert.equal(talisman.name, "Lightning Lash");
+  const chips = attackGroupView(talisman).chips;
+  assert.deepEqual(chips.map(chip => chip.label), ["Arc", "Charge", "Flash", "Jolt"]);
+  assert.ok(chips.every(chip => chip.row.group === "attacks" && chip.source === chip.row.id),
+    "every option chip presses the server's own attacks-group button");
 });
 
 test("a flat label loses its note, never its name", () => {

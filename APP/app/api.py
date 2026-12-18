@@ -63,7 +63,7 @@ from app.models import (
     TabletopTeamPresetRequest,
     TabletopPoweringRequest,
     TabletopReactionsRequest,
-    TabletopSpheresRequest,
+    TabletopAspectsRequest,
     TabletopSummonsRequest,
     TabletopAbilityRequest,
     TabletopFeaturePicksRequest,
@@ -75,7 +75,6 @@ from app.models import (
     TabletopNoteChangeRequest,
     TabletopNoteRequest,
     TabletopFactRequest,
-    TabletopGlassSceneRequest,
     TabletopAdvanceRemoveRequest,
     TabletopAttunementRequest,
     TabletopEquipmentRequest,
@@ -95,7 +94,6 @@ from app.models import (
     LocalAIManagedSelectRequest,
     LocalAIPrepareRequest,
     ApproveRequest,
-    ConfigureVendorRequest,
     CreateProjectRequest,
     CharacterSheetCreateRequest,
     CharacterBuilderMethodCompatibilityRequest,
@@ -168,7 +166,7 @@ from app.models import (
     CharacterCreationEditBriefSubmitRequest,
 )
 from catalog.service import CatalogService
-from catalog_authority.sphere_identity import acquired_sphere_id, projected_sphere_id, projected_talent_sphere_id
+from catalog_authority.aspect_identity import acquired_aspect_id, projected_aspect_id, projected_talent_aspect_id
 from canonical_catalog import CanonicalCatalogAuthorityService
 from character_builder.service import CharacterBuilderService
 from character_library_archive import CharacterLibraryArchiveService
@@ -205,10 +203,9 @@ from foundation_adapter import (
     load_pinned_core_foundation_authorities,
     write_deterministic_foundation_pack,
 )
-from combat.ext import load_plug_ins
 from combat.gate5_service import DEFAULT_FACTORY_ARENA, CombatService, CombatServiceError
 from product_bootstrap import NATIVE_WINDOWS_STATUS, ProductReadinessService
-from non_sphere_authority import NonSphereAuthorityService
+from non_aspect_authority import NonAspectAuthorityService
 from path_method_authority import PATH_DISPLAY_NAMES
 
 
@@ -268,8 +265,8 @@ _OWNER_PROVENANCE_LABELS = {
     "unavailable": "Unavailable",
 }
 _OWNER_FREE_TALENT_ROUTES = frozenset({
-    "free_sphere_talent_grant",
-    "new_sphere_bonus_talent_acquisition",
+    "free_aspect_talent_grant",
+    "new_aspect_bonus_talent_acquisition",
     "ai_bootstrap_talent_acquisition",
     "sect_trial_talent_acquisition",
 })
@@ -285,7 +282,7 @@ def _owner_record_name(row: Any) -> str | None:
         return row.strip() or None
     if not isinstance(row, dict):
         return None
-    for key in ("display_name", "name", "canonical_name", "title", "label", "talent_name", "sphere_name"):
+    for key in ("display_name", "name", "canonical_name", "title", "label", "talent_name", "aspect_name"):
         value = row.get(key)
         if isinstance(value, str) and value.strip():
             return value.strip()
@@ -349,13 +346,13 @@ _OWNER_DECISION_SLOT_LABELS = {
     "subpath_choice": "a Path-owned Subpath",
     "method_choice": "a Method",
     "foundation_choice": "a Foundation",
-    "sphere_priorities": "an Aspect priority",
+    "aspect_priorities": "an Aspect priority",
     "advancement_skeleton": "a Talent priority",
     "insight_priorities": "an Insight priority",
     "item_priorities": "an Item priority",
     "origin_insight_choice": "an Origin Insight",
     "background_choice": "a Background",
-    "background_sphere_choice": "a Background Aspect",
+    "background_aspect_choice": "a Background Aspect",
     "background_talent_choice": "a Background Talent",
     "ordinary_talent_by_cl": "an ordinary Talent",
 }
@@ -716,23 +713,23 @@ def _owner_card(
     if isinstance(row, dict):
         record_names = record_names or {}
         parent_id = (
-            row.get("parent_sphere_id")
-            or row.get("owning_canonical_sphere_id")
-            or row.get("sphere_id")
+            row.get("parent_aspect_id")
+            or row.get("owning_canonical_aspect_id")
+            or row.get("aspect_id")
         )
         parent = (
-            row.get("parent_sphere_name")
-            or row.get("owning_canonical_sphere_name")
-            or row.get("sphere")
-            or row.get("parent_sphere")
+            row.get("parent_aspect_name")
+            or row.get("owning_canonical_aspect_name")
+            or row.get("aspect")
+            or row.get("parent_aspect")
         )
         parent_name = _owner_record_name(parent) or (
             record_names.get(parent_id) if isinstance(parent_id, str) else None
         )
-        if sphere_id := projected_sphere_id(parent_id, parent_name):
-            result["canonical_sphere_id"] = sphere_id
+        if aspect_id := projected_aspect_id(parent_id, parent_name):
+            result["canonical_aspect_id"] = aspect_id
         if parent_name:
-            result["sphere"] = parent_name
+            result["aspect"] = parent_name
         acquisition = row.get("acquisition") if isinstance(row.get("acquisition"), dict) else {}
         acquired_cl = row.get("acquisition_cl")
         if acquired_cl is None:
@@ -783,20 +780,20 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
     path_surface = path_surface if isinstance(path_surface, dict) else {}
     method = snapshot.get("method") or {}
     method = method if isinstance(method, dict) else {}
-    sphere_surface = snapshot.get("spheres_and_talents") or {}
-    sphere_surface = sphere_surface if isinstance(sphere_surface, dict) else {}
+    aspect_surface = snapshot.get("aspects_and_talents") or {}
+    aspect_surface = aspect_surface if isinstance(aspect_surface, dict) else {}
     sections = snapshot.get("selected_record_sections") or {}
     sections = sections if isinstance(sections, dict) else {}
     record_names = _owner_record_map(snapshot)
 
     # Older scratch artifacts carry only the display labels supplied by the
     # sheet service. Resolve them here without editing the saved artifact.
-    talent_sphere_names = compiled_sheet.get("talent_sphere_names")
-    talent_sphere_names = talent_sphere_names if isinstance(talent_sphere_names, dict) else {}
-    talent_sphere_ids = compiled_sheet.get("talent_sphere_ids")
-    talent_sphere_ids = talent_sphere_ids if isinstance(talent_sphere_ids, dict) else {}
+    talent_aspect_names = compiled_sheet.get("talent_aspect_names")
+    talent_aspect_names = talent_aspect_names if isinstance(talent_aspect_names, dict) else {}
+    talent_aspect_ids = compiled_sheet.get("talent_aspect_ids")
+    talent_aspect_ids = talent_aspect_ids if isinstance(talent_aspect_ids, dict) else {}
 
-    def cards_for(*needles: str, acquired_spheres_only: bool = False) -> list[dict[str, Any]]:
+    def cards_for(*needles: str, acquired_aspects_only: bool = False) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
         for section_name, section_rows in sections.items() if isinstance(sections, dict) else []:
             lowered = str(section_name).casefold()
@@ -808,20 +805,20 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
                     continue
                 if isinstance(row, dict):
                     record_id = row.get("record_id")
-                    label = card.get("sphere") or talent_sphere_names.get(record_id)
-                    sphere_id = card.get("canonical_sphere_id")
-                    if acquired_spheres_only:
-                        if label or sphere_id:
+                    label = card.get("aspect") or talent_aspect_names.get(record_id)
+                    aspect_id = card.get("canonical_aspect_id")
+                    if acquired_aspects_only:
+                        if label or aspect_id:
                             continue  # An automatic component, not an acquired Aspect.
-                        sphere_id = acquired_sphere_id(record_id)
+                        aspect_id = acquired_aspect_id(record_id)
                     else:
-                        sphere_id = projected_talent_sphere_id(
-                            record_id, sphere_id or talent_sphere_ids.get(record_id), label,
+                        aspect_id = projected_talent_aspect_id(
+                            record_id, aspect_id or talent_aspect_ids.get(record_id), label,
                         )
                         if isinstance(label, str) and label:
-                            card["sphere"] = label
-                    if sphere_id:
-                        card["canonical_sphere_id"] = sphere_id
+                            card["aspect"] = label
+                    if aspect_id:
+                        card["canonical_aspect_id"] = aspect_id
                 rows.append(card)
         return rows
 
@@ -923,7 +920,7 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
             })
 
     automatic = []
-    for row in sphere_surface.get("automatic_sphere_components") or []:
+    for row in aspect_surface.get("automatic_aspect_components") or []:
         card = _owner_card(row, state="automatic", record_names=record_names)
         if card:
             automatic.append(card)
@@ -936,15 +933,15 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
     # with their parent ``Aspect``.  Only parentless cards are Aspects; the
     # components are already listed under ``automatic_components`` grouped by
     # their Aspect, so listing them here doubled them as "9 Aspects".
-    spheres = cards_for("sphere", acquired_spheres_only=True)
-    acquired_ids = {row.get("canonical_sphere_id") for row in spheres}
+    aspects = cards_for("aspect", acquired_aspects_only=True)
+    acquired_ids = {row.get("canonical_aspect_id") for row in aspects}
     orphan_group_ids = {
-        sphere_id
+        aspect_id
         for card in (*talents, *automatic)
-        if (sphere_id := card.get("canonical_sphere_id")) and sphere_id not in acquired_ids
+        if (aspect_id := card.get("canonical_aspect_id")) and aspect_id not in acquired_ids
     }
-    sphere_group_names = (
-        CanonicalCatalogAuthorityService(Path(__file__).resolve().parents[1]).sphere_display_names(sorted(orphan_group_ids))
+    aspect_group_names = (
+        CanonicalCatalogAuthorityService(Path(__file__).resolve().parents[1]).aspect_display_names(sorted(orphan_group_ids))
         if orphan_group_ids else {}
     )
     equipment = cards_for("equipment", "item")
@@ -956,11 +953,11 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
             return None
         return progression_by_cl.setdefault(
             cl,
-            {"cl": cl, "spheres": [], "talents": [], "insights": [], "automatic_components": [], "features": []},
+            {"cl": cl, "aspects": [], "talents": [], "insights": [], "automatic_components": [], "features": []},
         )
 
     for key, rows in (
-        ("spheres", spheres),
+        ("aspects", aspects),
         ("talents", talents),
         ("insights", insights),
         ("automatic_components", automatic),
@@ -994,8 +991,8 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
         "subpaths": subpaths,
         "subpath_bindings": subpath_bindings,
         "resources": resources or [{"name": "Cultivation resources", "current": "pending", "maximum": "pending"}],
-        "spheres": spheres,
-        "sphere_group_names": sphere_group_names,
+        "aspects": aspects,
+        "aspect_group_names": aspect_group_names,
         "talents": talents,
         "free_talents": free_talents,
         "ordinary_talents": ordinary_talents,
@@ -1012,14 +1009,14 @@ def _bounded_owner_scratch_sheet(compiled_sheet: dict[str, Any] | None) -> dict[
     }
 
 
-def _owner_sphere_inventory(
+def _owner_aspect_inventory(
     *,
     run: dict[str, Any],
     envelope: dict[str, Any],
     proposal_selected_by_slot: dict[str, Any],
     owner_locked_by_slot: dict[str, Any],
     proposal_acquisition: dict[str, Any],
-    planning_sphere_ids: list[str],
+    planning_aspect_ids: list[str],
     talent_authority: dict[str, Any],
     training_routes: dict[str, Any],
     scratch_sheet: dict[str, Any] | None,
@@ -1036,43 +1033,43 @@ def _owner_sphere_inventory(
     steps come from the server blocker detail, not from a generic message.
     """
 
-    requested_ids = [value for value in planning_sphere_ids if isinstance(value, str) and value]
+    requested_ids = [value for value in planning_aspect_ids if isinstance(value, str) and value]
     holdings: dict[str, dict[str, Any]] = {}
     order: list[str] = []
     unassigned_talents: list[dict[str, Any]] = []
 
-    def holding(sphere_id: str, *, source: str, cl: int | None = None, slot: int | None = None, display_slot: str = "sphere_priorities") -> dict[str, Any]:
-        row = holdings.get(sphere_id)
+    def holding(aspect_id: str, *, source: str, cl: int | None = None, slot: int | None = None, display_slot: str = "aspect_priorities") -> dict[str, Any]:
+        row = holdings.get(aspect_id)
         if row is None:
             row = {
-                "sphere_id": sphere_id,
-                "name": name(display_slot, sphere_id),
+                "aspect_id": aspect_id,
+                "name": name(display_slot, aspect_id),
                 "source": source,
                 "cl": cl,
                 "slot": slot,
-                "requested": sphere_id in requested_ids,
+                "requested": aspect_id in requested_ids,
                 "state": "proposed",
                 "talents": [],
             }
-            holdings[sphere_id] = row
-            order.append(sphere_id)
+            holdings[aspect_id] = row
+            order.append(aspect_id)
         return row
 
-    def talent_sphere(record_id: str) -> str | None:
+    def talent_aspect(record_id: str) -> str | None:
         authority = talent_authority.get(record_id) or {}
-        sphere_id = authority.get("sphere_id") if isinstance(authority, dict) else None
-        if not isinstance(sphere_id, str) or not sphere_id:
+        aspect_id = authority.get("aspect_id") if isinstance(authority, dict) else None
+        if not isinstance(aspect_id, str) or not aspect_id:
             route = training_routes.get(record_id) or {}
-            sphere_id = route.get("owning_sphere_id") if isinstance(route, dict) else None
-        return sphere_id if isinstance(sphere_id, str) and sphere_id else None
+            aspect_id = route.get("owning_aspect_id") if isinstance(route, dict) else None
+        return aspect_id if isinstance(aspect_id, str) and aspect_id else None
 
-    def add_talent(sphere_id: str | None, record_id: str, *, source: str, cl: int | None = None, display_slot: str = "advancement_skeleton") -> None:
+    def add_talent(aspect_id: str | None, record_id: str, *, source: str, cl: int | None = None, display_slot: str = "advancement_skeleton") -> None:
         talent = {"record_id": record_id, "name": name(display_slot, record_id), "source": source, "cl": cl}
-        if sphere_id and sphere_id in holdings:
-            holdings[sphere_id]["talents"].append(talent)
+        if aspect_id and aspect_id in holdings:
+            holdings[aspect_id]["talents"].append(talent)
             return
-        talent["sphere_id"] = sphere_id
-        talent["sphere"] = name("sphere_priorities", sphere_id) if sphere_id else None
+        talent["aspect_id"] = aspect_id
+        talent["aspect"] = name("aspect_priorities", aspect_id) if aspect_id else None
         unassigned_talents.append(talent)
 
     background_selected = {
@@ -1080,31 +1077,31 @@ def _owner_sphere_inventory(
             value for value in (owner_locked_by_slot.get(slot_id) or proposal_selected_by_slot.get(slot_id) or [])
             if isinstance(value, str) and value
         ]
-        for slot_id in ("background_choice", "background_sphere_choice", "background_talent_choice")
+        for slot_id in ("background_choice", "background_aspect_choice", "background_talent_choice")
     }
-    canonical_spheres, canonical_talents = canonical_background_package_ids(
+    canonical_aspects, canonical_talents = canonical_background_package_ids(
         background_selected,
         envelope.get("typed_choice_authority_by_slot"),
     )
-    if canonical_spheres:
-        for sphere_id in sorted(canonical_spheres):
-            holding(sphere_id, source="Background")
+    if canonical_aspects:
+        for aspect_id in sorted(canonical_aspects):
+            holding(aspect_id, source="Background")
             for talent_id in sorted(canonical_talents):
-                add_talent(sphere_id, talent_id, source="Background Talent")
+                add_talent(aspect_id, talent_id, source="Background Talent")
     else:
-        for sphere_id in background_selected["background_sphere_choice"]:
-            holding(sphere_id, source="Background (canonical relation unresolved)", display_slot="background_sphere_choice")
+        for aspect_id in background_selected["background_aspect_choice"]:
+            holding(aspect_id, source="Background (canonical relation unresolved)", display_slot="background_aspect_choice")
             for talent_id in background_selected["background_talent_choice"]:
-                add_talent(sphere_id, talent_id, source="Background Talent", display_slot="background_talent_choice")
+                add_talent(aspect_id, talent_id, source="Background Talent", display_slot="background_talent_choice")
 
-    for pair in proposal_acquisition.get("sphere_free_talent_pairs") or []:
+    for pair in proposal_acquisition.get("aspect_free_talent_pairs") or []:
         if not isinstance(pair, dict):
             continue
-        sphere_id, talent_id = pair.get("sphere_id"), pair.get("talent_id")
-        if isinstance(sphere_id, str) and sphere_id:
-            holding(sphere_id, source="Starting grant", cl=1)
+        aspect_id, talent_id = pair.get("aspect_id"), pair.get("talent_id")
+        if isinstance(aspect_id, str) and aspect_id:
+            holding(aspect_id, source="Starting grant", cl=1)
             if isinstance(talent_id, str) and talent_id:
-                add_talent(sphere_id, talent_id, source="Starting free Talent", cl=1)
+                add_talent(aspect_id, talent_id, source="Starting free Talent", cl=1)
 
     trained_rows = [
         row for row in proposal_acquisition.get("trained_choices") or []
@@ -1114,21 +1111,21 @@ def _owner_sphere_inventory(
     for row in trained_rows:
         cl = row.get("cl") if type(row.get("cl")) is int else None
         slot = row.get("slot") if type(row.get("slot")) is int else None
-        if row.get("choice_type") == "new_sphere":
+        if row.get("choice_type") == "new_aspect":
             holding(row["record_id"], source="Training", cl=cl, slot=slot)
             bonus_id = row.get("bonus_talent_id")
             if isinstance(bonus_id, str) and bonus_id:
                 add_talent(row["record_id"], bonus_id, source="New-Aspect bonus", cl=cl)
         else:
-            add_talent(talent_sphere(row["record_id"]), row["record_id"], source="Trained", cl=cl)
+            add_talent(talent_aspect(row["record_id"]), row["record_id"], source="Trained", cl=cl)
 
     for cl, talent_id in enumerate(proposal_acquisition.get("ordinary_talent_ids") or [], start=1):
         if isinstance(talent_id, str) and talent_id:
-            add_talent(talent_sphere(talent_id), talent_id, source="Free level Talent", cl=cl)
+            add_talent(talent_aspect(talent_id), talent_id, source="Free level Talent", cl=cl)
 
     validated_names = {
         str(card.get("name") or "").casefold()
-        for card in ((scratch_sheet or {}).get("spheres") or [])
+        for card in ((scratch_sheet or {}).get("aspects") or [])
         if isinstance(card, dict) and card.get("name")
     }
     for row in holdings.values():
@@ -1147,10 +1144,10 @@ def _owner_sphere_inventory(
                 "step_id": details.get("step_id"),
                 "summary": f"Constructed training CL {details.get('cl')} slot {details.get('slot')} has no legal option in this frozen request.",
                 "detail": (
-                    f"{details.get('new_sphere_routes_without_exact_training_authority')} of {details.get('new_sphere_route_count')} new-Aspect routes lack exact training authority; "
-                    f"{details.get('known_sphere_talent_routes_unused')} known-Aspect Talent routes remain unused."
+                    f"{details.get('new_aspect_routes_without_exact_training_authority')} of {details.get('new_aspect_route_count')} new-Aspect routes lack exact training authority; "
+                    f"{details.get('known_aspect_talent_routes_unused')} known-Aspect Talent routes remain unused."
                 ),
-                "known_sphere_ids": list(details.get("known_sphere_ids") or []),
+                "known_aspect_ids": list(details.get("known_aspect_ids") or []),
             })
         if details.get("reason") == "mandatory_acquisitions_incomplete":
             trained_missing = details.get("trained_choices_missing_by_cl") if isinstance(details.get("trained_choices_missing_by_cl"), dict) else {}
@@ -1175,27 +1172,27 @@ def _owner_sphere_inventory(
                     "detail": "The response carries fewer mandatory acquisitions than the frozen contract requires.",
                 })
 
-    holding_rows = [holdings[sphere_id] for sphere_id in order]
+    holding_rows = [holdings[aspect_id] for aspect_id in order]
     talent_count = sum(len(row["talents"]) for row in holding_rows) + len(unassigned_talents)
     return {
         "requested": [
-            {"sphere_id": sphere_id, "name": name("sphere_priorities", sphere_id), "acquired": sphere_id in holdings}
-            for sphere_id in requested_ids
+            {"aspect_id": aspect_id, "name": name("aspect_priorities", aspect_id), "acquired": aspect_id in holdings}
+            for aspect_id in requested_ids
         ],
         "holdings": holding_rows,
         "requested_not_acquired": [
-            {"sphere_id": sphere_id, "name": name("sphere_priorities", sphere_id)}
-            for sphere_id in requested_ids
-            if sphere_id not in holdings
+            {"aspect_id": aspect_id, "name": name("aspect_priorities", aspect_id)}
+            for aspect_id in requested_ids
+            if aspect_id not in holdings
         ],
         "unassigned_talents": unassigned_talents,
         "missing_mandatory": missing,
         "counts": {
-            "spheres": len(holding_rows),
-            "validated_spheres": sum(1 for row in holding_rows if row["state"] == "validated"),
+            "aspects": len(holding_rows),
+            "validated_aspects": sum(1 for row in holding_rows if row["state"] == "validated"),
             "talents": talent_count,
             "requested": len(requested_ids),
-            "requested_not_acquired": sum(1 for sphere_id in requested_ids if sphere_id not in holdings),
+            "requested_not_acquired": sum(1 for aspect_id in requested_ids if aspect_id not in holdings),
             "missing_mandatory": len(missing),
         },
     }
@@ -1295,7 +1292,7 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
             project_planning = lock["value"]
             break
     planning_slot_aliases = {
-        "sphere_priority_ids": "sphere_priorities",
+        "aspect_priority_ids": "aspect_priorities",
         "talent_priority_ids": "advancement_skeleton",
         "insight_priority_ids": "insight_priorities",
         "item_priority_ids": "item_priorities",
@@ -1341,7 +1338,7 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         return rows
 
     planning_items = planning_rows("item_priorities")
-    planning_spheres = planning_rows("sphere_priorities")
+    planning_aspects = planning_rows("aspect_priorities")
     planning_talents = planning_rows("advancement_skeleton")
     planning_insights = planning_rows("insight_priorities")
     authoritative_path_source: str | None = None
@@ -1448,7 +1445,7 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         if isinstance(reason, str) and reason.strip():
             item["note"] = reason.strip().replace("_", " ")
         provenance_groups[label].append(item)
-    for row in [*planning_spheres, *planning_talents, *planning_insights, *planning_items]:
+    for row in [*planning_aspects, *planning_talents, *planning_insights, *planning_items]:
         label = row["provenance"] if row["provenance"] in provenance_groups else "AI proposed"
         provenance_groups[label].append({
             "name": row["name"],
@@ -1877,10 +1874,10 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
     talent_authority = talent_authority.get("stage2_authority_by_choice") if isinstance(talent_authority, dict) else {}
     talent_authority = talent_authority if isinstance(talent_authority, dict) else {}
 
-    def proposed_talent_sphere(record_id: str) -> str | None:
+    def proposed_talent_aspect(record_id: str) -> str | None:
         authority = talent_authority.get(record_id) or {}
-        sphere_id = authority.get("sphere_id") if isinstance(authority, dict) else None
-        return name("sphere_priorities", sphere_id) if isinstance(sphere_id, str) and sphere_id else None
+        aspect_id = authority.get("aspect_id") if isinstance(authority, dict) else None
+        return name("aspect_priorities", aspect_id) if isinstance(aspect_id, str) and aspect_id else None
 
     proposed_training = []
     proposed_bonuses = []
@@ -1890,22 +1887,22 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         record_id = row.get("record_id")
         if not isinstance(record_id, str) or not record_id:
             continue
-        new_sphere = row.get("choice_type") == "new_sphere"
+        new_aspect = row.get("choice_type") == "new_aspect"
         route = training_routes.get(record_id) or {}
         route = route if isinstance(route, dict) else {}
-        sphere_id = record_id if new_sphere else route.get("owning_sphere_id")
+        aspect_id = record_id if new_aspect else route.get("owning_aspect_id")
         proposed_training.append({
             **deepcopy(row),
-            "name": name("sphere_priorities" if new_sphere else "advancement_skeleton", record_id),
-            "sphere": name("sphere_priorities", sphere_id) if sphere_id and not new_sphere else None,
+            "name": name("aspect_priorities" if new_aspect else "advancement_skeleton", record_id),
+            "aspect": name("aspect_priorities", aspect_id) if aspect_id and not new_aspect else None,
             "state": "proposed",
         })
-        if new_sphere and isinstance(row.get("bonus_talent_id"), str) and row["bonus_talent_id"]:
+        if new_aspect and isinstance(row.get("bonus_talent_id"), str) and row["bonus_talent_id"]:
             proposed_bonuses.append({
                 "record_id": row["bonus_talent_id"],
                 "name": name("advancement_skeleton", row["bonus_talent_id"]),
-                "sphere_id": sphere_id,
-                "sphere": name("sphere_priorities", sphere_id),
+                "aspect_id": aspect_id,
+                "aspect": name("aspect_priorities", aspect_id),
                 "cl": row.get("cl"),
                 "slot": row.get("slot"),
                 "state": "proposed",
@@ -1919,25 +1916,25 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         "method": {"choice_id": (proposal_selected_by_slot.get("method_choice") or [None])[0], "name": name("method_choice", (proposal_selected_by_slot.get("method_choice") or [None])[0]) if proposal_selected_by_slot.get("method_choice") else None},
         "foundation": {"choice_id": (proposal_selected_by_slot.get("foundation_choice") or [None])[0], "name": name("foundation_choice", (proposal_selected_by_slot.get("foundation_choice") or [None])[0]) if proposal_selected_by_slot.get("foundation_choice") else None},
         "background": proposal_rows("background_choice", include_owner_locks=True),
-        "background_sphere": proposal_rows("background_sphere_choice", include_owner_locks=True),
+        "background_aspect": proposal_rows("background_aspect_choice", include_owner_locks=True),
         "background_talent": proposal_rows("background_talent_choice", include_owner_locks=True),
-        "spheres": proposal_rows("sphere_priorities"),
+        "aspects": proposal_rows("aspect_priorities"),
         "talents": proposal_rows("advancement_skeleton"),
         "insights": proposal_rows("insight_priorities"),
         "items": proposal_rows("item_priorities"),
         "acquisitions": {
-            "sphere_free_talent_pairs": [
-                {"sphere": name("sphere_priorities", row.get("sphere_id")), "talent": name("advancement_skeleton", row.get("talent_id"))}
-                for row in proposal_acquisition.get("sphere_free_talent_pairs") or []
+            "aspect_free_talent_pairs": [
+                {"aspect": name("aspect_priorities", row.get("aspect_id")), "talent": name("advancement_skeleton", row.get("talent_id"))}
+                for row in proposal_acquisition.get("aspect_free_talent_pairs") or []
                 if isinstance(row, dict)
             ],
             "ordinary_talents": [name("advancement_skeleton", value) for value in proposal_acquisition.get("ordinary_talent_ids") or []],
             "level_talents": [
-                {"record_id": value, "name": name("advancement_skeleton", value), "sphere": proposed_talent_sphere(value), "cl": cl, "state": "proposed"}
+                {"record_id": value, "name": name("advancement_skeleton", value), "aspect": proposed_talent_aspect(value), "cl": cl, "state": "proposed"}
                 for cl, value in enumerate(proposal_acquisition.get("ordinary_talent_ids") or [], start=1)
             ],
             "trained_choices": proposed_training,
-            "new_sphere_bonus_talents": proposed_bonuses,
+            "new_aspect_bonus_talents": proposed_bonuses,
             "insight_occurrences": [
                 {"insight": name("insight_priorities", row.get("insight_id")), "milestone_id": row.get("milestone_id"), "parameters": deepcopy(row.get("parameters") or {})}
                 for row in proposal_acquisition.get("insight_occurrences") or []
@@ -1948,7 +1945,7 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         "ability_score_changes": deepcopy(proposal_bounded.get("ability_score_changes_by_milestone_id") or {}),
         "progression": proposal_progression,
     }
-    proposal["sphere_inventory"] = _owner_sphere_inventory(
+    proposal["aspect_inventory"] = _owner_aspect_inventory(
         run=run,
         envelope=envelope,
         proposal_selected_by_slot=proposal_selected_by_slot,
@@ -1956,9 +1953,9 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         proposal_acquisition=proposal_acquisition if isinstance(proposal_acquisition, dict) else {},
         # The owner's wizard priorities are the binding request; a proposal may
         # only add to that list, never hide a requested Aspect from the review.
-        planning_sphere_ids=list(dict.fromkeys([
-            *[value for value in (project_planning.get("sphere_priority_ids") or []) if isinstance(value, str) and value],
-            *(planning_preferences.get("sphere_priorities") or []),
+        planning_aspect_ids=list(dict.fromkeys([
+            *[value for value in (project_planning.get("aspect_priority_ids") or []) if isinstance(value, str) and value],
+            *(planning_preferences.get("aspect_priorities") or []),
         ])),
         talent_authority=talent_authority,
         training_routes=training_routes,
@@ -2035,7 +2032,7 @@ def _owner_view(run: dict[str, Any]) -> dict[str, Any]:
         "subpaths": subpath_rows,
         "subpath_bindings": subpath_bindings,
         "planning_preferences": {
-            "sphere_priorities": planning_spheres,
+            "aspect_priorities": planning_aspects,
             "talent_priorities": planning_talents,
             "insight_priorities": planning_insights,
             "item_priorities": planning_items,
@@ -2510,7 +2507,7 @@ def build_seats(combat, data_dir, canonical_catalog, **runner_options):
     table = TabletopService(combat, data_dir)
     table.prewarm_menus = True
     table.canonical_catalog = canonical_catalog
-    return SeatRunner(table, registry=ProviderRegistry(os.environ.get("FACTORY_SEAT_PROVIDERS")), **runner_options)
+    return SeatRunner(table, registry=ProviderRegistry(os.environ.get("FACTORY_SEAT_PROVIDERS"), data_dir=data_dir), **runner_options)
 
 
 def _tabletop(call):
@@ -2659,11 +2656,6 @@ def match_routes(seats, *, route_class=APIRoute):
         return _tabletop(lambda: tabletop.record_fact(match_id, body.document,
                                                      expected_state_version=body.expected_state_version))
 
-    @app.post('/api/tabletop/matches/{match_id}/glass-scene')
-    def tabletop_glass_scene(match_id: str, body: TabletopGlassSceneRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.record_glass_scene(match_id, body.bearer_id, body.scene,
-                                                            expected_state_version=body.expected_state_version))
-
     return app
 
 
@@ -2713,7 +2705,6 @@ def create_app(
     ai_secret_store: Any = None,
     principal_provider: PrincipalProvider | None = None,
 ) -> FastAPI:
-    load_plug_ins()
     settings = settings or Settings.from_env()
     timing_logger = configure_timing_logger(settings.logs_dir)
     db = Database(settings)
@@ -2728,9 +2719,9 @@ def create_app(
     deletion_queue = ProjectDeletionQueue(db)
     startup_deletions = deletion_queue.process_at_startup()
     catalog = CatalogService(db)
-    non_sphere_authority = NonSphereAuthorityService(db)
+    non_aspect_authority = NonAspectAuthorityService(db)
     canonical_catalog = CanonicalCatalogAuthorityService(
-        settings.root_dir, evidence_resolver=non_sphere_authority.resolve_evidence,
+        settings.root_dir, evidence_resolver=non_aspect_authority.resolve_evidence,
     )
     source_principal_provider = principal_provider or ProcessPrincipalProvider()
     principal = source_principal_provider.current_principal()
@@ -2767,7 +2758,7 @@ def create_app(
         projections=projections, production_release=CharacterProductionReleaseAdapter(db), owner_principal=principal.principal_id,
         timing_logger=timing_logger,
     )
-    combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=ai_provider, authority=non_sphere_authority)
+    combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=ai_provider, authority=non_aspect_authority)
     combatant_library = combat.combatant_library  # one cached install audit for the whole app (same roots)
 
     def _warm_combatant_inventory() -> None:
@@ -2822,7 +2813,7 @@ def create_app(
     app.state.combat = combat
     app.state.combatant_library = combatant_library
     app.state.product_readiness = product_readiness
-    app.state.non_sphere_authority = non_sphere_authority
+    app.state.non_aspect_authority = non_aspect_authority
     app.state.session_token = session_token
     app.state.principal = principal
     app.state.principal_provider = principal_provider
@@ -2927,9 +2918,12 @@ def create_app(
     # call, and the builder page asked three times at once).  A project's row is rebuilt only
     # when one of its cheap change markers moves: project revision/update time, lifecycle, its
     # newest build run, its newest projection, or its per-project data folders.
-    _list_cache_lock = threading.Lock()      # the Character Sheets list
+    # /api/characters no longer caches built rows: it projects the durable library
+    # summary (the same facts /api/character-library cards use), so a cold list is a
+    # few indexed reads instead of a sheet build, a workflow recovery, and a portable
+    # package audit per character.  The full sheet, workflow, and portable readiness
+    # load for one character from /api/characters/{project_id}/sheet when it is opened.
     _library_cache_lock = threading.Lock()   # the builder's character library
-    _characters_row_cache: dict[str, tuple[Any, dict[str, Any]]] = {}
     _library_identity_cache: dict[str, tuple[Any, Any]] = {}
     _library_summary_fill_lock = threading.Lock()
     _library_summary_fills: set[str] = set()
@@ -2979,55 +2973,58 @@ def create_app(
             rows = conn.execute("SELECT project_id,revision FROM project_library_source_revision").fetchall()
         return {str(row[0]): int(row[1] or 0) for row in rows}
 
-    def _characters_row(project_id: str, source_revision: int) -> dict[str, Any]:
-        row = character_sheets.list_row(project_id)
-        # A list is a chooser surface.  The audited recovery projection opens every retained
-        # run payload -- tens of megabytes per project -- purely so the Local-AI correction
-        # action can be offered, and this list never offers it (audit_provider=False).
-        workflow = character_creation.recovery(project_id, audit_provider=False)
-        row["workflow"] = workflow
-        descriptive = ((workflow.get("active_run") or workflow.get("latest_run") or {}).get("owner_descriptive_fields") or {}).get("resolved") or {}
-        proposed_name = ((descriptive.get("identity") or {}).get("name") if isinstance(descriptive, dict) else None)
-        if proposed_name and row.get("name") in {None, "", "AI-proposed character"}:
-            row["name"] = proposed_name
-        _add_portable_readiness(row)
-        row["source_revision"] = source_revision
-        return row
-
     @app.get("/api/characters")
     def characters_list() -> list[dict[str, Any]]:
-        with _list_cache_lock:
-            stamps = _project_fingerprints()
-            revisions = _library_source_revisions()
-            rows = []
-            for project_id, stamp in stamps.items():
-                cached = _characters_row_cache.get(project_id)
-                if cached is None or cached[0] != stamp:
-                    cached = (stamp, _characters_row(project_id, revisions.get(project_id, 0)))
-                    _characters_row_cache[project_id] = cached
-                rows.append(cached[1])  # read-only: the response encoder never mutates it
-            for gone in set(_characters_row_cache) - set(stamps):
-                _characters_row_cache.pop(gone, None)
+        """Chooser summary rows only: the fields the character list reads.
+
+        The list screen reads name, path/path_summary, target/current CL,
+        lifecycle/updated_at, and source_revision from these rows (the durable
+        library summary supplies name, target_cl, and paths).  It never read the
+        full workflow or portable readiness that used to be built per row, so
+        those load with the full sheet on open instead of for every character.
+        current_cl/path_summary stay null here (as on /api/character-library
+        rows): the card detail falls back to target_cl and the joined path.
+        A stale or missing durable summary schedules the library's existing
+        background fill and falls back to the project working name, exactly as
+        the library cards' first paint does.
+        """
+        stamps = _project_fingerprints()
+        fingerprints = {project_id: canonical_json(stamp) for project_id, stamp in stamps.items()}
+        revisions = _library_source_revisions()
+        with projects.db.connection() as conn:
+            summaries = {
+                row["project_id"]: row
+                for row in conn.execute("SELECT * FROM project_library_summary")
+            }
+        if any(
+            summaries.get(project_id) is None
+            or summaries[project_id]["fingerprint"] != fingerprints[project_id]
+            for project_id in stamps
+        ):
+            _schedule_library_summary_fill()
+        rows: list[dict[str, Any]] = []
+        for project in projects.list_projects():
+            project_id = project.get("project_id")
+            if not isinstance(project_id, str) or not project_id or project_id not in stamps:
+                continue
+            summary = summaries.get(project_id)
+            fresh = summary is not None and summary["fingerprint"] == fingerprints[project_id]
+            paths = json.loads(summary["paths_json"] or "[]") if fresh else []
+            summary_name = summary["name"] if fresh else None
+            working_name = project.get("working_name")
+            rows.append({
+                "project_id": project_id,
+                "name": summary_name if working_name in (None, "", "AI-proposed character") and summary_name else working_name,
+                "lifecycle": project.get("builder_lifecycle") or {},
+                "current_cl": None,
+                "target_cl": summary["target_cl"] if fresh else None,
+                "path": ", ".join(paths) or None,
+                "path_summary": None,
+                "updated_at": project.get("updated_at"),
+                "source_revision": revisions.get(project_id, 0),
+            })
         rows.sort(key=lambda item: (str(item.get("name") or "").casefold(), item["project_id"]))
         return rows
-
-    def _add_portable_readiness(row: dict[str, Any]) -> None:
-        verified = portable_characters.verified_status(str(row["project_id"]))
-        if verified:
-            row["portable_readiness"] = {
-                "combat_sheet": verified.get("combat_sheet"),
-                "combat_runtime": verified.get("combat_runtime"),
-                "combat_ready_semantics": verified.get("combat_ready_semantics"),
-                "encounter": verified.get("encounter", "NOT_ATTEMPTED"),
-                "controller_selection": verified.get("controller_selection", "NOT_ATTEMPTED"),
-                "encounter_setup_required": True,
-                "current_qi_required": True,
-                "current_martial_focus_required": True,
-                "opponent_team_completion_required": True,
-                "battlefield_owner_choice_committed": False,
-                "token_placement_committed": False,
-                "initiative_attempted": False,
-            }
 
     def _library_identity_from_rows(conn: Any, project_id: str) -> tuple[dict[str, Any], str | None, str | None, dict[str, Any]]:
         """Extract card facts once, only when the durable summary is stale."""
@@ -3217,7 +3214,8 @@ def create_app(
             completed_at_by_project, identity_by_project = _library_cached_facts(stamps)
             for stale_project_id in set(_library_identity_cache) - set(stamps):
                 _library_identity_cache.pop(stale_project_id, None)
-            result: list[dict[str, Any]] = []
+            cards: list[tuple[dict[str, Any], dict[str, Any]]] = []
+            fallback_ids: list[str] = []
             for project in projects.list_projects():
                 project_id = project.get("project_id")
                 if not isinstance(project_id, str) or not project_id:
@@ -3233,12 +3231,23 @@ def create_app(
                 }
                 active_run = workflow.get("active_run") if isinstance(workflow, dict) else None
                 latest_run = workflow.get("latest_run") if isinstance(workflow, dict) else None
+                has_active_status = isinstance(active_run, dict) and bool(active_run.get("status"))
+                has_latest_status = isinstance(latest_run, dict) and bool(latest_run.get("status"))
+                if not has_active_status and not has_latest_status:
+                    fallback_ids.append(project_id)
+                cards.append((project, workflow))
+            compile_statuses = projects.compile_statuses(fallback_ids)
+            result: list[dict[str, Any]] = []
+            for project, workflow in cards:
+                project_id = project.get("project_id")
+                active_run = workflow.get("active_run") if isinstance(workflow, dict) else None
+                latest_run = workflow.get("latest_run") if isinstance(workflow, dict) else None
                 build_status = (
                     active_run.get("status")
                     if isinstance(active_run, dict) and active_run.get("status")
                     else latest_run.get("status")
                     if isinstance(latest_run, dict) and latest_run.get("status")
-                    else project.get("compile_status") or project.get("status") or "NOT_STARTED"
+                    else compile_statuses.get(project_id) or project.get("status") or "NOT_STARTED"
                 )
                 cached = identity_by_project.get(project_id)
                 if cached is not None and cached[1]["identity"] is not None:
@@ -3869,8 +3878,8 @@ def create_app(
         return vendor.status()
 
     @app.post("/api/factory/configure")
-    def factory_configure(body: ConfigureVendorRequest) -> dict[str, Any]:
-        return vendor.configure(Path(body.factory_zip_path), Path(body.fixture_path) if body.fixture_path else None)
+    def factory_configure() -> dict[str, Any]:
+        return vendor.configure()
 
     @app.post("/api/factory/health-check")
     def factory_health_check() -> dict[str, Any]:
@@ -3882,16 +3891,11 @@ def create_app(
 
     @app.get("/api/catalog/status")
     def catalog_status() -> dict[str, Any]:
-        status = vendor.status()
-        factory_root = Path(status["factory_root"]) if status.get("configured") and status.get("factory_root") else None
-        return {**catalog.status(), "sync": catalog.sync_status(factory_root)}
+        return {**catalog.status(), "sync": catalog.sync_status(settings.root_dir)}
 
     @app.post("/api/catalog/rebuild")
     def catalog_rebuild() -> dict[str, Any]:
-        status = vendor.status()
-        if not status.get("configured") or status.get("health") != "READY":
-            raise FoundryError("FACTORY_ADAPTER_NOT_READY", "Configure the pinned Factory before rebuilding the canonical catalog.")
-        return catalog.rebuild_core(Path(status["factory_root"]))
+        return catalog.rebuild_core(settings.root_dir)
 
     @app.get("/api/catalog/records")
     def catalog_records(
@@ -3909,13 +3913,13 @@ def create_app(
     ) -> dict[str, Any]:
         if projection == "raw":
             return catalog.search(q=q, content_type=content_type, authority=authority, publication_state=publication_state, pack_id=pack_id, pack_version=pack_version, minimum_cl_lte=minimum_cl_lte, include_test=include_test, limit=min(limit, 500), offset=offset)
-        normalized_type = str(content_type or "sphere").strip().casefold()
-        if normalized_type in {"sphere", "spheres"}:
-            collection = canonical_catalog.list_spheres(q=q)
+        normalized_type = str(content_type or "aspect").strip().casefold()
+        if normalized_type in {"aspect", "aspects"}:
+            collection = canonical_catalog.list_aspects(q=q)
             records = [
                 {
-                    "record_id": row["canonical_sphere_id"], "display_name": row["display_name"],
-                    "content_type": "sphere", "authority": "canonical", "publication_state": "published",
+                    "record_id": row["canonical_aspect_id"], "display_name": row["display_name"],
+                    "content_type": "aspect", "authority": "canonical", "publication_state": "published",
                     "description": row["short_description"], "full_description": row.get("full_description") or row["short_description"],
                     "source_reference": row["source_reference"], "aliases": row["aliases"],
                     "source_pack": row["source_pack"], "talent_count": row["talent_count"],
@@ -3931,8 +3935,8 @@ def create_app(
                     "record_id": row["canonical_talent_id"], "display_name": row["display_name"],
                     "content_type": "talent", "authority": "canonical", "publication_state": "published",
                     "description": row["short_description"], "full_description": row["full_description"],
-                    "source_reference": row["source_reference"], "owning_canonical_sphere_id": row["owning_canonical_sphere_id"],
-                    "owning_canonical_sphere_name": row["owning_canonical_sphere_name"],
+                    "source_reference": row["source_reference"], "owning_canonical_aspect_id": row["owning_canonical_aspect_id"],
+                    "owning_canonical_aspect_name": row["owning_canonical_aspect_name"],
                     "acquisition_route": row["acquisition_route"], "selection_disposition": row["selection_disposition"],
                     "prerequisite_evaluation_status": row["prerequisite_evaluation_status"],
                     "stable_id": row["canonical_talent_id"],
@@ -3956,26 +3960,26 @@ def create_app(
     def catalog_record(record_id: str, all_versions: bool = False, projection: str = Query("canonical", pattern="^(canonical|raw)$")) -> dict[str, Any]:
         if projection == "raw":
             return catalog.get(record_id, include_all_versions=all_versions)
-        resolved_sphere = canonical_catalog.resolve_sphere_id(record_id)
-        if resolved_sphere:
-            return canonical_catalog.get_sphere(record_id)
+        resolved_aspect = canonical_catalog.resolve_aspect_id(record_id)
+        if resolved_aspect:
+            return canonical_catalog.get_aspect(record_id)
         return canonical_catalog.get_talent(record_id)
 
     @app.get("/api/catalog/canonical/status")
     def canonical_catalog_status() -> dict[str, Any]:
         return canonical_catalog.status()
 
-    @app.get("/api/catalog/canonical/spheres")
-    def canonical_spheres(q: str | None = None) -> dict[str, Any]:
-        return canonical_catalog.list_spheres(q=q)
+    @app.get("/api/catalog/canonical/aspects")
+    def canonical_aspects(q: str | None = None) -> dict[str, Any]:
+        return canonical_catalog.list_aspects(q=q)
 
-    @app.get("/api/catalog/canonical/spheres/{sphere_id:path}")
-    def canonical_sphere_detail(sphere_id: str) -> dict[str, Any]:
-        return canonical_catalog.get_sphere(sphere_id)
+    @app.get("/api/catalog/canonical/aspects/{aspect_id:path}")
+    def canonical_aspect_detail(aspect_id: str) -> dict[str, Any]:
+        return canonical_catalog.get_aspect(aspect_id)
 
     @app.get("/api/catalog/canonical/talents")
-    def canonical_talents(sphere_id: str | None = None, q: str | None = None) -> dict[str, Any]:
-        return canonical_catalog.list_talents(sphere_id=sphere_id, q=q)
+    def canonical_talents(aspect_id: str | None = None, q: str | None = None) -> dict[str, Any]:
+        return canonical_catalog.list_talents(aspect_id=aspect_id, q=q)
 
     @app.get("/api/catalog/canonical/talents/{talent_id:path}")
     def canonical_talent_detail(talent_id: str) -> dict[str, Any]:
@@ -3985,8 +3989,8 @@ def create_app(
     def canonical_creator_projection(body: CanonicalCreatorProjectionRequest) -> dict[str, Any]:
         return canonical_catalog.creator_projection(
             target_cl=body.target_cl,
-            acquired_sphere_ids=body.acquired_sphere_ids,
-            background_sphere_ids=body.background_sphere_ids,
+            acquired_aspect_ids=body.acquired_aspect_ids,
+            background_aspect_ids=body.background_aspect_ids,
             free_talent_grants=body.free_talent_grants,
             ordinary_talent_ids=body.ordinary_talent_ids,
             existing_talent_ids=body.existing_talent_ids,
@@ -4214,100 +4218,100 @@ def create_app(
         return packs.uninstall(pack_id, version, actor=body.actor or principal.display_name, challenge_id=body.challenge_id, nonce=body.nonce)
 
 
-    @app.get("/api/non-sphere/authority/status")
-    def non_sphere_authority_status() -> dict[str, Any]:
-        return non_sphere_authority.authority_status()
+    @app.get("/api/non-aspect/authority/status")
+    def non_aspect_authority_status() -> dict[str, Any]:
+        return non_aspect_authority.authority_status()
 
-    @app.get("/api/non-sphere/paths")
-    def non_sphere_paths() -> dict[str, Any]:
-        return non_sphere_authority.path_catalog()
+    @app.get("/api/non-aspect/paths")
+    def non_aspect_paths() -> dict[str, Any]:
+        return non_aspect_authority.path_catalog()
 
-    @app.get("/api/non-sphere/methods")
-    def non_sphere_methods(project_id: str | None = None) -> dict[str, Any]:
-        state = non_sphere_authority.get_state(project_id) if project_id else None
-        return non_sphere_authority.method_catalog(state)
+    @app.get("/api/non-aspect/methods")
+    def non_aspect_methods(project_id: str | None = None) -> dict[str, Any]:
+        state = non_aspect_authority.get_state(project_id) if project_id else None
+        return non_aspect_authority.method_catalog(state)
 
-    @app.get("/api/non-sphere/foundations")
-    def non_sphere_foundations() -> dict[str, Any]:
-        return non_sphere_authority.foundation_catalog()
+    @app.get("/api/non-aspect/foundations")
+    def non_aspect_foundations() -> dict[str, Any]:
+        return non_aspect_authority.foundation_catalog()
 
-    @app.get("/api/non-sphere/backgrounds")
-    def non_sphere_backgrounds() -> dict[str, Any]:
-        return non_sphere_authority.background_catalog()
+    @app.get("/api/non-aspect/backgrounds")
+    def non_aspect_backgrounds() -> dict[str, Any]:
+        return non_aspect_authority.background_catalog()
 
-    @app.get("/api/non-sphere/subpaths")
-    def non_sphere_subpaths(path_id: str | None = None) -> dict[str, Any]:
-        return non_sphere_authority.subpath_catalog(path_id)
+    @app.get("/api/non-aspect/subpaths")
+    def non_aspect_subpaths(path_id: str | None = None) -> dict[str, Any]:
+        return non_aspect_authority.subpath_catalog(path_id)
 
-    @app.get("/api/non-sphere/projects/{project_id}/state")
-    def non_sphere_project_state(project_id: str) -> dict[str, Any]:
-        return non_sphere_authority.get_state(project_id)
+    @app.get("/api/non-aspect/projects/{project_id}/state")
+    def non_aspect_project_state(project_id: str) -> dict[str, Any]:
+        return non_aspect_authority.get_state(project_id)
 
-    @app.put("/api/non-sphere/projects/{project_id}/state")
-    def non_sphere_project_state_put(project_id: str, body: NS1RStateUpdateRequest) -> dict[str, Any]:
-        return non_sphere_authority.save_state(project_id, body.state)
+    @app.put("/api/non-aspect/projects/{project_id}/state")
+    def non_aspect_project_state_put(project_id: str, body: NS1RStateUpdateRequest) -> dict[str, Any]:
+        return non_aspect_authority.save_state(project_id, body.state)
 
-    @app.post("/api/non-sphere/projects/{project_id}/primary-method")
-    def non_sphere_primary_method(project_id: str, body: NS1RPrimaryMethodRequest) -> dict[str, Any]:
-        return non_sphere_authority.set_primary_method(project_id, body.method_id, body.evidence_ids)
+    @app.post("/api/non-aspect/projects/{project_id}/primary-method")
+    def non_aspect_primary_method(project_id: str, body: NS1RPrimaryMethodRequest) -> dict[str, Any]:
+        return non_aspect_authority.set_primary_method(project_id, body.method_id, body.evidence_ids)
 
-    @app.post("/api/non-sphere/projects/{project_id}/target-cl")
-    def non_sphere_target_cl(project_id: str, body: NS1RTargetCLRequest) -> dict[str, Any]:
-        return non_sphere_authority.set_target_cl(project_id, body.target_cl)
+    @app.post("/api/non-aspect/projects/{project_id}/target-cl")
+    def non_aspect_target_cl(project_id: str, body: NS1RTargetCLRequest) -> dict[str, Any]:
+        return non_aspect_authority.set_target_cl(project_id, body.target_cl)
 
-    @app.post("/api/non-sphere/projects/{project_id}/access-sources")
-    def non_sphere_access_sources(project_id: str, body: NS1RAccessSourcesRequest) -> dict[str, Any]:
-        return non_sphere_authority.set_access_sources(project_id, body.evidence_ids)
+    @app.post("/api/non-aspect/projects/{project_id}/access-sources")
+    def non_aspect_access_sources(project_id: str, body: NS1RAccessSourcesRequest) -> dict[str, Any]:
+        return non_aspect_authority.set_access_sources(project_id, body.evidence_ids)
 
-    @app.post("/api/non-sphere/projects/{project_id}/path-attainment")
-    def non_sphere_path_attainment(project_id: str, body: NS1RPathAttainmentRequest) -> dict[str, Any]:
-        return non_sphere_authority.set_path_attainment(
+    @app.post("/api/non-aspect/projects/{project_id}/path-attainment")
+    def non_aspect_path_attainment(project_id: str, body: NS1RPathAttainmentRequest) -> dict[str, Any]:
+        return non_aspect_authority.set_path_attainment(
             project_id, body.path_id, body.attainment,
             operation_mode=body.operation_mode, source_record_id=body.source_record_id,
         )
 
-    @app.post("/api/non-sphere/projects/{project_id}/advancement")
-    def non_sphere_advancement(project_id: str, body: NS1RAPAllocationRequest) -> dict[str, Any]:
-        return non_sphere_authority.allocate_advancement(
+    @app.post("/api/non-aspect/projects/{project_id}/advancement")
+    def non_aspect_advancement(project_id: str, body: NS1RAPAllocationRequest) -> dict[str, Any]:
+        return non_aspect_authority.allocate_advancement(
             project_id, body.allocations, evidence_id=body.evidence_id, idempotency_key=body.idempotency_key,
         )
 
-    @app.post("/api/non-sphere/projects/{project_id}/resource")
-    def non_sphere_resource(project_id: str, body: NS1RResourceRequest) -> dict[str, Any]:
-        return non_sphere_authority.set_resource(project_id, body.path_id, current=body.current, maximum=body.maximum)
+    @app.post("/api/non-aspect/projects/{project_id}/resource")
+    def non_aspect_resource(project_id: str, body: NS1RResourceRequest) -> dict[str, Any]:
+        return non_aspect_authority.set_resource(project_id, body.path_id, current=body.current, maximum=body.maximum)
 
-    @app.post("/api/non-sphere/projects/{project_id}/subpath")
-    def non_sphere_subpath(project_id: str, body: NS1RSubpathRequest) -> dict[str, Any]:
-        return non_sphere_authority.select_subpath(project_id, body.path_id, body.selection_id, body.evidence_ids,
-                                                  acquisition_choices=body.acquisition_choices, spheres=body.spheres)
+    @app.post("/api/non-aspect/projects/{project_id}/subpath")
+    def non_aspect_subpath(project_id: str, body: NS1RSubpathRequest) -> dict[str, Any]:
+        return non_aspect_authority.select_subpath(project_id, body.path_id, body.selection_id, body.evidence_ids,
+                                                  acquisition_choices=body.acquisition_choices, aspects=body.aspects)
 
-    @app.post("/api/non-sphere/projects/{project_id}/foundation")
-    def non_sphere_foundation(project_id: str, body: NS1RFoundationRequest) -> dict[str, Any]:
-        return non_sphere_authority.select_foundation(project_id, body.foundation_id)
+    @app.post("/api/non-aspect/projects/{project_id}/foundation")
+    def non_aspect_foundation(project_id: str, body: NS1RFoundationRequest) -> dict[str, Any]:
+        return non_aspect_authority.select_foundation(project_id, body.foundation_id)
 
-    @app.get("/api/non-sphere/projects/{project_id}/evidence")
-    def non_sphere_project_evidence(project_id: str) -> dict[str, Any]:
-        return non_sphere_authority.available_evidence(project_id)
+    @app.get("/api/non-aspect/projects/{project_id}/evidence")
+    def non_aspect_project_evidence(project_id: str) -> dict[str, Any]:
+        return non_aspect_authority.available_evidence(project_id)
 
-    @app.get("/api/non-sphere/projects/{project_id}/ap-eligibility")
-    def non_sphere_ap_eligibility(project_id: str, path_id: str | None = None) -> dict[str, Any]:
-        return non_sphere_authority.ap_eligibility(project_id, path_id)
+    @app.get("/api/non-aspect/projects/{project_id}/ap-eligibility")
+    def non_aspect_ap_eligibility(project_id: str, path_id: str | None = None) -> dict[str, Any]:
+        return non_aspect_authority.ap_eligibility(project_id, path_id)
 
-    @app.post("/api/non-sphere/compatibility/resolve")
-    def non_sphere_compatibility(body: NS1RCompatibilityRequest) -> dict[str, Any]:
-        return non_sphere_authority.resolve_compatibility(body.method_id, body.foundation_id, body.active_path_ids)
+    @app.post("/api/non-aspect/compatibility/resolve")
+    def non_aspect_compatibility(body: NS1RCompatibilityRequest) -> dict[str, Any]:
+        return non_aspect_authority.resolve_compatibility(body.method_id, body.foundation_id, body.active_path_ids)
 
-    @app.get("/api/non-sphere/projects/{project_id}/readiness")
-    def non_sphere_readiness(project_id: str) -> dict[str, Any]:
-        return non_sphere_authority.readiness(project_id)
+    @app.get("/api/non-aspect/projects/{project_id}/readiness")
+    def non_aspect_readiness(project_id: str) -> dict[str, Any]:
+        return non_aspect_authority.readiness(project_id)
 
-    @app.post("/api/non-sphere/backgrounds/validate")
-    def non_sphere_background_validate(body: NS1RBackgroundValidationRequest) -> dict[str, Any]:
-        return non_sphere_authority.validate_background(body.background_id, selected_route_ids=body.selected_route_ids)
+    @app.post("/api/non-aspect/backgrounds/validate")
+    def non_aspect_background_validate(body: NS1RBackgroundValidationRequest) -> dict[str, Any]:
+        return non_aspect_authority.validate_background(body.background_id, selected_route_ids=body.selected_route_ids)
 
-    @app.post("/api/non-sphere/migration/preview")
-    def non_sphere_migration_preview(body: NS1RMigrationPreviewRequest) -> dict[str, Any]:
-        return non_sphere_authority.migration_preview(body.legacy)
+    @app.post("/api/non-aspect/migration/preview")
+    def non_aspect_migration_preview(body: NS1RMigrationPreviewRequest) -> dict[str, Any]:
+        return non_aspect_authority.migration_preview(body.legacy)
 
     @app.get("/api/character-builder/options")
     def character_builder_options() -> dict[str, Any]:
@@ -4439,7 +4443,7 @@ def create_app(
     ) -> dict[str, Any]:
         return character_builder.commit_catalog_choices(
             project_id,
-            acquired_sphere_ids=body.acquired_sphere_ids,
+            acquired_aspect_ids=body.acquired_aspect_ids,
             free_talent_grants=body.free_talent_grants,
             ordinary_talent_ids=body.ordinary_talent_ids,
         )
@@ -4510,7 +4514,7 @@ def create_app(
     @app.get("/api/projects/{project_id}/manual-lineage-training-source/legal-targets")
     def manual_lineage_training_source_targets(
         project_id: str,
-        training_type: str = Query(..., pattern="^(new_sphere|known_sphere_talent|recorded_art)$"),
+        training_type: str = Query(..., pattern="^(new_aspect|known_aspect_talent|recorded_art)$"),
         q: str | None = Query(default=None, max_length=200),
         limit: int = Query(default=50, ge=1, le=50),
     ) -> dict[str, Any]:
@@ -5453,16 +5457,23 @@ def create_app(
         return {"maps": [row for row in maps if not row["builtin"]], "builtin": builtin,
                 "default_arena_id": DEFAULT_FACTORY_ARENA, "object_defaults": editor_defaults()}
 
+    def _checked_map(document: dict[str, Any]) -> dict[str, Any]:
+        # What the map editor warns about (combat/tabletop.py map_warnings); a map with warnings still opens.
+        from combat.tabletop import map_warnings
+
+        warnings = map_warnings(document)
+        return {**document, "warnings": warnings} if warnings else document
+
     @app.get("/api/tabletop/maps/{map_id}")
     def tabletop_map_get(map_id: str) -> dict[str, Any]:
-        return _tabletop(lambda: combat.tabletop_maps.get(map_id))
+        return _tabletop(lambda: _checked_map(combat.tabletop_maps.get(map_id)))
 
     @app.get("/api/tabletop/builtin-maps/{arena_id:path}")
     def tabletop_builtin_map(arena_id: str) -> dict[str, Any]:
         from combat.tabletop import MAP_PREFIX
 
         if arena_id.startswith(MAP_PREFIX):
-            return _tabletop(lambda: combat.tabletop_maps.get(arena_id[len(MAP_PREFIX):]))
+            return _tabletop(lambda: _checked_map(combat.tabletop_maps.get(arena_id[len(MAP_PREFIX):])))
         arena = combat.factory_arenas().get(arena_id)
         if arena is None:
             raise FoundryError("MAP_NOT_FOUND", "Unknown arena.", status_code=404)
@@ -5470,7 +5481,7 @@ def create_app(
 
     @app.post("/api/tabletop/maps")
     def tabletop_map_save(body: TabletopMapRequest) -> dict[str, Any]:
-        saved = _tabletop(lambda: combat.tabletop_maps.save(body.map))
+        saved = _tabletop(lambda: _checked_map(combat.tabletop_maps.save(body.map)))
         tabletop.map_changed(saved["map_id"])
         return saved
 
@@ -5520,9 +5531,9 @@ def create_app(
     def tabletop_character_reactions(project_id: str, body: TabletopReactionsRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.save_reactions(project_id, body.model_dump(mode="json")))
 
-    @app.post("/api/tabletop/characters/{project_id}/spheres")
-    def tabletop_character_spheres(project_id: str, body: TabletopSpheresRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.save_granted_spheres(project_id, body.granted_spheres))
+    @app.post("/api/tabletop/characters/{project_id}/aspects")
+    def tabletop_character_aspects(project_id: str, body: TabletopAspectsRequest) -> dict[str, Any]:
+        return _tabletop(lambda: tabletop.save_granted_aspects(project_id, body.granted_aspects))
 
     @app.get("/api/tabletop/characters/{project_id}/advancement")
     def tabletop_advancement(project_id: str) -> dict[str, Any]:
@@ -5559,7 +5570,7 @@ def create_app(
         recorded = primary_id(sheet)
         if (sheet.get("method") or {}).get("table_acquired"):
             return recorded
-        authority = getattr(app.state, "non_sphere_authority", None)
+        authority = getattr(app.state, "non_aspect_authority", None)
         if authority is None:
             return recorded
         try:

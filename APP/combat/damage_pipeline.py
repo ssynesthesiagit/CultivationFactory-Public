@@ -24,5 +24,5 @@ def replacement_allowed(engine, target, amount, source_actor_id, *, source_id=No
         return False
     hp_loss = lethal_threshold(engine, target, amount, source_actor_id,
                               source_id=source_id, damage_type=damage_type)
-    from .ext.life_state import massive
+    from .life_state import massive
     return target.current_hp <= hp_loss < target.current_hp + massive(engine, target)

@@ -1,0 +1,93 @@
+{
+ "mechanics": {
+  "TAL_DUAL_WIELDING_ASYNCHRONOUS_SWING": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DUAL_WIELDING_ASYNCHRONOUS_SWING",
+   "kind": "talent",
+   "name": "Asynchronous Swing",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 53,
+    "end_line": 53,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "007fb659d44ba15c0ffbfbc6af4bcfbdb817399753146faf7ddcc6bc5da56fee"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "when you make attacks with both weapons from your Qualifying Pair during your turn",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "007fb659d44ba15c0ffbfbc6af4bcfbdb817399753146faf7ddcc6bc5da56fee",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dual_wielding.high_low_combination_expend_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.high_low_combination_expend_focus",
+   "kind": "talent",
+   "name": "High-Low Combination",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 56,
+    "end_line": 56,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "39a866caf16d5fa77520acb703eababe7eeac5a32942aa5c269bc5475339df11"
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": "During your turn, you hit the same creature with your Lead Weapon and your Answering Weapon.",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "none",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "39a866caf16d5fa77520acb703eababe7eeac5a32942aa5c269bc5475339df11",
+   "automation_coverage": "FULL"
+  }
+ }
+}

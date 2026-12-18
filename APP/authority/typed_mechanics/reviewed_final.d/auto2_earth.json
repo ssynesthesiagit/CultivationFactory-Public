@@ -1,0 +1,53 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.earth.load_bearing_back_body": {
+   "text_sha256": "c1036631b7c97b0f802d7214d503088f25f3ab538a17b10399988ae7e6269dfb",
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "distance_ft": 15,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:53"
+    },
+    {
+     "type": "earth_load_mark",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:53"
+    },
+    {
+     "type": "rider",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:53"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "when an adjacent willing creature would be moved against its will",
+    "trigger_events": [
+     {
+      "kind": "ally_forced_moved",
+      "range_ft": 5
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

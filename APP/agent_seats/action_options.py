@@ -6,18 +6,11 @@ that current candidate's authority; never submit the entire pool as a selection.
 import hashlib
 import json
 from functools import lru_cache
-from pathlib import Path
 import re
 
 from combat.choice_authority import default_option_selection, expand_option_selections, validate_option_selection
+from combat.status_text import printed_rules
 from .choices import perceived_names
-
-
-@lru_cache(maxsize=1)
-def printed_rules():
-    """Read owner prose, never derive executable option authority from it."""
-    return json.loads((Path(__file__).resolve().parents[1] /
-                      "authority/typed_mechanics/rules_text.json").read_text())
 
 
 @lru_cache(maxsize=256)

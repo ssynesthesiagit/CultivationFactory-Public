@@ -16,7 +16,7 @@ FOUNDATION = "nine_bitter_heartfire_v0_2B"
 
 def mandala_bundle(cl=5, key_score=8, stage="Perfected", actor_id=OWNER):
     """A Perfected Nine-Bitter Heartfire character: CL ``cl``, CON ``key_score`` (8 -> -1)."""
-    doc = sheet([MANDALA], cl=cl, key="CON", score=key_score, foundation={
+    doc = sheet([MANDALA], cl=cl, key="INT", score=key_score, foundation={
         "foundation_id": FOUNDATION, "stage": stage})
     return compile_character(doc, actor_id=actor_id, reaction_plan={"ask": True})
 

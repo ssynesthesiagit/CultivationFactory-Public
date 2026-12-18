@@ -1,0 +1,50 @@
+@import url("../tabletop/action-variants.css?v=variants1");
+/* Phone-only layout; the shared desktop stylesheet is never edited. */
+body.play-app { height: 100dvh; display: flex; flex-direction: column; font-size: 16px; }
+.play-app button, .play-app select, .play-app summary, .play-app label:has(input) {
+  min-height: 44px; min-width: 44px; font: inherit; touch-action: manipulation;
+}
+.play-app button, .play-app select { padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel-2); color: var(--text); }
+.play-app button:disabled { opacity: .55; }
+.play-app button:focus-visible, .play-app summary:focus-visible { outline: 3px solid var(--accent); }
+.play-header { padding: max(8px, env(safe-area-inset-top)) 12px 8px; display: grid; grid-template-columns: 1fr auto; gap: 6px; border-bottom: 1px solid var(--line); }
+.play-header strong { align-self: center; overflow-wrap: anywhere; }
+#turn, #yourTurn { grid-column: 1 / -1; }
+#turn { font-size: 14px; color: var(--muted); }
+#yourTurn { padding: 8px; background: var(--accent); color: var(--bg); border-radius: 8px; font-weight: 700; }
+#mapRegion { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#map { position: absolute; inset: 0; touch-action: none; }
+#mapCover:not([hidden]) ~ .play-map-tools { display: none; }
+#mapCover { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; text-align: center; background: var(--bg); }
+.play-map-tools { position: absolute; left: 8px; top: 8px; display: flex; gap: 6px; z-index: 21; }
+.play-footer { padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); }
+#status { margin: 0 0 8px; font-size: 14px; overflow-wrap: anywhere; }
+.play-nav { display: flex; gap: 8px; }
+.play-nav button { flex: 1; }
+.play-sheet { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; max-height: 55dvh; overflow-y: auto; overscroll-behavior: contain; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; border-top: 2px solid var(--accent); background: var(--panel); box-shadow: 0 -8px 32px #0008; }
+.play-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.play-app h2 { font-size: 20px; margin: 8px 0 12px; }
+.play-app h3 { font-size: 17px; }
+#actionList, .play-options { display: grid; gap: 8px; }
+#actionList > label { display: grid; gap: 6px; }
+#actionList select, #actionList button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.play-action { display: grid; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.play-action button { text-align: left; }
+.play-action small { display: block; color: var(--muted); }
+.play-card { width: 100%; max-width: 540px; height: 100dvh; max-height: 100dvh; margin: auto; border: 0; border-radius: 0; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--panel); color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
+.play-card::backdrop { background: #000b; }
+.play-card > label { display: grid; gap: 8px; margin: 16px 0; }
+.play-card select { width: 100%; }
+.play-card p, .play-card details { overflow-wrap: anywhere; }
+.play-app summary { cursor: pointer; padding: 10px 0; }
+.play-card label:has(input) { display: flex; gap: 12px; align-items: center; }
+.play-card input[type=checkbox] { width: 24px; height: 24px; flex-shrink: 0; }
+.play-app .tt-token { min-width: 44px; min-height: 44px; padding: 0; }
+/* Keep a 44px screen-space hit region even when the map is zoomed out. Overlaps
+   are resolved by listing all matching legal options, never choosing blindly. */
+.play-app .tt-token::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100%, calc(44px / var(--play-zoom, 1))); height: max(100%, calc(44px / var(--play-zoom, 1))); }
+/* Touch users read cards by tapping; desktop hover cards would obscure the map. */
+.play-app .tt-hovercard { display: none; }
+.play-app [hidden] { display: none !important; }
+@media (min-width: 700px) { .play-sheet { max-width: 540px; left: 50%; transform: translateX(-50%); } }

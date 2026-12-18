@@ -20,13 +20,13 @@ from app.core import canonical_json, sha256_file
 
 EXPECTED_TABS = [
     "overview-core-stats", "leveling-ledger", "background-origin", "paths-subpaths",
-    "spheres-talents", "insights", "actions", "composite-playbooks", "forged-techniques",
+    "aspects-talents", "insights", "actions", "composite-playbooks", "forged-techniques",
     "martial-manuals-recorded-arts", "immortal-arts", "foundation", "method",
     "companions-spirits", "equipment", "resources-states-suppression", "dao-i-ching", "diagnostics",
 ]
 SCRIPTS = [
-    "pako.min.js", "sphere-rules.js", "chakra-sphere-rules.js", "foundation-catalog.js",
-    "foundation-readable-catalog.js", "sphere-talent-catalog.js", "background-catalog.js",
+    "pako.min.js", "aspect-rules.js", "chakra-aspect-rules.js", "foundation-catalog.js",
+    "foundation-readable-catalog.js", "aspect-talent-catalog.js", "background-catalog.js",
     "insight-catalog.js", "app.js", "r2h-builder.js", "r2h2-builder.js",
     "r2h3-foundation-layout.js", "r2h4-semantic.js", "path-subpath-feature-catalog.js",
     "r2i-phase2e.js", "r2k3-hf2-training-recorded-arts.js",
@@ -333,7 +333,7 @@ async def verify(package: Path, consumer_root: Path, *, browser_executable: str 
     exact_tabs = tabs == EXPECTED_TABS
     nonempty = all(_norm(tab_text.get(tab, "")) for tab in EXPECTED_TABS)
     background_text = _norm(tab_text.get("background-origin", ""))
-    talent_text = _norm(tab_text.get("spheres-talents", ""))
+    talent_text = _norm(tab_text.get("aspects-talents", ""))
     background_talent_separate = "Hidden Tool Cache" in background_text and "Background Talent" in background_text
     result = {
         "schema_version": "TianxiaFoundry.ExactBundledGMSourceConsumerReport.v1",
@@ -350,7 +350,7 @@ async def verify(package: Path, consumer_root: Path, *, browser_executable: str 
         "status_text": status_text, "option_count": option_count, "selected_id": selected_id,
         "package_identity": collection.get("package"), "tabs": tabs, "expected_tabs": EXPECTED_TABS,
         "exact_tab_order": exact_tabs, "all_tabs_nonempty": nonempty, "tab_counts": collection.get("counts"),
-        "array_preservation": {"spheres_talents_chars": len(talent_text), "background_origin_chars": len(background_text)},
+        "array_preservation": {"aspects_talents_chars": len(talent_text), "background_origin_chars": len(background_text)},
         "background_talent_separate": background_talent_separate,
         "no_object_object": no_object, "save_reload_semantic_equivalence": all(retention.values()), "retention": retention,
         "console_or_page_errors": errors, "local_save_package_count": len((import_state or {}).get("packages") or []),

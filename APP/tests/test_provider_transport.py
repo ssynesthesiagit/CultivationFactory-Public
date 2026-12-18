@@ -3,6 +3,7 @@ import io
 import json
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import httpx
 import pytest
@@ -10,11 +11,22 @@ import pytest
 from agent_seats import d1
 from agent_seats.providers import complete
 from ai_provider.service import AIProviderService, MAX_PROVIDER_RESPONSE_BYTES
-from app.core import FoundryError
+from app.core import Database, FoundryError, Settings
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def provider_db(tmp_path_factory):
+    """One migrated scratch database per module: these tests only use it as storage, never assert on rows."""
+    settings = Settings.from_env(ROOT, tmp_path_factory.mktemp("provider") / "data")
+    db = Database(settings)
+    db.migrate()
+    return db
 
 
 @pytest.mark.parametrize("excess", [-1, 0, 1])
-def test_creation_stream_limit_stops_early_and_closes(fresh_db, excess):
+def test_creation_stream_limit_stops_early_and_closes(provider_db, excess):
     class Stream(httpx.SyncByteStream):
         def __init__(self):
             self.reads = 0
@@ -37,7 +49,7 @@ def test_creation_stream_limit_stops_early_and_closes(fresh_db, excess):
         calls.append(request)
         return httpx.Response(200, stream=stream)
 
-    service = AIProviderService(fresh_db, transport=httpx.MockTransport(handler))
+    service = AIProviderService(provider_db, transport=httpx.MockTransport(handler))
     arguments = dict(endpoint="https://unit.test/completion", key=None,
                      request_bytes=b"{}", timeout_seconds=3)
     if excess > 0:
@@ -128,7 +140,7 @@ def test_seat_transport_errors_propagate_without_retry(monkeypatch, protocol, fa
 
 
 @pytest.mark.parametrize("failure_type", [None, httpx.ReadTimeout, httpx.ConnectError])
-def test_creation_egress_deadline_and_redacted_network_error(fresh_db, monkeypatch, failure_type):
+def test_creation_egress_deadline_and_redacted_network_error(provider_db, monkeypatch, failure_type):
     client_options, requests = [], []
     real_client = httpx.Client
     failure = failure_type("synthetic-private-diagnostic") if failure_type else None
@@ -148,7 +160,7 @@ def test_creation_egress_deadline_and_redacted_network_error(fresh_db, monkeypat
     monkeypatch.setenv("HTTPS_PROXY", "http://unused-proxy.test:9999")
     monkeypatch.setattr(httpx, "Client", client)
     transport = httpx.MockTransport(handler)
-    service = AIProviderService(fresh_db, transport=transport)
+    service = AIProviderService(provider_db, transport=transport)
     arguments = dict(endpoint="https://unit.test/completion", key="synthetic-secret",
                      request_bytes=b'{"request":true}', timeout_seconds=3)
     if failure:

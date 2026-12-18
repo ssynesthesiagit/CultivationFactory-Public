@@ -1,0 +1,35 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.calm-hands-clear-current": {
+   "text_sha256": "172be17bd890812d4ea9f80e24041056ff012d9f7f508ff2a3e7893439b2016c",
+   "effects": [
+    {
+     "type": "qiweaving_concentration_reroll",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2459"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you fail a qualifying Concentration saving throw",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

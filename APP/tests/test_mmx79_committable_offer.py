@@ -1,23 +1,32 @@
-"""Hunt 90 / MMX79: an offered button must always be committable, and a commit that
-disagrees with the table's prediction must leave the fight playable and traceable.
+"""Hunt 90 / MMX79, updated by PERFCLICK1: an offered button must always be committable.
 
-The combat service predicts a post-state on a clone of the live engine, then executes the
-same intent on the live engine and used to answer COMBAT_PREVIEW_MISMATCH (retry_safe=False,
-"Stop using the match") whenever the two hashes differed. That answer came AFTER the action
-had already been applied to the live state and committed to the journal, so a player who
-picked a button the table had just offered lost the turn's feedback and was told to abandon
-a save that was in fact consistent and playable.
+The combat service used to predict the action on a clone of the live engine
+(_run_preview), then play the same intent again on the live engine, and compare
+the two post-state hashes. A disagreement used to be a fatal, non-retryable
+error answered AFTER the action had already been applied and committed to the
+journal, so a player who picked a button the table had just offered lost the
+turn's feedback and was told to abandon a save that was in fact consistent and
+playable (hunt 90). The disagreement then became a sidecar note
+(combat/commit_diagnostics.py) beside the authoritative result.
 
-The authoritative engine is the rules: its result is what the state, the journal and the
-replay now all agree with, so it stands. The disagreement is written down beside it, in the
-saved fight's own directory, so it is still there when the fight is reloaded.
+PERFCLICK1 plays the action ONCE, on the live session: there is no clone
+prediction at commit time and nothing left to disagree with, so no new
+divergence note is written. A note already in an old saved fight is still read
+and shown by the table (test_valid_notice_survives_invalid_utf8_rows_...).
+An uncovered manual reaction checkpoint pauses the one live play; the session
+layer discards that transaction's uncommitted PREPARE, so the 409 changes
+nothing, a reload cannot complete the action with controller-chosen reactions,
+and resubmitting the same action with the answer (which recomputes the same
+transaction id) commits cleanly and reloads
+(test_a_commit_that_pauses_for_a_manual_reaction_commits_nothing).
 
-Table level, through TabletopService.act exactly as the tabletop client drives it.
+Table level, through TabletopService.act exactly as the tabletop client drives it,
+plus direct service commits for the play-count and pause pins.
 """
 import pytest
 
-from combat.commit_diagnostics import diagnostic_path, latest_commit_divergence
-from combat.gate5_service import CombatService
+from combat.commit_diagnostics import diagnostic_path, latest_commit_divergence, record_commit_divergence
+from combat.gate5_service import CombatService, CombatServiceError
 from tests.h1_support import ROOT
 from tests.hunt19_support import fight
 
@@ -41,108 +50,138 @@ def _commit_first_action(table, mid):
     return table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], state["last_sequence"])
 
 
-def _diverging_preview(monkeypatch):
-    """Make the table's prediction disagree with the authoritative result.
-
-    Test-local: the preview reports a post-state hash the commit cannot reproduce, which is
-    exactly the condition the old code turned into a fatal, non-retryable error.
-    """
-    real = CombatService._run_preview
-
-    def sabotaged(self, session, metadata, base_intent, supplied_reactions, **kwargs):
-        result = real(self, session, metadata, base_intent, supplied_reactions, **kwargs)
-        return {**result, "post_state_sha256": "0" * 64, "preview_id": "preview:" + "0" * 32}
-
-    monkeypatch.setattr(CombatService, "_run_preview", sabotaged)
-
-
-def _assert_the_prediction_was_agreed(combat, mid, response):
-    """The ordinary path, asserted where a disagreement would actually show.
-
-    The table's answer used to drop the service's ``preview_divergence`` field, so asserting
-    only on the response would pass even for a commit that really did disagree. This looks at
-    the durable record the table now carries and the saved fight's own file as well, so a
-    mismatch cannot slip past. ``test_the_agreement_check_fails_on_a_real_mismatch`` proves
-    that by running these very assertions against a commit that does disagree.
-    """
-    assert "divergence_diagnostic" not in response
-    assert "preview_divergence" not in response
-    assert latest_commit_divergence(combat._match_dir(mid)) is None
-    assert not diagnostic_path(combat._match_dir(mid)).exists(), "a fight that agreed must leave no trace file"
-
-
-def test_an_offered_button_whose_result_differs_from_the_prediction_is_still_committed(yard, monkeypatch):
-    """The chosen action stands: the table accepts it instead of raising a fatal error."""
-    combat, table, mid = yard
-    _diverging_preview(monkeypatch)
-
-    assert _commit_first_action(table, mid)["status"] == "COMMITTED"
-
-
-def test_the_service_reports_the_divergence_beside_the_authoritative_result(yard, monkeypatch):
-    """The disagreement is not swallowed either: the commit names both post-states."""
-    combat, table, mid = yard
-    session = combat._load_session(mid)
-    context = combat.decision(mid, session=session)["context"]
-    candidate = next(c for c in combat._legal_candidates(session)
-                     if c.candidate_id in {o["candidate_id"] for g in
-                                           table.state(mid)["menu"]["actions"] for o in g["options"]})
+def _payload(candidate):
     payload = {k: getattr(candidate, k, None) for k in
                ("candidate_id", "decision_id", "state_version", "actor_id",
                 "target_ids", "destination", "option_ids")}
     payload["target_ids"] = list(payload["target_ids"] or [])
     payload["option_ids"] = list(payload["option_ids"] or [])
-    _diverging_preview(monkeypatch)
+    return payload
 
-    committed = combat._commit_previewed(mid, payload, [], None)
 
-    assert committed["preview_divergence"]["preview_post_state_sha256"] == "0" * 64
-    assert committed["preview_divergence"]["authoritative_post_state_sha256"] != "0" * 64
+def _assert_no_divergence(combat, mid, response):
+    """No prediction is made at commit time any more, so nothing can disagree:
+    no divergence field in the answer and no trace file beside the save."""
+    assert "divergence_diagnostic" not in response
+    assert "preview_divergence" not in response
+    assert latest_commit_divergence(combat._match_dir(mid)) is None
+    assert not diagnostic_path(combat._match_dir(mid)).exists(), "a commit must leave no divergence trace file"
+
+
+def test_a_commit_plays_once_without_a_clone_preview(yard, monkeypatch):
+    """PERFCLICK1: the happy-path commit plays on the live session only. The clone
+    preview (_run_preview) is never called, so a commit that secretly predicted
+    first would fail here instead of silently costing a second play."""
+    combat, table, mid = yard
+    session = combat._load_session(mid)
+    end_turn_id = table.state(mid)["menu"]["end_turn"]
+    candidate = next(c for c in combat._legal_candidates(session) if c.candidate_id == end_turn_id)
+
+    def forbidden(self, *args, **kwargs):
+        raise AssertionError("_run_preview must not run on the happy-path commit")
+
+    monkeypatch.setattr(CombatService, "_run_preview", forbidden)
+    committed = combat._commit_previewed(mid, _payload(candidate), [], None)
+
     assert committed["match"]["match_id"] == mid
+    assert committed["preview_id"].startswith("preview:")
+    _assert_no_divergence(combat, mid, committed)
+    assert CombatService(ROOT, combat.userdata_root)._load_session(mid).mechanical.replay()["status"] == "PASS"
 
 
-def test_the_table_shows_the_divergence_it_committed(yard, monkeypatch):
-    """The table is not the last place the disagreement is lost: its answer carries it."""
+def test_an_offered_button_is_committed(yard):
+    """The chosen action stands: the table accepts it and the fight carries on."""
     combat, table, mid = yard
-    _diverging_preview(monkeypatch)
 
-    diagnostic = _commit_first_action(table, mid)["divergence_diagnostic"]
-
-    assert diagnostic["code"] == "COMBAT_PREVIEW_MISMATCH"
-    assert diagnostic["preview_post_state_sha256"] == "0" * 64
-    assert diagnostic["authoritative_post_state_sha256"] != "0" * 64
-    assert diagnostic["outcome"] == "COMMITTED", "the action was applied; the note must not read as a failure"
-    # item 13: what a player reads is the plain sentence, with no hashes or ids in it.
-    assert "sha" not in diagnostic["notice"].lower()
-    assert "0" * 64 not in diagnostic["notice"]
+    assert _commit_first_action(table, mid)["status"] == "COMMITTED"
 
 
-def test_a_divergence_survives_a_reload_of_the_saved_fight(yard, monkeypatch, tmp_path):
-    """Persistence: the note is still there for a service that has to read the fight from disk again."""
-    combat, table, mid = yard
-    _diverging_preview(monkeypatch)
-    committed = _commit_first_action(table, mid)["divergence_diagnostic"]
+def _answer_for(context):
+    """One supplied reaction answer for a 409 reaction context, as the table builds it:
+    decline a choice that may be passed; answer a required choice with its preferred
+    (else first) legal options."""
+    choice = context.get("extension_choice") or {}
+    required = bool((context.get("choice_trigger") or {}).get("required")) or choice.get("allow_decline") is False
+    options = list(choice.get("option_ids") or context.get("legal_option_ids") or [])
+    answer = {"checkpoint": context["checkpoint"], "reactor_id": context["reactor_id"],
+              "reaction_source_id": context["reaction_source_id"]}
+    if required and options:
+        preferred = [o for o in choice.get("preferred_option_ids") or () if o in options]
+        picked = []
+        for option in [*preferred, *options]:
+            if option not in picked:
+                picked.append(option)
+            if len(picked) >= (choice.get("minimum_selections") or 1):
+                break
+        return {**answer, "selection": "USE", "option_ids": picked}
+    return {**answer, "selection": "DECLINE"}
 
-    reopened = _diagnostic_after_reload(ROOT, tmp_path, mid)
 
-    assert reopened == committed, "a reloaded fight must show the same note, hash for hash"
-    assert latest_commit_divergence(combat._match_dir(mid)) == committed
+def test_a_commit_that_pauses_for_a_manual_reaction_commits_nothing(tmp_path):
+    """An uncovered manual checkpoint on the one live play answers 409
+    COMBAT_REACTION_DECISION_REQUIRED and commits nothing: a reload shows the
+    pre-action state (the paused transaction left no PREPARE for recovery to
+    complete with controller reactions) and the replay passes. Resubmitting
+    the SAME action with the answer then commits: the retry recomputes the
+    paused attempt's transaction id, so a journal trace of the pause would
+    make the retry's PREPARE a duplicate and the fight unloadable.
+
+    The yard carries Crushing Field so the pause is structural: choosing its
+    square is a manual checkpoint on the first turn, with no dice or admitted
+    grants in between. The talentless yard this search used to run in offers
+    no uncovered manual checkpoint on the first turn: its only ask-me
+    reaction is Left's opportunity attack, which cannot trigger while Left
+    is the moving creature, and talentless actions ask no choice of their
+    own, so no candidate paused there."""
+    combat, table, mid = fight(tmp_path, ["tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts"])
+    session = combat._load_session(mid)
+    pausing = None
+    fallback = None
+    candidates = sorted(combat._legal_candidates(session),
+                          key=lambda c: not (c.metadata or {}).get("placement_picker"))
+    for candidate in candidates:
+        payload = _payload(candidate)
+        preview = combat.preview(mid, payload, [])
+        if preview["status"] != "REACTION_REQUIRED":
+            continue
+        if fallback is None:
+            fallback = payload
+        if preview["reaction_context"]["reaction_source_id"] == "choice:placement_menu.square":
+            pausing = payload
+            break
+    pausing = pausing or fallback
+    assert pausing is not None, "no first-turn action pauses for a manual choice in this yard"
+    before = combat._load_session(mid).engine.state.model_dump(mode="json")
+
+    with pytest.raises(CombatServiceError) as refused:
+        combat._commit_previewed(mid, pausing, [], None)
+
+    assert refused.value.diagnostic.code == "COMBAT_REACTION_DECISION_REQUIRED"
+    context = refused.value.diagnostic.details["reaction_context"]
+    assert context
+    reloaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
+    assert reloaded.engine.state.model_dump(mode="json") == before
+    assert reloaded.mechanical.replay()["status"] == "PASS"
+
+    answers = [_answer_for(context)]
+    committed = None
+    for _ in range(10):
+        try:
+            committed = combat._commit_previewed(mid, pausing, answers, None)
+            break
+        except CombatServiceError as refused:
+            assert refused.diagnostic.code == "COMBAT_REACTION_DECISION_REQUIRED"
+            answers.append(_answer_for(refused.diagnostic.details["reaction_context"]))
+    assert committed is not None and committed["match"]["match_id"] == mid
+
+    reloaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
+    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert reloaded.engine.state.state_version != before["state_version"]
 
 
-def _diagnostic_after_reload(root, tmp_path, mid):
-    """A brand new table service over the same saved fight: nothing carried over in memory."""
-    from combat.tabletop_service import TabletopService
-
-    table = TabletopService(CombatService(root, tmp_path), tmp_path)
-    diagnostic = table.state(mid)["divergence_diagnostic"]
-    assert table.events(mid, 0)["divergence_diagnostic"] == diagnostic
-    return diagnostic
-
-
-def test_a_commit_that_diverged_leaves_the_fight_playable(yard, monkeypatch):
+def test_a_commit_leaves_the_fight_playable(yard):
     """The saved fight is still a table: a new turn is offered and the fight carries on."""
     combat, table, mid = yard
-    _diverging_preview(monkeypatch)
     _commit_first_action(table, mid)
 
     after = table.state(mid)
@@ -159,83 +198,50 @@ def test_a_commit_that_diverged_leaves_the_fight_playable(yard, monkeypatch):
                          following["menu"]["state_version"], following["last_sequence"])["status"] == "COMMITTED"
 
 
-def test_a_fight_whose_commit_diverged_reloads_and_replays(yard, monkeypatch, tmp_path):
-    """The recorded note is a side file: the journal and the replay are exactly as before it."""
+def test_a_commit_reloads_and_replays(yard):
+    """The commit is a sidecar-free journal transaction: reload and replay agree."""
     combat, table, mid = yard
-    _diverging_preview(monkeypatch)
     _commit_first_action(table, mid)
 
-    reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
+    reloaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert reloaded.mechanical.replay()["status"] == "PASS"
 
 
-def test_the_ordinary_path_reports_no_divergence_when_the_prediction_agrees(yard):
-    """A commit that reproduces the prediction is unchanged by the fix: no note, no extra key."""
+def test_the_ordinary_path_reports_no_divergence(yard):
+    """A plain commit is unchanged by design: no note, no extra key, no trace file."""
     combat, table, mid = yard
 
     response = _commit_first_action(table, mid)
 
     assert response["status"] == "COMMITTED"
-    _assert_the_prediction_was_agreed(combat, mid, response)
+    _assert_no_divergence(combat, mid, response)
 
 
-def test_the_agreement_check_fails_on_a_real_mismatch(yard, monkeypatch):
-    """Negative control: the assertion above is not vacuous. A commit that really did disagree
-    is caught by the very same three lines, so the ordinary-path test is proving something."""
+def test_a_plain_commit_builds_the_menu_once(yard, monkeypatch):
+    """PERFG5/PERFCLICK1: a plain (no route, no destination) commit builds the legal
+    menu for the decision context and once for the play, instead of rebuilding
+    the same menu again for the authoritative step. The result is unchanged."""
     combat, table, mid = yard
-    _diverging_preview(monkeypatch)
+    session = combat._load_session(mid)
+    end_turn_id = table.state(mid)["menu"]["end_turn"]
+    candidate = next(c for c in combat._legal_candidates(session) if c.candidate_id == end_turn_id)
+    assert (candidate.destination is None and not candidate.canonical_path
+            and not candidate.metadata.get("explicit_movement_path"))
+    real = CombatService._legal_candidates
+    calls = []
 
-    response = _commit_first_action(table, mid)
+    def counting(self, counted_session, **kwargs):
+        calls.append(1)
+        return real(self, counted_session, **kwargs)
 
-    with pytest.raises(AssertionError):
-        _assert_the_prediction_was_agreed(combat, mid, response)
+    monkeypatch.setattr(CombatService, "_legal_candidates", counting)
 
+    committed = combat._commit_previewed(mid, _payload(candidate), [], None)
 
-@pytest.mark.parametrize("failure", ["mkdir", "open", "write", "fsync", "close"])
-def test_diagnostic_io_failure_keeps_commit_notice_and_continuation(yard, monkeypatch, tmp_path, failure):
-    from combat import commit_diagnostics
-    from pathlib import Path
-
-    combat, table, mid = yard
-    _diverging_preview(monkeypatch)
-    with monkeypatch.context() as io_patch:
-        def fail(*args, **kwargs):
-            raise OSError("injected diagnostic I/O failure")
-
-        # Target only this helper's I/O; never break the actual journal writer.
-        if failure == "mkdir":
-            class FailingPath(type(Path())):
-                def mkdir(self, *args, **kwargs):
-                    fail()
-            io_patch.setattr(commit_diagnostics, "diagnostic_path",
-                             lambda folder: FailingPath(folder / commit_diagnostics.COMMIT_DIAGNOSTIC_FILE))
-        else:
-            from types import SimpleNamespace
-            operations = {name: getattr(commit_diagnostics.os, name)
-                          for name in ("open", "write", "fsync", "close", "O_WRONLY", "O_CREAT", "O_APPEND")}
-            if failure == "close":
-                real_close = operations["close"]
-                def close(fd):
-                    real_close(fd)
-                    fail()
-                operations["close"] = close
-            else:
-                operations[failure] = fail
-            io_patch.setattr(commit_diagnostics, "os", SimpleNamespace(**operations))
-        response = _commit_first_action(table, mid)
-
-    assert response["status"] == "COMMITTED"
-    notice = response["divergence_diagnostic"]
-    assert notice["outcome"] == "COMMITTED"
-    assert notice["persistence_error"] == "COMMIT_DIAGNOSTIC_WRITE_FAILED"
-    assert "action was saved" in notice["persistence_notice"]
-    assert table.state(mid)["divergence_diagnostic"] == notice
-    assert table.events(mid, 0)["divergence_diagnostic"] == notice
-    assert CombatService(ROOT, tmp_path)._load_session(mid).mechanical.replay()["status"] == "PASS"
-    state = table.state(mid)
-    menu = state["menu"]
-    assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"],
-                     state["last_sequence"])["status"] == "COMMITTED"
+    assert committed["match"]["match_id"] == mid
+    _assert_no_divergence(combat, mid, committed)
+    # Decision context plus the commit menu. A third call was rebuilding the same menu.
+    assert len(calls) == 2
 
 
 def test_invalid_utf8_sidecar_cannot_break_a_committed_table_response(yard, tmp_path):
@@ -253,12 +259,24 @@ def test_invalid_utf8_sidecar_cannot_break_a_committed_table_response(yard, tmp_
     assert reopened.combat._load_session(mid).mechanical.replay()["status"] == "PASS"
 
 
-def test_valid_notice_survives_invalid_utf8_rows_and_automatic_turn(yard, monkeypatch, tmp_path):
+def test_valid_notice_survives_invalid_utf8_rows_and_automatic_turn(yard, tmp_path):
+    """A divergence note written into an old save (before PERFCLICK1 stopped writing
+    them) is still shown by the table, hash for hash, after a reload, beside
+    unreadable rows in the same sidecar, and through an automatic turn."""
     from combat.tabletop_service import TabletopService
 
     combat, table, mid = yard
-    _diverging_preview(monkeypatch)
-    notice = _commit_first_action(table, mid)["divergence_diagnostic"]
+    _commit_first_action(table, mid)
+    notice = record_commit_divergence(
+        combat._match_dir(mid),
+        match_id=mid,
+        actor_id="actor:factory.left",
+        decision_id="decision:test",
+        state_version=1,
+        preview_id="preview:" + "0" * 32,
+        preview_post_state_sha256="0" * 64,
+        authoritative_post_state_sha256="1" * 64,
+    )
     with diagnostic_path(combat._match_dir(mid)).open("ab") as stream:
         stream.write(b"\xff\xfe\n")
     reopened_combat = CombatService(ROOT, tmp_path)

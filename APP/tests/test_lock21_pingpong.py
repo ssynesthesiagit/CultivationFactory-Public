@@ -4,7 +4,7 @@ import json
 from combat.gate5_service import CombatService
 from combat.gate4_context import build_decision_context
 from combat.gate4_models import DecisionContext
-from tests.test_tabletop_hunt6 import table_fight, LEFT, ROOT
+from tests.tabletop_support import table_fight, LEFT, ROOT
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate2_runtime_models import Position
 import pytest

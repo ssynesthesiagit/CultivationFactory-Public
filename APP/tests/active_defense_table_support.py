@@ -35,10 +35,10 @@ def acquired_combat(tmp_path, monkeypatch, *, synthetic=True):
     service = CombatService(ROOT, tmp_path)
     table = TabletopService(service, tmp_path)
     table.canonical_catalog = CanonicalCatalogAuthorityService(ROOT)
-    table.add_advancement(PIDS[0], 'sphere', 'tianxia.sphere.shield')
+    table.add_advancement(PIDS[0], 'aspect', 'tianxia.aspect.shield')
     table.save_reactions(PIDS[0], {'mode': 'ask'})
     acquired = service._factory_owner_sheet(PIDS[0])
-    assert 'SHIELD_BASE_ACTIVE_DEFENSE' in acquired['spheres_and_talents']['automatic_sphere_component_record_ids']
+    assert 'SHIELD_BASE_ACTIVE_DEFENSE' in acquired['aspects_and_talents']['automatic_aspect_component_record_ids']
     bundles = [compile_character(service._factory_owner_sheet(pid), actor_id=aid,
                                  reaction_plan={'ask': True}) for pid, aid in zip(PIDS, (A, B))]
     arena = {'stable_id': 'battlefield:shield-window-test', 'display_name': 'Shield proving ground',

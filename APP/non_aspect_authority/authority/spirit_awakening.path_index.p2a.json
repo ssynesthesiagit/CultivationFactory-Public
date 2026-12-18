@@ -1,0 +1,930 @@
+{
+  "schema_version": "HF05ZVK-R1F.PathIndex.P2A.v1",
+  "index_release": "Phase 2A — Machine-Readable Path Indexes",
+  "canonical_id": "tianxia.path.spirit_awakening",
+  "display_name": "Spirit Awakening",
+  "publication_revision": "R7",
+  "publication_status": "current_canonical_player_path",
+  "source": {
+    "factory_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
+    "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
+    "sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
+    "bytes": 14244,
+    "line_count": 151
+  },
+  "path_profile": {
+    "key_ability": {
+      "options": [
+        "Wisdom"
+      ],
+      "selection_timing": "fixed",
+      "modifier_label": "Wisdom modifier"
+    },
+    "hit_die": "d8",
+    "cultivation_points": "Resonance",
+    "primary_roles": "Spiritual perception, soul authority, mental and emotional pressure, exorcism, restoration, control, ritual work, spirit relations, martial conceptual practice, and Domain authority",
+    "saving_throw_proficiencies": "None",
+    "armor_training": "None",
+    "weapon_training": "Simple weapons",
+    "skills": "Choose two: Deception, Insight, Investigation, Medicine, Perception, Persuasion, Religion"
+  },
+  "cultivation_math": {
+    "save_dc": "8 + Proficiency Bonus + Wisdom modifier",
+    "attack_modifier": "Proficiency Bonus + Wisdom modifier",
+    "cultivation_check": "d20 + Proficiency Bonus + Wisdom modifier",
+    "source_section": {
+      "source_heading": "Cultivation Math",
+      "source_line_start": 64,
+      "source_line_end": 74,
+      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
+    }
+  },
+  "resource_rules": {
+    "canonical_id": "tianxia.resource.resonance",
+    "name": "Resonance",
+    "maximum_formula": "Spirit Awakening CL × Wisdom modifier",
+    "minimum_formula": "2 × Spirit Awakening CL",
+    "short_rest": {
+      "amount": "Resonance equal to Spirit Awakening CL",
+      "limit": "once per long rest"
+    },
+    "long_rest": {
+      "amount": "half maximum Resonance, rounded down",
+      "limit": "none beyond completing the rest"
+    },
+    "full_cultivation_session": {
+      "amount": "all missing Resonance",
+      "duration": "2 uninterrupted hours",
+      "limit": "once per long rest"
+    },
+    "zero_consequence": "When current Resonance is reduced from above 0 to exactly 0, gain 1 level of Exhaustion.",
+    "source_section": {
+      "source_heading": "Resonance",
+      "source_line_start": 1,
+      "source_line_end": 15
+    }
+  },
+  "source_cl_rules": {
+    "normal_effective_cl": "Spirit Awakening CL",
+    "default_source_cl": "effective Spirit Awakening CL",
+    "key_rule": "Source CL determines spiritual authority; it does not replace printed attacks, saves, checks, Anchors, costs, repeat saves, recovery, or reconstruction.",
+    "source_section": {
+      "source_heading": "Effective CL and Source CL",
+      "source_line_start": 78,
+      "source_line_end": 81,
+      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
+    }
+  },
+  "realm_suppression": {
+    "heading": "Realm Suppression — Spirit Awakening Summary",
+    "suppresses": [
+      "features gained above suppressed CL",
+      "higher-CL scaling",
+      "Domain Manifestation below effective CL15",
+      "Soul Splitting below effective CL17",
+      "Astral Projection below effective CL7",
+      "higher-CL Soul Vessel expressions"
+    ],
+    "preserves": [
+      "Hit Points",
+      "Hit Dice",
+      "maximum Resonance",
+      "Soul Anchor existence",
+      "ordinary memory and identity",
+      "ancestry and relationships",
+      "independent spirit statistics unless directly scaled",
+      "existing Bonds, debts, injuries, possessions, custody, and consequences"
+    ],
+    "special": [
+      "Suppression does not itself exorcise, sever, expel, destroy, free, or transfer a spirit.",
+      "Suppression cannot refund Resonance, erase setup, avoid a Bond crisis, or lower the authority of an existing consequence."
+    ],
+    "source_section": {
+      "source_heading": "Realm Suppression — Spirit Awakening Summary",
+      "source_line_start": 151,
+      "source_line_end": 158,
+      "source_path": "authority/bible/01_cultivators_handbook/03_paths_and_multipathing.md"
+    }
+  },
+  "realm_integration": [
+    {
+      "realm": "Mortal, CL1–4",
+      "expression": "Soul Anchor, mental defense, spiritual perception, Resonance Marks, direct Mind Spike, diagnosis"
+    },
+    {
+      "realm": "Foundation, CL5–9",
+      "expression": "Spiritual Pressure, astral projection, stable sympathetic Soul Vessel, first Subpath mastery"
+    },
+    {
+      "realm": "Core Formation, CL10–14",
+      "expression": "Hardened soul defense, universal Spiritual Exorcism, advanced tradition authority"
+    },
+    {
+      "realm": "Nascent Soul, CL15–19",
+      "expression": "Personal Domain, cultivated Soul Fragment, remote origins, perfected spiritual perception"
+    },
+    {
+      "realm": "Immortal, CL20",
+      "expression": "Sovereign identity, body-independent continuity, self-reconstruction, restoration of reachable souls"
+    }
+  ],
+  "progression": [
+    {
+      "cl": 1,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_anchor",
+          "display_name": "Soul Anchor"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soulward_response",
+          "display_name": "Soulward Response"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_sense",
+          "display_name": "Spiritual Sense"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.mind_spike",
+          "display_name": "Mind Spike"
+        }
+      ]
+    },
+    {
+      "cl": 2,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_gaze",
+          "display_name": "Soul Gaze"
+        }
+      ]
+    },
+    {
+      "cl": 3,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath",
+          "display_name": "Spirit Awakening Subpath"
+        }
+      ]
+    },
+    {
+      "cl": 4,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 5,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_pressure",
+          "display_name": "Domain Pressure"
+        }
+      ]
+    },
+    {
+      "cl": 6,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 7,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection",
+          "display_name": "Astral Projection"
+        }
+      ]
+    },
+    {
+      "cl": 8,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 9,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+          "display_name": "Soul Vessel"
+        }
+      ]
+    },
+    {
+      "cl": 10,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 11,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_armor",
+          "display_name": "Soul Armor"
+        }
+      ]
+    },
+    {
+      "cl": 12,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 13,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
+          "display_name": "Spiritual Exorcism"
+        }
+      ]
+    },
+    {
+      "cl": 14,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 15,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+          "display_name": "Domain Manifestation"
+        }
+      ]
+    },
+    {
+      "cl": 16,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 17,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting",
+          "display_name": "Soul Splitting"
+        }
+      ]
+    },
+    {
+      "cl": 18,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 19,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 20,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+          "display_name": "Immortal Spirit"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.soul_anchor",
+      "display_name": "Soul Anchor",
+      "aliases": [],
+      "feature_kind": "anchor_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Soul Anchors",
+          "source_line_start": 16,
+          "source_line_end": 26
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.soulward_response",
+      "display_name": "Soulward Response",
+      "aliases": [],
+      "feature_kind": "defensive_discipline",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 — Soulward Response",
+          "source_line_start": 59,
+          "source_line_end": 61
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_sense",
+      "display_name": "Spiritual Sense",
+      "aliases": [],
+      "feature_kind": "sense_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 — Spiritual Sense",
+          "source_line_start": 63,
+          "source_line_end": 67
+        }
+      ],
+      "components": [
+        {
+          "title": "Range",
+          "slug": "range",
+          "heading_level": 2,
+          "source_line": 305,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_sense.component.range"
+        },
+        {
+          "title": "Read the Spirit",
+          "slug": "read_the_spirit",
+          "heading_level": 2,
+          "source_line": 332,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_sense.component.read_the_spirit"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.mind_spike",
+      "display_name": "Mind Spike",
+      "aliases": [],
+      "feature_kind": "attack_chassis",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 — Mind Spike",
+          "source_line_start": 69,
+          "source_line_end": 74
+        }
+      ],
+      "components": [
+        {
+          "title": "Martial and Weapon Interface",
+          "slug": "martial_and_weapon_interface",
+          "heading_level": 2,
+          "source_line": 374,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.mind_spike.component.martial_and_weapon_interface"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.soul_gaze",
+      "display_name": "Soul Gaze",
+      "aliases": [],
+      "feature_kind": "sense_feature",
+      "minimum_cl": 2,
+      "granted_at_cl": [
+        2
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL2 — Soul Gaze",
+          "source_line_start": 76,
+          "source_line_end": 79
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath",
+      "display_name": "Spirit Awakening Subpath",
+      "aliases": [],
+      "feature_kind": "subpath_selection",
+      "minimum_cl": 3,
+      "granted_at_cl": [
+        3
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Spirit Awakening Subpaths",
+          "source_line_start": 81,
+          "source_line_end": 82
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
+      "display_name": "Ability Score Improvement or Cultivation Insight",
+      "aliases": [],
+      "feature_kind": "advancement_choice",
+      "minimum_cl": 4,
+      "granted_at_cl": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Ability Score Improvement or Cultivation Insight",
+          "source_line_start": 30,
+          "source_line_end": 53
+        }
+      ],
+      "components": [],
+      "shared_rule_id": "tianxia.shared.advancement.ability_score_improvement_or_cultivation_insight",
+      "authority_resolution": {
+        "status": "authority_overlay_applied",
+        "reason": "The pinned Bible Book 5 catalogue is the sole current Insight authority.",
+        "controlling_sources": [
+          "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
+          "authority/bible/05_cultivation_insights/01_path_and_general_insights.md",
+          "authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.domain_pressure",
+      "display_name": "Domain Pressure",
+      "aliases": [],
+      "feature_kind": "area_feature",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL5 — Domain Pressure",
+          "source_line_start": 84,
+          "source_line_end": 88
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+      "display_name": "Subpath Feature",
+      "aliases": [],
+      "feature_kind": "subpath_feature_slot",
+      "minimum_cl": 6,
+      "granted_at_cl": [
+        6,
+        10,
+        14,
+        18
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Spirit Awakening Subpaths",
+          "source_line_start": 81,
+          "source_line_end": 82
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection",
+      "display_name": "Astral Projection",
+      "aliases": [],
+      "feature_kind": "projection_feature",
+      "minimum_cl": 7,
+      "granted_at_cl": [
+        7
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL7 — Astral Projection",
+          "source_line_start": 90,
+          "source_line_end": 95
+        }
+      ],
+      "components": [
+        {
+          "title": "Body and Range",
+          "slug": "body_and_range",
+          "heading_level": 2,
+          "source_line": 447,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.body_and_range"
+        },
+        {
+          "title": "One Creature, Two Positions",
+          "slug": "one_creature_two_positions",
+          "heading_level": 2,
+          "source_line": 464,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.one_creature_two_positions"
+        },
+        {
+          "title": "Projected Spirit",
+          "slug": "projected_spirit",
+          "heading_level": 2,
+          "source_line": 474,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.projected_spirit"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel",
+      "display_name": "Soul Vessel",
+      "aliases": [],
+      "feature_kind": "asset_feature",
+      "minimum_cl": 9,
+      "granted_at_cl": [
+        9
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL9 — Soul Vessel",
+          "source_line_start": 97,
+          "source_line_end": 103
+        }
+      ],
+      "components": [
+        {
+          "title": "Create or Replace the Vessel",
+          "slug": "create_or_replace_the_vessel",
+          "heading_level": 2,
+          "source_line": 497,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_or_replace_the_vessel"
+        },
+        {
+          "title": "Create a Vessel Imprint",
+          "slug": "create_a_vessel_imprint",
+          "heading_level": 2,
+          "source_line": 516,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.create_a_vessel_imprint"
+        },
+        {
+          "title": "Duration",
+          "slug": "duration",
+          "heading_level": 3,
+          "source_line": 530,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.duration"
+        },
+        {
+          "title": "Imprint Benefits",
+          "slug": "imprint_benefits",
+          "heading_level": 3,
+          "source_line": 537,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.imprint_benefits"
+        },
+        {
+          "title": "Vessel Ward",
+          "slug": "vessel_ward",
+          "heading_level": 3,
+          "source_line": 546,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.vessel_ward"
+        },
+        {
+          "title": "Sympathetic Rite at CL13",
+          "slug": "sympathetic_rite_at",
+          "heading_level": 3,
+          "source_line": 557,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_vessel.component.sympathetic_rite_at"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.soul_armor",
+      "display_name": "Soul Armor",
+      "aliases": [],
+      "feature_kind": "defensive_feature",
+      "minimum_cl": 11,
+      "granted_at_cl": [
+        11
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL11 — Soul Armor",
+          "source_line_start": 105,
+          "source_line_end": 108
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
+      "display_name": "Spiritual Exorcism",
+      "aliases": [],
+      "feature_kind": "procedure_feature",
+      "minimum_cl": 13,
+      "granted_at_cl": [
+        13
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL13 — Spiritual Exorcism",
+          "source_line_start": 110,
+          "source_line_end": 118
+        }
+      ],
+      "components": [
+        {
+          "title": "Exorcism DC",
+          "slug": "exorcism_dc",
+          "heading_level": 2,
+          "source_line": 601,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.exorcism_dc"
+        },
+        {
+          "title": "Battlefield Exorcism",
+          "slug": "battlefield_exorcism",
+          "heading_level": 2,
+          "source_line": 613,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.battlefield_exorcism"
+        },
+        {
+          "title": "Deep Exorcism Rite",
+          "slug": "deep_exorcism_rite",
+          "heading_level": 2,
+          "source_line": 635,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.spiritual_exorcism.component.deep_exorcism_rite"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation",
+      "display_name": "Domain Manifestation",
+      "aliases": [],
+      "feature_kind": "domain_feature",
+      "minimum_cl": 15,
+      "granted_at_cl": [
+        15
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL15 — Domain Manifestation",
+          "source_line_start": 120,
+          "source_line_end": 126
+        }
+      ],
+      "components": [
+        {
+          "title": "Anchored Allies",
+          "slug": "anchored_allies",
+          "heading_level": 2,
+          "source_line": 688,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.anchored_allies"
+        },
+        {
+          "title": "Unfading Marks",
+          "slug": "unfading_marks",
+          "heading_level": 2,
+          "source_line": 701,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.unfading_marks"
+        },
+        {
+          "title": "Domain Pressure",
+          "slug": "domain_pressure",
+          "heading_level": 2,
+          "source_line": 705,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_pressure"
+        },
+        {
+          "title": "Revealed Spirits",
+          "slug": "revealed_spirits",
+          "heading_level": 2,
+          "source_line": 711,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.revealed_spirits"
+        },
+        {
+          "title": "Subpath Domain Expression",
+          "slug": "subpath_domain_expression",
+          "heading_level": 2,
+          "source_line": 715,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.subpath_domain_expression"
+        },
+        {
+          "title": "Domain Collision",
+          "slug": "domain_collision",
+          "heading_level": 2,
+          "source_line": 719,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.domain_collision"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting",
+      "display_name": "Soul Splitting",
+      "aliases": [],
+      "feature_kind": "fragment_feature",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL17 — Soul Splitting",
+          "source_line_start": 128,
+          "source_line_end": 136
+        }
+      ],
+      "components": [
+        {
+          "title": "Soul Fragment Profile",
+          "slug": "soul_fragment_profile",
+          "heading_level": 2,
+          "source_line": 738,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.soul_fragment_profile"
+        },
+        {
+          "title": "Second Origin",
+          "slug": "second_origin",
+          "heading_level": 2,
+          "source_line": 754,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.second_origin"
+        },
+        {
+          "title": "Fragment Expression",
+          "slug": "fragment_expression",
+          "heading_level": 2,
+          "source_line": 762,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.fragment_expression"
+        },
+        {
+          "title": "Ending, Severance, and Destruction",
+          "slug": "ending_severance_and_destruction",
+          "heading_level": 2,
+          "source_line": 773,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.ending_severance_and_destruction"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit",
+      "display_name": "Immortal Spirit",
+      "aliases": [],
+      "feature_kind": "capstone",
+      "minimum_cl": 20,
+      "granted_at_cl": [
+        20
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL20 — Immortal Spirit",
+          "source_line_start": 138,
+          "source_line_end": 143
+        }
+      ],
+      "components": [
+        {
+          "title": "Ageless Soul",
+          "slug": "ageless_soul",
+          "heading_level": 2,
+          "source_line": 795,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.ageless_soul"
+        },
+        {
+          "title": "Sovereign Identity",
+          "slug": "sovereign_identity",
+          "heading_level": 2,
+          "source_line": 801,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.sovereign_identity"
+        },
+        {
+          "title": "Continue Without the Body",
+          "slug": "continue_without_the_body",
+          "heading_level": 2,
+          "source_line": 816,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.continue_without_the_body"
+        },
+        {
+          "title": "Immortal Restoration Capacity",
+          "slug": "immortal_restoration_capacity",
+          "heading_level": 2,
+          "source_line": 830,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.immortal_restoration_capacity"
+        },
+        {
+          "title": "Return to the Anchor",
+          "slug": "return_to_the_anchor",
+          "heading_level": 2,
+          "source_line": 836,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.return_to_the_anchor"
+        },
+        {
+          "title": "Call Back the Departed",
+          "slug": "call_back_the_departed",
+          "heading_level": 2,
+          "source_line": 856,
+          "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.call_back_the_departed"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    }
+  ],
+  "counts": {
+    "progression_levels": 20,
+    "unique_feature_records": 16,
+    "feature_components": 31
+  },
+  "authority_notes": [
+    "The player Path chapter is the controlling source for the Path chassis and features.",
+    "The shared PHB Path chapter controls universal Path mathematics and multi-Path rules where applicable.",
+    "Indexes locate and structure rules but do not independently grant abilities or override source text.",
+    "The effective_rules_text field applies recorded authority overlays; source_rules_text preserves the source section verbatim."
+  ]
+}

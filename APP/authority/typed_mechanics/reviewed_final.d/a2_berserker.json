@@ -1,0 +1,70 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.berserker.extended_exertion_executioner_beat_down#beat_down": {
+   "text_sha256": "1729c374bbf6f6ba057cfdeb57fe44ba638dbd94f3d9e762479e0d919cf1fe69",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "Exertion",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Batter"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Batter",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_BERSERKER_BERSERK": {
+   "text_sha256": "f315c93eace2c05a5dd8363669a415c0d0adc0c3b77292c7c94de772e45074a1",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:40",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

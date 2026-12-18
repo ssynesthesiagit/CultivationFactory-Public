@@ -226,19 +226,3 @@ class CombatSheet(FrozenModel):
             raise ValueError("duplicate action/reaction/passive/resource ID")
         return self
 
-
-class StaticValidationReport(FrozenModel):
-    schema_version: Literal["TianxiaFoundry.C3AStaticExecutionValidation.v1"]
-    status: Literal["PASS", "FAIL"]
-    combat_sheet_commitment_sha256: str
-    mechanics_checked: int
-    primitive_references_checked: int
-    formula_contracts_checked: int
-    target_contracts_checked: int
-    condition_references_checked: int
-    event_type_references_checked: int
-    unresolved_placeholders: tuple[str, ...]
-    prose_interpretation_used: Literal[False]
-    combat_events_committed: Literal[0]
-    dice_rolled: Literal[0]
-    diagnostics: tuple[dict[str, Any], ...]

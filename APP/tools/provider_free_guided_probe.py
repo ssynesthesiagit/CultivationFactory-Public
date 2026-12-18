@@ -290,7 +290,7 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
     from character_sheet import CharacterSheetService
     from factory_authoring import FactoryAuthoringWorkspaceService, FinalCharacterWorkflowService
     from gm_export import GMCharacterExportService
-    from non_sphere_authority import NonSphereAuthorityService
+    from non_aspect_authority import NonAspectAuthorityService
     from portable_character import PortableCharacterPackageService
     from project_store.service import ProjectStore
     from projector.service import ProjectionService
@@ -338,12 +338,12 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
         project_id = created["project"]["project_id"]
         receipt["project_id"] = project_id
         persist()
-        authority = NonSphereAuthorityService(db)
+        authority = NonAspectAuthorityService(db)
         authority.initialize_for_project(
             project_id, target_cl=values.get("target_cl"), path_ids=locked.get("path_choice", []),
             method_id=(locked.get("method_choice") or [None])[0], foundation_id=(locked.get("foundation_choice") or [None])[0],
             background_id=(locked.get("background_choice") or [None])[0],
-            access_source_records=values.get("character_sheet.non_sphere_access_sources") or [],
+            access_source_records=values.get("character_sheet.non_aspect_access_sources") or [],
             path_attainment_by_id={path_id: values.get("target_cl") for path_id in locked.get("path_choice", [])},
             subpath_ids=locked.get("subpath_choice", []),
             background_route_ids=builder._resolved_background_routes(locked, {}, authority=authority),
@@ -358,7 +358,7 @@ def _run(args: argparse.Namespace, data_root: Path, resume_run: str | None, rece
         print(f"project {project_id} run {run_id} status {result.get('status')} in {time.monotonic() - started:.0f}s")
         print("blockers:", json.dumps(result.get("blockers"), indent=1)[:3000])
         authority_view = (result.get("final_plan") or {}).get("catalog_response_authority") or {}
-        for key in ("accepted_sphere_ids", "accepted_free_sphere_talent_ids", "accepted_ordinary_talent_ids", "accepted_method_id", "accepted_foundation_id"):
+        for key in ("accepted_aspect_ids", "accepted_free_aspect_talent_ids", "accepted_ordinary_talent_ids", "accepted_method_id", "accepted_foundation_id"):
             print(f"{key}: {authority_view.get(key)}")
         print("walk:", {key: ((result.get("controller_route_status") or {}).get("walk") or {}).get(key) for key in ("state", "step_ordinal", "event_count")})
     else:

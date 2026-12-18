@@ -136,6 +136,8 @@ def progress_results(log, selected):
             row = json.loads(line)
         except ValueError:
             continue
+        if 'collect' in row:          # collection records are read by collection_results, not test results
+            continue
         if 'start' in row:
             started.append(row['start'])
             continue
@@ -156,6 +158,33 @@ def progress_results(log, selected):
         if file in selected:
             tests.append({'file': file, 'test': '::'.join(filter(None, (classname, name))), **row})
     return tests
+
+
+def collection_results(log, selected):
+    """{file: {'outcome': ..., 'count': items, 'error': text}} from public_test_guard's collection records.
+
+    A selected file with no record was never collected (a crashed or stopped shard): file_results keeps it NOT_RUN.
+    A clean record with 0 items is a real result (EMPTY), not a lost one.
+    """
+    wanted = set(selected)
+    rows = {}
+    try:
+        lines = log.read_text().splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        path = row.get('collect')
+        if not path:
+            continue
+        file = path if path.startswith('APP/') else 'APP/' + path.removeprefix('./')
+        if file in wanted:
+            rows[file] = {'outcome': row.get('outcome'), 'count': row.get('count', 0),
+                          'error': row.get('error') or ''}
+    return rows
 
 
 def main():
@@ -222,7 +251,12 @@ def main():
                     seconds[file] = seconds.get(file, 0.0) + took
             else:
                 result['error'] = 'Test process produced no JUnit report'
-        result['files'] = file_results(selected, result['tests'], result['exit_code'], seconds, set(ids))
+        collected = {} if a.node else collection_results(progress, selected)
+        result['files'] = file_results(selected, result['tests'], result['exit_code'], seconds, set(ids), collected)
+        # pytest 5 ("no tests collected") is clean only when every selected file was collected and empty.
+        if not a.node and result['exit_code'] == 5 and result['files'] and all(
+                row['status'] == 'EMPTY' for row in result['files']):
+            result['exit_code'] = 0
         if result['error'] and not result['exit_code']:
             result['exit_code'] = 1
     except Exception as exc:

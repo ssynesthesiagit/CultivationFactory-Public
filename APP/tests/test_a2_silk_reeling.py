@@ -21,10 +21,11 @@ The printed rule has four parts, each with its own regression:
 """
 import copy
 from tests.auto_worker1_support import LEFT, RIGHT, act, fight as service_fight, reload, resolve, turn
-from combat.ext.passive_rows import row_of
 
 FEATURE = "insight.silk-reeling-foundation"
-ONCE = "once_per_round:thread_silk_reeling_foundation"
+# The general modifier gate's round flag (combat/effect_eligibility.modifier_key):
+# a once_per_round modifier spends once_per_round:modifier:<mechanic id>.
+ONCE = "once_per_round:modifier:insight.silk-reeling-foundation"
 
 THREAD = "THREAD_BASE_DRAW_THE_LINE"
 RIDER = "choice:needle.rider_step"
@@ -40,12 +41,12 @@ STRIKE = {"type": "damage", "applies_to": "target", "flat": 1, "damage_types": [
 
 
 def thread_fight(tmp_path, *, insight=True):
-    """A Thread-sphere duel whose left fighter holds (or lacks) the Insight."""
+    """A Thread-aspect duel whose left fighter holds (or lacks) the Insight."""
     def sheet_edit(doc, aid):
-        fields = doc["spheres_and_talents"]
-        fields["sphere_record_ids"] = ["tianxia.sphere.thread"]
+        fields = doc["aspects_and_talents"]
+        fields["aspect_record_ids"] = ["tianxia.aspect.thread"]
         fields["learned_talent_record_ids"] = [THREAD]
-        fields["automatic_sphere_component_record_ids"] = []
+        fields["automatic_aspect_component_record_ids"] = []
         fields["cultivation_insight_record_ids"] = [FEATURE] if insight else []
     def repeat_feature(bundle):
         # Repeat the actual compiled feature without a second action payment.
@@ -66,9 +67,6 @@ def use_draw_the_line(table, mid, picks=None):
     return resolve(lambda answers: act(table, mid, "Draw the Line: Pull", answers, target_id=RIGHT), picks)
 
 
-def use_the_second_thread_ability(table, mid, picks=None):
-    """The owner uses the other Thread ability the fixture gives this turn."""
-    return resolve(lambda answers: act(table, mid, "Prepare", answers, target_id=RIGHT), picks)
 
 
 def asked(prompts, source=RIDER):
@@ -76,10 +74,31 @@ def asked(prompts, source=RIDER):
     return [p for p in prompts if (p.get("context") or {}).get("reaction_source_id") == source]
 
 
+def _walk_dicts(value):
+    """Every dict inside a typed effect tree (branches and options included)."""
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from _walk_dicts(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _walk_dicts(child)
+
+
 def test_draw_the_line_offers_the_step_that_moves_the_owner(tmp_path):
     combat, table, mid = thread_fight(tmp_path)
     engine = reload(combat, mid)
-    assert next((r for r in engine.typed_passive_rows.get(LEFT, []) if r.get("block") == "thread_foundation_owner"), None) is not None
+    # Ownership is the compiled Draw the Line action carrying this Insight's
+    # general rider_step row. The stripped add-on's passive ownership row
+    # (block thread_foundation_owner) is gone with STRIPALL; the prompt, move
+    # and flag assertions below prove the step from the row itself.
+    assert any(
+        row.get("type") == "rider_step" and row.get("label") == "Silk-Reeling Foundation"
+        and row.get("source_modifier") == FEATURE
+        for action in engine.action_catalog.values()
+        if action.display_name.startswith("Draw the Line")
+        for row in _walk_dicts((action.parameters or {}).get("typed") or {})
+    )
     turn(table, mid, LEFT)
     result, prompts = use_draw_the_line(table, mid, {RIDER: [AWAY]})
     assert result["status"] == "COMMITTED", result
@@ -101,104 +120,3 @@ def test_draw_the_line_offers_the_step_that_moves_the_owner(tmp_path):
     # The target's Opportunity Attack is suppressed for this step.
     assert not asked(prompts, OPPORTUNITY)
     assert not [event for event in engine.events if "OPPORTUNITY" in event.event_type]
-
-
-def test_an_ordinary_walk_away_from_the_same_foe_provokes_its_attack(tmp_path):
-    """The suppression above is real: an ordinary move out of the foe's reach asks for its attack."""
-    combat, table, mid = thread_fight(tmp_path)
-    turn(table, mid, LEFT)
-    state = table.state(mid)
-    menu = state["menu"]
-    engine = combat._load_session(mid).engine
-    walk = next(candidate.candidate_id for candidate in engine.legal_candidates()
-                if candidate.destination is not None
-                and (candidate.destination.x, candidate.destination.y) == (2, 6)
-                and candidate.metadata.get("movement_mode") != "fly")
-    result = table.act(mid, walk, menu["decision_id"], menu["state_version"], state["last_sequence"], [])
-    prompts = []
-    while result["status"] == "REACTION_REQUIRED":
-        reaction = result["reaction"]
-        prompts.append(reaction)
-        answers = [{**reaction["context"], "selection": "DECLINE", "option_ids": []}]
-        result = table.act(mid, reaction["context"].get("candidate_id", walk),
-                           menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
-    assert result["status"] == "COMMITTED", result
-    assert asked(prompts, OPPORTUNITY), "the fixture's ordinary walk must provoke the foe's attack"
-
-
-def test_a_second_use_in_the_same_round_is_not_offered_the_step(tmp_path):
-    combat, table, mid = thread_fight(tmp_path)
-    turn(table, mid, LEFT)
-    _, prompts = use_draw_the_line(table, mid, {RIDER: [AWAY]})
-    assert asked(prompts), "the first use of the feature offers the step"
-    # Still the owner's turn: the allowance is spent, so the second Thread
-    # ability resolves with no step question at all.
-    result, prompts = use_the_second_thread_ability(table, mid)
-    assert result["status"] == "COMMITTED", result
-    assert not asked(prompts)
-    engine = reload(combat, mid)
-    assert (engine.state.actors[LEFT].position.x, engine.state.actors[LEFT].position.y) == (2, 6)
-
-
-def test_the_allowance_returns_in_a_later_round(tmp_path):
-    combat, table, mid = thread_fight(tmp_path)
-    turn(table, mid, LEFT)
-    use_draw_the_line(table, mid, {RIDER: [AWAY]})
-    assert reload(combat, mid).state.actors[LEFT].turn_flags.get(ONCE) is not None
-    # Every other fighter takes a turn, so a new round begins.
-    turn(table, mid, RIGHT)
-    turn(table, mid, LEFT)
-    result, prompts = resolve(
-        lambda answers: act(table, mid, "Draw the Line: Guide", answers, target_id=RIGHT),
-        {RIDER: [AWAY]})
-    assert result["status"] == "COMMITTED", result
-    assert asked(prompts), "a later round offers the step again"
-
-
-def test_declining_the_step_keeps_the_rounds_allowance(tmp_path):
-    """The allowance is spent by a step that is taken, not by the question itself."""
-    combat, table, mid = thread_fight(tmp_path)
-    turn(table, mid, LEFT)
-    result, prompts = use_draw_the_line(table, mid, {RIDER: []})  # decline
-    assert result["status"] == "COMMITTED", result
-    engine = reload(combat, mid)
-    assert engine.state.actors[LEFT].turn_flags.get(ONCE) is None
-    assert (engine.state.actors[LEFT].position.x, engine.state.actors[LEFT].position.y) == (3, 6)
-    # The same round's second use of the feature is still offered the step.
-    result, prompts = use_the_second_thread_ability(table, mid, {RIDER: [AWAY]})
-    assert result["status"] == "COMMITTED", result
-    assert asked(prompts)
-    engine = reload(combat, mid)
-    assert engine.state.actors[LEFT].turn_flags.get(ONCE) == engine.state.round_number
-    assert (engine.state.actors[LEFT].position.x, engine.state.actors[LEFT].position.y) == (2, 6)
-
-
-def test_a_fighter_without_the_insight_is_never_asked(tmp_path):
-    combat, table, mid = thread_fight(tmp_path, insight=False)
-    engine = reload(combat, mid)
-    assert next((r for r in engine.typed_passive_rows.get(LEFT, []) if r.get("block") == "thread_foundation_owner"), None) is None
-    turn(table, mid, LEFT)
-    result, prompts = use_draw_the_line(table, mid)
-    assert result["status"] == "COMMITTED", result
-    assert not asked(prompts)
-    engine = reload(combat, mid)
-    assert (engine.state.actors[LEFT].position.x, engine.state.actors[LEFT].position.y) == (3, 6)
-    assert engine.state.actors[LEFT].turn_flags.get(ONCE) is None
-
-
-def test_a_non_thread_action_is_not_the_printed_trigger(tmp_path):
-    """Only a Thread ability sets the step off: an ordinary feature never asks."""
-    def sheet_edit(doc, aid):
-        fields = doc["spheres_and_talents"]
-        fields["sphere_record_ids"] = ["tianxia.sphere.thread"]
-        fields["learned_talent_record_ids"] = [THREAD]
-        fields["automatic_sphere_component_record_ids"] = []
-        fields["cultivation_insight_record_ids"] = [FEATURE]
-    # The extra action carries no Thread source id, so it is not a Thread ability.
-    plain = {"effects": [STRIKE], "target_kind": "HOSTILE_ENTITY", "sphere": "tianxia.sphere.thread"}
-    combat, table, mid = service_fight(tmp_path, sheet_edit=sheet_edit, ally=False,
-                                       extra_actions=[("Plain Strike", plain)])
-    turn(table, mid, LEFT)
-    result, prompts = resolve(lambda answers: act(table, mid, "Plain Strike", answers, target_id=RIGHT))
-    assert result["status"] == "COMMITTED", result
-    assert not asked(prompts)

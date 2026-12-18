@@ -36,7 +36,7 @@ def test_real_willow_move_reload_and_two_player_views(tmp_path):
     from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
     from combat.tabletop_service import TabletopService
     from tests.test_factory_live_match import _install
-    from tests.test_lock2_persistence import act
+    from tests.lock2_support import act
 
     data = tmp_path / "fight"
     projects = ["identity-mine", "identity-ally", "identity-foe"]

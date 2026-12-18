@@ -1,0 +1,29 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.shared-breath-guardian": {
+   "text_sha256": "0afcd57b00349bff214e18e84d658776cfb5e54b1e9287e13851a437616dc98f",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A spirit bonded to you within 30 feet would take damage",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

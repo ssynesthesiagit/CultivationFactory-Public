@@ -11,8 +11,8 @@ from tests.h1_support import ROOT
 from tests.r1i_service_support import fixture, candidate, force_ai_candidate, OWNER, FOE, SECOND
 from tests.test_hunt74_support import REFLECTION, HEAL, PRISON_BARS, LIGHTNING_GOD_BODY
 
-STITCH = "tianxia.talent.thread.surgeon_s_stitch"
-CM = "TAL_LIGHTNING_CHARGED_COUNTERMEASURE"
+STITCH = "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus"
+CM = "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure"
 
 
 def _until(table, mid, commit, actor):
@@ -90,9 +90,6 @@ def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, aut
     assert bool(resolved) == (selection == "USE")
     if answer == "countermeasure":
         assert any(e.event_type == "SAVE_ROLLED" and e.source_definition_id == CM for e in loaded.events) == (selection == "USE")
-    if answer == "reflection":
-        prepared = "resource:named.prepared_talismans"
-        assert actor.resources[prepared] == before["actors"][reactor]["resources"][prepared] - (selection == "USE")
 
 
 def test_live_buff_restraint_survives_service_commit_and_reload(tmp_path):

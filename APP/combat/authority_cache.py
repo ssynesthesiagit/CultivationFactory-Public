@@ -1,9 +1,9 @@
 """Read-only, source-content-keyed setup for repeated character compilation.
 
 The authority is large, while an individual compiler consumes only a small
-part of it. Re-reading and hashing the bytes on every call keeps source edits
-observable (including edits that preserve file size and mtime); only JSON
-parsing is reused. One entry bounds retained data in each interpreter. No
+part of it. The entry is keyed by the file's stat (resolved path, mtime_ns,
+size): content is re-read and hashed only when the stat changes, and JSON
+parsing is reused when the digest is unchanged. One entry bounds retained data in each interpreter. No
 cache files, mutable combat state, compiled bundles, or validation results are
 shared between tests or workers.
 
@@ -66,21 +66,25 @@ def _freeze(value: Any) -> Any:
 class _AuthorityCache:
     def __init__(self) -> None:
         self._lock = threading.Lock()
+        self._key: tuple[str, int, int] | None = None
         self._source_sha256: str | None = None
         self._value: Any = None
 
     def read(self, path: Path) -> tuple[Any, str]:
-        # Read before consulting the cache: deleted/unreadable files must not
-        # silently use an older snapshot. The digest binds this exact read to
-        # both its parsed data and the compiler's existing provenance field.
-        source = path.read_bytes()
-        digest = hashlib.sha256(source).hexdigest()
+        # path.stat() raises for a deleted file, so a missing file never uses an older snapshot.
+        st = path.stat()
+        key = (str(path.resolve()), st.st_mtime_ns, st.st_size)
         with self._lock:
+            if key == self._key:
+                return self._value, self._source_sha256
+            source = path.read_bytes()
+            digest = hashlib.sha256(source).hexdigest()
             if digest != self._source_sha256:
                 value = _freeze(json.loads(source))
                 # A parse failure never publishes a partial or invalid entry.
                 self._value = value
                 self._source_sha256 = digest
+            self._key = key
             return self._value, digest
 
 

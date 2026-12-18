@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_cl_realm_suppression_export.schema.json",
+  "title": "HF05ZVK-R1F Source CL and Realm Suppression export",
+  "type": "object",
+  "$defs": {
+    "sourceCL": {
+      "type": "object",
+      "required": [
+        "basis_code",
+        "expression",
+        "owning_path_id",
+        "minimum_effective_cl",
+        "runtime_export_id"
+      ],
+      "properties": {
+        "basis_code": {
+          "enum": [
+            "current_effective_owning_path_cl",
+            "fixed_cl",
+            "source_rule_defined",
+            "inherited_source_cl",
+            "non_scaling_record"
+          ]
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owning_path_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fixed_cl": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 20
+        },
+        "minimum_effective_cl": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "runtime_export_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "realmSuppression": {
+      "type": "object",
+      "required": [
+        "behavior_code",
+        "minimum_effective_cl",
+        "identity_persists",
+        "active_effect_policy",
+        "text"
+      ],
+      "properties": {
+        "behavior_code": {
+          "enum": [
+            "unavailable_above_effective_cl",
+            "scales_to_effective_cl",
+            "persistent_identity_only",
+            "source_rule_defined",
+            "not_suppressible_record"
+          ]
+        },
+        "minimum_effective_cl": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "identity_persists": {
+          "type": "boolean"
+        },
+        "active_effect_policy": {
+          "enum": [
+            "ends",
+            "suppressed",
+            "continues_if_printed",
+            "not_applicable",
+            "source_rule_defined"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "character_id",
+    "character_cl",
+    "path_profiles",
+    "rule_exports"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "HF05ZVK-R1F.SourceCLRealmSuppressionExport.P2D.v1"
+    },
+    "character_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "character_cl": {
+      "$ref": "common_defs.schema.json#/$defs/cl"
+    },
+    "path_profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path_id",
+          "effective_cl",
+          "source_cl_default",
+          "realm_suppression_profile"
+        ],
+        "properties": {
+          "path_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "effective_cl": {
+            "$ref": "common_defs.schema.json#/$defs/cl"
+          },
+          "source_cl_default": {
+            "type": "string",
+            "minLength": 1
+          },
+          "realm_suppression_profile": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "rule_exports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "export_id",
+          "source_rule_id",
+          "source_rule_category",
+          "gained_at_cl",
+          "source_cl",
+          "realm_suppression",
+          "runtime_target_ids"
+        ],
+        "properties": {
+          "export_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "source_rule_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "source_rule_category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gained_at_cl": {
+            "$ref": "common_defs.schema.json#/$defs/cl"
+          },
+          "source_cl": {
+            "$ref": "#/$defs/sourceCL"
+          },
+          "realm_suppression": {
+            "$ref": "#/$defs/realmSuppression"
+          },
+          "runtime_target_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common_defs.schema.json#/$defs/id"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

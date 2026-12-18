@@ -11,11 +11,11 @@ from typing import Any, Callable
 
 from jsonschema import Draft202012Validator, RefResolver
 
-from app.core import Database, FoundryError, canonical_json, sha256_file, sha256_json, utcnow
+from app.core import Database, FoundryError, canonical_json, resolve_stored_data_path, sha256_file, sha256_json, stored_data_path, utcnow
 from character_creation.choice_snapshot import materialize_choice_snapshot, valid_choice_snapshot
 from contracts.registry import SchemaRegistry
-from non_sphere_authority.foundation_mechanics import has_acquired_foundation
-from non_sphere_authority.method_mechanics import has_acquired_method
+from non_aspect_authority.foundation_mechanics import has_acquired_foundation
+from non_aspect_authority.method_mechanics import has_acquired_method
 from project_store.service import ProjectStore
 from projector.reducer import EffectiveStateReducer
 
@@ -173,7 +173,7 @@ def _stage_aware_diagnostics(ledger: dict[str, Any], packets: dict[str, Any], re
         ),
         "background_origin": bool(ledger.get("background_origin")),
         "paths_subpaths": _paths_subpaths_semantic_node_proven(ledger),
-        "spheres_talents": bool(ledger.get("spheres") and ledger.get("talents")),
+        "aspects_talents": bool(ledger.get("aspects") and ledger.get("talents")),
         "typed_none": (
             ("equipment" in typed_none or (isinstance(ledger.get("equipment"), list) and bool(ledger.get("equipment"))))
             and ("manuals" in typed_none or bool(ledger.get("training_sources")) or (isinstance(ledger.get("recorded_arts"), list) and bool(ledger.get("recorded_arts"))))
@@ -308,15 +308,15 @@ class ProjectionService:
         config_path = self.db.settings.vendor_dir / "factory_adapter.json"
         if config_path.is_file():
             config = json.loads(config_path.read_text(encoding="utf-8"))
-            configured = Path(config.get("factory_root", ""))
+            configured = resolve_stored_data_path(config.get("factory_root", ""), self.db.settings.data_dir)
             if configured.is_dir():
                 return configured.resolve()
         raise FoundryError("PROJECTION_FACTORY_NOT_CONFIGURED", "A copied HF05ZVK-R1H Factory root is required for ledger schema validation.")
 
     def _ledger_schema_path(self) -> Path:
-        path = self._factory_root() / "04_SCHEMAS" / "character_master_ledger.schema.json"
+        path = Path(__file__).resolve().parents[1] / "factory_authoring" / "final_compiler" / "schemas" / "character_master_ledger.schema.json"
         if not path.is_file():
-            raise FoundryError("PROJECTION_FACTORY_SCHEMA_MISSING", "The copied Factory ledger schema was not found.", details={"path": str(path)})
+            raise FoundryError("PROJECTION_FACTORY_SCHEMA_MISSING", "The repo ledger schema was not found.", details={"path": str(path)})
         return path
 
     def _ledger_schema(self) -> dict[str, Any]:
@@ -570,7 +570,7 @@ class ProjectionService:
             event.get("subject", {}).get("record_id")
             for event in events
             if event.get("advancement", {}).get("kind") in {
-                "background_sphere_acquisition",
+                "background_aspect_acquisition",
                 "background_talent_acquisition",
             }
             and isinstance(event.get("subject", {}).get("record_id"), str)
@@ -911,7 +911,7 @@ class ProjectionService:
                     command5_status,command6_status,created_at,completed_at,diagnostics_json)
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (
-                        projection_id, project_id, project["revision"], content_lock_hash, head_hash, status, str(self.db.published_path(generated_dir)),
+                        projection_id, project_id, project["revision"], content_lock_hash, head_hash, status, stored_data_path(self.db.published_path(generated_dir), self.db.settings.data_dir),
                         sha256_file(generated_dir / "Character_Master_Ledger.json"),
                         sha256_file(generated_dir / "Rules_Selection_Packets.json"),
                         sha256_file(generated_dir / "Projection_Provenance_Map.json"),
@@ -924,7 +924,7 @@ class ProjectionService:
                     path = generated_dir / name
                     conn.execute(
                         "INSERT INTO projection_artifacts(projection_id,artifact_name,path,sha256,bytes,media_type) VALUES(?,?,?,?,?,?)",
-                        (projection_id, name, str(self.db.published_path(path)), sha256_file(path), path.stat().st_size, ARTIFACT_MEDIA[name]),
+                        (projection_id, name, stored_data_path(self.db.published_path(path), self.db.settings.data_dir), sha256_file(path), path.stat().st_size, ARTIFACT_MEDIA[name]),
                     )
                 conn.execute(
                     "UPDATE projects SET compatibility_projection_status=? WHERE project_id=?",
@@ -942,7 +942,7 @@ class ProjectionService:
                     projection_id,project_id,project_revision,content_lock_hash,event_head_hash,status,generated_dir,
                     command5_status,command6_status,created_at,completed_at,diagnostics_json)
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    (projection_id, project_id, project["revision"], content_lock_hash, head_hash, "FAILED", str(self.db.published_path(generated_dir)), "NOT_RUN", "NOT_RUN", utcnow(), utcnow(), canonical_json([{"code": "PROJECTION_INTERNAL_ERROR", "message": str(exc)}])),
+                    (projection_id, project_id, project["revision"], content_lock_hash, head_hash, "FAILED", stored_data_path(self.db.published_path(generated_dir), self.db.settings.data_dir), "NOT_RUN", "NOT_RUN", utcnow(), utcnow(), canonical_json([{"code": "PROJECTION_INTERNAL_ERROR", "message": str(exc)}])),
                 )
             raise
 
@@ -964,6 +964,7 @@ class ProjectionService:
                 item["artifact_name"],
                 item["path"],
             )
+            item["path"] = str(path)
             actual = sha256_file(path) if path.is_file() else None
             integrity.append({"artifact_name": item["artifact_name"], "expected_sha256": item["sha256"], "actual_sha256": actual, "valid": actual == item["sha256"]})
         return {

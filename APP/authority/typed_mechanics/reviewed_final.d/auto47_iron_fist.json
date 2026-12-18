@@ -1,0 +1,42 @@
+{
+ "mechanics": {
+  "tianxia.talent.iron_fist.hundred_form_combination_sequence_prereq_flowing_combination": {
+   "effects": [
+    {
+     "type": "iron_fist_rider",
+     "kind": "hundred_forms"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "Form",
+    "precondition": "choose two different Form talents you know",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Attack action and make at least two Unarmed Strikes",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "a053243f1e0c2e8ee2f9ac3fc38dabac47ee362a705b0d63bede504463a9e038"
+  }
+ }
+}

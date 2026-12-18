@@ -1,0 +1,507 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "P20261005-13 partition B. Exact canonical Insight hashes, full replacement fields, and only source-qualified working clauses. Passive defenses require the corresponding hash-gated feature blocks. Unsupported clauses remain readable riders. All review was static; validation belongs to the integration lead.",
+ "mechanics": {
+  "insight.heart-demon-vanquisher": {
+   "text_sha256": "cfda304df9b613a4fe54d5ff5a0014482bc835e1e67ba8b24d76eed0273553ea",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "charmed",
+       "frightened"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against charmed or frightened"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saving throws against Charmed or Frightened",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2503"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.iron-blood-circulation": {
+   "text_sha256": "4c60fcca895278ef3d91c1ab1e78769b41df5c0cf6394d376ed5d6169e9870a2",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "bleeding",
+      "poisoned",
+      "damage:poison"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:409"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-iron-bones": {
+   "text_sha256": "c6b78a59fe3657e2028d02b78b1e80b58aa0f8e5b9ebbe2d4806758e5cf82ff1",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-soul-ward": {
+   "text_sha256": "169413dd702e3071fb7b5e48c63e805c452cd998a27f268c4c5c27148420738f",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "psychic"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:3611"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.lightning-scarred-meridians": {
+   "text_sha256": "b615554ff805beb09ed0adfa9f64ee0012a1eebc56b6d1d8911cd82cbfbe5d04",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-tempered-organs": {
+   "text_sha256": "e216cdf5a1d36d8de2d9a37372dc28424105c3582ecbf419c50a826ca50773ca",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "poisoned",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:3740"
+    },
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "damage:poison"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:3740"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-iron-shirt": {
+   "text_sha256": "1f95417c897d9c4a9aac9cfe73bb800a10c15e1924e77e70e1ecc75c8b64382f",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When you would be moved against your will",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "prone",
+      "grappled",
+      "forced_movement"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:3943"
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "self",
+     "distance_ft": 10,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:3943"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-threads-of-intent": {
+   "text_sha256": "2f69dbf1b53fa108fe3e227cecadee17d383dc07fa173e28e9c2314ee8c1a915",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature you can see within 30 feet makes an attack roll against you",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "roll": "triggering_attack",
+     "on": "the triggering attack roll",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:3762"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-dream-cage": {
+   "text_sha256": "50ffa12759032686e78792f132887c80bd2d658b7a9215824c35b6c21d319297",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2856",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "incapacitated",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2856"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "resist_ability",
+       "applies_to": "target",
+       "mode": "immune",
+       "name": "Dream Cage",
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       },
+       "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2856"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.hook-master": {
+   "text_sha256": "ef68be5f1529841a25172810ca4e9b64b35c96340a090c83f0a4f76258e99259",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Restraining Hook"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": false,
+    "limit": "none",
+    "precondition": "",
+    "cost": [],
+    "effects": [
+     {
+      "type": "rider_menu",
+      "id": "hook_master_pull",
+      "count": 1,
+      "optional": true,
+      "label": "Hook Master: pull the target 5 feet",
+      "options": [
+       {
+        "id": "pull",
+        "label": "Pull 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 5,
+          "duration": "instant",
+          "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:449"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "add_range_ft": 30
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-bone-lock": {
+   "text_sha256": "a3a14ae53864afd03fc49ca1b497c8bf0a772e2e899719f3c50746d1f59f69bc",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-titans-grip": {
+   "text_sha256": "e12f88ca789d2c37c430281d6df4905e23a8e8e470337d1a013699ad7d8cccf0",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  }
+ }
+}

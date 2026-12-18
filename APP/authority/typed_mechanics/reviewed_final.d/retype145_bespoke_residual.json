@@ -1,0 +1,146 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom": {
+   "text_sha256": "aaaf0f60d0a725aa894129ddf6ac8e3fa07afef2f328b8c6340bd9916409d07d",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Appraise the Venom on a creature, poison, food, drink, wound, or object",
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "retype145",
+    "targets": [
+     "Appraise the Venom"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [],
+    "options": [
+     {
+      "label": "End Poisoned",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "poisoned",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
+        "origin": "retype145"
+       }
+      ]
+     },
+     {
+      "label": "Repeat Save vs Toxin",
+      "effects": [
+       {
+        "type": "repeat_save",
+        "applies_to": "target",
+        "conditions": [
+         "poisoned"
+        ],
+        "count": "1",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
+        "origin": "retype145"
+       }
+      ]
+     },
+     {
+      "label": "Remove Dose Mark",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Dose Mark",
+        "stacking": "PB",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
+        "origin": "retype145"
+       }
+      ]
+     },
+     {
+      "label": "Neutralize Poison Dose",
+      "effects": [
+       {
+        "type": "remove_object_affliction",
+        "kinds": [
+         "poison"
+        ],
+        "grade": "ordinary",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
+        "origin": "retype145"
+       }
+      ]
+     },
+     {
+      "label": "Advantage vs Poison",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [
+          "poisoned"
+         ],
+         "abilities": [],
+         "preview": {
+          "kind": "save",
+          "group": "next saving throw against poison"
+         }
+        },
+        "type": "advantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "next saving throw against poison",
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
+        "origin": "retype145"
+       }
+      ]
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  }
+ }
+}

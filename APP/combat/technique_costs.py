@@ -7,15 +7,12 @@ A creature's live temporary cost reductions (combat/cost_reductions.py) are take
 the quote first in every path, including a proposal a caller has already discounted
 itself, so one printed benefit -- "a cost reduction from an ordinary temporary
 effect" -- has exactly one consumer and suppressing it raises the cost back to its
-listed value. A sealed hook discount (technique_cost_discount) is still asked only
-when no proposal is supplied: the caller that supplies one owns that arithmetic and
-its use limits, and the ordinary reduction composes with it.
+listed value. A caller that supplies its own discounted proposal owns that arithmetic
+and its use limits, and the ordinary reduction composes with it.
 """
-from types import MappingProxyType
 
 
 def effective(engine, actor, source_id, listed_costs, reduced_costs=None):
-    from . import ext
     from .cost_reductions import apply
 
     listed = tuple(listed_costs)
@@ -26,67 +23,8 @@ def effective(engine, actor, source_id, listed_costs, reduced_costs=None):
     # A temporary cost reduction is an ordinary modifier on the payer; it is read
     # here so every native and plug-in quote (availability and payment alike) agrees,
     # including a proposal the caller has already discounted itself.
-    proposed = apply(actor, proposed)
-    # Pure, sealed discounts precede all ordinary minimum-cost policies.
-    if reduced_costs is None and ext.has('technique_cost_discount'):
-        current = {}
-        for resource, amount in proposed:
-            current[resource] = current.get(resource, 0) + amount
-        cuts = {}
-        for answer in ext.run_strict('technique_cost_discount', engine, actor, source_id, MappingProxyType(current)):
-            if not isinstance(answer, dict):
-                raise ValueError('technique_cost_discount requires a resource-to-integer mapping')
-            for resource, cut in answer.items():
-                if resource not in current or type(cut) is not int or not 0 <= cut <= current[resource]:
-                    raise ValueError('technique_cost_discount must reduce a listed cost by a nonnegative integer')
-                cuts[resource] = cuts.get(resource, 0) + cut
-        remaining = {r: min(n, current[r]) for r, n in cuts.items()}
-        adjusted = []
-        for resource, amount in proposed:
-            cut = min(amount, remaining.get(resource, 0))
-            remaining[resource] = remaining.get(resource, 0) - cut
-            adjusted.append((resource, amount - cut))
-        proposed = tuple(adjusted)
-    if not ext.has('technique_cost_floor'):
-        return proposed
-    def totals(rows):
-        result = {}
-        for resource, amount in rows:
-            result[resource] = result.get(resource, 0) + amount
-        return result
-    # Explicit additional costs can introduce a pool to a normally free
-    # activation. Both affordability and payment use this same pure quote.
-    # Existing minimum-cost providers still cannot invent a listed resource.
-    additions = {}
-    for answer in ext.run_strict('technique_cost_surcharge', engine, actor, source_id,
-                                  MappingProxyType(totals(listed))):
-        if not isinstance(answer, dict):
-            raise ValueError('technique_cost_surcharge requires a resource-to-integer mapping')
-        for resource, amount in answer.items():
-            if resource not in actor.resources or type(amount) is not int or amount < 0:
-                raise ValueError('A surcharge must name an owned pool and a nonnegative integer')
-            additions[resource] = additions.get(resource, 0) + amount
-    if additions:
-        proposed = (*proposed, *additions.items())
-    printed, current = totals(listed), totals(proposed)
-    floors = dict(current)
-    for answer in ext.run_strict('technique_cost_floor', engine, actor, source_id,
-                                 MappingProxyType(printed), MappingProxyType(current)):
-        if not isinstance(answer, dict):
-            raise ValueError('technique_cost_floor must return None or a resource-to-integer mapping')
-        for resource, amount in answer.items():
-            if resource not in printed or type(amount) is not int or amount < 0:
-                raise ValueError('technique_cost_floor must name a listed resource and a nonnegative integer')
-            floors[resource] = max(floors.get(resource, 0), amount)
-    # Preserve original ordering, duplicate rows and zero-cost events when inert.
-    extra = {r: n - current.get(r, 0) for r, n in floors.items() if n > current.get(r, 0)}
-    if not extra:
-        return proposed
-    result = []
-    for resource, amount in proposed:
-        result.append((resource, amount + extra.pop(resource, 0)))
-    result.extend((resource, extra[resource]) for resource in printed if resource in extra)
-    return tuple(result)
+    # No engine discount, surcharge or floor provider remains (STRIPALL).
+    return apply(actor, proposed)
 
 
 def permitted_refund(engine, actor, source_id, listed_costs, resource, refund, *, refund_source=None):
@@ -95,11 +33,6 @@ def permitted_refund(engine, actor, source_id, listed_costs, resource, refund, *
     Qi path and Second Furnace still deliver their other benefits on resolution;
     this bounds their refund without treating it as an unrelated resource gain.
     """
-    from . import ext
-    permissions=ext.run_checkpoint('technique_refund_allowed',engine,actor,source_id,resource,refund,refund_source)
-    if any(type(value) is not bool for value in permissions):
-        raise ext.CheckpointError('Technique refund permission must be boolean')
-    if False in permissions:return 0
     listed = tuple(listed_costs)
     paid = sum(amount for rid, amount in listed if rid == resource)
     already = 0
@@ -112,6 +45,12 @@ def permitted_refund(engine, actor, source_id, listed_costs, resource, refund, *
         if event.actor_id != actor.entity_id or event.payload.get('resource_id') != resource:
             continue
         if event.event_type == 'RESOURCE_SPENT' and event.source_definition_id == source_id:
+            # The listed total is only the ceiling: the spend event records what
+            # was actually paid, which a live cost_reduction may have cut below
+            # the listed amount, and a refund never returns more than that.
+            spent = event.payload.get('amount')
+            if type(spent) is int:
+                paid = min(paid, spent)
             break
         if event.event_type == 'RESOURCE_GAINED' and event.payload.get('cost_source_id') == source_id:
             already += event.payload.get('gained', 0)

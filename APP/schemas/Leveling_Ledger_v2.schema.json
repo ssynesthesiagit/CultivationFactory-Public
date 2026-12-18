@@ -419,8 +419,8 @@
               "parent_manual_record_id",
               "parent_manual_name",
               "dm_facing_line",
-              "associated_sphere_record_ids",
-              "associated_sphere_names",
+              "associated_aspect_record_ids",
+              "associated_aspect_names",
               "reproduced_component_record_ids",
               "reproduced_component_names",
               "expression_kind",
@@ -470,9 +470,9 @@
               },
               "dm_facing_line": {
                 "type": "string",
-                "pattern": "^Sncfih of [^—]+ — [^—]+ — [^—]+ — (Dytpvmtynh [0-9]+|DC [0-9]+ \\(ycvfcfdy aikiibff\\))$"
+                "pattern": "^Way of [^—]+ — [^—]+ — [^—]+ — (Difficulty [0-9]+|DC [0-9]+ \\(specific override\\))$"
               },
-              "associated_sphere_record_ids": {
+              "associated_aspect_record_ids": {
                 "type": "array",
                 "minItems": 1,
                 "uniqueItems": true,
@@ -482,7 +482,7 @@
                   "maxLength": 240
                 }
               },
-              "associated_sphere_names": {
+              "associated_aspect_names": {
                 "type": "array",
                 "minItems": 1,
                 "items": {
@@ -513,8 +513,8 @@
                   "exact_base_ability",
                   "exact_named_talent",
                   "base_plus_ordered_augments",
-                  "published_sphere_package",
-                  "published_multi_sphere_expression",
+                  "published_aspect_package",
+                  "published_multi_aspect_expression",
                   "preserved_forged_expression"
                 ]
               },
@@ -623,8 +623,8 @@
         "lineage_source",
         "technique_name",
         "dm_facing_line",
-        "associated_sphere_record_ids",
-        "associated_sphere_names",
+        "associated_aspect_record_ids",
+        "associated_aspect_names",
         "reproduced_component_record_ids",
         "reproduced_component_names",
         "expression_kind",
@@ -669,9 +669,9 @@
         },
         "dm_facing_line": {
           "type": "string",
-          "pattern": "^Sncfih of [^—]+ — [^—]+ — [^—]+ — (Dytpvmtynh [0-9]+|DC [0-9]+ \\(ycvfcfdy aikiibff\\))$"
+          "pattern": "^Way of [^—]+ — [^—]+ — [^—]+ — (Difficulty [0-9]+|DC [0-9]+ \\(specific override\\))$"
         },
-        "associated_sphere_record_ids": {
+        "associated_aspect_record_ids": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
@@ -681,7 +681,7 @@
             "maxLength": 240
           }
         },
-        "associated_sphere_names": {
+        "associated_aspect_names": {
           "type": "array",
           "minItems": 1,
           "items": {
@@ -712,8 +712,8 @@
             "exact_base_ability",
             "exact_named_talent",
             "base_plus_ordered_augments",
-            "published_sphere_package",
-            "published_multi_sphere_expression",
+            "published_aspect_package",
+            "published_multi_aspect_expression",
             "preserved_forged_expression"
           ]
         },
@@ -940,18 +940,18 @@
           "ability_score_effects",
           "background",
           "background_detail",
-          "background_sphere",
-          "background_sphere_detail",
+          "background_aspect",
+          "background_aspect_detail",
           "background_talent",
           "background_talent_detail",
           "origin_insight",
           "origin_insight_detail",
-          "sect_trial_sphere",
-          "sect_trial_sphere_detail",
+          "sect_trial_aspect",
+          "sect_trial_aspect_detail",
           "sect_trial_talent",
           "sect_trial_talent_detail",
-          "ai_bootstrap_sphere",
-          "ai_bootstrap_sphere_detail",
+          "ai_bootstrap_aspect",
+          "ai_bootstrap_aspect_detail",
           "ai_bootstrap_talent",
           "ai_bootstrap_talent_detail",
           "paths",
@@ -966,13 +966,13 @@
           "trained_choice_capacity",
           "trained_choices",
           "training_transactions",
-          "new_sphere_entitlements",
+          "new_aspect_entitlements",
           "cultivation_insights_after_level",
           "cultivation_insight_details",
           "training_sources_after_level",
           "training_source_details",
-          "known_spheres_after_level",
-          "known_sphere_details",
+          "known_aspects_after_level",
+          "known_aspect_details",
           "known_talents_after_level",
           "known_talent_details",
           "recorded_arts_after_level",
@@ -1546,7 +1546,7 @@
           "background_detail": {
             "$ref": "#/$defs/recordDetailOrNone"
           },
-          "background_sphere": {
+          "background_aspect": {
             "oneOf": [
               {
                 "type": "string",
@@ -1582,7 +1582,7 @@
               }
             ]
           },
-          "background_sphere_detail": {
+          "background_aspect_detail": {
             "$ref": "#/$defs/recordDetailOrNone"
           },
           "background_talent": {
@@ -1663,7 +1663,7 @@
           "origin_insight_detail": {
             "$ref": "#/$defs/recordDetailOrNone"
           },
-          "sect_trial_sphere": {
+          "sect_trial_aspect": {
             "oneOf": [
               {
                 "type": "string",
@@ -1699,7 +1699,7 @@
               }
             ]
           },
-          "sect_trial_sphere_detail": {
+          "sect_trial_aspect_detail": {
             "$ref": "#/$defs/recordDetailOrNone"
           },
           "sect_trial_talent": {
@@ -2233,8 +2233,8 @@
                 },
                 "choice_type": {
                   "enum": [
-                    "new_sphere",
-                    "known_sphere_talent"
+                    "new_aspect",
+                    "known_aspect_talent"
                   ]
                 },
                 "record_id": {
@@ -2321,8 +2321,8 @@
                 },
                 "training_type": {
                   "enum": [
-                    "new_sphere",
-                    "known_sphere_talent",
+                    "new_aspect",
+                    "known_aspect_talent",
                     "recorded_art",
                     "published_other"
                   ]
@@ -2492,7 +2492,7 @@
               }
             }
           },
-          "new_sphere_entitlements": {
+          "new_aspect_entitlements": {
             "type": "array",
             "items": {
               "type": "object"
@@ -2553,13 +2553,13 @@
               }
             }
           },
-          "automatic_sphere_component_receipts": {
+          "automatic_aspect_component_receipts": {
             "type": "array",
             "items": {
               "type": "object"
             }
           },
-          "automatic_sphere_components": {
+          "automatic_aspect_components": {
             "type": "array",
             "items": {
               "type": "object"
@@ -2580,7 +2580,7 @@
               "$ref": "#/$defs/recordDetail"
             }
           },
-          "known_spheres_after_level": {
+          "known_aspects_after_level": {
             "type": "array",
             "uniqueItems": true,
             "items": {
@@ -2589,7 +2589,7 @@
               "maxLength": 240
             }
           },
-          "known_sphere_details": {
+          "known_aspect_details": {
             "type": "array",
             "minItems": 1,
             "items": {
@@ -2635,12 +2635,8 @@
           },
           "immortal_arts_resolution": {
             "oneOf": [
-              {
-                "type": "object"
-              },
-              {
-                "$ref": "#/$defs/causalAbsenceResolution"
-              }
+              {"type": "object"},
+              {"$ref": "#/$defs/causalAbsenceResolution"}
             ]
           },
           "manuals_resolution": {
@@ -2793,7 +2789,7 @@
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
           },
-          "ai_bootstrap_sphere": {
+          "ai_bootstrap_aspect": {
             "oneOf": [
               {
                 "type": "string",
@@ -2829,7 +2825,7 @@
               }
             ]
           },
-          "ai_bootstrap_sphere_detail": {
+          "ai_bootstrap_aspect_detail": {
             "$ref": "#/$defs/recordDetailOrNone"
           },
           "ai_bootstrap_talent": {

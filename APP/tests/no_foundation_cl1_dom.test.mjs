@@ -23,7 +23,7 @@ sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 documentStub.getElementById("guidedManualLineageTrainingTypes").options = [{selected: false}];
-for (const file of ["sphere_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "app.js"]) {
+for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "app.js"]) {
   vm.runInContext(fs.readFileSync(path.join(staticRoot, file), "utf8"), sandbox, {filename: file});
 }
 
@@ -56,19 +56,19 @@ test("creation Foundation picker is disabled and cleared below CL5, enabled at C
   assert.equal(select.value, FOUNDATION, "a CL5 pick is kept");
 });
 
-test("builder panel re-enables its non-sphere selects after a successful load", async () => {
-  const ids = ["nonSphereAccessSources", "nonSpherePrimaryMethod", "nonSphereFoundation"];
+test("builder panel re-enables its non-aspect selects after a successful load", async () => {
+  const ids = ["nonAspectAccessSources", "nonAspectPrimaryMethod", "nonAspectFoundation"];
   const pid = "00000000-0000-4000-8000-00000000cf01";
   const state = {paths: [], target_cl: 5, primary_method_id: null, foundation_id: null, access_source_records: []};
   const apiResponses = {
-    "/api/non-sphere/authority/status": {status: "ok", method_count: 0, orthodox_foundation_count: 0, operative_pairwise_authority_rows: 0},
-    "/api/non-sphere/paths": {records: []},
-    "/api/non-sphere/foundations": {orthodox: []},
+    "/api/non-aspect/authority/status": {status: "ok", method_count: 0, orthodox_foundation_count: 0, operative_pairwise_authority_rows: 0},
+    "/api/non-aspect/paths": {records: []},
+    "/api/non-aspect/foundations": {orthodox: []},
   };
   sandbox.api = async url => {
     if (url in apiResponses) return apiResponses[url];
     if (url.endsWith("/state")) return state;
-    if (url.startsWith("/api/non-sphere/methods")) return {records: []};
+    if (url.startsWith("/api/non-aspect/methods")) return {records: []};
     if (url.endsWith("/readiness") || url.endsWith("/ap-eligibility")) return {};
     if (url.endsWith("/evidence")) return {evidence: []};
     throw new Error("unexpected " + url);
@@ -76,6 +76,6 @@ test("builder panel re-enables its non-sphere selects after a successful load", 
   vm.runInContext(`selectedProject = ${JSON.stringify(pid)}`, sandbox);
 
   for (const id of ids) documentStub.getElementById(id).disabled = true;
-  await vm.runInContext(`loadNonSphereAuthorityPanel(${JSON.stringify(pid)})`, sandbox);
+  await vm.runInContext(`loadNonAspectAuthorityPanel(${JSON.stringify(pid)})`, sandbox);
   for (const id of ids) assert.equal(documentStub.getElementById(id).disabled, false, id + " must be enabled after load");
 });

@@ -71,6 +71,9 @@ export function attackName(row, family = "") {
   let text = String(row?.label || "");
   text = text.replace(PARENTHETICAL, "").replace(/\s*\(copy \d+\)/i, "").replace(/^Batter:\s*/i, "");
   text = text.split(/\s+attack:\s+/i)[0];
+  // A compiler option row is named "<ability>: <choice>"; the group is the ability, the choice is its chip.
+  const option = String(row?.option_label || "");
+  if (option && text.endsWith(": " + option)) text = text.slice(0, -(option.length + 2));
   text = text.replace(/\s+(?:attack|thrown)$/i, "").trim();
   if (text) return text;
   const tail = String(family).split(".").filter(Boolean).pop() || "";
@@ -154,6 +157,9 @@ export function chipLabel(group, chip) {
     const text = String(chip.rows[0]?.label || "");
     const after = /\s+attack:\s+(.+)$/i.exec(text);
     if (after) return after[1].replace(/\s*\(copy \d+\)/i, "").trim();
+    // An ability's option rows carry the choice itself; their id token is only its index ("opt0").
+    const option = chip.rows[0]?.option_label;
+    if (option) return String(option);
     return chip.mode.variant.replace(/[._-]+/g, " ").replace(/\b\w/g, letter => letter.toUpperCase()).trim();
   }
   if (chip.mode.batter) return chip.mode.thrown ? "Batter (thrown)" : "Batter";

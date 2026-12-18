@@ -1,0 +1,76 @@
+{
+ "mechanics": {
+  "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#stand_against_the_calamity": {
+   "text_sha256": "3c4f34e464922e813fe1aa0461ed7d4a76c644898217508edf88554f48cd4722",
+   "effects": [
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "stand_against_the_calamity",
+     "duration": "one_minute",
+     "ends_if_incapacitated": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:120",
+     "origin": "reviewed"
+    },
+    {
+     "type": "ends_if_incapacitated",
+     "applies_to": "self",
+     "also_on_move": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:120",
+     "origin": "reviewed"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 30,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:120",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_GUARDIAN_EXPANDED_GUARDIAN": {
+   "text_sha256": "cf8663ac125bf2a159415ddebae797a50218b76be250d450fb35c4b7b27abaf3",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

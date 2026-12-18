@@ -41,7 +41,7 @@ COLOUR = re.compile(
     r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(|(?<![-\w])(?:white|black|Canvas|CanvasText)(?![-\w])"
 )
 # Battlefield art on the table keeps fixed colours so the map reads the same in every style.
-MAP_ART_SELECTOR = re.compile(r"\.tt-(cell|stone|wall|walls|mark|token(?!-card)|float|zone-(halo|hatch|label|edge)|object-art|board)\b")
+MAP_ART_SELECTOR = re.compile(r"\.tt-(cell|stone|wall|walls|mark|token(?!-card)|float|zone-(halo|hatch|label|edge)|object-art|board|remembered|afterimage)\b")
 MAP_ART_PROPERTY = re.compile(r"--(team-\d|wall-[a-z]+|sight|floor-[a-z0-9]+)$")
 
 
@@ -107,7 +107,7 @@ def test_restyled_stylesheets_name_no_colours(relative):
         for prop, value in declarations(body):
             if not COLOUR.search(value):
                 continue
-            if relative == "tabletop/tabletop.css" and (MAP_ART_SELECTOR.search(selector) or MAP_ART_PROPERTY.match(prop)):
+            if relative in ("tabletop/tabletop.css", "tabletop/mapeditor.css") and (MAP_ART_SELECTOR.search(selector) or MAP_ART_PROPERTY.match(prop)):
                 continue
             offenders.append(f"{selector[:60]} {{ {prop}: {value[:60]} }}")
     assert offenders == [], "\n".join(offenders[:40])
@@ -300,7 +300,7 @@ SETTINGS_JS = (STATIC / "appearance-settings.js").read_text(encoding="utf-8")
 SETTINGS_PAIRS = re.findall(r'\["([a-z-]+)", "([a-z-]+)", "([^"]+)"\]', SETTINGS_JS)
 SCALED_CSS = ["tabletop/tabletop.css", "tabletop/sheet.css", "tabletop/mapeditor.css", "tabletop/newcomer.css"]
 # Glyphs drawn inside a 64px map token follow the map zoom, not Text size.
-TOKEN_GLYPH = re.compile(r"\.tt-token-(face|badge|conds)\b|\.tt-zone-label\b")
+TOKEN_GLYPH = re.compile(r"\.tt-token-(face|badge|conds|height)\b|\.tt-zone-label\b|\.tt-remembered-mark\b")
 
 
 def test_reduce_motion_switches_animations_off_instead_of_finishing_them():

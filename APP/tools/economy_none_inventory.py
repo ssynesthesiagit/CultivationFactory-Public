@@ -16,41 +16,58 @@ ACTOR = 'actor:factory.inventory'
 
 
 def kits():
-    from tests.test_auto_tabik import SHEET, KIT, NINPO, QI_FEATURES
-    from tests.test_auto_shi import PRESSURE_POINTS_TALENTS, FOUNDATION, DAO
-    from tests.test_setting_choices import _sheet, HIDDEN
-    from tests.hunt36_support import HIDDEN as HUNT_HIDDEN, VEIL
+    # The named fixture modules test_auto_tabik / test_auto_shi /
+    # test_setting_choices moved to reference/addons (STRIPALL); their sheet
+    # and kit data live on in the live support modules below, and the
+    # remaining record-id lists are spelled out here so this tool imports
+    # no reference code. The sweep below additionally compiles every typed
+    # ownership family through h1_support. The documents built are the
+    # same ones those fixtures built.
+    from tests.test_auto_support import SHEET
+    from tests.test_carry import KIT
+    from tests.darkness_fight_support import _sheet
+    from tests.hunt36_support import HIDDEN, VEIL
     from tests.h1_support import sheet, mechanics
-    from combat.ext.flowing_river import TALENTS, RESPONSE, TWO_CURRENTS_MEET
+
+    NINPO = ["tianxia.subpath.qi.ninpo_adept.feature.shadow_step", "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil",
+             "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike", "tianxia.subpath.body.shinobi.feature.shadow_afterimage",
+             "tianxia.subpath.body.shinobi.feature.pressure_point_strike"]
+    QI_FEATURES = ["tianxia.path.qi_cultivation.feature.golden_core_form", "tianxia.path.qi_cultivation.feature.domain_armament",
+                   "tianxia.path.qi_cultivation.feature.meridian_regulation"]
+    PRESSURE_POINTS_TALENTS = [
+        "PRESSURE_POINTS_BASE_PRESSURE_POINTS_TRAINING", "PRESSURE_POINTS_BASE_NUMBING_POINT", "PRESSURE_POINTS_BASE_READING_TOUCH",
+        "tianxia.talent.pressure_points.grip_severing_point", "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal"]
+    FOUNDATION = {"foundation_id": "karma_knot_root_v0_2B", "stage": "Awakened",
+                  "resource": {"name": "Karmic Due", "resource_id": "foundation.resource.karma_knot_root_v0_2B", "maximum": 1, "current": 0}}
+    DAO = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao"}]}}
 
     # Reproduce the named fixture builders' input kits, without their fights.
     yield 'test_auto_tabik:ninpo', {**SHEET, 'equipment': [{'starting_kit': KIT}],
         'path_and_subpath': {'path_feature_record_ids': NINPO},
-        'spheres_and_talents': {'sphere_record_ids': [], 'learned_talent_record_ids': []}}
+        'aspects_and_talents': {'aspect_record_ids': [], 'learned_talent_record_ids': []}}
     yield 'test_auto_tabik:qi', {**SHEET, 'equipment': [{'starting_kit': KIT}],
         'path_and_subpath': {'path_feature_record_ids': QI_FEATURES},
-        'spheres_and_talents': {'sphere_record_ids': [], 'learned_talent_record_ids': []}}
+        'aspects_and_talents': {'aspect_record_ids': [], 'learned_talent_record_ids': []}}
     yield 'test_auto_shi:points', {**SHEET, 'equipment': [DAO], 'foundation': FOUNDATION,
-        'spheres_and_talents': {'sphere_record_ids': ['tianxia.sphere.pressure_points'],
+        'aspects_and_talents': {'aspect_record_ids': ['tianxia.aspect.pressure_points'],
                               'learned_talent_record_ids': PRESSURE_POINTS_TALENTS}}
     settings = _sheet()
-    settings['spheres_and_talents']['learned_talent_record_ids'] += [HIDDEN, RESPONSE, *TALENTS, TWO_CURRENTS_MEET]
-    settings['spheres_and_talents']['sphere_record_ids'].append('tianxia.sphere.flowing_river')
-    yield 'test_setting_choices:dark-flowing', settings
-    yield 'hunt36_support:hidden-veil', sheet([HUNT_HIDDEN, VEIL], cl=15, kit={'starting_kit': KIT})
+    settings['aspects_and_talents']['learned_talent_record_ids'] += [HIDDEN]
+    yield 'test_setting_choices:dark', settings
+    yield 'hunt36_support:hidden-veil', sheet([HIDDEN, VEIL], cl=15, kit={'starting_kit': KIT})
 
     # There is no global ActionDefinition catalogue: compilation needs a sheet.
     # Sweep all ownership records, not just no_action authority records, since
     # ordinary actions and passives can synthesize NONE selectors/activations.
     families = defaultdict(list)
     for mid, row in sorted(mechanics().items()):
-        family = (row.get('sphere_id') or row.get('foundation_id') or row.get('subpath_id')
+        family = (row.get('aspect_id') or row.get('foundation_id') or row.get('subpath_id')
                   or row.get('path_id') or row.get('kind'))
         families[family].append(mid)
     for family, mids in sorted(families.items()):
         document = sheet(mids, cl=20, kit={'starting_kit': KIT})
-        block = document.setdefault('spheres_and_talents', {})
-        # h1.sheet handles the usual sphere/path/foundation namespaces. Include
+        block = document.setdefault('aspects_and_talents', {})
+        # h1.sheet handles the usual aspect/path/foundation namespaces. Include
         # all remaining records explicitly so its fixture convenience filtering
         # does not silently omit Insights or other source-owning definitions.
         block['learned_talent_record_ids'] = sorted(set(block.get('learned_talent_record_ids', []))
@@ -94,7 +111,7 @@ def actions():
 
 
 def rows():
-    from combat.ext.setting_choices import composition_spec
+    from combat.settings_service import composition_spec
     found = {}
     for kit, action in actions():
         spec = composition_spec(action)

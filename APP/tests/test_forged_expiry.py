@@ -1,12 +1,12 @@
 """Forged Techniques' expiry names (hunt 2, bugs 1 and 2, 2026-09-28).
 
-Bug 1: the Severe Hindrance Augment (\"a efloti lgcgcaaae nniho the end of its ebtv turn, bsulsbsvg the dcou at the end of yrow
-of its turns\") copied the bare name END_OF_TARGET_NEXT_TURN out of combat/rules/forged_techniques.json. Nothing in the engine or
-combat/ext/effect_durations.py removes that name, so Stunned / Paralyzed / Incapacitated lasted until the target's repeat save
+Bug 1: the Severe Hindrance Augment ("a severe condition until the end of its next turn, repeating the save at the end of each
+of its turns") copied the bare name END_OF_TARGET_NEXT_TURN out of combat/rules/forged_techniques.json. Nothing in the engine or
+combat/effect_endings.py removes that name, so Stunned / Paralyzed / Incapacitated lasted until the target's repeat save
 succeeded: a stun-lock. It now states the duration in the words the executor reads (``until_end_of_next_turn``: the end of the
 affected creature's next turn).
 
-Bug 2: the Ignore Resistance Augment (\"the damage ignores Resistance\") became a ``suppress_resistance`` modifier on the target
+Bug 2: the Ignore Resistance Augment ("the damage ignores Resistance") became a ``suppress_resistance`` modifier on the target
 that expired with the unknown name END_OF_SOURCE_TURN: permanent, so every later hit of that damage type by anyone ignored the
 Resistance. It is now the ``ignore_resistance`` effect the executor reads from the action's own typed effects (Targeted
 Assault's shape): that technique's damage only, and nothing is left on the target.
@@ -18,14 +18,21 @@ from combat import forged, typed_executor
 from tests.h1_support import FOE as H1_FOE
 from combat.gate2_runtime_models import ActionDefinition
 from tests.test_auto_docket import ME
-from tests.test_damage_defenses import _committed
 from tests.test_effect_durations import _conditions, _ctx, _end_turn, _fight, _modifiers
 
 PRIMARY_ID = "talent:fake.fire"
 
 
+def _committed(engine, target, amount, kind, source="src.palm", attacker=None):
+    hp = target.current_hp
+    engine._commit_damage(target, amount, kind, source, attacker, None, reaction_depth=0)
+    taken = hp - target.current_hp
+    target.current_hp = hp
+    return taken
+
+
 def _attack_primary():
-    return {"mechanic_id": PRIMARY_ID, "name": "Fake Bolt", "sphere_id": "tianxia.sphere.fake",
+    return {"mechanic_id": PRIMARY_ID, "name": "Fake Bolt", "aspect_id": "tianxia.aspect.fake",
             "activation": {"economy": "action", "trigger": None},
             "effects": [{"type": "attack", "attack_kind": "cultivation_ranged", "count": 1,
                          "on_hit": [{"type": "damage", "dice": {"count": 2, "sides": 8}, "damage_types": ["fire"]}]}],
@@ -33,7 +40,7 @@ def _attack_primary():
 
 
 def _save_primary():
-    return {"mechanic_id": PRIMARY_ID, "name": "Fake Wave", "sphere_id": "tianxia.sphere.fake",
+    return {"mechanic_id": PRIMARY_ID, "name": "Fake Wave", "aspect_id": "tianxia.aspect.fake",
             "activation": {"economy": "action", "trigger": None},
             "effects": [{"type": "save", "ability": "DEX", "dc": "technique_save_dc",
                          "on_fail": [{"type": "damage", "dice": {"count": 2, "sides": 8}, "damage_types": ["fire"]},
@@ -51,7 +58,7 @@ def _walk(effects):
 
 
 def _technique(form, *augments, **choices):
-    return {"technique_id": "forged:test.expiry", "name": "Test Expiry", "primary_sphere_effect": {"talent_id": PRIMARY_ID},
+    return {"technique_id": "forged:test.expiry", "name": "Test Expiry", "primary_aspect_effect": {"talent_id": PRIMARY_ID},
             "base_form": {"form_id": form}, "drawbacks": [], "augments": [{"augment_id": name} for name in augments],
             "table_choices": choices, "cp_cost": {"final": 3}, "action_type": "action"}
 

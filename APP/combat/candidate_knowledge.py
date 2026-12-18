@@ -59,10 +59,16 @@ def query(engine, *, perceived_actor_ids=None):
         permitted = inherited & permitted
     # A service may supply an already-prepared knowledge menu. Delay roster
     # projection until geometry needs it, so that cache reuse remains cheap.
+    from .read_queries import observation_view
     token = _VIEW.set((engine, actor, {'actors': None, 'squares': None, 'aims': {},
                                      'perceived_actor_ids': permitted}))
     try:
-        yield
+        # Pass-wide answers are scoped to this observation view
+        # (read_queries.observation_view): a decision pass that spans the
+        # knowledge-only AI projection and the live roster can never hand one
+        # view's answer to the other.
+        with observation_view(actor.entity_id, permitted):
+            yield
     finally:
         _VIEW.reset(token)
 

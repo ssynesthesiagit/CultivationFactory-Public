@@ -15,12 +15,13 @@ from dataclasses import dataclass
 from typing import Any, Collection, Iterator, Mapping
 
 from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json, utcnow
+import path_keys
 from character_creation.path_attainment import equal_initial_path_attainment, initial_path_attainment_vector, native_path_progressions
 from contracts.canonical import ZERO_HASH, canonical_event_hash, canonical_project_document, canonical_project_hash, canonical_record_hash
 from contracts.registry import SchemaRegistry
 from project_store.service import ProjectStore
 from catalog_choice_authority import committed_catalog_grant_plan
-from catalog_authority.sphere_identity import aspect_display_label
+from catalog_authority.aspect_identity import aspect_display_label
 from security.approval_challenges import ApprovalChallengeService
 from security.integrity import IntegrityService
 from security.local_identity import PrincipalProvider, ProcessPrincipalProvider, reject_reserved_identity
@@ -33,14 +34,14 @@ from stage2.authority_contract import (
 from stage2 import ability_changes
 from stage2.formulas import FormulaError, evaluate_formula
 from stage2.insight_authority import insight_occurrence_index
-from sphere_component_authority import attach_sphere_automatic_component_receipt, normalize_sphere_automatic_components
+from aspect_component_authority import attach_aspect_automatic_component_receipt, normalize_aspect_automatic_components
 from creation_training_authority import (
     CREATION_TRAINING_CONTRACT_SCHEMA,
     CREATION_TRAINING_MAX_PER_CL,
     required_choices,
-    CREATION_TRAINING_SPHERE_KIND,
+    CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
-    CREATION_TRAINING_SPHERE_CHANNEL,
+    CREATION_TRAINING_ASPECT_CHANNEL,
     CREATION_TRAINING_TALENT_CHANNEL,
     constructed_outcome,
     constructed_source,
@@ -49,10 +50,10 @@ from creation_training_authority import (
     validate_creation_training_contract,
     validate_trained_choice_shape,
 )
+from proficiency_bonus import proficiency_bonus
 from stage2.legacy_service import (
     Stage2AdvancementService as LegacyStage2AdvancementService,
     _ability_modifier,
-    _pb,
     _block,
     _none,
 )
@@ -74,8 +75,8 @@ TRAINING_SOURCE_ACCESS_CALCULATION_SCHEMA = (
     "TianxiaFoundry.Stage2TrainingSourceAccessCalculation.v1"
 )
 _TRAINING_SOURCE_TARGET_CONTENT_TYPES = {
-    "new_sphere": "sphere",
-    "known_sphere_talent": "talent",
+    "new_aspect": "aspect",
+    "known_aspect_talent": "talent",
     "recorded_art": "recorded_art",
 }
 
@@ -879,7 +880,7 @@ def _commit_lock(proposal_id: str) -> threading.RLock:
         return _COMMIT_LOCKS.setdefault(proposal_id, threading.RLock())
 
 UNIQUE_COLLECTIONS = {
-    "known_spheres": "sphere",
+    "known_aspects": "aspect",
     "known_talents": "talent",
     "recorded_arts": "recorded_art",
     "equipment": "item",
@@ -888,13 +889,13 @@ UNIQUE_COLLECTIONS = {
 HF1_KINDS = {
     "starting_state",
     "background_acquisition",
-    "background_sphere_acquisition",
+    "background_aspect_acquisition",
     "background_talent_acquisition",
     "origin_insight_acquisition",
     "path_acquisition",
-    "sect_trial_sphere_acquisition",
+    "sect_trial_aspect_acquisition",
     "sect_trial_talent_acquisition",
-    "ai_bootstrap_sphere_acquisition",
+    "ai_bootstrap_aspect_acquisition",
     "ai_bootstrap_talent_acquisition",
     "level_advance",
     "ability_score_change",
@@ -906,13 +907,13 @@ HF1_KINDS = {
     "foundation_acquisition",
     "foundation_expression",
     "foundation_stage",
-    "sphere_training_attempt",
+    "aspect_training_attempt",
     "talent_training_attempt",
     "manual_training_attempt",
-    CREATION_TRAINING_SPHERE_KIND,
+    CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
     "training_source_access",
-    "new_sphere_bonus_talent_acquisition",
+    "new_aspect_bonus_talent_acquisition",
     "equipment_acquisition",
     "printed_rule_grant",
     "forged_technique_creation",
@@ -927,14 +928,14 @@ HF1_KINDS = {
 KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "starting_state": frozenset({"ability_scores"}),
     "background_acquisition": frozenset({"ability", "amount"}),
-    "background_sphere_acquisition": frozenset(),
+    "background_aspect_acquisition": frozenset(),
     "background_talent_acquisition": frozenset(),
     "origin_insight_acquisition": frozenset(),
     "cultivation_insight_acquisition": frozenset({"ability", "amount", "repeat_index"}),
-    "path_acquisition": frozenset(),
-    "sect_trial_sphere_acquisition": frozenset(),
+    "path_acquisition": frozenset({"key_ability"}),
+    "sect_trial_aspect_acquisition": frozenset(),
     "sect_trial_talent_acquisition": frozenset(),
-    "ai_bootstrap_sphere_acquisition": frozenset(),
+    "ai_bootstrap_aspect_acquisition": frozenset(),
     "ai_bootstrap_talent_acquisition": frozenset(),
     "level_advance": frozenset({"native_path_progressions"}),
     "ability_score_change": frozenset({"deltas"}),
@@ -946,12 +947,12 @@ KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "foundation_expression": frozenset(),
     "foundation_stage": frozenset({"stage"}),
     "training_source_access": frozenset({"access_mode"}),
-    "sphere_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
+    "aspect_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
     "talent_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
     "manual_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
-    CREATION_TRAINING_SPHERE_KIND: frozenset({"slot", "choice_type", "source", "outcome", "bonus_talent_id"}),
+    CREATION_TRAINING_ASPECT_KIND: frozenset({"slot", "choice_type", "source", "outcome", "bonus_talent_id"}),
     CREATION_TRAINING_TALENT_KIND: frozenset({"slot", "choice_type", "source", "outcome"}),
-    "new_sphere_bonus_talent_acquisition": frozenset({"entitlement_event_id", "entitlement_attempt_id"}),
+    "new_aspect_bonus_talent_acquisition": frozenset({"entitlement_event_id", "entitlement_attempt_id"}),
     "equipment_acquisition": frozenset(),
     "printed_rule_grant": frozenset(),
     "forged_technique_creation": frozenset({"prewritten_record_id", "forging_acquisition"}),
@@ -963,13 +964,13 @@ KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
 CREATION_KINDS = {
     "starting_state",
     "background_acquisition",
-    "background_sphere_acquisition",
+    "background_aspect_acquisition",
     "background_talent_acquisition",
     "origin_insight_acquisition",
     "path_acquisition",
-    "sect_trial_sphere_acquisition",
+    "sect_trial_aspect_acquisition",
     "sect_trial_talent_acquisition",
-    "ai_bootstrap_sphere_acquisition",
+    "ai_bootstrap_aspect_acquisition",
     "ai_bootstrap_talent_acquisition",
 }
 
@@ -986,6 +987,8 @@ TYPED_NONE_TARGETS = {
 
 def _canonical_event_details(kind: str, details: dict[str, Any]) -> dict[str, Any]:
     """Return only replay-required, validated facts for the canonical event."""
+    if kind == "path_acquisition":
+        return {"key_ability": details["key_ability"]}
     if kind == "foundation_acquisition":
         return {"stage": details["stage"]} if "stage" in details else {}
     if kind == "foundation_expression":
@@ -995,7 +998,7 @@ def _canonical_event_details(kind: str, details: dict[str, Any]) -> dict[str, An
         }
     if kind == "foundation_stage":
         return {"stage": details["stage"]}
-    if kind == "new_sphere_bonus_talent_acquisition":
+    if kind == "new_aspect_bonus_talent_acquisition":
         return {"entitlement_event_id": details["entitlement_event_id"]}
     if kind == "cultivation_insight_acquisition":
         return {
@@ -1047,21 +1050,22 @@ def _state(project_id: str) -> dict[str, Any]:
         "hp": {"total": 0, "last_gain": 0, "last_formula_id": None, "components": []},
         "resources": {},
         "background": None,
-        "background_sphere": None,
+        "background_aspect": None,
         "background_talent": None,
         "origin_insight": None,
-        "sect_trial_sphere": None,
+        "sect_trial_aspect": None,
         "sect_trial_talent": None,
-        "ai_bootstrap_sphere": None,
+        "ai_bootstrap_aspect": None,
         "ai_bootstrap_talent": None,
         "subpath_features": [],
         "paths": [],
+        "path_key_abilities": {},
         "subpaths": [],
         "cultivation_insights": [],
         "cultivation_insight_occurrences": [],
         "method": _none("not_acquired", "No Method acquisition event exists."),
         "foundation": _none("not_acquired", "No Foundation acquisition event exists."),
-        "known_spheres": [],
+        "known_aspects": [],
         "known_talents": [],
         "recorded_arts": [],
         "immortal_arts": [],
@@ -1072,12 +1076,12 @@ def _state(project_id: str) -> dict[str, Any]:
         "training_transactions": {},
         "trained_success_cost": {},
         "creation_training_choices": {},
-        "new_sphere_entitlements": [],
+        "new_aspect_entitlements": [],
         "event_ids": [],
         "record_event_ids": {},
         "authority_snapshots": {},
-        "automatic_sphere_component_receipts": [],
-        "automatic_sphere_components": [],
+        "automatic_aspect_component_receipts": [],
+        "automatic_aspect_components": [],
         "typed_none_states": {},
         "event_occurrences": {},
         "required_milestones": [],
@@ -1265,7 +1269,7 @@ def _quoted_execution_payload(*, block: str, action_id: str, technique_name: str
     }
 
 
-def _sphere_record_from_event(event: dict[str, Any]) -> dict[str, Any] | None:
+def _aspect_record_from_event(event: dict[str, Any]) -> dict[str, Any] | None:
     """Reconstruct the locked Aspect authority needed by replay.
 
     The event calculation carries the signed/static normalized packet.  The
@@ -1292,10 +1296,10 @@ def _sphere_record_from_event(event: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
-def _attach_sphere_components_from_event(state: dict[str, Any], event: dict[str, Any]) -> None:
-    record = _sphere_record_from_event(event)
+def _attach_aspect_components_from_event(state: dict[str, Any], event: dict[str, Any]) -> None:
+    record = _aspect_record_from_event(event)
     if record is not None:
-        attach_sphere_automatic_component_receipt(state, record, event)
+        attach_aspect_automatic_component_receipt(state, record, event)
 
 
 class RulesCausalStage2Service:
@@ -1867,7 +1871,7 @@ class RulesCausalStage2Service:
 
     def _validated_initial_method_version(self, conn, project_id: str, record_id: str) -> str | None:
         """Authorize Method version selection through the complete private proof."""
-        from non_sphere_authority.method_mechanics import initial_method_record_version
+        from non_aspect_authority.method_mechanics import initial_method_record_version
         return self._validated_initial_record_version(conn, project_id, record_id, "method_choice", initial_method_record_version)
 
     def _validated_initial_record_version(self, conn, project_id, record_id, slot, version_reader):
@@ -1938,7 +1942,7 @@ class RulesCausalStage2Service:
             **kwargs,
         ) if record_id else None
         if isinstance(record, dict) and record.get("content_type") == "foundation":
-            from non_sphere_authority.foundation_mechanics import initial_foundation_record_version
+            from non_aspect_authority.foundation_mechanics import initial_foundation_record_version
             version = self._validated_initial_record_version(
                 conn, project_id, record_id, "foundation_choice", initial_foundation_record_version,
             )
@@ -2255,6 +2259,7 @@ class RulesCausalStage2Service:
                 state["resources"] = deepcopy(outputs.get("resources_after", state["resources"]))
         elif kind == "path_acquisition":
             state["paths"].append(rid)
+            state["path_key_abilities"][rid] = details["key_ability"]
             for milestone in outputs.get("required_milestones", []):
                 if milestone not in state["required_milestones"]:
                     state["required_milestones"].append(deepcopy(milestone))
@@ -2272,34 +2277,34 @@ class RulesCausalStage2Service:
                 state["ability_modifiers"] = deepcopy(outputs["ability_modifiers"])
                 state["ability_authority_event_id"] = eid
                 state["ability_authority_record_id"] = rid
-        elif kind == "background_sphere_acquisition":
-            state["background_sphere"] = rid
-            state["known_spheres"].append(rid)
-            _attach_sphere_components_from_event(state, event)
+        elif kind == "background_aspect_acquisition":
+            state["background_aspect"] = rid
+            state["known_aspects"].append(rid)
+            _attach_aspect_components_from_event(state, event)
         elif kind == "background_talent_acquisition":
             state["background_talent"] = rid
             state["known_talents"].append(rid)
         elif kind == "origin_insight_acquisition":
             state["origin_insight"] = rid
-        elif kind == "sect_trial_sphere_acquisition":
-            state["sect_trial_sphere"] = rid
-            state["known_spheres"].append(rid)
-            _attach_sphere_components_from_event(state, event)
+        elif kind == "sect_trial_aspect_acquisition":
+            state["sect_trial_aspect"] = rid
+            state["known_aspects"].append(rid)
+            _attach_aspect_components_from_event(state, event)
         elif kind == "sect_trial_talent_acquisition":
             state["sect_trial_talent"] = rid
             state["known_talents"].append(rid)
             state["level_talents"].setdefault(str(adv["target_cl"]), []).append({"record_id": rid, "event_id": eid, "channel": event["legal_channel"]})
-        elif kind == "ai_bootstrap_sphere_acquisition":
-            state["ai_bootstrap_sphere"] = rid
-            state["known_spheres"].append(rid)
-            _attach_sphere_components_from_event(state, event)
+        elif kind == "ai_bootstrap_aspect_acquisition":
+            state["ai_bootstrap_aspect"] = rid
+            state["known_aspects"].append(rid)
+            _attach_aspect_components_from_event(state, event)
         elif kind == "ai_bootstrap_talent_acquisition":
             state["ai_bootstrap_talent"] = rid
             state["known_talents"].append(rid)
         elif kind == "level_talent_acquisition":
             state["known_talents"].append(rid)
             state["level_talents"].setdefault(str(adv["target_cl"]), []).append({"record_id": rid, "event_id": eid, "channel": event["legal_channel"]})
-        elif kind in {CREATION_TRAINING_SPHERE_KIND, CREATION_TRAINING_TALENT_KIND}:
+        elif kind in {CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND}:
             creation = outputs.get("creation_training") if isinstance(outputs, dict) else None
             creation_row = {
                 "cl": adv["target_cl"],
@@ -2332,13 +2337,13 @@ class RulesCausalStage2Service:
                 "outcome": deepcopy(creation.get("outcome")),
                 "bonus_talent_id": creation.get("bonus_talent_id"),
             })
-            if kind == CREATION_TRAINING_SPHERE_KIND:
-                state["known_spheres"].append(rid)
-                _attach_sphere_components_from_event(state, event)
-                state["new_sphere_entitlements"].append({
+            if kind == CREATION_TRAINING_ASPECT_KIND:
+                state["known_aspects"].append(rid)
+                _attach_aspect_components_from_event(state, event)
+                state["new_aspect_entitlements"].append({
                     "entitlement_id": eid,
-                    "sphere_record_id": rid,
-                    "sphere_event_id": eid,
+                    "aspect_record_id": rid,
+                    "aspect_event_id": eid,
                     "character_cl": adv["target_cl"],
                     # The materializer cannot know the proposal event UUID
                     # before Stage 2 derives it.  Bind the paired bonus to a
@@ -2371,7 +2376,7 @@ class RulesCausalStage2Service:
         elif kind == "foundation_acquisition":
             state["foundation"] = {"state": "acquired", "record_id": rid, "event_id": eid, "expression_record_id": None, "path_id": None, "stage": None}
             if outputs.get("initial_foundation_mechanics") is not None:
-                from non_sphere_authority.foundation_mechanics import installed_foundation_state
+                from non_aspect_authority.foundation_mechanics import installed_foundation_state
                 state["foundation"] = installed_foundation_state(outputs["initial_foundation_mechanics"], rid, eid)
                 state["hp"] = deepcopy(outputs.get("hp_after", state["hp"]))
                 state["resources"] = deepcopy(outputs.get("resources_after", state["resources"]))
@@ -2383,17 +2388,17 @@ class RulesCausalStage2Service:
             base = state["foundation"] if isinstance(state["foundation"], dict) else {}
             state["foundation"] = {**base, "state": "active", "stage": details["stage"], "stage_event_id": eid}
             state["resources"] = deepcopy(outputs.get("resources_after", state["resources"]))
-        elif kind in {"sphere_training_attempt", "talent_training_attempt", "manual_training_attempt"}:
+        elif kind in {"aspect_training_attempt", "talent_training_attempt", "manual_training_attempt"}:
             txn = deepcopy(adv["training_transaction"])
             state["training_transactions"][txn["attempt_id"]] = txn
             clkey = str(adv["target_cl"])
             if txn["result"] == "success":
                 if kind != "manual_training_attempt":
                     state["trained_success_cost"][clkey] = int(state["trained_success_cost"].get(clkey, 0)) + int(txn["slot_cost"])
-                if kind == "sphere_training_attempt":
-                    state["known_spheres"].append(rid)
-                    _attach_sphere_components_from_event(state, event)
-                    state["new_sphere_entitlements"].append({"entitlement_id": eid, "sphere_record_id": rid, "sphere_event_id": eid, "character_cl": adv["target_cl"], "attempt_id": txn["attempt_id"], "consumed": False, "talent_record_id": None, "talent_event_id": None})
+                if kind == "aspect_training_attempt":
+                    state["known_aspects"].append(rid)
+                    _attach_aspect_components_from_event(state, event)
+                    state["new_aspect_entitlements"].append({"entitlement_id": eid, "aspect_record_id": rid, "aspect_event_id": eid, "character_cl": adv["target_cl"], "attempt_id": txn["attempt_id"], "consumed": False, "talent_record_id": None, "talent_event_id": None})
                 elif kind == "talent_training_attempt":
                     state["known_talents"].append(rid)
                 elif kind == "manual_training_attempt":
@@ -2429,15 +2434,15 @@ class RulesCausalStage2Service:
             current = state["forged_techniques"] if isinstance(state["forged_techniques"], list) else []
             state["forged_techniques"] = current + [deepcopy(outputs["forged_technique"])]
             state["typed_none_states"].pop("forged_techniques", None)
-        elif kind == "new_sphere_bonus_talent_acquisition":
+        elif kind == "new_aspect_bonus_talent_acquisition":
             state["known_talents"].append(rid)
             entitlement_id = details["entitlement_event_id"]
-            for entitlement in state["new_sphere_entitlements"]:
+            for entitlement in state["new_aspect_entitlements"]:
                 if entitlement["entitlement_id"] == entitlement_id:
                     expected_bonus = entitlement.get("bonus_talent_id")
                     if expected_bonus and expected_bonus != rid:
                         raise FoundryError(
-                            "NEW_SPHERE_BONUS_WRONG_TALENT",
+                            "NEW_ASPECT_BONUS_WRONG_TALENT",
                             "A new-Aspect bonus event must consume the exact Talent named by its Aspect event.",
                             details={"event_id": eid, "expected": expected_bonus, "actual": rid},
                         )
@@ -2459,7 +2464,7 @@ class RulesCausalStage2Service:
                 state["forged_techniques"] = deepcopy(adv["none_state"])
             elif details["target"] == "immortal_arts":
                 state["immortal_arts"] = deepcopy(adv["none_state"])
-        state["known_spheres"] = _sort_unique(state["known_spheres"])
+        state["known_aspects"] = _sort_unique(state["known_aspects"])
         state["known_talents"] = _sort_unique(state["known_talents"])
         state["paths"] = _sort_unique(state["paths"])
         state["subpaths"] = _sort_unique(state["subpaths"])
@@ -2474,20 +2479,38 @@ class RulesCausalStage2Service:
             state = self._apply_event(state, event)
         return state
 
+    def _present_ids(self, state: dict[str, Any]) -> set[str]:
+        """Every record id held in the causal state: the one presence set.
+
+        Generic prerequisite/incompatibility checks, the creation-training
+        route checks, and the orphaned-holding scan all read this set, so a
+        holding category added here is counted everywhere at once.
+        """
+        present: set[str] = set()
+        for key in ("known_aspects", "known_talents", "paths", "subpaths", "cultivation_insights", "equipment", "training_sources"):
+            present.update(value for value in state.get(key) or [] if isinstance(value, str))
+        for key in ("background", "background_aspect", "background_talent", "origin_insight", "sect_trial_aspect", "sect_trial_talent", "ai_bootstrap_aspect", "ai_bootstrap_talent"):
+            value = state.get(key)
+            if isinstance(value, str):
+                present.add(value)
+        method = state.get("method")
+        if isinstance(method, dict) and isinstance(method.get("record_id"), str):
+            present.add(method["record_id"])
+        foundation = state.get("foundation")
+        if isinstance(foundation, dict):
+            for key in ("record_id", "expression_record_id"):
+                if isinstance(foundation.get(key), str):
+                    present.add(foundation[key])
+        for row in state.get("recorded_arts") or []:
+            if isinstance(row, dict) and isinstance(row.get("record_id"), str):
+                present.add(row["record_id"])
+        for row in state.get("immortal_arts") or []:
+            if isinstance(row, dict) and isinstance(row.get("art_id"), str):
+                present.add(row["art_id"])
+        return present
+
     def _record_in_final_state(self, state: dict[str, Any], record_id: str) -> bool:
-        if record_id in state["known_spheres"] or record_id in state["known_talents"] or record_id in state["paths"] or record_id in state["subpaths"] or record_id in state["cultivation_insights"] or record_id in state["equipment"] or record_id in state["training_sources"]:
-            return True
-        if state.get("background") == record_id or state.get("background_sphere") == record_id or state.get("background_talent") == record_id or state.get("origin_insight") == record_id or state.get("sect_trial_sphere") == record_id or state.get("sect_trial_talent") == record_id or state.get("ai_bootstrap_sphere") == record_id or state.get("ai_bootstrap_talent") == record_id:
-            return True
-        if isinstance(state.get("method"), dict) and state["method"].get("record_id") == record_id:
-            return True
-        if isinstance(state.get("foundation"), dict) and record_id in {state["foundation"].get("record_id"), state["foundation"].get("expression_record_id")}:
-            return True
-        if any(x.get("record_id") == record_id for x in state["recorded_arts"]):
-            return True
-        if any(x.get("art_id") == record_id for x in state.get("immortal_arts", []) if isinstance(x, dict)):
-            return True
-        return False
+        return record_id in self._present_ids(state)
 
     def _stage2_authority(self, record: dict[str, Any], kind: str, channel: str, pointer: str) -> list[dict[str, Any]]:
         blockers: list[dict[str, Any]] = []
@@ -2565,7 +2588,7 @@ class RulesCausalStage2Service:
         singleton_character = {
             "starting_state",
             "background_acquisition",
-            "background_sphere_acquisition",
+            "background_aspect_acquisition",
             "background_talent_acquisition",
             "origin_insight_acquisition",
             "method_acquisition",
@@ -2592,10 +2615,10 @@ class RulesCausalStage2Service:
             same_cl = [x for x in occurrences.get(kind, []) if int(x["cl"]) == cl]
             if same_cl:
                 blockers.append(_block("ADVANCEMENT_SLOT_ALREADY_FILLED", pointer, "This CL-specific advancement slot already has a causal event.", kind=kind, cl=cl, prior=same_cl))
-        if kind in {CREATION_TRAINING_SPHERE_KIND, CREATION_TRAINING_TALENT_KIND}:
+        if kind in {CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND}:
             prior_training = [
                 occurrence
-                for training_kind in (CREATION_TRAINING_SPHERE_KIND, CREATION_TRAINING_TALENT_KIND)
+                for training_kind in (CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND)
                 for occurrence in occurrences.get(training_kind, [])
                 if int(occurrence.get("cl", -1)) == cl
             ]
@@ -2607,7 +2630,7 @@ class RulesCausalStage2Service:
                     cl=cl,
                     capacity=CREATION_TRAINING_MAX_PER_CL,
                 ))
-            if record.get("content_type") == "sphere" and record.get("record_id") in state.get("known_spheres", []):
+            if record.get("content_type") == "aspect" and record.get("record_id") in state.get("known_aspects", []):
                 blockers.append(_block("DUPLICATE_UNIQUE_ACQUISITION", pointer + "/record_id", "The constructed Aspect is already known.", record_id=record.get("record_id")))
             if record.get("content_type") == "talent" and record.get("record_id") in state.get("known_talents", []):
                 blockers.append(_block("DUPLICATE_UNIQUE_ACQUISITION", pointer + "/record_id", "The constructed Talent is already known.", record_id=record.get("record_id")))
@@ -2673,8 +2696,8 @@ class RulesCausalStage2Service:
                 return [_block("REPEATABLE_ACQUISITION_NOT_REPRESENTABLE", pointer + "/record_id", "The published record is repeatable, but this reducer does not yet model acquisition instances or ranks and must not silently deduplicate it.", record_id=rid, reacquisition_rule=auth.get("reacquisition_rule"))]
             return []
         duplicate = False
-        if record["content_type"] == "sphere":
-            duplicate = rid in state["known_spheres"]
+        if record["content_type"] == "aspect":
+            duplicate = rid in state["known_aspects"]
         elif record["content_type"] == "talent":
             duplicate = rid in state["known_talents"]
         elif record["content_type"] == "recorded_art":
@@ -2691,6 +2714,7 @@ class RulesCausalStage2Service:
             "pb": pb,
             "ability_scores": state["ability_scores"],
             "ability_modifiers": state["ability_modifiers"],
+            "path_key_abilities": dict(state["path_key_abilities"]),
             "selected_path_base": {},
         }
 
@@ -2710,7 +2734,7 @@ class RulesCausalStage2Service:
     def _initial_foundation_mechanics(self, record, state):
         if record is None:
             return None
-        from non_sphere_authority.foundation_mechanics import initial_foundation_mechanics_for_record
+        from non_aspect_authority.foundation_mechanics import initial_foundation_mechanics_for_record
         return initial_foundation_mechanics_for_record(record, list(state["paths"]), stage=(state.get("foundation") or {}).get("stage"))
 
     def _foundation_hp_adjustment(self, conn, project_id, state, result, *, cl, pb):
@@ -2836,7 +2860,7 @@ class RulesCausalStage2Service:
         selected_path_id = path_id if path_id in state["paths"] else state["paths"][0]
         path = self._resolve_record_after_proof(conn, project_id, selected_path_id)
         cl = state["current_cl"]
-        pb = _pb(cl)
+        pb = proficiency_bonus(cl)
         old_con = _ability_modifier(old_scores["CON"])
         new_con = state["ability_modifiers"]["CON"]
         hp_after = deepcopy(state["hp"])
@@ -2851,36 +2875,36 @@ class RulesCausalStage2Service:
         fixed = auth.get("fixed_expression")
         if not isinstance(fixed, dict):
             return None, [_block("MANUAL_FIXED_EXPRESSION_AUTHORITY_MISSING", pointer, "The Recorded Art lacks a published fixed-expression authority object.")], []
-        required = {"sphere_id", "technique_name", "reproduced_record_id", "dc", "timing", "cost", "range", "target", "resolution", "effect", "failure", "duration", "limits", "counterplay", "linked_action_derivation"}
+        required = {"aspect_id", "technique_name", "reproduced_record_id", "dc", "timing", "cost", "range", "target", "resolution", "effect", "failure", "duration", "limits", "counterplay", "linked_action_derivation"}
         missing = sorted(required - set(fixed))
         if missing:
             return None, [_block("MANUAL_FIXED_EXPRESSION_INCOMPLETE", pointer, "The Recorded Art fixed expression is incomplete.", missing=missing)], []
         if str(fixed.get("reproduced_package_label", "")).strip().lower() in {"technique", "ability", "package", "generic"}:
             return None, [_block("MANUAL_GENERIC_REPRODUCED_PACKAGE", pointer, "A generic package label cannot authorize a Recorded Art.")], []
-        sphere, issues = self._record(conn, project_id, fixed["sphere_id"], pointer + "/sphere")
+        aspect, issues = self._record(conn, project_id, fixed["aspect_id"], pointer + "/aspect")
         reproduced, issues2 = self._record(conn, project_id, fixed["reproduced_record_id"], pointer + "/reproduced")
         blockers = issues + issues2
-        if blockers or not sphere or not reproduced:
+        if blockers or not aspect or not reproduced:
             return None, blockers, []
-        reproduced_sphere = _authority(reproduced).get("sphere_id")
-        compatible = fixed["sphere_id"] == reproduced_sphere or fixed["sphere_id"] in _authority(reproduced).get("compatible_sphere_ids", [])
+        reproduced_aspect = _authority(reproduced).get("aspect_id")
+        compatible = fixed["aspect_id"] == reproduced_aspect or fixed["aspect_id"] in _authority(reproduced).get("compatible_aspect_ids", [])
         if not compatible:
-            blockers.append(_block("MANUAL_REPRODUCED_RECORD_WRONG_SPHERE", pointer, "The reproduced record does not belong to or declare compatibility with the named Aspect.", sphere_id=fixed["sphere_id"], reproduced_record_id=reproduced["record_id"], reproduced_sphere_id=reproduced_sphere))
+            blockers.append(_block("MANUAL_REPRODUCED_RECORD_WRONG_ASPECT", pointer, "The reproduced record does not belong to or declare compatibility with the named Aspect.", aspect_id=fixed["aspect_id"], reproduced_record_id=reproduced["record_id"], reproduced_aspect_id=reproduced_aspect))
             return None, blockers, []
-        if fixed["sphere_id"] not in state["known_spheres"]:
-            blockers.append(_block("MANUAL_SPHERE_NOT_KNOWN", pointer, "The character does not know the Recorded Art's named Aspect.", sphere_id=fixed["sphere_id"]))
+        if fixed["aspect_id"] not in state["known_aspects"]:
+            blockers.append(_block("MANUAL_ASPECT_NOT_KNOWN", pointer, "The character does not know the Recorded Art's named Aspect.", aspect_id=fixed["aspect_id"]))
             return None, blockers, []
         entry = {
             "record_id": manual["record_id"],
             "display_name": manual["display_name"],
-            "dm_facing_line": f"{aspect_display_label(sphere['display_name'])} — {fixed['technique_name']} — {reproduced['display_name']} — DC {fixed['dc']}",
-            "sphere_record_id": sphere["record_id"],
+            "dm_facing_line": f"{aspect_display_label(aspect['display_name'])} — {fixed['technique_name']} — {reproduced['display_name']} — DC {fixed['dc']}",
+            "aspect_record_id": aspect["record_id"],
             "reproduced_record_id": reproduced["record_id"],
             "dc": int(fixed["dc"]),
             "execution": {key: deepcopy(fixed[key]) for key in ["timing", "cost", "range", "target", "resolution", "effect", "failure", "duration", "limits", "counterplay", "linked_action_derivation"]},
             "record_hash": manual["record_hash"],
         }
-        return entry, [], [_binding(sphere, "manual_sphere_authority", state["record_event_ids"].get(sphere["record_id"])), _binding(reproduced, "manual_reproduced_package_authority", state["record_event_ids"].get(reproduced["record_id"]))]
+        return entry, [], [_binding(aspect, "manual_aspect_authority", state["record_event_ids"].get(aspect["record_id"])), _binding(reproduced, "manual_reproduced_package_authority", state["record_event_ids"].get(reproduced["record_id"]))]
 
     def _legacy_training_unreachable(self, conn, project_id: str, state: dict[str, Any], record: dict[str, Any], choice: dict[str, Any], event_id: str, pointer: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
         params = choice["parameters"]
@@ -2890,7 +2914,7 @@ class RulesCausalStage2Service:
         if not source:
             return None, blockers, [], {}
         source_auth = _authority(source)
-        kind_map = {"sphere_training_attempt": "new_sphere", "talent_training_attempt": "known_sphere_talent", "manual_training_attempt": "recorded_art"}
+        kind_map = {"aspect_training_attempt": "new_aspect", "talent_training_attempt": "known_aspect_talent", "manual_training_attempt": "recorded_art"}
         training_type = kind_map[choice["kind"]]
         if training_type not in source_auth.get("training_types", []):
             blockers.append(_block("TRAINING_SOURCE_TYPE_NOT_AUTHORIZED", pointer, "The selected training source does not authorize this training type.", training_type=training_type, source_record_id=source["record_id"]))
@@ -2916,24 +2940,24 @@ class RulesCausalStage2Service:
                 blockers.append(_block("TRAINING_RETRY_IDENTITY_INVALID", pointer + "/parameters/retry_of_attempt_id", "A retry must identify a prior failed attempt for the same target.", retry_of_attempt_id=retry_of))
         if blockers:
             return None, blockers, [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))], {}
-        pb = _pb(choice["effective_cl"])
+        pb = proficiency_bonus(choice["effective_cl"])
         mod = state["ability_modifiers"][selected]
         days = max(2, int(d6) + pb - mod)
-        talents_in_sphere = 0
+        talents_in_aspect = 0
         dc_die: int | None = None
-        if training_type == "new_sphere":
+        if training_type == "new_aspect":
             dc_die = params.get("dc_die_result")
             if not isinstance(dc_die, int) or not 1 <= dc_die <= 4:
                 blockers.append(_block("TRAINING_DC_DIE_INVALID", pointer + "/parameters/dc_die_result", "New-Aspect training requires an integer d4 result from 1 through 4."))
                 return None, blockers, [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))], {}
-            dc = 10 + dc_die + len(state["known_spheres"])
-            dc_formula_id = "TIANXIA.TRAINING.NEW_SPHERE_DC.v1"
+            dc = 10 + dc_die + len(state["known_aspects"])
+            dc_formula_id = "TIANXIA.TRAINING.NEW_ASPECT_DC.v1"
             slot_cost = 1
-        elif training_type == "known_sphere_talent":
-            sphere_id = _authority(record).get("sphere_id")
-            talents_in_sphere = sum(1 for rid in state["known_talents"] if (_authority(self._resolve_record_after_proof(conn, project_id, rid) or {}).get("sphere_id") == sphere_id))
-            dc = 10 + talents_in_sphere
-            dc_formula_id = "TIANXIA.TRAINING.KNOWN_SPHERE_TALENT_DC.v1"
+        elif training_type == "known_aspect_talent":
+            aspect_id = _authority(record).get("aspect_id")
+            talents_in_aspect = sum(1 for rid in state["known_talents"] if (_authority(self._resolve_record_after_proof(conn, project_id, rid) or {}).get("aspect_id") == aspect_id))
+            dc = 10 + talents_in_aspect
+            dc_formula_id = "TIANXIA.TRAINING.KNOWN_ASPECT_TALENT_DC.v1"
             slot_cost = int(_authority(record).get("trained_choice_cost", 1))
         else:
             training_rule = _authority(record).get("training") or {}
@@ -2941,7 +2965,7 @@ class RulesCausalStage2Service:
             dc_formula_id = str(training_rule.get("dc_formula_id", "TIANXIA.TRAINING.RECORDED_ART_DC.v1"))
             slot_cost = int(training_rule.get("trained_choice_cost", 1))
         computed_result = "success" if int(check_total) >= int(dc) else "failure"
-        tamper_fields = [("computed_training_days", days, "TRAINING_DAYS_AUTHORED_OR_TAMPERED"), ("computed_dc", dc, "TRAINING_DC_AUTHORED_OR_TAMPERED"), ("result", computed_result, "TRAINING_RESULT_AUTHORED_OR_TAMPERED"), ("slot_cost", slot_cost if computed_result == "success" else 0, "NEW_SPHERE_TRAINED_CHOICE_NOT_CONSUMED" if training_type == "new_sphere" else "TRAINING_SLOT_COST_AUTHORED_OR_TAMPERED")]
+        tamper_fields = [("computed_training_days", days, "TRAINING_DAYS_AUTHORED_OR_TAMPERED"), ("computed_dc", dc, "TRAINING_DC_AUTHORED_OR_TAMPERED"), ("result", computed_result, "TRAINING_RESULT_AUTHORED_OR_TAMPERED"), ("slot_cost", slot_cost if computed_result == "success" else 0, "NEW_ASPECT_TRAINED_CHOICE_NOT_CONSUMED" if training_type == "new_aspect" else "TRAINING_SLOT_COST_AUTHORED_OR_TAMPERED")]
         for field, computed, code in tamper_fields:
             if field in params and params[field] != computed:
                 blockers.append(_block(code, pointer + f"/parameters/{field}", "A deterministic training output was client-authored or does not match application calculation.", supplied=params[field], computed=computed))
@@ -2965,7 +2989,7 @@ class RulesCausalStage2Service:
             "computed_training_days": days,
             "dc_die_result": dc_die,
             "dc_formula_id": dc_formula_id,
-            "dc_inputs": {"known_spheres": len(state["known_spheres"]), "known_talents_in_sphere": talents_in_sphere},
+            "dc_inputs": {"known_aspects": len(state["known_aspects"]), "known_talents_in_aspect": talents_in_aspect},
             "computed_dc": dc,
             "check_total": check_total,
             "result": computed_result,
@@ -3002,8 +3026,7 @@ class RulesCausalStage2Service:
             validate_forged_technique_acquisition,
         )
         from character_creation.constructed_arts.forging_authority import load_forging_authority
-        from character_creation.constructed_arts.records import validate_forged_technique_record
-        from character_creation.constructed_arts.sources import installed_factory_root, published_block
+        from character_creation.constructed_arts.records import published_source_text, validate_forged_technique_record
 
         blockers: list[dict[str, Any]] = []
         if cl != state["current_cl"] or cl < 1:
@@ -3019,18 +3042,19 @@ class RulesCausalStage2Service:
             blockers.append(_block("FORGED_TECHNIQUE_DUPLICATE", pointer, "The same Forged Technique cannot be created twice.", record_id=record["record_id"]))
         try:
             from combat.factory_compiler import TYPED_AUTHORITY
-            from character_creation.constructed_arts.sphere_effects import base_effect_rows, known_forging_talent_ids
+            from combat.status_text import printed_rules as _printed_rules
+            from character_creation.constructed_arts.aspect_effects import known_forging_talent_ids
             typed_authority = json.loads(TYPED_AUTHORITY.read_bytes())
-            printed_rules = json.loads((TYPED_AUTHORITY.parent / "typed_mechanics" / "rules_text.json").read_bytes())
+            printed_rules = _printed_rules()
             known_at_compile = known_forging_talent_ids(
-                state["known_talents"], state["known_spheres"],
+                state["known_talents"], state["known_aspects"],
                 typed_authority.get("mechanics") or {}, printed_rules,
             )
             compiled = compile_forged_technique(
                 authority,
                 technique,
                 cl=cl,
-                pb=_pb(cl),
+                pb=proficiency_bonus(cl),
                 known_talent_ids=known_at_compile,
                 known_forged_technique_count=len(known),
             )
@@ -3076,7 +3100,7 @@ class RulesCausalStage2Service:
         path_record = None
         expected_key_ability = technique.get("key_ability")
         ability_modifier = state.get("ability_modifiers", {}).get(expected_key_ability)
-        expected_pb = _pb(cl)
+        expected_pb = proficiency_bonus(cl)
         if needs_acquisition_authority:
             if not isinstance(powering_path_id, str) or powering_path_id not in state.get("paths", []):
                 blockers.append(_block("FORGING_POWERING_PATH_NOT_KNOWN", pointer, "The Forged Technique must use an actually acquired Powering Path."))
@@ -3084,8 +3108,7 @@ class RulesCausalStage2Service:
             if isinstance(powering_path_id, str):
                 path_record, path_issues = self._record(conn, project_id, powering_path_id, pointer + "/powering_path_id", record_cache=record_cache)
                 blockers.extend(path_issues)
-            path_authority = _authority(path_record or {})
-            expected_key_ability = path_authority.get("key_ability")
+            expected_key_ability = state["path_key_abilities"].get(powering_path_id)
             if expected_key_ability not in {"STR", "DEX", "CON", "INT", "WIS", "CHA"}:
                 blockers.append(_block("FORGING_POWERING_PATH_AUTHORITY_INVALID", pointer, "The acquired Powering Path has no valid key ability."))
             elif technique.get("key_ability") != expected_key_ability:
@@ -3125,35 +3148,23 @@ class RulesCausalStage2Service:
                 blockers.append(_block(exc.code, pointer + "/parameters/forging_acquisition", exc.message, **(exc.details or {})))
                 return blockers, {}, []
         bindings: list[dict[str, Any]] = []
-        effects = [technique["primary_sphere_effect"], *technique.get("secondary_sphere_effects", [])]
-        factory_root = installed_factory_root(self.db.settings.vendor_dir)
-        base_effects = {
-            row["talent_id"]: row
-            for row in base_effect_rows(state["known_spheres"], typed_authority.get("mechanics") or {}, printed_rules)
-        }
+        effects = [technique["primary_aspect_effect"], *technique.get("secondary_aspect_effects", [])]
+        factory_root = self.db.settings.root_dir
         for effect in effects:
             if (effect.get("source") or {}).get("source_id") == "typed_mechanics_authority":
-                base = base_effects.get(effect["talent_id"])
-                if not base or any((
-                    effect.get("sphere_id") != base["sphere_id"],
-                    effect.get("talent_name") != base["display_name"].strip(),
-                    effect.get("talent_record_hash") != base["record_hash"],
-                    effect.get("source") != {**base["source"], "anchor": None},
-                    effect.get("published_text") != base["published_text"].strip(),
-                )):
-                    blockers.append(_block("FORGING_EFFECT_SOURCE_MISMATCH", pointer, "A Forged Technique effect must reproduce its Aspect's published base ability.", talent_id=effect["talent_id"]))
-                # The known Aspect's locked binding below authorizes this base ability.
+                # Identity is the talent id; compile_forged_technique above binds
+                # it to a known base effect. Wording is display only.
                 continue
-            talent, issues = self._record(conn, project_id, effect["talent_id"], pointer + "/primary_sphere_effect", record_cache=record_cache)
+            talent, issues = self._record(conn, project_id, effect["talent_id"], pointer + "/primary_aspect_effect", record_cache=record_cache)
             blockers.extend(issues)
             if talent:
                 if talent.get("record_hash") != effect.get("talent_record_hash"):
                     blockers.append(_block("FORGING_TALENT_AUTHORITY_DRIFTED", pointer, "A source talent's locked bytes differ from the ones the technique was forged from.", talent_id=effect["talent_id"]))
                 source = talent.get("source") or {}
                 expected_source = {key: source.get(key) for key in ("source_id", "path", "anchor", "source_hash")}
-                printed_text = published_block(factory_root, source).strip()
+                printed_text = published_source_text(factory_root, source).strip()
                 if (
-                    effect.get("sphere_id") != _authority(talent).get("sphere_id")
+                    effect.get("aspect_id") != _authority(talent).get("aspect_id")
                     or effect.get("source") != expected_source
                     or effect.get("talent_name") != talent.get("display_name")
                     or not printed_text
@@ -3161,15 +3172,15 @@ class RulesCausalStage2Service:
                 ):
                     blockers.append(_block("FORGING_EFFECT_SOURCE_MISMATCH", pointer, "A Forged Technique effect must reproduce its locked talent's Aspect, source binding, name and hash-verified printed block.", talent_id=effect["talent_id"]))
                 bindings.append(_binding(talent, "forged_technique_source_talent", state["record_event_ids"].get(effect["talent_id"])))
-        for sphere_id in technique.get("sphere_ids_used") or []:
-            sphere, issues = self._record(conn, project_id, sphere_id, pointer + "/sphere_ids_used", record_cache=record_cache)
+        for aspect_id in technique.get("aspect_ids_used") or []:
+            aspect, issues = self._record(conn, project_id, aspect_id, pointer + "/aspect_ids_used", record_cache=record_cache)
             blockers.extend(issues)
-            if sphere:
-                if any(effect.get("sphere_id") == sphere_id and effect.get("sphere_name") != sphere.get("display_name") for effect in effects):
-                    blockers.append(_block("FORGING_EFFECT_SOURCE_MISMATCH", pointer, "A Forged Technique effect must name its locked Aspect exactly.", sphere_id=sphere_id))
-                if sphere_id not in state["known_spheres"]:
-                    blockers.append(_block("FORGING_SPHERE_NOT_KNOWN", pointer, "A Forged Technique cannot draw on an Aspect the character does not know.", sphere_id=sphere_id))
-                bindings.append(_binding(sphere, "forged_technique_source_sphere", state["record_event_ids"].get(sphere_id)))
+            if aspect:
+                if any(effect.get("aspect_id") == aspect_id and effect.get("aspect_name") != aspect.get("display_name") for effect in effects):
+                    blockers.append(_block("FORGING_EFFECT_SOURCE_MISMATCH", pointer, "A Forged Technique effect must name its locked Aspect exactly.", aspect_id=aspect_id))
+                if aspect_id not in state["known_aspects"]:
+                    blockers.append(_block("FORGING_ASPECT_NOT_KNOWN", pointer, "A Forged Technique cannot draw on an Aspect the character does not know.", aspect_id=aspect_id))
+                bindings.append(_binding(aspect, "forged_technique_source_aspect", state["record_event_ids"].get(aspect_id)))
         if path_record is not None:
             bindings.append(_binding(path_record, "forged_technique_powering_path", state["record_event_ids"].get(powering_path_id)))
         if blockers:
@@ -3186,12 +3197,12 @@ class RulesCausalStage2Service:
                 "action_type": technique["action_type"],
                 "complexity": compiled["complexity"],
                 "cp_cost": compiled["cp_cost"],
-                "spheres_used": compiled["spheres_used"],
+                "aspects_used": compiled["aspects_used"],
                 "technique_forging_dc": compiled["technique_forging_dc"],
                 "research_days": compiled["research_days"],
                 "material_cost_gp": compiled["material_cost_gp"],
-                "primary_sphere_effect": {"sphere_id": technique["primary_sphere_effect"]["sphere_id"], "talent_id": technique["primary_sphere_effect"]["talent_id"]},
-                "secondary_sphere_effects": [{"sphere_id": row["sphere_id"], "talent_id": row["talent_id"]} for row in technique.get("secondary_sphere_effects", [])],
+                "primary_aspect_effect": {"aspect_id": technique["primary_aspect_effect"]["aspect_id"], "talent_id": technique["primary_aspect_effect"]["talent_id"]},
+                "secondary_aspect_effects": [{"aspect_id": row["aspect_id"], "talent_id": row["talent_id"]} for row in technique.get("secondary_aspect_effects", [])],
                 "augment_ids": [row["augment_id"] for row in technique.get("augments", [])],
                 "drawback_ids": [row["drawback_id"] for row in technique.get("drawbacks", [])],
                 "evolution_state": technique["evolution_state"],
@@ -3235,7 +3246,7 @@ class RulesCausalStage2Service:
             immortal_art_record_text,
             validate_constructed_art_record,
         )
-        from character_creation.constructed_arts.sources import installed_factory_root, published_section
+        from character_creation.constructed_arts.sources import published_section
         from character_creation.service import _IMMORTAL_FEATURE_SOURCE_ADAPTERS, _authenticated_immortal_feature_action
         from character_creation.constructed_arts.native_immortal_sources import (
             NATIVE_COMMITMENT_KIND, native_feature_hash, native_feature_snapshot, validate_native_source,
@@ -3273,7 +3284,7 @@ class RulesCausalStage2Service:
             art = validate_constructed_art_record(
                 record,
                 root_dir=self.db.settings.root_dir,
-                factory_root=installed_factory_root(self.db.settings.vendor_dir),
+                factory_root=self.db.settings.root_dir,
             )
             authority = load_immortal_art_authority(self.db.settings.root_dir)
         except FoundryError as exc:
@@ -3282,8 +3293,8 @@ class RulesCausalStage2Service:
         if not isinstance(art, dict) or art.get("art_id") != record.get("record_id"):
             blockers.append(_block("IMMORTAL_ART_FACTORY_CONTRACT_INVALID", pointer, "The Immortal Art record re-derivation returned a different record identity.", record_id=record.get("record_id")))
             return blockers, empty, bindings, {}
-        if art.get("cl_created") != cl or art.get("pb_at_creation") != _pb(cl):
-            blockers.append(_block("IMMORTAL_ART_CAUSAL_FIGURES_MISMATCH", pointer, "An Immortal Art must retain the PB and creation CL of its actual causal event.", expected={"cl": cl, "pb": _pb(cl)}, actual={"cl": art.get("cl_created"), "pb": art.get("pb_at_creation")}))
+        if art.get("cl_created") != cl or art.get("pb_at_creation") != proficiency_bonus(cl):
+            blockers.append(_block("IMMORTAL_ART_CAUSAL_FIGURES_MISMATCH", pointer, "An Immortal Art must retain the PB and creation CL of its actual causal event.", expected={"cl": cl, "pb": proficiency_bonus(cl)}, actual={"cl": art.get("cl_created"), "pb": art.get("pb_at_creation")}))
         source = art.get("source") if isinstance(art.get("source"), dict) else {}
         native_source = source.get("feature_record_hash_kind") == NATIVE_COMMITMENT_KIND
         parent_kind = "path" if native_source else "subpath"
@@ -3336,7 +3347,7 @@ class RulesCausalStage2Service:
             if observed is not None and observed != path_id:
                 blockers.append(_block("IMMORTAL_ART_PATH_PROVENANCE_MISMATCH", pointer, "The Immortal Art source and parent must remain attached to its powering Path.", expected=path_id, actual=observed, role=label))
         path_auth = _authority(path) if path else {}
-        path_key_ability = path_auth.get("key_ability") if isinstance(path_auth, dict) else None
+        path_key_ability = state["path_key_abilities"].get(path_id) if path else None
         if art.get("key_ability") != path_key_ability:
             blockers.append(_block("IMMORTAL_ART_PATH_ABILITY_MISMATCH", pointer, "The Art key ability must equal the selected Path's locked key ability.", expected=path_key_ability, actual=art.get("key_ability")))
         path_event = prior_event(path_id, "path_acquisition")
@@ -3390,7 +3401,7 @@ class RulesCausalStage2Service:
         feature = next((row for row in feature_rows if isinstance(row, dict) and row.get("canonical_id") == source_record_id), None)
         if native_source:
             try:
-                feature = native_feature_snapshot(self.db.settings.root_dir, installed_factory_root(self.db.settings.vendor_dir), source_record_id)
+                feature = native_feature_snapshot(self.db.settings.root_dir, self.db.settings.root_dir, source_record_id)
             except FoundryError as exc:
                 blockers.append(_block("IMMORTAL_ART_NATIVE_SOURCE_INVALID", pointer, "The native source no longer authenticates.", cause=exc.code))
             native_record, native_issues = self._record(conn, project_id, source_record_id, pointer + "/native_feature", record_cache=record_cache)
@@ -3483,7 +3494,7 @@ class RulesCausalStage2Service:
         feature_source = feature.get("source") if isinstance(feature, dict) and isinstance(feature.get("source"), dict) else {}
         if native_source:
             try:
-                validate_native_source(self.db.settings.root_dir, installed_factory_root(self.db.settings.vendor_dir), source, owning_path_cl)
+                validate_native_source(self.db.settings.root_dir, self.db.settings.root_dir, source, owning_path_cl)
             except FoundryError as exc:
                 blockers.append(_block("IMMORTAL_ART_NATIVE_SOURCE_INVALID", pointer, "The native action, dependencies and Factor must re-derive from exact authority.", cause=exc.code))
         elif adapter is None:
@@ -3518,21 +3529,21 @@ class RulesCausalStage2Service:
             ):
                 blockers.append(_block("IMMORTAL_ART_SOURCE_BINDING_MISMATCH", pointer, "The Art source must equal the proof-bound feature's exact path, line, file hash and section hash.", source_record_id=source_record_id))
             try:
-                published = published_section(installed_factory_root(self.db.settings.vendor_dir), exact_source)
+                published = published_section(self.db.settings.root_dir, exact_source)
             except FoundryError as exc:
-                blockers.append(_block("IMMORTAL_ART_SOURCE_UNAVAILABLE", pointer, "The installed published source section cannot authenticate the selected feature.", cause=exc.code))
+                blockers.append(_block("IMMORTAL_ART_SOURCE_UNAVAILABLE", pointer, "The Bible published source section cannot authenticate the selected feature.", cause=exc.code))
                 published = ""
             if not published or source.get("published_text") != published:
-                blockers.append(_block("IMMORTAL_ART_SOURCE_TEXT_MISMATCH", pointer, "The Art must retain the exact bytes of the installed published feature section.", source_record_id=source_record_id))
+                blockers.append(_block("IMMORTAL_ART_SOURCE_TEXT_MISMATCH", pointer, "The Art must retain the exact bytes of the published Bible feature section.", source_record_id=source_record_id))
             expected_action = None
             expected_dependencies: list[dict[str, Any]] = []
             if published:
                 try:
                     expected_action, expected_dependencies = _authenticated_immortal_feature_action(
-                        source_record_id, published, installed_factory_root(self.db.settings.vendor_dir), exact_source,
+                        source_record_id, published, self.db.settings.root_dir, exact_source,
                     )
                 except FoundryError as exc:
-                    blockers.append(_block("IMMORTAL_ART_SOURCE_DEPENDENCY_UNAVAILABLE", pointer, "A required source dependency cannot be authenticated from the installed published pack.", source_record_id=source_record_id, cause=exc.code))
+                    blockers.append(_block("IMMORTAL_ART_SOURCE_DEPENDENCY_UNAVAILABLE", pointer, "A required source dependency cannot be authenticated from the Bible published source.", source_record_id=source_record_id, cause=exc.code))
             if expected_action is not None and source.get("action_surface") != expected_action:
                 blockers.append(_block("IMMORTAL_ART_ACTION_SOURCE_MISMATCH", pointer, "The Art action surface must be the server-derived complete action adapter for the authenticated feature."))
             if expected_action is not None and (
@@ -3552,7 +3563,7 @@ class RulesCausalStage2Service:
                 authority,
                 art,
                 cl=cl,
-                pb=_pb(cl),
+                pb=proficiency_bonus(cl),
                 known_source_ids={source_record_id},
                 known_sources=[source],
             )
@@ -3590,7 +3601,7 @@ class RulesCausalStage2Service:
                     path_id=path_id,
                     key_ability=art.get("key_ability"),
                     ability_modifier=(state.get("ability_modifiers") or {}).get(art.get("key_ability")),
-                    pb=_pb(cl),
+                    pb=proficiency_bonus(cl),
                     dc=art["refinement_dc"],
                     research_days=art["research_days"],
                     material_cost_gp=art["material_cost_gp"],
@@ -3604,7 +3615,7 @@ class RulesCausalStage2Service:
             "record_id": record["record_id"],
             "art_id": art["art_id"],
             "cl": cl,
-            "pb": _pb(cl),
+            "pb": proficiency_bonus(cl),
             "path_id": path_id,
             "path_kind": art.get("path_kind"),
             "key_ability": art.get("key_ability"),
@@ -3682,7 +3693,7 @@ class RulesCausalStage2Service:
         event_id: str,
     ) -> tuple[dict[str, Any] | None, list[dict[str, Any]], list[dict[str, Any]]]:
         """Compile a Recorded Art only from published machine-readable authority."""
-        from character_creation.constructed_arts.sources import installed_factory_root, published_block
+        from character_creation.constructed_arts.records import published_source_text
 
         auth = _authority(manual)
         art = auth.get("recorded_art")
@@ -3692,7 +3703,7 @@ class RulesCausalStage2Service:
         required = {
             "parent_manual_record_id",
             "technique_name",
-            "associated_sphere_record_ids",
+            "associated_aspect_record_ids",
             "expression_kind",
             "reproduced_component_record_ids",
             "execution_derivation",
@@ -3701,14 +3712,14 @@ class RulesCausalStage2Service:
             "allowed_study_abilities",
             "requirements",
             "fixed_expression_only",
-            "grants_sphere",
+            "grants_aspect",
             "grants_talent",
             "grants_modification_permission",
         }
         missing = sorted(required - set(art))
         if missing:
             return None, [_block("RECORDED_ART_AUTHORITY_INCOMPLETE", pointer, "The normalized Recorded Art authority is incomplete.", missing=missing)], []
-        if not art.get("fixed_expression_only") or art.get("grants_sphere") or art.get("grants_talent") or art.get("grants_modification_permission"):
+        if not art.get("fixed_expression_only") or art.get("grants_aspect") or art.get("grants_talent") or art.get("grants_modification_permission"):
             return None, [_block("RECORDED_ART_FIXED_EXPRESSION_INVARIANT_VIOLATED", pointer, "A Recorded Art must remain a fixed expression and grant no flexible Aspect, talent, or modification permission.")], []
         if art.get("expression_kind") not in RECORDED_ART_EXPRESSION_KINDS:
             return None, [_block("RECORDED_ART_EXPRESSION_KIND_UNSUPPORTED", pointer, "The expression lane is not a published fail-closed Recorded Art lane.", expression_kind=art.get("expression_kind"))], []
@@ -3725,19 +3736,19 @@ class RulesCausalStage2Service:
             blockers.append(_block("MANUAL_GROUP_TECHNIQUE_RELATION_BROKEN", pointer, "The parent Manual does not list this exact technique.", parent_manual_record_id=parent["record_id"], technique_record_id=manual["record_id"]))
         bindings.append(_binding(parent, "recorded_art_parent_manual", state["record_event_ids"].get(parent["record_id"])))
 
-        sphere_records: list[dict[str, Any]] = []
-        sphere_ids = art.get("associated_sphere_record_ids")
-        if not isinstance(sphere_ids, list) or not sphere_ids:
-            blockers.append(_block("RECORDED_ART_ASSOCIATED_SPHERES_REQUIRED", pointer, "At least one associated Aspect is required for the DM-facing fixed-expression line."))
+        aspect_records: list[dict[str, Any]] = []
+        aspect_ids = art.get("associated_aspect_record_ids")
+        if not isinstance(aspect_ids, list) or not aspect_ids:
+            blockers.append(_block("RECORDED_ART_ASSOCIATED_ASPECTS_REQUIRED", pointer, "At least one associated Aspect is required for the DM-facing fixed-expression line."))
         else:
-            for sphere_id in sphere_ids:
-                sphere, issues = self._record(conn, project_id, sphere_id, pointer + "/associated_sphere_record_ids")
+            for aspect_id in aspect_ids:
+                aspect, issues = self._record(conn, project_id, aspect_id, pointer + "/associated_aspect_record_ids")
                 blockers.extend(issues)
-                if sphere:
-                    if sphere.get("content_type") != "sphere":
-                        blockers.append(_block("RECORDED_ART_ASSOCIATED_SPHERE_INVALID", pointer, "An associated Aspect reference does not resolve to an Aspect.", record_id=sphere_id, content_type=sphere.get("content_type")))
-                    sphere_records.append(sphere)
-                    bindings.append(_binding(sphere, "recorded_art_associated_sphere", state["record_event_ids"].get(sphere_id)))
+                if aspect:
+                    if aspect.get("content_type") != "aspect":
+                        blockers.append(_block("RECORDED_ART_ASSOCIATED_ASPECT_INVALID", pointer, "An associated Aspect reference does not resolve to an Aspect.", record_id=aspect_id, content_type=aspect.get("content_type")))
+                    aspect_records.append(aspect)
+                    bindings.append(_binding(aspect, "recorded_art_associated_aspect", state["record_event_ids"].get(aspect_id)))
 
         component_records: list[dict[str, Any]] = []
         component_ids = art.get("reproduced_component_record_ids")
@@ -3749,14 +3760,14 @@ class RulesCausalStage2Service:
                 blockers.extend(issues)
                 if component:
                     component_records.append(component)
-                    component_sphere = _authority(component).get("sphere_id")
-                    if component_sphere and component_sphere not in sphere_ids:
-                        blockers.append(_block("MANUAL_REPRODUCED_RECORD_WRONG_SPHERE", pointer, "A reproduced component belongs to an Aspect omitted from the fixed expression.", component_record_id=component_id, component_sphere_id=component_sphere, associated_sphere_ids=sphere_ids))
+                    component_aspect = _authority(component).get("aspect_id")
+                    if component_aspect and component_aspect not in aspect_ids:
+                        blockers.append(_block("MANUAL_REPRODUCED_RECORD_WRONG_ASPECT", pointer, "A reproduced component belongs to an Aspect omitted from the fixed expression.", component_record_id=component_id, component_aspect_id=component_aspect, associated_aspect_ids=aspect_ids))
                     bindings.append(_binding(component, "recorded_art_reproduced_component", state["record_event_ids"].get(component_id)))
 
         grammar_records = {
             row["record_id"]: row
-            for row in [manual, parent, *sphere_records, *component_records]
+            for row in [manual, parent, *aspect_records, *component_records]
             if isinstance(row, dict) and isinstance(row.get("record_id"), str)
         }
         for issue in recorded_art_expression_issues(
@@ -3831,10 +3842,10 @@ class RulesCausalStage2Service:
                 )
                 if not isinstance(request_talent, dict) or request_talent.get("record_hash") != source_component.get("record_hash") or _source_access_category_key(request_talent.get("access_category")) != actual_category_key:
                     blockers.append(_block("RECORDED_ART_COMPONENT_CONSTRUCTION_BINDING_MISMATCH", pointer, "The normalized construction request must bind the exact locked Talent hash and access category.", source_record_id=source_record_id))
-                factory_root = installed_factory_root(self.db.settings.vendor_dir)
-                verified_block = published_block(factory_root, expected_source).strip()
+                factory_root = self.db.settings.root_dir
+                verified_block = published_source_text(factory_root, expected_source).strip()
                 if not verified_block or block != verified_block:
-                    blockers.append(_block("RECORDED_ART_QUOTE_SOURCE_MISMATCH", pointer, "The quoted block must equal the hash-verified installed published source block.", source_record_id=source_record_id))
+                    blockers.append(_block("RECORDED_ART_QUOTE_SOURCE_MISMATCH", pointer, "The quoted block must equal the hash-verified published Bible source block.", source_record_id=source_record_id))
             execution = _quoted_execution_payload(
                 block=block,
                 action_id=f"{source_record_id}.quoted-action" if isinstance(source_record_id, str) else "recorded-art.quoted-action",
@@ -3896,9 +3907,9 @@ class RulesCausalStage2Service:
             "parent_manual_name": parent["display_name"],
             "lineage_source": parent_auth.get("lineage_source"),
             "technique_name": art["technique_name"],
-            "dm_facing_line": f"{' and '.join(aspect_display_label(_dm_line_label(x['display_name'])) for x in sphere_records)} — {_dm_line_label(art['technique_name'])} — {', '.join(_dm_line_label(x['display_name']) for x in component_records)} — {dm_suffix}",
-            "associated_sphere_record_ids": [x["record_id"] for x in sphere_records],
-            "associated_sphere_names": [x["display_name"] for x in sphere_records],
+            "dm_facing_line": f"{' and '.join(aspect_display_label(_dm_line_label(x['display_name'])) for x in aspect_records)} — {_dm_line_label(art['technique_name'])} — {', '.join(_dm_line_label(x['display_name']) for x in component_records)} — {dm_suffix}",
+            "associated_aspect_record_ids": [x["record_id"] for x in aspect_records],
+            "associated_aspect_names": [x["display_name"] for x in aspect_records],
             "reproduced_component_record_ids": [x["record_id"] for x in component_records],
             "reproduced_component_names": [x["display_name"] for x in component_records],
             "expression_kind": art["expression_kind"],
@@ -3948,7 +3959,7 @@ class RulesCausalStage2Service:
         blockers.extend(issues)
         if not source:
             return None, blockers, [], {}
-        kind_map = {"sphere_training_attempt": "new_sphere", "talent_training_attempt": "known_sphere_talent", "manual_training_attempt": "recorded_art"}
+        kind_map = {"aspect_training_attempt": "new_aspect", "talent_training_attempt": "known_aspect_talent", "manual_training_attempt": "recorded_art"}
         training_type = kind_map[choice["kind"]]
         source_access = _authority(source).get("training_source_access") or {}
         if training_type not in source_access.get("training_types", []):
@@ -3963,11 +3974,11 @@ class RulesCausalStage2Service:
             if source["record_id"] not in state["training_sources"]:
                 blockers.append(_block("TRAINING_SOURCE_ACCESS_EVENT_REQUIRED", pointer, "The character has no prior causal access event for this source.", source_record_id=source["record_id"]))
             access_event_id = state["record_event_ids"].get(source["record_id"])
-        elif access_mode == "intrinsic_known_sphere_practice" and training_type == "known_sphere_talent":
-            sphere_id = _authority(record).get("sphere_id")
-            if sphere_id not in state["known_spheres"]:
-                blockers.append(_block("TRAINING_INTRINSIC_SPHERE_NOT_KNOWN", pointer, "Intrinsic talent practice requires the target Aspect to be known.", sphere_id=sphere_id))
-            access_event_id = state["record_event_ids"].get(sphere_id)
+        elif access_mode == "intrinsic_known_aspect_practice" and training_type == "known_aspect_talent":
+            aspect_id = _authority(record).get("aspect_id")
+            if aspect_id not in state["known_aspects"]:
+                blockers.append(_block("TRAINING_INTRINSIC_ASPECT_NOT_KNOWN", pointer, "Intrinsic talent practice requires the target Aspect to be known.", aspect_id=aspect_id))
+            access_event_id = state["record_event_ids"].get(aspect_id)
         else:
             blockers.append(_block("TRAINING_SOURCE_ACCESS_MODE_UNSUPPORTED", pointer, "Training-source access is missing or not deterministically supported.", mode=access_mode))
         if not access_event_id:
@@ -3998,7 +4009,7 @@ class RulesCausalStage2Service:
             binding = _binding(source, "training_source", access_event_id)
             return None, blockers, [binding], {}
 
-        pb = _pb(choice["effective_cl"])
+        pb = proficiency_bonus(choice["effective_cl"])
         selected_mod = state["ability_modifiers"][selected]
         d6: int | None = None
         dc_die: int | None = None
@@ -4006,7 +4017,7 @@ class RulesCausalStage2Service:
         same_cl_arts_before = 0
         study_time_mode = "ordinary_training_days"
         study_time_value: int | None = None
-        if training_type in {"new_sphere", "known_sphere_talent"}:
+        if training_type in {"new_aspect", "known_aspect_talent"}:
             d6 = params.get("time_die_result")
             if not isinstance(d6, int) or not 1 <= d6 <= 6:
                 blockers.append(_block("TRAINING_TIME_DIE_INVALID", pointer + "/parameters/time_die_result", "Ordinary Aspect/talent training requires an integer d6 result from 1 through 6."))
@@ -4030,22 +4041,22 @@ class RulesCausalStage2Service:
                 blockers.append(_block("RECORDED_ART_STUDY_TIME_UNRESOLVED", pointer, "Recorded Art study time is not a supported published/adjudicated basis."))
             training_days_formula_id = "TIANXIA.RECORDED_ART.STUDY_TIME.PUBLISHED_OR_ADJUDICATED.v1"
 
-        talents_in_sphere = 0
-        if training_type == "new_sphere":
+        talents_in_aspect = 0
+        if training_type == "new_aspect":
             dc_die = params.get("dc_die_result")
             if not isinstance(dc_die, int) or not 1 <= dc_die <= 4:
                 blockers.append(_block("TRAINING_DC_DIE_INVALID", pointer + "/parameters/dc_die_result", "New-Aspect training requires an integer d4 result from 1 through 4."))
                 dc = 0
             else:
-                dc = 10 + dc_die + len(state["known_spheres"])
-            dc_formula_id = "TIANXIA.TRAINING.NEW_SPHERE_DC.v1"
+                dc = 10 + dc_die + len(state["known_aspects"])
+            dc_formula_id = "TIANXIA.TRAINING.NEW_ASPECT_DC.v1"
             learning_dc_mode = "ordinary_training"
             slot_cost = 1
-        elif training_type == "known_sphere_talent":
-            sphere_id = _authority(record).get("sphere_id")
-            talents_in_sphere = sum(1 for rid in state["known_talents"] if (_authority(self._resolve_record_after_proof(conn, project_id, rid) or {}).get("sphere_id") == sphere_id))
-            dc = 10 + talents_in_sphere
-            dc_formula_id = "TIANXIA.TRAINING.KNOWN_SPHERE_TALENT_DC.v1"
+        elif training_type == "known_aspect_talent":
+            aspect_id = _authority(record).get("aspect_id")
+            talents_in_aspect = sum(1 for rid in state["known_talents"] if (_authority(self._resolve_record_after_proof(conn, project_id, rid) or {}).get("aspect_id") == aspect_id))
+            dc = 10 + talents_in_aspect
+            dc_formula_id = "TIANXIA.TRAINING.KNOWN_ASPECT_TALENT_DC.v1"
             learning_dc_mode = "ordinary_training"
             slot_cost = int(_authority(record).get("trained_choice_cost", 1))
         else:
@@ -4076,7 +4087,7 @@ class RulesCausalStage2Service:
             blockers.append(_block("PATH_REQUIRED_FOR_CULTIVATION_CHECK", pointer, "Training/study requires a causal Path to derive PB and the check ability."))
             check_ability = selected
         else:
-            check_ability = selected if training_type == "recorded_art" else _authority(path).get("key_ability")
+            check_ability = selected if training_type == "recorded_art" else state["path_key_abilities"].get(path["record_id"])
         if check_ability not in all_abilities:
             blockers.append(_block("TRAINING_CHECK_ABILITY_AUTHORITY_INVALID", pointer, "The deterministic Cultivation Check ability is missing or invalid.", check_ability=check_ability))
             check_mod = 0
@@ -4089,7 +4100,7 @@ class RulesCausalStage2Service:
             ("computed_dc", dc, "TRAINING_DC_AUTHORED_OR_TAMPERED"),
             ("computed_check_total", computed_check_total, "TRAINING_CHECK_TOTAL_AUTHORED_OR_TAMPERED"),
             ("result", computed_result, "TRAINING_RESULT_AUTHORED_OR_TAMPERED"),
-            ("slot_cost", slot_cost if computed_result == "success" else 0, "NEW_SPHERE_TRAINED_CHOICE_NOT_CONSUMED" if training_type == "new_sphere" else "TRAINING_SLOT_COST_AUTHORED_OR_TAMPERED"),
+            ("slot_cost", slot_cost if computed_result == "success" else 0, "NEW_ASPECT_TRAINED_CHOICE_NOT_CONSUMED" if training_type == "new_aspect" else "TRAINING_SLOT_COST_AUTHORED_OR_TAMPERED"),
         ]
         for field, computed, code in tamper_fields:
             if field in params and params[field] != computed:
@@ -4120,7 +4131,7 @@ class RulesCausalStage2Service:
             "study_time_value": study_time_value,
             "dc_die_result": dc_die,
             "dc_formula_id": dc_formula_id,
-            "dc_inputs": {"known_spheres": len(state["known_spheres"]), "known_talents_in_sphere": talents_in_sphere, "recorded_art_difficulty": difficulty, "recorded_arts_learned_this_cl_before": same_cl_arts_before},
+            "dc_inputs": {"known_aspects": len(state["known_aspects"]), "known_talents_in_aspect": talents_in_aspect, "recorded_art_difficulty": difficulty, "recorded_arts_learned_this_cl_before": same_cl_arts_before},
             "computed_dc": dc,
             "recorded_art_difficulty": difficulty,
             "recorded_arts_learned_this_cl_before": same_cl_arts_before,
@@ -4224,7 +4235,7 @@ class RulesCausalStage2Service:
             blockers.append(_block("LEVEL_SEQUENCE_INVALID", pointer, "Level advancement must be contiguous and occur exactly once.", expected=state["current_cl"] + 1, actual=cl))
         if kind != "level_advance" and cl > 1 and cl != state["current_cl"]:
             blockers.append(_block("EVENT_EFFECTIVE_CL_NOT_ACTIVE", pointer, "The event's CL is not the currently established CL.", effective_cl=cl, current_cl=state["current_cl"]))
-        if kind in {"background_acquisition", "background_sphere_acquisition", "background_talent_acquisition", "origin_insight_acquisition", "path_acquisition", "sect_trial_sphere_acquisition", "sect_trial_talent_acquisition", "ai_bootstrap_sphere_acquisition", "ai_bootstrap_talent_acquisition"} and cl != 1:
+        if kind in {"background_acquisition", "background_aspect_acquisition", "background_talent_acquisition", "origin_insight_acquisition", "path_acquisition", "sect_trial_aspect_acquisition", "sect_trial_talent_acquisition", "ai_bootstrap_aspect_acquisition", "ai_bootstrap_talent_acquisition"} and cl != 1:
             blockers.append(_block("CL1_CREATION_EVENT_AT_WRONG_LEVEL", pointer, "Background, Origin, Path, and sect-trial creation channels are CL1-only."))
         if kind in CREATION_KINDS and state["current_cl"] > 1:
             blockers.append(_block("CREATION_EVENT_AFTER_INITIAL_LEVEL", pointer, "Character-creation events may occur only before or during the initial CL1 build; later repair must use an explicit migration."))
@@ -4249,13 +4260,13 @@ class RulesCausalStage2Service:
         # record, never a parent mirror or relationship fallback.
         self._remember_authority(next_state, record, event_id)
 
-        duplicate_kinds = {"background_sphere_acquisition", "background_talent_acquisition", "sect_trial_talent_acquisition", "level_talent_acquisition", "new_sphere_bonus_talent_acquisition", "equipment_acquisition"}
+        duplicate_kinds = {"background_aspect_acquisition", "background_talent_acquisition", "sect_trial_talent_acquisition", "level_talent_acquisition", "new_aspect_bonus_talent_acquisition", "equipment_acquisition"}
         if kind in duplicate_kinds:
             blockers.extend(self._duplicate_blockers(state, record, kind, pointer))
 
-        if kind in {CREATION_TRAINING_SPHERE_KIND, CREATION_TRAINING_TALENT_KIND}:
+        if kind in {CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND}:
             contract = self._creation_training_contract_for_execution(conn, row["project_id"])
-            expected_type = "new_sphere" if kind == CREATION_TRAINING_SPHERE_KIND else "known_sphere_talent"
+            expected_type = "new_aspect" if kind == CREATION_TRAINING_ASPECT_KIND else "known_aspect_talent"
             route = (contract or {}).get("records", {}).get(record["record_id"]) if isinstance(contract, dict) else None
             if contract is None:
                 blockers.append(_block(
@@ -4314,15 +4325,20 @@ class RulesCausalStage2Service:
                     pointer + "/parameters/outcome",
                     "Constructed training must be an explicit successful non-rolled outcome.",
                 ))
+            # Same presence set as the generic prerequisite check on this
+            # event (_present_ids, via _record_in_final_state): every causal
+            # holding counts, so a route that requires a Path, Subpath,
+            # Insight, Method, Foundation, Background, equipment item,
+            # training source, Recorded Art, or Immortal Art is legal once
+            # the character has it.  The bonus check below must use the same
+            # set; a narrower set rejects a route while the generic check
+            # on this same event passes.
+            creation_present_ids = self._present_ids(state)
             if isinstance(route, dict):
-                # Same presence as published prerequisites: a Talent that
-                # requires a Path or Subpath is legal once the character has it.
                 route_errors = creation_route_legality_errors(
                     route,
                     cl=cl,
-                    present_ids=set(state.get("known_spheres", [])) | set(state.get("known_talents", []))
-                    | set(state.get("paths", [])) | set(state.get("subpaths", []))
-                    | set(state.get("cultivation_insights", [])),
+                    present_ids=creation_present_ids,
                     candidate_ids=(record["record_id"],),
                 )
                 if route_errors:
@@ -4333,14 +4349,14 @@ class RulesCausalStage2Service:
                         fields=route_errors,
                     ))
             if kind == CREATION_TRAINING_TALENT_KIND:
-                owning_sphere = (route or {}).get("owning_sphere_id") if isinstance(route, dict) else None
-                if not isinstance(owning_sphere, str) or owning_sphere not in state.get("known_spheres", []):
+                owning_aspect = (route or {}).get("owning_aspect_id") if isinstance(route, dict) else None
+                if not isinstance(owning_aspect, str) or owning_aspect not in state.get("known_aspects", []):
                     blockers.append(_block(
-                        "TALENT_SPHERE_NOT_KNOWN_AT_SELECTION",
+                        "TALENT_ASPECT_NOT_KNOWN_AT_SELECTION",
                         pointer,
                         "A constructed Talent requires its owning Aspect to be known earlier in the causal order.",
-                        sphere_id=owning_sphere,
-                        known_spheres=state.get("known_spheres", []),
+                        aspect_id=owning_aspect,
+                        known_aspects=state.get("known_aspects", []),
                     ))
                 if "bonus_talent_id" in details:
                     blockers.append(_block(
@@ -4348,11 +4364,11 @@ class RulesCausalStage2Service:
                         pointer + "/parameters/bonus_talent_id",
                         "Only a newly trained Aspect may name a bonus Talent.",
                     ))
-                if isinstance(owning_sphere, str):
+                if isinstance(owning_aspect, str):
                     source_record, source_issues = self._record(
                         conn,
                         row["project_id"],
-                        owning_sphere,
+                        owning_aspect,
                         pointer + "/parameters/source/source_record_id",
                         record_cache=record_cache,
                     )
@@ -4361,7 +4377,7 @@ class RulesCausalStage2Service:
                         bindings.append(_binding(
                             source_record,
                             "constructed_training_source_authority",
-                            state["record_event_ids"].get(owning_sphere),
+                            state["record_event_ids"].get(owning_aspect),
                         ))
             else:
                 bonus_id = details.get("bonus_talent_id")
@@ -4370,15 +4386,15 @@ class RulesCausalStage2Service:
                     not isinstance(bonus_id, str)
                     or not isinstance(bonus_route, dict)
                     or bonus_route.get("content_type") != "talent"
-                    or bonus_route.get("choice_type") != "known_sphere_talent"
-                    or bonus_route.get("owning_sphere_id") != record["record_id"]
+                    or bonus_route.get("choice_type") != "known_aspect_talent"
+                    or bonus_route.get("owning_aspect_id") != record["record_id"]
                     or bonus_route.get("bonus_talent_eligible") is not True
                 ):
                     blockers.append(_block(
-                        "NEW_SPHERE_BONUS_INVALID",
+                        "NEW_ASPECT_BONUS_INVALID",
                         pointer + "/parameters/bonus_talent_id",
                         "A constructed Aspect must name one exact free bonus Talent from that Aspect.",
-                        sphere_id=record["record_id"],
+                        aspect_id=record["record_id"],
                         bonus_talent_id=bonus_id,
                     ))
                 elif bonus_id in state.get("known_talents", []):
@@ -4392,13 +4408,13 @@ class RulesCausalStage2Service:
                     bonus_errors = creation_route_legality_errors(
                         bonus_route,
                         cl=cl,
-                        present_ids=set(state.get("known_spheres", [])) | set(state.get("known_talents", [])),
+                        present_ids=creation_present_ids,
                         candidate_ids=(record["record_id"], bonus_id),
                         prior_choice_ids=(record["record_id"],),
                     )
                     if bonus_errors:
                         blockers.append(_block(
-                            "NEW_SPHERE_BONUS_ILLEGAL",
+                            "NEW_ASPECT_BONUS_ILLEGAL",
                             pointer + "/parameters/bonus_talent_id",
                             "The new-Aspect bonus Talent is not legal in the constructed causal state.",
                             fields=bonus_errors,
@@ -4410,7 +4426,7 @@ class RulesCausalStage2Service:
                     "source": deepcopy(details.get("source")),
                     "outcome": deepcopy(details.get("outcome")),
                 }
-                if expected_type == "new_sphere":
+                if expected_type == "new_aspect":
                     creation["bonus_talent_id"] = details.get("bonus_talent_id")
                 calculation["inputs"] = {"creation_training": deepcopy(creation)}
                 calculation["outputs"] = {"creation_training": deepcopy(creation), "record_id": record["record_id"]}
@@ -4519,6 +4535,10 @@ class RulesCausalStage2Service:
                 blockers.append(_block("PATH_ALREADY_SELECTED", pointer, "A canonical Path may be acquired only once in the same initial proposal.", path_id=record["record_id"]))
             if len(state["paths"]) >= 3:
                 blockers.append(_block("TOO_MANY_PATHS_SELECTED", pointer, "A character may select at most the three canonical advancing Paths.", maximum=3, selected_path_ids=state["paths"]))
+            try:
+                details["key_ability"] = path_keys.checked(record["record_id"], details.get("key_ability"))
+            except FoundryError as exc:
+                blockers.append(_block(exc.code, pointer + "/parameters/key_ability", exc.message, **exc.details))
             created_records = [record["record_id"]]
             calculation["outputs"] = {"path_record_id": record["record_id"], "required_milestones": deepcopy(auth.get("required_milestones", []))}
         elif kind == "level_advance":
@@ -4583,10 +4603,10 @@ class RulesCausalStage2Service:
                         ))
                         continue
                     automatic_feature_records.append(feature_record)
-                pb = _pb(cl)
+                pb = proficiency_bonus(cl)
                 # The canonical Paths use the same CON modifier; their exact
                 # level-one HP formula therefore orders their printed hit dice.
-                hp_path = max(native_paths, key=lambda candidate: _formula_value(_authority(candidate)["hp_level1_formula"], self._formula_context(state, 1, _pb(1)))[0]) if native_paths else path
+                hp_path = max(native_paths, key=lambda candidate: _formula_value(_authority(candidate)["hp_level1_formula"], self._formula_context(state, 1, proficiency_bonus(1)))[0]) if native_paths else path
                 hp_after, hp_bindings, hp_trace = self._hp_calculation(state, hp_path, cl, previous_total=int(state["hp"]["total"]), pb=pb)
                 hp_after, foundation_hp_bindings, foundation_hp_trace = self._foundation_hp_adjustment(conn, row["project_id"], state, hp_after, cl=cl, pb=pb)
                 hp_bindings.extend(foundation_hp_bindings)
@@ -4628,7 +4648,7 @@ class RulesCausalStage2Service:
                     for feature in automatic_feature_records
                 )
                 updated_records = [entry["path_id"] for entry in native_entries] if native_entries is not None else [path["record_id"]]
-        elif kind in {"background_acquisition", "background_sphere_acquisition", "background_talent_acquisition", "origin_insight_acquisition", "sect_trial_sphere_acquisition", "sect_trial_talent_acquisition", "ai_bootstrap_sphere_acquisition", "ai_bootstrap_talent_acquisition", "level_talent_acquisition", "subpath_acquisition", "method_acquisition", "foundation_acquisition", "foundation_expression", "foundation_stage", "equipment_acquisition", "new_sphere_bonus_talent_acquisition", "training_source_access"}:
+        elif kind in {"background_acquisition", "background_aspect_acquisition", "background_talent_acquisition", "origin_insight_acquisition", "sect_trial_aspect_acquisition", "sect_trial_talent_acquisition", "ai_bootstrap_aspect_acquisition", "ai_bootstrap_talent_acquisition", "level_talent_acquisition", "subpath_acquisition", "method_acquisition", "foundation_acquisition", "foundation_expression", "foundation_stage", "equipment_acquisition", "new_aspect_bonus_talent_acquisition", "training_source_access"}:
             if kind == "background_acquisition" and state["background"]:
                 blockers.append(_block("DUPLICATE_BACKGROUND_ACQUISITION", pointer, "A Background cannot be acquired twice."))
             if kind == "background_acquisition" and not blockers:
@@ -4647,15 +4667,15 @@ class RulesCausalStage2Service:
                                 blockers.append(_block("ABILITY_SCORE_CAP_EXCEEDED", pointer, "The Background adjustment exceeds its published ability cap."))
                             calculation["inputs"] = {"prior_scores": state["ability_scores"], "ability": ability, "amount": amount, "authority": adjustment}
                             calculation["outputs"] = {"ability_scores": new_scores, "ability_modifiers": {a: _ability_modifier(v) for a, v in new_scores.items()}}
-            if kind == "background_sphere_acquisition" and state["background_sphere"]:
-                blockers.append(_block("DUPLICATE_BACKGROUND_SPHERE_ACQUISITION", pointer, "A Background Aspect cannot be acquired twice."))
-            if kind == "background_sphere_acquisition" and not state.get("background"):
+            if kind == "background_aspect_acquisition" and state["background_aspect"]:
+                blockers.append(_block("DUPLICATE_BACKGROUND_ASPECT_ACQUISITION", pointer, "A Background Aspect cannot be acquired twice."))
+            if kind == "background_aspect_acquisition" and not state.get("background"):
                 blockers.append(_block("BACKGROUND_REQUIRED_BEFORE_PACKAGE_SELECTION", pointer, "A Background Aspect must be selected from the previously acquired Background package."))
-            if kind == "background_sphere_acquisition" and state.get("background"):
+            if kind == "background_aspect_acquisition" and state.get("background"):
                 background = self._resolve_record_after_proof(conn, row["project_id"], state["background"])
                 packages = _authority(background or {}).get("background_packages", [])
-                if not any(isinstance(package, dict) and package.get("sphere_record_id") == record["record_id"] for package in packages):
-                    blockers.append(_block("BACKGROUND_SPHERE_NOT_IN_SELECTED_PACKAGE", pointer, "The selected Aspect is not offered by the acquired Background's published package.", background_record_id=state["background"], sphere_record_id=record["record_id"], published_packages=packages))
+                if not any(isinstance(package, dict) and package.get("aspect_record_id") == record["record_id"] for package in packages):
+                    blockers.append(_block("BACKGROUND_ASPECT_NOT_IN_SELECTED_PACKAGE", pointer, "The selected Aspect is not offered by the acquired Background's published package.", background_record_id=state["background"], aspect_record_id=record["record_id"], published_packages=packages))
                 elif background:
                     bindings.append(_binding(background, "background_package_authority", state["record_event_ids"].get(background["record_id"])))
             if kind == "background_talent_acquisition" and state["background_talent"]:
@@ -4667,33 +4687,33 @@ class RulesCausalStage2Service:
                 packages = _authority(background or {}).get("background_packages", [])
                 exact_package = any(
                     isinstance(package, dict)
-                    and package.get("sphere_record_id") == state.get("background_sphere")
+                    and package.get("aspect_record_id") == state.get("background_aspect")
                     and package.get("talent_record_id") == record["record_id"]
                     for package in packages
                 )
                 if not exact_package:
-                    blockers.append(_block("BACKGROUND_TALENT_NOT_IN_SELECTED_PACKAGE", pointer, "The selected talent is not paired with the selected Background Aspect in the acquired Background's published package.", background_record_id=state["background"], background_sphere_record_id=state.get("background_sphere"), talent_record_id=record["record_id"], published_packages=packages))
+                    blockers.append(_block("BACKGROUND_TALENT_NOT_IN_SELECTED_PACKAGE", pointer, "The selected talent is not paired with the selected Background Aspect in the acquired Background's published package.", background_record_id=state["background"], background_aspect_record_id=state.get("background_aspect"), talent_record_id=record["record_id"], published_packages=packages))
                 elif background:
                     bindings.append(_binding(background, "background_package_authority", state["record_event_ids"].get(background["record_id"])))
-            if kind in {"background_talent_acquisition", "sect_trial_talent_acquisition", "ai_bootstrap_talent_acquisition", "level_talent_acquisition", "new_sphere_bonus_talent_acquisition"}:
-                sphere_id = auth.get("sphere_id")
-                if not sphere_id or sphere_id not in state["known_spheres"]:
-                    blockers.append(_block("TALENT_SPHERE_NOT_KNOWN_AT_SELECTION", pointer, "The selected talent must belong to an Aspect known at the legal selection point.", talent_record_id=record["record_id"], sphere_id=sphere_id, known_spheres=state["known_spheres"]))
+            if kind in {"background_talent_acquisition", "sect_trial_talent_acquisition", "ai_bootstrap_talent_acquisition", "level_talent_acquisition", "new_aspect_bonus_talent_acquisition"}:
+                aspect_id = auth.get("aspect_id")
+                if not aspect_id or aspect_id not in state["known_aspects"]:
+                    blockers.append(_block("TALENT_ASPECT_NOT_KNOWN_AT_SELECTION", pointer, "The selected talent must belong to an Aspect known at the legal selection point.", talent_record_id=record["record_id"], aspect_id=aspect_id, known_aspects=state["known_aspects"]))
             if kind == "sect_trial_talent_acquisition" and choice["acquisition_channel"] != "sect-trial-cl1-level-talent":
                 blockers.append(_block("SECT_TRIAL_LEVEL_TALENT_CHANNEL_INVALID", pointer, "The CL1 sect-trial talent requires its distinct level-talent channel."))
             if kind == "sect_trial_talent_acquisition":
-                sphere_id = auth.get("sphere_id")
-                if not state.get("sect_trial_sphere"):
-                    blockers.append(_block("SECT_TRIAL_SPHERE_REQUIRED_BEFORE_TALENT", pointer, "The sect-trial level talent requires the causal sect-trial Aspect event first."))
-                elif sphere_id != state["sect_trial_sphere"]:
-                    blockers.append(_block("SECT_TRIAL_TALENT_WRONG_SPHERE", pointer, "The sect-trial level talent must belong to the exact Aspect gained at the sect trial.", sect_trial_sphere_record_id=state["sect_trial_sphere"], talent_sphere_record_id=sphere_id))
+                aspect_id = auth.get("aspect_id")
+                if not state.get("sect_trial_aspect"):
+                    blockers.append(_block("SECT_TRIAL_ASPECT_REQUIRED_BEFORE_TALENT", pointer, "The sect-trial level talent requires the causal sect-trial Aspect event first."))
+                elif aspect_id != state["sect_trial_aspect"]:
+                    blockers.append(_block("SECT_TRIAL_TALENT_WRONG_ASPECT", pointer, "The sect-trial level talent must belong to the exact Aspect gained at the sect trial.", sect_trial_aspect_record_id=state["sect_trial_aspect"], talent_aspect_record_id=aspect_id))
                 else:
-                    sphere = self._resolve_record_after_proof(conn, row["project_id"], sphere_id)
-                    if sphere:
-                        bindings.append(_binding(sphere, "sect_trial_sphere_authority", state["record_event_ids"].get(sphere_id)))
-            if kind == "ai_bootstrap_sphere_acquisition":
-                if choice["acquisition_channel"] != "ai-bootstrap-free-cl1-sphere":
-                    blockers.append(_block("AI_BOOTSTRAP_SPHERE_CHANNEL_INVALID", pointer, "The AI-bootstrap Aspect requires its explicit free CL1 channel."))
+                    aspect = self._resolve_record_after_proof(conn, row["project_id"], aspect_id)
+                    if aspect:
+                        bindings.append(_binding(aspect, "sect_trial_aspect_authority", state["record_event_ids"].get(aspect_id)))
+            if kind == "ai_bootstrap_aspect_acquisition":
+                if choice["acquisition_channel"] != "ai-bootstrap-free-cl1-aspect":
+                    blockers.append(_block("AI_BOOTSTRAP_ASPECT_CHANNEL_INVALID", pointer, "The AI-bootstrap Aspect requires its explicit free CL1 channel."))
                 if not self._project_uses_ai_bootstrap(project):
                     blockers.append(_block("AI_BOOTSTRAP_NON_AI_PROJECT", pointer, "AI-bootstrap acquisition is legal only for a project explicitly locked to the AI-bootstrap route."))
             if kind == "ai_bootstrap_talent_acquisition":
@@ -4701,11 +4721,11 @@ class RulesCausalStage2Service:
                     blockers.append(_block("AI_BOOTSTRAP_TALENT_CHANNEL_INVALID", pointer, "The AI-bootstrap Talent requires its explicit free CL1 channel."))
                 if not self._project_uses_ai_bootstrap(project):
                     blockers.append(_block("AI_BOOTSTRAP_NON_AI_PROJECT", pointer, "AI-bootstrap acquisition is legal only for a project explicitly locked to the AI-bootstrap route."))
-                sphere_id = auth.get("sphere_id")
-                if not state.get("ai_bootstrap_sphere"):
-                    blockers.append(_block("AI_BOOTSTRAP_SPHERE_REQUIRED_BEFORE_TALENT", pointer, "The AI-bootstrap Talent requires the causal AI-bootstrap Aspect first."))
-                elif sphere_id != state.get("ai_bootstrap_sphere"):
-                    blockers.append(_block("AI_BOOTSTRAP_TALENT_WRONG_SPHERE", pointer, "The AI-bootstrap free Talent must belong to the exact AI-bootstrap Aspect.", ai_bootstrap_sphere_record_id=state.get("ai_bootstrap_sphere"), talent_sphere_record_id=sphere_id))
+                aspect_id = auth.get("aspect_id")
+                if not state.get("ai_bootstrap_aspect"):
+                    blockers.append(_block("AI_BOOTSTRAP_ASPECT_REQUIRED_BEFORE_TALENT", pointer, "The AI-bootstrap Talent requires the causal AI-bootstrap Aspect first."))
+                elif aspect_id != state.get("ai_bootstrap_aspect"):
+                    blockers.append(_block("AI_BOOTSTRAP_TALENT_WRONG_ASPECT", pointer, "The AI-bootstrap free Talent must belong to the exact AI-bootstrap Aspect.", ai_bootstrap_aspect_record_id=state.get("ai_bootstrap_aspect"), talent_aspect_record_id=aspect_id))
             if kind in {"ai_bootstrap_talent_acquisition", "level_talent_acquisition"} and auth.get("access_category") != "Open":
                 predicate_ids = auth.get("acquisition_provenance_predicate_ids") or []
                 if not predicate_ids or not self._trusted_initial_talent_selection(
@@ -4750,7 +4770,7 @@ class RulesCausalStage2Service:
             if kind == "foundation_acquisition" and isinstance(state["foundation"], dict) and state["foundation"].get("state") != "none":
                 blockers.append(_block("FOUNDATION_ALREADY_ACQUIRED", pointer, "A Foundation is already acquired."))
             if kind == "foundation_acquisition":
-                from non_sphere_authority.foundation_mechanics import initial_foundation_mechanics_for_record, installed_foundation_state
+                from non_aspect_authority.foundation_mechanics import initial_foundation_mechanics_for_record, installed_foundation_state
                 initial_mechanics = initial_foundation_mechanics_for_record(record, list(state["paths"]), stage=details.get("stage"))
                 if initial_mechanics is None and "stage" in details:
                     blockers.append(_block("FOUNDATION_STAGE_AUTHORITY_REQUIRED", pointer, "Historical acquisition-only authority does not authorize an initial stage."))
@@ -4762,8 +4782,8 @@ class RulesCausalStage2Service:
                         temp["foundation"] = installed_foundation_state(initial_mechanics, record["record_id"], event_id)
                         temp["record_event_ids"][record["record_id"]] = event_id
                         path = self._resolve_record_after_proof(conn, row["project_id"], temp["paths"][0])
-                        resources, resource_bindings, resource_trace = self._resource_recalculation(conn, row["project_id"], temp, cl=cl, pb=_pb(cl), path=path, current_resources=temp["resources"])
-                        hp, hp_bindings, hp_trace = self._foundation_hp_adjustment(conn, row["project_id"], temp, temp["hp"], cl=cl, pb=_pb(cl))
+                        resources, resource_bindings, resource_trace = self._resource_recalculation(conn, row["project_id"], temp, cl=cl, pb=proficiency_bonus(cl), path=path, current_resources=temp["resources"])
+                        hp, hp_bindings, hp_trace = self._foundation_hp_adjustment(conn, row["project_id"], temp, temp["hp"], cl=cl, pb=proficiency_bonus(cl))
                         bindings.extend(resource_bindings + hp_bindings)
                         calculation["outputs"].update({"initial_foundation_mechanics": initial_mechanics, "hp_after": hp, "resources_after": resources})
                         calculation["trace"].update({"resources": resource_trace, "foundation_hp": hp_trace})
@@ -4787,19 +4807,19 @@ class RulesCausalStage2Service:
                 min_cl = int(auth.get("minimum_cl_by_stage", {}).get(stage, 99))
                 if cl < min_cl:
                     blockers.append(_block("FOUNDATION_STAGE_BEFORE_MINIMUM_CL", pointer, "The requested Foundation stage occurs before its published minimum CL.", stage=stage, minimum_cl=min_cl, cl=cl))
-            if kind == "new_sphere_bonus_talent_acquisition":
+            if kind == "new_aspect_bonus_talent_acquisition":
                 entitlement_id = details.get("entitlement_event_id")
                 entitlement_attempt_id = details.get("entitlement_attempt_id")
-                entitlement = next((x for x in state["new_sphere_entitlements"] if (entitlement_id and x["entitlement_id"] == entitlement_id) or (entitlement_attempt_id and x.get("attempt_id") == entitlement_attempt_id)), None)
+                entitlement = next((x for x in state["new_aspect_entitlements"] if (entitlement_id and x["entitlement_id"] == entitlement_id) or (entitlement_attempt_id and x.get("attempt_id") == entitlement_attempt_id)), None)
                 if entitlement:
                     entitlement_id = entitlement["entitlement_id"]
                     details = {**details, "entitlement_event_id": entitlement_id}
                 if not entitlement or entitlement["consumed"]:
-                    blockers.append(_block("NEW_SPHERE_ENTITLEMENT_MISSING_OR_CONSUMED", pointer, "The bonus talent must consume one exact unmatched new-Aspect entitlement.", entitlement_event_id=entitlement_id))
+                    blockers.append(_block("NEW_ASPECT_ENTITLEMENT_MISSING_OR_CONSUMED", pointer, "The bonus talent must consume one exact unmatched new-Aspect entitlement.", entitlement_event_id=entitlement_id))
                 elif int(entitlement["character_cl"]) != cl:
-                    blockers.append(_block("NEW_SPHERE_BONUS_CL_MISMATCH", pointer, "A new-Aspect bonus talent must consume its entitlement during the same CL in which the Aspect was learned.", entitlement_cl=entitlement["character_cl"], bonus_talent_cl=cl, entitlement_event_id=entitlement_id))
-                elif auth.get("sphere_id") != entitlement["sphere_record_id"]:
-                    blockers.append(_block("NEW_SPHERE_BONUS_WRONG_SPHERE", pointer, "The bonus talent does not belong to the same newly acquired Aspect.", expected_sphere=entitlement["sphere_record_id"], talent_sphere=auth.get("sphere_id")))
+                    blockers.append(_block("NEW_ASPECT_BONUS_CL_MISMATCH", pointer, "A new-Aspect bonus talent must consume its entitlement during the same CL in which the Aspect was learned.", entitlement_cl=entitlement["character_cl"], bonus_talent_cl=cl, entitlement_event_id=entitlement_id))
+                elif auth.get("aspect_id") != entitlement["aspect_record_id"]:
+                    blockers.append(_block("NEW_ASPECT_BONUS_WRONG_ASPECT", pointer, "The bonus talent does not belong to the same newly acquired Aspect.", expected_aspect=entitlement["aspect_record_id"], talent_aspect=auth.get("aspect_id")))
             if kind == "training_source_access":
                 access_mode = details.get("access_mode")
                 access_authority = auth.get("training_source_access") or {}
@@ -4886,7 +4906,7 @@ class RulesCausalStage2Service:
                     temp["equipment"].append(record["record_id"])
                     temp["record_event_ids"][record["record_id"]] = event_id
                 path = self._resolve_record_after_proof(conn, row["project_id"], temp["paths"][0])
-                resources_after, extra_bindings, trace = self._resource_recalculation(conn, row["project_id"], temp, cl=temp["current_cl"], pb=_pb(temp["current_cl"]), path=path, current_resources=temp["resources"])
+                resources_after, extra_bindings, trace = self._resource_recalculation(conn, row["project_id"], temp, cl=temp["current_cl"], pb=proficiency_bonus(temp["current_cl"]), path=path, current_resources=temp["resources"])
                 bindings.extend(extra_bindings)
                 calculation["outputs"]["resources_after"] = resources_after
                 calculation["trace"]["resources"] = trace
@@ -4907,13 +4927,13 @@ class RulesCausalStage2Service:
                 temp["method"] = {"state": "active", "record_id": record["record_id"], "event_id": event_id}
                 temp["record_event_ids"][record["record_id"]] = event_id
                 path = self._resolve_record_after_proof(conn, row["project_id"], temp["paths"][0])
-                resources_after, extra_bindings, trace = self._resource_recalculation(conn, row["project_id"], temp, cl=temp["current_cl"], pb=_pb(temp["current_cl"]), path=path, current_resources=temp["resources"])
+                resources_after, extra_bindings, trace = self._resource_recalculation(conn, row["project_id"], temp, cl=temp["current_cl"], pb=proficiency_bonus(temp["current_cl"]), path=path, current_resources=temp["resources"])
                 bindings.extend(extra_bindings)
                 calculation["outputs"] = {"resources_after": resources_after}
                 calculation["trace"] = trace
                 updated_records = [record["record_id"]]
                 event_type = "evolve"
-        elif kind in {"sphere_training_attempt", "talent_training_attempt", "manual_training_attempt"}:
+        elif kind in {"aspect_training_attempt", "talent_training_attempt", "manual_training_attempt"}:
             if cl != state["current_cl"] or cl < 1:
                 blockers.append(_block("TRAINING_BEFORE_LEVEL_ADVANCE", pointer, "Training requires the causal level-advance event for this CL."))
             blockers.extend(self._duplicate_blockers(state, record, kind, pointer))
@@ -4939,7 +4959,7 @@ class RulesCausalStage2Service:
             # This lane is deterministic initial-character construction.  It
             # still uses the same trusted handoff scope as creation training,
             # but the art itself is a separate record and never consumes a
-            # Sphere/talent trained-choice slot.
+            # talent trained-choice slot.
             contract = self._creation_training_contract_for_execution(conn, row["project_id"])
             if contract is None:
                 blockers.append(_block(
@@ -4955,7 +4975,6 @@ class RulesCausalStage2Service:
                 RECORDED_ART_PACK_ID,
                 validate_constructed_art_record,
             )
-            from character_creation.constructed_arts.sources import installed_factory_root
             binding = record.get("content_binding") or {}
             factory = ((record.get("compatibility") or {}).get("factory") or {})
             constructed_contract = factory.get("constructed_art") or {}
@@ -4979,7 +4998,7 @@ class RulesCausalStage2Service:
                     rederived_art = validate_constructed_art_record(
                         record,
                         root_dir=self.db.settings.root_dir,
-                        factory_root=installed_factory_root(self.db.settings.vendor_dir),
+                        factory_root=self.db.settings.root_dir,
                     )
                 except FoundryError as exc:
                     blockers.append(_block(
@@ -5060,7 +5079,7 @@ class RulesCausalStage2Service:
                         "record_id": record["record_id"],
                         "parent_manual_record_id": art_authority.get("parent_manual_record_id"),
                         "cl": cl,
-                        "pb": _pb(cl),
+                        "pb": proficiency_bonus(cl),
                         "difficulty": difficulty,
                         "recorded_arts_learned_this_cl_before": prior_count,
                         "study_ability": study_ability,
@@ -5106,7 +5125,7 @@ class RulesCausalStage2Service:
                     "record_id": record["record_id"],
                     "technique_id": forged_outputs["forged_technique"]["technique_id"],
                     "cl": cl,
-                    "pb": _pb(cl),
+                    "pb": proficiency_bonus(cl),
                     "known_forged_technique_count": forged_outputs["known_after"] - 1,
                     "known_talent_record_ids": sorted(state["known_talents"]),
                 }
@@ -5147,20 +5166,20 @@ class RulesCausalStage2Service:
         elif kind == "printed_rule_grant":
             blockers.append(_block("PRINTED_RULE_GRANT_NOT_FULLY_TYPED", pointer, "Printed/source-rule grants require an exact published grant relation; generic free-form grants are blocked."))
 
-        sphere_component_kinds = {
-            "background_sphere_acquisition",
-            "sect_trial_sphere_acquisition",
-            "ai_bootstrap_sphere_acquisition",
-            "sphere_training_attempt",
-            CREATION_TRAINING_SPHERE_KIND,
+        aspect_component_kinds = {
+            "background_aspect_acquisition",
+            "sect_trial_aspect_acquisition",
+            "ai_bootstrap_aspect_acquisition",
+            "aspect_training_attempt",
+            CREATION_TRAINING_ASPECT_KIND,
         }
-        sphere_components_applicable = kind in sphere_component_kinds and (
-            kind != "sphere_training_attempt"
+        aspect_components_applicable = kind in aspect_component_kinds and (
+            kind != "aspect_training_attempt"
             or (training_txn is not None and training_txn.get("result") == "success")
         )
-        if sphere_components_applicable and not blockers:
+        if aspect_components_applicable and not blockers:
             try:
-                calculation.setdefault("outputs", {})["automatic_component_authority"] = normalize_sphere_automatic_components(record)
+                calculation.setdefault("outputs", {})["automatic_component_authority"] = normalize_aspect_automatic_components(record)
             except FoundryError as exc:
                 blockers.append(_block(exc.code, pointer, "The locked Aspect automatic-component authority cannot be normalized.", details=exc.details))
 
@@ -5172,7 +5191,7 @@ class RulesCausalStage2Service:
             required_roles = {"subject_authority", "path_hp_authority", "path_resource_authority", "ability_score_authority"}
             if isinstance(state.get("method"), dict) and state["method"].get("state") == "active": required_roles.add("method_delta")
             if isinstance(state.get("foundation"), dict) and state["foundation"].get("state") == "active":
-                # The installed source may grant HP or conditional benefits
+                # The Bible source may grant HP or conditional benefits
                 # without changing a Path pool. Bind its state in every case.
                 if state["foundation"].get("mechanics_schema"):
                     required_roles.add("foundation_state_authority")
@@ -5315,7 +5334,7 @@ class RulesCausalStage2Service:
             blockers.append(_block("TARGET_CL_NOT_REACHED", "/target_cl", "The event stream does not contain one contiguous completed level for every CL through the target.", target_cl=target_cl, completed_levels=state["completed_levels"]))
         if len(state.get("event_occurrences", {}).get("starting_state", [])) != 1 or not state.get("ability_scores"):
             blockers.append(_block("STARTING_STATE_REQUIRED", "/final_state/ability_scores", "A complete character requires exactly one causal starting-state event with all six ability scores."))
-        if not state.get("background") or not state.get("background_sphere") or not state.get("background_talent"):
+        if not state.get("background") or not state.get("background_aspect") or not state.get("background_talent"):
             blockers.append(_block("BACKGROUND_PACKAGE_INCOMPLETE", "/final_state/background", "A complete character requires a Background and its exact causal Aspect/Talent package."))
         if not state.get("origin_insight"):
             blockers.append(_block("ORIGIN_INSIGHT_REQUIRED", "/final_state/origin_insight", "A complete character requires one causal Origin Insight."))
@@ -5371,26 +5390,26 @@ class RulesCausalStage2Service:
                         actual=count,
                     ))
         if target_cl >= 1:
-            sect_spheres = [e for e in events if e["advancement"]["kind"] == "sect_trial_sphere_acquisition"]
+            sect_aspects = [e for e in events if e["advancement"]["kind"] == "sect_trial_aspect_acquisition"]
             sect_talents = [e for e in events if e["advancement"]["kind"] == "sect_trial_talent_acquisition"]
-            ai_spheres = [e for e in events if e["advancement"]["kind"] == "ai_bootstrap_sphere_acquisition"]
+            ai_aspects = [e for e in events if e["advancement"]["kind"] == "ai_bootstrap_aspect_acquisition"]
             ai_talents = [e for e in events if e["advancement"]["kind"] == "ai_bootstrap_talent_acquisition"]
-            # Creation grants exactly one CL1 Sphere/free-Talent pair.  The
+            # Creation grants exactly one CL1 free-Talent pair.  The
             # route is selected by the sealed project generation lock; the
             # other route must be absent, so ordinary per-CL Talents cannot be
             # mistaken for additional initial Aspect grants.
             ai_route = self._project_uses_ai_bootstrap(project)
-            expected_sphere_count = len(ai_spheres) if ai_route else len(sect_spheres)
+            expected_aspect_count = len(ai_aspects) if ai_route else len(sect_aspects)
             expected_talent_count = len(ai_talents) if ai_route else len(sect_talents)
-            other_sphere_count = len(sect_spheres) if ai_route else len(ai_spheres)
+            other_aspect_count = len(sect_aspects) if ai_route else len(ai_aspects)
             other_talent_count = len(sect_talents) if ai_route else len(ai_talents)
             if (
-                expected_sphere_count != 1
+                expected_aspect_count != 1
                 or expected_talent_count != 1
-                or other_sphere_count != 0
+                or other_aspect_count != 0
                 or other_talent_count != 0
             ):
-                blockers.append(_block("CREATION_ROUTE_COUNT_INVALID", "/levels/1/creation_route", "Exactly one complete initial-creation route is required, with one exact free Talent event paired to every acquired Aspect event.", sect_trial_counts={"sphere": len(sect_spheres), "talent": len(sect_talents)}, ai_bootstrap_counts={"sphere": len(ai_spheres), "talent": len(ai_talents)}, project_ai_bootstrap=self._project_uses_ai_bootstrap(project)))
+                blockers.append(_block("CREATION_ROUTE_COUNT_INVALID", "/levels/1/creation_route", "Exactly one complete initial-creation route is required, with one exact free Talent event paired to every acquired Aspect event.", sect_trial_counts={"aspect": len(sect_aspects), "talent": len(sect_talents)}, ai_bootstrap_counts={"aspect": len(ai_aspects), "talent": len(ai_talents)}, project_ai_bootstrap=self._project_uses_ai_bootstrap(project)))
         subpath_parent_ids: list[str] = []
         for event in events:
             if (event.get("advancement") or {}).get("kind") != "subpath_acquisition":
@@ -5514,9 +5533,9 @@ class RulesCausalStage2Service:
             cap = int(level_event["advancement"]["calculation"]["outputs"].get("trained_choice_capacity", 3)) if level_event else 3
             if used > cap:
                 blockers.append(_block("TRAINED_CHOICE_CAPACITY_EXCEEDED", f"/levels/{cl}/training", "Successful trained-choice costs exceed the published capacity.", used=used, capacity=cap))
-        for ent in state["new_sphere_entitlements"]:
+        for ent in state["new_aspect_entitlements"]:
             if not ent["consumed"]:
-                blockers.append(_block("NEW_SPHERE_BONUS_MISSING", f"/events/{ent['sphere_event_id']}", "A successful new-Aspect training event has an unmatched same-Aspect bonus-talent entitlement.", entitlement=ent))
+                blockers.append(_block("NEW_ASPECT_BONUS_MISSING", f"/events/{ent['aspect_event_id']}", "A successful new-Aspect training event has an unmatched same-Aspect bonus-talent entitlement.", entitlement=ent))
         forged_none_events = [
             e for e in events
             if e["advancement"]["kind"] == "typed_none"
@@ -6759,8 +6778,8 @@ class RulesCausalStage2Service:
                         "parent_manual_record_id": art["parent_manual_record_id"],
                         "parent_manual_name": art["parent_manual_name"],
                         "dm_facing_line": art["dm_facing_line"],
-                        "associated_sphere_record_ids": deepcopy(art["associated_sphere_record_ids"]),
-                        "associated_sphere_names": deepcopy(art["associated_sphere_names"]),
+                        "associated_aspect_record_ids": deepcopy(art["associated_aspect_record_ids"]),
+                        "associated_aspect_names": deepcopy(art["associated_aspect_names"]),
                         "reproduced_component_record_ids": deepcopy(art["reproduced_component_record_ids"]),
                         "reproduced_component_names": deepcopy(art["reproduced_component_names"]),
                         "expression_kind": art["expression_kind"],
@@ -7107,7 +7126,7 @@ class RulesCausalStage2Service:
             def route_absence(reason_code: str, reason: str) -> dict[str, Any]:
                 return {"state": "none", "reason_code": reason_code, "reason": reason, "source_backed": True}
 
-            sect_trial_sphere_value = state["sect_trial_sphere"] or route_absence(
+            sect_trial_aspect_value = state["sect_trial_aspect"] or route_absence(
                 "ai_bootstrap_route_selected",
                 "The project uses the source-backed AI-bootstrap creation route instead of a sect-trial Aspect event.",
             )
@@ -7115,7 +7134,7 @@ class RulesCausalStage2Service:
                 "ai_bootstrap_route_selected",
                 "The project uses the source-backed AI-bootstrap creation route instead of a sect-trial Talent event.",
             )
-            ai_bootstrap_sphere_value = state["ai_bootstrap_sphere"] or route_absence(
+            ai_bootstrap_aspect_value = state["ai_bootstrap_aspect"] or route_absence(
                 "player_sect_trial_route_selected",
                 "The project uses the source-backed player sect-trial creation route instead of an AI-bootstrap Aspect event.",
             )
@@ -7149,18 +7168,18 @@ class RulesCausalStage2Service:
                 "ability_score_effects": [ability_effect(e) for e in current if e["advancement"]["kind"] in {"starting_state", "background_acquisition", "ability_score_change", "cultivation_insight_acquisition"} and e["advancement"]["calculation"]["outputs"].get("ability_scores")],
                 "background": state["background"] or _none("not_selected", "No Background event exists at this snapshot."),
                 "background_detail": selected_detail(state["background"] or _none("not_selected", "No Background event exists at this snapshot.")),
-                "background_sphere": state["background_sphere"] or _none("not_selected", "No Background Aspect event exists at this snapshot."),
-                "background_sphere_detail": selected_detail(state["background_sphere"] or _none("not_selected", "No Background Aspect event exists at this snapshot.")),
+                "background_aspect": state["background_aspect"] or _none("not_selected", "No Background Aspect event exists at this snapshot."),
+                "background_aspect_detail": selected_detail(state["background_aspect"] or _none("not_selected", "No Background Aspect event exists at this snapshot.")),
                 "background_talent": state["background_talent"] or _none("not_selected", "No Background Talent event exists at this snapshot."),
                 "background_talent_detail": selected_detail(state["background_talent"] or _none("not_selected", "No Background Talent event exists at this snapshot.")),
                 "origin_insight": state["origin_insight"] or _none("not_selected", "No Origin Insight event exists at this snapshot."),
                 "origin_insight_detail": selected_detail(state["origin_insight"] or _none("not_selected", "No Origin Insight event exists at this snapshot.")),
-                "sect_trial_sphere": sect_trial_sphere_value,
-                "sect_trial_sphere_detail": selected_detail(state["sect_trial_sphere"] or _none("ai_bootstrap_route_selected", "The AI-bootstrap route replaces the sect-trial Aspect event.")),
+                "sect_trial_aspect": sect_trial_aspect_value,
+                "sect_trial_aspect_detail": selected_detail(state["sect_trial_aspect"] or _none("ai_bootstrap_route_selected", "The AI-bootstrap route replaces the sect-trial Aspect event.")),
                 "sect_trial_talent": sect_trial_talent_value,
                 "sect_trial_talent_detail": selected_detail(state["sect_trial_talent"] or _none("ai_bootstrap_route_selected", "The AI-bootstrap route replaces the sect-trial Talent event.")),
-                "ai_bootstrap_sphere": ai_bootstrap_sphere_value,
-                "ai_bootstrap_sphere_detail": selected_detail(state["ai_bootstrap_sphere"] or _none("player_sect_trial_route_selected", "The player sect-trial route replaces the AI-bootstrap Aspect event.")),
+                "ai_bootstrap_aspect": ai_bootstrap_aspect_value,
+                "ai_bootstrap_aspect_detail": selected_detail(state["ai_bootstrap_aspect"] or _none("player_sect_trial_route_selected", "The player sect-trial route replaces the AI-bootstrap Aspect event.")),
                 "ai_bootstrap_talent": ai_bootstrap_talent_value,
                 "ai_bootstrap_talent_detail": selected_detail(state["ai_bootstrap_talent"] or _none("player_sect_trial_route_selected", "The player sect-trial route replaces the AI-bootstrap Talent event.")),
                 "paths": deepcopy(state["paths"]),
@@ -7175,16 +7194,16 @@ class RulesCausalStage2Service:
                 "trained_choice_capacity": {"capacity": cap, "successful_used": int(state["trained_success_cost"].get(str(cl), 0)), "failed_attempts": failures, "remaining": max(0, cap - int(state["trained_success_cost"].get(str(cl), 0))), "source_rule_id": level_event["subject"]["record_id"]},
                 "trained_choices": creation_training_choices,
                 "training_transactions": training,
-                "new_sphere_entitlements": [deepcopy(x) for x in state["new_sphere_entitlements"] if x["character_cl"] == cl],
+                "new_aspect_entitlements": [deepcopy(x) for x in state["new_aspect_entitlements"] if x["character_cl"] == cl],
                 "cultivation_insights_after_level": deepcopy(state["cultivation_insights"]),
                 "cultivation_insight_details": [record_detail(record_id) for record_id in state["cultivation_insights"]],
                 "cultivation_insight_occurrences": deepcopy(state["cultivation_insight_occurrences"]),
-                "automatic_sphere_component_receipts": deepcopy(state["automatic_sphere_component_receipts"]),
-                "automatic_sphere_components": deepcopy(state["automatic_sphere_components"]),
+                "automatic_aspect_component_receipts": deepcopy(state["automatic_aspect_component_receipts"]),
+                "automatic_aspect_components": deepcopy(state["automatic_aspect_components"]),
                 "training_sources_after_level": deepcopy(state["training_sources"]),
                 "training_source_details": [record_detail(record_id) for record_id in state["training_sources"]],
-                "known_spheres_after_level": deepcopy(state["known_spheres"]),
-                "known_sphere_details": [record_detail(record_id) for record_id in state["known_spheres"]],
+                "known_aspects_after_level": deepcopy(state["known_aspects"]),
+                "known_aspect_details": [record_detail(record_id) for record_id in state["known_aspects"]],
                 "known_talents_after_level": deepcopy(state["known_talents"]),
                 "known_talent_details": [record_detail(record_id) for record_id in state["known_talents"]],
                 "recorded_arts_after_level": deepcopy(state["recorded_arts"]),
@@ -7367,18 +7386,18 @@ class RulesCausalStage2Service:
                 scalar_map = {
                     "/background": state.get("background"),
                     "/background_detail": state.get("background"),
-                    "/background_sphere": state.get("background_sphere"),
-                    "/background_sphere_detail": state.get("background_sphere"),
+                    "/background_aspect": state.get("background_aspect"),
+                    "/background_aspect_detail": state.get("background_aspect"),
                     "/background_talent": state.get("background_talent"),
                     "/background_talent_detail": state.get("background_talent"),
                     "/origin_insight": state.get("origin_insight"),
                     "/origin_insight_detail": state.get("origin_insight"),
-                    "/sect_trial_sphere": state.get("sect_trial_sphere"),
-                    "/sect_trial_sphere_detail": state.get("sect_trial_sphere"),
+                    "/sect_trial_aspect": state.get("sect_trial_aspect"),
+                    "/sect_trial_aspect_detail": state.get("sect_trial_aspect"),
                     "/sect_trial_talent": state.get("sect_trial_talent"),
                     "/sect_trial_talent_detail": state.get("sect_trial_talent"),
-                    "/ai_bootstrap_sphere": state.get("ai_bootstrap_sphere"),
-                    "/ai_bootstrap_sphere_detail": state.get("ai_bootstrap_sphere"),
+                    "/ai_bootstrap_aspect": state.get("ai_bootstrap_aspect"),
+                    "/ai_bootstrap_aspect_detail": state.get("ai_bootstrap_aspect"),
                     "/ai_bootstrap_talent": state.get("ai_bootstrap_talent"),
                     "/ai_bootstrap_talent_detail": state.get("ai_bootstrap_talent"),
                 }
@@ -7394,8 +7413,8 @@ class RulesCausalStage2Service:
                     ("/cultivation_insight_details", row["cultivation_insight_details"]),
                     ("/training_sources_after_level", state.get("training_sources", [])),
                     ("/training_source_details", row["training_source_details"]),
-                    ("/known_spheres_after_level", state["known_spheres"]),
-                    ("/known_sphere_details", row["known_sphere_details"]),
+                    ("/known_aspects_after_level", state["known_aspects"]),
+                    ("/known_aspect_details", row["known_aspect_details"]),
                     ("/known_talents_after_level", state["known_talents"]),
                     ("/known_talent_details", row["known_talent_details"]),
                     ("/recorded_arts_after_level", row["recorded_arts_after_level"]),
@@ -7466,14 +7485,14 @@ class RulesCausalStage2Service:
                         return []
                 if relative == "/training_transactions" and not training:
                     return list(current)
-                if relative.startswith("/new_sphere_entitlements/"):
+                if relative.startswith("/new_aspect_entitlements/"):
                     try:
-                        index = int(relative.split("/new_sphere_entitlements/", 1)[1].split("/", 1)[0])
-                        entitlement = row["new_sphere_entitlements"][index]
-                        return [event_by_id.get(entitlement.get("sphere_event_id")), event_by_id.get(entitlement.get("talent_event_id"))]
+                        index = int(relative.split("/new_aspect_entitlements/", 1)[1].split("/", 1)[0])
+                        entitlement = row["new_aspect_entitlements"][index]
+                        return [event_by_id.get(entitlement.get("aspect_event_id")), event_by_id.get(entitlement.get("talent_event_id"))]
                     except (IndexError, KeyError, TypeError, ValueError):
                         return []
-                if relative == "/new_sphere_entitlements" and not row["new_sphere_entitlements"]:
+                if relative == "/new_aspect_entitlements" and not row["new_aspect_entitlements"]:
                     return list(cumulative)
                 if relative.startswith("/forged_techniques_after_level"):
                     typed = next((event for event in reversed(cumulative) if event["advancement"]["kind"] == "typed_none" and event["advancement"]["details"].get("target") == "forged_techniques"), None)
@@ -7688,10 +7707,10 @@ class RulesCausalStage2Service:
                 lines.append("- No training-attempt event occurs at this CL; successful-choice use is zero.")
 
             lines.extend(["", "### New-Aspect Bonus Entitlements", ""])
-            if row["new_sphere_entitlements"]:
-                for entitlement in row["new_sphere_entitlements"]:
+            if row["new_aspect_entitlements"]:
+                for entitlement in row["new_aspect_entitlements"]:
                     lines.append(
-                        f"- Aspect `{entitlement['sphere_record_id']}` from event `{entitlement['sphere_event_id']}`; entitlement `{entitlement['entitlement_id']}`; consumed **{str(entitlement['consumed']).lower()}** by talent `{entitlement['talent_record_id']}` via event `{entitlement['talent_event_id']}`"
+                        f"- Aspect `{entitlement['aspect_record_id']}` from event `{entitlement['aspect_event_id']}`; entitlement `{entitlement['entitlement_id']}`; consumed **{str(entitlement['consumed']).lower()}** by talent `{entitlement['talent_record_id']}` via event `{entitlement['talent_event_id']}`"
                     )
             else:
                 lines.append("- None generated at this CL because no successful new-Aspect training event created an entitlement.")
@@ -7702,12 +7721,12 @@ class RulesCausalStage2Service:
                     "### Background, Origin, and Sect Trial",
                     "",
                     f"- Background: {record_resolution(row['background_detail'])}",
-                    f"- Background Aspect: {record_resolution(row['background_sphere_detail'])}",
+                    f"- Background Aspect: {record_resolution(row['background_aspect_detail'])}",
                     f"- Background Talent: {record_resolution(row['background_talent_detail'])}",
                     f"- Origin Insight: {record_resolution(row['origin_insight_detail'])}",
-                    f"- Sect-trial Aspect: {record_resolution(row['sect_trial_sphere_detail'])}",
+                    f"- Sect-trial Aspect: {record_resolution(row['sect_trial_aspect_detail'])}",
                     f"- Sect-trial level talent: {record_resolution(row['sect_trial_talent_detail'])}",
-                    f"- AI-bootstrap Aspect: {record_resolution(row['ai_bootstrap_sphere_detail'])}",
+                    f"- AI-bootstrap Aspect: {record_resolution(row['ai_bootstrap_aspect_detail'])}",
                     f"- AI-bootstrap free talent: {record_resolution(row['ai_bootstrap_talent_detail'])}",
                     "",
                     "### Path & Subpath",
@@ -7795,7 +7814,7 @@ class RulesCausalStage2Service:
                     "",
                 ]
             )
-            lines.extend(f"- {record_resolution(entry)}" for entry in row["known_sphere_details"])
+            lines.extend(f"- {record_resolution(entry)}" for entry in row["known_aspect_details"])
             lines.extend(["", "### Known Talents", ""])
             lines.extend(f"- {record_resolution(entry)}" for entry in row["known_talent_details"])
 
@@ -7808,7 +7827,7 @@ class RulesCausalStage2Service:
                             f"#### {entry['display_name']}",
                             "",
                             f"- DM-facing line: **{entry['dm_facing_line']}**",
-                            f"- Grammar fields: Aspect(s) **{', '.join(entry['associated_sphere_names'])}**; technique **{entry['technique_name']}**; reproduced component(s) **{', '.join(entry['reproduced_component_names'])}**; published Difficulty **{entry['difficulty']}**",
+                            f"- Grammar fields: Aspect(s) **{', '.join(entry['associated_aspect_names'])}**; technique **{entry['technique_name']}**; reproduced component(s) **{', '.join(entry['reproduced_component_names'])}**; published Difficulty **{entry['difficulty']}**",
                             f"- Recorded Art record: `{entry['record_id']}`",
                             f"- Parent manual: **{entry['parent_manual_name']}** [`{entry['parent_manual_record_id']}`]",
                             f"- Computed learning DC for this acquisition attempt: **{entry['computed_learning_dc']}**",
@@ -7902,19 +7921,7 @@ class RulesCausalStage2Service:
         return "\n".join(lines).rstrip() + "\n"
 
     def _orphaned(self, state: dict[str, Any]) -> list[dict[str, Any]]:
-        ids = set(state["known_spheres"] + state["known_talents"] + state["paths"] + state["subpaths"] + state["cultivation_insights"] + state["equipment"] + state["training_sources"])
-        ids |= {x["record_id"] for x in state["recorded_arts"]}
-        ids |= {
-            value["art_id"]
-            for value in state.get("immortal_arts", [])
-            if isinstance(value, dict) and isinstance(value.get("art_id"), str)
-        }
-        for value in [state.get("background"), state.get("background_sphere"), state.get("background_talent"), state.get("origin_insight"), state.get("sect_trial_sphere"), state.get("sect_trial_talent"), state.get("ai_bootstrap_sphere"), state.get("ai_bootstrap_talent")]:
-            if isinstance(value, str): ids.add(value)
-        for value in [state.get("method"), state.get("foundation")]:
-            if isinstance(value, dict):
-                for key in ("record_id", "expression_record_id"):
-                    if value.get(key): ids.add(value[key])
+        ids = self._present_ids(state)
         return [{"record_id": rid, "code": "FINAL_STATE_ELEMENT_WITHOUT_CAUSAL_EVENT"} for rid in sorted(ids) if rid not in state["record_event_ids"]]
 
     def _persisted_event_integrity(self, conn, project_id: str) -> dict[str, Any]:
@@ -8912,4 +8919,4 @@ class Stage2AdvancementService(LegacyStage2AdvancementService):
         return self.hf1.audit(project_id) if self._has_v3(project_id) else super().audit(project_id)
 
 
-__all__ = ["Stage2AdvancementService", "RulesCausalStage2Service", "_pb", "_ability_modifier"]
+__all__ = ["Stage2AdvancementService", "RulesCausalStage2Service", "_ability_modifier"]

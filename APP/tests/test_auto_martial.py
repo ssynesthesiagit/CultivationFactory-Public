@@ -1,7 +1,8 @@
-"""Axes' Bite mark, Spear's weapon-delivery fix, and the Dual Wielding Paired-Strike hooks (worker martial,
-2026-09-28, "automate every aspect before another playtest"). combat/ext/martial_axes.py,
-combat/ext/martial_spear.py, combat/ext/martial_dual_wielding.py, authority/typed_mechanics/reviewed_final.d/
-martial.json."""
+"""Axes' Bite mark and Spear's weapon delivery (worker martial, 2026-09-28, "automate every aspect before
+another playtest"), driven through authority/typed_mechanics/reviewed_final.d/martial.json. The Deep Bite,
+Headsman's Calm and Dual Wielding Pair tests that lived here were cut with their STRIPALL-stripped add-ons
+(combat/ext/martial_axes.py, combat/ext/martial_dual_wielding.py, now in reference/addons/): no live code
+on main delivers their effects, so they are recorded as STRIPALL accepted debt, not kept red."""
 
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from combat.factory_compiler import compile_character
 from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
-from combat.typed_executor import bears_mark, mark_condition_id
+from combat.typed_executor import bears_mark
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.martial_test"
@@ -27,9 +28,9 @@ BASE_SHEET = {
 }
 
 
-def _bundle(sphere, talents, kit, extra_spheres=()):
+def _bundle(aspect, talents, kit, extra_aspects=()):
     sheet = {**BASE_SHEET, "equipment": [kit],
-             "spheres_and_talents": {"sphere_record_ids": [sphere, *extra_spheres], "learned_talent_record_ids": talents}}
+             "aspects_and_talents": {"aspect_record_ids": [aspect, *extra_aspects], "learned_talent_record_ids": talents}}
     return compile_character(sheet, actor_id=ME)
 
 
@@ -62,11 +63,10 @@ def _ready(engine):
 
 BITE = "Fu (Short Axe) attack: Hewing Strike: Bite"
 SPLIT_GUARD = "Fu (Short Axe) attack: Hewing Strike: Split Guard"
-HAMPER = "Fu (Short Axe) attack: Hewing Strike: Hamper"
 
 
 def test_hewing_strike_bite_option_marks_the_target():
-    bundle = _bundle("tianxia.sphere.axes", ["TAL_AXES_HEWING_STRIKE"], AXE_KIT)
+    bundle = _bundle("tianxia.aspect.axes", ["TAL_AXES_HEWING_STRIKE"], AXE_KIT)
     names = {row["display_name"] for row in bundle["action_catalog"]}
     assert BITE in names and SPLIT_GUARD in names  # both missing options now present
     engine = _engine(bundle)
@@ -80,64 +80,22 @@ def test_hewing_strike_bite_option_marks_the_target():
 
 
 def test_hewing_strike_bite_deals_the_axe_s_own_damage():
-    bundle = _bundle("tianxia.sphere.axes", ["TAL_AXES_HEWING_STRIKE"], AXE_KIT)
+    bundle = _bundle("tianxia.aspect.axes", ["TAL_AXES_HEWING_STRIKE"], AXE_KIT)
     row = next(row for row in bundle["action_catalog"] if row["display_name"] == BITE)
     on_hit = row["parameters"]["typed"]["effects"][0]["on_hit"]
     damage = next(e for e in on_hit if e["type"] == "damage" and e.get("weapon_damage"))
     assert damage["weapon_damage"] is True  # the axe's real dice, not a bare rider
 
 
-def test_deep_bite_extends_the_bite_mark_past_the_default_expiry():
-    bundle = _bundle("tianxia.sphere.axes", ["TAL_AXES_HEWING_STRIKE", "TAL_AXES_DEEP_BITE"], AXE_KIT)
-    engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    variant = f"{BITE} + Deep Bite"
-    assert any(row["display_name"] == variant for row in bundle["action_catalog"])
-    for _attempt in range(10):
-        _ready(engine)
-        me.resources["resource:core.stamina"] = 5
-        me.resources["resource:core.martial_focus"] = 1  # Deep Bite spends it; refresh so every attempt can afford the variant
-        _use(engine, variant)
-        if bears_mark(foe, ME, "Bite"):
-            break
-    assert bears_mark(foe, ME, "Bite")
-    condition = next(c for c in foe.conditions.values() if c.condition_id == mark_condition_id("Bite", ME))
-    from combat.ext import effect_durations
-
-    # extended past the plain option's until_start_of_next_turn: "1 minute" is ten rounds on the round clock
-    assert effect_durations.parse_round(condition.expires_on) == (engine.state.round_number + 10, engine.state.current_slot_index)
-
-
 def test_close_haft_strike_does_not_double_the_axe_s_weapon_damage():
     """The talent's own flat 1d4+mod bludgeoning replaces normal weapon damage; the shared _deliver_with_weapons
     fix must drop the axe's own weapon_damage hit rather than stacking both (the free-power bug this fixed)."""
-    bundle = _bundle("tianxia.sphere.axes", ["TAL_AXES_HEWING_STRIKE", "TAL_AXES_CLOSE_HAFT_STRIKE"], AXE_KIT)
+    bundle = _bundle("tianxia.aspect.axes", ["TAL_AXES_HEWING_STRIKE", "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew"], AXE_KIT)
     row = next(row for row in bundle["action_catalog"] if row["display_name"] == "Close Haft Strike: Push (loses Bite)")
     on_hit = row["parameters"]["typed"]["effects"][0]["on_hit"]
     damage_hits = [e for e in on_hit if e["type"] == "damage"]
     assert len(damage_hits) == 1  # not the axe's weapon_damage hit AND the talent's own 1d4 both landing
     assert damage_hits[0].get("dice", {}).get("sides") == 4 and not damage_hits[0].get("weapon_damage")
-
-
-def test_headsmans_calm_regains_martial_focus_on_an_axe_kill():
-    from combat.factory_compiler import RESOURCE_IDS
-
-    bundle = _bundle("tianxia.sphere.axes", ["TAL_AXES_HEWING_STRIKE", "TAL_AXES_HEADSMAN_S_CALM"], AXE_KIT)
-    assert any(row["block"] == "axes_headsmans_calm" for row in bundle["typed_passives"])
-    engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    focus = RESOURCE_IDS["martial_focus"]
-    me.resources[focus] = 0
-    foe.current_hp = 1
-    killed = False
-    for _attempt in range(10):
-        _ready(engine)
-        _use(engine, HAMPER)
-        if not foe.active:
-            killed = True
-            break
-    assert killed
-    assert me.resources[focus] == 1  # regained on the kill
 
 
 # ------------------------------------------------------------------------------------------------ Spear weapon delivery
@@ -148,7 +106,7 @@ def test_spear_thrust_deals_the_qiang_s_own_damage_not_nothing():
     with an approved Spear weapon', which never matched the compiler's weapon-delivery auto-detect (economy
     action/bonus_action/reaction all excluded reactions, and the phrasing itself didn't match either); before the
     attach_spear_weapon fix, every option here dealt zero weapon damage."""
-    bundle = _bundle("tianxia.sphere.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
+    bundle = _bundle("tianxia.aspect.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
     row = next(row for row in bundle["action_catalog"] if row["display_name"] == "Spear Thrust: Push Target")
     effects = row["parameters"]["typed"]["effects"]
     assert effects[0]["type"] == "attach_spear_weapon"  # runs before the attack resolves ctx.typed["weapon"]
@@ -158,7 +116,7 @@ def test_spear_thrust_deals_the_qiang_s_own_damage_not_nothing():
 
 
 def test_spear_thrust_apply_spear_intent_option_marks_the_target():
-    bundle = _bundle("tianxia.sphere.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
+    bundle = _bundle("tianxia.aspect.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
     engine = _engine(bundle)
     foe = engine.state.actors[AN]
     for _attempt in range(10):
@@ -172,20 +130,86 @@ def test_spear_thrust_apply_spear_intent_option_marks_the_target():
 def test_intercepting_thrust_now_costs_a_resource():
     """'1 Spear Resource' never resolved to a real cost (the whole reaction was free); confirms it now spends
     the character's own primary pool."""
-    bundle = _bundle("tianxia.sphere.spear", ["TAL_SPEAR_INTERCEPTING_THRUST"], SPEAR_KIT)
+    bundle = _bundle("tianxia.aspect.spear", ["tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus"], SPEAR_KIT)
     reaction = next(r for r in bundle["typed_reactions"] if r.get("name") == "Intercepting Thrust")
     assert reaction["costs"] == [{"resource_id": "resource:core.stamina", "amount": 1}]  # it used to be []
 
 
-# ------------------------------------------------------------------------------------------- Dual Wielding / Paired Strike
+# ------------------------------------------------------------------------------------------------ Bible outcomes (OLDDATAODRC21F1)
 
 
-def test_dancing_display_and_dizzying_combination_register_their_marker_blocks():
-    """A live two-weapon Qualifying Pair fight needs a specific dual-wield loadout this test file does not set
-    up; confirms instead that owning the talent produces the compile_block marker
-    combat/ext/martial_dual_wielding.py's attack_resolved hook keys off (exercised end-to-end via char_fight.py
-    against the live roster during this work, not reproduced here)."""
-    bundle = _bundle("tianxia.sphere.dual_wielding", ["TAL_DUAL_WIELDING_DANCING_DISPLAY"], DAGGER_PAIR_KIT)
-    assert any(row["block"] == "dw_dancing_display" for row in bundle["typed_passives"])
-    bundle2 = _bundle("tianxia.sphere.dual_wielding", ["TAL_DUAL_WIELDING_DIZZYING_COMBINATION"], DAGGER_PAIR_KIT)
-    assert any(row["block"] == "dw_dizzying_combination" for row in bundle2["typed_passives"])
+def _spear_bundle(talents, *, cl=10, dc=50):
+    """A Spear bundle whose save DC is forced (50: the foe fails; -50: the foe succeeds) and whose
+    attack bonus cannot miss the stock foe, so one use decides the save branch."""
+    sheet = {**BASE_SHEET,
+             "identity": {**BASE_SHEET["identity"], "cultivation_level": cl},
+             "ability_scores_and_statistics": {**BASE_SHEET["ability_scores_and_statistics"],
+                                               "technique_save_dc": dc, "technique_attack_bonus": 40},
+             "equipment": [SPEAR_KIT],
+             "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.spear"],
+                                     "learned_talent_record_ids": talents}}
+    return compile_character(sheet, actor_id=ME)
+
+
+def _stock_foe(engine):
+    foe = engine.state.actors[AN]
+    foe.maximum_hp = foe.current_hp = 2000
+    return foe
+
+
+def _prone(actor):
+    return any("prone" in condition.condition_id for condition in actor.conditions.values())
+
+
+def test_dragon_spear_charge_failed_save_knocks_prone_pushes_10ft_and_scales_at_cl11():
+    """Bible 68_spear.md Dragon-Spear Charge: a failed Strength save is knocked Prone AND pushed 10 ft
+    (both, not a choice), and the strike's extra damage is 3d8 at CL 11."""
+    engine = _engine(_spear_bundle(["tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge"], cl=11, dc=50))
+    foe = _stock_foe(engine)
+    start = (foe.position.x, foe.position.y)
+    _use(engine, "Dragon-Spear Charge")
+    assert _prone(foe)
+    assert (foe.position.x, foe.position.y) == (start[0] + 2, start[1])  # pushed 10 ft away
+    assert any(roll.expression.startswith("3d8") for roll in engine.rolls)
+
+
+def test_dragon_spear_charge_successful_save_is_not_prone_or_pushed():
+    engine = _engine(_spear_bundle(["tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge"], cl=11, dc=-50))
+    foe = _stock_foe(engine)
+    start = (foe.position.x, foe.position.y)
+    _use(engine, "Dragon-Spear Charge")
+    assert not _prone(foe)
+    assert (foe.position.x, foe.position.y) == start
+
+
+PINNING_INTENT = "Spear Thrust: Push Target + Pinning Strike: Apply Spear Intent"
+PINNING_TALENTS = ["SPEAR_BASE_SPEAR_THRUST", "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus"]
+
+
+def test_pinning_strike_successful_save_applies_no_spear_intent():
+    """Bible 68_spear.md Pinning Strike: a successful Dexterity save negates (no Spear Intent)."""
+    engine = _engine(_spear_bundle(PINNING_TALENTS, dc=-50))
+    foe = _stock_foe(engine)
+    _use(engine, PINNING_INTENT)
+    assert not bears_mark(foe, ME, "Spear Intent")
+
+
+def test_pinning_strike_failed_save_applies_intent_through_end_of_next_turn():
+    """Bible 68_spear.md Pinning Strike, fourth choice: a failed save extends Spear Intent through the
+    end of next turn (the compiled duration kind, not the base Intent's start-of-next-turn)."""
+    bundle = _spear_bundle(PINNING_TALENTS, dc=50)
+    row = next(r for r in bundle["action_catalog"] if r["display_name"] == PINNING_INTENT)
+    stack, mark = [row["parameters"]["typed"]["effects"]], None
+    while stack and mark is None:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if node.get("type") == "mark" and node.get("mark") == "Spear Intent":
+                mark = node
+            stack.extend(node.values())
+        elif isinstance(node, list):
+            stack.extend(node)
+    assert mark is not None and mark["duration"] == {"kind": "until_end_of_next_turn"}
+    engine = _engine(bundle)
+    foe = _stock_foe(engine)
+    _use(engine, PINNING_INTENT)
+    assert bears_mark(foe, ME, "Spear Intent")

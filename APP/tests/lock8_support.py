@@ -52,6 +52,12 @@ def held(actor, name):
 def payloads(events, kind):
     return [e.payload or {} for e in events if e.event_type == kind]
 
+
+def mech(key):
+    import json
+    from combat import factory_compiler
+    return json.loads(factory_compiler.TYPED_AUTHORITY.read_bytes())["mechanics"][key]
+
 def ctx_of(engine, user_id, target_id, source, *, dc=16, pb=4, cl=15):
     """A typed context of ``source`` (a compiled action of ``user_id``) aimed at ``target_id``."""
     user, target = engine.state.actors[user_id], engine.state.actors[target_id]

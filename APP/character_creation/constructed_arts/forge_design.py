@@ -11,7 +11,7 @@ POLICY = "single_resolution_v1"
 BRANCHES = ("on_hit", "on_fail", "on_success", "effects", "then")
 SEVERE = {"stunned", "paralyzed", "incapacitated"}
 GATES = {"attack", "save", "check", "ability_check", "skill_check", "contest", "contest_against",
-         "check_against", "sphere_check", "scoundrel_check", "sect_check", "unmaking_object_check", "roll_die"}
+         "check_against", "aspect_check", "scoundrel_check", "sect_check", "unmaking_object_check", "roll_die"}
 # Fields an ordinary save wrapper may carry. A nested save that repeats its
 # enclosing save's ability, DC and scope folds into one roll; any other field
 # (e.g. requires_mark) is a source-specific contract that must be preserved, so

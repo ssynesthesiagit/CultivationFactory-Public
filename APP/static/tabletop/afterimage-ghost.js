@@ -1,4 +1,4 @@
-// Afterimage map art (owner 2026-10-18: "some better art than the little white square").
+// Afterimage map art.
 // An Afterimage is a TEMPORARY_IMAGE map marker left by movement (combat/ext/motion_status.py). The table sends its
 // owner-neutral row only, so this art is generic on purpose: one translucent humanoid ghost for every Afterimage,
 // whoever left it. It never shows the owner's likeness, HP or name plate. Used by object-presentation.js (which marks

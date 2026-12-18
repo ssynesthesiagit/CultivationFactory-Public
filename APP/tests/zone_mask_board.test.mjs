@@ -54,7 +54,7 @@ for (const material of ['darkness', 'haze', 'smoke', 'fog', 'fire', 'bamboo', 's
       board.setZones([{zone_id: 'mask-test', active: true,
         source_definition_id: material === 'bamboo' ? 'system:battlefield.terrain' : 'action:test',
         owner_id: 'map', affected_cells: cells.map(([x, y]) => ({x, y})),
-        trigger_profile: {kind: 'TYPED', name: 'Test area', shape: material === 'bamboo' ? 'painted' : 'sphere',
+        trigger_profile: {kind: 'TYPED', name: 'Test area', shape: material === 'bamboo' ? 'painted' : 'aspect',
           ...(wall ? {wall: {blocks_movement: true, blocks_sight: true}} : {}),
           visual: {material, darkness: material === 'darkness', wall,
             ...(['haze', 'smoke', 'fog'].includes(material) ? {obscured: 'heavy'} : {})}},
@@ -95,3 +95,50 @@ for (const material of ['darkness', 'haze', 'smoke', 'fog', 'fire', 'bamboo', 's
     }
   });
 }
+
+test('floor blend: the soft neighbourhood is blurred once, never per cell, and a diagonal artificial square stays punched out', () => {
+  const globals = ['document', 'window', 'history', 'localStorage', 'location', 'confirm',
+    'requestAnimationFrame', 'cancelAnimationFrame', 'setInterval', 'setTimeout'];
+  const previous = globals.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
+  const doc = installDOM('<html><body><div id="v"></div></body></html>');
+  const calls = [];
+  const create = doc.createElement.bind(doc);
+  doc.createElement = tag => {
+    const node = create(tag);
+    if (tag === 'canvas') {
+      const context = node.getContext('2d'), savedFilters = [];
+      const record = name => (...args) => calls.push({name, args, filter: String(context.filter ?? ''), comp: context.globalCompositeOperation});
+      context.save = () => savedFilters.push(context.filter);
+      context.restore = () => {context.filter = savedFilters.pop();};
+      for (const name of ['fillRect', 'drawImage', 'rect', 'beginPath']) context[name] = record(name);
+      node.getContext = () => context;
+    }
+    return node;
+  };
+  try {
+    const board = createBoard(doc.getElementById('v'));
+    const before = calls.length;
+    // Grass background, a 2x2 sand patch (both natural: soft feathered seams) and one marble square
+    // touching the patch only at the corner (4, 4), inside the blend neighbourhood.
+    board.setMap({width: 8, height: 8, background: {style: 'grass', seed: 1}, display: {blend: 1},
+      walls: [], trees: [], cells: {},
+      floors: [{style: 'sand', cells: [[2, 2], [3, 2], [2, 3], [3, 3]]}, {style: 'marble', cells: [[4, 4]]}]});
+    const scoped = calls.slice(before), blurred = call => call.filter.includes('blur');
+    assert.equal(scoped.filter(c => c.name === 'fillRect' && blurred(c)).length, 0,
+      'no cell mask is filled through the blur filter (each one re-blurred the whole neighbourhood)');
+    assert.equal(scoped.filter(c => c.name === 'drawImage' && blurred(c)).length, 1,
+      'the combined mask is blurred exactly once');
+    assert.equal(scoped.filter(c => c.name === 'drawImage' && c.comp === 'source-in').length, 1,
+      'the patch is masked by source-in exactly once');
+    // 8x8 squares paint at 36 px per square; the sand neighbourhood starts at px (40, 40), so the
+    // diagonal marble square's punched footprint is (4*36-40, 4*36-40, 36, 36).
+    const punches = scoped.filter(c => c.name === 'fillRect' && c.comp === 'destination-out');
+    assert.deepEqual(punches.map(c => c.args), [[104, 104, 36, 36]],
+      'only the diagonal artificial square is punched out of the blend');
+  } finally {
+    for (const [key, descriptor] of previous) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete globalThis[key];
+    }
+  }
+});

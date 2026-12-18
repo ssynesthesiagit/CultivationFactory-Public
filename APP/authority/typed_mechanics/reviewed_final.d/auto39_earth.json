@@ -1,0 +1,67 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_EARTH_WEIGHT_SEAL_STRIKE": {
+   "text_sha256": "e903f70cf7629461b61f6ee41b2dc67a75ac549b29af2cef986805500c3af343",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "modifier": null,
+   "effects": [
+    {
+     "type": "rider",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:56",
+     "origin": "reviewed"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method": {
+   "text_sha256": "ddbb1af2d412430f7559d2ae5d0ab3cb909d9635d8614667a1011a32b39eff14",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "modifier": null,
+   "effects": [
+    {
+     "type": "rider",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:82"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers": {
+   "text_sha256": "d751d15b3c09e971d95ac87e4b7fce1be79344a77175e6a3a52e533db68ba710",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "modifier": null,
+   "effects": [
+    {
+     "type": "rider",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:112"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

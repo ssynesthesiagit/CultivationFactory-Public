@@ -1,0 +1,16 @@
+{
+  "application_source": {
+    "file_count": 914,
+    "source_tree_commitment_sha256": "db94a9d469f8b2418eb996184d8ca904d51856c6aeed61c6f00f78876e2633eb",
+    "total_bytes": 181795302
+  },
+  "branch": "work/gm-sheet-prime-agent",
+  "catalog": {
+    "canonical_aspects": 85,
+    "canonical_talents": 2985,
+    "memberships": 2985,
+    "registry_commitment_sha256": "914baaef5bd2bc646f25fd85bf32cc1f2a1f37c442836569bd2cdf02f593317b"
+  },
+  "repository": "ssynesthesiagit/CultivationFactory-Public",
+  "schema": "CultivationFactory.PublicSourceBaseline.v1"
+}

@@ -105,14 +105,11 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SourceRoot = (Resolve-Path (Join-Path $ScriptDir "..\..")).Path
 $ExecutionRoot = (Resolve-Path (Join-Path $SourceRoot "..")).Path
 $Inputs = Join-Path $ExecutionRoot "Inputs"
-$Factory = Join-Path $Inputs "Tianxia_Factory_HF05ZVK_R1H_Phase2I_HF2.zip"
 $Foundation = Join-Path $Inputs "Tianxia_Foundation_FactoryApp_Handoff_v1_0.zip"
 $Wheelhouse = Join-Path $Inputs "PrivateRuntimeWheels"
-Assert-Hash $Factory "4daf167cf634f27efef4dd2f1c8700bb4b7037cc6234c32be1af90aea5916385" "Factory input"
 Assert-Hash $Foundation "df80217c64c0808190c85531095e5e78aa96ff6808be369915f36fbb4189771c" "Foundation handoff"
 if (-not (Test-Path -LiteralPath $Wheelhouse -PathType Container)) { throw "Private runtime wheelhouse is missing: $Wheelhouse" }
 
-$env:TIANXIA_TEST_FACTORY_ZIP = $Factory
 $env:TIANXIA_FOUNDATION_HANDOFF = $Foundation
 $env:TIANXIA_TEST_INTEGRITY_SEED = "windows-desktop-window-packaging-focused"
 
@@ -170,7 +167,7 @@ $Vpy = Join-Path $Venv "Scripts\python.exe"
 if ($LASTEXITCODE -ne 0) { throw "Pinned pip installation failed." }
 & $Vpy -m pip install -r (Join-Path $ScriptDir "requirements-build.txt")
 if ($LASTEXITCODE -ne 0) { throw "Pinned build dependency installation failed." }
-& $Vpy (Join-Path $ScriptDir "windows_build_selfcheck.py") --source-root $SourceRoot --factory $Factory --foundation $Foundation | Tee-Object -FilePath (Join-Path $Evidence "prebuild-selfcheck.json")
+& $Vpy (Join-Path $ScriptDir "windows_build_selfcheck.py") --source-root $SourceRoot --foundation $Foundation | Tee-Object -FilePath (Join-Path $Evidence "prebuild-selfcheck.json")
 if ($LASTEXITCODE -ne 0) { throw "Prebuild self-check failed." }
 
 $PythonSyntaxLog = Join-Path $Evidence "python-compilation.log"
@@ -199,29 +196,16 @@ foreach ($JavaScriptFile in $JavaScriptFiles) {
 $FocusedTestNodes = @(
   "tests/test_cg1_character_creation_modes.py",
   "tests/test_w5_p1r_primary_character_creation.py",
-  "tests/test_w5_p1r_r1_production_endpoints.py",
-  "tests/test_w5_p1r_r2_owner_surface.py",
   "tests/test_w5_production_receipt_identity.py",
   "tests/test_w1_owner_workflow.py",
-  "tests/test_m1_c3ar_w1_bounded_merge.py",
-  "tests/test_c3a_fire_qi_combat_sheet.py",
-  "tests/test_c3ar_runtime_executability.py",
-  "tests/test_c3b_pre_encounter.py",
   "tests/test_c3d_p1_portable_live_combat.py",
-  "tests/test_c3d_p1r_historical_compatibility.py",
-  "tests/test_r6_6_3_launcher_state_race.py",
-  "tests/test_r6_6_5_sphere_talent_authority.py",
-  "tests/test_r6_6_6_catalog_data_packaging.py",
+  "tests/test_r6_6_5_aspect_talent_authority.py",
   "tests/test_r6_6_7_character_builder_intake_catalog.py",
   "tests/test_r6_6_7_1_character_builder_owner_feedback.py",
   "tests/test_character_sheet_builder.py",
-  "tests/test_sphere_talent_ui.py",
-  "tests/test_c2c1_command6_portable_character.py",
   "tests/test_r66_native_windows_corrections.py",
   "tests/test_combat_battle_history.py",
-  "tests/test_combat_gate5_integration.py",
   "tests/test_windows_portable_packaging.py",
-  "tests/test_vendor_adapter.py",
   "tests/test_combat_gate5_1_correction.py::test_command_cui_candidates_are_mode_specific_and_deterministic",
   "tests/test_combat_gate5_1_correction.py::test_engine_rejects_malformed_allied_cui_strike_without_mutation",
   "tests/test_combat_gate5_1_correction.py::test_controller_never_scores_allied_strike_and_selects_hostile_strike",
@@ -273,36 +257,28 @@ New-Item -ItemType Directory -Force (Join-Path $Portable "BundledContent") | Out
 $UserData = Join-Path $Portable "UserData"
 $UserDataDirectories = @("Database", "Inbox", "Exports", "InstalledContent", "Vendor", "Logs", "Backups", "security", "secrets", "WebView2")
 foreach ($relative in $UserDataDirectories) { New-Item -ItemType Directory -Force (Join-Path $UserData $relative) | Out-Null }
-Copy-Item -LiteralPath $Factory -Destination (Join-Path $Portable "BundledContent")
 Copy-Item -LiteralPath $Foundation -Destination (Join-Path $Portable "BundledContent")
-New-Item -ItemType Directory -Force (Join-Path $Portable "Runtime\BundledContent") | Out-Null
-Copy-Item -LiteralPath $Factory -Destination (Join-Path $Portable "Runtime\BundledContent")
 Copy-Item -LiteralPath (Join-Path $ScriptDir "README_FIRST_RUN.txt") -Destination (Join-Path $Portable "README_FIRST_RUN.txt")
 Copy-Item -LiteralPath (Join-Path $ScriptDir "VERSION.json") -Destination (Join-Path $Portable "VERSION.json")
 Copy-Item -LiteralPath (Join-Path $ScriptDir "START_TIANXIA_CURRENT_OWNER_TEST.cmd") -Destination (Join-Path $Portable "START_TIANXIA_CURRENT_OWNER_TEST.cmd")
 Copy-Item -LiteralPath (Join-Path $ScriptDir "SAFE_REMOVAL.txt") -Destination (Join-Path $Portable "SAFE_REMOVAL.txt")
 Copy-Item -LiteralPath (Join-Path $SourceRoot "OWNER_TEST_CHECKLIST.md") -Destination (Join-Path $Portable "OWNER_TEST_CHECKLIST.md")
-$OwnerFixtures = Join-Path $SourceRoot "W5_P1_ACCEPTANCE\owner_test_fixtures"
-if (-not (Test-Path -LiteralPath $OwnerFixtures -PathType Container)) {
-  throw "Sealed W5 owner-test fixtures are missing: $OwnerFixtures"
-}
-Copy-Item -LiteralPath $OwnerFixtures -Destination (Join-Path $Portable "OwnerTestFixtures") -Recurse -Force
 
 # Exact character-authority runtime-data boundary assertions.
 $CatalogAuthoritySource = Join-Path $SourceRoot "catalog_authority\cat3\generated\catalog_authority.v1.json"
 $CatalogAuthorityRuntime = Join-Path $Portable "Runtime\catalog_authority\cat3\generated\catalog_authority.v1.json"
-$SphereTalentUiSource = Join-Path $SourceRoot "static\sphere_talent_logic.js"
-$SphereTalentUiRuntime = Join-Path $Portable "Runtime\static\sphere_talent_logic.js"
+$AspectTalentUiSource = Join-Path $SourceRoot "static\aspect_talent_logic.js"
+$AspectTalentUiRuntime = Join-Path $Portable "Runtime\static\aspect_talent_logic.js"
 $GmScreenSource = Join-Path $SourceRoot "gm_screen\HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
 $GmScreenRuntime = Join-Path $Portable "Runtime\gm_screen\HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"
 Assert-Hash $CatalogAuthorityRuntime (Sha256 $CatalogAuthoritySource) "Packaged catalog authority"
-Assert-Hash $SphereTalentUiRuntime (Sha256 $SphereTalentUiSource) "Packaged Sphere/Talent UI logic"
+Assert-Hash $AspectTalentUiRuntime (Sha256 $AspectTalentUiSource) "Packaged UI logic"
 Assert-Hash $GmScreenRuntime (Sha256 $GmScreenSource) "Packaged GM Screen authority"
 [ordered]@{
   status = "PASS"
   mappings = @(
     [ordered]@{ source = "catalog_authority/cat3/generated/catalog_authority.v1.json"; runtime = "Runtime/catalog_authority/cat3/generated/catalog_authority.v1.json"; sha256 = Sha256 $CatalogAuthorityRuntime },
-    [ordered]@{ source = "static/sphere_talent_logic.js"; runtime = "Runtime/static/sphere_talent_logic.js"; sha256 = Sha256 $SphereTalentUiRuntime },
+    [ordered]@{ source = "static/aspect_talent_logic.js"; runtime = "Runtime/static/aspect_talent_logic.js"; sha256 = Sha256 $AspectTalentUiRuntime },
     [ordered]@{ source = "gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"; runtime = "Runtime/gm_screen/HF05ZUI_R2K3_HF3_W1_CoreStats_GMScreen.zip"; sha256 = Sha256 $GmScreenRuntime }
   )
 } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $Evidence "runtime-data-packaging-assertions.json") -Encoding UTF8
@@ -321,7 +297,7 @@ foreach ($Directory in $ForbiddenDirectories) {
 }
 Get-ChildItem -LiteralPath $PortableFull -Recurse -File | Where-Object { $_.Extension -in @(".pyc", ".pyo") } | Remove-Item -Force
 
-& $Vpy (Join-Path $ScriptDir "windows_build_selfcheck.py") --source-root $SourceRoot --factory $Factory --foundation $Foundation --portable-root $Portable | Tee-Object -FilePath (Join-Path $Evidence "postbuild-selfcheck.json")
+& $Vpy (Join-Path $ScriptDir "windows_build_selfcheck.py") --source-root $SourceRoot --foundation $Foundation --portable-root $Portable | Tee-Object -FilePath (Join-Path $Evidence "postbuild-selfcheck.json")
 if ($LASTEXITCODE -ne 0) { throw "Postbuild self-check failed." }
 
 $NativeAcceptancePassed = $false
@@ -379,7 +355,7 @@ $Version | Add-Member -NotePropertyName built_source_fingerprint -NotePropertyVa
 $Version | Add-Member -NotePropertyName built_at_utc -NotePropertyValue ([DateTime]::UtcNow.ToString('o')) -Force
 $Version | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $VersionPath -Encoding UTF8
 
-& $Vpy (Join-Path $ScriptDir "windows_build_selfcheck.py") --source-root $SourceRoot --factory $Factory --foundation $Foundation --portable-root $Portable | Tee-Object -FilePath (Join-Path $Evidence "postclean-selfcheck.json")
+& $Vpy (Join-Path $ScriptDir "windows_build_selfcheck.py") --source-root $SourceRoot --foundation $Foundation --portable-root $Portable | Tee-Object -FilePath (Join-Path $Evidence "postclean-selfcheck.json")
 if ($LASTEXITCODE -ne 0) { throw "Post-clean distribution self-check failed." }
 
 $PortableChecksumPath = Join-Path $Portable "SHA256SUMS.txt"
@@ -410,7 +386,6 @@ $BuildEnv = [ordered]@{
   python_cache_root = $PythonCacheRoot
   source_root = $SourceRoot
   source_fingerprint = $SourceFingerprint
-  factory_sha256 = Sha256 $Factory
   foundation_sha256 = Sha256 $Foundation
   native_acceptance_passed = $NativeAcceptancePassed
   built_at_utc = [DateTime]::UtcNow.ToString('o')

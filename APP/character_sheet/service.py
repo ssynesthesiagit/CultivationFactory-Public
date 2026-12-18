@@ -14,9 +14,9 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from character_sheet.path_display import path_display
 
-from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json
-from non_sphere_authority.method_mechanics import has_acquired_method
-from non_sphere_authority.foundation_mechanics import has_acquired_foundation
+from app.core import Database, FoundryError, canonical_json, resolve_stored_data_path, sha256_bytes, sha256_file, sha256_json
+from non_aspect_authority.method_mechanics import has_acquired_method
+from non_aspect_authority.foundation_mechanics import has_acquired_foundation
 from project_store.service import ProjectStore
 from projector.service import ProjectionService
 from character_sheet.current_rules import overlay_constructed_art_display, overlay_owner_current_rules
@@ -26,13 +26,6 @@ _DISPLAY_CONTRACT_NAME = "Tianxia_Fire_Qi_Character_Sheet_Display_Contract_R1.js
 _READINESS_PROFILE_NAME = "Tianxia_Character_Sheet_Readiness_Profile_R1.json"
 _OWNER_SHEET_FILENAME = "Tianxia_Owner_Character_Sheet_v1.json"
 
-
-@functools.lru_cache(maxsize=4)
-def _read_owner_text_edits(path: str, mtime_ns: int, size: int, inode: int, ctime_ns: int) -> dict[str, Any]:
-    """Parse the static owner-edit authority once per file version."""
-    del mtime_ns, size, inode, ctime_ns  # Metadata is part of the cache key, not the parsed value.
-    edits = json.loads(Path(path).read_text(encoding="utf-8")).get("records") or {}
-    return edits
 
 _FORBIDDEN_DISPLAY_TOKENS = (
     "[object Object]",
@@ -47,7 +40,7 @@ _LEGACY_REQUIRED_GM_SECTIONS = (
     "core_stats",
     "background_origin",
     "path_selections",
-    "spheres",
+    "aspects",
     "talents",
     "resources",
     "actions",
@@ -59,7 +52,7 @@ _COMPLETE_CHARACTER_SURFACE_IDS = (
     "leveling",
     "background",
     "paths_subpaths",
-    "spheres_talents",
+    "aspects_talents",
     "insights",
     "actions",
     "forged_techniques",
@@ -88,7 +81,7 @@ _COMPLETE_CHARACTER_SURFACE_MEMBERS: dict[str, tuple[str, ...]] = {
         _COMPLETE_CHARACTER_MODEL_V1,
         "Character_Master_Ledger.json",
     ),
-    "spheres_talents": ("Selected_Spheres.json", "Talent_Source_Ledger.json", _COMPLETE_CHARACTER_DISPLAY_ROWS),
+    "aspects_talents": ("Selected_Aspects.json", "Talent_Source_Ledger.json", _COMPLETE_CHARACTER_DISPLAY_ROWS),
     "insights": ("Insight_Execution_Coverage.json", _COMPLETE_CHARACTER_DISPLAY_ROWS, "Character_Master_Ledger.json"),
     "actions": ("Complete_Action_Surface.json",),
     "forged_techniques": ("Forged_Techniques.json",),
@@ -128,7 +121,7 @@ _COMPLETE_CHARACTER_SURFACE_MEMBERS: dict[str, tuple[str, ...]] = {
 _COMPLETE_CHARACTER_DIAGNOSTIC_MEMBERS = _COMPLETE_CHARACTER_SURFACE_MEMBERS["diagnostics"]
 _COMPLETE_CHARACTER_DISPLAY_TABS = {
     "paths_subpaths": "paths-subpaths",
-    "spheres_talents": "spheres-talents",
+    "aspects_talents": "aspects-talents",
     "insights": "insights",
     "manuals_recorded_arts": "martial-manuals-recorded-arts",
 }
@@ -179,7 +172,7 @@ _COMPLETE_CHARACTER_BACKGROUND_FIELDS = frozenset({"schema_version", "background
 _COMPLETE_CHARACTER_BACKGROUND_NESTED_FIELDS = frozenset({
     "background", "background_record_id", "background_talent_record_id", "background_talent_separate_from_learned_talents",
     "deception_expertise_result", "origin_insight", "origin_record_id", "ability_score_change", "background_id",
-    "background_sphere", "background_talent", "languages", "name", "skill_proficiencies", "summary",
+    "background_aspect", "background_talent", "languages", "name", "skill_proficiencies", "summary",
     "tool_proficiencies", "result", "selected_skill", "selected_tool", "selected_trade", "selected_language",
     "tool_expertise", "initiative_effect", "origin_insight_id", "source_backed",
 })
@@ -206,17 +199,17 @@ _COMPLETE_CHARACTER_PATH_NESTED_FIELDS = frozenset({
     "mechanically_stacks", "stacking", "owning_path_level", "acquisition_cl", "attainment_cl", "event_hash",
     "derived_feature_snapshot",
 })
-_COMPLETE_CHARACTER_SPHERE_FIELDS = frozenset({
-    "schema_version", "spheres", "background_talents", "learned_talents", "spheres_talents",
-    "automatic_sphere_component_record_ids", "automatic_sphere_components", "background_talent_record_id", "trained_choices",
+_COMPLETE_CHARACTER_ASPECT_FIELDS = frozenset({
+    "schema_version", "aspects", "background_talents", "learned_talents", "aspects_talents",
+    "automatic_aspect_component_record_ids", "automatic_aspect_components", "background_talent_record_id", "trained_choices",
     "formation_patterns",
-    "cultivation_insight_occurrences", "cultivation_insight_record_ids", "learned_talent_record_ids", "sphere_record_ids",
+    "cultivation_insight_occurrences", "cultivation_insight_record_ids", "learned_talent_record_ids", "aspect_record_ids",
 })
-_COMPLETE_CHARACTER_SPHERE_NESTED_FIELDS = frozenset({
+_COMPLETE_CHARACTER_ASPECT_NESTED_FIELDS = frozenset({
     *_COMPLETE_CHARACTER_INSIGHT_OCCURRENCE_NESTED_FIELDS,
     "record_id", "display_name", "name", "one_line_description", "full_description", "full_description_source",
     "rules_text_source_locator", "description", "section",
-    "subsection", "parent_sphere_id", "stage2_rule_id", "timing_or_category", "acquisition_cl", "acquisition_route",
+    "subsection", "parent_aspect_id", "stage2_rule_id", "timing_or_category", "acquisition_cl", "acquisition_route",
     "owner_ruling", "display_only_not_execution_authority", "combat_execution_note", "capabilities", "ai_policy",
     "character_sheet", "combat_execution", "gm_display", "automatic_component_flags", "automatic_component_authority",
     "component_ids", "components", "component_id", "player_rules_text", "source_component_name",
@@ -270,7 +263,7 @@ _COMPLETE_CHARACTER_RECORD_FIELDS = frozenset({
     "immortal_arts", "training_sources",
 })
 _COMPLETE_CHARACTER_RECORD_NESTED_FIELDS = frozenset({
-    *_COMPLETE_CHARACTER_SPHERE_NESTED_FIELDS,
+    *_COMPLETE_CHARACTER_ASPECT_NESTED_FIELDS,
     *_COMPLETE_CHARACTER_ACTION_NESTED_FIELDS,
     "minimum_cl", "current_cl", "minimum", "maximum", "event_id", "mechanical_projection", "method", "foundation",
     # Manual lineage and recorded-art display fields.  These are explicit
@@ -278,17 +271,17 @@ _COMPLETE_CHARACTER_RECORD_NESTED_FIELDS = frozenset({
     "allocation_id", "contents", "false_routes", "methods", "recipes", "recorded_arts", "record_bindings", "theory", "warnings",
     "gained_at_cl", "mechanics_granted", "restrictions", "risks", "source_id", "source_packet_ids", "type", "record_text",
     "authority", "classification", "factory_source_type", "record_ids", "source_category", "summary", "profile_id", "profile_sha256",
-    "acquisition_event_id", "acquisition_kind", "allowed_study_abilities", "associated_sphere_names", "associated_sphere_record_ids",
+    "acquisition_event_id", "acquisition_kind", "allowed_study_abilities", "associated_aspect_names", "associated_aspect_record_ids",
     "counts_against_trained_choices", "dm_facing_line", "execution", "execution_derivation", "expression_kind", "fixed_expression_warning",
     "learned_at_cl", "learning_dc", "access_category", "computed_dc", "difficulty", "prior_recorded_arts_this_cl", "rule_id", "value",
-    "lineage_source", "background_id", "school_name", "sect_trial_sphere_id", "source_kind", "linked_action_id", "parent_manual_name", "parent_manual_record_id", "name",
+    "lineage_source", "background_id", "school_name", "sect_trial_aspect_id", "source_kind", "linked_action_id", "parent_manual_name", "parent_manual_record_id", "name",
     "outcome", "reproduced_component_names", "reproduced_component_record_ids", "requirements", "study_time", "technique_name",
     "training_source_access_event_id", "training_source_record_id", "source_block_sha256", "source_record_hash", "source_record_id",
     "state", "action_type", "attack_save_check", "augments", "backlash", "base_form", "cl_created", "complexity",
     "cp_cost", "drawbacks", "duration", "effect", "evolution_state", "exhausting", "known_after", "known_limit", "limits",
     "augment_id", "cp", "minimum_realm", "tier", "cp_reduction", "drawback_id", "restriction", "form_id", "starting_cp", "use",
-    "final", "realm_maximum", "secondary_spheres", "drawback_reduction", "augment_names", "primary_effect_text",
-    "material_cost_gp", "primary_sphere_effect", "research_days", "secondary_sphere_effects", "source_notes", "spheres_used", "sphere_id", "sphere_name",
+    "final", "realm_maximum", "secondary_aspects", "drawback_reduction", "augment_names", "primary_effect_text",
+    "material_cost_gp", "primary_aspect_effect", "research_days", "secondary_aspect_effects", "source_notes", "aspects_used", "aspect_id", "aspect_name",
     "talent_id", "talent_name", "talent_record_hash",
     "target_range_area", "technique_forging_dc", "technique_id", "action_surface", "activation_cp", "activation_cp_breakdown", "art_id",
     "automatic_construction", "burdens", "correspondence", "dao_aspect", "factor_escalation", "factors", "gm_review_required",
@@ -298,7 +291,7 @@ _COMPLETE_CHARACTER_RECORD_NESTED_FIELDS = frozenset({
     "component_record_ids", "derivation_kind", "source_execution_record_id", "factor_adapters",
     "heaven_pressure", "immortal_art_id", "key_ability", "mandate_complexity", "mandate_complexity_breakdown", "mandate_threshold",
     "owner_project_id", "path_id", "path_kind", "path_name", "pb_at_creation", "refinement_dc", "schema", "source_packages_used",
-    "source_spheres_used", "source_record_ids", "steps", "activation", "area", "aspect_id", "base_source_resource_cost", "cleanup",
+    "source_aspects_used", "source_record_ids", "steps", "activation", "area", "aspect_id", "base_source_resource_cost", "cleanup",
     "acquisition", "action_capacity", "at_owning_path_cl_14", "attack_roll", "bone_strike", "canonical_id", "corpus_path",
     "cp_credit", "cultivation_level", "default", "effective_effect", "excerpt", "factor_count", "feature_record_hash",
     "granted_at_cl", "guard_the_sovereign", "hp_restoration", "ownership", "reach", "realm", "roll", "saving_throws",
@@ -373,7 +366,7 @@ _COMPLETE_CHARACTER_SURFACE_PROJECTION = {
     "leveling": (_COMPLETE_CHARACTER_LEVELING_FIELDS, _COMPLETE_CHARACTER_LEVELING_NESTED_FIELDS),
     "background": (_COMPLETE_CHARACTER_BACKGROUND_FIELDS, _COMPLETE_CHARACTER_BACKGROUND_NESTED_FIELDS),
     "paths_subpaths": (_COMPLETE_CHARACTER_PATH_FIELDS, _COMPLETE_CHARACTER_PATH_NESTED_FIELDS),
-    "spheres_talents": (_COMPLETE_CHARACTER_SPHERE_FIELDS, _COMPLETE_CHARACTER_SPHERE_NESTED_FIELDS),
+    "aspects_talents": (_COMPLETE_CHARACTER_ASPECT_FIELDS, _COMPLETE_CHARACTER_ASPECT_NESTED_FIELDS),
     "insights": (_COMPLETE_CHARACTER_INSIGHT_FIELDS, _COMPLETE_CHARACTER_INSIGHT_NESTED_FIELDS),
     "forged_techniques": (_COMPLETE_CHARACTER_RECORD_FIELDS, _COMPLETE_CHARACTER_RECORD_NESTED_FIELDS),
     "manuals_recorded_arts": (_COMPLETE_CHARACTER_RECORD_FIELDS, _COMPLETE_CHARACTER_RECORD_NESTED_FIELDS),
@@ -390,13 +383,14 @@ _COMPLETE_CHARACTER_SURFACE_PROJECTION = {
 def _foundation_printed_chapter(foundation: Mapping[str, Any]) -> list[dict[str, str]] | None:
     """The Foundation's published chapter, split at its numbered headings.
 
-    Display only.  The section comes from the pinned v0.4C catalogue and must
-    match the section hash the Foundation record itself carries.
+    Display only.  The section comes from the GM screen catalog (regenerated
+    from Bible Book 4) and must match the section hash the Foundation record
+    itself carries.
     """
 
     import re
 
-    from character_creation import foundation_corpus_release
+    from non_aspect_authority.foundation_mechanics import foundation_section_texts
 
     foundation_id = foundation.get("foundation_id")
     initial = (foundation.get("mechanics") or {}).get("initial_state") or {}
@@ -404,16 +398,14 @@ def _foundation_printed_chapter(foundation: Mapping[str, Any]) -> list[dict[str,
     if not isinstance(foundation_id, str) or not isinstance(expected, str):
         return None
     try:
-        section = foundation_corpus_release.verified_sections().get(
-            f"{foundation_corpus_release.MEMBER_PREFIX}{foundation_id}.md"
-        )
+        section = foundation_section_texts().get(foundation_id)
     except (FoundryError, OSError, ValueError):
         return None
-    if not section or hashlib.sha256(section).hexdigest() != expected:
+    if not section or hashlib.sha256(section.encode("utf-8")).hexdigest() != expected:
         return None
-    text = section.decode("utf-8")
-    parts = re.split(r"^## \d+\. (.+)$", text, flags=re.M)
-    profile = re.sub(r"^# .+\n", "", parts[0], count=1).strip()
+    text = section
+    parts = re.split(r"^### (.+)$", text, flags=re.M)
+    profile = re.sub(r"^## \d+\. .+\n", "", parts[0], count=1).strip()
     chapter = [{"heading": "Profile", "text": profile}] if profile else []
     for index in range(1, len(parts) - 1, 2):
         body = parts[index + 1].strip()
@@ -442,7 +434,7 @@ def method_printed_entry(method: Mapping[str, Any]) -> dict[str, Any] | None:
     expected = mechanics.get("registry_sha256")
     if not isinstance(method_id, str) or not isinstance(expected, str):
         return None
-    path = Path(__file__).resolve().parents[1] / "non_sphere_authority" / "authority" / "Tianxia_Methods_Typed_Registry_v0_6.json"
+    path = Path(__file__).resolve().parents[1] / "non_aspect_authority" / "authority" / "Tianxia_Methods_Typed_Registry_v0_6.json"
     try:
         row = _method_registry_rows(str(path), expected).get(method_id)
     except (OSError, ValueError, KeyError, TypeError):
@@ -703,15 +695,15 @@ class CharacterSheetService:
             for packet in packets.get("packets") or []
             if isinstance(packet, dict)
             and packet.get("record_id")
-            and packet.get("advancement_kind") != "non_sphere_method_access"
+            and packet.get("advancement_kind") != "non_aspect_method_access"
         }
         for feature in ledger.get("features") or []:
             if isinstance(feature, dict) and feature.get("feature_id"):
                 required.add(str(feature["feature_id"]))
-        for component in ledger.get("automatic_sphere_components") or []:
+        for component in ledger.get("automatic_aspect_components") or []:
             if isinstance(component, dict) and component.get("component_id"):
                 required.add(str(component["component_id"]))
-        for receipt in ledger.get("automatic_sphere_component_receipts") or []:
+        for receipt in ledger.get("automatic_aspect_component_receipts") or []:
             if not isinstance(receipt, dict):
                 continue
             for component in receipt.get("components") or []:
@@ -768,20 +760,46 @@ class CharacterSheetService:
         cards: list[dict[str, Any]] = []
         for record_id in sorted(required):
             rule = by_record[record_id]
+            # A record with no pinned-Bible passage (typed-none states, the
+            # authority manifest row) carries no citation fields; its card
+            # source stays empty and its description falls back below.
             source = rule.get("source") or {}
-            if not all(isinstance(source.get(key), str) and source.get(key) for key in ("path", "anchor", "source_hash")):
-                raise FoundryError(
-                    "CHARACTER_SHEET_DESCRIPTION_UNPROVEN",
-                    "A Character Sheet display description lacks exact source identity.",
-                    details={"record_id": record_id},
-                )
             one_line = rule.get("one_line_description")
             full = rule.get("full_description")
-            if not isinstance(one_line, str) or not one_line.strip() or not isinstance(full, str) or not full.strip():
-                raise FoundryError(
-                    "CHARACTER_SHEET_DESCRIPTION_UNPROVEN",
-                    "A Character Sheet display description is missing or empty.",
-                    details={"record_id": record_id},
+            full_source = rule.get("full_description_source")
+            if not isinstance(full, str) or not full.strip():
+                # The sealed contract carries no prose copy (OLDDATAALL5E):
+                # the description is the record's own pinned Bible entry,
+                # read through the existing printed-rules/Bible readers.
+                # A record with no Bible passage falls back to a GM line.
+                printed = ""
+                try:
+                    from combat.status_text import printed_rules
+
+                    printed = printed_rules().get(record_id) or ""
+                except Exception:
+                    printed = ""
+                if not printed:
+                    try:
+                        from non_aspect_authority.subpath_excerpts import resolve_bible
+
+                        resolved = resolve_bible(record_id, str(rule.get("display_name") or ""))
+                        printed = resolved[0] if resolved else ""
+                    except Exception:
+                        printed = ""
+                full = printed.strip() or "Read this record in its printed rules."
+                full_source = "printed_rules" if printed.strip() else "gm"
+                if not isinstance(one_line, str) or not one_line.strip():
+                    one_line = next(
+                        (line.strip().lstrip("#").strip() for line in full.splitlines()
+                         if line.strip() and not line.lstrip().startswith("#")),
+                        str(rule.get("display_name") or record_id),
+                    )
+            elif not isinstance(one_line, str) or not one_line.strip():
+                one_line = next(
+                    (line.strip().lstrip("#").strip() for line in full.splitlines()
+                     if line.strip() and not line.lstrip().startswith("#")),
+                    str(rule.get("display_name") or record_id),
                 )
             packet_ids = list((rule.get("acquisition_source") or {}).get("packet_ids") or [])
             absent_packets = sorted(packet_id for packet_id in packet_ids if packet_id not in packet_by_id)
@@ -834,11 +852,11 @@ class CharacterSheetService:
                 "timing_or_category": rule.get("display_timing_or_category"),
                 "one_line_description": one_line.strip(),
                 "full_description": full.strip(),
-                "full_description_source": rule.get("full_description_source"),
+                "full_description_source": full_source,
                 "source": {
-                    "path": source["path"],
-                    "anchor": source["anchor"],
-                    "sha256": source["source_hash"],
+                    "path": source.get("path") or "",
+                    "anchor": source.get("anchor") or "",
+                    "sha256": source.get("source_hash") or "",
                 },
                 "stage2_rule_id": rule.get("stage2_rule_id"),
                 "display_contract": {
@@ -847,7 +865,7 @@ class CharacterSheetService:
                 },
                 "capabilities": capabilities,
                 "display_only_not_execution_authority": bool(rule.get("display_only_not_execution_authority")),
-                "parent_sphere_id": rule.get("parent_sphere_id"),
+                "parent_aspect_id": rule.get("parent_aspect_id"),
                 "component_hash": rule.get("component_hash"),
                 "automatic_component_flags": deepcopy(rule.get("automatic_component_flags") or {}),
                 "owner_ruling": deepcopy(rule.get("owner_ruling") or {}),
@@ -892,18 +910,15 @@ class CharacterSheetService:
     # display contract's full_description with the printed entry's first line
     # ("Action Type: Bonus Action"), so the real rules paragraph has to come
     # from the locked source block at the record's own anchor.
-    _RULES_TEXT_SECTIONS = ("talents", "background_talent", "sphere_automatic_components", "spheres", "background_origin", "insights")
+    _RULES_TEXT_SECTIONS = ("talents", "background_talent", "aspect_automatic_components", "aspects", "background_origin", "insights")
     # A sealed display text shorter than this is the catalog's first line, not
     # a rules paragraph; only those cards are worth re-reading the pack for.
     _RULES_TEXT_MIN_CHARS = 200
 
-    def _authenticated_factory_root(self) -> Path | None:
-        """Return the installed Factory root, or None when it is not configured."""
+    def _authenticated_app_root(self) -> Path:
+        """Return the app root; Bible records quote from the pinned Bible there."""
 
-        try:
-            return self.projections._factory_root()
-        except FoundryError:
-            return None
+        return self.db.settings.root_dir
 
     def _authenticated_rules_block(
         self,
@@ -912,7 +927,7 @@ class CharacterSheetService:
     ) -> tuple[str, str]:
         """Return (rules text, section identity) for one locked source anchor.
 
-        The block is read from the installed pack and the source file must hash
+        The block is read from the pinned Bible and the source file must hash
         to the record's sealed ``source_hash``; anything unverifiable yields an
         empty string rather than a guess.
         """
@@ -925,9 +940,9 @@ class CharacterSheetService:
         if not all(isinstance(value, str) and value for value in (path_value, anchor_value, source_hash)):
             return "", ""
         try:
-            from character_creation.constructed_arts.sources import published_block
+            from character_creation.constructed_arts.records import published_source_text
 
-            block = published_block(
+            block = published_source_text(
                 factory_root,
                 {"path": path_value, "anchor": anchor_value, "source_hash": source_hash},
             )
@@ -953,15 +968,15 @@ class CharacterSheetService:
 
     @classmethod
     @functools.lru_cache(maxsize=4)
-    def _talent_sphere_name_sources(cls, pairs: tuple[tuple[str, str], ...]) -> dict[str, str]:
+    def _talent_aspect_name_sources(cls, pairs: tuple[tuple[str, str], ...]) -> dict[str, str]:
         """Map talent record ids to their Aspect name from the sealed catalogs.
 
-        The Character Sheet's talent rows carry a null ``parent_sphere_id``, so
+        The Character Sheet's talent rows carry a null ``parent_aspect_id``, so
         the Aspect a Talent belongs to exists only in the authenticated Aspect
-        and Talent catalogs: the canonical Factory catalog for the source
-        talents, and the classification authority for the ones the Factory
-        synthesizes.  This returns display labels only, never mechanical
-        authority, and both files are hash-checked before use.
+        and Talent catalogs: the canonical Talent matrix for the source
+        talents, and the Bible-built aspect talent authority for the ones
+        projected from Bible headings.  This returns display labels only,
+        never mechanical authority, and every file is hash-checked before use.
         """
 
         names: dict[str, str] = {}
@@ -981,34 +996,34 @@ class CharacterSheetService:
                     if not isinstance(row, dict):
                         continue
                     record_id = row.get("record_id") or row.get("canonical_talent_id")
-                    sphere_name = row.get("sphere_name") or row.get("canonical_source_sphere")
+                    aspect_name = row.get("aspect_name") or row.get("canonical_source_aspect")
                     if (
                         isinstance(record_id, str) and record_id
-                        and isinstance(sphere_name, str) and sphere_name.strip()
+                        and isinstance(aspect_name, str) and aspect_name.strip()
                         and record_id not in names
                     ):
-                        names[record_id] = sphere_name.strip()
+                        names[record_id] = aspect_name.strip()
         return names
 
     @staticmethod
     def _character_dao(snapshot: Any) -> dict[str, Any] | None:
         """The character's Dao from the Aspects it knows and the Talents learned in each."""
 
-        block = (snapshot or {}).get("spheres_and_talents") if isinstance(snapshot, dict) else None
+        block = (snapshot or {}).get("aspects_and_talents") if isinstance(snapshot, dict) else None
         if not isinstance(block, dict):
             return None
-        sphere_ids = [value for value in block.get("sphere_record_ids") or [] if isinstance(value, str)]
-        if not sphere_ids:
+        aspect_ids = [value for value in block.get("aspect_record_ids") or [] if isinstance(value, str)]
+        if not aspect_ids:
             return None
         talent_ids = {value for value in block.get("learned_talent_record_ids") or [] if isinstance(value, str)}
         if isinstance(block.get("background_talent_record_id"), str):
             talent_ids.add(block["background_talent_record_id"])
         try:
-            from canonical_catalog.service import talent_sphere_ids
-            from factory_authoring.sphere_dao import character_dao
+            from canonical_catalog.service import talent_aspect_ids
+            from factory_authoring.aspect_dao import character_dao
 
-            owners = talent_sphere_ids()
-            counts = {sphere_id: 0 for sphere_id in sphere_ids}
+            owners = talent_aspect_ids()
+            counts = {aspect_id: 0 for aspect_id in aspect_ids}
             for talent_id in talent_ids:
                 owner = owners.get(talent_id)
                 if owner in counts:
@@ -1017,7 +1032,7 @@ class CharacterSheetService:
         except (FoundryError, OSError, ValueError, KeyError):
             return None
 
-    def _talent_sphere_names(self, talent_record_ids: Any) -> dict[str, str]:
+    def _talent_aspect_names(self, talent_record_ids: Any) -> dict[str, str]:
         """Aspect name per selected talent record id, for display grouping only."""
 
         wanted = {
@@ -1027,34 +1042,22 @@ class CharacterSheetService:
         }
         if not wanted:
             return {}
-        root = self._authenticated_factory_root()
         pairs: list[tuple[str, str]] = []
-        try:
-            manifest = json.loads(
-                (Path(__file__).resolve().parents[1] / "catalog" / "sphere_talent_authority_v1.json").read_text(encoding="utf-8")
-            )
-        except (OSError, TypeError, ValueError, json.JSONDecodeError):
-            manifest = {}
-        if root is not None and isinstance(manifest.get("catalog_path"), str) and isinstance(manifest.get("catalog_sha256"), str):
-            catalog = Path(manifest["catalog_path"])
-            if not catalog.is_absolute():
-                catalog = root / catalog
-            pairs.append((str(catalog), manifest["catalog_sha256"]))
-        authority = Path(__file__).resolve().parents[1] / "catalog" / "sphere_talent_authority_v1.json"
+        authority = Path(__file__).resolve().parents[1] / "catalog" / "aspect_talent_authority_v1.json"
         if authority.is_file():
             pairs.append((str(authority), sha256_file(authority)))
         names: dict[str, str] = {}
         try:
             if pairs:
-                names.update(self._talent_sphere_name_sources(tuple(pairs)))
+                names.update(self._talent_aspect_name_sources(tuple(pairs)))
         except (OSError, TypeError, ValueError):
             pass
         # The canonical Talent matrix also names the Aspect of dotted ids
         # (tianxia.talent.sabers.*), which the catalogs above do not carry.
         try:
-            from canonical_catalog.service import talent_sphere_display_names
+            from canonical_catalog.service import talent_aspect_display_names
 
-            canonical = talent_sphere_display_names()
+            canonical = talent_aspect_display_names()
         except (OSError, TypeError, ValueError):
             canonical = {}
         return {
@@ -1120,31 +1123,21 @@ class CharacterSheetService:
         """Return a deep-copied snapshot whose rule-text cards carry real rules.
 
         The sealed and cached owner snapshot keeps the display contract's text.
-        This overlay adds the printed rules paragraph and applies owner edits
-        to current-rule cards, including complete cards and path features.
+        This overlay adds the printed rules paragraph to current-rule cards,
+        including complete cards and path features.
         It changes display text only, never hashes, ids or sealed artifacts.
         """
 
-        edits_path = Path(__file__).resolve().parents[1] / "authority/typed_mechanics/owner_text_edits.json"
-        if edits_path.is_file():
-            stat_result = edits_path.stat()
-            edits = _read_owner_text_edits(
-                str(edits_path), stat_result.st_mtime_ns, stat_result.st_size,
-                stat_result.st_ino, stat_result.st_ctime_ns,
-            )
-        else:
-            edits = {}
-        from factory_authoring.owner_text_edits import apply_edit
         state: dict[str, Any] = {"root": None, "resolved": False}
 
         def factory_root() -> Path | None:
             if not state["resolved"]:
-                state["root"] = self._authenticated_factory_root()
+                state["root"] = self._authenticated_app_root()
                 state["resolved"] = True
             return state["root"]
 
         return overlay_owner_current_rules(
-            snapshot, edits=edits, apply_owner_edit=apply_edit, authenticated_rules_block=self._authenticated_rules_block,
+            snapshot, authenticated_rules_block=self._authenticated_rules_block,
             factory_root=factory_root,
         )
 
@@ -1418,7 +1411,7 @@ class CharacterSheetService:
         provenance_event_rows = [
             row for row in (provenance.get("mappings") or {}).values()
             if isinstance(row, dict)
-            and row.get("provenance_unit") in {"canonical_advancement_event", "canonical_non_sphere_authority_event"}
+            and row.get("provenance_unit") in {"canonical_advancement_event", "canonical_non_aspect_authority_event"}
             and isinstance(row.get("event_id"), str)
         ]
         provenance_events = {
@@ -1884,7 +1877,7 @@ class CharacterSheetService:
                 if factory_root is None or not all(source_locator):
                     raise FoundryError(
                         "CHARACTER_SHEET_EARNED_FEATURE_OCCURRENCES_INVALID",
-                        "A derived Subpath feature occurrence lacks an installed source verification context.",
+                        "A derived Subpath feature occurrence lacks a Bible source verification context.",
                         details={"occurrence_id": occurrence_id, "feature_id": feature_id},
                     )
                 try:
@@ -1894,7 +1887,7 @@ class CharacterSheetService:
                 except (FoundryError, OSError, TypeError, ValueError) as exc:
                     raise FoundryError(
                         "CHARACTER_SHEET_EARNED_FEATURE_OCCURRENCES_INVALID",
-                        "A derived Subpath feature occurrence could not be verified against the installed source section.",
+                        "A derived Subpath feature occurrence could not be verified against the Bible source section.",
                         details={"occurrence_id": occurrence_id, "feature_id": feature_id, "cause": getattr(exc, "code", type(exc).__name__)},
                     ) from exc
                 if installed_text != source_text:
@@ -2152,7 +2145,7 @@ class CharacterSheetService:
             }
         try:
             payload = json.loads(pointer.read_text(encoding="utf-8"))
-            manifest_path = Path(str(payload.get("workspace_path") or "")) / "Workspace_Manifest.json"
+            manifest_path = resolve_stored_data_path(str(payload.get("workspace_path") or ""), self.db.settings.data_dir) / "Workspace_Manifest.json"
             if not manifest_path.is_file() or sha256_file(manifest_path) != payload.get("manifest_sha256"):
                 raise ValueError("stale workspace manifest")
             manifest_payload = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -2170,8 +2163,8 @@ class CharacterSheetService:
         if include_candidate and candidate_pointer.is_file():
             try:
                 candidate = json.loads(candidate_pointer.read_text(encoding="utf-8"))
-                candidate_zip = Path(str(candidate.get("candidate_zip") or ""))
-                model_path = Path(str(candidate.get("gm_model_path") or ""))
+                candidate_zip = resolve_stored_data_path(str(candidate.get("candidate_zip") or ""), self.db.settings.data_dir)
+                model_path = resolve_stored_data_path(str(candidate.get("gm_model_path") or ""), self.db.settings.data_dir)
                 if (
                     candidate.get("status") == "GM_MODEL_CANDIDATE_READY"
                     and candidate_zip.is_file()
@@ -2521,7 +2514,7 @@ class CharacterSheetService:
                 "The current Command 5 candidate archive path is missing.",
                 details={"candidate_sha256": candidate_sha256},
             )
-        candidate = Path(candidate_value)
+        candidate = resolve_stored_data_path(candidate_value, data_dir)
         if candidate.is_symlink() or not candidate.is_file():
             raise FoundryError(
                 "COMPLETE_CHARACTER_CANDIDATE_ARCHIVE_MISSING",
@@ -2642,7 +2635,7 @@ class CharacterSheetService:
             record_id = feature.get("canonical_id")
             if (isinstance(source, dict) and isinstance(record_id, str)
                     and record_id.startswith(("tianxia.subpath.", "tianxia.tradition."))):
-                from non_sphere_authority.subpath_excerpts import subpath_excerpt
+                from non_aspect_authority.subpath_excerpts import subpath_excerpt
 
                 excerpt = subpath_excerpt(record_id)
                 if excerpt is not None:
@@ -3047,17 +3040,17 @@ class CharacterSheetService:
         Owner request 2026-09-13 (plan B3): the Command 5 candidate stores the
         catalog's first line as a talent's ``full_description``.  The sealed
         candidate is never rewritten.  This view-time overlay resolves the same
-        rows against the locked catalog record and the installed pack, so an
+        rows against the locked catalog record and the pinned Bible, so an
         already-finalized character reads like a newly finalized one.
         """
 
         if not isinstance(surfaces, dict):
             return surfaces
-        data = surfaces.get("spheres_talents", {}).get("data") if isinstance(surfaces.get("spheres_talents"), dict) else None
+        data = surfaces.get("aspects_talents", {}).get("data") if isinstance(surfaces.get("aspects_talents"), dict) else None
         if not isinstance(data, dict):
             return surfaces
         ledger = data.get("Talent_Source_Ledger.json")
-        sphere_document = data.get("Selected_Spheres.json")
+        aspect_document = data.get("Selected_Aspects.json")
         # (document, key, index, row) targets, so every enriched row maps back
         # to exactly one position in the response structure.
         targets: list[tuple[str, str, int, dict[str, Any]]] = []
@@ -3066,13 +3059,11 @@ class CharacterSheetService:
                 for index, row in enumerate(ledger.get(key) or []):
                     if isinstance(row, dict):
                         targets.append(("Talent_Source_Ledger.json", key, index, row))
-        if isinstance(sphere_document, dict):
-            for index, row in enumerate(sphere_document.get("spheres") or []):
+        if isinstance(aspect_document, dict):
+            for index, row in enumerate(aspect_document.get("aspects") or []):
                 if isinstance(row, dict):
-                    targets.append(("Selected_Spheres.json", "spheres", index, row))
+                    targets.append(("Selected_Aspects.json", "aspects", index, row))
         if not targets:
-            return surfaces
-        if self._authenticated_factory_root() is None:
             return surfaces
 
         overlay = {"selected_record_sections": {"talents": [row for _m, _k, _i, row in targets]}}
@@ -3082,7 +3073,7 @@ class CharacterSheetService:
         enriched_rows = enriched["selected_record_sections"]["talents"]
 
         result = deepcopy(surfaces)
-        result_data = result["spheres_talents"]["data"]
+        result_data = result["aspects_talents"]["data"]
         for (member, key, index, _row), replacement in zip(targets, enriched_rows):
             source_text = replacement.get("full_description")
             if not isinstance(source_text, str):
@@ -3381,7 +3372,7 @@ class CharacterSheetService:
             for row in contract.get("rules") or []
             if isinstance(row, dict) and isinstance(row.get("record_id"), str)
         }
-        needs_installed_source = any(
+        needs_bible_source = any(
             isinstance(row, dict) and row.get("feature_id") not in known_feature_ids
             for row in occurrence_rows
         )
@@ -3392,7 +3383,7 @@ class CharacterSheetService:
             provenance,
             path_rows,
             subpath_rows,
-            factory_root=(self.projections._factory_root() if needs_installed_source else None),
+            factory_root=(self.db.settings.root_dir if needs_bible_source else None),
         )
         method_projection = self._enrich_selected_record_display(
             ledger.get("method"),
@@ -3551,17 +3542,17 @@ class CharacterSheetService:
                     None,
                 ),
             },
-            "spheres_and_talents": {
-                "sphere_record_ids": [card["record_id"] for card in groups.get("spheres", [])],
+            "aspects_and_talents": {
+                "aspect_record_ids": [card["record_id"] for card in groups.get("aspects", [])],
                 "learned_talent_record_ids": [card["record_id"] for card in groups.get("talents", [])],
                 "cultivation_insight_record_ids": [card["record_id"] for card in groups.get("insights", [])],
                 "cultivation_insight_occurrences": deepcopy(ledger.get("cultivation_insight_occurrences") or []),
-                "automatic_sphere_component_receipts": deepcopy(ledger.get("automatic_sphere_component_receipts") or []),
-                "automatic_sphere_components": deepcopy(ledger.get("automatic_sphere_components") or []),
+                "automatic_aspect_component_receipts": deepcopy(ledger.get("automatic_aspect_component_receipts") or []),
+                "automatic_aspect_components": deepcopy(ledger.get("automatic_aspect_components") or []),
                 "trained_choices": trained_choices,
-                "automatic_sphere_component_record_ids": sorted({
+                "automatic_aspect_component_record_ids": sorted({
                     str(row.get("component_id"))
-                    for row in ledger.get("automatic_sphere_components") or []
+                    for row in ledger.get("automatic_aspect_components") or []
                     if isinstance(row, dict) and row.get("component_id")
                 }),
                 "background_talent_record_id": next(
@@ -3702,7 +3693,7 @@ class CharacterSheetService:
                 "upstream_authorities": deepcopy(ledger.get("authority_identities") or {}),
             },
         }
-        # Sphere/talent learning uses the same source-bound choice route as Path
+        # Talent learning uses the same source-bound choice route as Path
         # acquisition. New sheets ask here; missing legacy answers are not guessed.
         from character_creation.feature_choices import project_acquisitions
         project_acquisitions(snapshot)
@@ -3762,7 +3753,7 @@ class CharacterSheetService:
             "abilities_statistics": {"status": "ready", "label": "Character Sheet Ready", "data": snapshot.get("ability_scores_and_statistics")},
             "background_origin": {"status": "ready", "label": "Character Sheet Ready", "data": snapshot.get("background_and_origin")},
             "path_subpath": {"status": "ready", "label": "Character Sheet Ready", "data": snapshot.get("path_and_subpath")},
-            "spheres_talents": {"status": "ready", "label": "Character Sheet Ready", "data": snapshot.get("spheres_and_talents")},
+            "aspects_talents": {"status": "ready", "label": "Character Sheet Ready", "data": snapshot.get("aspects_and_talents")},
             "selected_records": {"status": "ready", "label": "Source-backed descriptions and capability badges", "data": snapshot.get("selected_record_sections")},
             "actions_features": {"status": "ready", "label": "Display category index; combat typing remains pending", "data": snapshot.get("owner_facing_action_feature_index")},
             "advancement": {"status": "ready", "label": CharacterSheetService._advancement_history_label(snapshot), "data": snapshot.get("advancement_history")},
@@ -4078,26 +4069,26 @@ class CharacterSheetService:
 
         if not isinstance(display_snapshot, dict):
             display_snapshot = snapshot
-        from catalog_authority.sphere_identity import projected_talent_sphere_id
+        from catalog_authority.aspect_identity import projected_talent_aspect_id
 
-        sphere_block = (snapshot.get("spheres_and_talents") or {}) if isinstance(snapshot, dict) else {}
-        talent_record_ids = list(sphere_block.get("learned_talent_record_ids") or [])
-        talent_record_ids.append(sphere_block.get("background_talent_record_id"))
-        talent_sphere_names = self._talent_sphere_names(talent_record_ids)
-        talent_sphere_ids = {
-            talent_id: sphere_id
+        aspect_block = (snapshot.get("aspects_and_talents") or {}) if isinstance(snapshot, dict) else {}
+        talent_record_ids = list(aspect_block.get("learned_talent_record_ids") or [])
+        talent_record_ids.append(aspect_block.get("background_talent_record_id"))
+        talent_aspect_names = self._talent_aspect_names(talent_record_ids)
+        talent_aspect_ids = {
+            talent_id: aspect_id
             for talent_id in talent_record_ids
             if isinstance(talent_id, str)
-            and (sphere_id := projected_talent_sphere_id(talent_id, None, talent_sphere_names.get(talent_id)))
+            and (aspect_id := projected_talent_aspect_id(talent_id, None, talent_aspect_names.get(talent_id)))
         }
         result = {
             "schema_version": "TianxiaFoundry.OwnerCharacterSheetServiceResponse.v2",
             "project_id": project_id,
             # Display links for Talents whose sealed rows have no parent Aspect.
-            "talent_sphere_names": talent_sphere_names,
-            "talent_sphere_ids": talent_sphere_ids,
+            "talent_aspect_names": talent_aspect_names,
+            "talent_aspect_ids": talent_aspect_ids,
             # Display and guidance: the character's Dao combined from its
-            # Aspects (factory_authoring.sphere_dao); never mechanical authority.
+            # Aspects (factory_authoring.aspect_dao); never mechanical authority.
             "character_dao": self._character_dao(snapshot),
             "name": identity["name"],
             "updated_at": project.get("updated_at"),

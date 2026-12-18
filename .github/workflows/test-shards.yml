@@ -25,6 +25,11 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
+          # The planner checks every qualified path, but never imports the game.
+          # Cone mode also includes the root request and qualification manifests.
+          sparse-checkout: |
+            ci
+            APP/tests
       - id: plan
         run: python3 ci/public_test_plan.py
       - uses: actions/upload-artifact@v4

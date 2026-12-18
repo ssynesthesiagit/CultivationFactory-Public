@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PresetQueue} from '../static/tabletop/preset-queue.mjs';
+import {launch} from './playwright.mjs';
 
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a; reject=b;}); return {promise,resolve,reject}; };
 const queue = options => new PresetQueue({delay: 100000, ...options});
@@ -313,8 +314,7 @@ test('sheet dropdown uses the queue without a combat button or blocking toast; t
 });
 
 test('browser check: instant edit and other controls usable (lead runs outside sandbox)', {skip: process.env.SOL157_BROWSER !== '1'}, async()=>{
-  const {chromium}=await import('playwright');
-  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+  const browser=await launch();
   try {
     const page=await browser.newPage();
     assert.ok(process.env.SOL157_SHEET_URL,'Set SOL157_SHEET_URL to an isolated test sheet');

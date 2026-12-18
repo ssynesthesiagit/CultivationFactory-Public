@@ -1,0 +1,517 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.storm_soul_cultivator.feature.wind_walker": {
+   "text_sha256": "285fc90f0f609825d812d43f51b6bf4df73b82ba07d60b3d4bfdbce77ab974ce",
+   "effects": [],
+   "options": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.storm_soul_cultivator.feature.gale_burst": {
+   "text_sha256": "3862ec53b4f2c908df8eba6d5a741afb2d4d81a0e7a026b89d2baa33643128f0",
+   "effects": [
+    {
+     "type": "rider_choose_area_recipients",
+     "automatic_side": "ENEMY",
+     "summary": "Strength save: failure deals Thunder or Force damage, pushes 15 feet and knocks Prone; success halves damage and pushes 5 feet."
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "thunder",
+        "force"
+       ],
+       "qi_subpaths_scaling": "gale",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         3,
+         8
+        ],
+        [
+         11,
+         16,
+         4,
+         8
+        ],
+        [
+         17,
+         20,
+         5,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 15,
+       "direction": "away"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone",
+       "duration": "instant"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "away"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "area": {
+    "shape": "cone",
+    "size_ft": 15,
+    "centered_on_self": true
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.calligraphy_cultivator.feature.great_character": {
+   "text_sha256": "23fdc8fbb95c4c4691c192580876204576547d52e780c8d309c8a50d55050621",
+   "effects": [],
+   "options": [
+    {
+     "effects": [],
+     "label": "Great Character of Mountain"
+    },
+    {
+     "effects": [],
+     "label": "Great Character of River"
+    },
+    {
+     "area": {
+      "explicit_harmful_recipients": "every_creature",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": true,
+        "choice": false,
+        "enemy": false,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": true,
+       "other_creatures": false,
+       "payload_scopes": {
+        "cd5525312d5983be2be3bf72def8f523461c93432e08818fe6e641426b8370d2": "all"
+       }
+      },
+      "shape": "sphere",
+      "size_ft": 15
+     },
+     "effects": [
+      {
+       "ability": "dex",
+       "applies_to": "target",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 8
+         },
+         "type": "damage"
+        },
+        {
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9808",
+         "type": "reaction_denied"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ],
+       "type": "save"
+      }
+     ],
+     "label": "Great Character of Storm"
+    },
+    {
+     "effects": [],
+     "label": "Great Character of Gate"
+    },
+    {
+     "effects": [],
+     "label": "Great Character of Silence"
+    }
+   ],
+   "area": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.calligraphy_cultivator.feature.heaven_s_script": {
+   "text_sha256": "f7a7eb4977f0adf072a26ab4194b123e90df487360984ba447b6bc053058708b",
+   "effects": [],
+   "options": [
+    {
+     "effects": [],
+     "label": "Heaven’s Mountain"
+    },
+    {
+     "effects": [],
+     "label": "Heaven’s River"
+    },
+    {
+     "area": {
+      "explicit_harmful_recipients": "every_creature",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": true,
+        "choice": false,
+        "enemy": true,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "40beda3194c97e7c6eca925e1faa775d3df1955c8c00db99a5bc1fbc4bf412b5": "hostile"
+       }
+      },
+      "shape": "sphere",
+      "size_ft": 20
+     },
+     "effects": [
+      {
+       "ability": "dex",
+       "applies_to": "target",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "fire",
+          "radiant"
+         ],
+         "dice": {
+          "count": 10,
+          "sides": 8
+         },
+         "type": "damage"
+        },
+        {
+         "applies_to": "target",
+         "duration": "until_end_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9978",
+         "type": "reaction_denied"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        },
+        {
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9978",
+         "type": "reaction_denied"
+        }
+       ],
+       "type": "save"
+      }
+     ],
+     "label": "Heaven’s Fire"
+    },
+    {
+     "effects": [],
+     "label": "Heaven’s Gate"
+    },
+    {
+     "effects": [],
+     "label": "Heaven’s Seal"
+    }
+   ],
+   "area": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.calligraphy_cultivator.feature.living_character": {
+   "text_sha256": "acf6970e2eb8c902015085a58f22ed99f7b33afb70c65ccd08bbebd076a6db9b",
+   "effects": [],
+   "options": [
+    {
+     "label": "Character of Flame",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "fire"
+         ],
+         "qi_subpaths_scaling": "flame",
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           2,
+           6
+          ],
+          [
+           11,
+           16,
+           3,
+           6
+          ],
+          [
+           17,
+           20,
+           4,
+           6
+          ]
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Character of Push",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "qi_character_displacement",
+         "applies_to": "target",
+         "distance_ft": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "qi_character_displacement",
+         "applies_to": "target",
+         "distance_ft": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Character of Mend",
+     "target": {
+      "text": "One willing creature"
+     },
+     "effects": [
+      {
+       "type": "qi_character_mend",
+       "applies_to": "ally",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         2,
+         8
+        ],
+        [
+         17,
+         20,
+         3,
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Character of Shield",
+     "target": {
+      "text": "One willing creature"
+     },
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 1,
+       "formula": "none",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "formula": "pb",
+       "flat": 0,
+       "min_cl": 11,
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 1,
+       "formula": "none",
+       "min_cl": 17,
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641"
+      }
+     ]
+    },
+    {
+     "label": "Character of Light",
+     "effects": []
+    }
+   ],
+   "area": null,
+   "target": {
+    "text": "One creature"
+   },
+   "duration": {
+    "kind": "instant"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "automation_coverage": "FULL"
+  }
+ }
+}

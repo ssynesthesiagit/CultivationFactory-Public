@@ -62,7 +62,7 @@ const GUARDED_THRESHOLD = {
 // combat/ext/verdant_chassis.py:1221-1225 -- Grove Domain's Living Claims: an aura on the caster's own claims.
 const LIVING_CLAIMS = {
   zone_id: 'zone:aura:hero:verdant_grove_claims',
-  source_definition_id: 'TAL_VERDANT_GROWTH_GROVE_DOMAIN_COURT_OF_ROOT_AND_BRANCH',
+  source_definition_id: 'tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain',
   owner_id: 'hero',
   active: true,
   center: {x: 6, y: 6},

@@ -1,0 +1,110 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.auspicious-companion": {
+   "text_sha256": "c57a0a53dc8c788b6b06218542e4e625b44ecc6bfad9b5adccc4d08a4bf39d61",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "cost": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.loaded-destiny": {
+   "text_sha256": "c356bbd41da2d8d916ba9b8b28956d8d6c86dd4c5852b63cfc304fcffb3e2925",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "cost": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.gambler-s-instinct": {
+   "text_sha256": "90ba212bc30a3e842e0b30ea3e883c40f5b939c546e2c8846dffe02e4d114366",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "cost": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.mandate-bearing-voice": {
+   "text_sha256": "f6a6748722e087302f6f4ebf5173607fec120dae42e75c48b60952b1c1ae3ac3",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "cost": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.name-sheltering-talisman": {
+   "text_sha256": "b414dd24757673f60b92a48bcb865a8eda536600e26da2b1807952110106c6f6",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "cost": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
+  }
+ }
+}

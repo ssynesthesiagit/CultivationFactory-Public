@@ -1,0 +1,37 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.glass-cutting-palm": {
+   "text_sha256": "1d5507a7be36014143eb98c6e991a66d8872eda5aab519d88c9c70963ef7fb96",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "formula": "pb",
+     "damage_types": [
+      "piercing"
+     ],
+     "applies_to": "target",
+     "deferred": true,
+     "once_per_turn": true,
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2724"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "modifier": null,
+   "options": [],
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

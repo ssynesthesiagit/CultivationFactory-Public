@@ -23,7 +23,7 @@ def _authority(*, owner: str, minimum_cl: int = 1) -> dict:
         "authority_complete": True,
         "allowed_kinds": ["level_talent_acquisition"],
         "allowed_channels": ["level-choice"],
-        "owning_canonical_sphere_id": owner,
+        "owning_canonical_aspect_id": owner,
         "minimum_cl": minimum_cl,
     }
 
@@ -43,12 +43,12 @@ def _choice(choice_id: str, *, category: str, owner: str | None = None, minimum_
 
 def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
     ordinary = {
-        f"talent.{sphere}.{index}": _choice(
-            f"talent.{sphere}.{index}",
+        f"talent.{aspect}.{index}": _choice(
+            f"talent.{aspect}.{index}",
             category="talent",
-            owner=f"sphere.{sphere}",
+            owner=f"aspect.{aspect}",
         )
-        for sphere in ("fire", "water")
+        for aspect in ("fire", "water")
         for index in range(1, 4)
     }
     choices = {
@@ -57,12 +57,12 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
         "foundation_choice": {"foundation.meridian": _choice("foundation.meridian", category="foundation")},
         "subpath_choice": {"subpath.stillness": _choice("subpath.stillness", category="subpath")},
         "background_choice": {"background.scholar": _choice("background.scholar", category="background")},
-        "background_sphere_choice": {"sphere.fire": _choice("sphere.fire", category="sphere", owner="sphere.fire")},
-        "background_talent_choice": {"talent.fire.1": _choice("talent.fire.1", category="talent", owner="sphere.fire")},
+        "background_aspect_choice": {"aspect.fire": _choice("aspect.fire", category="aspect", owner="aspect.fire")},
+        "background_talent_choice": {"talent.fire.1": _choice("talent.fire.1", category="talent", owner="aspect.fire")},
         "origin_insight_choice": {"insight.origin": _choice("insight.origin", category="insight")},
-        "sphere_priorities": {
-            "sphere.fire": _choice("sphere.fire", category="sphere", owner="sphere.fire"),
-            "sphere.water": _choice("sphere.water", category="sphere", owner="sphere.water"),
+        "aspect_priorities": {
+            "aspect.fire": _choice("aspect.fire", category="aspect", owner="aspect.fire"),
+            "aspect.water": _choice("aspect.water", category="aspect", owner="aspect.water"),
         },
         "insight_priorities": {
             "insight.meditation": _choice("insight.meditation", category="insight"),
@@ -76,18 +76,18 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
     choices["subpath_choice"]["subpath.stillness"]["owning_path_id"] = "path.qi"
     allowed = {slot: sorted(rows) for slot, rows in choices.items()}
     authorities = {
-        choice_id: _authority(owner=row.get("owner") or "sphere.fire")
+        choice_id: _authority(owner=row.get("owner") or "aspect.fire")
         for choice_id, row in ordinary.items()
     }
     authorities["talent.fire.3"]["minimum_cl"] = 2
-    sphere_authorities = {
-        sphere_id: {
+    aspect_authorities = {
+        aspect_id: {
             "authority_complete": True,
-            "allowed_kinds": ["level_sphere_acquisition"],
+            "allowed_kinds": ["level_aspect_acquisition"],
             "allowed_channels": ["level-choice"],
             "minimum_cl": 1,
         }
-        for sphere_id in ("sphere.fire", "sphere.water")
+        for aspect_id in ("aspect.fire", "aspect.water")
     }
     request = {
         "schema": "TianxiaFoundry.CharacterCreationCompleteRequest.v1",
@@ -118,7 +118,7 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
             "choices_by_slot": choices,
             "typed_choice_authority_by_slot": {
                 "advancement_skeleton": {"stage2_authority_by_choice": authorities},
-                "sphere_priorities": {"stage2_authority_by_choice": sphere_authorities},
+                "aspect_priorities": {"stage2_authority_by_choice": aspect_authorities},
                 "background_choice": {
                     "ability_adjustment_by_choice": {
                         "background.scholar": {
@@ -129,9 +129,9 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
                 "background_package_linkage": {
                     "background.scholar": [{
                             "package_index": 0,
-                            "sphere_record_id": "sphere.fire",
+                            "aspect_record_id": "aspect.fire",
                             "talent_record_id": "talent.fire.1",
-                            "background_sphere_choice_id": "sphere.fire",
+                            "background_aspect_choice_id": "aspect.fire",
                             "background_talent_choice_id": "talent.fire.1",
                         }],
                     },
@@ -180,13 +180,13 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
         },
     }
     if with_free_grant:
-        sphere_authorities["sphere.fire"].update({
-            "allowed_kinds": ["level_sphere_acquisition", "ai_bootstrap_sphere_acquisition"],
-            "allowed_channels": ["level-choice", "ai-bootstrap-free-cl1-sphere"],
+        aspect_authorities["aspect.fire"].update({
+            "allowed_kinds": ["level_aspect_acquisition", "ai_bootstrap_aspect_acquisition"],
+            "allowed_channels": ["level-choice", "ai-bootstrap-free-cl1-aspect"],
         })
         authorities["talent.fire.1"].update({
             "allowed_kinds": ["level_talent_acquisition", "ai_bootstrap_talent_acquisition"],
-            "free_sphere_talent_eligible": True,
+            "free_aspect_talent_eligible": True,
         })
         request["stage1_prompt"]["envelope"]["user_locks"] = [
             {"field": "character_sheet.generation_route", "value": "ai_bootstrap"},
@@ -194,9 +194,9 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
                 "field": "character_sheet.canonical_grant_plan",
                 "value": {
                     "grant_accounting": {
-                        "free_sphere_talent_grant_count": 1,
-                        "free_sphere_talent_grants": [
-                            {"sphere_id": "sphere.fire", "talent_id": "talent.fire.1"},
+                        "free_aspect_talent_grant_count": 1,
+                        "free_aspect_talent_grants": [
+                            {"aspect_id": "aspect.fire", "talent_id": "talent.fire.1"},
                         ],
                     },
                 },
@@ -207,7 +207,7 @@ def _request(*, target_cl: int = 1, with_free_grant: bool = False) -> dict:
 
 def _request_with_complete_routes(
     *,
-    route_spheres: tuple[str, ...] | None = None,
+    route_aspects: tuple[str, ...] | None = None,
     free_pair_count: int = 1,
 ) -> dict:
     """Build complete production-shaped CL15 routes without a catalogue dump."""
@@ -215,52 +215,52 @@ def _request_with_complete_routes(
     envelope = request["delegated_choice_envelope"]
     ordinary = envelope["choices_by_slot"]["advancement_skeleton"]
     authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    sphere_authorities = envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"]
-    route_spheres = route_spheres or ("fire", "water", "earth", "metal", "wood", "void")
-    for sphere in route_spheres:
-        sphere_id = f"sphere.{sphere}"
-        if sphere_id not in envelope["choices_by_slot"]["sphere_priorities"]:
-            envelope["choices_by_slot"]["sphere_priorities"][sphere_id] = _choice(
-                sphere_id,
-                category="sphere",
-                owner=sphere_id,
+    aspect_authorities = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
+    route_aspects = route_aspects or ("fire", "water", "earth", "metal", "wood", "void")
+    for aspect in route_aspects:
+        aspect_id = f"aspect.{aspect}"
+        if aspect_id not in envelope["choices_by_slot"]["aspect_priorities"]:
+            envelope["choices_by_slot"]["aspect_priorities"][aspect_id] = _choice(
+                aspect_id,
+                category="aspect",
+                owner=aspect_id,
             )
-            sphere_authorities[sphere_id] = {
+            aspect_authorities[aspect_id] = {
                 "authority_complete": True,
-                "allowed_kinds": ["level_sphere_acquisition"],
+                "allowed_kinds": ["level_aspect_acquisition"],
                 "allowed_channels": ["level-choice"],
                 "minimum_cl": 1,
             }
-        first_index = 4 if sphere in {"fire", "water"} else 1
+        first_index = 4 if aspect in {"fire", "water"} else 1
         for index in range(first_index, 17):
-            choice_id = f"talent.{sphere}.{index}"
+            choice_id = f"talent.{aspect}.{index}"
             ordinary[choice_id] = _choice(
                 choice_id,
                 category="talent",
-                owner=sphere_id,
+                owner=aspect_id,
             )
-            authorities[choice_id] = _authority(owner=sphere_id)
-        sphere_authorities[sphere_id].update({
-            "allowed_kinds": ["level_sphere_acquisition", "ai_bootstrap_sphere_acquisition"],
-            "allowed_channels": ["level-choice", "ai-bootstrap-free-cl1-sphere"],
+            authorities[choice_id] = _authority(owner=aspect_id)
+        aspect_authorities[aspect_id].update({
+            "allowed_kinds": ["level_aspect_acquisition", "ai_bootstrap_aspect_acquisition"],
+            "allowed_channels": ["level-choice", "ai-bootstrap-free-cl1-aspect"],
         })
-        authorities[f"talent.{sphere}.1"].update({
+        authorities[f"talent.{aspect}.1"].update({
             "allowed_kinds": ["level_talent_acquisition", "ai_bootstrap_talent_acquisition"],
-            "free_sphere_talent_eligible": True,
+            "free_aspect_talent_eligible": True,
         })
     # All route pairs are independently authenticated as the explicit
     # ai-bootstrap acquisition kind; the existing fire rows are retained.
     grant_accounting = request["stage1_prompt"]["envelope"]["user_locks"][-1]["value"][
         "grant_accounting"
     ]
-    grant_accounting["free_sphere_talent_grant_count"] = free_pair_count
-    grant_accounting["free_sphere_talent_grants"] = [
-        {"sphere_id": f"sphere.{sphere}", "talent_id": f"talent.{sphere}.1"}
-        for sphere in route_spheres[:free_pair_count]
+    grant_accounting["free_aspect_talent_grant_count"] = free_pair_count
+    grant_accounting["free_aspect_talent_grants"] = [
+        {"aspect_id": f"aspect.{aspect}", "talent_id": f"talent.{aspect}.1"}
+        for aspect in route_aspects[:free_pair_count]
     ]
     envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"] = sorted(ordinary)
-    envelope["allowed_choice_ids_by_slot"]["sphere_priorities"] = sorted(
-        envelope["choices_by_slot"]["sphere_priorities"]
+    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"] = sorted(
+        envelope["choices_by_slot"]["aspect_priorities"]
     )
     return request
 
@@ -298,7 +298,7 @@ def _bind_typed_talent_disposition(
                 "talent_dispositions": [{
                     "canonical_talent_id": talent_id,
                     "display_name": row["name"],
-                    "owning_canonical_sphere_id": owner,
+                    "owning_canonical_aspect_id": owner,
                     "full_description": full_description,
                     "source_reference": {
                         "source_anchor": source["anchor"],
@@ -319,38 +319,38 @@ def _request_with_high_cardinality_complete_routes() -> dict:
     choices = envelope["choices_by_slot"]
     ordinary = choices["advancement_skeleton"]
     talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    sphere_authorities = envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"]
+    aspect_authorities = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
     # These rows resemble the full catalogue size but cannot become free-pair
     # routes because their frozen authority is level-only.
-    for sphere_index in range(79):
-        sphere_id = f"sphere.catalog.{sphere_index:02d}"
-        choices["sphere_priorities"][sphere_id] = _choice(
-            sphere_id,
-            category="sphere",
-            owner=sphere_id,
+    for aspect_index in range(79):
+        aspect_id = f"aspect.catalog.{aspect_index:02d}"
+        choices["aspect_priorities"][aspect_id] = _choice(
+            aspect_id,
+            category="aspect",
+            owner=aspect_id,
         )
-        sphere_authorities[sphere_id] = {
+        aspect_authorities[aspect_id] = {
             "authority_complete": True,
-            "allowed_kinds": ["level_sphere_acquisition"],
+            "allowed_kinds": ["level_aspect_acquisition"],
             "allowed_channels": ["level-choice"],
             "minimum_cl": 1,
         }
         for talent_index in range(1, 6):
-            talent_id = f"talent.catalog.{sphere_index:02d}.{talent_index}"
+            talent_id = f"talent.catalog.{aspect_index:02d}.{talent_index}"
             ordinary[talent_id] = _choice(
                 talent_id,
                 category="talent",
-                owner=sphere_id,
+                owner=aspect_id,
             )
-            talent_authorities[talent_id] = _authority(owner=sphere_id)
+            talent_authorities[talent_id] = _authority(owner=aspect_id)
     for insight_index in range(400):
         insight_id = f"insight.scale.{insight_index:04d}"
         choices["origin_insight_choice"][insight_id] = _choice(
             insight_id,
             category="insight",
         )
-    envelope["allowed_choice_ids_by_slot"]["sphere_priorities"] = sorted(
-        choices["sphere_priorities"]
+    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"] = sorted(
+        choices["aspect_priorities"]
     )
     envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"] = sorted(ordinary)
     envelope["allowed_choice_ids_by_slot"]["origin_insight_choice"] = sorted(
@@ -399,7 +399,7 @@ def test_provider_prompt_is_compact_deterministic_and_frozen_id_bound():
     template_by_slot = template["selection_intent"]["by_slot"]
     assert all(value == [] for value in template_by_slot.values())
     assert template["acquisition_intent"] == {
-        "sphere_free_talent_pairs": [],
+        "aspect_free_talent_pairs": [],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
@@ -418,7 +418,7 @@ def test_provider_prompt_is_compact_deterministic_and_frozen_id_bound():
     assert "method_choice" in payload["response_contract"]["required_selection_slots"]
     assert "foundation_choice" in payload["response_contract"]["required_selection_slots"]
     assert {
-        "sphere_priorities", "insight_priorities", "item_priorities",
+        "aspect_priorities", "insight_priorities", "item_priorities",
     } <= set(payload["response_contract"]["required_selection_slots"])
     assert "planning-only" in payload["response_contract"]["planning_priority_representation"]
     assert payload["response_contract"]["background_package_representation"]
@@ -441,7 +441,7 @@ def test_provider_prompt_is_compact_deterministic_and_frozen_id_bound():
         assert {row["id"] for row in rows} <= set(allowed[slot_id])
     for slot_id in (
         "background_choice",
-        "background_sphere_choice",
+        "background_aspect_choice",
         "background_talent_choice",
         "origin_insight_choice",
     ):
@@ -452,9 +452,9 @@ def test_provider_prompt_is_compact_deterministic_and_frozen_id_bound():
     subpath_row = next(row for row in payload["allowed_choices_by_slot"]["subpath_choice"] if row["id"] == "subpath.stillness")
     assert subpath_row["owner"] == "path.qi"
     linked_package = payload["background_package_linkage"]["background.scholar"][0]
-    assert linked_package["background_sphere_choice_id"] == "sphere.fire"
+    assert linked_package["background_aspect_choice_id"] == "aspect.fire"
     assert linked_package["background_talent_choice_id"] == "talent.fire.1"
-    for slot_id in ("sphere_priorities", "insight_priorities", "item_priorities"):
+    for slot_id in ("aspect_priorities", "insight_priorities", "item_priorities"):
         assert slot_id in payload["allowed_choices_by_slot"]
         assert {row["id"] for row in payload["allowed_choices_by_slot"][slot_id]} == set(allowed[slot_id])
     path_row = next(row for row in payload["allowed_choices_by_slot"]["path_choice"] if row["id"] == "path.qi")
@@ -467,7 +467,7 @@ def test_provider_prompt_is_compact_deterministic_and_frozen_id_bound():
         row["cl"]: set(row["eligible_choice_ids"])
         for row in build_compact_choice_model(request)["ordinary_talent_slots"]
     }
-    for rows in payload["ordinary_talent_shortlist_by_sphere"].values():
+    for rows in payload["ordinary_talent_shortlist_by_aspect"].values():
         for row in rows:
             assert row["id"] in ordinary_allowed
             assert {"id", "name", "cue", "eligible_cl"} <= set(row)
@@ -497,7 +497,7 @@ def _synthetic_wire_payload() -> dict[str, object]:
             "cap": 20,
             "allowed_cls": [4, 8, 12],
             "source": {
-                "authority": "authenticated_non_sphere_path_feature",
+                "authority": "authenticated_non_aspect_path_feature",
                 "rule_id": f"rule.path.{path}",
                 "source": {
                     "path": f"rules/path_{path}.json",
@@ -533,36 +533,36 @@ def _synthetic_wire_payload() -> dict[str, object]:
 
     routes: list[dict[str, object]] = []
     shortlist: dict[str, list[dict[str, object]]] = {}
-    for sphere in ("fire", "water", "earth", "metal", "wood", "void"):
-        sphere_id = f"sphere.{sphere}"
+    for aspect in ("fire", "water", "earth", "metal", "wood", "void"):
+        aspect_id = f"aspect.{aspect}"
         ordinary_by_cl = {
-            str(cl): f"talent.{sphere}.{cl}"
+            str(cl): f"talent.{aspect}.{cl}"
             for cl in range(1, 16)
         }
-        free_id = f"talent.{sphere}.free"
+        free_id = f"talent.{aspect}.free"
         routes.append({
-            "route_id": f"route.{sphere}",
-            "sphere_id": sphere_id,
-            "free_talent_pair": {"sphere_id": sphere_id, "talent_id": free_id},
+            "route_id": f"route.{aspect}",
+            "aspect_id": aspect_id,
+            "free_talent_pair": {"aspect_id": aspect_id, "talent_id": free_id},
             "ordinary_talent_ids_by_cl": ordinary_by_cl,
             "ordinary_talent_ids": list(ordinary_by_cl.values()),
             "cross_route_mixing_forbidden": True,
         })
         rows: list[dict[str, object]] = [{
             "id": free_id,
-            "owner": sphere_id,
+            "owner": aspect_id,
             "eligible_cl": [1],
             "name": "Free display " + "n" * 420,
             "cue": "Free cue " + "c" * 300,
         }]
         rows.extend({
             "id": talent_id,
-            "owner": sphere_id,
+            "owner": aspect_id,
             "eligible_cl": [cl],
             "name": "Display " + "n" * 420,
             "cue": "Cue " + "c" * 300,
         } for cl, talent_id in enumerate(ordinary_by_cl.values(), start=1))
-        shortlist[sphere_id] = rows
+        shortlist[aspect_id] = rows
 
     return {
         "schema": "TianxiaFoundry.CharacterCreationProviderPrompt.v2",
@@ -587,8 +587,8 @@ def _synthetic_wire_payload() -> dict[str, object]:
             "method_choice": [{"id": "method.core"}],
             "foundation_choice": [{"id": "foundation.core"}],
         },
-        "ordinary_talent_shortlist_by_sphere": shortlist,
-        "sphere_route_modules": routes,
+        "ordinary_talent_shortlist_by_aspect": shortlist,
+        "aspect_route_modules": routes,
         "choice_row_contract": {},
         "instructions": ["Return one JSON object."],
     }
@@ -679,18 +679,18 @@ def test_synthetic_wire_compaction_is_deterministic_and_preserves_authority():
     assert asi_count == 9
     assert insight_count == 6
 
-    raw_routes = raw_payload["sphere_route_modules"]
-    routes = compacted["sphere_route_modules"]
+    raw_routes = raw_payload["aspect_route_modules"]
+    routes = compacted["aspect_route_modules"]
     assert len(routes) == len(raw_routes) == 6
     for raw_route, route in zip(raw_routes, routes):
         for field in (
-            "route_id", "sphere_id", "free_talent_pair",
+            "route_id", "aspect_id", "free_talent_pair",
             "ordinary_talent_ids_by_cl", "cross_route_mixing_forbidden",
         ):
             assert route[field] == raw_route[field]
         assert "ordinary_talent_ids" not in route
-    raw_shortlist = raw_payload["ordinary_talent_shortlist_by_sphere"]
-    shortlist = compacted["ordinary_talent_shortlist_by_sphere"]
+    raw_shortlist = raw_payload["ordinary_talent_shortlist_by_aspect"]
+    shortlist = compacted["ordinary_talent_shortlist_by_aspect"]
     assert set(shortlist) == set(raw_shortlist)
     for owner, raw_rows in raw_shortlist.items():
         rows = shortlist[owner]
@@ -702,7 +702,7 @@ def test_synthetic_wire_compaction_is_deterministic_and_preserves_authority():
             (row["id"], row["eligible_cl"])
             for row in raw_rows
         ]
-    assert "ordinary_talent_shortlist_by_sphere_ref" not in compacted
+    assert "ordinary_talent_shortlist_by_aspect_ref" not in compacted
 
 
 def test_cl15_compact_wire_is_within_character_creation_request_cap():
@@ -739,7 +739,7 @@ def _route_compaction_fixture(
                                 "budget": 1,
                                 "cap": 20,
                                 "source": {
-                                    "authority": "authenticated_non_sphere_path_feature",
+                                    "authority": "authenticated_non_aspect_path_feature",
                                     "rule_id": "rule.milestone.1",
                                     "source": {
                                         "path": "rules/path.json",
@@ -752,17 +752,17 @@ def _route_compaction_fixture(
                 },
             },
         },
-        "ordinary_talent_shortlist_by_sphere": (
+        "ordinary_talent_shortlist_by_aspect": (
             shortlist
             if shortlist is not None
-            else {"sphere.fire": [{"id": "talent.fire.1", "eligible_cl": [1]}]}
+            else {"aspect.fire": [{"id": "talent.fire.1", "eligible_cl": [1]}]}
         ),
-        "sphere_route_modules": (
+        "aspect_route_modules": (
             routes
             if routes is not None
             else [{
                 "route_id": "route.fire",
-                "sphere_id": "sphere.fire",
+                "aspect_id": "aspect.fire",
                 "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
                 "ordinary_talent_ids": ["talent.fire.1"],
             }]
@@ -777,86 +777,86 @@ def _route_compaction_fixture(
 
 def test_route_shortlist_elision_requires_exact_owner_and_cl_proof():
     coherent = creation_service._provider_wire_compact_payload(_route_compaction_fixture())
-    assert coherent["ordinary_talent_shortlist_by_sphere"] == {}
-    assert coherent["ordinary_talent_shortlist_by_sphere_ref"] == (
-        "sphere_route_modules[].ordinary_talent_ids_by_cl"
+    assert coherent["ordinary_talent_shortlist_by_aspect"] == {}
+    assert coherent["ordinary_talent_shortlist_by_aspect_ref"] == (
+        "aspect_route_modules[].ordinary_talent_ids_by_cl"
     )
 
     empty = creation_service._provider_wire_compact_payload(
         _route_compaction_fixture(shortlist={})
     )
-    assert empty["ordinary_talent_shortlist_by_sphere"] == {}
-    assert "ordinary_talent_shortlist_by_sphere_ref" not in empty
+    assert empty["ordinary_talent_shortlist_by_aspect"] == {}
+    assert "ordinary_talent_shortlist_by_aspect_ref" not in empty
 
     empty_routes = creation_service._provider_wire_compact_payload(
         _route_compaction_fixture(routes=[])
     )
-    assert empty_routes["ordinary_talent_shortlist_by_sphere"]
+    assert empty_routes["ordinary_talent_shortlist_by_aspect"]
 
     duplicate_eligible_cl = _route_compaction_fixture(shortlist={
-        "sphere.fire": [{"id": "talent.fire.1", "eligible_cl": [1, 1]}],
+        "aspect.fire": [{"id": "talent.fire.1", "eligible_cl": [1, 1]}],
     })
     duplicate_eligible_result = creation_service._provider_wire_compact_payload(duplicate_eligible_cl)
-    assert duplicate_eligible_result["ordinary_talent_shortlist_by_sphere"]
+    assert duplicate_eligible_result["ordinary_talent_shortlist_by_aspect"]
 
     duplicate_row = _route_compaction_fixture(shortlist={
-        "sphere.fire": [
+        "aspect.fire": [
             {"id": "talent.fire.1", "eligible_cl": [1]},
             {"id": "talent.fire.1", "eligible_cl": [1]},
         ],
     })
     duplicate_row_result = creation_service._provider_wire_compact_payload(duplicate_row)
-    assert duplicate_row_result["ordinary_talent_shortlist_by_sphere"]
+    assert duplicate_row_result["ordinary_talent_shortlist_by_aspect"]
 
     missing_route_id = _route_compaction_fixture(routes=[{
-        "sphere_id": "sphere.fire",
+        "aspect_id": "aspect.fire",
         "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
         "ordinary_talent_ids": ["talent.fire.1"],
     }])
     missing_route_id_result = creation_service._provider_wire_compact_payload(missing_route_id)
-    assert missing_route_id_result["ordinary_talent_shortlist_by_sphere"]
+    assert missing_route_id_result["ordinary_talent_shortlist_by_aspect"]
 
     blank_route_id = _route_compaction_fixture(routes=[{
         "route_id": "   ",
-        "sphere_id": "sphere.fire",
+        "aspect_id": "aspect.fire",
         "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
         "ordinary_talent_ids": ["talent.fire.1"],
     }])
     blank_route_id_result = creation_service._provider_wire_compact_payload(blank_route_id)
-    assert blank_route_id_result["ordinary_talent_shortlist_by_sphere"]
+    assert blank_route_id_result["ordinary_talent_shortlist_by_aspect"]
 
     duplicate_route_id = _route_compaction_fixture(routes=[
         {
             "route_id": "route.duplicate",
-            "sphere_id": "sphere.fire",
+            "aspect_id": "aspect.fire",
             "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
             "ordinary_talent_ids": ["talent.fire.1"],
         },
         {
             "route_id": "route.duplicate",
-            "sphere_id": "sphere.water",
+            "aspect_id": "aspect.water",
             "ordinary_talent_ids_by_cl": {"1": "talent.water.1"},
             "ordinary_talent_ids": ["talent.water.1"],
         },
     ])
     duplicate_route_id_result = creation_service._provider_wire_compact_payload(duplicate_route_id)
-    assert duplicate_route_id_result["ordinary_talent_shortlist_by_sphere"]
+    assert duplicate_route_id_result["ordinary_talent_shortlist_by_aspect"]
 
     duplicate_talent_across_owners = _route_compaction_fixture(
         shortlist={
-            "sphere.fire": [{"id": "talent.shared", "eligible_cl": [1]}],
-            "sphere.water": [{"id": "talent.shared", "eligible_cl": [1]}],
+            "aspect.fire": [{"id": "talent.shared", "eligible_cl": [1]}],
+            "aspect.water": [{"id": "talent.shared", "eligible_cl": [1]}],
         },
         routes=[
             {
                 "route_id": "route.fire",
-                "sphere_id": "sphere.fire",
+                "aspect_id": "aspect.fire",
                 "ordinary_talent_ids_by_cl": {"1": "talent.shared"},
                 "ordinary_talent_ids": ["talent.shared"],
             },
             {
                 "route_id": "route.water",
-                "sphere_id": "sphere.water",
+                "aspect_id": "aspect.water",
                 "ordinary_talent_ids_by_cl": {"1": "talent.shared"},
                 "ordinary_talent_ids": ["talent.shared"],
             },
@@ -865,61 +865,61 @@ def test_route_shortlist_elision_requires_exact_owner_and_cl_proof():
     duplicate_talent_result = creation_service._provider_wire_compact_payload(
         duplicate_talent_across_owners
     )
-    assert duplicate_talent_result["ordinary_talent_shortlist_by_sphere"]
+    assert duplicate_talent_result["ordinary_talent_shortlist_by_aspect"]
 
     wrong_owner = _route_compaction_fixture(shortlist={
-        "sphere.water": [{"id": "talent.fire.1", "eligible_cl": [1]}],
+        "aspect.water": [{"id": "talent.fire.1", "eligible_cl": [1]}],
     })
     wrong_owner_result = creation_service._provider_wire_compact_payload(wrong_owner)
-    assert wrong_owner_result["ordinary_talent_shortlist_by_sphere"]
+    assert wrong_owner_result["ordinary_talent_shortlist_by_aspect"]
 
     explicit_row_owner = _route_compaction_fixture(shortlist={
-        "sphere.fire": [{
+        "aspect.fire": [{
             "id": "talent.fire.1",
-            "owner": "sphere.water",
+            "owner": "aspect.water",
             "eligible_cl": [1],
         }],
     })
     explicit_row_owner_result = creation_service._provider_wire_compact_payload(explicit_row_owner)
-    assert explicit_row_owner_result["ordinary_talent_shortlist_by_sphere"]
+    assert explicit_row_owner_result["ordinary_talent_shortlist_by_aspect"]
 
     wrong_cl = _route_compaction_fixture(shortlist={
-        "sphere.fire": [{"id": "talent.fire.1", "eligible_cl": [2]}],
+        "aspect.fire": [{"id": "talent.fire.1", "eligible_cl": [2]}],
     })
     wrong_cl_result = creation_service._provider_wire_compact_payload(wrong_cl)
-    assert wrong_cl_result["ordinary_talent_shortlist_by_sphere"]
+    assert wrong_cl_result["ordinary_talent_shortlist_by_aspect"]
 
     wrong_assignment = _route_compaction_fixture(shortlist={
-        "sphere.fire": [{"id": "talent.fire.2", "eligible_cl": [1]}],
+        "aspect.fire": [{"id": "talent.fire.2", "eligible_cl": [1]}],
     })
     wrong_assignment_result = creation_service._provider_wire_compact_payload(wrong_assignment)
-    assert wrong_assignment_result["ordinary_talent_shortlist_by_sphere"]
+    assert wrong_assignment_result["ordinary_talent_shortlist_by_aspect"]
 
     malformed_route = _route_compaction_fixture(routes=[{
         "route_id": "route.fire",
-        "sphere_id": "sphere.fire",
+        "aspect_id": "aspect.fire",
         "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
         "ordinary_talent_ids": "not-a-list",
     }])
     malformed_result = creation_service._provider_wire_compact_payload(malformed_route)
-    assert malformed_result["ordinary_talent_shortlist_by_sphere"]
+    assert malformed_result["ordinary_talent_shortlist_by_aspect"]
 
     duplicate_owner = _route_compaction_fixture(routes=[
         {
             "route_id": "route.fire.1",
-            "sphere_id": "sphere.fire",
+            "aspect_id": "aspect.fire",
             "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
             "ordinary_talent_ids": ["talent.fire.1"],
         },
         {
             "route_id": "route.fire.2",
-            "sphere_id": "sphere.fire",
+            "aspect_id": "aspect.fire",
             "ordinary_talent_ids_by_cl": {"1": "talent.fire.1"},
             "ordinary_talent_ids": ["talent.fire.1"],
         },
     ])
     duplicate_result = creation_service._provider_wire_compact_payload(duplicate_owner)
-    assert duplicate_result["ordinary_talent_shortlist_by_sphere"]
+    assert duplicate_result["ordinary_talent_shortlist_by_aspect"]
 
 
 def test_provider_prompt_presents_all_selected_path_milestones_and_no_filled_answer():
@@ -938,10 +938,10 @@ def test_provider_prompt_presents_all_selected_path_milestones_and_no_filled_ans
             "cap": 20,
         },
         "ability_change_source": {
-            "authority": "authenticated_non_sphere_path_feature",
+            "authority": "authenticated_non_aspect_path_feature",
             "rule_id": "ns1r.path.qi.feature.cl3.v1",
             "source": {
-                "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+                "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
                 "source_hash": "a" * 64,
             },
         },
@@ -965,7 +965,7 @@ def test_provider_prompt_presents_all_selected_path_milestones_and_no_filled_ans
     assert set(template) == set(creation_service.PREFERRED_RESPONSE_KEYS)
     assert all(value == [] for value in template["selection_intent"]["by_slot"].values())
     assert template["acquisition_intent"] == {
-        "sphere_free_talent_pairs": [],
+        "aspect_free_talent_pairs": [],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
@@ -984,10 +984,10 @@ def test_provider_prompt_presents_all_selected_path_milestones_and_no_filled_ans
         "budget": 2,
         "cap": 20,
         "source": {
-            "authority": "authenticated_non_sphere_path_feature",
+            "authority": "authenticated_non_aspect_path_feature",
             "rule_id": "ns1r.path.qi.feature.cl3.v1",
             "source": {
-                "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+                "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
                 "source_hash": "a" * 64,
             },
         },
@@ -1026,10 +1026,10 @@ def test_provider_prompt_makes_cl4_resolution_unavoidable_when_insight_is_not_le
             "cap": 20,
         },
         "ability_change_source": {
-            "authority": "authenticated_non_sphere_path_feature",
+            "authority": "authenticated_non_aspect_path_feature",
             "rule_id": "ns1r.path.qi.feature.cl4.v1",
             "source": {
-                "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+                "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
                 "source_hash": "a" * 64,
             },
         },
@@ -1048,10 +1048,10 @@ def test_provider_prompt_makes_cl4_resolution_unavoidable_when_insight_is_not_le
         "budget": 2,
         "cap": 20,
         "source": {
-            "authority": "authenticated_non_sphere_path_feature",
+            "authority": "authenticated_non_aspect_path_feature",
             "rule_id": "ns1r.path.qi.feature.cl4.v1",
             "source": {
-                "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+                "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
                 "source_hash": "a" * 64,
             },
         },
@@ -1139,7 +1139,7 @@ def test_production_materializer_requires_and_accepts_source_backed_cl4_asi(monk
         },
     })
     feature["source"] = {
-        "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+        "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
         "source_hash": "a" * 64,
     }
     service._locked_records_for_project = lambda _project_id: records
@@ -1235,7 +1235,7 @@ def test_production_materializer_counts_background_and_prior_asi_before_cap(monk
             },
         })
         feature["source"] = {
-            "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+            "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
             "source_hash": "a" * 64,
         }
     service._locked_records_for_project = lambda _project_id: records
@@ -1297,7 +1297,7 @@ def _insight_materializer(monkeypatch, *, target_cl: int, milestone_cls: tuple[i
             },
         })
         feature["source"] = {
-            "path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
+            "path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
             "source_hash": "a" * 64,
         }
     records[insight_id] = _record(
@@ -1407,19 +1407,19 @@ def test_production_materializer_accepts_insight_at_cap_and_rejects_later_cumula
 def test_provider_prompt_builds_complete_distinct_route_modules_and_is_reorder_stable():
     request = _request_with_complete_routes()
     first = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    routes = first["sphere_route_modules"]
+    routes = first["aspect_route_modules"]
     assert len(routes) >= 2
-    assert {row["sphere_id"] for row in routes} >= {"sphere.fire", "sphere.water"}
+    assert {row["aspect_id"] for row in routes} >= {"aspect.fire", "aspect.water"}
     for route in routes:
         pair = route["free_talent_pair"]
         by_cl = route["ordinary_talent_ids_by_cl"]
-        assert pair["sphere_id"] == route["sphere_id"]
+        assert pair["aspect_id"] == route["aspect_id"]
         assert set(by_cl) == {str(cl) for cl in range(1, 16)}
         assert len(set(by_cl.values())) == 15
         assert route["ordinary_talent_ids"] == [by_cl[str(cl)] for cl in range(1, 16)]
         assert route["cross_route_mixing_forbidden"] is True
     contract = first["response_contract"]
-    assert contract["sphere_route_modules_ref"] == "sphere_route_modules"
+    assert contract["aspect_route_modules_ref"] == "aspect_route_modules"
     route_map = {
         route["route_id"]: {
             str(cl): [route["ordinary_talent_ids_by_cl"][str(cl)]]
@@ -1442,13 +1442,13 @@ def test_provider_prompt_builds_complete_distinct_route_modules_and_is_reorder_s
             route["ordinary_talent_ids_by_cl"][str(cl)] for route in routes
         }
     assert first["choice_row_contract"]["ordinary_shortlist_per_route"] == 15
-    assert len(first["ordinary_talent_shortlist_by_sphere"]["sphere.fire"]) >= 15
-    assert len(first["ordinary_talent_shortlist_by_sphere"]["sphere.water"]) >= 15
+    assert len(first["ordinary_talent_shortlist_by_aspect"]["aspect.fire"]) >= 15
+    assert len(first["ordinary_talent_shortlist_by_aspect"]["aspect.water"]) >= 15
     assert len(canonical_json(first).encode("utf-8")) <= PROVIDER_PROMPT_TARGET_BYTES
 
     reordered = deepcopy(request)
     envelope = reordered["delegated_choice_envelope"]
-    for slot_id in ("sphere_priorities", "advancement_skeleton"):
+    for slot_id in ("aspect_priorities", "advancement_skeleton"):
         rows = envelope["choices_by_slot"][slot_id]
         envelope["choices_by_slot"][slot_id] = dict(reversed(list(rows.items())))
         envelope["allowed_choice_ids_by_slot"][slot_id] = list(
@@ -1459,31 +1459,31 @@ def test_provider_prompt_builds_complete_distinct_route_modules_and_is_reorder_s
             reversed(list(authorities.items()))
         )
     second = json.loads(CharacterCreationExecutionService._provider_prompt({"request": reordered}))
-    assert first["sphere_route_modules"] == second["sphere_route_modules"]
+    assert first["aspect_route_modules"] == second["aspect_route_modules"]
     assert first["response_contract"] == second["response_contract"]
 
 
 def test_provider_prompt_keeps_one_bootstrap_pair_for_a_long_route():
     request = _request_with_complete_routes(
-        route_spheres=("fire", "water", "earth", "metal", "wood", "void", "air", "ice"),
+        route_aspects=("fire", "water", "earth", "metal", "wood", "void", "air", "ice"),
         free_pair_count=1,
     )
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    routes = payload["sphere_route_modules"]
+    routes = payload["aspect_route_modules"]
     contract = payload["response_contract"]
 
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 1
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 1
     assert routes
     assert len({route["route_id"] for route in routes}) == len(routes)
     pairs = [route["free_talent_pair"] for route in routes]
-    assert len({(pair["sphere_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
+    assert len({(pair["aspect_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
     assert contract["presented_legal_first_cycle_pairs"] == pairs
     for route in routes:
         assignments = route["ordinary_talent_ids_by_cl"]
         assert set(assignments) == {str(cl) for cl in range(1, 16)}
         assert len(set(assignments.values())) == 15
-    assert len(payload["ordinary_talent_shortlist_by_sphere"]) == 6
+    assert len(payload["ordinary_talent_shortlist_by_aspect"]) == 6
     assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
 
 
@@ -1501,13 +1501,13 @@ def test_combat_ready_filters_action_declared_free_talent_without_cost_and_keeps
     )
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    routes = payload["sphere_route_modules"]
+    routes = payload["aspect_route_modules"]
     pairs = [route["free_talent_pair"] for route in routes]
 
     assert pairs
     assert all(pair["talent_id"] != "talent.fire.1" for pair in pairs)
-    assert any(pair["sphere_id"] != "sphere.fire" for pair in pairs)
-    assert len({(pair["sphere_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
+    assert any(pair["aspect_id"] != "aspect.fire" for pair in pairs)
+    assert len({(pair["aspect_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
     assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
 
 
@@ -1521,12 +1521,12 @@ def test_combat_ready_filter_preserves_required_pair_count_with_distinct_alterna
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
-    pairs = [route["free_talent_pair"] for route in payload["sphere_route_modules"]]
+    pairs = [route["free_talent_pair"] for route in payload["aspect_route_modules"]]
 
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 1
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 1
     assert len(pairs) >= 1
     assert all(pair["talent_id"] != "talent.fire.1" for pair in pairs)
-    assert len({(pair["sphere_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
+    assert len({(pair["aspect_id"], pair["talent_id"]) for pair in pairs}) == len(pairs)
     assert len(canonical_json(payload).encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
 
 
@@ -1539,7 +1539,7 @@ def test_non_combat_ready_retains_action_declared_free_talent_presentation():
     )
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    pairs = [route["free_talent_pair"] for route in payload["sphere_route_modules"]]
+    pairs = [route["free_talent_pair"] for route in payload["aspect_route_modules"]]
 
     assert any(pair["talent_id"] == "talent.fire.1" for pair in pairs)
 
@@ -1570,15 +1570,15 @@ def test_provider_prompt_high_cardinality_routes_stay_compact_and_closed_world()
     assert len(prompt.encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
 
     payload = json.loads(prompt)
-    routes = payload["sphere_route_modules"]
+    routes = payload["aspect_route_modules"]
     contract = payload["response_contract"]
     assert len(routes) == 6
-    assert contract["sphere_route_modules_ref"] == "sphere_route_modules"
-    assert "sphere_route_modules" not in contract
+    assert contract["aspect_route_modules_ref"] == "aspect_route_modules"
+    assert "aspect_route_modules" not in contract
     assert "presented_legal_ordinary_talent_ids_by_cl" not in contract
-    assert len(payload["sphere_comparability_index"]["profiles"]) == len(routes)
-    assert set(payload["ordinary_talent_shortlist_by_sphere"]) == {
-        route["sphere_id"] for route in routes
+    assert len(payload["aspect_comparability_index"]["profiles"]) == len(routes)
+    assert set(payload["ordinary_talent_shortlist_by_aspect"]) == {
+        route["aspect_id"] for route in routes
     }
     for cl in range(1, 16):
         union = {
@@ -1622,11 +1622,11 @@ def test_post_cl12_wire_growth_compacts_lossless_route_position_map():
     assert compact_size <= creation_service._PROVIDER_WIRE_COMPACT_TARGET_BYTES
     assert len(_synthetic_wire_bytes(compact_prompt)) <= PROVIDER_REQUEST_HARD_CAP_BYTES
     assert contract["ordinary_talent_position_map_route_bound_ids_ref"] == (
-        "sphere_route_modules[].ordinary_talent_ids_by_cl"
+        "aspect_route_modules[].ordinary_talent_ids_by_cl"
     )
     assert all(
         "route_bound_ids" not in row
-        and row["route_bound_ids_ref"] == "sphere_route_modules[].ordinary_talent_ids_by_cl"
+        and row["route_bound_ids_ref"] == "aspect_route_modules[].ordinary_talent_ids_by_cl"
         for row in position_map.values()
     )
     assert raw_payload["response_contract"]["ordinary_talent_position_map"] == raw_map
@@ -1635,18 +1635,18 @@ def test_post_cl12_wire_growth_compacts_lossless_route_position_map():
         expected = raw_row["route_bound_ids"]
         actual = {
             route["route_id"]: route["ordinary_talent_ids_by_cl"][effective_cl]
-            for route in compacted["sphere_route_modules"]
+            for route in compacted["aspect_route_modules"]
         }
         assert actual == expected
 
 
-def test_sphere_comparability_index_is_deterministic_and_frozen_authority_bound():
+def test_aspect_comparability_index_is_deterministic_and_frozen_authority_bound():
     request = _request(target_cl=3)
     first_payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
 
     reordered = deepcopy(request)
     envelope = reordered["delegated_choice_envelope"]
-    for slot_id in ("sphere_priorities", "advancement_skeleton"):
+    for slot_id in ("aspect_priorities", "advancement_skeleton"):
         rows = envelope["choices_by_slot"][slot_id]
         envelope["choices_by_slot"][slot_id] = dict(reversed(list(rows.items())))
         envelope["allowed_choice_ids_by_slot"][slot_id] = list(reversed(envelope["allowed_choice_ids_by_slot"][slot_id]))
@@ -1654,17 +1654,17 @@ def test_sphere_comparability_index_is_deterministic_and_frozen_authority_bound(
         envelope["typed_choice_authority_by_slot"][slot_id]["stage2_authority_by_choice"] = dict(reversed(list(authorities.items())))
     second_payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": reordered}))
 
-    first_index = first_payload["sphere_comparability_index"]
-    second_index = second_payload["sphere_comparability_index"]
+    first_index = first_payload["aspect_comparability_index"]
+    second_index = second_payload["aspect_comparability_index"]
     assert first_index == second_index
-    assert first_index["schema"] == "TianxiaFoundry.SphereComparabilityIndex.v1"
+    assert first_index["schema"] == "TianxiaFoundry.AspectComparabilityIndex.v1"
     assert first_index["version"] == 1
     assert first_index["origin"] == "frozen_delegated_choice_envelope"
     assert first_index["mechanical_authority"] is False
-    assert "comparative flavor" in first_payload["response_contract"]["sphere_comparability_representation"]
+    assert "comparative flavor" in first_payload["response_contract"]["aspect_comparability_representation"]
     assert first_payload["response_contract"] == second_payload["response_contract"]
 
-    allowed_spheres = set(request["delegated_choice_envelope"]["allowed_choice_ids_by_slot"]["sphere_priorities"])
+    allowed_aspects = set(request["delegated_choice_envelope"]["allowed_choice_ids_by_slot"]["aspect_priorities"])
     allowed_talents = set(request["delegated_choice_envelope"]["allowed_choice_ids_by_slot"]["advancement_skeleton"])
     active_talents = {
         talent_id
@@ -1673,23 +1673,23 @@ def test_sphere_comparability_index_is_deterministic_and_frozen_authority_bound(
         for talent_id in row["eligible_choice_ids"]
     }
     authorities = request["delegated_choice_envelope"]["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    assert {profile["sphere_id"] for profile in first_index["profiles"]} <= allowed_spheres
+    assert {profile["aspect_id"] for profile in first_index["profiles"]} <= allowed_aspects
     for profile in first_index["profiles"]:
         assert len(profile["signature_talents"]) <= 3
         for signature in profile["signature_talents"]:
             assert set(signature) == {"id", "name", "cue"}
             assert signature["id"] in allowed_talents
             assert signature["id"] in active_talents
-            assert authorities[signature["id"]]["owning_canonical_sphere_id"] == profile["sphere_id"]
+            assert authorities[signature["id"]]["owning_canonical_aspect_id"] == profile["aspect_id"]
 
 
-def test_sphere_comparability_index_is_modular_and_sanitizes_profile_overrides():
+def test_aspect_comparability_index_is_modular_and_sanitizes_profile_overrides():
     request = _request(target_cl=3)
     envelope = request["delegated_choice_envelope"]
-    sphere_id = "sphere.synthetic.ember"
-    sphere_row = _choice(sphere_id, category="sphere", owner=sphere_id)
-    sphere_row["semantic_cue"] = "A mobile defensive control tradition with range and support."
-    sphere_row["ai_comparability_profile"] = {
+    aspect_id = "aspect.synthetic.ember"
+    aspect_row = _choice(aspect_id, category="aspect", owner=aspect_id)
+    aspect_row["semantic_cue"] = "A mobile defensive control tradition with range and support."
+    aspect_row["ai_comparability_profile"] = {
         "flavor_cue": "A bounded ember tradition for patient tactical planning. " * 40,
         "capability_tags": [
             "mobility", "defense", "control", "offense", "range", "area", "support", "stealth", "damage_dice",
@@ -1700,36 +1700,36 @@ def test_sphere_comparability_index_is_modular_and_sanitizes_profile_overrides()
         ],
         "mechanical_rules": {"damage": "1d8", "action": "free"},
     }
-    envelope["choices_by_slot"]["sphere_priorities"][sphere_id] = sphere_row
-    envelope["allowed_choice_ids_by_slot"]["sphere_priorities"].append(sphere_id)
-    envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"][sphere_id] = {
+    envelope["choices_by_slot"]["aspect_priorities"][aspect_id] = aspect_row
+    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"].append(aspect_id)
+    envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"][aspect_id] = {
         "authority_complete": True,
-        "allowed_kinds": ["level_sphere_acquisition"],
+        "allowed_kinds": ["level_aspect_acquisition"],
         "allowed_channels": ["level-choice"],
-        "owning_canonical_sphere_id": sphere_id,
+        "owning_canonical_aspect_id": aspect_id,
         "minimum_cl": 1,
     }
     talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
     for talent_id, minimum_cl, owner in (
-        ("talent.synthetic.early", 1, sphere_id),
-        ("talent.synthetic.middle", 2, sphere_id),
-        ("talent.synthetic.late", 3, sphere_id),
-        ("talent.synthetic.cross_owner", 1, "sphere.fire"),
+        ("talent.synthetic.early", 1, aspect_id),
+        ("talent.synthetic.middle", 2, aspect_id),
+        ("talent.synthetic.late", 3, aspect_id),
+        ("talent.synthetic.cross_owner", 1, "aspect.fire"),
     ):
-        row = _choice(talent_id, category="talent", owner=sphere_id, minimum_cl=minimum_cl)
+        row = _choice(talent_id, category="talent", owner=aspect_id, minimum_cl=minimum_cl)
         row["semantic_cue"] = f"{talent_id} offers mobility defense and control."
         envelope["choices_by_slot"]["advancement_skeleton"][talent_id] = row
         talent_authorities[talent_id] = _authority(owner=owner, minimum_cl=minimum_cl)
         envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"].append(talent_id)
     # This row is frozen but not currently presented/allowed; it must not
     # become planning context merely because its source record exists.
-    envelope["choices_by_slot"]["sphere_priorities"]["sphere.unallowed"] = _choice(
-        "sphere.unallowed", category="sphere", owner="sphere.unallowed"
+    envelope["choices_by_slot"]["aspect_priorities"]["aspect.unallowed"] = _choice(
+        "aspect.unallowed", category="aspect", owner="aspect.unallowed"
     )
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    index = payload["sphere_comparability_index"]
-    profile = next(row for row in index["profiles"] if row["sphere_id"] == sphere_id)
+    index = payload["aspect_comparability_index"]
+    profile = next(row for row in index["profiles"] if row["aspect_id"] == aspect_id)
     assert len(profile["flavor_cue"]) <= 180
     assert profile["capability_tags"] == [
         "mobility", "defense", "control", "offense", "range", "area",
@@ -1741,27 +1741,27 @@ def test_sphere_comparability_index_is_modular_and_sanitizes_profile_overrides()
     assert "talent.synthetic.cross_owner" not in signature_ids
     assert "mechanical_rules" not in profile
     assert "damage_dice" not in json.dumps(profile)
-    assert "sphere.unallowed" not in {row["sphere_id"] for row in index["profiles"]}
+    assert "aspect.unallowed" not in {row["aspect_id"] for row in index["profiles"]}
     assert len(profile["signature_talents"]) <= 3
     assert len(json.dumps(index).encode("utf-8")) < 16_000
 
 
-def test_sphere_comparability_index_accepts_legacy_sphere_authority_and_names_sparse_flavor():
+def test_aspect_comparability_index_accepts_legacy_aspect_authority_and_names_sparse_flavor():
     request = _request(target_cl=3)
     envelope = request["delegated_choice_envelope"]
     talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
     for talent_id, authority in talent_authorities.items():
-        owner = authority.pop("owning_canonical_sphere_id")
-        authority["sphere_id"] = owner
+        owner = authority.pop("owning_canonical_aspect_id")
+        authority["aspect_id"] = owner
         talent_row = envelope["choices_by_slot"]["advancement_skeleton"][talent_id]
         talent_row["description"] = "Prerequisite: none; Cost: 1; Action Type: passive."
-    sphere_row = envelope["choices_by_slot"]["sphere_priorities"]["sphere.fire"]
-    sphere_row["description"] = sphere_row["name"]
+    aspect_row = envelope["choices_by_slot"]["aspect_priorities"]["aspect.fire"]
+    aspect_row["description"] = aspect_row["name"]
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     profile = next(
-        row for row in payload["sphere_comparability_index"]["profiles"]
-        if row["sphere_id"] == "sphere.fire"
+        row for row in payload["aspect_comparability_index"]["profiles"]
+        if row["aspect_id"] == "aspect.fire"
     )
     assert profile["signature_talents"]
     assert profile["flavor_cue"].startswith("Representative arts: ")
@@ -1770,26 +1770,26 @@ def test_sphere_comparability_index_accepts_legacy_sphere_authority_and_names_sp
     # Conflicting aliases and a missing compact owner are fail-closed rather
     # than allowing a display row to manufacture a planning profile.
     talent_id = profile["signature_talents"][0]["id"]
-    talent_authorities[talent_id]["owning_sphere_id"] = "sphere.water"
+    talent_authorities[talent_id]["owning_aspect_id"] = "aspect.water"
     rejected = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
-    fire_profile = next(row for row in rejected["sphere_comparability_index"]["profiles"] if row["sphere_id"] == "sphere.fire")
+    fire_profile = next(row for row in rejected["aspect_comparability_index"]["profiles"] if row["aspect_id"] == "aspect.fire")
     assert talent_id not in {signature["id"] for signature in fire_profile["signature_talents"]}
 
 
-def test_sphere_comparability_rejects_conflicting_frozen_source_owner_alias():
+def test_aspect_comparability_rejects_conflicting_frozen_source_owner_alias():
     request = _request()
     envelope = request["delegated_choice_envelope"]
     talent_id = "talent.fire.1"
     source_talent = envelope["choices_by_slot"]["advancement_skeleton"][talent_id]
-    # The typed authority still names the correct Sphere, but a second
+    # The typed authority still names the correct Aspect, but a second
     # recognized alias in the frozen source row disagrees.  Planning context
     # must fail closed instead of allowing the typed alias to win.
-    source_talent["sphere_id"] = "sphere.water"
+    source_talent["aspect_id"] = "aspect.water"
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     fire_profile = next(
-        row for row in payload["sphere_comparability_index"]["profiles"]
-        if row["sphere_id"] == "sphere.fire"
+        row for row in payload["aspect_comparability_index"]["profiles"]
+        if row["aspect_id"] == "aspect.fire"
     )
     assert talent_id not in {signature["id"] for signature in fire_profile["signature_talents"]}
 
@@ -1835,8 +1835,8 @@ def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_auth
     replacement_ids = {
         "path.qi": "path.synthetic.lattice",
         "method.internal": "method.synthetic.resonance",
-        "sphere.fire": "sphere.synthetic.ember",
-        "sphere.water": "sphere.synthetic.tide",
+        "aspect.fire": "aspect.synthetic.ember",
+        "aspect.water": "aspect.synthetic.tide",
         "talent.fire.1": "talent.synthetic.free.ember",
         "talent.fire.2": "talent.synthetic.ordinary.ember",
         "talent.fire.3": "talent.synthetic.ordinary.ember.late",
@@ -1869,7 +1869,7 @@ def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_auth
     envelope = request["delegated_choice_envelope"]
     method_id = replacement_ids["method.internal"]
     path_id = replacement_ids["path.qi"]
-    sphere_id = replacement_ids["sphere.fire"]
+    aspect_id = replacement_ids["aspect.fire"]
     free_talent_id = replacement_ids["talent.fire.1"]
     ordinary_talent_id = replacement_ids["talent.fire.2"]
     # Publish the same typed Method-to-Path relation a real pack can provide;
@@ -1880,9 +1880,9 @@ def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_auth
 
     frozen_authorities = envelope["typed_choice_authority_by_slot"]
     talent_authorities = frozen_authorities["advancement_skeleton"]["stage2_authority_by_choice"]
-    assert talent_authorities[free_talent_id]["owning_canonical_sphere_id"] == sphere_id
-    assert talent_authorities[ordinary_talent_id]["owning_canonical_sphere_id"] == sphere_id
-    assert talent_authorities[free_talent_id]["free_sphere_talent_eligible"] is True
+    assert talent_authorities[free_talent_id]["owning_canonical_aspect_id"] == aspect_id
+    assert talent_authorities[ordinary_talent_id]["owning_canonical_aspect_id"] == aspect_id
+    assert talent_authorities[free_talent_id]["free_aspect_talent_eligible"] is True
     assert envelope["path_method_authority"]["method_granted_path_ids"] == {
         method_id: [path_id],
     }
@@ -1892,7 +1892,7 @@ def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_auth
     contract = payload["response_contract"]
     template = contract["response_template"]
     template_slots = template["selection_intent"]["by_slot"]
-    free_pair = {"sphere_id": sphere_id, "talent_id": free_talent_id}
+    free_pair = {"aspect_id": aspect_id, "talent_id": free_talent_id}
 
     assert contract["presented_legal_method_path_pairs"] == [
         {"method_id": method_id, "path_id": path_id},
@@ -1901,26 +1901,26 @@ def test_provider_prompt_discovers_replacement_content_pack_ids_from_frozen_auth
     assert template_slots["path_choice"] == []
     assert contract["presented_legal_first_cycle_pairs"] == [free_pair]
     assert template["acquisition_intent"] == {
-        "sphere_free_talent_pairs": [],
+        "aspect_free_talent_pairs": [],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 1
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 1
     assert contract["expected_acquisition_counts"]["ordinary_talent_ids"] == 1
     assert {
         route["ordinary_talent_ids_by_cl"]["1"]
-        for route in payload["sphere_route_modules"]
+        for route in payload["aspect_route_modules"]
     } == {ordinary_talent_id}
-    assert set(payload["ordinary_talent_shortlist_by_sphere"]) == {sphere_id}
+    assert set(payload["ordinary_talent_shortlist_by_aspect"]) == {aspect_id}
     assert {
-        row["id"] for row in payload["ordinary_talent_shortlist_by_sphere"][sphere_id]
+        row["id"] for row in payload["ordinary_talent_shortlist_by_aspect"][aspect_id]
     } == {free_talent_id, ordinary_talent_id}
-    assert template_slots["sphere_priorities"] == []
+    assert template_slots["aspect_priorities"] == []
 
     synthetic_ids = set(replacement_ids.values())
     for rows in payload["allowed_choices_by_slot"].values():
         assert {row["id"] for row in rows} <= synthetic_ids
-    for rows in payload["ordinary_talent_shortlist_by_sphere"].values():
+    for rows in payload["ordinary_talent_shortlist_by_aspect"].values():
         assert {row["id"] for row in rows} <= synthetic_ids
     remaining_fixture_ids = [old_id for old_id in replacement_ids if old_id in prompt]
     remaining_context = {
@@ -1942,7 +1942,7 @@ def test_provider_planning_priorities_exclude_choices_unavailable_at_target_cl()
         "insight.route_bound", category="insight", minimum_cl=1
     )
     envelope["choices_by_slot"]["insight_priorities"]["insight.route_bound"]["prerequisites"] = [
-        {"target_id": "sphere.unselected"},
+        {"target_id": "aspect.unselected"},
     ]
     envelope["allowed_choice_ids_by_slot"]["insight_priorities"] = [
         "insight.advanced", "insight.meditation", "insight.route_bound",
@@ -1990,38 +1990,38 @@ def test_provider_template_uses_frozen_legal_method_path_pair_instead_of_indepen
         for instruction in payload["instructions"]
     )
 
-def test_provider_ordinary_talents_are_closed_to_presented_first_cycle_sphere_route():
+def test_provider_ordinary_talents_are_closed_to_presented_first_cycle_aspect_route():
     request = _request(with_free_grant=True)
-    # An unrelated Sphere remains in the frozen envelope and would be a valid
+    # An unrelated Aspect remains in the frozen envelope and would be a valid
     # standalone catalog row, but it is not acquired by the exact presented
     # first-cycle pair.
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
 
-    assert set(payload["ordinary_talent_shortlist_by_sphere"]) == {"sphere.fire"}
+    assert set(payload["ordinary_talent_shortlist_by_aspect"]) == {"aspect.fire"}
     assert {
         route["ordinary_talent_ids_by_cl"]["1"]
-        for route in payload["sphere_route_modules"]
+        for route in payload["aspect_route_modules"]
     } == {"talent.fire.2"}
     assert contract["response_template"]["acquisition_intent"] == {
-        "sphere_free_talent_pairs": [],
+        "aspect_free_talent_pairs": [],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
     assert all(
-        route["sphere_id"] == "sphere.fire"
-        for route in payload["sphere_route_modules"]
+        route["aspect_id"] == "aspect.fire"
+        for route in payload["aspect_route_modules"]
     )
     assert any("closed-world legal choices" in instruction for instruction in payload["instructions"])
 
-def test_preflight_rejects_missing_pair_and_cross_sphere_ordinary_before_materialization():
+def test_preflight_rejects_missing_pair_and_cross_aspect_ordinary_before_materialization():
     request = _request(with_free_grant=True)
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     plan = deepcopy(payload["response_contract"]["response_template"])
     # This focused unit fixture omits the production bounded-field contract;
     # leave that independently tested surface out of this acquisition check.
     plan["bounded_choices"] = {}
-    plan["acquisition_intent"]["sphere_free_talent_pairs"] = []
+    plan["acquisition_intent"]["aspect_free_talent_pairs"] = []
     plan["acquisition_intent"]["ordinary_talent_ids"] = ["talent.water.1"]
     plan["selection_intent"]["by_slot"]["advancement_skeleton"] = ["talent.water.1"]
 
@@ -2034,7 +2034,7 @@ def test_preflight_rejects_missing_pair_and_cross_sphere_ordinary_before_materia
         assert exc.code == "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID"
         issues = exc.details["issues"]
         assert any(
-            issue["field"] == "acquisition_intent.sphere_free_talent_pairs"
+            issue["field"] == "acquisition_intent.aspect_free_talent_pairs"
             and issue["reason"] == "COUNT_MISMATCH"
             for issue in issues
         )
@@ -2045,7 +2045,7 @@ def test_preflight_rejects_missing_pair_and_cross_sphere_ordinary_before_materia
         assert ordinary_issue["reason"] == "NOT_PRESENTED_LEGAL_ORDINARY_TALENT"
         assert ordinary_issue["allowed_choice_ids"] == ["talent.fire.2"]
     else:
-        raise AssertionError("Cross-Sphere ordinary Talent reached materialization preflight.")
+        raise AssertionError("Cross-Aspect ordinary Talent reached materialization preflight.")
 
 
 def test_acquisition_correction_is_target_scoped_and_preserves_method_path_and_identity():
@@ -2059,7 +2059,7 @@ def test_acquisition_correction_is_target_scoped_and_preserves_method_path_and_i
         "concept": "Keep this concept exactly.",
         "identity": {"name": "Keep This Name"},
     }
-    prior["acquisition_intent"]["sphere_free_talent_pairs"] = []
+    prior["acquisition_intent"]["aspect_free_talent_pairs"] = []
     prior["acquisition_intent"]["ordinary_talent_ids"] = ["talent.water.1"]
     prior["selection_intent"]["by_slot"]["advancement_skeleton"] = ["talent.water.1"]
     prior_text = canonical_json(prior)
@@ -2089,8 +2089,8 @@ def test_acquisition_correction_is_target_scoped_and_preserves_method_path_and_i
         repair_target=target,
     )
     merged = json.loads(merged_text)
-    assert merged["acquisition_intent"]["sphere_free_talent_pairs"] == [
-        {"sphere_id": "sphere.fire", "talent_id": "talent.fire.1"}
+    assert merged["acquisition_intent"]["aspect_free_talent_pairs"] == [
+        {"aspect_id": "aspect.fire", "talent_id": "talent.fire.1"}
     ]
     assert merged["acquisition_intent"]["ordinary_talent_ids"] == ["talent.fire.2"]
     assert merged["selection_intent"]["by_slot"]["advancement_skeleton"] == ["talent.fire.2"]
@@ -2117,21 +2117,21 @@ def test_provider_contract_exposes_mandatory_acquisition_counts_and_legal_first_
     assert contract["acquisition_intent_required_keys"] == [
         "insight_occurrences",
         "ordinary_talent_ids",
-        "sphere_free_talent_pairs",
+        "aspect_free_talent_pairs",
     ]
     assert contract["expected_acquisition_counts"] == {
         "insight_occurrences": 1,
         "ordinary_talent_ids": 1,
-        "sphere_free_talent_pairs": 1,
+        "aspect_free_talent_pairs": 1,
     }
-    pair = {"sphere_id": "sphere.fire", "talent_id": "talent.fire.1"}
+    pair = {"aspect_id": "aspect.fire", "talent_id": "talent.fire.1"}
     assert contract["presented_legal_first_cycle_pairs"] == [pair]
     template = contract["response_template"]
     assert set(template["acquisition_intent"]) == set(contract["acquisition_intent_required_keys"])
-    assert template["acquisition_intent"]["sphere_free_talent_pairs"] == []
+    assert template["acquisition_intent"]["aspect_free_talent_pairs"] == []
     assert template["acquisition_intent"]["ordinary_talent_ids"] == []
-    assert "never a source for sphere_free_talent_pairs" in contract["ordinary_talent_source"]
-    assert "Copy each whole {sphere_id, talent_id} object exactly" in contract["first_cycle_pair_source"]
+    assert "never a source for aspect_free_talent_pairs" in contract["ordinary_talent_source"]
+    assert "Copy each whole {aspect_id, talent_id} object exactly" in contract["first_cycle_pair_source"]
     assert any(
         "copy whole pair objects exactly" in instruction
         and "Never substitute a background Aspect" in instruction
@@ -2142,7 +2142,7 @@ def test_provider_contract_exposes_mandatory_acquisition_counts_and_legal_first_
         for instruction in payload["instructions"]
     )
     assert not any(
-        instruction.startswith("Use only IDs presented in allowed_choices_by_slot or ordinary_talent_shortlist_by_sphere")
+        instruction.startswith("Use only IDs presented in allowed_choices_by_slot or ordinary_talent_shortlist_by_aspect")
         for instruction in payload["instructions"]
     )
 
@@ -2154,17 +2154,17 @@ def test_provider_pair_count_uses_semantic_frozen_lock_not_unrelated_zero_lock()
     authorities = request["delegated_choice_envelope"]["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
     authorities["talent.fire.2"].update({
         "allowed_kinds": ["level_talent_acquisition", "ai_bootstrap_talent_acquisition"],
-        "free_sphere_talent_eligible": True,
+        "free_aspect_talent_eligible": True,
     })
-    locked_pair = {"sphere_id": "sphere.fire", "talent_id": "talent.fire.2"}
-    presented_example = {"sphere_id": "sphere.fire", "talent_id": "talent.fire.1"}
+    locked_pair = {"aspect_id": "aspect.fire", "talent_id": "talent.fire.2"}
+    presented_example = {"aspect_id": "aspect.fire", "talent_id": "talent.fire.1"}
     accounting_zero = {
-        "free_sphere_talent_grant_count": 0,
-        "free_sphere_talent_grants": [],
+        "free_aspect_talent_grant_count": 0,
+        "free_aspect_talent_grants": [],
     }
     accounting_first_cycle = {
-        "free_sphere_talent_grant_count": 1,
-        "free_sphere_talent_grants": [locked_pair],
+        "free_aspect_talent_grant_count": 1,
+        "free_aspect_talent_grants": [locked_pair],
     }
     # The project/snapshot can carry older compatibility accounting before
     # the committed first-cycle catalog plan.  Resolve by semantic lock field,
@@ -2192,50 +2192,50 @@ def test_provider_pair_count_uses_semantic_frozen_lock_not_unrelated_zero_lock()
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 1
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 1
     assert contract["presented_legal_first_cycle_pairs"] == [
-        {"sphere_id": "sphere.fire", "talent_id": "talent.fire.1"},
-        {"sphere_id": "sphere.fire", "talent_id": "talent.fire.2"},
+        {"aspect_id": "aspect.fire", "talent_id": "talent.fire.1"},
+        {"aspect_id": "aspect.fire", "talent_id": "talent.fire.2"},
     ]
-    assert contract["response_template"]["acquisition_intent"]["sphere_free_talent_pairs"] == []
+    assert contract["response_template"]["acquisition_intent"]["aspect_free_talent_pairs"] == []
     assert contract["expected_acquisition_counts"]["ordinary_talent_ids"] == 1
 
 
 def test_provider_zero_pair_count_suppresses_presented_and_template_pairs():
     request = _request(with_free_grant=True)
-    pair = {"sphere_id": "sphere.fire", "talent_id": "talent.fire.1"}
+    pair = {"aspect_id": "aspect.fire", "talent_id": "talent.fire.1"}
     request["stage1_prompt"]["envelope"]["user_locks"] = [
         {"field": "character_sheet.generation_route", "value": "ai_bootstrap"},
         {
             "field": "character_sheet.canonical_grant_plan",
             "value": {
                 "grant_accounting": {
-                    "free_sphere_talent_grant_count": 0,
+                    "free_aspect_talent_grant_count": 0,
                     # A stale row must not contradict the explicit count.
-                    "free_sphere_talent_grants": [pair],
+                    "free_aspect_talent_grants": [pair],
                 },
             },
         },
     ]
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 0
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 0
     assert contract["presented_legal_first_cycle_pairs"] == []
-    assert contract["response_template"]["acquisition_intent"]["sphere_free_talent_pairs"] == []
+    assert contract["response_template"]["acquisition_intent"]["aspect_free_talent_pairs"] == []
 
 
 def test_provider_empty_ai_bootstrap_accounting_derives_usable_pairs_from_frozen_authority():
     request = _request_with_complete_routes()
     envelope = request["delegated_choice_envelope"]
-    sphere_authorities = envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"]
+    aspect_authorities = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
     talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    sphere_authorities["sphere.water"].update({
-        "allowed_kinds": ["level_sphere_acquisition", "ai_bootstrap_sphere_acquisition"],
-        "allowed_channels": ["level-choice", "ai-bootstrap-free-cl1-sphere"],
+    aspect_authorities["aspect.water"].update({
+        "allowed_kinds": ["level_aspect_acquisition", "ai_bootstrap_aspect_acquisition"],
+        "allowed_channels": ["level-choice", "ai-bootstrap-free-cl1-aspect"],
     })
     talent_authorities["talent.water.1"].update({
         "allowed_kinds": ["level_talent_acquisition", "ai_bootstrap_talent_acquisition"],
-        "free_sphere_talent_eligible": True,
+        "free_aspect_talent_eligible": True,
     })
     request["stage1_prompt"]["envelope"]["user_locks"] = [
         {"field": "character_sheet.generation_route", "value": "ai_bootstrap"},
@@ -2247,8 +2247,8 @@ def test_provider_empty_ai_bootstrap_accounting_derives_usable_pairs_from_frozen
             "field": "character_sheet.canonical_grant_plan",
             "value": {
                 "grant_accounting": {
-                    "free_sphere_talent_grant_count": 0,
-                    "free_sphere_talent_grants": [],
+                    "free_aspect_talent_grant_count": 0,
+                    "free_aspect_talent_grants": [],
                 },
             },
         },
@@ -2256,8 +2256,8 @@ def test_provider_empty_ai_bootstrap_accounting_derives_usable_pairs_from_frozen
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 1
-    routes = payload["sphere_route_modules"]
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 1
+    routes = payload["aspect_route_modules"]
     assert routes
     assert any(
         set(route["ordinary_talent_ids_by_cl"]) == {str(cl) for cl in range(1, 16)}
@@ -2265,12 +2265,12 @@ def test_provider_empty_ai_bootstrap_accounting_derives_usable_pairs_from_frozen
         for route in routes
     )
     assert contract["response_template"]["acquisition_intent"] == {
-        "sphere_free_talent_pairs": [],
+        "aspect_free_talent_pairs": [],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
     assert contract["expected_acquisition_counts"]["ordinary_talent_ids"] == 15
-    assert contract["sphere_route_modules_ref"] == "sphere_route_modules"
+    assert contract["aspect_route_modules_ref"] == "aspect_route_modules"
 
 
 def test_provider_deliberate_empty_ai_bootstrap_zero_remains_authoritative():
@@ -2285,8 +2285,8 @@ def test_provider_deliberate_empty_ai_bootstrap_zero_remains_authoritative():
             "field": "character_sheet.canonical_grant_plan",
             "value": {
                 "grant_accounting": {
-                    "free_sphere_talent_grant_count": 0,
-                    "free_sphere_talent_grants": [],
+                    "free_aspect_talent_grant_count": 0,
+                    "free_aspect_talent_grants": [],
                 },
             },
         },
@@ -2294,9 +2294,9 @@ def test_provider_deliberate_empty_ai_bootstrap_zero_remains_authoritative():
 
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     contract = payload["response_contract"]
-    assert contract["expected_acquisition_counts"]["sphere_free_talent_pairs"] == 0
+    assert contract["expected_acquisition_counts"]["aspect_free_talent_pairs"] == 0
     assert contract["presented_legal_first_cycle_pairs"] == []
-    assert contract["response_template"]["acquisition_intent"]["sphere_free_talent_pairs"] == []
+    assert contract["response_template"]["acquisition_intent"]["aspect_free_talent_pairs"] == []
 
 
 def test_provider_exposes_method_allocation_rules_for_path_progression():
@@ -2336,37 +2336,37 @@ def test_provider_exposes_method_allocation_rules_for_path_progression():
     )
 
 
-def test_provider_free_pair_requires_route_kind_on_presented_sphere_authority():
+def test_provider_free_pair_requires_route_kind_on_presented_aspect_authority():
     request = _request(with_free_grant=True)
     envelope = request["delegated_choice_envelope"]
-    sphere_authorities = envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"]
+    aspect_authorities = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
     talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    sphere_authorities["sphere.fire"]["allowed_kinds"] = ["background_sphere_acquisition"]
-    sphere_authorities["sphere.water"].update({
-        "allowed_kinds": ["ai_bootstrap_sphere_acquisition"],
-        "allowed_channels": ["ai-bootstrap-free-cl1-sphere"],
+    aspect_authorities["aspect.fire"]["allowed_kinds"] = ["background_aspect_acquisition"]
+    aspect_authorities["aspect.water"].update({
+        "allowed_kinds": ["ai_bootstrap_aspect_acquisition"],
+        "allowed_channels": ["ai-bootstrap-free-cl1-aspect"],
     })
     talent_authorities["talent.water.1"].update({
         "allowed_kinds": ["level_talent_acquisition", "ai_bootstrap_talent_acquisition"],
-        "free_sphere_talent_eligible": True,
+        "free_aspect_talent_eligible": True,
     })
     payload = json.loads(CharacterCreationExecutionService._provider_prompt({"request": request}))
     pairs = payload["response_contract"]["presented_legal_first_cycle_pairs"]
     assert {tuple(sorted(pair.items())) for pair in pairs} == {
-        tuple(sorted({"sphere_id": "sphere.water", "talent_id": "talent.water.1"}.items()))
+        tuple(sorted({"aspect_id": "aspect.water", "talent_id": "talent.water.1"}.items()))
     }
-    assert {pair["sphere_id"] for pair in pairs} != {"sphere.fire"}
+    assert {pair["aspect_id"] for pair in pairs} != {"aspect.fire"}
 
 
-def test_provider_prompt_scales_with_two_sparse_candidates_per_sphere():
+def test_provider_prompt_scales_with_two_sparse_candidates_per_aspect():
     request = _request()
     envelope = request["delegated_choice_envelope"]
     ordinary = envelope["choices_by_slot"]["advancement_skeleton"]
     authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
-    for sphere_index in range(85):
-        owner = f"sphere.scale.{sphere_index:02d}"
+    for aspect_index in range(85):
+        owner = f"aspect.scale.{aspect_index:02d}"
         for talent_index in range(5):
-            choice_id = f"talent.scale.{sphere_index:02d}.{talent_index}"
+            choice_id = f"talent.scale.{aspect_index:02d}.{talent_index}"
             ordinary[choice_id] = _choice(choice_id, category="talent", owner=owner)
             authorities[choice_id] = _authority(owner=owner)
     envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"] = sorted(ordinary)
@@ -2380,52 +2380,52 @@ def test_provider_prompt_scales_with_two_sparse_candidates_per_sphere():
     prompt = CharacterCreationExecutionService._provider_prompt({"request": request})
     assert len(prompt.encode("utf-8")) <= PROVIDER_PROMPT_TARGET_BYTES
     payload = json.loads(prompt)
-    shortlist = payload["ordinary_talent_shortlist_by_sphere"]
-    assert len(shortlist) == 87  # 85 synthetic spheres plus the two fixture spheres.
+    shortlist = payload["ordinary_talent_shortlist_by_aspect"]
+    assert len(shortlist) == 87  # 85 synthetic aspects plus the two fixture aspects.
     assert all(len(rows) <= 2 for rows in shortlist.values())
-    assert len(payload["allowed_choices_by_slot"]["sphere_priorities"]) == 2
+    assert len(payload["allowed_choices_by_slot"]["aspect_priorities"]) == 2
     assert len(payload["allowed_choices_by_slot"]["origin_insight_choice"]) == 12
     for rows in payload["allowed_choices_by_slot"].values():
         for row in rows:
             assert all(value is not None and value != [] and value != {} and value != "" for value in row.values())
-    assert payload["choice_row_contract"]["ordinary_shortlist_per_sphere"] == 2
+    assert payload["choice_row_contract"]["ordinary_shortlist_per_aspect"] == 2
 
 
-def test_provider_prompt_scale_legacy_sphere_authority_keeps_names_and_signatures():
+def test_provider_prompt_scale_legacy_aspect_authority_keeps_names_and_signatures():
     request = _request(target_cl=3)
     envelope = request["delegated_choice_envelope"]
-    spheres = envelope["choices_by_slot"]["sphere_priorities"]
-    sphere_authorities = envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"]
+    aspects = envelope["choices_by_slot"]["aspect_priorities"]
+    aspect_authorities = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
     ordinary = envelope["choices_by_slot"]["advancement_skeleton"]
     talent_authorities = envelope["typed_choice_authority_by_slot"]["advancement_skeleton"]["stage2_authority_by_choice"]
 
-    for sphere_index in range(85):
-        sphere_id = f"sphere.legacy.{sphere_index:02d}"
-        sphere_row = _choice(sphere_id, category="sphere", owner=sphere_id)
-        sphere_row["name"] = f"Legacy Sphere {sphere_index:02d}"
-        sphere_row["description"] = sphere_row["name"]
-        spheres[sphere_id] = sphere_row
-        sphere_authorities[sphere_id] = {
+    for aspect_index in range(85):
+        aspect_id = f"aspect.legacy.{aspect_index:02d}"
+        aspect_row = _choice(aspect_id, category="aspect", owner=aspect_id)
+        aspect_row["name"] = f"Legacy Aspect {aspect_index:02d}"
+        aspect_row["description"] = aspect_row["name"]
+        aspects[aspect_id] = aspect_row
+        aspect_authorities[aspect_id] = {
             "authority_complete": True,
-            "allowed_kinds": ["level_sphere_acquisition"],
+            "allowed_kinds": ["level_aspect_acquisition"],
             "allowed_channels": ["level-choice"],
-            "sphere_id": sphere_id,
+            "aspect_id": aspect_id,
             "minimum_cl": 1,
         }
         for talent_index in range(2):
-            talent_id = f"talent.legacy.{sphere_index:02d}.{talent_index}"
-            talent_row = _choice(talent_id, category="talent", owner=sphere_id)
-            talent_row["name"] = f"Legacy Art {sphere_index:02d}-{talent_index}"
+            talent_id = f"talent.legacy.{aspect_index:02d}.{talent_index}"
+            talent_row = _choice(talent_id, category="talent", owner=aspect_id)
+            talent_row["name"] = f"Legacy Art {aspect_index:02d}-{talent_index}"
             talent_row["description"] = "Prerequisite: none; Cost: 1; Action Type: passive."
             ordinary[talent_id] = talent_row
             talent_authorities[talent_id] = {
                 "authority_complete": True,
                 "allowed_kinds": ["level_talent_acquisition"],
                 "allowed_channels": ["level-choice"],
-                "sphere_id": sphere_id,
+                "aspect_id": aspect_id,
                 "minimum_cl": 1,
             }
-    envelope["allowed_choice_ids_by_slot"]["sphere_priorities"] = sorted(spheres)
+    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"] = sorted(aspects)
     envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"] = sorted(ordinary)
 
     prompt = CharacterCreationExecutionService._provider_prompt({"request": request})
@@ -2433,7 +2433,7 @@ def test_provider_prompt_scale_legacy_sphere_authority_keeps_names_and_signature
     assert selected_size <= PROVIDER_PROMPT_HARD_CAP_BYTES
     assert selected_size > PROVIDER_PROMPT_TARGET_BYTES
     payload = json.loads(prompt)
-    profiles = payload["sphere_comparability_index"]["profiles"]
+    profiles = payload["aspect_comparability_index"]["profiles"]
     assert len(profiles) >= 85
     for profile in profiles:
         assert profile["name"]
@@ -2632,9 +2632,9 @@ def _background_linkage_compaction_fixture() -> tuple[dict[str, object], dict[st
     linkage = {
         "background.scholar": [{
             "package_index": 0,
-            "background_sphere_choice_id": "sphere.fire",
+            "background_aspect_choice_id": "aspect.fire",
             "background_talent_choice_id": "talent.fire.1",
-            "sphere_record_id": "sphere.fire",
+            "aspect_record_id": "aspect.fire",
             "talent_record_id": "talent.fire.1",
             "source": {
                 "path": "authority/background-scholar.json",

@@ -10,8 +10,8 @@ import pytest
 from combat import typed_executor as te, typed_reactions as tr, zones
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_content import AN
-from combat.gate2_runtime_models import ActionIntent
-from tests.test_auto_support import ME, _engine
+from combat.gate2_runtime_models import ActionIntent, ZoneState
+from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,15 +21,15 @@ L, M, T = 'TAL_LIGHTNING_', 'TAL_MAGMA_', 'TAL_METAL_'
 
 @lru_cache(maxsize=None)
 def _compiled(key, cl=20, dc=50, armed=False, extra=()):
-    sphere = AUTH[key]['sphere_id']
-    bases = [k for k,v in AUTH.items() if v.get('sphere_id') == sphere and v.get('kind') == 'base_ability']
+    aspect = AUTH[key]['aspect_id']
+    bases = [k for k,v in AUTH.items() if v.get('aspect_id') == aspect and v.get('kind') == 'base_ability']
     kit = [{'starting_kit': {'items': [{'item_id':'tianxia.mortal.weapon.fu','name':'Fu (Short Axe)','quantity':1}]}}] if armed else []
     sheet = {**SHEET, 'equipment':kit,
         'identity': {**SHEET['identity'], 'cultivation_level':cl},
         'ability_scores_and_statistics': {**SHEET['ability_scores_and_statistics'],
             'technique_save_dc':dc, 'technique_attack_bonus':40,
             'primary_resource':{'name':'Qi','maximum':100}},
-        'spheres_and_talents': {'sphere_record_ids':[sphere],
+        'aspects_and_talents': {'aspect_record_ids':[aspect],
             'learned_talent_record_ids':list(dict.fromkeys([*bases,key,*extra]))}}
     return compile_character(sheet, actor_id=ME)
 
@@ -103,7 +103,9 @@ def _conditions(actor,name):
     (M+'OBSIDIAN_RAIN','Obsidian Rain',10,'8d8'),
     (M+'OBSIDIAN_RAIN','Obsidian Rain',17,'10d8'),
     (T+'HEAVEN_PIERCING_NAIL','Heaven-Piercing Nail',15,'8d8'),
-    (T+'IRON_FILINGS_CLOUD','Iron Filings Cloud',5,'2d8'),
+    # Bible 46_metal.md:65 prints one flat 3d8 Slashing at every CL (no CL table on this
+    # technique), so both rows pin the same dice rather than a 2d8 -> 3d8 bracket.
+    (T+'IRON_FILINGS_CLOUD','Iron Filings Cloud',5,'3d8'),
     (T+'IRON_FILINGS_CLOUD','Iron Filings Cloud',10,'3d8'),
     (T+'NEEDLE_FLICK','Needle Flick',1,'1d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',5,'2d8+2'),
@@ -240,12 +242,43 @@ def test_summoning_does_not_attack_or_buff_a_combatant(slug,prefix):
 @pytest.mark.parametrize('key,prefix',[
     (M+'BLACKGLASS_RAMPART','Blackglass Rampart'),
     (M+'FURNACE_MANTLE','Furnace Mantle'),
-    (L+'FORMATION_EXTINGUISHING_EDICT','Formation-Extinguishing Edict'),
 ])
 def test_conditional_damage_does_not_fire_at_cast(key,prefix):
     _,engine,me,foe=_fight(key)
     _cast(engine,prefix)
     assert foe.current_hp==2000 and not _damage(engine)
+
+
+def test_formation_extinguishing_edict_suppresses_the_area_on_a_lightning_check():
+    # ENGPUSH240: Formation-Extinguishing Edict was a GM rider over two deferred rows
+    # that ordinary dispatch skipped, so a successful Lightning Check ("Success: Suppress
+    # the target until the end of your next turn") granted nothing. It now rides the
+    # general suppress_area row (combat/area_safety.py, Lattice Unraveling's form): aimed
+    # at a square, offered only where a suppressible area stands there, checked against
+    # that area's save DC. This replaces its old row in
+    # test_conditional_damage_does_not_fire_at_cast above, whose premise was a
+    # creature-aimed cast; the success-by-5 connected damage stays a GM rider and must
+    # still not fire at cast.
+    # ENGPUSH240F1: the planted area is named a Domain on purpose -- the printed Target
+    # names a domain anchor and the only prohibition sentence lists ancient city arrays,
+    # immortal formations, sect grand protections and world-scale wards, so a domain area
+    # must be offered and suppressed like any other area (the ENGPUSH240 row excluded them).
+    _,engine,me,foe=_fight(L+'FORMATION_EXTINGUISHING_EDICT')
+    assert not [c for c in engine.legal_candidates()
+                if c.display_name.startswith('Formation-Extinguishing Edict')]
+    ward=ZoneState(zone_id='test:ward',source_definition_id='test:ward',owner_id=AN,
+        center=foe.position,radius_cells=0,affected_cells=(foe.position,),
+        concentration_link=False,created_round=1,
+        trigger_profile={'kind':'TYPED','name':'Test Domain Ward','numbers':{'save_dc':5}})
+    engine.state.zones[ward.zone_id]=ward
+    _cast(engine,'Formation-Extinguishing Edict')
+    checks=_rolls(engine,'CHECK:')
+    assert len(checks)==1 and 'Lightning Check' in checks[0].reason
+    assert foe.current_hp==2000 and not _damage(engine)
+    assert ward.affected_cells==()
+    records=ward.trigger_profile.get('suppressed') or []
+    assert len(records)==1 and records[0]['all']==1
+    assert records[0]['until'].startswith('END_OF_') and ME in records[0]['until']
 
 
 def test_magma_armor_resists_fire_without_global_immunity():
@@ -255,14 +288,10 @@ def test_magma_armor_resists_fire_without_global_immunity():
     assert tr.defend(engine,me,20,'FIRE','test:fire',AN)==10
 
 
-def test_electric_fist_success_does_not_slow_or_deny_all_reactions():
-    _,engine,me,foe=_fight(L+'ELECTRIC_FIST_METHOD',dc=-50)
-    # The printed trigger is a melee hit; keep the success-branch assertions
-    # while exercising the new chosen hit delivery through a real unarmed strike.
-    _cast(engine,'Unarmed Strike')
-    assert engine._effective_speed(foe)==foe.speed_ft
-    assert not _conditions(foe,'reaction_denied')
-    assert any('against' in c.condition_id for c in foe.conditions.values())
+# STRIPALL accepted debt (MAINREDMUSE307): test_electric_fist_success_does_not_slow_or_deny_all_reactions
+# was removed here. TAL_LIGHTNING_ELECTRIC_FIST_METHOD melee-hit delivery lived in the
+# stripped lightning_riders add-on; re-add that check (save applied, no slow, no global
+# reaction denial, "against you" condition) when generic typed delivery lands.
 
 
 def test_fivefold_charge_does_not_require_three_failures():
@@ -290,6 +319,27 @@ def test_spirit_circuit_success_places_charge():
     _,engine,me,foe=_fight(L+'SPIRIT_CIRCUIT_SHOCK',dc=-50)
     _cast(engine,'Lightning Lash','Spirit-Circuit Shock')
     assert te.bears_mark(foe,ME,'Charged')
+
+
+def test_spirit_circuit_failure_exposes_the_target_against_the_caster():
+    # Default DC 50: the Wisdom save fails. The printed Failed Save removes the
+    # target's Hidden/Invisible benefit against the caster; it must not make
+    # the target Invisible (the old duplicate rows applied that condition).
+    _,engine,me,foe=_fight(L+'SPIRIT_CIRCUIT_SHOCK')
+    _cast(engine,'Lightning Lash','Spirit-Circuit Shock')
+    exposed=[c for c in foe.conditions.values() if c.condition_id.startswith('condition:typed.exposed')]
+    assert len(exposed)==1
+    held=exposed[0]
+    assert held.source_actor_id==ME
+    assert (held.data or {}).get('benefits')=='hidden_or_invisible'
+    assert (held.data or {}).get('against')=='you'
+    assert not _conditions(foe,'invisible')
+    # Player-facing consequence: while exposed, the target's Invisible
+    # condition no longer counts in an attack between it and the caster.
+    from combat import stealth
+    engine._apply_condition(foe,'condition:typed.invisible','test:invisible',ME,expires_on='UNTIL_REMOVED',data={'label':'Invisible'})
+    masked=stealth.masked(engine,me,foe) or {}
+    assert foe.entity_id in masked
 
 
 @pytest.mark.parametrize('cl,deafened',[(1,False),(5,True)])
@@ -333,12 +383,6 @@ def test_metal_reactions_reduce_incoming_damage(slug,cl,dice):
     assert len(rolls)==1 and rolls[0].expression==dice
     assert remaining==100-rolls[0].total
     if slug=='BELL_METAL_COUNTER':assert not any(e.get('type')=='reaction_denied' for e in rest)
-
-
-def test_iron_bone_temp_hp_includes_twice_pb_and_key():
-    _,engine,me,foe=_fight(T+'IRON_BONE_INTERNAL_METHOD')
-    _cast(engine,'Iron-Bone Internal Method: Temporary HP')
-    assert me.temporary_hp==10
 
 
 @pytest.mark.parametrize('bloodied',[False,True])

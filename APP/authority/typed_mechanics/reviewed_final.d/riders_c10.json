@@ -1,0 +1,1339 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.axes.francisca_opening_bark_splitting_cast_cast": {
+   "text_sha256": "a6ef2ccf4f5df0921b47e91392cdd501ddc0350b79ac860ea5d730fe66eb2c67",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Cast Axe",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Cast Axe against an unattended object, wooden barrier, rope, vine, net, banner pole, wagon wheel, door latch, or similar target"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "notes": [
+    "Not typed in this row: Francisca Opening (authority/bible/02_aspects_of_the_dao/05_axes.md:69).",
+    "Not typed in this row: Bark-Splitting Cast (authority/bible/02_aspects_of_the_dao/05_axes.md:70)."
+   ]
+  },
+  "ALCHEMY_BASE_REAGENT_STOCK": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "ALCHEMY_BASE_REAGENT_STOCK",
+   "kind": "base_ability",
+   "name": "Reagent Stock",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "line": 37,
+    "end_line": 37,
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "text_sha256": "10830dcea9daccdb516c6361f263e10cb74d863288390900a5c374977a1537d6"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "10830dcea9daccdb516c6361f263e10cb74d863288390900a5c374977a1537d6"
+  },
+  "ASH_BASE_ASHFALL": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "ASH_BASE_ASHFALL",
+   "kind": "base_ability",
+   "name": "Ashfall",
+   "aspect_id": "tianxia.aspect.ash",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
+    "line": 48,
+    "end_line": 52,
+    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7",
+    "text_sha256": "7daa96a43fff9021dc95e57810ae2b4387a16d46f921b34290166ff9a37d497b"
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "terrain": [
+     "ash terrain"
+    ],
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "area",
+     "terrain": [
+      "ash terrain"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "label": "Lingering Ashfall",
+     "activation": {
+      "economy": "free_action"
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "linger_area",
+       "record": "ASH_BASE_ASHFALL"
+      }
+     ]
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "7daa96a43fff9021dc95e57810ae2b4387a16d46f921b34290166ff9a37d497b",
+   "automation_coverage": "FULL"
+  },
+  "BEASTMASTERY_BASE_TAMER_PACKAGE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "BEASTMASTERY_BASE_TAMER_PACKAGE",
+   "kind": "base_ability",
+   "name": "Tamer Package",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 32,
+    "end_line": 35,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400"
+  },
+  "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method",
+   "kind": "talent",
+   "name": "Sealed Dose Method",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "line": 84,
+    "end_line": 84,
+    "file_sha256": "4a2eb849be5bd0a77733156e3aa02efded76fe241e323b53f22926465edfa52d",
+    "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
+  },
+  "TAL_BARRAGE_MARTIAL_FOCUS": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_BARRAGE_MARTIAL_FOCUS",
+   "kind": "base_ability",
+   "name": "Martial Focus",
+   "aspect_id": "tianxia.aspect.barrage",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
+    "line": 39,
+    "end_line": 39,
+    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7",
+    "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz",
+   "kind": "talent",
+   "name": "Mixed Barrage",
+   "aspect_id": "tianxia.aspect.barrage",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
+    "line": 47,
+    "end_line": 47,
+    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7",
+    "text_sha256": "622d72814e1726568fac88457f4eeb3086147f006719e735e26e128780fefc9d"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Barrage"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Barrage"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "a70ab4c14a9c97f960c0eaf413e32fd37dd8f391f357f51bb83839049bb4c75c",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.barrage.spinning_shot_blitz": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.barrage.spinning_shot_blitz",
+   "kind": "talent",
+   "name": "Spinning Shot",
+   "aspect_id": "tianxia.aspect.barrage",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
+    "line": 42,
+    "end_line": 44,
+    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7",
+    "text_sha256": "68025caa1349a633e2b358a3e8160206c7f0b1f7a1cc636ceb547dd3dec50ccf"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Barrage"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": []
+   },
+   "text_sha256": "68025caa1349a633e2b358a3e8160206c7f0b1f7a1cc636ceb547dd3dec50ccf",
+   "automation_coverage": "FULL"
+  },
+  "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_BEASTMASTERY_DEFENSIVE_RIDER",
+   "kind": "talent",
+   "name": "Defensive Rider",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 46,
+    "end_line": 46,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4"
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When an attack targets your mount",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive",
+   "kind": "talent",
+   "name": "Mass Tame & Permanent Control *(Tamer, Coercive)*",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 126,
+    "end_line": 126,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "ba8e90373de18dd63ac68bae0160206a1144838f9a6e435ebfaa924555f98e6d"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When using Beast Tamer",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Beast Tamer"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Beast Tamer"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "e45db3117da3bffa89c93f1cdc1eea4cf496e730fa522a5c98848abc5942de8d",
+   "notes": [
+    "Not typed in this row: Mass Tame (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:126)."
+   ]
+  },
+  "TAL_BEASTMASTERY_MOUNTED_MANEUVERS": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_BEASTMASTERY_MOUNTED_MANEUVERS",
+   "kind": "talent",
+   "name": "Mounted Maneuvers",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 36,
+    "end_line": 39,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "a298dcdc9319271d40e3cb1376b4e30793b22e2c84d20b43cdf5c4d4b8a0bc03"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Shove"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beastmastery.run_down_skirmish_rider": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beastmastery.run_down_skirmish_rider",
+   "kind": "talent",
+   "name": "Run Down",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 50,
+    "end_line": 50,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Overrun"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised",
+   "kind": "talent",
+   "name": "Sleeve, Bowl, and Boot",
+   "aspect_id": "tianxia.aspect.drunken_style",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
+    "line": 60,
+    "end_line": 60,
+    "file_sha256": "0d0c717d6a2549dac4790570a140bee98121e3860fcb2f96f05285232d33e241",
+    "text_sha256": "b26d18c9393064fca869efc6b3a0f8f849781878814dc184b6184432933541c8"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Reeling Step",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Reeling Step"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Reeling Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Improvised",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "b26d18c9393064fca869efc6b3a0f8f849781878814dc184b6184432933541c8"
+  },
+  "TAL_DUAL_WIELDING_AMBIDEXTERITY": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DUAL_WIELDING_AMBIDEXTERITY",
+   "kind": "base_ability",
+   "name": "Ambidexterity",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 35,
+    "end_line": 37,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "5737a3d697da75c631175d3e1bbafc99b88d4d18b660e937c08c3dfd9e56d65f"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you make the extra attack of the Light property as a Bonus Action",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": []
+   },
+   "text_sha256": "5737a3d697da75c631175d3e1bbafc99b88d4d18b660e937c08c3dfd9e56d65f",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#combo_maneuvers": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#combo_maneuvers",
+   "kind": "talent",
+   "name": "Combo Maneuvers",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 48,
+    "end_line": 48,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you would make your Paired Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Paired Strike"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Paired Strike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014"
+  },
+  "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike",
+   "kind": "talent",
+   "name": "Following Strike",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 43,
+    "end_line": 43,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "56fc16b698687af44b0ffa9c92eb6c23ef61f7e6a470c1ae2a1c25a88ff750a6"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you make your Paired Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Paired Strike"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Paired Strike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "",
+    "extra_attacks": 1,
+    "effects": []
+   },
+   "text_sha256": "56fc16b698687af44b0ffa9c92eb6c23ef61f7e6a470c1ae2a1c25a88ff750a6"
+  },
+  "TAL_DUAL_WIELDING_GREATER_BLADES": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DUAL_WIELDING_GREATER_BLADES",
+   "kind": "talent",
+   "name": "Greater Blades",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 52,
+    "end_line": 52,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "7254b03e2c24bf425c1645a26a6e80f832dda27aa58391b08922b8110f5471cb"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "7254b03e2c24bf425c1645a26a6e80f832dda27aa58391b08922b8110f5471cb",
+   "automation_coverage": "FULL"
+  },
+  "TAL_DUAL_WIELDING_PAIRED_RHYTHM": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DUAL_WIELDING_PAIRED_RHYTHM",
+   "kind": "base_ability",
+   "name": "Paired Rhythm",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 32,
+    "end_line": 34,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "432eca648049a5ad9579d22e791e269abe160d6f5cbfd86e3c9f173cb9653111"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "when you hit one or more creatures with both weapons from your Qualifying Pair during the same turn",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "hit",
+    "optional": false,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "432eca648049a5ad9579d22e791e269abe160d6f5cbfd86e3c9f173cb9653111",
+   "automation_coverage": "FULL"
+  },
+  "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE",
+   "kind": "talent",
+   "name": "Tandem Offensive",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 54,
+    "end_line": 54,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "83882c7d706288dfbd7b919052ce6c52fde989a8565c0583f0d0495694afc4c3"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "when an attack made with your Lead Weapon as part of the Attack action hits a creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "83882c7d706288dfbd7b919052ce6c52fde989a8565c0583f0d0495694afc4c3"
+  },
+  "TAL_FLOWING_RIVER_GATHER_THE_CURRENT": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_FLOWING_RIVER_GATHER_THE_CURRENT",
+   "kind": "base_ability",
+   "name": "Gather the Current",
+   "aspect_id": "tianxia.aspect.flowing_river",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
+    "line": 37,
+    "end_line": 39,
+    "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510",
+    "text_sha256": "63b8f1291d2c03b88a968e2361e1bdf9c908c1ca24a5b47b6808d89bdea0398f"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Whenever you take the Dodge or Disengage Action as your Action",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "63b8f1291d2c03b88a968e2361e1bdf9c908c1ca24a5b47b6808d89bdea0398f",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#patient_water": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#patient_water",
+   "kind": "talent",
+   "name": "Patient Water",
+   "aspect_id": "tianxia.aspect.flowing_river",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
+    "line": 54,
+    "end_line": 54,
+    "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510",
+    "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Dodge Action and no hostile creature makes an attack roll against you before the start of your next turn",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet",
+   "kind": "talent",
+   "name": "Two Currents Meet",
+   "aspect_id": "tianxia.aspect.flowing_river",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
+    "line": 81,
+    "end_line": 81,
+    "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510",
+    "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Flowing Response succeeds",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Flowing Response"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Focus",
+    "precondition": "Both talents must be legal for the same triggering creature.",
+    "martial_focus": true,
+    "effects": []
+   },
+   "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974"
+  },
+  "tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine",
+   "kind": "talent",
+   "name": "Medicine of the Closed Gate",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 93,
+    "end_line": 93,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you spend 1 minute treating a willing creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8"
+  },
+  "tianxia.talent.beastmastery.lookout_mount_training": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beastmastery.lookout_mount_training",
+   "kind": "talent",
+   "name": "Lookout",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 57,
+    "end_line": 57,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace",
+   "kind": "talent",
+   "name": "Courtly Grace",
+   "aspect_id": "tianxia.aspect.beauty",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "line": 72,
+    "end_line": 72,
+    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a",
+    "text_sha256": "15b12934bf0da701fe20229977000cd054a77b5ef8b68cd534715eb31c64c202"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Adorn the Moment on yourself",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Adorn the Moment"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Adorn the Moment"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "on yourself",
+    "effects": []
+   },
+   "text_sha256": "15b12934bf0da701fe20229977000cd054a77b5ef8b68cd534715eb31c64c202"
+  },
+  "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture",
+   "kind": "talent",
+   "name": "Perfect Posture",
+   "aspect_id": "tianxia.aspect.beauty",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "line": 78,
+    "end_line": 78,
+    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a",
+    "text_sha256": "1100fe1c4b19cfcd522c2473d551d6b26e37a876c25ff752f0100250ea5cc4c4"
+   },
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_save",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "1100fe1c4b19cfcd522c2473d551d6b26e37a876c25ff752f0100250ea5cc4c4",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight",
+   "kind": "talent",
+   "name": "Shared Spotlight",
+   "aspect_id": "tianxia.aspect.beauty",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "line": 73,
+    "end_line": 73,
+    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a",
+    "text_sha256": "9eb259685a9c52811631787544d79aeecb9c46142a5fa7bdc3e1bf843f9454bf"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Adorn the Moment",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Adorn the Moment"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Adorn the Moment"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "text_sha256": "9eb259685a9c52811631787544d79aeecb9c46142a5fa7bdc3e1bf843f9454bf",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit",
+   "kind": "talent",
+   "name": "Portable Forge Kit",
+   "aspect_id": "tianxia.aspect.blacksmith",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
+    "line": 76,
+    "end_line": 76,
+    "file_sha256": "791b81e1f229ef975472f5d48533fe90fdfaef944f6068867476d268f026a914",
+    "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1"
+  }
+ }
+}

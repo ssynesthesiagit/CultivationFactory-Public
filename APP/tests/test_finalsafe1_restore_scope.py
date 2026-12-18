@@ -62,15 +62,18 @@ def service_at(tmp_path, *, fail_after=None, after_stage=None, data_dir=None):
     service, run, _ = _finalization_service_and_run(owner_resolutions=False)
     settings = Settings.from_env(Path(__file__).resolve().parents[1], data_dir or tmp_path / "live")
     settings = replace(settings, security_dir=settings.data_dir / "security",
-                       factory_zip=None, fixture_path=None)
+                       fixture_path=None)
     db = Database(settings)
     with db.transaction() as conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS character_creation_runs
           (run_id TEXT PRIMARY KEY, owner_decision TEXT, commit_json TEXT,
            final_revision INTEGER, output_json TEXT, status TEXT,
-           updated_at TEXT, completed_at TEXT)""")
-        conn.execute("INSERT OR IGNORE INTO character_creation_runs(run_id,status) VALUES (?,?)",
-                     (run["run_id"], run["status"]))
+           dry_run_json TEXT, quality_json TEXT, updated_at TEXT, completed_at TEXT)""")
+        conn.execute(
+            "INSERT OR IGNORE INTO character_creation_runs(run_id,status,dry_run_json,quality_json) VALUES (?,?,?,?)",
+            (run["run_id"], run["status"], '{"candidate_identity":"reviewed"}',
+             '{"status":"CLEAN","candidate_identity":"reviewed"}'),
+        )
         conn.execute("CREATE TABLE IF NOT EXISTS owned(value TEXT)")
         conn.execute("CREATE TABLE IF NOT EXISTS locations(path TEXT)")
         conn.execute("CREATE TABLE IF NOT EXISTS preferences(value TEXT)")
@@ -80,8 +83,9 @@ def service_at(tmp_path, *, fail_after=None, after_stage=None, data_dir=None):
     run["created_at"] = "2026-10-01T00:00:00Z"
     run["request"]["typed_choice_snapshot"] = {"snapshot_sha256": "snapshot"}
     service._approved_candidate_for_finalization = lambda *a: {
-        "candidate_identity": "reviewed", "deterministic": True,
+        "candidate_identity": "recompiled", "deterministic": True,
         "independent_compilations": 2, "identities": {"sheet": "wrong"} if fail_after == "identity" else {},
+        "preview": {"readiness": {}},
     }
     service.candidate_gm_authoring = SimpleNamespace(candidate_compilation_authority=lambda *a, **k: {})
     service._require_frozen_choice_snapshot = lambda *a: {}
@@ -98,6 +102,8 @@ def service_at(tmp_path, *, fail_after=None, after_stage=None, data_dir=None):
         with db.connection() as conn:
             row = conn.execute("SELECT * FROM character_creation_runs WHERE run_id=?", (run_id,)).fetchone()
         result["status"] = row["status"]
+        result["dry_run"] = json.loads(row["dry_run_json"])
+        result["quality"] = json.loads(row["quality_json"])
         result["commit"] = json.loads(row["commit_json"] or "{}")
         result["outputs"] = json.loads(row["output_json"] or "{}")
         return result
@@ -143,6 +149,8 @@ def test_unrelated_preference_and_files_survive_failed_finalize(tmp_path, failur
         assert conn.execute("SELECT value FROM preferences").fetchone()[0] == "STANDARD_API"
         assert conn.execute("SELECT * FROM owned").fetchall() == []
         assert conn.execute("SELECT * FROM locations").fetchall() == []
+    reviewed = service.get(run["run_id"])
+    assert reviewed["dry_run"]["candidate_identity"] == reviewed["quality"]["candidate_identity"] == "reviewed"
     assert (service.db.settings.data_dir / "other.json").read_text() == "unrelated"
     assert not (service.db.settings.data_dir / "projects" / "p.json").exists()
     assert_no_stage(service)
@@ -187,6 +195,7 @@ def test_failed_finalize_retry_succeeds_and_second_finalize_is_idempotent(tmp_pa
     service._publication_service = lambda db: Pipeline(db, None)
     first = service.finalize(run["run_id"])
     assert first["status"] == "CLEAN_AND_FINALIZED"
+    assert first["commit"]["approved_candidate_identity"] == "recompiled"
     assert service.finalize(run["run_id"]) == first
     with service.db.connection() as conn:
         assert [row[0] for row in conn.execute("SELECT * FROM owned")] == ["character", "attempt"]

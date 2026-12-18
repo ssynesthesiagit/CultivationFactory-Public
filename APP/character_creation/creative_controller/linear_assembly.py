@@ -40,7 +40,7 @@ PREFERRED_RESPONSE_KEYS = frozenset(
     }
 )
 PREFERRED_ACQUISITION_KEYS = frozenset(
-    {"sphere_free_talent_pairs", "ordinary_talent_ids", "insight_occurrences"}
+    {"aspect_free_talent_pairs", "ordinary_talent_ids", "insight_occurrences"}
 )
 PREFERRED_BOUNDED_CHOICE_KEYS = frozenset(
     {
@@ -50,6 +50,7 @@ PREFERRED_BOUNDED_CHOICE_KEYS = frozenset(
         "background_ability_amount",
         "ability_score_changes_by_milestone_id",
         "path_progression_by_cl",
+        "path_key_ability_by_path_id",
         "path_skill_choices_by_path_id",
         "origin_skill_choices_by_origin_id",
         "background_language_choices_by_background_id",
@@ -271,10 +272,10 @@ def build_response(
         source_authority = delegated_envelope.get("complete_character_source_authority")
         creation_training_contract = source_authority.get("creation_training_contract") if isinstance(source_authority, Mapping) else None
     pairs = [
-        {"sphere_id": row["sphere_id"], "talent_id": row["talent_id"]}
+        {"aspect_id": row["aspect_id"], "talent_id": row["talent_id"]}
         for row in state.pairs
         if isinstance(row, Mapping)
-        and isinstance(row.get("sphere_id"), str)
+        and isinstance(row.get("aspect_id"), str)
         and isinstance(row.get("talent_id"), str)
     ]
     # Stage 2 derives Insight rows in effective-CL order and the delegated
@@ -298,7 +299,7 @@ def build_response(
         "request_sha256": _request_sha256(request),
         "selection_intent": {"by_slot": _selection(state)},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": pairs,
+            "aspect_free_talent_pairs": pairs,
             "ordinary_talent_ids": _ordinary_ids(state),
             "insight_occurrences": occurrences,
         },

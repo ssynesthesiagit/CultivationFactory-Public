@@ -179,7 +179,10 @@ PID = "0badc0de-0000-4000-8000-000000000001"
 
 def installed_sheet():
     base = sheet({**OLD, "INT": 15})
-    base["identity"].update(path_ids=["tianxia.path.qi_cultivation"], path_id="tianxia.path.qi_cultivation")
+    # Qi Cultivation's key ability is INT or CHA (path_keys); this character's
+    # recorded pick is INT, which the ns1r resource formula reads via path_key.
+    base["identity"].update(path_ids=["tianxia.path.qi_cultivation"], path_id="tianxia.path.qi_cultivation",
+                            key_ability="INT")
     base["ability_scores_and_statistics"]["saving_throw_proficiencies"] = ["CON", "INT"]
     base["ability_scores_and_statistics"]["primary_resource"] = {
         "name": "Qi", "maximum": 8, "build_state_current": 6,
@@ -212,7 +215,7 @@ def growth_service(data_root):
     # No catalog choices are needed to exercise growth; still use the real
     # service, ButtonStore, install reader and overlay for every mutation.
     service._talents_cache = []
-    service._spheres_cache = {}
+    service._aspects_cache = {}
     return service
 
 
@@ -275,7 +278,7 @@ def test_real_http_add_factory_sheet_cold_reload_remove_and_override(tmp_path, m
         "sections": {"abilities_statistics": {"data": installed_sheet()["ability_scores_and_statistics"]}}})
     monkeypatch.setattr(app.state.character_creation, "recovery", lambda _: {})
     # Catalog-independent menu projection for this synthetic character.
-    monkeypatch.setattr(TabletopService, "_sphere_names", lambda self: {})
+    monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {})
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: [])
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
@@ -396,7 +399,7 @@ def test_service_rejects_second_level_increase_at_cap(tmp_path):
     combat = Combat()
     service.combat, service.buttons = combat, buttons
     service._talents_cache = []
-    service._spheres_cache = {}
+    service._aspects_cache = {}
 
     # First increase at CL 4: CON 19 -> 20, at the cap, legal (budget +1/+1).
     service.add_ability(PID, {"reason": "level_increase", "cl": 4, "changes": {"CON": 1, "WIS": 1}})
@@ -439,7 +442,7 @@ def test_advancement_reports_first_increase_at_cap_as_legal():
     service = TabletopService.__new__(TabletopService)
     service.combat, service.buttons = Combat(), Buttons()
     service._talents_cache = []
-    service._spheres_cache = {}
+    service._aspects_cache = {}
 
     options = service.advancement("synthetic-project")
     abilities = options["added"]["abilities"]
@@ -564,3 +567,28 @@ def test_grow_number_edit_in_chromium():
             assert not errors
         finally:
             browser.close()
+
+
+# Permanent score changes also shift legacy published combat totals.
+def test_permanent_score_projection_reads_legacy_totals():
+    before = {
+        "identity": {"key_ability": "INT", "cultivation_level": 4},
+        "ability_scores_and_statistics": {
+            "armor_class": "12",
+            "initiative": {"bonus": "5"},
+            "skills": [{"skill": "Acrobatics", "bonus": "7"},
+                       {"skill": "Athletics", "ability": "DEX", "bonus": "9"}],
+            "saving_throws": {"DEX": "4"},
+            "technique_attack_bonus": "9",
+            "technique_save_dc": "17",
+        },
+    }
+    old = {"STR": 10, "DEX": 14, "INT": 14}
+    new = {"STR": 10, "DEX": 16, "INT": 16}
+    totals = ta.recompute_from_abilities(before, old, new)["ability_scores_and_statistics"]
+
+    assert (totals["armor_class"], totals["initiative"]["bonus"]) == (13, 6)
+    assert [row["bonus"] for row in totals["skills"]] == [8, 10]
+    assert totals["saving_throws"]["DEX"] == 5
+    assert (totals["technique_attack_bonus"], totals["technique_save_dc"]) == (10, 18)
+    assert before["ability_scores_and_statistics"]["initiative"]["bonus"] == "5"

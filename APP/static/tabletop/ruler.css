@@ -1,0 +1,11 @@
+/* The map ruler (owner feedback desk FD-17): right-press a square and drag to another one to read
+   the distance. The overlay lives in the viewport's pixels, not the map's, so the length tag keeps
+   the same readable size at every zoom. Only the table loads this file; the map editor has no ruler. */
+.tt-ruler-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+.tt-ruler { width: 100%; height: 100%; overflow: visible; }
+.tt-ruler-line { stroke: var(--cf-gold, #e8d25f); stroke-width: 2.5; stroke-linecap: round;
+  paint-order: stroke; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .85)); }
+.tt-ruler-end { fill: var(--cf-gold, #e8d25f); stroke: rgba(0, 0, 0, .75); stroke-width: 1.5; }
+.tt-ruler-label rect { fill: rgba(16, 14, 11, .9); stroke: var(--cf-gold, #e8d25f); stroke-width: 1; }
+.tt-ruler-label text { fill: #fff6dc; font: 700 12px/1 var(--font, system-ui, sans-serif); text-anchor: middle; }
+.tt-ruler-label .tt-ruler-kind { fill: #cfc4a6; font-weight: 500; font-size: 11px; }

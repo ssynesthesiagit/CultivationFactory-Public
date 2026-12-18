@@ -39,9 +39,9 @@ from creation_training_authority import (
     CREATION_TRAINING_MAX_PER_CL,
     required_choices,
     CREATION_TRAINING_CHOICE_TYPES,
-    SealedBackgroundSphereResolutionError,
+    SealedBackgroundAspectResolutionError,
     canonical_background_package_ids,
-    canonical_selected_background_sphere_ids,
+    canonical_selected_background_aspect_ids,
     creation_context_ids,
     constructed_outcome,
     constructed_source,
@@ -66,7 +66,7 @@ _PATH_SLOT = "path_choice"
 _METHOD_SLOT = "method_choice"
 _FOUNDATION_SLOT = "foundation_choice"
 _CANONICAL_SLOT_FIELDS = {
-    "sphere_ids": {"sphere_priorities", "sphere_choice", "background_sphere_choice"},
+    "aspect_ids": {"aspect_priorities", "aspect_choice", "background_aspect_choice"},
     "talent_ids": {"advancement_skeleton", "talent_choice", "background_talent_choice"},
     "insight_ids": {"insight_priorities", "insight_choice", "origin_insight_choice"},
     "item_ids": {"item_priorities", "item_choice"},
@@ -79,12 +79,12 @@ _METHOD_KINDS = {"method_acquisition"}
 _FOUNDATION_KINDS = {"foundation_acquisition"}
 _CANONICAL_KINDS = {
     "cultivation_insight_acquisition",
-    "sect_trial_sphere_acquisition",
+    "sect_trial_aspect_acquisition",
     "sect_trial_talent_acquisition",
-    "ai_bootstrap_sphere_acquisition",
+    "ai_bootstrap_aspect_acquisition",
     "ai_bootstrap_talent_acquisition",
     "level_talent_acquisition",
-    "new_sphere_bonus_talent_acquisition",
+    "new_aspect_bonus_talent_acquisition",
 }
 
 
@@ -127,15 +127,15 @@ def _canonical_stage2_kind(kind: Any) -> Any:
     return "cultivation_insight_acquisition" if kind == "insight_acquisition" else kind
 
 
-_CATALOG_SPHERE_GRANT_KINDS = {
-    "sect_trial_sphere_acquisition",
-    "ai_bootstrap_sphere_acquisition",
+_CATALOG_ASPECT_GRANT_KINDS = {
+    "sect_trial_aspect_acquisition",
+    "ai_bootstrap_aspect_acquisition",
 }
-_BACKGROUND_SPHERE_KINDS = {"background_sphere_acquisition"}
+_BACKGROUND_ASPECT_KINDS = {"background_aspect_acquisition"}
 _CATALOG_FREE_TALENT_KINDS = {
     "sect_trial_talent_acquisition",
     "ai_bootstrap_talent_acquisition",
-    "new_sphere_bonus_talent_acquisition",
+    "new_aspect_bonus_talent_acquisition",
 }
 _BACKGROUND_TALENT_KINDS = {"background_talent_acquisition"}
 _CATALOG_ORDINARY_TALENT_KINDS = {"level_talent_acquisition"}
@@ -150,7 +150,7 @@ _STAGE2_DELEGATED_SLOT_KINDS = {
     "foundation_expression": _FOUNDATION_SLOT,
     "foundation_stage": _FOUNDATION_SLOT,
     "background_acquisition": "background_choice",
-    # Background Sphere/Talent rows are authenticated route consequences.
+    # Background rows are authenticated route consequences.
     # They remain in the typed Stage 2 catalog ledger, but are not delegated
     # free-choice representations and therefore must not be checked against
     # the bounded Stage 1 choice slots.
@@ -162,12 +162,12 @@ _STAGE2_DELEGATED_SLOT_KINDS = {
     "tradition_acquisition": "subpath_choice",
     "item_acquisition": "item_priorities",
     "equipment_acquisition": "item_priorities",
-    "sect_trial_sphere_acquisition": "sphere_priorities",
-    "ai_bootstrap_sphere_acquisition": "sphere_priorities",
+    "sect_trial_aspect_acquisition": "aspect_priorities",
+    "ai_bootstrap_aspect_acquisition": "aspect_priorities",
     "sect_trial_talent_acquisition": "advancement_skeleton",
     "ai_bootstrap_talent_acquisition": "advancement_skeleton",
     "level_talent_acquisition": "advancement_skeleton",
-    "new_sphere_bonus_talent_acquisition": "advancement_skeleton",
+    "new_aspect_bonus_talent_acquisition": "advancement_skeleton",
 }
 _SELECTION_ALIASES = {
     "path_ids": _PATH_SLOT,
@@ -177,8 +177,8 @@ _SELECTION_ALIASES = {
     "method_choice_id": _METHOD_SLOT,
     "foundation_id": _FOUNDATION_SLOT,
     "foundation_choice_id": _FOUNDATION_SLOT,
-    "sphere_ids": "sphere_priorities",
-    "sphere_choice_ids": "sphere_priorities",
+    "aspect_ids": "aspect_priorities",
+    "aspect_choice_ids": "aspect_priorities",
     "talent_ids": "advancement_skeleton",
     "talent_choice_ids": "advancement_skeleton",
     "offered_talent_priority_ids": "advancement_skeleton",
@@ -191,7 +191,7 @@ _SELECTION_ALIASES = {
 }
 
 _PLANNING_SLOT_IDS = frozenset({
-    "sphere_priorities",
+    "aspect_priorities",
     "advancement_skeleton",
     "insight_priorities",
     "item_priorities",
@@ -209,7 +209,7 @@ _SET_SHAPED_SELECTION_SLOTS = frozenset({_PATH_SLOT, "subpath_choice"})
 # match.
 _LEGACY_CHOICE_ALIASES = {
     "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE": "tianxia.background_talent.scoundrel.hidden_tool_cache",
-    "tianxia.sphere.scoundrel": "tianxia.background_sphere.scoundrel",
+    "tianxia.aspect.scoundrel": "tianxia.background_aspect.scoundrel",
 }
 
 
@@ -354,7 +354,7 @@ def _method_access_proof(
         and plan_route_advertised
     )
     evidence_rows = [
-        row for row in (locks.get("character_sheet.non_sphere_access_sources") or [])
+        row for row in (locks.get("character_sheet.non_aspect_access_sources") or [])
         if isinstance(row, dict)
         and row.get("authority_type") == "method_access"
         and row.get("method_id") == method_id
@@ -1159,13 +1159,13 @@ def _delegated_selection(plan: dict[str, Any]) -> dict[str, Any]:
                 _PATH_SLOT: "path_ids",
                 _METHOD_SLOT: "method_id",
                 _FOUNDATION_SLOT: "foundation_id",
-                "sphere_priorities": "sphere_ids",
+                "aspect_priorities": "aspect_ids",
                 "advancement_skeleton": "talent_ids",
                 "insight_priorities": "insight_ids",
                 "item_priorities": "item_ids",
                 "subpath_choice": "subpath_ids",
                 "background_choice": "background_ids",
-                "background_sphere_choice": "background_sphere_ids",
+                "background_aspect_choice": "background_aspect_ids",
                 "background_talent_choice": "background_talent_ids",
                 "origin_insight_choice": "origin_insight_ids",
             }
@@ -1189,7 +1189,7 @@ def _delegated_selection(plan: dict[str, Any]) -> dict[str, Any]:
         "path_ids": ("path_choice_ids", "selected_path_ids"),
         "method_id": ("method_choice_id",),
         "foundation_id": ("foundation_choice_id",),
-        "sphere_ids": ("sphere_choice_ids",),
+        "aspect_ids": ("aspect_choice_ids",),
         "talent_ids": ("talent_choice_ids", "offered_talent_priority_ids"),
         "insight_ids": ("insight_choice_ids", "insight_priority_ids"),
         "item_ids": ("item_choice_ids", "item_priority_ids"),
@@ -1206,7 +1206,7 @@ def _delegated_selection(plan: dict[str, Any]) -> dict[str, Any]:
         "path_ids": _PATH_SLOT,
         "method_id": _METHOD_SLOT,
         "foundation_id": _FOUNDATION_SLOT,
-        "sphere_ids": "sphere_priorities",
+        "aspect_ids": "aspect_priorities",
         "talent_ids": "advancement_skeleton",
         "insight_ids": "insight_priorities",
         "item_ids": "item_priorities",
@@ -1270,8 +1270,8 @@ def _selection_candidates(plan: dict[str, Any]) -> dict[str, list[tuple[str, lis
         for slot_id, value in direct.items():
             if isinstance(slot_id, str) and slot_id in {
                 _PATH_SLOT, _METHOD_SLOT, _FOUNDATION_SLOT,
-                "background_choice", "background_sphere_choice", "background_talent_choice",
-                "origin_insight_choice", "subpath_choice", "sphere_priorities",
+                "background_choice", "background_aspect_choice", "background_talent_choice",
+                "origin_insight_choice", "subpath_choice", "aspect_priorities",
                 "advancement_skeleton", "insight_priorities", "item_priorities",
             }:
                 add(slot_id, value, f"delegated_choice_selections.{slot_id}")
@@ -1318,12 +1318,12 @@ def catalog_stage2_selections(plan: dict[str, Any]) -> dict[str, Any]:
         "method_ids": [],
         "foundation_ids": [],
         "background_ids": [],
-        "background_sphere_ids": [],
+        "background_aspect_ids": [],
         "background_talent_ids": [],
         "origin_insight_ids": [],
         "subpath_or_tradition_ids": [],
-        "sphere_ids": [],
-        "free_sphere_talent_ids": [],
+        "aspect_ids": [],
+        "free_aspect_talent_ids": [],
         "ordinary_talent_ids": [],
         "insight_ids": [],
         "insight_occurrences": [],
@@ -1334,15 +1334,15 @@ def catalog_stage2_selections(plan: dict[str, Any]) -> dict[str, Any]:
         **{kind: "method_ids" for kind in _METHOD_KINDS},
         **{kind: "foundation_ids" for kind in _FOUNDATION_KINDS},
         "background_acquisition": "background_ids",
-        "background_sphere_acquisition": "background_sphere_ids",
+        "background_aspect_acquisition": "background_aspect_ids",
         "background_talent_acquisition": "background_talent_ids",
         "origin_insight_acquisition": "origin_insight_ids",
         "origin_insight_selection": "origin_insight_ids",
         "subpath_acquisition": "subpath_or_tradition_ids",
         "tradition_acquisition": "subpath_or_tradition_ids",
-        **{kind: "sphere_ids" for kind in _CATALOG_SPHERE_GRANT_KINDS},
-        "creation_training_sphere_acquisition": "sphere_ids",
-        **{kind: "free_sphere_talent_ids" for kind in _CATALOG_FREE_TALENT_KINDS},
+        **{kind: "aspect_ids" for kind in _CATALOG_ASPECT_GRANT_KINDS},
+        "creation_training_aspect_acquisition": "aspect_ids",
+        **{kind: "free_aspect_talent_ids" for kind in _CATALOG_FREE_TALENT_KINDS},
         **{kind: "ordinary_talent_ids" for kind in _CATALOG_ORDINARY_TALENT_KINDS},
         "cultivation_insight_acquisition": "insight_ids",
         "insight_acquisition": "insight_ids",
@@ -1466,13 +1466,13 @@ def _resolved_slot_values(envelope: dict[str, Any], plan: dict[str, Any]) -> tup
             "tradition_acquisition": "subpath_choice",
             "item_acquisition": "item_priorities",
             "equipment_acquisition": "item_priorities",
-            "sect_trial_sphere_acquisition": "sphere_priorities",
-            "ai_bootstrap_sphere_acquisition": "sphere_priorities",
-            "sphere_acquisition": "sphere_priorities",
+            "sect_trial_aspect_acquisition": "aspect_priorities",
+            "ai_bootstrap_aspect_acquisition": "aspect_priorities",
+            "aspect_acquisition": "aspect_priorities",
             "sect_trial_talent_acquisition": "advancement_skeleton",
             "ai_bootstrap_talent_acquisition": "advancement_skeleton",
             "level_talent_acquisition": "advancement_skeleton",
-            "new_sphere_bonus_talent_acquisition": "advancement_skeleton",
+            "new_aspect_bonus_talent_acquisition": "advancement_skeleton",
             "talent_acquisition": "advancement_skeleton",
             "cultivation_insight_acquisition": "insight_priorities",
             "insight_acquisition": "insight_priorities",
@@ -1934,23 +1934,23 @@ def _validate_semantic_acquisition_intent(
             "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID",
             "The canonical intent does not contain semantic acquisition fields.",
         )
-    sphere_slot = "sphere_priorities"
+    aspect_slot = "aspect_priorities"
     talent_slot = "advancement_skeleton"
     insight_slot = "insight_priorities"
-    pair_spheres: list[str] = []
+    pair_aspects: list[str] = []
     pair_talents: list[str] = []
-    for index, pair in enumerate(acquisition.get("sphere_free_talent_pairs") or []):
+    for index, pair in enumerate(acquisition.get("aspect_free_talent_pairs") or []):
         if not isinstance(pair, dict):
             _raise("CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID", "Every Aspect acquisition must be a semantic pair.", details={"index": index})
-        sphere_id = pair.get("sphere_id")
+        aspect_id = pair.get("aspect_id")
         talent_id = pair.get("talent_id")
-        if not isinstance(sphere_id, str) or not isinstance(talent_id, str):
+        if not isinstance(aspect_id, str) or not isinstance(talent_id, str):
             _raise("CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID", "An Aspect/free-Talent pair requires two stable IDs.", details={"index": index})
-        pair_spheres.append(sphere_id)
+        pair_aspects.append(aspect_id)
         pair_talents.append(talent_id)
-    if len(pair_spheres) != len(set(pair_spheres)) or len(pair_talents) != len(set(pair_talents)):
-        _raise("CG1_DELEGATED_DUPLICATE_CHOICE", "Aspect/free-Talent pairs may not repeat an Aspect or Talent.", details={"sphere_ids": pair_spheres, "talent_ids": pair_talents})
-    _ensure_allowed(envelope, sphere_slot, pair_spheres)
+    if len(pair_aspects) != len(set(pair_aspects)) or len(pair_talents) != len(set(pair_talents)):
+        _raise("CG1_DELEGATED_DUPLICATE_CHOICE", "Aspect/free-Talent pairs may not repeat an Aspect or Talent.", details={"aspect_ids": pair_aspects, "talent_ids": pair_talents})
+    _ensure_allowed(envelope, aspect_slot, pair_aspects)
     _ensure_allowed(envelope, talent_slot, pair_talents)
     choice_map = (envelope.get("choices_by_slot") or {}).get(talent_slot) or {}
     typed_authority_by_choice = (
@@ -1958,7 +1958,7 @@ def _validate_semantic_acquisition_intent(
         .get(talent_slot, {})
         .get("stage2_authority_by_choice", {})
     )
-    for sphere_id, talent_id in zip(pair_spheres, pair_talents):
+    for aspect_id, talent_id in zip(pair_aspects, pair_talents):
         talent_choice = choice_map.get(talent_id) or {}
         authority = typed_authority_by_choice.get(talent_id)
         if not isinstance(authority, dict):
@@ -1967,24 +1967,24 @@ def _validate_semantic_acquisition_intent(
             authority = (talent_choice.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
         if not isinstance(authority, dict):
             authority = {}
-        owning_sphere = (
-            talent_choice.get("owning_sphere_id")
-            or talent_choice.get("owning_canonical_sphere_id")
-            or authority.get("owning_sphere_id")
-            or authority.get("owning_canonical_sphere_id")
-            or authority.get("sphere_id")
+        owning_aspect = (
+            talent_choice.get("owning_aspect_id")
+            or talent_choice.get("owning_canonical_aspect_id")
+            or authority.get("owning_aspect_id")
+            or authority.get("owning_canonical_aspect_id")
+            or authority.get("aspect_id")
         )
-        if isinstance(owning_sphere, str) and owning_sphere != sphere_id:
+        if isinstance(owning_aspect, str) and owning_aspect != aspect_id:
             _raise(
-                "CG1_DELEGATED_FREE_TALENT_SPHERE_MISMATCH",
+                "CG1_DELEGATED_FREE_TALENT_ASPECT_MISMATCH",
                 "The selected free Talent does not belong to its selected Aspect in the frozen envelope.",
-                details={"sphere_id": sphere_id, "talent_id": talent_id, "owning_sphere_id": owning_sphere},
+                details={"aspect_id": aspect_id, "talent_id": talent_id, "owning_aspect_id": owning_aspect},
             )
-        if authority.get("free_sphere_talent_eligible") is False or talent_choice.get("free_sphere_talent_eligible") is False:
+        if authority.get("free_aspect_talent_eligible") is False or talent_choice.get("free_aspect_talent_eligible") is False:
             _raise(
                 "CG1_DELEGATED_FREE_TALENT_NOT_LEGAL",
                 "The selected Talent is not a legal free-Talent grant for its Aspect in frozen authority.",
-                details={"sphere_id": sphere_id, "talent_id": talent_id},
+                details={"aspect_id": aspect_id, "talent_id": talent_id},
             )
 
     ordinary = [value for value in acquisition.get("ordinary_talent_ids") or [] if isinstance(value, str)]
@@ -2009,7 +2009,7 @@ def _validate_semantic_acquisition_intent(
     creation_contract = envelope.get("creation_training_contract")
     trained = acquisition.get("trained_choices")
     trained_ids: list[str] = []
-    trained_spheres: list[str] = []
+    trained_aspects: list[str] = []
     bonus_ids: set[str] = set()
     # The planning pass below counts these as held even when the frozen
     # envelope carries no creation-training contract, so they must exist in
@@ -2032,43 +2032,43 @@ def _validate_semantic_acquisition_intent(
         target_cl = creation_contract.get("target_cl")
         routes = creation_contract.get("records") or {}
         by_cl: dict[int, list[dict[str, Any]]] = {}
-        known_spheres = set(pair_spheres)
+        known_aspects = set(pair_aspects)
         known_talents = set(pair_talents)
-        used_ids = set(pair_spheres) | set(pair_talents) | set(ordinary)
-        background_sphere_ids = [
+        used_ids = set(pair_aspects) | set(pair_talents) | set(ordinary)
+        background_aspect_ids = [
             value
-            for value in selected_by_slot.get("background_sphere_choice") or []
+            for value in selected_by_slot.get("background_aspect_choice") or []
             if isinstance(value, str)
         ]
         try:
-            canonical_background_ids = canonical_selected_background_sphere_ids(
+            canonical_background_ids = canonical_selected_background_aspect_ids(
                 selected_by_slot,
                 envelope.get("choices_by_slot"),
                 envelope.get("typed_choice_authority_by_slot"),
             )
-        except SealedBackgroundSphereResolutionError as exc:
+        except SealedBackgroundAspectResolutionError as exc:
             _raise(
-                "CG1_TRAINED_CHOICE_BACKGROUND_SPHERE_INVALID",
+                "CG1_TRAINED_CHOICE_BACKGROUND_ASPECT_INVALID",
                 "The selected Background Aspect cannot be resolved to one canonical sealed Aspect.",
                 details={
-                    "background_sphere_id": exc.background_sphere_id,
+                    "background_aspect_id": exc.background_aspect_id,
                     "reason": exc.reason,
                     "display_name": exc.display_name,
                     "candidate_ids": exc.candidate_ids,
                 },
             )
-        known_spheres.update(canonical_background_ids.values())
-        used_ids.update(background_sphere_ids)
+        known_aspects.update(canonical_background_ids.values())
+        used_ids.update(background_aspect_ids)
         used_ids.update(canonical_background_ids.values())
-        package_spheres, package_talents = canonical_background_package_ids(
+        package_aspects, package_talents = canonical_background_package_ids(
             selected_by_slot,
             envelope.get("typed_choice_authority_by_slot"),
         )
-        known_spheres.update(package_spheres)
+        known_aspects.update(package_aspects)
         known_talents.update(package_talents)
-        used_ids.update(package_spheres)
+        used_ids.update(package_aspects)
         used_ids.update(package_talents)
-        for slot_id in ("background_sphere_choice", "background_talent_choice"):
+        for slot_id in ("background_aspect_choice", "background_talent_choice"):
             for value in selected_by_slot.get(slot_id) or []:
                 if not isinstance(value, str):
                     continue
@@ -2093,7 +2093,7 @@ def _validate_semantic_acquisition_intent(
                 authority = (choice.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
             if not isinstance(authority, dict):
                 authority = {}
-            for key in ("access_category", "minimum_cl", "allowed_cls", "realm_rules", "prerequisites", "incompatibilities", "owning_sphere_id", "owning_canonical_sphere_id"):
+            for key in ("access_category", "minimum_cl", "allowed_cls", "realm_rules", "prerequisites", "incompatibilities", "owning_aspect_id", "owning_canonical_aspect_id"):
                 if key not in route and authority.get(key) is not None:
                     route[key] = deepcopy(authority[key])
             if "minimum_cl" not in route:
@@ -2102,7 +2102,7 @@ def _validate_semantic_acquisition_intent(
                     route["minimum_cl"] = availability["minimum_cl"]
             route.setdefault("record_id", record_id)
             route.setdefault("content_type", "talent")
-            route.setdefault("choice_type", "known_sphere_talent")
+            route.setdefault("choice_type", "known_aspect_talent")
             if "prerequisites" not in route and isinstance(route.get("legality"), dict):
                 route["prerequisites"] = deepcopy(route["legality"].get("prerequisites") or [])
             if "incompatibilities" not in route and isinstance(route.get("legality"), dict):
@@ -2127,14 +2127,14 @@ def _validate_semantic_acquisition_intent(
                             envelope.get("typed_choice_authority_by_slot"),
                             current_cl=ordinary_cl,
                         )
-                        | set(known_spheres)
+                        | set(known_aspects)
                         | set(known_talents)
                     ),
                     candidate_ids=(record_id,),
                 )
-                owning_sphere = route.get("owning_sphere_id") or route.get("owning_canonical_sphere_id")
-                if isinstance(owning_sphere, str) and owning_sphere not in known_spheres:
-                    route_errors = [*route_errors, "owning_sphere_id"]
+                owning_aspect = route.get("owning_aspect_id") or route.get("owning_canonical_aspect_id")
+                if isinstance(owning_aspect, str) and owning_aspect not in known_aspects:
+                    route_errors = [*route_errors, "owning_aspect_id"]
                 if route_errors:
                     _raise(
                         "CG1_ORDINARY_TALENT_ILLEGAL",
@@ -2217,7 +2217,7 @@ def _validate_semantic_acquisition_intent(
                     "A constructed training record cannot repeat a prior acquisition.",
                     details={"record_id": rid},
                 )
-            expected_content_type = "sphere" if choice_type == "new_sphere" else "talent"
+            expected_content_type = "aspect" if choice_type == "new_aspect" else "talent"
             if route.get("content_type") != expected_content_type:
                 _raise(
                     "CG1_TRAINED_CHOICE_RECORD_TYPE_INVALID",
@@ -2231,7 +2231,7 @@ def _validate_semantic_acquisition_intent(
                     envelope.get("typed_choice_authority_by_slot"),
                     current_cl=cl,
                 )
-                | set(known_spheres)
+                | set(known_aspects)
                 | set(known_talents)
             )
             route_errors = creation_route_legality_errors(
@@ -2247,18 +2247,18 @@ def _validate_semantic_acquisition_intent(
                     details={"index": index, "record_id": rid, "fields": route_errors},
                 )
             trained_ids.append(rid)
-            if choice_type == "new_sphere":
+            if choice_type == "new_aspect":
                 bonus_id = row.get("bonus_talent_id")
                 bonus_route = routes.get(bonus_id)
-                if not isinstance(bonus_id, str) or not isinstance(bonus_route, dict) or bonus_route.get("content_type") != "talent" or bonus_route.get("owning_sphere_id") != rid or bonus_route.get("choice_type") != "known_sphere_talent" or bonus_route.get("bonus_talent_eligible") is not True:
+                if not isinstance(bonus_id, str) or not isinstance(bonus_route, dict) or bonus_route.get("content_type") != "talent" or bonus_route.get("owning_aspect_id") != rid or bonus_route.get("choice_type") != "known_aspect_talent" or bonus_route.get("bonus_talent_eligible") is not True:
                     _raise(
-                        "CG1_NEW_SPHERE_BONUS_INVALID",
+                        "CG1_NEW_ASPECT_BONUS_INVALID",
                         "A newly trained Aspect must name one exact bonus Talent from that Aspect.",
-                        details={"sphere_id": rid, "bonus_talent_id": bonus_id},
+                        details={"aspect_id": rid, "bonus_talent_id": bonus_id},
                     )
                 if bonus_id in used_ids or bonus_id in bonus_ids:
                     _raise(
-                        "CG1_NEW_SPHERE_BONUS_REUSED",
+                        "CG1_NEW_ASPECT_BONUS_REUSED",
                         "A new-Aspect bonus Talent may be consumed only once.",
                         details={"bonus_talent_id": bonus_id},
                     )
@@ -2271,22 +2271,22 @@ def _validate_semantic_acquisition_intent(
                 )
                 if bonus_errors:
                     _raise(
-                        "CG1_NEW_SPHERE_BONUS_ILLEGAL",
+                        "CG1_NEW_ASPECT_BONUS_ILLEGAL",
                         "A new-Aspect bonus Talent is not legal in the constructed causal state.",
-                        details={"sphere_id": rid, "bonus_talent_id": bonus_id, "fields": bonus_errors},
+                        details={"aspect_id": rid, "bonus_talent_id": bonus_id, "fields": bonus_errors},
                     )
                 bonus_ids.add(bonus_id)
                 used_ids.add(bonus_id)
-                known_spheres.add(rid)
+                known_aspects.add(rid)
                 known_talents.add(bonus_id)
-                trained_spheres.append(rid)
+                trained_aspects.append(rid)
             else:
-                owning_sphere = route.get("owning_sphere_id")
-                if not isinstance(owning_sphere, str) or owning_sphere not in known_spheres:
+                owning_aspect = route.get("owning_aspect_id")
+                if not isinstance(owning_aspect, str) or owning_aspect not in known_aspects:
                     _raise(
-                        "CG1_TRAINED_TALENT_SPHERE_NOT_KNOWN",
+                        "CG1_TRAINED_TALENT_ASPECT_NOT_KNOWN",
                         "A constructed Talent requires its owning Aspect to be known earlier in the causal order.",
-                        details={"record_id": rid, "owning_sphere_id": owning_sphere, "known_spheres": sorted(known_spheres)},
+                        details={"record_id": rid, "owning_aspect_id": owning_aspect, "known_aspects": sorted(known_aspects)},
                     )
                 known_talents.add(rid)
             used_ids.add(rid)
@@ -2375,13 +2375,13 @@ def _validate_semantic_acquisition_intent(
     # before Bone Bastion), so they count as held for this pass; the full
     # acquisition set is re-evaluated below.
     planning_automatic_ids = (
-        set(pair_spheres)
+        set(pair_aspects)
         | set(pair_talents)
         | set(ordinary)
         | set(canonical_background_ids.values())
         | set(package_talents)
         | set(trained_ids)
-        | set(trained_spheres)
+        | set(trained_aspects)
         | set(bonus_ids)
         | {
             value
@@ -2407,12 +2407,12 @@ def _validate_semantic_acquisition_intent(
         for slot_id, values in selected_by_slot.items()
         if slot_id not in _PLANNING_SLOT_IDS
     }
-    legality_slots.setdefault(sphere_slot, [])
+    legality_slots.setdefault(aspect_slot, [])
     legality_slots.setdefault(talent_slot, [])
     legality_slots.setdefault(insight_slot, [])
-    for value in pair_spheres:
-        if value not in legality_slots[sphere_slot]:
-            legality_slots[sphere_slot].append(value)
+    for value in pair_aspects:
+        if value not in legality_slots[aspect_slot]:
+            legality_slots[aspect_slot].append(value)
     for value in pair_talents + ordinary:
         if value not in legality_slots[talent_slot]:
             legality_slots[talent_slot].append(value)
@@ -2457,7 +2457,7 @@ def _validate_selected_slot_values(envelope: dict[str, Any], plan: dict[str, Any
     resolved: dict[str, Any] = {"by_slot": by_slot, "sources_by_slot": sources}
     for key, slot_id in {
         "path_ids": _PATH_SLOT,
-        "sphere_ids": "sphere_priorities",
+        "aspect_ids": "aspect_priorities",
         "talent_ids": "advancement_skeleton",
         "insight_ids": "insight_priorities",
         "item_ids": "item_priorities",

@@ -1,0 +1,211 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#snipe_talents": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "1db88bed97412d21d37931991bdc27b30f26845db45a95e636696ae822522c1d"
+  },
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#deadly_shot": {
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:39",
+     "flat": -5,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "roll_target": null,
+     "type": "attack_modifier"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:39",
+     "flat": 10,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:39",
+      "flat": -5,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "roll_target": null,
+      "type": "attack_modifier"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:39",
+      "flat": 10,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When making a Snipe Shot",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Snipe Shot"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "5ac3937be17c2f68b562aad90c2a51af645839a45cf90eb4262d81bd62faa0ea",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#breath_held_shot": {
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:66",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "cost": [
+     [
+      {
+       "amount": 1,
+       "amount_formula": null,
+       "resource": "cp"
+      }
+     ],
+     [
+      {
+       "amount": 1,
+       "resource": "martial_focus"
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:66",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "extra_cp": 1,
+    "group": "",
+    "limit": "none",
+    "martial_focus": true,
+    "optional": true,
+    "precondition": "If you take no movement on your turn before making a Snipe Shot",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Snipe Shot"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "c34d39e577adea6ceba79fcf89527b2ced80b346e50b8fbc42c1fd69bd0b4688",
+   "automation_coverage": "FULL"
+  }
+ }
+}

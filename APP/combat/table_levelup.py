@@ -12,12 +12,13 @@ from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError
+import path_keys
 from character_creation.path_attainment import native_path_progressions
-from non_sphere_authority.service import NonSphereAuthorityService
-from non_sphere_authority.subpath_excerpts import subpath_excerpt
+from non_aspect_authority.service import NonAspectAuthorityService
+from non_aspect_authority.subpath_excerpts import resolve_bible, subpath_excerpt
 from stage2.ability_changes import published_path_records, published_records
 from stage2.formulas import evaluate_formula
-from stage2.legacy_service import _pb
+from proficiency_bonus import proficiency_bonus
 from character_creation.feature_choices import menu as feature_menu, resolve as resolve_feature_choices
 from character_creation import feature_choices as build_choices
 from . import table_advance as ta
@@ -32,8 +33,8 @@ def reject(message: str) -> None:
 
 
 @lru_cache(maxsize=1)
-def source() -> NonSphereAuthorityService:
-    return NonSphereAuthorityService(root_dir=ROOT)
+def source() -> NonAspectAuthorityService:
+    return NonAspectAuthorityService(root_dir=ROOT)
 
 
 ACCESS_KINDS = ("primary_method", "phb", "gm")
@@ -46,7 +47,8 @@ def _stage2(record: dict[str, Any]) -> dict[str, Any]:
 def _add_record(add: dict[str, Any]) -> dict[str, Any]:
     # method_id is the Primary Method validated at commit; replay checks it instead of re-reading authority state.
     return {"path_id": add["path_id"], "access": add["access"], "source_id": add["source_id"],
-            "confirmed": bool(add.get("confirmed")), **({"method_id": add["method_id"]} if add.get("method_id") else {})}
+            "confirmed": bool(add.get("confirmed")), **({"method_id": add["method_id"]} if add.get("method_id") else {}),
+            **({"key_ability": add["key_ability"]} if add.get("key_ability") else {})}
 
 
 def _level_add(level: dict[str, Any]) -> dict[str, Any] | None:
@@ -57,7 +59,16 @@ def _choice_add(choices: dict[str, Any]) -> dict[str, Any] | None:
     if not choices.get("add_path_id"):
         return None
     return {"path_id": choices["add_path_id"], "access": choices.get("add_access") or "",
-            "source_id": choices.get("add_source_id") or "", "confirmed": bool(choices.get("add_confirmed"))}
+            "source_id": choices.get("add_source_id") or "", "confirmed": bool(choices.get("add_confirmed")),
+            "key_ability": choices.get("add_key_ability") or ""}
+
+
+def _add_key(add: dict[str, Any]) -> str | None:
+    """The added Path's legal key ability pick, or None while it is missing or not allowed."""
+    try:
+        return path_keys.checked(add["path_id"], add.get("key_ability") or None)
+    except FoundryError:
+        return None
 
 
 def _is_path_key(key: str) -> bool:
@@ -93,25 +104,31 @@ def _add_problem(sheet: dict[str, Any], add: dict[str, Any], cl: int, method_id:
     if access == "primary_method" and (not recorded or add["source_id"] != recorded):
         return "The Primary Method grant does not match this character's recorded Primary Method."
     if access == "primary_method" and (sheet.get("method") or {}).get("table_acquired") and not add.get("method_id"):
-        from non_sphere_authority.service import COMPACT_TO_CANONICAL
+        from non_aspect_authority.service import COMPACT_TO_CANONICAL
         grants = source().methods[recorded]["explicit_ap_grants"]
         if pid not in {COMPACT_TO_CANONICAL[g["path_id"]] for g in grants if g["grants_attainment_points"]}:
             return "Your Primary Method does not grant future advancement to this Path."
     if access == "gm" and not add.get("confirmed"):
         return "Ask the Game Master to confirm the GM override for the new Path."
+    try:
+        path_keys.checked(pid, add.get("key_ability") or None)
+    except FoundryError as exc:
+        return exc.message
     if not 2 <= cl <= 20:
         return "A Path can only be added at cultivation level 2 through 20."
     return ""
 
 
-def _grant_path(out: dict[str, Any], pid: str, cl: int) -> None:
+def _grant_path(out: dict[str, Any], pid: str, cl: int, key_ability: str | None) -> None:
+    """Add the Path to the sheet; its row records the key ability picked for it (None only in a preview)."""
     current = list(ta.known(out)["paths"])
     if pid in current:
         return
     identity = out.setdefault("identity", {})
     identity["path_ids"] = current + [pid]
-    if isinstance(identity.get("paths"), list):
-        identity["paths"].append({"path_id": pid, "effective_cl": cl})
+    if not isinstance(identity.get("paths"), list):
+        identity["paths"] = []
+    identity["paths"].append({"path_id": pid, "effective_cl": cl, **({"key_ability": key_ability} if key_ability else {})})
     block = out.get("path_and_subpath")
     if isinstance(block, dict) and isinstance(block.get("path_record_ids"), list):
         block["path_record_ids"] = current + [pid]
@@ -165,7 +182,7 @@ def _published_known(sheet: dict[str, Any]) -> dict[str, Any]:
     return have
 
 
-KNOWN_KEYS = ("talents", "spheres", "paths", "subpaths", "insights")
+KNOWN_KEYS = ("talents", "aspects", "paths", "subpaths", "insights")
 
 
 def _subpaths(sheet: dict[str, Any]) -> dict[str, str]:
@@ -199,6 +216,15 @@ def _held_shared_keys(sheet: dict[str, Any], add: str) -> set[str]:
             if row["canonical_id"] in granted:
                 keys.add(row.get("shared_rule_id") or row["canonical_id"])
     return keys
+
+
+def _feature_text(key: str) -> str:
+    """Printed feature text from the pinned Bible reader, or an empty string."""
+    text = subpath_excerpt(key)
+    if text:
+        return text
+    resolved = resolve_bible(key, "")
+    return resolved[0] if resolved else ""
 
 
 def _feature_rows(sheet: dict[str, Any], cl: int, selected: dict[str, str], add: str = "",
@@ -251,7 +277,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
             problem = "" if preview else _add_problem(out, add, cl, primary_method_id)
             if problem:
                 reject(problem)
-            _grant_path(out, add["path_id"], cl)
+            _grant_path(out, add["path_id"], cl, _add_key(add))
         pid = add["path_id"] if add else ""
         plan = authority(out, cl, pid)
         selected = _subpaths(out)
@@ -260,7 +286,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
                for key in selected.values()):
             reject("A recorded Subpath does not belong to this Path.")
         identity = out.setdefault("identity", {})
-        identity.update(cultivation_level=cl, proficiency_bonus=_pb(cl), realm=ta.realm_of(cl))
+        identity.update(cultivation_level=cl, proficiency_bonus=proficiency_bonus(cl), realm=ta.realm_of(cl))
         for row in identity.get("paths") or []:
             if row.get("path_id") in ta.known(out)["paths"]:
                 row["effective_cl"] = cl
@@ -323,8 +349,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
                 feature_ids.append(key)
             occurrences.append({"feature_id": key, "effective_cl": cl, "acquisition_source": "level"})
             sections.append({"record_id": key, "display_name": row["display_name"], "acquisition_cl": cl,
-                             "full_description": row.get("effective_rules_text") or row.get("source_rules_text")
-                             or subpath_excerpt(key) or ""})
+                             "full_description": _feature_text(key)})
         # Keep the native Path level vector and the creator's representative
         # path_progression_by_cl in the same shape as creation.
         paths.setdefault("path_progression_by_cl", {})[str(cl)] = plan["entries"][0]["path_id"]
@@ -384,11 +409,13 @@ def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, 
         plan = authority(sheet, cl, pid)
     except FoundryError as exc:
         return {"available": False, "reason": exc.message, "history": history, "pending_feature_choices": pending}
-    preview = ta.memorized(advance_sheet(sheet, [_level_view(cl, {}, {}, add if pid else None)], preview=True))
+    # The added Path joins the preview once its key ability is picked: its pool and numbers need that key.
+    preview_add = {**add, "key_ability": _add_key(add)} if pid and _add_key(add) else None
+    preview = ta.memorized(advance_sheet(sheet, [_level_view(cl, {}, {}, preview_add)], preview=True))
     have = _published_known(preview)
     choices = [{"id": row["canonical_talent_id"], "name": row["display_name"],
-                "sphere_id": row.get("owning_canonical_sphere_id"),
-                "sphere": row.get("owning_canonical_sphere_name") or str(row.get("owning_canonical_sphere_id") or "").split(".")[-1].title(),
+                "aspect_id": row.get("owning_canonical_aspect_id"),
+                "aspect": row.get("owning_canonical_aspect_name") or str(row.get("owning_canonical_aspect_id") or "").split(".")[-1].title(),
                 "summary": row.get("short_description") or row.get("full_description") or "",
                 "constraints": row.get("typed_constraints") or [],
                 "clauses": row.get("prerequisite_clauses") or [],
@@ -397,7 +424,7 @@ def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, 
                 "repeatable": build_choices.repeatable(row["canonical_talent_id"]),
                 **ta.talent_status(row, have)} for row in talents
                if (row.get("canonical_talent_id") not in have["talents"] or build_choices.repeatable(row["canonical_talent_id"]))
-               and row.get("owning_canonical_sphere_id") in have["spheres"]
+               and row.get("owning_canonical_aspect_id") in have["aspects"]
                and not row.get("automatic_grant") and not row.get("background_only")]
     for row in choices:
         reason = build_choices.unavailable_reason(row["feature_choices"])
@@ -429,15 +456,17 @@ def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, 
     return {"available": True, "reason": "", "cl": cl, "history": history,
             "feature_choices": feature_menu(_feature_rows(sheet, cl, _subpaths(sheet), pid)),
             "pending_feature_choices": pending,
-            "scores": ta.current_scores(preview), "key_ability": have["key_ability"],
+            "scores": ta.current_scores(preview), "key_ability": path_keys.sheet_key(preview),
+            "path_key_abilities": path_keys.recorded_keys(preview),
             "known": {key: sorted(have[key]) for key in KNOWN_KEYS},
             "owned_features": (preview.get("path_and_subpath") or {}).get("path_feature_record_ids") or [],
             "resource_formulas": resource_formula_roots(preview), "ac_residual": ta.unrelated_ac_bonus(preview),
             "features": [{"id": r["canonical_id"], "name": r["display_name"],
-                          "text": r.get("effective_rules_text") or r.get("source_rules_text") or ""}
+                          "text": _feature_text(r["canonical_id"])}
                          for r in _feature_rows(sheet, cl, _subpaths(sheet), pid)],
             "talent_count": plan["talent_count"], "talents": choices, "subpaths": subpaths,
             "add_error": add_error, "add_path": _add_record(add) if pid else None,
+            "add_key_options": [{"id": code, "name": path_keys.ABILITY_NAMES[code]} for code in path_keys.key_options(pid)] if pid else [],
             "primary_method": _primary_method_view(_recorded_primary_method(sheet, primary_method_id)),
             "add_candidates": [{"id": key, "name": record["display_name"]}
                                for key, record in sorted(published_path_records().items())
@@ -512,6 +541,7 @@ def planning_menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: d
                     primary_method_id=primary_method_id)
         result["add_templates"][candidate["id"]] = {
             "subpaths": view["subpaths"], "feature_choices": view["feature_choices"], "features": view["features"],
+            "key_options": view["add_key_options"],
             "foundation_options": table_foundation.menu(sheet,
                 max(result["cl"], table_foundation.fm.INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]),
                 list(dict.fromkeys(ta.known(sheet)["paths"] + [candidate["id"]])),
@@ -552,6 +582,8 @@ def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any
         reject(options["add_error"])
     if add and add["access"] == "primary_method":
         add["method_id"] = primary_method_id
+    if add:
+        add["key_ability"] = path_keys.checked(add["path_id"], add.get("key_ability") or None)
     pid = add["path_id"] if add else ""
     if choices.get("cl") != options["cl"]:
         reject("The character changed. Reload Level up and review the next level.")
@@ -612,7 +644,7 @@ def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any
             if record is None:
                 reject("Choose an Insight from the offered list.")
             preview = ta.memorized(advance_sheet(sheet, [_level_view(cl, selected, feature_choices, add)], primary_method_id=primary_method_id))
-            preview.setdefault("spheres_and_talents", {}).setdefault("learned_talent_record_ids", []).extend(picked)
+            preview.setdefault("aspects_and_talents", {}).setdefault("learned_talent_record_ids", []).extend(picked)
             status = table_growth.insight_status(record, preview, choice=choices.get("insight_choice") or "")
             if not status["legal"] and not (status["gm"] and choices.get("access_confirmed")):
                 reject("; ".join(status["reasons"]))

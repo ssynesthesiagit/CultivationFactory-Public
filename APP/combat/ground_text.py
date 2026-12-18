@@ -46,6 +46,8 @@ _WHO = {"hostile": "A hostile creature", "any": "A creature", "ally": "An ally",
 # One wording for "difficult terrain", shared by a named terrain (terrain_reading) and a square a map
 # painted difficult (CELL_READINGS), so the two can never disagree.
 _DIFFICULT_ALL = "Difficult terrain: entering these squares costs twice as much movement."
+# The partial-square rule for drawn ground (owner 2026-11-13; combat/tabletop.py feature_coverage).
+_MORE_THAN_HALF = "A square counts as this terrain when more than half of it is covered."
 
 
 def _ability(code: Any) -> str:
@@ -170,18 +172,18 @@ def terrain_reading(name: str, rule: dict[str, Any]) -> dict[str, Any]:
 # * "structure:wall" / "structure:tree" -- a BLOCKED square: no creature can stand in it and it
 #   stops sight. A tree's canopy is only the look.
 CELL_READINGS: dict[str, dict[str, Any]] = {
-    "cell:difficult": {"name": "Difficult ground", "lines": [_DIFFICULT_ALL]},
+    "cell:difficult": {"name": "Difficult ground", "lines": [_DIFFICULT_ALL, _MORE_THAN_HALF]},
     "cell:cover": {"name": "Cover", "lines": [
         "Cover: a creature standing on the far side of it is harder to hit. The attacker has to "
         "send the attack through the cover, and that creature's Armor Class is 2 higher.",
         "The cover square itself is worth nothing -- the cover has to be BETWEEN the creature and "
         "the attacker. It only helps against attacks that travel, such as arrows, thrown weapons "
-        "and spells, not against a fight at arm's length."]},
+        "and spells, not against a fight at arm's length.", _MORE_THAN_HALF]},
     "cell:hazard": {"name": "Hazard", "lines": [
         "Hazard: any creature that moves through these squares makes a Dexterity saving throw "
         "of 12.",
         "On a failure it takes 1d4 damage; on a success nothing happens. Each creature is only "
-        "affected once per turn, however far it moves through the hazard."]},
+        "affected once per turn, however far it moves through the hazard.", _MORE_THAN_HALF]},
     "cell:sight": {"name": "Blocks sight", "lines": [
         "This square blocks line of sight: a creature on one side cannot be seen from the other, "
         "so nobody can attack or target it from over there.",

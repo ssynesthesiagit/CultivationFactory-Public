@@ -1,11 +1,11 @@
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
-from tests.test_lock2_persistence import act
-from tests.test_tabletop_hunt6 import LEFT, ALLY, RIGHT, HOLD, table_fight, on_hold, answer_action
+from tests.lock2_support import act
+from tests.tabletop_support import LEFT, ALLY, RIGHT, HOLD, table_fight, on_hold, answer_action
 
 
 def test_bone_ward_prompt_names_the_ally_and_pending_damage(monkeypatch, tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["TAL_DEATH_BONE_WARD"], ask=True, ally_talents=[])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.death.bone_ward_last_breath_witness"], ask=True, ally_talents=[])
     def damage(engine):
         engine._commit_damage(engine.state.actors[ALLY], 8, "FORCE", "test:blow", RIGHT, engine._active_intent, reaction_depth=0)
     on_hold(monkeypatch, damage)

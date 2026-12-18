@@ -1,6 +1,4 @@
-// What the ground under a square is made of, and what it does (owner 2026-09-30: "hovering over the
-// types of ground for a ... second should bring up the type of material and its effects on movement or
-// anything else"). A pure builder so the card is testable without a DOM; board.js decides which
+// What the ground under a square is made of, and what it does. A pure builder so the card is testable without a DOM; board.js decides which
 // material, named terrain, cells and walls are under the pointer and passes them in. The readable
 // name-and-effect for each kind comes from the server catalog (combat/ground_text.py) as `catalog`, keyed
 // "floor:<style>" / "terrain:<name>" / "cell:<kind>" / "structure:<kind>". Pure presentation: a kind the

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the starting-kit authority: printed Background kits and Path kits as catalog items.
 
-Each Background's printed "You begin with ..." sentence (Background_Core_Authority_v1)
-is split into its printed entries and each entry is bound to the Mortal equipment
-catalog.  The builder fails unless the entries rebuild the printed sentence exactly,
-so nothing is dropped or invented.
+The ``BACKGROUND_KITS`` table below is the typed kit spec: each printed entry
+phrase is bound to the Mortal equipment catalog.  Background rows in
+Background_Core_Authority_v1 carry only typed grants now; the displayed
+Background text comes from the pinned Bible passage.
 
 Entry specifications (``BACKGROUND_KITS``):
   "Name"            one catalog item (catalog display name), shown with the printed words
@@ -34,9 +34,8 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 CATALOG_PATH = "authority/Tianxia_Mundane_Equipment_Catalog_R1.json"
-BACKGROUND_AUTHORITY_PATH = "non_sphere_authority/authority/Background_Core_Authority_v1.json"
+BACKGROUND_AUTHORITY_PATH = "non_aspect_authority/authority/Background_Core_Authority_v1.json"
 SCHEMA = "TianxiaFoundry.StartingKitAuthority.v1"
-PREFIX = "You begin with "
 
 TRAVEL = "Clothes, Traveler’s"
 FINE = "Clothes, Fine"
@@ -335,10 +334,6 @@ def resolve_entry(spec: str, printed: str | None, by_name: dict[str, dict], menu
     return entry
 
 
-def rebuild_sentence(phrases: list[str]) -> str:
-    return PREFIX + ", ".join(phrases[:-1]) + ", and " + phrases[-1] + "."
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -355,14 +350,9 @@ def main() -> None:
         raise SystemExit("background kit table does not cover exactly the Background authority")
     background_kits = {}
     for row in backgrounds:
-        raw = row["starting_equipment"]["raw_authority"]
         entries = BACKGROUND_KITS[row["background_id"]]
-        if rebuild_sentence([printed for printed, _ in entries]) != raw:
-            raise SystemExit(f"printed kit does not rebuild exactly: {row['background_id']}")
         background_kits[row["background_id"]] = {
             "display_name": row["display_name"],
-            "raw_authority": raw,
-            "raw_authority_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
             "entries": [resolve_entry(spec, printed, by_name, menus) for printed, spec in entries],
             "wealth_tier": BACKGROUND_WEALTH[row["background_id"]],
         }

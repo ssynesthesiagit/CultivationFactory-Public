@@ -1,16 +1,14 @@
 {
-  "features": {
-    "TAL_WRESTLING_OPENING_STRIKE": {
-      "block": "wrestling",
-      "kind": "opening_strike",
-      "keeps_compiling": true,
-      "why": "AUTO37: slvmnmmy tiuvtg cwyvuu gowsiep the cuiysoi-turn ghefwc aldwuw; kisrnfas Geeells roectboe a aaek yhhh."
-    },
-    "TAL_WRESTLING_GROUND_GAME": {
-      "block": "wrestling",
-      "kind": "ground_game",
-      "keeps_compiling": true,
-      "why": "AUTO37: itybs-turn ilopyyf fbhmbpwnvy and irewn-Grocdnt Rpebpkmy, oahr ttbciloy yfrl pogkbl."
-    }
+ "features": {
+  "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike": {
+   "block": "wrestling",
+   "kind": "opening_strike",
+   "keeps_compiling": true
+  },
+  "tianxia.talent.wrestling.ground_game_bonus_action_on_turn_start_reaction_when_grappled": {
+   "block": "wrestling",
+   "kind": "ground_game",
+   "keeps_compiling": true
   }
+ }
 }

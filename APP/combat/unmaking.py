@@ -1,4 +1,4 @@
-"""The Way of Unmaking's runtime (owner 2026-09-28: "we need to automate every aspect before another playtest"): Black
+"""The Way of Unmaking's runtime: Black
 Vein Strain and what it costs, Ruin Channel's charged hit, Overdraw, Black Trace's Mark, and "cannot take Reactions
 against you" (Sting, Saint-Body Rebuke).
 
@@ -20,17 +20,18 @@ CHANNEL = "condition:typed.ruin_channel"
 OVERDRAW = "condition:typed.overdraw_ready"
 NO_REACTIONS_AGAINST = "condition:typed.no_reactions_against"
 TRACE_MARK = "Black Trace Mark"
-UNMAKING = "tianxia.sphere.unmaking"
+UNMAKING = "tianxia.aspect.unmaking"
 BLACK_STAR_ARMED = "condition:typed.black_star_vessel_armed"
 BLACK_STAR_ACTIVE = "condition:typed.black_star_vessel_active"
 _BANDS = ((1, 4), (5, 9), (10, 14), (15, 20))
 _OVERDRAW_ADD = (3, 6, 10, 14)   # d6 of added Ruin damage by Realm
 _OVERDRAW_SELF = (1, 2, 4, 6)    # d6 of self-damage by Realm, + PB
-# "Bloodied, impaired, cracked, restrained, stunned, incapacitated, or unable to take Reactions" (Bitter Release):
-# "impaired" and "cracked" are printed adjectives with no tracked condition of their own on this table (Impaired is a
-# Black Vein Strain state on the *attacker*, not a target condition; Cracked applies to objects, not creatures), so
-# only the conditions the table actually tracks are checked here.
-_BITTER_CONDITIONS = ("restrained", "stunned", "incapacitated", "reaction_denied")
+# "Bloodied, Restrained, Stunned, or Reaction-less targets" (Bitter Release, Tianxia Bible
+# 02_aspects_of_the_dao/75_unmaking.md:58). Bloodied is read from hit points at the call site; Restrained and
+# Stunned are named conditions; "Reaction-less" is read at the call site through the shared condition rules
+# (any condition whose typed rule forbids Reactions: Incapacitated, Drowsy, Paralyzed, and the like in
+# combat/rules/typed_conditions.json, or a reaction_denied datum), the same reading typed_reactions.can_react uses.
+_BITTER_CONDITIONS = ("restrained", "stunned")
 
 
 def realm_index(cl: int) -> int:
@@ -76,11 +77,11 @@ def gain_strain_checked(ctx: Any, amount: int, source: str) -> None:
     if "last_inch_control" in _kinds(engine, actor) and not actor.turn_flags.get("last_inch_control_used") and _last_inch_wanted(ctx, amount, source):
         actor.turn_flags["last_inch_control_used"] = True
         dc = int(ctx.numbers.get("save_dc") or 10)
-        roll = engine._roll_save(actor, "CON", dc, "passive:TAL_UNMAKING_LAST_INCH_CONTROL")
+        roll = engine._roll_save(actor, "CON", dc, "passive:tianxia.talent.unmaking.last_inch_control_black_vein_1_turn")
         if roll is not None and roll.total >= dc:
             self_damage(engine, actor, int(ctx.numbers.get("pb") or 2), f"{source}.last_inch_control")
             return
-    from .ext.choice_prompt import resource_gain_scope
+    from .choice_presentation import resource_gain_scope
 
     with resource_gain_scope(ctx, source):
         gain_strain(engine, actor, amount, source, cultivation_level(engine, actor))
@@ -88,8 +89,8 @@ def gain_strain_checked(ctx: Any, amount: int, source: str) -> None:
 
 def _last_inch_wanted(ctx: Any, amount: int, source: str) -> bool:
     """Last Inch Control is optional ("you may make a Constitution saving throw"): a player is asked; the built-in AI rolls."""
-    from .ext.choice_prompt import action_context
-    from .ext.needle import CHOICE, ask, checkpoint_id
+    from .choice_presentation import action_context
+    from .needle import CHOICE, ask, checkpoint_id
 
     pb = int(ctx.numbers.get("pb") or 2)
     labels = {"roll": f"Roll the Constitution save: on a success take {pb} Ruin damage instead of the Strain",
@@ -108,9 +109,6 @@ def backlash(engine: Any, actor: Any, source: str) -> int:
     roll = engine.roller.roll(DiceSpec(count=2, sides=6, modifier=cultivation_level(engine, actor)), actor_id=actor.entity_id,
                               reason=f"RUIN_BACKLASH:{source}")
     engine._record_roll(roll)
-    from . import ext
-
-    ext.run_strict("ruin_backlash", engine, actor, source)
     return int(roll.total)
 
 
@@ -152,7 +150,7 @@ def black_star_ends(engine: Any, actor: Any, source: str, intent: Any = None) ->
         return
     amount = backlash(engine, actor, source)
     if amount >= actor.current_hp + actor.temporary_hp and actor.current_hp > 0:
-        from .ext.needle import CHOICE, ask, checkpoint_id
+        from .needle import CHOICE, ask, checkpoint_id
 
         labels = {"remain": "Remain at 1 HP: your Black Vein Strain becomes 6 and you gain 1 level of Exhaustion",
                   "fall": f"Take all {amount} Ruin damage"}
@@ -163,9 +161,10 @@ def black_star_ends(engine: Any, actor: Any, source: str, intent: Any = None) ->
             self_damage(engine, actor, actor.current_hp + actor.temporary_hp - 1, f"{source}.black_star_second_backlash")
             if actor.resources.get(STRAIN, 0) < 6:
                 engine._gain_resource(actor, STRAIN, 6 - actor.resources.get(STRAIN, 0), f"{source}{BLACK_STAR_REMAIN}")
-            from .ext import forged_exhaustion
 
-            forged_exhaustion.add(engine, actor, 1, f"{source}.black_star_vessel")
+            from . import typed_executor
+
+            typed_executor.add(engine, actor, 1, f"{source}.black_star_vessel")
             return
     self_damage(engine, actor, amount, f"{source}.black_star_second_backlash")
 
@@ -192,61 +191,6 @@ def _roll(engine: Any, actor: Any, count: int, sides: int, bonus: int, reason: s
     return roll.total
 
 
-NEEDLE_WORDS = ("needle", "dart", "hairpin", "spike", "biao")  # Ruin Needle: "needles, darts, hairpins, bone spikes" (Fei Biao: flying dart)
-
-
-def charged_hit(ctx: Any, target: Any) -> None:
-    """Ruin Channel: the next hit adds the Realm's d8s of Ruin damage, then its cost: an External Channel (a weapon) gains 1
-    Crack, an Internal Channel (an unarmed strike) gives 1 Black Vein Strain, or the user takes 1d6 + PB Ruin self-damage
-    instead (the owner's choice, combat/ext/unmaking_channels.py). Black-Vein Palm, Meridian Ruin Shock and Ruin Needle ride
-    the same hit."""
-    charge = next((c for c in ctx.actor.conditions.values() if c.condition_id == CHANNEL), None)
-    if charge is None or not target.active:
-        return
-    data = charge.data or {}
-    from factory_authoring.typed_mechanics import dice_for_cl
-
-    dice = dice_for_cl(data.get("dice_by_cl"), int(ctx.numbers.get("cl") or 1)) or {"count": 2, "sides": 8}
-    ctx.engine._remove_condition(ctx.actor, CHANNEL, ctx.source)
-    from . import stances
-    from .ext import unmaking_channels
-
-    weapon_id = unmaking_channels.channel_weapon_identity(ctx)
-    internal = weapon_id is None
-    weapon = ctx.engine.action_catalog.get(weapon_id) if weapon_id else None
-    needle = weapon is not None and any(word in str(weapon.display_name).lower() for word in NEEDLE_WORDS)
-    kinds = _kinds(ctx.engine, ctx.actor)
-    bonus = stances.ruin_channel_bonus(ctx.actor, int(ctx.numbers.get("pb") or 2)) if internal else 0
-    # Black-Vein Palm: on an Internal Channel, +1d8 to the Ruin Channel damage; a choice on a hit; then 1 more Strain.
-    palm = internal and "black_vein_palm" in kinds
-    count, sides = int(dice["count"]), int(dice["sides"])
-    amount = _roll(ctx.engine, ctx.actor, count + (1 if palm and sides == 8 else 0), sides, bonus, f"RUIN_CHANNEL:{ctx.source}")
-    if palm and sides != 8:
-        amount += _roll(ctx.engine, ctx.actor, 1, 8, 0, f"BLACK_VEIN_PALM:{ctx.source}")
-    from .damage_context import commit_hit_damage
-    commit_hit_damage(ctx, target, amount, str(data.get("damage_type") or "FORCE"), f"{ctx.source}.ruin_channel", ctx.actor.entity_id, None, reaction_depth=0)
-    from . import ext
-
-    ext.run_strict("channel_delivered", ctx, target, weapon_id)
-    def settled():
-        self_cost = {"self": {"count": 1, "sides": 6, "bonus": "pb"}}
-        unmaking_channels.pay(ctx, [{"strain": 1}, self_cost] if internal else [{"crack": 1, "weapon": weapon_id}, self_cost],
-                              name="Ruin Channel", target=target)
-        if target.active:
-            _wound_that_refuses(ctx, target, kinds, ruin_channel=True)
-        if palm:
-            if target.active:
-                _palm_rider(ctx, target)
-            gain_strain_checked(ctx, 1, "passive:black_vein_palm")
-        if needle and "ruin_needle" in kinds:
-            _ruin_needle(ctx, target, weapon_id)
-        if ctx.typed.get("sphere") != UNMAKING:
-            after_unmaking_damage(ctx, target)  # "You may Overdraw when a Ruin Channel attack hits" (an Unmaking technique does it after)
-
-    from .hit_settlement import consequence
-    consequence(ctx, settled)
-
-
 def spend_cp(ctx: Any, amount: int, why: str) -> bool:
     """Pay ``amount`` CP from Qi, else Stamina (the pools a Factory character's CP comes from); False when it cannot."""
     for pool in ("resource:core.qi", "resource:core.stamina", "resource:core.resonance"):
@@ -264,8 +208,8 @@ def optional_cp(ctx: Any, target: Any, name: str, amount: int, what: str) -> boo
     """"You may spend N CP": a player is asked; the built-in AI spends it when it can. True when paid."""
     if not _can_pay_cp(ctx.actor, amount):
         return False
-    from .ext.choice_prompt import action_context
-    from .ext.needle import CHOICE, ask, checkpoint_id
+    from .choice_presentation import action_context
+    from .needle import CHOICE, ask, checkpoint_id
 
     labels = {"use": f"Spend {amount} CP: {what}", "skip": f"Don't use {name}"}
     picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "UNMAKING_OPTION", name, ctx.source, target.entity_id), ctx.actor,
@@ -275,76 +219,8 @@ def optional_cp(ctx: Any, target: Any, name: str, amount: int, what: str) -> boo
     return (picked or ["use"])[0] == "use" and spend_cp(ctx, amount, f"{ctx.source}.{name.lower().replace(' ', '_')}")
 
 
-RUIN_NEEDLE_OPTIONS = {"reactions": "it cannot take Reactions until the start of your next turn",
-                       "cp": "it cannot regain CP until the start of your next turn",
-                       "concentration": "Disadvantage on its next Concentration saving throw before the end of its next turn"}
-
-
-def _ruin_needle(ctx: Any, target: Any, weapon_id: str | None) -> None:
-    """Ruin Needle: a Ruin Channel hit through a needle, dart, hairpin or spike -- choose one rider; the needle gains 1 Crack."""
-    from .ext import unmaking_channels
-    from .ext.choice_prompt import action_context
-    from .ext.needle import CHOICE, ask, checkpoint_id
-    from .typed_executor import Context, run_effects
-
-    if target.active:
-        picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "RUIN_NEEDLE", ctx.source, target.entity_id), ctx.actor,
-                     CHOICE + "ruin_needle", list(RUIN_NEEDLE_OPTIONS), labels={k: f"{target.display_name}: {v}" for k, v in RUIN_NEEDLE_OPTIONS.items()},
-                     name="Ruin Needle", prompt=f"Ruin Needle: {ctx.action.display_name} hit {target.display_name}. Choose one.",
-                     prompt_context=action_context(ctx.engine, ctx.actor, ctx.source, target))
-        choice = (picked or ["reactions"])[0]
-        row = {"reactions": {"type": "condition", "condition": "reaction_denied", "expires_on": "START_OF_SOURCE_NEXT_TURN"},
-               "cp": {"type": "condition", "condition": "no_cp_regain", "expires_on": "START_OF_SOURCE_NEXT_TURN"},
-               "concentration": {"roll_target": {'kind': 'concentration', 'next': True, 'preview': {'kind': 'save', 'group': 'its next concentration saving throw'}}, "type": "disadvantage", "on": "its next Concentration saving throw", "duration": "until_end_of_next_turn"}}[choice]
-        run_effects(Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [target], target, ctx.damage_cache),
-                    [{**row, "applies_to": "target", "evidence": f"Ruin Needle: {RUIN_NEEDLE_OPTIONS[choice]}"}])
-        ctx.rider(f"Ruin Needle: {target.display_name} {RUIN_NEEDLE_OPTIONS[choice]}.")
-    if weapon_id:
-        unmaking_channels.crack_or_pay(ctx, weapon_id, 1)
-
-
-PALM_CHOICE = "condition:typed.black_vein_palm_choice"
-PALM_CON = "condition:typed.black_vein_palm_con"
-PALM_OPTIONS = {"reactions": "cannot take Reactions until the start of your next turn",
-                "healing": "cannot regain HP until the start of your next turn",
-                "con_save": "Disadvantage on the next Constitution saving throw it makes before the end of its next turn"}
-
-
-def palm_choice(actor: Any) -> str:
-    """Black-Vein Palm's "choose one" for the next hit, a free choice kept until changed (no Reactions until chosen)."""
-    return next((str((c.data or {}).get("choice")) for c in actor.conditions.values() if c.condition_id == PALM_CHOICE), "reactions")
-
-
-def _palm_rider(ctx: Any, target: Any) -> None:
-    from .typed_executor import Context, run_effects
-
-    choice = palm_choice(ctx.actor)
-    sub = Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [target], target, {})
-    if choice == "healing":
-        run_effects(sub, [{"type": "healing_reduction", "applies_to": "target", "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                           "evidence": "the target cannot regain HP until the start of your next turn"}])
-    elif choice == "con_save":
-        ctx.engine._apply_condition(target, PALM_CON, ctx.source, ctx.actor.entity_id, expires_on="END_OF_HOLDER_NEXT_TURN",
-                                    data={"label": "Disadvantage on its next Constitution saving throw (Black-Vein Palm)"})
-    else:
-        run_effects(sub, [{"type": "condition", "condition": "reaction_denied", "applies_to": "target", "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                           "evidence": "the target cannot take Reactions until the start of your next turn"}])
-    ctx.rider(f"Black-Vein Palm: {target.display_name} {PALM_OPTIONS.get(choice, choice)}.")
-
-
 def channel_fizzled(engine: Any, actor: Any, pb: int) -> None:
-    """A Ruin Channel that ends unspent costs PB self-damage. Ruin Sheath Method: the owner may instead have a weapon gain 1 Crack
-    or gain 1 Black Vein Strain."""
-    if "ruin_sheath_method" in _kinds(engine, actor):
-        source = next((key for key, action in sorted(engine.action_catalog.items()) if action.owner_id == actor.entity_id and "#" not in key
-                       and any(isinstance(e, dict) and e.get("type") == "ruin_channel" for e in ((action.parameters or {}).get("typed") or {}).get("effects") or [])), None)
-        if source is not None:
-            from .ext import unmaking_channels
-            from .ext.unmaking_forms import context_of
-
-            unmaking_channels.pay(context_of(engine, actor, source), [{"self": {"count": 0, "bonus": pb}}, {"crack": 1}, {"strain": 1}],
-                                  name="Ruin Sheath Method")
-            return
+    """A Ruin Channel that ends unspent costs PB self-damage."""
     self_damage(engine, actor, pb, "passive:ruin_channel.unspent")
 
 
@@ -359,7 +235,7 @@ def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:
         action = engine.action_catalog.get(text)
         if action is not None:
             typed = (action.parameters or {}).get("typed") or {}
-            return action.owner_id == actor.entity_id and typed.get("sphere") == UNMAKING
+            return action.owner_id == actor.entity_id and typed.get("aspect") == UNMAKING
         if "." not in text:
             return False
         text = text.rsplit(".", 1)[0]
@@ -410,7 +286,7 @@ def _overdraw_targets(ctx: Any, target: Any) -> list[Any]:
                 failed.append(subject)
     if rule.get("targets") == "every_failed_save" or len(failed) <= 1:
         return failed
-    from .ext.needle import CHOICE, ask, checkpoint_id
+    from .needle import CHOICE, ask, checkpoint_id
 
     picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "OVERDRAW_TARGET", ctx.source), ctx.actor, CHOICE + "overdraw_target",
                  [subject.entity_id for subject in failed], labels={subject.entity_id: subject.display_name for subject in failed},
@@ -420,8 +296,8 @@ def _overdraw_targets(ctx: Any, target: Any) -> list[Any]:
 
 
 def _execution_wanted(ctx: Any, target: Any) -> bool:
-    from .ext.choice_prompt import action_context
-    from .ext.needle import CHOICE, ask, checkpoint_id
+    from .choice_presentation import action_context
+    from .needle import CHOICE, ask, checkpoint_id
 
     labels = {"execution": "Execution Through the Fault: spend 2 CP, add 10d8 Ruin damage instead of the Overdraw bonus, then Ruin Backlash",
               "overdraw": "Overdraw normally"}
@@ -434,7 +310,8 @@ def _execution_wanted(ctx: Any, target: Any) -> bool:
 
 def after_unmaking_damage(ctx: Any, target: Any) -> None:
     """After an Unmaking talent damages a creature: Black Trace's Mark (+PB, spent) and Overdraw (once a turn, if chosen)."""
-    from .typed_executor import mark_condition_id
+    from .typed_executor import condition_rules, mark_condition_id
+    from .typed_reactions import reaction_denied
 
     pb, cl = int(ctx.numbers.get("pb") or 2), int(ctx.numbers.get("cl") or 1)
     mark_id = mark_condition_id(TRACE_MARK, ctx.actor.entity_id)
@@ -446,20 +323,6 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
     if target.active:
         _wound_that_refuses(ctx, target, kinds)
         _black_star_bonus(ctx, target)
-    if "crack_the_name" in kinds and target.active and target.summon is not None and not ctx.actor.turn_flags.get("crack_the_name"):
-        # Crack the Name of the Tool: against a summoned or bound creature, a Wisdom save or Disadvantage on its attacks; then
-        # 1 Black Vein Strain or 2d6 Ruin self-damage (the owner's choice).
-        ctx.actor.turn_flags["crack_the_name"] = True
-        from .typed_executor import run_effects, Context
-        from .ext import unmaking_channels
-
-        run_effects(Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [target], target, ctx.damage_cache),
-                    [{"type": "save", "ability": "wis", "applies_to": "target",
-                      "on_fail": [{"roll_target": {'kind': 'attack', 'preview': {'kind': 'attack', 'group': 'attack'}}, "type": "disadvantage", "applies_to": "target", "on": "attack rolls", "duration": "until_end_of_next_turn",
-                                   "evidence": "Until the end of its next turn, it has Disadvantage on attack rolls"}],
-                      "on_success": [{"roll_target": {'kind': 'attack', 'preview': {'kind': 'attack', 'group': 'attack'}}, "type": "disadvantage", "applies_to": "target", "on": "the next attack roll", "duration": "until_start_of_your_next_turn",
-                                      "evidence": "Successful Save: It has Disadvantage on the next such roll before the start of your next turn."}]}])
-        unmaking_channels.pay(ctx, [{"strain": 1}, {"self": {"count": 2, "sides": 6, "bonus": 0}}], name="Crack the Name of the Tool", target=target)
     ready = any(c.condition_id == OVERDRAW for c in ctx.actor.conditions.values())
     bloodied = target.active and target.current_hp * 2 <= target.maximum_hp
     if ready and "execution" in kinds and bloodied and not ctx.actor.turn_flags.get("overdrawn") and _can_pay_cp(ctx.actor, 2) \
@@ -487,10 +350,12 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
         for subject in overdraw_to:
             bonus = 0
             if "bitter_release" in kinds:
-                # Bitter Release: +PB Ruin damage, or +2 x PB against a target that is Bloodied, Impaired (3 or more Black Vein
-                # Strain), Restrained, Stunned, Incapacitated, or unable to take Reactions.
-                hurting = subject.current_hp * 2 <= subject.maximum_hp or int(subject.resources.get(STRAIN, 0)) >= 3 or any(
-                    c.condition_id in {f"condition:typed.{name}" for name in _BITTER_CONDITIONS} for c in subject.conditions.values())
+                # Bitter Release: +PB Ruin damage, or +2 x PB against a target that is Bloodied, Restrained, Stunned,
+                # or Reaction-less (any condition that forbids Reactions under the shared typed condition rules).
+                hurting = subject.current_hp * 2 <= subject.maximum_hp or any(
+                    c.condition_id in {f"condition:typed.{name}" for name in _BITTER_CONDITIONS} for c in subject.conditions.values()) \
+                    or reaction_denied(subject) \
+                    or any(rule.get("no_reactions") for rule in condition_rules(subject))
                 bonus = pb * (2 if hurting else 1)
                 ctx.rider(f"Bitter Release: +{bonus} Ruin damage to {subject.display_name} ({'2x' if hurting else '1x'} Proficiency Bonus).")
             ctx.engine._commit_damage(subject, added + bonus, "FORCE", f"{ctx.source}.overdraw", ctx.actor.entity_id, None, reaction_depth=0)
@@ -531,30 +396,12 @@ def _black_star_bonus(ctx: Any, target: Any) -> None:
 
 
 def _devouring_dregs(ctx: Any, target: Any, kinds: set[Any]) -> None:
-    """Devouring Dregs: an Overdraw that reduces the target to 0 HP lets you remove 1 Black Vein Strain or 1 Crack from the
-    Channel used (the weapon of a weapon attack), the owner's choice."""
-    if "devouring_dregs" not in kinds or target.active:
+    """Devouring Dregs: an Overdraw that reduces the target to 0 HP removes 1 Black Vein Strain. (The printed alternative,
+    1 Crack from the weapon used, needs the Crack system, which is not automated.)"""
+    if "devouring_dregs" not in kinds or target.active or ctx.actor.resources.get(STRAIN, 0) <= 0:
         return
-    from .ext import unmaking_channels
-
-    weapon_id = unmaking_channels.channel_weapon_identity(ctx)
-    options = (["strain"] if ctx.actor.resources.get(STRAIN, 0) > 0 else []) + (["crack"] if weapon_id and unmaking_channels.cracks(ctx.actor, weapon_id) else [])
-    if not options:
-        return
-    choice = options[0]
-    if len(options) > 1:
-        from .ext.needle import CHOICE, ask, checkpoint_id
-
-        picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "DEVOURING_DREGS", ctx.source), ctx.actor, CHOICE + "devouring_dregs", options,
-                     labels={"strain": "Remove 1 Black Vein Strain", "crack": "Remove 1 Crack from the weapon you used"}, name="Devouring Dregs",
-                     prompt=f"Devouring Dregs: {ctx.action.display_name} dropped {target.display_name}.")
-        choice = (picked or options)[0]
-    if choice == "strain":
-        ctx.engine._spend_resource(ctx.actor, STRAIN, 1, f"{ctx.source}.devouring_dregs")
-        ctx.rider("Devouring Dregs: 1 Black Vein Strain removed.")
-    else:
-        unmaking_channels.remove_crack(ctx.engine, ctx.actor, weapon_id, 1, f"{ctx.source}.devouring_dregs")
-        ctx.rider("Devouring Dregs: 1 Crack removed from the weapon.")
+    ctx.engine._spend_resource(ctx.actor, STRAIN, 1, f"{ctx.source}.devouring_dregs")
+    ctx.rider("Devouring Dregs: 1 Black Vein Strain removed.")
 
 
 def reactions_denied_against(reactor: Any, other: Any | None) -> bool:

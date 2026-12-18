@@ -3,139 +3,139 @@
   "pack_version": "1.0.0",
   "records": {
     "FIRE_TAL_BURNING_WEAPON": {
-      "anchor": "line:29629:heading:burning_weapon_unique_fire_talent",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:65",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
     "FIRE_TAL_COMBUSTIVE_STEP": {
-      "anchor": "line:29675:heading:combustive_step",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:80",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
     "FIRE_TAL_FIREBALL_ART": {
-      "anchor": "line:29763:heading:fireball_art_unique_fire_talent",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:111",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
     "FIRE_TAL_FIRE_WARD": {
-      "anchor": "line:29653:heading:fire_ward",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:69",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
     "FIRE_TAL_FLAME_LASH": {
-      "anchor": "line:29606:heading:flame_lash_unique_fire_talent",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:60",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
     "FIRE_TAL_HEAT_HAZE": {
-      "anchor": "line:29721:heading:heat_haze",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:95",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
     "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE": {
-      "anchor": "line:71659:heading:hidden_tool_cache_empty_sleeve",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:56",
+      "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
+      "source_hash": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b"
     },
     "TAL_SWORD_SWORD_QI_STEP": {
-      "anchor": "line:87610:heading:sword_qi_step_sword_qi",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+      "anchor": "line:69",
+      "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+      "source_hash": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
     },
     "tianxia.background.abandoned_orphan": {
-      "anchor": "heading:abandoned_orphan",
-      "path": "09_RULES/Source_Text/Tianxia_PHB_Backgrounds_v2_BOOK_CLEAN_ORIGIN_RECONCILED_v0_6.md",
-      "source_hash": "0262b65b4e8981853d0fb0c8539cffa233c0461aae3ec0aeec98d6a1a21a92d0"
+      "anchor": "line:14",
+      "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
+      "source_hash": "21c0ee273b2dff396e0752711ed8d43b82de31595d4366e7ee2699a9481797f5"
     },
     "tianxia.c1a.none.equipment": {
-      "anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
-      "path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-      "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86"
+      "anchor": "line:77",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
     "tianxia.c1a.none.forged_techniques": {
-      "anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
-      "path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-      "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86"
+      "anchor": "line:65",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
     "tianxia.c1a.none.foundation": {
-      "anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
-      "path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-      "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86"
+      "anchor": "line:65",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
     "tianxia.c1a.none.manuals": {
-      "anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
-      "path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-      "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86"
+      "anchor": "line:65",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
     "tianxia.c1a.none.method": {
-      "anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
-      "path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-      "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86"
+      "anchor": "line:40",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
     "tianxia.origin_insight.street_hardened": {
-      "anchor": "heading:1-street_hardened",
-      "path": "09_RULES/Source_Text/Tianxia_PHB_Origin_Insights_v0_4_READABILITY_SELF_CONTAINED.md",
-      "source_hash": "fcbbee35265279b58b7b43b74416de633d66eea144ccd90c9785a46ac38f1946"
+      "anchor": "line:10",
+      "path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",
+      "source_hash": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19"
     },
     "tianxia.path.qi_cultivation": {
-      "anchor": "record:tianxia.path.qi_cultivation",
-      "path": "09_RULES/Indexes/Paths/Tianxia_Path_Index_Master_P2A.json",
-      "source_hash": "5518dac626c8d85dedfea9c3cbedcda01f1e317e1bb0b63214a544fead23969d"
+      "anchor": "line:16",
+      "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+      "source_hash": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466"
     },
     "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight": {
-      "anchor": "record:tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
-      "path": "09_RULES/Indexes/Paths/qi_cultivation.path_index.p2a.json",
-      "source_hash": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+      "anchor": "line:65",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
     "tianxia.path.qi_cultivation.feature.meridian_regulation": {
-      "anchor": "record:tianxia.path.qi_cultivation.feature.meridian_regulation",
-      "path": "09_RULES/Indexes/Paths/qi_cultivation.path_index.p2a.json",
-      "source_hash": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+      "anchor": "line:59",
+      "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+      "source_hash": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466"
     },
     "tianxia.path.qi_cultivation.feature.qi_armor": {
-      "anchor": "record:tianxia.path.qi_cultivation.feature.qi_armor",
-      "path": "09_RULES/Indexes/Paths/qi_cultivation.path_index.p2a.json",
-      "source_hash": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+      "anchor": "line:69",
+      "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+      "source_hash": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466"
     },
     "tianxia.path.qi_cultivation.feature.qi_cultivation_subpath": {
-      "anchor": "record:tianxia.path.qi_cultivation.feature.qi_cultivation_subpath",
-      "path": "09_RULES/Indexes/Paths/qi_cultivation.path_index.p2a.json",
-      "source_hash": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+      "anchor": "line:65",
+      "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+      "source_hash": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466"
     },
     "tianxia.path.qi_cultivation.feature.qi_sensing": {
-      "anchor": "record:tianxia.path.qi_cultivation.feature.qi_sensing",
-      "path": "09_RULES/Indexes/Paths/qi_cultivation.path_index.p2a.json",
-      "source_hash": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+      "anchor": "line:51",
+      "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+      "source_hash": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466"
     },
     "tianxia.source.canon.authority.manifest.p2a.json": {
-      "anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
-      "path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-      "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86"
+      "anchor": "line:18",
+      "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+      "source_hash": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca"
     },
-    "tianxia.sphere.fire": {
-      "anchor": "sphere-authority:fire",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+    "tianxia.aspect.fire": {
+      "anchor": "line:1",
+      "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+      "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
     },
-    "tianxia.sphere.scoundrel": {
-      "anchor": "sphere-authority:scoundrel",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+    "tianxia.aspect.scoundrel": {
+      "anchor": "line:1",
+      "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
+      "source_hash": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b"
     },
-    "tianxia.sphere.sword": {
-      "anchor": "sphere-authority:sword",
-      "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-      "source_hash": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
+    "tianxia.aspect.sword": {
+      "anchor": "line:1",
+      "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+      "source_hash": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
     },
     "tianxia.subpath.qi.cinder_heart_cultivator": {
-      "anchor": "record:tianxia.subpath.qi.cinder_heart_cultivator",
-      "path": "09_RULES/Indexes/Subpaths/Tianxia_Subpath_Tradition_Index_Master_P2B.json",
-      "source_hash": "dde2abe61b4f2078da2bd24a33cdfdf5c8d52d9e119c91f0efea8b15ca86f50b"
+      "anchor": "line:1486",
+      "path": "authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md",
+      "source_hash": "1b99a24a29e73a100e5989ff2d90d00bfb2d7486e5d6e3a9a34995dbc913fb86"
     },
     "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch": {
-      "anchor": "line:1871:heading:cl3_cinder_touch",
-      "path": "09_RULES/Source_Text/Paths/Qi/Tianxia_Qi_Cultivation_Subpath_Compendium_R19.md",
-      "source_hash": "ca25b88915a2d83324a23feed94a54409d359369dbd0452fb29d28b938262584"
+      "anchor": "line:1501",
+      "path": "authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md",
+      "source_hash": "1b99a24a29e73a100e5989ff2d90d00bfb2d7486e5d6e3a9a34995dbc913fb86"
     }
   },
   "schema_version": "TianxiaFactory.TypedAuthoritySourceMap.v1"

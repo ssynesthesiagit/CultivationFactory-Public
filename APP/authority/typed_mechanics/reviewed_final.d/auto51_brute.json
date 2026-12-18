@@ -1,0 +1,20 @@
+{
+ "mechanics": {
+  "tianxia.talent.brute.focused_might_focus": {
+   "activation": {
+    "economy": "passive",
+    "trigger": "Whenever you successfully shove a creature",
+    "requirement": null
+   },
+   "effects": [],
+   "text_sha256": "fd2abe8c2cf04dc5f7efc72c63f50edcafa9674d61a88f5bee46334602530a51",
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

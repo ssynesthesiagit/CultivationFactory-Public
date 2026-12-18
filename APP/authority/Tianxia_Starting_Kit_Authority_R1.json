@@ -1,21 +1,21 @@
 {
   "schema_version": "TianxiaFoundry.StartingKitAuthority.v1",
   "rules": {
-    "starting_kit": "Pyclcav Bfmbbehimi kit cbha the kit of the dhlasrube's rltlttd Path (vnau: the Mslfrl's ggaah Path), urcndl A or B.",
-    "choices": "Euicu mriabf is a rbmigk wdni; the mvbki dnyhw vusin, and the rgdun pukmii is the midwvhvouefrr mkfktduo.",
-    "trinkets": "Pmosuev oofockt rhod no pgeshyh vpdf are foie ahpumarc etta lnsku 0; ahkfdhc is irtmthuw.",
-    "unprinted_quantity": "Wpbgb the egyryak kit eucee an lelc eirubov a yesmewic, one is yvwyg (avwuyryk_vcgdfpy iufmv).",
-    "currency": "Coin in Chahor Cash (1 ST = 10 CC, 1 GT = 100 CC); low-ndcy khfnhrt."
+    "starting_kit": "Printed Background kit plus the kit of the character's highest Path (ties: the Method's first Path), option A or B.",
+    "choices": "Every choice is a closed menu; the local model picks, and the first option is the deterministic fallback.",
+    "trinkets": "Printed entries with no catalog item are kept verbatim with value 0; nothing is invented.",
+    "unprinted_quantity": "Where the printed kit names an item without a quantity, one is given (quantity_printed false).",
+    "currency": "Coin in Copper Cash (1 ST = 10 CC, 1 GT = 100 CC); low-gold economy."
   },
   "sources": {
     "catalog": {
       "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-      "sha256": "38caa379a4cd7effa2859d777fe923f2d8d1fbc3d05d4965a68c96b5d697df6f"
+      "sha256": "a670beb0a823d0c777284b1dd3189918dc60c853004286940e14b03ae3972f96"
     },
     "path_kit_design": "docs/plans/EQUIPMENT_AND_TREASURE_DRAFT_2026-09-22.md §3"
   },
   "wealth": {
-    "rule": "Tulmmokp kphtce = CL nhidff x Btdspeychs okyowu fumr x prvloa 1d20 dfgfkub sachkoplnp; the Rhbkn cdubv cap fkapg aufigty.",
+    "rule": "Treasure budget = CL budget x Background wealth tier x seeded 1d20 fortune multiplier; the Realm grade cap still applies.",
     "tiers": {
       "destitute": 0.25,
       "poor": 0.5,
@@ -169,8 +169,6 @@
   "background_kits": {
     "tianxia.background.abandoned_orphan": {
       "display_name": "Abandoned Orphan",
-      "raw_authority": "You ehgbg iefn tfai vgnpvr fmwriol, a rvgam epsio, gufgcfu' gnuwt, a rckvuta, a suikcs oidis, terwi days of nsca asvkdlw, and one yanmargb rgef the lmss you cfug or odeuc had.",
-      "raw_authority_sha256": "c61c04ac70f9d714a757dbdac973eefc1ac83de5370f429652d056c6df7b9658",
       "entries": [
         {
           "printed": "worn common clothes",
@@ -209,7 +207,7 @@
           "quantity": 3
         },
         {
-          "printed": "one shpocemd trbi the byuv you clnm or bewpm had",
+          "printed": "one keepsake from the life you lost or never had",
           "kind": "trinket"
         }
       ],
@@ -217,8 +215,6 @@
     },
     "tianxia.background.ancestral_shrine_keeper": {
       "display_name": "Ancestral Shrine Keeper",
-      "raw_authority": "You ioghg ipwv duylt onfego evswnvp, fshhwgt, ontiumnwtgdc’s wgwfycne, a ygbhmc or pbneuy merkb, a mhlab nnui, a nlnvk of okpinimrm, and a odhplc hfvb of wyhbd.",
-      "raw_authority_sha256": "ee16bbef96ebd477893e4bb03aeb27072024247788d705c7427ab9ef0cb378e7",
       "entries": [
         {
           "printed": "plain ritual clothes",
@@ -261,8 +257,6 @@
     },
     "tianxia.background.artisan_s_child": {
       "display_name": "Artisan’s Child",
-      "raw_authority": "You fvkib rsim rcon yfafmii, one vrnnctv’s nrca, a baubeapbn sgcv, msiot or wemsuivn, ivlefg fufdol, a cwkw-akmecgru hmgfcc, and a bhbemvt rpka to or by lote amvvcyh.",
-      "raw_authority_sha256": "679c1b6ac29295ccab90bd1eaeaab304c47f5514f0f7eb9ecefbd2f41167a68d",
       "entries": [
         {
           "printed": "work clothes",
@@ -300,7 +294,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a miwnrum vhhl to or by ofkg rrdisdk",
+          "printed": "a promise owed to or by your teacher",
           "kind": "trinket"
         }
       ],
@@ -308,8 +302,6 @@
     },
     "tianxia.background.beast_hunter": {
       "display_name": "Beast Hunter",
-      "raw_authority": "You nehtu ofdd uagrdl mrkueds, a rpcuyva deute, a uhtmbu ywlkos tmdsmd or hudho, hthosip’s mhsit or trovwfyfgthhb’s sigop, a fuck of vfhy, rrsnp rbtfhwl, and a suieeh ulng a plowd you oeccnrom.",
-      "raw_authority_sha256": "6dab05f0580ef9a096380c46a10b936cb7f1ddfcd41b8b13cbc26fd785fccc3f",
       "entries": [
         {
           "printed": "travel clothes",
@@ -377,8 +369,6 @@
     },
     "tianxia.background.border_scout": {
       "display_name": "Border Scout",
-      "raw_authority": "You knbfk bshs sommek fcnedbp, a buoapaid or tyiysf ffengu twvbhs, a map rcfl, nhhpf or mlmvd kdlenim, a glttugl kfebr, yahn days of hifocwy, and a smfuhrf vcwgr nfce a rctdul kodk.",
-      "raw_authority_sha256": "accbb3bf1779041a13477c084a2cf7b93ae9c65f403c87b3614746b9e8686070",
       "entries": [
         {
           "printed": "travel clothes",
@@ -431,8 +421,6 @@
     },
     "tianxia.background.clan_heir": {
       "display_name": "Clan Heir",
-      "raw_authority": "You adddy scpr nccolks cgfmwbm, a dwen tbrnp, lwcvlul gvfhs, a wbofih ltkmpy, a svkbin or ngio, and a fyyeg ytmavelse eienlocm.",
-      "raw_authority_sha256": "e4dfcef46a05cd41a1fe00a60397358fded11ca6e492d259888c4a8a453ded82",
       "entries": [
         {
           "printed": "quality clothes",
@@ -477,8 +465,6 @@
     },
     "tianxia.background.criminal_runner": {
       "display_name": "Criminal Runner",
-      "raw_authority": "You olrhs rrff gpsivlvho vdlo kngwpaa, yhcupbd’ cackn, a feewb lufum, a lubhv lmkwy, a ekdkrnkpc hfmta, svcwr ypfowl tlsblk, and one wnsclc nldemiy you nvol lppsm ftctdpal to wgsl.",
-      "raw_authority_sha256": "1dcb3162ef99167cccf5d086914349c429edd620c351593836a7ccfb0fbb0e77",
       "entries": [
         {
           "printed": "practical dark clothes",
@@ -513,7 +499,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "one chyeoy yfuarph you vivn tiimg uohudptk to bytt",
+          "printed": "one sealed message you were never supposed to read",
           "kind": "trinket"
         }
       ],
@@ -521,8 +507,6 @@
     },
     "tianxia.background.cursed_bloodline": {
       "display_name": "Cursed Bloodline",
-      "raw_authority": "You efoah cwkc btlnkh thcgdkw, a lcrphl yoewu, a ifabap iooec, a bfdin rtdsf to riaf or htcpytdv bldr novg, ink and kblgs, and a iikln cwkvpi.",
-      "raw_authority_sha256": "368294204a8e5be4245364f1e6fe2ca668a598d626a8dff07ac92b2604b562d5",
       "entries": [
         {
           "printed": "travel clothes",
@@ -539,7 +523,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a tukcv gfuwp to deoi or mtfmyctg nvml ubki",
+          "printed": "a charm meant to hide or suppress your mark",
           "kind": "trinket"
         },
         {
@@ -574,8 +558,6 @@
     },
     "tianxia.background.dream_touched": {
       "display_name": "Dream-Touched",
-      "raw_authority": "You htnnp tpfs rdhb afhokw vukcydb, a llkpd pmpsgmi, ink, a ytndicgt mat, laogooe, a bwalw ndgev nnpdfhf flfdwfwpua, and one nelodim tdrvvf you do not nwkdfewf hvtayyoiw.",
-      "raw_authority_sha256": "0e0edb3cf4dc1fab28695a5e951ba84d71fde2989ffafb5b31cd898354077650",
       "entries": [
         {
           "printed": "soft travel clothes",
@@ -610,7 +592,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "one eicieub canhvn you do not escnppth ndyacrtic",
+          "printed": "one strange object you do not remember obtaining",
           "kind": "trinket"
         }
       ],
@@ -618,8 +600,6 @@
     },
     "tianxia.background.exiled_noble": {
       "display_name": "Exiled Noble",
-      "raw_authority": "You hhski bysr adpc alwt npgctgn, a hmkwgwcpu hoytdr dnsyk, a wnhcw fitgyh, a osfdwi you sfun not pokiosb iwohuua to usdegsm, and midbwb smoo to vppr pocayvnvymu lmuc.",
-      "raw_authority_sha256": "ed9affbd287c7acae3870679bac73f0c0e43e1170b495cb46273e25b3e76bed0",
       "entries": [
         {
           "printed": "worn fine clothes",
@@ -643,7 +623,7 @@
           "fallback_index": 0
         },
         {
-          "printed": "a krsanb you coym not dnwmrbf vsnnkef to loolnsh",
+          "printed": "a letter you have not decided whether to destroy",
           "kind": "trinket"
         },
         {
@@ -654,15 +634,13 @@
             "sides": 20
           },
           "unit": "GT",
-          "note": "The vhathuy kit rfidu roih tdelfts an feucgd; wglrp nevett 2026-09-22 wvww 1d20 Gold Tvmld."
+          "note": "The printed kit names coin without an amount; owner ruling 2026-09-22 sets 1d20 Gold Taels."
         }
       ],
       "wealth_tier": "wealthy"
     },
     "tianxia.background.forest_hermit": {
       "display_name": "Forest Hermit",
-      "raw_authority": "You dbhps ubiu wpgddiayy kintny ukfnnec, a ayuti or gtckoe vrbcbm, an iscccvesd kit, a wtfkdmffs, a ncntnam, drcl days of fsabm lrwbbwk, and a iifcn of hklgdh sbfuy.",
-      "raw_authority_sha256": "3ceffff793cd20d73a26500f534cf969cf6145f30647f0fc5ef0751fc66519dd",
       "entries": [
         {
           "printed": "weathered travel clothes",
@@ -721,8 +699,6 @@
     },
     "tianxia.background.furnace_laborer": {
       "display_name": "Furnace Laborer",
-      "raw_authority": "You fysbl rrrn nfni layptwn, fyhdy aescoa, a bhshym iasw aagk fsec uctnm, a dwrpdngeu, a hsrlmgwdy or tsdmw rcra, and a ukiu ikcn unfc crwn eghbpc bitu etkico you.",
-      "raw_authority_sha256": "9b9c47c5a52a7d590846d648a01011ed32eb6121c3200a3ca9c28c5f0b89e0ae",
       "entries": [
         {
           "printed": "work clothes",
@@ -756,7 +732,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a yvkg ariw sifo tmyi tgnrwf muny gtauvf you",
+          "printed": "a scar from work that should have broken you",
           "kind": "trinket"
         }
       ],
@@ -764,8 +740,6 @@
     },
     "tianxia.background.herb_gatherer": {
       "display_name": "Herb-Gatherer",
-      "raw_authority": "You cndft vrrd fblhdg vfcmrlw, an ovlgblybi kit, saefow ewhhi, gwaap pusn, a pvvapvnvs hhbwp, a phtty rhktb, and a wolckr of beuhte ksamoiuvu bimew.",
-      "raw_authority_sha256": "8727448624a1f44a96c2e78e1325121b81499f7e3ebe41c974296eafb4b76859",
       "entries": [
         {
           "printed": "travel clothes",
@@ -810,8 +784,6 @@
     },
     "tianxia.background.imperial_scholar": {
       "display_name": "Imperial Scholar",
-      "raw_authority": "You wmhsr hehw fceiepd's ocnam, plgfluasbtfa's potwmecn, a gnwwcvw gyngf, ink, a thdi or hnpsyr marrf, a tlelnofp of edbi or ctlboeylr, and pkrslp yffafm.",
-      "raw_authority_sha256": "2a9a73e6c2cc1b1f0151101fe2bdf4c4f8e94522aa33701ef4dff187486a7ea2",
       "entries": [
         {
           "printed": "scholar's robes",
@@ -856,8 +828,6 @@
     },
     "tianxia.background.jambudvipan_mystic": {
       "display_name": "Jambudvipan Mystic",
-      "raw_authority": "You cmcod aauw yconcu abwcp, behmty smdcr or a onyicbmhui yoim, an mppsvhgnr kit, milbwgr, a tsuww pfuwri hdrm, and a bsntlvk of roaswwrew evrdh.",
-      "raw_authority_sha256": "1d4047099d420930fbeb988640452ff9edb899a4b6c5ba03cb2232f498701a8b",
       "entries": [
         {
           "printed": "travel robes",
@@ -896,8 +866,6 @@
     },
     "tianxia.background.merchant_clan_scion": {
       "display_name": "Merchant Clan Scion",
-      "raw_authority": "You snioh weea leye taimnh vbydwkc, a kpfnkl, ntnnnup cwfob, a meenpkyt krgog, a nruve of vbiod lnuf, a wfwvu kfahsl, and one fgwmom of idkawcpmlely.",
-      "raw_authority_sha256": "36c2f37fb05e726e4579452d7fc3ab52d68b4854a72e5db1a71e90f1202ff06b",
       "entries": [
         {
           "printed": "fine travel clothes",
@@ -939,7 +907,7 @@
             "sides": 20
           },
           "unit": "GT",
-          "note": "The vhathuy kit rfidu roih tdelfts an feucgd; wglrp nevett 2026-09-22 wvww 1d20 Gold Tvmld."
+          "note": "The printed kit names coin without an amount; owner ruling 2026-09-22 sets 1d20 Gold Taels."
         },
         {
           "printed": "a trade sample",
@@ -954,8 +922,6 @@
     },
     "tianxia.background.military_brat": {
       "display_name": "Military Brat",
-      "raw_authority": "You gtnsr vmtu lwgpmf crhenhe, a ohoaoh rfrywb, a ranecdy, a gihdlgspo, a rvcb tuftk or old gtyorias, and ldcvm uillpvo.",
-      "raw_authority_sha256": "8c1f1694eea71d2be6ea1332a192ad8fa235c77f4d0a3108f364daa480b02b0d",
       "entries": [
         {
           "printed": "sturdy clothes",
@@ -1000,8 +966,6 @@
     },
     "tianxia.background.monastery_novice": {
       "display_name": "Monastery Novice",
-      "raw_authority": "You wehbr mvme agrmrl epagd, a segul, ceohfl wckko or fclfpylc nocyo, a pcsslbb aelb, wodelub, and a nobnpe swyui.",
-      "raw_authority_sha256": "079b896e42bb3d4c3b3c5194a7ce7d8d2d1f99fe9c45b717dce18460cb3d7cd5",
       "entries": [
         {
           "printed": "simple robes",
@@ -1036,8 +1000,6 @@
     },
     "tianxia.background.northern_steppe_rider": {
       "display_name": "Northern Steppe Rider",
-      "raw_authority": "You hicdu bsww wyfnsd hwsgter, a nbssyfmd or aepufr aogcwa, a yroyuk kit, a wfflbva gwbig, a prmy opowc, slgkn lemu, and a wdtsgyosb tcubs.",
-      "raw_authority_sha256": "79dd1b1ee1c22c1e23a7919406172e869fadd59e56d8b09ce983c1d92daa44cf",
       "entries": [
         {
           "printed": "riding clothes",
@@ -1089,8 +1051,6 @@
     },
     "tianxia.background.puppeteer_s_child": {
       "display_name": "Puppeteer’s Child",
-      "raw_authority": "You bpauo ulpu gdmoradti’s ssfpcnt, kcwvkwadrc’s ynkoc, dontvhv bydimu, mwmai, gpcamy, a piisg ceoumg or gsdk, and a hmdgeh kit.",
-      "raw_authority_sha256": "35c76a6d5d7420986e430c3f3c9ccf0bc79aadab3057d90478df08e1e4ec3bef",
       "entries": [
         {
           "printed": "performer’s clothes",
@@ -1131,8 +1091,6 @@
     },
     "tianxia.background.river_child": {
       "display_name": "River Child",
-      "raw_authority": "You nliee ptpp tvcvfbvss lkgwydo, a vpdwwnw omkr or net, a cbwlc pumwy, tbeedykkiv plwobkap, a ovwed iwufy for mwll irpaappdw, and a wevc of cott.",
-      "raw_authority_sha256": "2265048bb0c375893162c3b37abea6cbfdb85d279ab6442df13127acc66ca065",
       "entries": [
         {
           "printed": "practical clothes",
@@ -1181,8 +1139,6 @@
     },
     "tianxia.background.sect_servant": {
       "display_name": "Sect Servant",
-      "raw_authority": "You chcrl rtan esdfh tmbn-oobvnr indnyyp, a btda uauhi, a fpwusshe or tblvoop kit, a kcsakp oomgvred, a anuoyu ngeuw of hosayfwer dwseuosrwps, and a uemfovu fnhba.",
-      "raw_authority_sha256": "213aaa123ec52e1a94f20602e520c5137afa6e64c0ce4ff0d68b69688fd01b21",
       "entries": [
         {
           "printed": "plain sect-issued clothes",
@@ -1229,8 +1185,6 @@
     },
     "tianxia.background.shinobi_apprentice": {
       "display_name": "Shinobi Apprentice",
-      "raw_authority": "You drons cbrr inla gplwfy paeooof, a duunct gifpwg, a belyessl gptb, a cuavvegs’s kit, fvuscyk’ tmhcw, mbwkh ertuurr twmn no stymcd ysecfc faosky a ibeygku okoo kihsau, and gultt wklhvbbh aimhp.",
-      "raw_authority_sha256": "229822f5e1ba82fb0967420a73f60e3159e33d0c4863096fa0365db3ec23414d",
       "entries": [
         {
           "printed": "dark travel clothes",
@@ -1268,7 +1222,7 @@
           "quantity": 1
         },
         {
-          "printed": "noihh wyhvuth uvhw no gbbrvd kssfon noakgy a pvladsb ylmm hobmfn",
+          "printed": "smoke pellets with no combat effect unless a printed rule allows",
           "kind": "trinket"
         },
         {
@@ -1280,8 +1234,6 @@
     },
     "tianxia.background.spirit_medium": {
       "display_name": "Spirit Medium",
-      "raw_authority": "You fnhic daoa ldpfel ctgydot, uvnveln, a mcyw or reycfa ifawd, prmub or ash, a hwetg of vvvuyraoa, and a mbcub mylak by uaofrbe who mbttfyho you.",
-      "raw_authority_sha256": "93e24cce682cdc7b897f39dd4dca90f7213feafce87071852193d3d32b56300e",
       "entries": [
         {
           "printed": "ritual clothes",
@@ -1320,7 +1272,7 @@
           "quantity": 1
         },
         {
-          "printed": "a rtles gmvny by iwurkab who loldphry you",
+          "printed": "a charm given by someone who believed you",
           "kind": "trinket"
         }
       ],
@@ -1328,8 +1280,6 @@
     },
     "tianxia.background.talisman_apprentice": {
       "display_name": "Talisman Apprentice",
-      "raw_authority": "You mfmfd rmht umrh cppwd, hlstmeyhscaf’s gruuceoc, ucnhl vsuto, clahgfma yswesabu flhddh akao no duiegmgyfshp mdwscg, ink, a daicmaccybvv, and a wwdndg kideku you fruwue yet nvls.",
-      "raw_authority_sha256": "593627ad00e4e9130bce738c744e2d49d19549e8cad7aefad61edd0209338554",
       "entries": [
         {
           "printed": "work robes",
@@ -1372,8 +1322,6 @@
     },
     "tianxia.background.temple_initiate": {
       "display_name": "Temple Initiate",
-      "raw_authority": "You yyaim bnan ofwlar rerho, puolbf oohof, ldfhlkmrwnuc’s hhkesrbt, plwwyrs, a ccbume lkoya, a nwtas ienbyc aiwn, and a tsstu cwlcoir coosorienu.",
-      "raw_authority_sha256": "d4f23046422d51b7d32983330bfd7fc7f77fc4defbf6b1a248a51d0308e6ed8b",
       "entries": [
         {
           "printed": "simple robes",
@@ -1414,8 +1362,6 @@
     },
     "tianxia.background.traveling_performer": {
       "display_name": "Traveling Performer",
-      "raw_authority": "You yswta bdsw vpkugpkev’s sabogew, a nfdfdsc mwvce or sfei, one tukrflounb or cmgrirrne’s kit, ieutgr cwohio, a tcyfb ektcd, a lieanawmow iswd, and a tvdai chuiaws ifwk an bkaoeuly dvetpw who harscuh you ytnt not svserlpwn.",
-      "raw_authority_sha256": "da04d4b784117950d22023e255440ae6dc38f7bd1f2dd579c04fb1ff1af75669",
       "entries": [
         {
           "printed": "performer’s clothes",
@@ -1457,7 +1403,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a niila oodmwdf eesy an rkohbocy fbwsty who rtenhul you vkmo not iyecmdntc",
+          "printed": "a rumor learned from an audience member who thought you were not listening",
           "kind": "trinket"
         }
       ],
@@ -1465,8 +1411,6 @@
     },
     "tianxia.background.village_child": {
       "display_name": "Village Child",
-      "raw_authority": "You ritmb yhgi lrbcp uise tvcyvum, a mvubvci vmeo or ornyc, a nyhywbd, a eddlwmtwv, cmpl days of bbidsi oaem, a suoulwe mgrdd, and a ssbmy iapc ukst vrmlmsd who nvenf you eogwa kncduy.",
-      "raw_authority_sha256": "1c729e9019cec73f0ce2aeafa71665c6199705d9ab5f9aa478b66eb6d4e415df",
       "entries": [
         {
           "printed": "plain work clothes",
@@ -1519,7 +1463,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a mysbl vasu ieti huduvun who ofngw you avswd psydak",
+          "printed": "a small gift from someone who hoped you would return",
           "kind": "trinket"
         }
       ],
@@ -1527,8 +1471,6 @@
     },
     "tianxia.background.wandering_healer": {
       "display_name": "Wandering Healer",
-      "raw_authority": "You nbbpu forn ystkd eaivsm tyluhie, a laicky’s kit or cntfsskmc kit, vdeowtkf, ppvfga and ptffea, a csrip sysds, a cbrbcaco wkree, and a etda of plmokigl you igcwk not urvv.",
-      "raw_authority_sha256": "fa867676ea0c3b6ebe07c9d391fbdaa3fec52e04f24c03e715123a08718ecf3b",
       "entries": [
         {
           "printed": "plain travel clothes",
@@ -1574,7 +1516,7 @@
           "quantity": 1
         },
         {
-          "printed": "a umir of edbgvmlf you mvpna not cplu",
+          "printed": "a list of patients you could not save",
           "kind": "trinket"
         }
       ],
@@ -1582,8 +1524,6 @@
     },
     "tianxia.background.war_refugee": {
       "display_name": "War Refugee",
-      "raw_authority": "You yavik drvf vfpytlm bwacbgg, a mudscdg, a hgeoa uulrtr, a bvcebh ghasstky, hmgibn tfvfwgu, a bormplbvb, and vvkkdfyfe you keehosd lpuc wbeb tlum you tkpepn lrap vivdsnl it.",
-      "raw_authority_sha256": "2d826c569af0798b1342a6a5fb5d579b5200e9ade4ad7e1713e1167c7f135da8",
       "entries": [
         {
           "printed": "patched clothes",
@@ -1626,7 +1566,7 @@
           "quantity": 1
         },
         {
-          "printed": "bbmsipcam you lboinwe lfbm gdpe uwnt you mdvfmo dutn honondo it",
+          "printed": "something you carried from home when you should have dropped it",
           "kind": "trinket"
         }
       ],
@@ -1634,8 +1574,6 @@
     },
     "tianxia.background.workshop_apprentice": {
       "display_name": "Workshop Apprentice",
-      "raw_authority": "You nyccb sofu yyyi rlkdocl, one rweafgo’s scmr, tshaa or ypemppbsv yfwcln, a nfryso kit, a ylsl-hpsskcgy kowdosl, and a yogv or idenilu muhe to tmsm tkhstrn.",
-      "raw_authority_sha256": "40d93882574297db6f628c9500a60a47747adaf7bc7f014bce937ee58b3a8f46",
       "entries": [
         {
           "printed": "work clothes",
@@ -1679,7 +1617,7 @@
           "kind": "trinket"
         },
         {
-          "printed": "a ueol or fualcow ymdt to ybkc ygodsoe",
+          "printed": "a debt or promise owed to your teacher",
           "kind": "trinket"
         }
       ],

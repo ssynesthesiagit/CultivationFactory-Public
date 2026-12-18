@@ -1,5 +1,5 @@
 {
-  "TAL_ATHLETICS_FLASH_STEP": [
+  "tianxia.talent.athletics.flash_step_motion": [
     {
       "distance_ft": "dash_reach",
       "player_chooses": true,
@@ -7,7 +7,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_BEASTMASTERY_CALL_ACROSS_THE_WILD_WORLDS": [
+  "tianxia.talent.beastmastery.call_across_the_wild_worlds_sovereign_pack_mind": [
     {
       "distance_ft": 30,
       "player_chooses": false,
@@ -15,7 +15,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_DAEMONIC_CULTIVATION_DEMON_SHADOW_STEP": [
+  "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant": [
     {
       "distance_ft": 30,
       "player_chooses": true,
@@ -23,7 +23,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_DEATH_DEATHLY_PASSAGE": [
+  "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook": [
     {
       "distance_ft": 60,
       "player_chooses": true,
@@ -31,7 +31,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_DREAM_WAKING_DREAM_PASSAGE": [
+  "tianxia.talent.dreams.lucid_escape_waking_dream_passage_dreamwalk": [
     {
       "distance_ft": 60,
       "player_chooses": true,
@@ -47,7 +47,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_FLOWERS_IMMORTAL_LOTUS_SEED": [
+  "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": [
     {
       "distance_ft": 30,
       "player_chooses": false,
@@ -55,7 +55,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_GUARDIAN_I_WILL_COME": [
+  "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": [
     {
       "distance_ft": 10,
       "player_chooses": true,
@@ -63,7 +63,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_ICE_CRYSTAL_STEP": [
+  "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step": [
     {
       "distance_ft": 60,
       "player_chooses": true,
@@ -71,7 +71,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_LIGHTNING_RETURN_STROKE_THROUGH_THE_VOID": [
+  "tianxia.talent.lightning.sovereign_thunder_techniques": [
     {
       "distance_ft": 300,
       "player_chooses": true,
@@ -79,7 +79,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_SAND_SAND_BURROW_STEP": [
+  "tianxia.talent.sand.glass_burial_mirage_arts#sand_burrow_step": [
     {
       "distance_ft": 30,
       "player_chooses": true,
@@ -93,7 +93,7 @@
       "type": "movement"
     }
   ],
-  "TAL_SCOUNDREL_RIGGED_ESCAPE": [
+  "tianxia.talent.scoundrel.core_conceptual_robberies": [
     {
       "distance_ft": 30,
       "player_chooses": true,
@@ -101,7 +101,7 @@
       "type": "teleport"
     }
   ],
-  "TAL_SHADOW_SHADOW_EXCHANGE": [
+  "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange": [
     {
       "distance_ft": 20,
       "player_chooses": false,
@@ -153,7 +153,7 @@
       "type": "movement"
     }
   ],
-  "TAL_WATER_RIVER_PASSAGE": [
+  "tianxia.talent.water.living_current_water_pressure": [
     {
       "distance_ft": 60,
       "player_chooses": true,
@@ -164,14 +164,6 @@
       "distance_ft": 60,
       "player_chooses": true,
       "scope": "self",
-      "type": "teleport"
-    }
-  ],
-  "TAL_YIN_BASE_SPHERE_ABILITIES": [
-    {
-      "distance_ft": 10,
-      "player_chooses": false,
-      "scope": "target",
       "type": "teleport"
     }
   ],
@@ -375,7 +367,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.blood.blood_river_passage": [
+  "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#blood_river_passage": [
     {
       "distance_ft": 60,
       "player_chooses": true,
@@ -419,7 +411,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.formations.formation_step": [
+  "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step": [
     {
       "distance_ft": 30,
       "player_chooses": true,
@@ -441,7 +433,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.ink.ink_step": [
+  "tianxia.talent.ink.combat_strokes_mobility#ink_step": [
     {
       "distance_ft": 30,
       "player_chooses": true,
@@ -475,7 +467,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.radiance.dawn_step": [
+  "tianxia.talent.radiance.foundation_exorcism_dawn_arts#dawn_step": [
     {
       "distance_ft": 30,
       "player_chooses": true,
@@ -483,7 +475,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.shadow.long_shadow": [
+  "tianxia.talent.shadow.long_shadow_step_1_cp": [
     {
       "distance_ft": "speed",
       "player_chooses": true,
@@ -491,7 +483,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.space.space_between_blades": [
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#space_between_blades": [
     {
       "distance_ft": 5,
       "player_chooses": true,
@@ -499,7 +491,7 @@
       "type": "teleport"
     }
   ],
-  "tianxia.talent.space.spatial_displacement": [
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement": [
     {
       "distance_ft": 20,
       "player_chooses": false,

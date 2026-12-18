@@ -2,9 +2,9 @@
 
 Consumers: tests/test_riders_c13.py (the C13 lane itself; its printed-rider assertions stay there),
 tests/test_c13_movement_accounting.py, tests/test_c13_review_fixup.py (accept/intent),
-tests/test_c13_slam_fixup.py, tests/test_c13_seal_slam_fixup.py, tests/test_a2_foundations1_shared_pool.py,
+tests/test_c13_slam_fixup.py, tests/test_c13_seal_slam_fixup.py, tests/test_a2_chains_fifth_pass.py,
 tests/test_auto130_stars.py and tests/test_riders_auto75.py.
-The base sheet, the engine and the starting kit come from tests/test_review_sw-athletics.py, so a character built
+The base sheet, the engine and the starting kit come from tests/athletics_sweep_support.py, so a character built
 here is the same character those tests build.
 """
 
@@ -18,12 +18,12 @@ from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, ReactionDecision
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-t = importlib.import_module("test_review_sw-athletics")
+t = importlib.import_module("athletics_sweep_support")
 
 ROOT = Path(__file__).resolve().parents[1]
 ME, AN = t.ME, t.AN
 FOE = "actor:factory.c13_foe"
-DRUNKEN = "tianxia.sphere.drunken_style"
+DRUNKEN = "tianxia.aspect.drunken_style"
 AXE_ITEMS = t.AXE_KIT["starting_kit"]["items"]
 
 
@@ -53,26 +53,26 @@ def intent(engine, name, actor=None, destination=None):
                         target_ids=c.target_ids, destination=c.destination, option_ids=c.option_ids)
 
 
-def _sheet(spheres, talents=(), items=(), cl=10, dc=16):
-    spheres = [spheres] if isinstance(spheres, str) else list(spheres)
-    sheet = t._sheet(spheres[0], list(talents), {"starting_kit": {"items": list(items)}} if items else {}, cl=cl, dc=dc)
+def _sheet(aspects, talents=(), items=(), cl=10, dc=16):
+    aspects = [aspects] if isinstance(aspects, str) else list(aspects)
+    sheet = t._sheet(aspects[0], list(talents), {"starting_kit": {"items": list(items)}} if items else {}, cl=cl, dc=dc)
     mechanics = t._mechanics()
-    for sphere in spheres[1:]:
-        sheet["spheres_and_talents"]["sphere_record_ids"].append(sphere)
-        sheet["spheres_and_talents"]["automatic_sphere_component_record_ids"] += [
-            key for key, row in mechanics.items() if row.get("sphere_id") == sphere and row.get("kind") == "base_ability"]
+    for aspect in aspects[1:]:
+        sheet["aspects_and_talents"]["aspect_record_ids"].append(aspect)
+        sheet["aspects_and_talents"]["automatic_aspect_component_record_ids"] += [
+            key for key, row in mechanics.items() if row.get("aspect_id") == aspect and row.get("kind") == "base_ability"]
     return sheet
 
 
-def _bundle(spheres, talents=(), items=(), cl=10, dc=16, features=()):
-    sheet = _sheet(spheres, talents, items, cl, dc)
+def _bundle(aspects, talents=(), items=(), cl=10, dc=16, features=()):
+    sheet = _sheet(aspects, talents, items, cl, dc)
     if features:
         sheet["path_and_subpath"]["path_feature_record_ids"] = list(features)
     return compile_character(sheet, actor_id=ME)
 
 
-def _fight(spheres, talents=(), items=(), cl=10, dc=16, foe_hp=400, sure_hit=True, foe_at=(4, 6), features=()):
-    engine = t._engine(_bundle(spheres, talents, items, cl, dc, features), foe_hp=foe_hp, sure_hit=sure_hit, foe_at=foe_at)
+def _fight(aspects, talents=(), items=(), cl=10, dc=16, foe_hp=400, sure_hit=True, foe_at=(4, 6), features=()):
+    engine = t._engine(_bundle(aspects, talents, items, cl, dc, features), foe_hp=foe_hp, sure_hit=sure_hit, foe_at=foe_at)
     return engine, engine.state.actors[ME], engine.state.actors[AN]
 
 

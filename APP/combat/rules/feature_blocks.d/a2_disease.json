@@ -1,9 +1,8 @@
 {
   "features": {
-    "tianxia.talent.disease.contaminated_wound": {
+    "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
       "block": "disease_wound",
-      "policy": 1,
-      "why": "Cbluypynrwpw Wsetc nbge dnobcn-svyvvm adesedn, Sow or okirro; no gysylr Sow-cben srguagil on vaotg tedglou."
+      "policy": 1
     }
   }
 }

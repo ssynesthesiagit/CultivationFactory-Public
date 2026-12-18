@@ -2,14 +2,19 @@
 
 This is substitution, not a resource grant/refund or damage packet. Ability
 consumers own their rate, eligibility, usage limits and automatic-use policy.
-"""
-from dataclasses import dataclass, asdict
-from types import MappingProxyType
 
-from .canonical import canonical_sha256
-from .choice_checkpoints import dynamic_choice
+Option admission payments also live here (formerly the ext option_payments module):
+a top-level spend_resource with a resolved resource, positive integer flat
+amount and no formula is a price, not a contingent effect. It moves into
+ActionDefinition.costs at compile time so normal manual/AI admission refuses
+an unaffordable choice before its benefits; legacy saved definitions keep
+their effect payments but cannot buy benefits free.
+"""
+import re
+from dataclasses import dataclass
+from typing import Any
+
 from .diagnostics import error, RecoveryDisposition
-from .resource_labels import resource_name
 
 
 @dataclass(frozen=True)
@@ -49,99 +54,267 @@ def owned(engine, actor, source):
                and action.parameters.get('typed', {}).get('source') == source for aid in actor.action_ids)
 
 
-def resource_payment(costs, plan):
-    remaining = totals(plan.covered)
-    rows = []
-    for resource, amount in costs:
-        replaced = min(amount, remaining.get(resource, 0))
-        remaining[resource] = remaining.get(resource, 0) - replaced
-        rows.append((resource, amount - replaced))
-    return tuple(rows) + plan.costs
 
 
-def options(engine, actor, source_id, costs):
-    """Pure owned quotes: mandatory shortfalls and explicitly enabled substitutions."""
-    from . import ext
-    costs = tuple(costs)
-    missing = shortfall(actor, costs)
-    total = totals(costs)
-    args = (engine, actor, source_id, MappingProxyType(total), MappingProxyType(missing))
-    answers = [(plan, False) for plan in ext.run_strict('payment_shortfall', *args)] if missing else []
-    if any(total.values()):
-        answers += [(plan, True) for plan in ext.run_strict('payment_substitution', *args)]
-    valid = []
-    for plan, substitution in answers:
-        if not isinstance(plan, PaymentAlternative):
-            raise ValueError('payment_shortfall must return None or PaymentAlternative')
-        if (not isinstance(plan.source_id, str) or not plan.source_id or not isinstance(plan.label, str) or not plan.label
-                or type(plan.hp_cost) is not int or plan.hp_cost < 0
-                or type(plan.minimum_hp) is not int or plan.minimum_hp < 1
-                or not isinstance(plan.covered, tuple) or not isinstance(plan.costs, tuple)):
-            raise ValueError('invalid alternative payment label, costs or HP minimum')
-        covered = totals(plan.covered)
-        if substitution:
-            if (not covered or any(n <= 0 or n > total.get(r, 0) for r, n in covered.items())
-                    or any(covered.get(r, 0) < n for r, n in missing.items())):
-                raise ValueError('payment_substitution must cover the shortfall within the actual costs')
-        elif covered != missing:
-            raise ValueError('alternative payment must cover exactly the current shortfall')
-        totals(plan.costs)
-        if not plan.hp_cost and not any(n for _, n in plan.costs):
-            raise ValueError('an alternative payment must have a real cost')
-        if not owned(engine, actor, plan.source_id):
-            continue
-        if (actor.active and actor.current_hp - plan.hp_cost >= plan.minimum_hp
-                and all(r in actor.resources for r, _ in costs)
-                and all(r in actor.resources and actor.resources[r] >= n for r, n in totals(resource_payment(costs, plan)).items())):
-            if plan in valid:
-                raise ValueError('duplicate alternative payment')
-            valid.append(plan)
-    return tuple(valid)
 
 
-def pay(engine, actor, source_id, costs, intent):
-    """Re-quote, choose and commit within the caller's native transaction."""
-    from . import ext
-    from .ext.choice_costs import covering
-    plans = options(engine, actor, source_id, costs)
-    if not plans or intent is None or engine._transaction_id is None:
-        raise error('GATE2_PAYMENT_UNAVAILABLE', f'{actor.display_name} cannot pay for this technique.',
-                    phase='RESOLUTION', subsystem='RESOURCE', recovery=RecoveryDisposition.RETRY,
-                    recommended_action='Choose another technique or an affordable payment.')
-    keyed = {canonical_sha256(asdict(p))[:24]: p for p in plans}
-    labels = {}
-    for key, plan in keyed.items():
-        prices = ([f'{plan.hp_cost} HP (keep at least {plan.minimum_hp} HP)'] if plan.hp_cost else [])
-        prices += [f'{n} {resource_name(r)}' for r, n in plan.costs if n]
-        covered = ', '.join(f'{n} {resource_name(r)}' for r, n in plan.covered)
-        labels[key] = f'{plan.label}: pay {" and ".join(prices)} to cover {covered}'
-    action = engine.action_catalog.get(source_id)
-    action_name = action.display_name if action is not None else 'this technique'
-    _, decision = dynamic_choice(engine, intent, f'PAYMENT_SHORTFALL:{source_id}', actor.entity_id,
-        'choice:alternative_payment', {'name': 'Alternative payment', 'actor_id': actor.entity_id,
-            'target_id': actor.entity_id, 'labels': labels,
-            'cost': covering(costs),  # the amount owed; each option's own price is in its label
-            'prompt': (f'{actor.display_name} lacks resources for {action_name}. ' if shortfall(actor, costs)
-                       else f'Choose how {actor.display_name} pays for {action_name}. ')
-                      + 'Choose a payment, or decline to cancel the technique.'},
-        spec_override={'option_ids': tuple(keyed), 'allow_decline': True, 'automatic_use': True,
-                       'preferred_option_ids': (next(iter(keyed)),)})
-    if decision is None or decision.selection == 'DECLINE':
-        raise error('GATE2_PAYMENT_DECLINED', 'The technique was canceled; no payment was made.',
-                    phase='RESOLUTION', subsystem='RESOURCE', recovery=RecoveryDisposition.RETRY,
-                    recommended_action='Choose another action or payment.')
-    plan = keyed[decision.option_ids[0]]
-    if plan not in options(engine, actor, source_id, costs):
-        raise ValueError('alternative payment changed while choosing')
-    for resource, amount in resource_payment(costs, plan):
-        engine._spend_resource(actor, resource, amount, source_id)
-    if not actor.active or actor.current_hp - plan.hp_cost < plan.minimum_hp:
-        raise ValueError('alternative payment no longer meets its HP minimum')
-    before = actor.current_hp
-    actor.current_hp -= plan.hp_cost
-    engine._append_event('ALTERNATIVE_PAYMENT_COMMITTED', plan.source_id, actor_id=actor.entity_id,
-        target_ids=(actor.entity_id,), payload={'technique_source_id': source_id, 'covered': totals(plan.covered),
-            'resources_paid': totals(resource_payment(costs, plan)),
-            'costs': totals(plan.costs), 'hp_paid': plan.hp_cost, 'hp_before': before, 'hp_after': actor.current_hp,
-            'log': f'{actor.display_name} used {labels[decision.option_ids[0]]} for {action_name}.'})
-    ext.run_strict('payment_shortfall_paid', engine, actor, source_id, plan, intent)
+def options(engine, intent, checkpoint, reactor_id, choice_id, context):
+    if not choice_id.startswith(("reaction:typed.", "choice:spend.")) or "spend_options" not in context:
+        return None
+    return {"option_ids": context["spend_options"], "minimum_selections": 1,
+            "maximum_selections": 1, "allow_decline": True, "automatic_use": True,
+            "preferred_option_ids": [context["automatic_spend"]]}
+
+
+def description(engine, context, printed_rules):
+    trigger = context.get("choice_trigger") or {}
+    if "spend_options" not in trigger:
+        return None
+    return {"cost": trigger["cost"], **({"trigger": trigger["prompt"]} if trigger.get("payment_note") else {}),
+            **({"table_note": trigger["payment_note"]} if trigger.get("payment_note") else {})}
+
+
+def choose_spend(engine, row, reactor, checkpoint, maximum, automatic, trigger):
+    from .typed_reactions import _asking, ask_key
+    from .decision_text import agrees, resource_name
+
+    if not _asking(engine, reactor, row):
+        return automatic
+    intent = getattr(engine, "_active_intent", None)
+    if intent is None:
+        return 0
+    pool = trigger.get("pool_name") or resource_name(row["resource_id"])
+    action = engine.action_catalog.get(trigger.get("source_id"))
+    # A caller that knows what actually struck names it here; otherwise the catalog entry for the
+    # feature, and only then the printed fallback.
+    action_name = trigger.get("action_name") or (action.display_name if action else "the triggering damage")
+    damage_source = (f"their own effect: {action_name}" if trigger.get("actor_id") == reactor.entity_id
+                     else action_name)
+    choices = [str(n) for n in range(1, maximum + 1)]
+    context = {"spend_options": choices, "automatic_spend": str(max(1, automatic)),
+               "payment_note": trigger.get("payment_note", ""),
+               "labels": trigger.get("labels") or {n: f"Spend {n} {pool}" for n in choices},
+               "cost": trigger.get("cost") or f"Reaction and your chosen amount (1–{maximum} {pool})",
+               "feature_id": row["feature_id"], "name": row["name"],
+               "actor_id": trigger.get("actor_id"), "target_id": trigger.get("target_id") or reactor.entity_id,
+               "affected_id": trigger.get("target_id") or reactor.entity_id, "action_name": action_name,
+               "source_definition_id": trigger.get("source_id"),
+               "prompt": trigger.get("prompt") or (
+                         f"{reactor.display_name} {agrees(reactor.display_name, 'is', 'are')} about to take {trigger['damage_amount']} damage from {damage_source}. "
+                         f"{row['name']}: choose how much {pool} to spend, or pass.")}
+    decision = engine._reaction_decision(intent, ask_key(checkpoint, engine), reactor.entity_id,
+                                        trigger.get("choice_id") or "reaction:typed." + row["feature_id"], context=context)
+    return int(decision.option_ids[0]) if decision is not None and decision.selection == "USE" else 0
+
+
+# ---- folded from combat/ext/option_payments.py (ENGINEIN4B): Admission costs for unconditional, fixed self-payment in typed options. ----
+
+from .history_feed import note
+
+
+def unresolved_fixed_alternative(action):
+    """Fail closed when a fixed printed CP-or-Stamina price compiled to no cost.
+
+    Reviewed alternatives supply normal priced actions. Older saved definitions
+    with neither alternative encoded remain loadable but cannot apply benefits
+    free; they need recompilation to expose a way to pay. No ability IDs here.
+    """
+    if action is None:
+        return False  # movement/end-turn candidates have no typed action
+    from .source_expressions import mechanic_of
+    from .rule_help import printed_rule_text
+    if any(pool in {'resource:core.qi', 'resource:core.stamina', 'resource:core.resonance'}
+           and amount > 0 for pool, amount in action.costs):
+        return False
+    source = mechanic_of(action)
+    return bool(source and re.search(r'^Cost:\s*[1-9]\d* CP or Stamina\.?\s*$',
+                                     printed_rule_text(source), re.MULTILINE | re.IGNORECASE))
+
+
+def fixed_payment(row):
+    """Return the fixed self-price, or None for contingent/variable effects."""
+    amount = row.get('flat')
+    if (row.get('type') == 'spend_resource' and row.get('applies_to') == 'self'
+            and row.get('resource_id') and type(amount) is int and amount > 0
+            and row.get('formula') in (None, '', 'none')
+            and not any(row.get(key) not in (None, '', 'none', False) for key in ('dice', 'condition', 'precondition'))):
+        return row['resource_id'], amount
+    return None
+
+
+def pending_prices(action):
+    typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
+    return [price for row in typed.get('effects') or [] if (price := fixed_payment(row))] if typed.get('option_of') else []
+
+
+def option_payment(action, info):
+    typed = (action.parameters or {}).get('typed') or {}
+    if not typed.get('option_of'):
+        return None
+    costs = list(action.costs)
+    effects = []
+    changed = False
+    for row in typed.get('effects') or []:
+        if price := fixed_payment(row):
+            costs.append(price)
+            changed = True
+        else:
+            effects.append(row)
+    if not changed:
+        return None
+    return action.model_copy(update={'costs': tuple(costs), 'parameters': {**action.parameters, 'typed': {**typed, 'effects': effects}}})
+
+
+def affordable(actor, prices):
+    totals = {}
+    for pool, amount in prices:
+        totals[pool] = totals.get(pool, 0) + amount
+    return all(actor.resources.get(pool, 0) >= amount for pool, amount in totals.items())
+
+
+def target_mark_prices(action):
+    """Unconditional target-mark prices must come from the explicit selected bearer.
+
+    Shared by any typed action whose printed cost names the target's mark.
+    Other top-level spends may create/consume a mark as a rider or spend a
+    separate bearer to support an ally; those are not target admission prices.
+    Nested spends remain contingent and keep their existing resolution contract.
+    """
+    from .source_expressions import mechanic_of
+    from .rule_help import printed_rule_text
+    cost = re.search(r'^Cost:([^\n]+)', printed_rule_text(mechanic_of(action)), re.MULTILINE)
+    if not cost or not re.search(r"\btarget(?:['’]s|\b)", cost.group(1), re.I):
+        return []
+    typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
+    return [row['mark'] for row in typed.get('effects') or []
+            if row.get('type') == 'spend_mark' and row.get('applies_to') == 'target' and row.get('mark')
+            and str(row['mark']).lower() in cost.group(1).lower()]
+
+
+def marks_payable(engine, actor, targets, names):
+    from .typed_executor import bears_mark
+    return bool(targets) and all(t in engine.state.actors and all(
+        bears_mark(engine.state.actors[t], actor.entity_id, name) for name in names) for t in targets)
+
+
+def legacy_option_admission(engine, actor, candidate, action):
+    """Old saved definitions retain effect payments, but cannot buy benefits free."""
+    if unresolved_fixed_alternative(action):
+        return False
+    prices = pending_prices(action)
+    if prices and not affordable(actor, [*action.costs, *prices]):
+        return False
+    names = target_mark_prices(action)
+    if names and not marks_payable(engine, actor, candidate.target_ids, names):
+        return False
+    return None
+
+
+def legacy_option_start(engine, actor, action):
+    """Recheck after admission/base payment; never apply an unaffordable benefit."""
+    if unresolved_fixed_alternative(action):
+        note(engine, action.source_definition_id, actor,
+             f'{action.display_name}: this saved technique has no recorded way to pay its cost. Prepare a new fight before using it.')
+        return True
+    prices = pending_prices(action)
+    if prices and not affordable(actor, prices):
+        note(engine, action.source_definition_id, actor,
+             f'{action.display_name}: insufficient resources; the effect is refused.')
+        return True
+    names = target_mark_prices(action)
+    intent = getattr(engine, '_active_intent', None)
+    if names and not marks_payable(engine, actor, getattr(intent, 'target_ids', ()), names):
+        note(engine, action.source_definition_id, actor,
+             f'{action.display_name}: the selected target does not bear a mark placed by you that you can spend; the effect is refused.')
+        return True
+    return None
+
+
+# ---- folded from combat/ext/choice_costs.py (ENGINEIN4B): One price, one wording, one payment: the shared cost quote for choice prompts. ----
+# Trigger keys the choice transport already carries to the table.
+COST = "cost"
+POOL = "paying_pool"
+
+
+def quote(costs: Any) -> str:
+    """A price in the table's own cost wording ("1 Stamina"), or "" when nothing is charged.
+
+    Delegates to the single formatter every other cost on the table uses, so a
+    choice prompt cannot invent a phrasing the rest of the sheet does not use.
+    """
+    from .decision_text import costs_text
+
+    return costs_text(costs or ())
+
+
+@dataclass(frozen=True)
+class Payment:
+    """One price a choice charges its own chooser: which pool, and how much of it."""
+
+    pool: str
+    amount: int
+
+    def quote(self) -> str:
+        """The price as the table reads it, from the same formatter as every other cost."""
+        return quote(((self.pool, self.amount),))
+
+    def context(self) -> dict[str, str]:
+        """The display keys ``prompt_context`` already accepts; payment stays the caller's."""
+        return {COST: self.quote(), POOL: self.pool}
+
+    def available(self, engine: Any, actor: Any) -> bool:
+        """Shared affordability query, including same-event generation holds.
+
+        Foundation combat and damage-support conversions use this before
+        consent, so a count alone cannot authorize an illegal same-event spend.
+        """
+        from .typed_reactions import _holds
+        return _holds(engine, actor, self.pool, self.amount)
+
+    def pay(self, engine: Any, actor: Any, source_id: str) -> None:
+        """Spend exactly what was quoted -- the caller's promise, kept by this object."""
+        engine._spend_resource(actor, self.pool, self.amount, source_id)
+
+
+def payable(actor: Any, pool: str, amount: int) -> Payment | None:
+    """A Payment only when the chooser really holds it, so a quote is never a promise the table breaks.
+
+    ``None`` means "do not offer this", which is how a plug-in keeps a rider off
+    the table for a chooser who cannot pay: no option, no quote, no charge.
+    """
+    return Payment(pool, amount) if int(amount) > 0 and int(actor.resources.get(pool, 0)) >= int(amount) else None
+
+
+def separating(action_cost: str, own_cost: str) -> str:
+    """A choice's own price and the price of the action it rides, kept apart.
+
+    A paid action is charged whether or not the choice is taken, so a player who
+    answers "Not now" has still paid it. Naming one number for both makes the
+    choice look dearer or cheaper than it is, so when a choice pays something of
+    its own the two are stated separately: what answering spends, then what the
+    enclosing action already costs.
+
+    Two payments are two payments even when the numbers match: accepting spends
+    both and declining still spends one, so an equal pair is described exactly
+    like any other. Collapsing them to a single figure would promise a total
+    that no outcome actually charges.
+
+    With only one of the two known, that one is the whole answer -- a free action
+    stays free, and an unpaid choice shows only its own price.
+    """
+    if not own_cost:
+        return action_cost
+    if not action_cost:
+        return own_cost
+    return f"{own_cost} to answer this choice; the action you are already paying for costs {action_cost} separately"
+
+
+def covering(costs: Any) -> str:
+    """What a payment menu has to cover, phrased so it cannot be read as the price paid.
+
+    The options of that menu each name their own price in their label, and the
+    price actually paid is the option chosen -- HP, or a different pool. So the
+    header names the amount being covered and points at the options.
+    """
+    text = quote(costs)
+    return f"{text} to cover; each option below states what paying it costs you" if text else ""

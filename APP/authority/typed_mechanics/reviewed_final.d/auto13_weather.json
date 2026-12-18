@@ -1,0 +1,571 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_WEATHER_QUICK_MANTLE": {
+   "text_sha256": "b0924c67ef09bc3815a6a63f585952b3f897f61bab4456cbbb09753339b94094",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Sky Mantle"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Sky Mantle",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you place Sky Mantle as an Action by spending CP"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.lingering_mantle_persistent_shroud_2_cp": {
+   "text_sha256": "2babc8728707136586972fdf128fd28e1e723a727d9d274d4d6819a42dfc6cd7",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:47",
+     "flat": 2,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "spend_resource"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Sky Mantle"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Sky Mantle",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you place Sky Mantle"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.shared_weather_favor_1_cp_on_sky_mantle_2_cp_at_foundation": {
+   "text_sha256": "a76f029d4b93237ded51ca38935c1a515e4c9e83b693c74e2f3f096921213c68",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:46",
+     "flat": 1,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "spend_resource"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:46",
+     "flat": 2,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "spend_resource"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Sky Mantle"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Sky Mantle",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you place Sky Mantle"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.weatherproof_mantle_repeatable": {
+   "text_sha256": "7bbb5fd0aaf068c405377acbe1897997a0342080bf3a96792262aed151a61cea",
+   "effects": [
+    {
+     "damage_types": [
+      "fire"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+     "origin": "parser",
+     "type": "resistance"
+    },
+    {
+     "damage_types": [
+      "cold"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+     "origin": "parser",
+     "type": "resistance"
+    },
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+     "on": "saves against cold weather hazards",
+     "origin": "parser",
+     "roll_target": null,
+     "type": "advantage"
+    },
+    {
+     "damage_types": [
+      "necrotic"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+     "origin": "parser",
+     "type": "resistance"
+    },
+    {
+     "damage_types": [
+      "lightning",
+      "thunder"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+     "origin": "parser",
+     "type": "resistance"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "options": [
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [
+         "fire"
+        ],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_options",
+        "type": "resistance"
+       }
+      ],
+      "label": "Rain"
+     },
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [
+         "cold"
+        ],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_options",
+        "type": "resistance"
+       }
+      ],
+      "label": "Cold"
+     },
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [
+         "fire"
+        ],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_options",
+        "type": "resistance"
+       },
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "saves against cold weather hazards",
+        "origin": "model_options",
+        "roll_target": null,
+        "type": "advantage"
+       }
+      ],
+      "label": "Heat"
+     },
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [
+         "necrotic"
+        ],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_options",
+        "type": "resistance"
+       },
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "saves against dehydration",
+        "origin": "model_options",
+        "roll_target": null,
+        "type": "advantage"
+       }
+      ],
+      "label": "Dry"
+     },
+     {
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "self",
+        "condition": "none",
+        "damage_types": [
+         "lightning",
+         "thunder"
+        ],
+        "distance_ft": 0,
+        "duration": "special",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_options",
+        "type": "resistance"
+       }
+      ],
+      "label": "Thunder"
+     }
+    ],
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Wind",
+     "Rain",
+     "Cold",
+     "Heat",
+     "Dry",
+     "Thunder"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_WEATHER_WEATHER_BACKLASH": {
+   "text_sha256": "c5a1a89625f80c599447ed9de6490bb81299aa348919f2e75b92c10ac947e715",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "attacker",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:48",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model_v2",
+     "type": "damage"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "attacker",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:48",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model",
+      "type": "damage"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "text_v1",
+    "targets": [
+     "Sky Mantle"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Sky Mantle",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature with your Sky Mantle is hit by a melee attack while the Mantle’s sign is active"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.core_stormlord_arts#pressure_cracking_shroud": {
+   "text_sha256": "1048126692a052a491af6d4177b5e73a761771394c94ff0fc03a5ce38172d984",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:88",
+     "flat": 2,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "spend_resource"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Cloud Shroud"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "while inside gathered weather of the same sign",
+    "extra_cp": 2,
+    "effects": [],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Cloud Shroud",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.weather.foundation_atmospheric_control#lightning_chooses_the_rod": {
+   "text_sha256": "e50c1fd7f9c8fc3b5a7954d9f0984204f03384c78b4f9c8f3b108b8742bad1fe",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:68",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "movement"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": true,
+    "precondition": "a Thunder-Shrouded foe takes Lightning/Thunder damage",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Thunder Shroud"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "free_action",
+    "modifies": "Thunder Shroud",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your Thunder-Shrouded foe takes Lightning/Thunder damage"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "WEATHER_BASE_CLOUD_SHROUD": {
+   "text_sha256": "7861cf2f21870bab4e358ac7ebedb44236249299745a0cfaeaf898017f8e60be",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "One creature or unattended object"
+   }
+  }
+ }
+}

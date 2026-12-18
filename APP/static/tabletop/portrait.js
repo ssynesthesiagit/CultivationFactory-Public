@@ -1,7 +1,4 @@
-// A character's picture and token (owner 2026-09-27: "I think we should do a full picture in creation have it create one
-// then retry if we dont like the first one, the token can be created from the main picture. Probably just a little circle
-// frame we can put over the head part"; "have the icon location be like a profile where you can drag an image in or push a
-// button to autogenerate with local model").
+// A character's picture and token.
 //
 // The dialog shows the full picture -- made by the owner's local Anima Studio (combat/portraits.py) until one is liked, or
 // uploaded, dropped or pasted -- with a circle frame over the head: drag it, resize it (edge, wheel or slider), and Save

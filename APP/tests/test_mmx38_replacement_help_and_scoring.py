@@ -12,24 +12,19 @@
 These are the levels the bugs showed: the real button description the table serves, and the real
 controller score the AI chooses from.
 """
-import importlib.util
 from pathlib import Path
 
 import pytest
 
 APP = Path(__file__).resolve().parents[1]
-_SPEC = importlib.util.spec_from_file_location(
-    "review_sw_monkey", APP / "tests/test_review_sw-monkey_style.py")
-_SW = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(_SW)
 
-from tests.test_auto_support import ME  # noqa: E402
+from tests.auto_support import ME, fight  # noqa: E402
 
 BITTER_TRACE = "tianxia.talent.poison.bitter_trace"
-GREATER_MEND = "tianxia.talent.life.greater_mend"
+GREATER_MEND = "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_mend"
 FOUNT_OF_LIFE = "tianxia.talent.life.fount_of_life"
 LATENT_HEALING = "tianxia.talent.life.latent_healing"
-REVITALIZING_THREAD = "tianxia.talent.life.revitalizing_thread"
+REVITALIZING_THREAD = "tianxia.talent.life.revitalizing_thread_conc_1_min"
 
 
 def _variant_row(engine, contains):
@@ -50,7 +45,7 @@ def test_a_paid_replacement_button_prints_its_real_resource_cost():
     The costs really do arrive serialized as ``[resource_id, amount]`` pairs here; that is the
     shape that used to be read as if each entry were an object with attributes.
     """
-    _, engine, _, _ = _SW.fight(GREATER_MEND)
+    _, engine, _, _ = fight(GREATER_MEND)
     row, text = _variant_row(engine, "Mend the Pulse")
     assert row["costs"] == [["resource:core.qi", 2]]
     cost_line = next(line for line in text.splitlines() if line.startswith("Cost:"))
@@ -59,7 +54,7 @@ def test_a_paid_replacement_button_prints_its_real_resource_cost():
 
 def test_a_free_replacement_still_reads_as_free_rather_than_inventing_a_price():
     """Bitter Trace charges nothing, so its cost line keeps saying so (finding 1, other side)."""
-    _, engine, _, _ = _SW.fight(BITTER_TRACE)
+    _, engine, _, _ = fight(BITTER_TRACE)
     row, text = _variant_row(engine, "Deliver the Dose")
     assert row["costs"] == []
     assert "Cost: one Action." in text
@@ -94,7 +89,7 @@ def test_a_mark_rider_is_not_scored_as_damage_the_ai_could_finish_a_wounded_crea
     which put it at 28 and let the controller treat a 24 HP enemy as already finished -- a blow
     it never deals (finding 2).
     """
-    _, engine, _, _ = _SW.fight(BITTER_TRACE)
+    _, engine, _, _ = fight(BITTER_TRACE)
     context, scores = _score(engine, target_hp=24)
     base, variant = scores["Deliver the Dose"], scores["Deliver the Dose + Bitter Trace"]
     assert base["defeat_prevention_or_finish"] == 0
@@ -103,7 +98,7 @@ def test_a_mark_rider_is_not_scored_as_damage_the_ai_could_finish_a_wounded_crea
 
 def test_both_deliver_the_dose_modes_carry_the_same_damage_estimate():
     """The choice is between two ways to apply a Mark, not between two amounts of damage."""
-    _, engine, _, _ = _SW.fight(BITTER_TRACE)
+    _, engine, _, _ = fight(BITTER_TRACE)
     context, _ = _score(engine, target_hp=200)
     rows = {c.display_name: c for c in context.legal_candidates if "Deliver the Dose" in c.display_name}
     assert (rows["Deliver the Dose + Bitter Trace"].metadata["expected_damage"]
@@ -120,7 +115,7 @@ def test_a_healing_replacement_is_not_explained_as_a_lost_failed_save(talent):
     Before this round every ``replace_*`` trade was described as "what a failed save would have
     given it", which wrapped four real healing abilities in a false explanation (finding 3).
     """
-    _, engine, _, _ = _SW.fight(talent)
+    _, engine, _, _ = fight(talent)
     _, text = _variant_row(engine, "Mend the Pulse")
     assert "failed save" not in text.lower()
     # It must still say what is given up and what the choice does instead.
@@ -140,7 +135,7 @@ def test_a_replacement_record_saved_before_this_change_keeps_its_original_wordin
     still carry the old record. They must read exactly as they did before this change rather
     than silently re-worded (checklist: no change to old saved fights).
     """
-    from combat.ext.replacement_variants import replacement_choice_help
+    from combat.action_text import replacement_choice_help
 
     record = {"when": "replace_save", "base_name": "Deliver the Dose",
               "removed": [{"roll_target": None, "type": "disadvantage", "on": "ability_check",

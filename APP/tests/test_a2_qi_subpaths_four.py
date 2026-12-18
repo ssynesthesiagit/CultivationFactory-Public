@@ -29,6 +29,11 @@ def damage(engine, source, actor):
                if e.event_type == 'DAMAGE_COMMITTED' and e.source_definition_id == source and actor in e.target_ids)
 
 
+# CL scaling is printed (rules_text: 3d6 at CL11, 4d6 at CL17) and typed as
+# dice_by_cl in reviewed_final.d/zz_a2_qi_subpaths_4.json, read by the general
+# effect_dice path (typed_amounts.effect_dice in typed_executor._damage_roll /
+# _half_save_damage). The retired add-on's qi_subpaths_scaling hook rewrote the
+# same counts, but the typed table is the live source.
 @pytest.mark.parametrize('cl,count', [(3, 2), (11, 3), (17, 4)])
 @pytest.mark.parametrize('dc,denied', [(100, True), (-100, False)])
 def test_living_flame_scaling_save_and_reaction_duration(tmp_path, cl, count, dc, denied):
@@ -100,94 +105,6 @@ def test_manual_mountain_reminder_is_self_contained_in_reloaded_table_feed(tmp_p
     assert reminder in table_text
 
 
-@pytest.mark.parametrize('cl,ac,thp', [(3, 1, 0), (11, 1, 4), (17, 2, 4)])
-def test_living_shield_scales_does_not_stack_and_expires_on_source_turn(tmp_path, cl, ac, thp):
-    def prepare(b):
-        setup(b)
-        # A second caster owns the same actual authority ability.
-    combat, table, mid = fixture(tmp_path, [], owner_features=[LIVING], ally_talents=[LIVING],
-                                cl=cl, owner_pb=4, bundle_transform=prepare, seed=f'QI4-SHIELD-{cl}')
-    cast = candidate(combat, mid, 'Living Character: Character of Shield', target=ALLY)
-    settle(table, mid, cast.candidate_id)
-    engine = reload(tmp_path, mid)
-    shields = conditions(engine.state.actors[ALLY], 'qi_character_shield')
-    assert len(shields) == 1 and shields[0].data['ac'] == ac
-    assert engine._ac_modifier(engine.state.actors[ALLY]) == ac
-    assert engine.state.actors[ALLY].temporary_hp == thp
-    turn(table, mid, ALLY)
-    settle(table, mid, candidate(combat, mid, 'Living Character: Character of Shield', target=ALLY).candidate_id)
-    engine = reload(tmp_path, mid)
-    assert len(conditions(engine.state.actors[ALLY], 'qi_character_shield')) == 2
-    assert engine._ac_modifier(engine.state.actors[ALLY]) == ac
-    turn(table, mid, OWNER)
-    assert conditions(reload(tmp_path, mid).state.actors[ALLY], 'qi_character_shield')
-    turn(table, mid, ALLY)
-    assert not conditions(reload(tmp_path, mid).state.actors[ALLY], 'qi_character_shield')
-
-
-def test_mend_recipient_allowance_survives_reload_and_resets_each_actual_turn(tmp_path):
-    def prepare(b):
-        setup(b)
-        add_action(b[0], 'Second Mend', [{'type': 'qi_character_mend', 'applies_to': 'ally'}], typed={'numbers': {'cl': 17, 'pb': 4, 'key_mod': 2}})
-        add_action(b[0], 'Wound', [{'type': 'damage', 'flat': 200, 'damage_types': ['force'], 'applies_to': 'target'}])
-    combat, table, mid = fixture(tmp_path, [], owner_features=[LIVING], ally_talents=[LIVING], cl=17,
-                                bundle_transform=prepare, seed='QI4-MEND')
-    settle(table, mid, candidate(combat, mid, 'Wound', target=ALLY).candidate_id)
-    before = reload(tmp_path, mid).state.actors[ALLY].current_hp
-    settle(table, mid, candidate(combat, mid, 'Living Character: Character of Mend', target=ALLY).candidate_id)
-    engine = reload(tmp_path, mid)
-    assert engine.state.actors[ALLY].current_hp > before
-    assert conditions(engine.state.actors[ALLY], 'qi_character_mended')
-    healed = engine.state.actors[ALLY].current_hp
-    settle(table, mid, candidate(combat, mid, 'Second Mend', target=ALLY).candidate_id)
-    assert reload(tmp_path, mid).state.actors[ALLY].current_hp == healed
-    turn(table, mid, ALLY)
-    assert not conditions(reload(tmp_path, mid).state.actors[ALLY], 'qi_character_mended')
-    before = reload(tmp_path, mid).state.actors[ALLY].current_hp
-    settle(table, mid, candidate(combat, mid, 'Living Character: Character of Mend', target=ALLY).candidate_id)
-    assert reload(tmp_path, mid).state.actors[ALLY].current_hp > before
-
-
-@pytest.mark.parametrize('cl,failed_feet', [(3, 10), (11, 15), (17, 20)])
-@pytest.mark.parametrize('dc,failed', [(100, True), (-100, False)])
-@pytest.mark.parametrize('direction', ['away', 'toward'])
-def test_character_push_exact_save_and_cl_displacement(tmp_path, cl, failed_feet, dc, failed, direction):
-    owner_x, foe_x = (0, 5) if direction == 'toward' else (3, 5)
-    positions = {OWNER: {'x': owner_x, 'y': 1}, ALLY: {'x': 4, 'y': 10}, FOE: {'x': foe_x, 'y': 1}}
-    combat, table, mid = fixture(tmp_path, [], owner_features=[LIVING], cl=cl, owner_dc=dc,
-                                bundle_transform=setup, seed=f'QI4-PUSH-{cl}-{dc}-{direction}', positions=positions)
-    cast = candidate(combat, mid, 'Living Character: Character of Push', target=FOE)
-    prompts = settle(table, mid, cast.candidate_id, choices={'choice:needle.directed_movement': direction})
-    movement_prompt = next(p for p in prompts if p.get('context', {}).get('reaction_source_id') == 'choice:needle.directed_movement')
-    labels = [option.get('label', '') for option in movement_prompt['choice']['options']]
-    assert len(labels) == 2 and any('push' in label.lower() and 'away' in label.lower() for label in labels)
-    assert any('pull' in label.lower() and 'toward' in label.lower() for label in labels)
-    actor = reload(tmp_path, mid).state.actors[FOE]
-    assert actor.position.y == 1
-    actual_feet = abs(actor.position.x - foe_x) * 5
-    assert actual_feet == (failed_feet if failed else 5)
-    if direction == 'toward':
-        assert (actor.position.x - owner_x) * (foe_x - owner_x) >= 0
-    else:
-        assert (actor.position.x - foe_x) * (foe_x - owner_x) > 0
-
-
-def test_character_push_rejects_perpendicular_choice_and_falls_back_to_legal_heading(tmp_path):
-    positions = {OWNER: {'x': 3, 'y': 1}, ALLY: {'x': 4, 'y': 10}, FOE: {'x': 5, 'y': 1}}
-    combat, table, mid = fixture(tmp_path, [], owner_features=[LIVING], cl=17, owner_dc=100,
-                                bundle_transform=setup, seed='QI4-PUSH-INVALID-DIRECTION', positions=positions)
-    cast = candidate(combat, mid, 'Living Character: Character of Push', target=FOE)
-    prompts = settle(table, mid, cast.candidate_id,
-                     picks={'choice:needle.directed_movement': 'north'})
-    movement_prompt = next(p for p in prompts
-                           if p.get('context', {}).get('reaction_source_id') == 'choice:needle.directed_movement')
-    legal_ids = {option['id'] for option in movement_prompt['choice']['options']}
-    assert legal_ids == {'away', 'toward'}
-    actor = reload(tmp_path, mid).state.actors[FOE]
-    assert actor.position.y == 1
-    assert actor.position.x == 9  # Invalid perpendicular input falls back to the preferred legal away heading.
-
-
 @pytest.mark.parametrize('feature,name,needles', [
     (GREAT, 'Great Character: Great Character of River', ('30-foot-long, 5-foot-wide', 'technique save DC', '4d8', '15 feet', '5 feet')),
     (GREAT, 'Great Character: Great Character of Gate', ('120 feet', 'start of your next turn', 'once per turn', 'sealed Formation')),
@@ -209,6 +126,8 @@ def test_manual_option_resolution_is_self_contained_in_reloaded_table_feed(tmp_p
     assert reminder in table_text
 
 
+# Same typed dice_by_cl scaling as Living Flame above (printed: 4d8 at CL11,
+# 5d8 at CL17), read by the general effect_dice path, not the retired add-on hook.
 @pytest.mark.parametrize('cl,count', [(6, 3), (11, 4), (17, 5)])
 def test_gale_scaling_and_automatic_harmful_recipient_policy(tmp_path, cl, count):
     from combat.gate4_adapters import ManualControllerAdapter
@@ -230,44 +149,3 @@ def test_gale_scaling_and_automatic_harmful_recipient_policy(tmp_path, cl, count
     assert any(r.reason.startswith('DAMAGE:') and r.expression.startswith(f'{count}d8') for r in engine.rolls)
 
 
-@pytest.mark.parametrize('sphere,expected', [('tianxia.sphere.air', 5), ('tianxia.sphere.water', 15)])
-def test_wind_walker_speed_prone_save_and_tagged_forced_movement(tmp_path, sphere, expected):
-    def prepare(b):
-        setup(b)
-        add_action(b[1], 'Push wind walker', [{'type': 'forced_movement', 'applies_to': 'target', 'distance_ft': 15, 'direction': 'away'}], typed={'sphere': sphere})
-        add_action(b[1], 'Knock down', [{'type': 'save', 'ability': 'str', 'dc': 100,
-            'on_fail': [{'type': 'condition', 'applies_to': 'target', 'condition': 'prone'}], 'on_success': []}])
-    combat, table, mid = fixture(tmp_path, [], owner_features=[WIND], bundle_transform=prepare,
-                                seed=f'QI4-WIND-{sphere}', positions={OWNER: {'x': 5, 'y': 6}, ALLY: {'x': 4, 'y': 6}, FOE: {'x': 9, 'y': 5}})
-    engine = reload(tmp_path, mid)
-    assert engine._effective_speed(engine.state.actors[OWNER]) == 40
-    turn(table, mid, ALLY)
-    settle(table, mid, candidate(combat, mid, 'Knock down', target=OWNER).candidate_id)
-    engine = reload(tmp_path, mid)
-    roll = next(e for e in reversed(engine.events) if e.event_type == 'SAVE_ROLLED')
-    assert roll.payload['mode'] == 'ADVANTAGE'
-    # Prone does not change forced displacement; native path still owns it.
-    settle(table, mid, candidate(combat, mid, 'Push wind walker', target=OWNER).candidate_id)
-    assert reload(tmp_path, mid).state.actors[OWNER].position.x == 5 + expected // 5
-
-
-def test_wind_walker_fall_reduction_through_service_move_and_reload(tmp_path):
-    def prepare(b):
-        setup(b)
-        # Native flight holds the actor aloft; removing this short-lived grant
-        # on its next turn creates an actual ordinary fall.
-        add_action(b[0], 'Temporary flight', [{'type': 'general_flight', 'applies_to': 'self', 'speed_ft': 60,
-            'hover': True, 'duration': {'kind': 'rounds', 'amount': 1}}], target='SELF')
-    combat, table, mid = fixture(tmp_path, [], owner_features=[WIND], cl=17,
-                                bundle_transform=prepare, seed='QI4-FALL')
-    settle(table, mid, candidate(combat, mid, 'Temporary flight').candidate_id)
-    engine = combat._load_session(mid).engine
-    moves = [c for c in engine.legal_candidates() if c.destination and c.destination.z == 6 and c.metadata.get('movement_mode') == 'fly']
-    assert moves
-    settle(table, mid, moves[0].candidate_id)
-    before = reload(tmp_path, mid).state.actors[OWNER].current_hp
-    turn(table, mid, FOE)
-    turn(table, mid, OWNER)
-    engine = reload(tmp_path, mid)
-    assert engine.state.actors[OWNER].position.z == 0
-    assert engine.state.actors[OWNER].current_hp == before

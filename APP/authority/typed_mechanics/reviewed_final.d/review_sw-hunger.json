@@ -1,0 +1,2423 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.hunger.predator_king_digestion_beast_course": {
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "bloodied",
+     "damage_types": [],
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:77",
+     "on": "once before the Mantle ends, when you hit a Bloodied creature with an attack",
+     "on_hit_bonus": null,
+     "origin": "reviewed",
+     "type": "extra_damage"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Predator Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Mantle, Beast-Course",
+    "precondition": "Satiety from a predator or apex beast",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you activate Digestive Mantle using Satiety from a predator or apex beast",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "fc2164554bb3752405271e48d85374a9d952aff5206bee134c5e2f6312e73c5b",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.hunger.beast_bone_broth_predator_s_course": {
+   "effects": [
+    {
+     "type": "damage_reduction",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "double_pb",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "once per round while a Digestive Mantle made from Bone Satiety lasts",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:56",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Digestive Mantle"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "A Digestive Mantle using Bone Satiety",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you activate Digestive Mantle using Bone Satiety",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "fae1520675180b23392b6631f6d8a2bec8ff767792debee5e2ef5384028ace37",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#nine_beast_sovereign_course": {
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Digestive Mantle"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "options": [
+     {
+      "label": "Winged Hunger",
+      "effects": []
+     },
+     {
+      "label": "Burrowing Hunger",
+      "effects": []
+     },
+     {
+      "label": "Abyssal Hunger",
+      "effects": []
+     },
+     {
+      "label": "Colossus Hide",
+      "effects": []
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Spending 2+ beast Satiety",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "41909579987092bb5ab9571cc4a1dbc5f6d252c86ea7abed35b36e0f9f979105"
+  },
+  "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle#three_course_battle_body": {
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:75",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Digestive Mantle"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "While Digestive Mantle is active",
+    "effects": []
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "When Digestive Mantle is active",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Satiety"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "5512273b6b198e531e24430c03846fb205d18da6a954faf546ef40c89646efc7",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle": {
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When you take that damage type",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "devour_the_venom_keep_the_fang",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:76"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "text_sha256": "538c9102423cfcf32209828ee868b6a68c58c7debe420e3fbac256a1fffd24a5",
+   "automation_coverage": "FULL"
+  },
+  "ICE_BASE_SHARD_NEEDLE": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "piercing",
+        "cold"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:28",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Fracture Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature or object"
+   },
+   "text_sha256": "d0d028c3fec95082988a194807bf6eccaa5118676bfb7a5f3ebf9ea67b9214d1",
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ice.bitter_edge_bonus_action_touch_1_min_1_cp": {
+   "effects": [
+    {
+     "type": "chosen_weapon",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:54",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "ally",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [
+        "cold",
+        "piercing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_minute",
+       "deferred": true,
+       "on_hit_bonus": {
+        "trigger": "hit",
+        "limit": "once_per_turn",
+        "bound": false,
+        "named": false,
+        "clause": "",
+        "attach_to_attack": true
+       },
+       "effects": [
+        {
+         "type": "if_target_state",
+         "in_my_zone": true,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Fracture Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:54",
+           "origin": "ICE1"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:54",
+         "origin": "ICE1"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:54",
+       "origin": "duetrt-ice"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "6cf44ecc3bbe9b5ab1e33fd06fbae09ba784df45494dd0211042d0b4dc26d4b9",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#crystal_step": {
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:73",
+     "origin": "model_v2",
+     "no_opportunity_attacks": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "ce83e3f3b5508fe6cdf161ab0f89f61715c88b6104aad714b00a8574eaea0cb9",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#crystal_weather_script": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:91",
+     "origin": "model_v2",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "cold"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 5,
+            "sides": 8
+           },
+           "dice_by_cl": null
+          },
+          {
+           "type": "mark",
+           "mark": "Fracture Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:91",
+           "origin": "structure"
+          }
+         ],
+         "on_success": [],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "84af5f80f97ad438b4af84203634540bacc2800e5491111db793678ec832a467"
+  },
+  "tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp": {
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:53"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": {
+    "text": "You or one willing creature"
+   },
+   "text_sha256": "3dfcf2cc7c191ebd2c553747d8a8967522971eecec29f958895467b66295166f",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ice.ice_domain_palace_of_written_winter_domain": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:82",
+     "origin": "model_v2",
+     "follows_owner": true,
+     "move_through": {
+      "min_ft": 10,
+      "inclusive": true,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Fracture Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "e60931ea7dbc68abafb109922ba9b6d1fbc0a690b68c3d69b59fa4f54078adb8"
+  },
+  "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 5,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:97",
+       "origin": "model_v2"
+      },
+      {
+       "type": "mark",
+       "mark": "Fracture Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:97",
+       "origin": "structure"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 5,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:97",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:97",
+     "origin": "model_v2",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "a72768df8a25f349cb82597c11dae4f1bb560b88fea8d571a6de816b01a9133f"
+  },
+  "TAL_ICE_RIME_MIRROR_SURFACE": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:76",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "deafened",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:76",
+     "origin": "model_v2",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": {
+    "text": "One of your Lattice Spaces"
+   },
+   "text_sha256": "dddcbe4c66525cc00f78ad0733b1880452c27ea7128b74676161164a490330ce"
+  },
+  "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
+   "effects": [
+    {
+     "type": "ice_shatter_bloom",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:66"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "special",
+    "size_ft": null,
+    "text": "One or more of your Lattice Spaces"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "0e415713a652b2ce74fe31a11a44382997b4559a7573b21d551432c7b96bb664",
+   "automation_coverage": "FULL"
+  },
+  "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 120,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "condition": "prone",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
+     "origin": "parser",
+     "deferred": true
+    },
+    {
+     "type": "mark",
+     "mark": "Fracture Mark",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
+     "origin": "model",
+     "deferred": true
+    },
+    {
+     "type": "mark",
+     "mark": "Fracture Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_removed"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
+     "origin": "structure",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Shatter Space"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "if that space is part of the Secret Inheritance's area rather than a separate Lattice Space you created",
+    "effects": []
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 120,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once per long rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "8e0a8c3debbecefea6c80706b2893b89925627345aa5a6015b1ba003a36f7a4a"
+  },
+  "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "until_end_of_your_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+     "origin": "model_v2",
+     "difficult": "hostile",
+     "move_through": {
+      "min_ft": 10,
+      "inclusive": true,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "state",
+        "name": "icefall_free_shatter",
+        "applies_to": "self",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+        "origin": "ICE1"
+       }
+      ]
+     }
+    },
+    {
+     "type": "state",
+     "name": "icefall_free_shatter",
+     "declares_only": true,
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     },
+     "free_use": [
+      {
+       "of": [
+        "Shatter Space"
+       ],
+       "once": "round",
+       "costless": true,
+       "keep_economy": true
+      }
+     ],
+     "label": "World-Fang Icefall: Shatter Space against a creature that moved 10 feet in the area costs no Fracture Mark; still once per round.",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+     "origin": "ICE1"
+    },
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold",
+        "piercing"
+       ],
+       "formula": "text:twice your key ability modifier",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         8
+        ],
+        [
+         5,
+         10,
+         4,
+         8
+        ],
+        [
+         11,
+         16,
+         6,
+         8
+        ],
+        [
+         17,
+         20,
+         8,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+       "origin": "model_v2"
+      },
+      {
+       "type": "mark",
+       "mark": "Fracture Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+       "origin": "structure"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "cold",
+        "piercing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 150
+   },
+   "area": {
+    "shape": "cylinder",
+    "size_ft": 30,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:117",
+    "source": "text",
+    "height_ft": 60,
+    "affects": "all",
+    "includes_self": true,
+    "exclude_self": false,
+    "choose_targets": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_end_of_your_next_turn",
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "3bc2f3b0088d498757b5c98379a7f55ec4d235f7877842e65cf1dbd9b5fdbb11",
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Frozen Trajectory Seal (Reaction, 4 CP) (authority/bible/02_aspects_of_the_dao/36_ice.md:119).",
+    "Not typed in this row: Winter Palace Remembers the Intruder (authority/bible/02_aspects_of_the_dao/36_ice.md:120)."
+   ]
+  },
+  "tianxia.talent.ice.tactical_reactions_lattice_manipulation#heaven_sealing_ice_script": {
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "con",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:99",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f"
+  },
+  "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
+   "effects": [
+    {
+     "type": "movement",
+     "mode": "move",
+     "distance_ft": 30,
+     "no_opportunity_attacks": false,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:62",
+     "origin": "parser",
+     "deferred": true
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "on": "the check unless you have heard that voice for at least 1 minute or the creature is currently within 60 feet and speaking",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:62",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Create Figment"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "a creature acts on the sound as if it were real",
+    "effects": []
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "41007b5b6491a5bef5d60d309eea156e53ff882c864ab0aae07b353a04f16114"
+  },
+  "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:89",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Deception",
+       "Performance",
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth), charisma (deception), and charisma (performance) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth), Charisma (Deception), and Charisma (Performance) checks",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:89",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Illusion talents"
+    ],
+    "scope": "any_aspect_technique",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Illusion",
+    "precondition": "",
+    "add_range_ft": 30,
+    "effects": []
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "a7e197cf4d3c945181f8e2b8317314ccc050f36ccff1bcff2f3532e93c5e54bf"
+  },
+  "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp": {
+   "effects": [],
+   "options": [
+    {
+     "label": "Lightly Obscured",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
+       "origin": "model_v2",
+       "obscured": "light",
+       "inside": [
+        {
+         "id": "false_obstruction",
+         "who": "any",
+         "name": "False Obstruction",
+         "rule": {
+          "attacked_with_if_sight": "DISADVANTAGE"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Heavily Obscured (1 extra CP, 2 CP in total)",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
+       "origin": "model_v2",
+       "obscured": "heavy",
+       "inside": [
+        {
+         "id": "false_obstruction",
+         "who": "any",
+         "name": "False Obstruction",
+         "rule": {
+          "attacked_with_if_sight": "DISADVANTAGE"
+         }
+        }
+       ]
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "formula": "none",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61"
+      }
+     ]
+    },
+    {
+     "label": "Muffled (1 extra CP, 2 CP in total)",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
+       "origin": "model_v2",
+       "obscured": "light",
+       "inside": [
+        {
+         "id": "false_obstruction",
+         "who": "any",
+         "name": "False Obstruction",
+         "rule": {
+          "attacked_with_if_sight": "DISADVANTAGE"
+         }
+        },
+        {
+         "id": "false_obstruction_muffle",
+         "who": "any",
+         "name": "Muffled obstruction",
+         "rule": {
+          "cant_hear": true
+         },
+         "reading": "Creatures entirely inside the area are Deafened to sounds outside the area."
+        }
+       ]
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "formula": "none",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61"
+      }
+     ]
+    },
+    {
+     "label": "Muffled and speech prevented (2 extra CP, 3 CP in total)",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61",
+       "origin": "model_v2",
+       "obscured": "light",
+       "inside": [
+        {
+         "id": "false_obstruction",
+         "who": "any",
+         "name": "False Obstruction",
+         "rule": {
+          "attacked_with_if_sight": "DISADVANTAGE"
+         }
+        },
+        {
+         "id": "false_obstruction_muffle",
+         "who": "any",
+         "name": "Muffled obstruction",
+         "rule": {
+          "cant_hear": true
+         },
+         "reading": "Creatures entirely inside the area are Deafened to sounds outside the area."
+        },
+        {
+         "id": "false_obstruction_speech",
+         "who": "any",
+         "name": "Speech prevented",
+         "rule": {
+          "silenced": true
+         },
+         "reading": "Spells with verbal components and aspect talents requiring speech cannot be used while entirely inside the area."
+        }
+       ]
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "flat": 2,
+       "formula": "none",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:61"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 10,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "cb5bee473446f3b6140b90e79f3379cd55fede643b642949ad57d8b7dcce3410"
+  },
+  "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min": {
+   "effects": [],
+   "options": [
+    {
+     "label": "Blurred",
+     "effects": [
+      {
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls against the target",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59",
+       "origin": "model_v2"
+      }
+     ]
+    },
+    {
+     "label": "Invisible (1 CP)",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "ally",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "formula": "none",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
+      }
+     ]
+    },
+    {
+     "label": "Unending (1 CP)",
+     "effects": [
+      {
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls against the target",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "condition": "glamer_unending",
+       "applies_to": "ally",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "formula": "none",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
+      }
+     ]
+    },
+    {
+     "label": "Muffled (1 CP)",
+     "effects": [
+      {
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls against the target",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "condition": "glamer_muffled",
+       "applies_to": "ally",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "formula": "none",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:59"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One willing creature or object"
+   },
+   "text_sha256": "08a202aa4ad8e2364bfcad0b209e70764fd4c379935b4e71572efa552c0c1c32"
+  },
+  "TAL_ILLUSION_PHANTOM_STING": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:32",
+       "origin": "model",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "False Premise",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:32"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:32"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "451efc2690368007a7ad365f50c6a402dcf55a7e0f04a98bbeb46a1eb5e2af1c",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility": {
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "invisible",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:102",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "5b10b7e79c2bc03d2860a0d00ed1fd36db0f9fd4da1e8af604b321896c5ee8e4",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army": {
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "recipient_text": "When a hostile creature enters the area for the first time on a turn or starts its turn there, it makes a Wisdom saving throw.",
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "False Premise",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ],
+         "on_success": [],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Misdirection Response"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_round",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:97",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 30,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "61385b42958160ccd3bfa8a47993ec3fe5e6909640b9f58d875f18c414df7c20"
+  },
+  "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "int",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "if_not_marked",
+       "mark": "Impossible Premise immunity",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "False Premise",
+         "applies_to": "target",
+         "duration": {
+          "kind": "target_next_turn"
+         }
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Impossible Premise immunity",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Misdirection Response"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 7,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "special",
+    "amount": null,
+    "concentration": false,
+    "text": "Until the end of the target's next turn"
+   },
+   "target": {
+    "text": "One creature"
+   },
+   "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7"
+  },
+  "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex": {
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:112",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "wis",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:112",
+     "origin": "model_v2",
+     "on_fail": [],
+     "on_success": [],
+     "deferred": true
+    },
+    {
+     "type": "condition",
+     "condition": "illusion_sovereign",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:112"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Minor Illusion",
+     "Create Figment",
+     "Plant False Premise"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "62f0b960b81297352574b53522299802d037bdae86cfbfae395955be45964f8d",
+   "name": "Sovereign Illusion Incarnation *(Phantom Subterfuge Apex — Grounded)*"
+  },
+  "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "disadvantage",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the first Study check they make each round against your Illusion talents",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
+     "origin": "model_v2"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:121",
+     "origin": "model_v2",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "d2c62c7d4a946c03c37720db4c0bf8b24526b4ff0414d40cdcf6ce3f9b7f5b7d"
+  },
+  "tianxia.talent.illusion.high_tier_glamers_control#mirage": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "1 mile"
+   },
+   "area": {
+    "shape": "special",
+    "size_ft": null,
+    "text": "Up to one 1-mile cube"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 24,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "74bf70f72b26683b9270e5402b6168c00c5be058e8545320b40d83f0cd6778ce"
+  },
+  "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#phantom_prison": {
+   "text_sha256": "c47f9daecb07570dc8baa65620bdf933418870b4db7e1c9cc877227bbe528b5a",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "int",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "illusion_phantom_prison",
+       "pending_effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "One creature"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion": {
+   "text_sha256": "630dc7be61132d55e5beac6bc1b4ef176b3ad8cba698e6d7fd290e3598d1fa83",
+   "effects": [
+    {
+     "type": "figment_setup_pick",
+     "field": "permanent"
+    }
+   ],
+   "activation": {
+    "economy": "linked_modifier",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
+   "text_sha256": "e9937c444690b56626a80d872657a642ecd880d21ca3cd0ef0806a4bf05d5980",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "False Premise",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature within 60 feet succeeds on a Wisdom (Perception), Wisdom (Insight), or Intelligence (Investigation) check",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

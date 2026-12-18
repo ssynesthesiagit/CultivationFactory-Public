@@ -23,7 +23,7 @@ def fixture(tmp_path, monkeypatch, *, feature=TEMPERED, primary="Stamina"):
     defender["actor_template"].update(display_name="Defender", initiative_bonus=-1000, maximum_hp=500)
     defender.pop("bundle_sha256", None)
     defender["bundle_sha256"] = canonical_sha256(defender)
-    attacker = bundle(["tianxia.talent.ink.scripture_prison"], actor_id=FOE, dc=14)
+    attacker = bundle(["tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#scripture_prison"], actor_id=FOE, dc=14)
     attacker["actor_template"].update(display_name="Ink caster", initiative_bonus=1000, maximum_hp=500)
     attacker.pop("bundle_sha256", None)
     attacker["bundle_sha256"] = canonical_sha256(attacker)
@@ -55,19 +55,18 @@ def act(combat, table, mid, cid, answers=(), *, auto=False):
     return table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, list(answers))
 
 
-# F12 finding 6: the printed "It does not stack with saving-throw proficiency from another source." is not enforced
-# (the bonus lands on a total that already carries proficiency), so it must stay a line the table shows the owner.
-# This guard reads the same _gm_lines surface the owner sees and does not touch the removed in-fight pick.
+# Body Refining's choices and proficiency restriction are now enforced by the table;
+# Qi Cultivation's remaining build-pick riders still need to be visible.
 def test_additional_discipline_choice_is_described_as_a_build_pick():
     from tests.test_auto3_foundations import _gm_lines, NASCENT_SOUL
 
     for feature in (TEMPERED, CULTIVATED, NASCENT_SOUL):
         lines = _gm_lines(feature)
         assert not any("not asked for yet" in line or "first time it matters" in line for line in lines)
-        assert any("recorded on your character sheet" in line for line in lines)
+        if feature == NASCENT_SOUL:
+            assert any("recorded on your character sheet" in line for line in lines)
 
-
-def test_proficiency_limitation_remains_visible():
-    from tests.test_auto3_foundations import _gm_lines
-
-    assert any("does not stack" in line and "proficiency" in line for line in _gm_lines(TEMPERED))
+    from combat.typed_reactions import rules as block_rules
+    block = block_rules()["features"][TEMPERED]
+    assert block["choose_one"]
+    assert "tianxia.path.body_refining.feature.indomitable_body" in block["pick_sources"]

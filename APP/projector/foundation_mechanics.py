@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 from app.core import FoundryError, canonical_json
-from non_sphere_authority.foundation_mechanics import (
+from non_aspect_authority.foundation_mechanics import (
     initial_foundation_mechanics_for_record, installed_foundation_state,
 )
 
@@ -15,7 +15,7 @@ def validate_initial_foundation_mechanics(record, events):
         raise FoundryError("PROJECTION_FOUNDATION_MECHANICS_INVALID", "Initial Foundation mechanics require exact source and causal installation evidence.", details={"record_id": record.get("record_id"), "reason": reason}, status_code=409)
 
     if authority.get("initial_foundation_mechanics") is None:
-        from non_sphere_authority.foundation_mechanics import FOUNDATION_MECHANICS_PACK_VERSION
+        from non_aspect_authority.foundation_mechanics import FOUNDATION_MECHANICS_PACK_VERSION
         if (record.get("content_binding") or {}).get("pack_version") == FOUNDATION_MECHANICS_PACK_VERSION:
             invalid("missing_installed_authority")
         if any(((event.get("advancement") or {}).get("calculation") or {}).get("outputs", {}).get("initial_foundation_mechanics") is not None for event in acquisitions):
@@ -43,7 +43,8 @@ def validate_initial_foundation_mechanics(record, events):
         invalid("installed_state_differs_from_source")
     # Validate the source contribution in the real calculator's outputs;
     # never calculate an alternate character total for the sheet.
-    from stage2.service import _formula_value, _pb
+    from proficiency_bonus import proficiency_bonus
+    from stage2.service import _formula_value
     # A build-state pool may rise only as far as its maximum rose in the same
     # event (level advance, Method/Foundation/equipment modifier); any larger
     # rise is a refill, which no source may grant.
@@ -56,7 +57,7 @@ def validate_initial_foundation_mechanics(record, events):
             for resource_id, resource in resources_after.items():
                 previous_maximum[resource_id] = int(resource.get("maximum", 0))
             continue
-        context = {"pb": _pb(advancement["target_cl"])}
+        context = {"pb": proficiency_bonus(advancement["target_cl"])}
         hp = output.get("hp_after")
         if hp is not None:
             expected = sum(_formula_value(modifier["formula"], context)[0] for modifier in mechanics["hp_maximum_modifiers"])

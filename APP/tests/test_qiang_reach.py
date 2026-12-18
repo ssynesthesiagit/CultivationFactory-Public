@@ -8,7 +8,7 @@ from tests.h1_support import ROOT, ME, FOE, sheet
 
 QIANG = "tianxia.mortal.weapon.qiang"
 TALENTS = ["TAL_BERSERKER_BATTER", "TAL_BERSERKER_ADVANCING_CARNAGE",
-           "TAL_SPEAR_PINNING_STRIKE"]
+           "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus"]
 
 
 def fight(tmp_path, *, distance=10, spare=False, weapon=QIANG):
@@ -56,10 +56,10 @@ def assert_no_silent_refusals(state):
 
 
 @pytest.mark.parametrize("distance", [10, 15])
-def test_qiang_pin_trip_and_batter_use_ten_foot_reach_after_commit_and_cold_reload(tmp_path, distance):
+def test_qiang_pin_and_trip_use_ten_foot_reach_after_commit_and_cold_reload(tmp_path, distance):
     combat, table, mid = fight(tmp_path, distance=distance)
     source = weapon_id(combat, mid)
-    from combat.ext.hand_occupancy import weapon_grips
+    from combat.carry import weapon_grips
     engine = combat._load_session(mid).engine
     assert weapon_grips(engine, engine.state.actors[ME]) == {source: 1}
     # A harmless free grip change is a real table commit, not an in-memory edit.
@@ -71,7 +71,9 @@ def test_qiang_pin_trip_and_batter_use_ten_foot_reach_after_commit_and_cold_relo
     cold = CombatService(ROOT, tmp_path)
     state = TabletopService(cold, tmp_path).state(mid)
     groups = {g["source_definition_id"]: g for g in state["menu"]["actions"]}
-    for suffix in ("", "#pin", "#trip", ".batter"):
+    # No ".batter" here: per-weapon Batter actions were a stripped add-on (STRIPALL accepted
+    # debt); the ".batter" docket-maneuver variant's builder and effect live in reference/addons.
+    for suffix in ("", "#pin", "#trip"):
         key = source + suffix
         if distance == 10:
             assert key in groups, (key, state["unavailable_reasons"].get("act:" + key))
@@ -86,7 +88,7 @@ def test_qiang_pin_trip_and_batter_use_ten_foot_reach_after_commit_and_cold_relo
 
 
 def test_two_readied_weapons_explain_the_second_hand_and_stowing_fixes_it(tmp_path):
-    from combat.ext.hand_occupancy import weapon_grips
+    from combat.carry import weapon_grips
     combat, table, mid = fight(tmp_path, spare=True)
     source = weapon_id(combat, mid)
     engine = combat._load_session(mid).engine
@@ -101,7 +103,7 @@ def test_two_readied_weapons_explain_the_second_hand_and_stowing_fixes_it(tmp_pa
     assert weapon_grips(engine, engine.state.actors[ME]).get(source) == 1
     cold = CombatService(ROOT, tmp_path)
     state = TabletopService(cold, tmp_path).state(mid)
-    for suffix in ("", "#pin", "#trip", ".batter"):
+    for suffix in ("", "#pin", "#trip"):
         reason = state["unavailable_reasons"]["act:" + source + suffix]
         assert "2 hands" in reason and "only 1" in reason and "Gun (Staff)" in reason
         assert "Stow or drop" in reason
@@ -113,7 +115,7 @@ def test_two_readied_weapons_explain_the_second_hand_and_stowing_fixes_it(tmp_pa
     cold = CombatService(ROOT, tmp_path)
     reloaded = TabletopService(cold, tmp_path).state(mid)
     offered = {g["source_definition_id"] for g in reloaded["menu"]["actions"]}
-    assert all(source + suffix in offered for suffix in ("", "#pin", "#trip", ".batter"))
+    assert all(source + suffix in offered for suffix in ("", "#pin", "#trip"))
     assert_no_silent_refusals(reloaded)
 
 

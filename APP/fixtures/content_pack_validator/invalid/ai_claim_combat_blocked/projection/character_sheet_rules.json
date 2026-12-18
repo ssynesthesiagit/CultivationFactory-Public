@@ -3,10 +3,10 @@
   "rules": [
     {
       "display_fields": {
-        "section": "Apvcmhb",
+        "section": "Aspects",
         "summary": "Fixture Fire"
       },
-      "record_id": "tianxia.sphere.fire.fixture",
+      "record_id": "tianxia.aspect.fire.fixture",
       "rule_id": "tianxia.sheet.fire.fixture",
       "rule_version": "1.0.0",
       "source_binding": {

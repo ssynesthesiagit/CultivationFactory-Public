@@ -1,0 +1,154 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.blacksmith.quench_in_breath_quench": {
+   "text_sha256": "e51eebc041190660c8db0352e7216069bcda1aa67cbce6cba7a8e20934defdf2",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "fire",
+      "cold",
+      "lightning",
+      "acid"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "fire",
+      "cold",
+      "lightning",
+      "acid"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the next Fire, Cold, Lightning, or Acid damage you take",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Forge Mark",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:67"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you spend a Forge Mark on a workpiece you hold, wear, or touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
+   "text_sha256": "2d0a43d82a9505fae4858a473068a644ef92458708f3d72fc9b519a65a443481",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
+      "origin": "model_v2"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
+     "flat": -1,
+     "formula": "none",
+     "on": "",
+     "type": "spend_resource"
+    },
+    {
+     "ability": "int",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "on": "",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you or an ally within 30 feet rolls damage with a weapon, tool, object, or construct attack involving a workpiece bearing your Forge Mark"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

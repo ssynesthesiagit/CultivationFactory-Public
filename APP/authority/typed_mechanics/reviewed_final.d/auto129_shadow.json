@@ -1,0 +1,141 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "AUTO129 Shadow review, corrected by AUTO129r1f1 2026-10-07. The common Resistance uses a lasting typed condition instead of a bare resistance row, which the damage-reaction handler consumes as immediate damage reduction. Existing standard_conditions reads its defenses; no core seam is added. The whole Shadowed-Space move option is explicitly GM-resolved, including its cost and common benefits, because the table lacks a visible Shadowed-Space destination contract. The empty effects prevent compiling an unsafe automated reaction for that option.",
+ "mechanics": {
+  "TAL_SHADOW_SHADOW_THAT_OUTLIVES_THE_BODY": {
+   "text_sha256": "c8a9fa61c19671144c1467bbe318baea4dc4e64446275b8069754eee2cded427",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You would drop to 0 HP, fail a saving throw, or be struck by a critical hit",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "ability": "none",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 90,
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+     "origin": "reviewed"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "ability": "none",
+     "condition": "invisible",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_your_next_turn",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+     "origin": "reviewed"
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "ability": "none",
+       "condition": "none",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ],
+       "distance_ft": 0,
+       "duration": "instant",
+       "flat": 0,
+       "formula": "none",
+       "dice": {
+        "count": 12,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null,
+        "count_formula": null
+       },
+       "on": "",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+       "origin": "reviewed"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+     "origin": "reviewed"
+    }
+   ],
+   "options": [
+    {
+     "label": "Drop to 50 HP instead of 0 HP",
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "self",
+       "keep": 50,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+       "origin": "model_options"
+      }
+     ]
+    },
+    {
+     "label": "Turn the failed saving throw into a success",
+     "effects": [
+      {
+       "type": "set_outcome",
+       "outcome": "success",
+       "applies_to": "self",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+       "origin": "model_options"
+      }
+     ]
+    },
+    {
+     "label": "Negate the Critical Hit completely (taking 0 damage from the triggering blow)",
+     "effects": [
+      {
+       "type": "negate_attack",
+       "applies_to": "self",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
+       "origin": "model_options"
+      }
+     ]
+    }
+   ],
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 14,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_week",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  }
+ }
+}

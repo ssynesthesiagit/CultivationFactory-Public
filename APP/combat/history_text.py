@@ -180,7 +180,7 @@ def rider_text(payload: dict[str, Any], actor: str, source: str, targets: str) -
     line that names no effect tells the GM nothing, so the caller drops the row
     instead of printing an empty one.
     """
-    from .player_text import display_text, explain_cp, log_plain
+    from .display_text import display_text, log_plain
 
     text = str(payload.get("rider_display_text", payload.get("rider")) or "")
     # Preserve the legacy "reminder / copied card" boundary before resolving a
@@ -222,7 +222,6 @@ def rider_text(payload: dict[str, Any], actor: str, source: str, targets: str) -
         clause = " ".join(part.strip(" ,/") for part in kept).strip(" ;,/")
         clause = re.sub(r"\bRule reminder:\s*", "", clause)
         if clause:
-            clause = explain_cp(clause)
             reminders.append(clause.rstrip(". ") + ".")
     reminder = " ".join(dict.fromkeys(reminders))
     # No length cutoff: a long reminder is usually several short rules, and dropping
@@ -248,8 +247,8 @@ def expiry_text(name: Any, actor_names: dict[str, str], source_actor: str, holde
     token = str(name or "")
     fixed = {
         "END_OF_CURRENT_TURN": "until this turn ends",
-        "START_OF_SELF_NEXT_TURN": "until the source or affected creature next starts a turn",
-        "START_OF_TARGET_NEXT_TURN": "until the source or affected creature next starts a turn",
+        "START_OF_SELF_NEXT_TURN": f"until {holder}'s next turn starts",
+        "START_OF_TARGET_NEXT_TURN": f"until {holder}'s next turn starts",
         "START_OF_SOURCE_NEXT_TURN": f"until {source_actor}'s next turn starts",
         "END_OF_HOLDER_NEXT_TURN": f"until {holder}'s next turn ends",
         "START_OF_MARKER_NEXT_TURN": f"until {source_actor}'s next turn starts",
@@ -350,6 +349,9 @@ effect on the character; those rows stay in raw events, outside the visible log.
     if field.startswith("typed_") or field == "suppressed_condition":
         return None
     label = _FIELDS.get(field)
+    movement = payload.get("movement_mode")
+    if field in {"speed_ft", "speed_halved"} and movement in {"walk", "fly", "climb", "swim", "burrow"}:
+        label = {"walk": "Walking", "fly": "Flying", "climb": "Climbing", "swim": "Swimming", "burrow": "Burrowing"}[movement] + " Speed"
     value = payload.get("value")
     operation = payload.get("operation")
     if label is None:
@@ -368,17 +370,17 @@ effect on the character; those rows stay in raw events, outside the visible log.
                  "attack_mode_vs": "their next attack roll",
                  "attack_roll": "their next attack roll"}.get(field, label)
     if field == "speed_halved":
-        effect = "Speed halved"
+        effect = f"{label} halved"
     elif operation in ("ADVANTAGE", "DISADVANTAGE"):
         effect = f"{operation.lower()} on {label}"
     elif field == "speed_multiplier":
         effect = f"Speed multiplied by {value}" if isinstance(value, int) else "Speed multiplier not described in this record"
-    elif field == "healing_reduction" and str(value).removeprefix("next:") in ("half", "none"):
+    elif field == "healing_reduction" and str(value).removeprefix("next:").removesuffix(":temp_hp") in ("half", "none"):
         once = "next healing" if str(value).startswith("next:") else "healing received"
-        effect = f"{once} {'halved' if str(value).endswith('half') else 'prevented'}"
-    elif field == "healing_reduction" and re.fullmatch(r"(?:next:)?minus:\d+", str(value)):
+        effect = f"{once} {'halved' if str(value).removesuffix(':temp_hp').endswith('half') else 'prevented'}"
+    elif field == "healing_reduction" and re.fullmatch(r"(?:next:)?minus:\d+(?::temp_hp)?", str(value)):
         once = "next healing" if str(value).startswith("next:") else "healing received"
-        effect = f"{once} reduced by {str(value).rsplit(':', 1)[-1]} hit points"
+        effect = f"{once} reduced by {re.search(r'minus:(\d+)', str(value)).group(1)} hit points"
     elif field == "attack_mode_vs" and re.fullmatch(r"(?:ADVANTAGE|DISADVANTAGE):.+", str(value)):
         mode, _, target = str(value).partition(":")
         rolls = "their next attack roll" if payload.get("applies_to") == "NEXT_ATTACK" else "attack rolls"

@@ -5,11 +5,11 @@ import zipfile
 import pytest
 
 from combat import ext
-from combat.ext import life_state
+from combat import life_state
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.h1_support import sheet, ROOT
-from tests.test_lock2_persistence import act
+from tests.table_menu_support import act
 
 PROJECTS = {"left": "11111111", "ally": "22222222", "right": "33333333"}
 LEFT, ALLY, RIGHT = [FACTORY_ACTOR_PREFIX + PROJECTS[name] for name in ("left", "ally", "right")]
@@ -59,9 +59,9 @@ def on_hold(monkeypatch, callback):
 
 @pytest.mark.parametrize("minute_gate,window", [(False, 1), (True, 10)])
 def test_lingering_soul_commits_and_reloads_through_table(monkeypatch, tmp_path, minute_gate, window):
-    talents = ["tianxia.talent.life.one_breath_resuscitation", "TAL_BERSERKER_DEATHLESS"]
+    talents = ["tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation", "TAL_BERSERKER_DEATHLESS"]
     if minute_gate:
-        talents.append("tianxia.talent.life.minute_gate_resuscitation")
+        talents.append("tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#minute_gate_resuscitation")
     combat, table, mid = table_fight(tmp_path, talents)
     def kill(engine):
         target = engine.state.actors[ALLY]
@@ -98,8 +98,48 @@ def test_spear_infusion_waits_for_a_weapon_hit_and_scales(monkeypatch, tmp_path,
     from combat import typed_executor
     from tests.h1_support import script
     from tests.test_auto_martial import SPEAR_KIT
-    source = "TAL_SPEAR_SPEAR_LIGHT_INFUSION"
+    source = "tianxia.talent.spear.charges_nets_spear_light#spear_light_infusion"
     combat, table, mid = table_fight(tmp_path, [source], cl=cl, kit=SPEAR_KIT)
+    result = answer_action(table, mid, source)
+    engine = CombatService(ROOT, tmp_path)._load_session(mid).engine
+    assert engine.state.actors[LEFT].current_hp == 60
+    assert not any(e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith(source) for e in engine.events)
+    assert any(m.target_field == "typed_on_hit" for m in engine.state.actors[LEFT].modifiers.values())
+    def hit_twice(engine):
+        actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]
+        bound = next(m.value.rsplit("|", 1)[-1] for m in actor.modifiers.values() if m.target_field == "typed_on_hit")
+        action = next(a for a in engine.action_catalog.values() if a.owner_id == LEFT and a.source_definition_id == bound)
+        typed = action.parameters["typed"]
+        ctx = typed_executor.Context(engine, actor, action, engine._active_intent, typed, [target], target, {})
+        # A different hit kind must neither receive nor consume the infusion.
+        script(engine, [19, *([1] * 20)])
+        typed_executor.block_attack(ctx, {"type": "attack", "attack_kind": "unarmed", "count": 1,
+                                         "on_hit": [{"type": "damage", "dice": {"count": 1, "sides": 4},
+                                                     "damage_types": ["bludgeoning"]}]})
+        assert not any(e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith(source)
+                       for e in engine.events)
+        # Each attack hits without crit; every damage die rolls 1.
+        script(engine, [19, *([1] * 20)])
+        typed_executor.block_attack(ctx, {"type": "attack", "attack_kind": "weapon", "count": 1,
+                                         "on_hit": [{"type": "damage", "weapon_damage": True}]})
+        script(engine, [19, *([1] * 20)])
+        typed_executor.block_attack(ctx, {"type": "attack", "attack_kind": "weapon", "count": 1,
+                                         "on_hit": [{"type": "damage", "weapon_damage": True}]})
+    on_hold(monkeypatch, hit_twice)
+    assert answer_action(table, mid, HOLD)["status"] == "COMMITTED"
+    loaded = CombatService(ROOT, tmp_path)._load_session(mid)
+    damage = [e for e in loaded.engine.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith(source)]
+    assert len(damage) == 1 and damage[0].target_ids == (RIGHT,) and damage[0].payload["hp_damage"] == count
+    assert loaded.mechanical.replay()["status"] == "PASS"
+
+
+@pytest.mark.parametrize("cl,count", [(5, 1), (11, 2), (17, 3)])
+def test_sword_qi_infusion_waits_for_a_sword_hit_and_scales(monkeypatch, tmp_path, cl, count):
+    from combat import typed_executor
+    from tests.h1_support import script
+    source = "tianxia.talent.sword.sword_qi_infusion_sword_qi_bonus_action_conc_1_min_1_cp"
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.jian", "name": "Jian", "quantity": 1}]}}
+    combat, table, mid = table_fight(tmp_path, [source], cl=cl, kit=kit)
     result = answer_action(table, mid, source)
     engine = CombatService(ROOT, tmp_path)._load_session(mid).engine
     assert engine.state.actors[LEFT].current_hp == 60
@@ -139,7 +179,7 @@ def test_inactive_infusion_does_not_change_weapon_hits(monkeypatch, tmp_path, ow
     from tests.h1_support import script
     from tests.test_auto_martial import SPEAR_KIT
 
-    source = "TAL_SPEAR_SPEAR_LIGHT_INFUSION"
+    source = "tianxia.talent.spear.charges_nets_spear_light#spear_light_infusion"
     combat, table, mid = table_fight(tmp_path, [source] if owns_infusion else [], cl=11, kit=SPEAR_KIT)
     def hit(engine):
         actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]

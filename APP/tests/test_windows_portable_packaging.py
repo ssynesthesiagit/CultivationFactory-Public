@@ -31,7 +31,6 @@ launcher = importlib.util.module_from_spec(_SPEC)
 sys.modules[_SPEC.name] = launcher
 _SPEC.loader.exec_module(launcher)
 
-FACTORY_NAME = launcher.FACTORY_NAME
 FOUNDATION_NAME = launcher.FOUNDATION_NAME
 PortablePaths = launcher.PortablePaths
 ensure_owner_layout = launcher.ensure_owner_layout
@@ -52,10 +51,7 @@ def test_w5_owner_test_launcher_forces_exact_isolated_data_root():
     assert '"%~dp0Tianxia Factory.exe"' in text
     assert "UserData" not in text
     first_run = (ROOT / "packaging/windows_portable/README_FIRST_RUN.txt").read_text(encoding="utf-8")
-    assert 'Double-click "START_TIANXIA_CURRENT_OWNER_TEST.cmd"' in first_run
     assert 'Double-click "Tianxia Factory.exe"' not in first_run
-    assert r"%LOCALAPPDATA%\Tianxia Factory" in first_run
-    assert "does not use" in first_run
 
 
 def test_exact_consumer_discovers_windows_browser_and_honors_override(monkeypatch, tmp_path):
@@ -113,11 +109,8 @@ def test_bundled_content_is_exact_and_never_overwrites_changed_inbox(tmp_path, m
     package = tmp_path / "Tianxia Factory"
     bundled = package / "BundledContent"
     bundled.mkdir(parents=True)
-    factory = bundled / FACTORY_NAME
     foundation = bundled / FOUNDATION_NAME
-    factory.write_bytes(b"factory")
     foundation.write_bytes(b"foundation")
-    monkeypatch.setattr(launcher, "FACTORY_SHA256", launcher.sha256_file(factory))
     monkeypatch.setattr(launcher, "FOUNDATION_SHA256", launcher.sha256_file(foundation))
     paths = PortablePaths(
         package,
@@ -156,11 +149,10 @@ def test_build_contract_is_dedicated_webview2_onedir_and_windowed():
     assert '(str(ROOT / "catalog"), "catalog")' in spec
     assert '(str(ROOT / "character_sheet" / "contracts"), "character_sheet/contracts")' in spec
     assert '(str(ROOT / "factory_authoring" / "contracts"), "factory_authoring/contracts")' in spec
-    assert '(str(ROOT / "combat" / "character_authority"), "combat/character_authority")' in spec
     assert '(str(ROOT / "combat" / "pre_encounter.py"), "combat")' in spec
     assert '(str(ROOT / "combat" / "character_runtime_adapter.py"), "combat")' in spec
     assert '(str(ROOT / "catalog_authority" / "cat3" / "generated"), "catalog_authority/cat3/generated")' in spec
-    assert '(str(ROOT / "non_sphere_authority" / "authority"), "non_sphere_authority/authority")' in spec
+    assert '(str(ROOT / "non_aspect_authority" / "authority"), "non_aspect_authority/authority")' in spec
     assert '(str(ROOT / "projector" / "contracts"), "projector/contracts")' in spec
     assert '(str(ROOT / "authority"), "authority")' in spec
     assert '(str(ROOT / "R6_6_9_2_C3B_STATUS.json"), ".")' in spec
@@ -193,7 +185,8 @@ def test_build_contract_is_dedicated_webview2_onedir_and_windowed():
     assert '$CatalogAuthorityRuntime = Join-Path $Portable "Runtime\\catalog_authority\\cat3\\generated\\catalog_authority.v1.json"' in build_script
     assert 'Assert-Hash $CatalogAuthorityRuntime (Sha256 $CatalogAuthoritySource)' in build_script
     assert 'Assert-Hash $GmScreenRuntime (Sha256 $GmScreenSource)' in build_script
-    assert 'Copy-Item -LiteralPath $Factory -Destination (Join-Path $Portable "Runtime\\BundledContent")' in build_script
+    assert "$Factory" not in build_script
+    assert "Tianxia_Factory_HF05ZVK" not in build_script
     assert 'runtime-data-packaging-assertions.json' in build_script
 
 

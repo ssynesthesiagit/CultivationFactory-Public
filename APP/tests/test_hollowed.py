@@ -1,4 +1,4 @@
-"""Hollowed (Void, Sphere Compendium): no CP/Stamina regain, no Temporary HP, no ordinary Invisible, for as long as it lasts
+"""Hollowed (Void, Aspect Compendium): no CP/Stamina regain, no Temporary HP, no ordinary Invisible, for as long as it lasts
 (owner 2026-09-29: it showed "No automatic effect")."""
 
 from combat import typed_executor

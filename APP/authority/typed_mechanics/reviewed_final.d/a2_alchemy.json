@@ -1,0 +1,86 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill": {
+   "text_sha256": "26316b35ffc6df9a786eb92be6ec6e6372429d1e15471696d3cd2a88c37a9224",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "poisoned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw it makes against poison before it finishes a short rest"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the next saving throw it makes against poison before it finishes a Short Rest",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:60",
+     "origin": "model_v2",
+     "expires_on": "UNTIL_REMOVED"
+    },
+    {
+     "type": "repeat_save",
+     "applies_to": "self",
+     "conditions": [
+      "poisoned"
+     ],
+     "count": "1",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:60"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "insight.medicine-saint": {
+   "text_sha256": "1ad1a268150f0603f7bbd792baf8aa8015a4276c344ca3019f94fa6d1d5333d4",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "medicine_saint_administration",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:144"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

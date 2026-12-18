@@ -14,7 +14,9 @@ from pathlib import Path
 from combat import factory_compiler, reaction_triggers
 
 DEFENSE = "SHIELD_BASE_ACTIVE_DEFENSE"
-TRIGGER = "A creature you are aware of makes an attack roll against you"
+# Synthetic trigger wording (not the printed record's): classification here runs through
+# the synthetic trigger reading below, never through printed prose.
+TRIGGER = "An attack roll is made against you"
 
 
 def fixture_authority(authority):
@@ -22,7 +24,7 @@ def fixture_authority(authority):
     result = copy.deepcopy(authority)
     mechanic = result["mechanics"][DEFENSE]
     mechanic.update(mechanic_id=DEFENSE, name="Active Defense", kind="base_ability",
-                    sphere_id="tianxia.sphere.shield",
+                    aspect_id="tianxia.aspect.shield",
                     activation={"economy": "reaction", "trigger": TRIGGER,
                                 "requirement": "Wielding a Shield"},
                     cost=[], duration={"kind": "instant"}, riders=[], options=[])

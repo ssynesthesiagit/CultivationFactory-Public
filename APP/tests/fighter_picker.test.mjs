@@ -14,12 +14,12 @@ import {
 
 const ROWS = [
   {project_id: "a", display_name: "Lin Qiao", cultivation_level: 5, path: "Qi Cultivation", subpath: "Cinder Heart Cultivator",
-    spheres: ["Fire", "Scoundrel"], edited_at: "2026-09-01T10:00:00Z"},
+    aspects: ["Fire", "Scoundrel"], edited_at: "2026-09-01T10:00:00Z"},
   {project_id: "b", display_name: "Bai Yún", cultivation_level: 9, path: "Body Cultivation", subpath: null,
-    spheres: ["Iron Fist"], edited_at: "2026-10-02T08:00:00Z"},
+    aspects: ["Iron Fist"], edited_at: "2026-10-02T08:00:00Z"},
   {project_id: "c", display_name: "Chen Lan", cultivation_level: 3, path: "Qi Cultivation", subpath: "Storm Caller",
-    spheres: ["Lightning"], edited_at: null},
-  {project_id: "d", display_name: "Ash Wei", cultivation_level: null, path: null, spheres: []},
+    aspects: ["Lightning"], edited_at: null},
+  {project_id: "d", display_name: "Ash Wei", cultivation_level: null, path: null, aspects: []},
 ];
 test('every Path is searchable and filterable, with legacy rows unchanged', () => {
   const multi = {...ROWS[0], paths: ['Qi Cultivation', 'Body Refining', 'Soul Cultivation']};
@@ -79,7 +79,7 @@ test("recency: the latest of the character's own edit and the fights it played; 
 
 test("sorting and searching 150 characters stays quick", () => {
   const many = Array.from({length: 150}, (_, index) => ({project_id: `p${index}`, display_name: `Hero ${index}`,
-    cultivation_level: index % 20 + 1, path: index % 2 ? "Qi Cultivation" : "Body Cultivation", spheres: ["Fire", "Water"],
+    cultivation_level: index % 20 + 1, path: index % 2 ? "Qi Cultivation" : "Body Cultivation", aspects: ["Fire", "Water"],
     edited_at: `2026-09-${String(index % 28 + 1).padStart(2, "0")}T00:00:00Z`}));
   const started = performance.now();
   for (let round = 0; round < 50; round++) sortCharacters(filterCharacters(many, {query: "hero 1"}), "recent", recencyIndex(many, FIGHTS));

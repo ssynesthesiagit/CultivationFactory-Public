@@ -1,6 +1,6 @@
 """Foundation automation lane AUTO3: the printed Path/Foundation features that reached the most fielded fighters.
 
-Scope: Foundation features (Path, Subpath, Tradition and Foundation features -- the typed mechanics with no Sphere,
+Scope: Foundation features (Path, Subpath, Tradition and Foundation features -- the typed mechanics with no Aspect,
 the "?" row of docs/plans/TYPED_MECHANICS_COVERAGE_R1.md).
 
 Choice tests execute compiled actions in the engine. Scaling, resistance, damage-soak
@@ -113,8 +113,11 @@ def test_the_table_no_longer_asks_the_owner_to_adjudicate_what_it_already_does()
               "nascent_soul": 5, "qi_technique_potency": 3}
     now = {key.split(".")[-1]: len(_gm_lines(key)) for key in
            (TEMPERED, CULTIVATED, BODY_TEMPERING, EXTRA_ATTACK, STAMINA_GUARD, NASCENT_SOUL, POTENCY)}
-    # Unproved execution claims and the proficiency restriction remain visible.
-    assert now == {"tempered_response": 2, "cultivated_response": 1, "body_tempering": 3, "extra_attack": 1,
+    # Tempered Response's proficiency restriction and both Defensive Discipline picks are enforced by
+    # code (unless_proficient in the save path; recorded build choices in
+    # rules/feature_build_choices.json), so no GM lines remain for either; other unproved execution
+    # claims stay visible.
+    assert now == {"tempered_response": 0, "cultivated_response": 0, "body_tempering": 2, "extra_attack": 1,
                    "stamina_guard": 6, "nascent_soul": 5, "qi_technique_potency": 1}
 
 
@@ -138,16 +141,101 @@ def test_stamina_guard_reduces_by_a_ten_sided_die_for_each_point_up_to_the_profi
     assert row["block"] == "damage_soak"
     assert row["max_spend"] == 4 and row["die"] == 10  # the printed Proficiency Bonus and 1d10
     assert row["resource_id"] == "resource:core.stamina"
+    # ENGPUSH410: the sealed typed record carries the printed Reaction trigger and the
+    # variable Stamina cost (minimum 1, up to Proficiency Bonus, 1d10 per point) itself.
+    record = _mechanic(STAMINA_GUARD)
+    assert record["activation"]["economy"] == "reaction"
+    assert record["activation"]["trigger"] == "Damage is first applied to you."
+    part = record["cost"][0][0]
+    assert part["resource"] == "stamina" and part["amount"] == 1
+    assert part["amount_max_formula"] == "pb" and part["per_unit"] == {"count": 1, "sides": 10}
 
 
 def test_body_tempering_resists_only_nonmagical_bludgeoning_piercing_and_slashing():
-    """The compiled mundane_only flag expresses the restriction; its rider stays until runtime proof is supplied."""
+    """The compiled mundane_only flag expresses the restriction on the real bundle."""
     from tests.h1_support import bundle
 
     row = next(row for row in bundle([BODY_TEMPERING], actor_id=ME, cl=10)["typed_passives"]
                if row.get("block") == "resistance")
     assert sorted(row["damage_types"]) == ["BLUDGEONING", "PIERCING", "SLASHING"]
     assert row["mundane_only"] is True
+
+
+def test_body_tempering_in_play_halves_mundane_slashing_but_not_cultivation_slashing():
+    """ENGPUSH16: Body Tempering does not resist cultivation-powered damage.
+
+    The compiled-flag check above cannot show the flag reaching a fight, and the
+    synthetic passive row in test_typed_executor's parry test cannot show the real
+    feature_blocks row surviving compilation into an engine. Here ME owns the real
+    feature, so typed_passive_rows comes from the shipped bundle: the same 10
+    slashing damage is halved from a mundane weapon packet and taken in full from
+    a cultivation technique packet (no mundane flag), as printed.
+    """
+    from types import SimpleNamespace
+
+    from combat import typed_reactions
+
+    engine = duel([BODY_TEMPERING], primary="Stamina", cl=10, seed="ENGPUSH16")
+    me = engine.state.actors[ME]
+    foe = engine.state.actors[AN]
+    engine.action_catalog["src.blade"] = SimpleNamespace(parameters={"typed": {
+        "effects": [{"type": "attack", "attack_kind": "weapon"}], "range_ft": None, "mundane": True}})
+    engine.action_catalog["src.palm"] = SimpleNamespace(parameters={"typed": {
+        "effects": [{"type": "save"}]}})
+    assert typed_reactions.resists(engine, me, "SLASHING", "src.blade")
+    assert not typed_reactions.resists(engine, me, "SLASHING", "src.palm")
+    assert not typed_reactions.resists(engine, me, "FIRE", "src.blade")
+
+    hp = me.current_hp
+    engine._commit_damage(me, 10, "SLASHING", "src.blade", foe.entity_id, None, reaction_depth=0)
+    assert hp - me.current_hp == 5
+    hp = me.current_hp
+    engine._commit_damage(me, 10, "SLASHING", "src.palm", foe.entity_id, None, reaction_depth=0)
+    assert hp - me.current_hp == 10
+
+
+def test_body_tempering_resists_a_real_fall_the_printed_feature_names():
+    """ENGPUSH16F1: a fall is mundane physical harm, so Body Tempering answers it.
+
+    The printed feature names mundane falling damage, but the fall commits from the system's own
+    id with no action packet behind it, so the defence reader saw no mundane flag and let the
+    whole packet through. Here ME really falls 10 ft while owning the feature: the scripted 1d6
+    rolls 5, and Body Tempering halves the landing to 2 HP lost.
+    """
+    from combat import falling
+    from combat.gate2_runtime_models import Position
+
+    engine = duel([BODY_TEMPERING], primary="Stamina", cl=10, seed="ENGPUSH16F1")
+    me = engine.state.actors[ME]
+    script(engine, [5])
+    hp = me.current_hp
+    me.position = Position(x=me.position.x, y=me.position.y, z=2)  # 10 ft up
+    falling.settle(engine)
+    assert me.position.z == 0
+    assert hp - me.current_hp == 2
+
+
+def test_iron_shirt_practice_does_not_reduce_a_fall():
+    """ENGPUSH16F2: Iron Shirt Practice answers attacks only, never a fall.
+
+    The printed talent reduces the chosen type "when it is dealt by a nonmagical weapon,
+    natural weapon, or Unarmed Strike", but its defence row carried no attacks_only gate,
+    so once falls counted as mundane the row also shaved PB off falling Bludgeoning. Here
+    ME holds Martial Focus and really falls 10 ft: the scripted 1d6 rolls 5 and all 5 land.
+    """
+    from combat import falling
+    from combat.gate2_runtime_models import Position
+
+    engine = duel(["tianxia.talent.iron_fist.iron_shirt_practice_unique"], primary="Stamina", cl=10, seed="ENGPUSH16F2")
+    me = engine.state.actors[ME]
+    give(engine, ME, focus=1)
+    assert me.resources.get("resource:core.martial_focus", 0) >= 1
+    script(engine, [5])
+    hp = me.current_hp
+    me.position = Position(x=me.position.x, y=me.position.y, z=2)  # 10 ft up
+    falling.settle(engine)
+    assert me.position.z == 0
+    assert hp - me.current_hp == 5
 
 
 def test_qi_technique_potency_adds_the_key_ability_modifier_to_a_qi_paid_damage_roll():

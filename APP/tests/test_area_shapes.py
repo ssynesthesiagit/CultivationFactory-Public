@@ -9,6 +9,7 @@ a 120-foot line caught every creature within 120 feet in any direction.
 """
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -78,7 +79,7 @@ def test_area_from_text_is_conservative():
     # A later, conditional effect's own size (found 2026-09-26 on Hungry Flame) must not become
     # the ability's area.
     rules_text = json.loads((Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "rules_text.json").read_text(encoding="utf-8"))
-    later_text = next(line for line in rules_text["tianxia.talent.fire.hungry_flame"].splitlines()
+    later_text = next(line for line in rules_text["tianxia.talent.fire.hungry_flame_ignite_augment"].splitlines()
                       if line.startswith("If this damage reduces a creature to 0 HP"))
     later = {"area": None, "range": None, "effects": []}
     assert infer_area_from_text(later, later_text) is None
@@ -128,7 +129,7 @@ def _hit(area, aim, actor_pos=(2, 5), other_pos=(2, 5), other_team="hostile"):
     return hit
 
 
-def test_sphere_cylinder_emanation_use_distance_from_center():
+def test_aspect_cylinder_emanation_use_distance_from_center():
     area = {"shape": "sphere", "size_ft": 15}
     assert _hit(area, aim=(10, 5), other_pos=(13, 5))  # 15 ft away: just inside
     assert not _hit(area, aim=(10, 5), other_pos=(14, 5))  # 20 ft away: just outside
@@ -236,17 +237,23 @@ def test_emanation_stays_self_centred():
 def test_only_the_seven_printed_placement_rows_are_marked_placed():
     """The placement rule is general, so it is worth pinning which typed rows it moves: the seven line rows whose
     printed Range is longer than the shape. Every other line/cone in the authority is untouched, which is what keeps
-    replays of existing AI fights byte-identical."""
-    placed = sorted(mid for mid, mechanic in mechanics().items() if (_aimed_area(mechanic) or {}).get("placed"))
-    assert placed == ["TAL_EARTH_EARTHBIND_LINE", "TAL_MAGMA_BLACKGLASS_RIVER", "TAL_MAGMA_LAVA_FLOW",
-                      "TAL_METAL_IRON_SAND_RIVER", "TAL_SOUND_RESONANT_SHATTER", "TAL_SOUND_WORLD_RINGING_NOTE",
-                      "tianxia.talent.gravity.falling_line"]
+    replays of existing AI fights byte-identical. A typed row may also carry its own ``placed`` flag (Crystallize
+    Path's cube is placed at the aim point by its row); that is data the rule did not move, so the rule is measured
+    on each area with any such flag removed."""
+    def rule_placed(mechanic):
+        area = {key: value for key, value in (mechanic.get("area") or {}).items() if key != "placed"}
+        return _aimed_area({**mechanic, "area": area})
+
+    placed = sorted(mid for mid, mechanic in mechanics().items() if (rule_placed(mechanic) or {}).get("placed"))
+    assert placed == ["tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation", "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river", "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow",
+                      "tianxia.talent.metal.core_metal_supremacy#iron_sand_river", "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility", "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
+                      "tianxia.talent.gravity.field_arts#falling_line"]
     # A line/cone with no numeric Range, or one whose length is its own range, is never moved to the aim point.
     unplaced = {mid: mechanic for mid, mechanic in mechanics().items()
                 if (mechanic.get("area") or {}).get("shape") in ("line", "cone")
-                and not (_aimed_area(mechanic) or {}).get("placed")}
-    assert "TAL_AIR_HEAVEN_SPLITTING_GALE" in unplaced      # 300-foot line, Range 300 feet
-    assert "tianxia.talent.destruction.ruin_crossing_step" in unplaced  # 10-foot line, Range 10 feet
+                and not (rule_placed(mechanic) or {}).get("placed")}
+    assert "tianxia.talent.air.heaven_splitting_gale_cutting_storm" in unplaced      # 300-foot line, Range 300 feet
+    assert "tianxia.talent.destruction.blast_shapes#ruin_crossing_step" in unplaced  # 10-foot line, Range 10 feet
     assert "tianxia.subpath.qi.black_sea_leviathan_womb.feature.abyssal_maw" in unplaced  # a cone from its user
 
 
@@ -318,3 +325,97 @@ def test_the_ai_counts_the_enemies_a_line_would_actually_catch_from_each_aim_squ
     assert all(meta["hostiles_in_area"] == sum(other.team_id != actor.team_id
                                                for other in _area_targets(engine, actor, aim, typed["area"]))
                for aim, meta in aims.items())
+
+
+# ------------------------------------------------------------------ 5. printed Bible Area header vs typed row
+_AREA_VALUE_RE = re.compile(r"\*\*Area:\*\*\s*(.*)")
+_PRINTED_LONG_LINE_RE = re.compile(r"(\d+)(?:-foot|-ft)-long\b[^|]*\bline\b", re.I)
+_PRINTED_SHAPE_RE = re.compile(
+    r"(\d+)(?:-foot|-ft)(?:-radius)?(?:,\s*\d+(?:-foot|-ft)-high)?(?:\s+[a-z]+)?\s+"
+    r"(sphere|cone|line|cube|square|cylinder|emanation|aura|radius)\b", re.I)
+_PRINTED_SHAPE_FIRST_RE = re.compile(
+    r"^\s*(aspect|cone|line|cube|square|cylinder|emanation|aura)\b(?:\s+of)?[\s`\(]*(\d+)\s*(?:ft|feet)\b", re.I)
+_PRINTED_SHAPE_ALIASES = {"radius": "sphere", "aura": "emanation"}
+
+
+def _printed_area(segment):
+    """(shape, size_ft) read from one printed Area value, whichever phrasing carries it: a
+    length-first line, a size-then-shape value (unit spelled out or abbreviated, radius and
+    height parts optional), or a shape-first value whose first printed size is the base size.
+    A value naming no engine shape word is ("special", None), the same fallback the header
+    parser uses. Two printed forms name no single shape/size: a shape-first value whose number
+    ends a size expression (Patrol Practice's "Aura of `melee reach + 10 ft`" -- the number is
+    the added part, not the size; the tightened shape-first reading above leaves it special),
+    and a value that prints a choice between shapes made when activated ("30-foot cone or
+    60-foot line, chosen when activated")."""
+    match = _PRINTED_LONG_LINE_RE.search(segment)
+    if match:
+        return ("line", int(match.group(1)))
+    if "chosen" in segment.lower() and len(_PRINTED_SHAPE_RE.findall(segment)) > 1:
+        return ("special", None)
+    match = _PRINTED_SHAPE_RE.search(segment)
+    if match:
+        return (_PRINTED_SHAPE_ALIASES.get(match.group(2).lower(), match.group(2).lower()),
+                int(match.group(1)))
+    match = _PRINTED_SHAPE_FIRST_RE.search(segment)
+    if match:
+        return (_PRINTED_SHAPE_ALIASES.get(match.group(1).lower(), match.group(1).lower()),
+                int(match.group(2)))
+    return ("special", None)
+
+
+def _typed_area(mechanic):
+    area = mechanic.get("area") or {}
+    shape = area.get("shape")
+    if shape is None:
+        return (None, None)
+    if shape == "circle":
+        return ("circle", area.get("radius_ft"))
+    return (shape, area.get("size_ft"))
+
+
+def test_printed_bible_area_headers_match_the_typed_rows():
+    """COVAREATAB1: every mechanic whose pinned Bible entry prints an **Area:** header carries
+    that shape and size in its typed row. Entries the pinned Bible does not resolve are
+    skipped; a disagreement stays a failure, never a filtered-out row."""
+    from non_aspect_authority.subpath_excerpts import resolve_bible
+    from tools import typed_mechanics_helpers as typed_helpers
+
+    texts = typed_helpers.source_texts()
+    compared = 0
+    mismatches = []
+    for mechanic_id, mechanic in mechanics().items():
+        resolved = resolve_bible(mechanic_id, texts.get(mechanic_id, ""))
+        if resolved is None:
+            continue
+        header = _AREA_VALUE_RE.search(resolved[0])
+        if not header:
+            continue
+        compared += 1
+        printed = _printed_area(header.group(1).split(" |")[0].strip())
+        typed = _typed_area(mechanic)
+        if printed != typed:
+            mismatches.append((mechanic_id, printed, typed))
+    assert compared, "no pinned Bible entry printed an **Area:** header"
+    assert not mismatches, (
+        f"{len(mismatches)} of {compared} printed Area headers disagree with their typed rows: "
+        f"{mismatches!r}")
+
+
+def test_split_the_shield_wall_prints_a_cone_or_line_action():
+    # ENGPUSH278: Bible 05_axes.md Split the Shield Wall prints "**Action** | **Area:** 20-ft cone
+    # or 30-ft line (enemies only)", a Dexterity save, 6d8 + ability mod Slashing (8d8 at CL 15),
+    # loss of Shield AC and Half/Three-Quarters Cover until your next turn, Bite, half damage on success.
+    mechanic = mechanics()["tianxia.talent.axes.split_the_shield_wall_split_hew"]
+    assert mechanic["activation"]["economy"] == "action"
+    assert mechanic["coverage"] == "FULL" and mechanic["riders"] == []
+    assert [(o["area"]["shape"], o["area"]["size_ft"]) for o in mechanic["options"]] == [("cone", 20), ("line", 30)]
+    for option in mechanic["options"]:
+        save = next(e for e in option["effects"] if e["type"] == "save")
+        assert save["ability"] == "dex"
+        damage, guard, bite = save["on_fail"]
+        assert damage["dice_by_cl"] == [[1, 14, 6, 8], [15, 30, 8, 8]]
+        assert damage["damage_types"] == ["slashing"]
+        assert guard["type"] == "break_guard" and guard["shield"] and guard["cover"] and guard["by"] == "anyone"
+        assert bite["type"] == "mark" and bite["mark"] == "Bite"
+        assert [e["type"] for e in save["on_success"]] == ["half_damage"]

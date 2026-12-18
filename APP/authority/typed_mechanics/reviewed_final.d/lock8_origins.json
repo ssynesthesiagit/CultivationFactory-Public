@@ -1,0 +1,74 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#marked_origin": {
+   "text_sha256": "89311c1771b653a420ca3b7f3846b51087582fad25a4b2e35c599f3dd9ffa0f0",
+   "effects": [],
+   "cost": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Ink Lash"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 0,
+    "effects": [
+     {
+      "type": "remote_origin",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:66"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Ink Lash",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Ink Lash"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.formations.flow_line_strike_pulse": {
+   "text_sha256": "cbcf804b67bea1d37c4c1b961f36abc0b7e13b4c851b3f77f9e8664847623a75",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Killing Line Pattern"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "between_nodes_bonus": "pb"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Killing Line Pattern",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you Pulse a Killing Line"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

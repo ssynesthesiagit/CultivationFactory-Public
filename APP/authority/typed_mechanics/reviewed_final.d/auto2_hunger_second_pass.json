@@ -1,0 +1,90 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.hunger.dragon_marrow_banquet_scripture": {
+   "activation": {
+    "economy": "passive"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "options": null,
+   "modifier": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "dragon_marrow_banquet_scripture",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:104"
+    }
+   ],
+   "text_sha256": "8a15dab2cab4b97ebc1f9221edb21e87a7ceba069075e9d764dda5462551cd4f",
+   "use_limit": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#demon_king_roast_method": {
+   "activation": {
+    "economy": "passive"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "options": null,
+   "modifier": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "demon_king_roast_method",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:88"
+    }
+   ],
+   "text_sha256": "a1b2905eea8e94edb1c50ef6666b09152b058248710fd5ab3bfda12b90b3b7b1",
+   "use_limit": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.monster-taste-scholar": {
+   "activation": {
+    "economy": "passive"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "options": null,
+   "modifier": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "monster_taste_scholar",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1418"
+    }
+   ],
+   "text_sha256": "d1c4520b1226143ccd326d56189c12d7cece6e0f24786bcb9e9ccd3423197360",
+   "use_limit": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

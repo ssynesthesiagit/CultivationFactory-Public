@@ -1,0 +1,110 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.dao-guard-veteran": {
+   "text_sha256": "7d96ee3a030956c30cf41be3ea6d6b42aa109d23eecbaea2b1e851eb7be8bca5",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.dragon-pearl-heart": {
+   "text_sha256": "976494852274387c6b09765d587808e36d19011b75f8e1599751b1dca60f64a7",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.cut-the-snare": {
+   "text_sha256": "3e0129d07246a990e85cd2ac81a26ff19878c7d31a7ec0081b9368b8faef68ba",
+   "activation": {
+    "economy": "bonus_action",
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "insight_cut_snare",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3424"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.dual-mandate-adept": {
+   "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

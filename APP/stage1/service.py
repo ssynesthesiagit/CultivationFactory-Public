@@ -12,13 +12,13 @@ from copy import deepcopy
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError, canonical_json, sha256_bytes, sha256_json, utcnow
+from app.core import CORE_PACK_ID, Database, FoundryError, canonical_json, sha256_bytes, sha256_json, utcnow
 from catalog.coverage import Stage1CatalogCoverageService
-from catalog.service import CatalogService
+from catalog.service import CatalogService, current_core_pack
 from contracts.canonical import ZERO_HASH, canonical_project_document, canonical_project_hash
 from contracts.registry import SchemaRegistry
-from non_sphere_authority import NonSphereAuthorityService
-from non_sphere_authority.service import REALM_BOUNDARIES
+from non_aspect_authority import NonAspectAuthorityService
+from non_aspect_authority.service import REALM_BOUNDARIES
 from path_method_authority import (
     CANONICAL_PATH_IDS,
     compatibility_envelope,
@@ -59,7 +59,7 @@ SLOT_SPECS: tuple[dict[str, Any], ...] = (
     # be able to offer a Background while omitting the exact Aspect or Talent
     # that its authenticated Stage 2 package requires.
     {"slot_id": "background_choice", "label": "Background", "types": ("background",), "max": 1, "limit": None, "allow_none": True},
-    {"slot_id": "background_sphere_choice", "label": "Background Aspect", "types": ("background_sphere",), "max": 1, "limit": None, "allow_none": True},
+    {"slot_id": "background_aspect_choice", "label": "Background Aspect", "types": ("background_aspect",), "max": 1, "limit": None, "allow_none": True},
     {"slot_id": "background_talent_choice", "label": "Background Talent", "types": ("background_talent",), "max": 1, "limit": None, "allow_none": True},
     {"slot_id": "origin_insight_choice", "label": "Origin Insight", "types": ("cultivation_insight", "origin_insight", "insight"), "max": 1, "limit": 8, "allow_none": True},
     # Access is a separate authority surface.  Stage 1 must publish every
@@ -72,7 +72,7 @@ SLOT_SPECS: tuple[dict[str, Any], ...] = (
     {"slot_id": "foundation_choice", "label": "Proposed Foundation Expression", "types": ("foundation_expression", "foundation"), "max": 1, "limit": None, "allow_none": True},
     # This is an ordered planning-preference slot.  It has no fixed maximum;
     # real acquisitions remain governed by canonical Stage 2 authority.
-    {"slot_id": "sphere_priorities", "label": "Additional Aspect Priorities", "types": ("sphere",), "max": None, "limit": None, "allow_none": True},
+    {"slot_id": "aspect_priorities", "label": "Additional Aspect Priorities", "types": ("aspect",), "max": None, "limit": None, "allow_none": True},
     {"slot_id": "advancement_skeleton", "label": "Published Talent Priorities", "types": ("talent",), "max": None, "limit": None, "allow_none": True},
     {"slot_id": "insight_priorities", "label": "Additional Insight Priorities", "types": ("cultivation_insight", "origin_insight", "insight"), "max": 8, "limit": 50, "allow_none": True},
     {"slot_id": "item_priorities", "label": "Preferred Items and Equipment", "types": ("item", "equipment", "weapon", "armor", "treasure", "treasure_set", "consumable", "growth_treasure"), "max": 8, "limit": 50, "allow_none": True},
@@ -101,7 +101,7 @@ FORBIDDEN_RULES = (
 
 INTENT_OPTION_SLOTS = {
     "subpath_choice",
-    "sphere_priorities",
+    "aspect_priorities",
     "advancement_skeleton",
     "insight_priorities",
 }
@@ -112,14 +112,14 @@ INTENT_OPTION_SLOTS = {
 # advertise an impossible required selection.
 FIRST_PATH_SUBPATH_SELECTION_CL = 3
 
-AUTHORITY_METHOD_SOURCE_PATH = "non_sphere_authority/authority/Tianxia_Methods_Typed_Registry_v0_6.json"
+AUTHORITY_METHOD_SOURCE_PATH = "non_aspect_authority/authority/Tianxia_Methods_Typed_Registry_v0_6.json"
 
 # C1A's published Background package uses the canonical Aspect ID and the
 # legacy typed Talent ID, while the bounded Background choice slots use the
 # source-derived ``background_*`` IDs.  These are explicit representation
 # aliases, never name matching or a legality fallback.
 _BACKGROUND_PACKAGE_CHOICE_ALIASES = {
-    ("background_sphere_choice", "tianxia.sphere.scoundrel"): "tianxia.background_sphere.scoundrel",
+    ("background_aspect_choice", "tianxia.aspect.scoundrel"): "tianxia.background_aspect.scoundrel",
     ("background_talent_choice", "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE"): "tianxia.background_talent.scoundrel.hidden_tool_cache",
 }
 
@@ -139,7 +139,7 @@ def _relation_targets(relation: Any) -> list[str]:
     return [target] if isinstance(target, str) else []
 
 
-def _authority_method_record(method: dict[str, Any], *, pack_hash: str) -> dict[str, Any]:
+def _authority_method_record(method: dict[str, Any], *, pack_hash: str, pack_version: str) -> dict[str, Any]:
     """Project a typed NS1R Method into an immutable Stage 1 planning choice.
 
     The 22 newer typed Methods are not Factory catalog mechanics.  They are
@@ -156,7 +156,7 @@ def _authority_method_record(method: dict[str, Any], *, pack_hash: str) -> dict[
     )
     source_hash = str(source_reference.get("method_record_sha256") or "")
     if not source_hash:
-        # ``NonSphereAuthorityService.methods`` contains the raw registry rows;
+        # ``NonAspectAuthorityService.methods`` contains the raw registry rows;
         # its public catalog projection exposes the same deterministic hash.
         source_hash = sha256_json(method)
     if len(source_hash) != 64:
@@ -185,13 +185,13 @@ def _authority_method_record(method: dict[str, Any], *, pack_hash: str) -> dict[
         },
         "content_binding": {
             "pack_id": CORE_PACK_ID,
-            "pack_version": CORE_PACK_VERSION,
+            "pack_version": pack_version,
             "pack_hash": pack_hash,
         },
         "publication": {"status": "validated"},
         "compatibility": {
             "factory": {
-                "authority_classification": "canonical-non-sphere-authority",
+                "authority_classification": "canonical-non-aspect-authority",
                 "selected_authority": True,
             },
         },
@@ -211,7 +211,7 @@ def _authority_method_record(method: dict[str, Any], *, pack_hash: str) -> dict[
     # commitment so the snapshot hash is stable across those two authority
     # surfaces.
     record["record_hash"] = sha256_json({
-        "schema": "TianxiaFoundry.NonSphereMethodPromptRecord.v1",
+        "schema": "TianxiaFoundry.NonAspectMethodPromptRecord.v1",
         "method_id": method_id,
         "method_record_sha256": source_hash,
     })
@@ -267,9 +267,9 @@ class Stage1ClipboardService:
     def _validated_intent_reference_allowed(slot_id: str, record: dict[str, Any]) -> bool:
         """A validated Aspect index may name intent but never grant mechanics."""
         factory = record.get("compatibility", {}).get("factory", {})
-        sphere_reference = (
-            slot_id == "sphere_priorities"
-            and record.get("content_type") == "sphere"
+        aspect_reference = (
+            slot_id == "aspect_priorities"
+            and record.get("content_type") == "aspect"
             and record.get("publication", {}).get("status") == "validated"
             and factory.get("authority_classification") == "reference-only"
             and bool(factory.get("selected_authority"))
@@ -284,13 +284,13 @@ class Stage1ClipboardService:
             and record.get("publication", {}).get("status") == "validated"
             and bool(factory.get("selected_authority"))
         )
-        return sphere_reference or method_reference
+        return aspect_reference or method_reference
 
     @staticmethod
     def _background_package_linkage(
         record: dict[str, Any],
         *,
-        background_sphere_ids: set[str],
+        background_aspect_ids: set[str],
         background_talent_ids: set[str],
     ) -> list[dict[str, Any]] | None:
         """Resolve one published Background package to bounded choice IDs.
@@ -311,28 +311,28 @@ class Stage1ClipboardService:
         for package_index, package in enumerate(packages):
             if not isinstance(package, dict):
                 return None
-            sphere_record_id = package.get("sphere_record_id")
+            aspect_record_id = package.get("aspect_record_id")
             talent_record_id = package.get("talent_record_id")
-            if not isinstance(sphere_record_id, str) or not isinstance(talent_record_id, str):
+            if not isinstance(aspect_record_id, str) or not isinstance(talent_record_id, str):
                 return None
-            sphere_choice_id = _BACKGROUND_PACKAGE_CHOICE_ALIASES.get(
-                ("background_sphere_choice", sphere_record_id), sphere_record_id,
+            aspect_choice_id = _BACKGROUND_PACKAGE_CHOICE_ALIASES.get(
+                ("background_aspect_choice", aspect_record_id), aspect_record_id,
             )
             talent_choice_id = _BACKGROUND_PACKAGE_CHOICE_ALIASES.get(
                 ("background_talent_choice", talent_record_id), talent_record_id,
             )
             if (
-                sphere_choice_id not in background_sphere_ids
+                aspect_choice_id not in background_aspect_ids
                 or talent_choice_id not in background_talent_ids
-                or sphere_choice_id not in dependencies
+                or aspect_choice_id not in dependencies
                 or talent_choice_id not in dependencies
             ):
                 return None
             linkage.append({
                 "package_index": package_index,
-                "sphere_record_id": sphere_record_id,
+                "aspect_record_id": aspect_record_id,
                 "talent_record_id": talent_record_id,
-                "background_sphere_choice_id": sphere_choice_id,
+                "background_aspect_choice_id": aspect_choice_id,
                 "background_talent_choice_id": talent_choice_id,
             })
         return linkage
@@ -417,16 +417,13 @@ class Stage1ClipboardService:
         """Unscoped Stage 1 choice text for cache warming, not selection authority."""
         with self.db.connection() as conn:
             published = self.coverage.published_records(conn)
-            core = conn.execute(
-                "SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=? AND lifecycle_state='published'",
-                (CORE_PACK_ID, CORE_PACK_VERSION),
-            ).fetchone()
+            core = current_core_pack(conn)
         by_id = {row["record_id"]: row for row in published}
         for spec in SLOT_SPECS:
             if spec["slot_id"] == "method_choice" and core:
-                methods = NonSphereAuthorityService(self.db).method_catalog(initial_creation=True)["records"]
+                methods = NonAspectAuthorityService(self.db).method_catalog(initial_creation=True)["records"]
                 rows = (
-                    by_id.get(method["method_id"]) or _authority_method_record(method, pack_hash=core["pack_hash"])
+                    by_id.get(method["method_id"]) or _authority_method_record(method, pack_hash=core["pack_hash"], pack_version=core["version"])
                     for method in methods
                 )
             else:
@@ -467,7 +464,7 @@ class Stage1ClipboardService:
         preferred = self._preferred_ids(project)
         preferred_rank = {record_id: index for index, record_id in enumerate(preferred)}
         required_by_slot = self._required_choice_map(project)
-        authority = NonSphereAuthorityService(self.db)
+        authority = NonAspectAuthorityService(self.db)
         required_path_ids = required_by_slot.get("path_choice", [])
         authority_method_rows = authority.method_catalog(initial_creation=True)["records"]
         path_method_authority = compatibility_envelope(
@@ -518,19 +515,21 @@ class Stage1ClipboardService:
         if required_path_ids and not path_method_authority["compatible_method_ids"]:
             raise no_compatible_method_error(required_path_ids)
         with self.db.connection() as conn:
+            # The project keeps the core row it locked, whichever installed
+            # identity that was; the lock is its own authority.
             core_lock = conn.execute(
-                "SELECT pack_hash FROM project_content_locks WHERE project_id=? AND pack_id=? AND version=?",
-                (project_id, CORE_PACK_ID, CORE_PACK_VERSION),
+                "SELECT version,pack_hash FROM project_content_locks WHERE project_id=? AND pack_id=?",
+                (project_id, CORE_PACK_ID),
             ).fetchone()
         if not core_lock:
             raise FoundryError(
                 "STAGE1_CORE_PACK_LOCK_MISSING",
                 "The exact project lock has no canonical core pack binding for typed Method planning.",
-                details={"project_id": project_id, "pack_id": CORE_PACK_ID, "version": CORE_PACK_VERSION},
+                details={"project_id": project_id, "pack_id": CORE_PACK_ID},
                 status_code=500,
             )
         typed_method_records = {
-            row["method_id"]: _authority_method_record(row, pack_hash=core_lock["pack_hash"])
+            row["method_id"]: _authority_method_record(row, pack_hash=core_lock["pack_hash"], pack_version=core_lock["version"])
             for row in authority_method_rows
         }
         target_cl = next(
@@ -552,9 +551,9 @@ class Stage1ClipboardService:
                 and effective_by_id[record_id].get("content_type") in spec["types"]
             }
         slots: list[dict[str, Any]] = []
-        background_sphere_relation_candidates: dict[str, set[str | None]] = {}
-        offered_canonical_sphere_ids = set(selectable_ids_by_slot.get("sphere_priorities", set()))
-        offered_canonical_sphere_ids.update(selectable_ids_by_slot.get("sphere_choice", set()))
+        background_aspect_relation_candidates: dict[str, set[str | None]] = {}
+        offered_canonical_aspect_ids = set(selectable_ids_by_slot.get("aspect_priorities", set()))
+        offered_canonical_aspect_ids.update(selectable_ids_by_slot.get("aspect_choice", set()))
         for spec in SLOT_SPECS:
             category = coverage_by_slot[spec["slot_id"]]
             selectable_ids = selectable_ids_by_slot[spec["slot_id"]]
@@ -589,7 +588,7 @@ class Stage1ClipboardService:
                 for record in records:
                     package_linkage = self._background_package_linkage(
                         record,
-                        background_sphere_ids=selectable_ids_by_slot.get("background_sphere_choice", set()),
+                        background_aspect_ids=selectable_ids_by_slot.get("background_aspect_choice", set()),
                         background_talent_ids=selectable_ids_by_slot.get("background_talent_choice", set()),
                     )
                     if package_linkage is None:
@@ -613,28 +612,28 @@ class Stage1ClipboardService:
                     for route in route_options:
                         if not isinstance(route, dict):
                             continue
-                        sphere_choice_id = route.get("background_sphere_choice_id")
-                        if not isinstance(sphere_choice_id, str) or not sphere_choice_id:
+                        aspect_choice_id = route.get("background_aspect_choice_id")
+                        if not isinstance(aspect_choice_id, str) or not aspect_choice_id:
                             continue
-                        target = route.get("canonical_sphere_id")
-                        route_targets_by_choice.setdefault(sphere_choice_id, set()).add(
+                        target = route.get("canonical_aspect_id")
+                        route_targets_by_choice.setdefault(aspect_choice_id, set()).add(
                             target if isinstance(target, str) and target else None
                         )
                     for package in package_linkage:
                         talent_target = canonical_talents.get(record["record_id"], {}).get(package["background_talent_choice_id"])
                         if talent_target:
                             package["canonical_talent_id"] = talent_target
-                        sphere_choice_id = package.get("background_sphere_choice_id")
-                        if not isinstance(sphere_choice_id, str) or not sphere_choice_id:
+                        aspect_choice_id = package.get("background_aspect_choice_id")
+                        if not isinstance(aspect_choice_id, str) or not aspect_choice_id:
                             continue
-                        targets = route_targets_by_choice.get(sphere_choice_id, set())
+                        targets = route_targets_by_choice.get(aspect_choice_id, set())
                         if len(targets) == 1 and None not in targets:
                             target = next(iter(targets))
-                            package["canonical_sphere_id"] = target
-                            background_sphere_relation_candidates.setdefault(sphere_choice_id, set()).add(target)
+                            package["canonical_aspect_id"] = target
+                            background_aspect_relation_candidates.setdefault(aspect_choice_id, set()).add(target)
                         else:
-                            package["canonical_sphere_id"] = None
-                            background_sphere_relation_candidates.setdefault(sphere_choice_id, set()).update(targets or {None})
+                            package["canonical_aspect_id"] = None
+                            background_aspect_relation_candidates.setdefault(aspect_choice_id, set()).update(targets or {None})
                     valid_records.append(record)
                     background_package_linkage[record["record_id"]] = package_linkage
                 records = valid_records
@@ -685,7 +684,7 @@ class Stage1ClipboardService:
                 (window.choice_overrides.get(x["record_id"]) if window is not None else None) or self._choice(x)
                 for x in presented
             ]
-            if spec["slot_id"] == "background_sphere_choice":
+            if spec["slot_id"] == "background_aspect_choice":
                 for choice in choices:
                     choice_id = choice.get("choice_id")
                     if not isinstance(choice_id, str):
@@ -694,11 +693,11 @@ class Stage1ClipboardService:
                     # explicitly.  Null is an authenticated unresolved marker;
                     # absence remains reserved for legacy envelopes so their
                     # exact-name fallback can be replayed safely.
-                    targets = background_sphere_relation_candidates.get(choice_id, {None})
+                    targets = background_aspect_relation_candidates.get(choice_id, {None})
                     target = next(iter(targets)) if len(targets) == 1 else None
-                    choice["canonical_sphere_id"] = (
+                    choice["canonical_aspect_id"] = (
                         target
-                        if isinstance(target, str) and target in offered_canonical_sphere_ids
+                        if isinstance(target, str) and target in offered_canonical_aspect_ids
                         else None
                     )
             min_selections = 1
@@ -734,7 +733,7 @@ class Stage1ClipboardService:
                     "access_is_separate": True,
                 }
             elif spec["slot_id"] == "background_choice":
-                from non_sphere_authority.service import derive_background_ability_adjustment
+                from non_aspect_authority.service import derive_background_ability_adjustment
 
                 # A stored row carries a typed adjustment only when its pack
                 # authored one; every other presented Background gets the same
@@ -776,7 +775,7 @@ class Stage1ClipboardService:
                     "schema": "TianxiaFoundry.OriginStartingProficiencyPresentation.v1",
                     "starting_proficiency_exclusions": starting_proficiency_exclusions,
                 }
-            elif spec["slot_id"] in {"advancement_skeleton", "insight_priorities", "sphere_priorities"}:
+            elif spec["slot_id"] in {"advancement_skeleton", "insight_priorities", "aspect_priorities"}:
                 # Constructed creation training learns a new Aspect through an
                 # exact typed Stage 2 kind and channel.  The walk's menu and the
                 # materializer both require that sealed per-choice authority
@@ -797,10 +796,10 @@ class Stage1ClipboardService:
                             "authority_complete",
                             "allowed_kinds",
                             "allowed_channels",
-                            "owning_sphere_id",
-                            "owning_canonical_sphere_id",
-                            "sphere_id",
-                            "free_sphere_talent_eligible",
+                            "owning_aspect_id",
+                            "owning_canonical_aspect_id",
+                            "aspect_id",
+                            "free_aspect_talent_eligible",
                             "ability_change",
                             "insight_ability_change",
                             "allowed_cls",
@@ -1786,10 +1785,10 @@ class Stage1ClipboardService:
     def _revalidate_snapshots(self, conn, project_id: str, decisions: list[dict[str, Any]]) -> None:
         locks = {(row["pack_id"], row["version"], row["pack_hash"]) for row in conn.execute("SELECT pack_id,version,pack_hash FROM project_content_locks WHERE project_id=?", (project_id,))}
         core_lock = next(
-            (lock for lock in locks if lock[0] == CORE_PACK_ID and lock[1] == CORE_PACK_VERSION),
+            (lock for lock in locks if lock[0] == CORE_PACK_ID),
             None,
         )
-        typed_authority: NonSphereAuthorityService | None = None
+        typed_authority: NonAspectAuthorityService | None = None
         for decision in decisions:
             for snapshot in decision["record_snapshots"]:
                 lock = (snapshot["pack_id"], snapshot["pack_version"], snapshot["pack_hash"])
@@ -1798,7 +1797,7 @@ class Stage1ClipboardService:
                 choice_snapshot = snapshot.get("choice_snapshot") or {}
                 if (
                     decision["slot_id"] == "method_choice"
-                    and choice_snapshot.get("authority") == "canonical-non-sphere-authority"
+                    and choice_snapshot.get("authority") == "canonical-non-aspect-authority"
                 ):
                     if core_lock is None or lock != core_lock:
                         raise FoundryError(
@@ -1806,7 +1805,7 @@ class Stage1ClipboardService:
                             "A typed Method planning choice is not bound to the exact canonical core project lock.",
                             details=snapshot,
                         )
-                    typed_authority = typed_authority or NonSphereAuthorityService(self.db)
+                    typed_authority = typed_authority or NonAspectAuthorityService(self.db)
                     method = typed_authority.methods.get(snapshot["record_id"])
                     if method is None:
                         raise FoundryError(
@@ -1814,7 +1813,7 @@ class Stage1ClipboardService:
                             "A selected typed Method is absent from the accepted NS1R authority registry.",
                             details=snapshot,
                         )
-                    current_record = _authority_method_record(method, pack_hash=core_lock[2])
+                    current_record = _authority_method_record(method, pack_hash=core_lock[2], pack_version=core_lock[1])
                     current_choice = self._choice(current_record)
                     if (
                         current_record["record_hash"] != snapshot["record_hash"]
@@ -1841,7 +1840,7 @@ class Stage1ClipboardService:
                 if not publication_allowed:
                     raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected record is absent, unpublished, or no longer the selected authority.", details=snapshot)
                 current_choice = self._choice(current_record)
-                if decision["slot_id"] == "background_sphere_choice" and "canonical_sphere_id" in choice_snapshot:
+                if decision["slot_id"] == "background_aspect_choice" and "canonical_aspect_id" in choice_snapshot:
                     # The sealed prompt row carries the canonical Aspect
                     # relation marker derived from the Background route
                     # authority at prompt time; ``_choice`` projects the record
@@ -1850,7 +1849,7 @@ class Stage1ClipboardService:
                     # locked canonical Aspect row (or be the null marker).
                     if sha256_json(choice_snapshot) != snapshot["choice_snapshot_hash"]:
                         raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected Background Aspect snapshot is not self-consistent.", details={"record_id": snapshot["record_id"]})
-                    marker = choice_snapshot.get("canonical_sphere_id")
+                    marker = choice_snapshot.get("canonical_aspect_id")
                     if marker is not None:
                         # The canonical Aspect row may live in a different pack
                         # than the Background Aspect row; it must be a selected
@@ -1861,7 +1860,7 @@ class Stage1ClipboardService:
                                 (
                                     row for row in conn.execute(
                                         """SELECT pack_id,pack_version,content_type FROM catalog_records
-                                           WHERE record_id=? AND selected_authority=1 AND content_type='sphere'""",
+                                           WHERE record_id=? AND selected_authority=1 AND content_type='aspect'""",
                                         (marker,),
                                     )
                                     if any(lock[0] == row["pack_id"] and lock[1] == row["pack_version"] for lock in locks)
@@ -1869,8 +1868,8 @@ class Stage1ClipboardService:
                                 None,
                             )
                         if not isinstance(marker, str) or target is None:
-                            raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected Background Aspect's canonical relation no longer names a locked Aspect.", details={"record_id": snapshot["record_id"], "canonical_sphere_id": marker})
-                    current_choice["canonical_sphere_id"] = marker
+                            raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected Background Aspect's canonical relation no longer names a locked Aspect.", details={"record_id": snapshot["record_id"], "canonical_aspect_id": marker})
+                    current_choice["canonical_aspect_id"] = marker
                 if row["record_hash"] != snapshot["record_hash"] or sha256_json(current_choice) != snapshot["choice_snapshot_hash"]:
                     raise FoundryError("STAGE1_RECORD_SNAPSHOT_CHANGED", "A selected record no longer matches its exact prompt snapshot.", details={"record_id": snapshot["record_id"]})
 

@@ -1,0 +1,112 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "RW167: both riders restated what the engine already enforces; every other field is carried unchanged from the generated record.",
+ "mechanics": {
+  "foundation.seven_star_sword_heart_v0_2B.seven_star_correction": {
+   "text_sha256": "5312eb4b8ceacf7c35b40bc556ac6fa1a515942c468e561a5fcc161588ceba3e",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Star",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_removed"
+     },
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1798",
+     "origin": "structure"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1798",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "roll_target": null,
+      "type": "attack_modifier"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1798",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "on": "",
+      "origin": "model_v2",
+      "roll_target": null,
+      "type": "attack_modifier"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1798",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "miss"
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You miss your Marked Star with a qualifying attack roll from an attack or Foundation-aligned technique.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "Range of the triggering attack"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Star Intent"
+     }
+    ]
+   ],
+   "use_limit": "text:only applies to your marked star and cannot be used on an attack against another creature.",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Your Marked Star"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

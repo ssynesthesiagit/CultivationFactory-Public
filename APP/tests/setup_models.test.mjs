@@ -61,7 +61,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
     preferenceStorage: {getItem: () => null},
     app, canAddFighter, applyPick, MODEL_PREFIX,
     setupControlHtml, splitSetupControl, FACTORY: 'actor:factory.', Event, enc: encodeURIComponent,
-    document: {createElement: tag => new Element(tag), body: {classList: {remove() {}}}},
+    document: {createElement: tag => new Element(tag), body: {classList: {add() {}, remove() {}}}},
     Option: function(text, value) {this.text = text; this.value = value;},
     $: selector => {
       if (selector === '#ttBuilder') return host;

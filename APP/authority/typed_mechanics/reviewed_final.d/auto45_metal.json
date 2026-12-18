@@ -1,0 +1,170 @@
+{
+ "mechanics": {
+  "tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
+     "origin": "reviewed",
+     "on_hit": [
+      {
+       "type": "damage",
+       "dice": {
+        "count": 3,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": "key_ability_modifier"
+       },
+       "damage_types": [
+        "piercing"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
+       "origin": "reviewed"
+      },
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "duration": "until_removed",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
+         "origin": "reviewed"
+        },
+        {
+         "type": "deny_teleport",
+         "applies_to": "target",
+         "duration": "until_removed",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
+         "origin": "reviewed"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
+       "origin": "reviewed"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature"
+   },
+   "text_sha256": "2beb581768bf32de112f19765aa4491d4dfb6d07f86e53def417baf506c78513"
+  },
+  "tianxia.talent.metal.core_metal_supremacy#thousand_edge_rain": {
+   "effects": [
+    {
+     "type": "rider_choose_area_recipients"
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "dice": {
+        "count": 8,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "damage_types": [
+        "piercing"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:78",
+       "origin": "parser"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:78",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "da5822ef4f0744b37f394cc4611e3ee8c8637ccab85009c4e426531fee906a17"
+  }
+ }
+}

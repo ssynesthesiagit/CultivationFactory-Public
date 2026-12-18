@@ -1,4 +1,4 @@
-"""Pure attack-path geometry shared by area plug-ins, including Verdant Growth.
+"""Pure attack-path geometry shared by area plug-ins and the attack-mode engine.
 
 Measure travel through occupied five-foot volumes using the same shape,
 height and footprint query as zone membership. Intersections are transient;

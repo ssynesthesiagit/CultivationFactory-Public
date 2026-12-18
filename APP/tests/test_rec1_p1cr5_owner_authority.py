@@ -26,7 +26,7 @@ from character_creation.service import CharacterCreationExecutionService
 import character_creation.service as creation_service
 from character_creation.stage1_first_compile import compile_once_stage1_first
 from contracts.canonical import canonical_project_hash, canonical_record_hash
-from non_sphere_authority import NonSphereAuthorityService
+from non_aspect_authority import NonAspectAuthorityService
 from portable_character import PortableCharacterPackageService
 from portable_character.service import PROJECT_MEMBER
 from project_store.service import ProjectStore
@@ -59,7 +59,7 @@ def _rec1_p1cr5_test_integrity():
 
 
 @pytest.fixture(scope="module")
-def catalog_environment(factory_zip, tmp_path_factory, _rec1_p1cr5_test_integrity):
+def catalog_environment(tmp_path_factory, _rec1_p1cr5_test_integrity):
     root = Path(__file__).resolve().parents[1]
     reusable_data = os.environ.get("REC1_P1CR5_TEST_DATA_DIR")
     data = Path(reusable_data).resolve() if reusable_data else tmp_path_factory.mktemp("rec1_p1cr5_catalog")
@@ -76,7 +76,7 @@ def catalog_environment(factory_zip, tmp_path_factory, _rec1_p1cr5_test_integrit
             "root": None,
             "report": None,
         }
-    configured = adapter.configure(factory_zip)
+    configured = adapter.configure()
     catalog = CatalogService(db, integrity=_rec1_p1cr5_test_integrity)
     report = catalog.rebuild_core(Path(configured["factory_root"]))
     return {
@@ -108,7 +108,7 @@ def _path_authority_fixture(catalog_environment, *, selections=None):
     # A real Stage 1 prompt must carry the server-built compiler-selection
     # authority; build it from server settings and the exact project lock the
     # same way CharacterCreationExecutionService does.
-    compiler_authority_service = NonSphereAuthorityService(db)
+    compiler_authority_service = NonAspectAuthorityService(db)
     compiler_selection_authority = build_compiler_selection_authority(
         db.settings.vendor_dir,
         content_lock=project.get("content_lock") or {},
@@ -781,14 +781,14 @@ def _insight_envelope() -> dict:
             "description": "A legal owner-visible choice.",
             "prerequisites": [
                 {"kind": "path", "operator": "requires", "target_id": "path.body"},
-                {"kind": "sphere", "operator": "requires", "target_id": "sphere.poison"},
+                {"kind": "aspect", "operator": "requires", "target_id": "aspect.poison"},
             ],
             "incompatibilities": [],
         },
         "repeat": {"prerequisites": [], "incompatibilities": []},
         "unmet": {
             "prerequisites": [
-                {"kind": "sphere", "operator": "requires", "target_id": "sphere.metal"}
+                {"kind": "aspect", "operator": "requires", "target_id": "aspect.metal"}
             ],
             "incompatibilities": [],
         },
@@ -844,7 +844,7 @@ def test_milestone_choices_are_legal_and_show_score_cap_context() -> None:
             "path_progression_by_cl": {"8": "path.body"},
         },
         proposal_acquisition={
-            "acquired_sphere_ids": ["sphere.poison"],
+            "acquired_aspect_ids": ["aspect.poison"],
             "insight_occurrences": [
                 {"milestone_id": "milestone.body.4", "insight_id": "repeat", "parameters": {"ability": "DEX"}},
                 {"milestone_id": "milestone.body.8", "insight_id": "legal", "parameters": {"ability": "DEX"}},
@@ -935,7 +935,7 @@ def test_delegated_path_projection_is_complete_without_owner_lock_and_is_read_on
     assert _BODY_PATH in envelope["allowed_choice_ids_by_slot"]["path_choice"]
     assert _BODY_PATH in envelope["choices_by_slot"]["path_choice"]
     before = store.get_project(project_id)["project"]
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
 
     with db.connection() as conn:
         store.project_lock_proof(conn, project_id)
@@ -968,7 +968,7 @@ def test_delegated_path_projection_is_complete_without_owner_lock_and_is_read_on
 
 def test_delegated_path_authority_fails_closed_for_unselected_or_missing_snapshot(catalog_environment) -> None:
     db, store, project_id, _project, envelope = _path_authority_fixture(catalog_environment)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     assert _QI_PATH in envelope["allowed_choice_ids_by_slot"]["path_choice"]
 
     with db.connection() as conn:
@@ -1003,7 +1003,7 @@ def test_owner_locked_path_projection_remains_typed(catalog_environment) -> None
         if isinstance(row, dict)
     }
     assert (locks["character_sheet.locked_choices"] or {}).get("path_choice") == [_BODY_PATH]
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
 
     with db.connection() as conn:
         store.project_lock_proof(conn, project_id)
@@ -1021,7 +1021,7 @@ def test_owner_locked_path_projection_remains_typed(catalog_environment) -> None
 def test_private_stage2_scope_resolves_delegated_path_and_features_without_mutation(catalog_environment) -> None:
     db, store, project_id, request, run_id = _private_creation_run(catalog_environment)
     stage2 = RulesCausalStage2Service(db)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     feature_id = next(
         feature["canonical_id"]
         for feature in authority.path_profiles[_BODY_PATH]["features"]
@@ -1079,7 +1079,7 @@ def test_private_stage2_handoff_binds_exact_event_path_features_and_rejects_unbo
 ) -> None:
     db, store, project_id, request, run_id = _private_creation_run(catalog_environment)
     stage2 = RulesCausalStage2Service(db)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     body_features = authority.path_profiles[_BODY_PATH]["features"]
     feature_id = next(
         feature["canonical_id"]
@@ -1194,7 +1194,7 @@ def test_private_stage2_scope_allows_review_scratch_retry_but_public_scope_does_
         status=status,
     )
     stage2 = RulesCausalStage2Service(db)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     authorized_paths = {_BODY_PATH, _QI_PATH}
     unauthorized_path = "tianxia.path.spirit_awakening"
 
@@ -1233,7 +1233,7 @@ def test_private_stage2_scope_allows_review_scratch_retry_but_public_scope_does_
 def test_private_stage2_scope_binding_mismatch_fails_closed(catalog_environment) -> None:
     db, store, project_id, request, run_id = _private_creation_run(catalog_environment)
     stage2 = RulesCausalStage2Service(db)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
 
     with db.transaction() as conn:
         tampered_request = json.loads(
@@ -1280,7 +1280,7 @@ def _method_lock_import_fixture(catalog_environment, tmp_path: Path, *, mechanic
     )
     project_id = created["project_id"]
     store = ProjectStore(db)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     method_record = authority.project_locked_method_catalog_record("METHOD-081", mechanical=mechanical)
     store.add_server_locked_records(project_id, [method_record])
     with db.connection() as conn:
@@ -1397,7 +1397,7 @@ def test_private_commit_snapshot_assertion_accepts_exact_regenerated_feature_byt
     record = {
         "record_id": f"{_BODY_PATH}.feature.cl1.1",
         "record_hash": "feature-record-hash",
-        "content_binding": {"pack_id": "tianxia.non_sphere.authority"},
+        "content_binding": {"pack_id": "tianxia.non_aspect.authority"},
     }
     ordinary_assertion = Mock()
     stage2 = object.__new__(RulesCausalStage2Service)
@@ -1426,7 +1426,7 @@ def test_private_commit_snapshot_assertion_rejects_regenerated_byte_mismatch() -
     record = {
         "record_id": _BODY_PATH,
         "record_hash": "committed-record-hash",
-        "content_binding": {"pack_id": "tianxia.non_sphere.authority"},
+        "content_binding": {"pack_id": "tianxia.non_aspect.authority"},
     }
     ordinary_assertion = Mock()
     stage2 = object.__new__(RulesCausalStage2Service)
@@ -1448,7 +1448,7 @@ def test_commit_snapshot_assertion_delegates_without_valid_private_scope() -> No
     record = {
         "record_id": _BODY_PATH,
         "record_hash": "committed-record-hash",
-        "content_binding": {"pack_id": "tianxia.non_sphere.authority"},
+        "content_binding": {"pack_id": "tianxia.non_aspect.authority"},
     }
     ordinary_assertion = Mock()
     stage2 = object.__new__(RulesCausalStage2Service)
@@ -1780,7 +1780,6 @@ def test_bound_stage1_first_adapter_keeps_private_projection_in_stage2_scope_and
     source_settings = SimpleNamespace(
         root_dir=tmp_path,
         db_path=tmp_path / "foundry.sqlite3",
-        factory_zip=None,
         fixture_path=None,
     )
     service.db = SimpleNamespace(settings=source_settings)

@@ -1,0 +1,210 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus": {
+   "text_sha256": "e50ef72f9cf1e30193cf071c2100642574dbfb42d60fdc9384d68a6b6377200d",
+   "effects": [
+    {
+     "type": "barrage_hit_rule",
+     "rule": "regain_focus",
+     "hits": 2,
+     "scope": "one_barrage",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:39"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Whenever at least two attacks hit during one Barrage"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.barrage.pinning_volley_blitz": {
+   "text_sha256": "a5a5b99ead821058b7954042c3df4dab67fab8d0ad94a16daf6c42aee7bda516",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Barrage"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "at least two attacks in your Barrage hit the same creature",
+    "effects": [
+     {
+      "type": "barrage_hit_rule",
+      "rule": "pinning",
+      "hits": 2,
+      "scope": "same_creature_one_barrage",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:81"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Barrage",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When at least two attacks in your Barrage hit the same creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal": {
+   "text_sha256": "19202742b3f8a362134bb5f2e4facd695d3203490179f52e642c65f2945ee529",
+   "effects": [
+    {
+     "type": "barrage_hit_rule",
+     "rule": "cascade",
+     "trigger": "critical_or_zero_hp",
+     "scope": "one_barrage",
+     "different_target": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:127"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When one Barrage attack reduces a creature to 0 HP or scores a critical hit"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.barrage.court_of_falling_stars_martial_domain": {
+   "text_sha256": "0bfe4c775d6ad98c05e4b3a23b2832940193c7ff8e8223c8af52ffb6b9a0f3bd",
+   "effects": [
+    {
+     "type": "state",
+     "name": "court_of_falling_stars",
+     "label": "Court of Falling Stars",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:105"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
+   "text_sha256": "e50ef72f9cf1e30193cf071c2100642574dbfb42d60fdc9384d68a6b6377200d",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Barrage"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": [
+     {
+      "type": "barrage_hit_rule",
+      "rule": "hammering",
+      "scope": "follow_up_only",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:40"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Barrage",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When making a Barrage"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot": {
+   "text_sha256": "a70ab4c14a9c97f960c0eaf413e32fd37dd8f391f357f51bb83839049bb4c75c",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Barrage"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "barrage_hit_rule",
+      "rule": "distracting",
+      "scope": "primary_only",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:46"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Barrage",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

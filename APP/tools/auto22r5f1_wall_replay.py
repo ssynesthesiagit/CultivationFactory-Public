@@ -77,7 +77,6 @@ def movement_probe(engine, kwargs):
 
 
 def capture(app, scratch, mode, seed, rounds=3):
-    from combat import ext
     from combat.factory_compiler import compile_character
     from combat.gate2_runtime_models import ActionIntent
     from combat.gate3_reducer import canonical_state_document
@@ -89,7 +88,6 @@ def capture(app, scratch, mode, seed, rounds=3):
               "fixture": "public synthetic sheets" if mode == "wall" else "native stock roster"}
     observing = False
 
-    @ext.hook("event")
     def observe(engine, event_type, kwargs):
         if observing and event_type == "MOVEMENT_COMMITTED":
             try:
@@ -103,7 +101,7 @@ def capture(app, scratch, mode, seed, rounds=3):
         svc = CombatService(app, scratch)
         if mode == "wall":
             ids = ("actor:factory.sand_probe", "actor:factory.stock_probe")
-            talents = ["TAL_SAND_SAND_STEP", "TAL_SAND_DUNE_WALL"]
+            talents = ["tianxia.talent.sand.sand_step_dune_slide#sand_step", "tianxia.talent.sand.glass_burial_mirage_arts#dune_wall"]
             bundles = tuple(compile_character(sheet(talents if i == 0 else [], cl=10), actor_id=aid)
                             for i, aid in enumerate(ids))
             session = svc.persistence.create_match(match_seed=seed, typed_bundles=bundles, roster_setup={

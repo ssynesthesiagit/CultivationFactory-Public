@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from non_sphere_authority.background_route_links import (
+from non_aspect_authority.background_route_links import (
     BACKGROUND_ROUTE_IDS, ROUTE_TARGETS, SOURCE_SHA256, validated_route_records,
 )
 
@@ -21,22 +21,21 @@ def validate_source_evidence(root: Path) -> dict[str, int]:
             raise ValueError(f"Background route source changed; review its ID links: {name}")
     backgrounds = {
         row["background_id"]: row
-        for row in json.loads((root / "non_sphere_authority/authority/Background_Core_Authority_v1.json").read_text())["backgrounds"]
+        for row in json.loads((root / "non_aspect_authority/authority/Background_Core_Authority_v1.json").read_text())["backgrounds"]
     }
     routes = json.loads((root / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json").read_text())["records"]
     validated_route_records(backgrounds, routes)
-    spheres = {
-        row["canonical_sphere_id"]
-        for row in json.loads((root / "catalog_authority/cat1/data/canonical_spheres.v1.json").read_text())["records"]
+    aspects = {
+        row["canonical_aspect_id"]
+        for row in json.loads((root / "catalog_authority/cat1/data/canonical_aspects.v1.json").read_text())["records"]
     }
-    if any(sphere_id not in spheres for sphere_id, _ in ROUTE_TARGETS.values()):
+    if any(aspect_id not in aspects for aspect_id, _ in ROUTE_TARGETS.values()):
         raise ValueError("A Background route target is not a canonical Aspect ID.")
-    for background_id, route_ids in BACKGROUND_ROUTE_IDS.items():
-        if len(route_ids) != len(backgrounds[background_id]["background_sphere_talent_routes"]["route_bullets"]):
-            raise ValueError(f"Background route evidence is incomplete: {background_id}")
+    # Route evidence is the typed BACKGROUND_ROUTE_IDS coverage above; the stored prose
+    # bullets that used to mirror it are gone (OLDDATAALL5).
     return {"backgrounds": len(backgrounds), "routes": len(routes),
             "choices": sum(map(len, BACKGROUND_ROUTE_IDS.values())),
-            "explicit_missing_sphere_targets": sum(row.get("canonical_sphere_id") is None for row in routes)}
+            "explicit_missing_aspect_targets": sum(row.get("canonical_aspect_id") is None for row in routes)}
 
 
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ class RelationshipFact(StrictModel):
                 'ordinary', 'transformed', 'projected', 'possessed', 'reconstructed', 'external_vessel'}:
             raise ValueError('Choose the body mode established by the creature’s actual source.')
         if self.kind == 'system' and self.category not in {
-                'sphere', 'method', 'golden_core', 'nascent_soul', 'domain_armament',
+                'aspect', 'method', 'golden_core', 'nascent_soul', 'domain_armament',
                 'resource_engine', 'subpath_engine', 'foundation_active'}:
             raise ValueError('Choose an explicit cultivation system category.')
         if self.kind == 'vessel' and not self.recovery_rule.strip():
@@ -145,16 +145,12 @@ def observable(engine, viewer, fact, range_ft):
 
 
 def validate(engine, fact):
-    from . import ext
-    ext.run_strict('table_fact_validate', engine, fact)
     if engine.state.terminal_result is not None or engine.state.pending_resolution is not None or engine.state.setup_tasks:
         raise ValueError('Finish the current choice or fight setup before recording facts.')
     if not set(fact.witness_ids) <= engine.state.actors.keys():
         raise ValueError('Witnesses must be creatures present in this fight.')
     if fact.subject_kind == 'creature' and fact.subject_id not in engine.state.actors:
         raise ValueError('Choose a creature present in this fight.')
-    from . import ext
-    ext.run_strict('table_fact_validate', engine, fact)
     for answer in fact.answers.values():
         relationship = answer.relationship
         if relationship is not None:
@@ -291,3 +287,11 @@ def reaction_matches(engine, prediction, event_type, event):
             and tuple(event.get('target_ids') or ()) == prediction.target_ids
             and tuple((event.get('payload') or {}).get('option_ids') or ()) == prediction.option_ids
             and set(prediction.requires_facts) <= records(engine).keys())
+
+
+
+
+def owner_source_history(event, events):
+    if event.get('source_definition_id') == SOURCE:
+        return {'history_hidden': 1}
+    return None

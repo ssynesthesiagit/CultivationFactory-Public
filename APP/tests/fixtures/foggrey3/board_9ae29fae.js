@@ -639,7 +639,7 @@ export function createBoard(viewport, handlers = {}) {
     };
     const data = describe(entry);
     if (data.item || data.hidden) { hideCard(); return; }
-    // Each condition in red, with what it does (owner 2026-09-27: "a mechanical description of its effects").
+    // Each condition in red, with what it does.
     const pill = row => `<div class="tt-card-cond-row is-${row.tone || "debuff"}"><span class="tt-card-cond">${escapeText(row.name)}${row.stacks > 1 ? ` ×${row.stacks}` : ""}</span>`
       + (row.text ? `<span class="tt-card-cond-text">${escapeText(row.text)}</span>` : "") + "</div>";
     const section = creature => `<b>${escapeText(creature.name)}</b>${creature.lifeStatus ? `<span class="tt-card-hp">${escapeText(creature.lifeStatus)}</span>` : creature.hp != null && creature.maxHp != null ? `<span class="tt-card-hp">${creature.hp} / ${creature.maxHp} HP${creature.temp ? ` <span class="tt-card-temp">+${creature.temp} temporary</span>` : ""}${creature.down ? " · down" : ""}</span>` : ""}`
@@ -719,7 +719,7 @@ export function createBoard(viewport, handlers = {}) {
       entry.data = data;
       const node = entry.node;
       // A creature bigger than one square (a Large mount, 2x2) is drawn across its squares; its rider sits on top of it,
-      // centred over the mount (owner 2026-09-29: "a mount is a larger token; its rider's token shares the space and sits on top").
+      // centred over the mount.
       const size = Math.max(1, Number(data.size) || 1);
       const height = Math.max(1, Number(data.height) || size), scale = Number(data.scale) || 1;
       node.style.width = `${size * scale * CELL}px`;
@@ -798,8 +798,7 @@ export function createBoard(viewport, handlers = {}) {
     entry.node.style.transform = `translate(${(x + dx) * CELL}px, ${(y + dy) * CELL}px)`;
     // Where the token is actually drawn, kept apart from entry.data (the last state the fight sent). A move
     // animation walks the token to the square the fight committed to before that state arrives, and this is what
-    // lets the arriving state see it has nothing left to move (owner 2026-10-03: "it moves forward then jumps back
-    // before loading then finally moving super fast to the location").
+    // lets the arriving state see it has nothing left to move.
     entry.drawn = {x, y, z, offsetX: dx, offsetY: dy};
     drawAltitude(entry);
     if (entry.light) entry.light.style.transform = lightTransform(x + dx, y + dy);
@@ -858,8 +857,7 @@ export function createBoard(viewport, handlers = {}) {
   });
 
   // A committed move is played once, at a steady pace, along the path the fight recorded, and it stops on the square
-  // the fight committed to (owner 2026-10-03: "it moves forward then jumps back before loading then finally moving
-  // super fast to the location"). The state that arrives afterwards asks for that same square, so there is nothing
+  // the fight committed to. The state that arrives afterwards asks for that same square, so there is nothing
   // left to move and nothing is replayed. Human moves, AI moves and forced moves all arrive here the same way.
   async function animateMove(id, path, {stepMs = 110, teleport = false} = {}) {
     const entry = tokens.get(id);
@@ -942,8 +940,7 @@ export function createBoard(viewport, handlers = {}) {
       }
       flush();
     };
-    // A move on its way (owner 2026-09-28: "show the way is clicked like an outline of the movement but let it load before
-    // moving"): the path and a pulsing outline where the token is going, until the fight answers.
+    // A move on its way: the path and a pulsing outline where the token is going, until the fight answers.
     if (pending) {
       drawRoute(pending.path || [], 'tt-mark-path is-pending');
       svg("circle", {cx: pending.destination.x + 0.5, cy: pending.destination.y + 0.5, r: 0.42, class: "tt-mark-pending"}, markLayer(pending.destination));
@@ -1366,7 +1363,7 @@ export function createBoard(viewport, handlers = {}) {
 
   function zoneMask(cells, x0, y0, w, h, blur = 3) {
     // Exactly the zone's squares as ONE shape, feathered only at its outer edge so the area reads as a single
-    // cloud (owner 2026-10-06: darkness looked like "lots of little squares"). The squares used to be inset and
+    // cloud (darkness must not look like little squares). The squares used to be inset and
     // filled one by one; a canvas filter blurs each fill separately, so every square became its own soft blob
     // with a gap around it. One path, one fill, one blur. (A wall's shadow still asks for a wider feather.)
     const scale = 16, canvas = document.createElement("canvas");
@@ -1432,10 +1429,8 @@ export function createBoard(viewport, handlers = {}) {
     for (const drift of drifts) parent.appendChild(zoneLayer({anim: "drift", ...drift, tint}, spec, kit, tint));
   }
 
-  // How dark a Darkness is drawn (owner 2026-10-03 03:38: "a more transparent darkness for regular darkness and still
-  // slightly transparent but almost pitch black for pure darkness ... for snagging/clinging darkness we could have dark
-  // tentacles you can barely see waving in the area"). The area's own typed rows say which one applies
-  // (combat/ext/tabik_dark.py); this only draws it, and never changes what can be seen. The shares of the look
+  // How dark a Darkness is drawn. The area's own typed rows say which one applies
+  // (combat/effect_kinds.py); this only draws it, and never changes what can be seen. The shares of the look
   // that the ground and the air each spend are darknessComposition's -- zones.js, which also says what an area
   // with no look is drawn with.
   const DARKNESS_TINT = [4, 4, 10];
@@ -1444,7 +1439,7 @@ export function createBoard(viewport, handlers = {}) {
   const DARKNESS_STRAND_TINT = [72, 64, 88];
   function darknessLayers(parent, look, spec, kit, wall) {
     const dark = darknessComposition(look.darknessLook, {wall: Boolean(wall)});
-    // No look: another sphere's darkness, or an area saved before the engine said which one it gets. It is drawn
+    // No look: another aspect's darkness, or an area saved before the engine said which one it gets. It is drawn
     // exactly as it always was -- the same flat wash in the air, over the same material on the ground.
     if (!dark) {
       hazeLayers(parent, spec, kit, DARKNESS_TINT, wall ? 0.42 : 0.8,
@@ -1530,7 +1525,6 @@ export function createBoard(viewport, handlers = {}) {
     // The air: magical darkness and obscurement cover the floor, the grid and the walls.
     if (!scenery && (look.darkness || look.obscured)) {
       // A recognized Darkness look gets a wider feather than the grid's own, so its edge fades instead of stepping
-      // (owner 2026-10-03 03:38: "a clearly see-through dark veil ... soft edges").
       // Untagged or unrelated darkness keeps the original mask, just like its original opacity.
       const air = box(`tt-zone-air is-${look.darkness ? "dark" : look.obscured}`,
                       look.darkness && dark ? zoneMask(cells, x0, y0, w, h, 3) : mask);

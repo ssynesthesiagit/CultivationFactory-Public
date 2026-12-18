@@ -1,0 +1,705 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#dragon_pin": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84"
+    },
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "once_per_creature_turn": true,
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "radiant",
+            "bludgeoning"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "circle",
+    "radius_ft": 10,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "a6f1c375621f2f4b9718f5f66a4291fe4c1bc91a35cac2d28ab2bd1f8e77a6e0",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#dragon_vein_mantle": {
+   "effects": [
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:97",
+     "range_ft": 30,
+     "sense": "tremorsense",
+     "type": "gain_sense"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "radiant"
+     ],
+     "deferred": true,
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:97",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " with Source Pulse",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "type": "extra_damage"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "13e5186dcccac19a6e1ab2ba541fc393eaf5fd8a05ed35dba0984eb41b0c2da1",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#earth_line_snare": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:69",
+     "on_fail": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:69"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:69"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "c6fb3d4533e552b090613dc59775c8aec44ba5928e7f3931dd86f2226bd13275",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.fault_finding_pulse": {
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Source Pulse"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "next damage roll the chosen creature makes against that target",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:59"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "32f7ef535c533a9b315b0edfc8a37e49d7b48fa51dba16081f4c6573a700d4e9",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.grounded_guard_reaction_when_taking_b_p_s_damage_on_a_mineral_surface_1_cp": {
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       1,
+       8
+      ],
+      [
+       10,
+       14,
+       2,
+       8
+      ],
+      [
+       15,
+       20,
+       3,
+       8
+      ]
+     ],
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:55"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "source": "printed_action_type",
+    "trigger": "When you take bludgeoning, piercing, or slashing damage while you are touching a mineral surface"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "a626e956b8e1abfe6bb4564ed89a6dc63167a43c41b724fee8af592f6e363834",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#mine_shelter_reflex": {
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder",
+      "untyped"
+     ],
+     "flat": 0,
+     "formula": "none",
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "this_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:89"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "source": "printed_action_type",
+    "trigger": "When you take damage from a trap, collapse, falling stone, burst crystal, mining hazard, or source-stone discharge while touching a mineral surface"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "9921981b1ae1646dd1d185dbb6ec67b9f106d6f27d9b7c464f1b575b51523bd2",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.quarry_walker": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "034c45a0a10af809249fea4245d9b38dbbaf1eda76720a2e8b4ef7642d78b935",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#seal_burying_palm": {
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Earth-Line Snare"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:70"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "e20acf4de6fe0b24d5a96e2878f3045a89e5f70cbd4829a2d0280fda823a79b6",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_circuit": {
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "deferred": true,
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " with Source Pulse",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "type": "extra_damage"
+    },
+    {
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
+     "type": "source_circuit"
+    },
+    {
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
+     "type": "ends_if_incapacitated"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "b0075d95175daf305d033e47e542169a9d26bd9234e8c43b14c08d915c6c91a3"
+  },
+  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_skin": {
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:74"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "source": "printed_action_type",
+    "trigger": "When you take damage from a stone, crystal, sand, earth, or mineral environmental hazard"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "3a19ba7d6abb7639e12d7823b8b67308fefd60390a8d20148bc8c3516c7a5c86",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.stone_bone_source_scripture": {
+   "effects": [],
+   "modifier": {
+    "cost": [
+     [
+      {
+       "amount": 1,
+       "resource": "stamina"
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:114",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": true,
+    "precondition": "you use Source Pulse through a melee attack, unarmed strike, held weapon, armor plate, or touched mineral surface",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "reviewed",
+    "targets": [
+     "Source Pulse"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "b18087b246ab089beff9be8e6caf460c17e29f219de57962d72414f9feed6d0a",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.old_mine_shelter_scripture": {
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder",
+      "untyped"
+     ],
+     "flat": 0,
+     "formula": "none",
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "this_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:113"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Mine-Shelter Reflex",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One willing creature within 5 feet of you, touching the same connected stone, earth, or mineral surface"
+   },
+   "text_sha256": "bbde2b581c03b893e47763fd2d99045d98efef24721a30f5ee0aedee2fea0d39",
+   "automation_coverage": "FULL"
+  }
+ }
+}

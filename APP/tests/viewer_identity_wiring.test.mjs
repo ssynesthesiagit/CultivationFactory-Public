@@ -309,7 +309,10 @@ test('confirming the real picker while initial history is loading does not disca
     return h.nextState;
   };
   const loading=h.loadMatch('match');
-  for (let turns=0;!eventsRequested && turns<10;turns++) await wait(0);
+  // History starts beside the state read on this branch, so the request flag alone no longer
+  // implies the first paint happened. Wait for that paint while the history promise is still
+  // unresolved (the finish below has not been called), which is the state this test protects.
+  for (let turns=0;turns<30 && !(eventsRequested && h.app.state && h.document.querySelector('#ttViewerPicker').open);turns++) await wait(0);
   assert.equal(eventsRequested,true);
   assert.ok(h.app.state, 'the first state paints before history finishes');
   assert.ok(h.document.querySelector('#ttViewerPicker').open);

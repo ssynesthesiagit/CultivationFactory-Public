@@ -131,7 +131,7 @@ def _source_category(identifier: str, fallback: str = "ACTION") -> str:
     prefix = identifier.split(":", 1)[0].upper() if ":" in identifier else fallback
     return {
         "ACTION": "ACTION",
-        "TALENT": "SPHERE_TALENT",
+        "TALENT": "ASPECT_TALENT",
         "REACTION": "REACTION",
         "SYSTEM": "BASIC_ACTION",
         "CREATURE": "COMPANION_ACTION",
@@ -392,7 +392,7 @@ class CombatPresentationProjector:
             definitions: dict[str, dict[str, Any]] = {}
             for category in (
                 "actions", "reactions", "passives", "equipment_effects", "path_effects",
-                "subpath_effects", "foundation_effects", "spheres", "talents", "companions",
+                "subpath_effects", "foundation_effects", "aspects", "talents", "companions",
                 "condition_immunities", "resources",
             ):
                 for row in projection.get(category) or []:
@@ -706,7 +706,7 @@ class CombatPresentationProjector:
             "path_effects": "PATH",
             "subpath_effects": "SUBPATH",
             "foundation_effects": "FOUNDATION",
-            "spheres": "SPHERE",
+            "aspects": "ASPECT",
             "talents": "TALENT",
         }
         rows: list[CombatFeatureProjection] = []
@@ -808,7 +808,7 @@ class CombatPresentationProjector:
                 definition = shape(definition, row["transformed_size_category"])
             anchor_position = Position(x=int(row["position"]["x"]), y=int(row["position"]["y"]))
             footprint_authority[row_id] = (definition, compatibility_mode, definition.occupied_cells(anchor_position))
-        # A rider shares its mount's squares (combat/ext/mounts.py): the pair is not a collision.
+        # A rider shares its mount's squares (combat/mounts.py): the pair is not a collision.
         saddled = {frozenset((str(row["entity_id"]), str(condition.get("source_actor_id"))))
                    for row in actor_rows for condition in (row.get("conditions") or {}).values()
                    if condition.get("condition_id") == "condition:typed.mounted"}

@@ -103,7 +103,6 @@ def _canonicalize_catalog(conn, registry: SchemaRegistry, inventory: dict[str, A
         report = registry.report(obj, "TianxiaFoundry.RulesCatalogRecord.v1")
         if report["valid"]:
             canonical = obj
-            raw = None
             inventory["catalog_already_canonical"] += 1
         elif obj.get("schema_version") == "TianxiaFoundry.CatalogProjection.v1":
             pack = conn.execute("SELECT pack_hash FROM content_packs WHERE pack_id=? AND version=?", (row["pack_id"], row["pack_version"])).fetchone()
@@ -119,7 +118,6 @@ def _canonicalize_catalog(conn, registry: SchemaRegistry, inventory: dict[str, A
                 conn.execute("UPDATE catalog_records SET contract_status='quarantined' WHERE row_id=?", (row["row_id"],))
                 inventory["catalog_quarantined"] += 1
                 continue
-            raw = obj
             inventory["catalog_converted"] += 1
         else:
             _quarantine(conn, "rules_catalog_record", row["record_id"], obj, "UNKNOWN_LEGACY_CATALOG_SHAPE", report["diagnostics"])
@@ -131,12 +129,12 @@ def _canonicalize_catalog(conn, registry: SchemaRegistry, inventory: dict[str, A
         conn.execute(
             """UPDATE catalog_records SET content_type=?,display_name=?,pack_id=?,pack_version=?,authority=?,publication_state=?,
             source_path=?,source_anchor=?,source_hash=?,record_hash=?,minimum_cl=?,realm=?,selected_authority=?,data_json=?,
-            unresolved_notes_json=?,raw_projection_json=?,canonical_schema_version=?,contract_status='valid' WHERE row_id=?""",
+            unresolved_notes_json=?,canonical_schema_version=?,contract_status='valid' WHERE row_id=?""",
             (canonical["content_type"], canonical["display_name"], canonical["content_binding"]["pack_id"], canonical["content_binding"]["pack_version"],
              authority, canonical["publication"]["status"], canonical["source"].get("path", ""), canonical["source"]["anchor"], canonical["source"]["source_hash"],
              canonical["record_hash"], canonical["legality"].get("minimum_cl"), canonical["legality"].get("realm_rules", {}).get("realm"),
              1 if canonical["compatibility"]["factory"].get("selected_authority", row["selected_authority"]) else 0,
-             canonical_json(canonical), canonical_json(notes), canonical_json(raw) if raw is not None else row["raw_projection_json"],
+             canonical_json(canonical), canonical_json(notes),
              canonical["schema_version"], row["row_id"]),
         )
 

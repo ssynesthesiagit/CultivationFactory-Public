@@ -1,0 +1,795 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.adamant_thunderbolt_body.feature.adamant_frame": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.adamant_frame",
+   "kind": "subpath_feature",
+   "name": "Adamant Frame",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+    "line": 2890,
+    "end_line": 2905,
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "text_sha256": "a2300dcc5b802df43a710c953f839a4c9726b642891ee784823eef761d55ef00"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "damage_types": [
+      "bludgeoning",
+      "force",
+      "lightning",
+      "thunder"
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+     "kind": "unarmed_types",
+     "type": "path_passive"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "lightning"
+     ],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "resistance"
+    },
+    {
+     "costs": [
+      [
+       "resource:named.thunder_charge",
+       1
+      ]
+     ],
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "lightning",
+        "thunder",
+        "force"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 1,
+        "count_formula": null,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         3,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         2,
+         8
+        ],
+        [
+         17,
+         99,
+         3,
+         8
+        ]
+       ],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_hit_bonus": null,
+       "origin": "model",
+       "type": "extra_damage"
+      }
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+     "kind": "paid_hit",
+     "options": [
+      {
+       "effects": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [],
+         "direction": "away",
+         "distance_ft": 5,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "forced_movement"
+        }
+       ],
+       "label": "Push 5 Feet"
+      },
+      {
+       "effects": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "reaction_denied"
+        }
+       ],
+       "label": "No Reactions"
+      },
+      {
+       "effects": [
+        {
+         "ability": "none",
+         "applies_to": "self",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "special",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+         "flat": 0,
+         "formula": "pb",
+         "on": "",
+         "origin": "model_options",
+         "type": "temp_hp"
+        }
+       ],
+       "label": "Temporary Hit Points"
+      },
+      {
+       "effects": [
+        {
+         "abilities": [
+          "STR",
+          "CON"
+         ],
+         "applies_to": "self",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2890",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "formula": "pb",
+         "type": "path_next_save"
+        }
+       ],
+       "label": "Next Strength or Constitution Save"
+      }
+     ],
+     "type": "path_passive"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "a2300dcc5b802df43a710c953f839a4c9726b642891ee784823eef761d55ef00",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.adamant_thunderbolt_body.feature.heaven_breaking_knuckle": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.heaven_breaking_knuckle",
+   "kind": "subpath_feature",
+   "name": "Heaven-Breaking Knuckle",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+    "line": 2918,
+    "end_line": 2935,
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "text_sha256": "edf15dcbb4b23d2c33bb032d09df3267d537089d7f88e697c6d86f6295c8fc46"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "costs": [
+      [
+       "resource:core.stamina",
+       2
+      ],
+      [
+       "resource:named.thunder_charge",
+       2
+      ]
+     ],
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "force",
+        "thunder"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 4,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_hit_bonus": null,
+       "origin": "model",
+       "type": "extra_damage"
+      },
+      {
+       "ability": "con",
+       "on_fail": [
+        {
+         "count": 2,
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+         "name": "Heaven-Breaking Knuckle",
+         "options": [
+          {
+           "effects": [
+            {
+             "ability": "none",
+             "applies_to": "target",
+             "condition": "none",
+             "damage_types": [],
+             "direction": "away",
+             "distance_ft": 15,
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "flat": 0,
+             "formula": "none",
+             "on": "",
+             "origin": "model_options",
+             "type": "forced_movement"
+            }
+           ],
+           "label": "Push 15 Feet"
+          },
+          {
+           "effects": [
+            {
+             "ability": "none",
+             "applies_to": "target",
+             "condition": "prone",
+             "damage_types": [],
+             "distance_ft": 0,
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "flat": 0,
+             "formula": "none",
+             "on": "",
+             "origin": "model_options",
+             "type": "condition"
+            }
+           ],
+           "label": "Knock Prone"
+          },
+          {
+           "effects": [
+            {
+             "ability": "none",
+             "applies_to": "target",
+             "condition": "none",
+             "damage_types": [],
+             "distance_ft": 0,
+             "duration": "until_start_of_next_turn",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "flat": 0,
+             "formula": "none",
+             "on": "",
+             "origin": "model_options",
+             "type": "reaction_denied"
+            }
+           ],
+           "label": "No Reactions"
+          },
+          {
+           "effects": [
+            {
+             "amount": -2,
+             "applies_to": "target",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "type": "ac_bonus"
+            }
+           ],
+           "label": "Reduce AC"
+          }
+         ],
+         "result": "failed its Constitution saving throw",
+         "type": "choose_effects"
+        }
+       ],
+       "on_success": [
+        {
+         "count": 1,
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+         "family": "heaven_breaking_knuckle",
+         "options": [
+          {
+           "effects": [
+            {
+             "ability": "none",
+             "applies_to": "target",
+             "condition": "none",
+             "damage_types": [],
+             "direction": "away",
+             "distance_ft": 15,
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "flat": 0,
+             "formula": "none",
+             "on": "",
+             "origin": "model_options",
+             "type": "forced_movement"
+            }
+           ],
+           "label": "Push 15 Feet"
+          },
+          {
+           "effects": [
+            {
+             "ability": "none",
+             "applies_to": "target",
+             "condition": "prone",
+             "damage_types": [],
+             "distance_ft": 0,
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "flat": 0,
+             "formula": "none",
+             "on": "",
+             "origin": "model_options",
+             "type": "condition"
+            }
+           ],
+           "label": "Knock Prone"
+          },
+          {
+           "effects": [
+            {
+             "ability": "none",
+             "applies_to": "target",
+             "condition": "none",
+             "damage_types": [],
+             "distance_ft": 0,
+             "duration": "until_start_of_next_turn",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "flat": 0,
+             "formula": "none",
+             "on": "",
+             "origin": "model_options",
+             "type": "reaction_denied"
+            }
+           ],
+           "label": "No Reactions"
+          },
+          {
+           "effects": [
+            {
+             "amount": -2,
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "family": "heaven_breaking_knuckle",
+             "type": "path_ac"
+            }
+           ],
+           "label": "Reduce AC"
+          }
+         ],
+         "type": "path_results"
+        }
+       ],
+       "type": "save"
+      }
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
+     "kind": "paid_hit",
+     "options": [
+      {
+       "effects": [],
+       "label": "Use Heaven-Breaking Knuckle"
+      }
+     ],
+     "type": "path_passive"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "edf15dcbb4b23d2c33bb032d09df3267d537089d7f88e697c6d86f6295c8fc46",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.adamant_thunderbolt_body.feature.thunder_runs_through_bone": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.thunder_runs_through_bone",
+   "kind": "subpath_feature",
+   "name": "Thunder Runs Through Bone",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+    "line": 2907,
+    "end_line": 2916,
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "text_sha256": "b80661836848156c030bacf8f8cb67157cd9dc5304b46b7b3af5d67cebc0b667"
+   },
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You take Bludgeoning, Force, Lightning, or Thunder damage.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 2,
+      "sides": 10
+     },
+     "formula": "con",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "resource_id": "resource:named.thunder_charge",
+     "only_if_zero": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "no_opportunity_attacks": true,
+     "only_if_zero": true,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+    },
+    {
+     "type": "path_unarmed_advantage",
+     "only_if_zero": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "b80661836848156c030bacf8f8cb67157cd9dc5304b46b7b3af5d67cebc0b667",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.bojutsu.feature.staff_of_one": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.subpath.body.bojutsu.feature.staff_of_one",
+   "kind": "subpath_feature",
+   "name": "Staff of One",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+    "line": 631,
+    "end_line": 655,
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "text_sha256": "6dc8923bdb8ff21c9b5364f9e35685507e43b15629383d4b9bda9fdd308a1a65"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": "While wielding a Staff weapon",
+    "source": "printed_action_type"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "bojutsu",
+     "kind": "one",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631"
+    },
+    {
+     "type": "bojutsu",
+     "kind": "deflect",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "subpath_id": "tianxia.subpath.body.bojutsu",
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "6dc8923bdb8ff21c9b5364f9e35685507e43b15629383d4b9bda9fdd308a1a65",
+   "modifier": null,
+   "options": [
+    {
+     "effects": [
+      {
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "on_hit": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 15,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "forced_movement"
+        }
+       ],
+       "on_miss": [],
+       "origin": "structure",
+       "type": "attack"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "ac_bonus"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "flat": 0,
+       "formula": "none",
+       "on": "being Disarmed",
+       "origin": "model_v2",
+       "roll_target": null,
+       "type": "advantage"
+      },
+      {
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "on": "Opportunity Attacks made with the Staff",
+       "origin": "parser",
+       "roll_target": null,
+       "type": "advantage"
+      }
+     ],
+     "label": "Deflect Projectile"
+    },
+    {
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 5,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_options",
+       "type": "movement"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "ac_bonus"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "flat": 0,
+       "formula": "none",
+       "on": "being Disarmed",
+       "origin": "model_v2",
+       "roll_target": null,
+       "type": "advantage"
+      },
+      {
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
+       "on": "Opportunity Attacks made with the Staff",
+       "origin": "parser",
+       "roll_target": null,
+       "type": "advantage"
+      }
+     ],
+     "label": "Move 5 Feet"
+    }
+   ]
+  },
+  "tianxia.subpath.body.bojutsu.feature.flowing_spin": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.subpath.body.bojutsu.feature.flowing_spin",
+   "kind": "subpath_feature",
+   "name": "Flowing Spin",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+    "line": 605,
+    "end_line": 613,
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "text_sha256": "5d77504364079f04498312ffeb826ebdf36198188be98ec4222c8f6010e8d998"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": "You took the Attack action and made at least one Staff attack during the turn.",
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "bojutsu",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "kind": "flow",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:605"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "subpath_id": "tianxia.subpath.body.bojutsu",
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "5d77504364079f04498312ffeb826ebdf36198188be98ec4222c8f6010e8d998",
+   "modifier": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

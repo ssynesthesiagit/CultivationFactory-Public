@@ -100,20 +100,11 @@
     "Pressure Point": "Pressure Points"
   },
   "generic_term_map": {
-    "Hwdlfa": "Aspect",
-    "Apvcmhb": "Aspects",
-    "hwdlfa (game sense)": "Aspect",
-    "apvcmhb (game sense)": "Aspects"
+    "aspect (game sense)": "Aspect",
+    "aspects (game sense)": "Aspects"
   },
-  "titles": {
-    "Apvcmhb of the Dao": "Aspects of the Dao",
-    "How Apvcmhb Work": "How Aspects Work",
-    "How Apvcmhb of the Dao Work": "How Aspects of the Dao Work"
-  },
+  "titles": {},
   "heading_suffixes": {
-    "*(Forbidden Apex Hwdlfa)*": "*(Forbidden Apex Aspect)*",
-    "*(Restricted / Forbidden Apex Hwdlfa)*": "*(Restricted / Forbidden Apex Aspect)*",
-    "*(Secret Consequence Hwdlfa)*": "*(Secret Consequence Aspect)*",
     "*(Scout)*": "unchanged",
     "*(Fencing)*": "unchanged"
   },
@@ -138,15 +129,10 @@
     "Daemonic": "Daemon"
   },
   "entry_names_that_changed": {
-    "Twin-Hwdlfa Modulation": "Twin-Aspect Modulation",
-    "Internalized Hwdlfa Insight": "Internalized Aspect Insight",
-    "Restricted Hwdlfa License": "Restricted Aspect License",
-    "Hosted Battle Aspect": "Hosted Battle Form",
-    "Hybrid-Hwdlfa Refinement": "Hybrid-Aspect Refinement",
-    "Might-Hwdlfa Discipline": "Might-Aspect Discipline"
+    "Hosted Battle Aspect": "Hosted Battle Form"
   },
   "kept_shape_rule": {
-    "regex_word": "(?!(?:hwdlfa of Ashfall|hwdlfa is your \\*\\*Hall of Spoken Deeds Domain|apvcmhb and cylinders|hwdlfa as difficult terrain)\\b)(?<![A-Za-z_])(?:[Ss]pheres?)(?![A-Za-z_])",
+    "regex_word": "(?!(?:aspect of Ashfall|aspect is your \\*\\*Hall of Spoken Deeds Domain|spheres and cylinders|aspect as difficult terrain)\\b)(?<![A-Za-z_])(?:aspects?)(?![A-Za-z_])",
     "regex_measure_before_word": "(\\d[\\d,]*\\s*-?\\s*(ft|foot|feet|mile|miles)\\.?(\\s*-?\\s*radius)?|radius)[\\s*]*$",
     "regex_shape_word_before": "(destructive|dense|dome or|hollow|glass|crystal|floating|solid)\\s+$|antimagic field\\**\\s+$",
     "regex_shape_list_before": "\\b(?:cones?|cubes?|cylinders?|domes?|lines?)\\b(?:,[ \\t]*(?:(?:and|or)[ \\t]+)?|[ \\t]+(?:and|or)[ \\t]+)$",
@@ -163,7 +149,7 @@
     "Beast Aspect": "Beast Form",
     "Beast Aspects": "Beast Forms",
     "beast aspects": "beast forms",
-    "| Aspect | Beast King Effect |": "| Buvtw Form | Bpith King Earmet |",
+    "| Aspect | Beast King Effect |": "| Beast Form | Beast King Effect |",
     "Ground Aspect": "Ground Blessing",
     "Sacred Ground Aspect": "Sacred Ground Blessing",
     "Descent Aspect": "Descent Mantle",

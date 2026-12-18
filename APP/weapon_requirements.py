@@ -17,7 +17,8 @@ from authority_records import Authority
 
 APP = Path(__file__).resolve().parent
 RULES = APP / "combat/rules/weapon_requirements.json"
-RULES_SHA256 = "1a0c0b5dde7ceef3fb920a623b665a97d2dd414f5e513aea2d8a556099717999"
+RULES_SHA256 = "b70bd8430fd11ef338581fcf37a7720bcba05b382c616e013de51a43402437cc"
+WEAPON_SPECIALS = APP / "combat/rules/weapon_specials.json"
 
 
 @lru_cache(maxsize=1)
@@ -42,7 +43,23 @@ def owns_maneuver(spec, info):
     owned = set(info["owned"])
     if owned & set(spec["records"]):
         return True
-    return bool(spec.get("sphere_grants", True)) and spec["sphere"] in set(info.get("spheres") or ())
+    return bool(spec.get("aspect_grants", True)) and spec["aspect"] in set(info.get("aspects") or ())
+
+
+_GROUPS: dict = {}
+
+
+def weapon_groups():
+    """The owner-editable weapon-proficiency groups (combat/rules/weapon_specials.json), re-read when it changes.
+
+    Shared with the compiler's own group checks: a weapon belongs to a group by the
+    last part of its item id, never by a word in its display name.
+    """
+    mtime = WEAPON_SPECIALS.stat().st_mtime_ns if WEAPON_SPECIALS.exists() else None
+    if _GROUPS.get("mtime") != mtime:
+        data = json.loads(WEAPON_SPECIALS.read_text(encoding="utf-8")) if mtime is not None else {}
+        _GROUPS.update(mtime=mtime, data=(data.get("proficiency") or {}).get("groups") or {})
+    return _GROUPS["data"]
 
 
 @lru_cache(maxsize=1)
@@ -50,13 +67,13 @@ def _mechanics(path, mtime, size):
     return Authority(json.loads(Path(path).read_text(encoding="utf-8"))).records()
 
 
-def owned_weapon_requirements(owned=(), spheres=(), *, mechanics=None):
+def owned_weapon_requirements(owned=(), aspects=(), *, mechanics=None):
     """One alternative-kind requirement per owned maneuver or delivered talent.
 
     Different abilities are separate requirements, not a union that lets a melee
     talent hide an unusable ranged talent. An unarmed alternative needs no item.
     """
-    info = {"owned": owned, "spheres": spheres}
+    info = {"owned": owned, "aspects": aspects}
     requirements = [{"name": spec["name"], "kinds": list(spec["kinds"])}
                     for spec in maneuver_specs() if owns_maneuver(spec, info)]
     if mechanics is None:
@@ -97,12 +114,22 @@ def source_weapon_family(item):
 
 
 def fits_delivery_family(weapon, delivery):
-    """Default family query; source-defined families require their catalog field."""
+    """Default family query; source-defined families require their catalog field.
+
+    A family that is a weapon-proficiency group (saber, sword, staff...) is that
+    group's owner-editable member list, the same membership the rest of the table
+    uses. Matching a display name by substring made a greatsword named "Zhan Ma
+    Dao" a saber; the sword group owns it, the saber group does not.
+    """
     family = delivery.get("family")
     if not family:
         return True
     if family in _rules()["source_families"]:
         return source_weapon_family(weapon) == family
+    groups = weapon_groups()
+    if family in groups:
+        members = groups[family]
+        return members == "*" or str(weapon.get("item_id") or "").split(".")[-1] in members
     return any(word in weapon["name"].lower()
                for word in _rules()["delivery_family_words"].get(family, (family,)))
 

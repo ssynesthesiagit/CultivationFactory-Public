@@ -1,0 +1,45 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "mechanics": {
+  "foundation.beast_echo_marrow_v0_2A.generate_pack_echo": {
+   "text_sha256": "6b1df419a2c83d04c9aa6eff1c18b609b4d005c8f9382fc6de23e58d1fa67e8e",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2431",
+     "origin": "model_v2"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per round, after you hit a hostile creature with a Fixed Beast-Echo Scope attack or technique while an ally or bonded companion is within 30 ft of you or the target; or after you hit a hostile beast-aspected, predator-aspected, monstrosity, spirit beast, or demon beast."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  }
+ }
+}

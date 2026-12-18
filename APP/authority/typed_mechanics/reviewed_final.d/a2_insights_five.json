@@ -1,0 +1,303 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.legacy-flesh-regenerator": {
+   "text_sha256": "ae2af85cfd57af2f84491e43f72515219ca317448fbfffdcefb711efb961eb00",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-heavenly-circulation": {
+   "text_sha256": "2be6948be2b85cb60f847d23ed9e5d3624a5961e361b8954ea1f99f7afd93bfb",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-hidden-reserves": {
+   "text_sha256": "9fedf254622fc4307bbe03fe05739dda7a210684a2690fccf36037ca90de0536",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-immortals-sinews": {
+   "text_sha256": "97ac140c6871f80440fb23d77d89c408c294277cd1fa54db9fea217ece6662f9",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-mountain-crushing-fist": {
+   "text_sha256": "1bd523fbbb71cd987cebfa42a366f383071094ae84c7b95d7f8a996a33ef917b",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-will-manifestation": {
+   "text_sha256": "28a17aef10844b48fd8b2ea20d38d9365cc0dbfec4c824ef0b416991b7dd902f",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-heavens-luck": {
+   "text_sha256": "0fbdca37de591d0e182c607749f0146e0c05a44c6ca9af6f0bd5a5cbc59186cf",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.legacy-unbroken-frame": {
+   "text_sha256": "c4f04dd54830e38bb05d094be282c499e8e9e5d8dff2ee420f3c3558be1ce548",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.legacy-heart-demon-manifestation": {
+   "text_sha256": "88f057086de43f6b936abe38a7bcac6e1f173c38f00c7d5336cfa73d899f2cee",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "wis",
+     "save_categories": [
+      "heart_demon"
+     ],
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "frightened",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "repeat_save": {
+        "ability": "WIS",
+        "when": "end"
+       },
+       "rule": {},
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "resist_ability",
+       "applies_to": "target",
+       "mode": "immune",
+       "name": "Heart Demon Manifestation",
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       }
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "kind": "any_creature",
+    "count": 1
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

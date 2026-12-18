@@ -1,0 +1,106 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "SOL150: Fireball's instantaneous area is targeting geometry, not a lasting zone. Preserve its existing save, damage and Burning; only unattended flammable objects remain manual. Overheat is an optional augment, never a base-cast instruction.",
+ "mechanics": {
+  "FIRE_TAL_FIREBALL_ART": {
+   "text_sha256": "859ca6dc3f4008cba0d04dc701b2f9afc919bd5c2b5c75a3c9b7e7facdae3913",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 6,
+        "sides": 6
+       },
+       "damage_types": [
+        "fire"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:111",
+       "dice_by_cl": [
+        [
+         5,
+         9,
+         6,
+         6
+        ],
+        [
+         10,
+         14,
+         8,
+         6
+        ],
+        [
+         15,
+         20,
+         10,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "creatures_in_area",
+       "condition": "burning",
+       "duration": "special",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:111"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "2f6104d9871b31fac329c0cdc80182bd6c4ca05ab20b51082907225311dd530c": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 20
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tianxia.local/foundry/schemas/Stage1_Prompt_Envelope_v2.schema.json",
-  "title": "Tilbdps Ffseaed Srfgp 1 Bmyknaskw Imtauu Paelhf Erfregwi",
+  "title": "Tianxia Foundry Stage 1 Blueprint Intent Prompt Envelope",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -239,7 +239,7 @@
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
                   }
                 },
-                "canonical_sphere_id": {
+                "canonical_aspect_id": {
                   "type": [
                     "string",
                     "null"
@@ -323,48 +323,15 @@
         "method_access_by_id"
       ],
       "properties": {
-        "schema": {
-          "const": "TianxiaFoundry.PathMethodAuthorityEnvelope.v1"
-        },
-        "selection_semantics": {
-          "type": "string"
-        },
-        "all_path_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "required_advancing_path_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "compatible_method_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "method_granted_path_ids": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "method_compatibility_predicate": {
-          "type": "string"
-        },
-        "level_zero_track_semantics": {
-          "type": "object"
-        },
-        "method_access_note": {
-          "type": "string"
-        },
+        "schema": {"const": "TianxiaFoundry.PathMethodAuthorityEnvelope.v1"},
+        "selection_semantics": {"type": "string"},
+        "all_path_ids": {"type": "array", "items": {"type": "string"}},
+        "required_advancing_path_ids": {"type": "array", "items": {"type": "string"}},
+        "compatible_method_ids": {"type": "array", "items": {"type": "string"}},
+        "method_granted_path_ids": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+        "method_compatibility_predicate": {"type": "string"},
+        "level_zero_track_semantics": {"type": "object"},
+        "method_access_note": {"type": "string"},
         "method_access_by_id": {
           "type": "object",
           "additionalProperties": {
@@ -381,48 +348,18 @@
               "owner_route_options"
             ],
             "properties": {
-              "schema": {
-                "const": "TianxiaFoundry.MethodAccessProjection.v1"
-              },
-              "initial_creation_selectable": {
-                "type": "boolean"
-              },
-              "direct_access": {
-                "type": "boolean"
-              },
-              "access_required": {
-                "type": "boolean"
-              },
-              "route_configurable": {
-                "type": "boolean"
-              },
-              "access_authorized": {
-                "type": "boolean"
-              },
-              "exact_access_record_present": {
-                "type": "boolean"
-              },
-              "exact_selection_available": {
-                "type": "boolean"
-              },
-              "exact_lock_configurable": {
-                "type": "boolean"
-              },
-              "access_tier": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "access_text": {
-                "type": "string"
-              },
-              "owner_route_options": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                }
-              }
+              "schema": {"const": "TianxiaFoundry.MethodAccessProjection.v1"},
+              "initial_creation_selectable": {"type": "boolean"},
+              "direct_access": {"type": "boolean"},
+              "access_required": {"type": "boolean"},
+              "route_configurable": {"type": "boolean"},
+              "access_authorized": {"type": "boolean"},
+              "exact_access_record_present": {"type": "boolean"},
+              "exact_selection_available": {"type": "boolean"},
+              "exact_lock_configurable": {"type": "boolean"},
+              "access_tier": {"type": ["string", "null"]},
+              "access_text": {"type": "string"},
+              "owner_route_options": {"type": "array", "items": {"type": "object"}}
             }
           }
         },
@@ -441,49 +378,17 @@
               "ap_route_summary"
             ],
             "properties": {
-              "schema": {
-                "const": "TianxiaFoundry.MethodAllocationProjection.v1"
-              },
-              "name": {
-                "type": "string"
-              },
-              "allocation_rule": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "granted_path_ids": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "uniqueItems": true
-              },
-              "minimum_commitments": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "uniqueItems": true
-              },
-              "realm_boundaries": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "uniqueItems": true
-              },
-              "ap_route_summary": {
-                "type": "string"
-              }
+              "schema": {"const": "TianxiaFoundry.MethodAllocationProjection.v1"},
+              "name": {"type": "string"},
+              "allocation_rule": {"type": ["string", "null"]},
+              "granted_path_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+              "minimum_commitments": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+              "realm_boundaries": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+              "ap_route_summary": {"type": "string"}
             }
           }
         },
-        "complete_character_source_authority": {
-          "type": "object"
-        }
+        "complete_character_source_authority": {"type": "object"}
       }
     },
     "response_schema_version": {

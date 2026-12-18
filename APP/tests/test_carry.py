@@ -1,5 +1,4 @@
-"""Items in a fight and a load that follows them (owner 2026-09-27: "we should have a tab for items and equipment.
-Dropping things should also be an option"; "we should have encumberance update with the state of the time").
+"""Items in a fight and a load that follows them.
 combat/carry.py, combat/factory_compiler.py _carrying / _leave_behind, the Drop / Pick up actions."""
 
 from pathlib import Path
@@ -67,3 +66,37 @@ def test_leaving_things_behind_starts_the_fight_lighter_and_without_their_attack
     assert not bundle["carrying"]["over"] and bundle["carrying"]["template_speed_ft"] == 30
     rows = bundle["action_catalog"].values() if isinstance(bundle["action_catalog"], dict) else bundle["action_catalog"]
     assert not any(".weapon.bi_shou" in (row if isinstance(row, dict) else row.model_dump())["source_definition_id"] for row in rows)
+
+
+def test_a_thrown_weapon_lands_at_the_target_space():
+    # ENGPUSH272 (Bible tianxia.talent.weapons.weapon_thrower_s_sleeve): "When you miss
+    # with a thrown weapon, you may mark where it lands." The landing itself is general
+    # table behaviour (combat/loadout.py release_on_roll fires on the attack roll,
+    # hit or miss): the weapon is dropped at the target's space and the landing is
+    # logged, so the owner can walk there and pick it up. Drawing the next thrown
+    # weapon is the table's free Draw grip (combat/carry.py grip_actions).
+    from tests import athletics_sweep_support as helpers
+    from tests.equipment_readiness import ready_weapon
+
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.fei_biao", "name": "Fei Biao", "quantity": 1}]}}
+    bundle = helpers._bundle("tianxia.aspect.weapons",
+                             ["tianxia.talent.weapons.weapon_thrower_s_sleeve"], kit)
+    # The printed clause is on a miss, so the foe's AC makes the roll miss
+    # (a natural 20 would still land the weapon the same way).
+    engine = helpers._engine(bundle, foe_at=(7, 6), sure_hit=False)
+    helpers._foe(engine).armor_class = 99
+    # The kit item has no combat_name, so the compiled weapon takes the catalog
+    # name "Fei Biao (Flying Dart)" (factory_compiler _weapon_rows); select the
+    # thrown variant by source id, not by the kit's short name.
+    thrown = next(row.display_name for row in engine.action_catalog.values()
+                  if row.owner_id == helpers.ME
+                  and row.source_definition_id.endswith(".weapon.fei_biao#thrown"))
+    ready_weapon(engine, thrown, helpers.ME)
+    legal = sorted(name for name in helpers._legal(engine) if name.startswith(thrown))
+    assert legal, sorted(helpers._legal(engine))
+    events = helpers._use(engine, legal[0])
+    owner = helpers._me(engine)
+    landed = [c.data["dropped_at"] for c in owner.conditions.values() if (c.data or {}).get("dropped_at")]
+    assert landed and all(spot.get("x") == 7 and spot.get("y") == 6 for spot in landed), landed
+    assert any("lands at" in str((event.payload or {}).get("rider") or "")
+               for event in events if event.event_type == "GM_RIDER")

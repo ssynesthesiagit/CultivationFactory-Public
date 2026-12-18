@@ -19,19 +19,28 @@ def _hash(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def _sources():
+def _contracts():
     root = Path(__file__).resolve().parent.parent
-    return (json.loads((root / "authority/typed_mechanics/rules_text.json").read_text()),
-            json.loads((root / "combat/rules/feature_admission.json").read_text()))
+    return json.loads((root / "combat/rules/feature_admission.json").read_text())
 
 
 def _contract(feature_id):
     if not isinstance(feature_id, str) or not feature_id:
         raise ValueError("Feature admission needs a source record identity")
-    rules, contracts = _sources()
-    text, contract = rules.get(feature_id), contracts.get(feature_id)
-    if not text or contract is None:
+    contract = _contracts().get(feature_id)
+    if contract is None:
         raise ValueError("Feature has no source-backed native admission contract")
+    # The pinned Bible entry is the source: resolve_bible reads it PIN-verified
+    # (non_aspect_authority/subpath_excerpts.py). Its Book 2/Book 5 entry list
+    # exposes cultivation_level, but _parse_entries returns no entries outside
+    # those books, and an admitted tradition feature lives in Book 3 -- so the
+    # CL still comes from the Bible heading itself.
+    from non_aspect_authority.subpath_excerpts import resolve_bible
+
+    found = resolve_bible(feature_id, "")
+    if not found:
+        raise ValueError("Feature has no source-backed native admission contract")
+    text = found[0]
     match = re.search(r"^#{1,6}\s+CL(\d+)\b", text, re.M)
     if match is None:
         raise ValueError("Feature has no explicit acquisition level")
@@ -112,7 +121,8 @@ class SourceAcquisitionStore:
         return self.root / (hashlib.sha256(actor_id.encode()).hexdigest() + ".json")
 
     def load_into(self, sheet, *, actor_id):
-        out = copy.deepcopy(sheet)
+        # Only the admission list is replaced: a top-level copy keeps the caller's sheet unchanged.
+        out = dict(sheet)
         path = self._path(actor_id)
         if path.exists():
             doc = json.loads(path.read_text())
@@ -120,7 +130,7 @@ class SourceAcquisitionStore:
                 raise ValueError("Wrong native feature admission owner or format")
             if not isinstance(doc.get("records"), list):
                 raise ValueError("Native feature admission records must be a list")
-            records = copy.deepcopy(doc["records"])
+            records = doc["records"]  # freshly parsed, owned by this call
             for row in out.get(FIELD) or []:
                 if row not in records:
                     records.append(row)

@@ -148,7 +148,7 @@
            <div class="owner-lock-summary" aria-label="Owner lock summary">
              <div><span>Paths</span><strong id="ownerDetailPathSummary">0 of 3 locked</strong></div>
              <div><span>Insights</span><strong id="ownerDetailInsightSummary">0 priorities</strong></div>
-             <div><span>Aspects</span><strong id="ownerDetailSphereSummary">0 priorities</strong></div>
+             <div><span>Aspects</span><strong id="ownerDetailaspectsummary">0 priorities</strong></div>
              <div><span>Factory lock</span><strong id="ownerDetailFreezeSummary">Editable before project creation</strong></div>
            </div>
            <p id="planningFreezeReason" class="planning-freeze-note" role="status" hidden></p>
@@ -206,7 +206,7 @@
                  <small id="sheetSubpathAuthorityNotice" class="availability-note" role="status"></small>
                </fieldset>
               <label>Background<select id="sheetBackground" data-sheet-slot="background_choice"></select></label>
-              <label>Background Aspect<select id="sheetBackgroundSphere" data-sheet-slot="background_sphere_choice"></select></label>
+              <label>Background Aspect<select id="sheetBackgroundAspect" data-sheet-slot="background_aspect_choice"></select></label>
               <label>Background Talent<select id="sheetBackgroundTalent" data-sheet-slot="background_talent_choice"></select></label>
               <label>Background / Origin Insight<select id="sheetOriginInsight" data-sheet-slot="origin_insight_choice"></select></label>
               <label>Foundation<select id="sheetFoundation" data-sheet-slot="foundation_choice"></select></label>
@@ -231,21 +231,21 @@
           <section class="sheet-section" aria-labelledby="growthHeading">
             <div class="sheet-section-heading"><div><p class="sheet-number">03</p><h5 id="growthHeading">Growth Priorities</h5></div></div>
             <div class="choice-collection-grid">
-              <article class="choice-collection sphere-talent-collection">
-                <div class="sphere-talent-heading">
+              <article class="choice-collection aspect-talent-collection">
+                <div class="aspect-talent-heading">
                   <div><h6>Aspect and Talent Planning Preferences</h6><p>Priorities guide the complete plan when legal. They do not acquire an Aspect, consume a free grant, or use an ordinary talent slot.</p></div>
-                  <small id="sheetSphereHelp" class="availability-note"></small>
+                  <small id="sheetAspectHelp" class="availability-note"></small>
                 </div>
-                <div class="sphere-talent-workspace">
-                   <section class="sphere-selector-pane" aria-labelledby="sheetSpherePaneTitle">
-                     <h6 id="sheetSpherePaneTitle">Aspect Priorities</h6>
-                     <div id="sheetSphereList" class="sphere-card-list" data-chip-host="sphere_priorities" aria-live="polite"></div>
-                     <div class="choice-adder"><select id="sheetSphereAdd" data-multi-slot="sphere_priorities" aria-label="Aspect to add"></select><button type="button" data-add-slot="sphere_priorities">Add Aspect</button></div>
-                     <label class="sphere-search-label" for="sheetSphereSearch">Search installed Aspects
-                       <input id="sheetSphereSearch" type="search" autocomplete="off" placeholder="Filter by Aspect name">
+                <div class="aspect-talent-workspace">
+                   <section class="aspect-selector-pane" aria-labelledby="sheetAspectPaneTitle">
+                     <h6 id="sheetAspectPaneTitle">Aspect Priorities</h6>
+                     <div id="sheetAspectList" class="aspect-card-list" data-chip-host="aspect_priorities" aria-live="polite"></div>
+                     <div class="choice-adder"><select id="sheetAspectAdd" data-multi-slot="aspect_priorities" aria-label="Aspect to add"></select><button type="button" data-add-slot="aspect_priorities">Add Aspect</button></div>
+                     <label class="aspect-search-label" for="sheetaspectsearch">Search installed Aspects
+                       <input id="sheetaspectsearch" type="search" autocomplete="off" placeholder="Filter by Aspect name">
                      </label>
-                     <div id="sheetSphereBrowserCount" class="catalog-browser-count" role="status" aria-live="polite">Loading Aspect cards…</div>
-                     <div id="sheetSphereCatalog" class="sphere-card-browser" aria-live="polite" aria-label="Installed Aspect cards"></div>
+                     <div id="sheetAspectBrowserCount" class="catalog-browser-count" role="status" aria-live="polite">Loading Aspect cards…</div>
+                     <div id="sheetAspectCatalog" class="aspect-card-browser" aria-live="polite" aria-label="Installed Aspect cards"></div>
                   </section>
                   <section class="talent-selector-pane" aria-labelledby="sheetTalentPanelTitle">
                     <h6 id="sheetTalentPanelTitle">Talents</h6>
@@ -267,14 +267,14 @@
                   </label>
                   <div id="sheetUnassignedTalentOptions" class="talent-option-list" role="list"></div>
                 </details>
-                <p id="sheetSphereTalentNotice" class="availability-note" role="status"></p>
+                <p id="sheetAspectTalentNotice" class="availability-note" role="status"></p>
               </article>
               <article class="choice-collection">
-                <h6>Insight priorities (set before the build)</h6><p>Choose from the 542 ordinary Insights you want the Factory to consider; the AI picks its Insight occurrences from these. Background-Origin Insights are separate and are chosen above with the Background route.</p>
+                <h6>Insight priorities (set before the build)</h6><p>Choose the ordinary Insights you want the Factory to consider; the AI picks its Insight occurrences from these. Background-Origin Insights are separate and are chosen above with the Background route.</p>
                  <div class="insight-browser-filters">
-                   <label>Category<select id="sheetInsightAuthorityFilter"><option value="">All ordinary categories</option><option value="general_cultivation_insights">General</option><option value="path_insights">Path</option><option value="sphere_insights">Aspect</option><option value="technique_forging_insights">Technique-Forging</option><option value="metatechnique_insights">Metatechnique</option><option value="companion_insights">Companion</option><option value="narrative_secret_insights">Narrative / Secret</option></select></label>
+                   <label>Category<select id="sheetInsightAuthorityFilter"><option value="">All ordinary categories</option><option value="general_cultivation_insights">General</option><option value="path_insights">Path</option><option value="aspect_insights">Aspect</option><option value="technique_forging_insights">Technique-Forging</option><option value="metatechnique_insights">Metatechnique</option><option value="companion_insights">Companion</option><option value="narrative_secret_insights">Narrative / Secret</option></select></label>
                    <label id="sheetInsightHierarchyFilterWrap" hidden>Path group<select id="sheetInsightHierarchyFilter"><option value="">All Path groups</option></select></label>
-                   <label id="sheetInsightSphereFilterWrap" hidden>Aspect facet<select id="sheetInsightSphereFilter"><option value="">All Aspect facets</option></select></label>
+                   <label id="sheetInsightAspectFilterWrap" hidden>Aspect facet<select id="sheetInsightAspectFilter"><option value="">All Aspect facets</option></select></label>
                    <label>Search Insights<input id="sheetInsightSearch" type="search" autocomplete="off" placeholder="Search by name or description"></label>
                  </div>
                  <div id="sheetInsightBrowserCount" class="catalog-browser-count" role="status" aria-live="polite">Loading ordinary Insight cards…</div>
@@ -330,13 +330,13 @@
           </details>
         </aside>
        </div>
-        <section id="ownerEarlyInsightPlan" class="owner-early-sphere-plan" data-planning-phase="pre-request-freeze" aria-labelledby="ownerEarlyInsightHeading">
+        <section id="ownerEarlyInsightPlan" class="owner-early-aspect-plan" data-planning-phase="pre-request-freeze" aria-labelledby="ownerEarlyInsightHeading">
          <div class="owner-screen-heading"><div><p class="sheet-kicker">Before request freeze</p><h3 id="ownerEarlyInsightHeading">Insight planning</h3></div></div>
          <div id="ownerInsightHost" data-owner-planning-host="insights"></div>
         </section>
-        <section id="ownerEarlySpherePlan" class="owner-early-sphere-plan" data-planning-phase="pre-request-freeze" aria-labelledby="ownerEarlySphereHeading">
-         <div class="owner-screen-heading"><div><p class="sheet-kicker">Before request freeze</p><h3 id="ownerEarlySphereHeading">Aspect planning</h3><p>Set Aspect and Talent priorities here before the project request is created. No priority cap: choose any number of valid priorities. These are planning preferences only; validated acquisition remains Factory-derived.</p></div></div>
-          <div id="ownerSphereHost" data-planning-surface="sphere-and-talent-priorities"></div>
+        <section id="ownerEarlyAspectPlan" class="owner-early-aspect-plan" data-planning-phase="pre-request-freeze" aria-labelledby="ownerEarlyAspectHeading">
+         <div class="owner-screen-heading"><div><p class="sheet-kicker">Before request freeze</p><h3 id="ownerEarlyAspectHeading">Aspect planning</h3><p>Set Aspect and Talent priorities here before the project request is created. No priority cap: choose any number of valid priorities. These are planning preferences only; validated acquisition remains Factory-derived.</p></div></div>
+          <div id="ownerAspectHost" data-planning-surface="aspect-and-talent-priorities"></div>
        </section>
        <p id="guidedBuildButtonReason" class="disabled-reason" role="status" aria-live="polite">Complete the required planning choices before creating the project.</p>
       <button id="guidedBuildButton" class="primary-action large-owner-action" aria-describedby="guidedBuildButtonReason" form="guidedCreate" type="submit">Create project and choose AI route <span aria-hidden="true">→</span></button>
@@ -345,7 +345,7 @@
 
      <section id="builderInsights" class="builder-card owner-step-panel owner-catalog-panel" data-owner-panel="5" hidden aria-hidden="true"></section>
 
-     <section id="builderSpheres" class="builder-card owner-step-panel owner-catalog-panel" data-owner-panel="6" hidden aria-hidden="true"></section>
+     <section id="builderAspects" class="builder-card owner-step-panel owner-catalog-panel" data-owner-panel="6" hidden aria-hidden="true"></section>
 
     <section class="builder-card owner-step-panel" id="builderAI" data-owner-panel="3" hidden aria-labelledby="guidedModeHeading">
        <p class="sheet-kicker">Step 3 of 4</p>
@@ -579,7 +579,7 @@
             <label class="span-2">Exact source text<textarea id="guidedManualLineageSourceText" required maxlength="65536" rows="7"></textarea></label>
             <label>Source anchor<input id="guidedManualLineageSourceAnchor" required maxlength="512" autocomplete="off"></label>
             <label>Access mode<input id="guidedManualLineageAccessMode" required maxlength="200" autocomplete="off" placeholder="Owner-confirmed study"></label>
-            <label class="span-2">Training types<select id="guidedManualLineageTrainingTypes" multiple size="3" required aria-describedby="guidedManualLineageTargetHelp"><option value="new_sphere">New Aspect</option><option value="known_sphere_talent">Known Aspect Talent</option><option value="recorded_art">Recorded Art</option></select></label>
+            <label class="span-2">Training types<select id="guidedManualLineageTrainingTypes" multiple size="3" required aria-describedby="guidedManualLineageTargetHelp"><option value="new_aspect">New Aspect</option><option value="known_aspect_talent">Known Aspect Talent</option><option value="recorded_art">Recorded Art</option></select></label>
           </div>
           <fieldset class="manual-lineage-target-picker" aria-describedby="guidedManualLineageTargetHelp">
             <legend>Legal targets</legend>
@@ -625,9 +625,9 @@
       </section>
       <p class="catalog-integrity-note">Ordinary Insight authority remains separate from Background-Origin authority. Once the request freezes, planning changes require a new request.</p>
 
-      <section id="ownerCompiledSpheres" class="compiled-owner-stage owner-review-section" aria-labelledby="ownerCompiledSpheresHeading">
-        <div class="compiled-stage-heading"><div><p id="ownerCompiledSpheresLabel" class="sheet-kicker">Awaiting response</p><h3 id="ownerCompiledSpheresHeading">Aspects, Talents, and abilities</h3><p id="ownerCompiledSpheresIntro">The Factory will show the source-backed Aspect, Talent, and automatic ability relationship here.</p></div><span id="ownerCompiledSphereSummary" class="owner-status-pill"></span></div>
-        <div id="ownerCompiledSpheresBody" class="compiled-stage-body" aria-live="polite"></div>
+      <section id="ownerCompiledAspects" class="compiled-owner-stage owner-review-section" aria-labelledby="ownerCompiledAspectsHeading">
+        <div class="compiled-stage-heading"><div><p id="ownerCompiledAspectsLabel" class="sheet-kicker">Awaiting response</p><h3 id="ownerCompiledAspectsHeading">Aspects, Talents, and abilities</h3><p id="ownerCompiledAspectsIntro">The Factory will show the source-backed Aspect, Talent, and automatic ability relationship here.</p></div><span id="ownerCompiledaspectsummary" class="owner-status-pill"></span></div>
+        <div id="ownerCompiledAspectsBody" class="compiled-stage-body" aria-live="polite"></div>
       </section>
 
       <article id="ownerNextActionCard" class="owner-next-action-card owner-review-section"><div class="next-action-number">1</div><div><p class="sheet-kicker">Next legal action</p><h3 id="ownerNextActionTitle">Describe a character first</h3><p id="ownerNextActionText">The next action will come from the active server lifecycle.</p><section id="ownerNextActionBlocker" class="owner-next-action-blocker" aria-live="polite" hidden><p class="sheet-kicker">Current blocker</p><strong id="ownerNextActionBlockerCode"></strong><p id="ownerNextActionBlockerRecord" hidden></p><p id="ownerNextActionBlockerMessage"></p><p id="ownerNextActionBlockerRecovery"></p></section><button id="ownerNextActionButton" class="primary-action" type="button">Return to active screen <span aria-hidden="true">→</span></button></div></article>
@@ -1218,30 +1218,30 @@
     <div class="character-search" role="search"><label for="characterSearchInput">Search characters</label><div class="character-search-controls"><input id="characterSearchInput" type="search" autocomplete="off" aria-describedby="characterSearchCount"><button id="clearCharacterSearch" type="button" aria-label="Clear character search" hidden>×</button></div><p id="characterSearchCount" class="field-help" role="status" aria-live="polite">0 of 0 characters</p></div>
     <button id="showArchivedCharacters" type="button" aria-pressed="false">Show archived and hidden characters</button>
     <div class="character-library-layout"><aside><div id="characterCardList" class="character-card-list" aria-live="polite"></div></aside><section id="ownerCharacterSheet" class="owner-character-sheet" aria-live="polite"><div class="empty-sheet gm-empty-state"><h3>Select a character</h3><p>Your saved characters appear here as readable, GM-style sheets: identity, at-a-glance stats, combat, cultivation, and abilities.</p><p class="gm-muted">Pick a character card to open its sheet. Technical IDs and raw records stay tucked under Advanced / Developer.</p></div></section></div>
-    <section id="nonSphereAuthorityPanel" class="non-sphere-authority-panel" aria-labelledby="nonSphereHeading" hidden>
-      <div class="non-sphere-heading"><div><p class="sheet-kicker">Cultivation progress</p><h3 id="nonSphereHeading">Paths, Method, Foundation, and Resources</h3><p>Manage this character's cultivation choices and progression.</p></div><button id="refreshNonSphereAuthority" type="button">Refresh</button></div>
+    <section id="nonAspectAuthorityPanel" class="non-aspect-authority-panel" aria-labelledby="nonAspectHeading" hidden>
+      <div class="non-aspect-heading"><div><p class="sheet-kicker">Cultivation progress</p><h3 id="nonAspectHeading">Paths, Method, Foundation, and Resources</h3><p>Manage this character's cultivation choices and progression.</p></div><button id="refreshNonAspectAuthority" type="button">Refresh</button></div>
       <p class="field-help">Each character keeps three Path tracks. The Primary Method guides future advancement.</p>
-      <div class="non-sphere-controls">
-        <label>Primary Method<select id="nonSpherePrimaryMethod"><option value="">Select a character first</option></select></label>
-        <button id="setNonSpherePrimaryMethod" type="button" disabled>Set Primary Method</button>
-        <label>Orthodox Foundation<select id="nonSphereFoundation"><option value="">None selected</option></select></label>
-        <button id="setNonSphereFoundation" type="button" disabled>Set Foundation</button>
+      <div class="non-aspect-controls">
+        <label>Primary Method<select id="nonAspectPrimaryMethod"><option value="">Select a character first</option></select></label>
+        <button id="setNonAspectPrimaryMethod" type="button" disabled>Set Primary Method</button>
+        <label>Orthodox Foundation<select id="nonAspectFoundation"><option value="">None selected</option></select></label>
+        <button id="setNonAspectFoundation" type="button" disabled>Set Foundation</button>
       </div>
-      <section id="nonSphereAdvancement" class="non-sphere-advancement" aria-labelledby="nonSphereAdvancementHeading">
-        <h4 id="nonSphereAdvancementHeading">Advancement</h4>
+      <section id="nonAspectAdvancement" class="non-aspect-advancement" aria-labelledby="nonAspectAdvancementHeading">
+        <h4 id="nonAspectAdvancementHeading">Advancement</h4>
         <p>Advance through the current Primary Method. The correct cost is applied automatically.</p>
-        <div id="nonSphereAdvancementControls"></div>
+        <div id="nonAspectAdvancementControls"></div>
       </section>
-      <div id="nonSpherePathTracks" class="non-sphere-path-tracks"><p>Select a character to inspect its persistent Path tracks.</p></div>
-      <div id="nonSphereReadiness" class="non-sphere-readiness" aria-live="polite"></div>
-      <details id="nonSphereAuthorityAdvanced" class="owner-advanced-disclosure non-sphere-authority-advanced">
+      <div id="nonAspectPathTracks" class="non-aspect-path-tracks"><p>Select a character to inspect its persistent Path tracks.</p></div>
+      <div id="nonAspectReadiness" class="non-aspect-readiness" aria-live="polite"></div>
+      <details id="nonAspectAuthorityAdvanced" class="owner-advanced-disclosure non-aspect-authority-advanced">
         <summary><span>Advanced rules and evidence</span><small>Access sources, migrations, and diagnostics</small></summary>
-        <p id="nonSphereAuthorityStatus" class="technical-authority-status">Authority status is loading.</p>
-        <div class="non-sphere-evidence-controls">
-          <label>Committed access/completion evidence<select id="nonSphereAccessSources" multiple size="5"><option value="">No committed evidence available</option></select></label>
-          <button id="setNonSphereAccessSources" type="button">Save Selected Evidence</button>
+        <p id="nonAspectAuthorityStatus" class="technical-authority-status">Authority status is loading.</p>
+        <div class="non-aspect-evidence-controls">
+          <label>Committed access/completion evidence<select id="nonAspectAccessSources" multiple size="5"><option value="">No committed evidence available</option></select></label>
+          <button id="setNonAspectAccessSources" type="button">Save Selected Evidence</button>
         </div>
-        <details class="developer-diagnostics"><summary>Developer / Diagnostics: authority and migration details</summary><pre id="nonSphereTechnical">No character selected.</pre></details>
+        <details class="developer-diagnostics"><summary>Developer / Diagnostics: authority and migration details</summary><pre id="nonAspectTechnical">No character selected.</pre></details>
       </details>
     </section>
     <section id="ownerWorkflowPanel" class="owner-workflow-panel" aria-labelledby="ownerWorkflowHeading" hidden>
@@ -1554,7 +1554,7 @@
   <div id="ownerDiagnosticsSummary" class="diagnostic-stack"><div><span>Current state</span><code id="diagnosticsLifecycleState">No active character run.</code></div><div><span>Method authority</span><code>Compatibility is returned by the Factory validator; the browser does not infer it.</code></div><div><span>Catalog authority</span><code id="diagnosticsCatalogState">Loading authenticated catalog state…</code></div><div><span>Technical details</span><code id="diagnosticsTechnicalState">Open Advanced Details on an existing product screen for raw receipts.</code></div></div>
 </aside>
 <div id="drawerScrim" class="drawer-scrim" hidden></div>
-<script src="/static/sphere_talent_logic.js?v=w5-p1r-primary-character-creation"></script>
+<script src="/static/aspect_talent_logic.js?v=w5-p1r-primary-character-creation"></script>
 <link rel="stylesheet" href="/static/tabletop/hovercard.css?v=sol192">
 <script type="module">
   import {bindTipTargets, createHoverCard} from "/static/tabletop/hovercard.js?v=barheight-3";

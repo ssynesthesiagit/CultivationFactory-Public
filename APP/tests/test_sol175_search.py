@@ -55,7 +55,7 @@ def test_search_commits_and_reloads_then_normal_combat_resumes(tmp_path):
         e = fresh._load_session(mid).engine
         assert ai_search.saved_policy(e.events) == 1
         if not e.state.actors[LEFT].movement_remaining_ft:
-            from tests.test_lock2_persistence import act
+            from tests.lock2_support import act
             assert act(table, mid, 'end')['status'] == 'COMMITTED'
             turn(table, mid, LEFT)
             e = CombatService(ROOT, tmp_path)._load_session(mid).engine
@@ -152,7 +152,7 @@ def test_remembered_place_then_widen_without_following_hidden_movement(tmp_path,
 
 def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_path, monkeypatch):
     from tests.test_hidden_targeting import move_to
-    from tests.test_lock2_persistence import act
+    from tests.lock2_support import act
     from tests.r10_fixup_support import cast_sender, commit, fixed_dice
 
     combat, table, mid = table_fight(tmp_path, left_at=(9, 11), right_at=(21, 11))
@@ -220,7 +220,7 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
 
 def test_same_coordinate_sighting_is_renewed_after_table_commit_and_reload(tmp_path):
     from tests.test_hidden_targeting import move_to
-    from tests.test_lock2_persistence import act
+    from tests.lock2_support import act
 
     combat, _, _ = table_fight(tmp_path)
     combat.tabletop_maps.save({'display_name': 'Renewed sighting yard',

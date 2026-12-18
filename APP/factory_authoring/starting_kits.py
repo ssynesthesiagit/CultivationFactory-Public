@@ -23,7 +23,7 @@ from factory_authoring.owner_text import without_owner_exclusions
 APP_ROOT = Path(__file__).resolve().parents[1]
 KIT_AUTHORITY_PATH = "authority/Tianxia_Starting_Kit_Authority_R1.json"
 CATALOG_PATH = "authority/Tianxia_Mundane_Equipment_Catalog_R1.json"
-CATALOG_SHA256 = "38caa379a4cd7effa2859d777fe923f2d8d1fbc3d05d4965a68c96b5d697df6f"
+CATALOG_SHA256 = "a670beb0a823d0c777284b1dd3189918dc60c853004286940e14b03ae3972f96"
 PATH_OPTIONS = ("option_a", "option_b")
 _UNIT_CC = {"CC": 1, "ST": 10, "GT": 100}
 
@@ -61,7 +61,7 @@ def _authorities() -> _KitAuthorities:
 def item_definition(item_id: str) -> dict[str, Any]:
     """Return a copy of a pinned catalog item for shared combat weapon queries.
 
-    Used by weapon_hits (weapon families) and Gravity (weapon proficiency).
+    Used by weapon_delivery (weapon families) and Gravity (weapon proficiency).
     Unknown items return an empty dictionary; callers cannot alter the catalog.
     """
     import copy
@@ -209,7 +209,7 @@ def weapon_choice_indices(background_id, path_id, path_option, requirements, *, 
 
     A bit per ability keeps distinct melee/ranged needs separate. Existing picks
     constrain later menus; indices always address the original printed menu.
-    No matching on character concepts or sphere/weapon names occurs here.
+    No matching on character concepts or aspect/weapon names occurs here.
     """
     from weapon_requirements import item_fits_requirement
 

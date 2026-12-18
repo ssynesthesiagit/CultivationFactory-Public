@@ -1,5 +1,4 @@
-"""Forged Techniques in combat (Cultivator's Handbook ch. 18 "Forged Techniques"; owner 2026-09-27: "we should allow composite
-techniques to be created and added").
+"""Forged Techniques in combat (Cultivator's Handbook ch. 18 "Forged Techniques").
 
 A Forged Technique is a Base Form carrying a Primary Aspect Effect -- the typed effect of a talent the character
 knows -- with Secondary Aspect Effects, Augments and Drawbacks (character_creation/constructed_arts/forged_technique.py
@@ -111,7 +110,7 @@ def _saved(effect: dict[str, Any], ability: str) -> dict[str, Any]:
 def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: dict[str, Any] | None = None) -> dict[str, Any] | None:
     """The technique as a typed mechanic, or None when its Primary Aspect Effect has no typed effect to carry."""
     table = table or rules()
-    primary_id = str((technique.get("primary_sphere_effect") or {}).get("talent_id") or "")
+    primary_id = str((technique.get("primary_aspect_effect") or {}).get("talent_id") or "")
     primary = mechanics.get(primary_id)
     if not primary:
         return None
@@ -128,10 +127,10 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         return None
     hits, ability, half = base["effects"], base["ability"], base["half"]
     riders: list[str] = []  # "Choose one effect from an Aspect base ability or talent": not the talent's other riders
-    text = [form["text"]]
+    text: list[str] = []  # Base Form delivery is typed below; its printed cell is Bible ch. 9 prose, not stored here
 
     # Secondary Aspect Effects: their conditions join the technique; their damage types become choices of its damage.
-    for secondary in technique.get("secondary_sphere_effects") or []:
+    for secondary in technique.get("secondary_aspect_effects") or []:
         mechanic = mechanics.get(str(secondary.get("talent_id") or ""))
         if not mechanic:
             riders.append(f"{secondary.get('talent_name') or 'Secondary effect'} (GM)")
@@ -190,7 +189,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
             hostile.append(_saved(effect, save))
     for key in ("additional_target", "lingering_effect", "domain_effect", "conceptual_effect"):
         if key in augments:
-            riders.append(rule[key]["text"])
+            riders.append(f"{key.replace('_', ' ')} (GM)")
 
     duration = copy.deepcopy(primary.get("duration") or {"kind": "instant", "amount": None, "concentration": False})
     drawbacks = {str(row.get("drawback_id")) for row in technique.get("drawbacks") or [] if isinstance(row, dict)}
@@ -243,7 +242,6 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
             duration = copy.deepcopy(form["duration"])
         if "persistent_zone" in augments and delivery == "area":
             duration = copy.deepcopy(rule["persistent_zone"]["duration"])
-            text.append(rule["persistent_zone"]["text"])
     elif delivery == "ward":
         damage = _damage(hits)
         effects = [{"type": "temp_hp", "applies_to": "target", "formula": form.get("temp_hp_formula") or "pb"},
@@ -288,7 +286,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     trigger = primary.get("activation", {}).get("trigger") if economy == "reaction" else None
     mechanic = {
         "schema": "TianxiaFoundry.TypedMechanic.v1", "mechanic_id": str(technique.get("technique_id") or technique.get("name")),
-        "kind": "forged_technique", "name": str(technique.get("name") or "Forged Technique"), "sphere_id": primary.get("sphere_id"),
+        "kind": "forged_technique", "name": str(technique.get("name") or "Forged Technique"), "aspect_id": primary.get("aspect_id"),
         "activation": {"economy": economy if economy in ("action", "bonus_action", "reaction") else "action", "trigger": trigger},
         "cost": [[{"resource": "cp", "amount": int((technique.get("cp_cost") or {}).get("final") or 0), "amount_formula": None}]],
         "range": reach, "area": area, "target": None, "duration": duration, "effects": effects, "options": [],
@@ -309,12 +307,11 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
 
 def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, Any] | None:
     """A Reaction Forged Technique (a Counter, "reaction against a trigger", or one forged with Reaction Activation) as a
-    reaction the table can run (docket 2026-09-28; owner 2026-09-27: "Reaction/Counter Forged Techniques (skipped as GM
-    today)"). Its trigger: the one written on the record ("trigger"), else the Primary Aspect Effect's own printed trigger
+    reaction the table can run (docket 2026-09-28). Its trigger: the one written on the record ("trigger"), else the Primary Aspect Effect's own printed trigger
     when that effect is itself a Reaction (Arrow-Turning Breath: "A creature you can see within 30 feet is hit by an
     ordinary ranged weapon attack"). A Counter expressing a Reaction does what that Reaction prints, plus what its
     Augments add. None when no trigger is known: the GM's (the records do not name one)."""
-    primary = mechanics.get(str((technique.get("primary_sphere_effect") or {}).get("talent_id") or "")) or {}
+    primary = mechanics.get(str((technique.get("primary_aspect_effect") or {}).get("talent_id") or "")) or {}
     activation = primary.get("activation") or {}
     trigger = str(technique.get("trigger") or (technique.get("table_choices") or {}).get("trigger") or "").strip()
     # A Counter elevates ANY Primary Aspect Effect into a reaction (that is what choosing the "counter" Base Form, or
@@ -372,13 +369,8 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     primary = mechanics.get(primary_id)
     if not candidate or not primary:
         return False, "This talent has no typed effect to carry."
-    if candidate.get("sphere_id") == primary.get("sphere_id"):
+    if candidate.get("aspect_id") == primary.get("aspect_id"):
         return False, "One effect per Aspect."
-    from .ext import effect_forge_rejection
-    for effect in _raw_rows(candidate.get("effects")):
-        reason = effect_forge_rejection(str(effect.get("type") or ""))
-        if reason:
-            return False, reason
     carried = payload(candidate)
     if carried.get("rejected"):
         return False, str(carried["rejected"])
@@ -401,8 +393,8 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     if delivery in ("weapon", "attack") and any(row.get("applies_to") in _AREA_SCOPES for row in raw):
         return False, "It affects an area; a single strike cannot carry it."
     probe_form = {"form_id": form_id, "display_name": form_id}
-    technique = {"name": "Fit probe", "base_form": probe_form, "primary_sphere_effect": {"talent_id": primary_id},
-                 "secondary_sphere_effects": [{"talent_id": candidate_id, "talent_name": candidate.get("name")}],
+    technique = {"name": "Fit probe", "base_form": probe_form, "primary_aspect_effect": {"talent_id": primary_id},
+                 "secondary_aspect_effects": [{"talent_id": candidate_id, "talent_name": candidate.get("name")}],
                  "augments": [], "drawbacks": [], "cp_cost": {"final": 0}, "action_type": "action"}
     # Tag a throwaway copy of the candidate's actual rows, not the mechanic or
     # rider text. This proves a row survives this delivery (Ward and Movement
@@ -432,7 +424,7 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
 _PROBE_CACHE: tuple[dict[str, Any], dict[str, str]] | None = None
 
 
-def _probe_by_sphere(mechanics: dict[str, Any], table: dict[str, Any]) -> dict[str, str]:
+def _probe_by_aspect(mechanics: dict[str, Any], table: dict[str, Any]) -> dict[str, str]:
     """One stand-alone talent per Aspect, scanned over the whole catalog in sorted order (deterministic).
     Cached per loaded catalog: the scan runs once per server process, not per Grow load."""
     global _PROBE_CACHE
@@ -442,14 +434,14 @@ def _probe_by_sphere(mechanics: dict[str, Any], table: dict[str, Any]) -> dict[s
     found: dict[str, str] = {}
     for talent_id in sorted(mechanics):
         row = mechanics[talent_id]
-        sphere = row.get("sphere_id")
-        if row.get("kind") != "talent" or not row.get("effects") or sphere in found:
+        aspect = row.get("aspect_id")
+        if row.get("kind") != "talent" or not row.get("effects") or aspect in found:
             continue
         solo = {"name": "Fit probe", "base_form": {"form_id": "strike", "display_name": "strike"},
-                "primary_sphere_effect": {"talent_id": talent_id}, "secondary_sphere_effects": [], "augments": [],
+                "primary_aspect_effect": {"talent_id": talent_id}, "secondary_aspect_effects": [], "augments": [],
                 "drawbacks": [], "cp_cost": {"final": 0}, "action_type": "action"}
         if mechanic_for(solo, mechanics, table) is not None:
-            found[sphere] = talent_id
+            found[aspect] = talent_id
     # Keep only the active catalog. A succession of freshly parsed catalogs must
     # not retain every 11 MB authority dictionary until process exit.
     _PROBE_CACHE = (mechanics, found)
@@ -463,13 +455,13 @@ def fit_table(candidate_ids: list[str], mechanics: dict[str, Any], table: dict[s
     another Aspect that stands alone. Check still runs the real construction with the owner's actual Primary."""
     table = table or rules()
     ids = [str(cid) for cid in candidate_ids if mechanics.get(str(cid))]
-    probes = _probe_by_sphere(mechanics, table)
+    probes = _probe_by_aspect(mechanics, table)
     out: dict[str, dict[str, list[Any]]] = {}
     for form_id in table["forms"]:
         row: dict[str, list[Any]] = {}
         for cid in ids:
-            sphere = mechanics[cid].get("sphere_id")
-            probe = next((pid for other, pid in sorted(probes.items()) if other != sphere), None)
+            aspect = mechanics[cid].get("aspect_id")
+            probe = next((pid for other, pid in sorted(probes.items()) if other != aspect), None)
             if probe is None:
                 row[cid] = [False, "No other Aspect can stand as a Primary here."]
                 continue

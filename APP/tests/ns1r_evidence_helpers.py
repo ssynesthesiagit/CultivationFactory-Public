@@ -41,7 +41,7 @@ def install_authority_test_pack(db, service, *, include_exact_records: bool = Tr
         "foundations": service.foundations,
         "backgrounds": service.backgrounds,
         "background_routes": service.background_route_authority,
-        "spheres": service.cat2_spheres,
+        "aspects": service.cat2_aspects,
     }
     pack_hash = sha256_json({"pack_id": TEST_PACK_ID, "version": TEST_PACK_VERSION, "authority": authority})
     bundle_record = {
@@ -110,7 +110,7 @@ def install_authority_test_pack(db, service, *, include_exact_records: bool = Tr
             return record
 
         # Initial Methods are deliberately outside every pack (4f5ffd41): a
-        # project freezes them as server-locked authenticated non-Sphere
+        # project freezes them as server-locked authenticated non-Aspect
         # projections, and a Method row from any other pack must be a
         # source-backed legacy snapshot.  lock_authority_test_pack adds them
         # the way production does, so the test pack carries no Method rows.
@@ -180,6 +180,32 @@ def install_authority_test_pack(db, service, *, include_exact_records: bool = Tr
             "INSERT INTO content_packs(pack_id,version,pack_hash,lifecycle_state,authority,installed_path,manifest_json,installed_at) VALUES(?,?,?,?,?,?,?,?)",
             (TEST_PACK_ID, TEST_PACK_VERSION, pack_hash, "published", "test-only", None, canonical_json({"test_fixture": True}), now),
         )
+        # Membership rows no longer store record bytes; catalog_records is the
+        # one stored copy seal verification reads back by record_hash.
+        for _record_path, record in records:
+            source = record.get("source") or {}
+            legality = record.get("legality") or {}
+            conn.execute(
+                """INSERT INTO catalog_records(
+                   record_id,content_type,display_name,pack_id,pack_version,authority,publication_state,
+                   source_path,source_anchor,source_hash,record_hash,minimum_cl,realm,selected_authority,
+                   data_json,unresolved_notes_json,canonical_schema_version,contract_status)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    record["record_id"], record["content_type"], record["display_name"],
+                    TEST_PACK_ID, TEST_PACK_VERSION, "test-only",
+                    (record.get("publication") or {}).get("status", "published"),
+                    source.get("path", "tests/ns1r_evidence_helpers.py"),
+                    source.get("anchor", f"test-authority:{record['record_id']}"),
+                    source.get("source_hash") or sha256_json({"record_id": record["record_id"]}),
+                    record["record_hash"],
+                    legality.get("minimum_cl", record.get("minimum_cl")),
+                    (legality.get("realm_rules") or {}).get("realm"),
+                    1,
+                    canonical_json(record), "[]",
+                    record.get("schema_version", "TianxiaFoundry.RulesCatalogRecord.v1"), "valid",
+                ),
+            )
         create_direct_install_receipt(
             conn,
             pack_id=TEST_PACK_ID,
@@ -242,10 +268,10 @@ def lock_authority_test_pack(db, project_id: str, target_cl: int) -> None:
     # authenticated projections when a creation request is sealed
     # (ProjectStore.add_server_locked_records); give the synthetic project the
     # same exact snapshots for every registry Method.
-    from non_sphere_authority import NonSphereAuthorityService
+    from non_aspect_authority import NonAspectAuthorityService
     from project_store.service import ProjectStore
 
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     ProjectStore(db).add_server_locked_records(
         project_id,
         [authority.project_locked_method_catalog_record(method_id) for method_id in sorted(authority.methods)],

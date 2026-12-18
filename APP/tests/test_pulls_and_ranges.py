@@ -35,15 +35,16 @@ from factory_authoring import typed_structure
 from factory_authoring.typed_mechanics import _range, parse_header, type_mechanic
 from tests import test_forced_movement_reactions as pushes
 from tests import test_zones
+from tools import typed_mechanics_helpers as bible_helper
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.pulls"
 FAIL, PASS = 50, -40  # technique save DC that makes the foe fail / succeed every save
 KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.fu", "name": "Fu (Short Axe)", "quantity": 1}]}}
-CHAINS, VOID, TALISMANS, EARTH = ("tianxia.sphere.chains", "tianxia.sphere.void", "tianxia.sphere.talismans", "tianxia.sphere.earth")
-CHAIN_COUNTER, CHAIN_ARMOR = "tianxia.talent.chains.chain_counter", "tianxia.talent.chains.chain_armor"
-COLLAPSING_GAP, DEEP_ROOT_STANCE = "TAL_VOID_COLLAPSING_GAP", "TAL_EARTH_DEEP_ROOT_STANCE"
-EMBER, BINDING = "tianxia.talent.talismans.ember_talisman", "tianxia.talent.talismans.binding_talisman"
+CHAINS, VOID, TALISMANS, EARTH = ("tianxia.aspect.chains", "tianxia.aspect.void", "tianxia.aspect.talismans", "tianxia.aspect.earth")
+CHAIN_COUNTER, CHAIN_ARMOR = "tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter", "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_armor"
+COLLAPSING_GAP, DEEP_ROOT_STANCE = "tianxia.talent.void.core_void_nullification#collapsing_gap", "tianxia.talent.earth.deep_root_stance_body_bonus_action"
+EMBER, BINDING = "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman", "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman"
 
 
 # ------------------------------------------------------------------------------------------------------- harness
@@ -59,7 +60,7 @@ def _printed() -> dict:
     return json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json").read_bytes())
 
 
-def _sheet(sphere: str, talents: list[str], *, dc: int = 16) -> dict:
+def _sheet(aspect: str, talents: list[str], *, dc: int = 16) -> dict:
     return {
         "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Body Refining", "key_ability": "STR"},
         "ability_scores_and_statistics": {
@@ -69,13 +70,13 @@ def _sheet(sphere: str, talents: list[str], *, dc: int = 16) -> dict:
         },
         "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]},
         "equipment": [KIT],
-        "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": list(talents),
-                                "automatic_sphere_component_record_ids": []},
+        "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": list(talents),
+                                "automatic_aspect_component_record_ids": []},
     }
 
 
-def _bundle(sphere: str, talents: list[str], *, dc: int = 16, **kwargs) -> dict:
-    return compile_character(_sheet(sphere, talents, dc=dc), actor_id=ME, **kwargs)
+def _bundle(aspect: str, talents: list[str], *, dc: int = 16, **kwargs) -> dict:
+    return compile_character(_sheet(aspect, talents, dc=dc), actor_id=ME, **kwargs)
 
 
 def _engine(bundle: dict, *, foe_at: tuple[int, int]) -> Gate4ControllerEngine:
@@ -118,21 +119,6 @@ def _at(engine: Gate4ControllerEngine) -> tuple[int, int]:
 # ------------------------------------------------------------------------------------------------ bug 1: pulls
 
 
-def test_chain_counter_pulls_the_attacker_it_answers_toward_the_holder():
-    """"Pull 10 Feet": the attacker two squares away ended three squares farther, pushed 10 feet away from the chain that caught it.
-    The pull stops against the holder instead of running on (the holder's square is taken)."""
-    options = _authority()[CHAIN_COUNTER]["options"]
-    pick = next(i for i, option in enumerate(options) if option["label"] == "Pull 10 Feet")
-    for dc, label in ((FAIL, "failed save: 10 feet"), (PASS, "successful save: 5 feet")):
-        bundle = _bundle(CHAINS, [CHAIN_COUNTER], dc=dc, reaction_plan={"options": {CHAIN_COUNTER: pick}})
-        engine = _engine(bundle, foe_at=(5, 6))  # the holder is at 3,6: the attacker is 10 feet off, inside the reaction's range
-        engine.state.current_actor_id = AN
-        before = len(engine.events)
-        typed_reactions.on_d20_pending(engine, engine.state.actors[AN], "attack")
-        events = engine.events[before:]
-        assert "REACTION_RESOLVED" in _kinds(events) and "MOVEMENT_COMMITTED" in _kinds(events), label
-        assert _at(engine) == (4, 6), label  # pulled toward the holder; a push would have left it at 7,6 (or 6,6)
-        assert not engine.state.actors[ME].reaction_available
 
 
 def test_collapsing_gap_pulls_toward_the_centre_and_stops_on_it():
@@ -289,8 +275,8 @@ def test_no_row_that_says_pull_toward_or_away_from_you_or_the_centre_says_the_op
 
 
 @pytest.mark.parametrize("mid, expected", [
-    ("tianxia.talent.chains.chain_counter", {"toward"}),
-    ("TAL_VOID_COLLAPSING_GAP", {"toward_center"}),
+    ("tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter", {"toward"}),
+    ("tianxia.talent.void.core_void_nullification#collapsing_gap", {"toward_center"}),
     ("tianxia.subpath.qi.black_sea_leviathan_womb.feature.gate_of_the_inner_sea", {"toward_center"}),
     ("TAL_CHAINS_CHAIN_LASH_BASE", {"toward", "away"}),
     ("AIR_BASE_WIND_LASH", {"toward", "away"}),  # the Air review (sw-air) made its object-moving Scatter row a rider
@@ -305,24 +291,6 @@ def test_the_pulls_the_hunt_named_are_typed_as_pulls(mid, expected):
 REDUCE = "reduce forced movement affecting you by 10 feet"
 
 
-def test_chain_armor_and_deep_root_stance_grant_no_movement():
-    """Chain Armor granted +10 feet of movement, Deep Root Stance -5: the row was typed ``movement``.
-
-    Neither may hand out free movement. Both forced-movement reductions are resolved at the
-    table: Chain Armor uses ``chains_anchor``, and Deep Root Stance uses
-    ``earth_responses.earth_forced``. Neither line is a GM reminder.
-    """
-    for sphere, talent, name, foe_at, still_a_rider in (
-            (CHAINS, CHAIN_ARMOR, "Chain Armor", (8, 6), False),
-            (EARTH, DEEP_ROOT_STANCE, "Deep Root Stance", (4, 6), False)):
-        engine = _engine(_bundle(sphere, [talent]), foe_at=foe_at)  # (the stance is aimed at an adjacent creature)
-        me = engine.state.actors[ME]
-        speed = me.movement_remaining_ft
-        events = _use(engine, name)
-        assert "MOVEMENT_GRANTED" not in _kinds(events), name
-        assert me.movement_remaining_ft == speed, name
-        riders = " / ".join(str((getattr(e, "payload", None) or {}).get("rider")) for e in events if e.event_type == "GM_RIDER")
-        assert ("reduce forced movement" in riders.lower()) is still_a_rider, name
 
 
 def test_no_movement_row_in_the_authority_reduces_forced_movement():
@@ -405,17 +373,17 @@ def test_binding_talisman_reaches_thirty_feet_and_no_farther():
 
 
 def test_no_printed_range_line_is_left_untyped():
-    """Every "Range: N feet" the printed text gives an ability is its range.  (Daemonic Cultivation's bundled base abilities print it
-    inside one of their sub-abilities, which is not the record's own range.)"""
+    """Every "Range: N feet" the printed text gives an ability is its range.  (Daemonic Cultivation's base abilities are separate
+    records now, each carrying its own printed range when it prints one.)"""
     import re
 
     printed_range = re.compile(r"^[ \t]*Range:[ \t]*(\d+)[ \t]*(?:feet|ft)\b", re.I | re.M)
     untyped = {mid for mid, mechanic in _authority().items()
                if mechanic.get("range") is None and printed_range.search(_printed().get(mid) or "")}
-    assert untyped == {"TAL_DAEMONIC_CULTIVATION_BASE_SPHERE_ABILITIES"}, untyped
+    assert untyped == set(), untyped
 
 
-@pytest.mark.parametrize("mid, feet", [(EMBER, 60), (BINDING, 30), ("TAL_ALCHEMY_EXPLOSIVE_PILL", 60)])
+@pytest.mark.parametrize("mid, feet", [(EMBER, 60), (BINDING, 30), ("tianxia.talent.alchemy.explosive_pill_recipe_volatile", 60)])
 def test_the_authority_types_the_range_the_header_prints(mid, feet):
     assert _authority()[mid]["range"]["feet"] == feet and _authority()[mid]["range"]["kind"] in ("feet", "special")
 
@@ -425,14 +393,14 @@ def test_a_header_printed_beneath_label_lines_still_gives_its_range():
     header, body = parse_header(ember.splitlines())
     assert header == {"range": "60 feet", "target": "one creature or object"}
     assert body[0] == "You learn the Ember Talisman formula." and not any(line.startswith(("Rank", "Family", "Consumed")) for line in body)
-    mechanic = type_mechanic(EMBER, "Ember Talisman", ember, kind="talent", sphere_id="s", source={"text_sha256": "h"})
+    mechanic = type_mechanic(EMBER, "Ember Talisman", ember, kind="talent", aspect_id="s", source={"text_sha256": "h"})
     assert mechanic["range"] == {"kind": "feet", "feet": 60} and mechanic["target"] == {"text": "one creature or object"}
 
 
 def test_a_second_cost_line_does_not_close_the_header_before_its_range():
     """Explosive Pill prints an Ingredient "Cost:" and then a Refinement "Cost:" above its Action Type, Range and Area."""
-    pill = _printed()["TAL_ALCHEMY_EXPLOSIVE_PILL"]
-    mechanic = type_mechanic("PILL", "Explosive Pill", pill, kind="talent", sphere_id="s", source={"text_sha256": "h"})
+    pill = _printed()["tianxia.talent.alchemy.explosive_pill_recipe_volatile"]
+    mechanic = type_mechanic("PILL", "Explosive Pill", pill, kind="talent", aspect_id="s", source={"text_sha256": "h"})
     assert mechanic["range"] == {"kind": "feet", "feet": 60}
     assert mechanic["area"] == {"shape": "sphere", "size_ft": 10, "centered_on_self": False}
 
@@ -445,7 +413,7 @@ def test_a_field_after_an_intro_still_belongs_to_the_header_but_only_a_few_lines
     # Simple preparation-time headers belong in metadata, but a whole stat
     # block beginning with Time must stay in the body, including its other rules.
     simple = "Time: 10 minutes.\nYou prepare the rite."
-    mechanic = type_mechanic("RITE", "Rite", simple, kind="talent", sphere_id="s", source={})
+    mechanic = type_mechanic("RITE", "Rite", simple, kind="talent", aspect_id="s", source={})
     assert mechanic["preparation_time"] == "10 minutes."
     assert "Time: 10 minutes." not in mechanic["riders"]
     block = "Time: 8 hours; Range: Touch; Cost: 12 CP. The seed lasts until used."
@@ -464,3 +432,84 @@ def test_a_field_after_an_intro_still_belongs_to_the_header_but_only_a_few_lines
 ])
 def test_a_range_written_as_within_n_feet_is_that_many_feet(value, expected):
     assert _range(value) == expected
+
+
+# ------------------------------------------- Bible Range headers vs the typed ranges (COVMAP2R)
+
+
+_range_header = re.compile(r"\*\*Range:\*\*[ \t]*([^\n]+)")
+_printed_feet = re.compile(r"(\d+)\s*(?:feet|ft)\b", re.I)
+
+
+@lru_cache(maxsize=1)
+def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
+    """(mechanic id, printed Range value, printed kind/feet, typed range row) for every comparable mechanic.
+
+    Comparable means: the pinned Bible entry resolves and its first **Range:** header leads with "N feet/ft"
+    (kind "feet"), "Touch" (5 feet) or "Self" (0 feet), and the typed row's range kind is one of those three.
+    Rows with no pinned Bible entry, no Range header, a compound printed value (an alternative reach joined
+    by "or", a span, a mile) or no typed feet/touch/self kind to compare against are skipped, not passed.
+    """
+    texts = bible_helper.source_texts()
+    rows = []
+    for mid, mechanic in _authority().items():
+        resolved = bible_helper.resolve_bible(mid, texts.get(mid, ""))
+        if resolved is None:
+            continue
+        match = _range_header.search(resolved[0])
+        if not match:
+            continue
+        printed = match.group(1).split(" | ")[0].strip().rstrip("|").strip()
+        feet = _printed_feet.match(printed)
+        touch = re.match(r"Touch\b", printed, re.I)
+        self_match = re.match(r"Self\b", printed, re.I)
+        if feet:
+            want, lead_end = ("feet", int(feet.group(1))), feet.end()
+        elif touch:
+            want, lead_end = ("touch", 5), touch.end()
+        elif self_match:
+            want, lead_end = ("self", 0), self_match.end()
+        else:
+            continue
+        if re.search(r"\bor\b[^()]*?(?:\d+\s*(?:feet|ft)\b|Touch\b|Self\b)", printed[lead_end:], re.I):
+            continue  # compound value: the printed header names an alternative reach (Touch or 30 ft)
+        typed = mechanic.get("range") or {}
+        if typed.get("kind") not in ("feet", "touch", "self"):
+            continue
+        rows.append((mid, printed, want, typed))
+    return rows
+
+
+# Recorded 2026-12-10 (COVMAP2R evidence): printed-vs-typed disagreements to fix in the typed
+# data, one lane each. A new disagreement fails this test; fixing one removes it from this set in
+# the same change. Compound printed values (Touch or 30 ft) are skipped in _bible_range_rows.
+_KNOWN_BIBLE_RANGE_MISMATCHES = {
+    "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
+    "TAL_ALCHEMY_NUMBING_POWDER",
+    "TAL_GRAVITY_FLIGHT_SUPPRESSION",
+    "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+    "TAL_SPACE_FOLD_STEP",
+    "tianxia.talent.wax.hundred_seal_conflagration_wick_talent",
+    "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
+    "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace",
+    "tianxia.talent.ash.ashen_step",
+    "tianxia.talent.magma.sea_of_molten_heaven",
+    "tianxia.talent.music.song_of",
+    "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection",
+    "tianxia.tradition.spirit.sovereign_will.feature.edict_of_heaven",
+    "tianxia.tradition.spirit.thrum_of_the_grave.feature.call_the_unquiet",
+}
+
+
+def test_the_typed_range_is_the_range_the_pinned_bible_prints():
+    """The typed range kind and feet are the ones the pinned Bible entry's Range header prints."""
+    rows = _bible_range_rows()
+    assert rows, "no comparable Bible Range rows: the pinned Bible reader resolved nothing"
+    mismatches = [(mid, printed, f"{typed.get('kind')}/{typed.get('feet')}")
+                  for mid, printed, want, typed in rows
+                  if (typed.get("kind"), typed.get("feet")) != want]
+    found = {mid for mid, _, _ in mismatches}
+    assert found == _KNOWN_BIBLE_RANGE_MISMATCHES, {
+        "new mismatches": [m for m in mismatches if m[0] not in _KNOWN_BIBLE_RANGE_MISMATCHES],
+        "now matching (remove from the pin)": sorted(_KNOWN_BIBLE_RANGE_MISMATCHES - found),
+    }

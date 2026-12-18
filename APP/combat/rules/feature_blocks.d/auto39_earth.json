@@ -4,20 +4,17 @@
     "TAL_EARTH_WEIGHT_SEAL_STRIKE": {
       "block": "lane9_earth",
       "kind": "weight_seal",
-      "keeps_compiling": false,
-      "why": "Printed Earth combat rule resolved through earth_responses."
+      "keeps_compiling": false
     },
-    "TAL_EARTH_MULE_SHOULDER_METHOD": {
+    "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method": {
       "block": "lane9_earth",
       "kind": "mule",
-      "keeps_compiling": false,
-      "why": "Printed Earth combat rule resolved through earth_responses."
+      "keeps_compiling": false
     },
-    "TAL_EARTH_BURIED_FOUNDATION_REMEMBERS": {
+    "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers": {
       "block": "lane9_earth",
       "kind": "remembers",
-      "keeps_compiling": false,
-      "why": "Printed Earth combat rule resolved through earth_responses."
+      "keeps_compiling": false
     }
   }
 }

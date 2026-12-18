@@ -127,7 +127,7 @@ class Publication:
         replacements = {"data_dir": self.data}
         for field in fields(settings):
             value = getattr(settings, field.name)
-            if field.name in {"root_dir", "db_path", "factory_zip", "fixture_path"}:
+            if field.name in {"root_dir", "db_path", "fixture_path"}:
                 continue
             if isinstance(value, Path):
                 try:

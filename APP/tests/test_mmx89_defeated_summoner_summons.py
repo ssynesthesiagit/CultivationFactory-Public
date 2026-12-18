@@ -12,7 +12,7 @@ import zipfile
 import pytest
 
 from combat import summons
-from combat.ext import mounts
+from combat import mounts
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_content import AN
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -21,10 +21,10 @@ from tests.h1_support import ROOT, sheet
 
 OWNER, ALLY, FOE, SECOND = [FACTORY_ACTOR_PREFIX + "mmx89-" + name
                             for name in ("owner", "ally", "foe", "second")]
-SERVANT = "TAL_DEATH_CORPSE_SERVANT"
-FORMATION = "TAL_DEATH_GRAVE_FORMATION"
-TAMER = ["BEASTMASTERY_BASE_TAMER_PACKAGE", "TAL_BEASTMASTERY_BEAST_TAMER"]
-LAVA = "TAL_MAGMA_LAVA_FLOW"
+SERVANT = "tianxia.talent.death.corpse_servant_corpse_command"
+FORMATION = "tianxia.talent.death.grave_formation_bone_general_corpse_command"
+TAMER = ["BEASTMASTERY_BASE_TAMER_PACKAGE", "tianxia.talent.beastmastery.beast_tamer_tamer_coercive"]
+LAVA = "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow"
 
 
 @pytest.fixture
@@ -231,15 +231,11 @@ def _servant_engine(tmp_path=None, rider=False):
     from tests.h1_support import sheet as _sheet
 
     if rider:
-        import importlib.util
-
-        spec = importlib.util.spec_from_file_location("bm_helpers", ROOT / "tests" / "test_review_sw-beastmastery.py")
-        bm = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(bm)
+        from tests import review_sw_beastmastery_support as bm
         bundle = compile_character({**bm.SHEET, "equipment": [],
-                                   "spheres_and_talents": {"sphere_record_ids": [bm.BEASTMASTERY],
+                                   "aspects_and_talents": {"aspect_record_ids": [bm.BEASTMASTERY],
                                                            "learned_talent_record_ids": [],
-                                                           "automatic_sphere_component_record_ids":
+                                                           "automatic_aspect_component_record_ids":
                                                                ["BEASTMASTERY_BASE_RIDER_PACKAGE"]}},
                                   actor_id=bm.ME)
         return bm.engine(bundle), bm.ME, AN
@@ -422,7 +418,7 @@ def test_table_a_creature_with_a_printed_duration_outlives_its_summoner(tmp_path
 
 # ------------------------------------------------------------------ base/head bytes
 #: The complete capture of this fight -- state, every event, every roll -- on 42e43e14 and on this
-#: branch.  The unaffected seeded AI fights are pinned separately by tests/test_l41_ai_replay.py and
+#: branch.  The unaffected seeded AI fights were pinned by the deleted tests/test_l41_ai_replay.py and
 #: were measured for this lane with the same method: identical on base and head.
 BASE_CAPTURE = "ca1f3f855b77bc05ddc09e4ab96667d5ba4c29d41a29a0cf47af2e36010f1f95"
 HEAD_CAPTURE = BASE_CAPTURE

@@ -3,7 +3,7 @@
 import copy
 
 from combat.gate5_service import FACTORY_ACTOR_PREFIX
-from tests.test_factory_combat_compiler import SHEET
+from tests.factory_character_support import SHEET
 
 OWNER = FACTORY_ACTOR_PREFIX + "insight-owner"
 
@@ -11,8 +11,8 @@ OWNER = FACTORY_ACTOR_PREFIX + "insight-owner"
 def _sheet(insights=()):
     """Finalized statistics stay identical; Insight ownership has its own surface."""
     sheet = copy.deepcopy(SHEET)
-    sheet["spheres_and_talents"] = {
-        "sphere_record_ids": [],
+    sheet["aspects_and_talents"] = {
+        "aspect_record_ids": [],
         "learned_talent_record_ids": [],
         "cultivation_insight_record_ids": list(insights),
     }

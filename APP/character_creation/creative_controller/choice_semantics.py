@@ -31,7 +31,7 @@ SEMANTICS_SCHEMA = "TianxiaFoundry.ChoiceSemantics.v1"
 WHOLE_PLAN_SEMANTICS_SCHEMA = "TianxiaFoundry.WholePlanSemantics.v1"
 VOCABULARY_AUTHORITY_SCHEMA = "TianxiaFoundry.CreativeVocabularyAuthority.v1"
 
-CHOICE_KINDS = frozenset({"path", "method", "foundation", "background", "origin", "sphere", "talent", "insight", "milestone", "item", "action"})
+CHOICE_KINDS = frozenset({"path", "method", "foundation", "background", "origin", "aspect", "talent", "insight", "milestone", "item", "action"})
 SEMANTICS_STATUSES = frozenset({"VERIFIED", "DRAFT", "REVOKED"})
 DERIVATIONS = frozenset({"EXPLICIT_CATALOGUE_METADATA", "DETERMINISTIC_TYPED_ADAPTER"})
 RELATIONS = frozenset({"prerequisite", "shared_resource", "action_chain", "role_reinforcement", "progression_bridge"})

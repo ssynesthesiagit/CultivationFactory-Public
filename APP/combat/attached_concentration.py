@@ -46,6 +46,10 @@ def defer(engine, target, amount: int, source_actor_id, source_definition_id) ->
     return True
 
 
+def attached_concentration_save(engine, attacker, target, attack_context, intent) -> None:
+    resolve(engine, target, attack_context)
+
+
 def resolve(engine, target, attack) -> None:
     """Run the attack's one Concentration save with its combined damage, if still owed."""
     entry = target.turn_flags.pop(_key(attack), None)

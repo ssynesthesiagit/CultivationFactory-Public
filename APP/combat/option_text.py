@@ -41,6 +41,7 @@ def setting_display(row, record=None):
     typed = params.get("typed") or {}
     feature, _, option = str(row.get("display_name") or row.get("label") or "").partition(":")
     section = option.strip()
+    feature_section = re.sub(r"^(Shape|Augment|Choose)\s+", "", feature.strip())
     option = option.split(" — ", 1)[0].strip()
     rules = printed_rules()
     candidates = [f"printed_option:{option}", *list(params.get("shape_talents") or []),
@@ -50,20 +51,19 @@ def setting_display(row, record=None):
     candidates += [(_effect_sources().get(effect.get("type")) or {}).get("record")
                    for effect in typed.get("effects") or []]
     for key in candidates:
-        display = record_display(key, section)
+        display = record_display(key, section, feature_section=feature_section)
         if display:
             return display
     for name in (option, feature.strip()):
         matches = list(dict.fromkeys(_names().get(_name(name), [])))
         if len(matches) == 1:
-            return record_display(matches[0], section)
+            return record_display(matches[0], section, feature_section=feature_section)
     return None
 
 
 def setting_context(row, own=""):
     """Builder handling plus one free-selection line; references never promise a choice."""
-    from .ext import query
-    from .ext.setting_choices import is_setting_action
+    from .settings_service import is_setting_action
     if not is_setting_action(row):
         return ""
     params = row.get("parameters") or {}
@@ -74,15 +74,14 @@ def setting_context(row, own=""):
     else:
         if params.get("zone_shape") and not params.get("shape_talents"):
             parts.append(f"Use {params.get('zone_name') or 'this area'} without any optional area talents.")
-        lifetime = params.get("setting_lifetime") or next(
-            (text for text in query("setting_lifetime", row) if isinstance(text, str) and text), "")
+        lifetime = params.get("setting_lifetime") or ""
         parts.append("Choosing this option takes no action and costs nothing. " + lifetime if lifetime else CHOICE_LINE)
     return "\n\n".join(dict.fromkeys(part for part in parts if part))
 
 
 def setting_text(row, fallback="", *, with_markup=False):
     """One shared card with the selector's own handling instructions first."""
-    from .ext.setting_choices import is_setting_action
+    from .settings_service import is_setting_action
     if not is_setting_action(row):
         return fallback
     display = setting_display(row)

@@ -28,6 +28,7 @@ import re
 import tempfile
 import threading
 from .map_openings import placed_wall_cells
+import path_keys
 from .roof_settings import normalize_roofs
 from .map_heights import wall_height_ft, scenery_span
 from .scenery_sight import bamboo_groups, bamboo_culms, tree_trunks, plant_segments, terrain_blocks_sight, terrain_occluder
@@ -95,7 +96,7 @@ BACKGROUND_STYLES = ("flagstone", "tiles", "wood", "grass", "sand", "cave", "sno
 MAX_WALLS = 400
 MAX_POINTS = 2000
 MAX_TREES = 300
-# How a tree looks (owner 2026-10-08: "other types of trees"); static/tabletop/tree-art.js draws them. Only the look:
+# How a tree looks; static/tabletop/tree-art.js draws them. Only the look:
 # every kind keeps the same trunk rules. A tree saved without a look is the broadleaf it has always been.
 # Biome decoration (owner 2026-10-08 asset packs; static/tabletop/decor-art.js). DECOR_KINDS are look-only pieces kept
 # in the map's `decor` list and never read by a rule. DECOR_RULE_LOOKS are pieces that ARE ordinary cover or difficult
@@ -117,6 +118,11 @@ DECOR_RULE_LOOKS = ("fallen_log", "stump", "mossy_rock", "crag", "cliff_edge", "
                     "snowy_log", "stone_bench", "bronze_cauldron", "firewood_stack", "caltrops", "palisade",
                     "qi_crystals", "array_stone", "sect_gate_pillar", "jade_stele")
 MAX_DECOR = 600
+TERRAIN_TYPES = ("SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "WATER")
+TERRAIN_LOOKS = ("rice_tufts", "boulder", "bamboo_clump", "broken_tiles", "lantern", "low_wall", "pillar_rubble",
+                 "roots", "rubble", "scree", "statue_plinth", "stones", *DECOR_RULE_LOOKS)
+MAX_FEATURES = 60
+FEATURE_LINES = 16  # feature_coverage measures each square on this many horizontal lines
 # How a wall looks (owner 2026-10-08, static/tabletop/wall-art.js WALL_LOOKS). Only the look: what a wall blocks is
 # its `blocks` field and its squares come from its geometry. A wall saved without a look is drawn as it always was.
 WALL_LOOKS = ("rammed_earth", "grey_brick", "red_palace", "white_plaster", "timber_lattice", "bamboo_fence",
@@ -265,6 +271,13 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         except (TypeError, ValueError):
             return default
 
+    # Ground drawn as shapes (owner 2026-11-13): each feature expands here into ordinary floor and terrain cell rows,
+    # marked from_features, and everything after this reads cells only. Rows marked so are dropped from the input and
+    # made again, so a saved map round-trips unchanged.
+    features = _features(document.get("features"), width, height)
+    covered = feature_coverage(features, width, height)
+    feature_rows = sorted((layer, kind, [list(cell) for cell in sorted(cells)])
+                          for (layer, kind), cells in covered.items() if layer != "feature")
     starts: dict[str, list[list[int]]] = {}
     for team in ("team1", "team2"):
         spots = []
@@ -273,15 +286,17 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
             spots.append([int(x), int(y)])
         starts[team] = spots[:12]
     terrain = []
-    valid_looks = {"rice_tufts", "boulder", "bamboo_clump", "broken_tiles", "lantern", "low_wall", "pillar_rubble",
-                   "roots", "rubble", "scree", "statue_plinth", "stones", *DECOR_RULE_LOOKS}
-    for region in document.get("terrain") or []:
+    for region in [*(row for row in document.get("terrain") or [] if not row.get("from_features")),
+                   *({"type": kind, "cells": cells, "from_features": True} for layer, kind, cells in feature_rows
+                     if layer == "terrain")]:
         kind = str(region.get("type") or "")
-        if kind not in {"SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "WATER"}:
+        if kind not in TERRAIN_TYPES:
             continue
         cells = sorted({(int(c[0]), int(c[1])) for c in region.get("cells") or [] if 0 <= int(c[0]) < width and 0 <= int(c[1]) < height})
         if cells:
             normalized = {"type": kind, "cells": [list(cell) for cell in cells]}
+            if region.get("from_features"):
+                normalized["from_features"] = True
             from .terrain_materials import material_tag
             if region.get('material'):
                 normalized['material'] = material_tag(region['material'])
@@ -293,7 +308,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
                     raise TabletopError('MAP_TRAVEL_INVALID', 'Choose a known travel terrain kind.')
                 normalized['travel_kind'] = region['travel_kind']
             look = region.get("look")
-            if isinstance(look, str) and look in valid_looks:
+            if isinstance(look, str) and look in TERRAIN_LOOKS:
                 normalized["look"] = look
                 # A biome piece may be turned (the editor's Turn control): only its look, never a rule.
                 if look in DECOR_RULE_LOOKS and region.get("rotation") in (90, 180, 270):
@@ -301,7 +316,9 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
             normalized.update(_scenery_span({**normalized, **{key: region[key]
                 for key in ("height_ft", "base_altitude_ft") if key in region}}, "terrain"))
             terrain.append(normalized)
-    materials = _materials(document.get("materials"), width, height)
+    materials = _materials([*(row for row in document.get("materials") or [] if not (isinstance(row, dict) and row.get("from_features"))),
+                            *({"material": "floor:" + kind, "cells": cells, "from_features": True}
+                              for layer, kind, cells in feature_rows if layer == "floor")], width, height)
     catch_dc = document.get('catch_dc')
     if catch_dc is not None and (type(catch_dc) is not int or catch_dc < 0):
         raise TabletopError('MAP_CATCH_DC_INVALID', 'Catch difficulty must be a nonnegative integer.')
@@ -374,7 +391,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
                        "seed": _seed(background.get("seed"))},
         "display": {"grid_opacity": _unit(display.get("grid_opacity"), 0.35), "detail": _unit(display.get("detail"), 1.0),
                     "grid_color": str(display.get("grid_color") or "#d8c9a3")[:20],
-                    # how softly painted floors fade into each other (owner 2026-09-28: "blend the different terrains")
+                    # how softly painted floors fade into each other
                     "blend": _unit(display.get("blend"), 0.0),
                     # the editor's preview toggle is part of the saved map, so reopening it keeps the setting
                     "run_ambient": display.get("run_ambient") is True},
@@ -388,10 +405,11 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         **({"travel_regions": travel_regions} if travel_regions else {}),
         **({'resonant_media': resonant_media} if resonant_media else {}),
         **({"route_regions": route_regions} if route_regions else {}),
-        # Materials painted onto squares (owner 2026-09-28: "a map editor mode so i can make maps with the materials"):
+        # Materials painted onto squares:
         # a floor texture (look only) and a named terrain (look and rules in a fight: combat/zones.py map_zones),
         # at most one of each per square; the map's own save DC and Proficiency Bonus for its terrain (it has no creator).
         "materials": materials,
+        **({"features": features} if features else {}),
         **({"roofs": roofs} if roofs else {}),
         # Light on the map (FD-19, docs/specs/LIGHTING_SPEC.md §3, §7.3): the ambient section, painted ambient regions
         # and placed sources. These keys appear only when the map declares them, so a map saved before lighting existed
@@ -558,16 +576,14 @@ def _objects(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
             number = max([*used, 0]) + 1
         used.add(number)
         row: dict[str, Any] = {"id": number, "kind": kind, "x": x, "y": y}
-        # Optional generic world properties use their providers' one schema at
-        # both map-save and runtime seed. Ordinary scenery loads no plug-ins.
+        # Optional generic world properties use the one object-property schema at
+        # both map-save and runtime seed. Ordinary scenery reads no properties.
         if "properties" in value:
-            from . import ext
-            properties = {}
-            for extra in ext.run_strict("map_object_components", None, value):
-                if not isinstance(extra, dict) or set(properties) & set(extra):
-                    raise TabletopError("MAP_OBJECT_INVALID", "Object property providers must own distinct keys.")
-                properties.update(extra)
-            row["properties"] = properties
+            from .object_interaction import properties as object_properties
+            extra = object_properties(None, value)
+            if extra is not None and not isinstance(extra, dict):
+                raise TabletopError("MAP_OBJECT_INVALID", "Object property providers must own distinct keys.")
+            row["properties"] = dict(extra or {})
         if type(value.get('rotation')) is int and value['rotation'] % 90 == 0:
             row['rotation'] = value['rotation'] % 360
         axis, line = value.get('mount_axis'), value.get('mount_line')
@@ -660,6 +676,11 @@ def _check_shared_squares(objects: list[dict[str, Any]]) -> None:
             raise TabletopError("MAP_SQUARE_FULL", f"Square ({x + 1}, {y + 1}): {problem}")
 
 
+def from_feature_layer(row: dict[str, Any], family: str) -> bool:
+    """Keep authored floor patches underneath feature floors for drawing and editing."""
+    return family == "floor" and row.get("from_features") is True
+
+
 def _materials(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
     """[{"material": "floor:<style>" | "terrain:<name>", "cells": [[x, y], ...]}]: known materials only, squares on the
     map, and one floor and one terrain per square (the later painting wins,
@@ -676,7 +697,7 @@ def _materials(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
             continue
         mode = occluder_mode(row, 'centerline' if material == BAMBOO else 'cell')
         span = _scenery_span(row, "material") if material == BAMBOO else {}
-        group = material, mode, tuple(span.items())
+        group = material, mode, tuple(span.items()), row.get("from_features") is True
         if group not in order:
             order.append(group)
         for cell in row.get("cells") or []:
@@ -685,20 +706,153 @@ def _materials(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
             except (TypeError, ValueError, IndexError):
                 continue
             if 0 <= x < width and 0 <= y < height:
-                owner[(family, (x, y))] = (group, 'occluder' in row)
+                owner[(family, from_feature_layer(row, family), (x, y))] = (group, 'occluder' in row)
+    # One pass: each square's winning group (a group's material fixes its family).
+    won = {}
+    for (_, _, cell), (identity, explicit) in owner.items():
+        won.setdefault(identity, []).append((cell, explicit))
     out = []
     for group in order:
-        material, mode, span = group
-        family = material.split(":", 1)[0]
-        winners = [(cell, explicit) for (fam, cell), (identity, explicit) in owner.items()
-                   if fam == family and identity == group]
+        material, mode, span, from_features = group
+        winners = won.get(group, [])
         cells = sorted(cell for cell, _ in winners)
         if cells:
             out.append({"material": material, "cells": [list(cell) for cell in cells]})
             out[-1].update(dict(span))
             if material == BAMBOO or any(explicit for _, explicit in winners):
                 out[-1]['occluder'] = mode
+            if from_features:
+                out[-1]['from_features'] = True
     return out
+
+
+def _features(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
+    """Ground drawn as shapes (owner 2026-11-13). Each row is one shape with its look and its rule together:
+    {"floor": <floor style>, "terrain": <terrain type> (optional), "look": <terrain look> (optional, drawn only),
+    "path": [[x, y], ...], "width": w} (a band with round ends and joins) or {"area": [[x, y], ...]} (a closed
+    outline) in squares, fractions allowed. Later rows lie on top of earlier ones."""
+    out = []
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get("floor") not in BACKGROUND_STYLES:
+            raise TabletopError("MAP_FEATURE_INVALID", "Each map feature needs a known floor.")
+        if row.get("terrain") is not None and row["terrain"] not in TERRAIN_TYPES:
+            raise TabletopError("MAP_FEATURE_INVALID", f"A map feature's terrain is one of {', '.join(TERRAIN_TYPES)}.")
+        shape = "area" if "area" in row else "path"
+        points = [_point(value, width, height) for value in row.get(shape) or []]
+        if len(points) < (3 if shape == "area" else 2):
+            raise TabletopError("MAP_FEATURE_INVALID", "An area needs three points or more, a path two or more.")
+        feature = {"floor": row["floor"], **({"terrain": row["terrain"]} if row.get("terrain") else {}),
+                   **({"look": row["look"]} if row.get("look") in TERRAIN_LOOKS else {}), shape: points}
+        if shape == "path":
+            try:
+                feature["width"] = round(float(row.get("width")), 3)
+            except (TypeError, ValueError):
+                feature["width"] = 0.0
+            if not 0 < feature["width"] <= 20:
+                raise TabletopError("MAP_FEATURE_INVALID", "A path's width is more than 0 and at most 20 squares.")
+        out.append(feature)
+    if len(out) > MAX_FEATURES or sum(len(row.get("path") or row.get("area")) for row in out) > MAX_POINTS:
+        raise TabletopError("MAP_TOO_COMPLEX", f"A map holds at most {MAX_FEATURES} features and {MAX_POINTS} points.")
+    return out
+
+
+def _crossings(points: list[list[float]], y: float) -> list[float]:
+    """Where a closed outline's edges cross the horizontal line at y, sorted (even-odd pairs are inside)."""
+    xs = []
+    for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+        if (y0 <= y) != (y1 <= y):
+            xs.append(x0 + (y - y0) * (x1 - x0) / (y1 - y0))
+    return sorted(xs)
+
+
+def _feature_spans(feature: dict[str, Any], y: float, width: int) -> list[list[float]]:
+    """Exactly where one feature crosses the horizontal line at y: merged [x0, x1] intervals inside the map."""
+    if "area" in feature:
+        xs = _crossings(feature["area"], y)
+        spans = list(zip(xs[::2], xs[1::2]))
+    else:
+        radius, spans = feature["width"] / 2, []
+        for (ax, ay), (bx, by) in zip(feature["path"], feature["path"][1:]):
+            # One segment with round ends is convex: its crossing is one interval, from its end circles and its body.
+            xs = [cx + side * math.sqrt(radius * radius - (y - cy) ** 2)
+                  for cx, cy in ((ax, ay), (bx, by)) if abs(y - cy) <= radius for side in (-1, 1)]
+            length = _distance(bx - ax, by - ay)
+            if length:
+                nx, ny = -(by - ay) / length * radius, (bx - ax) / length * radius
+                xs += _crossings([[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]], y)
+            if xs:
+                spans.append((min(xs), max(xs)))
+    merged: list[list[float]] = []
+    for x0, x1 in sorted(spans):
+        x0, x1 = max(x0, 0.0), min(x1, float(width))
+        if x1 <= x0:
+            continue
+        if merged and x0 <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], x1)
+        else:
+            merged.append([x0, x1])
+    return merged
+
+
+def feature_coverage(features: list[dict[str, Any]], width: int, height: int) -> dict[tuple[str, Any], set[tuple[int, int]]]:
+    """The one rule for partial squares (owner 2026-11-13): a square counts as a kind when MORE than half of its area
+    is that kind; exactly half does not count, and with no kind over half it has none.
+
+    At any point the topmost (latest) feature covering it decides; a feature without terrain puts none there (a
+    boardwalk over water). Kinds are per layer, not per shape, so two shapes of one kind add up: ("floor", style) and
+    ("terrain", type). ("feature", index) is not a kind: it lists every square where that feature still shows on top.
+
+    Area is measured one way for every shape: on FEATURE_LINES (16) horizontal lines through each square, at
+    y = row + (k + 0.5) / 16, the covered length along each line is exact. Deterministic."""
+    tally: dict[tuple[tuple[str, Any], tuple[int, int]], float] = {}
+    for line in range(height * FEATURE_LINES if features else 0):
+        y, row = (line + 0.5) / FEATURE_LINES, line // FEATURE_LINES
+        spans = [(x0, x1, index) for index, feature in enumerate(features) for x0, x1 in _feature_spans(feature, y, width)]
+        if not spans:
+            continue
+        left, right = int(min(span[0] for span in spans)), math.ceil(max(span[1] for span in spans))
+        cuts = sorted({*range(left, right + 1), *(x for span in spans for x in span[:2])})
+        for a, b in zip(cuts, cuts[1:]):
+            middle = (a + b) / 2
+            top = max((index for x0, x1, index in spans if x0 <= middle < x1), default=None)
+            if top is None:
+                continue
+            feature = features[top]
+            for key in (("floor", feature["floor"]), ("terrain", feature.get("terrain")), ("feature", top)):
+                if key[1] is not None:
+                    tally[key, (int(a), row)] = tally.get((key, (int(a), row)), 0.0) + b - a
+    covered: dict[tuple[str, Any], set[tuple[int, int]]] = {}
+    for (key, cell), length in tally.items():
+        if key[0] == "feature" or length > FEATURE_LINES / 2 + 1e-9:
+            covered.setdefault(key, set()).add(cell)
+    return covered
+
+
+def map_warnings(document: dict[str, Any]) -> list[str]:
+    """What the map editor warns about on a normalized map (MAPSURVEY1 #5, #6, owner 2026-11-13); never a load error,
+    so an older map still opens. tests/test_map_materials.py holds every shipped map to none."""
+    width, height = document["width_squares"], document["height_squares"]
+    warnings = []
+    covered = feature_coverage(document.get("features") or [], width, height)
+    for index, feature in enumerate(document.get("features") or []):
+        kind = ("terrain", feature["terrain"]) if feature.get("terrain") else ("floor", feature["floor"])
+        if not covered.get(("feature", index), set()) & covered.get(kind, set()):
+            name = (feature.get('terrain') or feature['floor']).replace('_', ' ').replace('-', ' ').title()
+            warnings.append(f"Feature {index + 1} ({name}) counts for no square "
+                            "(none is more than half covered), so it is drawn but rules nothing.")
+    for wall in document["walls"]:
+        if not wall_cells(wall, width, height):
+            x, y = wall['points'][0]
+            warnings.append(f"Wall starting at ({x + 1:g}, {y + 1:g}) covers no square, so it is drawn but blocks nothing.")
+    blocked, _ = rasterize(document)
+    for row in [*(document.get("terrain") or []),
+                *(row for row in document.get("materials") or [] if row["material"].startswith("terrain:"))]:
+        cells = blocked & {tuple(cell) for cell in row["cells"]}
+        if cells:
+            name = (row.get("type") or row["material"].split(":", 1)[1]).replace('_', ' ').replace('-', ' ').title()
+            warnings.append(f"{name} lies on {len(cells)} blocked square(s), where nobody can stand: "
+                            f"{', '.join(f'({x + 1}, {y + 1})' for x, y in sorted(cells))}.")
+    return warnings
 
 
 def _distance(dx: float, dy: float) -> float:
@@ -754,8 +908,7 @@ BAMBOO = "terrain:bamboo thicket"
 
 
 def bamboo_stands(document: dict[str, Any]) -> list[tuple[int, int, int]]:
-    """Squares painted with bamboo that grow together into one large stand (owner 2026-09-29: "can the large clumps block
-    vision as well?"), found exactly as static/tabletop/zonepaint.js M.bamboo draws them: every whole 3x3 block, then
+    """Squares painted with bamboo that grow together into one large stand, found exactly as static/tabletop/zonepaint.js M.bamboo draws them: every whole 3x3 block, then
     every whole 2x2 block, taking top-left corners in reading order. (x, y, size) each."""
     cells = sorted({(int(x), int(y)) for row in document.get("materials") or [] if row.get("material") == BAMBOO for x, y in row.get("cells") or []},
                    key=lambda cell: (cell[1], cell[0]))
@@ -1017,7 +1170,7 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
         **({'catch_dc': document['catch_dc']} if document.get('catch_dc') is not None else {}),
         # Horizontal roof surfaces: movement uses roof_surfaces; sight uses roof_cells (height-aware, no movement rule).
         **({'roof_surfaces': roof_surfaces} if roof_surfaces else {}),
-        "roof_cells": roof_cells(document, wall_cells),
+        "roof_cells": roof_cells(roof_surfaces),
         "tabletop": table_section(document),
         # Named terrain painted on the map: each becomes an area with that terrain's rules when a fight starts on it.
         "map_terrain": [{"terrain": row["material"].split(":", 1)[1], "cells": [list(cell) for cell in row["cells"]],
@@ -1064,10 +1217,16 @@ def table_section(document: dict[str, Any]) -> dict[str, Any]:
         "materials": [dict(row) for row in document.get("materials") or [] if row["material"] == BAMBOO],
         **({"decor": [dict(row) for row in document["decor"]]} if document.get("decor") else {}),
         # Floor patches (a named terrain is drawn as the fight's own area).
-        "floors": [{"style": row["material"].split(":", 1)[1], "cells": [list(cell) for cell in row["cells"]]}
+        "floors": [{"style": row["material"].split(":", 1)[1], "cells": [list(cell) for cell in row["cells"]],
+                    **{key: row[key] for key in ("from_features",) if key in row}}
                    for row in document.get("materials") or [] if row["material"].startswith("floor:")],
+        # Feature precision matches normalization and coverage, independently of the wall scale.
+        **({"feature_scale": 1000, "features": [{**row, **{key: [[int(round(x * 1000)), int(round(y * 1000))] for x, y in row[key]]
+                                    for key in ("path", "area") if key in row},
+                          **({"width": int(round(row["width"] * 1000))} if "width" in row else {})}
+                         for row in document["features"]]} if document.get("features") else {}),
         "terrain": [{"type": row["type"], **({"look": row["look"]} if row.get("look") else {}),
-                     **{key: row[key] for key in ('material', 'sealed') if key in row},
+                     **{key: row[key] for key in ('material', 'sealed', 'from_features') if key in row},
                      **_scenery_span(row, "terrain"),
                      **({"rotation": row["rotation"]} if row.get("rotation") else {}),
                      "cells": [list(cell) for cell in row["cells"]]} for row in document.get("terrain") or []],
@@ -1088,6 +1247,7 @@ def battlefield_as_map(arena: dict[str, Any]) -> dict[str, Any]:
     team_starts = arena.get("team_starts") or {}
     tabletop = arena.get("tabletop") or {}
     scale = int(tabletop.get("scale") or 1)
+    feature_scale = int(tabletop.get("feature_scale") or scale)
     background, display = tabletop.get("background") or {}, tabletop.get("display") or {}
     terrain = []
     for region in arena.get("terrain_regions") or []:
@@ -1103,6 +1263,11 @@ def battlefield_as_map(arena: dict[str, Any]) -> dict[str, Any]:
         "width_squares": arena["width_squares"], "height_squares": arena["height_squares"],
         # A table section stores points in 1/scale squares and looks in percent (sealed arenas allow no floats).
         "walls": [{**wall, "points": [[x / scale, y / scale] for x, y in wall["points"]]} for wall in tabletop["walls"]] if tabletop.get("walls") else walls,
+        "features": [{**feature,
+                      **{key: [[x / feature_scale, y / feature_scale] for x, y in feature[key]]
+                         for key in ("area", "path") if key in feature},
+                      **({"width": feature["width"] / feature_scale} if "width" in feature else {})}
+                     for feature in tabletop.get("features") or []],
         "background": {"asset": background.get("asset"), "fit": background.get("fit"), "style": background.get("style"), "seed": background.get("seed"),
                        "opacity": background["opacity_pct"] / 100 if "opacity_pct" in background else background.get("opacity", 1.0)},
         "display": {"grid_color": display.get("grid_color"),
@@ -1113,7 +1278,8 @@ def battlefield_as_map(arena: dict[str, Any]) -> dict[str, Any]:
         "objects": arena.get("map_objects") or [],
         **({"world_sources": arena["world_sources"]} if arena.get("world_sources") else {}),
         **({'resonant_media': arena['resonant_media']} if arena.get('resonant_media') else {}),
-        "materials": [{"material": "floor:" + row["style"], "cells": row["cells"]}
+        "materials": [{"material": "floor:" + row["style"], "cells": row["cells"],
+                       **{key: row[key] for key in ("from_features",) if key in row}}
                       for row in tabletop.get("floors", [])],
         **({"roofs": tabletop["roofs"]} if tabletop.get("roofs") else {}),
         "starts": ({team: [[spot["x"], spot["y"]] for spot in team_starts.get(team) or []] for team in ("team1", "team2")} if team_starts
@@ -1126,7 +1292,7 @@ _PROJECT_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,120}$")
 
 
 class TeamPresetStore:
-    """Saved fight setups (owner 2026-09-29: "some kind of team saver"): who is on each side, who plays them, the buffs
+    """Saved fight setups: who is on each side, who plays them, the buffs
     cast before the fight, the map and the fight's name, under ``<data>/team_presets/presets.json`` keyed by name."""
 
     MAX_PRESETS = 200
@@ -1354,11 +1520,22 @@ class TabletopMapStore:
     def arenas(self) -> dict[str, dict[str, Any]]:
         result = {}
         for row in self.list():
-            try:
-                result[row["arena_id"]] = to_battlefield(self.get(str(row["map_id"])))
-            except (TabletopError, KeyError, ValueError):
-                continue
+            arena = self._battlefield(row)
+            if arena is not None:
+                result[row["arena_id"]] = arena
         return result
+
+    def arena(self, arena_id: str) -> dict[str, Any] | None:
+        """``arenas().get(arena_id)``, converting only that listed map (a fight uses one)."""
+        row = next((row for row in self.list() if row["arena_id"] == arena_id), None)
+        return self._battlefield(row) if row is not None else None
+
+    def _battlefield(self, row: dict[str, Any]) -> dict[str, Any] | None:
+        """The engine arena for one listed map, or None when the map no longer converts."""
+        try:
+            return to_battlefield(self.get(str(row["map_id"])))
+        except (TabletopError, KeyError, ValueError):
+            return None
 
 
 # ---------------------------------------------------------------- events
@@ -1462,7 +1639,7 @@ def sheet_summary(sheet: dict[str, Any], *, bundle: dict[str, Any] | None = None
         if template.get("initial_hp") is not None:
             hp["current"] = template["initial_hp"]
     else:
-        mods, pb = ability_modifiers(sheet), int(identity.get("proficiency_bonus") or 2)
+        mods, pb = ability_modifiers(sheet), published_total(identity.get("proficiency_bonus"), default=2)
         saves = saving_throw_totals(stats, mods, pb)
         skill_totals = published_skill_totals(stats, mods)
         if isinstance(ac, dict):
@@ -1490,17 +1667,13 @@ def sheet_summary(sheet: dict[str, Any], *, bundle: dict[str, Any] | None = None
     speed = _json(stats.get("speed")) or {}
     resource = _json(stats.get("primary_resource")) or {}
     paths = identity.get("paths") or []
-    stored_keys = {row["path_id"]: row["key_ability"] for row in paths
-                   if isinstance(row, dict) and row.get("path_id") and row.get("key_ability")}
     owned = table_advance.known(sheet)
     path_key_abilities = []
     for path_id in owned["paths"]:
         record = published_path_records().get(path_id)
         if not record:
             continue
-        primary_key = identity.get("key_ability") if path_id == owned["path_id"] else None
-        key = (stored_keys.get(path_id) or primary_key
-               or record["compatibility"]["factory"]["stage2_authority"]["key_ability"])
+        key = path_keys.sheet_key(sheet, path_id)
         if key in ABILITIES:
             path_key_abilities.append({"path": record["display_name"], "key_ability": key,
                                        "modifier": mods.get(key, 0)})
@@ -1609,7 +1782,7 @@ def attack_to_hit(typed: dict[str, Any]) -> int:
 
 
 def damage_text(typed: dict[str, Any], cl: int) -> str:
-    """Compiled damage for tabletop buttons and ext.action_help; presentation only.
+    """Compiled damage for tabletop buttons and combat.action_text; presentation only.
 
     A composer's first-hit damage bonus (combat/ext/pre_roll_attack.py: "Hit: Deal +10 damage" from Brutal Strike)
     belongs in the same line as the weapon dice, not in a second packet: add it once, to the first damage this
@@ -1725,8 +1898,7 @@ SYSTEM_ACTION_DESCRIPTIONS = {
 
 
 def _shape_button(row: dict[str, Any]) -> dict[str, Any]:
-    """An area talent as a sheet row under its ability ("+ Numbing Darkness"; owner 2026-09-27: "still not seeing pure
-    darkness or numbing or anything"): choosing it is free and lasts until changed (combat/zones.py _shaped)."""
+    """An area talent as a sheet row under its ability ("+ Numbing Darkness"): choosing it is free and lasts until changed (combat/zones.py _shaped)."""
     parameters = row.get("parameters") or {}
     talents = list(parameters.get("shape_talents") or [])
     name = str(parameters.get("zone_name") or "area")
@@ -1879,7 +2051,7 @@ def engine_button_description(row: dict[str, Any]) -> str:
     from .decision_text import cost_as_charged
     from .turn_uses import usage_explanations
 
-    from .ext.setting_choices import is_setting_action
+    from .settings_service import is_setting_action
     display = action_display(row)
     text = action_card_text(row, display)[0] if display else describe_action(row, fallback=_compiled_description)
     if not display and not is_setting_action(row):
@@ -1973,14 +2145,14 @@ def engine_button_layout(row: dict[str, Any], *, fallback_text: str = "") -> dic
 
 def _toggle_description(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str] | None = None) -> str:
     """A plug-in's choice button ("Hidden Strike: Sever Awareness", "Saint-Body Rebuke: Push 5 ft") has no rules text of its
-    own: show its feature's, and which option this button picks (owner 2026-09-30: "this doesnt have a description")."""
+    own: show its feature's, and which option this button picks."""
     key = _toggle_owner(name, bundle, owned_ids=owned_ids)
     from factory_authoring.record_display import record_display
     display = record_display(key, str(name).partition(":")[2].strip())
     if not display:
         return ""
-    from .player_text import clean, explain_cp
-    return clean(explain_cp(display["text"] + f"\n\nSource ability: {display['title']}."))
+    from .display_text import clean
+    return clean(display["text"] + f"\n\nSource ability: {display['title']}.")
 
 
 def _toggle_owner(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str] | None = None) -> str | None:
@@ -2172,7 +2344,7 @@ def untyped_button_text(row: dict[str, Any], bundle: dict[str, Any] | None = Non
     ownership set for a read-only refresh. Rebuild it when the catalog changes;
     no ownership or rule answer is retained beyond the existing keyed resolver.
     """
-    from .ext.setting_choices import is_setting_action
+    from .settings_service import is_setting_action
 
     name = str(row.get("display_name") or "")
     text = SYSTEM_ACTION_DESCRIPTIONS.get(str(row.get("source_definition_id") or "")) or BASIC_DESCRIPTIONS.get(name) or ""
@@ -2241,8 +2413,8 @@ def collapse_weapon_copies(buttons: list[dict[str, Any]]) -> list[dict[str, Any]
 
 def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[str, Any]]:
     """Buttons generated from the compiled combat bundle and the sheet (see docs/tabletop/BUTTON_SCHEMA.md)."""
-    from .ext.setting_choices import is_setting_action
-    from .ext.attack_modifiers import variant_replaced
+    from .settings_service import is_setting_action
+    from .critical_attacks import variant_replaced
 
     buttons: list[dict[str, Any]] = []
     shapes: list[dict[str, Any]] = []
@@ -2256,7 +2428,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         setting = parameters.get("attack_modifier_setting")
         if setting:
             if setting["field"] == "on":
-                from .ext.attack_modifiers import payment_choices, price
+                from .critical_attacks import payment_choices, price
                 from .factory_compiler import _rules_text
                 parent = next(a for a in bundle["action_catalog"] if a["source_definition_id"] == setting["family"])
                 group = next(g for g in parent["parameters"]["typed"]["attack_modifier_loadout"] if g["id"] == setting["modifier"])
@@ -2295,7 +2467,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             "cost": _cost_text(row.get("costs")) or None,
             "gm_riders": len(typed.get("riders") or []),
         }
-        group = "attacks" if attack and str(row["source_definition_id"]).split(".")[2:3] in (["weapon"], ["natural"]) else _economy_group(row.get("economy"))
+        group = "attacks" if attack else _economy_group(row.get("economy"))
         if (row.get("parameters") or {}).get("basic"):
             group = "basic"  # Hide, Search
         description = BASIC_DESCRIPTIONS.get(row["display_name"]) if group == "basic" else None
@@ -2465,8 +2637,7 @@ def serialized_write(method):
 
 class ButtonStore:
     """Per-character custom buttons, Powering Path choices and the held reaction under
-    ``<data>/tabletop_buttons/<project_id>.json`` (owner 2026-09-25: "powering" added alongside
-    the buttons; 2026-09-26: "reactions"; each save preserves the parts it did not touch)."""
+    ``<data>/tabletop_buttons/<project_id>.json``; each save preserves the parts it did not touch."""
 
     def __init__(self, root: Path):
         self.root = Path(root)
@@ -2490,7 +2661,7 @@ class ButtonStore:
         document = json.loads(path.read_text(encoding="utf-8"))
         document.setdefault("powering", {})
         document.setdefault("reactions", {})
-        document.setdefault("granted_spheres", [])
+        document.setdefault("granted_aspects", [])
         document.setdefault("summons", {})
         return document
 
@@ -2500,7 +2671,7 @@ class ButtonStore:
         current = self.get(project_id)
         normalized["powering"] = current.get("powering") or {}
         normalized["reactions"] = current.get("reactions") or {}
-        normalized["granted_spheres"] = current.get("granted_spheres") or []
+        normalized["granted_aspects"] = current.get("granted_aspects") or []
         normalized["summons"] = current.get("summons") or {}
         if current.get("display_name"):
             normalized["display_name"] = current["display_name"]
@@ -2565,14 +2736,14 @@ class ButtonStore:
         _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))
 
     @serialized_write
-    def save_granted_spheres(self, project_id: str, spheres: list[str], known: set[str]) -> dict[str, Any]:
+    def save_granted_aspects(self, project_id: str, aspects: list[str], known: set[str]) -> dict[str, Any]:
         """Aspects the owner grants a finished character for combat (owner 2026-09-26: the Way of Weapons for the
         characters whose treasure weapon they could not use); the printed sheet is unchanged."""
-        unknown = [sphere for sphere in spheres if sphere not in known]
+        unknown = [aspect for aspect in aspects if aspect not in known]
         if unknown:
-            raise TabletopError("TABLETOP_SPHERE_UNKNOWN", "That is not an Aspect in the rules.", 400)
+            raise TabletopError("TABLETOP_ASPECT_UNKNOWN", "That is not an Aspect in the rules.", 400)
         current = self.get(project_id)
-        current["granted_spheres"] = sorted(dict.fromkeys(spheres))
+        current["granted_aspects"] = sorted(dict.fromkeys(aspects))
         _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))
         return current
 
@@ -2605,7 +2776,7 @@ class ButtonStore:
         current = self.get(project_id)
         kept = {"beasts": beasts} if options.get("tamer") and document.get("beasts") is not None else (
             {"beasts": (current.get("summons") or {})["beasts"]} if "beasts" in (current.get("summons") or {}) else {})
-        if "mount" in options and document.get("mount") is not None:  # a Rider's steed ("" = none; combat/ext/mounts.py)
+        if "mount" in options and document.get("mount") is not None:  # a Rider's steed ("" = none; combat/mounts.py)
             steed = str(document["mount"])
             if steed and steed not in {row["key"] for row in options.get("mounts") or []}:
                 raise TabletopError("TABLETOP_SUMMONS_INVALID", "That mount can't be taken.", 400)
@@ -2626,8 +2797,7 @@ class ButtonStore:
     @serialized_write
     def save_reactions(self, project_id: str, document: dict[str, Any], holdable: set[str],
                        menus: dict[str, int] | None = None) -> dict[str, Any]:
-        """Which reactions the character uses, most important first, and which never (owner 2026-09-26: "multiple
-        you can hold up and order of importance ... some dont apply"). {"mode": "auto"} clears the order; the first
+        """Which reactions the character uses, most important first, and which never. {"mode": "auto"} clears the order; the first
         version's {"hold": id} is still read. ``options`` picks a "Choose one" reaction's option ({id: index},
         step 14; ``menus`` is each such reaction's option count) and is kept in either mode."""
         if document.get("hold") and not document.get("order"):
@@ -2674,7 +2844,7 @@ def _authority_index() -> dict[str, dict[str, Any]]:
 
 
 def _load_authority_index(path: Path) -> dict[str, dict[str, Any]]:
-    """record id -> {sphere_id, economy, coverage} from the typed-mechanics authority (cached by mtime)."""
+    """record id -> {aspect_id, economy, coverage} from the typed-mechanics authority (cached by mtime)."""
     rules_path = path.parent / "typed_mechanics" / "rules_text.json"
     mtime = (_text_file_identity(path), _text_file_identity(rules_path) if rules_path.is_file() else None)
     if _AUTHORITY_INDEX.get("mtime") != mtime:
@@ -2684,17 +2854,17 @@ def _load_authority_index(path: Path) -> dict[str, dict[str, Any]]:
         # 2026-09-26 overnight check of the 2026-09-25 hover request).
         rules_text = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path.is_file() else {}
         _AUTHORITY_INDEX.update(mtime=mtime, rows={
-            key: {"name": row.get("name"), "kind": row.get("kind"), "sphere_id": row.get("sphere_id"), "economy": (row.get("activation") or {}).get("economy"), "coverage": row.get("coverage"),
+            key: {"name": row.get("name"), "kind": row.get("kind"), "aspect_id": row.get("aspect_id"), "economy": (row.get("activation") or {}).get("economy"), "coverage": row.get("coverage"),
                   "description": rules_text.get(key) or ("\n".join(str(line) for line in row.get("description") or [])
                                                         if isinstance(row.get("description"), list) else str(row.get("description") or ""))}
             for key, row in mechanics.items()})
     return _AUTHORITY_INDEX["rows"]
 
 
-_SPHERE_TEXT_INDEX: dict[str, Any] = {}
+_ASPECT_TEXT_INDEX: dict[str, Any] = {}
 
 
-def _sphere_text_index() -> dict[str, dict[str, Any]]:
+def _aspect_text_index() -> dict[str, dict[str, Any]]:
     """Aspect id -> {name, text} from the compiled canonical catalog, for an Aspect the table added.
 
     The build's ``selected_record_sections`` carries an Aspect's printed text with the sealed sheet.
@@ -2702,22 +2872,22 @@ def _sphere_text_index() -> dict[str, dict[str, Any]]:
     is read here (display only; no character state).
     """
     frame = _TEXT_SNAPSHOT.get()
-    if frame is not None and "spheres" in frame:
-        return frame["spheres"][1]
+    if frame is not None and "aspects" in frame:
+        return frame["aspects"][1]
     from .factory_compiler import APP
     path = APP / "catalog_authority" / "cat3" / "generated" / "catalog_authority.v1.json"
     with _TEXT_INDEX_LOCK:
         mtime = _text_file_identity(path) if path.is_file() else None
-        if _SPHERE_TEXT_INDEX.get("mtime") != mtime:
+        if _ASPECT_TEXT_INDEX.get("mtime") != mtime:
             rows: dict[str, dict[str, Any]] = {}
             if mtime is not None:
                 document = json.loads(path.read_text(encoding="utf-8"))
-                rows = {str(row["canonical_sphere_id"]): {"name": row.get("display_name"), "text": row.get("full_exact_source_text") or ""}
-                        for row in document.get("spheres") or [] if row.get("canonical_sphere_id")}
-            _SPHERE_TEXT_INDEX.update(mtime=mtime, rows=rows)
+                rows = {str(row["canonical_aspect_id"]): {"name": row.get("display_name"), "text": row.get("full_exact_source_text") or ""}
+                        for row in document.get("aspects") or [] if row.get("canonical_aspect_id")}
+            _ASPECT_TEXT_INDEX.update(mtime=mtime, rows=rows)
         if frame is not None:
-            frame["spheres"] = (_SPHERE_TEXT_INDEX["mtime"], _SPHERE_TEXT_INDEX["rows"])
-        return _SPHERE_TEXT_INDEX["rows"]
+            frame["aspects"] = (_ASPECT_TEXT_INDEX["mtime"], _ASPECT_TEXT_INDEX["rows"])
+        return _ASPECT_TEXT_INDEX["rows"]
 
 
 ECONOMY_LABELS = {"action": "Action", "bonus_action": "Bonus action", "reaction": "Reaction", "passive": "Passive", "free": "Free"}
@@ -2743,7 +2913,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     """
     # General display boundary for every library record; the sheet and authority
     # retain verbatim evidence, while the table reads the builder's projection.
-    from .player_text import clean
+    from .display_text import clean
     from factory_authoring.record_display import record_display
     from character_sheet.build_provenance import present_build_provenance
     sheet = present_build_provenance(sheet)
@@ -2801,39 +2971,39 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             "status": status, "button_id": button["id"] if button else None,
             **({"button_ids": [item["id"] for item in options_by_record[record_id]]}
                if len(options_by_record.get(record_id, [])) > 1 else {}),
-            "sphere_id": info.get("sphere_id"),
+            "aspect_id": info.get("aspect_id"),
             # Present only where the table knows exactly how far it got (see docstring).
             **({"automation": clean(automation)} if automation else {}),
         }
 
-    spheres = [{"id": row.get("record_id"), "name": clean(row.get("display_name")), "text": clean(row.get("full_description")), "entries": []}
-               for row in sections.get("spheres") or []]
+    aspects = [{"id": row.get("record_id"), "name": clean(row.get("display_name")), "text": clean(row.get("full_description")), "entries": []}
+               for row in sections.get("aspects") or []]
     # A finished character can learn an Aspect at the table (Grow's add-talents section), which the applied
-    # sheet records in ``spheres_and_talents`` but the sealed build's ``selected_record_sections`` cannot
+    # sheet records in ``aspects_and_talents`` but the sealed build's ``selected_record_sections`` cannot
     # carry. List every Aspect the character now has, not only the build's, so the Abilities tab matches
     # the buttons and Features tab (owner 2026-10-21).
     from . import table_advance
 
-    known = table_advance.known(sheet) if sections else {"spheres": set(), "talents": set()}
-    present_spheres = {sphere["id"] for sphere in spheres}
-    for sphere_id in sorted(known["spheres"]):
-        if sphere_id in present_spheres:
+    known = table_advance.known(sheet) if sections else {"aspects": set(), "talents": set()}
+    present_aspects = {aspect["id"] for aspect in aspects}
+    for aspect_id in sorted(known["aspects"]):
+        if aspect_id in present_aspects:
             continue
-        info = _sphere_text_index().get(sphere_id) or {}
-        spheres.append({"id": sphere_id, "name": clean(info.get("name") or sphere_id),
+        info = _aspect_text_index().get(aspect_id) or {}
+        aspects.append({"id": aspect_id, "name": clean(info.get("name") or aspect_id),
                         "text": clean(info.get("text") or ""), "entries": []})
-    by_sphere = {sphere["id"]: sphere for sphere in spheres}
+    by_aspect = {aspect["id"]: aspect for aspect in aspects}
     loose: list[dict[str, Any]] = []
     # Which CL the table added each talent at (table_advance.apply); build rows carry their own.
     added_cls = (sheet.get("table_advancement") or {}).get("talent_cls") or {}
-    section_rows = [row for key in ("sphere_automatic_components", "talents", "background_talent")
+    section_rows = [row for key in ("aspect_automatic_components", "talents", "background_talent")
                     for row in sections.get(key) or []]
     present_records = {str(row.get("record_id") or "") for row in section_rows}
     # present_build_provenance already moved build instructions and equipment references out of the
     # owned-components section; do not list them again just because the applied sheet still names them.
     present_records |= {str(row.get("record_id") or "") for row in (sheet.get("build_provenance") or {}).get("grant_instructions") or []}
     present_records |= {str(row.get("record_id") or "") for row in sections.get("equipment_reference") or []}
-    background_id = (sheet.get("spheres_and_talents") or {}).get("background_talent_record_id")
+    background_id = (sheet.get("aspects_and_talents") or {}).get("background_talent_record_id")
     # Table-added and manual-memorized records have no build row: take the printed name and rules text
     # from the same typed authority the build rows resolve against, so the badge logic stays identical.
     extra_rows: list[tuple[dict[str, Any], str]] = []
@@ -2850,20 +3020,20 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             "Base ability" if info.get("kind") == "base_ability" else "Talent")
         extra_rows.append(({"record_id": record_id, "display_name": info.get("name") or record_id,
                             "full_description": info.get("description") or "", "one_line_description": "",
-                            "acquisition_cl": added_cls.get(record_id), "parent_sphere_id": info.get("sphere_id")}, kind))
-    for key, kind in (("sphere_automatic_components", "Base ability"), ("talents", "Talent"), ("background_talent", "Background talent")):
+                            "acquisition_cl": added_cls.get(record_id), "parent_aspect_id": info.get("aspect_id")}, kind))
+    for key, kind in (("aspect_automatic_components", "Base ability"), ("talents", "Talent"), ("background_talent", "Background talent")):
         for row in sections.get(key) or []:
             item = entry(row, kind)
-            sphere_id = row.get("parent_sphere_id") or item["sphere_id"]
-            (by_sphere[sphere_id]["entries"] if sphere_id in by_sphere else loose).append(item)
+            aspect_id = row.get("parent_aspect_id") or item["aspect_id"]
+            (by_aspect[aspect_id]["entries"] if aspect_id in by_aspect else loose).append(item)
     for row, kind in extra_rows:
         item = entry(row, kind)
-        sphere_id = row.get("parent_sphere_id") or item["sphere_id"]
-        (by_sphere[sphere_id]["entries"] if sphere_id in by_sphere else loose).append(item)
-    for sphere in spheres:
-        sphere["entries"].sort(key=lambda item: (item["kind"] != "Base ability", item["name"]))
+        aspect_id = row.get("parent_aspect_id") or item["aspect_id"]
+        (by_aspect[aspect_id]["entries"] if aspect_id in by_aspect else loose).append(item)
+    for aspect in aspects:
+        aspect["entries"].sort(key=lambda item: (item["kind"] != "Base ability", item["name"]))
     if loose:
-        spheres.append({"id": None, "name": "Other talents", "text": "", "entries": sorted(loose, key=lambda item: item["name"])})
+        aspects.append({"id": None, "name": "Other talents", "text": "", "entries": sorted(loose, key=lambda item: item["name"])})
 
     other = sections.get("other") or []
 
@@ -2874,8 +3044,8 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     path += sorted((entry(row, "Path feature") for row in (sections.get("path_features") or []) + (sections.get("advancement_features") or [])),
                    key=lambda item: (item["cl"] or 0, item["name"]))
     # The sheet's own "Foundation" row (above) only carries the short description; list its
-    # printed features too, cumulative by stage (owner 2026-09-25, non_sphere_authority/foundation_features.py).
-    from non_sphere_authority.foundation_features import features_for_stage
+    # printed features too, cumulative by stage (owner 2026-09-25, non_aspect_authority/foundation_features.py).
+    from non_aspect_authority.foundation_features import features_for_stage
 
     foundation = sheet.get("foundation") or {}
     foundation_features = [
@@ -2900,7 +3070,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
                                 "one_line_description": "", "full_description": technique.get("record_text") or "",
                                 "acquisition_cl": technique.get("cl_created"), "subsection": "Forged Technique Component"})
     groups = [
-        {"key": "spheres", "title": "Aspects", "spheres": spheres},
+        {"key": "aspects", "title": "Aspects", "aspects": aspects},
         {"key": "path", "title": "Path & Subpath", "entries": path},
         {"key": "techniques", "title": "Forged Techniques", "entries": [entry(row, "Forged Technique") for row in forged_rows]},
         {"key": "arts", "title": "Immortal Arts", "entries": [entry(row, "Immortal Art") for row in of("Immortal Art")]},
@@ -2931,7 +3101,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         if button:
             item["button_id"] = button["id"]
             item["status"] = "partial" if (button.get("detail") or {}).get("gm_riders") else "action"
-    return {"groups": [group for group in groups if group.get("entries") or group.get("spheres")],
+    return {"groups": [group for group in groups if group.get("entries") or group.get("aspects")],
             "legend": {"action": "A button runs it through the rules engine", "partial": "Button runs the roll, damage and movement; some extra lines aren't automated yet",
                        "auto": "Always on / fires by itself; the engine applies it", "gm": "Not automated yet; the fight skips it",
                        "info": "Not a combat rule"}}

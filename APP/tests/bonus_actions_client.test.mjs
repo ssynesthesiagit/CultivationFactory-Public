@@ -40,7 +40,7 @@ function harness(reply = async () => ({actions: []})) {
 const option = (id = 'self-use') => ({candidate_id: id, target_ids: ['xiahou'], option_ids: [], label: id});
 const header = label => ({source_definition_id: 'ability', label, lazy: true, options: []});
 
-for (const label of ['Ruin Channel', 'Black-Claw Manifestation (1 Stamina) + Daemonic Augment: Bonus Damage']) {
+for (const label of ['Ruin Channel', 'Black-Claw Manifestation (1 Stamina) + Daemonic Augment: Add +PB damage']) {
   for (const shape of ['lazy', 'unflagged', 'missing']) {
     test(`${label}: ${shape} header expands before self activation`, async () => {
       const h = harness(async () => ({actions: [{source_definition_id: 'ability', options: [option()]}]}));
@@ -119,7 +119,7 @@ test('drafted self activation uses preview candidates, never re-expands the lazy
     augment: {key: ['augment', 'ability', 'damage'], mode: 'toggle', source: 'augment', family: 'ability'},
   }}, h.app.matchId);
   h.app.optionDraft.choose('augment');
-  assert.equal(await h.context.useGroup(header('Black-Claw + Bonus Damage')), true);
+  assert.equal(await h.context.useGroup(header('Black-Claw + Add +PB damage')), true);
   assert.equal(h.requests.length, 1);
   assert.deepEqual(h.requests[0].options.body.sources, ['augment']);
   assert.deepEqual(h.calls, ['drafted-self']);

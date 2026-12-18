@@ -1,0 +1,432 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.spear.sovereign_army_breaking_arts#one_spear_pierces_the_army": {
+   "text_sha256": "07a1248eafe700e936dacc63537cc159b564ab75fa89b07aed3a94e71fa15062",
+   "options": [
+    {
+     "area": {
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": false,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "d990dd703bd207f7f6b69c0ac93a3ddc889b777b67bb6cc5f1965a81598c659c": "hostile"
+       }
+      },
+      "shape": "line",
+      "size_ft": 120,
+      "source": "text",
+      "width_ft": 10
+     },
+     "effects": [
+      {
+       "ability": "str_or_dex",
+       "choice_text": "On failure, you take 10d10 Piercing or Force damage, and you are pushed 20 feet away from the line. On success, you take half damage and move 5 feet away from the line.",
+       "dc": "technique_save_dc",
+       "name": "One Spear Pierces the Army",
+       "on_fail": [
+        {
+         "ability": "none",
+         "applies_to": "creatures_in_area",
+         "condition": "none",
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "dice": {
+          "bonus": null,
+          "bonus_formula": null,
+          "count": 14,
+          "count_formula": null,
+          "sides": 10
+         },
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_v2",
+         "type": "damage"
+        },
+        {
+         "ability": "none",
+         "applies_to": "self",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 120,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "no_opportunity_attacks": true,
+         "on": "",
+         "type": "movement"
+        },
+        {
+         "ability": "none",
+         "applies_to": "creatures_in_area",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 20,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 20,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "forced_movement"
+        }
+       ],
+       "on_success": [
+        {
+         "ability": "none",
+         "applies_to": "creatures_in_area",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_v2",
+         "type": "half_damage"
+        }
+       ],
+       "origin": "model_v2",
+       "target_choice": true,
+       "type": "save"
+      }
+     ],
+     "label": "pushed 20 ft"
+    },
+    {
+     "area": {
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": false,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "e100b66ee6b72430ff10b517e53c0a334407e8cdd1bd899a5281e268792afea8": "hostile"
+       }
+      },
+      "shape": "line",
+      "size_ft": 120,
+      "source": "text",
+      "width_ft": 10
+     },
+     "effects": [
+      {
+       "ability": "str_or_dex",
+       "choice_text": "On failure, you take 10d10 Piercing or Force damage, and you fall prone (lying down until you stand up). On success, you take half damage and move 5 feet away from the line.",
+       "dc": "technique_save_dc",
+       "name": "One Spear Pierces the Army",
+       "on_fail": [
+        {
+         "ability": "none",
+         "applies_to": "creatures_in_area",
+         "condition": "none",
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "dice": {
+          "bonus": null,
+          "bonus_formula": null,
+          "count": 14,
+          "count_formula": null,
+          "sides": 10
+         },
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_v2",
+         "type": "damage"
+        },
+        {
+         "ability": "none",
+         "applies_to": "self",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 120,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "no_opportunity_attacks": true,
+         "on": "",
+         "type": "movement"
+        },
+        {
+         "ability": "none",
+         "applies_to": "creatures_in_area",
+         "condition": "prone",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "condition"
+        }
+       ],
+       "on_success": [
+        {
+         "ability": "none",
+         "applies_to": "creatures_in_area",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_v2",
+         "type": "half_damage"
+        }
+       ],
+       "origin": "model_v2",
+       "target_choice": true,
+       "type": "save"
+      }
+     ],
+     "label": "knocked Prone"
+    }
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str_or_dex",
+     "target_choice": true,
+     "name": "One Spear Pierces the Army",
+     "dc": "technique_save_dc",
+     "origin": "model_v2",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 14,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "10 Resource"
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "120-foot line, 10 feet wide"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:99",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "9ff2dc3fafcfb843dcff7388a4eba6d171872031b5278a2ac373d59ca956a875": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 120,
+    "source": "text",
+    "width_ft": 10
+   },
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 15
+  },
+  "tianxia.subpath.qi.incense_cultivator.feature.foundational_incenses": {
+   "effects": [
+    {
+     "type": "zone",
+     "profile": {
+      "incense_formula": 1
+     },
+     "obscured": "light",
+     "spreads": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:14569"
+    }
+   ],
+   "text_sha256": "2094a3afa080b26495059f85be35a94fefb4fab318999a43339ad4ad440cfc8d",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 10
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Expend one prepared Incense Dose"
+     }
+    ]
+   ]
+  },
+  "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection": {
+   "text_sha256": "7076816094ea3d522ecf2ce38bbc0af434930c84f2c3be0388619c27cfde308c",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "A creature within 60 feet deals damage to you or one ally you can perceive.",
+    "trigger_events": [
+     {
+      "includes_self": true,
+      "kind": "ally_damaged",
+      "range_ft": 60
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": true,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle": {
+   "text_sha256": "da3e266ba60b035fddf80de99c9c24ddb644a2b217c297a3dbcb70a27c450623",
+   "use_limit": "text:Once per lifetime per alchemist and once per lifetime per consumer.",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "100,000 gp, three Heavenly Materials, one Realm-specific treasure, and one personal karmic price chosen by the GM."
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

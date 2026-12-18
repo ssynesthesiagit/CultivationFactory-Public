@@ -5,12 +5,10 @@ and observers which learn only the activated source (never an actor's catalog).
 qi_powered and weapon_delivery. Explicit compiled provenance wins; resource
 cost and canonical source namespaces are mechanical fallbacks. Unknown sources
 remain unknown, rather than acquiring a category from their display name.
-``settle(ctx, first_event)`` delivers activation_settlement(ctx, receipt) after
-effects, before aftermath. The receipt contains only this actor/action's actual
-DAMAGE_COMMITTED events and their types/recipients. Nested foreign sources are
-excluded. No subscribers means no change; pauses roll back with the table intent.
 """
 from __future__ import annotations
+
+from typing import Any
 
 from .path_numbers import numbers_for_compile as path_numbers
 
@@ -20,15 +18,14 @@ def profile(engine, actor, action):
     source = str(typed.get('option_of') or typed.get('source') or action.source_definition_id)
     explicit = typed.get('activation_profile') or {}
     kinds = (('tianxia.path.', 'Path'), ('tianxia.subpath.', 'Subpath'),
-             ('tianxia.talent.', 'Sphere'), ('TAL_', 'Sphere'),
+             ('tianxia.talent.', 'Aspect'), ('TAL_', 'Aspect'),
              ('tianxia.recorded_art.', 'Recorded'), ('tianxia.forged_technique.', 'Forged'),
              ('tianxia.immortal_art.', 'Immortal'), ('tianxia.item.', 'item'),
              ('tianxia.formation.', 'Formation'))
-    category = explicit.get('source_kind') or ('Sphere' if typed.get('sphere') else '') or next((k for prefix, k in kinds if source.startswith(prefix)), '')
+    category = explicit.get('source_kind') or ('Aspect' if typed.get('aspect') else '') or next((k for prefix, k in kinds if source.startswith(prefix)), '')
     numbers = typed.get('numbers') or {}
     level = explicit.get('source_cl', numbers.get('cl'))
-    if level is None and category in ('Path', 'Subpath', 'Sphere', 'Recorded', 'Forged', 'Immortal'):
-        from .ext.passive_rows import known_level
+    if level is None and category in ('Path', 'Subpath', 'Aspect', 'Recorded', 'Forged', 'Immortal'):
         level = known_level(engine, actor)
     qi = explicit.get('qi_powered', typed.get('qi_powered'))
     if type(qi) is not bool:
@@ -39,35 +36,18 @@ def profile(engine, actor, action):
             'weapon_delivery': int(explicit.get('weapon_delivery') is True or typed.get('qi_weapon_delivery') is True)}
 
 
-def receipt(ctx, first_event):
-    """Project committed packets for one activation, without publishing knowledge."""
-    packets = [event for event in ctx.engine.events[first_event:]
-               if event.event_type == 'DAMAGE_COMMITTED' and event.actor_id == ctx.actor.entity_id
-               and event.source_definition_id == ctx.action.source_definition_id]
-    origin = profile(ctx.engine, ctx.actor, ctx.action)
-    explicit = ((ctx.action.parameters or {}).get('typed') or {}).get('activation_profile') or {}
-    if (origin['source_kind'] in ('Path', 'Subpath', 'Sphere', 'Recorded', 'Forged', 'Immortal')
-            and 'source_cl' not in explicit and type(ctx.numbers.get('cl')) is int):
-        origin['source_cl'] = ctx.numbers['cl']
-    return {**origin,
-               'action_id': ctx.action.source_definition_id,
-               'damage_types': sorted({str(e.payload.get('damage_type') or 'UNTYPED').upper() for e in packets}),
-               'dealt_damage_types': sorted({str(e.payload.get('damage_type') or 'UNTYPED').upper() for e in packets
-                   if int(e.payload.get('hp_damage') or 0) + int(e.payload.get('temporary_hp_absorbed') or 0) > 0}),
-               'recipient_ids': list(dict.fromkeys(tid for e in packets for tid in e.target_ids)),
-               'damaged_ids': list(dict.fromkeys(tid for e in packets
-                   if int(e.payload.get('hp_damage') or 0) + int(e.payload.get('temporary_hp_absorbed') or 0) > 0
-                   for tid in e.target_ids)),
-               'first_sequence': first_event, 'last_sequence': len(ctx.engine.events)}
+def row_of(engine: Any, actor_id: str, block: str, kind: str) -> dict[str, Any] | None:
+    """The actor's compiled passive row of this block and kind, or None (the actor does not have the feature)."""
+    return next((row for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor_id, [])
+                 if row.get("block") == block and row.get("kind") == kind), None)
 
 
-def settle(ctx, first_event):
-    from . import ext
-    if ext.has('activation_effects_resolved'):
-        for reply in ext.iter_strict_all('activation_effects_resolved', ctx, receipt(ctx, first_event)):
-            if reply is not None:
-                raise ValueError('activation_effects_resolved must return None')
-    if ext.has('activation_settlement'):
-        for reply in ext.iter_strict_all('activation_settlement', ctx, receipt(ctx, first_event)):
-            if reply is not None:
-                raise ValueError('activation_settlement must return None')
+def known_level(engine: Any, creature: Any) -> int | None:
+    """A creature's Cultivation Level when it is a compiled Factory character (its bundle records it); None when this table does
+    not track one (a monster is not given a CR here)."""
+    for bundle in getattr(engine, "typed_bundle_documents", ()) or ():
+        if bundle.get("actor_id") == creature.entity_id and bundle.get("cl") is not None:
+            return int(bundle["cl"])
+    return None
+
+

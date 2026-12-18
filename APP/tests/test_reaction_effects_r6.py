@@ -1,8 +1,9 @@
-"""Reaction effects added so every reaction whose trigger runs also does something (owner 2026-09-26, R6: "i want all the
-reactions usable"): negating an attack, moving as a reaction, deciding a roll's outcome, a rolled die on a pending roll,
+"""Reaction effects added so every reaction whose trigger runs also does something: negating an attack, moving as a reaction, deciding a roll's outcome, a rolled die on a pending roll,
 countering a technique, holding a creature at 1 HP, taking an ally's damage, half the triggering damage.
 """
 
+import json
+import re
 from pathlib import Path
 
 from combat import typed_executor, typed_reactions
@@ -14,13 +15,13 @@ from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyK
 ROOT = Path(__file__).resolve().parents[1]
 REACTOR = "actor:factory.r6"
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": []},
+    "aspects_and_talents": {"learned_talent_record_ids": []},
 }
 
 
@@ -69,6 +70,35 @@ def test_a_negated_attack_is_never_rolled():
     engine = _engine([_row("ally_attacked", [{"type": "negate_attack", "chance_d20": 21}])])  # never succeeds
     _use(engine, AN, _typed_action(engine, AN, attack), LEE)
     assert any(e.event_type == "ATTACK_ROLLED" and e.actor_id == AN for e in engine.events)
+
+
+def test_sniper_intercepting_shot_negates_the_triggering_attack():
+    # ENGPUSH218: Sniper Intercepting Shot was typed as the dead intercepting_shot effect (its ext
+    # handler was stripped), so the Martial Focus Reaction only filed a GM rider and negated nothing.
+    # The printed Reaction now rides the general negate_attack contest row (as Barrage Intercepting
+    # Shot and Retribution Intercepting Strike do); the Ready preparation stays a rider.
+    record = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"][
+        "tianxia.talent.sniper.intercepting_shot_reaction_via_ready"]
+    assert [effect["type"] for effect in record["effects"]] == ["negate_attack"]
+    assert record["effects"][0]["contest"] == "attack"
+    assert record["cost"] == [[{"resource": "martial_focus", "amount": 1}]]
+    assert not any("combat/ext" in rider for rider in record["riders"])
+    # Pin the Ready rider by its exact word shape instead of quoting the
+    # printed prose; the spell/massive exclusion rider follows it.
+    assert len(record["riders"]) == 2
+    assert re.fullmatch(r"[A-Z][a-z]{2} [a-z]{3} [A-Z][a-z]{4} [a-z] [a-z]{6} [a-z]{6} [a-z]{6} "
+                        r"[a-z]{2} [a-z]{9} [a-z]{7} [a-z]{6} [a-z]{6} [a-z]{3} [a-z]{3} [a-z]{8} "
+                        r"[a-z]{7} [a-z]{2} [a-z]{8} [A-Z][a-z]{6} [A-Z][a-z]{4} [a-z]{2} [a-z]{3} "
+                        r"[A-Z][a-z]{7}\.", record["riders"][0])
+    # The reactor's contest roll carries the row's attack_bonus 40, so the negation always lands;
+    # a dead effect type would fall back to a rider and the triggering attack would be rolled.
+    engine = _engine([_row("ally_attacked", record["effects"])])
+    attack = [{"type": "attack", "attack_kind": "cultivation", "count": 1, "on_hit": [{"type": "damage", "dice": {"count": 2, "sides": 6}}], "on_miss": []}]
+    _use(engine, AN, _typed_action(engine, AN, attack), LEE)
+    ally = engine.state.actors[LEE]
+    assert ally.current_hp == ally.maximum_hp
+    assert not any(e.event_type == "ATTACK_ROLLED" and e.actor_id == AN for e in engine.events)
+    assert not engine.state.actors[REACTOR].reaction_available
 
 
 def test_a_reaction_move_closes_on_the_triggering_creature():

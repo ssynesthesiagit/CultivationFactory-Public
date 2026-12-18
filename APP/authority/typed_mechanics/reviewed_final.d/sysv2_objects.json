@@ -1,0 +1,128 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.dust_cultivator.feature.dust_to_dust": {
+   "text_sha256": "05c66feac3cd9e974743c10fa34922700555529680f3d32bf4f2fb399b120b7c",
+   "effects": [],
+   "options": [
+    {
+     "label": "Crumble Matter",
+     "effects": [
+      {
+       "type": "object_damage",
+       "flat": 40,
+       "damage_types": [
+        "force",
+        "necrotic"
+       ],
+       "ignore_threshold": true,
+       "ignore_resistance": true,
+       "fixed_amount": true,
+       "needs": [
+        "unattended"
+       ],
+       "forbids": [
+        "artifact",
+        "mithral",
+        "adamantine"
+       ],
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1266"
+      }
+     ]
+    },
+    {
+     "label": "Erode Defense",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": -2,
+         "formula": "none",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1266",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": -1,
+         "formula": "none",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1266",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1266"
+      }
+     ]
+    },
+    {
+     "label": "Reduce Structure",
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         10,
+         16,
+         6,
+         8
+        ],
+        [
+         17,
+         20,
+         8,
+         8
+        ]
+       ],
+       "damage_types": [
+        "force",
+        "necrotic"
+       ],
+       "ignore_threshold": true,
+       "ignore_resistance": true,
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1266"
+      }
+     ]
+    }
+   ],
+   "area": null,
+   "min_cl": 10,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

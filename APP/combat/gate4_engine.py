@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
+from . import resource_costs, typed_reactions
+from .fight_setup import SOURCE as SETUP
 from .gate2_engine import Gate2Engine
+from .history_feed import note
 from .gate2_runtime_content import ACTIONS, AN, BAI, LING
 from .gate2_runtime_models import ActionIntent, CandidateKind, Position, ReactionDecision
 from .read_queries import candidate_pass
@@ -42,22 +45,19 @@ class Gate4ControllerEngine(Gate2Engine):
         if is_ending_event(self, result):
             pass  # Gate2 delivered every ending subscriber, including nested endings.
         elif not suppressed and depth < 8:
-            from . import ext  # plug-ins (combat/ext): every event, and turn boundaries
-
+            # The engine's event observers (combat/ext modules): every event, and turn boundaries.
             if depth == 0:
                 self._ext_event_limit_logged = False
             self._ext_event_depth = depth + 1
             self._ext_in_event = True
             try:
-                if depth == 0:
-                    ext.run("event", self, event_type, {**kwargs, "source_definition_id": result.source_definition_id,
-                                                      "originating_event": result})
-                else:
-                    ext.run_nested("event", self, event_type, {**kwargs, "source_definition_id": result.source_definition_id,
-                                                             "originating_event": result})
+                observe_event(self, event_type, {**kwargs, "source_definition_id": result.source_definition_id,
+                                                 "originating_event": result}, nested=depth > 0)
                 actor = self.state.actors.get(kwargs.get("actor_id") or "")
-                if depth == 0 and actor is not None and event_type in ("TURN_STARTED", "TURN_ENDED"):
-                    ext.run("turn_start" if event_type == "TURN_STARTED" else "turn_end", self, actor)
+                if depth == 0 and actor is not None and event_type == "TURN_STARTED":
+                    turn_started(self, actor)
+                elif depth == 0 and actor is not None and event_type == "TURN_ENDED":
+                    turn_ended(self, actor)
             finally:
                 self._ext_event_depth = depth
                 self._ext_in_event = depth > 0
@@ -94,9 +94,6 @@ class Gate4ControllerEngine(Gate2Engine):
                 from . import stances
 
                 stances.on_turn_ended(self, self.state.actors[kwargs["actor_id"]])  # the Second Ruin Form's Strain
-                # turn_end_settled: after the whole native turn-end aftermath (including upkeep that harms, which
-                # stamps reveals above). Plug-ins that must settle last (Vanishing Technique) subscribe here.
-                ext.run("turn_end_settled", self, self.state.actors[kwargs["actor_id"]])
         # Zone and summon aftermath is part of the native ending checkpoint.
         from .paid_relocation import observe_falls
         observe_falls(self)
@@ -120,6 +117,8 @@ class Gate4ControllerEngine(Gate2Engine):
 
     def _generate_legal_candidates(self, intent=None, *, sources=None):
         """Apply the native loadout/terrain/veto rules to fresh targeted queries."""
+        from .action_legality import vetoed
+
         from . import loadout
         from .zones import breachable, sync_walls
 
@@ -147,47 +146,247 @@ class Gate4ControllerEngine(Gate2Engine):
         # "Pick up" what it dropped within 5 feet (combat/carry.py).
         # Hide only when no enemy can see it; Search only while an enemy is hidden (combat/stealth.py); a talent choice for
         # an area only when it can pay for it (combat/zones.py _shaped).
-        from . import carry, ext, stealth
-
-        vetoes = ext.has("candidate_allowed")  # plug-ins that narrow what a fighter may do now (combat/ext)
+        # Ask each action's actor-and-ability vetoes once and pass the answer
+        # through the same per-row predicate the click check uses.
+        from .action_legality import action_vetoed
         keep = []
+        checked = None
+        blocked = False
         for candidate in out:
-            if candidate.metadata.get('lazy_action'):
-                # An action header has no selected target/origin. Candidate
-                # vetoes run on its exact native expansion, never this offer.
+            key = (candidate.actor_id, candidate.source_definition_id)
+            if key != checked:
+                checked = key
+                owner = self.state.actors.get(candidate.actor_id)
+                blocked = action_vetoed(self, owner, self.action_catalog.get(candidate.source_definition_id)) if owner is not None else False
+            if self._candidate_survives_gate4_filters(candidate, action_blocked=blocked):
                 keep.append(candidate)
-                continue
-            if vetoes and not candidate.metadata.get('placement_picker') and (actor_ := self.state.actors.get(candidate.actor_id)) is not None and \
-                    ext.any_false("candidate_allowed", self, actor_, candidate, self.action_catalog.get(candidate.source_definition_id)):
-                plugin_denial('candidate_unavailability', self, actor_, self.action_catalog.get(candidate.source_definition_id), candidate, stage=2)
-                continue
-            parameters = getattr(self.action_catalog.get(candidate.source_definition_id), "parameters", None) or {}
-            wanted, item, sneak, shape = (parameters.get("requires_wall"), parameters.get("item_action"), parameters.get("stealth"),
-                                          parameters.get("shape_costs"))
-            actor = self.state.actors.get(candidate.actor_id) if (wanted or item or sneak or shape) else None
-            if sneak == "hide" and (actor is None or not stealth.can_hide(self, actor, parameters.get("hide_inside"))):
-                deny(candidate.source_definition_id, 'HIDE', 'You cannot hide here while an enemy can see you.', stage=2)
-                continue
-            if sneak == "search" and (actor is None or not stealth.can_search(self, actor)):
-                deny(candidate.source_definition_id, 'SEARCH', 'There is no hidden enemy you can search for now.', stage=2)
-                continue
-            if shape and (actor is None or any(actor.resources.get(resource, 0) < int(amount) for resource, amount in shape.items())):
-                from .action_legality import cannot_pay
-                if actor is not None:
-                    cannot_pay(self, actor, candidate.source_definition_id, shape, stage=2)
-                continue
-            if wanted and (actor is None or breachable(self, actor, wanted) is None):
-                deny(candidate.source_definition_id, 'WALL', 'There is no suitable wall within reach to work on.', stage=2)
-                continue
-            if item == "drop" and (actor is None or not carry.can_drop(self, actor, parameters.get("item_key"))):
-                deny(candidate.source_definition_id, 'DROP', 'You cannot drop worn armour or items you are not carrying.', stage=2)
-                continue
-            if item == "pickup" and (actor is None or not carry.can_pick_up(self, actor, parameters.get("item_key"))):
-                deny(candidate.source_definition_id, 'PICKUP', 'This item is not available for you to pick up here.', stage=2)
-                continue
-            keep.append(candidate)
         from .destination_labels import distinguish_teleport_heights
         return distinguish_teleport_heights(keep)
+
+    def _candidate_survives_gate4_filters(self, candidate, *, action_blocked=None) -> bool:
+        """Whether one generated row survives this engine's post-generation filters.
+
+        This is the one per-row predicate behind the full menu
+        (``_generate_legal_candidates`` above) and the single-candidate click
+        check (``candidate_for_click``): the plug-in vetoes (combat/action_legality.vetoed,
+        which includes the ``supports_grips`` hand gates) plus the hide/search,
+        shape-payment, wall and item-carry refusals. Each test reads only this
+        row, the actor it belongs to and the unchanged state, in the same order
+        and with the same refusal recordings as the menu loop. Lazy discovery
+        headers (``lazy_action``) are not issued choices and always survive;
+        placement roots (``placement_picker``) skip the veto pass exactly as
+        the menu loop skips it. Loadout narrowing happened before generation
+        and is not re-applied here: a row this engine generated already
+        reflects it. ``action_blocked`` is the menu loop's once-per-action
+        ``action_vetoed`` answer for this row's actor and source; the click
+        check omits it and ``vetoed`` asks every rule for that one row.
+        """
+        from .action_legality import deny, plugin_denial, vetoed
+        from . import carry, stealth
+        from .zones import breachable
+
+        if candidate.metadata.get('lazy_action'):
+            # An action header has no selected target/origin. Candidate
+            # vetoes run on its exact native expansion, never this offer.
+            return True
+        # The engine rules that narrow what a fighter may do now (combat/action_legality.vetoed).
+        if not candidate.metadata.get('placement_picker') and (actor_ := self.state.actors.get(candidate.actor_id)) is not None and \
+                vetoed(self, actor_, candidate, self.action_catalog.get(candidate.source_definition_id), action_blocked=action_blocked):
+            plugin_denial('candidate_unavailability', self, actor_, self.action_catalog.get(candidate.source_definition_id), candidate, stage=2)
+            return False
+        parameters = getattr(self.action_catalog.get(candidate.source_definition_id), "parameters", None) or {}
+        wanted, item, sneak, shape = (parameters.get("requires_wall"), parameters.get("item_action"), parameters.get("stealth"),
+                                      parameters.get("shape_costs"))
+        actor = self.state.actors.get(candidate.actor_id) if (wanted or item or sneak or shape) else None
+        if sneak == "hide" and (actor is None or not stealth.can_hide(self, actor, parameters.get("hide_inside"))):
+            deny(candidate.source_definition_id, 'HIDE', 'You cannot hide here while an enemy can see you.', stage=2)
+            return False
+        if sneak == "search" and (actor is None or not stealth.can_search(self, actor)):
+            deny(candidate.source_definition_id, 'SEARCH', 'There is no hidden enemy you can search for now.', stage=2)
+            return False
+        if shape and (actor is None or any(actor.resources.get(resource, 0) < int(amount) for resource, amount in shape.items())):
+            from .action_legality import cannot_pay
+            if actor is not None:
+                cannot_pay(self, actor, candidate.source_definition_id, shape, stage=2)
+            return False
+        if wanted and (actor is None or breachable(self, actor, wanted) is None):
+            deny(candidate.source_definition_id, 'WALL', 'There is no suitable wall within reach to work on.', stage=2)
+            return False
+        if item == "drop" and (actor is None or not carry.can_drop(self, actor, parameters.get("item_key"))):
+            deny(candidate.source_definition_id, 'DROP', 'You cannot drop worn armour or items you are not carrying.', stage=2)
+            return False
+        if item == "pickup" and (actor is None or not carry.can_pick_up(self, actor, parameters.get("item_key"))):
+            deny(candidate.source_definition_id, 'PICKUP', 'This item is not available for you to pick up here.', stage=2)
+            return False
+        return True
+
+    def candidate_for_click(self, candidate_id: str, *, decision_id: str | None = None,
+                            state_version: int | None = None, actor_id: str | None = None,
+                            target_ids: tuple[str, ...] | None = None,
+                            destination: Any = None):
+        """The one generated row for a clicked candidate id, or None when it is not legal now.
+
+        The click-time twin of ``candidates_for_intent``'s per-intent binding,
+        sharing its narrowing order. Generation is pruned first by the
+        intent's own identity hints (targetless rows, the pending and setup
+        lists), then by placement roots for the sources whose identity
+        matches, then movement endpoints, then one non-CELL source at a time
+        with concrete rows and an early exit, and finally exact-cell identity
+        binding for concrete CELL rows (composed actions, expanded cells,
+        legacy exact-cell ids). Every pass runs through
+        ``_generate_legal_candidates`` (with ``lazy_menu.query(False)`` and,
+        for concrete rows, ``placement_menu.exhaustive()``), so an outer
+        ``placement_menu.query()`` or lazy-menu scope can never hide concrete
+        rows and every row found has survived the same post-generation filters
+        the full menu applies (``_candidate_survives_gate4_filters``); the
+        direct movement pass applies that predicate itself. The row must also
+        match the quoted decision, state version, actor, targets and
+        destination exactly when the caller quotes them. Native endpoint MOVE
+        ids omit the path; the caller keeps its route rules.
+        """
+        from . import lazy_menu, loadout, motion, movement_menu, placement_menu
+        from .gate2_runtime_models import ActionIntent
+
+        def matches(row) -> bool:
+            return (row.candidate_id == candidate_id
+                    and (decision_id is None or row.decision_id == decision_id)
+                    and (state_version is None or row.state_version == state_version)
+                    and (actor_id is None or row.actor_id == actor_id)
+                    and (target_ids is None or tuple(row.target_ids) == tuple(target_ids))
+                    and (destination is None or row.destination == destination))
+
+        actor = self.deciding_actor()
+        if actor is None:
+            return None
+        if ((decision_id is not None and decision_id != self.decision_id(actor))
+                or (state_version is not None and state_version != self.state.state_version)
+                or (actor_id is not None and actor_id != actor.entity_id)):
+            return None
+        hint = ActionIntent(intent_id='intent:click', candidate_id=candidate_id,
+                            decision_id=decision_id or '', state_version=state_version or 0,
+                            actor_id=actor_id or actor.entity_id, target_ids=tuple(target_ids or ()),
+                            destination=destination)
+        with candidate_pass(self), lazy_menu.query(False):
+            # Identity-pruned generation: targetless rows and the whole pending
+            # or setup list (those generators ignore the hint, as in
+            # candidates_for_intent).
+            for row in self._generate_legal_candidates(hint):
+                if matches(row):
+                    return row
+            if (self.state.setup_tasks or self.state.pending_resolution is not None
+                    or not actor.active or actor.life_state in ("DYING", "STABLE")):
+                return None
+            # Placement roots bind through their source, under the placeholder query.
+            for row in self._placement_root_candidates(hint, actor, accept=matches):
+                return row
+            # Movement endpoints: the clicked destination is not quoted on this
+            # path, so the reachable endpoints are the rows to match against.
+            with motion.terrain_for(self, self.state.actors.get(self.state.current_actor_id or "")), \
+                    movement_menu.suspend():
+                move_rows = self._movement_candidates(actor, intent=hint if destination is not None else None)
+            for row in move_rows:
+                if matches(row) and self._candidate_survives_gate4_filters(row):
+                    return row
+            from .typed_executor import condition_rules
+            if any(row.get("no_actions") for row in condition_rules(actor)):
+                return None
+            hidden = loadout.hidden(self, actor)
+            own = set(actor.action_ids)
+            sources = [s for s in self.action_sources(actor) if not (s in hidden and s in own)]
+            non_cell = [s for s in sources if self.action_catalog[s].target_kind != 'CELL']
+            cell = [s for s in sources if self.action_catalog[s].target_kind == 'CELL']
+            # One source at a time, concrete rows, stopping at the hit.
+            # Exhaustive so an outer placement_menu.query() never collapses a
+            # concrete row into a placeholder; non-CELL sources run first so
+            # clicks on attacks, self-actions and system actions never scan a
+            # map grid.
+            with placement_menu.exhaustive():
+                for source in non_cell:
+                    for row in self._generate_legal_candidates(sources=frozenset((source,))):
+                        if matches(row):
+                            return row
+            if cell and candidate_id.startswith('candidate:') and (target_ids is None or tuple(target_ids) == ()):
+                return self._cell_candidate_for_click(actor, cell, hint, matches)
+        return None
+
+    def _cell_candidate_for_click(self, actor, sources, hint, matches):
+        """Bind one concrete CELL candidate by its identity hash, then validate that square natively.
+
+        A table click carries ``candidate_id`` without a destination, so Step 1's
+        intent hint cannot match a concrete CELL row (composed actions, expanded
+        cells, or legacy exact-cell ids). Matching the pure identity hash over
+        each in-range cell locates the single ``(source, destination)`` pair
+        without running area geometry, sight or vetoes across the rest of the
+        map; that one square then runs through ``_generate_legal_candidates``
+        under ``placement_menu.exhaustive()``. Wall actions whose tactical AI
+        metadata ranks squares against each other regenerate that single wall
+        source exhaustively instead.
+        """
+        from . import placement_menu
+        from .canonical import canonical_sha256
+        from .gate2_runtime_models import EconomyKind
+        from .target_knowledge import actors_for
+
+        digest = hint.candidate_id.removeprefix('candidate:')
+        levels = None
+        width, height = self.grid.width, self.grid.height
+        square_ft = self.grid.square_size_ft
+        matched = None
+        for source in sources:
+            action = self.action_catalog[source]
+            if action.economy == EconomyKind.REACTION:
+                continue
+            if action.economy == EconomyKind.ACTION and not actor.action_available:
+                continue
+            if action.economy == EconomyKind.BONUS_ACTION and not actor.bonus_action_available:
+                continue
+            kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
+            any_cell = action.resolution_kind == 'TYPED' and bool((action.parameters or {}).get('any_cell'))
+            reach = max(0, int(action.range_ft or 0) // square_ft)
+            for _ in self._origin_scopes(actor, action):
+                if any_cell:
+                    fp = self._actor_cells(actor)
+                    xs = range(max(0, min(p[0] for p in fp) - reach), min(width, max(p[0] for p in fp) + reach + 1))
+                    ys = range(max(0, min(p[1] for p in fp) - reach), min(height, max(p[1] for p in fp) + reach + 1))
+                    zs = (0,)
+                else:
+                    if levels is None:
+                        levels = sorted({0, actor.position.z} | {other.position.z for other in actors_for(self, actor)})
+                    volume = self._effect_volume(actor)
+                    xs = range(max(0, min(p[0] for p in volume) - reach), min(width, max(p[0] for p in volume) + reach + 1))
+                    ys = range(max(0, min(p[1] for p in volume) - reach), min(height, max(p[1] for p in volume) + reach + 1))
+                    zs = levels
+                identity = self._candidate_identity(kind, actor, source, (), None)
+                for z in zs:
+                    for y in ys:
+                        for x in xs:
+                            identity['destination'] = {'x': x, 'y': y, 'z': z} if z else {'x': x, 'y': y}
+                            if canonical_sha256(identity)[:24] == digest:
+                                matched = (source, action, Position(x=x, y=y, z=z))
+                                break
+                        if matched is not None:
+                            break
+                    if matched is not None:
+                        break
+                if matched is not None:
+                    break
+            if matched is not None:
+                break
+        if matched is None:
+            return None
+        source, action, pos = matched
+        is_wall = (action.resolution_kind == 'TYPED'
+                   and bool((((action.parameters or {}).get('typed') or {}).get('zone_spec') or {}).get('wall')))
+        with placement_menu.exhaustive():
+            if is_wall:
+                rows = self._generate_legal_candidates(sources=frozenset((source,)))
+            else:
+                cell_hint = hint.model_copy(update={'destination': pos})
+                rows = self._generate_legal_candidates(cell_hint, sources=frozenset((source,)))
+        for row in rows:
+            if matches(row):
+                return row
+        return None
 
     def _effective_speed(self, actor):
         from .speed_contributions import effective_speed
@@ -217,20 +416,29 @@ class Gate4ControllerEngine(Gate2Engine):
         for row in typed_reactions._rows(self, target.entity_id, "defense"):
             if row.get("kind") == "ac" and (not row.get("martial_focus") or target.resources.get("resource:core.martial_focus", 0) >= 1):
                 bonus += int(row.get("amount") or 0)
-        from . import ext
+        from .item_uses import refinement_ac
+        from . import condition_text
+        from . import armour, attack_provenance
+        from . import concentration
+        from . import penalty_instances
+        from . import zones
+        from . import typed_executor
+        from . import summons
 
-        return super()._ac_modifier(target) + bonus + sum(int(value) for value in ext.run("ac", self, target))
+        return super()._ac_modifier(target) + bonus + sum(int(value or 0) for value in (
+            condition_text.ac(self, target), armour.guard_broken_armor_class(self, target),
+            refinement_ac(self, target), penalty_instances.armor_class(self, target),
+            armour.shield_ac_take_back(self, target)))
 
     def _resolve_leave_reach(self, mover, previous, nxt, intent, *, ignore_oa_from=()):
         from . import motion
-
         motion.leaving_reach(self, mover, previous, nxt)  # Current Between Steps
         return super()._resolve_leave_reach(mover, previous, nxt, intent, ignore_oa_from=ignore_oa_from)
 
     def _raw_cover_bonus_actor_to_actor(self, actor, target):
         # Three-Quarters Cover (docket 2026-09-28): a line through a Dune Wall or Wind Wall gives +5, not the grid's +2
-        # (combat/zones.py sync_walls); the attacker still takes its best clear line. A plug-in may give cover of its own
-        # (Yokozuna Presence: an ally's body in the way; combat/ext hook "cover"); the best cover counts.
+        # (combat/zones.py sync_walls); the attacker still takes its best clear line. An aura may give cover of its own
+        # (Yokozuna Presence: an ally's body in the way; combat/terrain_materials.aura_cover); the best cover counts.
         bonus = super()._raw_cover_bonus_actor_to_actor(actor, target)
         deep = self.__dict__.get("_cover_three_quarters")
         if bonus and deep:
@@ -238,14 +446,13 @@ class Gate4ControllerEngine(Gate2Engine):
             from .effect_cover import terrain_bonus
             cells = self._actor_volume if actor.position.z or target.position.z or self.grid.finite_heights else self._actor_cells
             bonus = terrain_bonus(self, source_cells(self, actor, target), cells(target), deep=True)
-        from . import ext
+        from .terrain_materials import aura_cover
 
-        if ext.has("cover"):
-            bonus = max([bonus, *[int(value) for value in ext.run("cover", self, actor, target)]])
-        return bonus
+        aura = aura_cover(self, actor, target)
+        return bonus if aura is None else max(bonus, int(aura))
 
     def _action_candidates(self, actor, action, *, intent=None):
-        from . import lazy_menu
+        from . import lazy_menu, motion
         if (intent is None and lazy_menu.active(self)
                 and not (action.resolution_kind == 'TYPED' and action.target_kind == 'CELL'
                          and (action.parameters or {}).get('any_cell'))):
@@ -271,7 +478,7 @@ class Gate4ControllerEngine(Gate2Engine):
                 return []
         out = super()._action_candidates(actor, action, intent=None if fallback else intent)
         if out and action.resolution_kind == "TYPED" and ((action.parameters or {}).get("typed") or {}).get("zone_spec", {}).get("wall"):
-            from .ext import docket_walls
+            from . import effect_cover as docket_walls
 
             out = docket_walls.tactical(self, actor, action, out)  # where the built-in AI would raise a wall (docket 2026-09-28)
         reach = teleport_reach(self, actor, action) if out and action.resolution_kind == "TYPED" else None
@@ -284,7 +491,7 @@ class Gate4ControllerEngine(Gate2Engine):
             # AI uses the same legal landings as the player's picker. Keep the
             # historical enumeration below for canonical/save-bound menus.
             # landings(), not destinations(): this method's caller applies candidate_allowed once to each offer below.
-            from .ext.teleport_steps import anchor_denial, landing_cells, landings, teleport_requirement, self_teleport_action
+            from .paid_relocation import anchor_denial, landing_cells, landings, teleport_requirement, self_teleport_action
             if not self_teleport_action(action):
                 return []  # Shared placement flags are not self teleports.
             from .zones import hazard_test
@@ -298,7 +505,6 @@ class Gate4ControllerEngine(Gate2Engine):
                                     target_ids=(actor.entity_id,), destination=pos, option_ids=base.option_ids,
                                     metadata={'expected_damage': 0, 'teleport': True,
                                               **({'hazard_exposure': True} if hazard and hazard(pos) else {})}) for pos in cells]
-        from . import motion
 
         typed_ = (action.parameters or {}).get("typed") or {}
         where = typed_.get("teleport_where") or next((row.get("where") for row in typed_.get("effects") or []
@@ -312,12 +518,12 @@ class Gate4ControllerEngine(Gate2Engine):
         # Height-aware (owner 2026-10-13, A2R23): on a finite-height map this
         # loop ADDS the elevated standing levels to the legal destinations, not
         # only the ground floor. They are the same real landings the shared
-        # picker (combat/ext/teleport_steps.destinations) offers, so a
+        # picker (combat/paid_relocation.destinations) offers, so a
         # save-bound or canonical menu gains those elevated choices too.
         # Never drop a level to make the list shorter (no truncation rule).
         levels = range(self.grid.altitude_ceiling_z + 1) if self.grid.finite_heights else (0,)
         from .falling import can_stand
-        from .ext.teleport_steps import anchor_denial, landing_cells
+        from .paid_relocation import anchor_denial, landing_cells
         anchors = landing_cells(self, actor, action)
         if anchors is None:
             spots = ((x, y, z) for z in levels for y in range(self.grid.height) for x in range(self.grid.width))
@@ -332,12 +538,7 @@ class Gate4ControllerEngine(Gate2Engine):
                     or not can_stand(self, actor, pos)
                     or (where == "darkness" and not motion.obscured_at(self, pos))):
                 continue
-            # Keep the action-specific landing policy at every height.
-            from . import ext
-            landing = ext.run_strict("teleport_landing_allowed", self, actor, pos, reach, action)
-            if (any(value is False for value in landing)
-                    or (not any(value is True for value in landing)
-                        and not self._line_of_sight_actor_to_cell(actor, pos))):
+            if not self._line_of_sight_actor_to_cell(actor, pos):
                 continue
             squares.append(self._candidate(base.kind, actor, action.source_definition_id, f"{action.display_name} to {x},{y}",
                                            target_ids=(actor.entity_id,), destination=pos, option_ids=base.option_ids,
@@ -352,6 +553,7 @@ class Gate4ControllerEngine(Gate2Engine):
     def _any_cell_candidates(self, actor, action, *, intent=None):
         """A typed ability aimed at any square in range and sight, creature or not (Rolling Blackout moves a Darkness
         there); a plug-in narrows the squares (combat/ext candidate_allowed)."""
+        from . import lazy_menu
         from .gate2_runtime_models import CandidateKind, EconomyKind
 
         from .action_legality import deny, cannot_pay
@@ -366,7 +568,6 @@ class Gate4ControllerEngine(Gate2Engine):
             cannot_pay(self, actor, action.source_definition_id, totals)
             return []
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
-        from . import lazy_menu
         if intent is None and lazy_menu.active(self):
             return [lazy_menu.header(self, actor, action, kind)]
         from .candidate_knowledge import aim_allowed
@@ -384,17 +585,6 @@ class Gate4ControllerEngine(Gate2Engine):
                     # Non-area cell actions may opt out of the AI-only empty-area marker.
                     metadata = ({"expected_damage": 0, "hostiles_in_area": 0, "empty_area": True}
                                 if action.parameters.get("ai_empty_area_filter", True) else {})
-                    from . import ext
-                    replies = ext.run_strict("cell_candidate_metadata", self, actor, action, pos)
-                    if replies:
-                        if len(replies) != 1 or not isinstance(replies[0], dict):
-                            raise ValueError("one provider must own cell candidate metadata")
-                        supplied = replies[0]
-                        if (set(supplied) != {'expected_damage', 'hostiles_in_area', 'empty_area'} or type(supplied['empty_area']) is not bool
-                                or any(type(supplied[k]) is not int or supplied[k] < 0
-                                       for k in ('expected_damage', 'hostiles_in_area'))):
-                            raise ValueError("invalid cell candidate metadata")
-                        metadata = supplied
                     out.append(self._candidate(kind, actor, action.source_definition_id, f"{action.display_name} at {x},{y}", destination=pos,
                                                metadata=metadata))
                     from .placement_menu import representative
@@ -407,9 +597,9 @@ class Gate4ControllerEngine(Gate2Engine):
         self._gate4_reaction_provider = provider
 
     def execute_intent(self, intent: ActionIntent) -> None:
+        from . import motion
         self._gate4_reaction_cache = {}
         self.gate4_reaction_decision_records = []
-        from . import motion
 
         try:
             with motion.terrain_for(self, self.state.actors.get(intent.actor_id)):
@@ -541,3 +731,354 @@ class Gate4ControllerEngine(Gate2Engine):
         finally:
             self._gate4_pending_damage = None
             self._gate4_damaged_target_id = None
+
+
+# Gate 5 empty-menu recovery and its transactional, replayable explanation
+# (moved from combat/ext/system_bookkeeping.py, FOLDEXT3).
+# Gate 5 uses recovery_candidates for system choices only. The event subscriber
+# records provenance after INTENT_ACCEPTED, never while a menu is being listed.
+# No ability is singled out and ordinary, non-vetoed system choices are inert.
+def recovery_candidates(engine: Any) -> tuple[Any, ...]:
+    """Copy base setup/End Turn choices with a pure receipt for the empty menu.
+
+    The service calls this only after native filtering returns no choices. Attach
+    provenance to transient candidate metadata, not engine state: event acceptance
+    changes sequence-based candidate IDs, so attribution must travel with the
+    selected pre-state candidate rather than be recomputed inside the transaction.
+    """
+    from .gate2_engine import Gate2Engine
+
+    recovered = []
+    # The base generator itself: Gate2Engine.legal_candidates now delegates to the polymorphic
+    # _generate_legal_candidates (f9d871746), whose Gate 4 override applies candidate_allowed -- the very vetoes this
+    # recovery exists to survive. Gate 4 opts out of the base pass's vetoes (applies_plugin_candidate_vetoes).
+    for candidate in Gate2Engine._generate_legal_candidates(engine):
+        if candidate.source_definition_id != SETUP and candidate.kind.value != 'END_TURN':
+            continue
+        actor = engine.state.actors[candidate.actor_id]
+        from .action_legality import vetoing
+
+        vetoes = vetoing(engine, actor, candidate,
+                         engine.action_catalog.get(candidate.source_definition_id))
+        choice = 'Finish fight setup' if candidate.source_definition_id == SETUP else 'End Turn'
+        receipt = {'recovery': 'empty_candidate_menu', 'recovered_source': candidate.source_definition_id,
+                   'vetoing_plugins': list(vetoes),
+                   'log': f'{choice} was restored for {actor.display_name} because a game rule hid every available choice. '
+                          'Only this setup or turn-ending choice was restored; no ability or resource cost was changed.'}
+        recovered.append(candidate.model_copy(update={'metadata': {
+            **candidate.metadata, 'system_candidate_recovery': receipt}}))
+    return tuple(recovered)
+
+
+def recovery_provenance(engine: Any, candidate: Any) -> dict[str, Any] | None:
+    """Pure receipt for Gate 5's decision record and the accepted-intent event."""
+    if candidate is None or not (candidate.source_definition_id == SETUP or candidate.kind.value == 'END_TURN'):
+        return None
+    receipt = candidate.metadata.get('system_candidate_recovery')
+    if receipt is None:
+        return None
+    return {**receipt, 'vetoing_plugins': list(receipt['vetoing_plugins'])}
+
+
+def record_recovery(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != 'INTENT_ACCEPTED':
+        return
+    candidate = getattr(engine, '_active_candidate', None)
+    provenance = recovery_provenance(engine, candidate)
+    if provenance is not None:
+        provenance = dict(provenance)
+        log = provenance.pop('log')
+        note(engine, 'system:combat.candidate_recovery', candidate.actor_id, log, **provenance)
+
+
+# Next attacks softened, and abilities ending on Incapacitated (EXTFOLD-gate4):
+# the general kinds behind the typed rows {"type": "next_attack_damage", ...}
+# and {"type": "ends_if_incapacitated", ...}. The finish step lives in
+# attack_provenance.resolving and the reduction step in typed_reactions.defend,
+# the callers that own those steps; they read the two constants below.
+
+NEXT_ATTACK_DAMAGE = "condition:typed.next_attack_damage"
+NEXT_ATTACK_DAMAGE_SEEN = "_round_next_attack_damage_seen"
+
+
+def _next_attack_damage_amount(ctx: Any, row: dict[str, Any]) -> int:
+    value = row.get("amount")
+    pb = int(ctx.numbers.get("pb") or 2)
+    if isinstance(value, (int, float)):
+        return int(value)
+    text = str(value or "pb").lower().replace(" ", "_")
+    return pb * 2 if text in ("twice_pb", "2pb", "double_pb") else pb
+
+
+def apply_next_attack_damage(ctx: Any, row: dict[str, Any]) -> None:
+    """The target's next attack roll before the end of its next turn deals reduced damage.
+
+    ``{"type": "next_attack_damage", "applies_to": "target", "amount": "twice_pb",
+    "duration": "until_end_of_next_turn"}`` puts the condition on the affected creature
+    (``amount``: a number, "pb" or "twice_pb" -- the Proficiency Bonus is the user's).
+    Its next attack roll is the first one it makes after that: a miss uses it up; a hit
+    has its damage reduced (the attack's own damage, the first packet it deals, never
+    below 0) and uses it up; it also ends at the printed deadline. Only an attack roll
+    is affected -- a save technique or a damage-over-time tick the creature causes is not.
+    The reduction is taken in typed_reactions.defend, before transfers or recipient
+    defenses. Deterministic and evented: the condition is applied and removed with the
+    engine's own methods; the seen note is a turn flag whose key contains ``_round_``
+    (restored on reload).
+    """
+    from .condition_requirements import refresh_owned
+    from .typed_executor import _default_subject, effect_expiry
+
+    amount = _next_attack_damage_amount(ctx, row)
+    # The label (the condition pill) says what it does; the name is the printed option it was chosen as
+    # (Bell-Ringing Body Shot's "Softened blows"), which the fight log calls it by.
+    data = {"amount": amount, "label": f"Its next attack roll deals {amount} less damage"}
+    if row.get("option"):
+        data["name"] = str(row["option"])
+    for target in _default_subject(ctx, row, harmful=True):
+        refresh_owned(ctx.engine, target, NEXT_ATTACK_DAMAGE, ctx.actor.entity_id, ctx.source)
+        ctx.engine._apply_condition(target, NEXT_ATTACK_DAMAGE, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, row, target, condition=True),
+                                    data=dict(data))
+
+
+def next_attack_damage_roll_seen(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """The holder's attack roll: a second one finds the condition already used (no roll it made is affected but the first); a miss
+    uses it up now."""
+    if event_type != "ATTACK_ROLLED":
+        return
+    from .attack_provenance import current
+    from .condition_requirements import remove_instance
+
+    holder = engine.state.actors.get(kwargs.get("actor_id") or "")
+    if holder is None:
+        return
+    seen = set(str(holder.turn_flags.get(NEXT_ATTACK_DAMAGE_SEEN) or "").split("|"))
+    pending = []
+    for held in list(holder.conditions.values()):
+        if held.condition_id != NEXT_ATTACK_DAMAGE:
+            continue
+        if held.instance_id in seen and held.data.get("attack_roll_id"):
+            if current(engine) is None:
+                remove_instance(engine, holder, held.instance_id, "system:next_attack_damage.consumed")
+                continue
+            # A nested roll cannot steal a reduction bound to its parent roll.
+            pending.append(held.instance_id)
+            continue
+        if held.instance_id in seen or not (kwargs.get("payload") or {}).get("provisional_hit"):
+            remove_instance(engine, holder, held.instance_id, "system:next_attack_damage.consumed")
+        else:
+            pending.append(held.instance_id)
+    if pending:
+        holder.turn_flags[NEXT_ATTACK_DAMAGE_SEEN] = "|".join(pending)
+        payload = kwargs.get("payload") or {}
+        for instance_id in pending:
+            if holder.conditions[instance_id].data.get("attack_roll_id"):
+                continue
+            holder.conditions[instance_id].data.update(
+                attack_roll_id=str(payload["roll_id"]),
+                attack_source=str(payload["reason"]).removeprefix("ATTACK:").rsplit(":", 1)[0],
+                attack_target=str(next(iter(kwargs.get("target_ids") or ()), "")))
+    else:
+        holder.turn_flags.pop(NEXT_ATTACK_DAMAGE_SEEN, None)
+
+
+ENDS_IF_INCAPACITATED = "condition:typed.ends_if_incapacitated."
+
+
+def _ends_if_slug(source: str) -> str:
+    return "".join(ch if ch.isalnum() else "_" for ch in str(source))[-80:]
+
+
+def apply_ends_if_incapacitated(ctx: Any, row: dict[str, Any]) -> None:
+    """An ability that "ends early if you become Incapacitated" (also on willing move, if ``also_on_move``).
+
+    ``{"type": "ends_if_incapacitated", "applies_to": "self"}`` anywhere in the ability's effects
+    puts a marker on the user for as long as the ability lasts (the ability's own duration;
+    Concentration included). When the user gains the Incapacitated condition -- or any state
+    that includes it -- everything that ability put on anyone comes off: its conditions, its
+    modifiers, its areas, the Concentration it held, and the marker. ``also_on_move`` also ends
+    it the first time the user moves on its own (forced or dragged movement is not willing).
+    """
+    from .typed_executor import _default_subject, effect_expiry
+
+    for holder in _default_subject(ctx, {**row, "applies_to": row.get("applies_to") or "self"}, harmful=False):
+        marker = ENDS_IF_INCAPACITATED + _ends_if_slug(ctx.source)
+        ctx.engine._remove_condition(holder, marker, ctx.source)  # again: the new use's own
+        ctx.engine._apply_condition(holder, marker, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, row, holder, condition=True),
+                                    data={"label": "Ends early if you become Incapacitated" + (" or willingly move" if row.get("also_on_move") else ""),
+                                          "also_on_move": bool(row.get("also_on_move"))})
+
+
+def _ends_if_markers(actor: Any) -> list[Any]:
+    return [condition for condition in actor.conditions.values() if condition.condition_id.startswith(ENDS_IF_INCAPACITATED)]
+
+
+def end_ability(engine: Any, holder: Any, source: str, why: str) -> None:
+    """Take off everything the ability ``source`` (used by ``holder``) put on anyone, and its area and Concentration."""
+    concentration = getattr(holder, "concentration", None)
+    if concentration is not None and concentration.source_definition_id == source:
+        engine._end_concentration(holder, why.upper().replace(" ", "_"))
+    for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id):
+        for iid, row in list(other.conditions.items()):
+            if row.source_definition_id == source and row.source_actor_id == holder.entity_id:
+                del other.conditions[iid]
+                engine._append_event("CONDITION_REMOVED", source, actor_id=holder.entity_id, target_ids=(other.entity_id,),
+                                     payload={"condition_id": row.condition_id, "instance_id": iid, "reason": why.upper().replace(" ", "_")})
+        for mid, row in list(other.modifiers.items()):
+            if row.source_definition_id == source and row.source_actor_id == holder.entity_id:
+                del other.modifiers[mid]
+                engine._append_event("MODIFIER_REMOVED", source, actor_id=holder.entity_id, target_ids=(other.entity_id,),
+                                     payload={"modifier_id": mid, "reason": why.upper().replace(" ", "_")})
+    from . import zones
+
+    for zone in sorted(engine.state.zones.values(), key=lambda row: row.zone_id):
+        if zone.active and zone.source_definition_id == source and zone.owner_id == holder.entity_id:
+            zones.remove(engine, zone, why.upper().replace(" ", "_"))
+
+
+def _ends_if_incapacitated(actor: Any) -> bool:
+    from .needle import incapacitated
+
+    return incapacitated(actor)
+
+
+def ends_when_incapacitated_or_moves(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type == "CONDITION_APPLIED":
+        holder = engine.state.actors.get(next(iter(kwargs.get("target_ids") or ()), ""))
+        if holder is None or not _ends_if_incapacitated(holder):
+            return
+        for marker in _ends_if_markers(holder):
+            note(engine, marker.source_definition_id, holder, f"{holder.display_name} is Incapacitated: the ability ends.")
+            end_ability(engine, holder, marker.source_definition_id, "incapacitated")
+    elif event_type == "MOVEMENT_COMMITTED":
+        holder = engine.state.actors.get(kwargs.get("actor_id") or "")
+        payload = kwargs.get("payload") or {}
+        if holder is None or payload.get("forced") or payload.get("dragged_by") or len(payload.get("path") or []) < 2:
+            return
+        for marker in _ends_if_markers(holder):
+            if (marker.data or {}).get("also_on_move"):
+                note(engine, marker.source_definition_id, holder, f"{holder.display_name} moved willingly: the ability ends.")
+                end_ability(engine, holder, marker.source_definition_id, "willingly moved")
+
+
+def observe_event(engine, event_type: str, kwargs: dict[str, Any], *, nested: bool = False,
+                  deliver=typed_reactions.dispatch) -> None:
+    from . import armour
+    """Deliver one recorded event to the engine's event observers, in their fixed order.
+
+    ``kwargs`` is the event's own keywords plus its ``source_definition_id`` and ``originating_event``; every observer
+    gets the same dict. ``nested`` (an event recorded while another is being delivered) reaches only the observers that
+    follow nested events. A retained update and a setting choice's own intent are not delivered. Each observer runs
+    through ``deliver`` (typed_reactions.dispatch by default, so a Reaction interrupted inside
+    it contributes nothing; effect_endings passes its checkpoint wrapper).
+    """
+    from . import (
+        attack_provenance, concentration, granted_movement, object_interaction, penalty_instances, summons,
+        typed_executor, zones,
+    )
+    from .state_events import is_retained_update
+    from .settings_service import setting_intent_event
+    from . import equipment_properties as ammunition
+
+    if is_retained_update(event_type, kwargs.get("payload") or {}) or setting_intent_event(engine, event_type):
+        return
+    from . import (
+        gate2_engine, object_rules, stealth, asset_anchor_runtime, loadout, action_text as escape_options,
+        action_availability, condition_requirements, condition_text, area_safety, on_hit_data, life_state,
+        relations, mounts, d20_rewrite, objects,
+    )
+    from . import armour
+    from . import save_context
+    from . import stealth
+    from . import typed_executor as spatial_absence
+    from . import (
+        activation_payments, ai_tactics, attack_provenance, movement_budget, native_reactions,
+        recovery_admission, temp_hp_terms, posture,
+    )
+
+    args = (engine, event_type, kwargs)
+    # These two settle the event's own grant before any other observer reads it.
+    deliver(activation_payments._grant_is_held_in_its_own_event, *args)
+    deliver(granted_movement.granted_path_committed, *args)
+    if not nested:
+        deliver(action_availability.reused_before, *args)
+        deliver(condition_text.remove_companions, *args)
+        deliver(ai_tactics.reset_setting_history, *args)
+    deliver(ammunition.spend_on_strike, *args)
+    if not nested:
+        deliver(area_safety.binding_restores, *args)
+        deliver(area_safety.area_ended, *args)
+    deliver(attack_provenance.bind_native_roll, *args)
+    if not nested:
+        deliver(typed_reactions.native_reduction, *args)
+        deliver(attack_provenance.record_roll, *args)
+    deliver(native_reactions.consume, *args)
+    if not nested:
+        deliver(gate2_engine.binding_restores, *args)
+        deliver(gate2_engine.concentration_restores, *args)
+        deliver(object_interaction._event, *args)
+    deliver(relations.after_event, *args)
+    if not nested:
+        deliver(concentration.one_of_a_kind, *args)
+        deliver(concentration.concentration_ended, *args)
+        deliver(concentration.end_modifiers_on_ended, *args)
+    deliver(condition_requirements.impose_persistent_companions, *args)
+    deliver(condition_requirements.end_concentration_on_incapacitation, *args)
+    deliver(d20_rewrite.after_rewrite, *args)
+    if not nested:
+        deliver(penalty_instances.rolled, *args)
+        deliver(ends_when_incapacitated_or_moves, *args)
+        deliver(escape_options._event, *args)
+        deliver(stealth.became_hidden, *args)
+    deliver(zones.destroyed_patch, *args)
+    if not nested:
+        deliver(posture.reconcile_body_eligibility, *args)
+    deliver(typed_executor.moved_out_of_reach, *args)
+    if not nested:
+        deliver(armour.spend, *args)
+        deliver(posture._repeat_save, *args)
+    deliver(life_state._events, *args)
+    if not nested:
+        deliver(typed_executor.release_dependents, *args)
+        deliver(mounts.on_event, *args)
+    deliver(mounts.on_prone_applied, *args)
+    if not nested:
+        deliver(movement_budget.interrupted_movement, *args)
+        deliver(penalty_instances.consume, *args)
+        deliver(next_attack_damage_roll_seen, *args)
+        deliver(penalty_instances.committed, *args)
+        deliver(object_rules.relationship_events, *args)
+        deliver(objects._event, *args)
+    deliver(save_context.ongoing_damage_save, *args)
+    if not nested:
+        deliver(native_reactions.opportunity_attack_spent, *args)
+        deliver(zones.squares_passed_through, *args)
+    deliver(resource_costs.synchronize, *args)
+    deliver(save_context.anchor_removed, *args)
+    if not nested:
+        deliver(on_hit_data.singleton_temp_hp, *args)
+    deliver(spatial_absence.ending, *args)
+    if not nested:
+        deliver(asset_anchor_runtime.shared_health, *args)
+        deliver(typed_executor.end_incapacitated_states, *args)
+    deliver(summons.record_summon_duration, *args)
+    if not nested:
+        deliver(record_recovery, *args)
+    deliver(temp_hp_terms.end_timed_grant, *args)
+    deliver(loadout.release_on_roll, *args)
+    if not nested:
+        deliver(penalty_instances.spend_penalty, *args)
+        deliver(recovery_admission.recovery, *args)
+
+
+def turn_started(engine, actor) -> None:
+    """Start-of-turn upkeep for ``actor``: gate2_engine.turn_start_rules (the one list)."""
+    from .gate2_engine import turn_start_rules
+
+    turn_start_rules(engine, actor)
+
+
+def turn_ended(engine, actor) -> None:
+    """End-of-turn upkeep for ``actor``: gate2_engine.turn_end_rules (the one list)."""
+    from .gate2_engine import turn_end_rules
+
+    turn_end_rules(engine, actor)

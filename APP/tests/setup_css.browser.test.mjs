@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
-import {homedir} from 'node:os';
+import {launch} from './playwright.mjs';
 
 const root = new URL('../', import.meta.url);
 const source = await readFile(new URL('static/tabletop/tabletop.js', root), 'utf8');
@@ -65,8 +65,7 @@ function assertLayout(rows) {
 
 test('262px real setup slots preserve face/name for You, AI and a long model',
   {skip: process.env.SETUPCSS_BROWSER !== '1'}, async t => {
-    const {chromium} = await import((process.env.PLAYWRIGHT_MODULES || homedir() + '/Projects/hermes-agent/node_modules') + '/playwright/index.mjs');
-    const browser = await chromium.launch({executablePath: '/usr/bin/chromium', args: ['--no-sandbox']});
+    const browser = await launch();
     try {
       const page = await browser.newPage({viewport: {width: 900, height: 700}});
       const errors = [];

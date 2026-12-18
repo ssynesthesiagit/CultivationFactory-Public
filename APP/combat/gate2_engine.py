@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .relations import relation, ALLY, ENEMY
-from .read_queries import candidate_pass, enumeration_cache
+from .read_queries import candidate_pass
 
 import copy
 import json
@@ -13,7 +13,7 @@ from typing import Any, Iterable
 from .canonical import canonical_sha256
 from .choice_authority import choice_authority_status, choice_domains_for, validate_option_selection
 from .diagnostics import ActionRefused, RecoveryDisposition, error
-from .ext import CheckpointError, RESPONSE_FRAME, ResponseFailure
+from .control_flow import CheckpointError, RESPONSE_FRAME, ResponseFailure
 from .footprint_registry import ACTOR_FOOTPRINTS, resolve_actor_footprint
 from .footprints import ActorFootprintDefinition
 from .gate2_grid import SquareGrid
@@ -64,6 +64,498 @@ ONE_D4 = DiceSpec(count=1, sides=4, modifier=0)
 NO_HALF_COVER = "condition:core.no_half_cover"
 
 
+def ai_candidate_vetoed(engine: Any, actor: ActorState, candidate: LegalCandidate, action: ActionDefinition | None) -> bool:
+    """Whether an engine rule keeps a computer-run fighter from choosing this candidate (the player still may).
+
+    Every rule is asked (no short-circuit, as the ai_candidate_allowed hook did); a rule vetoes by returning False.
+    """
+    from . import ai_tactics
+    from . import spatial_areas, area_safety, life_state, mounts
+    from . import carry
+
+    args = (engine, actor, candidate, action)
+    replies = (
+        ai_tactics.restraint(*args),
+        area_safety.ai_only_against_foes(*args),
+        carry.ai_grip_choice(*args),
+        life_state.dead_ai(*args),
+        mounts.offered_ai(*args),
+        spatial_areas.useful_translation(*args),
+    )
+    return any(reply is False for reply in replies)
+
+
+def turn_start_rules(engine, actor) -> None:
+    """The engine's start-of-turn rules, in gate2's fixed order.
+
+    Each rule runs through typed_reactions.dispatch (the boundary the old
+    turn_start hook dispatch used). Stops at once when the fight is over:
+    checked before the first rule and after every rule that sets
+    ``terminal_result``.
+    """
+    from . import (
+        object_rules, senses, zones, condition_text, save_context, on_hit_data, terrain_materials, life_state,
+        relations, objects, effect_endings,
+    )
+    from . import typed_executor as spatial_absence
+    from . import typed_executor
+    from . import penalty_instances
+    from . import area_safety
+    from . import settings_service
+    from . import terrain_patches
+    from . import object_interaction
+    from . import item_uses
+    from .typed_reactions import dispatch
+
+    def over() -> bool:
+        return engine.state.terminal_result is not None
+
+    if over():
+        return
+    dispatch(condition_text.periodic, engine, actor)
+    if over():
+        return
+    dispatch(life_state._turn_start, engine, actor)
+    if over():
+        return
+    dispatch(area_safety._turn_started, engine, actor)
+    if over():
+        return
+    dispatch(periodic_damage, engine, actor)
+    if over():
+        return
+    dispatch(turn_restores, engine, actor)
+    if over():
+        return
+    dispatch(relations.turn_start, engine, actor)
+    if over():
+        return
+    dispatch(senses.senses_end, engine, actor)
+    if over():
+        return
+    dispatch(terrain_materials.aura_expires, engine, actor)
+    if over():
+        return
+    dispatch(effect_endings.turn_started, engine, actor)
+    if over():
+        return
+    dispatch(effect_endings.suppressed_effects_return_at_start, engine, actor)
+    if over():
+        return
+    dispatch(zones.patch_ends, engine, actor)
+    if over():
+        return
+    dispatch(on_hit_data.expired_singleton_hp, engine, actor)
+    if over():
+        return
+    dispatch(typed_executor.reconcile_turn, engine, actor)
+    if over():
+        return
+    dispatch(penalty_instances.sweep, engine, actor)
+    if over():
+        return
+    dispatch(object_rules.start_expiry, engine, actor)
+    if over():
+        return
+    dispatch(objects._turn_start, engine, actor)
+    if over():
+        return
+    dispatch(objects.expire_marks, engine, actor)
+    if over():
+        return
+    dispatch(save_context.ongoing_turn_start, engine, actor)
+    if over():
+        return
+    dispatch(typed_executor.start, engine, actor)
+    if over():
+        return
+    dispatch(settings_service.ai_setting_defaults_at_turn_start, engine, actor)
+    if over():
+        return
+    dispatch(spatial_absence.retry_return, engine, actor)
+
+
+def _turn_end_event(engine, actor) -> None:
+    """EVENTSEAM2: on_event rows hear "turn_end" before the turn's own cleanups run."""
+    from .typed_reactions import on_event
+    on_event(engine, {"kind": "turn_end", "actor": actor, "subject": actor})
+
+
+def turn_end_rules(engine, actor) -> None:
+    """The engine's end-of-turn rules, in gate2's fixed order, each through typed_reactions.dispatch.
+
+    No terminal check: the ending turn's own cleanup runs to its end.
+    """
+    from . import (
+        asset_anchor_runtime, object_rules, penalty_instances, save_context, typed_executor,
+        prefight as spirit_traditions, action_text as escape_options, condition_text, area_safety, on_hit_data,
+        effect_endings,
+    )
+    from .typed_reactions import dispatch
+
+    dispatch(_turn_end_event, engine, actor)
+    dispatch(condition_text.repeat_one, engine, actor)
+    dispatch(spirit_traditions.restore_suppressed, engine, actor)
+    dispatch(area_safety._turn_ended, engine, actor)
+    dispatch(turn_end_restores, engine, actor)
+    dispatch(repeat_saves, engine, actor)
+    dispatch(reroll_burns, engine, actor)
+    dispatch(effect_endings.turn_ended, engine, actor)
+    dispatch(effect_endings.suppressed_effects_return, engine, actor)
+    dispatch(escape_options._free_try, engine, actor)
+    dispatch(on_hit_data.expired_singleton_hp, engine, actor)
+    dispatch(typed_executor.reconcile_turn, engine, actor)
+    dispatch(penalty_instances.sweep, engine, actor)
+    dispatch(object_rules.end_expiry, engine, actor)
+    dispatch(save_context.repeat_ended, engine, actor)
+    dispatch(asset_anchor_runtime.asset_movement, engine, actor)
+
+
+# ---- ash_talents effects, folded in by EXTFOLD-gate2 ----
+# General typed effects for turn-start damage states and moving an owned area. Each effect type is
+# usable by any ability whose typed row names it; the rows carry the dice, damage types, area and
+# reach, so nothing here names an ability.
+#
+# periodic_damage_state: a "... takes <dice> damage at the start of each of its turns" state that
+# outlives the activation that made it. The damage is delivered through the ordinary typed path, so
+# damage reactions, the attack/defence type choice, damage_dealt subscribers and ordinary death all
+# answer it. A requires_condition row field is the printed prerequisite that anchors the state,
+# checked from the holder's own conditions by the same source and caster.
+#
+# move_typed_area: a "move one of your <areas> up to N feet" line. Either question (which area, then
+# which square) may be declined, leaving every area where it was; an automatic_use answerer still
+# answers both by itself. destination_map_pick below is the map-click presentation for its square.
+
+PERIODIC = "condition:typed.periodic_damage_state."
+MOVE_QUESTION = "move_area_to:"
+AREA_QUESTION = MOVE_QUESTION + "which_area:"
+MAP_PICK = "choice:needle." + MOVE_QUESTION
+
+
+def _states(holder: Any) -> list[Any]:
+    return [row for row in holder.conditions.values() if str(row.condition_id).startswith(PERIODIC)]
+
+
+def periodic_damage_state(ctx: Any, eff: dict[str, Any]) -> None:
+    """Store the printed turn-start damage on its subject; ``periodic_damage`` below delivers it."""
+    from . import typed_executor as te
+    from .typed_executor import remove_conditions
+
+    rows = copy.deepcopy(eff.get("damage") or ([eff] if eff.get("dice") else []))
+    rows = [row for row in rows if row.get("dice") or row.get("flat")]
+    if not rows:
+        return
+    for holder in te._default_subject(ctx, eff, harmful=True):
+        name = PERIODIC + te._mark_slug(str(eff.get("name") or "turn-start damage"))
+        remove_conditions(ctx.engine, holder, ctx.source, ctx.actor.entity_id, name)
+        ctx.engine._apply_condition(holder, name, ctx.source, ctx.actor.entity_id,
+                                    expires_on=te.effect_expiry(ctx, eff, holder, condition=True),
+                                    data={"rows": rows, "numbers": dict(ctx.numbers),
+                                          "requires_condition": str(eff.get("requires_condition") or ""),
+                                          "label": str(eff.get("label") or "damaged at the start of each of its turns")})
+
+
+def _anchored(holder: Any, condition: Any, data: dict[str, Any]) -> bool:
+    """Whether the printed condition this damage hangs on is still on the holder. Same source, same
+    caster, so one creature's own condition never satisfies another's."""
+    from . import typed_executor as te
+
+    wanted = str(data.get("requires_condition") or "")
+    if not wanted:
+        return True
+    return any(row.condition_id == te.CONDITION_PREFIX + wanted
+               and row.source_definition_id == condition.source_definition_id
+               and row.source_actor_id == condition.source_actor_id
+               for row in holder.conditions.values())
+
+
+def periodic_damage(engine: Any, actor: Any) -> None:
+    """"At the start of each of its turns, take <dice> damage": real damage, rolled and delivered here.
+
+    A creature's printed anchor condition must still be on it, and the damage goes through the
+    ordinary typed path, so its own damage reactions, the best of a listed choice of damage types
+    and the damage-dealt riders all answer exactly as they would to a spell."""
+    from . import typed_executor as te
+    from .gate2_runtime_models import ActionIntent
+    from .damage_context import lasting
+
+    for instance_id, condition in list(actor.conditions.items()):
+        data = condition.data or {}
+        if (not str(condition.condition_id).startswith(PERIODIC) or not actor.active
+                or instance_id not in actor.conditions or not _anchored(actor, condition, data)):
+            continue
+        rows = data.get("rows") or []
+        source = engine.state.actors.get(condition.source_actor_id)
+        action = engine.action_catalog.get(condition.source_definition_id)
+        if not rows or source is None or action is None:
+            continue
+        # The damage belongs to the ability that put the state on, so its save DC, key modifier and
+        # CL stay the ones it was cast with; the intent is the turn-boundary packet that lets the
+        # holder's own reactions answer.
+        intent = ActionIntent(intent_id=f"periodic-damage:{engine.state.event_sequence}",
+                              actor_id=source.entity_id, decision_id="periodic-damage",
+                              candidate_id=action.source_definition_id,
+                              state_version=engine.state.state_version, target_ids=(actor.entity_id,))
+        with lasting(engine, condition.source_definition_id):
+            te.run_effects(te.Context(engine, source, action, intent, {"numbers": data.get("numbers") or {}},
+                                      [actor], actor, {}), rows)
+        if not actor.active:
+            return
+
+
+def _areas_of(engine: Any, owner: Any, base_id: str) -> list[Any]:
+    """The owner's own active areas created by ``base_id`` (every modifier variant of it included)."""
+    from . import zones
+
+    made = {aid for aid, action in engine.action_catalog.items()
+            if str((((action.parameters or {}).get("typed") or {}).get("source")) or "") == base_id}
+    return [zone for zone in zones.typed_zones(engine)
+            if zone.owner_id == owner.entity_id and zone.active and zone.source_definition_id in made]
+
+
+def _legal_center(engine: Any, cell: Any) -> bool:
+    """Whether an area may be centred on this square: on the map and not inside a wall. An area moves,
+    so nothing standing there refuses it -- only the battlefield does."""
+    grid = engine.grid
+    return 0 <= cell.x < grid.width and 0 <= cell.y < grid.height and (cell.x, cell.y) not in grid.blocked
+
+
+def area_destinations(engine: Any, zone: Any, feet: int) -> tuple[list[Any], dict[Any, int]]:
+    """Every legal square ``zone`` may be moved to within ``feet``, and how far each one is.
+
+    A printed reach is a choice of *any* square within it, so this is the whole square neighbourhood
+    of that reach, not the first square along each of eight rays. Ordered nearest first, then north
+    to south and west to east, so a table reads it as a list and an AI takes the first."""
+    reach = max(0, int(feet) // max(1, int(engine.grid.square_size_ft)))
+    cells = [cell for cell in engine.grid.cells_in_radius(zone.center, reach)
+             if (cell.x, cell.y) != (zone.center.x, zone.center.y) and _legal_center(engine, cell)]
+    return sorted(cells, key=lambda cell: (engine.grid.distance_ft(zone.center, cell), cell.y, cell.x)), {
+        cell: engine.grid.distance_ft(zone.center, cell) for cell in cells}
+
+
+def _best_destination(engine: Any, owner: Any, zone: Any, cells: list[Any], *, perceived_only: bool = False) -> Any:
+    """Where an unanswered area move puts the area: over as many enemies as the printed reach
+    allows, otherwise the nearest legal square. An AI's standing preference, never a rule."""
+    from . import zones, senses
+
+    def enemies(cell: Any) -> int:
+        covered = {(c.x, c.y) for c in zones._cells(engine, cell, {"size_ft": zone.trigger_profile.get("size_ft"),
+                                                                   "shape": zone.trigger_profile.get("shape"),
+                                                                   "spreads": zone.trigger_profile.get("spreads")})}
+        return sum(1 for other in engine.state.actors.values()
+                   if other.active and other.team_id != owner.team_id
+                   and (not perceived_only or senses.perceives(engine, owner, other))
+                   and covered & set(engine._actor_cells(other)))
+
+    return max(cells, key=lambda cell: (enemies(cell), -engine.grid.distance_ft(zone.center, cell))) if cells else None
+
+
+def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
+    """"As a Bonus Action, move one of your <areas> up to N feet." Either question may be declined, and
+    declining either one leaves the area where it is."""
+    from . import zones
+    from . import needle
+    from .save_context import pick
+    from .effect_kinds import republish
+
+    engine, owner = ctx.engine, ctx.actor
+    mine = _areas_of(engine, owner, str(eff.get("area_source") or ""))
+    feet = int(eff.get("distance_ft") or 0)
+    if not mine or feet <= 0:
+        ctx.rider(f"{ctx.action.display_name}: you have no area of that kind to move.")
+        return
+    zone = mine[0]
+    key = MOVE_QUESTION + str(eff.get("choice") or "area")
+    if len(mine) > 1:  # more than one area of that kind: which one moves is the owner's first choice
+        named = {area.zone_id: _area_label(area, where=True) for area in mine}
+        chosen_area = pick(engine, owner, AREA_QUESTION + str(eff.get("choice") or "area"),
+                           str(eff.get("label") or ctx.action.display_name), list(named), subject=owner,
+                           labels=named, preferred=list(named)[:1], optional=True,
+                           trigger=f"{ctx.action.display_name}: which of your areas to move up to {feet} feet")
+        if not chosen_area:
+            ctx.rider(f"{ctx.action.display_name}: you leave your {_area_label(mine[0])} areas where they are.")
+            return
+        zone = next(area for area in mine if area.zone_id == chosen_area[0])
+    cells, distances = area_destinations(engine, zone, feet)
+    if not cells:
+        ctx.rider(f"{ctx.action.display_name}: there is nowhere within {feet} feet to move that area to.")
+        return
+    options = [needle.cell_id(cell) for cell in cells]
+    name = _area_label(zone)
+    label = _area_label(zone, where=True)
+    labels = {needle.cell_id(cell): f"Move {label} to {cell.x},{cell.y} ({distances[cell]} feet)" for cell in cells}
+    best = _best_destination(engine, owner, zone, cells, perceived_only=bool(eff.get("perceived_aim")))
+    chosen = pick(engine, owner, key, str(eff.get("label") or ctx.action.display_name),
+                  options, subject=owner, labels=labels,
+                  preferred=[needle.cell_id(best)] if best is not None else None, optional=True,
+                  trigger=f"{ctx.action.display_name}: move {label} up to {feet} feet",
+                  prompt_context={"action_name": ctx.action.display_name})
+    if not chosen:
+        ctx.rider(f"{ctx.action.display_name}: you leave {label} where it is.")
+        return
+    cell = next(one for one in cells if needle.cell_id(one) == chosen[0])
+    before = (zone.center.x, zone.center.y)
+    zone.center = cell
+    zone.affected_cells = zones._cells(engine, cell, {"size_ft": zone.trigger_profile.get("size_ft"),
+                                                       "shape": zone.trigger_profile.get("shape"),
+                                                       "spreads": zone.trigger_profile.get("spreads")})
+    republish(engine, zone, ctx.source)
+    from .history_feed import note
+
+    note(engine, ctx.source, owner, f"{owner.display_name} moves {name} from {before[0]},{before[1]} to "
+                                   f"{cell.x},{cell.y} ({distances[cell]} feet).")
+
+
+def _area_label(zone: Any, where: bool = False) -> str:
+    """The area's printed name, for a prompt that never shows an internal id.
+
+    ``where`` adds the square the area covers. Two of one caster's own areas of a kind share a printed
+    name, so a menu of them can only be told apart by where each one is.
+    """
+    name = str((zone.trigger_profile or {}).get("name") or "the area")
+    return f"{name} centred on {zone.center.x},{zone.center.y}" if where else name
+
+
+def destination_map_pick(engine: Any, choice: dict, context: dict) -> dict[str, Any] | None:
+    """The square a ``move_typed_area`` row moves its area to is a place, so it is picked by clicking
+    the map. Presentation only: the squares, their option ids and their labels are the transport's.
+    Inert for every other question in the game, for an AI combatant and for a fight nobody is
+    answering."""
+    if not str((context or {}).get("reaction_source_id") or "").startswith(MAP_PICK):
+        return None
+    if not choice.get("options") or int(choice.get("maximum") or 0) > 1:
+        return None
+    return {"instruction": "Click a highlighted square to move the area there, or press Esc to leave it where it is.",
+            "cancel_label": "Leave it here"}
+
+
+# ---- blood_riders effects, folded in by EXTFOLD-gate2 ----
+# Generic typed effect types: the flat/nested marker lookup (effect_marker), evented HP loss
+# (lose_hp, the hp_cost effect), regain_half_dealt, heal_to_half, ac_becomes and the fresh-each-turn
+# rolled_burn with its turn-end reroll. Each is inert unless a typed row names it.
+
+
+def _marker(typed: dict[str, Any], name: str) -> dict[str, Any] | None:
+    stack = list(typed.get("effects") or [])
+    while stack:
+        row = stack.pop()
+        if isinstance(row, dict):
+            if row.get("type") == name:
+                return row
+            for key in ("on_hit", "on_fail", "on_success", "effects"):
+                stack.extend(row.get(key) or [])
+    return None
+
+
+def effect_marker(typed: dict[str, Any], name: str) -> dict[str, Any] | None:
+    """Shared lookup for flat/nested legacy Court markers."""
+    return _marker(typed, name)
+
+
+def lose_hp(engine: Any, actor: Any, amount: int, source: str, *, floor: int = 0) -> int:
+    """HP loss that ignores Resistance, reductions and Temporary HP."""
+    amount = max(0, min(int(amount), actor.current_hp - floor))
+    if amount <= 0:
+        return 0
+    actor.current_hp -= amount
+    engine._append_event("DAMAGE_COMMITTED", source, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload={
+        "rolled_or_pending_damage": amount, "reduced_to": amount, "temporary_hp_absorbed": 0, "hp_damage": amount,
+        "damage_type": "SELF", "remaining_hp": actor.current_hp})
+    if actor.concentration is not None and actor.active:
+        engine._concentration_check(actor, amount)
+    return amount
+
+
+def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
+    lose_hp(ctx.engine, ctx.actor, int(eff.get("amount") or 0), f"{ctx.source}.hp_cost")
+
+
+def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
+    """A failed save: "Take <damage> and you regain HP equal to half the damage dealt" -- the damage
+    the failed branch just dealt this creature (after its save roll); a success regains nothing
+    (the row sits in on_fail only)."""
+    from .typed_executor import block_healing
+
+    target = ctx.target
+    if target is None or not ctx.actor.active:
+        return
+    events = ctx.engine.events
+    start = next((i for i in range(len(events) - 1, -1, -1) if events[i].event_type == "SAVE_ROLLED" and events[i].actor_id == target.entity_id), None)
+    if start is None:
+        return
+    dealt = sum(int(e.payload.get("hp_damage") or 0) + int(e.payload.get("temporary_hp_absorbed") or 0) for e in events[start:]
+                if e.event_type == "DAMAGE_COMMITTED" and target.entity_id in (e.target_ids or ()) and e.actor_id == ctx.actor.entity_id)
+    if dealt // 2 > 0:
+        block_healing(ctx, {"type": "healing", "applies_to": "self", "flat": dealt // 2, "evidence": "you regain HP equal to half the damage dealt"})
+
+
+def heal_to_half(ctx: Any, eff: dict[str, Any]) -> None:
+    from .typed_executor import block_healing
+
+    actor = ctx.actor
+    room = max(0, actor.maximum_hp // 2 - actor.current_hp)
+    amount = min(int(ctx.formula(eff.get("formula") or "pb") or 0), room)
+    if amount > 0:
+        block_healing(ctx, {"type": "healing", "applies_to": "self", "flat": amount, "evidence": str(eff.get("evidence") or "")})
+
+
+def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
+    """"AC becomes 15": the difference to 15 from the AC it has now, for the effect's duration."""
+    from .typed_executor import block_ac_bonus
+    from .condition_text import ac as affliction_ac
+    from .armour import guard_broken_armor_class as broken_ac
+    from .item_uses import refinement_ac
+    from .penalty_instances import armor_class as next_ac
+    from .path_numbers import ac as path_ac
+    from .armour import shield_ac_take_back
+
+    actor = ctx.actor
+    current = int(actor.armor_class) + int(ctx.engine._ac_modifier(actor)) + sum(int(v) for v in (affliction_ac(ctx.engine, actor), broken_ac(ctx.engine, actor), refinement_ac(ctx.engine, actor), next_ac(ctx.engine, actor), path_ac(ctx.engine, actor), shield_ac_take_back(ctx.engine, actor)) if isinstance(v, int))
+    delta = int(eff.get("amount") or 0) - current
+    if delta:
+        block_ac_bonus(ctx, {**{k: v for k, v in eff.items() if k != "amount"}, "type": "ac_bonus", "applies_to": "self", "flat": delta})
+
+
+def _roll(engine: Any, actor_id: str, dice: str, reason: str) -> int:
+    from .gate2_runtime_models import DiceSpec
+
+    count, sides = (int(part) for part in dice.split("d"))
+    roll = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=0), actor_id=actor_id, reason=reason)
+    engine._record_roll(roll)
+    return int(roll.total)
+
+
+def rolled_burn(ctx: Any, eff: dict[str, Any]) -> None:
+    """"Take 3d8 damage at the start of each turn": the engine's own start-of-turn Burn, its dice
+    rolled fresh for each turn (the next turn's roll is made when the holder's turn ends)."""
+    from .typed_executor import effect_expiry
+    from . import stances
+
+    target = ctx.target
+    dice = f"{int(eff['dice']['count'])}d{int(eff['dice']['sides'])}"
+    if target is None or not target.active:
+        return
+    name = f"condition:typed.{stances.slug(eff.get('name') or ctx.action.display_name)}"
+    ctx.engine._apply_condition(target, name, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, eff, target, condition=True),
+                                data={"burn": _roll(ctx.engine, ctx.actor.entity_id, dice, f"BURN:{ctx.source}"), "burn_dice": dice,
+                                      "type": str(eff.get("damage_type") or "necrotic").upper(),
+                                      "label": f"{eff.get('name') or ctx.action.display_name}: {dice} {str(eff.get('damage_type') or 'necrotic').title()} damage at the start of each of its turns"})
+
+
+def reroll_burns(engine: Any, actor: Any) -> None:
+    """The next turn's roll, re-announced as the same condition instance (a saved fight replays the new roll; the repeat-save group
+    that owns the instance keeps it)."""
+    for iid, condition in list(actor.conditions.items()):
+        dice = (condition.data or {}).get("burn_dice")
+        if not dice:
+            continue
+        roll = _roll(engine, condition.source_actor_id or actor.entity_id, str(dice), f"BURN:{condition.source_definition_id}")
+        actor.conditions[iid] = condition.model_copy(update={"data": {**condition.data, "burn": roll}})
+        from .state_events import record_instance_update
+
+        record_instance_update(engine, actor, "condition", iid, actor.conditions[iid])
+
+
 class Gate2Engine:
     """Bounded Gate 2 deterministic combat engine.
 
@@ -94,7 +586,9 @@ class Gate2Engine:
         runtime_authority: dict[str, Any] | None = None,
         typed_bundles: tuple[dict[str, Any], ...] = (),
         battlefield: dict[str, Any] | None = None,
+        _binding_state: MatchState | None = None,
     ):
+        from . import object_interaction, settings_service, terrain_patches
         self.source_root = Path(source_root)
         # A Factory test fight may use its own arena (saved with the match).
         self.battlefield_document = copy.deepcopy(battlefield) if battlefield else None
@@ -127,6 +621,8 @@ class Gate2Engine:
         # Passive/reaction building blocks per Factory fighter (combat/typed_reactions.py).
         self.typed_reaction_rows: dict[str, list[dict[str, Any]]] = {}
         self.typed_passive_rows: dict[str, list[dict[str, Any]]] = {}
+        self._typed_roll_outcome: dict[str, str] = {}
+        self._typed_negated: set[tuple[str, str]] = set()
         # Summoned creatures and companions, by creature id (combat/summons.py).
         self.summon_records: dict[str, dict[str, Any]] = {}
         self._summon_skip = False
@@ -176,21 +672,78 @@ class Gate2Engine:
         # TURN_STARTED is recorded; the journal carries the fact otherwise.
         self._turn_starting = False
         self._roster_setup = dict(roster_setup or {})
-        self.state = self._create_match(match_seed, maximum_rounds)
+        self.state = self._create_match(match_seed, maximum_rounds) if _binding_state is None else _binding_state
         self.roller.before_d20 = self._prepare_d20
         self.roller.after_d20 = self._rewrite_d20
+        if _binding_state is not None:
+            return
         if genesis_setup:
             self._apply_genesis_setup(genesis_setup)
-        # Buffs each fighter cast before the fight (owner 2026-09-29, combat/prefight.py): cast as the match is made, so
-        # they are part of its genesis and a saved fight keeps them.
         if any((bundle.get("prefight") or {}).get("picks") for bundle in typed_bundles):
             from . import prefight
-
             prefight.cast_all(self)
 
-        from . import ext
-        ext.run("match_start", self)
+        # Genesis seeding, once, when the fight is made, in the order the old
+        # match_start hook ran its genesis providers: these write MatchState or
+        # stamp MATCH_CREATED, so they must never run on a reload. Binding runs
+        # on every engine build, a reload included, and writes no MatchState.
+        from . import area_knowledge, carry, knowledge_policy, objects, settings_service, terrain_occlusion
+        from .granted_movement import record_policy
+        from .targeting import record_targeting_policy
 
+        knowledge_policy.record_search_policy(self)
+        area_knowledge.record_area_knowledge_policy(self)
+        objects.seed(self)
+        record_policy(self)
+        record_targeting_policy(self)
+        terrain_occlusion.record_terrain_occlusion(self)
+        settings_service.recorded_sheet_presets(self)  # was priority 50
+        carry.ready_starting_equipment(self)  # was priority 90
+        settings_service.ai_setting_defaults_at_match_start(self)  # was priority 100
+        self._bind_engine()
+        if not self.state.setup_tasks:
+            self._open_first_turn()
+
+    @classmethod
+    def from_boundary(cls, source_root: Path, state: MatchState, events: list[CombatEvent],
+                      rolls: list[RollRecord], *, commanded_cui_this_turn: bool,
+                      take_state: bool = False, **inputs):
+        """Restore a boundary; take_state transfers an already detached state to the engine."""
+        engine = cls(source_root, match_seed=state.match_seed, maximum_rounds=state.maximum_rounds,
+                     _binding_state=state if take_state else state.model_copy(deep=True), **inputs)
+        engine.events = events
+        from .terrain_occlusion import saved_policy
+        engine.grid.bind_occluder_policy(saved_policy(events))
+        engine.rolls = rolls
+        engine.roller.counter = state.roll_counter
+        engine._transaction_result_version = state.state_version
+        engine._active_intent_id = "system:resume"
+        engine._commanded_cui_this_turn = commanded_cui_this_turn
+        engine._bind_engine()
+        return engine
+
+    def _bind_engine(self) -> None:
+        """Engine-local installs for every build, a reload included.
+
+        Actions, map geometry, walls and policy fields only: nothing here
+        writes into MatchState or publishes an event, so binding a reloaded
+        engine leaves its saved state and journal untouched.
+        """
+        from . import object_interaction, terrain_patches
+        from .prepared_actions import install_regain
+        from . import action_text as escape_options
+        from .terrain_occlusion import bind_roofs
+        from . import typed_executor as restraint_riders
+        from .zones import sync_walls
+
+        terrain_patches.add_clear_action(self)
+        object_interaction.install_doors(self)
+        escape_options._install(self)
+        install_regain(self)
+        sync_walls(self)
+        restraint_riders.escape_action(self)
+        bind_roofs(self.grid, self.battlefield_document or {})
+        terrain_patches.add_repair(self)
 
     def _apply_genesis_setup(self, setup: dict[str, dict[str, object]]) -> None:
         """Apply already validated owner setup before genesis is sealed."""
@@ -277,8 +830,8 @@ class Gate2Engine:
 
     def _on_battlefield(self, actor: ActorState) -> bool:
         """Pure opt-in spatial presence; life/initiative remain independent."""
-        from . import ext
-        return not ext.any_false("battlefield_presence", self, actor)
+        from .typed_executor import presence
+        return presence(self, actor) is not False
 
     def _occupied_cells_except(self, actor_id: str, *, observed: bool = False) -> set[tuple[int, int]]:
         occupied: set[tuple[int, int]] = set()
@@ -304,21 +857,18 @@ class Gate2Engine:
         return occupied
 
     def _shared_occupancy_pair(self, left_id: str, right_id: str):
-        """A validated mount pair or explicit live sharing relationship waives mutual collision."""
-        from . import ext
+        """A validated mount pair waives mutual collision."""
+        from .mounts import shared_space
 
         left, right = self.state.actors[left_id], self.state.actors[right_id]
         if not left.active or not right.active or left_id == right_id:
             return None
-        if any(reply is True for reply in ext.run_strict('shared_space', self, left, right)):
-            return tuple(sorted((left, right), key=lambda a: len(self._actor_volume(a))))
-        for pair in ext.run("shared_occupancy", self, left, right):
-            if not isinstance(pair, dict) or {pair.get("rider_id"), pair.get("mount_id")} != {left_id, right_id}:
-                continue
-            rider, mount = self.state.actors[pair["rider_id"]], self.state.actors[pair["mount_id"]]
-            if (len(self._actor_cells(rider)) < len(self._actor_cells(mount))
-                    or (pair.get('contained') is True and len(self._actor_cells(rider)) <= len(self._actor_cells(mount)))):
-                return rider, mount
+        pair = shared_space(self, left, right)
+        if pair is None:
+            return None
+        rider, mount = self.state.actors[pair["rider_id"]], self.state.actors[pair["mount_id"]]
+        if len(self._actor_cells(rider)) < len(self._actor_cells(mount)):
+            return rider, mount
         return None
 
     def _distance_actor_to_actor(
@@ -342,11 +892,42 @@ class Gate2Engine:
         *,
         actor_position: Position | None = None,
     ) -> int:
-        cells = self._actor_volume if (actor_position or actor.position).z or cell.z else self._actor_cells
-        return self.grid.distance_between_cell_sets_ft(
-            cells(actor, actor_position),
-            (cell,),
-        )
+        # Same Chebyshev minimum over occupied cells as the cell-set distance,
+        # without building the sets. A footprint whose cells fill its bounds
+        # (every production footprint) clamps the target into the rectangle;
+        # other validated shapes keep the exact per-cell minimum over the
+        # stored relative cells. The 3D volume stacks height=max(span_x,
+        # span_y) layers on the anchor z (see space._volume).
+        anchor = actor_position or actor.position
+        footprint = self._footprint(actor)
+        rel = footprint.occupied_relative_cells
+        if not rel:
+            raise ValueError("distance requires two non-empty cell sets")
+        ax, ay, az = anchor.x, anchor.y, anchor.z
+        tx, ty, tz = cell.x, cell.y, cell.z
+        width, height = footprint.width_cells, footprint.height_cells
+        if len(rel) == width * height:
+            dx = max(ax - tx, tx - (ax + width - 1), 0)
+            dy = max(ay - ty, ty - (ay + height - 1), 0)
+            if az or tz:
+                top = az + max(width, height) - 1
+                dz = max(az - tz, tz - top, 0)
+                cells = max(dx, dy, dz)
+            else:
+                cells = max(dx, dy)
+        elif az or tz:
+            xs = [c.x for c in rel]
+            ys = [c.y for c in rel]
+            top = az + max(max(xs) - min(xs) + 1, max(ys) - min(ys) + 1) - 1
+            dz = max(az - tz, tz - top, 0)
+            cells = min(
+                max(abs(ax + c.x - tx), abs(ay + c.y - ty), dz) for c in rel
+            )
+        else:
+            cells = min(
+                max(abs(ax + c.x - tx), abs(ay + c.y - ty)) for c in rel
+            )
+        return cells * self.grid.square_size_ft
 
     def _effect_cells(self, actor):
         from .action_geometry import cells
@@ -528,10 +1109,14 @@ class Gate2Engine:
         )
         self.state = state
         # Transactional initialization sees the complete roster before any
-        # observation, setup task or first-turn trigger. Absent providers are inert.
-        from . import ext
-        self._initial_turn_hooks_requested = any(
-            reply is True for reply in ext.run_strict("match_initialize", self))
+        # observation, setup task or first-turn trigger: journey effects and snapshots, then spare Shields.
+        from . import journey
+        from . import journey as journey_effects
+        from . import armour
+        journey_effects.setup(self)
+        restored_journey = journey.setup_journey(self) is True
+        armour.carry_spare_shields(self)
+        self._initial_turn_hooks_requested = restored_journey
         battlefield = self.battlefield_document or json.loads((self.source_root / "combat_gate1/generated/Battlefield.json").read_text(encoding="utf-8"))
         self._append_event("MATCH_CREATED", SYSTEM_MATCH, payload={
             **({"Cui_first_class": True} if CUI in actors else {}),
@@ -545,11 +1130,11 @@ class Gate2Engine:
             self._append_event("INITIATIVE_ROLLED", SYSTEM_INITIATIVE, actor_id=roll.actor_id, payload=roll.model_dump(mode="json"))
         from .fight_setup import collect
         self.state.setup_tasks = collect(self)
-        if self.state.setup_tasks:
-            return self.state
+        return self.state
+
+    def _open_first_turn(self) -> None:
         self._append_event("ROUND_STARTED", SYSTEM_TURN, payload={"round": self.state.round_number})
         self._system_start_turn(initial=True)
-        return self.state
 
     @contextmanager
     def _response_consequence(self, actor, source_id, step):
@@ -584,7 +1169,7 @@ class Gate2Engine:
 
     @contextmanager
     def _transaction(self, source_definition_id: str, intent_id: str, actor_id: str, *, settle_before_victory: bool = False):
-        from .ext import ControllerPause
+        from .control_flow import ControllerPause
         from .zones import sync_walls
 
         if self._transaction_id is not None:
@@ -615,11 +1200,6 @@ class Gate2Engine:
                     yield transaction_id
                     from .falling import settle
                     settle(self, source_definition_id)
-                    from .paid_relocation import settle_techniques
-                    settle_techniques(self)
-                    # Includes turn effects and final falling; still inside rollback/choice scope.
-                    self._run_final_riders('transaction_settled', self, source_definition_id,
-                        actor_id, getattr(self, '_active_intent', None), state_before.event_sequence)
                     from .target_knowledge import observe
                     observe(self)
                 self._assert_invariants()
@@ -729,9 +1309,6 @@ class Gate2Engine:
         event = self._record_event(event_type, source_definition_id, actor_id=actor_id,
                                    target_ids=target_ids, payload=payload,
                                    trigger_or_intent_id=trigger_or_intent_id)
-        if event_type == "REACTION_RESOLVED":
-            from . import ext
-            ext.run("reaction_resolved", self, event)
         from .paid_relocation import observe_falls
         observe_falls(self)
         from . import maximum_hp
@@ -761,42 +1338,12 @@ class Gate2Engine:
             self.state.roll_counter = self.roller.counter
 
     def _prepare_d20(self, request):
-        """Transactional pre-draw contributions, then fixed-natural consent.
+        """Fixed-natural consent before a draw.
 
-        The documented pre-roll seams run here, in order. ``before_d20_bonus``
-        providers contribute integers that are folded into the request modifier
-        before anything is drawn; ``d20_mode_removed`` providers cancel an
-        already resolved Advantage/Disadvantage on this one draw; ``before_d20``
-        providers (roll_checkpoints.prepare_d20) may then consent to a fixed
-        natural result and return a prepared RollRecord. Returning None means
-        "draw ordinarily", which is exactly what happens when no provider
-        contributes anything, so a fight with none of these seams registered
-        rolls identically to main.
+        ``before_d20`` providers (roll_checkpoints.prepare_d20) may consent to a
+        fixed natural result and return a prepared RollRecord. Returning None
+        means "draw ordinarily".
         """
-        from . import ext
-        from .roll_checkpoints import prepare_d20
-        prepared = dict(request)
-        bonus = 0
-        for contribution in ext.run_strict("before_d20_bonus", self, dict(request), self._active_intent):
-            if type(contribution) is not int:
-                raise ValueError("before_d20_bonus requires an integer")
-            bonus += contribution
-        if bonus:
-            prepared["modifier"] += bonus
-        removed = set()
-        for reply in ext.run_strict("d20_mode_removed", self, dict(prepared), self._active_intent):
-            tokens = reply if isinstance(reply, (list, tuple, set, frozenset)) else (reply,)
-            for token in tokens:
-                if token not in ("ADVANTAGE", "DISADVANTAGE"):
-                    raise ValueError("d20_mode_removed requires ADVANTAGE or DISADVANTAGE")
-                removed.add(token)
-        if prepared.get("mode") in removed:
-            prepared["mode"] = "NORMAL"
-        fixed = prepare_d20(self, prepared)
-        if fixed is not None:
-            return fixed
-        if bonus or removed:
-            return self.roller.raw_d20(**prepared)
         return None
 
     def _rewrite_d20(self, roll: RollRecord) -> RollRecord:
@@ -810,8 +1357,11 @@ class Gate2Engine:
     def _system_start_turn(self, *, initial: bool = False) -> None:
         actor = self.state.actors[self.state.current_actor_id]
         actor.turns_started += 1
-        from . import ext
-        ext.run_strict('turn_boundary_start', self, actor)
+        # Lapsed and orphaned summons leave, then a fight left only to stable opponents is resolved.
+        from .life_state import resolve_stable_opponents
+        expire_summons(self, actor)
+        dismiss_orphans(self, actor)
+        resolve_stable_opponents(self, actor)
         # A boundary subscriber may end combat before this turn begins.
         if self.state.terminal_result is not None:
             return
@@ -858,7 +1408,7 @@ class Gate2Engine:
         # dispatched them, and ordinary fights retain their existing genesis.
         if (initial and getattr(self, '_initial_turn_hooks_requested', False)
                 and not self.turn_start_via_events):
-            ext.run("turn_start", self, actor)
+            self._turn_start_rules(actor)
         if self.state.terminal_result is not None:
             return
         if getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
@@ -871,6 +1421,12 @@ class Gate2Engine:
         if self.summon_records and self.state.terminal_result is None:
             from . import summons  # an uncommanded or absent creature's turn passes by itself
             self._summon_skip = summons.on_turn_start(self, actor)
+
+    def _turn_start_rules(self, actor: ActorState) -> None:
+        turn_start_rules(self, actor)
+
+    def _turn_end_rules(self, actor: ActorState) -> None:
+        turn_end_rules(self, actor)
 
     def _open_turn_actor(self) -> str | None:
         """The creature whose turn is in progress, read from the recorded journal.
@@ -890,7 +1446,6 @@ class Gate2Engine:
 
     def _close_turn(self, actor_id: str) -> None:
         """Settle the entire turn boundary before checking victory."""
-        from . import ext
         with self.victory_deferred():
             actor = self.state.actors[actor_id]
             if actor_id == LING:
@@ -898,10 +1453,9 @@ class Gate2Engine:
             if actor_id == BAI and actor.active and self.state.actors[CUI].active and not self._commanded_cui_this_turn:
                 self._cui_default_dodge()
             self._expire_for_checkpoint("END_OF_TURN", actor_id)
-            ext.run_strict('turn_effects_settled', self, actor)
             self._append_event("TURN_ENDED", SYSTEM_TURN, actor_id=actor_id, payload={"round": self.state.round_number})
             if getattr(self, "_ext_event_depth", 0) > 0:
-                ext.run("turn_end", self, actor)
+                self._turn_end_rules(actor)
 
     def end_turn(self, intent_id: str = "system:end-turn") -> None:
         if self.state.setup_tasks:
@@ -910,8 +1464,6 @@ class Gate2Engine:
             return  # the ending turn is already closed; no further turn starts
         actor_id = self.state.current_actor_id
         with self._transaction(SYSTEM_TURN, intent_id, actor_id):
-            actor = self.state.actors[actor_id]
-            from . import ext
             self._close_turn(actor_id)
             if self.state.terminal_result is not None:
                 return
@@ -930,7 +1482,7 @@ class Gate2Engine:
                 if omits_turn(self, self.state.current_actor_id):
                     # A nominal initiative slot still owns deadlines, but is not
                     # a creature turn: no resets, saves, menus or turn callbacks.
-                    from .ext.effect_durations import nominal_slot
+                    from .effect_endings import nominal_slot
                     nominal_slot(self, self.state.actors[self.state.current_actor_id])
                     if self.state.terminal_result is not None:
                         return
@@ -947,8 +1499,6 @@ class Gate2Engine:
                 self._close_turn(skipped)
                 if self.state.terminal_result is not None:
                     return
-            ext.run_strict('intent_settled', self, actor, getattr(self, '_active_candidate', None),
-                           getattr(self, '_active_intent', None))
 
     # ------------------------------------------------------------------
     # Candidate generation and intent validation
@@ -1049,15 +1599,21 @@ class Gate2Engine:
             candidates.append(self._candidate(CandidateKind.HOLD_POSITION, actor, "system:combat.hold_position", "Hold position"))
         if sources is None:
             candidates.append(self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End turn"))
-        # The general candidate_allowed contract ("False to leave that choice
-        # out of what the fighter is offered now, player and AI alike") applies
-        # to this engine too. Without it, options whose own provider says they
-        # are dormant (e.g. a scene check with no live relevance provider)
-        # stayed in every Gate-2 seat's menu; the AI then picked such a free,
-        # no-progress action forever and never ended its turn.
-        from . import ext
-        if candidates and self.applies_plugin_candidate_vetoes and ext.has("candidate_allowed"):
+        # The general candidate rules ("leave that choice out of what the fighter
+        # is offered now, player and AI alike") apply to this engine too. Without
+        # them, options whose own rule says they are dormant (e.g. a scene check
+        # with no live relevance) stayed in every Gate-2 seat's menu; the AI then
+        # picked such a free, no-progress action forever and never ended its turn.
+        if candidates and self.applies_plugin_candidate_vetoes:
+            from .action_legality import action_vetoed, vetoed as candidate_vetoed
+
             kept = []
+            # Candidates arrive grouped by action (each action's rows were
+            # generated together above), so the actor-and-ability vetoes are
+            # asked once per action and reused for its rows; the key check
+            # keeps the answer right wherever the grouping changes.
+            checked = None
+            blocked = False
             for candidate in candidates:
                 if candidate.metadata.get("placement_picker") or candidate.metadata.get("lazy_action"):
                     # A lazy action header is not an issued choice: its vetoes run on the
@@ -1065,8 +1621,13 @@ class Gate2Engine:
                     kept.append(candidate)
                     continue
                 owner = self.state.actors.get(candidate.actor_id) or actor
-                if not ext.any_false("candidate_allowed", self, owner, candidate,
-                                     self.action_catalog.get(candidate.source_definition_id)):
+                action = self.action_catalog.get(candidate.source_definition_id)
+                key = (owner.entity_id, candidate.source_definition_id)
+                if key != checked:
+                    checked = key
+                    blocked = action_vetoed(self, owner, action)
+                if not candidate_vetoed(self, owner, candidate, action,
+                                        action_blocked=blocked):
                     kept.append(candidate)
             candidates = kept
         from .movement_routes import ordered_candidates
@@ -1157,7 +1718,7 @@ class Gate2Engine:
     def _drag_multiplier(self, actor: ActorState) -> int:
         """Each foot of movement costs 1 extra foot while dragging, unless the creature is two or more sizes smaller."""
         from .dynamic_size import CATEGORIES, current_category
-        from .ext.effective_size import steps
+        from .dynamic_size import steps
         rank = CATEGORIES.index(current_category(self, actor)) + steps(self, actor, "act", {"carrying"})
         return 2 if any(CATEGORIES.index(current_category(self, other)) > rank - 2
                         for other, _ in self._dragged_by(actor)) else 1
@@ -1218,8 +1779,8 @@ class Gate2Engine:
 
     def _movement_candidates(self, actor: ActorState, *, recorded=None, intent=None,
                              movement_grant_ft: int | None = None) -> list[LegalCandidate]:
-        """Share pure queries for this enumeration, preserving any caller's pass."""
-        with nullcontext() if enumeration_cache(self) is not None else candidate_pass(self):
+        """Share pure queries for this enumeration; a caller's open pass is joined (candidate_pass is re-entrant)."""
+        with candidate_pass(self):
             return self._native_movement_candidates(actor, recorded=recorded, intent=intent,
                                                     movement_grant_ft=movement_grant_ft)
 
@@ -1227,29 +1788,27 @@ class Gate2Engine:
                                     movement_grant_ft: int | None = None) -> list[LegalCandidate]:
         """Build native movement candidates with an optional independent query budget.
 
-        ``movement_grant_ft`` replaces remaining walk/flight allowance only for
-        this read-only enumeration; the commit still validates its own grant.
+        ``movement_grant_ft`` replaces the ordinary movement pool only for this
+        read-only enumeration; the commit still validates its own grant.
         """
         from .read_queries import read_frame
         # Only route construction shares reads. Candidate annotations and real
         # movement retain their own scopes; no actor/map is edited in this one.
         with read_frame(self):
             recorded = recorded or getattr(self, '_recorded_route_candidate', None)
-            from . import flight, posture, ext
+            from . import flight, posture
             from .movement_costs import surcharge, walk_edge_surcharge
             extra_cost = surcharge(self, actor)
             spatial = bool(actor.position.z or flight.profile(self, actor).speed_ft or actor.turn_flags.get("flight_movement_overrun_ft"))
-            from .movement_speeds import speed as mode_speed
+            from .movement_speeds import can_move, speed as mode_speed
             spatial |= any(mode_speed(self, actor, mode) for mode in ('swim', 'burrow'))
             from .roof_movement import profile as climbing_profile
             if self.grid.roof_surfaces or self.grid.terrain_spans.get('WATER') or climbing_profile(self, actor).virtual_wall:
                 # Roof maps share one priced spatial route representation on the
                 # ground and above it, including drag and a remaining Climb Speed.
                 spatial = True
-            query_budget_ft = actor.movement_remaining_ft if movement_grant_ft is None else movement_grant_ft
-            if movement_grant_ft is None:
-                query_budget_ft = flight.remaining(self, actor, 'walk')
-            if (query_budget_ft <= 0 and not spatial and not flight.mode_credit(self, actor, 'jump')) or self._effective_speed(actor) <= 0:
+            query_budget_ft = flight.allowance(self, actor, 'walk', movement_grant_ft)
+            if (query_budget_ft <= 0 and not spatial and not flight.mode_credit(self, actor, 'jump')) or not can_move(self, actor):
                 return []
             from .creature_passage import geometry
             occupied_cells, end_blocked, extra_difficult, passage = geometry(self, actor, observed=True)
@@ -1278,24 +1837,21 @@ class Gate2Engine:
                 path_selector=selector,
                 **({'edge_allowed': restriction} if restriction is not None else {}),
             )
-            from .movement_routes import merge_modes
+            from .movement_routes import merge_modes, traversal_routes
             alternatives = list(getattr(reachable, 'alternatives', ()))
-            from .terrain_materials import profiles as material_profiles, routes as material_routes
-            for capability in material_profiles(self, actor):
-                merge_modes(reachable, material_routes(self, actor, capability['mode'],
-                            grant_ft=movement_grant_ft, path_selector=selector), alternatives)
-            from .roof_movement import routes as climb_routes, surfaces as climb_surfaces
-            if climb_surfaces(self, actor) or climbing_profile(self, actor).virtual_wall:
-                merge_modes(reachable, climb_routes(self, actor, path_selector=selector), alternatives)
-            # AI seats gain the same supported high-jump landings as players.
-            # Extension providers also expose their owned prospective jump routes;
+            for traversal in traversal_routes(self, actor, grant_ft=movement_grant_ft, path_selector=selector):
+                merge_modes(reachable, traversal, alternatives)
+            # AI seats gain the same supported high-jump landings as players;
             # ordinary unsupported up-and-fall jumps remain manual.
             if posture.allows_jumping(actor):
-                jumps = flight.jumps(self, actor, reachable)
+                # A single-destination intent query only ever reads jump
+                # landings on that destination; price just those routes.
+                jumps = flight.jumps(self, actor, reachable, grant_ft=movement_grant_ft,
+                                     destinations=(frozenset((intent.destination,))
+                                                   if intent is not None and intent.destination is not None
+                                                   else None))
                 if (getattr(self, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
-                        and not any(c.data.get('jump_allow_unsupported') for c in flight.credit_rows(self, actor, 'jump'))
-                        and not flight.jump_extension_ft(self, actor)
-                        and True not in ext.run_strict('jump_preview_allowed', self, actor)):
+                        and not any(c.data.get('jump_allow_unsupported') for c in flight.credit_rows(self, actor, 'jump'))):
                     from .falling import supported
                     jumps = {destination: route for destination, route in jumps.items()
                              if supported(self, actor, destination)}
@@ -1312,8 +1868,6 @@ class Gate2Engine:
         reaction_cache = {}  # discarded after this one actor's movement query
         opportunity_cache = {}  # projected eligibility, one unchanged actor/menu only
         ranged_threats = {}  # immutable descriptors, scoped to this observed-actor query
-        from . import ext
-        directional_threats = ext.has('directional_cover')
         from .zones import hazard_test
         zone_hazard = None if price_only else hazard_test(self, actor)
         hazard_by_cell = {}  # one movement query, shared path prefixes only
@@ -1349,7 +1903,6 @@ class Gate2Engine:
                 continue
             # A table highlight needs prices/endpoints, not AI threat scores or
             # issued candidates. Execution/AI never enter this request scope.
-            from . import movement_menu
             if (intent is None and recorded is None and movement_grant_ft is None
                     and getattr(self, 'typed_control_modes', {}).get(actor.entity_id, 'MANUAL')
                     not in {'LOCAL_AUTO', 'API_AUTO'}
@@ -1388,7 +1941,7 @@ class Gate2Engine:
                 nearest = min(hostiles, key=lambda h: self.grid.distance_ft(destination, h.position))
                 from .directional_cover import tactical_cover
                 from .attack_provenance import ranged_attacks
-                if directional_threats and nearest.entity_id not in ranged_threats:
+                if nearest.entity_id not in ranged_threats:
                     ranged_threats[nearest.entity_id] = tuple(ranged_attacks(self, nearest))
                 metadata["cover_from_nearest_hostile"] = tactical_cover(
                     self, nearest, actor, destination, ranged_threats.get(nearest.entity_id))
@@ -1432,6 +1985,7 @@ class Gate2Engine:
             return self._action_candidates_impl(actor, action, intent=intent)
 
     def _action_candidates_impl(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
+        from . import lazy_menu, object_interaction, object_rules
         from .action_legality import deny
         source = action.source_definition_id
         if action.economy == EconomyKind.ACTION and not actor.action_available:
@@ -1505,7 +2059,6 @@ class Gate2Engine:
         if action.source_definition_id in {"action:an_eui.paired_bi_shou_assault", "action:an_eui.first_arm"} and self._has_condition(actor, "condition:an_eui.bi_shou_primary_unusable"):
             return deny(source, 'PRIMARY_WEAPON', 'Your primary weapon is unavailable.')
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
-        from . import lazy_menu
         if intent is None and lazy_menu.active(self) and lazy_menu.defer(action):
             return [lazy_menu.header(self, actor, action, kind)]
         if action.source_definition_id == "action:lee_jia.gather_charge":
@@ -1651,11 +2204,13 @@ class Gate2Engine:
                 destination=known.position if remembered else None,
                 metadata={'target_knowledge': known.mode, 'expected_damage': 0,
                           'target_label': remembered_square_label(self, actor, target)} if remembered else shot_receipt(self, actor, target)))
-        from . import ext
+        from . import object_rules, objects
 
         object_ids = set()
-        for ids in ext.run("object_targets", self, actor, action):
-            object_ids.update(ids)
+        for ids in (object_interaction.door_targets(self, actor, action), object_interaction.targets(self, actor, action),
+                    object_rules.expression_targets(self, actor, action), objects.object_targets(self, actor, action)):
+            if ids is not None:
+                object_ids.update(ids)
         for object_id in sorted(object_ids):
             if intent is not None and intent.target_ids != (object_id,):
                 continue
@@ -1894,6 +2449,33 @@ class Gate2Engine:
         identity = self._candidate_identity(kind, actor, source, intent.target_ids, intent.destination)
         return intent.candidate_id == f"candidate:{canonical_sha256(identity)[:24]}"
 
+    def _placement_root_candidates(self, intent, actor, *, accept=None) -> tuple[LegalCandidate, ...]:
+        """Placement-picker root rows whose identity binds the intent to a source.
+
+        Shared by candidates_for_intent (exact persistence/recovery binding)
+        and Gate4ControllerEngine.candidate_for_click (the click-time twin):
+        both match _identity_matches over action_sources in every origin
+        scope, then regenerate those sources under the placeholder query. Roots
+        are generated only for a targetless intent. accept filters the rows
+        (the click path quotes decision, version, actor and destination; the
+        intent path defaults to its own candidate id); only rows the native
+        generator marked as placement pickers are returned.
+        """
+        if actor is None or intent.destination is not None:
+            return ()
+        matched_sources = frozenset(
+            source for source in self.action_sources(actor)
+            if any(self._identity_matches(intent, kind, actor, source)
+                   for _ in self._origin_scopes(actor, self.action_catalog[source])
+                   for kind in CandidateKind))
+        if not matched_sources:
+            return ()
+        from .placement_menu import query
+        keep = accept or (lambda row: row.candidate_id == intent.candidate_id)
+        with query():
+            return tuple(row for row in self._generate_legal_candidates(sources=matched_sources)
+                         if row.metadata.get('placement_picker') and keep(row))
+
     @contextmanager
     def _reuse_legal_candidates(self, candidates):
         """Legacy persistence scope; execution now always regenerates its choice.
@@ -1933,18 +2515,9 @@ class Gate2Engine:
         if matched:
             return matched
         if intent.destination is None:
-            actor = self.deciding_actor()
-            matched_sources = frozenset(
-                source for source in (self.action_sources(actor) if actor is not None else ())
-                if any(self._identity_matches(intent, kind, actor, source) for _ in self._origin_scopes(actor, self.action_catalog[source])
-                       for kind in CandidateKind))
-            if matched_sources:
-                from .placement_menu import query
-                with query():
-                    roots = tuple(c for c in self._generate_legal_candidates(sources=matched_sources)
-                                  if c.candidate_id == intent.candidate_id and c.metadata.get('placement_picker'))
-                if roots:
-                    return roots
+            roots = self._placement_root_candidates(intent, self.deciding_actor())
+            if roots:
+                return roots
         # Malformed/stale identity hints must preserve the native mismatch error
         # and candidate metadata, rather than pretending the ID never existed.
         matched = tuple(c for c in self._generate_legal_candidates() if c.candidate_id == intent.candidate_id)
@@ -1990,6 +2563,7 @@ class Gate2Engine:
         return candidate
 
     def execute_intent(self, intent: ActionIntent) -> None:
+        from . import posture
         if self.state.terminal_result is not None:
             raise self._intent_error("GATE2_MATCH_TERMINAL", "The match is already terminal.", intent)
         self._prepared_candidates = None  # single use, including failures
@@ -2033,11 +2607,6 @@ class Gate2Engine:
         self._active_intent = intent
         self._active_candidate = candidate
         self._active_action_source_id = candidate.source_definition_id
-        # The final action that resolves: interception may redirect the recipient
-        # and a lazy CELL placeholder binds its square inside _resolve_action.
-        # The completion seam publishes these, not the pre-resolution candidate.
-        self._active_resolved_candidate = None
-        self._active_resolved_intent = None
         settle_action = (
             candidate.kind in {CandidateKind.ACTION, CandidateKind.BONUS_ACTION, CandidateKind.OPTIONAL_RIDER}
             and candidate.source_definition_id != 'system:combat.fight_setup'
@@ -2060,14 +2629,11 @@ class Gate2Engine:
                     from .table_facts import apply
                     apply(self, intent.table_fact)
                     return
-                completed = True
                 if candidate.source_definition_id == 'system:combat.fight_setup':
                     from .fight_setup import resolve
                     resolve(self, intent)
-                    self._append_event("ROUND_STARTED", SYSTEM_TURN, payload={"round": self.state.round_number})
-                    self._system_start_turn(initial=True)
+                    self._open_first_turn()
                 elif candidate.source_definition_id == 'system:combat.stand_up':
-                    from . import posture
                     posture.stand_up(self, actor)
                 elif candidate.kind == CandidateKind.MOVE:
                     self._resolve_movement(actor, candidate, intent, interrupt_after=before_acceptance)
@@ -2091,22 +2657,24 @@ class Gate2Engine:
                                 stored = completed
                         finally:
                             if typed_activation:
-                                from . import ext
-                                # Records whether this activation completed, so hooks can tell a real resolution from a
-                                # canceled, vetoed or failed declaration. Saved and restored rather than cleared, so a
-                                # nested completion inside these hooks cannot erase the outer activation's mark.
+                                from .ai_tactics import note_free_setting
+                                # Records whether this activation completed, so the AI restraint note can tell a real
+                                # resolution from a canceled, vetoed or failed declaration. Saved and restored rather
+                                # than cleared, so a nested completion inside it cannot erase the outer activation's mark.
                                 previous_mark = self._activation_stored_intent
                                 self._activation_stored_intent = intent.intent_id if stored else None
                                 # Includes declarations canceled before _resolve_action, as well as counter,
                                 # start-veto and exception exits. This is the general transient-state boundary
                                 # for accepted foreground typed Actions and Bonus Actions only.
-                                # Nested follow-ups and reactions do not dispatch this hook.
+                                # Nested follow-ups and reactions do not reach it.
                                 try:
-                                    ext.run("activation_end", self, actor, action, candidate, intent)
+                                    note_free_setting(self, actor, action, candidate, intent)
                                 finally:
                                     self._activation_stored_intent = previous_mark
                     if completed and getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
-                        from . import typed_reactions  # "a marked creature completes an Action ..." (R3, owner 2026-09-26)
+                        from . import (
+                            typed_reactions  # "a marked creature completes an Action ..." (R3, owner 2026-09-26),
+                        )
                         typed_reactions.on_action_completed(self, actor, candidate.kind.value, candidate.source_definition_id)
                 elif candidate.kind == CandidateKind.OPTIONAL_RIDER:
                     self._resolve_optional_rider(actor, candidate, intent)
@@ -2121,16 +2689,6 @@ class Gate2Engine:
                     pass
                 else:
                     raise self._intent_error("GATE2_UNSUPPORTED_CANDIDATE_KIND", "Unsupported candidate kind.", intent)
-                from . import ext
-                if candidate.kind != CandidateKind.END_TURN:
-                    ext.run_strict('intent_settled', self, actor, candidate, intent)
-                if completed:
-                    # Publish the action that actually resolved (final recipient and
-                    # exact aim), falling back to the accepted candidate for kinds
-                    # that resolve without a replacement (movement, end turn).
-                    ext.run_strict('intent_resolved', self, actor,
-                                   self._active_resolved_candidate or candidate,
-                                   self._active_resolved_intent or intent, before_acceptance)
             if candidate.kind == CandidateKind.END_TURN:
                 self._active_turn_advancing = True
                 try:
@@ -2140,22 +2698,29 @@ class Gate2Engine:
         finally:
             self._active_intent = None
             self._active_candidate = None
-            self._active_resolved_candidate = None
-            self._active_resolved_intent = None
             self._active_action_source_id = None
 
     # ------------------------------------------------------------------
     # Movement and opportunity/hazard handling
     # ------------------------------------------------------------------
     def _run_final_riders(self, point: str, *args: Any) -> None:
-        from . import ext
-        if not ext.has(point):
-            return
+        """Engine final riders: after a completed resolution (``resolution_final``: watched-ability lockouts) and after
+        settled attack damage (``attack_damage_final``: attached Concentration saves, attack-reduction records).
+
+        Riders return None and cannot rewrite a declared terminal result.
+        """
         previous = getattr(self, "_final_rider_active", False)
         terminal = self.state.terminal_result.model_copy(deep=True) if self.state.terminal_result is not None else None
         self._final_rider_active = True
         try:
-            if ext.run_strict(point, *args):
+            if point == "resolution_final":
+                from .action_availability import reused_after
+                replies = (reused_after(*args),)
+            else:
+                from .attached_concentration import attached_concentration_save
+                from .typed_reactions import finish
+                replies = (attached_concentration_save(*args), finish(*args))
+            if any(reply is not None for reply in replies):
                 raise ValueError(f"{point} must return None")
             if terminal is not None and self.state.terminal_result != terminal:
                 raise ValueError("final riders cannot rewrite a declared terminal result")
@@ -2207,36 +2772,17 @@ class Gate2Engine:
     def _resolve_movement_sequence(self, actor, candidate, intent, *, granted_ft=None,
                                    ignore_oa_from=(), grant_source=None, interrupt_after=None):
         from .movement_steps import opportunity_policy
-        from . import ext
-        starting_resources = dict(actor.resources)
-        event_start = len(self.events)
-        # INTENT_ACCEPTED can resolve a prepared response which stops this
-        # move before its first step. Do not dispatch movement-start benefits
-        # after that general interruption receipt has already been recorded.
-        interrupted_before_start = (interrupt_after is not None and
-            int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > interrupt_after)
-        if candidate.canonical_path and len(candidate.canonical_path) > 1 and not interrupted_before_start:
-            ext.run_strict("movement_begin", self, actor, candidate, intent, granted_ft)
         with opportunity_policy(self, actor, ignore_oa_from, candidate.canonical_path):
             self._resolve_movement_with_policy(actor, candidate, intent, granted_ft=granted_ft,
                 ignore_oa_from=ignore_oa_from, grant_source=grant_source, interrupt_after=interrupt_after)
-        # A completed native route has already settled every step's hazards,
-        # following geometry and falling. Optional follow-up movement must not
-        # nest inside a step whose remaining consumers would run a second time.
-        receipt = next((event for event in reversed(self.events[event_start:])
-                        if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == actor.entity_id
-                        and event.source_definition_id == (grant_source or SYSTEM_MOVE)
-                        and event.payload.get("forced") is False), None)
-        if (receipt is not None and len(receipt.payload.get("path") or ()) > 1
-                and not receipt.payload.get("interrupted")):
-            ext.run_strict("willing_movement_completed", self, actor, intent, receipt, starting_resources)
 
     def _resolve_movement_with_policy(self, actor: ActorState, candidate: LegalCandidate, intent: ActionIntent, *,
                           granted_ft: int | None = None, ignore_oa_from: tuple[str, ...] = (),
                           grant_source: str | None = None, interrupt_after: int | None = None) -> None:
         if granted_ft is not None and (type(granted_ft) is not int or granted_ft < 0):
             raise ValueError('granted movement requires nonnegative integer feet')
-        if granted_ft is not None and self._effective_speed(actor) <= 0:
+        from .movement_speeds import can_move
+        if granted_ft is not None and not can_move(self, actor):
             return
         if interrupt_after is not None and int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > interrupt_after:
             # A prepared response to INTENT_ACCEPTED already ended this move.
@@ -2258,27 +2804,17 @@ class Gate2Engine:
             active_grant = None
         spent_ft = 0
         paid_ft = 0
-        def budget(previous=None, destination=None) -> int:
-            if granted_ft is None:
-                if mode == "climb":
-                    if previous is None:
-                        return max(flight.remaining(self, actor, "walk"), flight.remaining(self, actor, "climb"))
-                    from .roof_movement import step_mode
-                    return flight.remaining(self, actor, step_mode(self, actor, previous, destination))
-                allowance = flight.remaining(self, actor, mode)
-                if previous is None and mode == 'jump':
-                    return flight.path_allowance(self, actor, candidate.canonical_path, mode)
-                if previous is not None and mode == 'jump':
-                    allowance += flight.mode_credit(self, actor, mode, previous, destination) - flight.mode_credit(self, actor, mode)
-                return allowance
-            # Only an active budget owned by this mover can reduce its grant
-            # after a reaction. Native callers need no extension scope.
-            remaining_grant = (granted_ft if active_grant is None else
-                               min(granted_ft, int(active_grant.get("grant", granted_ft))))
-            return remaining_grant - spent_ft
+        def budget(previous, destination) -> int:
+            left = None
+            if granted_ft is not None:
+                # Only the active grant owned by this mover can reduce its pool.
+                remaining_grant = (granted_ft if active_grant is None else
+                                   min(granted_ft, int(active_grant.get("grant", granted_ft))))
+                left = remaining_grant - spent_ft
+            return flight.edge_allowance(self, actor, previous, destination, mode, left)
         def spend_step_rider(feet):
             nonlocal spent_ft
-            if type(feet) is not int or feet < 0 or feet > budget():
+            if type(feet) is not int or feet < 0 or feet > budget(previous, nxt):
                 return False
             if granted_ft is None:
                 flight.spend(actor, feet)
@@ -2289,13 +2825,15 @@ class Gate2Engine:
             from types import MappingProxyType
             current_step = getattr(self, '_movement_step_context', None) or {}
             if current_step.get('actor_id') == actor.entity_id:
-                self._movement_step_context = MappingProxyType({**current_step, 'allowance_ft': budget()})
+                self._movement_step_context = MappingProxyType({**current_step, 'allowance_ft': budget(previous, nxt)})
             return True
-        if candidate.movement_cost_ft > budget():
-            raise self._intent_error("GATE2_MOVEMENT_BUDGET_EXCEEDED", "Movement exceeds the remaining movement budget.", intent)
         path = candidate.canonical_path
         if not path or path[0] != actor.position or path[-1] != candidate.destination:
             raise self._intent_error("GATE2_MOVEMENT_PATH_INVALID", "The movement candidate path is invalid.", intent)
+        if len(path) > 1:
+            limits = tuple(flight.path_limits(self, actor, path, mode, grant_ft=granted_ft))
+            if limits[0] <= 0 or candidate.movement_cost_ft > max(limits):
+                raise self._intent_error("GATE2_MOVEMENT_BUDGET_EXCEEDED", "Movement exceeds the remaining movement budget.", intent)
         if mode == "jump" and not flight.valid_jump(self, actor, path, preview=True):
             raise self._intent_error("GATE2_MOVEMENT_PATH_INVALID", "That high jump exceeds this creature's jump height.", intent)
         from .roof_movement import valid_climb, valid_drop
@@ -2303,8 +2841,12 @@ class Gate2Engine:
             raise self._intent_error("GATE2_MOVEMENT_PATH_INVALID", "Start a climb from a supported space or your existing grip.", intent)
         if mode == "jump_down" and not valid_drop(self, actor, path):
             raise self._intent_error("GATE2_MOVEMENT_PATH_INVALID", "Jump down by stepping from a supported edge into open space.", intent)
-        from .ext import next_jump
-        jump_receipts = next_jump.prepare(self, actor, mode, path)
+        if mode == "climb":
+            # A virtual-wall grip is recorded before the first step, so no
+            # settlement during the route can drop the climber mid-route.
+            from .roof_movement import hold_virtual_wall
+            hold_virtual_wall(self, actor, path)
+        jump_receipts = flight.prepare(self, actor, mode, path)
         climb_checked = False
         previous = actor.position
         traversed = [path[0]]
@@ -2347,7 +2889,7 @@ class Gate2Engine:
                 denied = checkpoint(self, actor, previous, nxt, intent, point='movement_attempt',
                     travelled_ft=(len(traversed) - 1) * self.grid.square_size_ft,
                     remaining_ft=(len(path) - len(traversed)) * self.grid.square_size_ft,
-                    destination=candidate.destination, allowance_ft=budget(), mode=mode,
+                    destination=candidate.destination, allowance_ft=budget(previous, nxt), mode=mode,
                     granted=granted_ft is not None, spend_ft=spend_step_rider)
                 if denied:
                     interruptions.extend(denied)
@@ -2369,7 +2911,7 @@ class Gate2Engine:
                 # Do not open stale leave-reach OAs.
                 if (int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > stop_sequence
                         or not actor.active or (self.state.terminal_result is not None and not getattr(self, "_final_rider_active", False))
-                        or self._effective_speed(actor) <= 0 or actor.position != previous
+                        or not can_move(self, actor) or actor.position != previous or budget(previous, nxt) <= 0
                         or (not prone_before and any(row.get("ends_on_stand_up") for row in condition_rules(actor)))):
                     break
                 self._resolve_leave_reach(actor, previous, nxt, intent, ignore_oa_from=ignore_oa_from)
@@ -2377,7 +2919,7 @@ class Gate2Engine:
                 # change terrain, occupancy and drag costs. Never charge the old step.
                 if (int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > stop_sequence
                         or not actor.active or (self.state.terminal_result is not None and not getattr(self, "_final_rider_active", False))
-                        or self._effective_speed(actor) <= 0 or actor.position != previous
+                        or not can_move(self, actor) or actor.position != previous
                         or (not prone_before and any(row.get("ends_on_stand_up") for row in condition_rules(actor)))):
                     break
                 if not self._voluntary_step_allowed(actor, previous, nxt):
@@ -2419,14 +2961,12 @@ class Gate2Engine:
                     from .falling import supported
                     actor.climbing = mode == "climb" and not supported(self, actor)
                 traversed.append(nxt)
-                from .movement_steps import landed
-                landed(self, actor, previous, nxt, intent)
                 entered(self, actor, previous, intent)
                 from .movement_steps import checkpoint
                 interruption = checkpoint(self, actor, previous, nxt, intent,
                     travelled_ft=(len(traversed) - 1) * self.grid.square_size_ft,
                     remaining_ft=(len(path) - len(traversed)) * self.grid.square_size_ft,
-                    destination=candidate.destination, allowance_ft=budget(), mode=mode,
+                    destination=candidate.destination, allowance_ft=budget(previous, nxt), mode=mode,
                     granted=granted_ft is not None)
                 if interruption:
                     interruptions.extend(interruption)
@@ -2439,7 +2979,7 @@ class Gate2Engine:
                 self._remove_zone_leave_conditions(actor)
                 if (int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > stop_sequence
                         or interruption or drag_stopped or not actor.active or actor.position != nxt or (self.state.terminal_result is not None and not getattr(self, "_final_rider_active", False))
-                        or self._effective_speed(actor) <= 0
+                        or not can_move(self, actor)
                         or (not prone_before and any(row.get("ends_on_stand_up") for row in condition_rules(actor)))):
                     break
         willing_ft = (len(traversed) - 1 - forced_steps) * self.grid.square_size_ft
@@ -2469,7 +3009,7 @@ class Gate2Engine:
             **({"interruptions": interruptions} if interruptions else {}),
             **({"movement_mode": mode, "altitude_ft": actor.position.z * 5} if mode != "walk" else {}),
         })
-        next_jump.commit(self, actor, mode, jump_receipts, traversed)
+        flight.commit(self, actor, mode, jump_receipts, traversed)
         if mode == "jump" and actor.position.z > path[0].z:
             self._append_event("PASSIVE_TRIGGERED", grant_source or SYSTEM_MOVE, actor_id=actor.entity_id,
                 payload={"log": f"{actor.display_name} jumps {5 * (actor.position.z - path[0].z)} ft. up."})
@@ -2531,16 +3071,8 @@ class Gate2Engine:
                              ignore_oa_from: tuple[str, ...] = ()) -> None:
         from . import typed_reactions
         from .paid_relocation import activation as relocation_activation
-        from . import ext
         if mover.turn_flags.get("disengaged"):
-            if not ext.has('disengage_protection'):
-                return
-            from .opportunity_protection import disengage_protects
-            projected = mover.model_copy(update={'position': previous})
-            if all(disengage_protects(self, hostile, projected)
-                   for hostile in self.state.actors.values()
-                   if hostile.active and relation(self, hostile, mover) == ENEMY):
-                return  # preserve saved movement exemptions when fully protected
+            return
         # A separately exempt step cannot consume protection saved for a later
         # ordinary step. Partial exemptions still leave other enemies eligible.
         if ignore_oa_from and all(a.entity_id in ignore_oa_from
@@ -2551,14 +3083,13 @@ class Gate2Engine:
             mover.turn_flags["oa_free_ft"] = max(0, free - self.grid.square_size_ft)
             return
         eligible = []
-        from .opportunity_protection import disengage_protects
         projected = mover.model_copy(update={'position': previous})
         for _, hostile in self._actor_event_items():
             if hostile.entity_id in ignore_oa_from:
                 continue
             if not hostile.active or relation(self, hostile, mover) != ENEMY:
                 continue
-            if disengage_protects(self, hostile, projected):
+            if bool(projected.turn_flags.get('disengaged')):
                 continue  # protection also suppresses spent-Reaction notices
             waiver_row = typed_reactions.opportunity_reaction_row(self, hostile)
             if not hostile.reaction_available and not typed_reactions.reaction_waived(self, hostile, waiver_row):
@@ -2566,7 +3097,7 @@ class Gate2Engine:
                 from .attack_reach import opportunity_distance
                 reach = opportunity_distance(self, hostile, row) if row else 5
                 if row is not None and self._distance_actor_to_actor(mover, hostile, actor_position=previous) <= reach < self._distance_actor_to_actor(mover, hostile, actor_position=nxt):
-                    # Say why no opportunity attack came (owner 2026-09-27 playtest: "attacks of opportunity werent taken").
+                    # Say why no opportunity attack came.
                     self._append_event("REACTION_DECLINED", SYSTEM_OPPORTUNITY, actor_id=hostile.entity_id, target_ids=(mover.entity_id,),
                                        payload={"checkpoint": "LEAVE_REACH", "reason": "its reaction was already used this round"})
                 continue
@@ -2593,13 +3124,8 @@ class Gate2Engine:
             waiver_row = typed_reactions.opportunity_reaction_row(self, reactor)
             if not typed_reactions._can_react(self, reactor, waiver_row):
                 continue
-            # Accepted step only: optional protection may ask, spend and veto.
-            from . import ext
-            if reactor.entity_id not in getattr(self, 'typed_actor_ids', set()) and ext.any_false('opportunity_response', self, reactor, mover):
-                continue
             if reactor.entity_id in getattr(self, "typed_actor_ids", set()):
                 # A Factory fighter follows its reaction plan (combat/typed_reactions.py) rather than the fixture AI.
-                from . import typed_reactions
                 if not typed_reactions.wants_opportunity_attack(self, reactor, mover):
                     continue
                 with typed_reactions.reaction_dispatch(), typed_reactions.reaction_resolution(self, reactor, waiver_row["action_id"], independent=True):
@@ -2630,12 +3156,8 @@ class Gate2Engine:
         if actor.turn_flags.get(key):
             return
         actor.turn_flags[key] = True
-        checkpoint_results = self._dex_checkpoint(actor, "DEX", 12, SYSTEM_HAZARD,
-                                                  {"area_cells": sorted(self.grid.qi_hazard)})
-        if checkpoint_results and not self._footprint_intersects(actor, self.grid.qi_hazard):
-            return
         roll = self.roller.d20(modifier=actor.saving_throws.get("DEX", 0), actor_id=actor.entity_id, reason="QI_HAZARD_DEX_SAVE",
-                               mode=self.direct_save_mode(actor, "DEX", 12, SYSTEM_HAZARD, modes={r.get("mode") for r in checkpoint_results if isinstance(r, dict)}))
+                               mode=self.direct_save_mode(actor, "DEX", 12, SYSTEM_HAZARD))
         self._record_roll(roll)
         self._append_event("SAVE_ROLLED", SYSTEM_HAZARD, actor_id=actor.entity_id, payload=roll.model_dump(mode="json"))
         if roll.total < 12:
@@ -2650,11 +3172,6 @@ class Gate2Engine:
     def _resolve_action(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
         from .placement_menu import resolve
         candidate, intent = resolve(self, actor, action, candidate, intent)
-        # The final action for this accepted intent: after interception redirected
-        # its recipient and after a lazy CELL placeholder bound its square. The
-        # intent_resolved hook publishes exactly this candidate/intent.
-        self._active_resolved_candidate = candidate
-        self._active_resolved_intent = intent
         from .action_geometry import activate, valid
         origin = candidate.metadata.get('effect_origin')
         with activate(self, actor, action.source_definition_id, origin):
@@ -2683,6 +3200,7 @@ class Gate2Engine:
             return self._resolve_action_effect(actor, action, candidate, intent)
 
     def _resolve_action_effect(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
+        from . import object_interaction, object_rules
         self._consume_economy(actor, action)
         self._spend_costs(actor, action.costs, action.source_definition_id)
         # Payment can deliver damage or conditions through recorded event riders.
@@ -2704,11 +3222,14 @@ class Gate2Engine:
                     payload={'log': f'{action.display_name} cannot reach its chosen target after its range was reduced. Its activation cost is spent.'})
                 return
         if candidate.target_ids and candidate.target_ids[0] in self.state.objects:
-            from . import ext
+            from . import object_rules, objects
 
             obj = self.state.objects[candidate.target_ids[0]]
-            if not obj.destroyed and any(result is True for result in ext.run_strict(
-                    "object_action", self, actor, action, obj, candidate, intent)):
+            if not obj.destroyed and any(result is True for result in (
+                    object_interaction.interact(self, actor, action, obj, candidate, intent),
+                    object_interaction.resolve(self, actor, action, obj, candidate, intent),
+                    object_rules.expression_action(self, actor, action, obj, candidate, intent),
+                    objects.object_action(self, actor, action, obj, candidate, intent))):
                 return
             raise self._intent_error("OBJECT_ACTION_UNHANDLED", "No object resolver accepted this action.", intent)
         target = self.state.actors[candidate.target_ids[0]] if candidate.target_ids else None
@@ -2815,14 +3336,20 @@ class Gate2Engine:
         # earlier strike can stop a later one without regenerating menu candidates.
         # The with_target result includes an explicit allowed flag: refusal is
         # distinct from a miss, since callers such as FIRST_ARM have miss effects.
-        from . import ext
         from .typed_executor import Context
         typed = (action.parameters or {}).get("typed") or {}
         if getattr(action.economy, "value", action.economy) != "REACTION":
+            from . import loadout, equipment_properties as ammunition
+            from .attack_reach import attack_in_current_reach
+            from . import carry
             effect = next((row for row in typed.get("effects") or []
                            if isinstance(row, dict) and row.get("type") == "attack"), {})
             ctx = Context(self, actor, action, intent, typed, [target], target)
-            if False in ext.run_strict("attack_allowed", ctx, target, effect):
+            # Ammunition, free hands, current reach and a held thrown weapon; every rule answers, False refuses.
+            if False in (ammunition.ammunition_strike(ctx, target, effect),
+                         carry.require_attack_hands(ctx, target, effect),
+                         attack_in_current_reach(ctx, target, effect),
+                         loadout.held(ctx, target, effect)):
                 return (False, target, False) if with_target else False
         spec = {
             "source_definition_id": action.source_definition_id,
@@ -2844,11 +3371,7 @@ class Gate2Engine:
         from .shot_geometry import attack_scope
         spec['attack_roll_occurred'] = False
         spec.pop('concealment_missed', None)
-        from contextlib import ExitStack
-        from . import ext
-        with ExitStack() as extension_scopes, attack(self, actor, source_definition_id), attack_scope(self, actor, source_definition_id):
-            for scope in ext.run_strict("attack_resolution_scope", self, actor, target, spec, intent):
-                extension_scopes.enter_context(scope)
+        with attack(self, actor, source_definition_id), attack_scope(self, actor, source_definition_id):
             from .technique_interception import frame, activation
             if not frame(self, actor.entity_id, source_definition_id):
                 original = self.action_catalog.get(source_definition_id)
@@ -2880,9 +3403,6 @@ class Gate2Engine:
             hit, resolved = self._resolve_attack_packet(actor, target, spec, intent, reaction_depth=reaction_depth,
                 source_definition_id=source_definition_id, attack_index=attack_index,
                 consume_target_modes=notify)
-            if hit:
-                from .post_hit import resolve
-                resolve(self, actor, resolved, spec, intent, before_hit_resources)
             if notify and (spec['attack_roll_occurred'] or spec.get('concealment_missed')):
                 from .attack_notifications import notify as notify_result
                 notify_result(self, actor, resolved, spec, intent, source_definition_id, hit, attack_index)
@@ -2923,9 +3443,6 @@ class Gate2Engine:
                 if target is not original:
                     spec.pop("target_check", None)
             spec["resolved_target_id"] = target.entity_id
-            from .attack_declaration import intercepted
-            if intercepted(self, actor, target, source_definition_id, intent, attack_index, spec=spec):
-                return False, target
             from .targeting import attack_line_of_effect
             from .action_geometry import valid_for_source
             check = spec.get("target_check") or (lambda: valid_for_source(self, actor, source_definition_id)
@@ -3024,6 +3541,7 @@ class Gate2Engine:
             attack_roll = self.roller.d20(modifier=attack_bonus, actor_id=actor.entity_id, reason=f"ATTACK:{source_definition_id}:{attack_index}", mode=mode)
             self._record_roll(attack_roll)
             attack_modes.spend_incoming_advantage(self, actor, target)
+            attack_modes.spend_shared_next_attack(self, actor, target)
             spec['attack_roll_occurred'] = True
             spec['attack_roll_id'] = attack_roll.roll_id
             spec['attack_natural_result'] = attack_roll.natural_result
@@ -3072,49 +3590,20 @@ class Gate2Engine:
                 nonlocal total, correction_damage, correction_attempted
                 if forced or natural == 1 or correction_attempted:
                     return pending_total
-                from .attack_outcomes import correct_miss
                 correction_attempted = True
-                total, correction_damage = correct_miss(self, actor, target, spec, attack_roll, intent, pending_total, defense_ac)
-                return total
+                correction_damage = 0
+                return pending_total
             def replace_at_ac(pending_total, defense_ac):
                 nonlocal miss_outcome_attempted
                 if forced or miss_outcome_attempted:
                     return False
                 miss_outcome_attempted = True
-                from .attack_outcomes import replace_miss_with_hit
-                return replace_miss_with_hit(self, actor, target, spec, attack_roll, intent, pending_total, defense_ac)
+                return False
             if not provisional_hit and not forced and natural != 1:
                 total = correct_at_ac(total, effective_ac)
                 provisional_hit = critical_attacks.hits(natural, total, effective_ac, critical_threshold)
             if not provisional_hit and not forced:
                 provisional_hit = replace_at_ac(total, effective_ac)
-            from . import ext
-            # A provider may transfer a cover-only miss without drawing another
-            # attack die. Recipient defenses and damage still resolve natively.
-            if not provisional_hit and not forced and natural != 1 and cover > 0 and total >= effective_ac - cover:
-                from .cover_recipients import recipient as cover_recipient
-                recipient = cover_recipient(self, actor, target,
-                    {**spec, 'source_definition_id': source_definition_id}, attack_roll, intent, total, cover)
-                if recipient is not None:
-                    self._append_event('PASSIVE_TRIGGERED', source_definition_id, actor_id=actor.entity_id,
-                        target_ids=(recipient.entity_id,), payload={'original_target_id': target.entity_id,
-                            'attack_redirected': 1,
-                            'roll_id': attack_roll.roll_id, 'total': total,
-                            'log': f'Cover makes the attack miss {target.display_name}; resolve its original roll against {recipient.display_name}.'})
-                    original = target
-                    target = recipient
-                    spec['resolved_target_id'] = target.entity_id
-                    spec['resolved_target_hp_before'] = target.current_hp
-                    spec['resolved_target_was_active'] = target.active
-                    spec['attack_redirected_from'] = original.entity_id
-                    spec.pop('target_check', None)
-                    from .ext.attack_scope import retarget
-                    retarget(self, original, target)
-                    packet = getattr(self, '_typed_damage_packet', None)
-                    if isinstance(packet, dict):
-                        self._typed_damage_packet = {**packet, 'target': target.entity_id}
-                    cover, effective_ac = self._attack_defense(actor, target, spec, source_definition_id)
-                    provisional_hit = critical_attacks.hits(natural, total, effective_ac, critical_threshold)
             if provisional_hit and target.entity_id in self.typed_actor_ids:
                 from .typed_reactions import on_attack_hit
                 effective_ac, provisional_hit = on_attack_hit(self, actor, target, spec, total, natural, effective_ac,
@@ -3155,11 +3644,6 @@ class Gate2Engine:
                             self._spend_resource(bai, "resource:bai_meizhen.qi", 1, "reaction:bai_meizhen.spirit_intercession")
                         else:
                             self._gain_resource(bai, "resource:bai_meizhen.cui_bond_strain", 1, "reaction:bai_meizhen.spirit_intercession")
-            from .result_rolls import apply_bonus
-            adjusted_roll = apply_bonus(self, attack_roll, source_definition_id,
-                                        "confirmed_attack_roll_bonus", actor, target, spec, intent, source_definition_id)
-            total += adjusted_roll.total - attack_roll.total
-            attack_roll = adjusted_roll
             critical_qualified = critical_attacks.qualifies(self, actor, target, spec, attack_roll, intent, critical_threshold)
             critical = critical_attacks.resolve(self, actor, target, spec, attack_roll, intent,
                                                 source_definition_id, critical_threshold, qualified=critical_qualified)
@@ -3172,8 +3656,7 @@ class Gate2Engine:
                 kind=str((spec.get('parameters') or {}).get('attack_kind') or 'other'),
                 critical_cancelled=critical_qualified and not critical)
             spec['resolved_attack_context'] = attack_context
-            from .attack_notifications import capture
-            spec['hit_snapshots'] = capture(self, actor, target, attack_context, intent)
+            spec['hit_snapshots'] = {}
 # Main's typed delivery seam: confirmed hit, before any damage.
             # The caller owns the context and transactional choice transport.
             before_damage = spec.get('before_attack_damage')
@@ -3195,12 +3678,6 @@ class Gate2Engine:
             damage_roll = self.roller.roll(damage_spec, actor_id=actor.entity_id, reason=f"DAMAGE:{source_definition_id}:{attack_index}", critical=critical, fixed_damage=fixed)
             self._record_roll(damage_roll)
             damage_total = damage_roll.total + (0 if spec.get('normal_damage_replaced') else correction_damage)
-            from .damage_roll_replacements import settle
-            effective_roll = settle("confirmed_damage_roll_adjustment", self, actor, target, spec, intent,
-                                    source_definition_id, roll=damage_roll)
-            damage_total += effective_roll.total - damage_roll.total
-            if effective_roll is not damage_roll:
-                damage_total = max(0, damage_total)
             if not spec.get('normal_damage_replaced') and critical and actor.entity_id == AN and self._has_condition(actor, "condition:an_eui.ruin_tempered"):
                 extra = self.roller.roll(damage_spec.model_copy(update={"count":2,"sides":6,"modifier":0}), actor_id=actor.entity_id, reason="RUIN_TEMPERED_CRITICAL")
                 self._record_roll(extra)
@@ -3251,7 +3728,7 @@ class Gate2Engine:
             return
         save = self._roll_save(target, action.save.ability, action.save.dc, action.source_definition_id,
                                checkpoint_context={"actor_id": actor.entity_id},
-                               target_check=lambda: self._target_in_range(actor, target, action))
+)
         if save is None:
             return
         failed = save.total < action.save.dc
@@ -3276,7 +3753,7 @@ class Gate2Engine:
         assert action.save and action.damage
         save = self._roll_save(target, action.save.ability, action.save.dc, action.source_definition_id,
                                checkpoint_context={"actor_id": actor.entity_id},
-                               target_check=lambda: self._target_in_range(actor, target, action))
+)
         if save is None:
             return
         damage_roll = self.roller.roll(action.damage, actor_id=actor.entity_id, reason=f"DAMAGE:{action.source_definition_id}")
@@ -3657,28 +4134,10 @@ class Gate2Engine:
         components=(),
         receipt: dict[str, int] | None = None,
     ) -> int:
+        from . import typed_reactions
         pending = max(0, amount)
-        # General opt-in seam for effects that increase an existing damage value.
-        # Apply before defenses and reactions so the increase is one damage packet.
-        from . import ext
-        if ext.has("damage_value_adjustment"):
-            for adjustment in ext.run_strict("damage_value_adjustment", self, target, pending,
-                                             damage_type, source_definition_id, source_actor_id, intent):
-                if type(adjustment) is not int or adjustment < 0:
-                    raise ValueError("damage_value_adjustment must return a nonnegative integer")
-                pending += adjustment
-            amount = pending
-        # Reductions share the damage-roll stage, before defenses are applied.
-        if ext.has("damage_value_reduction"):
-            for reduction in ext.run_strict("damage_value_reduction", self, target, pending,
-                                            damage_type, source_definition_id, source_actor_id, intent):
-                if type(reduction) is not int or reduction < 0:
-                    raise ValueError("damage_value_reduction must return a nonnegative integer")
-                pending = max(0, pending - reduction)
-            amount = pending
-        # A mixed hit's components must add up to the value a damage-value seam left behind: an increase
-        # lands on the first component, and a decrease is taken off the components in order so none goes
-        # negative (a reduction can be larger than any one component).
+        # A mixed hit's components must add up to the packet's value: an increase lands on the first
+        # component, and a decrease is taken off the components in order so none goes negative.
         if components:
             delta = pending - sum(n for n, _ in components)
             if delta > 0:
@@ -3696,7 +4155,6 @@ class Gate2Engine:
         bypass_temp = packet is not None and 'bypass_temporary_hp' in packet.source_flags
         def temporary_buffer():
             return 0 if bypass_temp else target.temporary_hp
-        from . import typed_reactions
         typed_target = target.entity_id in getattr(self, "typed_actor_ids", set())
         additional = None if typed_target else typed_reactions.additional_defenses(self, target, damage_type, source_definition_id, source_actor_id)
         if not components and target.entity_id in getattr(self, "runtime_actor_ids", set()) and not additional:
@@ -3725,83 +4183,27 @@ class Gate2Engine:
                 pending = self._resolve_damage_reaction(target, pending, intent, reaction_depth)
         if pending < 0:
             pending = 0
-        from . import ext
         from .damage_allocation import available_temporary_hp
         available_temp = available_temporary_hp(self, target, pending, source_actor_id,
                                                 source_id=source_definition_id, damage_type=damage_type)
         bypass_temp = available_temp == 0 and target.temporary_hp > 0
-        if ext.has("final_damage"):
-            defended = pending
-            floor = 0
-            reduction = 0
-            settlements = []
-            for answer in ext.run_strict("final_damage", self, target, defended, damage_type,
-                                         source_definition_id, source_actor_id, intent):
-                if not isinstance(answer, dict) or set(answer) - {"amount", "hp_floor", "reduction", "settle"}:
-                    raise ValueError("final_damage must return amount, hp_floor, reduction and/or settle")
-                if "settle" in answer and ("reduction" not in answer or not callable(answer["settle"])):
-                    raise ValueError("final_damage settle requires a reduction and a callable")
-                reduced = answer.get("amount", defended)
-                minimum_hp = answer.get("hp_floor", 0)
-                additive = answer.get("reduction", 0)
-                if (type(reduced) is not int or not 0 <= reduced <= defended
-                        or type(minimum_hp) is not int or not 0 <= minimum_hp <= target.maximum_hp
-                        or type(additive) is not int or not 0 <= additive <= defended):
-                    raise ValueError("final_damage requires bounded integer damage, reduction and HP floor")
-                pending = min(pending, reduced)
-                floor = max(floor, minimum_hp)
-                reduction += additive
-                if "reduction" in answer:
-                    settlements.append((additive, answer.get("settle")))
-            remaining = pending
-            pending = max(0, pending - reduction)
-            floor_cap = remaining
-            if floor:
-                # Shared packet allocation keeps rescue floors consistent with Temporary HP bypass.
-                from .damage_allocation import maximum_packet_before_hp_floor
-                floor_cap = maximum_packet_before_hp_floor(self, target, remaining, floor, source_actor_id,
-                                                           source_id=source_definition_id, damage_type=damage_type)
-                pending = min(pending, floor_cap)
-            # Attribute each reduction in provider order, retaining legacy amount/floor
-            # precedence. Callbacks are transient and run only after every reply validates.
-            for additive, settle in settlements:
-                after = max(0, remaining - additive)
-                applied = min(remaining, floor_cap) - min(after, floor_cap)
-                remaining = after
-                if settle is not None and settle(applied) is not None:
-                    raise ValueError("final_damage settle must return None")
+        # Final reductions after defenses: native attack reduction carried by the target, and no damage to or from a
+        # creature that is away from the battlefield.
+        from . import typed_executor as spatial_absence
+        defended = pending
+        for answer in (typed_reactions.native_carry(self, target, defended, damage_type, source_definition_id,
+                                                     source_actor_id, intent),
+                       spatial_absence.damage(self, target, defended, damage_type, source_definition_id,
+                                              source_actor_id, intent)):
+            if answer is None:
+                continue
+            reduced = answer["amount"]
+            if type(reduced) is not int or not 0 <= reduced <= defended:
+                raise ValueError("final_damage requires bounded integer damage")
+            pending = min(pending, reduced)
         if getattr(self, "_fall_packet", None) is not None:
             from .falling import remaining_packet
             pending = remaining_packet(self, target, pending, damage_type, source_definition_id, intent)
-        # Optional floor decisions observe the result of every final reduction,
-        # so a defensive half-damage reply cannot cause an unnecessary rescue.
-        for provider in ext.strict_callbacks('damage_floor', self, target, pending, damage_type,
-                                             source_definition_id, source_actor_id, intent):
-            minimum_hp = ext.invoke_strict(provider, self, target, pending, damage_type,
-                                           source_definition_id, source_actor_id, intent)
-            if minimum_hp is None:
-                continue
-            if type(minimum_hp) is not int or not 0 <= minimum_hp <= target.maximum_hp:
-                raise ValueError('damage_floor requires a bounded integer HP floor')
-            if minimum_hp:
-                from .damage_allocation import maximum_packet_before_hp_floor
-                pending = min(pending, maximum_packet_before_hp_floor(self, target, pending, minimum_hp,
-                    source_actor_id, source_id=source_definition_id, damage_type=damage_type))
-        if ext.has("damage_deferral") and pending:
-            from .damage_deferral import apply as defer_damage
-            pending = defer_damage(self, target, pending, damage_type, source_definition_id, source_actor_id, intent)
-        # Preserve the native legacy rescue gate and subscriber order.
-        for respond in ext.callbacks('lethal_damage'):
-            if target.current_hp <= 0 or pending < target.current_hp + min(available_temp, pending):
-                break
-            floor = respond(self, target, pending, damage_type, source_definition_id, source_actor_id, intent)
-            if floor is None:
-                continue
-            if type(floor) is not int or not 0 <= floor <= target.maximum_hp:
-                raise ValueError('lethal_damage must return None or a bounded integer HP floor')
-            from .damage_allocation import maximum_packet_before_hp_floor
-            pending = min(pending, maximum_packet_before_hp_floor(self, target, pending, floor,
-                source_actor_id, source_id=source_definition_id, damage_type=damage_type))
         # Typed substitutions see the packet after legacy rescues and reductions.
         pending = typed_reactions.on_damage_final(self, target, pending, damage_type,
             source_definition_id, source_actor_id, intent, reaction_depth=reaction_depth)
@@ -3817,18 +4219,8 @@ class Gate2Engine:
             "bloodied_before": int(hp_before * 2 <= target.maximum_hp),
             "condition_ids_before": sorted(c.condition_id for c in target.conditions.values()),
         }
-        receipt_facts = {}
-        from . import ext
-        for facts in ext.run_strict('damage_receipt_facts', self, target, source_definition_id, source_actor_id):
-            reserved = {'rolled_or_pending_damage', 'reduced_to', 'temporary_hp_absorbed',
-                        'hp_damage', 'hp_before', 'damage_type', 'remaining_hp', *before_blow}
-            if not isinstance(facts, dict) or any(key in receipt_facts or key in reserved for key in facts):
-                raise ValueError('damage_receipt_facts must return nonoverlapping dictionaries')
-            if any(not isinstance(key, str) or type(value) not in (str, int, list)
-                   or (isinstance(value, list) and any(type(v) not in (str, int) for v in value))
-                   for key, value in facts.items()):
-                raise ValueError('damage receipt facts must be primitive replayable values')
-            receipt_facts.update(facts)
+        # The packet's sealed source flags ride on its receipt.
+        receipt_facts = receipt_flags(self, target, source_definition_id, source_actor_id) or {}
         target.current_hp = max(0, target.current_hp - hp_damage)
         from .pending_damage import current as current_pending_damage
         packet = current_pending_damage(self)
@@ -3953,12 +4345,6 @@ class Gate2Engine:
             self._append_event('PASSIVE_TRIGGERED', source_id, actor_id=source_actor_id, target_ids=(target.entity_id,),
                                payload={'log': f'{target.display_name} is immune to {condition_id[len(CONDITION_PREFIX):].replace("_", " ").title()}.'})
             return
-        from . import ext
-        replies = [] if unavoidable else ext.run_checkpoint("condition_application_attempt", self, target, condition_id, source_id, source_actor_id)
-        if any(type(reply) is not bool for reply in replies):
-            raise ext.CheckpointError("condition_application_attempt must return bool or None")
-        if any(reply is False for reply in replies):
-            return
         condition_data = dict(data or {})
         # Reaction-denying conditions suppress an available Reaction without
         # spending it. Persist the pre-suppression state on the condition so
@@ -4045,17 +4431,19 @@ class Gate2Engine:
         if not any(rule.get("no_reactions") for rule in condition_rules(target)):
             target.reaction_available = True
 
-    def _add_modifier(self,target:ActorState,source_id:str,target_field:str,operation:str,value:int|str,applies_to:str,*,expires_on:str|None,source_actor_id:str|None=None,application_id:str|None=None,origin_save:dict[str,int|str]|None=None) -> str:
+    def _add_modifier(self,target:ActorState,source_id:str,target_field:str,operation:str,value:int|str,applies_to:str,*,expires_on:str|None,source_actor_id:str|None=None,application_id:str|None=None,origin_save:dict[str,int|str]|None=None,movement_mode:str|None=None) -> str:
         """Add a modifier; explicit ownership supports off-turn named effects.
 
         Omitted ownership retains the ordinary current-turn attribution.
         Optional origin_save retains the actual native ability/DC, never a
         guessed DC from the caster's later statistics; absent on ordinary rows.
+        Optional movement_mode scopes a Speed modifier to one native mode and
+        is recorded in both state and event; None preserves legacy WALK scope.
         """
         modifier_owner = source_actor_id or self.state.current_actor_id
         mid=f"modifier:{source_id}:{target.entity_id}:{self.state.event_sequence+1}"
-        target.modifiers[mid]=ModifierInstance(modifier_id=mid,source_definition_id=source_id,source_actor_id=modifier_owner,target_id=target.entity_id,target_field=target_field,operation=operation,value=value,applies_to=applies_to,application_id=application_id,origin_save=origin_save,expires_on=expires_on)
-        self._append_event("MODIFIER_APPLIED",source_id,actor_id=modifier_owner,target_ids=(target.entity_id,),payload={"modifier_id":mid,"target_field":target_field,"operation":operation,"value":value,"expires_on":expires_on})
+        target.modifiers[mid]=ModifierInstance(modifier_id=mid,source_definition_id=source_id,source_actor_id=modifier_owner,target_id=target.entity_id,target_field=target_field,operation=operation,value=value,applies_to=applies_to,application_id=application_id,origin_save=origin_save,movement_mode=movement_mode,expires_on=expires_on)
+        self._append_event("MODIFIER_APPLIED",source_id,actor_id=modifier_owner,target_ids=(target.entity_id,),payload={"modifier_id":mid,"target_field":target_field,"operation":operation,"value":value,"expires_on":expires_on,**({"movement_mode":movement_mode} if movement_mode is not None else {})})
         return mid
 
     def _heal(self, target: ActorState, amount: int, source_id: str, source_actor_id: str | None,
@@ -4078,7 +4466,7 @@ class Gate2Engine:
                        *, original_amount:int|None=None, offer_cap:int|None=None,
                        expires:str|None=None) -> None:
         # ``expires`` is the source effect's persisted exact-turn deadline
-        # (combat/ext/temp_hp_grants.py ``deadline_name``), recorded on the grant receipt so a later
+        # (combat/temp_hp_terms.py ``deadline_name``), recorded on the grant receipt so a later
         # reader can tell whether the granting effect is still active. Grants without a printed end
         # pass nothing and last until depleted.
         from .typed_executor import condition_rules
@@ -4103,8 +4491,7 @@ class Gate2Engine:
 
     def _start_concentration(self,actor:ActorState,source_id:str) -> None:
         # Several at once by Cultivation Level (owner 2026-09-29, combat/concentration.py): one more at the limit ends the one
-        # held longest; the current one is held, not ended. The same technique again takes one more slot like any other
-        # (owner ruling 2026-09-29: "they can hold any number of the same spells as long as they arent the same stacking buff").
+        # held longest; the current one is held, not ended. The same technique again takes one more slot like any other.
         from . import concentration
         if actor.concentration is not None:
             limit=concentration.limit(self,actor)
@@ -4137,10 +4524,7 @@ class Gate2Engine:
     def _concentration_check(self,actor:ActorState,hp_damage:int, *, source_actor_id=None, damage_source_id=None,
                              owed_sequence: int | None = None) -> None:
         dc=max(10,hp_damage//2)
-        from . import ext
         from . import concentration  # Advantage/Disadvantage on Concentration saves (owner 2026-09-29, Breath Seal ...)
-        support_sources = concentration.support_sources(self, actor)
-        outcome_receipt = {}
         mode_sources = []
         # owed_sequence: the save was already due when this damage landed (combat/attached_concentration.py);
         # a one-use mode applied after that moment belongs to the following save.
@@ -4153,38 +4537,16 @@ class Gate2Engine:
                                                                  owed_sequence=owed_sequence,
                                                                  damage_packet=damage_packet)
         roll=self._roll_save(actor,"CON",dc,SYSTEM_CONCENTRATION,
-                            outcome_receipt=outcome_receipt,
                             roll_context={"source_actor_id": source_actor_id, "damage_source_id": damage_source_id,
                                           "save_modes": sorted(modes), 'additional_bonus': support_bonus,
                                           'mode_sources': mode_sources})
         # Native Concentration consumes the same explicit result override as typed saves.
         from .paid_relocation import preserve_pending
         preserve_pending(self, "_typed_roll_outcome")
-        outcome = (getattr(self, "_typed_roll_outcome", None) or {}).pop(actor.entity_id, None)
+        outcome = self._typed_roll_outcome.pop(actor.entity_id, None)
         failed = outcome == "failure" if outcome in ("success", "failure") else roll.total < dc
-        # Forced native outcomes can raise the returned total to the DC. The
-        # pre-outcome receipt, rather than that adjusted total, tells us whether
-        # the earlier support actually maintained Concentration.
-        if not failed and outcome_receipt.get("total_before_outcome", roll.total) < dc:
-            support_sources = []
         if failed:
-            if actor.concentration is not None and ext.has("concentration_save_failed"):
-                # Rescue seam: one strict owner may keep this concentration (it must
-                # record and later end what it kept); no owner keeps the old ending.
-                answers = ext.run_strict("concentration_save_failed", self, actor, roll, dc,
-                                         {"source_actor_id": source_actor_id, "damage_source_id": damage_source_id,
-                                          "started_sequence": actor.concentration.started_sequence,
-                                          "source_definition_id": actor.concentration.source_definition_id})
-                if answers:
-                    if answers != ["MAINTAIN"]:
-                        raise ValueError("one concentration_save_failed plugin may answer MAINTAIN")
-                    # These proposals helped the failed roll, not the accepted
-                    # rescue. Until a rescuer supplies final attribution, keep
-                    # its provider unknown rather than credit an earlier bonus.
-                    ext.run_strict("concentration_save_resolved", self, actor, roll, dc, True, [])
-                    return
             self._end_concentration(actor,"FAILED_DAMAGE_CHECK")
-        ext.run_strict("concentration_save_resolved", self, actor, roll, dc, not failed, support_sources)
 
     def _resolve_zone_triggers(self,actor:ActorState,*,checkpoint:str) -> None:
         with self.victory_deferred():
@@ -4197,7 +4559,7 @@ class Gate2Engine:
                     elif checkpoint=="AT_TURN_START" and zone.trigger_profile.get("kind")=="SEA_RISEN":self._resolve_zone_effect(zone,actor,checkpoint=checkpoint)
 
     def _resolve_zone_entry_triggers(self,actor:ActorState) -> None:
-        from .ext.damage_delivery import AREA, delivering
+        from .damage_context import AREA, delivering
 
         with self.victory_deferred():
             for zone in sorted(self.state.zones.values(),key=lambda z:z.zone_id):
@@ -4232,7 +4594,7 @@ class Gate2Engine:
             save=self._roll_save(target,"CON",15,zone.source_definition_id)
             dmg=self.roller.roll(ACTIONS[zone.source_definition_id].damage,actor_id=owner.entity_id,reason=f"ZONE_DAMAGE:{zone.zone_id}");self._record_roll(dmg)
             amount=dmg.total if save.total<15 else dmg.total//2
-            from .ext.damage_delivery import AREA, delivering
+            from .damage_context import AREA, delivering
 
             # Appearing under a creature is the placing cast's own damage.
             delivery = (nullcontext() if checkpoint == "ON_APPEAR" else
@@ -4307,11 +4669,7 @@ class Gate2Engine:
     # Atomic mutation helpers and invariants
     # ------------------------------------------------------------------
     def _spend_costs(self,actor:ActorState,costs:Iterable[tuple[str,int]],source_id:str) -> None:
-        from .alternative_payments import options, pay
         quoted = self.effective_costs(actor, source_id, costs)
-        if options(self, actor, source_id, quoted):
-            pay(self, actor, source_id, quoted, getattr(self, '_active_intent', None))
-            return
         for rid,amount in quoted:self._spend_resource(actor,rid,amount,source_id)
 
     def effective_costs(self, actor, source_id, listed_costs, *, reduced_costs=None):
@@ -4322,11 +4680,6 @@ class Gate2Engine:
     def _spend_resource(self,actor:ActorState,resource_id:str,amount:int,source_id:str) -> None:
         current=actor.resources.get(resource_id)
         if current is None or amount<0 or current<amount:raise error("GATE2_RESOURCE_UNDERFLOW",f"{actor.display_name} cannot spend {amount} {resource_id}.",phase="RESOLUTION",subsystem="RESOURCE",entity_id=actor.entity_id,source_definition=source_id,recommended_action="Choose a legal candidate with an affordable cost.",recovery=RecoveryDisposition.RETRY)
-        from . import ext
-        reductions = ext.run_strict("resource_spend_reduction", self, actor, resource_id, amount, source_id)
-        if any(type(value) is not int or value < 0 for value in reductions):
-            raise ValueError("resource_spend_reduction must return a nonnegative integer or None")
-        amount = max(0, amount - max(reductions, default=0))
         actor.resources[resource_id]=current-amount
         retention_key = 'resource_round_retained_excess:' + resource_id
         if retention_key in actor.turn_flags:
@@ -4372,13 +4725,9 @@ class Gate2Engine:
     def _gain_resource(self,actor:ActorState,resource_id:str,amount:int,source_id:str,*,cost_source_id:str|None=None) -> None:
         current=actor.resources.get(resource_id);maximum=actor.resource_maximums.get(resource_id)
         if current is None or maximum is None or amount<0:raise ValueError("unknown resource")
-        from . import ext
         from .typed_executor import CP_POOLS, condition_rules
-        allowed = ext.run_strict("resource_gain_allowed", self, actor, resource_id, amount, source_id) if ext.has("resource_gain_allowed") else []
-        if any(type(answer) is not bool for answer in allowed):
-            raise ValueError("resource_gain_allowed must return None or bool")
         blocked_cp = amount > 0 and resource_id in CP_POOLS and any(row.get("no_cp_regain") for row in condition_rules(actor))
-        if blocked_cp or False in allowed:
+        if blocked_cp:
             from .resource_labels import resource_name
             self._append_event("GM_RIDER", source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
                                payload={"automated": True, "rider": f"{actor.display_name} cannot regain {resource_name(resource_id)} right now: {amount} not regained."})
@@ -4418,18 +4767,17 @@ class Gate2Engine:
                                'initial_damage_excess': initial_damage_excess} if fresh_conscious else {})})
 
     def _defeat(self,target:ActorState,source_id:str, *, final: bool = False, initial_damage_excess: int | None = None) -> None:
-        from . import ext
         if not final and target.current_hp == 0 and target.life_state is None:
-            answers = ext.run_strict("zero_hp", self, target, source_id, self._active_intent)
-            if not answers:
-                answers = ext.run_strict("zero_hp_default", self, target, source_id, self._active_intent)
-            if answers:
-                if len(answers) != 1 or answers[0] not in {"DYING", "STABLE", "CONSCIOUS"}:
-                    raise ValueError("one zero_hp plugin must choose DYING, STABLE or CONSCIOUS")
-                self._set_life_state(target, answers[0], source_id, initial_damage_excess=initial_damage_excess)
+            # The fight's 0-HP rule (combat/life_state.py) may keep the creature dying, stable or conscious.
+            from .life_state import zero_hp
+            answer = zero_hp(self, target, source_id, self._active_intent)
+            if answer is not None:
+                if answer not in {"DYING", "STABLE", "CONSCIOUS"}:
+                    raise ValueError("the zero_hp rule must choose DYING, STABLE or CONSCIOUS")
+                self._set_life_state(target, answer, source_id, initial_damage_excess=initial_damage_excess)
                 return
         if not final and target.life_state is not None:
-            return  # further 0-HP damage is evented; the plugin owns death/failure rules
+            return  # further 0-HP damage is evented; the life-state rule owns death/failure rules
         target.life_state = None
         target.current_hp=0;target.active=False;target.action_available=False;target.bonus_action_available=False;target.reaction_available=False;target.movement_remaining_ft=0
         self._end_concentration(target,"ENTITY_DEFEATED")
@@ -4491,10 +4839,12 @@ class Gate2Engine:
         self._seal_match(kind, winning_team_id, reason)
 
     def _seal_match(self,kind:TerminalKind,winning_team_id:str|None,reason:str) -> None:
-        # General scene lifecycle seam. Providers end only their explicitly
-        # scene-bound effects before MATCH_ENDED, keeping that event terminal.
-        from . import ext
-        ext.run_strict("scene_end", self)
+        # Scene-bound object expressions and conditions end before MATCH_ENDED,
+        # keeping that event terminal.
+        from . import object_rules
+        from . import source_authority
+        object_rules.scene_expiry(self)
+        source_authority.scene_conditions_end(self)
         # A sealed match has no open decision.
         self.state.pending_resolution = None
         terminal=TerminalResult(kind=kind,winning_team_id=winning_team_id,reason=reason,event_sequence=self.state.event_sequence+1)
@@ -4502,7 +4852,6 @@ class Gate2Engine:
         self._append_event("MATCH_ENDED",SYSTEM_VICTORY,payload=terminal.model_dump(mode="json"))
 
     def _assert_invariants(self) -> None:
-        from . import ext
         occupied: set[tuple[int, int, int]] = set()
         occupants = []
         for actor in self.state.actors.values():
@@ -4519,21 +4868,16 @@ class Gate2Engine:
                 actor_cells = set(self._actor_volume(actor))
                 if not actor_cells:
                     raise ValueError("empty footprint invariant")
-                from .opening_passage import legal_transit_position
-                temporary_transit = legal_transit_position(self, actor)
+                temporary_transit = False
                 if not temporary_transit and not self.grid.volume_legal(actor.position, footprint=self._footprint(actor)):
-                    from .terrain_materials import profiles, placement_legal
-                    if not any(placement_legal(self, actor, actor.position, row['mode'])
-                               for row in profiles(self, actor)):
-                        raise ValueError("footprint position invariant")
+                    raise ValueError("footprint position invariant")
                 if occupied & actor_cells:
                     for other in occupants:
                         if not set(self._actor_volume(other)) & actor_cells:
                             continue
                         pair = self._shared_occupancy_pair(actor.entity_id, other.entity_id)
-                        general_share = any(reply is True for reply in ext.run_strict('shared_space', self, actor, other))
-                        if pair is None or (not general_share and not set(self._actor_volume(pair[0])) <= set(self._actor_volume(pair[1]))):
-                            if not temporary_transit and not legal_transit_position(self, other):
+                        if pair is None or not set(self._actor_volume(pair[0])) <= set(self._actor_volume(pair[1])):
+                            if not temporary_transit:
                                 raise ValueError("occupied footprint invariant")
                 occupied.update(actor_cells)
                 occupants.append(actor)
@@ -4570,8 +4914,11 @@ class Gate2Engine:
             yield
         finally:
             self._d20_scopes = previous
-            from . import ext
-            ext.run("roll_context_end", self, frame)
+            # Release the roll's transient save adjustments and native attack declaration, even on a pause.
+            from .attack_provenance import end_native_declaration
+            from .d20_rewrite import clear_save_scratch
+            clear_save_scratch(self, frame)
+            end_native_declaration(self, frame)
 
     def d20_context(self, roll=None):
         """Read-only context for the current d20; unknown metadata stays None."""
@@ -4605,7 +4952,7 @@ class Gate2Engine:
         # enclosing active action when a reaction interrupted it.
         keys = ("kind", "actor_id", "target_id", "ability", "skill", "dc", "ac", "source_id",
                 "source_actor_id", "damage_source_id", "attack_index", "triggering_action_id",
-                "triggering_actor_id", "include_stored_save_bonuses")
+                "triggering_actor_id", "include_stored_save_bonuses", "save_damage_at_stake")
         result = {key: frame.get(key) for key in keys}
         if frame.get("check_kind") is not None:
             result["check_kind"] = frame["check_kind"]
@@ -4660,20 +5007,17 @@ class Gate2Engine:
         return cover, target.armor_class + cover + self._ac_modifier(target)
 
     def _attack_checkpoint(self, actor, target, source_id, intent, attack_index=1, context=None):
-        from . import ext
-        if not ext.has("before_attack"):
-            return []
-        return ext.run_strict("before_attack", self, actor, target, intent,
-                              {**(context or {}), "actor_id": actor.entity_id, "target_id": target.entity_id,
-                               "source_id": source_id, "attack_index": attack_index})
-
-    def _dex_checkpoint(self, target, ability, dc, source_id, context=None):
-        from . import ext
-        if ability != "DEX" or not ext.has("before_dex_save"):
-            return []
-        return ext.run_strict("before_dex_save", self, target, self._active_intent,
-                              {**(context or {}), "target_id": target.entity_id,
-                               "source_id": source_id, "ability": ability, "dc": dc})
+        """Before an attack roll: a charmed attacker's failed declaration, Guard Broken's record of the attack and the
+        weapon-roll penalty's Disadvantage. Every rule answers; the replies that are not None are returned."""
+        from . import penalty_instances
+        from . import relations
+        from . import armour
+        context = {**(context or {}), "actor_id": actor.entity_id, "target_id": target.entity_id,
+                   "source_id": source_id, "attack_index": attack_index}
+        replies = (relations.declare(self, actor, target, intent, context),
+                   armour.note_attack(self, actor, target, intent, context),
+                   penalty_instances.penalty_mode(self, actor, target, intent, context))
+        return [reply for reply in replies if reply is not None]
 
     def roll_check(self, *, modifier: int, actor_id: str, reason: str,
                    ability: str = "", skill: str | None = None, modes=(),
@@ -4687,7 +5031,7 @@ class Gate2Engine:
         Record the returned roll and outcome in the caller's existing event shape.
         """
         from .typed_executor import check_modes
-        from .ext.ability_source import combine_modes
+        from .source_expressions import combine_modes
 
         actor = self.state.actors[actor_id]
         with self.d20_scope({'kind': 'check', 'actor_id': actor_id, 'reason': reason,
@@ -4717,14 +5061,14 @@ class Gate2Engine:
         attack query; objects supply no incoming creature rules. Querying never
         consumes an allowance; an actual d20 draw uses the shared checkpoint.
         """
-        from .ext.ability_source import combine_modes
+        from .source_expressions import combine_modes
         sources = set(modes)
         from .roll_reasons import ExplainedMode, source, condition_source
         receipts = [source(self, m, effect='Attack-specific effect') for m in modes if m in {'ADVANTAGE', 'DISADVANTAGE'}]
         if target is not None:
             self._attack_mode(actor, target, contributions=sources, reasons=receipts)
         else:
-            from .ext.standard_conditions import roll_rules
+            from .condition_requirements import roll_rules
             for condition, row in roll_rules(self, actor, with_sources=True):
                 mode = row.get('attacks_have')
                 sources.add(mode)
@@ -4744,15 +5088,26 @@ class Gate2Engine:
         reply. Both produce a receipt, so every independent grant stays listed
         on the roll (review 2026-10-16 finding 3; review F9RSC finding 1).
         """
-        from . import ext
+        from .zones import conditional_concentration
+        from .path_numbers import native_passive_save_mode
+        from .save_adjustments import native_advantage
         from .roll_reasons import source
-        supplied = ext.run_strict('save_mode', self, target, ability, dc, source_id, context)
+        # Conditional Concentration Disadvantage, retained hazard-scope Advantage, then named-condition grants.
+        supplied = [mode for mode in (conditional_concentration(self, target, ability, dc, source_id, context),
+                                      native_passive_save_mode(self, target, ability, dc, source_id, context))
+                    if mode is not None]
         bonus = 0
-        for grant in ext.run_checkpoint('save_mode_contributions', self, target, ability, dc, source_id, context):
+        try:
+            grant = native_advantage(self, target, ability, dc, source_id, context)
+        except CheckpointError:
+            raise
+        except Exception as exc:  # a failed paid grant rolls its save back (was a checkpoint hook)
+            raise CheckpointError(f'save_mode_contributions: {exc}') from exc
+        if grant is not None:
             if (not isinstance(grant, dict) or set(grant) != {'bonus', 'modes'}
                     or type(grant['bonus']) is not int or not isinstance(grant['modes'], (list, tuple))
                     or any(mode not in ('ADVANTAGE', 'DISADVANTAGE') for mode in grant['modes'])):
-                raise ext.CheckpointError('Save mode contributions require integer bonus and explicit modes')
+                raise CheckpointError('Save mode contributions require integer bonus and explicit modes')
             bonus += grant['bonus']
             supplied.extend(grant['modes'])
         modes = set()
@@ -4790,8 +5145,8 @@ class Gate2Engine:
         continuity save), nor create an extra save event. Matching next-save
         mode grants are consumed once; numeric support values are not spent.
         """
-        from .ext.standard_conditions import roll_rules
-        from .ext.ability_source import combine_modes
+        from .condition_requirements import roll_rules
+        from .source_expressions import combine_modes
         sources = set(modes)
         from .roll_reasons import ExplainedMode, source, condition_source, unique_sources
         receipts = [source(self, m, effect='Save-specific effect') for m in modes if m in {'ADVANTAGE', 'DISADVANTAGE'}]
@@ -4811,7 +5166,7 @@ class Gate2Engine:
         return ExplainedMode(combine_modes(sources), unique_sources([r for r in receipts if r] + supplied_receipts))
 
     def _roll_save(self,target:ActorState,ability:str,dc:int,source_id:str,extra_mode:str|None=None,
-                   *, checkpoint_context=None, target_check=None, roll_context=None,
+                   *, checkpoint_context=None, roll_context=None,
                    outcome_receipt=None, receipt_source_id: str | None = None,
                    defer_save_settlement: bool = False) -> RollRecord | None:
         """Resolve a native save; an optional caller-owned outcome_receipt gets
@@ -4835,11 +5190,6 @@ class Gate2Engine:
                              "source_actor_id": source_actor_id}):
             from .roll_reasons import remember
             remember(self, (roll_context or {}).get('mode_sources', ()))
-            checkpoint_results = self._dex_checkpoint(target, ability, dc, source_id, checkpoint_context)
-            if checkpoint_results and target_check is not None and not target_check():
-                self._append_event("GM_RIDER", source_id, target_ids=(target.entity_id,),
-                                   payload={"rider": "The defender left the effect before the Dexterity save; it is no longer affected."})
-                return None
             contributed_modes = set((roll_context or {}).get('save_modes') or [])
             if extra_mode in {"ADVANTAGE","DISADVANTAGE"}:
                 contributed_modes.add(extra_mode)
@@ -4848,7 +5198,7 @@ class Gate2Engine:
                 contributed_modes.add('ADVANTAGE')
             from .typed_executor import condition_rules
             auto_fail=False
-            from .ext.standard_conditions import roll_rules
+            from .condition_requirements import roll_rules
             for condition, row in roll_rules(self, target, with_sources=True):
                 typed_mode=(row.get("save_mode") or {}).get(ability)
                 if typed_mode in {'ADVANTAGE', 'DISADVANTAGE'}:
@@ -4856,13 +5206,9 @@ class Gate2Engine:
                     from .roll_reasons import remember, condition_source
                     remember(self, [condition_source(self, target, row, typed_mode, f'{ability} saving throw', condition=condition)])
                 if typed_mode=="AUTO_FAIL":auto_fail=True
-            from . import ext
-            checkpoint_modes = {r.get('mode') for r in checkpoint_results if isinstance(r, dict)
-                                and r.get('mode') in {'ADVANTAGE', 'DISADVANTAGE'}}
-            mode_context = {**self.d20_context(), 'save_modes': sorted(contributed_modes | checkpoint_modes)}
+            mode_context = {**self.d20_context(), 'save_modes': sorted(contributed_modes)}
             supplied_modes, source_bonus, supplied_receipts = self._save_mode_contributions(target, ability, dc, source_id, mode_context)
             contributed_modes.update(supplied_modes)
-            contributed_modes.update(checkpoint_modes)
             if any(ability.upper() in (row.get('no_save_advantage') or []) for row in condition_rules(target)):
                 contributed_modes.discard('ADVANTAGE')
             mode = next(iter(contributed_modes)) if len(contributed_modes) == 1 else 'NORMAL'
@@ -4879,15 +5225,25 @@ class Gate2Engine:
                                                    if r['kind'].upper() in contributed_modes]
             self._d20_scopes[-1]['mode_sources'] = [r for r in self._d20_scopes[-1].get('mode_sources', ())
                                                    if r['kind'].upper() in contributed_modes]
-            bonuses = ext.run_strict('save_bonus', self, target, ability, dc, source_id, self._active_intent) if ext.has('save_bonus') else []
-            if any(type(bonus) is not int for bonus in bonuses):
+            # Save-bonus statuses on repeat/legacy saves (the typed route already applies them).
+            from .save_adjustments import native_save_bonus
+            status_bonus = native_save_bonus(self, target, ability, dc, source_id, self._active_intent) or 0
+            if type(status_bonus) is not int:
                 raise ValueError('save_bonus must return None or an integer')
-            from .save_context import bonus_details
-            detailed_bonus, contributions = bonus_details(self, target, ability, dc, source_id, self._active_intent)
+            # Spatial cover on a Dexterity save: the printed cover rule, applied once here from this save's frozen
+            # origin (spatial_context in roll_context). Unknown origins and other abilities get none.
+            save_scope = self.d20_context() or {}
+            origins = save_scope.get('effect_origin_cells') or []
+            contributions = {}
+            if ability == 'DEX' and save_scope.get('effect_origin_kind', 'unknown') != 'unknown' and origins:
+                cover = self.cover_from(origins, save_scope.get('source_actor_id'), target)['bonus']
+                if cover:
+                    contributions['cover'] = cover
+            detailed_bonus = sum(contributions.values())
             additional_bonus = (roll_context or {}).get('additional_bonus', 0)
             if type(additional_bonus) is not int:
                 raise ValueError('Save additional_bonus must be an integer')
-            modifier = target.saving_throws.get(ability, 0) + sum(bonuses) + detailed_bonus + source_bonus + additional_bonus
+            modifier = target.saving_throws.get(ability, 0) + status_bonus + detailed_bonus + source_bonus + additional_bonus
             roll=self.roller.d20(modifier=modifier,actor_id=target.entity_id,reason=f"SAVE:{source_id}:{ability}",mode=mode)
             if auto_fail:
                 roll=roll.model_copy(update={"total":-1})
@@ -4904,18 +5260,14 @@ class Gate2Engine:
                         roll = roll.model_copy(update={"modifier":roll.modifier + 3, "total":roll.total + 3})
                         true_name_used = True
                         self._append_event("REACTION_RESOLVED", "action:ling_qi.true_name_witness", actor_id=LING, target_ids=(LING,), payload={"checkpoint":"SAVE_RESULT_BEFORE_DECLARED","bonus":3,"source_save":source_id})
-            from .save_adjustments import adjust
-            adjustment_context = {**self.d20_context(), 'automatic_failure': auto_fail}
-            roll = adjust(self, target, ability, dc, roll, source_id, context=adjustment_context, phase='before_outcome')
             if target.entity_id in getattr(self, "typed_actor_ids", set()):
                 from .typed_reactions import on_save
                 roll = on_save(self, target, ability, dc, roll, source_id)
-            roll = adjust(self, target, ability, dc, roll, source_id, context=adjustment_context, phase='after_failure')
             outcome_details = {}
-            outcomes = ext.run_strict("save_result_outcome", self, target, ability, dc, roll, source_id, self._active_intent)
-            if len(outcomes) > 1:
-                raise ValueError("one provider must own a forced save outcome")
-            for outcome in outcomes:
+            # A forced outcome staged for exactly this d20 (combat/ext/d20_rewrite.py).
+            from .d20_rewrite import native_forced_save
+            outcome = native_forced_save(self, target, ability, dc, roll, source_id, self._active_intent)
+            if outcome is not None:
                 if (not isinstance(outcome, dict) or outcome.get("outcome") not in {"success", "failure"}
                         or not isinstance(outcome.get("source_id"), str) or not outcome["source_id"]):
                     raise ValueError("save_result_outcome requires outcome and source_id")
@@ -4926,17 +5278,12 @@ class Gate2Engine:
                 # Numeric legacy consumers receive the declared outcome too;
                 # the original draw remains in the recorded roll/rewrite receipt.
                 roll = roll.model_copy(update={"total": effective, "modifier": roll.modifier + delta})
-            from .result_rolls import apply_bonus
-            settled = (getattr(self, "_typed_roll_outcome", None) or {}).get(target.entity_id)
+            settled = self._typed_roll_outcome.get(target.entity_id)
             failed = settled == "failure" if settled in ("success", "failure") else roll.total < dc
-            if not defer_save_settlement:
-                roll = apply_bonus(self, roll, source_id, "settled_save_roll_bonus",
-                                   target, ability, dc, roll, source_id, self._active_intent, failed,
-                                   self.state.actors.get(self.d20_context().get("source_actor_id")))
             if outcome_receipt is not None:
                 outcome_receipt.update({"total_before_outcome": roll.total, **outcome_details})
-            self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"success":((getattr(self, "_typed_roll_outcome", None) or {}).get(target.entity_id) == "success"
-                if (getattr(self, "_typed_roll_outcome", None) or {}).get(target.entity_id) in ("success", "failure") else roll.total>=dc),"true_name_witness":true_name_used,
+            self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"
+                if self._typed_roll_outcome.get(target.entity_id) in ("success", "failure") else roll.total>=dc),"true_name_witness":true_name_used,
                 **({'save_bonus_contributions': contributions} if contributions else {}), **outcome_details,
                 **({'original_save_source_id': source_id} if receipt_source_id else {})})
             if ability == "DEX" and charge is not None:
@@ -4944,10 +5291,10 @@ class Gate2Engine:
             return roll
 
     def _attack_mode(self,actor:ActorState,target:ActorState, *, removed=None, provenance=None, contributions=None, masked=None, chosen_modes=(), ranged=None, reasons=None) -> str:
+        from . import attack_modes
         from .typed_executor import condition_rules
         from .target_knowledge import can_see
         masked = masked or {}
-        from . import attack_modes
         removed = attack_modes.removed(self, actor, target) if removed is None else removed
         provenance = provenance or {}
         actor_modes = [m for mid, m in self._event_items(actor.modifiers) if provenance.get(mid) not in removed]
@@ -4962,9 +5309,15 @@ class Gate2Engine:
                     continue
                 if modifier.target_field == 'attack_mode_vs' and value.partition(':')[2] != target.entity_id:
                     continue
-                receipts.append(source(self, value.partition(':')[0],
-                    effect=effect_name(self, modifier.source_definition_id), owner=holder,
-                    why='attacks against this target' if holder is target else 'your attack roll'))
+                stated = provenance.get(modifier.modifier_id)
+                if isinstance(stated, tuple) and len(stated) == 3 and all(isinstance(part, str) for part in stated):
+                    # Attributed strike contribution from typed_executor: (effect, owner, why).
+                    receipts.append(source(self, value.partition(':')[0],
+                        effect=stated[0], owner=stated[1], why=stated[2]))
+                else:
+                    receipts.append(source(self, value.partition(':')[0],
+                        effect=effect_name(self, modifier.source_definition_id), owner=holder,
+                        why='attacks against this target' if holder is target else 'your attack roll'))
         disadvantage=any(m.target_field=="attack_mode" and m.value=="DISADVANTAGE" and not m.consumed for m in actor_modes)
         advantage=any(m.target_field=="incoming_attack_mode" and m.value=="ADVANTAGE" and not m.consumed for m in target_modes)
         advantage=advantage or any(m.target_field=="attack_mode" and m.value=="ADVANTAGE" and not m.consumed for m in actor_modes)
@@ -5018,41 +5371,9 @@ class Gate2Engine:
                 else 'the target cannot see the attacker' if mode == 'ADVANTAGE' else 'the attack path imposes this mode'))
 # Main's source-independent, pure mode contributions and the chosen typed
         # modes compose before cancellation.
-        modes = attack_modes.contributed(self, actor, target)
-        advantage = advantage or "ADVANTAGE" in modes
-        disadvantage = disadvantage or "DISADVANTAGE" in modes
         advantage = advantage or "ADVANTAGE" in chosen_modes
         disadvantage = disadvantage or "DISADVANTAGE" in chosen_modes
-        # The branch's singular attack_mode_contribution seam is a separate
-        # documented hook, so its providers still contribute here. Both sets
-        # compose before the removal pass below. A provider may return a bare
-        # mode string or an explicitly attributed dict reply (mode plus effect
-        # and why strings, mirroring geometry replies); attribution keeps
-        # independent same-kind effects individually visible, and a bare reply
-        # still records the shared generic receipt so removing the named source
-        # cannot leave the roll's penalty unexplained (review 2026-10-16
-        # finding 3).
-        bare_contributes = set()
-        from . import ext
         from .roll_reasons import source as mode_source
-        for reply in ext.run_strict("attack_mode_contribution", self, actor, target):
-            if isinstance(reply, dict) and reply.get('mode') in {"ADVANTAGE", "DISADVANTAGE"} and not reply.get('cause'):
-                # A bare dict reply is an unattributed contribution, not a
-                # geometry token; only a cause-bearing reply goes through the
-                # strict typed-contribution gate.
-                contribution = (reply['mode'], "")
-            else:
-                contribution = attack_modes.typed_contribution(reply)
-            if not contribution:
-                raise ValueError("attack_mode_contribution requires a roll mode or an attributed dict reply")
-            mode, _cause = contribution
-            advantage = advantage or mode == "ADVANTAGE"
-            disadvantage = disadvantage or mode == "DISADVANTAGE"
-            if isinstance(reply, dict) and isinstance(reply.get('effect'), str) and isinstance(reply.get('why'), str):
-                receipts.append(mode_source(self, mode, effect=reply['effect'],
-                                            owner=reply.get('owner'), why=reply['why']))
-            else:
-                bare_contributes.add(mode)
         if "ADVANTAGE" in removed:advantage=False
         receipts = [r for r in receipts if r and not (r['kind'] == 'advantage' and 'ADVANTAGE' in removed)]
         # Chosen and bare contributions each stay stated: unique_sources
@@ -5063,7 +5384,7 @@ class Gate2Engine:
                         for m in chosen_modes)
         known = {r['kind'].upper() for r in receipts}
         for active, mode in ((advantage, 'ADVANTAGE'), (disadvantage, 'DISADVANTAGE')):
-            if active and ((mode not in known and mode not in chosen_modes) or mode in bare_contributes):
+            if active and mode not in known and mode not in chosen_modes:
                 if not any(r['kind'].upper() == mode and r['effect'] == 'Attack-specific effect' for r in receipts):
                     receipts.append(source(self, mode, effect='Attack-specific effect',
                                            why='applies to this roll'))
@@ -5102,7 +5423,7 @@ class Gate2Engine:
         from .speed_contributions import effective_speed
         return effective_speed(self, actor)
 
-    def _base_speed(self,actor:ActorState) -> int:
+    def base_speed(self,actor:ActorState) -> int:
         if actor.life_state in ("DYING", "STABLE"):return 0
         if self._has_condition(actor,"condition:core.grappled"):return 0
         from .typed_executor import condition_rules
@@ -5131,9 +5452,6 @@ class Gate2Engine:
             return True
         if source_id is None:
             return False
-        from .alternative_payments import options
-        if options(self, actor, source_id, quoted):
-            return True
         from .action_legality import cannot_pay
         cannot_pay(self, actor, source_id, totals, alternatives_checked=True)
         return False
@@ -5200,7 +5518,7 @@ class Gate2Engine:
         All position-sensitive protection/ability queries still receive that
         deep copy; distant route edges never copy the mover's full runtime data.
         """
-        from . import ext, typed_reactions
+        from . import typed_reactions
         if (int(mover.turn_flags.get('oa_free_ft') or 0) if free_ft is None else free_ft) > 0:
             return ()
         projected = None
@@ -5235,15 +5553,31 @@ class Gate2Engine:
                 continue
             if projected is None:
                 projected = mover.model_copy(deep=True, update={'position': previous})
-            from .opportunity_protection import disengage_protects
-            if disengage_protects(self, hostile, projected):
+            if bool(projected.turn_flags.get('disengaged')):
                 continue
-            if projected.turn_flags.get('spark_step_ignore_oa_from') == hostile.entity_id or ext.any_false('opportunity_allowed', self, hostile, projected):
+            if projected.turn_flags.get('spark_step_ignore_oa_from') == hostile.entity_id or self._opportunity_refused(hostile, projected):
                 continue
             if hostile.entity_id in getattr(self, 'typed_actor_ids', set()) and not typed_reactions.wants_opportunity_attack(self, hostile, projected, ask=False):
                 continue
             eligible.append(hostile.entity_id)
         return tuple(sorted(eligible))
+
+    def _opportunity_refused(self, reactor: ActorState, mover: ActorState) -> bool:
+        """Whether an engine rule refuses this Opportunity Attack: charm, a creature-passage protection, granted
+        movement that does not provoke, a destroyed weapon, a saber passage or a creature away from the battlefield.
+        Every rule answers (as the opportunity_allowed hook did); False refuses."""
+        from . import creature_passage, item_uses, relations
+        from . import granted_movement
+        from . import typed_executor
+        from . import typed_executor as spatial_absence
+        replies = (relations.opportunity(self, reactor, mover),
+                   creature_passage.protection(self, reactor, mover),
+                   granted_movement.exempt(self, reactor, mover),
+                   item_uses.destroyed_opportunity(self, reactor, mover),
+                   typed_executor.passage_no_opportunity(self, reactor, mover),
+                   spatial_absence.opportunity(self, reactor, mover))
+        return any(reply is False for reply in replies)
+
     def _movement_reaction_exposure(self,actor:ActorState,path:tuple[Position,...],*,cache=None) -> list[str]:
         """Pure reach preview; an optional cache belongs to ONE actor/menu query."""
         exposed=[]
@@ -5262,10 +5596,9 @@ class Gate2Engine:
                     reactors.append((hostile, reach))
             cache['reactors'] = reactors
         for hostile, reach in cache['reactors']:
-            from .opportunity_protection import disengage_protects
             # Legacy exposure is a historical coarse threat estimate. Keep
             # its bytes unless the typed per-reactor protection path applies.
-            if hostile.entity_id in getattr(self, 'typed_actor_ids', set()) and disengage_protects(self, hostile, actor):
+            if hostile.entity_id in getattr(self, 'typed_actor_ids', set()) and bool(actor.turn_flags.get('disengaged')):
                 continue
             def within(position):
                 key = (hostile.entity_id, position.x, position.y, position.z)
@@ -5407,13 +5740,22 @@ class Gate2Engine:
                 if zone.active and zone.owner_id==BAI and zone.trigger_profile.get("kind")=="SEA_RISEN":
                     from .zones import remove
                     remove(self, zone, "START_OF_BAI_NEXT_TURN")
+        # Which creature's turn start a "next turn" name waits for: SELF and TARGET wait for the
+        # creature carrying the row (the holder), never the applier. SOURCE names are not here:
+        # _expire_typed_for_checkpoint below already waits for the applier alone. The named-
+        # character and end-of-turn names keep their legacy source-or-holder sweep.
+        holder_start={"START_OF_SELF_NEXT_TURN","START_OF_TARGET_NEXT_TURN"}
         tokens={
-            "START_OF_TURN":{"START_OF_SELF_NEXT_TURN","START_OF_TARGET_NEXT_TURN",f"START_OF_{'BAI' if actor_id==BAI else 'LEE' if actor_id==LEE else 'LING' if actor_id==LING else 'AN'}_NEXT_TURN"},
+            "START_OF_TURN":{f"START_OF_{'BAI' if actor_id==BAI else 'LEE' if actor_id==LEE else 'LING' if actor_id==LING else 'AN'}_NEXT_TURN"},
             "END_OF_TURN":{"END_OF_CURRENT_TURN","END_OF_TARGET_NEXT_TURN_OR_CONSUMED",f"END_OF_{'BAI' if actor_id==BAI else 'LEE' if actor_id==LEE else 'LING' if actor_id==LING else 'AN'}_NEXT_TURN"},
         }[checkpoint]
+        def due(expires_on, source_actor_id, target_id):
+            if checkpoint=="START_OF_TURN" and expires_on in holder_start:
+                return target_id==actor_id
+            return expires_on in tokens and (source_actor_id==actor_id or target_id==actor_id or expires_on=="END_OF_CURRENT_TURN")
         for _, target in self._actor_event_items():
             for iid,c in self._event_items(target.conditions):
-                if c.expires_on in tokens and (c.source_actor_id==actor_id or target.entity_id==actor_id or c.expires_on=="END_OF_CURRENT_TURN"):
+                if due(c.expires_on, c.source_actor_id, target.entity_id):
                     def expire_resource():
                         if c.condition_id=="condition:ling_qi.mirror_trace_window":
                             before=target.resources.get("resource:ling_qi.mirror_trace",0);target.resources["resource:ling_qi.mirror_trace"]=0
@@ -5425,68 +5767,22 @@ class Gate2Engine:
                         payload={"instance_id":iid,"condition_id":c.condition_id,"checkpoint":checkpoint},
                         expected=c, expiring=True, before_event=expire_resource)
             for mid,m in self._event_items(target.modifiers):
-                if m.expires_on in tokens and (m.source_actor_id==actor_id or target.entity_id==actor_id or m.expires_on=="END_OF_CURRENT_TURN"):
+                if due(m.expires_on, m.source_actor_id, target.entity_id):
                     self._remove_modifier_instance(target, mid, SYSTEM_EXPIRATION, actor_id=actor_id,
                         payload={"modifier_id":mid,"checkpoint":checkpoint}, expected=m, expiring=True)
         self._expire_typed_for_checkpoint(checkpoint, actor_id, nominal=nominal)
-
-    def _originating_save_classification(self, action: Any, condition_id: str) -> tuple[str | None, tuple[str, ...]]:
-        """The Aspect and printed save categories of the save that put this condition on its holder.
-
-        A native repeat save re-rolls a condition the engine already knows the
-        source of, so the resolution republishes the classification the initial
-        save published to plug-ins: the originating action's ``typed.sphere`` and
-        the ``category:<tag>`` names its own save row printed. Both are read from
-        the reviewed row, so any Aspect's talent is classified the same way and
-        no ability is named here. A condition no save produced (a direct
-        application, an effect without printed categories) reports no Aspect and
-        no categories, which leaves such repeats exactly as they were. An ongoing
-        condition counts like a condition, as in typed_save_modifiers.
-        """
-        typed = ((getattr(action, "parameters", None) or {}).get("typed") or {})
-        wanted = str(condition_id or "").rsplit(':', 1)[-1].rsplit('.', 1)[-1]
-
-        def rows(row: Any) -> Any:
-            """This row and every row nested under its outcome branches."""
-            yield row
-            for key in ("on_fail", "on_success", "effects"):
-                nested = row.get(key) if isinstance(row, dict) else None
-                if isinstance(nested, list):
-                    for child in nested:
-                        yield from rows(child)
-
-        categories: list[str] = []
-        for effect in typed.get("effects") or ():
-            if not isinstance(effect, dict) or effect.get("type") != "save":
-                continue
-            if not any(isinstance(r, dict) and r.get("type") in {"condition", "ongoing"}
-                       and str(r.get("condition") or "") == wanted for r in rows(effect)):
-                continue  # a save whose failing branch never put this condition here
-            for tag in effect.get("save_categories") or ():
-                if isinstance(tag, str) and tag and "category:" + tag not in categories:
-                    categories.append("category:" + tag)
-        return typed.get("sphere"), tuple(categories)
 
     def resolve_repeat_save(self, holder: ActorState, iid: str, c: Any, repeat: dict[str, Any], checkpoint: str, *,
                             extra_mode: str | None = None, roll_source: str | None = None) -> None:
         """Resolve a condition's turn- or event-triggered repeat save.
 
-        Public delivery seam for plug-ins: pass the exact held instance and
-        its original ability/DC, plus a descriptive trigger checkpoint. The
-        same final-outcome hooks apply regardless of what triggered the save;
-        no subscriber needs to infer success from a preliminary SAVE_ROLLED.
-        Optional extra_mode and roll_source let an external repeat grant apply
-        its printed roll mode and identify the grant in the log. Original effect
-        ownership, classifications and successful-save consequences are retained.
-
-        repeat_save_scope(engine, resolution) context managers wrap the roll and
-        the exact-instance removal, so deferred plug-in results run after it and
-        unwind on pauses/errors. repeat_save_failed(engine, resolution) may
-        answer "SUCCESS" once; the failed die is kept and the removal records
-        settled_by. With no subscriber this is the historical roll and removal.
+        Public delivery seam: pass the exact held instance and its original
+        ability/DC, plus a descriptive trigger checkpoint. Optional extra_mode
+        and roll_source let an external repeat grant apply its printed roll mode
+        and identify the grant in the log. Save-bonus statuses apply to the roll
+        (combat/save_adjustments.py); a success removes the exact instance.
         """
-        from contextlib import ExitStack
-        from . import ext
+        from .save_adjustments import native_repeat_scope
         dc = int(repeat.get("dc") or 10)
         named = [c.condition_id.rsplit(':', 1)[-1].rsplit('.', 1)[-1]]
         # Serialized consequence tags belong to this exact condition's repeat,
@@ -5495,48 +5791,25 @@ class Gate2Engine:
         if not isinstance(tags, (list, tuple)) or any(not isinstance(tag, str) for tag in tags):
             raise ValueError('repeat_save.named must be a list of consequence tags')
         named = list(dict.fromkeys([*named, *tags]))
-        # The originating action's own classification, so a repeat is dispatched on the same
-        # sphere and printed save categories the initial save published (see the helper).
-        source_sphere, source_categories = self._originating_save_classification(
-            self.action_catalog.get(c.source_definition_id), c.condition_id)
-        resolution = {"holder_id": holder.entity_id, "instance_id": iid, "condition_id": c.condition_id,
-                      "source_definition_id": c.source_definition_id, "source_actor_id": c.source_actor_id,
-                      "ability": str(repeat.get("ability") or "CON"), "dc": dc, "named": tuple(named),
-                      "source_sphere": source_sphere, "source_categories": source_categories,
-                      "checkpoint": checkpoint, "roll": None, "success": None, "settled_by": None}
-        with ExitStack() as scopes:
-            for scope in (ext.run_strict("repeat_save_scope", self, resolution) if ext.has("repeat_save_scope") else ()):
-                scopes.enter_context(scope)
-            roll = self._roll_save(holder, resolution["ability"], dc, c.source_definition_id,
+        with native_repeat_scope(self, {"holder_id": holder.entity_id, "source_definition_id": c.source_definition_id}):
+            roll = self._roll_save(holder, str(repeat.get("ability") or "CON"), dc, c.source_definition_id,
                                    extra_mode=extra_mode,
                                    **({'receipt_source_id': roll_source} if roll_source else {}),
                                    roll_context={'source_actor_id': c.source_actor_id, 'named': named,
                                                  'include_stored_save_bonuses': True})
-            resolution["roll"], resolution["success"] = roll, roll.total >= dc
-            if not resolution["success"] and holder.active and iid in holder.conditions and ext.has("repeat_save_failed"):
-                answers = ext.run_strict("repeat_save_failed", self, resolution)
-                if answers:
-                    if len(answers) != 1 or not isinstance(answers[0], dict) or answers[0].get("result") != "SUCCESS" \
-                            or not isinstance(answers[0].get("settled_by"), str):
-                        raise ValueError('one repeat_save_failed plugin may answer {"result": "SUCCESS", "settled_by": <source id>}')
-                    resolution["success"], resolution["settled_by"] = True, answers[0]["settled_by"]
-            if resolution["success"] and iid in holder.conditions:
+            if roll.total >= dc and iid in holder.conditions:
                 payload = {"instance_id": iid, "condition_id": c.condition_id, "checkpoint": checkpoint, "repeat_save": True}
-                if resolution["settled_by"] is not None:
-                    payload["settled_by"] = resolution["settled_by"]
                 self._remove_condition_instance(holder, iid, c.source_definition_id, actor_id=holder.entity_id,
                                                 payload=payload, expected=c)
-            # Benefits observe the final result after rewrites and condition settlement.
-            ext.run_strict("repeat_save_final", self, resolution)
 
     def _expire_typed_for_checkpoint(self,checkpoint:str,actor_id:str, *, nominal: bool = False) -> None:
-        """Typed abilities' expiry names whose turn it is (owner 2026-09-26). The tokens above end at the source's
-        *or* the holder's turn, so a Grappled put on an enemy ended with the attacker's own turn and never reached
-        the enemy's. START_OF_SOURCE_NEXT_TURN: the start of the applier's next turn. END_OF_HOLDER_NEXT_TURN: the
+        """Typed abilities' expiry names whose turn it is (owner 2026-09-26). The legacy names above still end at the
+        source's *or* the holder's turn, so a Grappled put on an enemy ended with the attacker's own turn and never
+        reached the enemy's. START_OF_SOURCE_NEXT_TURN: the start of the applier's next turn. END_OF_HOLDER_NEXT_TURN: the
         end of the affected creature's turn. STAND_UP (Prone): it stands at the start of its turn for half its speed,
         unless its speed is 0."""
-        from .ext.effect_durations import skipped_expiry_slots
-        from .ext.damage_delivery import lasting
+        from .effect_endings import skipped_expiry_slots
+        from .damage_context import lasting
         def source_turn_over(row,holder):  # Count nominal expiry slots without counting creature turns.
             token, source_id = row.expires_on, row.source_actor_id
             return checkpoint=="END_OF_TURN" and str(token or "").startswith("END_OF_SOURCE_TURN_AT:") and source_id==actor_id and \
@@ -5606,11 +5879,412 @@ class Gate2Engine:
         untouched. Absent opt-in retains the ordinary objects collection.
         """
         from .gate2_runtime_models import RuntimeObjectState
+        from .item_uses import object_record
 
-        from . import ext
-        obj = ext.transform("object_state_record", obj, self)
+        # A retired (destroyed) inventory item cannot be recreated by a stale projection.
+        replacement = object_record(obj, self)
+        if replacement is not None:
+            obj = replacement
         obj = RuntimeObjectState.model_validate(obj.model_dump(mode="json"))
         collection = self.state.map_images if (obj.component or {}).get("map_marker") == 1 else self.state.objects
         collection[obj.object_id] = obj
         self._append_event("OBJECT_UPDATED", source_id, actor_id=actor_id,
                            target_ids=(obj.object_id,), payload={**(payload or {}), "object": obj.model_dump(mode="json")})
+
+
+def receipt_flags(engine, target, source_id, source_actor_id):
+    from . import pending_damage
+    packet = pending_damage.current(engine)
+    if packet is None or not packet.source_flags:
+        return None
+    return {'source_flags': sorted(packet.source_flags)}
+
+
+# --- Temporary benefit suppression, folded from APP/combat/ext/benefit_suppression.py (ENGINLIVE5).
+from .cost_reductions import PREFIX as REDUCTION, resource
+from .source_expressions import source_label
+
+
+SUPPRESSED = "condition:typed.benefit_suppressed"
+_FIELDS = {"armor_class": "AC bonus", "armor_class_vs_melee": "AC bonus against melee", "armor_class_vs_ranged": "AC bonus against ranged",
+           "speed_ft": "Speed bonus", "damage_resistance": "Resistance", "damage_immunity": "Immunity", "condition_immunity": "condition immunity",
+           "incoming_attack_mode": "attacks against it at Disadvantage"}
+_PERMANENT = ("", None, "UNTIL_REMOVED")
+
+
+def _beneficial(modifier: Any) -> bool:
+    field, value = modifier.target_field, modifier.value
+    if field.startswith(REDUCTION):
+        return modifier.expires_on not in _PERMANENT and type(value) is int and value > 0
+    if field not in _FIELDS or modifier.expires_on in _PERMANENT:
+        return False
+    if field.startswith("armor_class") or field == "speed_ft":
+        return isinstance(value, int) and value > 0
+    if field == "incoming_attack_mode":
+        return str(value).upper() == "DISADVANTAGE"
+    return True
+
+
+def _name(modifier: Any) -> str:
+    """The plain-language name of one beneficial modifier, before "from <source>"."""
+    from .resource_labels import resource_name
+
+    field, value = modifier.target_field, modifier.value
+    if field.startswith(REDUCTION):
+        return f"cost reduction ({value} points off {resource_name(resource(field))})"
+    if field in ("damage_resistance", "damage_immunity", "condition_immunity"):
+        return f"{_FIELDS[field]} {value}"
+    return f"{_FIELDS[field]} +{value}" if isinstance(value, int) else _FIELDS[field]
+
+
+def _made_after(engine: Any, holder: Any, key: str, since: int | None) -> bool:
+    if since is None:
+        return True
+    return any((event.payload or {}).get("modifier_id") == key or (event.payload or {}).get("instance_id") == key
+               for event in engine.events[since:] if holder.entity_id in (event.target_ids or ()))
+
+
+def benefits(engine: Any, creature: Any, fields: list[str] | None = None, since: int | None = None) -> list[dict[str, str]]:
+    out = []
+    for key, modifier in creature.modifiers.items():
+        if _beneficial(modifier) and (not fields or modifier.target_field in fields) and _made_after(engine, creature, key, since):
+            name = source_label(engine, modifier.source_definition_id)
+            explanation = {"damage_resistance": "halves that damage", "damage_immunity": "prevents that damage",
+                           "condition_immunity": "prevents that condition", "speed_ft": "extra feet of movement"}.get(modifier.target_field)
+            out.append({"id": f"modifier:{key}", "label": f"{_name(modifier)} from {name}"
+                        + (f" ({explanation})" if explanation else "")})
+    if not fields:
+        for key, condition in creature.conditions.items():
+            if condition.condition_id == "condition:typed.invisible" and condition.expires_on not in _PERMANENT and _made_after(engine, creature, key, since):
+                out.append({"id": f"condition:{key}", "label": f"Invisible from {source_label(engine, condition.source_definition_id)}"})
+            elif (condition.data or {}).get('temporary_benefit') == 1 and condition.expires_on not in _PERMANENT and _made_after(engine, creature, key, since):
+                out.append({'id': f'condition:{key}', 'label': str(condition.data.get('label') or source_label(engine, condition.source_definition_id))})
+    return out
+
+
+def _take(engine: Any, holder: Any, benefit_id: str, source: str) -> tuple[str, Any] | None:
+    kind, _, key = benefit_id.partition(":")
+    if kind == "modifier" and key in holder.modifiers:
+        model = holder.modifiers.pop(key)
+        engine._append_event("MODIFIER_REMOVED", model.source_definition_id, actor_id=model.source_actor_id, target_ids=(holder.entity_id,),
+                             payload={"modifier_id": key, "reason": "SUPPRESSED", "by": source})
+        return "modifier", model
+    if kind == "condition" and key in holder.conditions:
+        model = holder.conditions[key]
+        if not engine._remove_condition_instance(holder, key, source, actor_id=model.source_actor_id,
+                payload={"condition_id": model.condition_id, "instance_id": key, "reason": "SUPPRESSED"}, expected=model):
+            return None
+        return "condition", model
+    return None
+
+
+def cancel(engine: Any, holder: Any, benefit_id: str, source: str) -> bool:
+    return _take(engine, holder, benefit_id, source) is not None
+
+
+def consume_suppressed_conditions(engine: Any, holder: Any, condition_id: str) -> int:
+    """Consume matching stored conditions; the caller owns their trigger semantics."""
+    consumed = 0
+    for held in list(holder.conditions.values()):
+        if held.condition_id != SUPPRESSED:
+            continue
+        data = held.data or {}
+        model = data.get("model") or {}
+        if data.get("kind") != "condition" or not isinstance(model, dict) or model.get("condition_id") != condition_id:
+            continue
+        consumed += int(cancel(engine, holder, "condition:" + held.instance_id, held.source_definition_id))
+    return consumed
+
+
+def suppress(engine: Any, owner: Any, holder: Any, benefit_id: str, until: str, source: str, repeat: dict[str, Any] | None = None,
+             label: str = "", *, bindings: list[dict[str, str]] | None = None) -> bool:
+    from .effect_endings import lifetime
+
+    model = holder.modifiers.get(benefit_id.partition(":")[2]) or holder.conditions.get(benefit_id.partition(":")[2])
+    if model is None:
+        return False
+    clock = lifetime(engine, holder, model)
+    taken = _take(engine, holder, benefit_id, source)
+    if taken is None:
+        return False
+    kind, model = taken
+    engine._apply_condition(holder, SUPPRESSED, source, owner.entity_id, expires_on="UNTIL_REMOVED",
+                            data={"label": label or "A benefit is suppressed", "kind": kind, "model": model.model_dump(mode="json"),
+                                  "lifetime": clock, "until": until, "owner_turn": int(owner.turns_started),
+                                  "holder_turn": int(holder.turns_started), **({"repeat_save": dict(repeat)} if repeat else {}),
+                                  **({"bindings": bindings} if bindings else {})})
+    return True
+
+
+def _give_back(engine: Any, holder: Any, key: str, condition: Any, reason: str,
+               clock: dict[str, Any] | None = None) -> None:
+    from .effect_endings import restore, saved_lifetime
+
+    if not engine._remove_condition_instance(holder, key, "system:benefit_suppression",
+            payload={"condition_id": SUPPRESSED, "instance_id": key, "reason": reason}, expected=condition):
+        return
+    data = condition.data or {}
+    if data.get("kind") == "component":
+        from .effect_endings import alive
+        model = data.get("model") or {}
+        parent = holder.conditions.get(model.get("instance_id"))
+        if parent is not None and alive(engine, saved_lifetime(holder, condition)):
+            _set_component(engine, holder, parent, str(model["path"]), model["value"], condition.source_definition_id)
+        return
+    restore(engine, holder, data.get("model") or {},
+            clock if clock is not None else saved_lifetime(holder, condition),
+            modifier=data.get("kind") == "modifier")
+    if data.get("kind") == "condition":
+        restored = holder.conditions.get((data.get("model") or {}).get("instance_id"))
+        if restored is not None and (restored.data or {}).get("reaction_suppression_restore") is not None:
+            engine._update_condition_data(holder, restored,
+                {**restored.data, "reaction_suppression_restore": _unspent_reaction(holder, restored)}, condition.source_definition_id)
+            holder.reaction_available = False
+
+
+def binding_live(engine: Any, binding: dict[str, str]) -> bool:
+    """Whether an exact condition instance still holds a source suppression."""
+    actor = engine.state.actors.get(binding["actor"])
+    return actor is not None and binding["instance"] in actor.conditions
+
+
+def suppress_sources(engine: Any, owner: Any, producer: Any, binding: Any, matches: Any,
+                     source: str, label: str) -> None:
+    """Suspend a producer's ongoing contributions while ``binding`` exists.
+
+    Shared by system suppressors (Hollow Field). ``matches(source_id)`` selects
+    provenance, not the recipient: effects on allies are suspended too, while
+    another caster's copy is untouched. Captured lifetimes continue to pass.
+    Multiple bindings share one snapshot and restoration waits for all of them.
+    Areas use area_safety's same binding contract.
+    """
+    from . import area_safety
+
+    ref = {"actor": producer.entity_id, "instance": binding.instance_id}
+    for zone in list(engine.state.zones.values()):
+        if not zone.active or zone.owner_id != producer.entity_id or not matches(zone.source_definition_id):
+            continue
+        held = next((row for row in area_safety.records(zone) if row.get("bindings")), None)
+        if held is not None:
+            if ref not in held["bindings"]:
+                area_safety.add_binding(engine, zone, held, ref)
+        else:
+            area_safety.suppress(engine, owner, zone, "UNTIL_REMOVED", source, bindings=[ref])
+    for holder in list(engine.state.actors.values()):
+        for marker in list(holder.conditions.values()):
+            data = marker.data or {}
+            model = data.get("model") or {}
+            if (marker.condition_id == SUPPRESSED and data.get("until") == "binding"
+                    and model.get("source_actor_id") == producer.entity_id
+                    and matches(str(model.get("source_definition_id") or ""))
+                    and ref not in data.get("bindings", [])):
+                engine._update_condition_data(holder, marker,
+                    {**data, "bindings": [*data.get("bindings", []), ref]}, source)
+        for kind, rows in (("condition", holder.conditions), ("modifier", holder.modifiers)):
+            for key, model in list(rows.items()):
+                if (model.source_actor_id == producer.entity_id
+                        and matches(model.source_definition_id)
+                        and not (kind == "condition" and model.condition_id == SUPPRESSED)):
+                    suppress(engine, owner, holder, f"{kind}:{key}", "binding", source,
+                             label=label, bindings=[ref])
+
+
+def binding_restores(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """Release captured effects only after their last exact binding ends."""
+    if event_type != "CONDITION_REMOVED":
+        return
+    for holder, key, marker in _rows(engine):
+        data = marker.data or {}
+        if data.get("until") == "binding" and not any(binding_live(engine, ref) for ref in data.get("bindings", [])):
+            _give_back(engine, holder, key, marker, "SUPPRESSION_ENDED")
+
+
+def _unspent_reaction(holder: Any, excluded: Any) -> bool:
+    """An active denial may hold an unspent Reaction even while availability is false.
+
+    The restored row's saved bit belongs to its old suppression, not the current
+    Reaction. Only the holder and other live denials can supply the new bit.
+    """
+    return bool(holder.reaction_available or any(
+        held is not excluded and (held.data or {}).get("reaction_suppression_restore")
+        for held in holder.conditions.values()))
+
+
+def _set_component(engine: Any, holder: Any, parent: Any, path: str, value: Any, source: str) -> None:
+    import copy
+    data = copy.deepcopy(parent.data or {})
+    node = data
+    keys = path.split(".")
+    for key in keys[:-1]:
+        node = node.setdefault(key, {})
+    if value is None:
+        node.pop(keys[-1], None)
+    else:
+        node[keys[-1]] = value
+    previous = parent.model_copy(deep=True) if path == "rule.no_reactions" else None
+    if path == "rule.no_reactions":
+        if value:
+            data["reaction_suppression_restore"] = _unspent_reaction(holder, parent)
+        else:
+            # A suppressed field no longer owns a withheld Reaction. Reconcile
+            # from its old snapshot, then discard the bit so later parent removal
+            # cannot refund a Reaction spent during the suppression window.
+            data.pop("reaction_suppression_restore", None)
+    engine._update_condition_data(holder, parent, data, source)
+    if path == "rule.no_reactions":
+        if value:
+            holder.reaction_available = False
+        else:
+            engine._reconcile_reaction_after_condition_removal(holder, [previous])
+
+
+def suppress_component(engine: Any, owner: Any, holder: Any, instance_id: str, path: str,
+                       until: str, source: str, label: str = "") -> bool:
+    """Suppress exactly one field without removing its composite parent or companions.
+
+    Reuses the ordinary suppression clock and marker. Absent fields are inert;
+    restoration never creates an expired/replaced parent or overwrites siblings.
+    """
+    import copy
+    from .effect_endings import lifetime
+    parent = holder.conditions.get(instance_id)
+    node = parent.data if parent is not None else {}
+    for key in path.split("."):
+        node = node.get(key) if isinstance(node, dict) else None
+    if node is None:
+        return False
+    clock, value = lifetime(engine, holder, parent), copy.deepcopy(node)
+    _set_component(engine, holder, parent, path, None, source)
+    engine._apply_condition(holder, SUPPRESSED, source, owner.entity_id, expires_on="UNTIL_REMOVED",
+                            data={"label": label or "One penalty is suppressed", "kind": "component",
+                                  "model": {"instance_id": instance_id, "path": path, "value": value},
+                                  "lifetime": clock, "until": until, "owner_turn": int(owner.turns_started),
+                                  "holder_turn": int(holder.turns_started)})
+    return True
+
+
+def _rows(engine: Any) -> list[tuple[Any, str, Any]]:
+    return [(holder, key, c) for holder in engine.state.actors.values() for key, c in list(holder.conditions.items()) if c.condition_id == SUPPRESSED]
+
+
+def turn_restores(engine: Any, actor: Any) -> None:
+    for holder, key, condition in _rows(engine):
+        data = condition.data or {}
+        if (data.get("until") == "owner_turn" and condition.source_actor_id == actor.entity_id) or \
+                (data.get("until") == "holder_turn" and holder.entity_id == actor.entity_id):
+            _give_back(engine, holder, key, condition, "DURATION_ENDED")
+
+
+def turn_end_restores(engine: Any, actor: Any, *, nominal: bool = False) -> None:
+    """"until the end of the holder's next turn": the holder's NEXT turn, not the one in progress when the effect was
+    applied. ``holder_turn`` records how many turns the holder had already taken, so the row comes back at the end of
+    the first turn after that -- which is the target's next turn whether the effect was applied before or after it."""
+    from .effect_endings import custom_turn_due
+    for holder, key, condition in _rows(engine):
+        data = condition.data or {}
+        if data.get("until") != "holder_turn_end" or holder.entity_id != actor.entity_id:
+            continue
+        if custom_turn_due(actor, int(data.get("holder_turn") or 0) + 1, holder.turn_flags, key, nominal=nominal):
+            _give_back(engine, holder, key, condition, "DURATION_ENDED")
+
+
+def nominal_benefits(engine: Any, actor: Any, checkpoint: str) -> None:
+    if checkpoint == "START_OF_TURN":
+        turn_restores(engine, actor)
+    else:
+        turn_end_restores(engine, actor, nominal=True)
+    # Erode-denied discounts last only as long as their original modifier.
+    from .effect_endings import alive, saved_lifetime
+    for holder, key, condition in _rows(engine):
+        if (condition.data or {}).get("until") != "benefit_lifetime":
+            continue
+        # saved_lifetime consumes the skipped-slot/expired flags. Reuse this exact
+        # snapshot for both the expiry decision and restoration, or a skipped source
+        # turn can make an expired benefit appear live on the second read.
+        clock = saved_lifetime(holder, condition)
+        if not alive(engine, clock):
+            _give_back(engine, holder, key, condition, "DURATION_ENDED", clock=clock)
+
+
+def repeat_saves(engine: Any, actor: Any) -> None:
+    for holder, key, condition in _rows(engine):
+        rule = (condition.data or {}).get("repeat_save")
+        if holder is not actor or not rule or not holder.active:
+            continue
+        roll = engine._roll_save(holder, str(rule["ability"]).upper(), int(rule["dc"]), condition.source_definition_id)
+        if roll is not None and roll.total >= int(rule["dc"]):
+            _give_back(engine, holder, key, condition, "SAVE_SUCCEEDED")
+
+
+def concentration_restores(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != "CONCENTRATION_ENDED":
+        return
+    """Activation-specific: with two copies of the same technique (one current, one held), only the rows the ended
+    copy made come back (combat/concentration.py copies/owner_copy/made_at, as Space Prison does). A single copy,
+    or an ending without started_sequence, restores every row of that technique as before."""
+    from .concentration import copies, made_at, owner_copy
+
+    event = kwargs.get("originating_event")
+    source = kwargs.get("source_definition_id") or getattr(event, "source_definition_id", "")
+    owner = engine.state.actors.get(kwargs.get("actor_id"))
+    started = (kwargs.get("payload") or {}).get("started_sequence")
+    starts = copies(owner, source, started) if owner is not None and started is not None else []
+    for holder, key, condition in _rows(engine):
+        if (condition.data or {}).get("until") == "concentration" and condition.source_actor_id == kwargs.get("actor_id") \
+                and condition.source_definition_id == source:
+            if len(starts) > 1 and owner_copy(made_at(key, condition), starts) != int(started):
+                continue  # another, still-active copy of this technique made it
+            _give_back(engine, holder, key, condition, "CONCENTRATION_ENDED")
+
+
+# --- Summon lifetime expiry, folded from APP/combat/ext/summon_lifetime.py (ENGINLIVE5).
+#: The one lifetime word combat/rules/summons.json may put in a source, and the reason the creature
+#: leaves with its summoner. An absent or different value is inert: the creature keeps whatever
+#: lifetime its own printed text already gives it.
+ENDS_WITH_SUMMONER = 'ends_with_summoner'
+
+
+def expire_summons(engine, actor, *, checkpoint=None):
+    """No deadline in the saved summon record means no new behavior or event."""
+    from .effect_endings import stored_token_due
+    from .summons import dismiss
+    for creature in tuple(engine.state.actors.values()):
+        record = creature.summon
+        if (record and creature.active and record.get('status') == 'present'
+                and record.get('expires_on') and stored_token_due(engine, record['expires_on'], creature.turn_flags,
+                    'summon_lifetime', actor=actor if checkpoint else None, checkpoint=checkpoint)):
+            dismiss(engine, creature, 'DURATION_ENDED',
+                    log=f"{creature.display_name}'s {record.get('duration_text', 'duration')} is up; it disappears.")
+
+
+def nominal_summons(engine, actor, checkpoint):
+    expire_summons(engine, actor, checkpoint=checkpoint)
+
+
+def _summoner_out_of_the_fight(engine, record) -> bool:
+    """True when the fighter this creature was printed to obey has been defeated: gone from the
+    fight with no Hit Points left.  Unconscious at 0 Hit Points is not that -- that fighter has not
+    left, so its creatures have not lost their summoner.  A missing or creature owner answers False.
+    This reads the fight, never the rules, so a fight saved before any lifetime policy existed (its
+    summon records carry an ``owner`` but no ``lifetime``) answers False through the policy check in
+    ``dismiss_orphans`` and every old summon stays exactly where it was."""
+    owner = engine.state.actors.get(record.get('owner') or '')
+    if owner is None or owner.summon is not None:
+        return False  # a missing or creature owner is not a defeated summoner
+    return not owner.active and owner.primary_combatant and owner.current_hp <= 0
+
+
+def dismiss_orphans(engine, actor):
+    """A creature whose own printed lifetime says it ends with its summoner leaves the map when that
+    summoner falls.  Every other creature is untouched: a record with no ``lifetime`` (which includes
+    every fight saved before this rule) and a source that never asked for it both do nothing here,
+    so a living summoner, a trained beast, a timed ritual and an old save are all left as they are."""
+    from .summons import dismiss
+    for creature in tuple(engine.state.actors.values()):
+        record = creature.summon
+        if (record and creature.active and record.get('status') == 'present'
+                and record.get('lifetime') == ENDS_WITH_SUMMONER and _summoner_out_of_the_fight(engine, record)):
+            owner = engine.state.actors[record['owner']]
+            dismiss(engine, creature, 'OWNER_DEFEATED',
+                    log=f"{creature.display_name} leaves the map: {owner.display_name}, who called it here, "
+                        f"is out of the fight.")

@@ -1,6 +1,5 @@
 // node --test APP/static/tabletop/tabletop_map_pick.test.mjs
-// MMX108: a teleport's destination is clicked on the main map (owner 2026-10-03, round 24: "you can just click
-// on an available square on the grid rather than a tooltip"). This drives the real tabletop.js code out of
+// MMX108: a teleport's destination is clicked on the main map. This drives the real tabletop.js code out of
 // tabletop.test.mjs's own harness: the highlighted squares, the click that answers, Esc that cancels, and the
 // fall back to the old dialog for a choice the engine did not mark.
 import test from 'node:test';

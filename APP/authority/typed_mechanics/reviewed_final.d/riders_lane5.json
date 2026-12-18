@@ -1,0 +1,847 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.wax.searing_seal_wick_talent": {
+   "text_sha256": "7adc96d60f9064f20324bec1ca24b3f1db558e21f32c756b56940743bf32c7c6",
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+     "on_fail": [
+      {
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 2,
+        "count_formula": null,
+        "sides": 8
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+       "type": "damage"
+      },
+      {
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+       "type": "condition"
+      }
+     ],
+     "on_success": [
+      {
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+       "type": "half_damage"
+      }
+     ],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+     "on_fail": [
+      {
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 2,
+        "count_formula": null,
+        "sides": 8
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+       "type": "damage"
+      },
+      {
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+       "type": "condition"
+      }
+     ],
+     "on_success": [
+      {
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+       "type": "half_damage"
+      }
+     ],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "con",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "bonus": null,
+         "bonus_formula": null,
+         "count": 2,
+         "count_formula": null,
+         "sides": 8
+        },
+        "distance_ft": 0,
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_v2",
+        "type": "damage"
+       }
+      ],
+      "on_success": [
+       {
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:134",
+        "origin": "structure",
+        "type": "half_damage"
+       }
+      ],
+      "origin": "model_v2",
+      "type": "save"
+     }
+    ],
+    "extra_cp": 1,
+    "group": "",
+    "limit": "once_per_round",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Wax Seal"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Wax Seal",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you kindle a Wax Seal on a hostile creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.wax.sculpted_implements_smoke_wick": {
+   "text_sha256": "f3bbd7b77521d8d3bc9e3ec56ab68eb8098806aef1318517f616383cfb72ef0f",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "creatures_in_area",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 10,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:115",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "zone"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Smoke Puff"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Smoke Puff",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Smoke Puff"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell": {
+   "effects": [
+    {
+     "type": "save",
+     "recipient_text": "Creatures in the area make Constitution saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "thunder"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:112",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:112",
+       "origin": "model_v2"
+      },
+      {
+       "type": "mark",
+       "mark": "Resonance",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:112"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "origin": "model_v2"
+      },
+      {
+       "type": "mark",
+       "mark": "Resonance",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:112"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:112",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 300
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "1d2b55d19319a88c3eb12f2c4633a1d654ac9a12af61e0b29a05af7c84d4435a"
+  },
+  "tianxia.talent.sound.dissonant_pulse_1_turn_when_dealing_sound_damage_1_cp": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "You damage a creature with Resonant Note or another Sound talent.",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "6300d40be6e52cd73a8f2c8d747758a7ef840f7e13cba9a41c5a859376be6391",
+   "automation_coverage": "FULL"
+  },
+  "TAL_SOUND_THUNDER_MERIDIAN_STRIKE": {
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "cost": [
+     [
+      {
+       "amount": 2,
+       "amount_formula": null,
+       "resource": "stamina"
+      }
+     ],
+     [
+      {
+       "amount": 2,
+       "amount_formula": null,
+       "resource": "cp"
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "thunder"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 2,
+       "count_formula": null,
+       "sides": 8
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "extra_cp": 2,
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "options": [
+     {
+      "effects": [
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+        "on": "",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+          "type": "reaction_denied"
+         }
+        ],
+        "on_success": [],
+        "type": "save"
+       }
+      ],
+      "label": "No Reactions"
+     },
+     {
+      "effects": [
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+        "on": "",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "distance_ft": 10,
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+          "flat": -10,
+          "type": "speed"
+         }
+        ],
+        "on_success": [],
+        "type": "save"
+       }
+      ],
+      "label": "Slow"
+     },
+     {
+      "effects": [
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+        "on": "",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+          "on": "its next Concentration saving throw",
+          "roll_target": {
+           "kind": "concentration",
+           "next": true,
+           "preview": {
+            "group": "its next concentration saving throw",
+            "kind": "save"
+           }
+          },
+          "type": "disadvantage"
+         }
+        ],
+        "on_success": [],
+        "type": "save"
+       }
+      ],
+      "label": "Concentration Disadvantage"
+     },
+     {
+      "effects": [
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+        "on": "",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
+          "mark": "Resonance",
+          "type": "mark"
+         }
+        ],
+        "on_success": [],
+        "type": "save"
+       }
+      ],
+      "label": "Resonance"
+     }
+    ],
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit with a melee attack or Unarmed Strike",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "ae846243e1f7e8de6d8f50f9a0dd0d6bd1c49aeafe93f71ea1f21dcad997c0f1",
+   "automation_coverage": "FULL"
+  },
+  "TAL_SOUND_ECHO_DECOY": {
+   "effects": [
+    {
+     "type": "summon",
+     "group": "echo_decoy",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:69"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "7eb767cd25a618170c1f8d6d7ad271cb84ac4c392f3caba4aca65b2106721d5c"
+  },
+  "tianxia.talent.smoke.core_incense_smothering_arts#cinder_without_flame": {
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Cinder Wisp"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "damage_type": [
+     "fire",
+     "poison",
+     "necrotic"
+    ],
+    "effects": [
+     {
+      "type": "smoke_if_in_veil",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_success": [],
+        "on_fail": [
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:93"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Cinder Wisp",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Cinder Wisp"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "b06f0c5a98517712fa7c6ee9a6e70f22772e02bb17437d781656f1786cc07c97",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.smoke.incense_calm_bonus_action_1_cp": {
+   "effects": [
+    {
+     "type": "smoke_calm",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "text:your proficiency bonus + your key ability modifier",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:59"
+      },
+      {
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "frightened",
+         "poisoned"
+        ],
+        "abilities": [],
+        "preview": {
+         "kind": "save",
+         "group": "their next save"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "their next save vs Frightened, Poisoned, or choking",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:59",
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "text": "Your Smoke Veil"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Yourself or one ally inside your Smoke Veil"
+   },
+   "text_sha256": "00b930e9ac2ee073dc5557ec00bc25389b78f75b2e89d5c4d2c217d80e008113"
+  },
+  "tianxia.talent.smoke.core_incense_smothering_arts#censer_court_method": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "frightened",
+       "poisoned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against frightened and poisoned"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against Frightened and Poisoned",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:89",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Incense Calm"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "inside the Domain",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Incense Calm"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "791ca5c2a0d118bbeec78abf40b6795e48abf0aaa4cd730843ab71f8fba75781",
+   "automation_coverage": "FULL"
+  },
+  "TAL_SMOKE_SMOKE_STEP": {
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:53",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Slip the Chimney Path"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 15,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:53",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Slip the Chimney Path",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Slip the Chimney Path"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "1e33f9b95cc390c878ed78ddfe0fa589166f07884f5b197f3d5c0d9739402451",
+   "automation_coverage": "FULL"
+  }
+ }
+}

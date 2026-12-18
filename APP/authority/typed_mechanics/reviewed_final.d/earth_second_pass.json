@@ -1,0 +1,141 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.burden-mark-adept": {
+   "text_sha256": "50f451ad4a842dfcc5d53617532d638628b62d0d2e18e40efa940e01a102f985",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "watcher": "self",
+     "mark": "Burden Mark",
+     "limit": "once_per_round",
+     "same_surface": true,
+     "effects": [
+      {
+       "type": "rider_step",
+       "distance_ft": 5,
+       "no_oa_from_target": true,
+       "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:965"
+      }
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:965"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden": {
+   "text_sha256": "a16a48997537c05507653876ad5d368469d5c8116113a7a65d05964224587251",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "special",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:99",
+       "origin": "model_v2"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 15,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:99",
+       "origin": "model_v2"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:99",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 5,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:99",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a marked creature moves at least 10 feet downhill, across rubble, across your Foundation Spaces, or through terrain made difficult by your Earth features"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card)."
+   ]
+  }
+ }
+}

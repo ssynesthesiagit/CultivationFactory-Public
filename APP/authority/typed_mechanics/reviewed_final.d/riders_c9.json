@@ -1,0 +1,443 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "Rider lane C9 (2026-09-30, owner: 'i want everything we can automated'): FULL entries for Spirit Companions, Air and Weather abilities whose GM lines now run. Each entry starts from the built typing and changes only the automated lines.",
+ "mechanics": {
+  "tianxia.talent.air.flowing_airless_step_sky_step": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Dash action",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "62bcfa849d56ac5cb8fcad58a2261e79c94e264a6029b440eaa6d3c523cf8b37"
+  },
+  "tianxia.talent.air.arrow_turning_breath_guard": {
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 10,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:65",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature you can see within 30 feet is hit by an ordinary ranged weapon attack",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "7905735a41f0dc5d1ee3a144bc1793daa4627c9d2a9da05315d2095a79295d34"
+  },
+  "tianxia.talent.air.breath_braced_body_sleeve_fan_method_breath_current": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "490f68877a5fa3ea6862f5c161cbf13ddcf99e220a87ca879addf7b5bb9b0fbc",
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Breath-Braced Body (authority/bible/02_aspects_of_the_dao/01_air.md:83).",
+    "Not typed in this row: Sleeve-Fan Method (authority/bible/02_aspects_of_the_dao/01_air.md:84)."
+   ]
+  },
+  "tianxia.talent.air.court_of_the_four_winds_air_domain": {
+   "effects": [
+    {
+     "type": "state",
+     "name": "court_of_the_four_winds",
+     "duration": "one_minute",
+     "ends_if_incapacitated": true,
+     "free_use": [
+      {
+       "of": [
+        "Gather Current"
+       ],
+       "once": "turn"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:145",
+     "applies_to": "self"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 40,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:145",
+     "origin": "model_v2",
+     "difficult": false
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "none",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "68c21335ec3db0b4a0130f2f6f4952a023e48ead837b8c36ffaac2304ca1673e"
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you command a bonded spirit to manifest",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "e15603e9b058fc426aa237e9b2d879de21dfbf3f561add6f96d015fe08b5a2e9",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#manifest_spirit_domain": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "difficult": false,
+     "obscured": null,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93"
+    }
+   ],
+   "options": [
+    {
+     "area": {
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
+      "shape": "sphere",
+      "size_ft": 20,
+      "source": "text"
+     },
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
+       "origin": "model_options"
+      }
+     ],
+     "label": "+1 AC"
+    },
+    {
+     "area": {
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
+      "shape": "sphere",
+      "size_ft": 20,
+      "source": "text"
+     },
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "ally",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
+       "flat": 0,
+       "formula": "none",
+       "on": "1 theme save",
+       "origin": "model_options",
+       "roll_target": null,
+       "type": "advantage"
+      }
+     ],
+     "label": "Advantage on 1 theme save"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "92494815c64c53482bd1c2b7448f4ee45dafdef3ccbc7c5cc1617533a598c9ac"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#pact_brother_battle_rhythm": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the next attack roll against that creature",
+     "duration": "next_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
+     "choice": "advantage",
+     "label": "The next attack roll against {creature} has Advantage",
+     "origin": "reviewed"
+    },
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "your next attack roll against that creature, which the spirit Helps you with",
+     "duration": "until_start_of_spirits_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
+     "choice": "help",
+     "origin": "reviewed"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
+     "choice": "move",
+     "label": "Move yourself or {spirit} up to 10 feet, without provoking Opportunity Attacks",
+     "origin": "reviewed"
+    },
+    {
+     "type": "seal_strain",
+     "applies_to": "self",
+     "flat": -1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "an attack that served the spirit's Nature",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
+     "choice": "strain",
+     "label": "Reduce Bond Strain by 1, if this attack served {spirit}'s Nature -- choosing this declares it",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per round, when you damage a creature that your spirit damaged since the start of your last turn, or when your spirit damages a creature you damaged since the start of your last turn",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "34e5af56748382f3572dcfa3a66a03a0a126ecc155f9e0e1ad09c8065db2c78a",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.spirit_intercession_reaction_within_30_ft": {
+   "subject_relation": "own_summon",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "roll": "triggering_attack",
+     "on": "the triggering attack roll",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:60"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature you can see targets your bonded spirit, hosted vessel, or spirit shrine with an attack",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "8ec36c6cdaaf304b0b2e22e849cd515f0a37ab12e3ef3790113f6ddb216d4985",
+   "automation_coverage": "FULL"
+  }
+ }
+}

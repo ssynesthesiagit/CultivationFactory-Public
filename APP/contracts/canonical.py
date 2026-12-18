@@ -4,12 +4,12 @@ import hashlib
 import json
 
 import re
+from collections import OrderedDict
 from copy import deepcopy
 from typing import Any, Iterable
 
 from app.core import (
     CANDIDATE_SCHEMA_VERSION,
-    EXPECTED_FACTORY_HASH,
     FACTORY_VERSION,
     GM_SCREEN_VERSION,
     CATALOG_GM_COMPATIBILITY_VERSION,
@@ -150,9 +150,11 @@ def _normalise_execution(raw: Any, record_id: str) -> list[dict[str, Any]]:
 
 # (pack hash, SHA-256 of the canonical projection) -> canonical result text.
 # The conversion is a pure function of those inputs; every clean-import
-# catalog rebuild converted the same ~6.3k projections again.
-_CORE_RECORD_MEMO: dict[tuple[str, bytes], str] = {}
-_CORE_RECORD_MEMO_MAX = 60_000
+# catalog rebuild converted the same ~6.3k projections again. Entries hold
+# full record text, so the bound is one rebuild's working set: retaining
+# many packs in a long-lived process would grow without limit for a cache.
+_CORE_RECORD_MEMO: OrderedDict[tuple[str, bytes], str] = OrderedDict()
+_CORE_RECORD_MEMO_MAX = 8_000
 
 
 def _plain_json(value: Any) -> bool:
@@ -183,12 +185,13 @@ def normalize_core_catalog_record(projection: dict[str, Any], *, pack_hash: str)
     except (TypeError, ValueError):
         memo_key = None
     if memo_key is not None and memo_key in _CORE_RECORD_MEMO:
+        _CORE_RECORD_MEMO.move_to_end(memo_key)
         return json.loads(_CORE_RECORD_MEMO[memo_key])
     record = _normalize_core_catalog_record(projection, pack_hash=pack_hash)
     if memo_key is not None and _plain_json(record):
-        if len(_CORE_RECORD_MEMO) >= _CORE_RECORD_MEMO_MAX:
-            _CORE_RECORD_MEMO.clear()
         _CORE_RECORD_MEMO[memo_key] = json.dumps(record, ensure_ascii=False)
+        while len(_CORE_RECORD_MEMO) > _CORE_RECORD_MEMO_MAX:
+            _CORE_RECORD_MEMO.popitem(last=False)
     return record
 
 
@@ -385,7 +388,6 @@ def canonical_project_document(
         "factory_target": {
             "producer": FACTORY_VERSION,
             "candidate_schema": CANDIDATE_SCHEMA_VERSION,
-            "payload_sha256": EXPECTED_FACTORY_HASH,
         },
         "gm_screen_target": {
             "consumer": GM_SCREEN_VERSION,

@@ -1,11 +1,11 @@
-"""Advantage/Disadvantage on saves against named effects (typed_executor.block_advantage -> combat/ext/save_against.py):
+"""Advantage/Disadvantage on saves against named effects (typed_executor.block_advantage -> combat/save_adjustments.py):
 Weight Shift's Body Heavying, Consecrated Boundary, Gather Charge's "next Dexterity saving throw" were GM lines."""
 
 import pytest
 
 from factory_authoring.roll_targets import _names_a_save, seal_roll_targets
 from combat import typed_executor
-from combat.ext.save_against import CONDITION, save_against
+from combat.save_adjustments import SAVE_AGAINST_CONDITION, save_against
 from combat.gate2_runtime_content import AN
 from tests.test_auto_wenxue import ME, _bundle, _engine
 
@@ -17,7 +17,7 @@ def _ctx(engine, actor_id, target_id):
 
 
 def _held(actor):
-    return [c for c in actor.conditions.values() if c.condition_id == CONDITION]
+    return [c for c in actor.conditions.values() if c.condition_id == SAVE_AGAINST_CONDITION]
 
 
 def test_resisting_shove_grapple_and_prone_is_advantage_on_those_saves_only():

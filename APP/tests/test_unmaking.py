@@ -1,24 +1,23 @@
-"""The Unmaking sphere (owner 2026-09-28, "automate every aspect"): Black Trace's reviewed options, Ruin Channel's charged
+"""The Unmaking aspect: Black Trace's reviewed options, Ruin Channel's charged
 hit, Black Vein Strain's Ruin Backlash, and "cannot take Reactions against you". combat/unmaking.py."""
 
 from pathlib import Path
 
-from combat import unmaking
+from combat import typed_executor, unmaking
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_content import AN
-from combat.gate2_runtime_models import ActionIntent
+from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.test_carry import KIT
-from tests.test_zones import SHEET
+from tests.synthetic_character_support import KIT, SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.ruin"
 
 
-def _engine():
+def _engine(talents=("TAL_UNMAKING_BLACK_TRACE", "TAL_UNMAKING_RUIN_CHANNEL")):
     sheet = {**SHEET, "equipment": [{"starting_kit": KIT}],
-             "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.unmaking"],
-                                     "learned_talent_record_ids": ["TAL_UNMAKING_BLACK_TRACE", "TAL_UNMAKING_RUIN_CHANNEL"]}}
+             "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.unmaking"],
+                                     "learned_talent_record_ids": list(talents)}}
     bundle = compile_character(sheet, actor_id=ME)
     engine = Gate4ControllerEngine(ROOT, match_seed="RUIN", typed_bundles=(bundle,),
                                    roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
@@ -46,30 +45,34 @@ def test_black_trace_offers_its_trace_effects_each_with_realm_damage():
     assert "Overdraw: ready" in names
 
 
-def test_ruin_channel_charges_the_next_hit_and_costs_black_vein_strain():
+def test_ruin_channel_charge_expires_unspent_and_costs_black_vein_strain():
+    """The charge itself is live: Realm dice, "until the start of your next turn", and an unspent Channel.
+
+    The charged hit -- the extra Ruin damage and the printed "choose one cost" (1 Crack on an External Channel, 1 Black Vein
+    Strain on an Internal Channel, or 1d6 + PB Ruin self-damage) -- is an engine gap, recorded in the batch report: it lived
+    in the deleted combat/ext/unmaking_channels.py and combat/ext/unmaking_forms.py, so nothing here consumes the charge on a
+    hit. What the shipped engine does do is expire it and charge PB Ruin self-damage for the miss.
+    """
     engine, _bundle = _engine()
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     _do(engine, "Ruin Channel")
-    assert any(c.condition_id == unmaking.CHANNEL for c in me.conditions.values())
-    for attempt in range(8):  # until a hit lands
-        attack = next((c for c in engine.legal_candidates() if c.display_name.endswith(" attack") and ".weapon." in c.source_definition_id), None)
-        if attack is None:
-            break
-        typed = engine.action_catalog[attack.source_definition_id].parameters["typed"]
-        typed["numbers"] = {**typed["numbers"], "attack_bonus": 30}  # the fixture's dagger rarely hits this opponent
-        engine.execute_intent(ActionIntent(intent_id=f"a{attempt}", decision_id=attack.decision_id, candidate_id=attack.candidate_id,
-                                           state_version=attack.state_version, actor_id=ME, target_ids=attack.target_ids))
-        if not any(c.condition_id == unmaking.CHANNEL for c in me.conditions.values()):
-            break
-        me.action_available = True
-    assert not any(c.condition_id == unmaking.CHANNEL for c in me.conditions.values())
-    # Printed cost (rider lane C5): a held weapon is an External Channel, so it gains 1 Crack (the AI's pick; the other printed
-    # choice is 1d6 + PB Ruin self-damage); only an Internal Channel (an unarmed strike) gives Black Vein Strain.
-    from combat.ext import unmaking_channels
-
+    (charge,) = [c for c in me.conditions.values() if c.condition_id == unmaking.CHANNEL]
+    assert charge.expires_on == "START_OF_SOURCE_NEXT_TURN"
+    assert charge.data["damage_type"] == "FORCE" and charge.data["label"] == "Ruin Channel (charged)"
+    assert [band[2] for band in charge.data["dice_by_cl"]] == [2, 3, 5, 7]  # 2d8 ... 7d8 by Realm
     assert me.resources[unmaking.STRAIN] == 0
-    assert sum(unmaking_channels.cracked_channels(me).values()) == 1
-    assert any(e.event_type == "DAMAGE_COMMITTED" and str(e.source_definition_id).endswith(".ruin_channel") for e in engine.events)
+    # An unspent Channel fizzles at the start of its owner's next turn: PB Ruin self-damage, no Strain, no Crack.
+    hp = me.current_hp
+    for _ in range(2):
+        end = next(c for c in engine.legal_candidates() if c.display_name == "End turn")
+        engine.execute_intent(ActionIntent(intent_id="end", decision_id=end.decision_id, candidate_id=end.candidate_id,
+                                           state_version=end.state_version, actor_id=engine.state.current_actor_id,
+                                           target_ids=end.target_ids))
+    assert not any(c.condition_id == unmaking.CHANNEL for c in me.conditions.values())
+    assert me.current_hp == hp - 4  # PB
+    assert me.resources[unmaking.STRAIN] == 0
+    fizzle = [e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id == "passive:ruin_channel.unspent"]
+    assert len(fizzle) == 1 and fizzle[0].payload["damage_type"] == "RUIN"
     del foe
 
 
@@ -79,6 +82,38 @@ def test_six_black_vein_strain_is_a_ruin_backlash_back_to_three():
     hp = me.current_hp
     unmaking.gain_strain(engine, me, 6, "test")
     assert me.resources[unmaking.STRAIN] == 3 and me.current_hp < hp
+
+
+def test_bitter_release_doubles_only_for_its_printed_conditions():
+    """Bitter Release (Tianxia Bible, 75_unmaking.md:58): Overdraw adds +PB, or +2 x PB against a Bloodied,
+    Restrained, Stunned, or Reaction-less target. Reaction-less is any condition whose typed rule forbids
+    Reactions (Incapacitated, Drowsy, and the like), not only an explicit reaction_denied condition; a healthy
+    foe that can still react earns only the single +PB."""
+
+    def bonus_against(condition_id):
+        engine, _bundle = _engine(("TAL_UNMAKING_BLACK_TRACE", "tianxia.talent.unmaking.bitter_release_overdraw"))
+        me, foe = engine.state.actors[ME], engine.state.actors[AN]
+        engine._apply_condition(me, unmaking.OVERDRAW, "test", ME, expires_on="UNTIL_REMOVED",
+                                data={"label": "Overdraw ready"})
+        if condition_id:
+            engine._apply_condition(foe, condition_id, "test", ME, expires_on="UNTIL_REMOVED")
+        action = ActionDefinition(source_definition_id="action:typed.test.TAL_UNMAKING_BLACK_TRACE",
+                                  display_name="Black Trace: Fray", owner_id=ME, economy=EconomyKind.ACTION,
+                                  resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=30,
+                                  parameters={"typed": {"effects": [], "numbers": {"pb": 3, "cl": 5}}})
+        typed = {"effects": [], "numbers": {"pb": 3, "cl": 5, "save_dc": 15},
+                 "duration": {"kind": "instant"}, "source": "TAL_UNMAKING_BLACK_TRACE"}
+        unmaking.after_unmaking_damage(
+            typed_executor.Context(engine, me, action, None, typed, [foe], foe), foe)
+        rolled = next(r for r in engine.rolls if str(r.reason).startswith("OVERDRAW:"))
+        committed = next(e for e in engine.events if e.event_type == "DAMAGE_COMMITTED"
+                         and str(e.source_definition_id).endswith(".overdraw") and AN in (e.target_ids or ()))
+        return int(committed.payload.get("hp_damage") or 0) - int(rolled.total)
+
+    assert bonus_against(None) == 3
+    assert bonus_against("condition:typed.incapacitated") == 6
+    assert bonus_against("condition:typed.drowsy") == 6
+    assert bonus_against("condition:typed.reaction_denied") == 6
 
 
 def test_sting_stops_only_reactions_against_its_maker():

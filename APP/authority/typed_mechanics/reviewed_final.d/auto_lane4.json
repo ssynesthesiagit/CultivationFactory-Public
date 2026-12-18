@@ -1,0 +1,105 @@
+{
+ "mechanics": {
+  "TAL_BRUTE_TAKEDOWN": {
+   "text_sha256": "d677f43f94ea8af74a9e1b99c43936d1551b23bb2ffa9567bc85216d2fbc2682",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "auto_lane4",
+    "targets": [
+     "Brutal Shove"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "STR_OR_DEX",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "grappled",
+        "applies_to": "target",
+        "until_escape": true,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:47",
+        "origin": "auto_lane4"
+       }
+      ],
+      "on_success": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:47",
+      "origin": "auto_lane4"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "After the shove succeeds",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.guard_thrust_arts#parry_anything": {
+   "text_sha256": "b3343ea8c379447e0c76b3d9d5f9be68285f4808ae569c7babdeb4213c2717e5",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Parry and Riposte"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Guard",
+    "precondition": "the attacker is within the legal reach or range of the attack form you use for the riposte",
+    "effects": [
+     {
+      "type": "lane4_parry_ranged",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:90",
+      "origin": "auto_lane4"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "a ranged weapon attack or ranged spell attack hits you",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

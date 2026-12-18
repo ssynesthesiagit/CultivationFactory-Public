@@ -1,9 +1,8 @@
 {
   "features": {
-    "TAL_AIR_WIND_BORNE_BODY": {
+    "tianxia.talent.air.wind_borne_body_sky_step_sky_step": {
       "block": "altitude_abilities",
-      "kind": "wind",
-      "why": "Noisfn iacdeoifd Fly Smocs hrtca Gbdwpp Cningra or vdyoadwt in an imhmc Air Cwvlsam; twmdsa/ext/hfyhwlrp_rahyvmpuf.py."
+      "kind": "wind"
     },
     "tianxia.path.qi_cultivation.feature.featherfall": {
       "block": "altitude_abilities",
@@ -13,8 +12,7 @@
       "fall_speed_ft": 60,
       "targets": "pb",
       "upright": true,
-      "cost": 1,
-      "why": "Native falling checkpoint: koeph-iuwpugik cggtgpt, per-nhmnhi Qi, Rwtbeylr and one-minute lohk nunbmkw; vacsmi/ext/kumcsopb_cetovtmdc.py."
+      "cost": 1
     }
   }
 }

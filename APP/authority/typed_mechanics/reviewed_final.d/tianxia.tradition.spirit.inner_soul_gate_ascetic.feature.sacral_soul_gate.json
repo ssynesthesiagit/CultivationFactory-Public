@@ -1,0 +1,43 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.sacral_soul_gate": {
+   "text_sha256": "40cef65af808f363409604f4f500fc9048f270f3a69167119a6537605f6046a4",
+   "effects": [
+    {
+     "type": "spirit_tradition",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1286"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You fail a Dexterity, Wisdom, or Charisma saving throw",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  }
+ }
+}

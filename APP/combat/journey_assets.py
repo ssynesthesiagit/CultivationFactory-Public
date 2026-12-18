@@ -20,7 +20,7 @@ class JourneyAssetContext:
         # Authored map objects are real collision/material inputs even before
         # a source first writes a runtime object in this journey.
         from . import object_rules
-        from .ext.objects import object_id
+        from .objects import object_id
         for row in self.battlefield_document.get('map_objects',()):
             oid=object_id(row)
             if oid in objects:continue
@@ -63,7 +63,6 @@ class JourneyAssetContext:
 def grid_for(session, *, ignore=()):
     """Derive a native grid from authored terrain plus live object geometry."""
     from .gate2_grid import SquareGrid
-    from . import ext
     from .object_geometry import target_cells
     context=JourneyAssetContext(session)
     context.state.objects={k:o for k,o in context.state.objects.items() if k not in ignore}
@@ -76,8 +75,7 @@ def grid_for(session, *, ignore=()):
             'movement_cost':1,'description':(obj.component or {}).get('name',obj.object_kind),
             'height_ft':obj.height_ft or 5,'base_altitude_ft':obj.position.z*5})
     document['terrain_regions']=regions
-    roofs=[row for group in ext.run_strict('runtime_roof_surfaces',context) for row in group]
-    document['roof_surfaces']=[*document.get('roof_surfaces',()),*roofs]
+    document['roof_surfaces']=list(document.get('roof_surfaces',()))
     return SquareGrid(document)
 
 

@@ -1,0 +1,31 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "mechanics": {
+  "foundation.beast_echo_marrow_v0_2A.safe_beast_digestion": {
+   "text_sha256": "99cd025691071b2b9627b2951ba039ba82910017f040d36e7e39020546a96b13",
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY",
+   "activation": {
+    "economy": "special",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When using a legal Hunger, Alchemy, Beastmastery, or Blood method to process a beast core, spirit beast portion, demon-beast portion, marrow medicine, or companion-safe beast inheritance."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "text:requires selecting safe beast digestion as a refined expression; once per major processing scene unless the gm sets stricter limits.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Downtime / Foundation scene"
+   },
+   "target": {
+    "text": "Self or Foundation patient"
+   }
+  }
+ }
+}

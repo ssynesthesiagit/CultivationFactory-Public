@@ -1,0 +1,286 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalR1.d",
+ "note": "Monkey Style automation lane AUTO85 (2026-10-05).",
+ "mechanics": {
+  "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "recipient_text": "The triggering creature makes a Wisdom saving throw.",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:106",
+     "on_fail": [
+      {
+       "type": "monkey_choose",
+       "key": "ape_reversal_options",
+       "menu": "monkey_ape_reversal",
+       "name": "Impossible Ape Reversal",
+       "count": 2,
+       "label": "Failed Save: choose two of the six results",
+       "trigger": "the creature that hit, grappled or restrained you failed its Wisdom saving throw",
+       "effects_by_option": {},
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:106"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "monkey_choose",
+       "share": "ape_reversal_options",
+       "count": 1,
+       "name": "Impossible Ape Reversal: successful save",
+       "label": "Successful Save: choose one of the six results",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:106"
+      }
+     ]
+    }
+   ],
+   "text_sha256": "657527a8ee9d195cf82bf9bfbfcdcbd4d36d6305911887e0f1593c42d87968f1",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ],
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing": {
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "attack_modifier",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "flat": 0,
+     "formula": "none",
+     "on": "the triggering d20 roll",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88"
+    },
+    {
+     "type": "monkey_theft",
+     "menu": "monkey_theft_of_timing",
+     "name": "Laughing Theft of Timing",
+     "trigger": "a creature you affected with a Monkey Style Trick, Finish, or feint this turn is about to roll",
+     "effects_by_option": {},
+     "gm": {
+      "steal one accessible unattended object within 5 feet of you": "The player takes the object; the table does not track loose objects lying on the map."
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88"
+    }
+   ],
+   "text_sha256": "34d0b87880d059c5d2cbf7ca4f0eec7641adfcd4cdb85f9013c8e5e59a3c4fe6",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "creature_d20",
+      "requires_mark": null,
+      "rolls": [
+       "attack",
+       "save"
+      ]
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ],
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon": {
+   "effects": [
+    {
+     "type": "monkey_moon",
+     "menu": "monkey_catches_the_moon",
+     "name": "Monkey Catches the Moon",
+     "optional": true,
+     "trigger": "a ranged attack you can see missed you or an ally",
+     "effects_by_option": {},
+     "gm": {
+      "catch or deflect a mundane projectile that could fit in one hand": "The player catches or deflects the projectile; the table does not track loose objects in flight."
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:86"
+    }
+   ],
+   "text_sha256": "f06688712260d15b0ca45563663d8044d1b23a8b127de06e25c3e9f19dde1134",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature you can see within 30 feet misses you or an ally with a ranged attack"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ],
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:53",
+     "origin": "model_v2"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 10,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:53",
+     "origin": "model_v2"
+    }
+   ],
+   "text_sha256": "0a3cc3968f9704adf97f4932dbc41627fd5be8fef903f5b697708a3941ca8cc0",
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 6
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:53",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Tap Finish"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Tap Finish",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,5 +1,4 @@
-"""Which Paths may learn which Spheres, and Body Refining's external projection (owner 2026-09-27: "body refining isnt
-modifying access to spheres ... The ai chose lava spit and other ranged qi techniques")."""
+"""Which Paths may learn which Aspects, and Body Refining's external projection."""
 
 import json
 from pathlib import Path
@@ -12,11 +11,11 @@ MECHANICS = json.loads((Path(__file__).resolve().parents[1] / "authority/Tianxia
 LAVA_SPIT = next(key for key, row in MECHANICS.items() if row["name"] == "Lava Spit")
 
 
-def test_a_sphere_its_path_is_not_listed_for_is_closed():
-    assert can_learn("tianxia.sphere.ash", [BODY]), "Ashen Body is a printed route (compendium L4126; owner default 2026-10-22)"
-    assert not can_learn("tianxia.sphere.beauty", [BODY])  # No Body Refining version is printed.
-    assert can_learn("tianxia.sphere.ash", [QI]) and can_learn("tianxia.sphere.axes", [BODY])
-    assert can_learn("tianxia.sphere.magma", [BODY])  # "through Volcanic Body scripture": allowed until the owner rules
+def test_a_aspect_its_path_is_not_listed_for_is_closed():
+    assert can_learn("tianxia.aspect.ash", [BODY]), "Ashen Body is a printed route (compendium L4126; owner default 2026-10-22)"
+    assert not can_learn("tianxia.aspect.beauty", [BODY])  # No Body Refining version is printed.
+    assert can_learn("tianxia.aspect.ash", [QI]) and can_learn("tianxia.aspect.axes", [BODY])
+    assert can_learn("tianxia.aspect.magma", [BODY])  # "through Volcanic Body scripture": allowed until the owner rules
 
 
 def test_body_refining_does_not_project_qi_without_an_exception():

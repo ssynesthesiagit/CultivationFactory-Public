@@ -9,9 +9,9 @@ import pytest
 from combat import typed_reactions
 from tests.sol56_support import IDS, run
 
-ARROW = "TAL_BARRAGE_ARROW_CATCHING_REVERSAL"
-SHOT = "TAL_BARRAGE_INTERCEPTING_SHOT"
-COUNTER = "TAL_LIGHTNING_CHARGED_COUNTERMEASURE"
+ARROW = "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal"
+SHOT = "tianxia.talent.barrage.intercepting_shot_guard"
+COUNTER = "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure"
 
 
 def checked(result):
@@ -94,7 +94,10 @@ def test_one_manual_player_can_answer_an_ai_opportunity_attack_on_their_turn(tmp
 def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, use):
     """Any melee hit qualifies, including a Reaction; no Countermeasure owner required."""
     # Natural dice: Owner hits, then Attacker fails the Bloodletting save.
-    monkeypatch.setenv("H56_FOCUSED_SEED", "SOL56-BLOOD-OPPORTUNITY-5")
+    # The seed's rolls fail that save under either opportunity-attack order
+    # (Owner first or Ally first), so a legitimate change in roll order
+    # before the save does not flip the outcome the assertions rely on.
+    monkeypatch.setenv("H56_FOCUSED_SEED", "SOL56-BLOOD-OPPORTUNITY-92")
     result = run(tmp_path, "blood_opportunity", use=use)
     events = checked(result)
     hit = [e for e in events if e["event_type"] == "ATTACK_ROLLED" and e["actor_id"] == IDS[0]]
@@ -111,26 +114,32 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
     after = result["final"]["actors"]
     assert before[IDS[0]]["resources"]["resource:core.qi"] - after[IDS[0]]["resources"]["resource:core.qi"] == int(use)
     paid = [e for e in events if e["event_type"] == "RESOURCE_SPENT"
-            and e["source_definition_id"] == "tianxia.talent.blood.bloodletting_strike"]
+            and e["source_definition_id"] == "tianxia.talent.blood.bloodletting_strike_thread_augment"]
     assert len(paid) == int(use)
     if use:
         assert paid[0]["payload"]["amount"] == 1
     damage = [e for e in events if e["event_type"] == "DAMAGE_COMMITTED"
               and e["actor_id"] == IDS[0] and IDS[2] in e["target_ids"]]
     necrotic = [e for e in damage if e["payload"].get("damage_type") == "NECROTIC"]
-    assert len(necrotic) == int(use)
+    # The hit's 1d6 plus, on a failed save, the PB burn at the start of the target's next turn.
+    assert len(necrotic) == 2 * int(use)
     if use:
         assert 1 <= necrotic[0]["payload"]["hp_damage"] <= 6
+        assert necrotic[-1]["payload"]["hp_damage"] == 4
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED" and e["actor_id"] == IDS[2]]
     assert len(saves) == int(use)
-    bleeding = [c for c in after[IDS[2]]["conditions"].values()
+    after_hit = next(s["actors"] for s in result["mechanics_states"] if s["step"] == prompt["step"] + 1)
+    bleeding = [c for c in after_hit[IDS[2]]["conditions"].values()
                 if c["condition_id"] == "condition:typed.bloodletting"]
     assert len(bleeding) == int(use)
     if use:
         assert not saves[0]["payload"]["success"]
         assert bleeding[0]["source_actor_id"] == IDS[0]
         assert bleeding[0]["data"]["burn"] == 4
-        assert bleeding[0]["expires_on"] == "END_OF_HOLDER_NEXT_TURN"
+        assert bleeding[0]["expires_on"] == f"START_OF_TURN_AT:{IDS[2]}:{before[IDS[2]]['turns_started'] + 1}"
+    # One-shot: the condition is gone once its start-of-turn tick has dealt the burn.
+    assert not [c for c in after[IDS[2]]["conditions"].values()
+                if c["condition_id"] == "condition:typed.bloodletting"]
     # Skipping the rider consumes fewer dice, so Ally's later opportunity roll
     # can also hit. Account for all damage without misattributing it to Owner.
     total_damage = sum(e["payload"]["hp_damage"] for e in events
@@ -138,7 +147,7 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
     assert before[IDS[2]]["current_hp"] - after[IDS[2]]["current_hp"] == total_damage
     assert any(e["payload"]["damage_type"] == "SLASHING" and e["payload"]["hp_damage"] > 0 for e in damage)
     assert after[IDS[2]]["current_hp"] < before[IDS[2]]["current_hp"]  # base hit survives either choice
-    assert not after[IDS[0]]["reaction_available"]
+    assert not after_hit[IDS[0]]["reaction_available"]
 
 
 @pytest.mark.parametrize("selection", ["USE", "DECLINE"])
@@ -199,7 +208,7 @@ def test_dispatch_depth_is_bounded_and_restored(monkeypatch):
 
 def test_nested_answer_and_penalty_frames_restore_even_when_preview_pauses(monkeypatch):
     from types import SimpleNamespace
-    from combat.ext import ControllerPause
+    from combat.control_flow import ControllerPause
 
     engine = SimpleNamespace()
     outer, inner = SimpleNamespace(entity_id="outer"), SimpleNamespace(entity_id="inner")

@@ -27,6 +27,45 @@ def exclusion(engine, subject):
     return None
 
 
+CP = {"resource:core.qi", "resource:core.stamina", "resource:core.resonance"}
+
+
+def bonus(ctx, row: dict) -> None:
+    from .typed_executor import _default_subject, block_healing
+
+    event = getattr(ctx.engine, "_yang_recovery_event", None) or {}
+    if event.get("kind") != "temp_hp_gained":
+        block_healing(ctx, {**row, "type": "healing"})
+        return
+    amount = int(ctx.numbers.get("pb") or 0) + int(ctx.numbers.get("key_mod") or 0)
+    for subject in _default_subject(ctx, row, harmful=False):
+        if subject.entity_id == event.get("subject"):
+            ctx.engine._grant_temp_hp(subject, max(0, subject.temporary_hp + amount), ctx.source, ctx.actor.entity_id)
+
+
+def recovery(engine, event_type: str, kwargs: dict) -> None:
+    payload = kwargs.get("payload") or {}
+    if event_type == "TEMP_HP_GRANTED" and int(payload.get("after") or 0) > int(payload.get("before") or 0):
+        kind = "temp_hp_gained"
+        targets = kwargs.get("target_ids") or ()
+    elif event_type == "RESOURCE_GAINED" and payload.get("resource_id") in CP and int(payload.get("gained") or 0) > 0:
+        kind, targets = "cp_restored", [kwargs.get("actor_id")]
+    else:
+        return
+    from . import typed_reactions
+
+    prior = getattr(engine, "_yang_recovery_event", None)
+    try:
+        for target_id in targets:
+            subject = engine.state.actors.get(target_id)
+            if subject is None or not subject.active:
+                continue
+            engine._yang_recovery_event = {"kind": kind, "subject": target_id}
+            typed_reactions.on_creature_event(engine, subject, kind)
+    finally:
+        engine._yang_recovery_event = prior
+
+
 def source_declares_exclusion(effects, condition_id):
     """Validate the literal semantic declaration against its real source effect."""
     for effect in effects:

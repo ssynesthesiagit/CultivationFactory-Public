@@ -1,0 +1,71 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.debt-collector": {
+   "text_sha256": "37b4d6cb5c02677e64a4f92ce56ff4f5974c44214441a9c7e37aeb310b7ddef3",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.merciless-accountant": {
+   "text_sha256": "87365fc9dc08540c2f426e73731625b6b3e5d2445db3fe748e6de4a160ff4ff4",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.borrowed-merit": {
+   "text_sha256": "92b3508fc49a2410783bc0625b74ff6df6b7b842643cca6c58d7ef91092bc629",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

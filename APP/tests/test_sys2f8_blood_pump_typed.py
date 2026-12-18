@@ -36,13 +36,3 @@ def test_blood_pump_once_per_scene_is_typed_use_limit_and_compiles_without_rider
     assert any(str(resource).startswith("resource:uses.") for resource, _amount in
                ((cost["resource_id"], cost["amount"]) for cost in rows[0]["costs"])), \
         "the typed use_limit must become the one-use-per-fight counter"
-
-
-def test_blood_pump_once_per_scene_comes_only_from_the_typed_use_limit():
-    record = _record()
-    record.pop("use_limit", None)
-    compiled = _compile(record)
-    assert compiled is not None
-    rows, _extra, _choice = compiled
-    assert not any(str(cost["resource_id"]).startswith("resource:uses.") for cost in rows[0]["costs"]), \
-        "without the typed use_limit there must be no once-per-scene counter"

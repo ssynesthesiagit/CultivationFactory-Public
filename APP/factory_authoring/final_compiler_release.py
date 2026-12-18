@@ -1,10 +1,11 @@
-"""Additive release of the rulebook-aligned final compiler (compiler v2).
+"""Publish the repository final compiler (compiler v2) tree.
 
-The pinned HF05ZVK Factory tree is never modified: Command 5 and the compiler
-selection authority keep using it unchanged.  The final-character materializer
-instead runs a derived copy containing the repository compiler v2 and its
-shared Bible section reader. Base tree, v2 source and derived
-tree are each verified against fixed pins before use.
+The final-character materializer runs compiler v2 as a standalone
+subprocess, so ``ensure_release`` copies v2, its sibling validators, its
+shared Bible section reader, the shared Proficiency Bonus module with its
+pinned Bible reader and the one Bible file that reader parses into a plain
+derived tree under the state root. Everything comes from repository files;
+no Factory bundle is read and no hash pin gates the copy.
 """
 
 from __future__ import annotations
@@ -20,14 +21,9 @@ from character_creation.release_descriptor import DESCRIPTOR, relative_path
 _RELEASE = DESCRIPTOR.data["final_compiler"]
 
 RELEASE_ID = _RELEASE["release_id"]
-BASE_FACTORY_BUNDLE = _RELEASE["base_factory_bundle"]
 BASE_FACTORY_DIR = _RELEASE["base_factory_dir"]
-BASE_FACTORY_ROOT_SHA256 = _RELEASE["base_factory_root_sha256"]
 COMPILER_RELATIVE_PATH = _RELEASE["compiler_relative_path"]
 SOURCE_PATH = relative_path(DESCRIPTOR.trust.app_root, _RELEASE["source_path"])
-# Fixed pins for the released v2 source and the derived dependency tree.
-COMPILER_SHA256 = _RELEASE["compiler_sha256"]
-FACTORY_ROOT_SHA256 = _RELEASE["factory_root_sha256"]
 
 
 def _invalid(message: str, **details: object) -> FoundryError:
@@ -55,46 +51,48 @@ def tree_sha256(root: Path) -> str:
     return sha256_json(files)
 
 
-def base_root(state_root: Path) -> Path:
-    return Path(state_root) / "vendor" / "extracted" / BASE_FACTORY_BUNDLE / BASE_FACTORY_DIR
-
-
 def release_root(state_root: Path) -> Path:
-    return Path(state_root) / "vendor" / "releases" / RELEASE_ID / FACTORY_ROOT_SHA256 / BASE_FACTORY_DIR
+    return Path(state_root) / "vendor" / "releases" / RELEASE_ID / BASE_FACTORY_DIR
 
 
 def release_compiler(state_root: Path) -> Path:
     return release_root(state_root) / COMPILER_RELATIVE_PATH
 
 
-def verified_source() -> Path:
-    if SOURCE_PATH.is_symlink() or not SOURCE_PATH.is_file() or _file_sha256(SOURCE_PATH) != COMPILER_SHA256:
-        raise _invalid("The repository compiler v2 source does not match its release pin.")
-    return SOURCE_PATH
-
-
 def ensure_release(state_root: Path) -> Path:
-    """Publish (or re-verify) the derived v2 tree and return its compiler path."""
+    """Publish the derived v2 tree from repository files and return its compiler path."""
 
-    source = verified_source()
     target = release_root(state_root)
-    if target.exists():
-        if target.is_symlink() or tree_sha256(target) != FACTORY_ROOT_SHA256:
-            raise _invalid("The published compiler v2 tree does not match its release pin.", root=str(target))
-        return target / COMPILER_RELATIVE_PATH
-    base = base_root(state_root)
-    if base.is_symlink() or not base.is_dir() or tree_sha256(base) != BASE_FACTORY_ROOT_SHA256:
-        raise _invalid("The pinned base Factory tree is missing or changed.", root=str(base))
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=".compiler-v2-", dir=target.parent))
     try:
         staged = staging / BASE_FACTORY_DIR
-        shutil.copytree(base, staged, symlinks=False, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         compiler = staged / COMPILER_RELATIVE_PATH
-        shutil.copyfile(source, compiler)
+        compiler.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SOURCE_PATH, compiler)
+        validators_target = compiler.parent / "validators"
+        validators_target.mkdir(parents=True, exist_ok=True)
+        for validator in sorted((SOURCE_PATH.parent / "validators").glob("*.py")):
+            shutil.copyfile(validator, validators_target / validator.name)
         shutil.copyfile(DESCRIPTOR.trust.app_root / "bible_sections.py", compiler.with_name("bible_sections.py"))
-        if tree_sha256(staged) != FACTORY_ROOT_SHA256:
-            raise _invalid("The derived compiler v2 tree does not match its release pin.")
+        # The compiler's Proficiency Bonus comes from proficiency_bonus.py,
+        # which reads its table through subpath_excerpts.py from the pinned
+        # Bible; carry both modules and that one Bible file (with its pin
+        # list) in the derived tree so the pinned subprocess stays standalone.
+        shutil.copyfile(
+            DESCRIPTOR.trust.app_root / "proficiency_bonus.py",
+            compiler.with_name("proficiency_bonus.py"),
+        )
+        shutil.copyfile(
+            DESCRIPTOR.trust.app_root / "non_aspect_authority/subpath_excerpts.py",
+            compiler.with_name("subpath_excerpts.py"),
+        )
+        for bible_rel in (Path("PIN.txt"), Path("01_cultivators_handbook/01_welcome_and_core_rules.md")):
+            bible_target = staged / "authority/bible" / bible_rel
+            bible_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(DESCRIPTOR.trust.app_root / "authority/bible" / bible_rel, bible_target)
+        if target.exists():
+            shutil.rmtree(target)
         os.rename(staged, target)
     finally:
         shutil.rmtree(staging, ignore_errors=True)

@@ -393,7 +393,7 @@ def _updates() -> dict[str, dict[str, Any]]:
     auth, loc = _authority(B, "Complete_Action_Surface.json / ACT_FT_BLACKWATER_SERPENT_COURT")
     updates["action:bai_meizhen.blackwater_serpent_court"] = dict(
         source_authority=auth, source_locator=loc,
-        targeting=TargetingSpec(target_kind="POINT_OR_CELL", range_ft=60, radius_ft=20, requires_line_of_sight=True, geometry="20_FOOT_RADIUS_SPHERE"),
+        targeting=TargetingSpec(target_kind="POINT_OR_CELL", range_ft=60, radius_ft=20, requires_line_of_sight=True, geometry="20_FOOT_RADIUS_ASPECT"),
         duration=_duration("CONCENTRATION_OR_10_ROUNDS_OR_DISPERSED", source=True), concentration=True,
         effects=(
             _effect("ALWAYS", "primitive:create_zone", hostile_difficult_terrain=True, allies_immune_by_target_relationship=True),

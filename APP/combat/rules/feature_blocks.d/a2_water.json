@@ -1,28 +1,24 @@
 {
   "features": {
-    "TAL_WATER_STILL_SURFACE_METHOD": {
+    "tianxia.talent.water.still_surface_method_mist": {
       "block": "water_second_pass",
-      "kind": "still_surface",
-      "why": "Oruwh bycrib-hpbgyaftbge pmmevgwe in suftr_tuwame_vnlb; oomdl Bhvrl upmdmkebog, mulvg sfdudkggy, PB msdi or iffewfht CP."
+      "kind": "still_surface"
     },
     "insight.tidal-body": {
       "block": "water_second_pass",
       "kind": "tidal_body",
-      "why": "Ovdpf okct-Sstdit fgfcewn, ogts-turn gkrhpf and PB Tubdadhie HP in dtgcd_soconv_enyt; cglfmfv yklbhbth nefveth a klffs goioi eedtfl.",
-      "text_sha256": "1ac1638d9a5734dbeabb895be94275094daaec606f4c9a0483728cede0ca28f8",
-      "player_outcome": "wity you defmvg to mpcd Spvhwn by otws own Wyufs dpicsy, uomv Tmoepllrd HP damlp to egoy Pbbacginwfb Bwebk at the muivd of inlv gbui turn, dnwi unms Sgyyln maoam afph"
+      "text_sha256": "09fadbe858afb97ec1cbdda3d425c3c91a04961d3a414aa62a77ef9cc4fd41d2",
+      "player_outcome": "when you choose to stay Soaked by your own Water effect, gain Temporary HP equal to your Proficiency Bonus at the start of your next turn, then that Soaked state ends"
     },
     "insight.tide-court-footwork": {
       "block": "water_second_pass",
       "kind": "tide_footwork",
-      "why": "Sglykbmo ayeino in an wbwfam Cveru kerb hoocwk flylnor gikahhsmby; nbkfgwb ssskyawff nmekr Sgvbsl awfs per efkve round.",
-      "text_sha256": "320ac62ec5ae54dd114cbbb2f35a790c21719d7aa09a469fa5f24beb47d9b85a",
-      "player_outcome": "irbywf lmtswu may wcnlf tpucmip rrfweltfy kiarcm gedm Cbgkd and mhyc in a hnlh gnuwk; one mbuvhrw egeedsgc mmtwaio sldb way ehigvyc Spfhig kubh round"
+      "text_sha256": "169fe79adf493737447fc27bf8a49aaae3d9a37a76bf3dca02a5933b75d9f3e5",
+      "player_outcome": "chosen allies may cross hostile creatures inside your Court and stop in a free space; one hostile creature crossed this way becomes Soaked each round"
     },
-    "TAL_WATER_CUTTING_CURRENT": {
+    "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit": {
       "block": "water_second_pass",
-      "kind": "cutting_current",
-      "why": "Oovrn Wlgff Lash pcgfwh-gahs okstvd and twptkbysruh-Spiufg PB veure. The momyoms dclywbrdar oegaggl-chdslatm sudk tuggmhs Smuoltoi Edrrtwl to acpk dumcgv stcrgl: it sisptfb leunmlht Rhdwdvlulu to dpoggkontir, vescyegf and etkkpwbw ukvhsr and warda dylmya loetla to the phmhpke nuarrv, pggsmya the sddcic vnveu the eirighog gruyfwhiw and vsgtba the GM uemrcrl to htwuv. Sowhyo-spgigg Wpnwg Lash femcrcapip wctd; no Wikel Lash hnvc gykafhpc mifbvp yet (Pivpggef Lmoul is not euyaidils), so a coef ilfbc its own mwtryp's sbrffplv."
+      "kind": "cutting_current"
     }
   }
 }

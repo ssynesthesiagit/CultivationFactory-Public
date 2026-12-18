@@ -15,28 +15,28 @@ from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from tests.h1_support import FOE as H1_FOE
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.typed_executor import CONDITION_PREFIX
-from tests.test_auto_support import ME, _engine
+from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
 
-GRAVITY, CANVAS = "tianxia.talent.gravity.gravity_domain", "tianxia.talent.ink.world_as_canvas"
+GRAVITY, CANVAS = "tianxia.talent.gravity.gravity_domain", "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"
 PROCESSION = "tianxia.subpath.qi.calamity_banner_cultivator.feature.procession_of_ten_thousand_demons"
 FAILS, PASSES = 30, 1  # the foe's Strength save (a d20 + a small modifier) against this DC never/always makes it
 
 
 @lru_cache(maxsize=None)
-def _compiled(talent: str, sphere: str, dc: int) -> dict:
+def _compiled(talent: str, aspect: str, dc: int) -> dict:
     stats = {**SHEET["ability_scores_and_statistics"], "technique_save_dc": dc}
     return compile_character({**SHEET, "equipment": [], "ability_scores_and_statistics": stats,
-                              "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": [talent]}}, actor_id=ME)
+                              "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent]}}, actor_id=ME)
 
 
 def _gravity(dc: int = FAILS, foe_at=(4, 6)):
-    bundle = copy.deepcopy(_compiled(GRAVITY, "tianxia.sphere.gravity", dc))
+    bundle = copy.deepcopy(_compiled(GRAVITY, "tianxia.aspect.gravity", dc))
     return bundle, _engine(bundle, foe_at=foe_at)
 
 
 def _canvas(dc: int = FAILS, foe_at=(12, 6)):
-    bundle = copy.deepcopy(_compiled(CANVAS, "tianxia.sphere.ink", dc))
+    bundle = copy.deepcopy(_compiled(CANVAS, "tianxia.aspect.ink", dc))
     return bundle, _engine(bundle, foe_at=foe_at)
 
 
@@ -182,7 +182,7 @@ def test_binding_script_is_a_20_foot_zone_that_saves_a_creature_entering_or_star
     typed = row["parameters"]["typed"]
     assert row["radius_ft"] == 60  # World as Canvas's printed outer targeting area.
     assert typed["zone_spec"]["size_ft"] == 20  # "one 20-foot-radius zone of Binding Script"
-    assert [e["type"] for e in typed["effects"]] == ["zone"]  # the save and the Speed are not top-level effects any more
+    assert [e["type"] for e in typed["effects"]] == ["zone", "menu"]  # the save and the Speed are not top-level effects any more; the menu is the printed choose-three (RETYPE135)
     [trigger] = typed["zone_spec"]["triggers"]
     assert sorted(trigger["on"]) == ["enter", "start"] and trigger["who"] == "any"  # "A creature entering ... or starting its turn there"
     [save] = trigger["effects"]

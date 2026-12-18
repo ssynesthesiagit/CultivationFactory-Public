@@ -51,15 +51,15 @@ def _corrector():
 
     return cost_as_charged
 
-DARK = "tianxia.sphere.dark"
+DARK = "tianxia.aspect.dark"
 #: Enough augments that the compiler composes real multi-augment variants.  The pool is capped at
 #: MAX_AUGMENTS_COMBINED, so the buttons checked below are ones the table can actually offer.
-AUGMENTS = ("TAL_DARK_CLINGING_DARKNESS", "TAL_DARK_DIRECTIONAL_DARKNESS", "TAL_DARK_ETERNAL_DARKNESS",
-            "TAL_DARK_GREATER_DARKNESS", "TAL_DARK_MIDNIGHT", "TAL_DARK_OBFUSCATION")
+AUGMENTS = ("tianxia.talent.dark.darkness_augments_utility#clinging_darkness", "tianxia.talent.dark.darkness_augments_utility#directional_darkness", "tianxia.talent.dark.eternal_darkness_shadow_walker",
+            "tianxia.talent.dark.darkness_augments_utility#greater_darkness", "tianxia.talent.dark.eclipse_of_the_black_sun_midnight", "tianxia.talent.dark.darkness_augments_utility")
 
 
 def _sheet(*talents: str) -> dict:
-    return {**SHEET, "spheres_and_talents": {"sphere_record_ids": [DARK],
+    return {**SHEET, "aspects_and_talents": {"aspect_record_ids": [DARK],
                                             "learned_talent_record_ids": list(talents)}}
 
 
@@ -98,7 +98,7 @@ def _menu(tmp_path, *talents) -> dict:
 def _printed_cost(description: str) -> list[str]:
     """Every cost the description states, one entry per cost header.
 
-    A compiled record arrives with its header block run together ("... Cost: 2 Qi Create a sphere of
+    A compiled record arrives with its header block run together ("... Cost: 2 Qi Create a aspect of
     ..."), so the count of headers is read off the text itself rather than off line starts.
     """
     return re.findall(r"\bCost:", str(description or ""))
@@ -162,9 +162,9 @@ def test_a_printed_CP_cost_reads_as_the_pool_the_log_names():
 def test_a_printed_free_cost_reads_as_the_cost_the_engine_charges():
     """The same rule where the printed figure is missing entirely: a free base ability with an augment on
     it is charged the augment, so the button must not keep claiming the ability is free."""
-    assert _corrector()("Cost: no resource cost Create a sphere of Darkness.",
+    assert _corrector()("Cost: no resource cost Create a aspect of Darkness.",
                            [["resource:core.qi", 2]]) == \
-        "Cost: 2 Qi Create a sphere of Darkness."
+        "Cost: 2 Qi Create a aspect of Darkness."
 
 
 def test_the_owner_own_choices_are_never_overwritten():
@@ -198,24 +198,23 @@ def test_a_limited_use_and_a_two_pool_charge_keep_the_owners_words():
 
 
 # ------------------------------------------------------------------ costs that are not one figure
-#: Real cost lines from authority/typed_mechanics/rules_text.json, quoted from the printed rows (two stop at
-#: their paid branch, which this correction never restates). Every one of them was
-#: mispriced by the first version of this correction, which recognised "or"/"and" and nothing else and
-#: therefore restated the free branch of a conditional or folded an added cost into the figure (MMX80
-#: review, finding 1).
+#: Synthetic cost lines in the shapes real rows print (two stop at their paid branch, which
+#: this correction never restates). Every one was mispriced by the first version of this
+#: correction, which recognised "or"/"and" and nothing else and therefore restated the free
+#: branch of a conditional or folded an added cost into the figure (MMX80 review, finding 1).
 CONDITIONAL_OR_ADDITIVE = (
-    "Cost: 0 CP if drawing from an existing Sand Source; 1 CP if creating sand",
-    "Cost: 0 CP unless the Mandate talent says otherwise",
-    "Cost: 0 CP for passive awareness; 1 CP to inspect actively.",
-    "Cost: 1 CP if cast as an Action; 0 CP if cast as a 10-minute ritual",
-    "Cost: None for mundane thread; 1 CP to create or reinforce Qi Thread for combat use.",
-    "Cost: None for mundane thread if you have thread stock; 1 CP for Qi Thread",
-    "Cost: 1 CP plus the Modulation’s cost",
-    "Cost: 1 CP, plus the ingredient",
-    "Cost: 3 CP plus the talismans used",
-    "Cost: 6 CP plus consumed talismans",
-    "**Cost:** 8 Qi from you and 4 Cultivation Points from the patient, when the patient has them",
-    "Cost: 15 CP during the final rite, plus 25,000 gp or campaign-equivalent in rare ore, crystal",
+    "Cost: 0 CP if sand is at hand; 1 CP if you make sand",
+    "Cost: 0 CP unless a talent says otherwise",
+    "Cost: 0 CP passively; 1 CP to inspect actively.",
+    "Cost: 1 CP as an Action; 0 CP as a ritual",
+    "Cost: None for plain thread; 1 CP for combat thread.",
+    "Cost: None if you have stock; 1 CP for Qi Thread",
+    "Cost: 1 CP plus the modulation",
+    "Cost: 1 CP, plus a material",
+    "Cost: 3 CP plus talismans",
+    "Cost: 6 CP plus spent talismans",
+    "**Cost:** 8 Qi from you and 4 CP from the patient",
+    "Cost: 15 CP for the rite, plus 25,000 gp in rare ore",
     "Cost: 2 CP (or 1 Stamina)",
     "Cost: 1 CP + 1 Stamina",
 )
@@ -224,11 +223,11 @@ CONDITIONAL_OR_ADDITIVE = (
 def test_a_conditional_or_additive_printed_cost_keeps_the_owners_wording():
     """A cost that is not one plain figure is never restated, whatever the fight charges for it.
 
-    Each row is a real printed cost. Restating any of them prices a branch that costs nothing ("0 CP if
-    drawing from an existing Sand Source" is free; a composed total would make it 1 Qi), or describes
-    an added cost twice ("1 CP plus the Modulation’s cost" would become "2 Qi plus the Modulation’s
-    cost", which charges the modulation through the figure as well). Leaving the owner's words is the
-    only answer that cannot be wrong, so that is what this keeps.
+    Each row is a synthetic printed cost in a real shape. Restating any of them prices a branch that
+    costs nothing (a free "0 CP if ..." branch; a composed total would make it 1 Qi), or describes
+    an added cost twice ("1 CP plus ..." would become "2 Qi plus ...", which charges the addition
+    through the figure as well). Leaving the printed words is the only answer that cannot be wrong,
+    so that is what this keeps.
     """
     for printed in CONDITIONAL_OR_ADDITIVE:
         text = f"### Ability\n{printed}\nProse."

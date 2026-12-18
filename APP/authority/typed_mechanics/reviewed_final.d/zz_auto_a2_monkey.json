@@ -1,0 +1,370 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalR1.d",
+ "note": "Monkey Style second pass A2MONKEYST (2026-10-11): the printed beast-form templates of Seventy-Two Earthly Transformations (each template is this ability's own option, so monkey_transform rides inside every template: an option action runs only its own option's effects), Hundred-Handed Trickster's free Borrowed Treasure, and Tail-Qi Hook's printed choose-one list. Rules text: APP/authority/typed_mechanics/rules_text.json.",
+ "mechanics": {
+  "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
+   "text_sha256": "7c54fec8d1f4facaa1232f728ddbe0cb423db69739d0ccb203895c56b329bef4",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "after": null,
+   "modifier": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "effects": [],
+   "options": [
+    {
+     "label": "Tiny Scout",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      },
+      {
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Stealth"
+        ],
+        "preview": {
+         "kind": "check",
+         "group": "dexterity (stealth) checks"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula": "none",
+       "ability": "dex",
+       "on": "Dexterity (Stealth) checks",
+       "distance_ft": 0,
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      }
+     ]
+    },
+    {
+     "label": "Swift Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      },
+      {
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Acrobatics"
+        ],
+        "preview": {
+         "kind": "check",
+         "group": "dexterity (acrobatics) checks"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula": "none",
+       "ability": "dex",
+       "on": "Dexterity (Acrobatics) checks",
+       "distance_ft": 0,
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      }
+     ]
+    },
+    {
+     "label": "Climbing Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      },
+      {
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ],
+        "preview": {
+         "kind": "check",
+         "group": "strength (athletics) checks"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula": "none",
+       "ability": "str",
+       "on": "Strength (Athletics) checks",
+       "distance_ft": 0,
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      }
+     ]
+    },
+    {
+     "label": "Aquatic Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      },
+      {
+       "type": "rider",
+       "applies_to": "self",
+       "text": "can breathe underwater",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      }
+     ]
+    },
+    {
+     "label": "Flying Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      }
+     ]
+    },
+    {
+     "label": "Powerful Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      },
+      {
+       "type": "size_change",
+       "size": "Large",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      },
+      {
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "STR"
+        ],
+        "preview": {
+         "kind": "check",
+         "group": "strength checks"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula": "none",
+       "ability": "str",
+       "on": "Strength checks",
+       "distance_ft": 0,
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      }
+     ]
+    },
+    {
+     "label": "Armored Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 3,
+       "formula": "none",
+       "ability": "none",
+       "on": "",
+       "distance_ft": 0,
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": -10,
+       "formula": "none",
+       "on": "walk",
+       "distance_ft": 0,
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
+       "origin": "reviewed_final"
+      }
+     ]
+    },
+    {
+     "label": "Burrowing Beast",
+     "effects": [
+      {
+       "type": "monkey_transform",
+       "applies_to": "self",
+       "duration": "one_hour",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster": {
+   "text_sha256": "a66b3414aed8bd49d1630ca404e3eb5220079eb9ac51463e810939bd6b2e5e31",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": true
+   },
+   "target": null,
+   "after": null,
+   "modifier": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Sleight of Hand"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (sleight of hand) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "ability": "dex",
+     "on": "Dexterity (Sleight of Hand) checks",
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:84",
+     "origin": "reviewed_final"
+    }
+   ],
+   "options": []
+  },
+  "tianxia.talent.monkey_style.tail_qi_hook_link": {
+   "text_sha256": "2ec65cac22b241105b3d9dc3abdfe5b0cf6a469b643101b397d6318186820c8f",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": {
+    "feet": 10,
+    "kind": "feet"
+   },
+   "area": null,
+   "target": null,
+   "after": null,
+   "modifier": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "effects": [
+    {
+     "type": "monkey_choose",
+     "menu": "monkey_tail_qi_hook",
+     "name": "Tail-Qi Hook",
+     "optional": false,
+     "effects_by_option": {}
+    }
+   ],
+   "options": []
+  }
+ }
+}

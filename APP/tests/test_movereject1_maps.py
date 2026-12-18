@@ -15,7 +15,7 @@ from tests.h1_support import ROOT, ME, FOE, sheet
 def test_seeded_arena_menu_routes(tmp_path, arena, kind):
     combat = CombatService(ROOT, tmp_path)
     battlefield = next(v for k, v in combat.factory_arenas().items() if k.endswith(arena.replace('-', '_')) or k.endswith(arena))
-    talents = ['TAL_AIR_WIND_BORNE_BODY'] if kind == 'fly' else ['TAL_BEASTMASTERY_BEAST_TAMER'] if kind == 'summon' else []
+    talents = ['tianxia.talent.air.wind_borne_body_sky_step_sky_step'] if kind == 'fly' else ['tianxia.talent.beastmastery.beast_tamer_tamer_coercive'] if kind == 'summon' else []
     bundle = compile_character(sheet(talents), actor_id=ME,
                                **({'summon_plan': {'beasts': ['wolf']}} if kind == 'summon' else {}))
     engine = Gate4ControllerEngine(ROOT, match_seed='MOVEREJECT-'+arena, typed_bundles=(bundle,), battlefield=battlefield,
@@ -30,7 +30,7 @@ def test_seeded_arena_menu_routes(tmp_path, arena, kind):
     engine._system_start_turn()
     if kind == 'fly':
         actor = engine.state.actors[who]
-        engine._apply_condition(actor, 'condition:typed.wind_borne_body', 'TAL_AIR_WIND_BORNE_BODY', who,
+        engine._apply_condition(actor, 'condition:typed.wind_borne_body', 'tianxia.talent.air.wind_borne_body_sky_step_sky_step', who,
             expires_on='END_OF_CURRENT_TURN', data={'fly_speed_ft': 20})
     candidates = [c for c in engine.legal_candidates() if c.kind == 'MOVE']
     assert candidates

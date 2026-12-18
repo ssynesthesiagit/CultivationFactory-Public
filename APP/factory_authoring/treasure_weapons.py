@@ -20,7 +20,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Weapon_Authority_R1.json"
-AUTHORITY_SHA256 = "baba2d00be09e86cb4d683ce894a5613511b6b563b082c24324f5f292970493c"
+AUTHORITY_SHA256 = "626da0f48e38be5815e0d83be73397c79fccb3ae0f262345557120c634d33b0b"
 # Share of the character's treasure budget the signature weapon may take.
 WEAPON_BUDGET_SHARE = 0.6
 # Owner ruling 2026-09-24: from Nascent Soul (CL15) the weapon is at least Saint.
@@ -102,14 +102,14 @@ def chassis_options() -> list[dict[str, Any]]:
 # weapons.  Dual Wielding needs a one-handed melee weapon (a Qualifying Pair)
 # and its Paired Strike comes from the Light property.
 _WEAPON = "tianxia.mortal.weapon."
-SPHERE_WEAPON_CHASSIS: dict[str, frozenset[str]] = {
-    "tianxia.sphere.sabers": frozenset(_WEAPON + name for name in ("dao", "duan_dao", "hu_die_dao", "guandao_yanyuedao")),
-    "tianxia.sphere.sword": frozenset(_WEAPON + name for name in ("jian", "duan_jian")),
-    "tianxia.sphere.spear": frozenset(_WEAPON + name for name in ("qiang", "mao", "cha_hu_cha", "duan_cha")),
-    "tianxia.sphere.axes": frozenset({_WEAPON + "fu"}),
-    "tianxia.sphere.chains": frozenset(_WEAPON + name for name in ("jie_bian", "liu_xing_chui")),
+ASPECT_WEAPON_CHASSIS: dict[str, frozenset[str]] = {
+    "tianxia.aspect.sabers": frozenset(_WEAPON + name for name in ("dao", "duan_dao", "hu_die_dao", "guandao_yanyuedao")),
+    "tianxia.aspect.sword": frozenset(_WEAPON + name for name in ("jian", "duan_jian")),
+    "tianxia.aspect.spear": frozenset(_WEAPON + name for name in ("qiang", "mao", "cha_hu_cha", "duan_cha")),
+    "tianxia.aspect.axes": frozenset({_WEAPON + "fu"}),
+    "tianxia.aspect.chains": frozenset(_WEAPON + name for name in ("jie_bian", "liu_xing_chui")),
 }
-PAIRED_WEAPON_SPHERES = frozenset({"tianxia.sphere.dual_wielding"})
+PAIRED_WEAPON_ASPECTS = frozenset({"tianxia.aspect.dual_wielding"})
 
 
 def _properties(row: Mapping[str, Any]) -> set[str]:
@@ -143,7 +143,7 @@ def heavy_unfit(row: Mapping[str, Any], scores: Mapping[str, Any] | None) -> boo
         return False
 
 
-def sphere_fit_chassis(known_sphere_ids: Sequence[str] | set[str], path_id: str | None = None,
+def aspect_fit_chassis(known_aspect_ids: Sequence[str] | set[str], path_id: str | None = None,
                        scores: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
     """The weapons the character's weapon Aspects can use, best fit first.
 
@@ -153,10 +153,10 @@ def sphere_fit_chassis(known_sphere_ids: Sequence[str] | set[str], path_id: str 
     Light ones first.  If no weapon satisfies both, the weapon Aspects win.  A Heavy weapon the character's
     ``scores`` would attack with at Disadvantage comes last (owner 2026-09-26: the picker ignored Heavy).
     """
-    known = set(known_sphere_ids)
+    known = set(known_aspect_ids)
     rows = chassis_options()
-    sets = [SPHERE_WEAPON_CHASSIS[sphere] for sphere in sorted(known) if sphere in SPHERE_WEAPON_CHASSIS]
-    paired = bool(known & PAIRED_WEAPON_SPHERES)
+    sets = [ASPECT_WEAPON_CHASSIS[aspect] for aspect in sorted(known) if aspect in ASPECT_WEAPON_CHASSIS]
+    paired = bool(known & PAIRED_WEAPON_ASPECTS)
     fitting = [row for row in rows if any(row["item_id"] in ids for ids in sets)] if sets else list(rows)
     trained = _path_trained(path_id)
     if not sets and trained is not None:
@@ -187,7 +187,7 @@ def material_options(grade: str) -> list[dict[str, Any]]:
 
 
 def _opposed(material: Mapping[str, Any], enchantment: Mapping[str, Any]) -> bool:
-    words = " ".join([enchantment["name"], *enchantment.get("sphere_influences", [])]).lower()
+    words = " ".join([enchantment["name"], *enchantment.get("aspect_influences", [])]).lower()
     return any(keyword.lower() in words for keyword in material.get("opposed_keywords", []))
 
 

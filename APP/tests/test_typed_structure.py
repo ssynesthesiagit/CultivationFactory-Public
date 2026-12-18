@@ -1,10 +1,10 @@
 """Abilities are delivered properly and talents that modify other abilities work (owner 2026-09-25).
 
-Owner: "it also looks like modifying talents with other talents when possible isn't an option ... just do
-the whole thing."  Found on the way: 107 abilities that say "make a ranged Cultivation Attack" hit
+Found on the way: 107 abilities that say "make a ranged Cultivation Attack" hit
 without an attack roll, and 175 saving throws did not gate their damage.
 """
 
+import json
 from pathlib import Path
 
 from combat.factory_compiler import apply_modifiers, compile_character
@@ -15,6 +15,47 @@ from factory_authoring.typed_mechanics import cl_dice_table
 from factory_authoring.typed_structure import from_v2, modifier_from_text, nest_saves, structure
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+# OLDDATAODRC3F1/F2: parked talents carry no live price. Premise Chain and
+# Ninefold had CP-only modifiers with empty effects; Insistent Premise had
+# unscoped disadvantage rows (no roll selector). Built records stay free of both.
+def test_odrc3f1_parked_talents_charge_no_cp_and_carry_no_unscoped_disadvantage():
+    def has_cp_price(node):
+        if isinstance(node, dict):
+            return node.get("resource") == "cp" or any(has_cp_price(v) for v in node.values())
+        if isinstance(node, list):
+            return any(has_cp_price(v) for v in node)
+        return False
+
+    def typed_rows(record):
+        found = []
+
+        def walk(node):
+            if isinstance(node, dict):
+                if node.get("type"):
+                    found.append(node)
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(record)
+        return found
+
+    authority = ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
+    mechanics = json.loads(authority.read_text(encoding="utf-8"))["mechanics"]
+    for mechanic_id in ("TAL_ILLUSION_PREMISE_CHAIN", "tianxia.talent.ice.tactical_reactions_lattice_manipulation#tactical_reactions",
+                        "tianxia.talent.illusion.insistent_premise_1_cp_selective_premise_0_cp"):
+        record = mechanics[mechanic_id]
+        modifier = record.get("modifier") or {}
+        assert not modifier.get("extra_cp"), mechanic_id
+        assert not (modifier.get("effects") or []), mechanic_id
+        assert not has_cp_price(record.get("cost") or []), mechanic_id
+        unscoped = [row for row in typed_rows(record)
+                    if row.get("type") in ("disadvantage", "advantage") and not row.get("roll_target")]
+        assert not unscoped, mechanic_id
 
 
 def test_an_ability_that_makes_an_attack_rolls_to_hit():
@@ -67,7 +108,7 @@ def test_a_modifier_is_read_from_the_earlier_typing():
 
 
 def _mechanic(key, name, economy, effects, modifier=None, cost=None):
-    mechanic = {"mechanic_id": key, "name": name, "sphere_id": "tianxia.sphere.water", "kind": "talent",
+    mechanic = {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.water", "kind": "talent",
                 "activation": {"economy": economy}, "effects": effects, "riders": [], "range": {"kind": "feet", "feet": 30},
                 "area": None, "duration": {"kind": "instant"}, "cost": cost or [], **({"modifier": modifier} if modifier else {})}
     seal_on_hit({"mechanic": mechanic})
@@ -90,13 +131,13 @@ AUTHORITY = {"mechanics": {
         "effects": [{"type": "condition", "condition": "reaction_denied"}]}),
 }}
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": ["LASH", "WHIP", "EDGE", "STREAM", "WRIST"]},
+    "aspects_and_talents": {"learned_talent_record_ids": ["LASH", "WHIP", "EDGE", "STREAM", "WRIST"]},
 }
 
 
@@ -198,7 +239,7 @@ def test_free_options_are_always_used_and_printed_costs_count():
             "targets": ["Water Lash"], "scope": "named", "when": "hit", "optional": True, "limit": "none",
             "effects": [{"type": "extra_damage", "flat": 2}]}),
         "CUT": _mechanic("CUT", "Reflection Cut", "passive", [], {
-            "targets": [], "scope": "any_sphere_technique", "when": "hit", "optional": True, "limit": "none",
+            "targets": [], "scope": "any_aspect_technique", "when": "hit", "optional": True, "limit": "none",
             "precondition": "Requires 1 Mirror Trace", "effects": [{"type": "extra_damage", "formula": "pb"}]}),
     }
     built = {"LASH": {"action_id": "a:lash", "name": "Water Lash", "economy": "action", "target_kind": "HOSTILE_ENTITY", "range_ft": 30,
@@ -224,14 +265,14 @@ def test_one_effect_stated_twice_runs_once():
     assert len(dedupe([{"type": "movement", "distance_ft": "speed"}, {"type": "movement", "distance_ft": "speed"}])) == 1
 
 
-def test_a_spheres_broad_modifier_stays_in_its_sphere():
+def test_a_aspects_broad_modifier_stays_in_its_aspect():
     """Owner 2026-09-26 tournament check: a Barrage talent rode a Qi Path feature."""
     mechanics = {
         "LASH": AUTHORITY["mechanics"]["LASH"],
-        "ARM": {**_mechanic("ARM", "Domain Armament", "bonus_action", LASH), "sphere_id": None, "path_id": "tianxia.path.qi_cultivation"},
+        "ARM": {**_mechanic("ARM", "Domain Armament", "bonus_action", LASH), "aspect_id": None, "path_id": "tianxia.path.qi_cultivation"},
         "SCAV": {**_mechanic("SCAV", "Battlefield Scavenger", "passive", [], {
             "targets": [], "scope": "any_attack", "when": "hit", "optional": True, "limit": "none", "extra_cp": 1,
-            "effects": [{"type": "extra_damage", "flat": 2}]}), "sphere_id": "tianxia.sphere.barrage"},
+            "effects": [{"type": "extra_damage", "flat": 2}]}), "aspect_id": "tianxia.aspect.barrage"},
     }
     built = {key: {"action_id": f"a:{key}", "name": mechanics[key]["name"], "economy": "action", "target_kind": "HOSTILE_ENTITY",
                    "range_ft": 30, "costs": [], "typed": {"effects": LASH, "riders": [], "numbers": {"pb": 4}}, "mechanic": mechanics[key],
@@ -265,7 +306,7 @@ def test_a_header_after_an_intro_sentence_is_still_read():
     """Owner 2026-09-26 tournament: Coagulate's "Cost: 1 CP" came after an intro line and was lost (it ran free)."""
     from factory_authoring.typed_mechanics import parse_header
 
-    text = ("#### Coagulate - Thread Talent\nWhen you learn the Blood sphere, you learn Coagulate automatically.\n"
+    text = ("#### Coagulate - Thread Talent\nWhen you learn the Blood aspect, you learn Coagulate automatically.\n"
             "Action Type: Bonus Action\nFactory Combat Bucket: bonus_action\nRange: 30 feet\nCost: 1 CP\nChoose one:\n"
             "grant Temporary HP equal to Proficiency Bonus.")
     header, body = parse_header(text.splitlines())
@@ -374,16 +415,32 @@ def test_a_modifier_of_your_own_saves_does_not_ride_techniques_that_force_one():
     Iron Voice and Wind Lash; Broken Gourd Recovery's move on a failed save would have moved the caster."""
     iron_voice = [{"type": "save", "ability": "con", "on_fail": [{"type": "condition", "condition": "frightened"}], "on_success": []}]
     mechanics = {
-        "VOICE": {**_mechanic("VOICE", "Iron Voice", "bonus_action", iron_voice), "sphere_id": None},
+        "VOICE": {**_mechanic("VOICE", "Iron Voice", "bonus_action", iron_voice), "aspect_id": None},
         "MERIDIAN": {**_mechanic("MERIDIAN", "Meridian Reinforcement", "passive", [], {
             "targets": [], "scope": "any_save", "when": "use", "optional": False, "limit": "none",
-            "effects": [{"roll_target": {'kind': 'save', 'next': False, 'against': ['poisoned'], 'abilities': [], 'preview': {'kind': 'save', 'group': 'saving throws against the poisoned condition'}}, "type": "advantage", "applies_to": "self", "on": "saving throws against the Poisoned condition"}]}), "sphere_id": None},
+            "effects": [{"roll_target": {'kind': 'save', 'next': False, 'against': ['poisoned'], 'abilities': [], 'preview': {'kind': 'save', 'group': 'saving throws against the poisoned condition'}}, "type": "advantage", "applies_to": "self", "on": "saving throws against the Poisoned condition"}]}), "aspect_id": None},
         "HEX": {**_mechanic("HEX", "Grave Hex", "passive", [], {
             "targets": [], "scope": "any_save", "when": "use", "optional": False, "limit": "none",
-            "effects": [{"roll_target": None, "type": "disadvantage", "applies_to": "target", "on": "saving throw"}]}), "sphere_id": None},
+            "effects": [{"roll_target": None, "type": "disadvantage", "applies_to": "target", "on": "saving throw"}]}), "aspect_id": None},
     }
     built = {"VOICE": {"action_id": "a:VOICE", "name": "Iron Voice", "economy": "bonus_action", "target_kind": "HOSTILE_ENTITY",
                        "range_ft": 30, "costs": [], "typed": {"effects": iron_voice, "riders": [], "numbers": {"pb": 4}},
                        "mechanic": mechanics["VOICE"], "modifiers": []}}
     apply_modifiers(built, list(mechanics), mechanics, "stamina", {"stamina": 10})
     assert built["VOICE"]["modifiers"] == ["HEX"]  # the target's save is changed; the caster's own saves are not a technique
+
+
+def test_retype195_stone_sense_grants_tremorsense_30():
+    # RETYPE195: Stone Sense's live clause is the senses.json always-grant
+    # (Tremorsense 30). Read the Foundation and Mountain Footing stay parked
+    # (no engine form yet for either).
+    from combat import senses
+
+    stone_sense = "tianxia.subpath.qi.mountain_core_cultivator.feature.stone_sense"
+    engine, actor_id = _engine_with(
+        {"effects": [], "numbers": {}, "duration": {"kind": "instant"}}, "RETYPE195-STONE-SENSE")
+    actor = engine.state.actors[actor_id]
+    engine.typed_bundle_documents = [
+        {"actor_id": actor_id, "senses": senses.compile_grants([stone_sense], 3)}]
+    engine.__dict__.pop("_sense_bundles", None)
+    assert senses.of(engine, actor)["tremorsense"]["range_ft"] == 30

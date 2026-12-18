@@ -111,7 +111,10 @@ def test_respec_final_cap_includes_all_preserved_increases(tmp_path, source):
 
 def test_owned_ac_bonus_survives_path_baseline_path_across_cold_resets(tmp_path):
     base = installed_sheet()
-    base["identity"].update(cultivation_level=6, path_ids=["tianxia.path.body_refining"])
+    # Body Refining is the primary Path and CON is its recorded key ability:
+    # Unarmored Defense reads the Path key, never a fixed CON (BODYKEY2).
+    base["identity"].update(cultivation_level=6, path_ids=["tianxia.path.body_refining"],
+                            path_id="tianxia.path.body_refining", key_ability="CON")
     path = "tianxia.path.body_refining.feature.unarmored_defense"
     tempered = "tianxia.subpath.body.iron_shirt.feature.tempered_flesh"
     baseline = {"rule_id": "tianxia.core.unarmored_ac.owner_r1", "formula": {
@@ -119,7 +122,8 @@ def test_owned_ac_bonus_survives_path_baseline_path_across_cold_resets(tmp_path)
         "root": {"op": "add", "terms": [
             {"op": "constant", "value": 10}, {"op": "ability_modifier", "ability": "DEX"}]}}}
     scores = ta.current_scores(base)
-    context = {"cl": 6, "pb": 2, "ability_modifiers": {a: ta.ability_modifier(n) for a, n in scores.items()}}
+    context = {"cl": 6, "pb": 2, "ability_modifiers": {a: ta.ability_modifier(n) for a, n in scores.items()},
+               "path_key_abilities": {"tianxia.path.body_refining": "CON"}}
     trace = evaluate_formula(baseline["formula"]["root"], context)
     produced = resolve_armor_class(load_path_feature_statistic_formulas(ROOT), [path, tempered],
         baseline_rule=baseline, baseline_value=trace.value, baseline_trace=trace.trace, context=context)
@@ -171,27 +175,41 @@ def test_grow_respec_renders_base_earned_and_final_scores_and_cap(tmp_path):
       let rendered = [];
       const root = {addEventListener: (kind, fn) => handlers[kind] = fn,
         replaceChildren: (...nodes) => rendered = nodes};
+      // Production has a real grow-abilities element after the first render, so a
+      // mode click patches only that block (renderAbilities -> replaceWith). Mirror
+      // that here; returning null forced a full-tab re-render through every Grow
+      // block (level planning, method, forge) on a synthetic sheet with no catalog.
+      const abilityStandIn = {replaceWith: (node) => { rendered = [node]; }};
       const h = (tag, attrs, ...children) => ({tag, attrs, children});
       const text = node => node == null ? '' : typeof node === 'object'
         ? (node.children || []).map(text).join('') : String(node);
       (async () => {
         const grow = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
-        grow.initGrow({h, $: id => id === 'grow-root' ? root : null,
+        grow.initGrow({h, $: id => id === 'grow-root' ? root : id === 'grow-abilities' ? abilityStandIn : null,
           fetchJson: async () => data, projectId: () => 'synthetic'});
         await grow.loadGrow();
         handlers.click({target: {closest: selector => selector === '[data-grow-ability-mode]'
           ? {dataset: {growAbilityMode: 'gm_respec'}} : null}});
         let output = rendered.map(text).join('');
-        assert.ok(output.includes('Constitution: base 15 +3 earned = final 18'), output);
+        // The optimized spread gives 15 to the recorded key ability (INT for
+        // this Qi character, see installed_sheet), so Constitution starts at 14.
+        assert.ok(output.includes('Constitution: base 14 +3 earned = final 17'), output);
         assert.ok(output.includes('Point-buy legal: 27 points.'), output);
         // Reload a server panel after further earned increases.
-        data.ability_panel.respec_bonuses.CON = 6;
+        data.ability_panel.respec_bonuses.CON = 7;
         await grow.loadGrow();
+        // Re-select GM respec so the reloaded panel renders through the same
+        // ability-block patch path as the first phase.
+        handlers.click({target: {closest: selector => selector === '[data-grow-ability-mode]'
+          ? {dataset: {growAbilityMode: 'gm_respec'}} : null}});
         output = rendered.map(text).join('');
-        assert.ok(output.includes('Constitution: base 15 +6 earned = final 21'), output);
+        assert.ok(output.includes('Constitution: base 14 +7 earned = final 21'), output);
         assert.ok(output.includes('Final scores, including earned increases, must be between 1 and 20.'), output);
         assert.ok(output.includes('GM override'), output);
       })().catch(error => {console.error(error); process.exitCode = 1});
     """
-    subprocess.run([node, "-e", script, str(ROOT / "static/tabletop/grow.js")],
-                   input=json.dumps(payload), check=True, capture_output=True, text=True)
+    completed = subprocess.run([node, "-e", script, str(ROOT / "static/tabletop/grow.js")],
+                               input=json.dumps(payload), capture_output=True, text=True)
+    # Surface the Node stderr: check=True alone raised a CalledProcessError whose
+    # text shows only the command, hiding which assertion or render failed.
+    assert completed.returncode == 0, completed.stderr

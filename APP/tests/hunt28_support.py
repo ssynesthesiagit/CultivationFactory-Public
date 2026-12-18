@@ -21,8 +21,8 @@ def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_p
         docs[2] = sheet([], kit={'starting_kit': KIT})
         docs[0]['ability_scores_and_statistics']['armor_class']['base_value'] = 1
     if borrowed:
-        docs[0]['spheres_and_talents']['sphere_record_ids'] = []
-        docs[0]['spheres_and_talents']['automatic_sphere_component_record_ids'] = []
+        docs[0]['aspects_and_talents']['aspect_record_ids'] = []
+        docs[0]['aspects_and_talents']['automatic_aspect_component_record_ids'] = []
     bundles = []
     for actor, doc in zip((OWNER, ALLY, FOE), docs):
         pid = actor.removeprefix(FACTORY_ACTOR_PREFIX)

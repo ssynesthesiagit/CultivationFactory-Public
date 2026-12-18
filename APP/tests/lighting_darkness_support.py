@@ -30,17 +30,17 @@ def synthetic_darkness_rules(tmp_path, monkeypatch):
     """Scope synthetic compiler reference prose to one test, restoring both readers."""
     rules = {
         **factory_compiler._rules_text(),
-        "TAL_DARK_PURE_DARKNESS": (
+        "tianxia.talent.dark.pure_darkness_pitch_black": (
             "### Pure Darkness - Darkness\n"
             "Darkvision is reduced to 5 feet inside your Darkness.\n"
             "All other senses have their range reduced by half."),
-        "TAL_DARK_PITCH_BLACK": (
+        "tianxia.talent.dark.pure_darkness_pitch_black": (
             "### Pitch Black - Augment\n"
             "Apply Pure Darkness in addition to one other Darkness talent modifying the same area."),
     }
     authority = json.loads(factory_compiler.TYPED_AUTHORITY.read_text())
     authority["mechanics"]["DARK_BASE_DARKNESS"]["description"] = [
-        "Create a sphere of supernatural Darkness centered anywhere within range."]
+        "Create a aspect of supernatural Darkness centered anywhere within range."]
     path = tmp_path / "lighting-darkness-authority.json"
     path.write_text(json.dumps(authority))
     with monkeypatch.context() as patch:

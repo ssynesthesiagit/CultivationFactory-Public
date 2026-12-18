@@ -10,41 +10,41 @@ from app.core import Database, Settings
 from character_builder import CharacterBuilderService
 from project_store.service import ProjectStore
 
-SPHERES = [
-    "tianxia.sphere.beauty",
-    "tianxia.sphere.ash",
-    "tianxia.sphere.athletics",
-    "tianxia.sphere.blood",
-    "tianxia.sphere.dark",
+ASPECTS = [
+    "tianxia.aspect.beauty",
+    "tianxia.aspect.ash",
+    "tianxia.aspect.athletics",
+    "tianxia.aspect.blood",
+    "tianxia.aspect.dark",
 ]
 FREE_GRANTS = {
-    "tianxia.sphere.beauty": "tianxia.talent.beauty.admiring_crowd_method",
-    "tianxia.sphere.ash": "tianxia.talent.ash.ash_ward",
-    "tianxia.sphere.athletics": "TAL_ATHLETICS_WALL_STUNT",
-    "tianxia.sphere.blood": "tianxia.talent.blood.blood_armament",
-    "tianxia.sphere.dark": "TAL_DARK_BLACK_LUNG",
+    "tianxia.aspect.beauty": "tianxia.talent.beauty.admiring_crowd_method",
+    "tianxia.aspect.ash": "tianxia.talent.ash.ash_ward",
+    "tianxia.aspect.athletics": "tianxia.talent.athletics.wall_stunt_sure_grip_technique",
+    "tianxia.aspect.blood": "tianxia.talent.blood.blood_armament",
+    "tianxia.aspect.dark": "TAL_DARK_BLACK_LUNG",
 }
 ORDINARY = [
     "tianxia.talent.ash.burial_ground",
     "TAL_ATHLETICS_AIR_STUNT",
-    "tianxia.talent.blood.blood_puppet",
+    "tianxia.talent.blood.blood_puppet_forbidden_thread",
 ]
-SPARROW = "TAL_ATHLETICS_SPARROW_S_PATH"
+SPARROW = "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path"
 # Paired Resonance retains a genuinely unresolved acquisition requirement
-# ("two non-Qiweaving spheres").  Creeping Lethargy is fully typed after the
+# ("two non-Qiweaving aspects").  Creeping Lethargy is fully typed after the
 # R2 field-boundary repair and therefore must no longer serve as a fail-closed
 # fixture.
 UNRESOLVED = "TAL_QIWEAVING_PAIRED_RESONANCE"
 PRIORITY_TALENTS = [
     "tianxia.talent.beauty.admiring_crowd_method",
     "tianxia.talent.ash.burial_ground",
-    "TAL_ATHLETICS_WALL_STUNT",
+    "tianxia.talent.athletics.wall_stunt_sure_grip_technique",
     "TAL_ATHLETICS_AIR_STUNT",
     SPARROW,
-    "tianxia.talent.blood.blood_puppet",
+    "tianxia.talent.blood.blood_puppet_forbidden_thread",
 ]
 PREREQUISITE_CHAIN_TALENT = "TAL_ATHLETICS_AIR_STUNT"
-RESTRICTED_TALENT = "tianxia.talent.blood.blood_puppet"
+RESTRICTED_TALENT = "tianxia.talent.blood.blood_puppet_forbidden_thread"
 
 
 def _clone_catalog_database(source_db: Database, target_settings: Settings) -> Database:
@@ -80,8 +80,8 @@ def _disposition(projection: dict[str, Any], talent_id: str) -> dict[str, Any]:
 def _runtime_base_components(catalog) -> list[dict[str, Any]]:
     return [
         component
-        for sphere in catalog.list_spheres(include_full=False)["records"]
-        for component in sphere["automatic_base_abilities"]
+        for aspect in catalog.list_aspects(include_full=False)["records"]
+        for component in aspect["automatic_base_abilities"]
     ]
 
 
@@ -115,10 +115,10 @@ def run_cat3_p1r_persistence_acceptance(
         creation_mode="detailed",
         ability_scores={},
         selections={},
-        sphere_priority_ids=SPHERES,
+        aspect_priority_ids=ASPECTS,
         talent_priority_ids=PRIORITY_TALENTS,
-        canonical_sphere_ids=SPHERES,
-        sphere_free_talent_grants=FREE_GRANTS,
+        canonical_aspect_ids=ASPECTS,
+        aspect_free_talent_grants=FREE_GRANTS,
         ordinary_talent_ids=ORDINARY,
         project_id_override=project_id,
     )
@@ -134,11 +134,11 @@ def run_cat3_p1r_persistence_acceptance(
     source_preferences = source_locks["character_sheet.planning_preferences"]
 
     assert source_preferences == {
-        "sphere_priority_ids": SPHERES,
+        "aspect_priority_ids": ASPECTS,
         "talent_priority_ids": PRIORITY_TALENTS,
     }
-    assert source_plan["acquired_canonical_sphere_ids"] == SPHERES
-    assert {row["sphere_id"]: row["talent_id"] for row in source_plan["grant_accounting"]["free_sphere_talent_grants"]} == FREE_GRANTS
+    assert source_plan["acquired_canonical_aspect_ids"] == ASPECTS
+    assert {row["aspect_id"]: row["talent_id"] for row in source_plan["grant_accounting"]["free_aspect_talent_grants"]} == FREE_GRANTS
     assert source_plan["grant_accounting"]["ordinary_talent_ids"] == ORDINARY
     assert source_plan["grant_accounting"]["double_count_detected"] is False
     selected_ids = set(FREE_GRANTS.values()).union(ORDINARY)
@@ -162,7 +162,7 @@ def run_cat3_p1r_persistence_acceptance(
 
     source_unresolved_projection = source_catalog.creator_projection_for_initial_creation(
         target_cl=7,
-        acquired_sphere_ids=SPHERES,
+        acquired_aspect_ids=ASPECTS,
         free_talent_grants=FREE_GRANTS,
         ordinary_talent_ids=[*ORDINARY, UNRESOLVED],
     )
@@ -178,7 +178,7 @@ def run_cat3_p1r_persistence_acceptance(
     exact_authority_snapshot = {
         talent_id: {
             "canonical_talent_id": source_talents[talent_id]["canonical_talent_id"],
-            "owning_canonical_sphere_id": source_talents[talent_id]["owning_canonical_sphere_id"],
+            "owning_canonical_aspect_id": source_talents[talent_id]["owning_canonical_aspect_id"],
             "typed_prerequisites": source_talents[talent_id]["typed_prerequisites"],
             "prerequisite_evaluation_status": source_talents[talent_id]["prerequisite_evaluation_status"],
             "creator_selectability_can_be_evaluated_safely": source_talents[talent_id]["creator_selectability_can_be_evaluated_safely"],
@@ -227,7 +227,7 @@ def run_cat3_p1r_persistence_acceptance(
     assert len(target_component_ids) == len(set(target_component_ids))
     target_darkness = [
         row for row in target_components
-        if row["mapped_canonical_sphere_id"] == "tianxia.sphere.dark" and row["display_name"] == "Darkness"
+        if row["mapped_canonical_aspect_id"] == "tianxia.aspect.dark" and row["display_name"] == "Darkness"
     ]
     assert len(target_darkness) == 1
     assert target_darkness[0]["runtime_component_id"] == "DARK_BASE_DARKNESS"
@@ -238,10 +238,10 @@ def run_cat3_p1r_persistence_acceptance(
     imported_unresolved_id = UNRESOLVED
     target_unresolved_projection = target_catalog_after.creator_projection_for_initial_creation(
         target_cl=7,
-        acquired_sphere_ids=imported_plan["acquired_canonical_sphere_ids"],
+        acquired_aspect_ids=imported_plan["acquired_canonical_aspect_ids"],
         free_talent_grants={
-            row["sphere_id"]: row["talent_id"]
-            for row in imported_plan["grant_accounting"]["free_sphere_talent_grants"]
+            row["aspect_id"]: row["talent_id"]
+            for row in imported_plan["grant_accounting"]["free_aspect_talent_grants"]
         },
         ordinary_talent_ids=[*imported_plan["grant_accounting"]["ordinary_talent_ids"], imported_unresolved_id],
     )
@@ -253,7 +253,7 @@ def run_cat3_p1r_persistence_acceptance(
     imported_authority_snapshot = {
         talent_id: {
             "canonical_talent_id": target_talents[talent_id]["canonical_talent_id"],
-            "owning_canonical_sphere_id": target_talents[talent_id]["owning_canonical_sphere_id"],
+            "owning_canonical_aspect_id": target_talents[talent_id]["owning_canonical_aspect_id"],
             "typed_prerequisites": target_talents[talent_id]["typed_prerequisites"],
             "prerequisite_evaluation_status": target_talents[talent_id]["prerequisite_evaluation_status"],
             "creator_selectability_can_be_evaluated_safely": target_talents[talent_id]["creator_selectability_can_be_evaluated_safely"],
@@ -264,7 +264,7 @@ def run_cat3_p1r_persistence_acceptance(
     assert imported_authority_snapshot == exact_authority_snapshot
 
     imported_selected_ids = {
-        row["talent_id"] for row in imported_plan["grant_accounting"]["free_sphere_talent_grants"]
+        row["talent_id"] for row in imported_plan["grant_accounting"]["free_aspect_talent_grants"]
     }.union(imported_plan["grant_accounting"]["ordinary_talent_ids"])
     assert imported_selected_ids == selected_ids
     assert imported_plan["grant_accounting"]["total_distinct_talent_ids"] == len(imported_selected_ids)
@@ -279,9 +279,9 @@ def run_cat3_p1r_persistence_acceptance(
         "source_catalog_status": source_status,
         "target_catalog_status": target_status_after,
         "stable_ids": {
-            "sphere_priority_ids": imported_preferences["sphere_priority_ids"],
+            "aspect_priority_ids": imported_preferences["aspect_priority_ids"],
             "talent_priority_ids": imported_preferences["talent_priority_ids"],
-            "acquired_sphere_ids": imported_plan["acquired_canonical_sphere_ids"],
+            "acquired_aspect_ids": imported_plan["acquired_canonical_aspect_ids"],
             "selected_talent_ids": sorted(imported_selected_ids),
         },
         "prerequisite_chain": prerequisite_disposition,

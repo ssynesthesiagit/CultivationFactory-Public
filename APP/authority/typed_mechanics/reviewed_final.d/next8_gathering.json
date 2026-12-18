@@ -1,0 +1,632 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "NEXT8: Harvesting and Gathering journey automation.",
+ "mechanics": {
+  "HARVESTING_GATHERING_BASE_CLEAN_HARVEST": {
+   "text_sha256": "0028d76ef3244b39342dfe8c61870e2aa0667140adc052f4bcf078a35bc0ffeb",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "ritual",
+    "trigger": null,
+    "requirement": "appropriate tools or a justified improvised method",
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "HARVESTING_GATHERING_BASE_HARVEST_LOTS_AND_LOT_QUALITY": {
+   "text_sha256": "bce55c7c458a21cc3cf3ae5d1e019dfc1ba2deffaf02c18c335602b5ae47790d",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
+   "text_sha256": "d5a93f808787e3b2d5412c935dcc50c7addc32f344032d1b5b8ef3de2d9d6a62",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "HARVESTING_GATHERING_BASE_SEAL_THE_ESSENCE": {
+   "text_sha256": "20eee1edfee8d1d3d8c9380590ac65a0ddff878ae61c19b6e44977b8ecc21de4",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you finish a Short Rest or spend 10 minutes with a harvested Lot",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.harvesting_gathering.clean_sickle_method_root_left_alive_method": {
+   "text_sha256": "1301018f74518ae8d86ca41d996adad8197e79aba274d75632d0bf7741f4f55a",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Clean Harvest"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "When you make a Clean Harvest check with proper tools",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you make a Clean Harvest check with proper tools",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Clean Harvest"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#quick_field_harvest": {
+   "text_sha256": "3f9f101abf33434d2fbb57ed02ec79dc006b40abf9830f66f6c81385a3c09c1c",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "disadvantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Gathering Check when harvesting quickly",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:68",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Clean Harvest"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "unless you spend 1 CP",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "disadvantage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "the Gathering Check",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:68",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Clean Harvest"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "CL 5+.",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut": {
+   "text_sha256": "abac405f9b1883c55e2e7dbaed26ad2931a24891a7123daa837029d835331fe5",
+   "effects": [
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:67",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When harvesting a spiritual plant, fungus, beast organ, venom sac, mineral seam, dew bead, or comparable material",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_clean_cut": {
+   "text_sha256": "0ca5e7b67dbd3e4696d107c52c78136bfa1563baf60a470c18fed8a5a2f2fd3e",
+   "effects": [
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": 8,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:112",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#source_sparing_harvest": {
+   "text_sha256": "badfe332903b4166b5cf596ffdb0c4f2bb9ca35052930c0038d38f65e8a75f8a",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "text_v1",
+    "targets": [
+     "Harvest"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Harvest"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "CL 10+, Root-Left-Alive Method.",
+   "automation_coverage": "RIDERS_ONLY"
+  },
+  "tianxia.talent.harvesting_gathering.field_ledger_market_bundle": {
+   "text_sha256": "0b8bac0ce6864cb6fcb798771f90f114e4574016eafb44751957a487dcc84c07",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "on": "the first Read the Sign or Clean Harvest check you make there, provided the site has not dramatically changed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:57",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Read the Sign",
+     "Clean Harvest"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "When you return to a recorded site",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "advantage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "Read the Sign or Clean Harvest check",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:57",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you return to a recorded site",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Read the Sign or Clean Harvest"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#beast_core_dressing": {
+   "text_sha256": "bf0cd6b2058ba1d5df995e743921bc4d7f8768b298d9687502f59c0933ada644",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_beast_dressing": {
+   "text_sha256": "dfdab63b0f21c1a62df67f934fa7d3b414047b8295455fb972ec955b1bcf497f",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.harvesting_gathering.dew_jar_method_drying_shed_method": {
+   "text_sha256": "8bbd12f0eeb1f7060e67a412f44da6aea7cf84af0eb93a95c23c8ab3ec2083ca",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you seal a liquid Lot",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#spirit_sealing_wax": {
+   "text_sha256": "373d5f42ba73d70752eb725e9e0ec1e2d684811d1204d0f4077a3788d44781d9",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "on": "the first Pill Appraisal or ingredient-identification check made with it",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:74",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Seal the Essence"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "when you Seal the Essence of a Common or Uncommon Lot",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "advantage",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "the first Pill Appraisal or ingredient-identification check made with it",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:74",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you Seal the Essence of a Common or Uncommon Lot",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Seal the Essence"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "CL 5+."
+  },
+  "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#vaults": {
+   "text_sha256": "92b1a2b76b3f3838ac3b0215b8c9d20bd71e963188b512aca070d09502ff93ab",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation#heaven_sealed_vault": {
+   "text_sha256": "25713a36a5355970ab36464fe101327cfc3f82d6f4cc6cd2877a94ef278c2687",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.jade-seal-preserver": {
+   "text_sha256": "9b66e7e9db2fef7bb619e8bd066691308dc30922e21692679abb592170220cb9",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.sect-supply-officer": {
+   "text_sha256": "d74b075cb37a1f639c9406d07a4bc230906ffdb90009bcc10387782eff0b2cf9",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

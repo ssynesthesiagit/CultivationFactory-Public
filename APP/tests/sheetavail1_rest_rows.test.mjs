@@ -1,6 +1,5 @@
 // SHEETAVAIL1: the pop-out sheet greys every row the table marks unavailable, including the "No action"
-// rest-of-the-Attack rows after both attacks of the Attack action are spent (owner 2026-10-20: "those shouldnt be
-// clickable if i dont have any actions"). The real sheet.js applyLegal/activate run against a tiny fake DOM, with the
+// rest-of-the-Attack rows after both attacks of the Attack action are spent. The real sheet.js applyLegal/activate run against a tiny fake DOM, with the
 // table's own `unavailable_reasons` text. It is greyed, never hidden here (the existing Show unavailable preference
 // still decides visibility), the server's plain reason is on hover, and a click says it instead of round-tripping.
 import test from "node:test";

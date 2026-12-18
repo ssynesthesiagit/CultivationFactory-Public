@@ -1,0 +1,1765 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": {
+   "text_sha256": "b2e89a081bb636998a8376f3628ced1497b302812a188a3113aeb89696632347",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "condition": "garden_infinite_blossoms_flight",
+     "applies_to": "ally",
+     "duration": "concentration",
+     "condition_data": {
+      "fly_speed_ft": 30,
+      "label": "Garden of Infinite Blossoms: allies gain Fly Speed 30 feet while Concentrating, up to 1 minute"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
+     "origin": "model_v2"
+    },
+    {
+     "type": "healing",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
+     "origin": "model"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
+     "origin": "model_v2"
+    },
+    {
+     "type": "reaction_denied",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:124",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "7bd305076910e5f84665c458ee9d82d608e7d6d1f211170456bd1771c89a5572": "allies",
+      "81beed6410b7e241b3e7362833b1b9aa7ffff3bbef9e18ba9a3850e9e528c2cb": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 60
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.cloud_walker.feature.wind_walk": {
+   "text_sha256": "a239727cb4e332571356619d9b50055b4c0d445f34ccf844fbac4ebafc6dba8c",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "cloud_walker_wind_walk_flight",
+     "applies_to": "ally",
+     "duration": "one_hour",
+     "condition_data": {
+      "fly_speed_ft": 40,
+      "flight_hover": 1,
+      "label": "Wind Walk: Fly Speed 40 feet and Hover for 1 hour"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:869",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:869",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "ritual",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "hours"
+   },
+   "target": {
+    "text": "Yourself and up to your Proficiency Bonus in willing creatures within 10 feet when the ritual ends"
+   }
+  },
+  "tianxia.subpath.qi.dust_cultivator.feature.primordial_dust": {
+   "text_sha256": "b97cee001db6c4904d9f27c7de2c96ea84cb6d3f3f7be7bc540e124130bc56b9",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "dust_cultivator_primordial_dust_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 40,
+      "flight_hover": 1,
+      "label": "Primordial Dust: Fly 40 feet, Hover, particle form for 1 minute",
+      "dust_primordial": 1,
+      "rule": {
+       "effect_kind": "benefit"
+      }
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1311",
+     "origin": "model_v2",
+     "bodily_martial_effect": true
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "slashing",
+      "thunder"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1311"
+    }
+   ],
+   "min_cl": 18,
+   "area": null,
+   "target": {
+    "kind": "self",
+    "text": "Self"
+   },
+   "modifier": {
+    "area_shape": "sphere",
+    "area_size_ft": 20,
+    "effects": [],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Dust Cloud",
+     "Choking Dust"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.living_heavenly_tribulation": {
+   "text_sha256": "1ad6978d054092cbf327fbd803b8c5b625b077cb9fd448af673f4c14646514b5",
+   "effects": [
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "lightning",
+      "thunder"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255"
+    },
+    {
+     "type": "condition",
+     "condition": "storm_soul_living_heavenly_tribulation_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 60,
+      "flight_hover": 1,
+      "label": "Living Heavenly Tribulation: Fly Speed 60 feet and Hover for 1 minute"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255"
+    }
+   ],
+   "options": [
+    {
+     "area": {
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": true,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "cffcbd1e36a46df06f947d0ec74a8c0b270aec489f94a6a260fcb897e4bfc30e": "hostile"
+       }
+      },
+      "shape": "sphere",
+      "size_ft": 30,
+      "source": "text"
+     },
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "immunity"
+      },
+      {
+       "applies_to": "self",
+       "condition": "storm_soul_living_heavenly_tribulation_flight",
+       "condition_data": {
+        "flight_hover": 1,
+        "fly_speed_ft": 60,
+        "label": "Living Heavenly Tribulation: Fly Speed 60 feet and Hover for 1 minute"
+       },
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "origin": "model_v2",
+       "type": "condition"
+      },
+      {
+       "ability": "none",
+       "applies_to": "creatures_in_area",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 30,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "zone"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "type": "gain_resource"
+      },
+      {
+       "ability": "dex",
+       "applies_to": "creatures_in_area",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [
+        {
+         "applies_to": "creatures_in_area",
+         "damage_types": [
+          "lightning"
+         ],
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+         "type": "damage"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Judgment of Lightning"
+    },
+    {
+     "area": {
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": true,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "aec8612c7c34aaea9626c54bb58435df7dbcc1b3065d71a22887835b14f6de12": "hostile"
+       }
+      },
+      "shape": "sphere",
+      "size_ft": 30,
+      "source": "text"
+     },
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "immunity"
+      },
+      {
+       "applies_to": "self",
+       "condition": "storm_soul_living_heavenly_tribulation_flight",
+       "condition_data": {
+        "flight_hover": 1,
+        "fly_speed_ft": 60,
+        "label": "Living Heavenly Tribulation: Fly Speed 60 feet and Hover for 1 minute"
+       },
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "origin": "model_v2",
+       "type": "condition"
+      },
+      {
+       "ability": "none",
+       "applies_to": "creatures_in_area",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 30,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "zone"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "type": "gain_resource"
+      },
+      {
+       "ability": "con",
+       "applies_to": "enemies_in_area",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [
+        {
+         "applies_to": "enemies_in_area",
+         "damage_types": [
+          "thunder"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+         "type": "damage"
+        }
+       ],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Judgment of Thunder"
+    },
+    {
+     "area": {
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": true,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "e4ba3f7c3cd3eb3c8b9a9b9d91bb54681a8c32692a0260ef5fb27de777a305de": "hostile"
+       }
+      },
+      "shape": "sphere",
+      "size_ft": 30,
+      "source": "text"
+     },
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "immunity"
+      },
+      {
+       "applies_to": "self",
+       "condition": "storm_soul_living_heavenly_tribulation_flight",
+       "condition_data": {
+        "flight_hover": 1,
+        "fly_speed_ft": 60,
+        "label": "Living Heavenly Tribulation: Fly Speed 60 feet and Hover for 1 minute"
+       },
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "origin": "model_v2",
+       "type": "condition"
+      },
+      {
+       "ability": "none",
+       "applies_to": "creatures_in_area",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 30,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "zone"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "type": "gain_resource"
+      },
+      {
+       "ability": "con",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Judgment of Empty Meridians"
+    },
+    {
+     "area": {
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+      "printed_recipient_seal": {
+       "chosen": false,
+       "cues": {
+        "allies": false,
+        "choice": false,
+        "enemy": true,
+        "in_area": true,
+        "self": false
+       },
+       "inclusive": false,
+       "other_creatures": false,
+       "payload_scopes": {
+        "1d8778007882e886a254ff8c723baa9d6e3f244eb3d3340047b1cf69dcceff70": "hostile",
+        "ca3206b41bf021b85bc704ca94b4d5105f511b65d9a5e34f1f0ac2af8de3726e": "hostile"
+       }
+      },
+      "shape": "sphere",
+      "size_ft": 30,
+      "source": "text"
+     },
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "immunity"
+      },
+      {
+       "applies_to": "self",
+       "condition": "storm_soul_living_heavenly_tribulation_flight",
+       "condition_data": {
+        "flight_hover": 1,
+        "fly_speed_ft": 60,
+        "label": "Living Heavenly Tribulation: Fly Speed 60 feet and Hover for 1 minute"
+       },
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "origin": "model_v2",
+       "type": "condition"
+      },
+      {
+       "ability": "none",
+       "applies_to": "creatures_in_area",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 30,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "type": "zone"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "type": "gain_resource"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": -6,
+       "formula": "none",
+       "on": "",
+       "origin": "model_options",
+       "type": "spend_resource"
+      },
+      {
+       "ability": "con",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Judgment of Heaven's Prison"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Thunder Edge",
+     "Heaven-Punishing Reprisal",
+     "Tribulation Cloud Core"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18255",
+    "shape": "sphere",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.paper_cultivator.feature.folded_arsenal": {
+   "text_sha256": "e076f50d34c73b7f4929f6da4e27537c4ad4276b627cbcd8623e4017e244f3e9",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8867",
+     "flat": 1,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "ac_bonus"
+    },
+    {
+     "applies_to": "self",
+     "condition": "paper_cultivator_folded_arsenal_flight",
+     "condition_data": {
+      "fly_speed_ft": 20,
+      "label": "Folded Arsenal: Fly Speed 20 feet for 1 minute"
+     },
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8867",
+     "origin": "model_v2",
+     "type": "condition"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8867",
+     "flat": -10,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "speed"
+    },
+    {
+     "applies_to": "target",
+     "damage_types": [
+      "slashing"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       1,
+       6
+      ],
+      [
+       11,
+       16,
+       2,
+       6
+      ],
+      [
+       17,
+       20,
+       3,
+       6
+      ]
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8867",
+     "on_hit_bonus": null,
+     "origin": "reviewed",
+     "type": "extra_damage"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_aspect_technique",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.storm_soul_cultivator.feature.eye_of_the_storm": {
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true
+   },
+   "text_sha256": "4aaea6107f040ce570379ae14efe43b7cde2dcdf2b263f4e11d1c1a603bd3056",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "count_formula": null,
+            "sides": 6,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "lightning",
+            "thunder"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+           "origin": "model_v2"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "condition",
+     "condition": "storm_soul_eye_of_the_storm_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 60,
+      "flight_hover": 1,
+      "label": "Eye of the Storm: Fly Speed 60 feet and Hover for 1 minute"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+     "origin": "model_v2"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "lightning"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "thunder",
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1448",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.storm_soul_cultivator.feature.zephyr_s_step": {
+   "text_sha256": "619cf3e33de55b3f08725c11393be0a7c14c75cab8a3f8c410281b7864fcc92f",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1423",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1423",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1423",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "condition": "storm_soul_zephyr_s_step_flight",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn",
+     "condition_data": {
+      "fly_speed_ft": 50,
+      "flight_hover": 1,
+      "label": "Zephyr's Step: Fly Speed 50 feet and Hover until the start of your next turn"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1423",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_start_of_next_turn"
+   }
+  },
+  "tianxia.subpath.qi.tribulation_vessel.feature.calamity_tempering": {
+   "text_sha256": "39feedd79c5fee8b68ef249d225d7dbc48d4ea7ea0839be7455f9324de437d98",
+   "effects": [
+    {
+     "amount": 2,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "origin": "parser",
+     "type": "ac_bonus"
+    },
+    {
+     "condition": "prone",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "origin": "parser",
+     "type": "condition"
+    },
+    {
+     "dice": null,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "formula": "text:`3 × your proficiency bonus`",
+     "origin": "parser",
+     "type": "temp_hp"
+    },
+    {
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "on": "saving throws against Charmed, Frightened, possession, and soul displacement until the start of your next turn",
+     "origin": "parser",
+     "roll_target": {
+      "abilities": [],
+      "against": [
+       "charmed",
+       "frightened"
+      ],
+      "kind": "save",
+      "next": true,
+      "preview": {
+       "group": "saving throws against charmed, frightened, possession, and soul displacement until the start of your next turn",
+       "kind": "save"
+      }
+     },
+     "type": "advantage"
+    },
+    {
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "on": "its next Concentration save before then",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "concentration",
+      "next": true,
+      "preview": {
+       "group": "its next concentration save before then",
+       "kind": "save"
+      }
+     },
+     "type": "disadvantage"
+    },
+    {
+     "dice": null,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "formula": "text:twice your proficiency bonus",
+     "origin": "parser",
+     "type": "temp_hp"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "fire"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 8
+     },
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "fire"
+     ],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "resistance"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": -15,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "speed"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "cold"
+     ],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "resistance"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "reaction_denied"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 15,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 15,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "forced_movement"
+    },
+    {
+     "applies_to": "self",
+     "condition": "tribulation_vessel_calamity_tempering_flight",
+     "condition_data": {
+      "fly_speed_ft": 30,
+      "label": "Calamity Tempering: Fly Speed 30 feet until the end of the current turn"
+     },
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "origin": "model_v2",
+     "type": "condition"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 15,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "forced_movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 10,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "force"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 8
+     },
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 10,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13931",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "forced_movement"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Spend Calamity"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.void_touched_cultivator.feature.law_of_nonexistence": {
+   "text_sha256": "e8e0b92a4a54d2f74a8ec4b96f88301d7aacb52c66f4fd53fe05729b75dd3e32",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "incapacitated",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+       "origin": "parser"
+      },
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+       "origin": "parser"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "condition": "void_touched_law_of_nonexistence_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 60,
+      "flight_hover": 1,
+      "label": "Law of Nonexistence: Fly Speed 60 feet and Hover for 1 minute"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "1ddf6d2107394324075475ae66420b18c71b84b48eb1aa35095414becd43f9ea": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.yin_yang_cultivator.feature.ultimate_unity": {
+   "text_sha256": "c17e7aa0ebe02e0211173010a88b79e88f39aa2bd9bf05660cbda0eefccdaf6d",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "yin_yang_ultimate_unity_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 40,
+      "flight_hover": 1,
+      "label": "Ultimate Unity: Fly Speed 40 feet and Hover for 1 minute"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:303",
+     "origin": "model_v2"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:303",
+     "origin": "model_v2"
+    },
+    {
+     "type": "healing",
+     "applies_to": "ally",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:303",
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": true,
+    "precondition": "After one of your Qi-powered techniques deals damage",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [
+     "Qi-powered technique"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.kite_cultivator.feature.ride_the_kite": {
+   "text_sha256": "b6ecc8b154501bf989df00cc56f97a36d07a3296ac65b351d56fadd8a5da4b2e",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "kite_cultivator_ride_the_kite_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 40,
+      "label": "Ride the Kite: Fly Speed 40 feet for 1 minute"
+     },
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3307",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Opportunity Attacks against you",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3307",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "against Prone",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3307",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  }
+ }
+}

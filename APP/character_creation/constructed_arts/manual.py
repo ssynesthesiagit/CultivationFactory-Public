@@ -50,10 +50,10 @@ _ACCESS_TO_DIFFICULTY = {
     "secret": 3,
 }
 _SCHOOL_PATTERNS = (
-    "{sphere} Returning School",
-    "{sphere} Thread Lineage",
-    "{sphere} Gate School",
-    "{sphere} Quiet Hall",
+    "{aspect} Returning School",
+    "{aspect} Thread Lineage",
+    "{aspect} Gate School",
+    "{aspect} Quiet Hall",
 )
 
 
@@ -204,22 +204,22 @@ def _normalize_talent_row(
     row: Mapping[str, Any],
     *,
     field: str,
-    spheres: Mapping[str, Mapping[str, Any]],
+    aspects: Mapping[str, Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Normalize one source-backed Talent without treating it as learned."""
     if not isinstance(row, Mapping):
         raise _invalid("A Talent row must be an object.", field=field)
     talent_id = _clean_id(row.get("talent_id"), f"{field}.talent_id")
-    sphere_id = _clean_id(row.get("sphere_id"), f"{field}.sphere_id")
-    if sphere_id not in spheres:
-        raise _invalid("A Talent must belong to an authenticated Aspect row.", field=f"{field}.sphere_id", value=sphere_id)
+    aspect_id = _clean_id(row.get("aspect_id"), f"{field}.aspect_id")
+    if aspect_id not in aspects:
+        raise _invalid("A Talent must belong to an authenticated Aspect row.", field=f"{field}.aspect_id", value=aspect_id)
     record_hash = _clean_hash(row.get("record_hash"), f"{field}.record_hash")
     published_text = _clean_text(row.get("published_text"), f"{field}.published_text", maximum=4000)
     if not published_text:
         raise _invalid("A Talent must carry a non-empty quoted published block.", field=f"{field}.published_text")
     result = {
         "talent_id": talent_id,
-        "sphere_id": sphere_id,
+        "aspect_id": aspect_id,
         "display_name": _clean_text(row.get("display_name"), f"{field}.display_name", maximum=300),
         "record_hash": record_hash,
         "source": _source(row, field),
@@ -246,15 +246,15 @@ def _lineage_hints(request: Mapping[str, Any]) -> dict[str, Any]:
         if isinstance(value, Mapping):
             raw.update(value)
     for key in (
-        "sect_trial_sphere_id",
+        "sect_trial_aspect_id",
         "background_id",
         "background_name",
     ):
         if request.get(key) is not None:
             raw[key] = request.get(key)
     result: dict[str, Any] = {}
-    if raw.get("sect_trial_sphere_id") is not None:
-        result["sect_trial_sphere_id"] = _clean_id(raw["sect_trial_sphere_id"], "lineage_source.sect_trial_sphere_id")
+    if raw.get("sect_trial_aspect_id") is not None:
+        result["sect_trial_aspect_id"] = _clean_id(raw["sect_trial_aspect_id"], "lineage_source.sect_trial_aspect_id")
     if raw.get("background_id") is not None:
         result["background_id"] = _clean_id(raw["background_id"], "lineage_source.background_id")
     if raw.get("background_name") is not None:
@@ -282,27 +282,27 @@ def normalize_lineage_manual_request(request: Mapping[str, Any]) -> dict[str, An
     if key_ability not in _ABILITY_CODES:
         raise _invalid("The powering Path key ability is invalid.", field="key_ability")
 
-    spheres_in = request.get("known_spheres")
+    aspects_in = request.get("known_aspects")
     talents_in = request.get("known_talents")
-    if not isinstance(spheres_in, list) or not isinstance(talents_in, list):
+    if not isinstance(aspects_in, list) or not isinstance(talents_in, list):
         raise _invalid("Known Aspects and Talents must be lists.")
-    spheres: dict[str, dict[str, Any]] = {}
-    for index, row in enumerate(spheres_in):
+    aspects: dict[str, dict[str, Any]] = {}
+    for index, row in enumerate(aspects_in):
         if not isinstance(row, Mapping):
-            raise _invalid("A known Aspect row must be an object.", field=f"known_spheres[{index}]")
-        sphere_id = _clean_id(row.get("sphere_id"), f"known_spheres[{index}].sphere_id")
-        if sphere_id in spheres:
-            raise _invalid("Known Aspects must be unique.", field=f"known_spheres[{index}].sphere_id")
-        spheres[sphere_id] = {
-            "sphere_id": sphere_id,
-            "display_name": _clean_text(row.get("display_name"), f"known_spheres[{index}].display_name", maximum=300),
+            raise _invalid("A known Aspect row must be an object.", field=f"known_aspects[{index}]")
+        aspect_id = _clean_id(row.get("aspect_id"), f"known_aspects[{index}].aspect_id")
+        if aspect_id in aspects:
+            raise _invalid("Known Aspects must be unique.", field=f"known_aspects[{index}].aspect_id")
+        aspects[aspect_id] = {
+            "aspect_id": aspect_id,
+            "display_name": _clean_text(row.get("display_name"), f"known_aspects[{index}].display_name", maximum=300),
         }
-    if not spheres:
-        raise _invalid("A lineage Manual requires at least one known Aspect.", field="known_spheres")
+    if not aspects:
+        raise _invalid("A lineage Manual requires at least one known Aspect.", field="known_aspects")
     talents: dict[str, dict[str, Any]] = {}
     for index, row in enumerate(talents_in):
         field = f"known_talents[{index}]"
-        talent = _normalize_talent_row(row, field=field, spheres=spheres)
+        talent = _normalize_talent_row(row, field=field, aspects=aspects)
         if talent["talent_id"] in talents:
             raise _invalid("Known Talents must be unique.", field=f"{field}.talent_id")
         talents[talent["talent_id"]] = talent
@@ -331,7 +331,7 @@ def normalize_lineage_manual_request(request: Mapping[str, Any]) -> dict[str, An
                 talent = _normalize_talent_row(
                     row,
                     field=f"manual_collection.content_talents[{content_index}]",
-                    spheres=spheres,
+                    aspects=aspects,
                 )
                 if talent["talent_id"] in seen_content:
                     raise _invalid("A Manual's printed Talent contents must be distinct.", field="manual_collection.content_talents")
@@ -366,7 +366,7 @@ def normalize_lineage_manual_request(request: Mapping[str, Any]) -> dict[str, An
         "pb": pb,
         "path_id": path_id,
         "key_ability": key_ability,
-        "known_spheres": [spheres[key] for key in sorted(spheres)],
+        "known_aspects": [aspects[key] for key in sorted(aspects)],
         "known_talents": [talents[key] for key in sorted(talents)],
         "lineage_source": _lineage_hints(request),
         **({"manual_collection": collection} if collection is not None else {}),
@@ -381,9 +381,9 @@ def recorded_art_id(manual_id: str, ordinal: int) -> str:
     return f"tianxia.constructed.recorded_art.{manual_id.rsplit('.', 1)[-1]}.{ordinal + 1:02d}"
 
 
-def _school_name(sphere_name: str, seed: str) -> str:
+def _school_name(aspect_name: str, seed: str) -> str:
     value = int(hashlib.sha256(seed.encode("utf-8")).hexdigest()[:8], 16)
-    return _SCHOOL_PATTERNS[value % len(_SCHOOL_PATTERNS)].format(sphere=sphere_name)
+    return _SCHOOL_PATTERNS[value % len(_SCHOOL_PATTERNS)].format(aspect=aspect_name)
 
 
 def _pack_hash(pack_id: str, record_id: str) -> str:
@@ -400,7 +400,7 @@ def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
     normalized = normalize_lineage_manual_request(request)
     request_hash = sha256_json(normalized)
     manual_id = _manual_id(normalized)
-    spheres = {row["sphere_id"]: row for row in normalized["known_spheres"]}
+    aspects = {row["aspect_id"]: row for row in normalized["known_aspects"]}
     talents = list(normalized["known_talents"])
     collection = normalized.get("manual_collection")
     if isinstance(collection, Mapping):
@@ -411,20 +411,20 @@ def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
             source_talent_id = collection["source_talent_id"]
             source_talent = next(row for row in talents if row["talent_id"] == source_talent_id)
             talents = [source_talent, *[row for row in talents if row["talent_id"] != source_talent_id]]
-    sect_sphere_id = normalized["lineage_source"].get("sect_trial_sphere_id")
-    if sect_sphere_id not in spheres:
-        sect_sphere_id = talents[0]["sphere_id"]
-    school_name = _school_name(spheres[sect_sphere_id]["display_name"], normalized["seed"])
+    sect_aspect_id = normalized["lineage_source"].get("sect_trial_aspect_id")
+    if sect_aspect_id not in aspects:
+        sect_aspect_id = talents[0]["aspect_id"]
+    school_name = _school_name(aspects[sect_aspect_id]["display_name"], normalized["seed"])
     if isinstance(collection, Mapping):
         # Each book in a collection is its own title: a seeded school for its
         # Aspect, named after the first Talent it teaches.
-        book_sphere_id = talents[0]["sphere_id"] if talents[0]["sphere_id"] in spheres else sect_sphere_id
-        book_school = _school_name(spheres[book_sphere_id]["display_name"], f"{normalized['seed']}:{int(collection['index'])}")
+        book_aspect_id = talents[0]["aspect_id"] if talents[0]["aspect_id"] in aspects else sect_aspect_id
+        book_school = _school_name(aspects[book_aspect_id]["display_name"], f"{normalized['seed']}:{int(collection['index'])}")
         school_name = f"{book_school} — {talents[0].get('display_name') or talents[0]['talent_id']}"
     art_ids = [recorded_art_id(manual_id, ordinal) for ordinal in range(3)]
     lineage = {
         **deepcopy(normalized["lineage_source"]),
-        "sect_trial_sphere_id": sect_sphere_id,
+        "sect_trial_aspect_id": sect_aspect_id,
         "school_name": school_name,
         "source_kind": "factory-constructed-lineage-manual",
     }
@@ -487,7 +487,7 @@ def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
             "display_name": f"{talent['display_name']} (from {school_name})",
             "parent_manual_record_id": manual_id,
             "technique_name": talent["display_name"],
-            "associated_sphere_record_ids": [talent["sphere_id"]],
+            "associated_aspect_record_ids": [talent["aspect_id"]],
             "expression_kind": "exact_named_talent",
             "reproduced_component_record_ids": [talent["talent_id"]],
             "execution_derivation": {
@@ -510,7 +510,7 @@ def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
             "allowed_study_abilities": ["INT", "WIS"],
             "requirements": [],
             "fixed_expression_only": True,
-            "grants_sphere": False,
+            "grants_aspect": False,
             "grants_talent": False,
             "grants_modification_permission": False,
             "source_record_id": talent["talent_id"],

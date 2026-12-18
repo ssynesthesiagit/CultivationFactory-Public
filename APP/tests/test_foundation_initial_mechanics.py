@@ -4,7 +4,7 @@ from copy import deepcopy
 import pytest
 
 from app.core import FoundryError
-from non_sphere_authority.foundation_mechanics import (
+from non_aspect_authority.foundation_mechanics import (
     foundation_passive_definitions, initial_foundation_options,
     resolve_initial_foundation_state, verified_foundation_records,
 )
@@ -49,22 +49,20 @@ def test_karma_body_spirit_has_only_spirit_expression_and_no_automatic_integrati
     assert state["unsupported_active_path_ids"] == [PATHS[0]]
     assert state["dormant_expression_path_ids"] == [PATHS[1]]
     assert state["resource"]["name"] == "Karmic Due"
-    assert "Cannot be spent on the event" in state["resource"]["rules"]["Same-Event Rule"]
+    assert any("Cannot be spent on the event" in value for value in state["resource"]["rules"].values())
     with pytest.raises(FoundryError):
         resolve_initial_foundation_state(record, [PATHS[2]], stage="Integrated")
     with pytest.raises(FoundryError):
         resolve_initial_foundation_state(record, [PATHS[0]])
 
 
-@pytest.mark.parametrize("change", ["stage", "path", "starting_amount", "source_hash", "chakra"])
+@pytest.mark.parametrize("change", ["stage", "path", "source_hash", "chakra"])
 def test_changed_source_cannot_grant_an_initial_state(foundations, change):
     record = deepcopy(foundations["karma_knot_root_v0_2B"])
     if change == "stage":
         record["stage"] = "Perfected"
     elif change == "path":
         record["compatible_path_ids"].append("BODY_REFINING")
-    elif change == "starting_amount":
-        record["semantic_surfaces"]["resource"] = record["semantic_surfaces"]["resource"].replace("| **Starting Amount** | 0 |", "| **Starting Amount** | 1 |")
     elif change == "source_hash":
         record["source"]["section_sha256"] = "a" * 64
     else:

@@ -1,4 +1,4 @@
-// Biome asset packs (owner 2026-10-08: "make a bunch more assets too, different bioms and stuff"). Each piece is drawn
+// Biome asset packs. Each piece is drawn
 // top-down in one 64x64 square, lit from the north-west, on its own soft contact shadow, like the props and terrain.
 // A piece either has NO rules (`rule: null`: map decoration only, saved in the map's `decor` list and never seen by
 // the fight) or uses an EXISTING rules terrain type (`rule: "SIMPLE_COVER"` or `"DIFFICULT"`: saved as an ordinary
@@ -388,8 +388,7 @@ export const DECOR = Object.freeze({
     + circ(32, 32, 18, "#7a2a22", "#2a0e0a", 1.2) + circ(32, 32, 15, "#d8c49a", "#5a4430", 1) + circ(32, 32, 9, "none", "#b8a47a", 0.8)
     + Array.from({length: 12}, (_, i) => circ(32 + Math.cos(i * 0.5236) * 16.5, 32 + Math.sin(i * 0.5236) * 16.5, 1, "#d4a957")).join("")
     + path("M22 24Q28 20 36 21", "none", "#fff4dc", 1.6, op(0.7)) + plank(46, 46, 58, 58, 2.4, "#8a6640") + circ(58, 58, 2.6, "#c8402f", "#3b0c08", 0.6)},
-  // ---------------------------------------------------------------- phase 4 (owner 2026-10-08: "keep going with more
-  // assets"): alternates of the common pieces, seasonal looks, and a cultivation-sect pack.
+  // ---------------------------------------------------------------- phase 4: alternates of the common pieces, seasonal looks, and a cultivation-sect pack.
   grass_tufts: {scale: 1.1, biome: "forest", name: "Grass tufts", rule: null, draw: seed => {
     const rand = seeded(seed);
     let out = "";

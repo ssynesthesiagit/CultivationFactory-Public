@@ -9,25 +9,25 @@ from app.core import FoundryError
 from combat.factory_compiler import compile_character
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from factory_authoring import owner_items as O
-from tests.test_factory_combat_compiler import SHEET
+from tests.factory_character_support import SHEET
 from tests.test_factory_live_match import ROOT, _install
 
 DAGGER = "tianxia.mortal.weapon.bi_shou"
 HARNESS = "tianxia.mortal.armor.beast_hide_harness"
+FROST = "tianxia.treasure.enchantment.frost_meridian_inscription"
 
 
 def _frost_dagger(grade="Saint"):
     choices = O.weapon_choices(DAGGER, grade, None, [])
-    frost = next(row["enchantment_id"] for row in choices["enchantments"] if row["name"] == "Frost-Meridian Inscription")
-    return {"kind": "weapon", "chassis_id": DAGGER, "grade": grade, "material_id": choices["material_id"], "enchantment_ids": [frost]}
+    return {"kind": "weapon", "chassis_id": DAGGER, "grade": grade, "material_id": choices["material_id"], "enchantment_ids": [FROST]}
 
 
 def test_dagger_plus_two_frost_is_made_from_the_rules():
     item = O.make_item(_frost_dagger())
     record = item["record"]
-    assert item["name"] == "Frost-Meridian Bi Shou +2"
+    assert item["name"].endswith("+2")
     assert record["refinement_bonus"] == 2 and record["enchantment_capacity"] >= 3
-    assert [row["name"] for row in record["enchantments"]] == ["Frost-Meridian Inscription"]
+    assert [row["enchantment_id"] for row in record["enchantments"]] == [FROST]
 
 
 def test_the_grade_limits_how_many_enchantments_fit():
@@ -57,16 +57,23 @@ def test_given_items_are_kept_per_character_and_one_armour_is_worn(tmp_path):
 
 
 def test_given_weapons_and_armour_fight(tmp_path):
-    items = [{"kind": "weapon", **O.make_item(_frost_dagger())}]
+    weapon = O.make_item(_frost_dagger())
+    # The printed clause is this test's own fixture, not the authority's prose: the public copy scrambles the book
+    # text, so a test that reads it fails there for nothing (the scramble keeps ids, numbers and structure only).
+    weapon["record"]["enchantments"][0]["text"] = (
+        "Whenever you hit a creature with the weapon, it takes an additional 1d4 cold damage, and its Speed is "
+        "reduced by 5 feet until the start of your next turn.")
+    items = [{"kind": "weapon", **weapon}]
     choices = O.armour_choices(HARNESS, "Saint", None, [])
     items.append({"kind": "armour", "equipped": True, **O.make_item({"kind": "armour", "chassis_id": HARNESS, "grade": "Saint", "material_id": choices["material_id"]})})
     plain = compile_character(SHEET, actor_id="actor:factory.t")
     armed = compile_character(SHEET, actor_id="actor:factory.t", owner_items=items)
-    dagger = next(row for row in armed["action_catalog"] if row["display_name"] == "Frost-Meridian Bi Shou +2 attack")
+    dagger = next(row for row in armed["action_catalog"] if row["display_name"] == weapon["name"] + " attack")
     on_hit = dagger["parameters"]["typed"]["effects"][0]["on_hit"]
-    # Reviewed Frost-Meridian delivery adds 1d4 cold and applies the capped Speed reduction on hit.
-    assert any(row.get("type") == "treasure_frost_damage" and row.get("dice") == {"count": 1, "sides": 4} and row.get("damage_types") == ["cold"] for row in on_hit)
-    assert any(row.get("type") == "treasure_frost" for row in on_hit)
+    # Frost-Meridian's printed 1d4 cold and Speed -5 are compiled from its own text (combat/factory_compiler.py
+    # _enchantment_effects), not from a per-enchantment add-on.
+    assert any(row.get("type") == "damage" and row.get("dice") == {"count": 1, "sides": 4} and row.get("damage_types") == ["cold"] for row in on_hit)
+    assert any(row.get("type") == "speed" and row.get("flat") == -5 for row in on_hit)
     assert dagger["parameters"]["typed"]["weapon"]["damage"]["modifier"] >= 2
     assert armed["actor_template"]["armor_class"] != plain["actor_template"]["armor_class"] or armed["actor_template"]["armor_class"] >= 16
 
@@ -74,11 +81,11 @@ def test_given_weapons_and_armour_fight(tmp_path):
     _install(tmp_path, "left")
     _install(tmp_path, "right")
     store = O.OwnerItemStore(tmp_path / "owner_items")
-    store.give("left", _frost_dagger())
+    given = store.give("left", _frost_dagger())
     view = CombatService(ROOT, tmp_path).create_factory_match(project_ids=["left"], opponent_actor_ids=[FACTORY_ACTOR_PREFIX + "right"], match_seed="ITEMS")
     bundles = json.loads((tmp_path / "Combat").rglob("Typed_Character_Bundles.json").__next__().read_text())
     left = next(row for row in bundles if row["actor_id"] == FACTORY_ACTOR_PREFIX + "left")
-    assert any(row["display_name"] == "Frost-Meridian Bi Shou +2 attack" for row in left["action_catalog"])
+    assert any(row["display_name"] == given["name"] + " attack" for row in left["action_catalog"])
     assert view["match_id"]
 
 

@@ -1,5 +1,4 @@
-// Several objects in one 5-foot square (owner 2026-10-08, SOL201: "place objects to share space and organize its
-// positions dynamically to look natural if they fit in the 5ft square"). Shared by the map editor and the combat table.
+// Several objects in one 5-foot square. Shared by the map editor and the combat table.
 //
 // Space: each object kind has a footprint (combat/rules/objects.json "footprint_note"): tiny 1, small 2, medium and
 // large 4 out of a square's 4, so a square holds up to 4 tiny, 2 small, 1 small + 2 tiny, or 1 medium/large alone.

@@ -4,8 +4,8 @@ from combat.condition_text import all_conditions
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
-from tests.test_lock2_persistence import act
-from tests.test_tabletop_hunt6 import LEFT, RIGHT, table_fight
+from tests.lock2_support import act
+from tests.tabletop_support import LEFT, RIGHT, table_fight
 
 
 def _commit(table, match_id, source, target=None):
@@ -39,8 +39,8 @@ def test_stunned_keeps_speed_and_movement_in_a_saved_table(tmp_path):
     assert "can't speak" in condition["reading"]
     assert "Speed is unchanged" in condition["reading"]
     assert "Its Speed is 0" not in condition["mechanics"]
-    combat, table, mid = table_fight(tmp_path, ["TAL_IRON_FIST_ONE_INCH_HEAVENQUAKE"])
-    _commit(table, mid, "TAL_IRON_FIST_ONE_INCH_HEAVENQUAKE", RIGHT)
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp"])
+    _commit(table, mid, "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp", RIGHT)
     for _ in range(12):
         if table.state(mid)["menu"]["actor_id"] == RIGHT:
             break
@@ -61,7 +61,7 @@ def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
     grappler = "actor:factory.grappler"
     foe = "actor:factory.foe"
     ids = [LEFT, grappler, RIGHT, foe]
-    docs = [sheet(["tianxia.talent.poison.toxic_cloud"], cl=5), sheet([], cl=5),
+    docs = [sheet(["tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud"], cl=5), sheet([], cl=5),
             sheet([], cl=5), sheet([], cl=5)]
     bundles = [compile_character(doc, actor_id=actor) for doc, actor in zip(docs, ids)]
     combat = CombatService(ROOT, tmp_path)
@@ -86,7 +86,7 @@ def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
         conditions = {c.condition_id for c in target.conditions.values()}
         if actor == LEFT and not poison_attempted:
             poison_attempted = True
-            _commit(table, mid, "tianxia.talent.poison.toxic_cloud")
+            _commit(table, mid, "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud")
         elif (actor == grappler and "condition:typed.grappled" not in conditions
               and loaded.engine.state.actors[grappler].action_available):
             _commit(table, mid, "unarmed.grapple", RIGHT)

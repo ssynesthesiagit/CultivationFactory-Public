@@ -83,7 +83,7 @@ def test_bone_guard_one_minute_expires_through_table_commit_reload_and_replay(tm
     loaded = _call_summon(combat, table, match_id, BONE)
     guard = next(actor for actor in loaded.engine.state.actors.values() if actor.summon and actor.summon["group"] == "bone_guard")
     assert guard.summon["expires_on"].startswith("START_OF_SLOT_AT:")
-    from combat.ext.effect_durations import parse_round
+    from combat.effect_endings import parse_round
     deadline = parse_round(guard.summon["expires_on"])
     for _ in range(80):
         if not guard.active:
@@ -159,7 +159,7 @@ def test_starting_rider_at_corner_shares_large_mount_space():
     assert mount.active and mount.summon["status"] == "present"
     assert (mount.position.x, mount.position.y) == (0, 0)
     assert set(engine._actor_cells(rider)) < set(engine._actor_cells(mount))
-    from combat.ext.mounts import mount_of
+    from combat.mounts import mount_of
     assert mount_of(engine, rider) is mount
 
 

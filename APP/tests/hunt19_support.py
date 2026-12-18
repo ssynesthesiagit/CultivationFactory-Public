@@ -6,8 +6,8 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from combat.tabletop import ButtonStore
 from tests.h1_support import ROOT, sheet
-from tests.test_tabletop_hunt6 import LEFT, ALLY, RIGHT, PROJECTS
-from tests.test_lock2_persistence import act
+from tests.tabletop_support import LEFT, ALLY, RIGHT, PROJECTS
+from tests.lock2_support import act
 
 
 def fight(tmp_path, talents, *, right_types=(), rider=False, right_rider=False, mode="MANUAL", ask=True, walls=None):
@@ -17,7 +17,7 @@ def fight(tmp_path, talents, *, right_types=(), rider=False, right_rider=False, 
         if name == 'right':
             doc['identity']['creature_types'] = list(right_types)
         if rider and name == 'left':
-            doc['spheres_and_talents']['automatic_sphere_component_record_ids'].append('BEASTMASTERY_BASE_RIDER_PACKAGE')
+            doc['aspects_and_talents']['automatic_aspect_component_record_ids'].append('BEASTMASTERY_BASE_RIDER_PACKAGE')
         folder = tmp_path / 'portable_characters' / PROJECTS[name]
         folder.mkdir(parents=True)
         with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:

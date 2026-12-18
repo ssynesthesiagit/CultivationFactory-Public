@@ -104,7 +104,7 @@ def attacks_of(view, actor, *, own):
     from .attack_reach import melee
     from . import loadout
     from .typed_executor import condition_rules
-    from .ext.hand_occupancy import weapon_allowed
+    from .carry import weapon_allowed
     if own and (not actor.active or actor.life_state in {'DYING', 'STABLE'}
                 or any(row.get('no_actions') for row in condition_rules(actor))):
         return ()
@@ -154,8 +154,13 @@ def _expiry_due(view, holder, row, checkpoint):
     skipped offset.  Isolating this one row avoids shortening a second grant
     that happens to have the same token but a different lifetime offset.
     """
-    from .ext.effect_durations import engine_due
+    from .effect_endings import engine_due
     if row.expires_on in _LEGACY_EXPIRIES[checkpoint]:
+        if checkpoint == "START_OF_TURN":
+            # SELF/TARGET names wait for the holder's turn start alone, as in
+            # gate2_engine._expire_for_checkpoint; the end-of-turn legacy names
+            # below keep their source-or-holder sweep.
+            return view.state.current_actor_id == holder.entity_id
         return (view.state.current_actor_id in {row.source_actor_id, holder.entity_id}
                 or (not hasattr(row, 'condition_id') and row.expires_on == 'END_OF_CURRENT_TURN'))
     isolated = copy(view)
@@ -172,7 +177,7 @@ def _expiry_due(view, holder, row, checkpoint):
 
 def _expiry_family(row, checkpoint):
     """Native sweep order: legacy rows, source/holder rows, then named hooks."""
-    from .ext.effect_durations import NATIVE_SOURCE_START, NATIVE_HOLDER_END, NATIVE_SOURCE_TURN
+    from .effect_endings import NATIVE_SOURCE_START, NATIVE_HOLDER_END, NATIVE_SOURCE_TURN
     if row.expires_on in _LEGACY_EXPIRIES[checkpoint]:
         return 0
     if (row.expires_on in {NATIVE_SOURCE_START, NATIVE_HOLDER_END}
@@ -209,7 +214,7 @@ def _expiry_can_fall(view, actor, field, keys):
 
 def _nominal_clock(holder, omitted_id):
     """Advance only this holder's counted deadlines on an omitted native slot."""
-    from .ext.effect_durations import expiry_key, parse, skipped_expiry_slots
+    from .effect_endings import expiry_key, parse, skipped_expiry_slots
     for row in (*holder.conditions.values(), *holder.modifiers.values()):
         parsed = parse(row.expires_on)
         anchored = (parsed is not None and parsed[1] == omitted_id) or (
@@ -377,7 +382,7 @@ def _path_steps(view, actor, path, *, budget=None):
            for position in path[1:]):
         return None
     try:
-        cost = native_path_cost(view, actor, tuple(path), mode='fly')
+        cost = native_path_cost(view, actor, tuple(path), mode='fly', check_budget=False)
     except ValueError:
         return None  # no asserted route through a blocked or forbidden segment
     costs = tuple(step_cost(view, actor, a, b, mode='fly') for a, b in zip(path, path[1:]))
@@ -597,24 +602,38 @@ def native_attack_candidates(view, actor, foes, own_attacks):
 
     Shared by flight and ordinary walking decisions. The caller freezes the
     original perceived roster with candidate_knowledge.query; native generation
-    rechecks sight, prices, economy and plug-in vetoes at the projected origin.
+    rechecks sight, prices, economy and engine vetoes at the projected origin.
     Returned candidates are estimates only, never execution permissions.
     """
-    from . import ext
+    from .action_legality import action_vetoed, vetoed
+    from .ai_tactics import restraint
+    from .area_safety import ai_only_against_foes
+    from .carry import ai_grip_choice
+    from .life_state import dead_ai
+    from .mounts import offered_ai
+    from .spatial_areas import useful_translation
     from .target_knowledge import can_see
     # Prospective actions use the same call-local query sharing as an ordinary
-    # native menu. Each projected view owns a fresh scope; no replies survive
-    # to another position or enter the live engine's enumeration.
+    # native menu. Each projected view owns a fresh scope (a caller's pass on
+    # this same view, such as _assess', is joined); no replies survive to
+    # another position or enter the live engine's enumeration.
     with candidate_pass(view):
         visible_ids = {foe.entity_id for foe in foes if can_see(view, actor, foe)}
         result = []
         for action in own_attacks:
+            # Actor-and-ability vetoes are the same for every candidate of this
+            # action: ask once here, then reuse the answer in the loop below.
+            blocked = action_vetoed(view, actor, action)
             for candidate in view._action_candidates(actor, action):
                 if not visible_ids.intersection(candidate.target_ids):
                     continue
-                if ext.any_false('candidate_allowed', view, actor, candidate, action):
+                if vetoed(view, actor, candidate, action, action_blocked=blocked):
                     continue
-                if ext.any_false('ai_candidate_allowed', view, actor, candidate, action):
+                # The AI's own restraint: every rule is asked, then any refusal drops the strike.
+                args = (view, actor, candidate, action)
+                ai_replies = (restraint(*args), ai_only_against_foes(*args), ai_grip_choice(*args),
+                              dead_ai(*args), offered_ai(*args), useful_translation(*args))
+                if any(reply is False for reply in ai_replies):
                     continue
                 result.append((action, candidate))
         return tuple(result)
@@ -631,17 +650,22 @@ def _assess(view, actor, foes, own_attacks, enemy_attacks, basic, *, budget=None
     visible_ids = {foe.entity_id for foe in foes if can_see(view, actor, foe)}
     attack_ids, ranged_ids = set(), set()
     complete = True
-    for action in own_attacks:
-        if budget is not None and not budget.step():
-            complete = False
-            break
-        # Native generation includes current economy, price, stance, weapon and
-        # recipient rules; no made-up geometry or free future action is offered.
-        for _, candidate in native_attack_candidates(view, actor, foes, (action,)):
-            targets = visible_ids.intersection(candidate.target_ids)
-            attack_ids.update(targets)
-            if not melee(action):
-                ranged_ids.update(targets)
+    # One candidate pass for every action at this position: each per-action
+    # native query below joins it (candidate_pass is re-entrant), exactly as one
+    # native_attack_candidates call over all own_attacks would share it. The
+    # per-action loop stays so the work budget can stop between actions.
+    with candidate_pass(view):
+        for action in own_attacks:
+            if budget is not None and not budget.step():
+                complete = False
+                break
+            # Native generation includes current economy, price, stance, weapon and
+            # recipient rules; no made-up geometry or free future action is offered.
+            for _, candidate in native_attack_candidates(view, actor, foes, (action,)):
+                targets = visible_ids.intersection(candidate.target_ids)
+                attack_ids.update(targets)
+                if not melee(action):
+                    ranged_ids.update(targets)
     threats = []
     for foe in foes:
         for action in enemy_attacks[foe.entity_id]:
@@ -656,7 +680,11 @@ def _assess(view, actor, foes, own_attacks, enemy_attacks, basic, *, budget=None
                     threats.append(foe.entity_id)
                     break
     fall_required = required(view, actor)
-    route_risk = bool(basic.get('path_requires_fall') or basic.get('path_blocked'))
+    # An unevaluated route carries no fall/block verdict, so it earns no safe
+    # attack credit either (the annotate contract): unchecked geometry must
+    # not read as a checked-safe route merely because this endpoint assesses.
+    route_risk = bool(basic.get('path_requires_fall') or basic.get('path_blocked')
+                      or ('path_requires_fall' in basic and not basic.get('evaluated')))
     return {**basic, 'evaluated': complete, 'fall_required': fall_required,
             'attack_target_ids': sorted(attack_ids), 'ranged_target_ids': sorted(ranged_ids),
             'melee_threat_ids': sorted(threats),
@@ -752,6 +780,12 @@ def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *,
     landing_checked = budgets is not None and (budget is None or budget.open())
     ending = budgets is not None and (not budgets or (landing_checked and not _fits_before_loss(plan, budgets)))
     if budget is None or budget.open():
+        # The current position is priced the same way as a destination, in the
+        # one pass _assess opens for every action (never one pass per action).
+        # It is deliberately not derived from the move candidates: no candidate
+        # stands for staying put, so deriving would mean reading the answer off
+        # a different origin, which changes metadata['flight_tactics']['current']
+        # and with it AI choices and the byte-identical journals.
         basic = _geometric(view, actor, actor.position, foes, own_attacks, enemy_attacks,
                            own_limits=own_limits, enemy_limits=enemy_limits)
         here = _assess(view, actor, foes, own_attacks, enemy_attacks, basic, budget=budget)

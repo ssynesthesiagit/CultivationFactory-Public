@@ -1,0 +1,147 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.blood.crimson_court_blood_domain": {
+   "text_sha256": "b7bcf9d9db76f6c902971bb798f8fe0b7d6c0bd93cbd30fac4aba594b43025ea",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
+     "origin": "model_v2",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_bloodied",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "necrotic"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
+             "origin": "model_v2"
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
+             "origin": "sw-blacksmith-review"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "crimson_court_allies",
+       "name": "Crimson Court protection",
+       "who": "ally",
+       "rule": {
+        "damage_resistances": [
+         "NECROTIC"
+        ],
+        "death_save_mode": {
+         "mode": "ADVANTAGE"
+        }
+       }
+      }
+     ],
+     "recipient_text": "enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success)"
+    },
+    {
+     "type": "blood_court_runtime",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "5dcbe47797c9ed0d3d10d5ca486a4a4dfdea38d110d9afa0c062de56759588de": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 7,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

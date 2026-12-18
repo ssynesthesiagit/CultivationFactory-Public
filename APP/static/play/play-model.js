@@ -1,3 +1,4 @@
+import {unsealShapes} from '../tabletop/unseal-shapes.js';
 // Phone presentation only. The server owns all rules, legal candidates and perception.
 import {resolveViewerIdentity, isPrimaryFighter} from '../tabletop/viewer-identity.js';
 import {fogViewers} from '../tabletop/fog_view.js';
@@ -36,7 +37,8 @@ export const decisionKey = menu => JSON.stringify([menu?.actor_id, menu?.decisio
 export const promptKey = pending => pending ? JSON.stringify([pending.method, pending.request, pending.reactions, pending.reaction]) : '';
 
 export function mapFromState(state) {
-  const bf = state.presentation.battlefield, table = state.map || {}, bg = table.background || {}, scale = table.scale || 1;
+  const bf = state.presentation.battlefield, table = state.map || {}, bg = table.background || {};
+  const {walls, features} = unsealShapes(table);
   const regions = bf.terrain_regions || [];
   const cellsOf = name => regions.filter(r => r.terrain_type === name).flatMap(r => r.cells || []);
   return {width: bf.width_squares, height: bf.height_squares,
@@ -44,8 +46,9 @@ export function mapFromState(state) {
       : {url: null, style: bg.style || 'flagstone', seed: bg.seed || 1, opacity: 1},
     display: {gridOpacity: (table.display?.grid_opacity_pct ?? 35) / 100, detail: (table.display?.detail_pct ?? 100) / 100,
       gridColor: table.display?.grid_color, blend: (table.display?.blend_pct ?? 0) / 100},
-    walls: (table.walls || []).map(w => ({...w, points: w.points.map(([x,y]) => [x / scale,y / scale])})),
+    walls,
     openings: table.openings || [], objects: table.objects || [], roofs: table.roofs, floors: table.floors || [],
+    features,
     ruleTerrain: table.terrain || [], materials: table.materials || [], ground: state.ground || {}, trees: table.trees || [], decor: table.decor || [],
     terrainRegions: regions,
     centerlineCells: centerlineTerrain(regions, state.terrain_occlusion_policy),

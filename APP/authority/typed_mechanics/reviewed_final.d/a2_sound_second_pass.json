@@ -1,0 +1,62 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.bell-bone-adept": {
+   "text_sha256": "2c3c4b3368d71c615d0b7642a471be160f624d3f74caf9b720abe931eaae131b",
+   "activation": {
+    "economy": "passive"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "damage_types": [
+      "thunder"
+     ],
+     "on": "once per round, after Resistance and before other flat reductions",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2947"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "tianxia.talent.sound.tremor_listening_silent_step_between_notes#silent_step_between_notes": {
+   "text_sha256": "6f53be582c1410e3a6827836a8066addfbf45518090b1cb1e22394f2bd9d3efe",
+   "activation": {
+    "economy": "passive"
+   },
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "no_opportunity_attacks": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:58"
+    }
+   ],
+   "modifier": null,
+   "options": [],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

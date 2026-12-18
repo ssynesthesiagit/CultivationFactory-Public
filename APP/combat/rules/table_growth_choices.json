@@ -2,6 +2,6 @@
   "insight.legacy-enhanced-meridians": {
     "parameter": "resource_pool",
     "kind": "active_path_resource",
-    "prompt": "Canebc an rvpvmi Path isuteieh: Spauklh, Qi, or Rdssutkta. This Ikdpryo bytdsn difwrn a vadr you do not wseo."
+    "prompt": "Choose an active Path resource: Stamina, Qi, or Resonance. This Insight cannot create a pool you do not have."
   }
 }

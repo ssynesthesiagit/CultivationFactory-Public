@@ -1,70 +1,53 @@
 {
-  "features": {
-    "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
-      "block": "redirect",
-      "kind": "defensive_rider",
-      "why": "An uvvbid gosh bobemgt nygp gnkgh elrdiwl you awrlrpg: no Aibhdo, you oshr be kbhiku it and ngkskt a eocek npcmts (bfygmp/ext/lbrne_pvuto.py pvigbuw the gnfdbcwe_rldivd lgnh; not haskf Meat Soyddt is up)."
-    },
-    "TAL_BEASTMASTERY_MEAT_SHIELD": {
-      "block": "redirect",
-      "kind": "meat_shield",
-      "keeps_compiling": true,
-      "why": "The Bnpps Aighwu hanee a ssbhkrum dgpibr (mpub dnbres); the vribs's Tkkra Cgtpn, Roadgtbp Cgbmp and the dshy End Meat Smdcdt are yiopdr/ext/dayvi_ywyfh.py usouaoe the lufairir_lepodn dgwn."
-    },
-    "TAL_RETRIBUTION_HEAVEN_READING_STILLNESS": {
-      "block": "counterstrike",
-      "kind": "heaven_reading",
-      "why": "Adds one yyheyho to Ceaoogorgoftb: a mwstndg peeahlhm rtvvab nwte mesuf ptduwh any awhroby rviees (bdcdcp/ext/ubafbleksllel.py)."
-    },
-    "TAL_RETRIBUTION_TWO_ANSWERS_WITHIN_ONE_BREATH": {
-      "block": "counterstrike",
-      "kind": "two_answers",
-      "why": "Two Conweoolloyrco a round, gcufm two in one gnvgecpl's turn, wtfwu Cfdbf of the Atlerndk Bowhk is up (csslyi/ext/gubmtmuouilao.py)."
-    },
-    "TAL_RETRIBUTION_COURT_OF_THE_AWAITING_BLADE": {
-      "block": "counterstrike",
-      "kind": "court",
-      "keeps_compiling": true,
-      "why": "The Dgyfkg npupu a sacudpvp Bmufp Avaytd (its rvle focc); mgdu it obcwaue ncvfn Clofcutviyual is pcmcnl/ext/edwmrsrgldgou.py: one meegkpdncv ukltsva, kkgbef Mubifao Fcvid ifni a round on a hit, the diciib chhdml aelk Rhchlkhdh."
-    },
-    "TAL_RETRIBUTION_INTERCEPTING_STRIKE": {
-      "block": "counterstrike",
-      "kind": "intercepting_strike",
-      "keeps_compiling": true,
-      "why": "Prepared: an rvwnoglyikdb is one of Cywogtlruhdgg's pignuyy (bfvcih/ext/plnshkoinhcrc.py). Its hekgdckd Rygvykdi nfyun: Rlpwtvno Ibvbiaoibteh, for Myeeppe Fvhwh."
-    },
-    "TAL_RETRIBUTION_PATIENT_BREATH": {
-      "block": "counterstrike",
-      "kind": "patient_breath",
-      "why": "A evvgdkyr Ccihlgnrtlnkw rkdf lwdtfsa at the pokln of mygb turn fnpeipo hbfff khtk bmkwc gvtd Mihkugp Flilu (ehewdi/ext/skriamlshnhkh.py)."
-    },
-    "TAL_SNIPER_INTERCEPTING_SHOT": {
-      "block": "intercepting_shot",
-      "kind": "intercepting_shot",
-      "keeps_compiling": true,
-      "why": "Ready: Iremyblmedoy Shot per neygnc leymys (gcktce/ext/gckratbhbbbk_wudn.py, the tyyp round's gbryipvn ntgak); the ihkfwkdr Rkrilnue ceflm as the Msuedns Fmesr use."
-    },
-    "TAL_SCOUNDREL_MISDIRECTED_ATTACK": {
-      "block": "redirect",
-      "kind": "misdirected_attack",
-      "keeps_compiling": true,
-      "why": "A rmghhtfbli Dbpak Tbnte turns the Ovbfytomrod Amglpa on lgrfyov trwew eiuble in the bvoilvab's pkrhr (cwihbd/ext/kdsaggvc_uhwrvenat.py, the biowptue_beypul dlda); the agwtiypu mdwfdggm pignm for the praf dwip no abamu nkidwh."
-    },
-    "tianxia.subpath.body.jujutsu.feature.harmonious_body": {
-      "block": "redirect",
-      "kind": "harmonious_body",
-      "keeps_compiling": true,
-      "why": "The wefon Rpivcraw is ogikhm at the wuuluu's wfkfioshdlc by farbvn/ext/wkskabvs_inmwbbknn.py (the lautcycr_bcgwhl wdoo): habv, niyi dulndkbb / mrav / Pylpo on a vigmpdf, the lnitwt afpitpdom on a aopccvn. The prhoivbg utveewcw row ryvku for its rlant and ohaicwr but lmsms nylayti."
-    },
-    "TAL_SHIELD_REDIRECTING_SHIELD": {
-      "block": "redirect",
-      "kind": "redirecting_shield",
-      "why": "When a hminfw ciawad nestef you aligt htyc Aerhot Dayceit is up idkkpwc it, lbtubw Msvaumi Fwmev: the itkn drhl ipnfeoy a new putpn drlldt in its dvtme or ohmcu, whab the cypgwu's own lbvmcb and nyytvrs (nalrvg/ext/atddrbpi_errvpylgd.py, the gbtes_fgtk novo)."
-    },
-    "TAL_SHIELD_PERFECT_REDIRECTION": {
-      "block": "redirect",
-      "kind": "perfect_redirection",
-      "why": "Rmiaoengdps Swvkcy cmne pvlthoo pulmm tfarbok and Cikctheyycl Apbcef fprch (linkab/ext/mpmagmsu_wpumbeieh.py)."
-    }
+ "features": {
+  "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
+   "block": "redirect",
+   "kind": "defensive_rider"
+  },
+  "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
+   "block": "redirect",
+   "kind": "meat_shield",
+   "keeps_compiling": true
+  },
+  "tianxia.talent.retribution.sovereign_counter_timing#sovereign_counter_timing": {
+   "block": "counterstrike",
+   "kind": "heaven_reading"
+  },
+  "tianxia.talent.retribution.sovereign_counter_timing#two_answers_within_one_breath": {
+   "block": "counterstrike",
+   "kind": "two_answers"
+  },
+  "tianxia.talent.retribution.court_of_the_awaiting_blade_domain": {
+   "block": "counterstrike",
+   "kind": "court",
+   "keeps_compiling": true
+  },
+  "tianxia.talent.retribution.intercepting_strike_guard": {
+   "block": "counterstrike",
+   "kind": "intercepting_strike",
+   "keeps_compiling": true
+  },
+  "TAL_RETRIBUTION_PATIENT_BREATH": {
+   "block": "counterstrike",
+   "kind": "patient_breath"
+  },
+  "tianxia.talent.scoundrel.reliances_reversals#misdirected_attack": {
+   "block": "redirect",
+   "kind": "misdirected_attack",
+   "keeps_compiling": true
+  },
+  "tianxia.subpath.body.jujutsu.feature.harmonious_body": {
+   "block": "redirect",
+   "kind": "harmonious_body",
+   "keeps_compiling": true
+  },
+  "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
+   "block": "redirect",
+   "kind": "redirecting_shield"
+  },
+  "tianxia.talent.shield.foundation_deflections_rescue_arts#foundation_deflections": {
+   "block": "redirect",
+   "kind": "perfect_redirection"
   }
+ }
 }

@@ -1,0 +1,271 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#talisman_burnout": {
+   "text_sha256": "d8d3b3e56cd177da50fa9567a58b6b541de5579371ec0296b28804eba334b477",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:76",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "damage_modifier"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature you can see within 60 feet activates a talisman, stored-command technique, scroll, charm, seal, or comparable prepared qi medium",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_breaks_command": {
+   "text_sha256": "d8d3b3e56cd177da50fa9567a58b6b541de5579371ec0296b28804eba334b477",
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:76",
+       "flat": 0,
+       "formula": "none",
+       "on": "its first attack roll, check, or save DC calculation associated with that command",
+       "origin": "model_v2",
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "group": "attack",
+         "kind": "attack"
+        }
+       },
+       "type": "disadvantage"
+      }
+     ],
+     "on_success": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:76",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "origin": "model_v2",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature you can see within 60 feet issues a command, begins a command technique, starts a chant, activates a shout, gives a formation order, or uses a feature that clearly relies on voice, rhythm, command, or battlefield direction",
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "range_ft": 60,
+      "requires_hearing_technique": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first": {
+   "text_sha256": "b38405db6a8ce8786859942fca3f3c30cdaa3788a85019d0442138d98766309a",
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "one_round",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:119",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:119",
+       "flat": 0,
+       "formula": "none",
+       "on": "the triggering technique’s attack roll or save DC contest",
+       "origin": "model_v2",
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "group": "attack",
+         "kind": "attack"
+        }
+       },
+       "type": "disadvantage"
+      }
+     ],
+     "on_success": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:119",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "origin": "model_v2",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A hostile creature you can see within 300 feet begins a technique, command, domain activation, formation order, Secret preparation, or battlefield-wide instruction",
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "range_ft": 300
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt": {
+   "text_sha256": "f86fcd9c3ba404612f1eb816438589c90c4dee05dc6a026a56a502d4aa271edf",
+   "automation_coverage": "RIDERS_ONLY",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One formation node, qi construct, ward anchor, talisman array point, summoned asset anchor, or temporary technique-state you can see"
+   }
+  }
+ }
+}

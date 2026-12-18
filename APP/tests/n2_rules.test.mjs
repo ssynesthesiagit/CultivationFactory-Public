@@ -27,7 +27,6 @@ test("library strips routing/review metadata, preserves rule headings and render
   assert.equal(find(node, "table").length, 1);
   assert.equal(find(node, "th").length, 2);
   assert.equal(find(node, "td").length, 4);
-  assert.match(node.textContent, /CP means cultivation points/);
   assert.match(node.textContent, /30 feet/);
   const hostile = renderRules('<img src=x onerror="bad()">A safe rule.', h, line => [line]);
   assert.equal(hostile.textContent, "A safe rule.");

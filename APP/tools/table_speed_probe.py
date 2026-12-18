@@ -109,9 +109,9 @@ def sheet():
             "initiative": {"bonus": 2}, "speed": {"walking_ft": 30},
             "primary_resource": {"name": "Stamina", "maximum": 40},
             "technique_attack_bonus": 10, "technique_save_dc": 18},
-        "spheres_and_talents": {
-            "sphere_record_ids": ["tianxia.sphere.brute", "tianxia.sphere.sabers"],
-            "learned_talent_record_ids": ["TAL_BRUTE_MOUNTAIN_MOVING_PALM", "tianxia.talent.sabers.forward_cut"]},
+        "aspects_and_talents": {
+            "aspect_record_ids": ["tianxia.aspect.brute", "tianxia.aspect.sabers"],
+            "learned_talent_record_ids": ["TAL_BRUTE_MOUNTAIN_MOVING_PALM", "tianxia.talent.sabers.forward_cut_entry_action_0_cp"]},
         "equipment": [{"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao"}]}}],
     }
 

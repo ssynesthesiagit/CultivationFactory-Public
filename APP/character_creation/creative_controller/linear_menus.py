@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from collections.abc import Mapping, Sequence
 from character_creation.path_attainment import equal_initial_path_attainment, initial_path_attainment_vector
+import path_keys
 from paged_selection_contract import paged_max_pages
 
 from creation_training_authority import (
@@ -24,11 +25,11 @@ from creation_training_authority import (
     CREATION_TRAINING_MAX_PER_CL,
     required_choices,
     training_slot_count,
-    CREATION_TRAINING_SPHERE_KIND,
+    CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
-    SealedBackgroundSphereResolutionError,
+    SealedBackgroundAspectResolutionError,
     canonical_background_package_ids,
-    canonical_selected_background_sphere_ids,
+    canonical_selected_background_aspect_ids,
     constructed_outcome,
     constructed_source,
     creation_route_legality_errors,
@@ -69,22 +70,23 @@ STEP_KINDS = frozenset(
     {
         "foundation_initial_stage",
         "path_choice",
+        "path_key_ability",
         "subpath_choice",
         "method_choice",
         "foundation_choice",
         "background_choice",
-        "background_sphere_choice",
+        "background_aspect_choice",
         "background_talent_choice",
         "background_ability",
         "origin_insight_choice",
         "point_buy_preset",
         "point_buy_assignment",
-        "sphere_free_talent_pair",
-        "sphere_route",
+        "aspect_free_talent_pair",
+        "aspect_route",
         "ordinary_talent",
         "creation_training",
         "forged_design",
-        "sphere_priorities",
+        "aspect_priorities",
         "insight_priorities",
         "insight_occurrence",
         "asi_or_insight",
@@ -111,22 +113,23 @@ STEP_KINDS = frozenset(
 STEP_TITLES = {
     "foundation_initial_stage": "Initial Foundation Stage",
     "path_choice": "Path",
+    "path_key_ability": "Path Key Ability",
     "subpath_choice": "Subpath",
     "method_choice": "Method",
     "foundation_choice": "Foundation",
     "background_choice": "Background",
-    "background_sphere_choice": "Background Aspect",
+    "background_aspect_choice": "Background Aspect",
     "background_talent_choice": "Background Talent",
     "background_ability": "Background Ability",
     "origin_insight_choice": "Origin Insight",
     "point_buy_preset": "Point-buy Preset",
     "point_buy_assignment": "Point-buy Assignment",
-    "sphere_free_talent_pair": "Aspect and Free Talent",
-    "sphere_route": "Aspect Route",
+    "aspect_free_talent_pair": "Aspect and Free Talent",
+    "aspect_route": "Aspect Route",
     "ordinary_talent": "Ordinary Talent",
     "creation_training": "Constructed Training",
     "forged_design": "Forged Technique Design",
-    "sphere_priorities": "Aspect Priorities",
+    "aspect_priorities": "Aspect Priorities",
     "insight_priorities": "Insight Priorities",
     "insight_occurrence": "Insight Occurrence",
     "asi_or_insight": "Ability Score Improvement or Cultivation Insight",
@@ -162,7 +165,7 @@ _ID_FIELDS = (
     "method_id",
     "foundation_id",
     "background_id",
-    "sphere_id",
+    "aspect_id",
     "talent_id",
     "insight_id",
     "item_id",
@@ -468,11 +471,11 @@ def _committed_training_ids(
     """
 
     state = _state_mapping(committed)
-    spheres: set[str] = set()
+    aspects: set[str] = set()
     talents: set[str] = set()
     rows = state.get("trained_choices")
     if not isinstance(rows, (list, tuple)):
-        return spheres, talents
+        return aspects, talents
     for row in rows:
         if not isinstance(row, Mapping):
             continue
@@ -484,21 +487,21 @@ def _committed_training_ids(
         choice_type = row.get("choice_type")
         if not isinstance(record_id, str) or not record_id:
             continue
-        if choice_type == "new_sphere":
-            spheres.add(record_id)
+        if choice_type == "new_aspect":
+            aspects.add(record_id)
             bonus_id = row.get("bonus_talent_id")
             if isinstance(bonus_id, str) and bonus_id:
                 talents.add(bonus_id)
-        elif choice_type == "known_sphere_talent":
+        elif choice_type == "known_aspect_talent":
             talents.add(record_id)
-    return spheres, talents
+    return aspects, talents
 
 
 def _committed_acquired_talent_ids(committed: Any) -> set[str]:
     """Return committed Talent IDs across free, ordinary, and training lanes."""
 
     state = _state_mapping(committed)
-    _trained_spheres, talents = _committed_training_ids(committed)
+    _trained_aspects, talents = _committed_training_ids(committed)
     for row in state.get("pairs") or ():
         if isinstance(row, Mapping) and isinstance(row.get("talent_id"), str) and row["talent_id"]:
             talents.add(row["talent_id"])
@@ -707,12 +710,12 @@ def _concept_score(concept: set[str], index: Mapping[str, str], candidate: "_Can
     # An Aspect named for the concept (Poison for a poisoner) outweighs passing
     # mentions in other Aspects' Talent text.
     for choice_id in candidate.choice_ids:
-        if isinstance(choice_id, str) and choice_id.startswith("tianxia.sphere."):
+        if isinstance(choice_id, str) and choice_id.startswith("tianxia.aspect."):
             score += 2 * len(concept & _stems(choice_id.rsplit(".", 1)[-1].replace("_", " ")))
     return score
 
 
-_PATH_CHECKED_STEPS = {"sphere_route", "sphere_free_talent_pair", "ordinary_talent", "sphere_priorities", "creation_training_route",
+_PATH_CHECKED_STEPS = {"aspect_route", "aspect_free_talent_pair", "ordinary_talent", "aspect_priorities", "creation_training_route",
                        "creation_training", "path_progression", "insight_occurrence"}
 
 
@@ -720,15 +723,15 @@ def _path_legal(request: Any, envelope: Any, committed: Any, step_kind: str, can
     """Drop the options the character's Path cannot take (owner 2026-09-27; factory_authoring/path_access.py): an Aspect
     its Path is not listed for, and, for a Body Refining character, a technique that projects Qi beyond the body. When
     that would leave a required menu empty, the menu stays as it was: a character is never stranded mid-build."""
-    if step_kind not in _PATH_CHECKED_STEPS and not step_kind.startswith(("creation_training", "sphere_")):
+    if step_kind not in _PATH_CHECKED_STEPS and not step_kind.startswith(("creation_training", "aspect_")):
         return list(candidates)
     paths = [value for value in _state_mapping(committed).get("by_slot", {}).get("path_choice", []) if isinstance(value, str)]
     if not paths:
         return list(candidates)
     from factory_authoring.path_access import blocked
 
-    routes = {route_id: sphere_id for row in _route_modules(request, envelope)
-              if (route_id := _route_id(row)) and (sphere_id := _route_sphere_id(row))}
+    routes = {route_id: aspect_id for row in _route_modules(request, envelope)
+              if (route_id := _route_id(row)) and (aspect_id := _route_aspect_id(row))}
     choices = [choice for values in _state_mapping(committed).get("by_slot", {}).values()
                if isinstance(values, (list, tuple)) for choice in values if isinstance(choice, str)]
     kept = [candidate for candidate in candidates if not any(blocked(choice, paths, routes, choices) for choice in candidate.choice_ids)]
@@ -742,15 +745,15 @@ def _path_legal(request: Any, envelope: Any, committed: Any, step_kind: str, can
         return kept
 
     sheet = {"identity": {"path_ids": paths},
-             "spheres_and_talents": {"cultivation_insight_record_ids": [c for c in choices if c.startswith("insight.")]}}
+             "aspects_and_talents": {"cultivation_insight_record_ids": [c for c in choices if c.startswith("insight.")]}}
     labelled = []
     for candidate in kept:
-        sphere_id = next((routes.get(c, c) for c in candidate.choice_ids
+        aspect_id = next((routes.get(c, c) for c in candidate.choice_ids
                           if body_refining_variants.label(routes.get(c, c), sheet)), None)
-        label = body_refining_variants.label(sphere_id, sheet) if sphere_id else None
+        label = body_refining_variants.label(aspect_id, sheet) if aspect_id else None
         if label:
-            row = body_refining_variants.default_variant(sphere_id)
-            cue = candidate.cue.replace(row["sphere_name"], label, 1) if row["sphere_name"] in candidate.cue else label + " — " + candidate.cue
+            row = body_refining_variants.default_variant(aspect_id)
+            cue = candidate.cue.replace(row["aspect_name"], label, 1) if row["aspect_name"] in candidate.cue else label + " — " + candidate.cue
             labelled.append(_Candidate(candidate.choice_ids, _cut_at_word(cue), candidate.kind))
         else:
             labelled.append(candidate)
@@ -1135,13 +1138,13 @@ class CommittedState:
         entries[owner_id] = clean
         return self.with_bounded(field, entries)
 
-    def with_pair(self, sphere_id: str, talent_id: str) -> "CommittedState":
-        if not isinstance(sphere_id, str) or not sphere_id or not isinstance(talent_id, str) or not talent_id:
+    def with_pair(self, aspect_id: str, talent_id: str) -> "CommittedState":
+        if not isinstance(aspect_id, str) or not aspect_id or not isinstance(talent_id, str) or not talent_id:
             _error("DCC_LINEAR_PAIR_ID", "A committed Aspect/free-Talent pair requires two typed IDs.")
-        pair = {"sphere_id": sphere_id, "talent_id": talent_id}
+        pair = {"aspect_id": aspect_id, "talent_id": talent_id}
         if any(
             isinstance(row, Mapping)
-            and row.get("sphere_id") == sphere_id
+            and row.get("aspect_id") == aspect_id
             and row.get("talent_id") == talent_id
             for row in self.pairs
         ):
@@ -1188,12 +1191,12 @@ class CommittedState:
         record_id = choice.get("record_id")
         if type(cl) is not int or cl < 1 or type(slot) is not int or not 1 <= slot <= CREATION_TRAINING_MAX_PER_CL:
             _error("DCC_LINEAR_TRAINED_CHOICE", "A constructed training choice requires bounded CL and slot values.")
-        if choice_type not in {"new_sphere", "known_sphere_talent"} or not isinstance(record_id, str) or not record_id:
+        if choice_type not in {"new_aspect", "known_aspect_talent"} or not isinstance(record_id, str) or not record_id:
             _error("DCC_LINEAR_TRAINED_CHOICE", "A constructed training choice requires a typed route and record ID.")
         acquired_talents = _committed_acquired_talent_ids(self)
-        if choice_type == "known_sphere_talent" and record_id in acquired_talents:
+        if choice_type == "known_aspect_talent" and record_id in acquired_talents:
             _error("DCC_LINEAR_TRAINED_CHOICE_DUPLICATE", "A constructed Talent cannot be selected after another acquisition lane.")
-        if choice_type == "new_sphere":
+        if choice_type == "new_aspect":
             bonus_id = choice.get("bonus_talent_id")
             if not isinstance(bonus_id, str) or not bonus_id:
                 _error("DCC_LINEAR_TRAINED_CHOICE", "A new Aspect choice requires its paired bonus Talent ID.")
@@ -1216,15 +1219,15 @@ class CommittedState:
             for row in rows
             if isinstance(row, Mapping) and isinstance(row.get("record_id"), str)
         }
-        if choice_type == "new_sphere" and choice.get("bonus_talent_id") in existing_bonus_ids | existing_record_ids:
+        if choice_type == "new_aspect" and choice.get("bonus_talent_id") in existing_bonus_ids | existing_record_ids:
             _error("DCC_LINEAR_TRAINED_CHOICE_DUPLICATE_BONUS", "A constructed Aspect bonus Talent cannot be selected twice.")
-        if choice_type == "known_sphere_talent" and record_id in existing_bonus_ids:
+        if choice_type == "known_aspect_talent" and record_id in existing_bonus_ids:
             _error("DCC_LINEAR_TRAINED_CHOICE_DUPLICATE_BONUS", "A constructed Talent cannot reuse an earlier Aspect bonus Talent.")
         prior = [row for row in rows if row.get("cl") == cl]
         if slot != len(prior) + 1:
             _error("DCC_LINEAR_TRAINED_CHOICE_SLOT", "Constructed training slots must be contiguous within each CL.")
         normalized = {"cl": cl, "slot": slot, "choice_type": choice_type, "record_id": record_id}
-        if choice_type == "new_sphere":
+        if choice_type == "new_aspect":
             normalized["bonus_talent_id"] = choice["bonus_talent_id"]
         return CommittedState(
             self.by_slot,
@@ -1295,7 +1298,7 @@ class CommittedState:
 
 _VALIDATOR_MANDATORY_SLOTS = frozenset({
     "background_choice",
-    "background_sphere_choice",
+    "background_aspect_choice",
     "background_talent_choice",
     "origin_insight_choice",
 })
@@ -1342,7 +1345,7 @@ def _none_allowed(minimum: int, allow_none: bool, selection_index: int, selected
 # grants.  These helpers mirror that predicate over the committed walk state
 # so a menu never offers an ID the unchanged validator would reject.
 _VALIDATOR_PLANNING_SLOT_IDS = frozenset({
-    "sphere_priorities",
+    "aspect_priorities",
     "advancement_skeleton",
     "insight_priorities",
     "item_priorities",
@@ -1404,13 +1407,48 @@ def _committed_present_ids(
     for slot_id, values in slots.items():
         if not planning and slot_id in _VALIDATOR_PLANNING_SLOT_IDS:
             continue
-        if isinstance(values, (list, tuple)):
+        if not isinstance(values, (list, tuple)):
+            continue
+        if planning or causal_cl is None or slot_id not in {"foundation_choice", "subpath_choice"}:
             present.update(value for value in values if isinstance(value, str) and value)
+            continue
+        # A selected Foundation/Subpath is only present from its sealed
+        # minimum CL: Stage 2 acquires mechanics Foundations at CL5 and
+        # Subpaths at their attainment CL, so counting the walk's early
+        # commitment at CL1 offers picks Stage 2 must reject.
+        rows = _slot_rows_by_id(request, envelope, slot_id)
+        minimum_by_choice: Mapping[str, Any] = {}
+        if slot_id == "subpath_choice":
+            for source in (_mapping(envelope), _mapping(request)):
+                typed = _mapping(_mapping(_mapping(source.get("typed_choice_authority_by_slot")).get("subpath_choice")).get("minimum_attainment_by_choice"))
+                if typed:
+                    minimum_by_choice = typed
+                    break
+        for value in values:
+            if not isinstance(value, str) or not value:
+                continue
+            row = rows.get(value) or {}
+            if slot_id == "foundation_choice":
+                minimum = _creation_training_constraint({}, row, "minimum_cl") if isinstance(row, Mapping) else None
+                if minimum is None or (type(minimum) is int and minimum <= causal_cl):
+                    present.add(value)
+                continue
+            minimum = minimum_by_choice.get(value)
+            if minimum is None and isinstance(row, Mapping):
+                minimum = row.get("minimum_attainment", row.get("minimum_cl"))
+            if minimum is None and isinstance(row, Mapping):
+                minimum = _creation_training_constraint({}, row, "minimum_cl")
+            try:
+                minimum_cl = int(minimum) if minimum is not None else DEFAULT_SUBPATH_MINIMUM_ATTAINMENT
+            except (TypeError, ValueError):
+                minimum_cl = DEFAULT_SUBPATH_MINIMUM_ATTAINMENT
+            if minimum_cl <= causal_cl:
+                present.add(value)
     if planning:
         return present
     for row in state.get("pairs") or ():
         if isinstance(row, Mapping):
-            for key in ("sphere_id", "talent_id"):
+            for key in ("aspect_id", "talent_id"):
                 if isinstance(row.get(key), str) and row[key]:
                     present.add(row[key])
     ordinary = state.get("ordinary_by_cl")
@@ -1427,8 +1465,8 @@ def _committed_present_ids(
                 continue
             if ordinary_cl < causal_cl:
                 present.add(value)
-    trained_spheres, trained_talents = _committed_training_ids(committed, max_cl=causal_cl if training_cl is _SAME_CL else training_cl)
-    present.update(trained_spheres)
+    trained_aspects, trained_talents = _committed_training_ids(committed, max_cl=causal_cl if training_cl is _SAME_CL else training_cl)
+    present.update(trained_aspects)
     present.update(trained_talents)
     for occurrence in state.get("insight_occurrences") or ():
         if isinstance(occurrence, Mapping) and isinstance(occurrence.get("insight_id"), str) and occurrence["insight_id"]:
@@ -1451,7 +1489,7 @@ def _structural_gates_met(request: Any, envelope: Any, talent_id: str, present: 
     The sealed request carries the canonical catalog's structural acquisition
     gates; a target the walk never grants (an Aspect package such as
     Spear-Heart) is simply never present, so that Talent is not offered
-    (build 17 failed on TAL_SPEAR_HEART_OF_THE_SPEAR).
+    (build 17 failed on tianxia.talent.spear.heart_of_the_spear_stance_evolution).
     """
     gates = _mapping(_first(request, envelope, "structural_talent_gates")).get(talent_id)
     if isinstance(gates, (list, tuple)) and not all(
@@ -1895,6 +1933,31 @@ def subpath_required_path_ids(request: Any, envelope: Any, committed: Any) -> li
     return result
 
 
+def build_path_key_ability_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, path_id: str, ordinal: int = 1, page: int = 1) -> StepMenu | None:
+    """Ask once for a selected Path's permanent key ability when the Path offers more than one."""
+    if path_id not in _state_slot(committed, "path_choice"):
+        return None
+    if not path_keys.is_path(path_id):
+        return None  # only the three canonical Paths carry a key ability
+    if path_id in _mapping(_mapping(_state_mapping(committed).get("bounded")).get(path_keys.CHOICE_FIELD)):
+        return None
+    options = path_keys.key_options(path_id)
+    if len(options) <= 1:
+        return None
+    name = path_keys.path_name(path_id)
+    # Every option stays offered. Constitution ranks first because every Path's hit points also add it,
+    # so one ability serves both; the rest keep the Path index's order. Automatic builds take the first.
+    ranked = sorted(options, key=lambda code: code != "CON")
+    return _make_menu(
+        request, envelope, committed, step_id=f"path_key_ability:{path_id}", step_kind="path_key_ability",
+        ordinal=ordinal, minimum=1, maximum=1, page=page, preserve_candidate_order=True,
+        candidates=[_Candidate((code,), f"{path_keys.ABILITY_NAMES[code]}: your permanent {name} key ability "
+                               f"(its attacks, save DCs and pool use this modifier"
+                               + ("; it also adds to your hit points)" if code == "CON" else ")"), OPTION_PICK)
+                    for code in ranked],
+    )
+
+
 def build_subpath_choice_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, path_id: str | None = None, ordinal: int = 1, page: int = 1, selection_index: int = 1, require_choice: bool = False) -> StepMenu | None:
     if path_id is None:
         paths = _state_slot(committed, "path_choice")
@@ -2129,7 +2192,7 @@ def _verified_foundation_path_ids(foundation_id: str) -> list[str]:
     offered a Body/Qi Foundation to a Spirit character (build 21).
     """
     try:
-        from non_sphere_authority.foundation_mechanics import verified_foundation_records
+        from non_aspect_authority.foundation_mechanics import verified_foundation_records
 
         record = verified_foundation_records().get(foundation_id)
     except Exception:  # noqa: BLE001 - an unreadable authority must not break the menu
@@ -2218,7 +2281,7 @@ def build_background_choice_menu(request: Mapping[str, Any], envelope: Mapping[s
     return _menu_for_slot(request, envelope, committed, step_id="background_choice", step_kind="background_choice", slot_id="background_choice", ordinal=ordinal, page=page, selection_index=selection_index)
 
 
-def _linkage_rows(request: Any, envelope: Any, background_id: str, sphere_id: str | None = None) -> list[Any]:
+def _linkage_rows(request: Any, envelope: Any, background_id: str, aspect_id: str | None = None) -> list[Any]:
     linkage = _first(request, envelope, "background_package_linkage", "background_package", "background_linkage")
     if not isinstance(linkage, Mapping):
         # Production envelopes keep the package linkage under the typed
@@ -2232,22 +2295,22 @@ def _linkage_rows(request: Any, envelope: Any, background_id: str, sphere_id: st
             if not isinstance(typed_linkage, Mapping):
                 continue
             background_rows = _rows(typed_linkage.get(background_id))
-            if sphere_id is None:
+            if aspect_id is None:
                 result: list[Any] = []
                 for row in background_rows:
                     if not isinstance(row, Mapping):
                         continue
-                    choice_id = row.get("background_sphere_choice_id", row.get("sphere_id"))
+                    choice_id = row.get("background_aspect_choice_id", row.get("aspect_id"))
                     if not isinstance(choice_id, str) or not choice_id:
                         continue
-                    result.append(_typed_linkage_choice_row(request, envelope, "background_sphere_choice", choice_id, row))
+                    result.append(_typed_linkage_choice_row(request, envelope, "background_aspect_choice", choice_id, row))
                 return result
             result = []
             for row in background_rows:
                 if not isinstance(row, Mapping):
                     continue
-                linked_sphere = row.get("background_sphere_choice_id", row.get("sphere_id"))
-                if linked_sphere != sphere_id:
+                linked_aspect = row.get("background_aspect_choice_id", row.get("aspect_id"))
+                if linked_aspect != aspect_id:
                     continue
                 choice_id = row.get("background_talent_choice_id", row.get("talent_id"))
                 if not isinstance(choice_id, str) or not choice_id:
@@ -2258,25 +2321,25 @@ def _linkage_rows(request: Any, envelope: Any, background_id: str, sphere_id: st
     background = linkage.get(background_id)
     if background is None:
         return []
-    if sphere_id is None:
+    if aspect_id is None:
         if isinstance(background, Mapping):
-            for key in ("spheres", "sphere_ids", "allowed_spheres", "background_spheres"):
+            for key in ("aspects", "aspect_ids", "allowed_aspects", "background_aspects"):
                 if key in background:
                     return _rows(background[key])
             return _rows(background)
         return _rows(background)
     if isinstance(background, Mapping):
-        nested = background.get(sphere_id)
+        nested = background.get(aspect_id)
         if nested is not None:
             if isinstance(nested, Mapping):
                 for key in ("talents", "talent_ids", "allowed_talents", "background_talents"):
                     if key in nested:
                         return _rows(nested[key])
             return _rows(nested)
-        for key in ("talents_by_sphere", "talent_ids_by_sphere", "talents"):
+        for key in ("talents_by_aspect", "talent_ids_by_aspect", "talents"):
             nested_map = background.get(key)
-            if isinstance(nested_map, Mapping) and sphere_id in nested_map:
-                return _rows(nested_map[sphere_id])
+            if isinstance(nested_map, Mapping) and aspect_id in nested_map:
+                return _rows(nested_map[aspect_id])
     return []
 
 
@@ -2297,8 +2360,8 @@ def _typed_linkage_choice_row(
     return {"id": choice_id, **dict(linkage_row)}
 
 
-def _linkage_candidates(request: Any, envelope: Any, background_id: str, sphere_id: str | None = None, slot_id: str = "") -> list[_Candidate]:
-    rows = _linkage_rows(request, envelope, background_id, sphere_id)
+def _linkage_candidates(request: Any, envelope: Any, background_id: str, aspect_id: str | None = None, slot_id: str = "") -> list[_Candidate]:
+    rows = _linkage_rows(request, envelope, background_id, aspect_id)
     allowed = _slot_allowed(request, envelope, slot_id) if slot_id else None
     result: dict[tuple[str, ...], _Candidate] = {}
     for row in rows:
@@ -2308,7 +2371,7 @@ def _linkage_candidates(request: Any, envelope: Any, background_id: str, sphere_
     return sorted(result.values(), key=_candidate_sort_key)
 
 
-def _background_sphere_candidates(request: Any, envelope: Any, background_id: str) -> list[_Candidate]:
+def _background_aspect_candidates(request: Any, envelope: Any, background_id: str) -> list[_Candidate]:
     """Return the sealed Aspect rows of the one selected Background package.
 
     An owner-locked Background Talent already names exactly one sealed
@@ -2317,7 +2380,7 @@ def _background_sphere_candidates(request: Any, envelope: Any, background_id: st
     dropped before the menu is built.
     """
 
-    candidates = _linkage_candidates(request, envelope, background_id, slot_id="background_sphere_choice")
+    candidates = _linkage_candidates(request, envelope, background_id, slot_id="background_aspect_choice")
     locked_talents = _owner_or_state_ids(request, envelope, None, "background_talent_choice")
     if not locked_talents:
         # An Aspect whose every Background Talent Stage 2 cannot record (Temple
@@ -2346,24 +2409,24 @@ def _background_sphere_candidates(request: Any, envelope: Any, background_id: st
     ]
 
 
-def build_background_sphere_choice_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
+def build_background_aspect_choice_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
     backgrounds = _state_slot(committed, "background_choice")
     if not backgrounds:
         return None
     background_id = backgrounds[-1]
-    return _menu_for_slot(request, envelope, committed, step_id="background_sphere_choice", step_kind="background_sphere_choice", slot_id="background_sphere_choice", ordinal=ordinal, page=page, selection_index=selection_index, candidates=_background_sphere_candidates(request, envelope, background_id))
+    return _menu_for_slot(request, envelope, committed, step_id="background_aspect_choice", step_kind="background_aspect_choice", slot_id="background_aspect_choice", ordinal=ordinal, page=page, selection_index=selection_index, candidates=_background_aspect_candidates(request, envelope, background_id))
 
 
 def build_background_talent_choice_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
     backgrounds = _state_slot(committed, "background_choice")
-    spheres = _state_slot(committed, "background_sphere_choice")
-    if not backgrounds or not spheres:
+    aspects = _state_slot(committed, "background_aspect_choice")
+    if not backgrounds or not aspects:
         return None
-    candidates = _linkage_candidates(request, envelope, backgrounds[-1], spheres[-1], "background_talent_choice")
-    return _menu_for_slot(request, envelope, committed, step_id="background_talent_choice", step_kind="background_talent_choice", slot_id="background_talent_choice", ordinal=ordinal, page=page, selection_index=selection_index, candidates=_background_talents_legal_at_cl1(request, envelope, backgrounds[-1], spheres[-1], candidates))
+    candidates = _linkage_candidates(request, envelope, backgrounds[-1], aspects[-1], "background_talent_choice")
+    return _menu_for_slot(request, envelope, committed, step_id="background_talent_choice", step_kind="background_talent_choice", slot_id="background_talent_choice", ordinal=ordinal, page=page, selection_index=selection_index, candidates=_background_talents_legal_at_cl1(request, envelope, backgrounds[-1], aspects[-1], candidates))
 
 
-def _background_talents_legal_at_cl1(request: Any, envelope: Any, background_id: str, sphere_id: str, candidates: list[_Candidate], *, strict: bool = False) -> list[_Candidate]:
+def _background_talents_legal_at_cl1(request: Any, envelope: Any, background_id: str, aspect_id: str, candidates: list[_Candidate], *, strict: bool = False) -> list[_Candidate]:
     """Drop Background Talents Stage 2 cannot record at CL1.
 
     Stage 2 records a Background Talent as its canonical Talent and enforces
@@ -2592,10 +2655,10 @@ def _linear_projection(request: Any, envelope: Any) -> Mapping[str, Any]:
 
 def _expected_count(request: Any, envelope: Any, key: str) -> int:
     aliases = {
-        "sphere_free_talent_pairs": (
-            "sphere_free_talent_pairs",
-            "sphere_free_talent_pair_count",
-            "free_sphere_talent_grant_count",
+        "aspect_free_talent_pairs": (
+            "aspect_free_talent_pairs",
+            "aspect_free_talent_pair_count",
+            "free_aspect_talent_grant_count",
         ),
         "ordinary_talent_ids": ("ordinary_talent_ids", "ordinary_talent_count"),
     }.get(key, (key,))
@@ -2613,11 +2676,11 @@ def _expected_count(request: Any, envelope: Any, key: str) -> int:
             if type(value) is int and value > 0:
                 return value
     accounting = _typed_grant_accounting(request, envelope)
-    if key == "sphere_free_talent_pairs":
-        value = accounting.get("free_sphere_talent_grant_count")
+    if key == "aspect_free_talent_pairs":
+        value = accounting.get("free_aspect_talent_grant_count")
         if type(value) is int and value > 0:
             return value
-        rows = accounting.get("free_sphere_talent_grants")
+        rows = accounting.get("free_aspect_talent_grants")
         if isinstance(rows, (list, tuple)) and rows:
             return len(rows)
         # This is the same typed pre-response placeholder rule used by the
@@ -2660,7 +2723,7 @@ def _pair_rows(request: Any, envelope: Any) -> list[Mapping[str, Any]]:
             value = _response_contract(projection, {}).get("presented_legal_first_cycle_pairs")
     if value is None:
         accounting = _typed_grant_accounting(request, envelope)
-        value = accounting.get("free_sphere_talent_grants")
+        value = accounting.get("free_aspect_talent_grants")
     if not isinstance(value, (list, tuple)):
         return []
     return [row for row in value if isinstance(row, Mapping)]
@@ -2668,17 +2731,17 @@ def _pair_rows(request: Any, envelope: Any) -> list[Mapping[str, Any]]:
 
 def _pair_key(row: Mapping[str, Any]) -> tuple[str, str] | None:
     pair = row.get("free_talent_pair") if isinstance(row.get("free_talent_pair"), Mapping) else row
-    sphere_id = pair.get("sphere_id") if isinstance(pair, Mapping) else None
+    aspect_id = pair.get("aspect_id") if isinstance(pair, Mapping) else None
     talent_id = pair.get("talent_id") if isinstance(pair, Mapping) else None
-    return (sphere_id, talent_id) if isinstance(sphere_id, str) and sphere_id and isinstance(talent_id, str) and talent_id else None
+    return (aspect_id, talent_id) if isinstance(aspect_id, str) and aspect_id and isinstance(talent_id, str) and talent_id else None
 
 
 def _typed_label(row: Mapping[str, Any], *, fallback: str) -> str:
-    for key in ("name", "display_name", "sphere_name", "talent_name", "label", "cue", "semantic_cue"):
+    for key in ("name", "display_name", "aspect_name", "talent_name", "label", "cue", "semantic_cue"):
         value = row.get(key)
         if isinstance(value, str) and value.strip():
             return " ".join(value.split())[:MAX_CUE_LENGTH]
-    for key in ("sphere", "talent", "metadata"):
+    for key in ("aspect", "talent", "metadata"):
         nested = row.get(key)
         if isinstance(nested, Mapping):
             label = _typed_label(nested, fallback=fallback)
@@ -2687,11 +2750,11 @@ def _typed_label(row: Mapping[str, Any], *, fallback: str) -> str:
     return fallback
 
 
-def _pair_cue(request: Any, envelope: Any, row: Mapping[str, Any], sphere_id: str, talent_id: str) -> str:
-    sphere_name = row.get("sphere_name")
+def _pair_cue(request: Any, envelope: Any, row: Mapping[str, Any], aspect_id: str, talent_id: str) -> str:
+    aspect_name = row.get("aspect_name")
     talent_name = row.get("talent_name")
-    if isinstance(sphere_name, str) and sphere_name.strip() and isinstance(talent_name, str) and talent_name.strip():
-        return f"{' '.join(sphere_name.split())} + {' '.join(talent_name.split())}"[:MAX_CUE_LENGTH]
+    if isinstance(aspect_name, str) and aspect_name.strip() and isinstance(talent_name, str) and talent_name.strip():
+        return f"{' '.join(aspect_name.split())} + {' '.join(talent_name.split())}"[:MAX_CUE_LENGTH]
     pair_label = _typed_label(row, fallback="Aspect and free Talent")
     if pair_label != "Aspect and free Talent":
         return pair_label
@@ -2706,22 +2769,22 @@ def _pair_cue(request: Any, envelope: Any, row: Mapping[str, Any], sphere_id: st
             for rows in slots.values():
                 for candidate_row in _rows(rows):
                     candidate_id = _choice_id(candidate_row)
-                    if candidate_id in {sphere_id, talent_id} and isinstance(candidate_row, Mapping):
+                    if candidate_id in {aspect_id, talent_id} and isinstance(candidate_row, Mapping):
                         labels[candidate_id] = _typed_label(candidate_row, fallback="Choice")
-        shortlist = source.get("ordinary_talent_shortlist_by_sphere")
+        shortlist = source.get("ordinary_talent_shortlist_by_aspect")
         if isinstance(shortlist, Mapping):
             for rows in shortlist.values():
                 for candidate_row in _rows(rows):
                     candidate_id = _choice_id(candidate_row)
-                    if candidate_id in {sphere_id, talent_id} and isinstance(candidate_row, Mapping):
+                    if candidate_id in {aspect_id, talent_id} and isinstance(candidate_row, Mapping):
                         labels[candidate_id] = _typed_label(candidate_row, fallback="Choice")
-        profiles = _mapping(source.get("sphere_comparability_index")).get("profiles")
+        profiles = _mapping(source.get("aspect_comparability_index")).get("profiles")
         for profile in _rows(profiles):
-            if isinstance(profile, Mapping) and profile.get("sphere_id") == sphere_id:
-                labels[sphere_id] = _typed_label(profile, fallback="Choice")
-    sphere_label = labels.get(sphere_id, "Aspect")
+            if isinstance(profile, Mapping) and profile.get("aspect_id") == aspect_id:
+                labels[aspect_id] = _typed_label(profile, fallback="Choice")
+    aspect_label = labels.get(aspect_id, "Aspect")
     talent_label = labels.get(talent_id, "free Talent")
-    return f"{sphere_label} + {talent_label}"
+    return f"{aspect_label} + {talent_label}"
 
 
 def _sealed_owner_locks(request: Any, envelope: Any) -> list[Mapping[str, Any]]:
@@ -2745,11 +2808,11 @@ def _owner_planning_preferences(request: Any, envelope: Any) -> dict[str, list[s
 
     Owner decision 10: these are binding priorities for the walk, not hints.
     ``character_sheet.planning_preferences`` carries ordered
-    ``sphere_priority_ids`` and ``talent_priority_ids``; ``preferred_record_ids``
+    ``aspect_priority_ids`` and ``talent_priority_ids``; ``preferred_record_ids``
     is the flat preferred list.  Returned in owner order, de-duplicated.
     """
 
-    result: dict[str, list[str]] = {"sphere_priority_ids": [], "talent_priority_ids": [], "preferred_record_ids": []}
+    result: dict[str, list[str]] = {"aspect_priority_ids": [], "talent_priority_ids": [], "preferred_record_ids": []}
 
     def extend(key: str, values: Any) -> None:
         if isinstance(values, (list, tuple)):
@@ -2765,7 +2828,7 @@ def _owner_planning_preferences(request: Any, envelope: Any) -> dict[str, list[s
         field = lock.get("field")
         value = lock.get("value")
         if field == "character_sheet.planning_preferences" and isinstance(value, Mapping):
-            extend("sphere_priority_ids", value.get("sphere_priority_ids"))
+            extend("aspect_priority_ids", value.get("aspect_priority_ids"))
             extend("talent_priority_ids", value.get("talent_priority_ids"))
         elif field == "preferred_record_ids":
             extend("preferred_record_ids", value)
@@ -2778,19 +2841,19 @@ def _free_acquisition_kinds(request: Any, envelope: Any) -> tuple[str, str]:
     for lock in _sealed_owner_locks(request, envelope):
         if lock.get("field") == "character_sheet.generation_route":
             if lock.get("value") == "ai_bootstrap":
-                return ("ai_bootstrap_talent_acquisition", "ai_bootstrap_sphere_acquisition")
-            return ("sect_trial_talent_acquisition", "sect_trial_sphere_acquisition")
-    return ("sect_trial_talent_acquisition", "sect_trial_sphere_acquisition")
+                return ("ai_bootstrap_talent_acquisition", "ai_bootstrap_aspect_acquisition")
+            return ("sect_trial_talent_acquisition", "sect_trial_aspect_acquisition")
+    return ("sect_trial_talent_acquisition", "sect_trial_aspect_acquisition")
 
 
 _CHANNEL_KINDS = {
-    "ai-bootstrap-free-cl1-sphere": "ai_bootstrap_sphere_acquisition",
-    "sect-trial-cl1-sphere": "sect_trial_sphere_acquisition",
+    "ai-bootstrap-free-cl1-aspect": "ai_bootstrap_aspect_acquisition",
+    "sect-trial-cl1-aspect": "sect_trial_aspect_acquisition",
     "ai-bootstrap-free-cl1-talent": "ai_bootstrap_talent_acquisition",
     "sect-trial-cl1-level-talent": "sect_trial_talent_acquisition",
     # Canonical Aspect rows advertise the generic channel; the server treats
     # it as both route-specific Aspect kinds.
-    "sphere-acquisition": "sphere_acquisition",
+    "aspect-acquisition": "aspect_acquisition",
 }
 
 def _sealed_allowed_kinds(authority: Mapping[str, Any], row: Mapping[str, Any]) -> set[str]:
@@ -2801,8 +2864,8 @@ def _sealed_allowed_kinds(authority: Mapping[str, Any], row: Mapping[str, Any]) 
         return direct
     channels = {value for value in list(authority.get("allowed_channels") or []) + list(row.get("acquisition_channels") or []) if isinstance(value, str) and value.strip()}
     kinds = {_CHANNEL_KINDS[channel] for channel in channels if channel in _CHANNEL_KINDS}
-    if "sphere_acquisition" in kinds:
-        kinds |= {"ai_bootstrap_sphere_acquisition", "sect_trial_sphere_acquisition"}
+    if "aspect_acquisition" in kinds:
+        kinds |= {"ai_bootstrap_aspect_acquisition", "sect_trial_aspect_acquisition"}
     return kinds
 
 
@@ -2815,7 +2878,7 @@ def _creation_training_typed_authority(
 ) -> Mapping[str, Any]:
     """Return the exact sealed Stage 2 authority for one training record."""
 
-    slot_id = "sphere_priorities" if choice_type == "new_sphere" else "advancement_skeleton"
+    slot_id = "aspect_priorities" if choice_type == "new_aspect" else "advancement_skeleton"
     for source in (_mapping(envelope), _mapping(request)):
         typed = source.get("typed_choice_authority_by_slot")
         section = typed.get(slot_id) if isinstance(typed, Mapping) else None
@@ -2868,12 +2931,12 @@ def _creation_training_kind_allowed(
     )
 
 
-def _sphere_typed_authority(request: Any, envelope: Any, sphere_id: str) -> Mapping[str, Any]:
+def _aspect_typed_authority(request: Any, envelope: Any, aspect_id: str) -> Mapping[str, Any]:
     for source in (_mapping(envelope), _mapping(request)):
-        typed = _mapping(_mapping(_mapping(source.get("typed_choice_authority_by_slot")).get("sphere_priorities")).get("stage2_authority_by_choice")).get(sphere_id)
+        typed = _mapping(_mapping(_mapping(source.get("typed_choice_authority_by_slot")).get("aspect_priorities")).get("stage2_authority_by_choice")).get(aspect_id)
         if isinstance(typed, Mapping):
             return typed
-        availability = _mapping(_mapping(source.get("prerequisites_and_availability")).get("sphere_priorities")).get(sphere_id)
+        availability = _mapping(_mapping(source.get("prerequisites_and_availability")).get("aspect_priorities")).get(aspect_id)
         if isinstance(availability, Mapping):
             return availability
     return {}
@@ -2895,40 +2958,40 @@ def _is_non_talent_record(row: Any) -> bool:
 
 
 def _legal_free_pairs(request: Any, envelope: Any) -> list[dict[str, str]]:
-    """The complete legal CL1 Sphere/free-Talent pair set from sealed authority.
+    """The complete legal CL1 free-Talent pair set from sealed authority.
 
     Mirrors the server predicate (``_provider_free_talent_pairs``) and the
     delegated validator: the Aspect is an allowed Aspect row that advertises
     the route's Aspect kind; the Talent is an allowed skeleton row whose typed
     authority owns it to that Aspect, allows the route's Talent kind, is not
-    marked ``free_sphere_talent_eligible: False``, is legal at CL 1, and
+    marked ``free_aspect_talent_eligible: False``, is legal at CL 1, and
     carries no typed prerequisites or incompatibilities.  The server presents
     only a six-Aspect sample of this set; the walk needs all of it so the
     owner's priority Aspects can be honored.
     """
 
-    free_kind, sphere_kind = _free_acquisition_kinds(request, envelope)
-    sphere_rows = _slot_rows_by_id(request, envelope, "sphere_priorities")
-    allowed_spheres = _slot_allowed(request, envelope, "sphere_priorities")
-    legal_spheres: set[str] = set()
-    for sphere_id, row in sphere_rows.items():
-        if allowed_spheres is not None and sphere_id not in allowed_spheres:
+    free_kind, aspect_kind = _free_acquisition_kinds(request, envelope)
+    aspect_rows = _slot_rows_by_id(request, envelope, "aspect_priorities")
+    allowed_aspects = _slot_allowed(request, envelope, "aspect_priorities")
+    legal_aspects: set[str] = set()
+    for aspect_id, row in aspect_rows.items():
+        if allowed_aspects is not None and aspect_id not in allowed_aspects:
             continue
-        if sphere_kind in _sealed_allowed_kinds(_sphere_typed_authority(request, envelope, sphere_id), row):
-            legal_spheres.add(sphere_id)
-    if not legal_spheres:
+        if aspect_kind in _sealed_allowed_kinds(_aspect_typed_authority(request, envelope, aspect_id), row):
+            legal_aspects.add(aspect_id)
+    if not legal_aspects:
         return []
     pairs: list[dict[str, str]] = []
     for talent_id, row in _ordinary_typed_rows(request, envelope).items():
         if _is_non_talent_record(row):
             continue
         authority = _ordinary_typed_authority(request, envelope, talent_id, row)
-        owner = authority.get("owning_canonical_sphere_id") or authority.get("owning_sphere_id") or authority.get("sphere_id") or row.get("owning_canonical_sphere_id") or row.get("owning_sphere_id")
-        if not isinstance(owner, str) or owner not in legal_spheres:
+        owner = authority.get("owning_canonical_aspect_id") or authority.get("owning_aspect_id") or authority.get("aspect_id") or row.get("owning_canonical_aspect_id") or row.get("owning_aspect_id")
+        if not isinstance(owner, str) or owner not in legal_aspects:
             continue
         if free_kind not in _sealed_allowed_kinds(authority, row):
             continue
-        eligible = authority.get("free_sphere_talent_eligible") if "free_sphere_talent_eligible" in authority else row.get("free_sphere_talent_eligible")
+        eligible = authority.get("free_aspect_talent_eligible") if "free_aspect_talent_eligible" in authority else row.get("free_aspect_talent_eligible")
         if eligible is False:
             continue
         minimum_cl = _ordinary_typed_minimum_cl(request, envelope, talent_id, row, authority)
@@ -2940,8 +3003,8 @@ def _legal_free_pairs(request: Any, envelope: Any) -> list[dict[str, str]]:
             for key in ("hard_prerequisite_ids", "prerequisite_ids", "prerequisites", "incompatibility_ids", "incompatibilities")
         ):
             continue
-        pairs.append({"sphere_id": owner, "talent_id": talent_id})
-    pairs.sort(key=lambda pair: (pair["sphere_id"], pair["talent_id"]))
+        pairs.append({"aspect_id": owner, "talent_id": talent_id})
+    pairs.sort(key=lambda pair: (pair["aspect_id"], pair["talent_id"]))
     return pairs
 
 
@@ -2971,7 +3034,7 @@ def _prefer_owner_priorities(candidates: Sequence[_Candidate], priority_ids: Seq
 
 def _pair_candidates(request: Any, envelope: Any, committed: Any) -> list[_Candidate]:
     existing = {
-        (row.get("sphere_id"), row.get("talent_id"))
+        (row.get("aspect_id"), row.get("talent_id"))
         for row in _state_mapping(committed).get("pairs", [])
         if isinstance(row, Mapping)
     }
@@ -2979,19 +3042,19 @@ def _pair_candidates(request: Any, envelope: Any, committed: Any) -> list[_Candi
     # Creation grants one free Aspect plus the Background Aspect: the free
     # Aspect must be another Aspect (builds 29-31 took Beastmastery twice and
     # Stage 1 rejected the duplicate acquisition).
-    background_spheres, _background_talents = _background_package_acquisitions(request, envelope, committed)
+    background_aspects, _background_talents = _background_package_acquisitions(request, envelope, committed)
     result: dict[tuple[str, ...], _Candidate] = {}
     # The complete legal set first; the server's presented sample only as a
     # fallback for envelopes without typed authority.
     rows: list[Mapping[str, Any]] = list(_legal_free_pairs(request, envelope)) or list(_pair_rows(request, envelope))
     for row in rows:
         key = _pair_key(row)
-        if key is None or key in existing or key[1] in acquired_talents or key[0] in background_spheres:
+        if key is None or key in existing or key[1] in acquired_talents or key[0] in background_aspects:
             continue
-        sphere_id, talent_id = key
-        result[(sphere_id, talent_id)] = _Candidate(
-            (sphere_id, talent_id),
-            _pair_cue(request, envelope, row, sphere_id, talent_id),
+        aspect_id, talent_id = key
+        result[(aspect_id, talent_id)] = _Candidate(
+            (aspect_id, talent_id),
+            _pair_cue(request, envelope, row, aspect_id, talent_id),
             OPTION_BUNDLE,
         )
     candidates = sorted(result.values(), key=_candidate_sort_key)
@@ -2999,15 +3062,15 @@ def _pair_candidates(request: Any, envelope: Any, committed: Any) -> list[_Candi
     # CL1 Aspect is the first priority Aspect with a legal pair; within it,
     # the owner's priority Talents win when any is legal.
     preferences = _owner_planning_preferences(request, envelope)
-    for sphere_id in _owner_sphere_order(request, envelope, preferences):
-        narrowed = [candidate for candidate in candidates if candidate.choice_ids[0] == sphere_id]
+    for aspect_id in _owner_aspect_order(request, envelope, preferences):
+        narrowed = [candidate for candidate in candidates if candidate.choice_ids[0] == aspect_id]
         if narrowed:
             candidates = narrowed
             break
     return _prefer_owner_priorities(candidates, preferences["talent_priority_ids"], position=1)
 
 
-def _owner_sphere_order(request: Any, envelope: Any, preferences: Mapping[str, Sequence[str]]) -> list[str]:
+def _owner_aspect_order(request: Any, envelope: Any, preferences: Mapping[str, Sequence[str]]) -> list[str]:
     """Owner Aspects ranked by how many owner-priority Talents they own.
 
     Creation grants exactly one free Aspect (plus the Background Aspect), so
@@ -3016,10 +3079,10 @@ def _owner_sphere_order(request: Any, envelope: Any, preferences: Mapping[str, S
     owner's own Aspect order.
     """
 
-    spheres = list(preferences.get("sphere_priority_ids") or [])
+    aspects = list(preferences.get("aspect_priority_ids") or [])
     talents = list(preferences.get("talent_priority_ids") or [])
-    if not spheres or not talents:
-        return spheres
+    if not aspects or not talents:
+        return aspects
     rows = _ordinary_typed_rows(request, envelope)
     owned: dict[str, int] = {}
     for talent_id in talents:
@@ -3027,32 +3090,32 @@ def _owner_sphere_order(request: Any, envelope: Any, preferences: Mapping[str, S
         if row is None:
             continue
         authority = _ordinary_typed_authority(request, envelope, talent_id, row)
-        owner = authority.get("owning_canonical_sphere_id") or authority.get("owning_sphere_id") or authority.get("sphere_id")
+        owner = authority.get("owning_canonical_aspect_id") or authority.get("owning_aspect_id") or authority.get("aspect_id")
         if isinstance(owner, str):
             owned[owner] = owned.get(owner, 0) + 1
-    return sorted(spheres, key=lambda sphere_id: (-owned.get(sphere_id, 0), spheres.index(sphere_id)))
+    return sorted(aspects, key=lambda aspect_id: (-owned.get(aspect_id, 0), aspects.index(aspect_id)))
 
 
-def build_sphere_free_talent_pair_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, pair_index: int = 1, ordinal: int = 1, page: int = 1) -> StepMenu | None:
-    expected = _expected_count(request, envelope, "sphere_free_talent_pairs")
+def build_aspect_free_talent_pair_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, pair_index: int = 1, ordinal: int = 1, page: int = 1) -> StepMenu | None:
+    expected = _expected_count(request, envelope, "aspect_free_talent_pairs")
     if type(pair_index) is not int or pair_index < 1 or not expected or pair_index > expected:
         return None
-    step_id = f"sphere_free_talent_pair:{pair_index}"
+    step_id = f"aspect_free_talent_pair:{pair_index}"
     candidates = _pair_candidates(request, envelope, committed)
-    if not candidates or is_owner_locked(request, envelope, step_id) or is_owner_locked(request, envelope, "sphere_free_talent_pair"):
+    if not candidates or is_owner_locked(request, envelope, step_id) or is_owner_locked(request, envelope, "aspect_free_talent_pair"):
         return None
-    return _make_menu(request, envelope, committed, step_id=step_id, step_kind="sphere_free_talent_pair", ordinal=ordinal, minimum=1, maximum=1, candidates=candidates, page=page)
+    return _make_menu(request, envelope, committed, step_id=step_id, step_kind="aspect_free_talent_pair", ordinal=ordinal, minimum=1, maximum=1, candidates=candidates, page=page)
 
 
 def _route_modules(request: Any, envelope: Any) -> list[Mapping[str, Any]]:
-    value = _first(request, envelope, "sphere_route_modules")
+    value = _first(request, envelope, "aspect_route_modules")
     if value is None:
-        value = _response_contract(request, envelope).get("sphere_route_modules")
+        value = _response_contract(request, envelope).get("aspect_route_modules")
     if value is None:
         projection = _linear_projection(request, envelope)
-        value = projection.get("sphere_route_modules")
+        value = projection.get("aspect_route_modules")
         if value is None:
-            value = _response_contract(projection, {}).get("sphere_route_modules")
+            value = _response_contract(projection, {}).get("aspect_route_modules")
     return [row for row in value or [] if isinstance(row, Mapping)] if isinstance(value, (list, tuple)) else []
 
 
@@ -3061,25 +3124,25 @@ def _route_id(row: Mapping[str, Any]) -> str | None:
     return value if isinstance(value, str) and value else None
 
 
-def _route_sphere_id(row: Mapping[str, Any]) -> str | None:
-    value = row.get("sphere_id")
+def _route_aspect_id(row: Mapping[str, Any]) -> str | None:
+    value = row.get("aspect_id")
     if isinstance(value, str) and value:
         return value
-    sphere = row.get("sphere")
-    if isinstance(sphere, Mapping) and isinstance(sphere.get("id"), str):
-        return sphere["id"]
+    aspect = row.get("aspect")
+    if isinstance(aspect, Mapping) and isinstance(aspect.get("id"), str):
+        return aspect["id"]
     return None
 
 
-def _route_sphere_name(request: Any, envelope: Any, sphere_id: str | None) -> str | None:
-    if not sphere_id:
+def _route_aspect_name(request: Any, envelope: Any, aspect_id: str | None) -> str | None:
+    if not aspect_id:
         return None
     for source in (_mapping(envelope), _mapping(request)):
-        for container_key in ("sphere_comparability_index", "sphere_comparability"):
+        for container_key in ("aspect_comparability_index", "aspect_comparability"):
             profiles = _mapping(source.get(container_key)).get("profiles")
             if isinstance(profiles, (list, tuple)):
                 for profile in profiles:
-                    if isinstance(profile, Mapping) and profile.get("sphere_id") == sphere_id:
+                    if isinstance(profile, Mapping) and profile.get("aspect_id") == aspect_id:
                         for key in ("name", "display_name", "label"):
                             value = profile.get(key)
                             if isinstance(value, str) and value.strip():
@@ -3090,7 +3153,7 @@ def _route_sphere_name(request: Any, envelope: Any, sphere_id: str | None) -> st
                 continue
             for rows in slots.values():
                 for candidate_row in _rows(rows):
-                    if _choice_id(candidate_row) != sphere_id or not isinstance(candidate_row, Mapping):
+                    if _choice_id(candidate_row) != aspect_id or not isinstance(candidate_row, Mapping):
                         continue
                     label = _typed_label(candidate_row, fallback="")
                     if label:
@@ -3099,24 +3162,24 @@ def _route_sphere_name(request: Any, envelope: Any, sphere_id: str | None) -> st
 
 
 def _route_cue(request: Any, envelope: Any, row: Mapping[str, Any]) -> str:
-    sphere = row.get("sphere")
-    sphere_name = row.get("sphere_name") if isinstance(row.get("sphere_name"), str) else None
-    if sphere_name is None and isinstance(sphere, Mapping):
-        sphere_name = sphere.get("name") if isinstance(sphere.get("name"), str) else None
-    if sphere_name is None:
-        sphere_name = _route_sphere_name(request, envelope, _route_sphere_id(row))
+    aspect = row.get("aspect")
+    aspect_name = row.get("aspect_name") if isinstance(row.get("aspect_name"), str) else None
+    if aspect_name is None and isinstance(aspect, Mapping):
+        aspect_name = aspect.get("name") if isinstance(aspect.get("name"), str) else None
+    if aspect_name is None:
+        aspect_name = _route_aspect_name(request, envelope, _route_aspect_id(row))
     tags = row.get("capability_tags")
     tag_text = ", ".join(value for value in tags if isinstance(value, str) and value) if isinstance(tags, (list, tuple)) else ""
-    if sphere_name and tag_text:
-        return f"{sphere_name} — {tag_text}"[:MAX_CUE_LENGTH]
-    return (sphere_name or "Aspect route")[:MAX_CUE_LENGTH]
+    if aspect_name and tag_text:
+        return f"{aspect_name} — {tag_text}"[:MAX_CUE_LENGTH]
+    return (aspect_name or "Aspect route")[:MAX_CUE_LENGTH]
 
 
 def _committed_pair_keys(committed: Any) -> set[tuple[str, str]]:
     return {
-        (row.get("sphere_id"), row.get("talent_id"))
+        (row.get("aspect_id"), row.get("talent_id"))
         for row in _state_mapping(committed).get("pairs", [])
-        if isinstance(row, Mapping) and isinstance(row.get("sphere_id"), str) and isinstance(row.get("talent_id"), str)
+        if isinstance(row, Mapping) and isinstance(row.get("aspect_id"), str) and isinstance(row.get("talent_id"), str)
     }
 
 
@@ -3133,14 +3196,14 @@ def _route_candidates(request: Any, envelope: Any, committed: Any) -> list[_Cand
     return sorted(result.values(), key=_candidate_sort_key)
 
 
-def build_sphere_route_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
+def build_aspect_route_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
     state = _state_mapping(committed)
-    if state.get("route_id") or is_owner_locked(request, envelope, "sphere_route"):
+    if state.get("route_id") or is_owner_locked(request, envelope, "aspect_route"):
         return None
     candidates = _route_candidates(request, envelope, committed)
     if not candidates:
         return None
-    return _make_menu(request, envelope, committed, step_id="sphere_route", step_kind="sphere_route", ordinal=ordinal, minimum=1, maximum=1, candidates=candidates, page=page)
+    return _make_menu(request, envelope, committed, step_id="aspect_route", step_kind="aspect_route", ordinal=ordinal, minimum=1, maximum=1, candidates=candidates, page=page)
 
 
 def _route_for_state(request: Any, envelope: Any, committed: Any) -> Mapping[str, Any] | None:
@@ -3164,7 +3227,7 @@ def _route_assignment(row: Mapping[str, Any], cl: int) -> list[str]:
 
 def _ordinary_row(request: Any, envelope: Any, talent_id: str) -> Mapping[str, Any] | None:
     for source in (_mapping(envelope), _mapping(request)):
-        shortlist = source.get("ordinary_talent_shortlist_by_sphere")
+        shortlist = source.get("ordinary_talent_shortlist_by_aspect")
         if isinstance(shortlist, Mapping):
             for rows in shortlist.values():
                 for row in _rows(rows):
@@ -3244,12 +3307,12 @@ def _ordinary_typed_minimum_cl(request: Any, envelope: Any, choice_id: str, row:
     return None
 
 
-def _known_sphere_ids(request: Any, envelope: Any, committed: Any, *, current_cl: int | None = None) -> set[str]:
+def _known_aspect_ids(request: Any, envelope: Any, committed: Any, *, current_cl: int | None = None) -> set[str]:
     """The Aspects this character knows at creation, as the validator counts them.
 
     Rulebook: a level talent is chosen from an Aspect you already know.  At
     creation those are the CL1 free Aspect(s) from the committed
-    sphere/free-Talent pairs and the Background Aspect.  The validator
+    aspect/free-Talent pairs and the Background Aspect.  The validator
     resolves the Background Aspect through its explicit sealed canonical
     relation; the walk reuses that resolver and never consults display names
     or the live catalog.
@@ -3257,67 +3320,67 @@ def _known_sphere_ids(request: Any, envelope: Any, committed: Any, *, current_cl
 
     state = _state_mapping(committed)
     known = {
-        row.get("sphere_id")
+        row.get("aspect_id")
         for row in state.get("pairs", [])
-        if isinstance(row, Mapping) and isinstance(row.get("sphere_id"), str) and row.get("sphere_id")
+        if isinstance(row, Mapping) and isinstance(row.get("aspect_id"), str) and row.get("aspect_id")
     }
-    trained_spheres, _trained_talents = _committed_training_ids(committed, max_cl=current_cl)
-    known.update(trained_spheres)
+    trained_aspects, _trained_talents = _committed_training_ids(committed, max_cl=current_cl)
+    known.update(trained_aspects)
     choices_by_slot = _first(request, envelope, "choices_by_slot")
     choices_by_slot = choices_by_slot if isinstance(choices_by_slot, Mapping) else {}
     selected_backgrounds = _state_slot(committed, "background_choice")
-    selected_spheres = _state_slot(committed, "background_sphere_choice")
-    if selected_backgrounds and selected_spheres:
+    selected_aspects = _state_slot(committed, "background_aspect_choice")
+    if selected_backgrounds and selected_aspects:
         selected_by_slot = {
             "background_choice": selected_backgrounds,
-            "background_sphere_choice": selected_spheres,
+            "background_aspect_choice": selected_aspects,
             "background_talent_choice": _state_slot(committed, "background_talent_choice"),
         }
         typed_authority = _first(request, envelope, "typed_choice_authority_by_slot")
         typed_authority = typed_authority if isinstance(typed_authority, Mapping) else {}
         try:
-            resolved = canonical_selected_background_sphere_ids(
+            resolved = canonical_selected_background_aspect_ids(
                 selected_by_slot,
                 choices_by_slot,
                 typed_authority,
             )
-        except SealedBackgroundSphereResolutionError:
+        except SealedBackgroundAspectResolutionError:
             resolved = {}
         known.update(resolved.values())
     return known
 
 
-def _talent_sphere_id(request: Any, envelope: Any, talent_id: str, row: Any = None) -> str | None:
+def _talent_aspect_id(request: Any, envelope: Any, talent_id: str, row: Any = None) -> str | None:
     """The owning canonical Aspect of a talent from sealed typed authority only."""
 
     authority = _ordinary_typed_authority(request, envelope, talent_id, row if isinstance(row, Mapping) else {})
-    for key in ("owning_canonical_sphere_id", "sphere_id"):
+    for key in ("owning_canonical_aspect_id", "aspect_id"):
         value = authority.get(key) if isinstance(authority, Mapping) else None
         if isinstance(value, str) and value:
             return value
     for source in (_mapping(envelope), _mapping(request), _linear_projection(request, envelope)):
-        shortlist = source.get("ordinary_talent_shortlist_by_sphere")
+        shortlist = source.get("ordinary_talent_shortlist_by_aspect")
         if not isinstance(shortlist, Mapping):
             continue
-        for sphere_id, rows in shortlist.items():
+        for aspect_id, rows in shortlist.items():
             if any(_choice_id(candidate) == talent_id for candidate in _rows(rows)):
-                return str(sphere_id)
+                return str(aspect_id)
     return None
 
 
-def _talent_from_known_sphere(request: Any, envelope: Any, committed: Any, talent_id: str, row: Any = None, known: set[str] | None = None) -> bool:
+def _talent_from_known_aspect(request: Any, envelope: Any, committed: Any, talent_id: str, row: Any = None, known: set[str] | None = None) -> bool:
     """Mirror the validator: a talent with a typed owning Aspect must belong to a known Aspect."""
 
-    sphere_id = _talent_sphere_id(request, envelope, talent_id, row)
-    if sphere_id is None:
+    aspect_id = _talent_aspect_id(request, envelope, talent_id, row)
+    if aspect_id is None:
         return True
-    return sphere_id in (known if known is not None else _known_sphere_ids(request, envelope, committed))
+    return aspect_id in (known if known is not None else _known_aspect_ids(request, envelope, committed))
 
 
 def _ordinary_typed_candidates(request: Any, envelope: Any, committed: Any, cl: int) -> list[_Candidate]:
     acquired_talents = _committed_acquired_talent_ids(committed)
     acquired_talents.update(_background_package_acquisitions(request, envelope, committed)[1])
-    known_spheres = _known_sphere_ids(request, envelope, committed, current_cl=cl)
+    known_aspects = _known_aspect_ids(request, envelope, committed, current_cl=cl)
     result: dict[tuple[str, ...], _Candidate] = {}
     for choice_id, row in _ordinary_typed_rows(request, envelope).items():
         if _is_non_talent_record(row):
@@ -3334,7 +3397,7 @@ def _ordinary_typed_candidates(request: Any, envelope: Any, committed: Any, cl: 
             continue
         if choice_id in acquired_talents:
             continue
-        if not _talent_from_known_sphere(request, envelope, committed, choice_id, row, known_spheres):
+        if not _talent_from_known_aspect(request, envelope, committed, choice_id, row, known_aspects):
             continue
         result[(choice_id,)] = _Candidate(
             (choice_id,),
@@ -3352,7 +3415,7 @@ def _ordinary_candidates(request: Any, envelope: Any, committed: Any, route: Map
         return _ordinary_typed_candidates(request, envelope, committed, cl)
     acquired_talents = _committed_acquired_talent_ids(committed)
     acquired_talents.update(_background_package_acquisitions(request, envelope, committed)[1])
-    known_spheres = _known_sphere_ids(request, envelope, committed, current_cl=cl)
+    known_aspects = _known_aspect_ids(request, envelope, committed, current_cl=cl)
     result: dict[tuple[str, ...], _Candidate] = {}
     for talent_id in _route_assignment(route, cl):
         if talent_id in acquired_talents:
@@ -3360,7 +3423,7 @@ def _ordinary_candidates(request: Any, envelope: Any, committed: Any, route: Map
         row = _ordinary_row(request, envelope, talent_id)
         if _is_non_talent_record(row):
             continue
-        if not _talent_from_known_sphere(request, envelope, committed, talent_id, row, known_spheres):
+        if not _talent_from_known_aspect(request, envelope, committed, talent_id, row, known_aspects):
             continue
         cue = _typed_label(row, fallback="Ordinary Talent") if isinstance(row, Mapping) else "Ordinary Talent"
         result[(talent_id,)] = _Candidate((talent_id,), cue, OPTION_PICK)
@@ -3428,7 +3491,7 @@ def _creation_training_route_row(
     row = choice_rows.get(record_id)
     if isinstance(row, Mapping):
         return row
-    slot_id = "sphere_priorities" if choice_type == "new_sphere" else "advancement_skeleton"
+    slot_id = "aspect_priorities" if choice_type == "new_aspect" else "advancement_skeleton"
     rows = _slot_rows_by_id(request, envelope, slot_id)
     return rows.get(record_id) or {}
 
@@ -3517,14 +3580,14 @@ def _background_package_acquisitions(
     """Resolve selected Background aliases to explicit canonical holdings."""
 
     selected_backgrounds = _owner_or_state_ids(request, envelope, committed, "background_choice")
-    selected_spheres = _owner_or_state_ids(request, envelope, committed, "background_sphere_choice")
+    selected_aspects = _owner_or_state_ids(request, envelope, committed, "background_aspect_choice")
     selected_talents = _owner_or_state_ids(request, envelope, committed, "background_talent_choice")
-    if not selected_backgrounds or not selected_spheres:
+    if not selected_backgrounds or not selected_aspects:
         return set(), set()
 
     selected_by_slot = {
         "background_choice": tuple(selected_backgrounds),
-        "background_sphere_choice": tuple(selected_spheres),
+        "background_aspect_choice": tuple(selected_aspects),
         "background_talent_choice": tuple(selected_talents),
     }
     choices_by_slot = _first(request, envelope, "choices_by_slot")
@@ -3532,22 +3595,22 @@ def _background_package_acquisitions(
     typed_authority = _first(request, envelope, "typed_choice_authority_by_slot")
     typed_authority = typed_authority if isinstance(typed_authority, Mapping) else {}
     try:
-        canonical_background_ids = canonical_selected_background_sphere_ids(
+        canonical_background_ids = canonical_selected_background_aspect_ids(
             selected_by_slot,
             choices_by_slot,
             typed_authority,
         )
-    except SealedBackgroundSphereResolutionError:
+    except SealedBackgroundAspectResolutionError:
         # An explicit Aspect row or display-name match cannot establish
         # Background ownership without its selected sealed package relation.
         return set(), set()
     if not canonical_background_ids:
         return set(), set()
-    package_spheres, package_talents = canonical_background_package_ids(
+    package_aspects, package_talents = canonical_background_package_ids(
         selected_by_slot,
         typed_authority,
     )
-    known_spheres = set(canonical_background_ids.values()) | package_spheres
+    known_aspects = set(canonical_background_ids.values()) | package_aspects
     known_talents = set(package_talents)
     # Keep a selected source alias reserved for duplicate detection only after
     # the same authenticated package has established canonical ownership.
@@ -3558,18 +3621,18 @@ def _background_package_acquisitions(
         for package in packages:
             if not isinstance(package, Mapping):
                 continue
-            sphere_choice_id = package.get("background_sphere_choice_id")
+            aspect_choice_id = package.get("background_aspect_choice_id")
             talent_choice_id = package.get("background_talent_choice_id")
             if selected_backgrounds and background_id not in selected_backgrounds:
                 continue
             if (
-                isinstance(sphere_choice_id, str)
-                and sphere_choice_id in selected_spheres
+                isinstance(aspect_choice_id, str)
+                and aspect_choice_id in selected_aspects
                 and isinstance(talent_choice_id, str)
                 and talent_choice_id in selected_talents
             ):
                 known_talents.add(talent_choice_id)
-    return known_spheres, known_talents
+    return known_aspects, known_talents
 
 
 def _creation_training_known_ids(
@@ -3582,19 +3645,21 @@ def _creation_training_known_ids(
     """Return causal holdings plus every acquisition reserved for duplicates."""
 
     state = _state_mapping(committed)
-    known_spheres = _known_sphere_ids(request, envelope, committed, current_cl=causal_cl)
+    known_aspects = _known_aspect_ids(request, envelope, committed, current_cl=causal_cl)
     known_talents: set[str] = set()
     used: set[str] = set()
     for pair in state.get("pairs") or ():
         if not isinstance(pair, Mapping):
             continue
-        for key, target in (("sphere_id", known_spheres), ("talent_id", known_talents)):
+        for key, target in (("aspect_id", known_aspects), ("talent_id", known_talents)):
             value = pair.get(key)
             if isinstance(value, str):
                 target.add(value)
                 used.add(value)
-    for values in (state.get("by_slot") or {}).values() if isinstance(state.get("by_slot"), Mapping) else ():
-        if isinstance(values, (list, tuple)):
+    slots = _mapping(state.get("by_slot"))
+    for slot_id, values in slots.items():
+        # Planning preferences rank training choices; they do not consume them.
+        if slot_id not in _VALIDATOR_PLANNING_SLOT_IDS and isinstance(values, (list, tuple)):
             used.update(value for value in values if isinstance(value, str))
     ordinary = state.get("ordinary_by_cl")
     if isinstance(ordinary, Mapping):
@@ -3625,18 +3690,18 @@ def _creation_training_known_ids(
             used.add(bonus_id)
         if not visible:
             continue
-        if row.get("choice_type") == "new_sphere":
-            known_spheres.add(record_id)
+        if row.get("choice_type") == "new_aspect":
+            known_aspects.add(record_id)
             if isinstance(bonus_id, str) and bonus_id:
                 known_talents.add(bonus_id)
-        elif row.get("choice_type") == "known_sphere_talent":
+        elif row.get("choice_type") == "known_aspect_talent":
             known_talents.add(record_id)
-    background_spheres, background_talents = _background_package_acquisitions(request, envelope, committed)
-    known_spheres.update(background_spheres)
+    background_aspects, background_talents = _background_package_acquisitions(request, envelope, committed)
+    known_aspects.update(background_aspects)
     known_talents.update(background_talents)
-    used.update(background_spheres)
+    used.update(background_aspects)
     used.update(background_talents)
-    return known_spheres, known_talents, used
+    return known_aspects, known_talents, used
 
 
 def build_creation_training_menu(
@@ -3672,38 +3737,38 @@ def build_creation_training_menu(
     routes = contract.get("records")
     if not isinstance(routes, Mapping):
         return None
-    known_spheres, known_talents, used = _creation_training_known_ids(request, envelope, committed, causal_cl=cl)
+    known_aspects, known_talents, used = _creation_training_known_ids(request, envelope, committed, causal_cl=cl)
     choice_rows = _creation_training_choice_rows(request, envelope)
-    sphere_allowed = _slot_allowed(request, envelope, "sphere_priorities")
+    aspect_allowed = _slot_allowed(request, envelope, "aspect_priorities")
     talent_allowed = _slot_allowed(request, envelope, "advancement_skeleton")
     present = _committed_present_ids(request, envelope, committed, planning=False, causal_cl=cl)
-    present.update(known_spheres)
+    present.update(known_aspects)
     present.update(known_talents)
     preferences = _owner_planning_preferences(request, envelope)
-    sphere_priority = {value: index for index, value in enumerate(preferences["sphere_priority_ids"])}
+    aspect_priority = {value: index for index, value in enumerate(preferences["aspect_priority_ids"])}
     talent_priority = {value: index for index, value in enumerate(preferences["talent_priority_ids"])}
     candidates: list[_Candidate] = []
     for record_id, route in sorted(routes.items(), key=lambda item: str(item[0])):
         if not isinstance(record_id, str) or not isinstance(route, Mapping) or record_id in used:
             continue
         choice_type = route.get("choice_type")
-        if choice_type == "new_sphere":
-            if record_id in known_spheres or (sphere_allowed is not None and record_id not in sphere_allowed):
+        if choice_type == "new_aspect":
+            if record_id in known_aspects or (aspect_allowed is not None and record_id not in aspect_allowed):
                 continue
-            sphere_row = _creation_training_route_row(request, envelope, record_id, "new_sphere", choice_rows)
+            aspect_row = _creation_training_route_row(request, envelope, record_id, "new_aspect", choice_rows)
             if not _creation_training_kind_allowed(
                 request,
                 envelope,
                 route,
                 record_id,
-                "new_sphere",
-                sphere_row,
-                CREATION_TRAINING_SPHERE_KIND,
+                "new_aspect",
+                aspect_row,
+                CREATION_TRAINING_ASPECT_KIND,
             ):
                 continue
             if not _creation_training_route_legal(
                 route,
-                sphere_row,
+                aspect_row,
                 cl=cl,
                 present=present,
                 choice_ids=(record_id,),
@@ -3714,9 +3779,9 @@ def build_creation_training_menu(
                 for bonus_id, bonus_route in routes.items()
                 if isinstance(bonus_id, str)
                 and isinstance(bonus_route, Mapping)
-                and bonus_route.get("choice_type") == "known_sphere_talent"
+                and bonus_route.get("choice_type") == "known_aspect_talent"
                 and bonus_route.get("content_type") == "talent"
-                and bonus_route.get("owning_sphere_id") == record_id
+                and bonus_route.get("owning_aspect_id") == record_id
                 and bonus_route.get("bonus_talent_eligible") is True
                 and bonus_id not in known_talents
                 and bonus_id not in used
@@ -3726,13 +3791,13 @@ def build_creation_training_menu(
                     envelope,
                     bonus_route,
                     bonus_id,
-                    "known_sphere_talent",
-                    _creation_training_route_row(request, envelope, bonus_id, "known_sphere_talent", choice_rows),
+                    "known_aspect_talent",
+                    _creation_training_route_row(request, envelope, bonus_id, "known_aspect_talent", choice_rows),
                     CREATION_TRAINING_BONUS_KIND,
                 )
                 and _creation_training_route_legal(
                     bonus_route,
-                    _creation_training_route_row(request, envelope, bonus_id, "known_sphere_talent", choice_rows),
+                    _creation_training_route_row(request, envelope, bonus_id, "known_aspect_talent", choice_rows),
                     cl=cl,
                     present=present,
                     choice_ids=(record_id, bonus_id),
@@ -3742,23 +3807,23 @@ def build_creation_training_menu(
             if not bonus_routes:
                 continue
             for bonus_id, _bonus_route in sorted(bonus_routes, key=lambda item: item[0]):
-                bonus_row = _creation_training_route_row(request, envelope, bonus_id, "known_sphere_talent", choice_rows)
-                sphere_cue = _typed_label(sphere_row, fallback="New Aspect") if isinstance(sphere_row, Mapping) else "New Aspect"
+                bonus_row = _creation_training_route_row(request, envelope, bonus_id, "known_aspect_talent", choice_rows)
+                aspect_cue = _typed_label(aspect_row, fallback="New Aspect") if isinstance(aspect_row, Mapping) else "New Aspect"
                 bonus_cue = _typed_label(bonus_row, fallback="Bonus Talent") if isinstance(bonus_row, Mapping) else "Bonus Talent"
-                candidates.append(_Candidate((record_id, bonus_id), f"{sphere_cue} + {bonus_cue}"[:MAX_CUE_LENGTH], OPTION_BUNDLE))
-        elif choice_type == "known_sphere_talent":
-            owning_sphere = route.get("owning_sphere_id")
-            if record_id in known_talents or not isinstance(owning_sphere, str) or owning_sphere not in known_spheres:
+                candidates.append(_Candidate((record_id, bonus_id), f"{aspect_cue} + {bonus_cue}"[:MAX_CUE_LENGTH], OPTION_BUNDLE))
+        elif choice_type == "known_aspect_talent":
+            owning_aspect = route.get("owning_aspect_id")
+            if record_id in known_talents or not isinstance(owning_aspect, str) or owning_aspect not in known_aspects:
                 continue
             if talent_allowed is not None and record_id not in talent_allowed:
                 continue
-            source_row = _creation_training_route_row(request, envelope, record_id, "known_sphere_talent", choice_rows)
+            source_row = _creation_training_route_row(request, envelope, record_id, "known_aspect_talent", choice_rows)
             if not _creation_training_kind_allowed(
                 request,
                 envelope,
                 route,
                 record_id,
-                "known_sphere_talent",
+                "known_aspect_talent",
                 source_row,
                 CREATION_TRAINING_TALENT_KIND,
             ):
@@ -3813,7 +3878,7 @@ def build_creation_training_menu(
             choice = {
                 "cl": cl,
                 "slot": slot,
-                "choice_type": "new_sphere" if candidate.kind == OPTION_BUNDLE else "known_sphere_talent",
+                "choice_type": "new_aspect" if candidate.kind == OPTION_BUNDLE else "known_aspect_talent",
                 "record_id": candidate.choice_ids[0],
             }
             if candidate.kind == OPTION_BUNDLE:
@@ -3825,7 +3890,7 @@ def build_creation_training_menu(
         candidates = viable
     # The walk asks for one slot at a time.  This keeps each model decision
     # bounded while the contract enforces the cumulative three-choice cap.
-    uncategorized_rank = len(routes) + len(preferences["sphere_priority_ids"]) + len(preferences["talent_priority_ids"]) + 1
+    uncategorized_rank = len(routes) + len(preferences["aspect_priority_ids"]) + len(preferences["talent_priority_ids"]) + 1
 
     # Without an owner priority, options that fit the concept come first
     # (this list is capped below, so alphabetical order hid e.g. Poison).
@@ -3844,13 +3909,13 @@ def build_creation_training_menu(
 
     def priority_key(candidate: _Candidate) -> tuple[Any, ...]:
         if candidate.kind == OPTION_BUNDLE:
-            sphere_id, bonus_id = candidate.choice_ids
-            sphere_rank = sphere_priority.get(sphere_id, uncategorized_rank)
+            aspect_id, bonus_id = candidate.choice_ids
+            aspect_rank = aspect_priority.get(aspect_id, uncategorized_rank)
             talent_rank = talent_priority.get(bonus_id, uncategorized_rank)
-            if sphere_rank < uncategorized_rank:
-                return (0, sphere_rank, talent_rank, *_candidate_sort_key(candidate))
+            if aspect_rank < uncategorized_rank:
+                return (0, aspect_rank, talent_rank, *_candidate_sort_key(candidate))
             if talent_rank < uncategorized_rank:
-                return (0, talent_rank, sphere_rank, *_candidate_sort_key(candidate))
+                return (0, talent_rank, aspect_rank, *_candidate_sort_key(candidate))
             return (1, concept_rank(candidate), 1, *_candidate_sort_key(candidate))
         talent_id = candidate.choice_ids[0]
         talent_rank = talent_priority.get(talent_id, uncategorized_rank)
@@ -3858,7 +3923,7 @@ def build_creation_training_menu(
 
     candidates = sorted(candidates, key=priority_key)
     candidates = _prefer_owner_priorities(
-        candidates, [*preferences["sphere_priority_ids"], *preferences["talent_priority_ids"]], position=None
+        candidates, [*preferences["aspect_priority_ids"], *preferences["talent_priority_ids"]], position=None
     )
     required = required_choices(contract, cl) is not None
     # This cap has to fit the pager, not just the nominal ceiling.  _page_slice
@@ -3928,33 +3993,33 @@ def creation_training_required_gap(
     if is_owner_locked(request, envelope, step_id) or is_owner_locked(request, envelope, "creation_training"):
         return None
     routes = contract.get("records") if isinstance(contract.get("records"), Mapping) else {}
-    known_spheres, known_talents, used = _creation_training_known_ids(request, envelope, committed, causal_cl=cl)
+    known_aspects, known_talents, used = _creation_training_known_ids(request, envelope, committed, causal_cl=cl)
     choice_rows = _creation_training_choice_rows(request, envelope)
-    sphere_routes = sorted(
+    aspect_routes = sorted(
         record_id
         for record_id, route in routes.items()
-        if isinstance(record_id, str) and isinstance(route, Mapping) and route.get("choice_type") == "new_sphere"
+        if isinstance(record_id, str) and isinstance(route, Mapping) and route.get("choice_type") == "new_aspect"
     )
-    unauthorized_spheres = [
+    unauthorized_aspects = [
         record_id
-        for record_id in sphere_routes
+        for record_id in aspect_routes
         if not _creation_training_kind_allowed(
             request,
             envelope,
             routes[record_id],
             record_id,
-            "new_sphere",
-            _creation_training_route_row(request, envelope, record_id, "new_sphere", choice_rows),
-            CREATION_TRAINING_SPHERE_KIND,
+            "new_aspect",
+            _creation_training_route_row(request, envelope, record_id, "new_aspect", choice_rows),
+            CREATION_TRAINING_ASPECT_KIND,
         )
     ]
     talent_routes = [
         record_id
         for record_id, route in routes.items()
-        if isinstance(record_id, str) and isinstance(route, Mapping) and route.get("choice_type") == "known_sphere_talent"
+        if isinstance(record_id, str) and isinstance(route, Mapping) and route.get("choice_type") == "known_aspect_talent"
     ]
-    known_sphere_talent_routes = [record_id for record_id in talent_routes if routes[record_id].get("owning_sphere_id") in known_spheres]
-    unused_known = [record_id for record_id in known_sphere_talent_routes if record_id not in used and record_id not in known_talents]
+    known_aspect_talent_routes = [record_id for record_id in talent_routes if routes[record_id].get("owning_aspect_id") in known_aspects]
+    unused_known = [record_id for record_id in known_aspect_talent_routes if record_id not in used and record_id not in known_talents]
     preferences = _owner_planning_preferences(request, envelope)
     return {
         "step_id": step_id,
@@ -3963,13 +4028,13 @@ def creation_training_required_gap(
         "target_cl": target_cl,
         "required_count": count,
         "reason": "no_legal_constructed_training_candidate",
-        "known_sphere_ids": sorted(known_spheres)[:24],
+        "known_aspect_ids": sorted(known_aspects)[:24],
         "known_talent_count": len(known_talents),
-        "new_sphere_route_count": len(sphere_routes),
-        "new_sphere_routes_without_exact_training_authority": len(unauthorized_spheres),
-        "known_sphere_talent_route_count": len(known_sphere_talent_routes),
-        "known_sphere_talent_routes_unused": len(unused_known),
-        "owner_sphere_priority_ids": list(preferences["sphere_priority_ids"])[:24],
+        "new_aspect_route_count": len(aspect_routes),
+        "new_aspect_routes_without_exact_training_authority": len(unauthorized_aspects),
+        "known_aspect_talent_route_count": len(known_aspect_talent_routes),
+        "known_aspect_talent_routes_unused": len(unused_known),
+        "owner_aspect_priority_ids": list(preferences["aspect_priority_ids"])[:24],
     }
 
 
@@ -4053,33 +4118,33 @@ def mandatory_completion_gaps(
     return gaps
 
 
-def _route_sphere_and_pairs(request: Any, envelope: Any, committed: Any) -> list[str]:
+def _route_aspect_and_pairs(request: Any, envelope: Any, committed: Any) -> list[str]:
     route = _route_for_state(request, envelope, committed)
     ordered: list[str] = []
-    allowed = _slot_allowed(request, envelope, "sphere_priorities")
+    allowed = _slot_allowed(request, envelope, "aspect_priorities")
     # Owner decision 10: the owner's Aspect priorities lead the planning list.
-    for sphere_id in _owner_planning_preferences(request, envelope)["sphere_priority_ids"]:
-        if (allowed is None or sphere_id in allowed) and sphere_id not in ordered:
-            ordered.append(sphere_id)
-    route_sphere = _route_sphere_id(route) if isinstance(route, Mapping) else None
-    if route_sphere and route_sphere not in ordered:
-        ordered.append(route_sphere)
+    for aspect_id in _owner_planning_preferences(request, envelope)["aspect_priority_ids"]:
+        if (allowed is None or aspect_id in allowed) and aspect_id not in ordered:
+            ordered.append(aspect_id)
+    route_aspect = _route_aspect_id(route) if isinstance(route, Mapping) else None
+    if route_aspect and route_aspect not in ordered:
+        ordered.append(route_aspect)
     for row in _state_mapping(committed).get("pairs", []):
-        sphere_id = row.get("sphere_id") if isinstance(row, Mapping) else None
-        if isinstance(sphere_id, str) and sphere_id not in ordered:
-            ordered.append(sphere_id)
+        aspect_id = row.get("aspect_id") if isinstance(row, Mapping) else None
+        if isinstance(aspect_id, str) and aspect_id not in ordered:
+            ordered.append(aspect_id)
     return ordered
 
 
-def build_sphere_priorities_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
+def build_aspect_priorities_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
     state = _state_mapping(committed)
-    if (state.get("route_id") is None and not state.get("pairs")) or _state_slot(committed, "sphere_priorities") or is_owner_locked(request, envelope, "sphere_priorities"):
+    if (state.get("route_id") is None and not state.get("pairs")) or _state_slot(committed, "aspect_priorities") or is_owner_locked(request, envelope, "aspect_priorities"):
         return None
-    sphere_ids = _route_sphere_and_pairs(request, envelope, committed)
-    if not sphere_ids:
+    aspect_ids = _route_aspect_and_pairs(request, envelope, committed)
+    if not aspect_ids:
         return None
-    candidate = _Candidate(tuple(sphere_ids), "Aspect priorities", OPTION_BUNDLE)
-    return _make_menu(request, envelope, committed, step_id="sphere_priorities", step_kind="sphere_priorities", ordinal=ordinal, minimum=1, maximum=1, candidates=[candidate], page=page)
+    candidate = _Candidate(tuple(aspect_ids), "Aspect priorities", OPTION_BUNDLE)
+    return _make_menu(request, envelope, committed, step_id="aspect_priorities", step_kind="aspect_priorities", ordinal=ordinal, minimum=1, maximum=1, candidates=[candidate], page=page)
 
 
 def build_insight_priorities_menu(request: Mapping[str, Any], envelope: Mapping[str, Any], committed: Any = None, *, step_id: str = "insight_priorities:1", ordinal: int = 1, page: int = 1, selection_index: int = 1) -> StepMenu | None:
@@ -4252,7 +4317,7 @@ def _slot_fingerprint(request: Any, envelope: Any) -> tuple[Any, ...]:
     """Cheap shape of the row sources, so a memo never outlives an edit."""
     shape = []
     for source in (_mapping(envelope), _mapping(request)):
-        for key in ("choices_by_slot", "allowed_choices_by_slot", "allowed_high_level", "ordinary_talent_shortlist_by_sphere"):
+        for key in ("choices_by_slot", "allowed_choices_by_slot", "allowed_high_level", "ordinary_talent_shortlist_by_aspect"):
             slots = source.get(key)
             shape.append(tuple((name, id(rows), len(rows) if hasattr(rows, "__len__") else 0)
                                for name, rows in slots.items()) if isinstance(slots, Mapping) else id(slots))
@@ -5024,20 +5089,22 @@ def build_point_buy_preset_menu(request: Mapping[str, Any], envelope: Mapping[st
     return _make_menu(request, envelope, committed, step_id="point_buy_preset", step_kind="point_buy_preset", ordinal=ordinal, minimum=1, maximum=1, candidates=candidates, page=page, preserve_candidate_order=True, max_pages=point_buy_preset_page_limit(request, envelope))
 
 
-# Ability priorities by Path (key ability first).  Used to rank ability-score
-# options so the best-fitting assignment is offered first and the first-option
-# fallback is sound; every legal option is still offered on later pages.
-_PATH_ABILITY_PRIORITY = {
+# Secondary ability priorities by Path, after the Path's recorded key ability
+# pick (which always ranks first).  Used to rank ability-score options so the
+# best-fitting assignment is offered first and the first-option fallback is
+# sound; every legal option is still offered on later pages.
+_PATH_SECONDARY_PRIORITY = {
+    # Constitution also feeds hit points, so a Body Refiner keyed on STR or DEX still wants it next.
     "tianxia.path.body_refining": ("CON", "STR", "DEX", "WIS", "CHA", "INT"),
-    "tianxia.path.qi_cultivation": ("INT", "CON", "DEX", "WIS", "CHA", "STR"),
-    # DEX second (owner 2026-09-24): the Path has no armour in its kit, so DEX is
+    "tianxia.path.qi_cultivation": ("CON", "DEX", "WIS", "CHA", "STR", "INT"),
+    # DEX first (owner 2026-09-24): the Path has no armour in its kit, so DEX is
     # its AC; with CHA and CON first every Spirit Awakening build had DEX 10, AC 10.
-    "tianxia.path.spirit_awakening": ("WIS", "DEX", "CON", "CHA", "INT", "STR"),
+    "tianxia.path.spirit_awakening": ("DEX", "CON", "CHA", "INT", "STR"),
 }
 _DEFAULT_ABILITY_PRIORITY = ("CON", "DEX", "STR", "WIS", "INT", "CHA")
 
 
-def _has_stealth_proficiency(request: Any, envelope: Any, committed: Any, spheres: set[str]) -> bool:
+def _has_stealth_proficiency(request: Any, envelope: Any, committed: Any, aspects: set[str]) -> bool:
     from character_creation.insight_build_policy import granted_skill_proficiencies
 
     bounded = _mapping(_state_mapping(committed).get("bounded"))
@@ -5056,31 +5123,35 @@ def _has_stealth_proficiency(request: Any, envelope: Any, committed: Any, sphere
         attainment = final_path_attainment(request, envelope, committed) or {}
         owners = subpath_owner_by_id(request, envelope)
         subpath_levels = {subpath: attainment.get(owners.get(subpath), 0) for subpath in subpaths}
-    return "Stealth" in granted_skill_proficiencies(spheres, subpath_levels)
+    return "Stealth" in granted_skill_proficiencies(aspects, subpath_levels)
 
 
 def _ability_priority(committed: Any, request: Any = None, envelope: Any = None) -> tuple[str, ...]:
-    from character_creation.insight_build_policy import sphere_attack_abilities
+    from character_creation.insight_build_policy import aspect_attack_abilities
 
-    paths = [value for value in _state_slot(committed, "path_choice") if value in _PATH_ABILITY_PRIORITY]
+    paths = [value for value in _state_slot(committed, "path_choice") if value in _PATH_SECONDARY_PRIORITY]
     if len(paths) > 1 and equal_initial_path_attainment(_mapping(request)):
         counts = final_path_attainment(request, envelope, committed) or {}
     else:
         counts, _ = _path_progression_counts(request, envelope, committed, paths) if len(paths) > 1 else ({}, False)
-    path_rows = _slot_rows_by_id(request, envelope, "path_choice")
+    picks = _mapping(_mapping(_state_mapping(committed).get("bounded")).get(path_keys.CHOICE_FIELD))
     order: list[str] = []
-    # Stable sorting keeps slot order for ties. The frozen key carries Qi's INT/CHA choice.
+    # Stable sorting keeps slot order for ties. Each Path's recorded key pick ranks first; the walk asks
+    # for a multi-option Path's key right after the Path, so a build with no pick yet has none to rank.
+    keys = {path_id: path_keys.checked(path_id, picks.get(path_id)) for path_id in paths
+            if path_id in picks or len(path_keys.key_options(path_id)) == 1}
     for path_id in sorted(paths, key=lambda path: -counts.get(path, 0)):
-        key = _mapping(path_rows.get(path_id, {}).get("stage2_authority")).get("key_ability")
-        order.append(key if key in _POINT_BUY_ABILITIES else _PATH_ABILITY_PRIORITY[path_id][0])
-    spheres = _known_sphere_ids(request, envelope, committed)
-    attacks = sphere_attack_abilities(spheres)
+        if path_id in keys:
+            order.append(keys[path_id])
+    aspects = _known_aspect_ids(request, envelope, committed)
+    attacks = aspect_attack_abilities(aspects)
     order.extend(ability for ability in _DEFAULT_ABILITY_PRIORITY if ability in attacks)
-    if _has_stealth_proficiency(request, envelope, committed, spheres):
+    if _has_stealth_proficiency(request, envelope, committed, aspects):
         order.append("DEX")
     # The fallback key is an alternative, not a second attack/save ability.
     # Owned Aspect formulas above may independently establish its use.
-    order.extend(_PATH_ABILITY_PRIORITY[path_id][rank] for rank in range(1, 6) for path_id in paths)
+    secondary = {path_id: [a for a in _PATH_SECONDARY_PRIORITY[path_id] if a != keys.get(path_id)] for path_id in paths}
+    order.extend(secondary[path_id][rank] for rank in range(6) for path_id in paths if rank < len(secondary[path_id]))
     return tuple(dict.fromkeys([*order, *_DEFAULT_ABILITY_PRIORITY]))
 
 
@@ -6070,13 +6141,13 @@ def starting_kit_weapon_requirements(request, envelope, committed):
     from weapon_requirements import owned_weapon_requirements
 
     owned = _committed_acquired_talent_ids(committed)
-    spheres = _known_sphere_ids(request, envelope, committed)
-    background_spheres, background_talents = canonical_background_package_ids(
+    aspects = _known_aspect_ids(request, envelope, committed)
+    background_aspects, background_talents = canonical_background_package_ids(
         _mapping(_state_mapping(committed).get("by_slot")), _first(request, envelope, "typed_choice_authority_by_slot"),
     )
-    if background_spheres <= spheres:
+    if background_aspects <= aspects:
         owned.update(background_talents)
-    return owned_weapon_requirements(owned, spheres)
+    return owned_weapon_requirements(owned, aspects)
 
 
 def build_starting_kit_choice_menu(request, envelope, committed=None, *, step_id, ordinal=1, page=1, selection_index=1):
@@ -6199,7 +6270,7 @@ def _best_first(rows, *, bonus_key: str | None = None):
 
 
 def build_treasure_weapon_chassis_menu(request, envelope, committed=None, *, ordinal=1, page=1, selection_index=1):
-    from factory_authoring.treasure_weapons import sphere_fit_chassis, weapon_grade
+    from factory_authoring.treasure_weapons import aspect_fit_chassis, weapon_grade
 
     context = treasure_context(request, envelope, committed)
     grade = weapon_grade(context["target_cl"], context["background_id"]) if context else None
@@ -6207,10 +6278,10 @@ def build_treasure_weapon_chassis_menu(request, envelope, committed=None, *, ord
         return None
     # Owner 2026-09-24: a Sabers character got a dagger.  Only weapons the
     # character's weapon Aspects can use are offered, best fit first.
-    known = _known_sphere_ids(request, envelope, committed)
+    known = _known_aspect_ids(request, envelope, committed)
     candidates = [
         _Candidate((row["item_id"],), f"{grade['grade']} Treasure: {row['name']} ({row['damage']}; {row.get('properties') or 'no properties'})"[:MAX_CUE_LENGTH])
-        for row in sphere_fit_chassis(known, path_id=context.get("path_id"), scores=context.get("ability_scores"))
+        for row in aspect_fit_chassis(known, path_id=context.get("path_id"), scores=context.get("ability_scores"))
     ]
     return _treasure_menu(request, envelope, committed, "treasure_weapon_chassis", "treasure_weapon_chassis", candidates, ordinal=ordinal, page=page)
 
@@ -6381,14 +6452,16 @@ def build_step_menu(
     base_kind = step_id.split(":", 1)[0]
     if base_kind == "forged_design":
         return build_forged_design_menu(request_map, envelope_map, committed, step_id=step_id, ordinal=ordinal, page=page)
+    if base_kind == "path_key_ability":
+        return build_path_key_ability_menu(request_map, envelope_map, committed, path_id=step_id.partition(":")[2], ordinal=ordinal, page=page)
     if base_kind == "subpath_choice":
         suffix = step_id.split(":", 1)[1] if ":" in step_id else ""
         require_choice = suffix.endswith(":required")
         path_id = suffix[: -len(":required")] if require_choice else (suffix or None)
         return build_subpath_choice_menu(request_map, envelope_map, committed, path_id=path_id, ordinal=ordinal, page=page, selection_index=selection_index, require_choice=require_choice)
-    if base_kind == "sphere_free_talent_pair":
+    if base_kind == "aspect_free_talent_pair":
         pair_index = step_id.split(":", 1)[1] if ":" in step_id else ""
-        return build_sphere_free_talent_pair_menu(request_map, envelope_map, committed, pair_index=int(pair_index) if pair_index.isdigit() else 0, ordinal=ordinal, page=page)
+        return build_aspect_free_talent_pair_menu(request_map, envelope_map, committed, pair_index=int(pair_index) if pair_index.isdigit() else 0, ordinal=ordinal, page=page)
     if base_kind == "ordinary_talent":
         cl = step_id.split(":", 1)[1] if ":" in step_id else ""
         return build_ordinary_talent_menu(request_map, envelope_map, committed, cl=int(cl) if cl.isdigit() else 0, ordinal=ordinal, page=page)
@@ -6453,12 +6526,12 @@ def build_step_menu(
         "foundation_choice": build_foundation_choice_menu,
         "foundation_initial_stage": build_foundation_initial_stage_menu,
         "background_choice": build_background_choice_menu,
-        "background_sphere_choice": build_background_sphere_choice_menu,
+        "background_aspect_choice": build_background_aspect_choice_menu,
         "background_talent_choice": build_background_talent_choice_menu,
         "background_ability": build_background_ability_menu,
         "origin_insight_choice": build_origin_insight_choice_menu,
-        "sphere_route": build_sphere_route_menu,
-        "sphere_priorities": build_sphere_priorities_menu,
+        "aspect_route": build_aspect_route_menu,
+        "aspect_priorities": build_aspect_priorities_menu,
         "insight_priorities": build_insight_priorities_menu,
         "item_priorities": build_item_priorities_menu,
         "starting_kit_option": build_starting_kit_option_menu,
@@ -6530,19 +6603,20 @@ __all__ = [
     "is_owner_locked",
     "build_path_choice_menu",
     "build_subpath_choice_menu",
+    "build_path_key_ability_menu",
     "build_method_choice_menu",
     "build_foundation_choice_menu",
     "build_background_choice_menu",
-    "build_background_sphere_choice_menu",
+    "build_background_aspect_choice_menu",
     "build_background_talent_choice_menu",
     "build_background_ability_menu",
     "build_origin_insight_choice_menu",
     "build_point_buy_preset_menu",
     "build_point_buy_assignment_menu",
-    "build_sphere_free_talent_pair_menu",
-    "build_sphere_route_menu",
+    "build_aspect_free_talent_pair_menu",
+    "build_aspect_route_menu",
     "build_ordinary_talent_menu",
-    "build_sphere_priorities_menu",
+    "build_aspect_priorities_menu",
     "build_insight_priorities_menu",
     "build_insight_occurrence_menu",
     "build_asi_or_insight_menu",

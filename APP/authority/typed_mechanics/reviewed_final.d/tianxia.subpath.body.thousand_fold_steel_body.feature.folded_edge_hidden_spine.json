@@ -1,0 +1,29 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.thousand_fold_steel_body.feature.folded_edge_hidden_spine": {
+   "text_sha256": "0a945f37c2d136deae38a1f9b46811ee45af81317e55a6c33b09f6c580288b3f",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "steel",
+     "role": "folded",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2833"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

@@ -4,6 +4,7 @@ from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
+import path_keys
 from character_creation.response_materialization import CanonicalSelectionIntent
 from character_creation.delegated_choice_authority import catalog_stage2_selections
 from character_creation.service import CharacterCreationExecutionService
@@ -11,12 +12,12 @@ from character_creation.service import CharacterCreationExecutionService
 
 PATH_ID = "tianxia.path.qi_cultivation"
 BACKGROUND_ID = "tianxia.background.test"
-BACKGROUND_SPHERE_ID = "tianxia.background_sphere.test"
+BACKGROUND_ASPECT_ID = "tianxia.background_aspect.test"
 BACKGROUND_TALENT_ID = "tianxia.background_talent.test"
-BACKGROUND_CANONICAL_SPHERE_ID = "tianxia.sphere.background.test"
+BACKGROUND_CANONICAL_ASPECT_ID = "tianxia.aspect.background.test"
 BACKGROUND_CANONICAL_TALENT_ID = "tianxia.talent.background.test"
 ORIGIN_ID = "tianxia.origin_insight.test"
-SPHERE_ID = "tianxia.sphere.test"
+ASPECT_ID = "tianxia.aspect.test"
 FREE_TALENT_ID = "tianxia.talent.free.test"
 SUBPATH_ID = "tianxia.subpath.test"
 
@@ -52,22 +53,22 @@ def _materializer(monkeypatch, *, target_cl: int, select_subpath: bool):
             },
         ),
         BACKGROUND_ID: _record(BACKGROUND_ID, "background", ["background_acquisition"], ["background-selection"]),
-        BACKGROUND_SPHERE_ID: _record(
-            BACKGROUND_SPHERE_ID, "background_sphere", ["background_sphere_acquisition"], ["background-grant"]
+        BACKGROUND_ASPECT_ID: _record(
+            BACKGROUND_ASPECT_ID, "background_aspect", ["background_aspect_acquisition"], ["background-grant"]
         ),
         BACKGROUND_TALENT_ID: _record(
             BACKGROUND_TALENT_ID, "background_talent", ["background_talent_acquisition"], ["background-grant"]
         ),
-        BACKGROUND_CANONICAL_SPHERE_ID: _record(BACKGROUND_CANONICAL_SPHERE_ID, "sphere", ["background_sphere_acquisition"], ["background-grant"]),
-        BACKGROUND_CANONICAL_TALENT_ID: _record(BACKGROUND_CANONICAL_TALENT_ID, "talent", ["background_talent_acquisition"], ["background-grant"], owning_canonical_sphere_id=BACKGROUND_CANONICAL_SPHERE_ID),
+        BACKGROUND_CANONICAL_ASPECT_ID: _record(BACKGROUND_CANONICAL_ASPECT_ID, "aspect", ["background_aspect_acquisition"], ["background-grant"]),
+        BACKGROUND_CANONICAL_TALENT_ID: _record(BACKGROUND_CANONICAL_TALENT_ID, "talent", ["background_talent_acquisition"], ["background-grant"], owning_canonical_aspect_id=BACKGROUND_CANONICAL_ASPECT_ID),
         ORIGIN_ID: _record(ORIGIN_ID, "cultivation_insight", ["origin_insight_acquisition"], ["origin-selection"]),
-        SPHERE_ID: _record(SPHERE_ID, "sphere", ["ai_bootstrap_sphere_acquisition"], ["ai-bootstrap-cl1-sphere"]),
+        ASPECT_ID: _record(ASPECT_ID, "aspect", ["ai_bootstrap_aspect_acquisition"], ["ai-bootstrap-cl1-aspect"]),
         FREE_TALENT_ID: _record(
             FREE_TALENT_ID,
             "talent",
             ["ai_bootstrap_talent_acquisition"],
             ["ai-bootstrap-free-cl1-talent"],
-            owning_canonical_sphere_id=SPHERE_ID,
+            owning_canonical_aspect_id=ASPECT_ID,
         ),
     }
     for cl, feature_id in enumerate(feature_ids, 1):
@@ -124,10 +125,10 @@ def _materializer(monkeypatch, *, target_cl: int, select_subpath: bool):
         def __init__(self, _root):
             pass
 
-        def resolve_sphere_id(self, _display_name):
+        def resolve_aspect_id(self, _display_name):
             return None
 
-    monkeypatch.setattr("character_creation.service.NonSphereAuthorityService", _Authority)
+    monkeypatch.setattr("character_creation.service.NonAspectAuthorityService", _Authority)
     monkeypatch.setattr("character_creation.service.CanonicalCatalogAuthorityService", _Catalog)
     service = object.__new__(CharacterCreationExecutionService)
     service.db = _Database()
@@ -149,9 +150,9 @@ def _materializer(monkeypatch, *, target_cl: int, select_subpath: bool):
         "owner_locks": {"by_slot": {}},
         "background_package_linkage": {
             BACKGROUND_ID: [{
-                "background_sphere_choice_id": BACKGROUND_SPHERE_ID,
+                "background_aspect_choice_id": BACKGROUND_ASPECT_ID,
                 "background_talent_choice_id": BACKGROUND_TALENT_ID,
-                "canonical_sphere_id": BACKGROUND_CANONICAL_SPHERE_ID,
+                "canonical_aspect_id": BACKGROUND_CANONICAL_ASPECT_ID,
                 "canonical_talent_id": BACKGROUND_CANONICAL_TALENT_ID,
             }],
         },
@@ -161,7 +162,7 @@ def _materializer(monkeypatch, *, target_cl: int, select_subpath: bool):
     selected = {
         "path_choice": [PATH_ID],
         "background_choice": [BACKGROUND_ID],
-        "background_sphere_choice": [BACKGROUND_SPHERE_ID],
+        "background_aspect_choice": [BACKGROUND_ASPECT_ID],
         "background_talent_choice": [BACKGROUND_TALENT_ID],
         "origin_insight_choice": [ORIGIN_ID],
     }
@@ -174,21 +175,27 @@ def _materializer(monkeypatch, *, target_cl: int, select_subpath: bool):
         envelope["allowed_choice_ids_by_slot"][slot] = list(identities)
         envelope["choices_by_slot"][slot] = {identity: {"choice_id": identity} for identity in identities}
     envelope["typed_choice_authority_by_slot"] = {"background_choice": {"background_package_linkage": envelope["background_package_linkage"]}}
-    envelope["choices_by_slot"]["background_sphere_choice"][BACKGROUND_SPHERE_ID]["canonical_sphere_id"] = BACKGROUND_CANONICAL_SPHERE_ID
+    envelope["choices_by_slot"]["background_aspect_choice"][BACKGROUND_ASPECT_ID]["canonical_aspect_id"] = BACKGROUND_CANONICAL_ASPECT_ID
     envelope["choices_by_slot"]["background_talent_choice"][BACKGROUND_TALENT_ID]["canonical_talent_id"] = BACKGROUND_CANONICAL_TALENT_ID
-    envelope["choices_by_slot"]["sphere_priorities"] = {
-        identity: {"choice_id": identity, "canonical_sphere_id": identity}
-        for identity in (SPHERE_ID, BACKGROUND_CANONICAL_SPHERE_ID)
+    envelope["choices_by_slot"]["aspect_priorities"] = {
+        identity: {"choice_id": identity, "canonical_aspect_id": identity}
+        for identity in (ASPECT_ID, BACKGROUND_CANONICAL_ASPECT_ID)
     }
     intent = CanonicalSelectionIntent.from_document(
         {
             "selected_by_slot": selected,
             "bounded_choices": {
                 "ability_scores": {"STR": 10, "DEX": 10, "CON": 10, "INT": 10, "WIS": 10, "CHA": 10},
+                # Stage 2 requires the recorded Path key pick (Qi: INT or CHA);
+                # this fixture's INT sheets record INT, as h1_support does.
+                "path_key_ability_by_path_id": {PATH_ID: "INT"},
                 "path_progression_by_cl": {str(cl): PATH_ID for cl in range(1, target_cl + 1)},
+                # Qi Cultivation's permanent key pick is a bounded choice the
+                # materializer requires (INT or CHA; path_keys.CHOICE_FIELD).
+                path_keys.CHOICE_FIELD: {PATH_ID: "INT"},
             },
             "acquisition_intent": {
-                "sphere_free_talent_pairs": [{"sphere_id": SPHERE_ID, "talent_id": FREE_TALENT_ID}],
+                "aspect_free_talent_pairs": [{"aspect_id": ASPECT_ID, "talent_id": FREE_TALENT_ID}],
                 "ordinary_talent_ids": ordinary_ids,
                 "insight_occurrences": [],
             },
@@ -226,10 +233,10 @@ def test_semantic_pair_uses_frozen_route_kinds_and_is_counted_as_catalog_grant(m
     pair_rows = {
         row["record_id"]: row
         for row in rows
-        if row["record_id"] in {SPHERE_ID, FREE_TALENT_ID}
+        if row["record_id"] in {ASPECT_ID, FREE_TALENT_ID}
     }
-    assert pair_rows[SPHERE_ID]["kind"] == "ai_bootstrap_sphere_acquisition"
-    assert pair_rows[SPHERE_ID]["acquisition_channel"] == "ai-bootstrap-cl1-sphere"
+    assert pair_rows[ASPECT_ID]["kind"] == "ai_bootstrap_aspect_acquisition"
+    assert pair_rows[ASPECT_ID]["acquisition_channel"] == "ai-bootstrap-cl1-aspect"
     assert pair_rows[FREE_TALENT_ID]["kind"] == "ai_bootstrap_talent_acquisition"
     assert pair_rows[FREE_TALENT_ID]["acquisition_channel"] == "ai-bootstrap-free-cl1-talent"
 
@@ -238,8 +245,8 @@ def test_semantic_pair_uses_frozen_route_kinds_and_is_counted_as_catalog_grant(m
         "canonical_selection_intent": intent.as_dict(),
     }
     selections = catalog_stage2_selections(plan)
-    assert selections["sphere_ids"] == [SPHERE_ID]
-    assert selections["free_sphere_talent_ids"] == [FREE_TALENT_ID]
+    assert selections["aspect_ids"] == [ASPECT_ID]
+    assert selections["free_aspect_talent_ids"] == [FREE_TALENT_ID]
 
 
 def test_cl3_selected_subpath_still_materializes_at_path_milestone(monkeypatch):

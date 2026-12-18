@@ -20,7 +20,7 @@ ORDINARY_TALENT_FIELD = "acquisition_intent.ordinary_talent_ids"
 MAX_SUPPORTED_CL = 20
 
 _PLANNING_SLOTS = frozenset({
-    "sphere_priorities",
+    "aspect_priorities",
     "advancement_skeleton",
     "insight_priorities",
     "item_priorities",
@@ -31,10 +31,10 @@ _SLOT_CATEGORIES = {
     "foundation_choice": "foundation",
     "subpath_choice": "subpath",
     "background_choice": "background",
-    "background_sphere_choice": "sphere",
+    "background_aspect_choice": "aspect",
     "background_talent_choice": "talent",
     "origin_insight_choice": "insight",
-    "sphere_priorities": "sphere",
+    "aspect_priorities": "aspect",
     "advancement_skeleton": "talent",
     "insight_priorities": "insight",
     "item_priorities": "item",
@@ -115,13 +115,13 @@ def _owner(row: dict[str, Any], authority: dict[str, Any]) -> str | None:
     return _first_string(
         row.get("owner"),
         row.get("owning_path_id"),
-        row.get("owning_canonical_sphere_id"),
-        row.get("owning_sphere_id"),
+        row.get("owning_canonical_aspect_id"),
+        row.get("owning_aspect_id"),
         authority.get("owner"),
         authority.get("owning_path_id"),
-        authority.get("owning_canonical_sphere_id"),
-        authority.get("owning_sphere_id"),
-        authority.get("sphere_id"),
+        authority.get("owning_canonical_aspect_id"),
+        authority.get("owning_aspect_id"),
+        authority.get("aspect_id"),
     )
 
 
@@ -210,8 +210,8 @@ def _background_package_linkage(
     allowed_background_ids = {
         value for value in allowed_by_slot.get("background_choice") or [] if isinstance(value, str)
     }
-    allowed_sphere_ids = {
-        value for value in allowed_by_slot.get("background_sphere_choice") or [] if isinstance(value, str)
+    allowed_aspect_ids = {
+        value for value in allowed_by_slot.get("background_aspect_choice") or [] if isinstance(value, str)
     }
     allowed_talent_ids = {
         value for value in allowed_by_slot.get("background_talent_choice") or [] if isinstance(value, str)
@@ -227,16 +227,16 @@ def _background_package_linkage(
                 break
             if (
                 type(package.get("package_index")) is not int
-                or not isinstance(package.get("sphere_record_id"), str)
+                or not isinstance(package.get("aspect_record_id"), str)
                 or not isinstance(package.get("talent_record_id"), str)
             ):
                 break
-            sphere_choice_id = package.get("background_sphere_choice_id")
+            aspect_choice_id = package.get("background_aspect_choice_id")
             talent_choice_id = package.get("background_talent_choice_id")
             if (
-                not isinstance(sphere_choice_id, str)
+                not isinstance(aspect_choice_id, str)
                 or not isinstance(talent_choice_id, str)
-                or sphere_choice_id not in allowed_sphere_ids
+                or aspect_choice_id not in allowed_aspect_ids
                 or talent_choice_id not in allowed_talent_ids
             ):
                 break
@@ -286,7 +286,7 @@ def build_compact_choice_model(request: dict[str, Any]) -> dict[str, Any]:
             "response_field": ORDINARY_TALENT_FIELD,
             "eligible_choice_ids": sorted(eligible),
             "active_for_request": target_cl is None or cl <= target_cl,
-            "sphere_ownership": "candidate owner must match an acquired Aspect",
+            "aspect_ownership": "candidate owner must match an acquired Aspect",
         })
 
     return {
@@ -338,21 +338,21 @@ def _ordinary_values(plan: dict[str, Any]) -> tuple[list[Any] | None, str]:
     return values if isinstance(values, list) else None, "selection_intent.by_slot.advancement_skeleton"
 
 
-def _sphere_ids_for_response(envelope: dict[str, Any], plan: dict[str, Any]) -> set[str]:
+def _aspect_ids_for_response(envelope: dict[str, Any], plan: dict[str, Any]) -> set[str]:
     result: set[str] = set()
     acquisition = plan.get("acquisition_intent") if isinstance(plan.get("acquisition_intent"), dict) else {}
-    for pair in acquisition.get("sphere_free_talent_pairs") or []:
-        if isinstance(pair, dict) and isinstance(pair.get("sphere_id"), str):
-            result.add(pair["sphere_id"])
-    background_rows = (envelope.get("choices_by_slot") or {}).get("background_sphere_choice") or {}
-    for choice_id in _selected_values(plan, "background_sphere_choice"):
+    for pair in acquisition.get("aspect_free_talent_pairs") or []:
+        if isinstance(pair, dict) and isinstance(pair.get("aspect_id"), str):
+            result.add(pair["aspect_id"])
+    background_rows = (envelope.get("choices_by_slot") or {}).get("background_aspect_choice") or {}
+    for choice_id in _selected_values(plan, "background_aspect_choice"):
         row = background_rows.get(choice_id) if isinstance(background_rows, dict) else {}
-        authority = choice_authority(envelope, "background_sphere_choice", choice_id, row if isinstance(row, dict) else {})
+        authority = choice_authority(envelope, "background_aspect_choice", choice_id, row if isinstance(row, dict) else {})
         for value in (
-            (row or {}).get("owning_canonical_sphere_id") if isinstance(row, dict) else None,
-            (row or {}).get("sphere_id") if isinstance(row, dict) else None,
-            authority.get("owning_canonical_sphere_id"),
-            authority.get("sphere_id"),
+            (row or {}).get("owning_canonical_aspect_id") if isinstance(row, dict) else None,
+            (row or {}).get("aspect_id") if isinstance(row, dict) else None,
+            authority.get("owning_canonical_aspect_id"),
+            authority.get("aspect_id"),
         ):
             if isinstance(value, str):
                 result.add(value)
@@ -368,10 +368,10 @@ def _present_ids(plan: dict[str, Any], envelope: dict[str, Any], ordinary: list[
             continue
         result.update(value for value in values if isinstance(value, str))
     acquisition = plan.get("acquisition_intent") if isinstance(plan.get("acquisition_intent"), dict) else {}
-    for pair in acquisition.get("sphere_free_talent_pairs") or []:
+    for pair in acquisition.get("aspect_free_talent_pairs") or []:
         if isinstance(pair, dict):
-            result.update(value for value in (pair.get("sphere_id"), pair.get("talent_id")) if isinstance(value, str))
-    result.update(_sphere_ids_for_response(envelope, plan))
+            result.update(value for value in (pair.get("aspect_id"), pair.get("talent_id")) if isinstance(value, str))
+    result.update(_aspect_ids_for_response(envelope, plan))
     result.update(value for value in ordinary[:index] if isinstance(value, str))
     return result
 
@@ -407,12 +407,12 @@ def _candidate_issues(
     owner = record.get("owner")
     # The response's acquired Aspects are the only IDs that can satisfy this
     # ownership check; do not infer ownership from a display name.
-    sphere_ids = set()
-    acquisition = project.get("_manual_ai_selected_sphere_ids") if isinstance(project, dict) else None
+    aspect_ids = set()
+    acquisition = project.get("_manual_ai_selected_aspect_ids") if isinstance(project, dict) else None
     if isinstance(acquisition, set):
-        sphere_ids = acquisition
-    if isinstance(owner, str) and owner not in sphere_ids:
-        issues.append({"code": "SPHERE_OWNERSHIP", "reason": f"The Talent is owned by Aspect {owner}, which is not among the acquired Aspects."})
+        aspect_ids = acquisition
+    if isinstance(owner, str) and owner not in aspect_ids:
+        issues.append({"code": "ASPECT_OWNERSHIP", "reason": f"The Talent is owned by Aspect {owner}, which is not among the acquired Aspects."})
 
     authority = choice_authority(envelope, ORDINARY_TALENT_SLOT, candidate_id, row)
     if authority.get("authority_complete") is not True or "level_talent_acquisition" not in (authority.get("allowed_kinds") or []):
@@ -510,14 +510,14 @@ def classify_ordinary_talent_corrections(
     }
     free_talent_ids = {
         pair.get("talent_id")
-        for pair in acquisition.get("sphere_free_talent_pairs") or []
+        for pair in acquisition.get("aspect_free_talent_pairs") or []
         if isinstance(pair, dict) and isinstance(pair.get("talent_id"), str)
     }
-    selected_spheres = _sphere_ids_for_response(envelope, plan)
+    selected_aspects = _aspect_ids_for_response(envelope, plan)
     # The callback context must stay JSON-serializable.  The set is attached
     # only to this local shallow copy and never leaves this function.
     callback_project = dict(project)
-    callback_project["_manual_ai_selected_sphere_ids"] = selected_spheres
+    callback_project["_manual_ai_selected_aspect_ids"] = selected_aspects
     expected_count = envelope.get("ordinary_talent_count")
     if type(expected_count) is not int:
         expected_count = target_cl

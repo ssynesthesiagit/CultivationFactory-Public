@@ -43,7 +43,7 @@ class CharacterSheetCreateRequest(StrictModel):
     generation_route: str = Field(default="player", pattern="^(player|ai_bootstrap)$")
     ability_scores: dict[str, int | None] = Field(default_factory=dict)
     selections: dict[str, list[str]] = Field(default_factory=dict)
-    sphere_priority_ids: list[str] = Field(default_factory=list)
+    aspect_priority_ids: list[str] = Field(default_factory=list)
     talent_priority_ids: list[str] = Field(default_factory=list)
     method_planning_mode: str | None = Field(default=None, pattern="^(AUTO|PREFERENCE|EXACT|HARD_LOCK)$")
     method_preference_id: str | None = Field(default=None, min_length=1, max_length=100)
@@ -54,8 +54,8 @@ class CharacterSheetCreateRequest(StrictModel):
     autogen_seed: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._:-]{1,64}$")
     # Defensive Discipline (CL1 build choices): feature id -> option id, checked by the creation service.
     feature_choices: dict[str, str] = Field(default_factory=dict, max_length=40)
-    canonical_sphere_ids: list[str] | None = None
-    sphere_free_talent_grants: dict[str, str] | None = None
+    canonical_aspect_ids: list[str] | None = None
+    aspect_free_talent_grants: dict[str, str] | None = None
     ordinary_talent_ids: list[str] | None = None
     evidence_ids: list[ExactEvidenceRecordRequest] = Field(default_factory=list)
     background_route_ids: dict[str, Any] = Field(default_factory=dict)
@@ -118,7 +118,7 @@ class CharacterBuilderMethodCompatibilityRequest(StrictModel):
 
 
 class CanonicalCatalogChoiceLockRequest(StrictModel):
-    acquired_sphere_ids: list[str]
+    acquired_aspect_ids: list[str]
     free_talent_grants: dict[str, str]
     ordinary_talent_ids: list[str]
 
@@ -164,7 +164,7 @@ class NS1RSubpathRequest(StrictModel):
     selection_id: str = Field(min_length=1, max_length=240)
     evidence_ids: list[str] = Field(default_factory=list)
     acquisition_choices: dict[str, str] = Field(default_factory=dict)
-    spheres: list[str] = Field(default_factory=list)
+    aspects: list[str] = Field(default_factory=list)
 
 
 class NS1RFoundationRequest(StrictModel):
@@ -188,8 +188,8 @@ class NS1RMigrationPreviewRequest(StrictModel):
 
 class CanonicalCreatorProjectionRequest(StrictModel):
     target_cl: int = Field(default=1, ge=1, le=20)
-    acquired_sphere_ids: list[str] = Field(default_factory=list)
-    background_sphere_ids: list[str] = Field(default_factory=list)
+    acquired_aspect_ids: list[str] = Field(default_factory=list)
+    background_aspect_ids: list[str] = Field(default_factory=list)
     free_talent_grants: dict[str, str] = Field(default_factory=dict)
     ordinary_talent_ids: list[str] = Field(default_factory=list)
     existing_talent_ids: list[str] = Field(default_factory=list)
@@ -282,11 +282,6 @@ class PackStateChallengeRequest(StrictModel):
     state: str = Field(pattern="^(published|superseded|retired|uninstalled)$")
     superseded_by: str | None = None
     ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class ConfigureVendorRequest(StrictModel):
-    factory_zip_path: str
-    fixture_path: str | None = None
 
 
 class ProjectionBuildRequest(StrictModel):
@@ -857,12 +852,6 @@ class TabletopFactRequest(StrictModel):
     expected_state_version: int = Field(ge=0)
 
 
-class TabletopGlassSceneRequest(StrictModel):
-    bearer_id: str = Field(min_length=1)
-    scene: str = Field(min_length=1)
-    expected_state_version: int = Field(ge=0)
-
-
 class TabletopAbilityRequest(StrictModel):
     """An ability-score change at the table: reason gm_respec (all six scores, point-buy) or level_increase (deltas at CL 4+)."""
 
@@ -922,6 +911,7 @@ class TabletopLevelChoice(StrictModel):
     add_access: str = Field(default="", pattern="^(|primary_method|phb|gm)$")
     add_source_id: str = Field(default="", max_length=200)
     add_confirmed: bool = False
+    add_key_ability: str = Field(default="", pattern="^(|STR|DEX|CON|INT|WIS|CHA)$")
 
 
 class TabletopLevelRequest(TabletopLevelChoice):
@@ -933,7 +923,7 @@ class TabletopLevelRequest(TabletopLevelChoice):
 class TabletopAdvanceRequest(StrictModel):
     """Learn an Aspect or talent at the table (owner 2026-09-27); ``gm`` adds it past the rules, marked as a GM grant."""
 
-    kind: str = Field(pattern="^(sphere|talent|forged|feature)$")
+    kind: str = Field(pattern="^(aspect|talent|forged|feature)$")
     record_id: str = Field(min_length=1, max_length=200)
     gm: bool = False
     learning_choices: dict[str, str] = Field(default_factory=dict)
@@ -946,7 +936,7 @@ class TabletopAdvanceRequest(StrictModel):
 class TabletopAdvanceRemoveRequest(StrictModel):
     """Remove a recorded gain; adding abilities uses its separate validated route."""
 
-    kind: str = Field(pattern="^(sphere|talent|forged|ability|insight|immortal_art|feature|acquisition)$")
+    kind: str = Field(pattern="^(aspect|talent|forged|ability|insight|immortal_art|feature|acquisition)$")
     record_id: str = Field(min_length=1, max_length=200)
 
 
@@ -1033,10 +1023,10 @@ class TabletopSummonsRequest(StrictModel):
     beasts: list[str] | None = Field(default=None, max_length=10)
 
 
-class TabletopSpheresRequest(StrictModel):
+class TabletopAspectsRequest(StrictModel):
     """Aspects granted to a finished character for combat (owner 2026-09-26)."""
 
-    granted_spheres: list[str] = Field(default_factory=list, max_length=20)
+    granted_aspects: list[str] = Field(default_factory=list, max_length=20)
 
 
 class TabletopReactionsRequest(StrictModel):

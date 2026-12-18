@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "id": "d1",
+      "label": "Liquid d1 combat decisions",
+      "kind": "d1",
+      "base_url": "http://127.0.0.1:11450",
+      "timeout_s": 2,
+      "choices_bytes": 2400,
+      "max_options": 12
+    }
+  ]
+}

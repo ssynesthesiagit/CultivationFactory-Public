@@ -3,25 +3,19 @@ layer to show terrain effects"): Ashfall's Ash Terrain, and an Ashfall talent th
 starting its turn inside (combat/zones.py, combat/rules/terrain.json)."""
 
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 from combat import zones
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
+from tests.auto_support import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "actor:factory.ashen"
-SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation", "key_ability": "CON"},
-    "ability_scores_and_statistics": {
-        "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
-        "primary_resource": {"name": "Qi", "maximum": 30}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
-        "speed": {"walking_ft": 30}, "technique_save_dc": 30, "technique_attack_bonus": 8,
-    },
-    "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.ash"],
-                            "learned_talent_record_ids": ["ASH_BASE_ASHFALL", "ASH_TAL_SOOT_IN_LUNGS"]},
-}
 
 
 def _engine() -> Gate2Engine:
@@ -239,8 +233,8 @@ def test_nonwalking_hazard_queries_keep_line_crossing_and_execution_damage():
     assert creature.current_hp == hp - 1, 'forced/teleport execution still resolves applicable crossing effects'
 
 
-def _zone_specs(sphere: str, talents: list[str]) -> dict[str, dict]:
-    sheet = {**SHEET, "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": talents}}
+def _zone_specs(aspect: str, talents: list[str]) -> dict[str, dict]:
+    sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": talents}}
     catalog = compile_character(sheet, actor_id=OWNER)["action_catalog"]
     rows = catalog.values() if isinstance(catalog, dict) else catalog
     rows = [row if isinstance(row, dict) else row.model_dump() for row in rows]
@@ -249,17 +243,27 @@ def _zone_specs(sphere: str, talents: list[str]) -> dict[str, dict]:
 
 
 def test_a_strike_that_breaks_the_ground_leaves_a_crater_for_the_scene():
-    # Owner 2026-09-27: "cracked earth or other difficult terrain". Falling Star is instant; "The impact area becomes
-    # difficult terrain until cleared".
-    spec = _zone_specs("tianxia.sphere.stars", ["STARS_TAL_FALLING_STAR"])["Falling Star"]
+    # Falling Star is instant; "The impact area becomes difficult terrain until cleared".
+    spec = _zone_specs("tianxia.aspect.stars", ["tianxia.talent.stars.core_stellar_arts"])["Falling Star"]
     assert spec["visual"]["material"] == "crater" and spec["difficult"] == "all" and spec["duration"]["kind"] == "scene"
     assert zones._duration_rounds(spec["duration"]) is None  # the whole fight
 
 
+def test_shatter_earth_options_leave_difficult_ground_that_can_be_cleared():
+    # Shatter Earth's printed "The area becomes difficult terrain. Clear one 5-foot square as an Action"
+    # is one zone per chosen area, lasting until cleared, with the table's Clear action on its profile.
+    specs = _zone_specs("tianxia.aspect.berserker", ["tianxia.talent.berserker.shatter_earth_ruin"])
+    for label in ("Shatter Earth: Spaces within 5 feet", "Shatter Earth: 10-foot cone", "Shatter Earth: 15-foot line"):
+        spec = specs[label]
+        assert spec["difficult"] == "all"
+        assert spec["until_cleared"] == 1
+        assert spec["profile"]["clear_square_action"] == 1
+
+
 def test_a_talent_that_thickens_an_area_makes_it_difficult_terrain_but_one_creatures_penalty_does_not():
-    dark = _zone_specs("tianxia.sphere.dark", ["DARK_BASE_DARKNESS", "TAL_DARK_THICK_DARKNESS"])["Darkness"]
+    dark = _zone_specs("tianxia.aspect.dark", ["DARK_BASE_DARKNESS", "TAL_DARK_THICK_DARKNESS"])["Darkness"]
     assert dark["difficult"] == "all" and dark["modified_by"] == ["Thick Darkness"]  # "Your Darkness becomes difficult terrain"
-    smoke = _zone_specs("tianxia.sphere.smoke", ["SMOKE_BASE_SMOKE_VEIL", "TAL_SMOKE_SOOT_EATS_THE_PATH"])["Smoke Veil"]
+    smoke = _zone_specs("tianxia.aspect.smoke", ["SMOKE_BASE_SMOKE_VEIL", "tianxia.talent.smoke.core_incense_smothering_arts"])["Smoke Veil"]
     assert "modified_by" not in smoke  # "The creature treats the smoke as difficult terrain until the end of the current turn"
 
 
@@ -272,8 +276,351 @@ def test_a_domains_printed_start_of_turn_save_becomes_its_trigger():
 
     mechanics = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
     key = next(k for k, m in mechanics.items() if m["name"] == "Court of the Ninth Grave")
-    bundle = compile_character({**SHEET, "spheres_and_talents": {"sphere_record_ids": [mechanics[key]["sphere_id"]],
+    bundle = compile_character({**SHEET, "aspects_and_talents": {"aspect_record_ids": [mechanics[key]["aspect_id"]],
                                                                  "learned_talent_record_ids": [key]}}, actor_id="actor:factory.domain")
     spec = next((a["parameters"]["typed"].get("zone_spec") for a in bundle["action_catalog"] if key in a["source_definition_id"]), None)
     starts = [row for row in (spec or {}).get("triggers") or [] if "start" in row["on"]]
     assert starts and starts[0]["who"] == "hostile" and any(e["type"] == "save" for e in starts[0]["effects"])
+
+
+# --- General fields on a zone record (combat/zones.py) -------------------------------------
+# What a printed area can say beyond a fixed shape and a round count: it rides a creature,
+# lasts until cleared, centres on an impact, sees through its own obscurement for chosen
+# viewers, obscures one way, or changes size. Each field is read once by the zone code that
+# needs it, is inert when absent (a plain area is unchanged), and is plain JSON so a saved
+# fight reloads with it.
+
+
+def _ctx(engine, actor, targets=()):
+    return SimpleNamespace(engine=engine, actor=actor, numbers={"pb": 2, "cl": 10}, typed={},
+                           source="test:zone-fields", targets=list(targets),
+                           intent=SimpleNamespace(destination=None), damage_cache={})
+
+
+def _place(engine, actor, center, *, targets=(), zone_id=None, **spec):
+    zone = zones.prospective_zone(_ctx(engine, actor, targets),
+                                  {"name": "Test Area", "size_ft": 10, **spec}, center, zone_id=zone_id)
+    engine.state.zones[zone.zone_id] = zone
+    return zone
+
+
+def _anchored_zone_moves_with_its_creature(engine, owner, foe, spec):
+    anchored = _place(engine, owner, Position(x=4, y=6), targets=[foe], zone_id="zone:test:anchored", **spec)
+    plain = _place(engine, owner, Position(x=4, y=6), zone_id="zone:test:plain")
+    foe.position = Position(x=8, y=6)
+    zones.follow(engine, foe)
+    assert anchored.center == foe.position
+    assert plain.center == Position(x=4, y=6)
+
+
+def _until_cleared_zone_outlasts_its_round_count(engine, owner, foe, spec):
+    kept = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:kept", **spec)
+    counted = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:counted",
+                     duration={"kind": "minutes", "amount": 1})
+    engine.state.round_number = 12  # past the 10 rounds one minute counts
+    zones.expire_owned_zones(engine, owner)
+    assert kept.active and not counted.active
+
+
+def _impact_centred_zone_is_centred_on_the_impact_point(engine, owner, foe, spec):
+    aim = Position(x=2, y=3)
+    assert zones.zone_center(_ctx(engine, owner, [foe]), spec, aim) == foe.position
+    assert zones.zone_center(_ctx(engine, owner, [foe]), {}, aim) == aim
+
+
+def _viewer_preselected_zone_obscures_only_creatures_not_chosen(engine, owner, foe, spec):
+    owner.position, foe.position = Position(x=8, y=6), Position(x=9, y=6)
+    zone = _place(engine, owner, Position(x=8, y=6), **spec)
+    assert not zones.blocks_view(engine, zone, owner, foe)  # chosen viewer sees through it
+    assert zones.blocks_view(engine, zone, foe, owner)      # everyone else is obscured
+
+
+def _exempt_zone_grants_no_inside_rule(engine, owner, foe, spec):
+    owner.position = foe.position = Position(x=8, y=6)
+    zone = _place(engine, owner, Position(x=8, y=6), **spec)
+    assert zone.trigger_profile["exempt_ids"] == [AN]
+    rule = zone.trigger_profile["inside"][0]
+    assert not zones.continuous_rule_applies(engine, zone, foe, rule)   # preselected exempt: no inside grant
+    assert zones.continuous_rule_applies(engine, zone, owner, rule)     # everyone else keeps it
+
+
+def _object_anchored_zone_moves_with_its_object(engine, owner, foe, spec):
+    from combat.gate2_runtime_models import RuntimeObjectState
+
+    obj = RuntimeObjectState(object_id="lantern-1", object_kind="lantern", position=Position(x=8, y=6),
+                             unattended=True, flammable=False)
+    engine.state.objects[obj.object_id] = obj
+    assert zones.zone_center(_ctx(engine, owner), spec, Position(x=2, y=3)) == obj.position
+    zone = _place(engine, owner, obj.position, zone_id="zone:test:object-anchored", **spec)
+    plain = _place(engine, owner, obj.position, zone_id="zone:test:object-plain")
+    assert zone.trigger_profile["anchor_id"] == "object:lantern-1"
+    moved = obj.model_copy(update={"position": Position(x=10, y=6)})
+    engine.state.objects[obj.object_id] = moved
+    zones.follow_object(engine, moved)  # the object's next move re-centres its areas (combat/object_placement.py)
+    assert zone.center == moved.position and plain.center == obj.position
+    assert moved.position in zone.affected_cells
+
+
+def _one_way_zone_obscures_from_one_side_only(engine, owner, foe, spec):
+    owner.position, foe.position = Position(x=2, y=2), Position(x=8, y=6)
+    one_way = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:one-way", **spec)
+    plain = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:plain-sight")
+    assert not zones.blocks_view(engine, one_way, owner, foe)  # outside sees in
+    assert zones.blocks_view(engine, one_way, foe, owner)      # inside cannot see out
+    assert zones.blocks_view(engine, plain, owner, foe)        # ordinary area: outside cannot see in
+    assert not zones.blocks_view(engine, plain, foe, owner)    # ... and inside sees out
+
+
+def _size_change_grows_the_area_on_recentring(engine, owner, foe, spec):
+    plain = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:size", size_ft=10)
+    grown = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:size-delta", size_ft=10, **spec)
+    edge = Position(x=11, y=6)  # 15 feet out: outside a 10-foot radius, inside a 20-foot one
+    assert edge not in zones.area_cells(engine, plain)
+    assert edge in zones.area_cells(engine, grown)
+
+
+def _plain_zone_behaves_as_today(engine, owner, foe, spec):
+    zone = _place(engine, owner, Position(x=8, y=6), duration={"kind": "minutes", "amount": 1}, **spec)
+    assert zone.center == Position(x=8, y=6) and zone.duration_rounds == 10
+    assert zone.trigger_profile["kind"] == "TYPED"
+    assert not any(key in zone.trigger_profile for key in
+                   ("anchor_id", "until_cleared", "size_delta_ft", "owner_sees", "team_sees",
+                    "lightly_obscured_viewer_ids"))
+    assert zones.area_cells(engine, zone) == zone.affected_cells
+    engine.state.round_number = 12
+    zones.expire_owned_zones(engine, owner)
+    assert not zone.active
+
+
+@pytest.mark.parametrize("field,spec,check", [
+    ("anchor_id", {"anchor_id": "target"}, _anchored_zone_moves_with_its_creature),
+    ("until_cleared", {"until_cleared": 1, "duration": {"kind": "minutes", "amount": 1}},
+     _until_cleared_zone_outlasts_its_round_count),
+    ("center impact", {"center": "impact"}, _impact_centred_zone_is_centred_on_the_impact_point),
+    ("lightly_obscured_viewer_ids", {"lightly_obscured_viewer_ids": [OWNER]},
+     _viewer_preselected_zone_obscures_only_creatures_not_chosen),
+    ("exempt_ids", {"exempt_ids": [AN], "inside": [{"id": "test-silence", "name": "Silence", "who": "any", "rule": {}}]},
+     _exempt_zone_grants_no_inside_rule),
+    ("anchor_id object", {"anchor_id": "object:lantern-1"}, _object_anchored_zone_moves_with_its_object),
+    ("visual.sees", {"visual": {"sees": "inward"}}, _one_way_zone_obscures_from_one_side_only),
+    ("size_delta_ft", {"size_delta_ft": 10}, _size_change_grows_the_area_on_recentring),
+    ("no field", {}, _plain_zone_behaves_as_today),
+])
+def test_a_zone_record_field_changes_only_what_it_names(field, spec, check):
+    engine = _engine()
+    check(engine, engine.state.actors[OWNER], engine.state.actors[AN], spec)
+
+
+STARS_SHEET = {
+    **SHEET,
+    "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.stars"],
+                            "learned_talent_record_ids": ["tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star"]},
+}
+
+
+def test_a_reviewed_row_with_zone_fields_reaches_its_compiled_zone_spec():
+    """The zone fields are data on the printed row (reviewed_final.d), copied into the compiled
+    zone_spec by factory_compiler._zone_spec: Heaven-Falling Star's crater is centred on the
+    impact and lasts until cleared, not a one-off effect type nothing reads."""
+    bundle = compile_character(STARS_SHEET, actor_id=OWNER)
+    spec = next(row["parameters"]["typed"]["zone_spec"] for row in bundle["action_catalog"]
+                if "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star" in str(row["source_definition_id"])
+                and row["parameters"]["typed"].get("zone_spec"))
+    assert spec["center"] == "impact"
+    assert spec["until_cleared"]
+    # The printed 30-foot area still comes from the row, not from the fields.
+    assert spec["size_ft"] == 30
+
+
+DARK_OWNER = "actor:factory.zone_fields.darkness"
+DARK_SHEET = {
+    **SHEET,
+    "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.dark"],
+                            "learned_talent_record_ids": ["DARK_BASE_DARKNESS"]},
+}
+
+
+def _dark_bundle(*augments):
+    sheet = {**DARK_SHEET, "aspects_and_talents": {**DARK_SHEET["aspects_and_talents"],
+                                                  "learned_talent_record_ids": ["DARK_BASE_DARKNESS", *augments]}}
+    return compile_character(sheet, actor_id=DARK_OWNER)
+
+
+def _rows(bundle):
+    return [row["parameters"]["typed"] | {"_source": str(row["source_definition_id"])} for row in bundle["action_catalog"]
+            if "DARK_BASE_DARKNESS" in str(row["source_definition_id"]) and row["parameters"].get("typed")]
+
+
+def _zone_effects(typed_or_effects):
+    effects = typed_or_effects.get("effects") if isinstance(typed_or_effects, dict) else typed_or_effects
+    return [effect for effect in effects or [] if isinstance(effect, dict) and effect.get("type") == "zone"]
+
+
+@pytest.mark.parametrize("augment,check", [
+    ("tianxia.talent.dark.darkness_augments_utility#clinging_darkness", lambda zone: zone.get("anchor_id") == "target"),
+    ("tianxia.talent.dark.darkness_augments_utility#directional_darkness", lambda zone: (zone.get("visual") or {}).get("sees") == "inward"),
+])
+def test_owning_an_augment_leaves_plain_darkness_unchanged(augment, check):
+    plain = next(row for row in _rows(_dark_bundle()) if "variant_of" not in row and _zone_effects(row))
+    owned = next(row for row in _rows(_dark_bundle(augment)) if "variant_of" not in row and _zone_effects(row))
+    assert _zone_effects(owned) == _zone_effects(plain)
+    # The compiled zone_spec the plain Darkness action fights with is unchanged too (review ZONEFIELD1F1R fix 2).
+    # _zone_spec always writes "visual", so check what it says, not whether the key is there.
+    plain_spec = plain.get("zone_spec") or {}
+    assert (owned.get("zone_spec") or {}) == plain_spec
+    assert "anchor_id" not in plain_spec
+    assert (plain_spec.get("visual") or {}).get("sees") != "inward"
+    variants = [row for row in _rows(_dark_bundle(augment))
+                if augment in str(row.get("modifier")) and _zone_effects(row)]
+    assert variants and all(check(_zone_effects(row)[0]) for row in variants)
+    assert all(check(row["zone_spec"]) for row in variants if row.get("zone_spec"))
+
+
+def test_a_first_entrant_trigger_fires_once_ever_not_once_a_round():
+    """first_entrant: the first creature to meet the trigger, once for the area's whole life --
+    a new round does not renew it (first_each_round does)."""
+    from combat.gate2_runtime_models import ZoneState
+
+    engine = _engine()
+    foe = engine.state.actors[AN]
+    source = next(a.source_definition_id for a in engine.action_catalog.values()
+                  if a.owner_id == OWNER and a.display_name == 'Ashfall')
+    landing = Position(x=13, y=6)
+    zone = ZoneState(zone_id='test:first-entrant', source_definition_id=source, owner_id=OWNER,
+                     center=landing, radius_cells=0, affected_cells=(landing,),
+                     concentration_link=False, created_round=engine.state.round_number,
+                     trigger_profile={'kind': 'TYPED', 'shape': 'circle', 'name': 'Once Ever Field',
+                                      'triggers': [{'id': 'once-ever', 'name': 'Once Ever', 'on': ['enter'],
+                                                    'who': 'any', 'first_entrant': True,
+                                                    'effects': [{'type': 'damage', 'flat': 1,
+                                                                 'damage_types': ['force']}]}]})
+    engine.state.zones[zone.zone_id] = zone
+    hp, away = foe.current_hp, Position(x=20, y=6)
+    foe.position = landing
+    zones.on_moved(engine, foe, away, landing, forced=True)
+    assert foe.current_hp == hp - 1
+    engine.state.round_number += 1  # a fresh round (and turn) must not renew a first-entrant trigger
+    foe.position = away
+    zones.on_moved(engine, foe, landing, away, forced=True)
+    foe.position = landing
+    zones.on_moved(engine, foe, away, landing, forced=True)
+    assert foe.current_hp == hp - 1
+    assert len([e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED"
+                and e.payload.get("trigger") == "Once Ever"]) == 1
+
+
+def test_a_preselect_asks_the_named_pool_up_to_pb_and_writes_its_field(monkeypatch):
+    """A choose_zone_viewers row's preselect (field/pool/max) drives the pre-creation choice and
+    the field choose_viewers writes -- Mantra Silence's "choose PB exemptions" on exempt_ids."""
+    engine = _engine()
+    owner, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    owner.position, foe.position = Position(x=8, y=6), Position(x=9, y=6)
+    seen = {}
+
+    def fake_ask(_engine, _intent, _checkpoint, _actor, _kind, options, **kw):
+        seen.update(options=list(options), maximum=kw.get("maximum"), prompt=kw.get("prompt"))
+        return [AN]
+
+    monkeypatch.setattr("combat.needle.ask", fake_ask)
+    ctx = _ctx(engine, owner)
+    ctx.action = SimpleNamespace(display_name="Mantra of Silence")
+    ctx.source = "test:mantra-silence"
+    row = {"type": "choose_zone_viewers",
+           "preselect": {"field": "exempt_ids", "pool": "any", "max": "pb"}}
+    assert zones.viewer_choices(ctx, row) == [AN]  # an exemption list names only the chosen, never the caster
+    assert seen["options"] == [AN] and seen["maximum"] == 1  # pool "any" includes the foe; "pb" caps the picks
+    assert "Mantra of Silence" in seen["prompt"] and "exempt" in seen["prompt"]
+    seen.clear()
+    allies_row = {"type": "choose_zone_viewers",
+                  "preselect": {"field": "exempt_ids", "pool": "allies", "max": "pb"}}
+    assert zones.viewer_choices(ctx, allies_row) == [] and not seen  # the foe is no ally: nobody to ask
+    ctx.damage_cache["chosen_cloud_viewers"] = [AN]
+    ctx.source = "test:zone-fields"  # the source _place builds its zones under
+    zone = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:preselect")
+    zones.choose_viewers(ctx, row)
+    assert zone.trigger_profile["exempt_ids"] == [AN]
+    assert "lightly_obscured_viewer_ids" not in zone.trigger_profile
+
+
+def test_a_reviewed_first_entrant_trigger_reaches_the_compiled_zone_spec():
+    """The compiler copies first_entrant off a reviewed row's trigger onto the compiled zone_spec,
+    beside first_each_round, so the zone that reaches the table carries it."""
+    from combat.factory_compiler import _zone_spec
+    from combat.gate2_runtime_models import ActionDefinition, EconomyKind
+
+    typed = {"effects": [{"type": "zone", "area": {"shape": "sphere", "size_ft": 10},
+                          "duration": {"kind": "minutes", "amount": 1},
+                          "triggers": [{"on": ["enter"], "who": "hostile", "first_entrant": True,
+                                        "effects": [{"type": "damage", "flat": 1, "damage_types": ["force"]}]}]}],
+             "numbers": {"pb": 2, "cl": 10}, "duration": {"kind": "minutes", "amount": 1}}
+    row = ActionDefinition(source_definition_id="action:typed.test", display_name="Test Field", owner_id=OWNER,
+                           economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="CELL",
+                           parameters={"typed": typed})
+    mechanic = {"name": "Test Field",
+                "description": "A 10-foot field. A hostile creature that enters the field takes damage.",
+                "effects": typed["effects"]}
+    spec = _zone_spec(row, mechanic, {})
+    assert spec is not None
+    made = [trigger for trigger in spec["triggers"] if trigger.get("first_entrant")]
+    assert len(made) == 1 and made[0]["effects"][0]["type"] == "damage"
+
+
+def _fate_engine(mechanic_id: str) -> Gate2Engine:
+    """One compiled Fate talent on OWNER against the default foe, cast through the engine."""
+    from tests.h1_support import sheet
+
+    bundle = compile_character(sheet([mechanic_id], cl=18, dc=30), actor_id=OWNER)
+    engine = Gate2Engine(ROOT, match_seed="FATE", typed_bundles=(bundle,),
+                         roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
+                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine.typed_control_modes = {OWNER: "LOCAL_AUTO"}
+    return engine
+
+
+def _cast_named(engine: Gate2Engine, prefix: str) -> None:
+    engine.state.current_slot_index = engine.state.initiative_order.index(OWNER)
+    engine.state.current_actor_id = OWNER
+    engine._system_start_turn()
+    candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith(prefix))
+    engine.execute_intent(ActionIntent(intent_id="cast", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+                                       state_version=candidate.state_version, actor_id=OWNER, target_ids=candidate.target_ids,
+                                       destination=candidate.destination))
+
+
+def test_purity_edict_aura_grants_wisdom_and_death_save_advantage_inside():
+    """OLDDATAODRC2F1: the real Purity Edict record casts a 25-foot aura at CL 18 and
+    grants Wisdom-save and death-save Advantage to allies inside (the caster included),
+    not to the foe outside it."""
+    from combat import typed_executor
+
+    engine = _fate_engine("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict")
+    _cast_named(engine, "Purity Edict")
+    [zone] = zones.typed_zones(engine)
+    assert Position(x=8, y=6) in zone.affected_cells and Position(x=9, y=6) not in zone.affected_cells  # the CL 17 band: 25 feet
+    owner_rules = typed_executor.condition_rules(engine.state.actors[OWNER])
+    assert any((rule.get("save_against") or {}).get("abilities") == ["WIS"]
+               and rule["save_against"]["mode"] == "ADVANTAGE" for rule in owner_rules)
+    assert any((rule.get("death_save_mode") or {}).get("mode") == "ADVANTAGE" for rule in owner_rules)
+    foe_rules = typed_executor.condition_rules(engine.state.actors[AN])
+    assert not any(rule.get("save_against") or rule.get("death_save_mode") for rule in foe_rules)
+
+
+def test_quiet_mandate_inside_creatures_are_silenced_and_cant_hear():
+    """OLDDATAODRC2F1: the real Quiet Mandate Edict record deafens and silences every
+    creature inside its aura for as long as it stays inside, and releases them outside."""
+    from combat import typed_executor
+    from combat.speech import silenced
+
+    engine = _fate_engine("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict")
+    foe = engine.state.actors[AN]
+    foe.position = Position(x=4, y=6)
+    _cast_named(engine, "Quiet Mandate")
+    [zone] = zones.typed_zones(engine)
+    assert zone.trigger_profile["inside"], "Quiet Mandate left no inside rule on its zone"
+    assert silenced(foe) and typed_executor.cant_hear(foe)
+    owner = engine.state.actors[OWNER]
+    assert silenced(owner) and typed_executor.cant_hear(owner)
+    foe.position = Position(x=14, y=6)
+    zones.sync_inside(engine, "test:quiet-leave")
+    assert not silenced(foe) and not typed_executor.cant_hear(foe), "leaving the aura must end the deafening"
+

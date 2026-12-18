@@ -48,3 +48,172 @@ def condition_present(actor: object, requirement: object) -> bool:
         return any(condition.condition_id == required for condition in actor.conditions.values())
     return any(condition_name(condition.condition_id) == required
                for condition in actor.conditions.values())
+
+
+from typing import Any
+from .target_knowledge import can_see
+from .typed_executor import condition_rules
+
+
+def source_visible(engine: Any, actor: Any, source_id: str | None) -> bool:
+    """Whether the condition bearer can currently see its recorded source."""
+    source = engine.state.actors.get(source_id)
+    return source is not None and can_see(engine, actor, source)
+
+
+def condition_defenses(engine, target, damage_type, typed, source_actor_id):
+    """Resistance rows a condition on the target grants against one damage type.
+
+    Two printed shapes carry them, both read here so every damage reader
+    (``typed_reactions._defenses``/``additional_defenses`` and the Defences
+    card) sees the same rows: a rule's flat ``damage_resistances`` list, and
+    typed ``damage_resistance_rules`` rows (kind, damage types or an
+    ``except_damage_types`` list, and gates such as ``mundane_only`` that
+    ``_defense_applies`` still judges against the packet). One With The Night
+    and Ash Form carry the second shape in their condition data.
+    """
+    rows = []
+    kind = str(damage_type).upper()
+    for rule in condition_rules(target):
+        kinds = [str(item).upper() for item in rule.get('damage_resistances') or ()]
+        if 'ALL' in kinds or kind in kinds:
+            rows.append({'kind': 'resistance', 'damage_types': [kind]})
+        for defense in rule.get('damage_resistance_rules') or []:
+            if kind in [str(item).upper() for item in defense.get('except_damage_types') or ()]:
+                continue
+            named = defense.get('damage_types')
+            if named is not None and kind not in [str(item).upper() for item in named]:
+                continue
+            rows.append({**defense, 'kind': defense.get('kind') or 'resistance',
+                         'damage_types': [kind]})
+    return rows
+
+
+def critical_condition(engine, attacker, target, spec, roll, intent):
+    distances = [rule.get('critical_hit_within_ft') for rule in condition_rules(target)]
+    return any(type(distance) is int and distance >= 0 and
+               engine._distance_actor_to_actor(attacker, target) <= distance for distance in distances)
+
+
+def lost_benefits(engine, event):
+    """Permanently forfeit flagged conditions after evented incapacitation/Speed 0."""
+    for actor in engine.state.actors.values():
+        rules = condition_rules(actor)
+        if not any(row.get('disabled_if_incapacitated_or_speed_zero') for row in rules):
+            continue
+        if engine._effective_speed(actor) > 0 and not any(row.get('no_actions') for row in rules):
+            continue
+        from .typed_executor import CONDITION_PREFIX, rules as rule_table
+        for condition in list(actor.conditions.values()):
+            name = (rule_table().get('condition_id_aliases') or {}).get(condition.condition_id, condition.condition_id.removeprefix(CONDITION_PREFIX))
+            name = (rule_table().get('condition_aliases') or {}).get(name, name)
+            row = {**rule_table()['conditions'].get(name, {}), **((condition.data or {}).get('rule') or {})}
+            if row.get('disabled_if_incapacitated_or_speed_zero'):
+                engine._remove_condition(actor, condition.condition_id, condition.source_definition_id)
+
+
+def roll_rules(engine, actor, *, with_sources=False):
+    """Pure eligibility; event delivery records forfeiture.
+
+    with_sources returns eligible (condition, row) pairs for roll receipts and
+    standing displays. Both forms apply the same Dodge eligibility filter.
+    """
+    from .typed_executor import condition_rule_instances
+    instances = condition_rule_instances(actor, engine=engine) if with_sources else None
+    rows = [row for _, row in instances] if with_sources else condition_rules(actor, engine=engine)
+    if any(row.get('disabled_if_incapacitated_or_speed_zero') for row in rows):
+        if engine._effective_speed(actor) <= 0 or any(row.get('no_actions') for row in rows):
+            if with_sources:
+                return [(condition, row) for condition, row in instances if not row.get('disabled_if_incapacitated_or_speed_zero')]
+            return [row for row in rows if not row.get('disabled_if_incapacitated_or_speed_zero')]
+    return instances if with_sources else rows
+
+
+# ---- folded from combat/ext/condition_lifecycle.py ----
+"""Shared cleanup for conditions that make their bearer Incapacitated.
+
+Data-defined persistent_companions remain when their parent condition ends.
+The 2024 condition rules end Concentration when Incapacitated is imposed,
+including through Stunned, Paralyzed, Petrified, or Unconscious. This lifecycle
+hook uses Gate 2's evented ending path for current and held techniques.
+"""
+
+
+from typing import Any
+
+
+def impose_persistent_companions(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """Impose independent conditions on application and legacy-save removal.
+
+    Nested delivery includes healing/condition-removal inside another event
+    consumer. No configured companion, or an already present one, is inert.
+    """
+    if event_type not in {"CONDITION_APPLIED", "CONDITION_REMOVED"}:
+        return
+    payload = kwargs.get("payload") or {}
+    if payload.get("retained_instance_update"):
+        return
+    from .typed_executor import CONDITION_PREFIX, rules
+
+    name = str(payload.get("condition_id") or "")
+    name = name[len(CONDITION_PREFIX):] if name.startswith(CONDITION_PREFIX) else ""
+    name = (rules().get("condition_aliases") or {}).get(name, name)
+    definition = rules()["conditions"].get(name, {})
+    # Some imposed conditions remain after their parent ends (2024 Unconscious
+    # leaves the creature Prone). These use ordinary persisted condition events,
+    # not a temporary rule overlay or a parent-coupled expiry. The removal edge
+    # also covers pre-fix saves which never stored the companion on application.
+    for target_id in kwargs.get("target_ids") or ():
+        actor = engine.state.actors.get(target_id)
+        if actor is None:
+            continue
+        for companion in definition.get("persistent_companions") or ():
+            cid = CONDITION_PREFIX + companion
+            if any(c.condition_id == cid for c in actor.conditions.values()):
+                continue
+            engine._apply_condition(actor, cid, kwargs.get("source_definition_id") or "system:condition",
+                                    kwargs.get("actor_id") or actor.entity_id,
+                                    expires_on="STAND_UP" if rules()["conditions"].get(companion, {}).get("ends_on_stand_up") else "UNTIL_REMOVED")
+def end_concentration_on_incapacitation(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """Notify consumers, then end all current and held Concentration on new incapacity."""
+    if event_type != "CONDITION_APPLIED":
+        return
+    payload = kwargs.get("payload") or {}
+    if payload.get("retained_instance_update"):
+        return
+    from .needle import incapacitated  # the shared test gate4_engine's ends-if-incapacitated uses: Incapacitated or any state including it
+
+    for target_id in kwargs.get("target_ids") or ():
+        actor = engine.state.actors.get(target_id)
+        if actor is None or not incapacitated(actor):
+            continue
+        from .posture import release_holds_on_incapacity
+
+        release_holds_on_incapacity(engine, actor, kwargs)
+        # Ending the current copy resumes the newest held copy. Keep using the
+        # engine path until that resume chain is exhausted.
+        while actor.concentration is not None:
+            engine._end_concentration(actor, "INCAPACITATED")
+        from . import concentration
+
+        concentration.end_all_held(engine, actor, "INCAPACITATED")
+
+
+# ---- folded from combat/ext/condition_ownership.py ----
+"""Shared exact-instance cleanup for next-damage, next-attack and Overstrain riders.
+
+These consumers refresh only their caster's conditions. Consumption removes the
+selected instance, preserving independent instances belonging to other casters.
+Events use the engine's ordinary CONDITION_REMOVED payload for replay.
+"""
+from typing import Any
+
+
+def remove_instance(engine: Any, target: Any, instance_id: str, source: str) -> None:
+    engine._remove_condition_instance(target, instance_id, source)
+
+
+def refresh_owned(engine: Any, target: Any, name: str, owner_id: str, source: str) -> None:
+    for iid, held in list(target.conditions.items()):
+        if held.condition_id == name and held.source_actor_id == owner_id:
+            remove_instance(engine, target, iid, source)

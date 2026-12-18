@@ -3,7 +3,25 @@
 Providers project only facts their observer is entitled to learn. Results never
 enter team observations, targeting, public events or the underlying actor roster.
 """
-from . import ext
+
+
+def reveal(ctx, row):
+    from .action_geometry import point
+    target = ctx.target
+    if target is None:
+        return
+    origin = point(ctx.engine, ctx.actor)
+    delta = [origin.x - target.position.x, origin.y - target.position.y, origin.z - target.position.z]
+    dx, dy, dz = [(value > 0) - (value < 0) for value in delta]
+    horizontal = ({-1: "north", 0: "", 1: "south"}[dy]
+                  + {-1: "west", 0: "", 1: "east"}[dx]) or "this space"
+    direction = horizontal + (" above" if dz > 0 else " below" if dz < 0 else "")
+    ctx.engine._remove_condition(target, "condition:typed.attack_direction", ctx.source)
+    ctx.engine._apply_condition(target, "condition:typed.attack_direction", ctx.source,
+        ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
+        data={"dx": dx, "dy": dy, "dz": dz,
+              "label": f"Last attack came from {direction}",
+              "reading": "You know the direction of that attack, not the attacker's hidden location."})
 
 
 def record_private(engine, observer, source, feature, kind, key, public, *, identity=None):
@@ -42,12 +60,13 @@ def private_records(engine, observer, feature, kind):
 
 
 def for_observer(engine, observer):
-    results = []
-    for rows in ext.run_strict('observer_information', engine, observer):
-        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
-            raise ValueError('observer_information must return a list of fact dictionaries')
-        results.extend(rows)
-    return results
+    from .object_interaction import findings
+    rows = findings(engine, observer)
+    if rows is None:
+        return []
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError('observer_information must return a list of fact dictionaries')
+    return list(rows)
 
 
 def creature_name(engine, observer, creature_id, fallback='The selected creature'):

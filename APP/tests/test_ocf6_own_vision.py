@@ -42,7 +42,7 @@ ALLY = FACTORY_ACTOR_PREFIX + "ocf6-ally"
 FOE = FACTORY_ACTOR_PREFIX + "ocf6-foe"
 
 
-def run_picker_gate(fixture: Path | None = None, require: bool = False) -> ElementTree.Element:
+def run_picker_gate(fixture: Path) -> ElementTree.Element:
     """Run the real Node fog gate and return its JUnit report.
 
     The fixture path goes through ``FOG_VIEW_FIXTURE``, not a positional argument: ``node --test``
@@ -53,13 +53,7 @@ def run_picker_gate(fixture: Path | None = None, require: bool = False) -> Eleme
 
     JUnit is the reporter to read rather than TAP, whose ``ok`` lines truncate long case names.
     """
-    environment = dict(os.environ)
-    environment.pop("FOG_VIEW_FIXTURE", None)
-    environment.pop("FOG_VIEW_FIXTURE_REQUIRED", None)
-    if fixture is not None:
-        environment["FOG_VIEW_FIXTURE"] = str(fixture)
-    if require:
-        environment["FOG_VIEW_FIXTURE_REQUIRED"] = "1"
+    environment = dict(os.environ, FOG_VIEW_FIXTURE=str(fixture), FOG_VIEW_FIXTURE_REQUIRED="1")
     # Run in one process: sandboxed Node 24 process isolation can report only the
     # file, omitting every named case even though the subprocess exits successfully.
     done = subprocess.run(["node", "--test", "--test-isolation=none", "--test-reporter=junit", str(PICKER_GATE)],
@@ -83,11 +77,6 @@ def assert_case_ran(report: ElementTree.Element, name: str) -> None:
         f"{name!r} was not reported by the node gate at all:\n{ElementTree.tostring(report)}")
     assert not list(cases[0]), (
         f"{name!r} was skipped or failed instead of run:\n{ElementTree.tostring(report)}")
-
-
-def test_fog_picker_runs_the_shipped_javascript():
-    """No browser and no canvas: `node --test` executes the real modules directly."""
-    run_picker_gate()
 
 
 @pytest.fixture(scope="module")
@@ -180,7 +169,7 @@ def test_the_table_hides_a_foe_the_game_master_drives(walled_yard, tmp_path):
         "fog_perception": state["fog_perception"],
         "battlefield": {key: state["presentation"]["battlefield"][key]
                         for key in ("width_squares", "height_squares")}}), encoding="utf-8")
-    assert_case_ran(run_picker_gate(fixture, require=True), REAL_FIGHT_CASE)
+    assert_case_ran(run_picker_gate(fixture), REAL_FIGHT_CASE)
 
 
 def test_the_game_master_view_asks_for_nothing_and_a_reload_keeps_the_answer(walled_yard):

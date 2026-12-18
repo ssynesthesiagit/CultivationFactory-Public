@@ -1,5 +1,4 @@
-"""Ask me reactions (owner 2026-09-26, step 16): "a mode where we have manual reactions, when a reaction can happen it
-stops and hands priority over to the player who then hits something to keep going if they dont use the reaction".
+"""Ask me reactions (step 16): a mode where manual reactions stop when a reaction can happen and hand priority over to the player, who then hits something to keep going if they don't use the reaction.
 
 A character whose reaction plan is Ask me, played by a person, gets asked (Use or Pass) at each reaction moment:
 combat/typed_reactions.py _consent goes through the engine's reaction decision (combat/gate4_engine.py), the

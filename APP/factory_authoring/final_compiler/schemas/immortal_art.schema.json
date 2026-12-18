@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "immortal_art.schema.json",
+  "title": "Immortal Art Record",
+  "type": "object",
+  "required": [
+    "immortal_art_id",
+    "name",
+    "dao_aspect",
+    "status",
+    "gained_at_cl",
+    "allocation_id",
+    "source_packet_ids",
+    "action_ids",
+    "limitations",
+    "evolution_state",
+    "acquisition_record",
+    "behavior_hooks",
+    "execution_summary"
+  ],
+  "properties": {
+    "immortal_art_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "dao_aspect": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gained_at_cl": {
+      "$ref": "common_defs.schema.json#/$defs/cl"
+    },
+    "source_packet_ids": {
+      "$ref": "common_defs.schema.json#/$defs/packetRefs"
+    },
+    "action_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common_defs.schema.json#/$defs/id"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evolution_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acquisition_record": {
+      "type": "string",
+      "minLength": 1
+    },
+    "behavior_hooks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "execution_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allocation_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    }
+  },
+  "additionalProperties": true
+}

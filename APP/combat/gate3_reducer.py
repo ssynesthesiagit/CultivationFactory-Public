@@ -20,7 +20,7 @@ from .gate2_runtime_models import (
     ZoneState,
 )
 from .gate3_models import Gate3ActorRuntimeControl, Gate3RuntimeControl, Gate3ZoneRuntimeControl
-from .target_knowledge import OBSERVATION_RECEIPT_KEYS
+from .target_knowledge import OBSERVATION_RECEIPT_KEYS, OBSERVATIONS_AFTER
 
 GATE3_CONTROL_KEY = "gate3_runtime_control_after"
 GATE3_CONDITION_KEY = "gate3_condition_after"  #gitleaks:allow -- event-field name, not a credential
@@ -564,7 +564,7 @@ class Gate3EventReducer:
             raise ValueError(f"unhandled event type: {typ}")
 
         state.event_sequence = event.sequence
-        for side, entries in p.get('observations_after', {}).items():
+        for side, entries in p.get(OBSERVATIONS_AFTER, {}).items():
             state.observations.setdefault(side, {}).update({aid: Position.model_validate(position)
                                                            for aid, position in entries.items()})
         control_doc = p.get(GATE3_CONTROL_KEY)

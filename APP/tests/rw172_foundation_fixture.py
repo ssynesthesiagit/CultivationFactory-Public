@@ -4,7 +4,7 @@ The real catalog is authenticated elsewhere; these tests exercise combat rather
 than the public export's deliberately scrambled catalog prose.
 """
 import pytest
-from non_sphere_authority import foundation_mechanics as fm
+from non_aspect_authority import foundation_mechanics as fm
 
 GOLDEN = 'ancient_desolate_sacred_body_v0_2C'
 TYRANT = 'heaven_tyrant_body_v0_2D'

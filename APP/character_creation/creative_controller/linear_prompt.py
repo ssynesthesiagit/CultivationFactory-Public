@@ -214,27 +214,27 @@ _DISPLAY_ID_FIELDS = (
     "method_id",
     "foundation_id",
     "background_id",
-    "sphere_id",
+    "aspect_id",
     "talent_id",
     "insight_id",
     "item_id",
     "origin_id",
 )
-_DISPLAY_FIELDS = ("name", "display_name", "sphere_name", "talent_name", "label", "title", "cue", "semantic_cue")
+_DISPLAY_FIELDS = ("name", "display_name", "aspect_name", "talent_name", "label", "title", "cue", "semantic_cue")
 _SLOT_LABELS = {
     "path_choice": "Path",
     "subpath_choice": "Subpath",
     "method_choice": "Method",
     "foundation_choice": "Foundation",
     "background_choice": "Background",
-    "background_sphere_choice": "Background Aspect",
+    "background_aspect_choice": "Background Aspect",
     "background_talent_choice": "Background Talent",
     "background_ability": "Background Ability",
     "origin_insight_choice": "Origin Insight",
-    "sphere_free_talent_pair": "Aspect/free-Talent pair",
-    "sphere_route": "Aspect route",
+    "aspect_free_talent_pair": "Aspect/free-Talent pair",
+    "aspect_route": "Aspect route",
     "ordinary_talent": "Ordinary Talent",
-    "sphere_priorities": "Aspect priority",
+    "aspect_priorities": "Aspect priority",
     "insight_priorities": "Insight priority",
     "insight_occurrence": "Insight occurrence",
     "asi_or_insight": "Ability Score Improvement or Cultivation Insight",
@@ -279,7 +279,7 @@ def _display_rows(value: Any) -> list[Any]:
     if isinstance(value, Mapping):
         if _display_id(value) is not None:
             return [value]
-        for key in ("options", "choices", "allowed_values", "values", "items", "ids", "spheres", "talents"):
+        for key in ("options", "choices", "allowed_values", "values", "items", "ids", "aspects", "talents"):
             if key in value:
                 return _display_rows(value[key])
         return [{"id": str(key), **(dict(row) if isinstance(row, Mapping) else {})} for key, row in value.items() if isinstance(key, str)]
@@ -307,7 +307,7 @@ def _display_catalog(request: Any, envelope: Any) -> dict[tuple[str, str], str]:
                     label = _display_text(row)
                     if label:
                         catalog.setdefault((slot_id, choice_id), label)
-        shortlist = source.get("ordinary_talent_shortlist_by_sphere")
+        shortlist = source.get("ordinary_talent_shortlist_by_aspect")
         if isinstance(shortlist, Mapping):
             for rows in shortlist.values():
                 for row in _display_rows(rows):
@@ -320,16 +320,16 @@ def _display_catalog(request: Any, envelope: Any) -> dict[tuple[str, str], str]:
             for background_id, background in linkage.items():
                 if not isinstance(background_id, str):
                     continue
-                for row in _display_rows(background.get("spheres") if isinstance(background, Mapping) else background):
+                for row in _display_rows(background.get("aspects") if isinstance(background, Mapping) else background):
                     choice_id = _display_id(row)
                     label = _display_text(row)
                     if choice_id and label:
-                        catalog.setdefault(("background_sphere_choice", choice_id), label)
+                        catalog.setdefault(("background_aspect_choice", choice_id), label)
                 if isinstance(background, Mapping):
-                    for sphere_id, sphere in background.items():
-                        if sphere_id in {"spheres", "sphere_ids", "allowed_spheres"} or not isinstance(sphere_id, str):
+                    for aspect_id, aspect in background.items():
+                        if aspect_id in {"aspects", "aspect_ids", "allowed_aspects"} or not isinstance(aspect_id, str):
                             continue
-                        for row in _display_rows(sphere.get("talents") if isinstance(sphere, Mapping) else sphere):
+                        for row in _display_rows(aspect.get("talents") if isinstance(aspect, Mapping) else aspect):
                             choice_id = _display_id(row)
                             label = _display_text(row)
                             if choice_id and label:
@@ -345,47 +345,47 @@ def _display_catalog(request: Any, envelope: Any) -> dict[tuple[str, str], str]:
             if not isinstance(pair_row, Mapping):
                 continue
             pair = pair_row.get("free_talent_pair") if isinstance(pair_row.get("free_talent_pair"), Mapping) else pair_row
-            sphere_id = pair.get("sphere_id") if isinstance(pair, Mapping) else None
+            aspect_id = pair.get("aspect_id") if isinstance(pair, Mapping) else None
             talent_id = pair.get("talent_id") if isinstance(pair, Mapping) else None
-            sphere_name = pair_row.get("sphere_name") if isinstance(pair_row.get("sphere_name"), str) else None
+            aspect_name = pair_row.get("aspect_name") if isinstance(pair_row.get("aspect_name"), str) else None
             talent_name = pair_row.get("talent_name") if isinstance(pair_row.get("talent_name"), str) else None
-            if isinstance(sphere_id, str) and sphere_name:
-                catalog.setdefault(("sphere_free_talent_pair", sphere_id), _short(sphere_name, 160))
+            if isinstance(aspect_id, str) and aspect_name:
+                catalog.setdefault(("aspect_free_talent_pair", aspect_id), _short(aspect_name, 160))
             if isinstance(talent_id, str) and talent_name:
-                catalog.setdefault(("sphere_free_talent_pair", talent_id), _short(talent_name, 160))
-            for choice_id, slot_id in ((sphere_id, "sphere_free_talent_pair"), (talent_id, "sphere_free_talent_pair")):
+                catalog.setdefault(("aspect_free_talent_pair", talent_id), _short(talent_name, 160))
+            for choice_id, slot_id in ((aspect_id, "aspect_free_talent_pair"), (talent_id, "aspect_free_talent_pair")):
                 if not isinstance(choice_id, str) or (slot_id, choice_id) in catalog:
                     continue
                 matching = next((label for (_source_slot, source_id), label in catalog.items() if source_id == choice_id), None)
                 if matching:
                     catalog.setdefault((slot_id, choice_id), matching)
-        for route in _display_rows(source.get("sphere_route_modules")):
+        for route in _display_rows(source.get("aspect_route_modules")):
             if not isinstance(route, Mapping):
                 continue
             route_id = route.get("route_id")
-            sphere_id = route.get("sphere_id")
-            sphere_name = route.get("sphere_name") if isinstance(route.get("sphere_name"), str) else None
-            sphere = route.get("sphere")
-            if sphere_name is None and isinstance(sphere, Mapping):
-                sphere_name = sphere.get("name") if isinstance(sphere.get("name"), str) else None
-            if isinstance(route_id, str) and sphere_name:
-                catalog.setdefault(("sphere_route", route_id), _short(sphere_name, 160))
-            if isinstance(sphere_id, str) and sphere_name:
-                catalog.setdefault(("sphere_free_talent_pair", sphere_id), _short(sphere_name, 160))
+            aspect_id = route.get("aspect_id")
+            aspect_name = route.get("aspect_name") if isinstance(route.get("aspect_name"), str) else None
+            aspect = route.get("aspect")
+            if aspect_name is None and isinstance(aspect, Mapping):
+                aspect_name = aspect.get("name") if isinstance(aspect.get("name"), str) else None
+            if isinstance(route_id, str) and aspect_name:
+                catalog.setdefault(("aspect_route", route_id), _short(aspect_name, 160))
+            if isinstance(aspect_id, str) and aspect_name:
+                catalog.setdefault(("aspect_free_talent_pair", aspect_id), _short(aspect_name, 160))
             assignments = route.get("ordinary_talent_ids_by_cl")
             if isinstance(assignments, Mapping):
                 for talent_id in assignments.values():
                     if isinstance(talent_id, str):
                         catalog.setdefault(("ordinary_talent", talent_id), "Ordinary Talent")
-        profiles = _map(source.get("sphere_comparability_index")).get("profiles")
+        profiles = _map(source.get("aspect_comparability_index")).get("profiles")
         for profile in _display_rows(profiles):
             if not isinstance(profile, Mapping):
                 continue
-            sphere_id = profile.get("sphere_id")
+            aspect_id = profile.get("aspect_id")
             label = _display_text(profile)
-            if isinstance(sphere_id, str) and label:
-                catalog.setdefault(("sphere_free_talent_pair", sphere_id), label)
-                catalog.setdefault(("sphere_route", sphere_id), label)
+            if isinstance(aspect_id, str) and label:
+                catalog.setdefault(("aspect_free_talent_pair", aspect_id), label)
+                catalog.setdefault(("aspect_route", aspect_id), label)
     for (slot_id, choice_id), label in tuple(catalog.items()):
         if slot_id == "insight_priorities":
             catalog.setdefault(("insight_occurrence", choice_id), label)
@@ -496,20 +496,20 @@ def _locked_ids(request: Any, envelope: Any) -> list[str]:
     for slot_id in sorted(locks):
         value = locks[slot_id]
         base_slot = str(slot_id).split(":", 1)[0]
-        if base_slot == "sphere_free_talent_pair":
+        if base_slot == "aspect_free_talent_pair":
             pair_rows = value.get("pairs") if isinstance(value, Mapping) else value
             pair_rows = pair_rows if isinstance(pair_rows, (list, tuple)) else [pair_rows]
             for pair in pair_rows:
                 if not isinstance(pair, Mapping):
                     continue
-                sphere_id = pair.get("sphere_id")
+                aspect_id = pair.get("aspect_id")
                 talent_id = pair.get("talent_id")
-                if isinstance(sphere_id, str) and isinstance(talent_id, str):
-                    sphere = _label_for(catalog, base_slot, sphere_id)
+                if isinstance(aspect_id, str) and isinstance(talent_id, str):
+                    aspect = _label_for(catalog, base_slot, aspect_id)
                     talent = _label_for(catalog, base_slot, talent_id)
-                    result.append(f"{_slot_label(str(slot_id))}: {sphere} + {talent}")
+                    result.append(f"{_slot_label(str(slot_id))}: {aspect} + {talent}")
             continue
-        if base_slot == "sphere_route" and isinstance(value, Mapping):
+        if base_slot == "aspect_route" and isinstance(value, Mapping):
             value = value.get("route_id", value.get("id"))
         elif base_slot == "ordinary_talent" and isinstance(value, Mapping):
             value = list(value.values())
@@ -623,19 +623,19 @@ def _committed_names(committed: Any, menu: StepMenu, request: Any, envelope: Any
                     result.append(f"{_slot_label(str(slot_id))}: {_label_for(catalog, str(slot_id), value)}")
     route_id = source.get("route_id")
     if isinstance(route_id, str) and route_id:
-        result.append(f"Aspect route: {_label_for(catalog, 'sphere_route', route_id)}")
+        result.append(f"Aspect route: {_label_for(catalog, 'aspect_route', route_id)}")
     pairs = source.get("pairs")
     if isinstance(pairs, (list, tuple)):
         for pair in pairs:
             if not isinstance(pair, Mapping):
                 continue
-            sphere_id = pair.get("sphere_id")
+            aspect_id = pair.get("aspect_id")
             talent_id = pair.get("talent_id")
-            if not isinstance(sphere_id, str) or not isinstance(talent_id, str):
+            if not isinstance(aspect_id, str) or not isinstance(talent_id, str):
                 continue
-            sphere = _label_for(catalog, "sphere_free_talent_pair", sphere_id)
-            talent = _label_for(catalog, "sphere_free_talent_pair", talent_id)
-            result.append(f"Aspect/free-Talent pair: {sphere} + {talent}")
+            aspect = _label_for(catalog, "aspect_free_talent_pair", aspect_id)
+            talent = _label_for(catalog, "aspect_free_talent_pair", talent_id)
+            result.append(f"Aspect/free-Talent pair: {aspect} + {talent}")
     ordinary = _map(source.get("ordinary_by_cl"))
     for cl, talent_id in sorted(ordinary.items(), key=lambda item: str(item[0])):
         if isinstance(talent_id, str):

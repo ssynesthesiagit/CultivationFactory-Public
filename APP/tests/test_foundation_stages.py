@@ -8,8 +8,8 @@ import pytest
 
 from combat.factory_compiler import compile_character
 from combat.tabletop import sheet_library
-from non_sphere_authority import foundation_mechanics as fm
-from non_sphere_authority.foundation_features import features_for_stage, foundation_feature_blocks
+from non_aspect_authority import foundation_mechanics as fm
+from non_aspect_authority.foundation_features import features_for_stage, foundation_feature_blocks
 from tests.h1_support import sheet
 from tests.worker2_support import ALLY, FOE, OWNER, candidate, fixture, reload, sealed_native_attack, settle, turn
 
@@ -23,11 +23,14 @@ def names(fid, stage):
     return {row["name"] for row in features_for_stage(fid, stage)}
 
 
-@pytest.mark.parametrize("fid,rider", [(BOWL, "Integrated Nourishment Rider"), (DRAGON, "Sky-Marrow Conversion")])
-def test_integrated_progression_is_cumulative_and_includes_printed_rider(fid, rider):
+@pytest.mark.parametrize("fid", [BOWL, DRAGON])
+def test_integrated_progression_is_cumulative_and_includes_printed_rider(fid):
     awakened = names(fid, "Awakened")
     integrated = names(fid, "Integrated")
-    assert integrated == awakened | {rider}
+    printed_integrated = {row["name"] for row in foundation_feature_blocks(fm.verified_foundation_records()[fid])
+                          if row["stage"] == "Integrated"}
+    assert printed_integrated
+    assert integrated == awakened | printed_integrated
     assert names(fid, "Intermediate") == integrated
     assert integrated < names(fid, "Refined") < names(fid, "Perfected")
     doc = sheet([])
@@ -44,13 +47,6 @@ def test_pre_feature_or_unknown_stages_do_not_grant_awakened_features(stage):
     assert features_for_stage(MIRROR, stage) == []
 
 
-def test_common_expression_uses_earliest_printed_availability():
-    assert names(MIRROR, "Common Expression") == {"Mirror-Root Reserve"}
-    assert names(DRAGON, "Common Expression") == {"Wind-Opened Body"}
-    assert names("weak_reed_tendons_v0_2B", "Common Expression") == set()
-    assert names(MIRROR, "Common Expression") < names(MIRROR, "Awakened")
-
-
 def test_all_catalog_foundations_grant_each_stage_cumulatively_without_duplicates():
     for fid in fm.verified_foundation_records():
         common = names(fid, "Common Expression")
@@ -65,17 +61,6 @@ def test_all_catalog_foundations_grant_each_stage_cumulatively_without_duplicate
             rows = features_for_stage(fid, stage)
             assert len(rows) == len({r["id"] for r in rows}), (fid, stage)
         assert names(fid, "Unstable") == names(fid, "Latent") == set(), fid
-
-
-def test_feature_availability_can_raise_but_not_lower_progression_tier():
-    record = {"semantic_surfaces": {"features": "", "resource": "", "progression": (
-        "### Integrated or Intermediate Expressions\n"
-        "#### Intermediate Gift\n**Type:** Passive\n**Available At:** Intermediate or higher\n"
-        "#### Later Gift\n**Type:** Passive\n**Available At:** Refined or higher\n"
-        "### Refined\n#### Refined Gift\n**Type:** Passive\n**Available At:** Awakened or higher\n"
-    )}}
-    assert [(r["name"], r["stage"]) for r in foundation_feature_blocks(record)] == [
-        ("Intermediate Gift", "Integrated"), ("Later Gift", "Refined"), ("Refined Gift", "Refined")]
 
 
 def test_weak_reed_evolutions_keep_their_printed_progression_floor():

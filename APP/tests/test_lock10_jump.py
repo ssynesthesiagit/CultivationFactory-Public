@@ -1,8 +1,12 @@
 """High jumps use Strength, running starts, movement payment and native falls."""
 from combat import flight
-from combat.gate2_runtime_models import Position
+from combat.gate2_runtime_models import ActionIntent, Position
 from tests.h1_support import ME, duel
-from tests.test_lock10_flight_movement import request
+
+
+def request(candidate):
+    return ActionIntent(intent_id="test:flight", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+        state_version=candidate.state_version, actor_id=candidate.actor_id, destination=candidate.destination)
 
 
 def test_standing_high_jump_pays_and_lands_upright_without_damage():
@@ -53,7 +57,7 @@ def test_walk_on_finite_platform_can_step_off_but_cannot_walk_across_air():
     a = e.state.actors[ME]
     a.position = Position(x=0, y=0, z=2)
     e.grid.blocked.update({(0,0), (1,0)})
-    e.grid.terrain_spans['BLOCKED'].update({(0,0): [(0,10)], (1,0): [(0,10)]})
+    e.grid.terrain_spans.setdefault('BLOCKED', {}).update({(0,0): [(0,10)], (1,0): [(0,10)]})
     e.grid.finite_heights = True
     routes = flight.reachable(e, a)
     assert Position(x=1,y=0,z=2) in routes

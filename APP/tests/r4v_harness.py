@@ -9,7 +9,6 @@ from security.integrity import FileIntegrityKeyProvider
 
 ENV_KEY_HEX = "TIANXIA_R4V_TEST_INTEGRITY_KEY_HEX"  #gitleaks:allow -- environment variable name only
 ENV_KEY_ID = "TIANXIA_R4V_TEST_INTEGRITY_KEY_ID"
-EXPECTED_FACTORY_SHA256 = "4daf167cf634f27efef4dd2f1c8700bb4b7037cc6234c32be1af90aea5916385"
 
 
 def expected_key_id(key: bytes) -> str:

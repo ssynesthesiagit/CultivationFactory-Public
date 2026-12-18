@@ -1,14 +1,14 @@
 """The built-in AI leaves alone what would change nothing (fight audit 2026-09-29: it recast what was still up with every
 spare Bonus Action) and walks a summon toward an enemy it cannot reach rather than end its turn where it stands -- but not
 into a zone that would hurt it with nothing to strike at, and not into a Dash that opens no way; a player's menu keeps every
-choice (combat/ext/ai_restraint.py, combat/gate4_context.py for_ai; combat/zones.py hazard_test)."""
+choice (combat/ext/ai_tactics.py, combat/gate4_context.py for_ai; combat/zones.py hazard_test)."""
 
 from pathlib import Path
 
 import pytest
 
 from combat import summons, zones
-from combat.ext import ai_restraint
+from combat import ai_tactics
 from tests.h1_support import FOE as H1_FOE
 from combat.gate2_runtime_models import CandidateKind, Position, ZoneState
 from combat.gate4_context import build_decision_context
@@ -19,7 +19,7 @@ from tests.test_summons import OWNER, _engine as summon_engine, _turn_of, _use
 
 ROOT = Path(__file__).resolve().parents[1]
 STAY = {CandidateKind.END_TURN, CandidateKind.HOLD_POSITION}
-CORPSE_SERVANT = ("TAL_DEATH_CORPSE_SERVANT", "corpse_servant")
+CORPSE_SERVANT = ("tianxia.talent.death.corpse_servant_corpse_command", "corpse_servant")
 PAINTED_FORMATION = ("tianxia.talent.ink.ten_thousand_illustrated_soldiers", "painted_formation")
 
 
@@ -36,9 +36,9 @@ def _darkness(engine):
 def test_the_ai_does_not_cast_a_concentration_technique_it_still_holds():
     engine = _fight(_sheet([*DARK]))
     me, darkness = engine.state.actors[ME], _darkness(engine)
-    assert ai_restraint.restraint(engine, me, Candidate(darkness.source_definition_id), darkness) is None
+    assert ai_tactics.restraint(engine, me, Candidate(darkness.source_definition_id), darkness) is None
     engine._start_concentration(me, darkness.source_definition_id)
-    assert ai_restraint.restraint(engine, me, Candidate(darkness.source_definition_id), darkness) is False
+    assert ai_tactics.restraint(engine, me, Candidate(darkness.source_definition_id), darkness) is False
 
 
 def test_the_ai_keeps_its_own_weapon_rather_than_grab_an_improvised_one():
@@ -47,8 +47,8 @@ def test_the_ai_keeps_its_own_weapon_rather_than_grab_an_improvised_one():
     grab = next((a for a in engine.action_catalog.values() if a.owner_id == ME and a.source_definition_id.endswith(".improvised.grab")), None)
     if grab is None:
         return
-    has_weapon = ai_restraint._has_own_attack(engine, me)
-    assert ai_restraint.restraint(engine, me, Candidate(grab.source_definition_id), grab) is (not has_weapon)
+    has_weapon = ai_tactics._has_own_attack(engine, me)
+    assert ai_tactics.restraint(engine, me, Candidate(grab.source_definition_id), grab) is (not has_weapon)
 
 
 def test_a_disarmed_fighter_with_only_the_basic_unarmed_strike_still_grabs_an_improvised_weapon():
@@ -57,7 +57,7 @@ def test_a_disarmed_fighter_with_only_the_basic_unarmed_strike_still_grabs_an_im
     from tests.test_auto_docket import SHEET as DOCKET_SHEET
 
     def disarmed_grab(features):
-        sheet = {**DOCKET_SHEET, "equipment": [], "spheres_and_talents": {"sphere_record_ids": [], "learned_talent_record_ids": []},
+        sheet = {**DOCKET_SHEET, "equipment": [], "aspects_and_talents": {"aspect_record_ids": [], "learned_talent_record_ids": []},
                  "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"], "path_feature_record_ids": features}}
         engine = _fight(sheet, foe_at=(4, 6))
         me = engine.state.actors[ME]
@@ -67,26 +67,26 @@ def test_a_disarmed_fighter_with_only_the_basic_unarmed_strike_still_grabs_an_im
 
     engine, me, grab = disarmed_grab([])
     assert any(a.owner_id == ME and a.source_definition_id.endswith(".natural.unarmed_strike") for a in engine.action_catalog.values())
-    assert ai_restraint.restraint(engine, me, Candidate(grab.source_definition_id), grab) is True
+    assert ai_tactics.restraint(engine, me, Candidate(grab.source_definition_id), grab) is True
     engine, me, grab = disarmed_grab(["tianxia.path.body_refining.feature.iron_fist"])  # a natural weapon keeps it armed
-    assert ai_restraint.restraint(engine, me, Candidate(grab.source_definition_id), grab) is False
+    assert ai_tactics.restraint(engine, me, Candidate(grab.source_definition_id), grab) is False
 
 
 def test_a_commanded_summon_walks_in_rather_than_dodge_out_of_reach():
     from tests.test_summons import OWNER, _engine as summon_engine
 
-    engine = summon_engine(["TAL_DEATH_CORPSE_SERVANT"])  # the foe stands 45 feet off
+    engine = summon_engine(["tianxia.talent.death.corpse_servant_corpse_command"])  # the foe stands 45 feet off
     servant = next(a for a in engine.state.actors.values() if (a.summon or {}).get("group") == "corpse_servant")
     servant.summon["commanded"], servant.movement_remaining_ft = True, 30
     dodge = Candidate("system:combat.dodge")
-    assert ai_restraint.restraint(engine, servant, dodge, None) is False
+    assert ai_tactics.restraint(engine, servant, dodge, None) is False
     servant.summon["commanded"] = False  # an uncommanded one Dodges by itself anyway
-    assert ai_restraint.restraint(engine, servant, dodge, None) is None
-    assert ai_restraint.restraint(engine, servant, Candidate("system:combat.disengage"), None) is None
+    assert ai_tactics.restraint(engine, servant, dodge, None) is None
+    assert ai_tactics.restraint(engine, servant, Candidate("system:combat.disengage"), None) is None
     servant.summon["commanded"] = True
-    assert ai_restraint.restraint(engine, servant, Candidate("system:combat.disengage"), None) is False
+    assert ai_tactics.restraint(engine, servant, Candidate("system:combat.disengage"), None) is False
     servant.summon["commanded"], servant.movement_remaining_ft = True, 0
-    assert ai_restraint.restraint(engine, servant, dodge, None) is None and OWNER
+    assert ai_tactics.restraint(engine, servant, dodge, None) is None and OWNER
 
 
 def test_a_self_buff_with_a_retaliation_is_still_a_self_buff():
@@ -94,9 +94,9 @@ def test_a_self_buff_with_a_retaliation_is_still_a_self_buff():
         target_kind = "SELF"
         parameters = {"typed": {"effects": [{"type": "temp_hp", "applies_to": "self"}, {"type": "damage", "applies_to": "attacker"},
                                             {"type": "extra_damage", "applies_to": "self"}]}}
-    assert ai_restraint._self_only(Action())
+    assert ai_tactics._self_only(Action())
     Action.parameters = {"typed": {"effects": [{"type": "attack"}]}}
-    assert not ai_restraint._self_only(Action())
+    assert not ai_tactics._self_only(Action())
 
 
 # ------------------------------------------------------------------------------------------------ summons close in
@@ -208,7 +208,7 @@ def test_a_summon_is_left_alone_when_it_is_not_walking_in():
     listed = engine.legal_candidates()
     end, hold = (next(c for c in listed if c.kind == kind) for kind in (CandidateKind.END_TURN, CandidateKind.HOLD_POSITION))
     back = next(c for c in listed if c.kind == CandidateKind.MOVE and not _nearer(engine, servant, foe, c))
-    verdicts = lambda: [ai_restraint.restraint(engine, servant, c, None) for c in (end, hold, back)]  # noqa: E731
+    verdicts = lambda: [ai_tactics.restraint(engine, servant, c, None) for c in (end, hold, back)]  # noqa: E731
     assert verdicts() == [False, False, False]
     servant.summon["commanded"] = False  # an uncommanded one Dodges and its turn passes by itself
     assert verdicts() == [None, None, None]
@@ -222,10 +222,10 @@ def test_a_summon_is_left_alone_when_it_is_not_walking_in():
 
 
 def test_a_summon_with_no_attack_and_a_character_are_left_alone():
-    engine = summon_engine(["TAL_DEATH_GHOST_LANTERN"])
+    engine = summon_engine(["tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern"])
     lantern = summons.owned_by(engine, OWNER, "ghost_lantern")[0]
     _turn_of(engine, OWNER)
-    _use(engine, OWNER, ".TAL_DEATH_GHOST_LANTERN")  # it arrives by an Action
+    _use(engine, OWNER, ".tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern")  # it arrives by an Action
     _turn_of(engine, OWNER)
     _use(engine, OWNER, ".command.ghost_lantern")
     engine.end_turn()
@@ -242,7 +242,7 @@ def test_a_summon_with_no_attack_and_a_character_are_left_alone():
 def _beast_turn(beast="wolf", at=None, foe_at=(19, 6), hp=1.0):
     """A tamed beast, which needs no command, at the start of its own turn with its whole Speed; by default beside the one
     enemy (its attack reaches 5 feet), at ``hp`` of its Hit Points."""
-    engine = summon_engine(["TAL_BEASTMASTERY_BEAST_TAMER"], beasts=[beast])
+    engine = summon_engine(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive"], beasts=[beast])
     creature = summons.owned_by(engine, OWNER)[0]
     _turn_of(engine, OWNER)
     engine.end_turn()
@@ -285,9 +285,9 @@ def test_a_summon_with_an_attack_to_make_is_offered_it_and_nothing_in_its_place(
     assert [c.candidate_id for c in ai] == [c.candidate_id for c in _strikes(engine, mine)]  # no step, Dodge, Disengage, Dash, end, Hold
 
     left_out = [c for c in mine if c not in _strikes(engine, mine)]
-    assert [ai_restraint.restraint(engine, servant, c, None) for c in left_out] == [False] * len(left_out)
+    assert [ai_tactics.restraint(engine, servant, c, None) for c in left_out] == [False] * len(left_out)
     servant.summon["commanded"] = False  # one that is not acting is left to the engine (its turn passes by itself)
-    assert {ai_restraint.restraint(engine, servant, c, None) for c in left_out} == {None}
+    assert {ai_tactics.restraint(engine, servant, c, None) for c in left_out} == {None}
     servant.summon["commanded"] = True
 
     servant.action_available = False  # it has struck: it may step, end its turn or Hold (the menu is worked out anew)
@@ -330,10 +330,10 @@ def test_a_summon_with_nothing_to_strike_at_is_left_alone():
     ai = _menu(engine, servant)
     assert not _strikes(engine, ai) and STAY <= _kinds(ai) and _moves(ai) and _dash(ai)
 
-    engine = summon_engine(["TAL_DEATH_GHOST_LANTERN"])  # a lantern has nothing to fight with
+    engine = summon_engine(["tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern"])  # a lantern has nothing to fight with
     lantern = summons.owned_by(engine, OWNER, "ghost_lantern")[0]
     _turn_of(engine, OWNER)
-    _use(engine, OWNER, ".TAL_DEATH_GHOST_LANTERN")
+    _use(engine, OWNER, ".tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern")
     _turn_of(engine, OWNER)
     _use(engine, OWNER, ".command.ghost_lantern")
     engine.end_turn()
@@ -359,7 +359,7 @@ def test_a_summon_is_never_left_without_a_choice(monkeypatch):
 
 
 def test_an_attack_this_plug_in_drops_does_not_take_the_rest_of_the_menu_with_it(monkeypatch):
-    """Nor one that ai_restraint itself leaves off (a Concentration technique the summon still holds): it is not an attack
+    """Nor one that the restraint rule itself leaves off (a Concentration technique the summon still holds): it is not an attack
     it would make, so a step or a Dodge stays open rather than leave the AI nothing."""
     engine, (servant, *_), _ = _summon_turn(at=(18, 6))
     strike = next(a for a in engine.action_catalog.values() if a.owner_id == servant.entity_id and a.source_definition_id.endswith(".attack0"))
@@ -384,9 +384,9 @@ def test_a_summon_is_not_offered_a_step_into_a_zone_that_would_hurt_it():
     assert steps and all(c.destination.x < 6 and _nearer(engine, servant, foe, c) for c in steps)
     assert not _kinds(ai) & STAY and _dash(ai)  # safe steps toward the enemy remain, so it does not stand; a Dash adds more
     into = next(c for c in engine.legal_candidates() if c.kind == CandidateKind.MOVE and c.destination.x == 6)
-    assert ai_restraint.restraint(engine, servant, into, None) is False
+    assert ai_tactics.restraint(engine, servant, into, None) is False
     servant.summon["commanded"] = False  # one that is not acting is left to the engine
-    assert ai_restraint.restraint(engine, servant, into, None) is None
+    assert ai_tactics.restraint(engine, servant, into, None) is None
 
 
 def test_a_summon_at_the_edge_of_a_hurting_zone_holds_rather_than_walk_in_or_dash():

@@ -22,7 +22,7 @@ def _feature_pick(view, sub_id):
     return {b["feature_id"]: b["options"][0]["id"] for b in row.get("build_choices") or []}
 
 
-def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=False):
+def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=False, key_ability="INT"):
     base = choices(view, index)
     tmpl = view["level_up"]["add_templates"][path_id]
     sub = next(r for g in tmpl["subpaths"] for r in g["options"] if not r["requires_confirmation"])
@@ -30,7 +30,9 @@ def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=Fal
     feature_choices.update({b["feature_id"]: b["options"][0]["id"] for b in tmpl.get("feature_choices") or []})
     payload = {**base, "subpaths": {**base["subpaths"], path_id: sub["id"]},
                "feature_choices": {**base["feature_choices"], **feature_choices},
-               "add_path_id": path_id, "add_access": access, "add_source_id": source, "access_confirmed": confirmed}
+               "add_path_id": path_id, "add_access": access, "add_source_id": source, "access_confirmed": confirmed,
+               # An added Path records its permanent key ability (02_character_creation.md:46); these tests add Qi with INT.
+               "add_key_ability": key_ability}
     if view["level_up"]["advancement_choice"]:
         payload.update(advancement="ability", changes={"CON": 2})
     return payload
@@ -69,7 +71,7 @@ def test_add_qi_at_cl5_grants_both_paths_and_asks_qi_choices(tmp_path):
     for feature in qi_auth["progression_by_cl"]["1"]["feature_record_ids"]:
         assert feature in cold["path_and_subpath"]["path_feature_record_ids"]
     # One CL: the add gives no extra level talent, ASI, or Insight beyond CL5's own.
-    assert len([r for r in cold["spheres_and_talents"]["learned_talent_record_ids"]]) == 4
+    assert len([r for r in cold["aspects_and_talents"]["learned_talent_record_ids"]]) == 4
 
 
 def test_later_level_up_advances_both_paths(tmp_path):

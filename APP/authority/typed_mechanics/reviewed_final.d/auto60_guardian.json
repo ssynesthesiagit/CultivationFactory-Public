@@ -1,0 +1,78 @@
+{
+ "mechanics": {
+  "tianxia.talent.guardian.one_body_before_heaven": {
+   "effects": [
+    {
+     "type": "redirect_damage_to_self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:127",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "One creature, area effect, Domain, or environmental calamity would damage one or more allies within 60 feet",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "text:once per week",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "47e5cd3482351e8ed9f9b43fe083f7c88db39ae172a60964067a5cfe68a72c8d"
+  },
+  "TAL_GUARDIAN_MAGEGUARD": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "concentration",
+      "next": false,
+      "preview": {
+       "kind": "save",
+       "group": "saving throws made to maintain concentration"
+      },
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws made to maintain Concentration",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:73",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "text_sha256": "c0e5a88b75c5d4ae5bf8494900d7dd41a4401c8eb9665ec623e6c55d0b3f1623",
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gm_character_view_model.schema.json",
+  "title": "HF05ZUI-R2K view model",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "identity",
+    "core_stats",
+    "leveling_ledger",
+    "background_origin",
+    "aspects_talents",
+    "actions",
+    "composites",
+    "forged_techniques",
+    "preserved_forged_expressions",
+    "emergency_technique_seeds",
+    "martial_manuals",
+    "foundation",
+    "method",
+    "dao_i_ching",
+    "equipment_resources_states",
+    "diagnostics",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "Tianxia_GM_Character_View_Model_v2"
+    },
+    "identity": {
+      "type": "object"
+    },
+    "core_stats": {
+      "type": "object"
+    },
+    "leveling_ledger": {
+      "type": "array"
+    },
+    "background_origin": {
+      "type": "object"
+    },
+    "aspects_talents": {
+      "type": "object"
+    },
+    "actions": {
+      "type": "array"
+    },
+    "composites": {
+      "type": "array"
+    },
+    "forged_techniques": {
+      "type": "array"
+    },
+    "emergency_technique_seeds": {
+      "type": "array"
+    },
+    "martial_manuals": {
+      "type": "array"
+    },
+    "foundation": {
+      "type": "object"
+    },
+    "method": {
+      "type": "object"
+    },
+    "dao_i_ching": {
+      "type": "object"
+    },
+    "equipment_resources_states": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "array"
+    },
+    "validation": {
+      "type": "object"
+    },
+    "preserved_forged_expressions": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

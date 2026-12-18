@@ -1,0 +1,68 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.sigil_scribe.feature.breathing_sigil": {
+   "text_sha256": "9be220101ab9a6c4d5747c26a93b43e34149623686634a12a219545bcdf04e4c",
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 5
+     },
+     {
+      "resource": "text",
+      "text": "rare inscription materials worth 50 GT"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7781",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "resistance"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "poison",
+      "psychic"
+     ],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7781",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "immunity"
+    }
+   ],
+   "activation": {
+    "economy": "ritual",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

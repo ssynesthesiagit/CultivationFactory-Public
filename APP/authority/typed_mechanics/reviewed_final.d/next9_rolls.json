@@ -1,0 +1,68 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "NEXT9: journey after-roll window.",
+ "mechanics": {
+  "tianxia.talent.beauty.social_perception_craft#softened_heart": {
+   "text_sha256": "7490e9275f193492433d97d015dd0c8775b8ef652599ceaf9a99f0f8ba866e3f",
+   "effects": [
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:85",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "attack_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 6,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:85",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you make a Charisma check to de-escalate hostility, ask for mercy, request a pause in violence, negotiate surrender, or prevent cruelty",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -8,13 +8,14 @@ from typing import Any
 
 from . import fight_stream
 from .canonical import canonical_bytes, canonical_sha256
+from .control_flow import ControllerPause
 from .diagnostics import ActionRefused
 from .gate2_runtime_models import ActionIntent, CombatEvent, RollRecord
-from .gate3_models import Gate3CommitPayload, Gate3PreparePayload
+from .gate3_models import JOURNAL_SCHEMA, Gate3CommitPayload, Gate3PreparePayload
 from .gate3_storage import (
     Gate3Persistence, Gate3MatchStore, PersistentMatchSession,
     LocalMatchWriterLock,
-    _typed_record_payload,
+    _truncate_trailing_record, _typed_record_payload,
 )
 from .gate4_adapters import ManualControllerAdapter
 from .gate4_context import build_reaction_context
@@ -22,7 +23,6 @@ from .gate4_controller import LocalDeterministicController
 from .gate4_engine import Gate4ControllerEngine, ReactionProvider
 from .gate4_models import ControllerChoice, DecisionRecord
 from .gate4_policy import PolicyLibrary
-from .portable_runtime_authority import RUNTIME_AUTHORITY_FILE
 from .saved_fight_format import UnsupportedSavedFight
 
 
@@ -207,9 +207,72 @@ class Gate4PersistentSession:
             # rollback, hashes and crash recovery as ordinary single intents.
             self.mechanical.execute_intent(intent, failure_injector=failure_injector,
                                            settings_binding=settings_binding, on_commit=self._notify_commit)
-        except Exception as exc:
+        except (Exception, ControllerPause) as exc:
             # If no mechanical PREPARE survived, close the controller-only record.
             records, _ = self.store.scan_journal(recover_trailing_partial=False)
+            if isinstance(exc, ControllerPause):
+                # An in-process pause (a manual reaction checkpoint on the live
+                # engine) never accepted the intent, so its prepared transaction
+                # must leave no journal trace: a reload cannot complete it with
+                # controller-chosen reactions, and resubmitting the same action
+                # with the answer is the expected retry. That retry recomputes
+                # the same transaction id (the rollback restored state_version
+                # and the executed intent carries no reaction decisions), so
+                # closing this attempt with an ABORT would make journal
+                # validation reject the retry's PREPARE as a duplicate and the
+                # fight would stop loading. The PREPARE was flushed but never
+                # fsynced (only a COMMIT is the durability boundary), so drop
+                # it -- and this attempt's CONTROLLER_PREPARE -- instead. A
+                # crash takes no exception path and still leaves the
+                # recoverable PREPARE.
+                if records and records[-1].get("transaction_id") == transaction_id and records[-1]["record_type"] == "PREPARE":
+                    prepare_record = records[-1]
+                    if _truncate_trailing_record(
+                            self.store.journal_path,
+                            transaction_id=transaction_id, record_type="PREPARE",
+                            record_sequence=prepare_record["record_sequence"]):
+                        self.mechanical._records = records[:-1]
+                        if _truncate_trailing_record(
+                                self.controller_journal_path,
+                                transaction_id=transaction_id, record_type="CONTROLLER_PREPARE",
+                                record_sequence=self._controller_record_sequence):
+                            self._controller_record_sequence -= 1
+                        else:
+                            self._append_controller_record({
+                                "record_type": "CONTROLLER_ABORT",
+                                "transaction_id": transaction_id,
+                                "diagnostic": {"type": type(exc).__name__, "message": str(exc)},
+                            })
+                    else:
+                        # The journal tail is not the PREPARE this attempt wrote
+                        # (not reachable in-process: the play's PREPARE is
+                        # flushed whole before the pause). Close the transaction
+                        # as aborted rather than truncate anything unverified.
+                        abort_record = self.store.append_record({
+                            "schema": JOURNAL_SCHEMA,
+                            "record_type": "ABORT",
+                            "record_sequence": prepare_record["record_sequence"] + 1,
+                            "previous_record_sha256": prepare_record["record_sha256"],
+                            "transaction_id": transaction_id,
+                            "intent": prepare_record["intent"],
+                            "unchanged_state_sha256": prepare_record["pre_state_sha256"],
+                            "diagnostic": {
+                                "code": type(exc).__name__,
+                                "severity": "ERROR",
+                                "explanation": str(exc),
+                                "phase": "PERSISTENCE",
+                                "subsystem": "GATE3",
+                                "recommended_action": "Inspect the exact diagnostic and retry only after the cause is corrected.",
+                                "recovery": "STOP",
+                                "details": {},
+                            },
+                        })
+                        self.mechanical._records = [*self.mechanical._records, abort_record]
+                        self._append_controller_record({
+                            "record_type": "CONTROLLER_ABORT",
+                            "transaction_id": transaction_id,
+                            "diagnostic": {"type": type(exc).__name__, "message": str(exc)},
+                        })
             if ((settings_binding is not None or isinstance(exc, ActionRefused))
                     and records and records[-1].get("transaction_id") == transaction_id):
                 if records[-1]["record_type"] in {"COMMIT", "ABORT"}:
@@ -271,6 +334,8 @@ class Gate4PersistentSession:
 
 
 class Gate4Persistence(Gate3Persistence):
+    engine_type = Gate4ControllerEngine
+
     def __init__(self, source_root: Path, userdata_root: Path, *,
                  policy_library=None, engine_inputs=None, recover_choice=None):
         """Optional application execution inputs for exact crash recovery.
@@ -286,14 +351,26 @@ class Gate4Persistence(Gate3Persistence):
         self.engine_inputs = engine_inputs
         self.recover_choice = recover_choice
         self.local_controller = LocalDeterministicController()
+        # Set only for the duration of Gate4Persistence.load_match: that load
+        # constructs the engine right after the lock/genesis check, and the
+        # constructor path validates the same saved engine inputs, so the
+        # check may defer its duplicate bundle/arena/runtime validation there.
+        self._defer_engine_input_validation = False
         self._recovery_provider_enabled = False
         self._recovery_reaction_records: list[dict[str, Any]] = []
 
     def _upgrade_engine(self, engine) -> Gate4ControllerEngine:
-        upgraded = Gate4ControllerEngine(
+        # Engine events/rolls are already validated models; copy them directly
+        # instead of a JSON dump -> validate round-trip. Dict rows (never from
+        # a live engine) still validate at this boundary. The boundary is
+        # restored through from_boundary, so no throwaway genesis runs.
+        upgraded = Gate4ControllerEngine.from_boundary(
             self.source_root,
-            match_seed=engine.state.match_seed,
-            maximum_rounds=engine.state.maximum_rounds,
+            engine.state,
+            [e.model_copy(deep=True) if isinstance(e, CombatEvent) else CombatEvent.model_validate(e) for e in engine.events],
+            [r.model_copy(deep=True) if isinstance(r, RollRecord) else RollRecord.model_validate(r) for r in engine.rolls],
+            commanded_cui_this_turn=bool(engine._commanded_cui_this_turn),
+            take_state=False,
             runtime_authority=(
                 engine.runtime_authority.model_dump(mode="json", by_alias=True)
                 if getattr(engine, "runtime_authority", None) is not None else None
@@ -301,57 +378,35 @@ class Gate4Persistence(Gate3Persistence):
             typed_bundles=tuple(getattr(engine, "typed_bundle_documents", ()) or ()),
             battlefield=getattr(engine, "battlefield_document", None),
         )
-        upgraded.state = engine.state.model_copy(deep=True)
-        upgraded.events = [CombatEvent.model_validate(e.model_dump(mode="json") if hasattr(e, "model_dump") else e) for e in engine.events]
-        from .terrain_occlusion import saved_policy
-        upgraded.grid.bind_occluder_policy(saved_policy(upgraded.events))
-        upgraded.rolls = [RollRecord.model_validate(r.model_dump(mode="json") if hasattr(r, "model_dump") else r) for r in engine.rolls]
-        upgraded.roller.counter = engine.state.roll_counter
         upgraded._transaction_id = None
-        upgraded._transaction_result_version = engine.state.state_version
         upgraded._active_intent_id = "system:gate4"
         upgraded._active_intent = None
-        upgraded._commanded_cui_this_turn = bool(engine._commanded_cui_this_turn)
         return upgraded
+
+    def _load_lock_genesis(self, store, *, defer_engine_inputs: bool = False):
+        # Outside a Gate4 load (verify, replay, history, the settings probe)
+        # no engine constructor follows, so those callers keep the full
+        # pre-validation. During load_match the engine constructor below
+        # validates the same bundles/arena/runtime authority before any
+        # recovery write, so the lock check defers its duplicate load.
+        if getattr(self, "_defer_engine_input_validation", False):
+            defer_engine_inputs = True
+        return super()._load_lock_genesis(store, defer_engine_inputs=defer_engine_inputs)
 
     def _engine_from_loaded(self, state, events, rolls, *, commanded_cui_this_turn, parsed_inputs=None):
         """Hydrate a boundary; optionally reuse JSON inputs parsed by a reader.
 
+        The Gate 3 implementation restores the boundary through
+        ``engine_type.from_boundary`` (this class's Gate 4 engine), so no
+        throwaway genesis runs and the replay-owned state is taken as-is.
         Engine construction still validates every supplied bundle, arena and
-        runtime authority. Default transaction/recovery loads keep their earlier
-        validation pass; read-only snapshots avoid parsing/validating them twice.
+        runtime authority; this is the one validation pass on the load path
+        (the lock/genesis check defers to it during load_match); read-only
+        snapshots pass parsed_inputs to avoid parsing them here at all.
         """
-        if parsed_inputs is None:
-            directory = Gate3MatchStore(self.userdata_root, state.match_id).match_dir
-            runtime_path = directory / RUNTIME_AUTHORITY_FILE
-            runtime_authority = json.loads(runtime_path.read_text(encoding="utf-8")) if runtime_path.is_file() else None
-            from .gate3_storage import load_arena, load_typed_bundles
-            typed_bundles = load_typed_bundles(directory)
-            battlefield = load_arena(directory)
-        else:
-            runtime_authority = parsed_inputs['runtime_authority']
-            typed_bundles = parsed_inputs['typed_bundles']
-            battlefield = parsed_inputs['battlefield']
-
-        engine = Gate4ControllerEngine(
-            self.source_root,
-            match_seed=state.match_seed,
-            maximum_rounds=state.maximum_rounds,
-            runtime_authority=runtime_authority,
-            typed_bundles=typed_bundles,
-            battlefield=battlefield,
+        engine = super()._engine_from_loaded(
+            state, events, rolls, commanded_cui_this_turn=commanded_cui_this_turn, parsed_inputs=parsed_inputs,
         )
-        engine.state = state.model_copy(deep=True)
-        engine.events = [CombatEvent.model_validate(event) for event in events]
-        from .terrain_occlusion import saved_policy
-        engine.grid.bind_occluder_policy(saved_policy(engine.events))
-        engine.rolls = [RollRecord.model_validate(roll) for roll in rolls]
-        engine.roller.counter = state.roll_counter
-        engine._transaction_id = None
-        engine._transaction_result_version = state.state_version
-        engine._active_intent_id = "system:resume"
-        engine._active_intent = None
-        engine._commanded_cui_this_turn = commanded_cui_this_turn
         if self.engine_inputs is not None:
             self.engine_inputs(engine)
         if self._recovery_provider_enabled:
@@ -436,7 +491,9 @@ class Gate4Persistence(Gate3Persistence):
             controller_appends.append({
                 "schema": CONTROLLER_JOURNAL_SCHEMA,
                 "record_type": "CONTROLLER_" + commit_record["record_type"],
-                "record_sequence": len(_read_jsonl(store.match_dir / "ControllerJournal.ndjson")) + 1,
+                # controller_rows was read above and nothing appends to the
+                # controller journal between that read and this queued record.
+                "record_sequence": len(controller_rows) + 1,
                 "transaction_id": prepare.transaction_id,
                 "reaction_decision_records": ([] if result["code"] == "MATCH_RECOVERY_PREPARED_TRANSACTION_REFUSED"
                                               else self._recovery_reaction_records),
@@ -465,12 +522,11 @@ class Gate4Persistence(Gate3Persistence):
             runtime_authority=runtime_authority, source_package=source_package,
             typed_bundles=typed_bundles, battlefield=battlefield,
         )
-        base.engine = self._upgrade_engine(base.engine)
         return Gate4PersistentSession(self, base)
 
     @staticmethod
     def _open_settings_audits(rows):
-        from .ext.setting_choices import BATCH_KINDS
+        from .settings_service import BATCH_KINDS
         from .fact_consent_admission import WORLD_KIND
         from .match_ambient import AMBIENT_KIND
         policies = {*BATCH_KINDS, WORLD_KIND, AMBIENT_KIND}
@@ -488,13 +544,15 @@ class Gate4Persistence(Gate3Persistence):
                 yield row, end
 
     def needs_recovery(self, match_id: str) -> bool:
-        if super().needs_recovery(match_id):
-            return True
+        # One mechanical journal read serves both the inherited recovery
+        # check and the settings-audit check below.
         store = Gate3MatchStore(self.userdata_root, match_id)
+        records, trailing = store.read_journal()
+        if self._journal_needs_recovery(records, trailing):
+            return True
         rows = _read_controller_journal(store.match_dir / "ControllerJournal.ndjson")
         if not any(self._open_settings_audits(rows)):
             return False
-        records, _ = store.read_journal()
         return any(self._closable_settings_audits(rows, records))
 
     def _reconcile_settings_audit(self, session, rows):
@@ -522,15 +580,30 @@ class Gate4Persistence(Gate3Persistence):
         their recorded intent and explanation before recovery can commit them.
         """
         # Reject malformed controller records before mechanical recovery writes.
-        _read_controller_journal(
-            Gate3MatchStore(self.userdata_root, match_id).match_dir / "ControllerJournal.ndjson"
-        )
-        # The inherited load uses this class's _engine_from_loaded override.
-        base = super().load_match(
-            match_id,
-            recover=recover,
-            rebuild_manifest=rebuild_manifest,
-        )
+        controller_path = Gate3MatchStore(self.userdata_root, match_id).match_dir / "ControllerJournal.ndjson"
+        controller_rows = _read_controller_journal(controller_path)
+
+        def journal_stamp() -> tuple[int, int] | None:
+            try:
+                stat = controller_path.stat()
+            except OSError:
+                return None
+            return (stat.st_size, stat.st_mtime_ns)
+
+        stamp_before = journal_stamp()
+        # The inherited load uses this class's _engine_from_loaded override,
+        # which validates the saved engine inputs; the lock check defers its
+        # duplicate validation to that constructor for this load only.
+        previous_defer = self._defer_engine_input_validation
+        self._defer_engine_input_validation = True
+        try:
+            base = super().load_match(
+                match_id,
+                recover=recover,
+                rebuild_manifest=rebuild_manifest,
+            )
+        finally:
+            self._defer_engine_input_validation = previous_defer
         if not isinstance(base.engine, Gate4ControllerEngine):
             base.engine = self._upgrade_engine(base.engine)
         # The grid is rebuilt from the map on load; walls raised in the fight come back from its zones (owner
@@ -538,7 +611,11 @@ class Gate4Persistence(Gate3Persistence):
         from .zones import sync_walls
 
         sync_walls(base.engine)
-        controller_rows = _read_jsonl(base.store.match_dir / "ControllerJournal.ndjson")
+        # Reuse the validated rows unless recovery (or another writer)
+        # appended to the controller journal during the load; an append
+        # always grows the file, so the stamp decides.
+        if journal_stamp() != stamp_before:
+            controller_rows = _read_jsonl(controller_path)
         session = Gate4PersistentSession(self, base, controller_rows)
         if recover:
             self._reconcile_settings_audit(session, controller_rows)

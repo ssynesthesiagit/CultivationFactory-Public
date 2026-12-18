@@ -80,7 +80,7 @@ def test_transient_deadline_history_is_hidden_without_changing_replay_enrichment
 
 
 def test_deadline_plugin_removal_event_carries_the_removed_hidden_row():
-    from combat.ext.concentration_duration import DEADLINE, remove
+    from combat.concentration import DEADLINE, remove
     from tests.test_effect_durations import _fight
 
     engine, actor, _foe = _fight()

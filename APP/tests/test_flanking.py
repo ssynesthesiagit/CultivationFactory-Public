@@ -1,4 +1,5 @@
 """Chapter 11 flanking: actual d20s, occupied cells and both AI scorers."""
+import copy
 from itertools import combinations
 
 import pytest
@@ -6,6 +7,7 @@ import pytest
 from combat import attack_modes, senses
 from combat.ai_plays import Situation
 from combat.ai_tactics import TurnPlan
+from combat.canonical import canonical_sha256
 from combat.flanking import flanks
 from combat.footprints import ActorFootprintDefinition, standard_actor_footprint
 from combat.gate2_runtime_models import ConditionInstance, Position
@@ -14,12 +16,24 @@ from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
 from combat.tabletop import normalize_map, to_battlefield
 from combat.typed_reactions import physical_melee_reach
-from tests.test_a2_blacksmith import seal
 from tests.worker2_support import ROOT, OWNER, ALLY, FOE, candidate, fixture, reload, sealed_native_attack, settle, turn
 
 FOE_ALLY = FOE + "1"
-COURT = "TAL_THE_HIDDEN_EYE_COURT_OF_THE_HIDDEN_EYE"
-EYES = "tianxia.subpath.body.thousand_eyed_calamity_body.feature."
+
+
+def seal(bundle, name, effects, *, target='SELF', economy='NONE', numbers=None, typed_extra=None):
+    """Seal one typed row on a compiled bundle (test-only data, no ability name)."""
+    source = 'action:test.flank.' + bundle['actor_id'].rsplit('.', 1)[-1] + '.' + name.lower().replace(' ', '_')
+    row = {'source_definition_id': source, 'display_name': name, 'owner_id': bundle['actor_id'],
+           'economy': economy, 'resolution_kind': 'TYPED', 'target_kind': target,
+           'range_ft': 120 if target != 'SELF' else None, 'parameters': {
+               'player_only': True, 'typed': {'source': source, 'effects': copy.deepcopy(effects),
+               'numbers': numbers or {'cl': 18, 'pb': 6, 'save_dc': 50, 'attack_bonus': 100, 'key_mod': 4},
+               'duration': {'kind': 'instant'}, 'riders': [], **copy.deepcopy(typed_extra or {})}}, 'costs': []}
+    bundle['action_catalog'].append(row)
+    bundle['actor_template']['action_ids'].append(source)
+    bundle.pop('bundle_sha256', None)
+    bundle['bundle_sha256'] = canonical_sha256(bundle)
 
 
 def p(x, y, z=0):
@@ -79,7 +93,7 @@ def test_each_flanker_needs_its_own_melee_reach(tmp_path, far_actor, weapon_id, 
     kit = {"starting_kit": {"items": [{"item_id": f"tianxia.mortal.weapon.{weapon_id}"}]}}
     far_ally = far_actor == ALLY
     # A turn-only Lunge variant does not let this ally threaten from 10 feet.
-    ally_talents = ("TAL_FENCING_LUNGE",) if weapon_id == "bi_shou" else ()
+    ally_talents = ("tianxia.talent.the_piercing_needle.lunge_thrust_1_turn",) if weapon_id == "bi_shou" else ()
     combat, table, mid = fixture(
         tmp_path, [], ally_talents=ally_talents,
         ally_kit=kit if far_ally else None, owner_kit=None if far_ally else kit,
@@ -244,35 +258,39 @@ def test_only_creatures_who_can_see_and_are_not_incapacitated_flank(trio, condit
             del subject.conditions["test"]
 
 
+def test_a_cannot_be_flanked_condition_stops_flanking(trio):
+    # The rule's own escape hatch: the target's standing condition rows can refuse flanking.
+    engine, attacker, ally, target = trio
+    assert flanks(engine, attacker, target)
+    target.conditions["test"] = ConditionInstance(instance_id="test",
+        condition_id="condition:typed.test_no_flank", source_definition_id="test:condition",
+        source_actor_id=target.entity_id, target_id=target.entity_id, applied_sequence=0,
+        data={"cannot_be_flanked": True})
+    assert not flanks(engine, attacker, target)
+
+
 def defender_positions():
     return {**places(attacker=(6, 5), partner=(6, 8), target=(5, 5)),
             FOE_ALLY: p(7, 5).model_dump()}
 
 
-@pytest.mark.parametrize("open_eyes", [3, 4])
-def test_hundred_eyes_blocks_flanking_only_while_four_eyes_are_open(tmp_path, open_eyes):
+def test_an_area_rule_removes_only_flanking_from_hostile_attacks_against_its_side(tmp_path):
+    # A test-only zone row carrying the printed attack-mode-removal rule: who="hostile",
+    # against="ally", remove=["ADVANTAGE:flanking"] (combat/ext/attack_mode_removal.py area_rows).
+    def field(bundles):
+        seal(bundles[0], "Test footing field", [{"type": "zone", "attack_mode_removal": {
+            "remove": ["ADVANTAGE:flanking"], "who": "hostile", "against": "ally"}}],
+            target="SELF", numbers={"cl": 15, "pb": 5, "save_dc": 16, "attack_bonus": 10, "key_mod": 4},
+            typed_extra={"area": {"shape": "sphere", "size_ft": 60, "centered_on_self": True},
+                         "duration": {"kind": "minutes", "amount": 1, "concentration": False},
+                         "zone_spec": {"name": "Test footing field", "shape": "sphere", "size_ft": 60,
+                                       "centered_on_self": True}})
+
     combat, table, mid = fixture(tmp_path, [], extra_foes=1, positions=defender_positions(),
-        battlefield=yard(), owner_path="Body Refining", primary="Stamina",
-        owner_features=(EYES + "calamity_appraisal", EYES + "hundred_eyes_open"))
-    picks = {"choice:needle.open_eyes": str(open_eyes), "choice:needle.calamity_appraisal": None}
-    settle(table, mid, table.state(mid)["menu"]["end_turn"], picks=picks)
-    while table.state(mid)["menu"]["actor_id"] != OWNER:
-        settle(table, mid, table.state(mid)["menu"]["end_turn"], picks=picks)
-    from combat.ext.calamity_eyes import eyes
-    assert eyes(reload(tmp_path, mid).state.actors[OWNER]) == open_eyes
-    turn(table, mid, FOE)
-    source = attack(combat, table, mid, OWNER)
-    receipt = attack_receipt(reload(tmp_path, mid), FOE, OWNER, source)
-    assert receipt["mode"] == ("ADVANTAGE" if open_eyes == 3 else "NORMAL")
-
-
-def test_hidden_eye_removes_only_flanking_from_hostile_attacks_against_its_side(tmp_path):
-    combat, table, mid = fixture(tmp_path, [COURT], extra_foes=1, positions=defender_positions(),
-                                 battlefield=yard())
+                                 battlefield=yard(), bundle_transform=field)
     engine = reload(tmp_path, mid)
     assert flanks(engine, engine.state.actors[FOE], engine.state.actors[OWNER])
-    cast = candidate(combat, mid, "Court of the Hidden Eye")
-    settle(table, mid, cast.candidate_id, picks={"choice:needle.eye_court": None})
+    settle(table, mid, candidate(combat, mid, "Test footing field").candidate_id)
     turn(table, mid, FOE)
     source = attack(combat, table, mid, OWNER)
     engine = reload(tmp_path, mid)
@@ -289,7 +307,7 @@ def test_hidden_eye_removes_only_flanking_from_hostile_attacks_against_its_side(
 
     # The same target-specific Advantage field Sudden Flank writes. The Court
     # removes the geometry contribution (and its receipt), not this modifier.
-    engine._add_modifier(attacker, "TAL_ATHLETICS_SUDDEN_FLANK", "attack_mode_vs", "SET",
+    engine._add_modifier(attacker, "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion", "attack_mode_vs", "SET",
                          f"ADVANTAGE:{OWNER}", "NEXT_ATTACK", expires_on="CONSUMED")
     both = engine._attack_mode(attacker, owner, removed=(), ranged=False)
     assert both == "ADVANTAGE" and sum(r["kind"] == "advantage" for r in both.mode_sources) == 2
@@ -297,6 +315,44 @@ def test_hidden_eye_removes_only_flanking_from_hostile_attacks_against_its_side(
     mode = engine._attack_mode(attacker, owner, removed=tokens, ranged=False)
     assert mode == "ADVANTAGE"
     assert all(r["effect"] != "Flanking" for r in mode.mode_sources)
+
+
+@pytest.mark.parametrize(("ally_at", "foe_at", "expected"), [
+    ((5, 5), (14, 5), "DISADVANTAGE"),   # the shot crosses far more than 10 ft of the field
+    ((9, 5), (14, 5), "NORMAL"),          # only the last few feet of the shot are inside
+    ((9, 5), (3, 5), "NORMAL"),           # both inside: the printed exception
+], ids=["crossing-deep", "crossing-short", "both-inside"])
+def test_a_typed_ranged_crossing_zone_penalizes_only_long_shots_through_it(tmp_path, ally_at, foe_at, expected):
+    """A test-only zone typed as a ranged-crossing penalty (disadvantage on ranged
+    attacks passing through at least 10 ft of it): the seam reads any zone's typed
+    rows, names the zone in the roll receipt, and the ranged preview agrees."""
+    def thicket(bundles):
+        seal(bundles[0], "Test thicket field", [
+            {"type": "disadvantage", "on": "ranged attacks", "distance_ft": 10,
+             "applies_to": "attacker", "roll_target": None},
+            {"type": "zone"}], target="SELF",
+            numbers={"cl": 15, "pb": 5, "save_dc": 16, "attack_bonus": 10, "key_mod": 4},
+            typed_extra={"area": {"shape": "sphere", "size_ft": 20, "centered_on_self": True},
+                         "duration": {"kind": "minutes", "amount": 1, "concentration": False},
+                         "zone_spec": {"name": "Test thicket field", "shape": "sphere", "size_ft": 20,
+                                       "centered_on_self": True}})
+        sealed_native_attack(bundles[2], "Practice Bow", range_ft=120)
+
+    combat, table, mid = fixture(tmp_path, [], positions=places((6, 5), ally_at, foe_at),
+                                 battlefield=yard(), bundle_transform=thicket)
+    settle(table, mid, candidate(combat, mid, "Test thicket field").candidate_id)
+    turn(table, mid, FOE)
+    source = attack(combat, table, mid, ALLY, "Practice Bow")
+    engine = reload(tmp_path, mid)
+    roll = attack_receipt(engine, FOE, ALLY, source)
+    assert roll["mode"] == expected
+    assert len(roll["dice"]) == (2 if expected == "DISADVANTAGE" else 1)
+    if expected == "DISADVANTAGE":
+        assert any(r["effect"] == "Test thicket field" and "10" in r["why"]
+                   for r in roll.get("mode_sources", ()) if r["kind"] == "disadvantage"), roll
+    foe_actor, ally_actor = engine.state.actors[FOE], engine.state.actors[ALLY]
+    preview = attack_modes.presentation_modes(engine, foe_actor, ally_actor, ranged=True)
+    assert ("DISADVANTAGE" in preview) == (expected == "DISADVANTAGE")
 
 
 @pytest.mark.parametrize("personal", [False, True])

@@ -1,0 +1,2236 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinal.v1",
+ "mechanics": {
+  "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you": {
+   "text_sha256": "9e230ba03097623011e320a441eac496e92b7571d4cf3deffa64e46396a9c09c",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_round",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+       "origin": "model_v2"
+      },
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "attack rolls",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+       "origin": "model_v2"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 15,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2",
+     "applies_to": "enemies_in_area"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "ea855848679c606bbe35c32baa9f819e3a22452f5b8fa76246757898bcd6d4d7": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 60
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 15
+  },
+  "tianxia.subpath.qi.calamity_banner_cultivator.feature.calamity_court_field": {
+   "text_sha256": "59182f665c730d84e0ec4cb8802a0d4e6310aff8ae32b2ecc5d40fbfb578c8d3",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "A hostile creature that enters for the first time during a turn or starts its turn there makes a Wisdom saving throw.",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "enemies_in_area",
+           "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "psychic",
+            "necrotic"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+           "origin": "model"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "frightened",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "applies_to": "enemies_in_area"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "forced_movement"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "checks made to resist forced movement by a demon-marked creature"
+      },
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks made to resist forced movement by a Demon-Marked creature",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "attack_modifier",
+     "applies_to": "ally",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "attack rolls against Demon-Marked creatures",
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "area": {
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24949",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "1edba37c53631c7e59282ce1ab88ca99802c085a391149a60877430dde5b9451": "hostile"
+     }
+    },
+    "shape": "cylinder",
+    "size_ft": 20,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.heaven_devouring_cauldron": {
+   "text_sha256": "935e7f71776a656cca3967c8f63dfbabb80569d1e0708834ca8d9f7c8b5f56e4",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "A hostile creature that enters the field for the first time during a turn or starts its turn there makes a Constitution saving throw.",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "spend_resource",
+           "applies_to": "target",
+           "flat": 1,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24401",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "necrotic",
+            "force"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24401",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "applies_to": "enemies_in_area"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24401",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24401",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "63ad954f99a96e9b709283124b53a882dfd7320285a8f826515d659e35da571c": "hostile"
+     }
+    },
+    "shape": "cylinder",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.heavenly_cavalry_procession": {
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "text_sha256": "98e5af9fd9edd359495ef215f8c028e7a3fb626448afe749ed1cc5fbf9376609",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "thunder"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+     "origin": "model_v2"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+     "origin": "model_v2"
+    },
+    {
+     "type": "spend_resource",
+     "applies_to": "target",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+     "origin": "model"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "any relevant saving throw",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+     "origin": "model"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "profile": {
+      "center_impact": 1,
+      "impact_min_ft": 0,
+      "impact_reach_ft": 10,
+      "impact_pass_within": 1
+     },
+     "triggers": [
+      {
+       "on": [
+        "center_approach"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "A hostile creature makes a Strength saving throw when you or the front’s center passes within 10 feet of it for the first time during a turn.",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "bludgeoning",
+            "slashing",
+            "force"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+           "origin": "model"
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 20,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+           "origin": "model_v2",
+           "direction": "away"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "prone",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+           "origin": "model_v2"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 5,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046",
+           "origin": "model_v2",
+           "direction": "away"
+          },
+          {
+           "type": "half_damage",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "applies_to": "enemies_in_area"
+        }
+       ]
+      }
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6046"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.feast_of_sleeping_minds": {
+   "text_sha256": "c9a14214ff3642b700d4e0df30e9605dd32d18bbb792e159e3b033fa2f804023",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "A hostile creature makes a Wisdom saving throw when it:",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "origin": "model_v2",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "psychic"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+           "origin": "model"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "creatures_in_area",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+           "origin": "model_v2"
+          }
+         ],
+         "applies_to": "enemies_in_area"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "label": "Nightmare Essence",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "recipient_text": "A hostile creature makes a Wisdom saving throw when it:",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "origin": "model_v2",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "psychic"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model"
+            },
+            {
+             "type": "zone",
+             "applies_to": "enemies_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 90,
+             "on": "",
+             "duration": "one_minute",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856"
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "flat": 1,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "special",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_options"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "creatures_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_v2"
+            }
+           ],
+           "applies_to": "enemies_in_area"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Regain Qi",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "recipient_text": "A hostile creature makes a Wisdom saving throw when it:",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "origin": "model_v2",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "psychic"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model"
+            },
+            {
+             "type": "zone",
+             "applies_to": "enemies_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 90,
+             "on": "",
+             "duration": "one_minute",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856"
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "flat": 2,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_options"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "creatures_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_v2"
+            }
+           ],
+           "applies_to": "enemies_in_area"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Grant Temp HP",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "recipient_text": "A hostile creature makes a Wisdom saving throw when it:",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "origin": "model_v2",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "psychic"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model"
+            },
+            {
+             "type": "zone",
+             "applies_to": "enemies_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 90,
+             "on": "",
+             "duration": "one_minute",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856"
+            },
+            {
+             "type": "temp_hp",
+             "applies_to": "ally",
+             "flat": 0,
+             "formula": "pb",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "special",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_options"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "creatures_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_v2"
+            }
+           ],
+           "applies_to": "enemies_in_area"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Move Armament",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "recipient_text": "A hostile creature makes a Wisdom saving throw when it:",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "origin": "model_v2",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "psychic"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model"
+            },
+            {
+             "type": "zone",
+             "applies_to": "enemies_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 90,
+             "on": "",
+             "duration": "one_minute",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856"
+            },
+            {
+             "type": "movement",
+             "applies_to": "self",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 20,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_options"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "creatures_in_area",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+             "origin": "model_v2"
+            }
+           ],
+           "applies_to": "enemies_in_area"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+      "flat": 1,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "gain_resource"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+      "flat": 2,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "gain_resource"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "type": "temp_hp"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 20,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "movement"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": true,
+    "precondition": "when a creature inside fails a Dream, Illusion, Charmed, Frightened, sleep, or Nightmare saving throw",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "failed_save"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "3ceb254f826e05d85c34863166171f2b94e94d7685bcdf76bba4fbf50fd0b9c2": "hostile"
+     }
+    },
+    "shape": "cylinder",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 7,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ]
+  },
+  "tianxia.subpath.qi.sigil_scribe.feature.sigil_array": {
+   "text_sha256": "49c3bfd1f4e8d5e24dc5092cc6dc692af8d02b0ec9b330fd931e2cf56f794218",
+   "effects": [
+    {
+     "type": "save",
+     "recipient_text": "When triggered, each hostile creature in the area makes a Dexterity saving throw.",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "enemies_in_area",
+       "dice": {
+        "count": 6,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
+       "origin": "model"
+      },
+      {
+       "type": "condition",
+       "applies_to": "enemies_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
+       "origin": "model"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2",
+     "applies_to": "enemies_in_area"
+    },
+    {
+     "type": "speed",
+     "applies_to": "enemies_in_area",
+     "flat": -10,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
+     "origin": "model"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "ritual",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7678",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "6d98bf116fe8453710b0f203901ac860e0aef63e9100472994fe75de3d684c3a": "hostile",
+      "9dda30d71424792847ec0f53858575677a5acf5cadc01c3e720301abfd4843d3": "hostile"
+     }
+    },
+    "shape": "cylinder",
+    "size_ft": 20,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.fire.court_of_the_living_flame_fire_domain": {
+   "text_sha256": "e99e908af9b5db0c181aaea41077d93be7297d1aa0573052a15284c5ce4e5f49",
+   "effects": [
+    {
+     "type": "zone",
+     "terrain": [],
+     "inside": [
+      {
+       "id": "allied_fire_shelter",
+       "who": "ally",
+       "name": "Court of the Living Flame: ignore your Fire Terrain",
+       "reading": "You and allies inside ignore the caster’s Fire Terrain while this Court lasts.",
+       "rule": {
+        "terrain_immunity": {
+         "names": [
+          "fire terrain"
+         ],
+         "owner": "source",
+         "parts": [
+          "difficult",
+          "move_through",
+          "damage"
+         ]
+        }
+       }
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "When an enemy starts its turn inside, it makes a Dexterity saving throw.",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+           "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "burning",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+           "origin": "reviewed"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+           "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "kindled",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+           "origin": "reviewed"
+          }
+         ],
+         "origin": "reviewed",
+         "applies_to": "enemies_in_area"
+        }
+       ]
+      }
+     ],
+     "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage",
+     "origin": "reviewed"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self_and_allies",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "fire"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+     "origin": "reviewed"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self_and_allies",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "fire"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "first Fire damage roll each turn",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+     "origin": "reviewed"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self_and_allies",
+     "flat": 10,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "while moving toward a Burning or Kindled creature",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+     "origin": "reviewed"
+    },
+    {
+     "type": "zone",
+     "profile": {
+      "fire_damage_tick": 1
+     },
+     "triggers": [
+      {
+       "on": [
+        "fire_damage"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "enemies_in_area",
+         "flat": 0,
+         "formula": "pb",
+         "damage_types": [
+          "fire"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "concentration",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+         "origin": "reviewed"
+        }
+       ]
+      }
+     ],
+     "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage"
+    }
+   ],
+   "options": [
+    {
+     "label": "Cannot take Reactions",
+     "effects": [
+      {
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+       "origin": "model_options",
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "pushed 10 feet",
+     "effects": [
+      {
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+       "origin": "model_options",
+       "type": "forced_movement",
+       "applies_to": "target",
+       "duration": "instant",
+       "direction": "away"
+      }
+     ]
+    },
+    {
+     "label": "Loses Fire Resistance",
+     "effects": [
+      {
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "fire"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
+       "origin": "model_options",
+       "type": "suppress_resistance",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "996a88cbccd4d8f7d5c628fe8b0df365e53b3b8bf80b5d865c6571d8acaa6fd6": "hostile",
+      "9ce425fbdb780268e640e66fabb271d63136ec2494faa8f6138b4daa6cdd7638": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 7,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.space.spatial_domain": {
+   "text_sha256": "e4ae8fdb70be6dc7aba3d90cd643e337ffb8536a3a50ccac26c3adb524c74386",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_turn",
+       "becomes": 0,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+       "origin": "reviewed",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "enemies_in_area",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+       "origin": "model_v2",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ],
+     "origin": "model_v2",
+     "applies_to": "enemies_in_area"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model_v2"
+    },
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "mode": "teleport",
+     "distance_ft": 15,
+     "within_range": false,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "97ed99b1cf1a088ae59ad90f2833531d3c3062bf125670f1f24b592773aa613d": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 7,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.space.spatial_domain.nascent_soul": {
+   "text_sha256": "e4ae8fdb70be6dc7aba3d90cd643e337ffb8536a3a50ccac26c3adb524c74386",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "model_v2",
+     "applies_to": "enemies_in_area"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model_v2"
+    },
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "1e5f0d12e11e3630853f7a5087599c8eb619627dddb9204483a19995b745eea6": "allies",
+      "36cbe98e71103622330ca041e6f602b28ef8ac0fb8ba2753deeaf16fd08b3509": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 60
+   },
+   "cost": [
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place": {
+   "text_sha256": "a7f81be1cc9ed1ae8ab5c63009d61adc83aa5baba549588005473d14d80882ac",
+   "effects": [
+    {
+     "type": "rider_choose_area_recipients",
+     "hostile_only": true,
+     "perceived_only_for_automatic": true,
+     "count": "pb",
+     "summary": "Spend your Action and Martial Focus, once per short or long rest. Choose up to your Proficiency Bonus hostile creatures within 30 feet. Each makes a Dexterity save. On failure, choose one: steal a held object, drop a carried object, move it up to 15 feet, knock it Prone, prevent Reactions until your next turn ends, or apply Exploited Opening. On success, choose Exploited Opening or move it 5 feet. Choose each object landing square within the area.",
+     "glossary": [
+      "Proficiency Bonus is your level-based proficiency number.",
+      "Exploited Opening: the target cannot make Opportunity Attacks against you, and either the next attack roll or next Scoundrel Check against it has Advantage."
+     ]
+    },
+    {
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "rider_menu",
+       "id": "wrong_place_fail",
+       "label": "Failed save: choose one result",
+       "count": 1,
+       "options": [
+        {
+         "id": "prone",
+         "label": "Give it the Prone condition",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone",
+           "duration": "instant"
+          }
+         ]
+        },
+        {
+         "id": "move",
+         "label": "Move it up to 15 feet along the ground",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 15,
+           "choose_subject_destination": true,
+           "no_opportunity_attacks": true,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
+          }
+         ]
+        },
+        {
+         "id": "reactions",
+         "label": "Prevent Reactions until the end of your next turn",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
+          }
+         ]
+        },
+        {
+         "id": "opening",
+         "label": "Apply Exploited Opening",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Exploited Opening",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
+          }
+         ]
+        },
+        {
+         "id": "held",
+         "label": "Steal one accessible held item; choose where it lands",
+         "effects": [
+          {
+           "type": "scoundrel_area_object"
+          }
+         ]
+        },
+        {
+         "id": "drop",
+         "label": "Drop one ordinary accessible carried item; choose where it lands",
+         "effects": [
+          {
+           "type": "scoundrel_area_object"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "rider_menu",
+       "id": "wrong_place_success",
+       "label": "Successful save: choose one result",
+       "count": 1,
+       "options": [
+        {
+         "id": "opening",
+         "label": "Apply Exploited Opening",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Exploited Opening",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
+          }
+         ]
+        },
+        {
+         "id": "move",
+         "label": "Move it up to 5 feet along the ground",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "choose_subject_destination": true,
+           "no_opportunity_attacks": true,
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "106406fa0fbb378cc97b38c885c4aaf1bad56ee750c00ab79a2799c70e40c255": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.bell_tower_cultivator.feature.purifying_peal": {
+   "text_sha256": "e5a593316b91aeefd75d4834ca07ad0a2e191193ae6c9b23ecd7f133db9f6174",
+   "effects": [
+    {
+     "applies_to": "enemies_in_area",
+     "recipient_text": "Hostile Daemonic, Demon, Fiend, Hostile Spirit, Incorporeal, Possessing Entity, or Undead creatures in the area make Charisma saves.",
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "radiant",
+        "thunder"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "enemies_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "charmed",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "frightened",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "deafened",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "a higher-CL effect's relevant save",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "43a735db4f440414b54b018dd6ffc82969a1b4b926b7a3a0581c44381c3e8193": "allies",
+      "724a8b8ae062e4c1e6b47afa3b0730e47f3cff54b9ff52fd0aac70f8fd532634": "hostile",
+      "961c8803ea5a59053977a2943717495878ef1b228e91fc36ca3002814699cf90": "allies",
+      "e961b044c5a3b7b268105c9688482e60090c65f63d539952640eb541fd7729ba": "allies"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 20
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

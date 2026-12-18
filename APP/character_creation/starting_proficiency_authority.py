@@ -539,14 +539,13 @@ def _background_entry(
         "source": deepcopy(source),
         "allowed_values": [],
     }
-    if language_count:
-        if not isinstance(language_authority, dict):
-            return None
+    if language_count and isinstance(language_authority, dict):
         values = language_authority.get("offered_display_names")
-        if not isinstance(values, list) or not values or any(not _nonempty_string(item) for item in values):
-            return None
-        entry["allowed_values"] = list(values)
-        entry["language_authority"] = deepcopy(language_authority)
+        if isinstance(values, list) and values and all(_nonempty_string(item) for item in values):
+            entry["allowed_values"] = list(values)
+            entry["language_authority"] = deepcopy(language_authority)
+        # No typed language authority (the pinned Bible has no campaign
+        # languages section): the choice is GM handled, allowed stays empty.
     return entry
 
 
@@ -990,6 +989,10 @@ def _validate_contract_entry(
                     choice_id=choice_id,
                 ))
                 return False
+        elif allowed == [] and "language_authority" not in entry:
+            # GM-handled language choice: no typed authority is offered, so
+            # no selection is validated against an enum for this Background.
+            pass
         else:
             authority = entry.get("language_authority")
             if (
@@ -1384,10 +1387,13 @@ def _validate_choice_map(
         for choice_id in selected
         if choice_id in entries
         and (
-            entries[choice_id].get("language_choice_count", 0)
+            # A GM-handled language choice (count set, no typed enum offered)
+            # expects no selection map value.
+            entries[choice_id].get("language_choice_count", 0) > 0
+            and bool(entries[choice_id].get("allowed_values"))
             if field == "background_language_choices_by_background_id"
-            else entries[choice_id].get("required_count", 0)
-        ) > 0
+            else entries[choice_id].get("required_count", 0) > 0
+        )
     }
     if actual is None:
         actual = {}

@@ -3,6 +3,8 @@
 The event journal already owns this history. Nothing is added to fight state;
 reloads derive the same integer positions and manual movement remains legal.
 """
+from typing import Any
+
 from .gate2_runtime_models import Position
 
 
@@ -51,3 +53,73 @@ def endpoints(engine, actor_id):
         if pending_start is not None:
             positions.add(pending_start)
     return tuple(Position(x=x, y=y, z=z) for x, y, z in sorted(positions))
+
+
+def willing_route(payload):
+    """The squares a MOVEMENT_COMMITTED receipt says the mover walked by its own choice.
+
+    The receipt's last ``forced_steps`` squares are a forced leg (a Deny Passage separation); they are not willing.
+    """
+    path=[Position.model_validate(c) for c in payload.get('path') or []]
+    forced=int(payload.get('forced_steps') or 0)
+    return path[:len(path)-forced] if forced else path
+
+
+def willing_distance(engine,actor):
+    """Physical movement since the most recent turn began, including off-turn movers.
+
+    Forced movement and teleports do not spend physical distance. Queries are
+    pure; native recorded movement events own committed distances and rollback.
+    """
+    total=0
+    for event in reversed(engine.events):
+        if event.event_type=='TURN_STARTED':break
+        p=event.payload or {}
+        if event.event_type!='MOVEMENT_COMMITTED' or event.actor_id!=actor.entity_id or p.get('forced') or p.get('teleport'):
+            continue
+        path=willing_route(p)
+        total+=sum(engine.grid.distance_ft(a,b) for a,b in zip(path,path[1:]))
+    return total
+
+
+def willing_squares(payload):
+    """Squares of willing movement in a MOVEMENT_COMMITTED receipt (the forced separation leg is not counted)."""
+    return max(0, len(willing_route(payload or {})) - 1)
+
+
+def willing_feet(engine, payload):
+    """Feet of willing movement in a MOVEMENT_COMMITTED receipt; every willing-distance reader uses this one count."""
+    return willing_squares(payload) * engine.grid.square_size_ft
+
+
+def approached_ft(engine: Any, actor: Any, target: Any) -> int:
+    moves = []
+    for event in reversed(engine.events):
+        if event.event_type == "TURN_STARTED" and event.actor_id == actor.entity_id:
+            break
+        if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == actor.entity_id and not (event.payload or {}).get("forced"):
+            moves.append(event.payload or {})
+    total = 0
+    for payload in reversed(moves):
+        path = [Position(**cell) for cell in payload.get("path") or [] if isinstance(cell, dict)]
+        for before, after in zip(path, path[1:]):
+            if engine._distance_actor_to_actor(actor, target, actor_position=after) < engine._distance_actor_to_actor(actor, target, actor_position=before):
+                total += engine.grid.square_size_ft
+    return total
+
+
+def if_approached(ctx: Any, eff: dict[str, Any]) -> None:
+    from . import typed_executor
+
+    need = int(eff.get("min_ft") or 10)
+    for subject in ([ctx.target] if ctx.target is not None else list(ctx.targets)):
+        if subject is None or not subject.active or approached_ft(ctx.engine, ctx.actor, subject) < need:
+            continue
+        inner = typed_executor.Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [subject], subject, ctx.damage_cache)
+        if eff.get("add_pb_to_weapon_damage"):  # "add your Proficiency Bonus to the damage roll": the weapon's own type
+            weapon = ctx.typed.get("weapon") or {}
+            kind = typed_executor.choose_damage_type(inner, typed_executor.damage_choices({}, weapon), [subject])
+            ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(subject.entity_id,),
+                                     payload={"trigger": f"moved {need}+ feet toward the target: + Proficiency Bonus damage"})
+            typed_executor._deal(inner, subject, int(ctx.numbers.get("pb") or 2), kind)
+        typed_executor.run_effects(inner, eff.get("effects") or [])

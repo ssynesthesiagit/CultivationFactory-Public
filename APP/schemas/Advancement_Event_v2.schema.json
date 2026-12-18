@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tianxia.local/foundry/schemas/Advancement_Event_v2.schema.json",
-  "title": "Tnvdrls Asdobregedu Emdmd v2 — Skatw 2 Mklbpnyrdw Elrka",
+  "title": "Tianxia Advancement Event v2 — Stage 2 Mechanical Event",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -375,7 +375,7 @@
             "level_advance",
             "ability_score_change",
             "background_acquisition",
-            "background_sphere_acquisition",
+            "background_aspect_acquisition",
             "background_talent_acquisition",
             "origin_insight_acquisition",
             "path_acquisition",
@@ -385,7 +385,7 @@
             "foundation_acquisition",
             "foundation_expression",
             "foundation_stage",
-            "sphere_acquisition",
+            "aspect_acquisition",
             "talent_acquisition",
             "manual_acquisition",
             "forged_technique_acquisition",

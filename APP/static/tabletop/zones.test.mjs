@@ -282,8 +282,8 @@ test('every material paints deterministically, without Math.random, and paints s
   }
 });
 
-test('the sphere terrain materials the compiler emits are known and paint as themselves', () => {
-  // Shatter Earth / Broken Ground, Falling Star, Glass Desert Judgment, the Wax sphere (2026-09-27).
+test('the aspect terrain materials the compiler emits are known and paint as themselves', () => {
+  // Shatter Earth / Broken Ground, Falling Star, Glass Desert Judgment, the Wax aspect (2026-09-27).
   const generic = paintAll('generic', hashSeed('zone:one')).logs;
   for (const material of ['cracked', 'crater', 'glass', 'wax']) {
     assert.ok(MATERIALS.includes(material), `${material} is a known material`);
@@ -755,7 +755,7 @@ test('resting the pointer on a zone names it and says what it does, and an empty
 
 // Owner 2026-10-03 03:38: a more transparent darkness for regular Darkness, still slightly transparent but almost
 // pitch black for Pure Darkness, and dark tentacles you can barely see for an area that snags or clings to you.
-// The engine says which one an area is (combat/ext/tabik_dark.py); the table only draws it.
+// The engine says which one an area is (combat/effect_kinds.py); the table only draws it.
 test('each shade of Darkness is drawn with its own look', () => {
   const darkness = visual => ({zone_id: 'dark', active: true, owner_id: 'a', affected_cells: [{x: 1, y: 1}],
     trigger_profile: {kind: 'TYPED', name: 'Darkness', visual: {material: 'darkness', darkness: true, ...visual}}});
@@ -763,7 +763,7 @@ test('each shade of Darkness is drawn with its own look', () => {
   const pitch = zoneLook(darkness({darkness_look: 'pitch'}));
   const tentacled = zoneLook(darkness({darkness_look: 'tentacles', darkness_tentacles: true}));
   assert.deepEqual([veil.darknessLook, pitch.darknessLook, tentacled.darknessLook], ['veil', 'pitch', 'tentacles']);
-  // An area the engine never tagged -- another sphere's darkness, or one saved before the looks existed -- has no
+  // An area the engine never tagged -- another aspect's darkness, or one saved before the looks existed -- has no
   // look at all, and keeps the drawing darkness has always had. Picking one for it would change every old area.
   assert.equal(zoneLook(darkness({})).darknessLook, null);
   // Pure Darkness with Clinging Darkness on it: pitch black, still waving.
@@ -796,9 +796,8 @@ test('each shade of Darkness is drawn with its own look', () => {
 });
 
 // ------------------------------------------------ the darkness looks as they are actually drawn
-// Owner 2026-10-03 03:38: "a more transparent darkness for regular darkness and still slightly transparent but almost
-// pitch black for pure darkness ... dark tentacles you can barely see waving in the area". The engine says which look
-// an area gets (combat/ext/tabik_dark.py); the table only draws it. These measure the finished area -- the material
+// The engine says which look
+// an area gets (combat/effect_kinds.py); the table only draws it. These measure the finished area -- the material
 // on the ground AND the veil in the air, which is what a player sees -- rather than the payload that asked for it.
 
 // A DOM small enough to draw one zone in. Every painting call is recorded and nothing is rendered, so a headless
@@ -957,7 +956,7 @@ test('a Darkness screen wall is a cloud you can still see the floor through', ()
 });
 
 test('darkness the engine never tagged is drawn exactly as it always was', () => {
-  // Another sphere's darkness, an area saved before the looks existed, and an unreadable value: all three keep the
+  // Another aspect's darkness, an area saved before the looks existed, and an unreadable value: all three keep the
   // one drawing darkness has always had, which is why the ground is not lifted and the veil is still 0.80.
   for (const visual of [{}, {darkness_look: 'nonsense'}, {darkness: true, darkness_look: undefined}]) {
     const layers = drawZone(oneDarkness(visual));

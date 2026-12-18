@@ -1,0 +1,25 @@
+{
+ "about": "Meld Blindfold with both Persistent and enhanced (2 CP) choices on a foe (sheet Wisdom save; a Wisdom tweak is unsupported on this checkout). The combined variant now carries two choices and two cost deltas, and the blinded condition and repeat save must match on both engines. Setup fixed (VARIANTS26F1): the WIS tweak is removed.",
+ "seed": "BDIFF-meld-blindfold-persistent-enhanced",
+ "owner_talents": [
+  "tianxia.talent.dark.blindfold_conc_1_min_wisdom_save",
+  "TAL_DARK_DARKVISION"
+ ],
+ "kit": "axe",
+ "steps": [
+  {
+   "use": "Meld: Blindfold (Persistent) (2 CP)",
+   "target": "FOE"
+  },
+  {
+   "observe": "Blindfold meld with Persistent and enhanced: compare the save DC, the blinded condition, and the total CP cost"
+  },
+  {
+   "end_turn": true
+  },
+  {
+   "turn": "FOE"
+  }
+ ],
+ "tweaks": []
+}

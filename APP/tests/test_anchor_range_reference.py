@@ -10,18 +10,18 @@ from combat.tabletop import ButtonStore
 from combat.tabletop_service import TabletopService
 from tests.anchor_support import ME, FRIEND, FOE, PROJECTS
 from tests.h1_support import ROOT, sheet
-from tests.test_lock2_persistence import act
+from tests.lock2_support import act
 
 GRACE = "tianxia.talent.beauty.grace_that_shames_the_cruel"
 
 PRINTED_REFERENCES = [
-    ("TAL_CHAINS_ANCHOR_LINK_BASE", "subject"),
+    ("CHAINS_BASE_ANCHOR_THE_LINK", "subject"),
     ("BEAUTY_BASE_TURN_THE_BLADE_ASIDE", "source"),
     (GRACE, "source"),
     ("tianxia.talent.chains.chain_the_falling_star", "subject"),
-    ("tianxia.talent.chains.iron_link_guard", "subject"),
+    ("tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard", "subject"),
     ("tianxia.talent.chains.rescue_line", "subject"),
-    ("tianxia.talent.chains.restraining_hook", "subject"),
+    ("tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook", "subject"),
     ("tianxia.talent.yang.the_completed_action_beneath_heaven", "subject"),
     ("tianxia.talent.yin.the_unfinished_action_beneath_heaven", "subject"),
 ]
@@ -38,7 +38,7 @@ def test_newly_bounded_rows_measure_audited_creature(feature, reference):
 
     rows = [r for r in compile_character(sheet([feature], cl=17), actor_id=REACTOR)["typed_reactions"]
             if r["feature_id"] == feature and (r.get("range_reference")
-                or feature == "TAL_CHAINS_ANCHOR_LINK_BASE" and r.get("range_ft") is not None)]
+                or feature == "CHAINS_BASE_ANCHOR_THE_LINK" and r.get("range_ft") is not None)]
     assert rows
     engine = _engine([])
     reactor, subject, source = (engine.state.actors[a] for a in (REACTOR, LEE, AN))
@@ -165,7 +165,7 @@ def test_grace_range_measures_marked_attacker_at_table(tmp_path, attacker_ft, vi
 
 
 def test_iron_link_guard_self_range_measures_protected_creature(tmp_path):
-    feature = "tianxia.talent.chains.iron_link_guard"
+    feature = "tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard"
     service, table, mid = _table(tmp_path, feature, victim_ft=5, attacker_ft=40)
     _advance(table, mid, FOE)
     prompts = _accept(service, table, mid, lambda c: "Wind Lash" in c.display_name and c.target_ids == (ME,),

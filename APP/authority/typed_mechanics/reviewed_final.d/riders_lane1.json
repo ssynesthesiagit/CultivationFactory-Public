@@ -1,0 +1,1487 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "Rider lane 1 (2026-09-29): GM rider lines turned into typed rows, or dropped where the typed core already runs them.",
+ "mechanics": {
+  "tianxia.talent.ash.deep_cinder_brand_brand_augment": {
+   "effects": [
+    {
+     "type": "temp_hp",
+     "dice": null,
+     "formula": null,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
+     "origin": "parser",
+     "dice_by_cl": [
+      [
+       5,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       20,
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "roll_target": {
+      "kind": "concentration",
+      "next": true,
+      "preview": {
+       "kind": "save",
+       "group": "its next concentration saving throw"
+      }
+     },
+     "type": "disadvantage",
+     "on": "its next Concentration saving throw",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
+     "origin": "parser"
+    },
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "flat": -15,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
+     "origin": "model"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Cinder Brand",
+     "another Ash talent"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "rider_menu",
+      "id": "deep_cinder_pressure",
+      "count": 1,
+      "options": [
+       {
+        "id": "healing",
+        "label": "Healing reduced by PB",
+        "effects": [
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130"
+         }
+        ]
+       },
+       {
+        "id": "temporary_hp",
+        "label": "Cannot gain Temporary HP",
+        "effects": [
+         {
+          "type": "deny_temp_hp",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "id": "concentration",
+        "label": "Next Concentration save has Disadvantage",
+        "effects": [
+         {
+          "roll_target": {
+           "kind": "concentration",
+           "next": true,
+           "preview": {
+            "kind": "save",
+            "group": "its next concentration saving throw"
+           }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "its next Concentration saving throw",
+          "duration": "until_start_of_your_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
+          "origin": "model_v2"
+         }
+        ]
+       },
+       {
+        "id": "speed",
+        "label": "Speed reduced by 10 feet",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -15,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_your_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:130",
+          "origin": "model_v2"
+         }
+        ]
+       },
+       {
+        "id": "hide",
+        "label": "Visible cinder trail prevents hiding (GM)",
+        "effects": [
+         {
+          "type": "rider",
+          "text": "The target cannot successfully Hide solely by becoming Heavily Obscured or moving behind cover while its visible cinder trail remains exposed (GM)."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Cinder Brand or another Ash talent damages a creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "text_sha256": "e5f438bc0bf79e3f766ffca01bd0f186914e023d0503553ee7f48f01c95eaf55",
+   "min_cl": 5,
+   "notes": [
+    "Not typed in this row: Speed reduced by 15 feet (authority/bible/02_aspects_of_the_dao/03_ash.md:133).",
+    "Not typed in this row: Disadvantage on its next Concentration save and attack roll (authority/bible/02_aspects_of_the_dao/03_ash.md:134).",
+    "Not typed in this row: Healing received is halved (authority/bible/02_aspects_of_the_dao/03_ash.md:135)."
+   ]
+  },
+  "ASH_TAL_ASHEN_BURIAL": {
+   "text_sha256": "59927604acd41ab85547eb2f32694bef9eb89946915b93664bfff1d528566b6b",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "rider_repeat_group",
+       "name": "Ashen Burial",
+       "duration": "concentration",
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "restrained",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "concentration",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
+         "origin": "model_v2",
+         "repeat_save": {
+          "ability": "STR",
+          "when": "end"
+         }
+        },
+        {
+         "type": "periodic_damage_state",
+         "name": "Ashen Burial damage",
+         "label": "Ashen Burial: damaged at the start of each of its turns (2d8 Fire, Necrotic, or Psychic)",
+         "applies_to": "target",
+         "duration": "concentration",
+         "requires_condition": "restrained",
+         "damage": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
+           "origin": "model_v2"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158"
+        }
+       ],
+       "ends_concentration": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -15,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One creature"
+   },
+   "min_cl": 5,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.fire.heaven_piercing_flame_lance": {
+   "effects": [
+    {
+     "type": "rider_after_failed_save",
+     "effects": [
+      {
+       "type": "save",
+       "recipient_text": "Creatures inside make Dexterity saving throws.",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 16,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "fire"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:215",
+         "origin": "model_v2"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "fire"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:215",
+         "origin": "model_v2"
+        }
+       ],
+       "origin": "model_v2"
+      }
+     ],
+     "after": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:215",
+       "origin": "model_v2"
+      },
+      {
+       "type": "suppress_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "amount": "none",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:215"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "300-foot line, 10 feet wide"
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 300,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:215",
+    "width_ft": 10,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "960954f06538682ccd142378d23be1172bd4c7d29d465717f324ccea45eea0fb",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_seal_pulse": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:85",
+     "origin": "parser"
+    },
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:85",
+     "origin": "model"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:85",
+     "origin": "parser"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Source Pulse"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "that creature is touching a mineral surface",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:85",
+      "origin": "model_v2",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "cannot_teleport",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:85"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit a creature with Source Pulse while that creature is touching a mineral surface",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "6485fbd24e13c6780730fa0742be1e5556e3b35ce29a37ffef2c9f931040fa3d",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#root_cutting_pulse": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:86",
+     "origin": "parser"
+    },
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "flat": -2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:86",
+     "origin": "model"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:86",
+     "origin": "parser"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Source Pulse"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:86",
+      "origin": "model_v2",
+      "on_fail": [
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "amount": "none",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:86"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit a creature with Source Pulse",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "f317263898bb4d664c3c13217287f5792dc6fff07b661de147f58aa6b22c8469",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.magma.obsidian_skin_bonus_action_1_min_1_cp": {
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "fire"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks and saving throws against ordinary extreme heat",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+     "origin": "model_v2"
+    },
+    {
+     "type": "rider_damage_state",
+     "name": "Obsidian Skin",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "once_per_turn": true,
+     "received_melee_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+       "origin": "model_v2"
+      }
+     ],
+     "grappler_turn_start": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:49",
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "5168aa55b933a3aef511d5f6b943f38867c387d9b77e166ef7c61ba5906e8fc4",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.water.court_of_the_endless_tide_domain": {
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:75",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "state",
+     "name": "court_of_endless_tide",
+     "duration": "one_minute",
+     "cast_only": true,
+     "free_use": [
+      {
+       "of": [
+        "Return the Flow"
+       ],
+       "once": "turn"
+      }
+     ]
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Water Lash",
+     "Return the Flow",
+     "Shape Current",
+     "Basin",
+     "Current"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "0862609e0667283abd2e3911ee1d9a21f3997b198c1ed027570f032bdc891e6d"
+  },
+  "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger": {
+   "effects": [
+    {
+     "type": "rider_defeats",
+     "effects": [
+      {
+       "type": "rider_targets",
+       "automatic_side": "enemies",
+       "range_ft": 60,
+       "count": "pb",
+       "effects": [
+        {
+         "type": "rider_save",
+         "disadvantage_if": {
+          "below_half_hp": true,
+          "conditions": [
+           "frightened"
+          ],
+          "marks": [
+           "Demon Mark"
+          ]
+         },
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 6,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "force"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
+             "origin": "model_v2"
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "flat": 1,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
+             "resource_id": "resource:named.devoured_essence",
+             "origin": "model_v2"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target",
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114",
+             "origin": "model_v2"
+            }
+           ],
+           "origin": "model_v2"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "threshold": 2,
+     "threshold_effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.corruption",
+       "applies_to": "self",
+       "flat": 1
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:114"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 7,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "devoured_essence",
+      "amount": 7,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "1b756ba4e63473d45f216751bdf7b3cfb859c489c44189a7921d920bb7eb8d40",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley": {
+   "text_sha256": "9f621434f3e9aadb88bebfe0052941aeaa381cdf60b9fb0d8f5fe1751482735f",
+   "effects": [
+    {
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 3,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_hit_bonus": null,
+       "origin": "model_v2",
+       "type": "extra_damage"
+      },
+      {
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "mark": "Charged",
+       "origin": "riders-lane1",
+       "type": "mark"
+      },
+      {
+       "count": "pb",
+       "effects": [
+        {
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "lightning"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+           "flat": 0,
+           "formula": "none",
+           "origin": "riders-lane1",
+           "type": "damage"
+          },
+          {
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+           "origin": "riders-lane1",
+           "type": "reaction_denied"
+          }
+         ],
+         "on_success": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "lightning"
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+           "origin": "riders-lane1",
+           "type": "half_damage"
+          }
+         ],
+         "origin": "riders-lane1",
+         "type": "save"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "origin": "riders-lane1",
+       "range_from_user": false,
+       "range_ft": 20,
+       "sight": false,
+       "type": "extra_targets",
+       "who": "hostile",
+       "within_ft_of_first": 20
+      }
+     ],
+     "on_miss": [
+      {
+       "count": 1,
+       "effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "lightning"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+         "formula": "pb",
+         "type": "damage"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:101",
+       "origin": "riders-lane1",
+       "range_from_user": false,
+       "range_ft": 20,
+       "sight": false,
+       "type": "extra_targets",
+       "who": "hostile",
+       "within_ft_of_first": 20
+      }
+     ],
+     "origin": "model_v2",
+     "type": "attack"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "weapon"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "weapon_delivery": {
+    "family": null,
+    "kind": "ranged",
+    "special_attack": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow": {
+   "text_sha256": "2a120f529cf5c1b734b40da88001cdcade02016700b5ee7015b088c1bd31cca8",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "lightning",
+         "thunder"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
+        "formula": "none",
+        "on_hit_bonus": null,
+        "origin": "riders-lane1",
+        "type": "extra_damage"
+       },
+       {
+        "all": true,
+        "effects": [
+         {
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "applies_to": "target",
+            "damage_types": [
+             "thunder"
+            ],
+            "duration": "instant",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
+            "formula": "pb",
+            "origin": "riders-lane1",
+            "type": "damage"
+           },
+           {
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
+            "origin": "riders-lane1",
+            "type": "reaction_denied"
+           }
+          ],
+          "on_success": [],
+          "origin": "riders-lane1",
+          "type": "save"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
+        "origin": "riders-lane1",
+        "range_ft": 10,
+        "range_if_marked": {
+         "mark": "Charged",
+         "range_ft": 15
+        },
+        "talent": "thunder_arrow",
+        "type": "creatures_near"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75",
+      "origin": "riders-lane1",
+      "type": "thunder_arrow_report"
+     }
+    ],
+    "extra_cp": 0,
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit with a ranged weapon attack using ammunition or a thrown weapon",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body": {
+   "text_sha256": "e81c73ab7be2feb25589e456badf8aae6f80258b2339de33f4f0cbeda9d85977",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "effects": [
+       {
+        "effects": [
+         {
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "duration": "instant",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:121",
+          "on_hit_bonus": null,
+          "origin": "riders-lane1",
+          "type": "extra_damage"
+         }
+        ],
+        "min_ft": 30,
+        "once_per_turn": "lightning_wings",
+        "type": "if_moved"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:121",
+      "names": [
+       "lightning_god_body",
+       "lightning_sovereign_incarnation"
+      ],
+      "origin": "riders-lane1",
+      "type": "if_state"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [
+     "Conductive Strike"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment": {
+   "text_sha256": "1ce46b03965861fca00afdb564e293385435563f4c064499b75e3893eda22229",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 15,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "lightning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_round",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "origin": "model_v2"
+      },
+      {
+       "type": "concentration_save",
+       "applies_to": "target",
+       "mode": "DISADVANTAGE",
+       "all_held": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "origin": "riders-lane1"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "origin": "model_v2"
+      },
+      {
+       "type": "concentration_save",
+       "applies_to": "target",
+       "choose_held": true,
+       "manual_check": {
+        "label": "GM-run maintenance check (eligible sustained effect, if any)",
+        "rider": "The caster picks one sustained effect with the GM; no Disadvantage."
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:122",
+       "origin": "riders-lane1"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 150
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature you can see that is Charged, Conductive, concentrating, possessing another creature, or maintaining an active technique-state"
+   }
+  },
+  "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars": {
+   "text_sha256": "2709f6e78528a7083feb31e618757aa8e5d27d565c1fc55490ec4090e844ed3b",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+       "origin": "model_v2",
+       "repeat_save": {
+        "ability": "DEX",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One Charged creature or one creature standing inside a Conductive Field"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "mechanics": {
+  "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies#drown_the_killing_intent": {
+   "text_sha256": "0f7fe120b230bbc9e6c4c7b3c9162b72a287416a79174ad5a09f4e1d2daa8102",
+   "min_cl": 17,
+   "activation": {
+    "economy": "passive",
+    "trigger": "a creature misses you with a melee attack while you are benefiting from Dodge",
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "river_second_pass",
+     "kind": "drown_the_killing_intent"
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "wis",
+     "basis": "cultivation",
+     "advantage_if_immune": "frightened",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117",
+     "on_fail": [
+      {
+       "type": "drown_kill_intent",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "attack_bar",
+       "applies_to": "target",
+       "avoid": "source",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  }
+ }
+}

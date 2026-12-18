@@ -1,6 +1,6 @@
 // Fog of war: what the table draws, and what the service decides.
 //
-// THE CONTRACT (owner: "rules stay the same, just a visual change for the fog of war").
+// THE CONTRACT. The rules stay the same, just a visual change for the fog of war.
 //
 //   DRAWN FOG is the continuous visibility polygon. Its edge is where the dark
 //   meets the wall line, and a doorway gap is a continuous wedge, so the mask is
@@ -23,9 +23,12 @@
 //   KNOWN DIFFERENCE (MAINREDMISC7F2): the engine lets a creature target a solid
 //   BLOCKED wall or object cell at its near face (combat/sight_lines.py,
 //   near_endpoint). This module draws a solid wall as its lit edge and does not
-//   light that cell's interior, so the only cell the masks may disagree on is
-//   the wall cell the viewer faces. Targeting stays engine-authoritative, and
-//   tests/test_loslines3f8.py pins that exact difference.
+//   light that cell's interior, so the masks may disagree only on wall cells
+//   whose near face carries the wall's run or end cap -- normally the one cell
+//   the viewer faces, and for a two-deep wall the whole far column, whose near
+//   face is the run through the wall's middle. Targeting stays
+//   engine-authoritative, and tests/test_loslines3f8.py and
+//   tests/test_loslines2.py pin that exact difference.
 //
 // Airborne viewers also supply continuous target-plane polygons with shadow
 // holes from fog-altitude.js. Roof tops and floors are separate planes; holes

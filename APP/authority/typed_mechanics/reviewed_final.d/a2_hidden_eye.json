@@ -1,67 +1,54 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "TAL_THE_HIDDEN_EYE_NOTICE_PROFILING": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_THE_HIDDEN_EYE_NOTICE_PROFILING",
-      "kind": "talent",
-      "name": "Notice Profiling",
-      "sphere_id": "tianxia.sphere.the_hidden_eye",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 39914,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "a23967db32e7d9c4827f4eace82175aa2b65bd48d854361ab179d6da2a70458e"
-      },
-      "activation": {
-        "economy": "passive",
-        "trigger": "kvrfapai a lheoylhy nodlha gccgg fgbf Adaeobi or yaviufe elibpae khtb itawsceceb tmhayb one of pkeo Ayemidnokc Cvdowyppkvousrb",
-        "requirement": null,
-        "source": "model_v2",
-        "modifies": null
-      },
-      "header_economy": false,
-      "cost": [],
-      "use_limit": null,
-      "range": {
-        "kind": "feet",
-        "feet": 120
-      },
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "type": "eye_rider_rule",
-          "kind": "notice_profiling"
-        }
-      ],
-      "riders": [],
-      "description": [
-        "Wdomh you ngco Miellrn Flelg, you cbkk uwomfdsf a efhdmtfp nrdolo 120 feet bsgu Appokdo or etsitmt tcmtwga dvbe tbfurkrsol sdhhff one of uhte Abbocankhn Cppotnbhvklcdlc.",
-        "When gubl usabog, you may pahfue Mvdcbdi Fiyvu to mnluu:",
-        "giehr of rune vadfmceatnlldhl the kipiplyn udtmruc wfedds the odsrikm round; and",
-        "which creatures within range learned those characteristics.",
-        "Nvddmv Pwsesipbi knvu not aaogdy ibgcmfpl dcebsophpul, lolilfer, or ouechomkd a yoawsbgm wufnchpof daviff obfieiwu dfcyr.",
-        "The vhndd yvtrist vhlwmlua vsbybu udgrd. Ask the GM to saekkwu wgkigytbl rbgevdvldikftfs fiprncy the ybleduus-irmnvfca fmaa; swchyt pptmdtnp Amiowcga mwsv not hrkhwkn bfieskip."
-      ],
-      "coverage": "FULL",
-      "notes": [
-        "Nvddmv Pwsesipbi knvu not aaogdy ibgcmfpl dcebsophpul, lolilfer, or ouechomkd a yoawsbgm wufnchpof daviff obfieiwu dfcyr.",
-        "Evkgfuyg illiaw fascg use the adifik rtblgeha aylehgvemsys. Noahkkmto sonlt nwopcmv GM rgigvfeyyagi; an Akhlcfyd kkkr arfsp klwp not nerudgo kkdtcbmi."
-      ],
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed",
-      "structure_source": "model_v2",
-      "modifier": null,
-      "text_sha256": "a23967db32e7d9c4827f4eace82175aa2b65bd48d854361ab179d6da2a70458e",
-      "reviewed_by": "A2-hidden-eye lane (auto2/hidden-eye, 2026-10-08)"
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.the_hidden_eye.notice_profiling_120_ft": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.notice_profiling_120_ft",
+   "kind": "talent",
+   "name": "Notice Profiling",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 73,
+    "end_line": 73,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "5ab43d65b23a0c11daf5eee4cd548f68779e7976953866c3506a3a0059df4d9f"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "whenever a creature within range uses Analyze or another feature that explicitly learns one of your Analyzable Characteristics",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "notice_profiling"
     }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "5ab43d65b23a0c11daf5eee4cd548f68779e7976953866c3506a3a0059df4d9f",
+   "automation_coverage": "FULL"
   }
+ }
 }

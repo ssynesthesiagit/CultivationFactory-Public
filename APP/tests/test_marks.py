@@ -1,4 +1,4 @@
-"""Mark tracking in combat (owner 2026-09-26): many Sphere talents place a named mark on a creature
+"""Mark tracking in combat (owner 2026-09-26): many Aspect talents place a named mark on a creature
 ("place a Faultline Mark on it", "the target also gains a Faultline Mark") and other talents key off
 "a creature bearing your <Mark>" or "spend/consume the <Mark>". Placement recognition lives in
 factory_authoring/typed_structure.py (add_marks_from_text/add_spend_mark_from_text/
@@ -187,7 +187,7 @@ def test_if_marked_effect_applies_only_to_a_marked_target():
 
 # ------------------------------------------------------------------ reaction hook: requires_mark
 def _mechanic(key: str, name: str, effects: list, *, trigger: str) -> dict:
-    return {"mechanic_id": key, "name": name, "sphere_id": "tianxia.sphere.test", "kind": "talent",
+    return {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.test", "kind": "talent",
             "activation": {"economy": "reaction", "trigger": trigger}, "effects": effects, "riders": [],
             "range": None, "area": None, "duration": {"kind": "instant"}, "cost": []}
 
@@ -199,13 +199,13 @@ AUTHORITY = {"mechanics": {
 }}
 REACTOR = "actor:factory.marks_reactor"
 REACTOR_SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": ["MARK_GUARD"]},
+    "aspects_and_talents": {"learned_talent_record_ids": ["MARK_GUARD"]},
 }
 
 
@@ -260,9 +260,9 @@ def test_mark_duration_expires_at_the_owners_turn_end_checkpoint_but_until_remov
 
 
 def test_a_marker_keeps_at_most_its_cap_and_the_oldest_mark_ends():
-    """Step 8 (owner 2026-09-26): "You can maintain a number of Rising Marks equal to your Proficiency Bonus"."""
+    """Step 8: you can maintain a number of Rising Marks equal to your Proficiency Bonus."""
     from combat.gate2_runtime_content import LEE
-    from tests.test_factory_combat_compiler import ACTOR, ROOT, SHEET
+    from tests.factory_character_support import ACTOR, ROOT, SHEET
     from combat.factory_compiler import compile_character
     from combat.gate2_engine import Gate2Engine
     from combat.gate2_runtime_content import AN
@@ -282,13 +282,51 @@ def test_a_marker_keeps_at_most_its_cap_and_the_oldest_mark_ends():
     assert bearers == [LEE]  # the first one ended when the second was placed
 
 
+def test_yin_character_keeps_at_most_proficiency_bonus_waning_marks():
+    """Mark Limit (ENGPUSH129, rewritten ENGPUSH129F2): a character maintains at most
+    Proficiency Bonus Waning Marks, and placing one past the cap ends the oldest.
+
+    The cap's one registration is the Waning Mark resource row (max pb), which
+    factory_compiler compiles into the resource-derived mark_caps passive for every
+    character; the duplicate feature block formerly anchored on TAL_YIN_MARK_LIMIT
+    registered the same value and was retired, so toggling that anchor can no longer
+    prove anything (the earlier version of this test wrongly claimed the anchor was
+    the only source). What must hold for the player is the compiled cap value and
+    its enforcement through block_mark, neither of which the Rivalry/Rising checks
+    above cover for the Waning Mark name. A Proficiency Bonus of 2 keeps the
+    over-cap placement inside the stock cast."""
+    from combat.gate2_runtime_content import LEE, LING
+    from tests.factory_character_support import ACTOR, ROOT, SHEET
+
+    sheet = {**SHEET, "identity": {**SHEET["identity"], "proficiency_bonus": 2},
+             "aspects_and_talents": {**SHEET["aspects_and_talents"], "learned_talent_record_ids": [],
+                                     "automatic_aspect_component_record_ids": ["TAL_YIN_MARK_LIMIT"]}}
+    bundle = compile_character(sheet, actor_id=ACTOR)
+    caps = {}
+    for row in bundle["typed_passives"]:
+        if row["block"] == "mark_caps":
+            caps.update(row["caps"])
+    assert caps["waning mark"] == 2  # the compiled cap follows this character's Proficiency Bonus
+    engine = Gate2Engine(ROOT, match_seed="YIN-MARK-LIMIT", typed_bundles=(bundle,),
+                         roster_setup={"primary_actor_ids": [ACTOR, AN, LEE, LING],
+                                       "team_by_actor": {ACTOR: "team:a", AN: "team:b", LEE: "team:b", LING: "team:b"}})
+    me = engine.state.actors[ACTOR]
+    action = next(engine.action_catalog[a] for a in me.action_ids if ".weapon." in a)
+    for target_id in (AN, LEE, LING):
+        target = engine.state.actors[target_id]
+        ctx = typed_executor.Context(engine, me, action, None, action.parameters["typed"], [target], target, {})
+        typed_executor.block_mark(ctx, {"type": "mark", "mark": "Waning Mark", "applies_to": "target"})
+    bearers = [a.entity_id for a in engine.state.actors.values() if typed_executor.bears_mark(a, ACTOR, "Waning Mark")]
+    assert bearers == [LEE, LING]  # the third placement ended the oldest mark (AN's) past the cap of 2
+
+
 # ------------------------------------------------------------------ step 15: the Reaction is kept for the marked creature
 HOLD_AUTHORITY = {"mechanics": {
     **AUTHORITY["mechanics"],
     "PLAIN_GUARD": _mechanic("PLAIN_GUARD", "Plain Guard", [{"type": "ac_bonus", "amount": 2}],
                              trigger="A creature you can see makes an attack roll against you."),
 }}
-HOLD_SHEET = {**REACTOR_SHEET, "spheres_and_talents": {"learned_talent_record_ids": ["MARK_GUARD", "PLAIN_GUARD"]}}
+HOLD_SHEET = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["MARK_GUARD", "PLAIN_GUARD"]}}
 
 
 def _hold_engine(plan=None) -> Gate2Engine:
@@ -310,8 +348,7 @@ def _mark(engine: Gate2Engine, actor_id: str) -> None:
 
 
 def test_a_reaction_is_kept_for_the_creature_bearing_the_mark_its_reaction_answers():
-    """Owner 2026-09-26: "reactions that come from a specific person or creature ignore attacks from others so the
-    reaction is spent on that creature"."""
+    """Reactions that come from a specific person or creature ignore attacks from others, so the reaction is spent on that creature."""
     from combat.gate2_runtime_content import LEE
 
     engine = _hold_engine()

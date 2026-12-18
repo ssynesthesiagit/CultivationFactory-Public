@@ -6,7 +6,7 @@ mechanically replays it before asserting, so the typed rows are exercised throug
 the production CombatService rather than a unit-level shortcut.
 
 Covered rows (Manager inventory A2R14 / Group: Water residual contracts 1):
-  TAL_WATER_ABYSSAL_PRESSURE_SEAL#success-soaked-spatial-gate
+  TAL_WATER_ABYSSAL_PRESSURE_SEAL#failed-save-damage-restrained
   TAL_WATER_HEAVEN_FALLING_TSUNAMI#pressure-object-residual
   TAL_WATER_FLOOD_THE_BATTLEFIELD#flood-terrain-pressure
 """
@@ -14,10 +14,10 @@ import pytest
 
 from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, reload
 
-ABYSSAL = 'TAL_WATER_ABYSSAL_PRESSURE_SEAL'
-TSUNAMI = 'TAL_WATER_HEAVEN_FALLING_TSUNAMI'
-FLOOD = 'TAL_WATER_FLOOD_THE_BATTLEFIELD'
-COURT = 'TAL_WATER_COURT_OF_THE_ENDLESS_TIDE'
+ABYSSAL = 'tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal'
+TSUNAMI = 'tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami'
+FLOOD = 'tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield'
+COURT = 'tianxia.talent.water.court_of_the_endless_tide_domain'
 FOE_START = {'x': 4, 'y': 3}
 
 SOAKED = 'condition:typed.mark.soaked.'
@@ -86,9 +86,9 @@ def test_tsunami_failure_suffers_drowning_pressure(tmp_path, fails):
 def test_flood_failure_suffers_drowning_pressure(tmp_path, fails):
     """Flood the Battlefield: the selected hostile suffers Drowning Pressure on failure.
 
-    Printed: \"On a cfrscfn, a usufdhtv is gipigvc Pcvpu, tasct 30 feet says a urawu
-    ustrm, and ecsfdpe Dmhdkktv Pcrrkuao itamg the end of its sccu turn. On a
-    success, it is moved 10 feet and becomes Soaked.\"
+    Printed: "On a failure, a creature is knocked Prone, moved 30 feet into a legal
+    space, and suffers Drowning Pressure until the end of its next turn. On a
+    success, it is moved 10 feet and becomes Soaked."
     """
     combat, table, mid = fixture(tmp_path, [COURT, FLOOD], foe_position=FOE_START,
                                  bundle_transform=forced_save(fails))
@@ -103,17 +103,16 @@ def test_flood_failure_suffers_drowning_pressure(tmp_path, fails):
         'Drowning Pressure belongs to the failed save only'
 
 
-def test_abysseal_soaked_and_reaction_denial_follow_a_successful_save(tmp_path):
-    """Abyssal Pressure Seal: Soaked and the reaction denial ride a *successful* save.
+def test_abysseal_failed_save_deals_damage_and_restrains(tmp_path):
+    """Abyssal Pressure Seal follows the pinned Bible (02_aspects_of_the_dao/79_water.md:106).
 
-    Printed: "On a successful save, it is Soaked and cannot take Reactions until the
-    start of your next turn." The failed branch keeps Restrained, silence, healing
-    reduction and Concentration Disadvantage and must not carry Soaked.
+    Printed: "Con save or 11d10 Bludgeoning/Cold (half on save), Restrained, Speed 0,
+    and cannot speak/cast Verbal spells (repeat Con save at end of turn)." The old
+    Soaked/reaction-denial reading of a successful save is gone.
 
-    The compiled catalog row carries no ``activation`` metadata, so the talent is
-    not offered as a legal candidate and cannot yet be exercised through the table;
-    this test therefore guards the corrected branch contract of the compiled row
-    itself. See the lane report: trigger gating for this talent remains open.
+    The compiled catalog row is read directly: the table's random save would make
+    the branch assertions flaky, so the branch contract of the compiled row is
+    what is guarded here.
     """
     combat, _table, mid = fixture(tmp_path, [COURT, ABYSSAL], foe_position=FOE_START)
     engine = combat._load_session(mid).engine
@@ -121,14 +120,14 @@ def test_abysseal_soaked_and_reaction_denial_follow_a_successful_save(tmp_path):
     effects = (engine.action_catalog[aid].parameters or {})['typed']['effects']
     save = next(e for e in effects if e.get('type') == 'save')
 
-    def marks(rows):
-        return {r.get('mark') for r in rows if r.get('type') == 'mark'}
-
-    assert 'Soaked' in marks(save['on_success']), \
-        'a successful save makes the creature Soaked'
-    assert any(r.get('type') == 'reaction_denied' for r in save['on_success']), \
-        'a successful save denies Reactions until the start of your next turn'
-    assert 'Soaked' not in marks(save['on_fail']), \
-        'Soaked belongs to the successful save only'
-    assert any(r.get('condition') == 'restrained' for r in save['on_fail']), \
-        'the failed save keeps Restrained'
+    assert save['ability'] == 'con'
+    assert any(r.get('type') == 'damage' and (r.get('dice') or {}).get('count') == 11
+               and (r.get('dice') or {}).get('sides') == 10 for r in save['on_fail']), \
+        'the failed save takes 11d10 Bludgeoning/Cold'
+    restrained = next(r for r in save['on_fail'] if r.get('condition') == 'restrained')
+    assert restrained.get('repeat_save'), 'Restrained repeats its save at the end of the turn'
+    assert any(r.get('condition') == 'silenced' for r in save['on_fail']), \
+        'the failed save cannot speak or cast Verbal spells'
+    assert [r.get('type') for r in save['on_success']] == ['half_damage']
+    assert not any(r.get('type') in ('mark', 'reaction_denied') for r in save['on_fail'] + save['on_success']), \
+        'the old Soaked/reaction-denial reading is gone'

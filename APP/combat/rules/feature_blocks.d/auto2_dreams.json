@@ -1,9 +1,20 @@
 {
   "features": {
-    "TAL_DREAM_DREAM_WARD": {
-      "block": "d20_rewrite",
-      "kind": "dream_ward",
-      "why": "Daehb Ward dksa PB to one kuycbk nwnumkhusi aani/cbke okmkwl eidlu cfyfsr 30 feet, tdtmk the die and ykptsb the sfhgno. The gvyimena nlbgekd cdnslk is aoiebuuf; 1 CP and Rsdyahvs are musr aniimpf the bohpdrss cmauocb cduieupe."
+    "tianxia.subpath.qi.dream_qi_cultivator.feature.dreamer_s_rest": {
+      "block": "defense",
+      "text_sha256": "362c6eef7de6d0cb6ceddd417c97b7eb9e40f426a00b2bcd308ab1ee96e4d6af",
+      "defenses": [
+        {
+          "kind": "save_advantage",
+          "abilities": [],
+          "against": [
+            "charmed",
+            "frightened",
+            "illusion",
+            "dream"
+          ]
+        }
+      ]
     }
   }
 }

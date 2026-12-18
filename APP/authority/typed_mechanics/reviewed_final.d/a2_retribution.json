@@ -1,0 +1,216 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "Retribution second pass (A2RETRIBUT, 2026-10-10). Printed text: APP/authority/typed_mechanics/rules_text.json. Each entry's text_sha256 is the SHA-256 of its exact printed text.",
+ "mechanics": {
+  "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#clinch": {
+   "text_sha256": "47263299416e3bbfc7ef3a9638375dc2ae3661656321e5ae6877e3790719affb",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "watcher": "self",
+     "cause": "counterstrike",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "STR_OR_DEX",
+       "dc": "technique_save_dc",
+       "target_choice": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:38",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "grappled",
+         "applies_to": "target",
+         "until_escape": true,
+         "hold_kind": "ordinary_physical",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:38"
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:38"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Counterstrike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Counter",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "After your Counterstrike hits",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#powerful_counter": {
+   "text_sha256": "5096f4f6d8bc2fe01ef2061afe5bd7583dcb525244afd07bfbbcd30d0b4fabf8",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Counterstrike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Counter",
+    "precondition": "You have Extra Attack or Multiattack",
+    "martial_focus": true,
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "that Counterstrike attack roll",
+      "duration": "until_start_of_your_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:42",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you prepare Counterstrike by replacing one attack from your Attack Action or Multiattack",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.retribution.read_the_tell": {
+   "text_sha256": "562ec8fa1bb5d63ffaba03276b1d2b42369ac33b9a71be303934617f04d3b8a0",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Counterstrike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "retribution_read_the_tell",
+      "applies_to": "self",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:66"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you prepare Counterstrike",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL"
+  },
+  "TAL_RETRIBUTION_SET_UP": {
+   "text_sha256": "ed4b9e244eab2dbb63428816b6514a65f71f843744833f27e56139c7ae098dd7",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [],
+     "on_miss": [],
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Counterstrike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Counter",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "retribution_set_up",
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:51"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you prepare Counterstrike",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL"
+  }
+ }
+}

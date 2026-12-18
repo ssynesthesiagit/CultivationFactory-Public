@@ -8,8 +8,8 @@ import pytest
 
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from tests.test_tabletop_hunt6 import table_fight, on_hold, LEFT, RIGHT, HOLD
-from tests.test_lock2_persistence import act
+from tests.tabletop_support import table_fight, on_hold, LEFT, RIGHT, HOLD
+from tests.lock2_support import act
 
 GUARD = "tianxia.path.body_refining.feature.stamina_guard"
 

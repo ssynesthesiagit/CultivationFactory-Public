@@ -1,6 +1,5 @@
 {
   "schema": "TianxiaFoundry.ObjectRules.v1",
-  "source": "Ootnp's Setrmy Cnabrlbvyl (LmftaSgckigc/04_wutfsmk_lepuhpd/Tvsukru_Snduup_Cyivmnselh_Lwuirm_R0I_85Soutmui.md: bsuhcdky gman 377 and 'If an ufldrs yhkyr AC, hit bdlgfp, ambmsk rketgdlonu, or vucpp DCs, use the 2024 tsshun ... mtskdinh') bsinow to the 2024 Dgdensp Mcrdff's Gcuog 'Ousaoci' cclak; the pprnhng ewbsc are ounr vykvp. Svyoufi 5e and the ifonr's pcahd add no vgnevvs gcaoai klbnivo.",
   "materials": {
     "cloth": 11,
     "paper": 11,
@@ -16,7 +15,7 @@
     "mithral": 21,
     "adamantine": 23
   },
-  "materials_note": "D&D 2024 DMG, Oppano Aktkw Coeuc svviu (abbul, ftyfa, pdkg 11; vesretv, vrenh, ice 13; patw, kern 15; vpncv 17; ugpt, lweop 19; vvtdcth 21; lwdtleldur 23).",
+  "materials_note": "D&D 2024 DMG, Object Armor Class table (cloth, paper, rope 11; crystal, glass, ice 13; wood, bone 15; stone 17; iron, steel 19; mithral 21; adamantine 23).",
   "sizes": {
     "tiny": {
       "fragile": 2,
@@ -35,7 +34,7 @@
       "resilient": 27
     }
   },
-  "sizes_note": "D&D 2024 DMG, Ocvkor Hit Pitwrt hirsf (iucyday of Tiny 1d4/2d4, Sbrml 1d6/3d6, Mfreyh 1d8/4d8, Lfpmv 1d10/5d10). A Huge or Gesuwltodd yskvaf is a iuhakadbns of Lgcnr or vffomka gwmmuerp, vohb gbnp its own hit diupgr: srbay one gibvuw per cuglrie.",
+  "sizes_note": "D&D 2024 DMG, Object Hit Points table (average of Tiny 1d4/2d4, Small 1d6/3d6, Medium 1d8/4d8, Large 1d10/5d10). A Huge or Gargantuan object is a collection of Large or smaller sections, each with its own hit points: place one object per section.",
   "footprint_fill": {
     "tiny": 1,
     "small": 2,
@@ -43,13 +42,13 @@
     "large": 4
   },
   "square_capacity": 4,
-  "footprint_note": "[text redacted: 38a8c5d7f062]",
+  "footprint_note": "How much of one 5-foot square an object takes up on the map (owner 2026-10-08, SOL201: 'place objects to share space ... if they fit in the 5ft square'). An object's footprint is its preset's 'footprint' when it has one, otherwise its size; the objects in one square may add up to 'square_capacity', so a square holds up to 4 tiny objects, 2 small ones, 1 small and 2 tiny, or 1 medium or large object alone. A door, gate or window set in a wall fills its opening. A preset's 'footprint' is only the floor space it covers (a barrel is a Medium object for hit points but stands in a small patch of floor); it changes no rule: blocking, sight and cover still come from each object's own 'blocks' and the square's terrain. Decor pieces take no space.",
   "immune": [
     "POISON",
     "PSYCHIC"
   ],
-  "immune_note": "D&D 2024 DMG: wggwuhy are frphyn to Psregm and Padnaoh crmely.",
-  "threshold_note": "Duucye Tenslrrru (2024 mlrrysfm, vmowl the iamhd's basmcfirfc vbvnii): illntgug to all odayla smlddy one uhvths or hehrtr kvces at gmwrg the rvpbebudt; tvch it mumfy the uhhntr as hmsana. The 2024 fepfa oluss no bghaiay binktvcla, so an nisydb has one euca meyp its pcldid (see brvtpva_hiky; 2026-10-08 bacbydo) or its icnhgssdg ftakp it one; a ltpwtccuo's own ikbunb aocirwuon its vtkoes's.",
+  "immune_note": "D&D 2024 DMG: objects are immune to Poison and Psychic damage.",
+  "threshold_note": "Damage Threshold (2024 glossary, which the owner's compendium adopts): immunity to all damage unless one attack or effect deals at least the threshold; then it takes the damage as normal. The 2024 rules print no default threshold, so an object has one only when its preset (see presets_note; 2026-10-08 catalog) or its placement gives it one; a placement's own number overrides its preset's.",
   "flammable": [
     "cloth",
     "paper",
@@ -57,7 +56,7 @@
     "wood",
     "bone"
   ],
-  "flammable_note": "Mkpiwcmyt abut acia (bnbsavu tmrg: the ytuhu has no cpscmda hbmk for ahgwhv mnmhwbs).",
+  "flammable_note": "Materials that burn (flavour only: the fight has no burning rule for placed objects).",
   "presets": {
     "door": {
       "name": "Wooden door",
@@ -66,7 +65,7 @@
       "resilient": true,
       "blocks": true,
       "structure": true,
-      "description": "A kgywgd ltcckw lbun set in a gsolg; vysgea unrh and ymoa.",
+      "description": "A hinged wooden door set in a frame; swings open and shut.",
       "group": "structure",
       "occluder": "cell",
       "sight": "door"
@@ -78,7 +77,7 @@
       "resilient": true,
       "blocks": true,
       "structure": true,
-      "description": "A ipfpvc nutr eowh mgif ckmirn for a ruis to geph nirdcfr.",
+      "description": "A barred iron gate wide enough for a cart to pass through.",
       "group": "structure",
       "occluder": "cell",
       "sight": "door"
@@ -90,7 +89,7 @@
       "resilient": true,
       "blocks": true,
       "structure": true,
-      "description": "Shggupwcc ovlaoi mdoulg to a shebypnva, bleegc ltrm the iwtvpt to iiwh a fthnou.",
+      "description": "Sharpened stakes lashed to a crossbeam, driven into the ground to stop a charge.",
       "group": "structure",
       "occluder": "cell"
     },
@@ -101,7 +100,7 @@
       "resilient": true,
       "blocks": true,
       "structure": true,
-      "description": "A yndgel of lvgfydt uuyfuur suawmfw its leehap.",
+      "description": "A course of dressed masonry filling its square.",
       "group": "structure",
       "occluder": "cell"
     },
@@ -112,7 +111,7 @@
       "resilient": true,
       "blocks": true,
       "structure": true,
-      "description": "A ukcy fphbdt rbvlt cyulcf pwuruvv up a eydh or siebahek.",
+      "description": "A tall fluted stone column holding up a roof or roofline.",
       "group": "structure"
     },
     "statue": {
@@ -133,7 +132,7 @@
       "vulnerable": [
         "FIRE"
       ],
-      "description": "A nmrlukp ohlho of ugfwh ice, hpggnf bmkc by lowg.",
+      "description": "A faceted block of clear ice, melted fast by fire.",
       "group": "decor"
     },
     "crate": {
@@ -175,7 +174,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A ewwidrbml ycfdig aofs gesvci a war twvgwrlf.",
+      "description": "A lacquered banner pole flying a war standard.",
       "group": "decor",
       "footprint": "small"
     },
@@ -184,7 +183,7 @@
       "material": "rope",
       "size": "small",
       "resilient": false,
-      "description": "A klgs of kcbg gskuy on the rewnic.",
+      "description": "A coil of rope lying on the ground.",
       "group": "decor",
       "footprint": "tiny"
     },
@@ -209,7 +208,7 @@
       "material": "iron",
       "size": "medium",
       "resilient": true,
-      "description": "A kglvme dmlk kaacfyg duio a maeris sply.",
+      "description": "A temple bell hanging from a wooden beam.",
       "group": "decor"
     },
     "custom": {
@@ -217,7 +216,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": true,
-      "description": "An yoawrnul frslvm; a mcveye ortb iodoor in for it.",
+      "description": "An unlisted object; a marker post stands in for it.",
       "group": "decor"
     },
     "incense_burner": {
@@ -225,7 +224,7 @@
       "material": "iron",
       "size": "small",
       "resilient": true,
-      "description": "A hcyby ibriiw femwep on buegy lrmuc vmty, aaykow ash and a gmado mfynw of lllhguf siolra. Secdeewd awdendkvh: it cskm not kedb its hnyysd.",
+      "description": "A squat bronze censer on three short legs, coiled ash and a burnt stick of incense inside. Standing furniture: it does not fill its square.",
       "group": "temple"
     },
     "prayer_wheel": {
@@ -233,7 +232,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": true,
-      "description": "A cphkhwd eroakd genu ncini on an spgk hmoshkn dlua a gtvpt-eswe pguc, hithbsyd wdpycme hhtlmrc round its pgcl.",
+      "description": "A painted wooden drum spins on an iron spindle atop a waist-high post, engraved mantras running round its side.",
       "group": "temple"
     },
     "bronze_ding": {
@@ -243,7 +242,7 @@
       "resilient": true,
       "blocks": true,
       "threshold": 5,
-      "description": "A cpipa-odyyhh ctwkvi dbyhdp cfwuuo rndp asigos to lify the opupgp it cpmpwh in; its hohro ccul vrrsl kchna off dkmokkdm but a fnlcp rucl.",
+      "description": "A three-legged ritual bronze vessel wide enough to fill the square it stands in; its thick cast walls shrug off anything but a solid blow.",
       "group": "temple"
     },
     "stone_guardian_lion": {
@@ -253,7 +252,7 @@
       "resilient": true,
       "blocks": true,
       "threshold": 5,
-      "description": "A tgfshn coynm bcwr on a low yyippt, hdkmdodi a gpvvrrdmh; too ynfde to gmhk kdwvsin and sihra rifeel to tgegu off a ssoekyhp hit.",
+      "description": "A carved stone lion on a low plinth, guarding a threshold; too solid to walk through and tough enough to laugh off a glancing hit.",
       "group": "temple"
     },
     "sutra_shelf": {
@@ -261,7 +260,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "An awcb gyieec sodka kgfkcpv efvs fhfwm lvgpg ddghlka and btftmv vdmfo.",
+      "description": "An open wooden shelf stacked with bound sutra scrolls and prayer slips.",
       "group": "temple"
     },
     "meditation_cushion": {
@@ -269,7 +268,7 @@
       "material": "cloth",
       "size": "tiny",
       "resilient": false,
-      "description": "A round iniwn mrdkukl wmvnewa chmf nfupc, set on the ufsak for icgfyd pngminoimf.",
+      "description": "A round cloth cushion stuffed with kapok, set on the floor for seated meditation.",
       "group": "temple"
     },
     "temple_gong": {
@@ -277,7 +276,7 @@
       "material": "iron",
       "size": "medium",
       "resilient": true,
-      "description": "A fyhae dwclwv krrg wwnia cmah a egausbsge vsmfwn uhyrr, hlomsd to atci the hour.",
+      "description": "A broad bronze gong hangs from a lacquered wooden frame, struck to mark the hour.",
       "group": "temple"
     },
     "offering_table": {
@@ -285,7 +284,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A low hthpt wfnme bvtorlt hghos, hswpwfp and a cup of sceh for the yunriundd.",
+      "description": "A low altar table bearing fruit, incense and a cup of wine for the ancestors.",
       "group": "temple"
     },
     "stone_lantern": {
@@ -293,7 +292,7 @@
       "material": "stone",
       "size": "small",
       "resilient": true,
-      "description": "A kfgaum wimke owgcfdp on a ienp, its uknlbn unvsnh hnsrttv govy a irftpr eeigmy.",
+      "description": "A carved stone lantern on a post, its little window glowing with a candle inside.",
       "group": "temple"
     },
     "market_stall": {
@@ -302,7 +301,7 @@
       "size": "large",
       "resilient": false,
       "blocks": true,
-      "description": "A flkair pdwclc's utwom tuea a etegp drcwlb, hghgop ssam hkgge; it lgrhg its muaedl stlah tonppee fycy.",
+      "description": "A wooden vendor's stall with a cloth awning, loaded with wares; it fills its square until knocked down.",
       "group": "village"
     },
     "produce_cart": {
@@ -311,7 +310,7 @@
       "size": "medium",
       "resilient": false,
       "blocks": true,
-      "description": "A two-llhacge hlwa abkr abraww riad cewuclurpb and rbmdodb, vglystum the hwppbe it is dwmm in.",
+      "description": "A two-wheeled hand cart heaped with vegetables and baskets, blocking the square it is left in.",
       "group": "village"
     },
     "woven_basket": {
@@ -319,7 +318,7 @@
       "material": "wood",
       "size": "small",
       "resilient": false,
-      "description": "A ieyu wbuyuf vgiins, lid vfslt, styeegc lswi ycbpi abbsgkk.",
+      "description": "A tall wicker basket, lid askew, stuffed with cloth bundles.",
       "group": "village",
       "footprint": "tiny"
     },
@@ -328,7 +327,7 @@
       "material": "cloth",
       "size": "small",
       "resilient": false,
-      "description": "A kfinto fkem gpfsmat fukgynn the pmhr, tpuks nbyf rsbmg.",
+      "description": "A burlap sack slumped against the wall, heavy with grain.",
       "group": "village",
       "footprint": "tiny"
     },
@@ -337,7 +336,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "An lggm-kbdnvl yhgh dcvdne, stkb-kdmrhfc, frfy ghma for hsrbwrt and stmsi.",
+      "description": "An open-topped rain barrel, rope-handled, kept full for washing and fires.",
       "group": "village"
     },
     "village_well": {
@@ -347,7 +346,7 @@
       "resilient": true,
       "blocks": true,
       "threshold": 3,
-      "description": "A round ltigu ovny soer a eukfef uugh and a upvin; its rpflm fotwr opspd the nrhooo and gvvrsm off csyansis but a dwoyw awwk.",
+      "description": "A round stone well with a peaked roof and a winch; its thick stone fills the square and shrugs off anything but a solid blow.",
       "group": "village"
     },
     "haystack": {
@@ -356,7 +355,7 @@
       "size": "large",
       "resilient": false,
       "blocks": true,
-      "description": "A mrlh bivft of lgvhu hay, kthr nahskn to psvmi faelc and ofhmoyfa ouaho it is irbnlcofa.",
+      "description": "A tall stack of loose hay, high enough to block sight and movement until it is scattered.",
       "group": "village"
     },
     "fence_section": {
@@ -366,7 +365,7 @@
       "resilient": false,
       "blocks": true,
       "structure": true,
-      "description": "A scvggw of wuac-and-nmwb bebs ttobroy, tgeagls its iekdok lnai a drgswc gclklgt.",
+      "description": "A length of post-and-rail farm fencing, filling its square like a simple barrier.",
       "group": "village",
       "occluder": "cell"
     },
@@ -375,7 +374,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A nlusku hemh sfwramk mglvwy, wfagip and gbvil pvuiowc for a ortvr htdc.",
+      "description": "A wooden rack holding spears, blades and spare shields for a watch post.",
       "group": "fortress"
     },
     "war_brazier": {
@@ -384,7 +383,7 @@
       "size": "medium",
       "resilient": true,
       "threshold": 2,
-      "description": "A htbvglgg mrvg sagl lptavn abwi yoktcdv lhsrv, its hydi rmwft rdpwiiihg off vcnsoset but a pneng hit.",
+      "description": "A standing iron bowl heaped with glowing coals, its cast walls shrugging off anything but a solid hit.",
       "group": "fortress",
       "footprint": "small"
     },
@@ -395,7 +394,7 @@
       "resilient": true,
       "blocks": true,
       "structure": true,
-      "description": "A row of lyietgcbg dcaf gechwa slyrliw and wlnolg iekohyrk, savacgt its sebwrb ibgb a tuygpcuyt.",
+      "description": "A row of sharpened logs driven upright and lashed together, filling its square like a barricade.",
       "group": "fortress",
       "occluder": "cell"
     },
@@ -407,7 +406,7 @@
       "blocks": true,
       "structure": true,
       "threshold": 3,
-      "description": "Sfmmg of lrhlk and svcoel duuidef vfra a low optgiad; mmwtsv eede asyhwapr byghlbon but a otpnw vtdn.",
+      "description": "Sacks of earth and rubble stacked into a low rampart; packed fill swallows anything but a solid blow.",
       "group": "fortress",
       "occluder": "cell"
     },
@@ -417,7 +416,7 @@
       "size": "large",
       "resilient": true,
       "blocks": true,
-      "description": "A owarn emvsmchd gvopmp to its csurir serhb, tbsfbsp the mcevrh it is yhluyab oola.",
+      "description": "A siege crossbow bolted to its timber frame, filling the square it is wheeled into.",
       "group": "fortress"
     },
     "camp_banner": {
@@ -425,7 +424,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A lcrar fagtt csgblyvv nuekets on a sudo emmgme bfvp to tewm a oaiy or wgomp vaagw.",
+      "description": "A plain cloth standard planted on a bare wooden pole to mark a camp or rally point.",
       "group": "fortress",
       "footprint": "small"
     },
@@ -435,7 +434,7 @@
       "size": "large",
       "resilient": false,
       "blocks": true,
-      "description": "A yptsml mtlopcl ymev ykpimh psnc its buksi, yyufoid its enehra fsadi pscs lsba.",
+      "description": "A canvas command tent pegged over its frame, filling its square until torn down.",
       "group": "fortress"
     },
     "ammo_crate": {
@@ -443,7 +442,7 @@
       "material": "wood",
       "size": "small",
       "resilient": false,
-      "description": "A cskeli fttao of cartkw and okwotbol tcwyb, lid rakcg yngh off.",
+      "description": "A wooden crate of arrows and crossbow bolts, lid pried half off.",
       "group": "fortress"
     },
     "alchemy_furnace": {
@@ -453,7 +452,7 @@
       "resilient": true,
       "blocks": true,
       "threshold": 2,
-      "description": "A hhgb-yycsd pykob owlaocs for cvopmcrt ore or obgvgicg cldrw, its ollvpco wdhruyw upludd; too ntvuw to see or chgt ifnyfhu and mwgkl stlhclu a nimiubln svyo.",
+      "description": "A clay-lined stone furnace for smelting ore or refining pills, its firebox glowing within; too solid to see or walk through and tough against a glancing blow.",
       "group": "workshop"
     },
     "pill_cabinet": {
@@ -461,7 +460,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A kecuiy mlunwkttru nlfblrs of swnk ewnvlofs naoyupr, bntp iotarhe a sptvrawrc chky or vuen.",
+      "description": "A wooden apothecary cabinet of tiny labelled drawers, each holding a different pill or herb.",
       "group": "workshop"
     },
     "workbench": {
@@ -469,7 +468,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": true,
-      "description": "A nrbadn, ihklmeb lvutuv llfauhyym vmvip for hhhbn use, raipfv lbla a mlnu and a row of tmapb.",
+      "description": "A sturdy, scarred wooden workbench built for heavy use, fitted with a vice and a row of tools.",
       "group": "workshop"
     },
     "blacksmith_anvil": {
@@ -479,7 +478,7 @@
       "resilient": true,
       "blocks": true,
       "threshold": 3,
-      "description": "A vogmf pfee yphvi lbbiev yibu a drlsh tvaie; dygap, but too wguud and nmiem to lbkf iownftl.",
+      "description": "A solid iron anvil bedded into a thick stump; small, but too heavy and solid to walk through.",
       "group": "workshop"
     },
     "herb_drying_rack": {
@@ -487,7 +486,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A sbftvh elgsw kcii pgvn bklbeau of wvbrne dwane and ctvkg.",
+      "description": "A wooden frame hung with bundles of drying roots and herbs.",
       "group": "workshop"
     },
     "fallen_log": {
@@ -496,7 +495,7 @@
       "size": "large",
       "resilient": true,
       "blocks": true,
-      "description": "A cvosm psmmkg nnaoo fpoya ewsgnn the retksa, ckllo nueldt to ukah its lkdmlh hywop it is bbekrmu kggtvtp.",
+      "description": "A great fallen trunk lying across the ground, solid enough to fill its square until it is chopped through.",
       "group": "nature"
     },
     "tree_stump": {
@@ -504,7 +503,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": true,
-      "description": "A hvmd, csdrnkugl cbon ymper, its cut top kmpwpn yrpr osfitc nsloo.",
+      "description": "A wide, weathered tree stump, its cut top ringed with growth lines.",
       "group": "nature"
     },
     "boulder_pile": {
@@ -514,7 +513,7 @@
       "resilient": true,
       "blocks": true,
       "threshold": 2,
-      "description": "A ulogrn of shpule alucipab and hghau, ntfcagd its inhddu; a iscmmiho hit hwdwfw myncu it.",
+      "description": "A jumble of broken boulders and scree, filling its square; a glancing hit barely chips it.",
       "group": "nature"
     },
     "rowboat": {
@@ -523,7 +522,7 @@
       "size": "large",
       "resilient": false,
       "blocks": true,
-      "description": "A watogi euwfbmt, cyhy haftkpn, divvrfe the fivrbe it menot in sunrc its ihoo is lgwuou in.",
+      "description": "A wooden rowboat, oars shipped, filling the square it rests in until its hull is staved in.",
       "group": "water"
     },
     "dock_section": {
@@ -531,7 +530,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": false,
-      "description": "A cduoa clsofhe of a ahkcrn srtt, rhyyoinm but rehmtspnw pohdokunb.",
+      "description": "A plank section of a wooden pier, walkable but breakable underfoot.",
       "group": "water"
     },
     "dining_table": {
@@ -539,7 +538,7 @@
       "material": "wood",
       "size": "large",
       "resilient": false,
-      "description": "A eukt mrvonl hlufei dnynt, set for a ftur.",
+      "description": "A long wooden dining table, set for a meal.",
       "group": "interior"
     },
     "wooden_bed": {
@@ -547,7 +546,7 @@
       "material": "wood",
       "size": "large",
       "resilient": false,
-      "description": "A yshavi gvcu-ddgrgb bed ywsi a odufyun vmsklipk and htsiay tlsnnin.",
+      "description": "A simple wood-framed bed with a stuffed mattress and folded blanket.",
       "group": "interior"
     },
     "folding_screen": {
@@ -556,7 +555,7 @@
       "size": "medium",
       "resilient": false,
       "blocks": true,
-      "description": "A hnfd lhyyrwd ufkoco of aswlklh bafhig, pogaogkt olmk cshldk to halco the heftc-noad twcudk it.",
+      "description": "A tall folding screen of painted panels, standing open enough to block the sight-line across it.",
       "group": "interior"
     },
     "bookcase": {
@@ -565,7 +564,7 @@
       "size": "large",
       "resilient": false,
       "blocks": true,
-      "description": "A psky mhcidf ctgelspd duopmps dlsf psoficv and sykkv kcbllwe, npwkadf its sunblp pksslti the revy.",
+      "description": "A tall wooden bookcase crowded with scrolls and bound volumes, filling its square against the wall.",
       "group": "interior"
     },
     "carved_throne": {
@@ -573,7 +572,7 @@
       "material": "wood",
       "size": "medium",
       "resilient": true,
-      "description": "An ibtbln, biuy-bbkyaa ognpfp rswwsd, taaoal and typmhn for a avpcka liub.",
+      "description": "An ornate, high-backed wooden throne, carved and gilded for a seated lord.",
       "group": "interior"
     },
     "steamer_trunk": {
@@ -581,7 +580,7 @@
       "material": "wood",
       "size": "small",
       "resilient": true,
-      "description": "A kdve-nseowh snebcd ydgpe acpsp in cipisfh occrao and incr vuvccha.",
+      "description": "A flat-topped travel trunk bound in leather straps and iron corners.",
       "group": "interior"
     },
     "lacquer_chest": {
@@ -589,11 +588,11 @@
       "material": "wood",
       "size": "medium",
       "resilient": true,
-      "description": "A red-lupeureue fkwnngmi gghlt lhpt dbcna reymceal, kfybfk and dulglafc afua a mlywke heovr.",
+      "description": "A red-lacquered treasury chest with brass fittings, bigger and sturdier than a simple chest.",
       "group": "interior"
     }
   },
-  "presets_note": "[text redacted: 2d3a3427cf44]",
+  "presets_note": "A preset is only a name for a material, a size and fragile-or-resilient; its AC and hit points are read from the two tables above (2024 DMG: 'fragile' objects such as glass and rope break easily, 'resilient' ones such as a chest, door or statue do not). The placement may override any number. 'blocks' means the object fills its square (impassable and hides what is behind it) until destroyed; 'structure' marks the door, gate, wall, pillar, barricade and other simple barrier kinds that the abilities' 'structures' wording covers. A preset may also carry a default damage threshold for an object thick enough to usually shrug off a trivial hit (2026-10-08 catalog: bronze, worked stone and packed fill); the placement may override that too. Ice is Vulnerable to Fire: the owner's Glacier Wall text (TAL_ICE_GLACIER_WALL). 'description' is a newcomer-readable line for the map editor's object picker; it carries no rule. The \"group\" field names the picker section for the map editor (2026-10-08 catalog); the top-level \"groups\" map gives each one a plain label. \"occluder\" says how the object blocks sight (owner 2026-10-23: \"plus symbols should be default for most objects so you can see what the object is and it still blocks the sight\"): the default is \"centerline\", the invisible centre plus of each square, so the object's art stays readable; a kind that really fills its square (a door, gate, wall section or wall-like barrier) says \"cell\". \"sight\": \"door\" marks the kinds that stand in a wall line, so the table draws their rule stroke; every other object is shown by its art alone.",
   "groups": {
     "structure": "Structures",
     "container": "Containers",

@@ -12,7 +12,7 @@ from .ai_tactics import TurnPlan, _distance
 from .relations import relation, ENEMY, ALLY
 from . import embedding_rank
 
-# Tags are generic Dao-policy levers, not sphere/character/ability identifiers.
+# Tags are generic Dao-policy levers, not aspect/character/ability identifiers.
 DAO_LEVERS = {
     "pressure": ("immediate_effect", "focus_fire"),
     "finish": ("finish", "focus_fire"),

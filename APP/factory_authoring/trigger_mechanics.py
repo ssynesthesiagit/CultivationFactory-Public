@@ -5,7 +5,6 @@ sealed activation.trigger_events/trigger_qualifiers instead of parsing presentat
 from __future__ import annotations
 
 import copy
-import hashlib
 
 
 def seal_trigger_events(mechanics: dict[str, dict], readings: dict[tuple[str, str], dict]) -> None:
@@ -21,7 +20,7 @@ def seal_trigger_events(mechanics: dict[str, dict], readings: dict[tuple[str, st
         activation = mechanic.get("activation") or {}
         activation.pop("trigger_events", None)
         activation.pop("trigger_qualifiers", None)
-        trigger_hash = hashlib.sha256(str(activation.get("trigger") or "").encode("utf-8")).hexdigest()
+        trigger_hash = (mechanic.get("source") or {}).get("text_sha256")
         row = readings.get((key, trigger_hash))
         if row is not None:
             activation["trigger_events"] = copy.deepcopy(row.get("events") or [])

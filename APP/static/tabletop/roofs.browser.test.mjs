@@ -1,19 +1,18 @@
 // Lead-only visual acceptance. Never launch in the worker sandbox.
-// SOL219_BROWSER=1 SOL219_PLAYWRIGHT_MODULES=/path/to/node_modules node --test --test-isolation=none static/tabletop/roofs.browser.test.mjs
+// SOL219_BROWSER=1 node --test --test-isolation=none static/tabletop/roofs.browser.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile, mkdir} from 'node:fs/promises';
-import {createRequire} from 'node:module';
+import {readFile, mkdir, mkdtemp, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {resolve, sep, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {launch} from '../../tests/playwright.mjs';
 
-const enabled = process.env.SOL219_BROWSER === '1';
-test('roof outside/inside/GM contact sheets using the production board', {skip: !enabled}, async()=>{
+test('roof outside/inside/GM contact sheets using the production board', {skip: process.env.SOL219_BROWSER !== '1'}, async t=>{
   const root = fileURLToPath(new URL('../../',import.meta.url));
-  const require = createRequire(process.env.SOL219_PLAYWRIGHT_MODULES ? join(process.env.SOL219_PLAYWRIGHT_MODULES,'noop.js') : import.meta.url);
-  const {chromium} = require('playwright');
-  const out = process.env.SOL219_BROWSER_OUT || '/var/tmp/auto-audit/fix/SOL219-evidence/browser';
+  const out = process.env.SOL219_BROWSER_OUT || await mkdtemp(join(tmpdir(), 'roofs-'));
+  if (!process.env.SOL219_BROWSER_OUT) t.after(() => rm(out, {recursive: true, force: true}));
   await mkdir(out,{recursive:true});
   const server = createServer(async(req,res)=>{
     const url = new URL(req.url,'http://localhost');
@@ -69,7 +68,7 @@ test('roof outside/inside/GM contact sheets using the production board', {skip: 
   let browser;
   try {
     await new Promise(r=>server.listen(0,'127.0.0.1',r));
-    browser=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+    browser=await launch({headless:true});
     const page=await browser.newPage({viewport:{width:1400,height:1000}});
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));
     await page.goto('http://127.0.0.1:'+server.address().port+'/scene');

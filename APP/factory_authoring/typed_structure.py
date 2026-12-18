@@ -311,7 +311,7 @@ def _read(text: str) -> _Text:
 
 
 # What ``_same_value`` (or the subject and condition checks) already compares; any other attribute of the parser row (repeat_save,
-# within_range, dice_by_cl, type_choice ...) must be on the typed row too, or the parser row says something the typed row does not.
+# within_range, dice_by_cl ...) must be on the typed row too, or the parser row says something the typed row does not.
 _COMPARED = frozenset({"type", "origin", "evidence", "applies_to", "condition", "amount", "flat", "on", "dice", "damage_types", "distance_ft",
                        "direction", "halved", "formula", "ability", "dc", "mode", "duration", "expires_on", *_BRANCHES})
 # A movement the text says provokes nothing: the parser reads "without provoking" itself, so the flag moves to the typed movement row.
@@ -409,7 +409,7 @@ def _nodes(effects: list[Any], context: tuple = (), origin: Any = None, inside: 
 
 def _carries_more(row: dict[str, Any], other: dict[str, Any]) -> bool:
     """Whether the parser row says something the typed row does not: an attribute ``_same_value`` and the subject and condition checks
-    do not compare (repeat_save, within_range, dice_by_cl, type_choice ...) that the typed row lacks."""
+    do not compare (repeat_save, within_range, dice_by_cl ...) that the typed row lacks."""
     return any(key not in _COMPARED and value not in (None, False, 0, "", [], {}, "none") and other.get(key) != value
                and not (key in _HANDED_ON and other.get("type") == "movement") for key, value in row.items())
 
@@ -1117,7 +1117,7 @@ def build_options(common_effects: list[dict[str, Any]], option_rows: list[dict[s
 # a cylinder's "10-foot-radius, 30-foot-high" pair).  Without area.size_ft, combat/factory_compiler
 # ._target_kind makes them single-target and combat/typed_executor._area_targets never runs.
 _SHAPE_ALIASES = {"radius": "sphere", "aura": "emanation"}
-_SHAPE_WORDS = "sphere|cube|square|cylinder|emanation|aura|radius"
+_SHAPE_WORDS = "aspect|cube|square|cylinder|emanation|aura|radius"
 _AREA_LINE_RE = re.compile(
     r"(\d+)-foot\s+line\b(?:\s*,?\s*(?:that is\s+)?(\d+)(?:\s+feet|-foot)\s+wide)?"
     r"|\bline\s+(\d+)\s+feet\s+long(?:\s+and\s+(\d+)\s+feet\s+wide)?", re.I)
@@ -1273,8 +1273,7 @@ _MARK_PLACE_RE = re.compile(
 _MARK_MENU_RE = re.compile(r"\bwhen one of the following\b|\bwhenever one of the following\b", re.I)
 _MARK_NEXT_TURN_RE = re.compile(r"\buntil (?:the )?end of your next turn\b", re.I)
 _MARK_SPEND_RE = re.compile(rf"(?i:spends?|consumes?|expends?){_WS}+(?:a|an|your|the|one{_WS}of{_WS}your)?{_WS}*({_MARK_NAME})\b")
-# A suffix word alone is common English, not a mark name (owner 2026-09-26: "gains Hit Points" is not a
-# mark); excluded by the whole matched phrase, lowercased.
+# A suffix word alone is common English, not a mark name; excluded by the whole matched phrase, lowercased.
 _MARK_NAME_EXCLUDE = {"hit point", "hit points", "action point", "action points",
                       "cultivation point", "cultivation points", "experience point", "experience points"}
 # "gains Temporary Hit Points", "gain PB Temporary Hit Points": a pool of Hit Points, never a mark (hunt 3, bug 3: 89 mechanics carried a
@@ -1520,8 +1519,7 @@ def _named_phrase(evidence: str, name: str) -> bool:
 
 def resources_as_marks(effects: list[Any], marks: list[str], pools: list[str] = ()) -> list[Any]:
     """A mark typed as a resource ("The target gains 1 Dose Mark", "Place 1 Forge Mark on it", "remove one Dose
-    Mark from the target") is placed on or spent from the creature (owner 2026-09-26: "we need the different
-    resources to be generated and placed on characters"); ``marks``/``pools`` are the names tools/type_resources.py
+    Mark from the target") is placed on or spent from the creature; ``marks``/``pools`` are the names tools/type_resources.py
     found. Only when the whole name is a mark's and the sentence puts it on another creature; "you gain 1 Thunder
     Charge" is the character's own pool. combat/typed_executor.py's mark blocks track the marks."""
     names = sorted([(name, "mark") for name in marks] + [(name, "pool") for name in pools], key=lambda row: -len(row[0]))
@@ -1606,8 +1604,7 @@ def graft_options(core: list[Any], options: list[dict[str, Any]], text: str) -> 
 
 
 def option_area(option: dict[str, Any], parent: dict[str, Any]) -> dict[str, Any] | None:
-    """An option's own area from its own printed words (Astra's audit, 2026-09-26: Field Formula's Numbing Smoke
-    fills "a 5-foot-radius Sphere centered" on a point; the menu itself names no area)."""
+    """An option's own area from its own printed words."""
     words = " ".join(str(row.get("evidence") or "") for row in _all(option.get("effects") or []))
     area = infer_area_from_text({**parent, "area": None, "effects": option.get("effects") or []}, words)
     return area if area and area.get("size_ft") else None
@@ -1648,13 +1645,19 @@ _HEAL_HALF = re.compile(r"\bheal\w*\b[^.]*\bhalved\b|\bregains? only half\b|\bha
 _HEAL_NONE = re.compile(r"\b(?:can't|can’t|cannot) regain (?:hit points|HP)\b", re.I)
 
 
+_HEAL_PB_KEY = re.compile(r"proficiency bonus[^.]*\bkey\b|\bpb\b\s*\+\s*key\b", re.I)
+
+
 def healing_reduction_amount(evidence: str) -> str | None:
-    """What a healing_reduction effect does when healing lands: "pb", "half" or "none" (owner 2026-09-26); None for a
+    """What a healing_reduction effect does when healing lands: "pb", "pb+key", "half" or "none" (owner 2026-09-26;
+    "pb+key" added for Bible reductions of PB + key modifier, e.g. Weak Pulse Point); None for a
     misread ("reduced to 0 HP") that stays rules text."""
     if _HEAL_NONE.search(evidence):
         return "none"
     if _HEAL_HALF.search(evidence):
         return "half"
+    if _HEAL_PB_KEY.search(evidence):
+        return "pb+key"
     if _HEAL_BY_PB.search(evidence):
         return "pb"
     return None

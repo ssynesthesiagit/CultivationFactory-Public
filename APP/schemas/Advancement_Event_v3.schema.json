@@ -5,91 +5,28 @@
   "allOf": [
     {
       "if": {
-        "properties": {
-          "advancement": {
-            "properties": {
-              "kind": {
-                "const": "foundation_acquisition"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          }
-        },
-        "required": [
-          "advancement"
-        ]
+        "properties": {"advancement": {"properties": {"kind": {"const": "foundation_acquisition"}}, "required": ["kind"]}},
+        "required": ["advancement"]
       },
       "then": {
         "if": {
-          "properties": {
-            "content_binding": {
-              "properties": {
-                "pack_id": {
-                  "const": "tianxia.non_sphere.authority"
-                },
-                "pack_version": {
-                  "const": "0.4C-mechanics.1"
-                }
-              },
-              "required": [
-                "pack_id",
-                "pack_version"
-              ]
-            }
-          },
-          "required": [
-            "content_binding"
-          ]
+          "properties": {"content_binding": {"properties": {
+            "pack_id": {"const": "tianxia.non_aspect.authority"},
+            "pack_version": {"const": "0.4C-mechanics.1"}
+          }, "required": ["pack_id", "pack_version"]}},
+          "required": ["content_binding"]
         },
         "then": {
-          "properties": {
-            "advancement": {
-              "properties": {
-                "target_cl": {
-                  "const": 5
-                },
-                "details": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "stage": {
-                      "enum": [
-                        "Awakened",
-                        "Unstable",
-                        "Common Expression",
-                        "Integrated",
-                        "Latent"
-                      ]
-                    }
-                  }
-                },
-                "calculation": {
-                  "properties": {
-                    "outputs": {
-                      "required": [
-                        "initial_foundation_mechanics",
-                        "hp_after",
-                        "resources_after"
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          }
+          "properties": {"advancement": {"properties": {
+            "target_cl": {"const": 5},
+            "details": {
+              "additionalProperties": false,
+              "properties": {"stage": {"enum": ["Awakened", "Unstable", "Common Expression", "Integrated", "Latent"]}}
+            },
+            "calculation": {"properties": {"outputs": {"required": ["initial_foundation_mechanics", "hp_after", "resources_after"]}}}
+          }}}
         },
-        "else": {
-          "properties": {
-            "advancement": {
-              "properties": {
-                "details": {
-                  "maxProperties": 0
-                }
-              }
-            }
-          }
-        }
+        "else": {"properties": {"advancement": {"properties": {"details": {"maxProperties": 0}}}}}
       }
     }
   ],
@@ -104,13 +41,12 @@
                 "enum": [
                   "starting_state",
                   "background_acquisition",
-                  "background_sphere_acquisition",
+                  "background_aspect_acquisition",
                   "background_talent_acquisition",
                   "origin_insight_acquisition",
-                  "path_acquisition",
-                  "sect_trial_sphere_acquisition",
+                  "sect_trial_aspect_acquisition",
                   "sect_trial_talent_acquisition",
-                  "ai_bootstrap_sphere_acquisition",
+                  "ai_bootstrap_aspect_acquisition",
                   "ai_bootstrap_talent_acquisition",
                   "level_advance",
                   "ability_score_change",
@@ -118,7 +54,7 @@
                   "subpath_acquisition",
                   "method_acquisition",
                   "method_activation",
-                  "sphere_training_attempt",
+                  "aspect_training_attempt",
                   "talent_training_attempt",
                   "manual_training_attempt",
                   "training_source_access",
@@ -145,6 +81,35 @@
           "if": {
             "properties": {
               "kind": {
+                "const": "path_acquisition"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "additionalProperties": false,
+                "maxProperties": 1,
+                "minProperties": 1,
+                "required": [
+                  "key_ability"
+                ],
+                "properties": {
+                  "key_ability": {
+                    "enum": ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
                 "const": "creation_recorded_art_acquisition"
               }
             },
@@ -163,36 +128,17 @@
                 ],
                 "properties": {
                   "study_ability": {
-                    "enum": [
-                      "STR",
-                      "DEX",
-                      "CON",
-                      "INT",
-                      "WIS",
-                      "CHA"
-                    ]
+                    "enum": ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
                   },
                   "outcome": {
                     "additionalProperties": false,
                     "properties": {
-                      "counts_against_trained_choices": {
-                        "const": false
-                      },
-                      "dice_simulated": {
-                        "const": false
-                      },
-                      "mode": {
-                        "const": "automatic_construction"
-                      },
-                      "result": {
-                        "const": "learned"
-                      },
-                      "schema": {
-                        "const": "TianxiaFoundry.ConstructedRecordedArtOutcome.v1"
-                      },
-                      "slot_cost": {
-                        "const": 0
-                      }
+                      "counts_against_trained_choices": {"const": false},
+                      "dice_simulated": {"const": false},
+                      "mode": {"const": "automatic_construction"},
+                      "result": {"const": "learned"},
+                      "schema": {"const": "TianxiaFoundry.ConstructedRecordedArtOutcome.v1"},
+                      "slot_cost": {"const": 0}
                     },
                     "required": [
                       "schema",
@@ -227,14 +173,7 @@
                 "minProperties": 0,
                 "properties": {
                   "ability": {
-                    "enum": [
-                      "STR",
-                      "DEX",
-                      "CON",
-                      "INT",
-                      "WIS",
-                      "CHA"
-                    ]
+                    "enum": ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
                   },
                   "amount": {
                     "type": "integer"
@@ -299,7 +238,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "new_sphere_bonus_talent_acquisition"
+                "const": "new_aspect_bonus_talent_acquisition"
               }
             },
             "required": [
@@ -345,7 +284,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_method_access"
+                "const": "non_aspect_method_access"
               }
             },
             "required": [
@@ -372,7 +311,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_restricted_access"
+                "const": "non_aspect_restricted_access"
               }
             },
             "required": [
@@ -400,7 +339,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_ap_award"
+                "const": "non_aspect_ap_award"
               }
             },
             "required": [
@@ -428,7 +367,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_compatibility_adjudication"
+                "const": "non_aspect_compatibility_adjudication"
               }
             },
             "required": [
@@ -457,7 +396,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_repair_completion"
+                "const": "non_aspect_repair_completion"
               }
             },
             "required": [
@@ -487,7 +426,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_transformation_completion"
+                "const": "non_aspect_transformation_completion"
               }
             },
             "required": [
@@ -517,7 +456,7 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_sphere_background_choice"
+                "const": "non_aspect_background_choice"
               }
             },
             "required": [
@@ -736,24 +675,13 @@
               "type": "string"
             },
             "ability": {
-              "enum": [
-                "STR",
-                "DEX",
-                "CON",
-                "INT",
-                "WIS",
-                "CHA"
-              ]
+              "enum": ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
+            },
+            "key_ability": {
+              "enum": ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
             },
             "study_ability": {
-              "enum": [
-                "STR",
-                "DEX",
-                "CON",
-                "INT",
-                "WIS",
-                "CHA"
-              ]
+              "enum": ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
             },
             "outcome": {
               "type": "object"
@@ -908,14 +836,14 @@
           "enum": [
             "starting_state",
             "background_acquisition",
-            "background_sphere_acquisition",
+            "background_aspect_acquisition",
             "background_talent_acquisition",
             "origin_insight_acquisition",
             "cultivation_insight_acquisition",
             "path_acquisition",
-            "sect_trial_sphere_acquisition",
+            "sect_trial_aspect_acquisition",
             "sect_trial_talent_acquisition",
-            "ai_bootstrap_sphere_acquisition",
+            "ai_bootstrap_aspect_acquisition",
             "ai_bootstrap_talent_acquisition",
             "level_advance",
             "ability_score_change",
@@ -927,25 +855,25 @@
             "foundation_expression",
             "foundation_stage",
             "training_source_access",
-            "sphere_training_attempt",
-            "talent_training_attempt",
-            "manual_training_attempt",
-            "creation_training_sphere_acquisition",
-            "creation_training_talent_acquisition",
-            "new_sphere_bonus_talent_acquisition",
+        "aspect_training_attempt",
+        "talent_training_attempt",
+        "manual_training_attempt",
+        "creation_training_aspect_acquisition",
+        "creation_training_talent_acquisition",
+        "new_aspect_bonus_talent_acquisition",
             "equipment_acquisition",
             "printed_rule_grant",
             "forged_technique_creation",
             "immortal_art_creation",
             "creation_recorded_art_acquisition",
             "typed_none",
-            "non_sphere_method_access",
-            "non_sphere_restricted_access",
-            "non_sphere_ap_award",
-            "non_sphere_compatibility_adjudication",
-            "non_sphere_repair_completion",
-            "non_sphere_transformation_completion",
-            "non_sphere_background_choice",
+            "non_aspect_method_access",
+            "non_aspect_restricted_access",
+            "non_aspect_ap_award",
+            "non_aspect_compatibility_adjudication",
+            "non_aspect_repair_completion",
+            "non_aspect_transformation_completion",
+            "non_aspect_background_choice",
             "canonical_talent_acquisition_provenance",
             "canonical_talent_equipment_authority"
           ]
@@ -1180,8 +1108,8 @@
                 },
                 "training_type": {
                   "enum": [
-                    "new_sphere",
-                    "known_sphere_talent",
+                    "new_aspect",
+                    "known_aspect_talent",
                     "recorded_art",
                     "published_other"
                   ]
@@ -1477,6 +1405,6 @@
     "created_at",
     "advancement"
   ],
-  "title": "Tvamoyg Acifvbnsdhu Ekgvs v3 — Rolwl-Ciuyct Snwon 2",
+  "title": "Tianxia Advancement Event v3 — Rules-Causal Stage 2",
   "type": "object"
 }

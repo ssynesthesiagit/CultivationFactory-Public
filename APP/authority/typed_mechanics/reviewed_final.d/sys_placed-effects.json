@@ -1,0 +1,1339 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TRAP_BASE_DART_MECHANISM": {
+   "text_sha256": "aa0d0eb167a26bb4057eb1121b4c42ed2b9e2dc704a557bc4183788e18387e94",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When triggered"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TRAP_BASE_TRIPWIRE": {
+   "text_sha256": "0c80edd52ccc0324393aa256dcdeee0ab0a5acbc19fb86c674c3a3b11bf5adb5",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature enters one of those spaces for the first time on a turn"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_TRAP_AIMED_SHOT": {
+   "text_sha256": "497cf031fe7f8f8844d2235f779c8f857ea3b458162824a96f9f31a552f608fb",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dart Mechanism",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you set Dart Mechanism"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_TRAP_ALARM_TRAP": {
+   "text_sha256": "9bb2cfc21842d0df32d45246481d2fe4f165f7bece217a37f8a8518e50489fe5",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When triggered"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_TRAP_BLUNT_DART": {
+   "text_sha256": "90921734614549b8cd6370cab0efff7dcb38968ed10802107020dc7de2af91db",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dart Mechanism",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When this trap reduces a conscious and stable creature to 0 HP"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#chained_mechanism": {
+   "text_sha256": "c77db29ccbfbf577ef1246a7b287bd367933dc65877c5799183cbe424c80eee9",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When one of your traps triggers"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_TRAP_DEADLY_DART": {
+   "text_sha256": "09a49c891b384277f32012bbf38def39c85b6a2a3ffbc0d38b1e07445c002a2b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dart Mechanism",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.false_trigger_trigger": {
+   "text_sha256": "3f5bddfb2b750d65df5a4e31d8c68a1635a743e243ac1e4361bdee543f91485f",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "The next time it triggers before expiring"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.flash_trap_snare": {
+   "text_sha256": "e057be8b9901b86c174b18d5eefc588002a94fc6f401b4d74f9cdb7831ee821d",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When triggered"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.core_rigging_arts#core_rigging_arts": {
+   "text_sha256": "bfe1b4fae54a4925bc93d795a22f204533613b75817014837dbc91fc05457168",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When one of your traps is disarmed or destroyed"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.noose_snare": {
+   "text_sha256": "e348bfe8453e7514bd24d006fef7d2cfa7bd2ebd5e7ec7e24071f1141e95b6a5",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Net",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature triggers the snare"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.trap.razor_wire_snare": {
+   "text_sha256": "24a06f18909fbde1bf9406f63db4489c5fd933c238710793fcd261c2ee51d91b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Tripwire",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you set Tripwire"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction": {
+   "text_sha256": "86eedcc2ba4e78c815401b4b0820a649b94f5fd9436615f08a4fa0a955eeb271",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you set a temporary trap while observed"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.terrain_trap_snare": {
+   "text_sha256": "6b75e5b5af78c3a124473c0fa87a8a35b1ebe6341571e986b9e3a727c89e1e44",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When triggered"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trapped_shield": {
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature misses you with a melee attack while you wield the shield",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true,
+     "reading": "A creature misses you with a melee attack while you wield the shield"
+    }
+   },
+   "text_sha256": "00c50d3e926d0aef391fa2faca20559f6a9d73dd964be51547473e7ee0b92896",
+   "modifier": null,
+   "effects": [],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": {
+   "text_sha256": "5ecd7da42ec9d2f1e155a7ffa6f5d22fd206eec051b9398db296f0311840e195",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you expend Martial Focus to set a trap as an Action"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.warning_trigger_trigger": {
+   "text_sha256": "686d2f51de0c2c292f135df0f203f065fbda4ce157683cf3e154184ac4fd7c5f",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you set a trap"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.net_dart_or_snare": {
+   "text_sha256": "d8f183a1722934b6959a9b3164b958191f6fabd829fcbc9c561065aa0fec909b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dart Mechanism",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_FLOWERS_CULTIVATE_BLOSSOM": {
+   "text_sha256": "6428b26452abbb387e690642b6408d28912faf6791f2491d3930baadf748fa8f",
+   "compiled_by_plugin": true,
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "hours"
+   },
+   "target": {
+    "text": "One creature, object, or unoccupied 5-foot space"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_DELAYED_BLOOM": {
+   "text_sha256": "c2652242681881b9bf43cedf43ff60748db63ba34d71f1d5882e8a5c974b95e4",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_IMMEDIATE_BLOOM": {
+   "text_sha256": "650849682a19fd9117ed30c2b6ab2749b6d9fd11f15a8f927cc12f216bccb016",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you create a Blossom"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_UNWILLING_CREATURE": {
+   "text_sha256": "bbf5b1b988934d570a0b0b226c064fc1570a63d4d7b401a4fb49982e5bdecee3",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_MEDICINAL_BLOSSOM": {
+   "text_sha256": "1e757c1e4283e152b9d984193b4f1e050543dd4e8fbfe7361f02e88958491f91",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When the Blossom blooms"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_THORNED_BLOOM": {
+   "text_sha256": "d2c5c11a3eaf8cf6789539ea062424a2be469f858901690f64b68fdda5cd6ba3",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A hostile creature that enters the area for the first time on a turn or starts its turn inside"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowers.exploding_seed_blossom": {
+   "text_sha256": "f9bc481d6fc98c905f3c4331b7d87ed5c5ca7e69c32b2407b5d5af1f9060f10e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "At the end of your next turn"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:68",
+    "shape": "sphere",
+    "size_ft": 10,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_end_of_turn"
+   }
+  },
+  "tianxia.talent.flowers.scented_trace_8_hours_1_cp": {
+   "text_sha256": "d001c182e4369cde8f11cb1bd3fddbb45856d8f10124ac9997225a1e0eb39d59",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "when the trace blooms"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 8,
+    "concentration": false,
+    "kind": "hours"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowers.spirit_lotus_blossom": {
+   "text_sha256": "60dec56e610ad5b8dc1edb29f26d11345fa35d986cc55f7f9100ab127d4a3bb3",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#traveling_garden": {
+   "text_sha256": "225ccd0215c0957ca92b36ee97b340b6b4f7d64889dd719b2f787d5158121b15",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a Blossom blooms into an area"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": {
+   "text_sha256": "930ba912667f99a76930e9260134da40006d150ab8bec0fa5afe8ab1f201a37c",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "target",
+     "keep": 1
+    },
+    {
+     "type": "blossom_false_death"
+    }
+   ],
+   "use_limit": "text:once per long rest per creature",
+   "options": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an ally within 30 feet would drop to 0 HP",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30,
+     "includes_self": true,
+     "reading": "You or an ally within 30 feet would drop to 0 HP"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "notes": [
+    "Not typed in this row: Flower of False Death (Trigger: You or a bud-bearing ally within 30 ft drops to 0 HP, 6 CP, 1/LR per creature) (authority/bible/02_aspects_of_the_dao/26_flowers.md:108)."
+   ]
+  },
+  "tianxia.talent.flowers.ten_thousand_bloom_scripture": {
+   "text_sha256": "0e71620fe8b3160a21c3951e6db3574ac09638dfea8f1c492d74e2536a40c43a",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "blossom_scripture"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "PUPPETRY_BASE_RAISE_THE_VESSEL": {
+   "text_sha256": "05aacfe6c6be6cdd1f7a45a3bda91f8a61e1e4aa5ad608df246ac10b13d7e66e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "One suitable puppet vessel"
+   }
+  },
+  "tianxia.talent.puppetry.ironwood_practice_body_vessel": {
+   "text_sha256": "d81dc53e8be1a0884f9e8f552bc95ab5d8192caa4b487a68b23d285823fd3b99",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#multi_vessel_control": {
+   "text_sha256": "627d2bcca4bab77b5d6ac174ebd279be80addfcb06950e326dffec1ed56ef6b1",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.puppetry.long_silk_thread_thread_projected": {
+   "text_sha256": "8ff9b205813bb12a02a618abfc05189ab92e5e8f853ae37fdbd45ebc212dd1c1",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#substitute_harm_body": {
+   "text_sha256": "bd14403fbf770df51483010bd73acc586c31dc05df23c1c282c5322f7a3ff866",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       2,
+       8
+      ],
+      [
+       11,
+       16,
+       3,
+       8
+      ],
+      [
+       17,
+       99,
+       4,
+       8
+      ]
+     ],
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:77"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "options": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When you take damage from an attack or effect while your active puppet vessel is within 30 feet",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "damaged",
+     "range_ft": 30
+    }
+   },
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.puppetry.core_stagecraft_substitutions#core_stagecraft": {
+   "text_sha256": "49be8fe9a529461ec6fb75f8f95876804a0f59db39fa093fccac67d8d8472775",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "vessel_swap"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "the triggering saving throw",
+     "roll": "triggering_save",
+     "duration": "special"
+    },
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "on": "the attack roll",
+     "roll": "triggering_attack",
+     "duration": "special"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "options": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature you can see targets you with an attack or harmful effect",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "requires_sight": true
+     },
+     {
+      "kind": "technique_targets",
+      "requires_sight": true
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.puppetry.sovereign_marionette_arts#sovereign_marionette_arts": {
+   "text_sha256": "5647814e9b1aa7c783853eddf7706d88a3f0aed6ad592561176688ad0fd40551",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1
+    },
+    {
+     "type": "vessel_spare"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you would be reduced to 0 Hit Points while you have an active puppet vessel within control range",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "drop_to_zero"
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_ILLUSION_CREATE_FIGMENT": {
+   "text_sha256": "082bcb0a2ff367cdad69bebce323e5a36f2d42cc92c00c308e0c35c76595cca3",
+   "compiled_by_plugin": true,
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "options": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 10,
+    "centered_on_self": false,
+    "size_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      20,
+      25
+     ]
+    ]
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment": {
+   "text_sha256": "c683d22c06f9853080a392d8e44bee25f71a2bd32430680c23233e6c4e15d274",
+   "compiled_by_plugin": true,
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One figment you can perceive"
+   }
+  },
+  "tianxia.talent.illusion.potent_phantasm_phantasm": {
+   "text_sha256": "128fc10eae1a1da515e3d127d52003ea762aaf014cb598ef9df737f7cb84698d",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Varies"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_ILLUSION_MISDIRECTION_RESPONSES": {
+   "text_sha256": "c56d25f338bbcdaf0bb599a43b1c33c7699108398a924424ec2e8cc06372e91f",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard": {
+   "text_sha256": "2bcf2e20401ee22974d03958e699744ccde6669840c0c2ac8074ae097cfb0f7e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 8,
+    "concentration": false,
+    "kind": "hours"
+   }
+  },
+  "tianxia.subpath.qi.banner_cultivator.feature.rally_the_line": {
+   "text_sha256": "d72ce23b2ec12b52605eb2ba49e25315bfadb1a03db7434b35bcc6f38fdcdfeb",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.banner_cultivator.feature.advancing_standard": {
+   "text_sha256": "cc8122b64a9880e7124987760d05fd60758bc1d0f54492702a2409858926b413",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "options": null,
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.subpath.qi.banner_cultivator.feature.fourfold_formation": {
+   "text_sha256": "993679e9115a77a0d53e96c0c1531d8ec8488b200e221c20b4137b011e6daa72",
+   "modifier": null,
+   "effects": [],
+   "options": [
+    {
+     "label": "Best fit",
+     "effects": [
+      {
+       "type": "banner_order",
+       "order": "auto"
+      }
+     ]
+    },
+    {
+     "label": "Reposition",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "choose_subject_destination": true,
+       "no_opportunity_attacks": true,
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+      }
+     ]
+    },
+    {
+     "label": "Seize the Opening",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "preview": {
+         "kind": "attack",
+         "group": "its next attack"
+        }
+       },
+       "on": "its next attack",
+       "expires_on": "END_OF_CURRENT_TURN",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+      }
+     ]
+    },
+    {
+     "label": "Brace",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [],
+        "abilities": [],
+        "preview": {
+         "kind": "save",
+         "group": "its next saving throw"
+        }
+       },
+       "on": "its next saving throw",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+      }
+     ]
+    },
+    {
+     "label": "Rise",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "prone",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+      }
+     ]
+    },
+    {
+     "label": "Remember Courage",
+     "effects": [
+      {
+       "type": "banner_order",
+       "order": "courage"
+      }
+     ]
+    },
+    {
+     "label": "Shift the Standard",
+     "effects": [
+      {
+       "type": "banner_order",
+       "order": "shift"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An ally begins its turn inside the aura.",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "ally_turn_start",
+     "reading": "An ally begins its turn inside the aura of your Command Banner"
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.subpath.qi.banner_cultivator.feature.imperial_standard_of_heaven": {
+   "text_sha256": "ddf912f60ef01a6ff6bb9b350ded2f2ecf6ace90ffca5342ff3e69bea5886009",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.space.sovereign_dimensional_arts#cut_the_road_behind_you": {
+   "text_sha256": "b8ccde083cfa71b7cf7edc431480ef0e44b9b8e755019455f4db118804a2950a",
+   "compiled_by_plugin": true,
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.space.safe_return_mark_bonus_action_1_min_1_cp": {
+   "text_sha256": "2c480ecf05f0a954fd285dddc4c02f7dff3ec5f2a9a96587f505e48e01a57ce9",
+   "compiled_by_plugin": true,
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  }
+ }
+}

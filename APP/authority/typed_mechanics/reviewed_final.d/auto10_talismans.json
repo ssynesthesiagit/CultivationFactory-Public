@@ -1,0 +1,383 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "AUTO10 (round 25, Talismans aspect). Each entry types what the engine now resolves by itself; the printed text is quoted as evidence and nothing is invented. Behaviour lives in combat/ext/talismans.py (and combat/rules/summons.json 'improvements' for the Talisman Spirit), never in a core file.",
+ "mechanics": {
+  "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#featherfall_talisman": {
+   "text_sha256": "878268e6e2c37f5e3755afbbdfcaa82f6e936beb189844ff5e27d4deeed35e81",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "when the bearer or a creature within 30 feet begins falling",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_recall": {
+   "text_sha256": "4406de7758f768afe214649e5f5c6857739aae56ffb414f11e63f3eab40ed3f7",
+   "effects": [
+    {
+     "type": "talisman_recall",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:77",
+     "origin": "auto10"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman": {
+   "text_sha256": "8a0b50095bcaee7870b7a7d35dc13631ea1a6c6747286807e95a01afce2f0b81",
+   "target": {
+    "kind": "any_creature",
+    "text": "one creature or object"
+   },
+   "effects": [
+    {
+     "type": "remove_object_affliction",
+     "kinds": [
+      "poison",
+      "food",
+      "water",
+      "miasma",
+      "corpse_odor",
+      "contamination"
+     ],
+     "grade": "minor",
+     "cost_label": "Uses one talisman and your Action.",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:56"
+    },
+    {
+     "type": "remove_condition",
+     "condition": "poisoned",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:56",
+     "origin": "auto10"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "poisoned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "next saving throw against poisoned or diseased"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "min_cl": 5,
+     "on": "next saving throw against Poisoned or diseased",
+     "duration": "until_end_of_your_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:56",
+     "origin": "auto2_talismans"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.elemental_talisman_repeatable": {
+   "text_sha256": "5463febe2f2bd1c2e9337f25d700269c93706b2ec4169d9f5be8283c042cdaeb",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:63",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "type": "damage_modifier"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "compatible Attack formula"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#remote_activation": {
+   "text_sha256": "718a6a90ee39ced4ae9b6d07bfdd428e4d75ce0d2feaa4ce352986903d107f99",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
+   "text_sha256": "75a2a5d74d25e39542f50430ee158edb1a201d5c2e6dfdd03dac5ee27c077cb0",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Talisman Spirit"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb": {
+   "text_sha256": "9d438c51826b041c8b7fe24152a5cbd76b54a7a8d459c5e6cdbdc581727f6ad5",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "creatures_in_area",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 20,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:92",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 20
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "preparation_time": "10 minutes"
+  },
+  "TALISMANS_BASE_READ_THE_SCRIPT": {
+   "text_sha256": "960435d7437e430522393a1d3e56adfd9a94d6f8471540c8d088fd35b7708903",
+   "effects": [
+    {
+     "type": "inspect_object",
+     "kind": "inscription",
+     "reader": "talismans",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:41",
+     "origin": "auto10"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "one visible talisman, seal, inscription, ward tag, formula page, or written Qi mark"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.seal_breaker_s_eye": {
+   "text_sha256": "2fcc801404f473e15df0cf0b5c65f6e05667e13929acac6c6200728868915e26",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:66",
+     "flat": 0,
+     "formula": "none",
+     "on": "Read the Script checks against Common and Uncommon talismans",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:66",
+      "flat": 0,
+      "formula": "none",
+      "on": "Read the Script checks against Common and Uncommon talismans",
+      "origin": "model_v2",
+      "roll_target": null,
+      "type": "advantage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Read the Script"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

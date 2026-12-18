@@ -7,6 +7,7 @@ from copy import deepcopy
 
 import pytest
 
+import path_keys
 from app.core import FoundryError, canonical_json, sha256_json
 from character_builder import CharacterBuilderService
 from character_creation.response_materialization import CanonicalSelectionIntent, RESPONSE_SCHEMA
@@ -16,10 +17,11 @@ from character_creation.creative_controller.linear_menus import (
     CommittedState,
     LinearMenuError,
     _background_package_acquisitions,
+    _committed_present_ids,
     _creation_training_kind_allowed,
     build_creation_training_menu,
     build_ordinary_talent_menu,
-    build_sphere_free_talent_pair_menu,
+    build_aspect_free_talent_pair_menu,
 )
 from character_creation.creative_controller.linear_walk import commit_option, _apply_owner_locks
 from character_creation.delegated_choice_authority import (
@@ -30,13 +32,13 @@ from creation_training_authority import (
     CREATION_TRAINING_CONTRACT_SCHEMA,
     CREATION_TRAINING_CHANNEL_BY_KIND,
     CREATION_TRAINING_MAX_PER_CL,
-    CREATION_TRAINING_SPHERE_KIND,
+    CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
-    SealedBackgroundSphereResolutionError,
+    SealedBackgroundAspectResolutionError,
     canonical_background_package_ids,
     build_creation_training_contract,
-    canonical_background_sphere_ids,
-    canonical_selected_background_sphere_ids,
+    canonical_background_aspect_ids,
+    canonical_selected_background_aspect_ids,
     creation_context_ids,
     constructed_outcome,
     constructed_source,
@@ -73,7 +75,7 @@ def _semantic_plan(rows: list[dict], *, pairs: list[dict] | None = None) -> dict
     return {
         "canonical_selection_intent": {
             "acquisition_intent": {
-                "sphere_free_talent_pairs": pairs or [],
+                "aspect_free_talent_pairs": pairs or [],
                 "ordinary_talent_ids": [],
                 "insight_occurrences": [],
                 "trained_choices": rows,
@@ -83,13 +85,13 @@ def _semantic_plan(rows: list[dict], *, pairs: list[dict] | None = None) -> dict
 
 
 def test_preferred_parser_accepts_training_rows_only_when_contract_is_active() -> None:
-    route = _route("sphere.training", content_type="sphere", choice_type="new_sphere")
+    route = _route("aspect.training", content_type="aspect", choice_type="new_aspect")
     payload = {
         "schema": RESPONSE_SCHEMA,
         "request_sha256": "a" * 64,
         "selection_intent": {"by_slot": {}},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": [],
             "insight_occurrences": [],
             "trained_choices": [_row(route, cl=1, slot=1, bonus_talent_id="talent.training")],
@@ -126,7 +128,7 @@ def test_preferred_parser_accepts_training_rows_only_when_contract_is_active() -
 def _validation_envelope(routes: dict, *, required: int | None = None, target_cl: int = 3) -> dict:
     choices = {}
     for record_id, route in routes.items():
-        choices.setdefault("sphere_priorities" if route["choice_type"] == "new_sphere" else "advancement_skeleton", {})[record_id] = {
+        choices.setdefault("aspect_priorities" if route["choice_type"] == "new_aspect" else "advancement_skeleton", {})[record_id] = {
             "choice_id": record_id,
             "name": record_id,
             "minimum_cl": route.get("minimum_cl"),
@@ -137,8 +139,8 @@ def _validation_envelope(routes: dict, *, required: int | None = None, target_cl
         "creation_training_contract": _contract(target_cl=target_cl, required=required, routes=routes),
         "choices_by_slot": choices,
         "allowed_choice_ids_by_slot": {
-            "sphere_priorities": [rid for rid, route in routes.items() if route["choice_type"] == "new_sphere"],
-            "advancement_skeleton": [rid for rid, route in routes.items() if route["choice_type"] == "known_sphere_talent"],
+            "aspect_priorities": [rid for rid, route in routes.items() if route["choice_type"] == "new_aspect"],
+            "advancement_skeleton": [rid for rid, route in routes.items() if route["choice_type"] == "known_aspect_talent"],
         },
         "owner_locks": {"by_slot": {}},
     }
@@ -149,9 +151,9 @@ def test_menu_filters_future_and_causal_choices_before_priority_ordering() -> No
     request, envelope, routes = _menu_fixture(target_cl=3)
     menu = build_creation_training_menu(request, envelope, CommittedState.empty(), cl=1, slot=1)
     assert menu is not None
-    assert menu.options[0].choice_ids == ("sphere.z", "talent.zbonus")
+    assert menu.options[0].choice_ids == ("aspect.z", "talent.zbonus")
     offered = {value for option in menu.options for value in option.choice_ids}
-    assert "sphere.future" not in offered
+    assert "aspect.future" not in offered
     assert "talent.future" not in offered
     assert "talent.chain" not in offered
 
@@ -162,16 +164,16 @@ def test_menu_filters_future_and_causal_choices_before_priority_ordering() -> No
     assert all(option.choice_ids == ("talent.chain",) for option in second.options if option.kind != "none")
     assert "talent.future" not in {value for option in second.options for value in option.choice_ids}
 
-    request["owner_planning_preferences"] = {"sphere_priority_ids": ["sphere.future"], "talent_priority_ids": ["talent.future"]}
+    request["owner_planning_preferences"] = {"aspect_priority_ids": ["aspect.future"], "talent_priority_ids": ["talent.future"]}
     fallback = build_creation_training_menu(request, envelope, state, cl=1, slot=2)
     assert fallback is not None
     assert any(option.choice_ids == ("talent.chain",) for option in fallback.options)
-    assert any(option.choice_ids == ("sphere.a", "talent.a") for option in fallback.options)
+    assert any(option.choice_ids == ("aspect.a", "talent.a") for option in fallback.options)
 
     stop = next(option for option in second.options if option.kind == "none")
     stopped = commit_option(second, stop.option_id, state)
     assert build_creation_training_menu(request, envelope, stopped, cl=1, slot=3) is None
-    assert routes["sphere.z"]["choice_type"] == "new_sphere"
+    assert routes["aspect.z"]["choice_type"] == "new_aspect"
 
 
 def test_acquisition_menus_exclude_training_and_retain_trained_prerequisites() -> None:
@@ -196,16 +198,16 @@ def test_acquisition_menus_exclude_training_and_retain_trained_prerequisites() -
             "allowed_channels": ["level-choice"],
             "allowed_kinds": ["level_talent_acquisition"],
             "minimum_cl": 5 if talent_id == "talent.future" else 1,
-            "sphere_id": "sphere.z",
+            "aspect_id": "aspect.z",
         }
         for talent_id in talent_ids
     }
     request = {"request_sha256": "c" * 64}
     envelope = {
         "ordinary_talent_count": 1,
-        "free_sphere_talent_grant_count": 1,
+        "free_aspect_talent_grant_count": 1,
         "presented_legal_first_cycle_pairs": [
-            {"sphere_id": "sphere.z", "talent_id": talent_id}
+            {"aspect_id": "aspect.z", "talent_id": talent_id}
             for talent_id in ("talent.bonus", "talent.trained", "talent.chain", "talent.available")
         ],
         "choices_by_slot": {"advancement_skeleton": rows},
@@ -216,10 +218,10 @@ def test_acquisition_menus_exclude_training_and_retain_trained_prerequisites() -
     }
 
     state = CommittedState.empty().with_trained_choice(
-        {"cl": 1, "slot": 1, "choice_type": "new_sphere", "record_id": "sphere.z", "bonus_talent_id": "talent.bonus"}
+        {"cl": 1, "slot": 1, "choice_type": "new_aspect", "record_id": "aspect.z", "bonus_talent_id": "talent.bonus"}
     )
     state = state.with_trained_choice(
-        {"cl": 1, "slot": 2, "choice_type": "known_sphere_talent", "record_id": "talent.trained"}
+        {"cl": 1, "slot": 2, "choice_type": "known_aspect_talent", "record_id": "talent.trained"}
     )
     ordinary = build_ordinary_talent_menu(request, envelope, state, cl=1)
     assert ordinary is not None
@@ -231,32 +233,32 @@ def test_acquisition_menus_exclude_training_and_retain_trained_prerequisites() -
 
     ordinary_option = next(option for option in ordinary.options if option.choice_ids == ("talent.chain",))
     state = commit_option(ordinary, ordinary_option.option_id, state)
-    pair_menu = build_sphere_free_talent_pair_menu(request, envelope, state, pair_index=1)
+    pair_menu = build_aspect_free_talent_pair_menu(request, envelope, state, pair_index=1)
     assert pair_menu is not None
-    assert [option.choice_ids for option in pair_menu.options] == [("sphere.z", "talent.available")]
+    assert [option.choice_ids for option in pair_menu.options] == [("aspect.z", "talent.available")]
     with pytest.raises(LinearMenuError):
-        state.with_pair("sphere.z", "talent.bonus")
+        state.with_pair("aspect.z", "talent.bonus")
 
 
 def test_state_enforces_three_slot_cap_and_consumed_bonus() -> None:
     state = CommittedState.empty()
-    state = state.with_trained_choice({"cl": 1, "slot": 1, "choice_type": "new_sphere", "record_id": "sphere.a", "bonus_talent_id": "talent.a"})
+    state = state.with_trained_choice({"cl": 1, "slot": 1, "choice_type": "new_aspect", "record_id": "aspect.a", "bonus_talent_id": "talent.a"})
     with pytest.raises(LinearMenuError):
-        state.with_trained_choice({"cl": 1, "slot": 2, "choice_type": "new_sphere", "record_id": "sphere.z", "bonus_talent_id": "talent.a"})
-    state = state.with_trained_choice({"cl": 1, "slot": 2, "choice_type": "known_sphere_talent", "record_id": "talent.chain"})
-    state = state.with_trained_choice({"cl": 1, "slot": 3, "choice_type": "known_sphere_talent", "record_id": "talent.other"})
+        state.with_trained_choice({"cl": 1, "slot": 2, "choice_type": "new_aspect", "record_id": "aspect.z", "bonus_talent_id": "talent.a"})
+    state = state.with_trained_choice({"cl": 1, "slot": 2, "choice_type": "known_aspect_talent", "record_id": "talent.chain"})
+    state = state.with_trained_choice({"cl": 1, "slot": 3, "choice_type": "known_aspect_talent", "record_id": "talent.other"})
     with pytest.raises(LinearMenuError):
-        state.with_trained_choice({"cl": 1, "slot": 4, "choice_type": "known_sphere_talent", "record_id": "talent.fourth"})
+        state.with_trained_choice({"cl": 1, "slot": 4, "choice_type": "known_aspect_talent", "record_id": "talent.fourth"})
 
 
 def test_delegated_creation_validation_rejects_forgery_future_and_post_creation_rows() -> None:
     routes = {
-        "sphere.a": _route("sphere.a", content_type="sphere", choice_type="new_sphere"),
-        "talent.a": _route("talent.a", content_type="talent", choice_type="known_sphere_talent", owning_sphere_id="sphere.a"),
-        "talent.future": _route("talent.future", content_type="talent", choice_type="known_sphere_talent", owning_sphere_id="sphere.a", minimum_cl=5),
+        "aspect.a": _route("aspect.a", content_type="aspect", choice_type="new_aspect"),
+        "talent.a": _route("talent.a", content_type="talent", choice_type="known_aspect_talent", owning_aspect_id="aspect.a"),
+        "talent.future": _route("talent.future", content_type="talent", choice_type="known_aspect_talent", owning_aspect_id="aspect.a", minimum_cl=5),
     }
     envelope = _validation_envelope(routes, target_cl=3)
-    valid = _row(routes["sphere.a"], cl=1, slot=1, bonus_talent_id="talent.a")
+    valid = _row(routes["aspect.a"], cl=1, slot=1, bonus_talent_id="talent.a")
     _validate_semantic_acquisition_intent(envelope, _semantic_plan([valid]), {})
 
     forged = deepcopy(valid)
@@ -269,29 +271,29 @@ def test_delegated_creation_validation_rejects_forgery_future_and_post_creation_
     missing_bonus["bonus_talent_id"] = "talent.missing"
     with pytest.raises(Exception) as exc:
         _validate_semantic_acquisition_intent(envelope, _semantic_plan([missing_bonus]), {})
-    assert exc.value.code == "CG1_NEW_SPHERE_BONUS_INVALID"
+    assert exc.value.code == "CG1_NEW_ASPECT_BONUS_INVALID"
 
     future = _row(routes["talent.future"], cl=1, slot=1)
     with pytest.raises(Exception) as exc:
         _validate_semantic_acquisition_intent(envelope, _semantic_plan([future]), {})
     assert exc.value.code == "CG1_TRAINED_CHOICE_ILLEGAL"
 
-    after_creation = _row(routes["sphere.a"], cl=4, slot=1, bonus_talent_id="talent.a")
+    after_creation = _row(routes["aspect.a"], cl=4, slot=1, bonus_talent_id="talent.a")
     with pytest.raises(Exception) as exc:
         _validate_semantic_acquisition_intent(envelope, _semantic_plan([after_creation]), {})
     assert exc.value.code == "CG1_TRAINED_CHOICE_CL_INVALID"
 
 
-def test_training_uses_canonical_background_sphere_identity_and_rejects_alias_reuse() -> None:
-    sphere_id = "tianxia.sphere.spirit_companions"
+def test_training_uses_canonical_background_aspect_identity_and_rejects_alias_reuse() -> None:
+    aspect_id = "tianxia.aspect.spirit_companions"
     background_choice_id = "tianxia.background.spirit_companions"
-    background_id = "tianxia.background_sphere.spirit_companions"
+    background_id = "tianxia.background_aspect.spirit_companions"
     talent_id = "tianxia.talent.spirit_companions.court_of_small_spirits"
     bonus_id = "tianxia.talent.spirit_companions.bonus"
     routes = {
-        sphere_id: _route(sphere_id, content_type="sphere", choice_type="new_sphere"),
-        talent_id: _route(talent_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id),
-        bonus_id: _route(bonus_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id),
+        aspect_id: _route(aspect_id, content_type="aspect", choice_type="new_aspect"),
+        talent_id: _route(talent_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id),
+        bonus_id: _route(bonus_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id),
     }
     envelope = _validation_envelope(routes, target_cl=1)
     envelope["choices_by_slot"]["background_choice"] = {
@@ -300,15 +302,15 @@ def test_training_uses_canonical_background_sphere_identity_and_rejects_alias_re
             "name": "Spirit Companions Background",
         },
     }
-    envelope["choices_by_slot"]["background_sphere_choice"] = {
+    envelope["choices_by_slot"]["background_aspect_choice"] = {
         background_id: {
             "choice_id": background_id,
             "name": "Spirit Companions",
-            "canonical_sphere_id": sphere_id,
+            "canonical_aspect_id": aspect_id,
         },
     }
-    envelope["choices_by_slot"]["sphere_priorities"][sphere_id] = {
-        "choice_id": sphere_id,
+    envelope["choices_by_slot"]["aspect_priorities"][aspect_id] = {
+        "choice_id": aspect_id,
         "name": "Spirit Companions",
     }
     envelope.setdefault("typed_choice_authority_by_slot", {})["background_choice"] = {
@@ -316,103 +318,103 @@ def test_training_uses_canonical_background_sphere_identity_and_rejects_alias_re
             "schema": "TianxiaFoundry.BackgroundTypedChoiceContract.v1",
             "background_package_linkage": {
                 background_choice_id: [{
-                    "background_sphere_choice_id": background_id,
-                    "canonical_sphere_id": sphere_id,
+                    "background_aspect_choice_id": background_id,
+                    "canonical_aspect_id": aspect_id,
                 }]
             },
         },
     }
     selected = {
         "background_choice": [background_choice_id],
-        "background_sphere_choice": [background_id],
+        "background_aspect_choice": [background_id],
     }
     valid = _row(routes[talent_id], cl=1, slot=1)
     _validate_semantic_acquisition_intent(envelope, _semantic_plan([valid]), selected)
 
-    reused = _row(routes[sphere_id], cl=1, slot=1, bonus_talent_id=bonus_id)
+    reused = _row(routes[aspect_id], cl=1, slot=1, bonus_talent_id=bonus_id)
     with pytest.raises(Exception) as exc:
         _validate_semantic_acquisition_intent(envelope, _semantic_plan([reused]), selected)
     assert exc.value.code == "CG1_DELEGATED_DUPLICATE_CHOICE"
 
-    unknown_selected = {"background_sphere_choice": ["unknownSphere"]}
+    unknown_selected = {"background_aspect_choice": ["unknownAspect"]}
     with pytest.raises(Exception) as exc:
         _validate_semantic_acquisition_intent(envelope, _semantic_plan([valid]), unknown_selected)
-    assert exc.value.code == "CG1_TRAINED_CHOICE_BACKGROUND_SPHERE_INVALID"
+    assert exc.value.code == "CG1_TRAINED_CHOICE_BACKGROUND_ASPECT_INVALID"
 
-    assert canonical_background_sphere_ids(
+    assert canonical_background_aspect_ids(
         [background_id], envelope["choices_by_slot"]
-    )[background_id] == sphere_id
+    )[background_id] == aspect_id
     name_only = deepcopy(envelope["choices_by_slot"])
-    name_only["background_sphere_choice"][background_id].pop("canonical_sphere_id")
-    with pytest.raises(SealedBackgroundSphereResolutionError) as name_only_error:
-        canonical_background_sphere_ids([background_id], name_only)
+    name_only["background_aspect_choice"][background_id].pop("canonical_aspect_id")
+    with pytest.raises(SealedBackgroundAspectResolutionError) as name_only_error:
+        canonical_background_aspect_ids([background_id], name_only)
     assert name_only_error.value.reason == "background_canonical_relation_missing"
 
     bare_canonical = deepcopy(envelope["choices_by_slot"])
-    bare_canonical["background_sphere_choice"] = {
-        sphere_id: {"choice_id": sphere_id, "name": "Spirit Companions"},
+    bare_canonical["background_aspect_choice"] = {
+        aspect_id: {"choice_id": aspect_id, "name": "Spirit Companions"},
     }
-    with pytest.raises(SealedBackgroundSphereResolutionError) as bare_canonical_error:
-        canonical_background_sphere_ids([sphere_id], bare_canonical)
+    with pytest.raises(SealedBackgroundAspectResolutionError) as bare_canonical_error:
+        canonical_background_aspect_ids([aspect_id], bare_canonical)
     assert bare_canonical_error.value.reason == "background_canonical_relation_missing"
 
     missing_relation = deepcopy(envelope["choices_by_slot"])
-    missing_relation["background_sphere_choice"][background_id]["canonical_sphere_id"] = None
-    with pytest.raises(SealedBackgroundSphereResolutionError) as missing_relation_error:
-        canonical_background_sphere_ids([background_id], missing_relation)
+    missing_relation["background_aspect_choice"][background_id]["canonical_aspect_id"] = None
+    with pytest.raises(SealedBackgroundAspectResolutionError) as missing_relation_error:
+        canonical_background_aspect_ids([background_id], missing_relation)
     assert missing_relation_error.value.reason == "background_canonical_relation_invalid"
 
     invalid_relation = deepcopy(envelope["choices_by_slot"])
-    invalid_relation["background_sphere_choice"][background_id]["canonical_sphere_id"] = "tianxia.sphere.not-offered"
-    with pytest.raises(SealedBackgroundSphereResolutionError) as invalid_relation_error:
-        canonical_background_sphere_ids([background_id], invalid_relation)
+    invalid_relation["background_aspect_choice"][background_id]["canonical_aspect_id"] = "tianxia.aspect.not-offered"
+    with pytest.raises(SealedBackgroundAspectResolutionError) as invalid_relation_error:
+        canonical_background_aspect_ids([background_id], invalid_relation)
     assert invalid_relation_error.value.reason == "background_canonical_relation_invalid"
 
     ambiguous = deepcopy(name_only)
-    ambiguous["sphere_priorities"]["tianxia.sphere.other"] = {
-        "choice_id": "tianxia.sphere.other",
+    ambiguous["aspect_priorities"]["tianxia.aspect.other"] = {
+        "choice_id": "tianxia.aspect.other",
         "name": "Spirit Companions",
     }
-    with pytest.raises(SealedBackgroundSphereResolutionError):
-        canonical_background_sphere_ids([background_id], ambiguous)
+    with pytest.raises(SealedBackgroundAspectResolutionError):
+        canonical_background_aspect_ids([background_id], ambiguous)
 
     without_selected_background_row = deepcopy(envelope["choices_by_slot"])
-    without_selected_background_row["background_sphere_choice"] = {}
-    with pytest.raises(SealedBackgroundSphereResolutionError) as missing_row:
-        canonical_background_sphere_ids([sphere_id], without_selected_background_row)
+    without_selected_background_row["background_aspect_choice"] = {}
+    with pytest.raises(SealedBackgroundAspectResolutionError) as missing_row:
+        canonical_background_aspect_ids([aspect_id], without_selected_background_row)
     assert missing_row.value.reason == "background_choice_unresolved"
 
 
 def test_selected_background_package_adds_canonical_talent_for_prerequisites_and_duplicates() -> None:
     background_id = "tianxia.background.abandoned_orphan"
-    background_sphere_id = "tianxia.background_sphere.scoundrel"
-    canonical_sphere_id = "tianxia.sphere.scoundrel"
+    background_aspect_id = "tianxia.background_aspect.scoundrel"
+    canonical_aspect_id = "tianxia.aspect.scoundrel"
     background_talent_id = "tianxia.background_talent.scoundrel.hidden_tool_cache"
     canonical_talent_id = "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE"
-    other_background_sphere_id = "tianxia.background_sphere.other"
+    other_background_aspect_id = "tianxia.background_aspect.other"
     other_background_talent_id = "tianxia.background_talent.other"
-    other_canonical_sphere_id = "tianxia.sphere.other"
+    other_canonical_aspect_id = "tianxia.aspect.other"
     other_canonical_talent_id = "TAL_OTHER_BACKGROUND"
     dependent_id = "talent.after-background"
     cross_dependent_id = "talent.after-unselected-background-package"
     canonical_route = _route(
         canonical_talent_id,
         content_type="talent",
-        choice_type="known_sphere_talent",
-        owning_sphere_id=canonical_sphere_id,
+        choice_type="known_aspect_talent",
+        owning_aspect_id=canonical_aspect_id,
     )
     dependent_route = _route(
         dependent_id,
         content_type="talent",
-        choice_type="known_sphere_talent",
-        owning_sphere_id=canonical_sphere_id,
+        choice_type="known_aspect_talent",
+        owning_aspect_id=canonical_aspect_id,
         prerequisites=[{"operator": "requires", "target_id": canonical_talent_id}],
     )
     cross_dependent_route = _route(
         cross_dependent_id,
         content_type="talent",
-        choice_type="known_sphere_talent",
-        owning_sphere_id=canonical_sphere_id,
+        choice_type="known_aspect_talent",
+        owning_aspect_id=canonical_aspect_id,
         prerequisites=[{"operator": "requires", "target_id": other_canonical_talent_id}],
     )
     routes = {
@@ -423,25 +425,25 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
     envelope = _validation_envelope(routes, target_cl=2)
     envelope["choices_by_slot"].update({
         "background_choice": {background_id: {"choice_id": background_id, "name": "Abandoned Orphan"}},
-        "background_sphere_choice": {
-            background_sphere_id: {
-                "choice_id": background_sphere_id,
+        "background_aspect_choice": {
+            background_aspect_id: {
+                "choice_id": background_aspect_id,
                 "name": "Scoundrel",
-                "canonical_sphere_id": canonical_sphere_id,
+                "canonical_aspect_id": canonical_aspect_id,
             },
-            other_background_sphere_id: {
-                "choice_id": other_background_sphere_id,
-                "name": "Other Sphere",
-                "canonical_sphere_id": other_canonical_sphere_id,
+            other_background_aspect_id: {
+                "choice_id": other_background_aspect_id,
+                "name": "Other Aspect",
+                "canonical_aspect_id": other_canonical_aspect_id,
             },
         },
         "background_talent_choice": {
             background_talent_id: {"choice_id": background_talent_id, "name": "Hidden Tool Cache"},
             other_background_talent_id: {"choice_id": other_background_talent_id, "name": "Other Background Talent"},
         },
-        "sphere_priorities": {
-            canonical_sphere_id: {"choice_id": canonical_sphere_id, "name": "Scoundrel"},
-            other_canonical_sphere_id: {"choice_id": other_canonical_sphere_id, "name": "Other Sphere"},
+        "aspect_priorities": {
+            canonical_aspect_id: {"choice_id": canonical_aspect_id, "name": "Scoundrel"},
+            other_canonical_aspect_id: {"choice_id": other_canonical_aspect_id, "name": "Other Aspect"},
         },
     })
     envelope.setdefault("typed_choice_authority_by_slot", {})["background_choice"] = {
@@ -449,10 +451,10 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
             "schema": "TianxiaFoundry.BackgroundTypedChoiceContract.v1",
             "background_package_linkage": {
                 background_id: [{
-                    "background_sphere_choice_id": background_sphere_id,
+                    "background_aspect_choice_id": background_aspect_id,
                     "background_talent_choice_id": background_talent_id,
-                    "canonical_sphere_id": canonical_sphere_id,
-                    "sphere_record_id": canonical_sphere_id,
+                    "canonical_aspect_id": canonical_aspect_id,
+                    "aspect_record_id": canonical_aspect_id,
                     "talent_record_id": canonical_talent_id,
                 }]
             },
@@ -461,25 +463,25 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
     envelope["typed_choice_authority_by_slot"]["background_choice"]["authority_contract"][
         "background_package_linkage"
     ][background_id].append({
-        "background_sphere_choice_id": other_background_sphere_id,
+        "background_aspect_choice_id": other_background_aspect_id,
         "background_talent_choice_id": other_background_talent_id,
-        "canonical_sphere_id": other_canonical_sphere_id,
-        "sphere_record_id": other_canonical_sphere_id,
+        "canonical_aspect_id": other_canonical_aspect_id,
+        "aspect_record_id": other_canonical_aspect_id,
         "talent_record_id": other_canonical_talent_id,
     })
     selected = {
         "background_choice": [background_id],
-        "background_sphere_choice": [background_sphere_id],
+        "background_aspect_choice": [background_aspect_id],
         "background_talent_choice": [background_talent_id],
     }
 
     assert canonical_background_package_ids(
         selected,
         envelope["typed_choice_authority_by_slot"],
-    ) == ({canonical_sphere_id}, {canonical_talent_id})
+    ) == ({canonical_aspect_id}, {canonical_talent_id})
     assert canonical_background_package_ids(
         {
-            "background_sphere_choice": [background_sphere_id],
+            "background_aspect_choice": [background_aspect_id],
             "background_talent_choice": [background_talent_id],
         },
         envelope["typed_choice_authority_by_slot"],
@@ -489,10 +491,10 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
         envelope["choices_by_slot"],
         envelope["typed_choice_authority_by_slot"],
         current_cl=1,
-    ) >= {background_id, canonical_sphere_id, canonical_talent_id}
-    assert canonical_sphere_id not in creation_context_ids(
+    ) >= {background_id, canonical_aspect_id, canonical_talent_id}
+    assert canonical_aspect_id not in creation_context_ids(
         {
-            "background_sphere_choice": [background_sphere_id],
+            "background_aspect_choice": [background_aspect_id],
             "background_talent_choice": [background_talent_id],
         },
         envelope["choices_by_slot"],
@@ -507,11 +509,11 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
         envelope["choices_by_slot"],
         envelope["typed_choice_authority_by_slot"],
         current_cl=1,
-    ).isdisjoint({canonical_sphere_id, canonical_talent_id})
+    ).isdisjoint({canonical_aspect_id, canonical_talent_id})
     absent_linkage = deepcopy(envelope["typed_choice_authority_by_slot"])
     absent_linkage["background_choice"]["authority_contract"].pop("background_package_linkage")
-    with pytest.raises(SealedBackgroundSphereResolutionError) as absent_linkage_error:
-        canonical_selected_background_sphere_ids(
+    with pytest.raises(SealedBackgroundAspectResolutionError) as absent_linkage_error:
+        canonical_selected_background_aspect_ids(
             selected,
             envelope["choices_by_slot"],
             absent_linkage,
@@ -519,34 +521,34 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
     assert absent_linkage_error.value.reason == "background_package_relation_missing"
     wrong_background = deepcopy(selected)
     wrong_background["background_choice"] = ["tianxia.background.other"]
-    with pytest.raises(SealedBackgroundSphereResolutionError) as wrong_background_error:
-        canonical_selected_background_sphere_ids(
+    with pytest.raises(SealedBackgroundAspectResolutionError) as wrong_background_error:
+        canonical_selected_background_aspect_ids(
             wrong_background,
             envelope["choices_by_slot"],
             envelope["typed_choice_authority_by_slot"],
         )
     assert wrong_background_error.value.reason == "background_package_relation_mismatch"
-    no_sphere = deepcopy(selected)
-    no_sphere["background_sphere_choice"] = []
-    assert canonical_selected_background_sphere_ids(
-        no_sphere,
+    no_aspect = deepcopy(selected)
+    no_aspect["background_aspect_choice"] = []
+    assert canonical_selected_background_aspect_ids(
+        no_aspect,
         envelope["choices_by_slot"],
         envelope["typed_choice_authority_by_slot"],
     ) == {}
     cross_package_selected = {
         "background_choice": [background_id],
-        "background_sphere_choice": [background_sphere_id],
+        "background_aspect_choice": [background_aspect_id],
         "background_talent_choice": [other_background_talent_id],
     }
-    assert canonical_selected_background_sphere_ids(
+    assert canonical_selected_background_aspect_ids(
         cross_package_selected,
         envelope["choices_by_slot"],
         envelope["typed_choice_authority_by_slot"],
-    ) == {background_sphere_id: canonical_sphere_id}
+    ) == {background_aspect_id: canonical_aspect_id}
     assert canonical_background_package_ids(
         cross_package_selected,
         envelope["typed_choice_authority_by_slot"],
-    ) == ({canonical_sphere_id}, set())
+    ) == ({canonical_aspect_id}, set())
     assert other_canonical_talent_id not in creation_context_ids(
         cross_package_selected,
         envelope["choices_by_slot"],
@@ -557,7 +559,7 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
     for slot_id, values in cross_package_selected.items():
         cross_state = cross_state.with_choice(slot_id, values)
     assert _background_package_acquisitions({}, envelope, cross_state) == (
-        {canonical_sphere_id},
+        {canonical_aspect_id},
         set(),
     )
     with pytest.raises(Exception) as cross_semantic_error:
@@ -569,10 +571,10 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
     assert cross_semantic_error.value.code == "CG1_TRAINED_CHOICE_ILLEGAL"
     mismatched_authority = deepcopy(envelope["typed_choice_authority_by_slot"])
     mismatched_authority["background_choice"]["authority_contract"]["background_package_linkage"][background_id][0][
-        "canonical_sphere_id"
-    ] = "tianxia.sphere.other"
-    with pytest.raises(SealedBackgroundSphereResolutionError) as mismatch_error:
-        canonical_selected_background_sphere_ids(
+        "canonical_aspect_id"
+    ] = "tianxia.aspect.other"
+    with pytest.raises(SealedBackgroundAspectResolutionError) as mismatch_error:
+        canonical_selected_background_aspect_ids(
             selected,
             envelope["choices_by_slot"],
             mismatched_authority,
@@ -593,20 +595,61 @@ def test_selected_background_package_adds_canonical_talent_for_prerequisites_and
     assert exc.value.code == "CG1_DELEGATED_DUPLICATE_CHOICE"
 
 
+def test_foundation_and_subpath_presence_wait_for_their_sealed_minimum_cl() -> None:
+    # Stage 2 acquires a mechanics Foundation at CL5 and a Subpath at its
+    # attainment CL.  Counting the selected Foundation/Subpath as present
+    # from creation let the walk and the derive validator offer picks
+    # Stage 2 then rejected as CG1_STAGE2_INVALID on the W5 CL7 plan.
+    foundation_id = "foundation.sealed_cl5"
+    subpath_id = "tianxia.subpath.qi.cinder_heart_cultivator"
+    selected = {
+        "path_choice": ["tianxia.path.qi_cultivation"],
+        "foundation_choice": [foundation_id],
+        "subpath_choice": [subpath_id],
+    }
+    choices = {
+        "foundation_choice": {foundation_id: {"availability": {"minimum_cl": 5}}},
+        "subpath_choice": {subpath_id: {"availability": {"minimum_cl": 3}}},
+    }
+    typed = {"subpath_choice": {"minimum_attainment_by_choice": {subpath_id: 3}}}
+    assert foundation_id not in creation_context_ids(selected, choices, typed, current_cl=4)
+    assert foundation_id in creation_context_ids(selected, choices, typed, current_cl=5)
+    assert subpath_id not in creation_context_ids(selected, choices, typed, current_cl=2)
+    assert subpath_id in creation_context_ids(selected, choices, typed, current_cl=3)
+    # A historical Foundation with no sealed minimum stays present at creation.
+    assert "foundation.historical" in creation_context_ids(
+        {"foundation_choice": ["foundation.historical"]},
+        {"foundation_choice": {"foundation.historical": {}}},
+        {},
+        current_cl=1,
+    )
+
+    committed = (
+        CommittedState.empty()
+        .with_choice("foundation_choice", [foundation_id])
+        .with_choice("subpath_choice", [subpath_id])
+    )
+    envelope = {"choices_by_slot": choices, "typed_choice_authority_by_slot": typed}
+    assert foundation_id not in _committed_present_ids({}, envelope, committed, planning=False, causal_cl=4)
+    assert foundation_id in _committed_present_ids({}, envelope, committed, planning=False, causal_cl=5)
+    assert subpath_id not in _committed_present_ids({}, envelope, committed, planning=False, causal_cl=2)
+    assert subpath_id in _committed_present_ids({}, envelope, committed, planning=False, causal_cl=3)
+
+
 def test_fresh_background_relation_null_survives_delegated_projection() -> None:
-    background_id = "tianxia.background_sphere.unresolved"
+    background_id = "tianxia.background_aspect.unresolved"
     stage1_row = {
         "choice_id": background_id,
-        "name": "Unresolved Background Sphere",
+        "name": "Unresolved Background Aspect",
         "description": "An authenticated row whose canonical relation is unavailable.",
-        "content_type": "background_sphere",
-        "canonical_sphere_id": None,
+        "content_type": "background_aspect",
+        "canonical_aspect_id": None,
     }
     prompt = {
         "prompt_id": "stage1.prompt.relation-marker",
         "envelope": {
             "decision_slots": [{
-                "slot_id": "background_sphere_choice",
+                "slot_id": "background_aspect_choice",
                 "min_selections": 1,
                 "max_selections": 1,
                 "allow_none": False,
@@ -627,11 +670,11 @@ def test_fresh_background_relation_null_survives_delegated_projection() -> None:
         idempotency_key="relation-marker",
     )
     assert delegated is not None
-    projected = delegated["choices_by_slot"]["background_sphere_choice"][background_id]
-    assert "canonical_sphere_id" in projected
-    assert projected["canonical_sphere_id"] is None
-    with pytest.raises(SealedBackgroundSphereResolutionError) as exc:
-        canonical_background_sphere_ids(
+    projected = delegated["choices_by_slot"]["background_aspect_choice"][background_id]
+    assert "canonical_aspect_id" in projected
+    assert projected["canonical_aspect_id"] is None
+    with pytest.raises(SealedBackgroundAspectResolutionError) as exc:
+        canonical_background_aspect_ids(
             [background_id], delegated["choices_by_slot"]
         )
     assert exc.value.reason == "background_canonical_relation_invalid"
@@ -641,11 +684,11 @@ def test_boss_requires_three_rows_and_free_grant_stays_separate() -> None:
     routes: dict[str, dict] = {}
     rows: list[dict] = []
     for index in range(1, 4):
-        sphere_id = f"sphere.{index}"
+        aspect_id = f"aspect.{index}"
         talent_id = f"talent.{index}"
-        routes[sphere_id] = _route(sphere_id, content_type="sphere", choice_type="new_sphere")
-        routes[talent_id] = _route(talent_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id)
-        rows.append(_row(routes[sphere_id], cl=1, slot=index, bonus_talent_id=talent_id))
+        routes[aspect_id] = _route(aspect_id, content_type="aspect", choice_type="new_aspect")
+        routes[talent_id] = _route(talent_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id)
+        rows.append(_row(routes[aspect_id], cl=1, slot=index, bonus_talent_id=talent_id))
     envelope = _validation_envelope(routes, required=3, target_cl=1)
     _validate_semantic_acquisition_intent(envelope, _semantic_plan(rows), {})
 
@@ -671,9 +714,9 @@ def test_boss_requires_three_rows_and_free_grant_stays_separate() -> None:
     state = CommittedState.empty().with_identity("Tester", "Builder", "A constructed cultivator")
     for row in rows:
         state = state.with_trained_choice({key: row[key] for key in ("cl", "slot", "choice_type", "record_id", "bonus_talent_id")})
-    state = state.with_pair("sphere.free", "talent.free")
+    state = state.with_pair("aspect.free", "talent.free")
     response = json.loads(build_response(request, state))
-    assert response["acquisition_intent"]["sphere_free_talent_pairs"] == [{"sphere_id": "sphere.free", "talent_id": "talent.free"}]
+    assert response["acquisition_intent"]["aspect_free_talent_pairs"] == [{"aspect_id": "aspect.free", "talent_id": "talent.free"}]
     assert len(response["acquisition_intent"]["trained_choices"]) == 3
     assert "talent.free" not in {row["record_id"] for row in response["acquisition_intent"]["trained_choices"]}
 
@@ -681,8 +724,8 @@ def test_boss_requires_three_rows_and_free_grant_stays_separate() -> None:
 def test_contract_and_row_shapes_are_closed_world() -> None:
     request, envelope, routes = _menu_fixture()
     assert validate_creation_training_contract(envelope["creation_training_contract"]) == []
-    assert validate_trained_choice_shape(_row(routes["sphere.z"], cl=1, slot=1, bonus_talent_id="talent.zbonus")) == []
-    malformed = _row(routes["sphere.z"], cl=1, slot=1, bonus_talent_id="talent.zbonus")
+    assert validate_trained_choice_shape(_row(routes["aspect.z"], cl=1, slot=1, bonus_talent_id="talent.zbonus")) == []
+    malformed = _row(routes["aspect.z"], cl=1, slot=1, bonus_talent_id="talent.zbonus")
     malformed["dice"] = 20
     assert "extra_fields" in validate_trained_choice_shape(malformed)
 
@@ -693,31 +736,31 @@ def _authority_menu_fixture(
     expected_kind: str,
     allowed: bool,
 ) -> tuple[dict, dict, CommittedState, str, tuple[str, ...]]:
-    sphere_id = "sphere.training"
+    aspect_id = "aspect.training"
     talent_id = "talent.training"
     bonus_id = "talent.bonus"
     routes = {
-        sphere_id: _route(sphere_id, content_type="sphere", choice_type="new_sphere"),
-        talent_id: _route(talent_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id),
-        bonus_id: _route(bonus_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id),
+        aspect_id: _route(aspect_id, content_type="aspect", choice_type="new_aspect"),
+        talent_id: _route(talent_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id),
+        bonus_id: _route(bonus_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id),
     }
     rows = {
-        sphere_id: {"choice_id": sphere_id, "name": "Training Sphere", "content_type": "sphere", "acquisition_channels": ["sphere-acquisition"]},
-        talent_id: {"choice_id": talent_id, "name": "Training Talent", "content_type": "talent", "acquisition_channels": ["ordinary-sphere-talent"]},
-        bonus_id: {"choice_id": bonus_id, "name": "Bonus Talent", "content_type": "talent", "acquisition_channels": ["ordinary-sphere-talent"]},
+        aspect_id: {"choice_id": aspect_id, "name": "Training Aspect", "content_type": "aspect", "acquisition_channels": ["aspect-acquisition"]},
+        talent_id: {"choice_id": talent_id, "name": "Training Talent", "content_type": "talent", "acquisition_channels": ["ordinary-aspect-talent"]},
+        bonus_id: {"choice_id": bonus_id, "name": "Bonus Talent", "content_type": "talent", "acquisition_channels": ["ordinary-aspect-talent"]},
     }
-    sphere_kind = CREATION_TRAINING_SPHERE_KIND if choice_type == "new_sphere" and allowed else "background_sphere_acquisition"
+    aspect_kind = CREATION_TRAINING_ASPECT_KIND if choice_type == "new_aspect" and allowed else "background_aspect_acquisition"
     if choice_type == "bonus":
-        sphere_kind = CREATION_TRAINING_SPHERE_KIND
-    talent_kind = CREATION_TRAINING_TALENT_KIND if choice_type == "known_sphere_talent" and allowed else "background_talent_acquisition"
-    bonus_kind = "new_sphere_bonus_talent_acquisition" if choice_type in {"new_sphere", "bonus"} and allowed else "background_talent_acquisition"
+        aspect_kind = CREATION_TRAINING_ASPECT_KIND
+    talent_kind = CREATION_TRAINING_TALENT_KIND if choice_type == "known_aspect_talent" and allowed else "background_talent_acquisition"
+    bonus_kind = "new_aspect_bonus_talent_acquisition" if choice_type in {"new_aspect", "bonus"} and allowed else "background_talent_acquisition"
     typed = {
-        "sphere_priorities": {
+        "aspect_priorities": {
             "stage2_authority_by_choice": {
-                sphere_id: {
+                aspect_id: {
                     "authority_complete": True,
-                    "allowed_kinds": [sphere_kind],
-                    "allowed_channels": ["creation-training-published-sphere"],
+                    "allowed_kinds": [aspect_kind],
+                    "allowed_channels": ["creation-training-published-aspect"],
                 }
             }
         },
@@ -726,14 +769,14 @@ def _authority_menu_fixture(
                 talent_id: {
                     "authority_complete": True,
                     "allowed_kinds": [talent_kind],
-                    "allowed_channels": ["creation-training-known-sphere-talent"],
-                    "sphere_id": sphere_id,
+                    "allowed_channels": ["creation-training-known-aspect-talent"],
+                    "aspect_id": aspect_id,
                 },
                 bonus_id: {
                     "authority_complete": True,
                     "allowed_kinds": [bonus_kind],
-                    "allowed_channels": ["new-sphere-bonus"],
-                    "sphere_id": sphere_id,
+                    "allowed_channels": ["new-aspect-bonus"],
+                    "aspect_id": aspect_id,
                 },
             }
         },
@@ -741,30 +784,30 @@ def _authority_menu_fixture(
     envelope = {
         "creation_training_contract": _contract(target_cl=1, routes=routes),
         "choices_by_slot": {
-            "sphere_priorities": {sphere_id: rows[sphere_id]},
+            "aspect_priorities": {aspect_id: rows[aspect_id]},
             "advancement_skeleton": {talent_id: rows[talent_id], bonus_id: rows[bonus_id]},
         },
         "allowed_choices_by_slot": {
-            "sphere_priorities": [sphere_id],
+            "aspect_priorities": [aspect_id],
             "advancement_skeleton": [talent_id, bonus_id],
         },
         "typed_choice_authority_by_slot": typed,
     }
     state = CommittedState.empty()
     expected_ids = (talent_id,)
-    if choice_type in {"new_sphere", "bonus"}:
-        expected_ids = (sphere_id, bonus_id)
+    if choice_type in {"new_aspect", "bonus"}:
+        expected_ids = (aspect_id, bonus_id)
     else:
-        state = state.with_pair(sphere_id, "talent.free")
+        state = state.with_pair(aspect_id, "talent.free")
     return {"request_sha256": "d" * 64}, envelope, state, expected_kind, expected_ids
 
 
 @pytest.mark.parametrize(
     "choice_type,expected_kind",
     [
-        ("new_sphere", CREATION_TRAINING_SPHERE_KIND),
-        ("known_sphere_talent", CREATION_TRAINING_TALENT_KIND),
-        ("bonus", "new_sphere_bonus_talent_acquisition"),
+        ("new_aspect", CREATION_TRAINING_ASPECT_KIND),
+        ("known_aspect_talent", CREATION_TRAINING_TALENT_KIND),
+        ("bonus", "new_aspect_bonus_talent_acquisition"),
     ],
 )
 def test_creation_training_menu_emits_only_sealed_stage2_kinds(choice_type: str, expected_kind: str) -> None:
@@ -776,32 +819,32 @@ def test_creation_training_menu_emits_only_sealed_stage2_kinds(choice_type: str,
         )
         menu = build_creation_training_menu(request, envelope, state, cl=1, slot=1)
         offered = {value for option in menu.options for value in option.choice_ids} if menu else set()
-        if choice_type == "new_sphere":
-            expected = {"sphere.training", "talent.bonus"}
+        if choice_type == "new_aspect":
+            expected = {"aspect.training", "talent.bonus"}
         elif choice_type == "bonus":
-            expected = {"sphere.training", "talent.bonus"}
+            expected = {"aspect.training", "talent.bonus"}
         else:
             expected = {"talent.training"}
         assert offered == (expected if allowed else set())
         if menu:
             for option in menu.options:
-                if choice_type == "new_sphere" and option.choice_ids == ("sphere.training", "talent.bonus"):
+                if choice_type == "new_aspect" and option.choice_ids == ("aspect.training", "talent.bonus"):
                     assert _creation_training_kind_allowed(
                         request,
                         envelope,
-                        envelope["creation_training_contract"]["records"]["sphere.training"],
-                        "sphere.training",
-                        "new_sphere",
-                        envelope["choices_by_slot"]["sphere_priorities"]["sphere.training"],
-                        CREATION_TRAINING_SPHERE_KIND,
+                        envelope["creation_training_contract"]["records"]["aspect.training"],
+                        "aspect.training",
+                        "new_aspect",
+                        envelope["choices_by_slot"]["aspect_priorities"]["aspect.training"],
+                        CREATION_TRAINING_ASPECT_KIND,
                     )
-                elif choice_type == "known_sphere_talent" and option.choice_ids == ("talent.training",):
+                elif choice_type == "known_aspect_talent" and option.choice_ids == ("talent.training",):
                     assert _creation_training_kind_allowed(
                         request,
                         envelope,
                         envelope["creation_training_contract"]["records"]["talent.training"],
                         "talent.training",
-                        "known_sphere_talent",
+                        "known_aspect_talent",
                         envelope["choices_by_slot"]["advancement_skeleton"]["talent.training"],
                         CREATION_TRAINING_TALENT_KIND,
                     )
@@ -809,7 +852,7 @@ def test_creation_training_menu_emits_only_sealed_stage2_kinds(choice_type: str,
 
 def test_creation_training_menu_requires_complete_sealed_authority() -> None:
     request, envelope, state, _expected_kind, _expected_ids = _authority_menu_fixture(
-        choice_type="known_sphere_talent",
+        choice_type="known_aspect_talent",
         expected_kind=CREATION_TRAINING_TALENT_KIND,
         allowed=True,
     )
@@ -824,14 +867,14 @@ def test_creation_training_menu_requires_complete_sealed_authority() -> None:
 @pytest.mark.parametrize("committed", [False, True], ids=["owner-lock", "selected-state"])
 @pytest.mark.parametrize("lane", ("creation_training", "ordinary"))
 def test_creation_training_reserves_sealed_background_talent_alias(committed: bool, lane: str) -> None:
-    sphere_id = "tianxia.sphere.scoundrel"
-    background_sphere_id = "tianxia.background_sphere.scoundrel"
+    aspect_id = "tianxia.aspect.scoundrel"
+    background_aspect_id = "tianxia.background_aspect.scoundrel"
     background_talent_id = "tianxia.background_talent.scoundrel.hidden_tool_cache"
     canonical_talent_id = "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE"
     other_talent_id = "TAL_SCOUNDREL_SWITCHEROO"
     routes = {
-        canonical_talent_id: _route(canonical_talent_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id),
-        other_talent_id: _route(other_talent_id, content_type="talent", choice_type="known_sphere_talent", owning_sphere_id=sphere_id),
+        canonical_talent_id: _route(canonical_talent_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id),
+        other_talent_id: _route(other_talent_id, content_type="talent", choice_type="known_aspect_talent", owning_aspect_id=aspect_id),
     }
     row = {"choice_id": canonical_talent_id, "name": "Hidden Tool Cache", "content_type": "talent"}
     other_row = {"choice_id": other_talent_id, "name": "Switcheroo", "content_type": "talent"}
@@ -840,13 +883,13 @@ def test_creation_training_reserves_sealed_background_talent_alias(committed: bo
         "ordinary_talent_count": 1,
         "choices_by_slot": {
             "background_choice": {"background.abandoned": {"choice_id": "background.abandoned", "name": "Abandoned Orphan"}},
-            "background_sphere_choice": {background_sphere_id: {"choice_id": background_sphere_id, "name": "Scoundrel", "canonical_sphere_id": sphere_id}},
+            "background_aspect_choice": {background_aspect_id: {"choice_id": background_aspect_id, "name": "Scoundrel", "canonical_aspect_id": aspect_id}},
             "background_talent_choice": {background_talent_id: {"choice_id": background_talent_id, "name": "Hidden Tool Cache"}},
-            "sphere_priorities": {sphere_id: {"choice_id": sphere_id, "name": "Scoundrel", "content_type": "sphere"}},
+            "aspect_priorities": {aspect_id: {"choice_id": aspect_id, "name": "Scoundrel", "content_type": "aspect"}},
             "advancement_skeleton": {canonical_talent_id: row, other_talent_id: other_row},
         },
         "allowed_choices_by_slot": {
-            "sphere_priorities": [sphere_id],
+            "aspect_priorities": [aspect_id],
             "advancement_skeleton": [canonical_talent_id, other_talent_id],
         },
         "typed_choice_authority_by_slot": {
@@ -855,14 +898,14 @@ def test_creation_training_reserves_sealed_background_talent_alias(committed: bo
                     canonical_talent_id: {
                         "authority_complete": True,
                         "allowed_kinds": [CREATION_TRAINING_TALENT_KIND, "level_talent_acquisition"],
-                        "allowed_channels": ["creation-training-known-sphere-talent", "level-choice"],
-                        "sphere_id": sphere_id,
+                        "allowed_channels": ["creation-training-known-aspect-talent", "level-choice"],
+                        "aspect_id": aspect_id,
                     },
                     other_talent_id: {
                         "authority_complete": True,
                         "allowed_kinds": [CREATION_TRAINING_TALENT_KIND, "level_talent_acquisition"],
-                        "allowed_channels": ["creation-training-known-sphere-talent", "level-choice"],
-                        "sphere_id": sphere_id,
+                        "allowed_channels": ["creation-training-known-aspect-talent", "level-choice"],
+                        "aspect_id": aspect_id,
                     },
                 }
             },
@@ -871,10 +914,10 @@ def test_creation_training_reserves_sealed_background_talent_alias(committed: bo
                     "schema": "TianxiaFoundry.BackgroundTypedChoiceContract.v1",
                     "background_package_linkage": {
                         "background.abandoned": [{
-                            "background_sphere_choice_id": background_sphere_id,
+                            "background_aspect_choice_id": background_aspect_id,
                             "background_talent_choice_id": background_talent_id,
-                            "sphere_record_id": sphere_id,
-                            "canonical_sphere_id": sphere_id,
+                            "aspect_record_id": aspect_id,
+                            "canonical_aspect_id": aspect_id,
                             "talent_record_id": background_talent_id,
                             "canonical_talent_id": canonical_talent_id,
                         }]
@@ -885,13 +928,13 @@ def test_creation_training_reserves_sealed_background_talent_alias(committed: bo
     }
     if committed:
         state = CommittedState.empty().with_choice("background_choice", ["background.abandoned"])
-        state = state.with_choice("background_sphere_choice", [background_sphere_id])
+        state = state.with_choice("background_aspect_choice", [background_aspect_id])
         state = state.with_choice("background_talent_choice", [background_talent_id])
     else:
         state = CommittedState.empty()
         envelope["owner_locks"] = {"by_slot": {
             "background_choice": ["background.abandoned"],
-            "background_sphere_choice": [background_sphere_id],
+            "background_aspect_choice": [background_aspect_id],
             "background_talent_choice": [background_talent_id],
         }}
     request = {"request_sha256": "e" * 64}
@@ -908,7 +951,7 @@ def test_creation_training_reserves_sealed_background_talent_alias(committed: bo
     assert other_talent_id in offered
 
 
-def _catalog_training_record(record_id: str, content_type: str, allowed_kinds: list[str], *, sphere_id: str | None = None) -> dict:
+def _catalog_training_record(record_id: str, content_type: str, allowed_kinds: list[str], *, aspect_id: str | None = None) -> dict:
     authority = {
         "authority_complete": True,
         "allowed_kinds": allowed_kinds,
@@ -917,12 +960,12 @@ def _catalog_training_record(record_id: str, content_type: str, allowed_kinds: l
             for kind in allowed_kinds
             if kind in CREATION_TRAINING_CHANNEL_BY_KIND
         ],
-        **({"sphere_id": sphere_id} if sphere_id else {}),
+        **({"aspect_id": aspect_id} if aspect_id else {}),
     }
     raw = {
         "access_category": "Open",
         "creator_selectability_can_be_evaluated_safely": True,
-        **({"owning_canonical_sphere_id": sphere_id} if sphere_id else {}),
+        **({"owning_canonical_aspect_id": aspect_id} if aspect_id else {}),
     }
     return {
         "record_id": record_id,
@@ -936,20 +979,20 @@ def _catalog_training_record(record_id: str, content_type: str, allowed_kinds: l
 
 def test_creation_training_contract_drops_records_without_creation_training_authority() -> None:
     records = {
-        "sphere.allowed": _catalog_training_record("sphere.allowed", "sphere", [CREATION_TRAINING_SPHERE_KIND]),
-        "sphere.disallowed": _catalog_training_record("sphere.disallowed", "sphere", ["ai_bootstrap_sphere_acquisition"]),
-        "talent.allowed": _catalog_training_record("talent.allowed", "talent", [CREATION_TRAINING_TALENT_KIND], sphere_id="sphere.allowed"),
-        "talent.background": _catalog_training_record("talent.background", "talent", ["background_talent_acquisition"], sphere_id="sphere.allowed"),
+        "aspect.allowed": _catalog_training_record("aspect.allowed", "aspect", [CREATION_TRAINING_ASPECT_KIND]),
+        "aspect.disallowed": _catalog_training_record("aspect.disallowed", "aspect", ["ai_bootstrap_aspect_acquisition"]),
+        "talent.allowed": _catalog_training_record("talent.allowed", "talent", [CREATION_TRAINING_TALENT_KIND], aspect_id="aspect.allowed"),
+        "talent.background": _catalog_training_record("talent.background", "talent", ["background_talent_acquisition"], aspect_id="aspect.allowed"),
     }
     contract = build_creation_training_contract(records, target_cl=1, power_band="standard")
-    assert set(contract["records"]) == {"sphere.allowed", "talent.allowed"}
+    assert set(contract["records"]) == {"aspect.allowed", "talent.allowed"}
 
 
 def test_creation_training_contract_requires_exact_creation_training_channel() -> None:
     record = _catalog_training_record(
-        "sphere.missing-channel",
-        "sphere",
-        [CREATION_TRAINING_SPHERE_KIND],
+        "aspect.missing-channel",
+        "aspect",
+        [CREATION_TRAINING_ASPECT_KIND],
     )
     _stage2_authority(record).pop("allowed_channels")
 
@@ -978,14 +1021,14 @@ def test_creation_training_bonus_requires_raw_flag_and_sealed_bonus_kind(
 ) -> None:
     allowed_kinds = [CREATION_TRAINING_TALENT_KIND]
     if authority_allows_bonus:
-        allowed_kinds.append("new_sphere_bonus_talent_acquisition")
+        allowed_kinds.append("new_aspect_bonus_talent_acquisition")
     record = _catalog_training_record(
         "talent.bonus",
         "talent",
         allowed_kinds,
-        sphere_id="sphere.allowed",
+        aspect_id="aspect.allowed",
     )
-    record["raw_record"]["free_sphere_talent_eligible"] = raw_bonus_eligible
+    record["raw_record"]["free_aspect_talent_eligible"] = raw_bonus_eligible
 
     contract = build_creation_training_contract(
         {record["record_id"]: record},
@@ -1005,7 +1048,7 @@ def _real_creation_intent(
     catalog_environment,
     *,
     selected_background_id: str | None = None,
-    selected_background_sphere_id: str | None = None,
+    selected_background_aspect_id: str | None = None,
     target_cl: int = 1,
 ) -> tuple[CharacterCreationExecutionService, dict, dict, CanonicalSelectionIntent, dict]:
     db = catalog_environment["db"]
@@ -1059,30 +1102,30 @@ def _real_creation_intent(
     records = creator._locked_records_for_project(project_id)
     envelope = request["delegated_choice_envelope"]
 
-    def owning_sphere(record: dict) -> str | None:
+    def owning_aspect(record: dict) -> str | None:
         authority = _stage2_authority(record)
         return (
-            authority.get("owning_canonical_sphere_id")
-            or authority.get("sphere_id")
-            or record.get("owning_canonical_sphere_id")
+            authority.get("owning_canonical_aspect_id")
+            or authority.get("aspect_id")
+            or record.get("owning_canonical_aspect_id")
         )
 
     initial_pair = next(
         (
-            (sphere_id, talent_id)
-            for sphere_id, sphere in sorted(records.items())
-            if sphere.get("content_type") == "sphere"
-            and "ai_bootstrap_sphere_acquisition" in (_stage2_authority(sphere).get("allowed_kinds") or [])
+            (aspect_id, talent_id)
+            for aspect_id, aspect in sorted(records.items())
+            if aspect.get("content_type") == "aspect"
+            and "ai_bootstrap_aspect_acquisition" in (_stage2_authority(aspect).get("allowed_kinds") or [])
             for talent_id, talent in sorted(records.items())
             if talent.get("content_type") == "talent"
             and "ai_bootstrap_talent_acquisition" in (_stage2_authority(talent).get("allowed_kinds") or [])
-            and _stage2_authority(talent).get("free_sphere_talent_eligible", talent.get("free_sphere_talent_eligible", True)) is not False
-            and owning_sphere(talent) == sphere_id
+            and _stage2_authority(talent).get("free_aspect_talent_eligible", talent.get("free_aspect_talent_eligible", True)) is not False
+            and owning_aspect(talent) == aspect_id
         ),
         None,
     )
     assert initial_pair is not None
-    initial_sphere_id, initial_talent_id = initial_pair
+    initial_aspect_id, initial_talent_id = initial_pair
 
     linkage = (
         envelope["typed_choice_authority_by_slot"]["background_choice"]
@@ -1103,14 +1146,14 @@ def _real_creation_intent(
     package = next(
         package
         for package in packages
-        if selected_background_sphere_id is None
-        or package.get("background_sphere_choice_id") == selected_background_sphere_id
+        if selected_background_aspect_id is None
+        or package.get("background_aspect_choice_id") == selected_background_aspect_id
     )
-    background_sphere_id = package["background_sphere_choice_id"]
+    background_aspect_id = package["background_aspect_choice_id"]
     background_talent_id = package["background_talent_choice_id"]
-    canonical_background_sphere_id = canonical_background_sphere_ids(
-        [background_sphere_id], envelope["choices_by_slot"]
-    )[background_sphere_id]
+    canonical_background_aspect_id = canonical_background_aspect_ids(
+        [background_aspect_id], envelope["choices_by_slot"]
+    )[background_aspect_id]
     background_adjustment = (
         envelope["typed_choice_authority_by_slot"]["background_choice"]
         .get("ability_adjustment_by_choice", {})
@@ -1123,26 +1166,26 @@ def _real_creation_intent(
     background_amount = allowed_amounts[0] if allowed_amounts else background_adjustment.get("amount")
 
     contract = envelope["creation_training_contract"]
-    training_sphere_id, training_route = next(
+    training_aspect_id, training_route = next(
         (
             (record_id, route)
             for record_id, route in sorted(contract["records"].items())
-            if route.get("content_type") == "sphere"
-            and route.get("choice_type") == "new_sphere"
+            if route.get("content_type") == "aspect"
+            and route.get("choice_type") == "new_aspect"
             and record_id in records
-            and record_id not in {initial_sphere_id, canonical_background_sphere_id}
+            and record_id not in {initial_aspect_id, canonical_background_aspect_id}
         ),
         (None, None),
     )
     assert training_route is not None
-    assert training_sphere_id != canonical_background_sphere_id
+    assert training_aspect_id != canonical_background_aspect_id
     bonus_id, bonus_route = next(
         (
             (record_id, route)
             for record_id, route in sorted(contract["records"].items())
             if route.get("content_type") == "talent"
-            and route.get("choice_type") == "known_sphere_talent"
-            and route.get("owning_sphere_id") == training_sphere_id
+            and route.get("choice_type") == "known_aspect_talent"
+            and route.get("owning_aspect_id") == training_aspect_id
             and route.get("bonus_talent_eligible") is True
             and (route.get("minimum_cl") or 1) <= 1
             and record_id in records
@@ -1152,14 +1195,14 @@ def _real_creation_intent(
     assert bonus_route is not None
 
     free_talent_ids = {initial_talent_id, background_talent_id, bonus_id}
-    known_spheres = {initial_sphere_id, canonical_background_sphere_id, training_sphere_id}
+    known_aspects = {initial_aspect_id, canonical_background_aspect_id, training_aspect_id}
     ordinary_id = next(
         choice_id
         for choice_id in envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"]
         if choice_id in records
         and choice_id not in free_talent_ids
         and records[choice_id].get("content_type") == "talent"
-        and owning_sphere(records[choice_id]) in known_spheres
+        and owning_aspect(records[choice_id]) in known_aspects
         and "level_talent_acquisition" in (_stage2_authority(records[choice_id]).get("allowed_kinds") or [])
         and "ai-bootstrap-free-cl1-talent" in (_stage2_authority(records[choice_id]).get("allowed_channels") or [])
         and (_stage2_authority(records[choice_id]).get("minimum_cl") or records[choice_id].get("legality", {}).get("minimum_cl") or 1) <= 1
@@ -1170,17 +1213,20 @@ def _real_creation_intent(
             "selected_by_slot": {
                 "path_choice": ["tianxia.path.body_refining"],
                 "background_choice": [background_id],
-                "background_sphere_choice": [background_sphere_id],
+                "background_aspect_choice": [background_aspect_id],
                 "background_talent_choice": [background_talent_id],
                 "origin_insight_choice": [origin_id],
             },
             "bounded_choices": {
                 "ability_scores": {"STR": 15, "DEX": 14, "CON": 13, "INT": 12, "WIS": 10, "CHA": 8},
+                # The Body Refining Path is selected, so its permanent key pick is
+                # recorded here (04_body_refining.md:7-9; the fixture's pick is CON).
+                path_keys.CHOICE_FIELD: {"tianxia.path.body_refining": "CON"},
                 **({"background_ability": background_ability} if background_ability else {}),
                 **({"background_ability_amount": background_amount} if background_amount is not None else {}),
             },
             "acquisition_intent": {
-                "sphere_free_talent_pairs": [{"sphere_id": initial_sphere_id, "talent_id": initial_talent_id}],
+                "aspect_free_talent_pairs": [{"aspect_id": initial_aspect_id, "talent_id": initial_talent_id}],
                 "ordinary_talent_ids": [ordinary_id],
                 "insight_occurrences": [],
                 "trained_choices": [trained_row],
@@ -1199,7 +1245,7 @@ def test_stage2_creation_training_requires_trusted_scope_and_reduces_catalog_row
         row.get("record_id") == "tianxia.c1a.none.immortal_arts"
         for row in rows
     )
-    materialized = next(row for row in rows if row["kind"] == "creation_training_sphere_acquisition")
+    materialized = next(row for row in rows if row["kind"] == "creation_training_aspect_acquisition")
     assert materialized["record_id"] == trained_row["record_id"]
     assert materialized["parameters"]["outcome"] == constructed_outcome()
 
@@ -1252,9 +1298,9 @@ def test_stage2_creation_training_requires_trusted_scope_and_reduces_catalog_row
     assert blockers == []
     assert event is not None
     reduced = stage2._apply_event(_state(run["project_id"]), event)
-    assert materialized["record_id"] in reduced["known_spheres"]
+    assert materialized["record_id"] in reduced["known_aspects"]
     assert reduced["creation_training_choices"]["1"][0]["record_id"] == materialized["record_id"]
-    assert reduced["new_sphere_entitlements"][0]["bonus_talent_id"] == materialized["parameters"]["bonus_talent_id"]
+    assert reduced["new_aspect_entitlements"][0]["bonus_talent_id"] == materialized["parameters"]["bonus_talent_id"]
     # The visible ledger re-derives the canonical trained-choice shape from
     # the reduced row; a row without its CL failed every terminal receipt.
     from creation_training_authority import canonical_trained_choice
@@ -1264,17 +1310,17 @@ def test_stage2_creation_training_requires_trusted_scope_and_reduces_catalog_row
     assert validate_trained_choice_shape(canonical_trained_choice(reduced_row)) == []
 
 
-def test_real_background_sphere_talent_uses_canonical_identity(catalog_environment) -> None:
+def test_real_background_aspect_talent_uses_canonical_identity(catalog_environment) -> None:
     creator, project, run, intent, _trained_row = _real_creation_intent(
         catalog_environment,
         selected_background_id="tianxia.background.ancestral_shrine_keeper",
-        selected_background_sphere_id="tianxia.background_sphere.spirit_companions",
+        selected_background_aspect_id="tianxia.background_aspect.spirit_companions",
     )
     envelope = run["request"]["delegated_choice_envelope"]
     document = intent.as_dict()
     selected = document["selected_by_slot"]
-    background_id = selected["background_sphere_choice"][0]
-    canonical_id = canonical_background_sphere_ids(
+    background_id = selected["background_aspect_choice"][0]
+    canonical_id = canonical_background_aspect_ids(
         [background_id], envelope["choices_by_slot"]
     )[background_id]
     assert canonical_id != background_id
@@ -1283,14 +1329,14 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
     contract = envelope["creation_training_contract"]
     excluded = {
         selected["background_talent_choice"][0],
-        document["acquisition_intent"]["sphere_free_talent_pairs"][0]["talent_id"],
+        document["acquisition_intent"]["aspect_free_talent_pairs"][0]["talent_id"],
     }
     training_route = next(
         route
         for record_id, route in sorted(contract["records"].items())
         if route.get("content_type") == "talent"
-        and route.get("choice_type") == "known_sphere_talent"
-        and route.get("owning_sphere_id") == canonical_id
+        and route.get("choice_type") == "known_aspect_talent"
+        and route.get("owning_aspect_id") == canonical_id
         and record_id in records
         and record_id not in excluded
         and (route.get("minimum_cl") or 1) <= 1
@@ -1298,10 +1344,10 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
     )
     document["acquisition_intent"]["trained_choices"] = [_row(training_route, cl=1, slot=1)]
 
-    initial_sphere_id = document["acquisition_intent"]["sphere_free_talent_pairs"][0]["sphere_id"]
+    initial_aspect_id = document["acquisition_intent"]["aspect_free_talent_pairs"][0]["aspect_id"]
     free_talent_ids = {
         pair["talent_id"]
-        for pair in document["acquisition_intent"]["sphere_free_talent_pairs"]
+        for pair in document["acquisition_intent"]["aspect_free_talent_pairs"]
     }
     ordinary_id = next(
         record_id
@@ -1311,10 +1357,10 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
         and record_id not in excluded
         and records[record_id].get("content_type") == "talent"
         and (
-            (_stage2_authority(records[record_id]).get("owning_canonical_sphere_id")
-             or _stage2_authority(records[record_id]).get("sphere_id")
-             or records[record_id].get("owning_canonical_sphere_id"))
-            in {initial_sphere_id, canonical_id}
+            (_stage2_authority(records[record_id]).get("owning_canonical_aspect_id")
+             or _stage2_authority(records[record_id]).get("aspect_id")
+             or records[record_id].get("owning_canonical_aspect_id"))
+            in {initial_aspect_id, canonical_id}
         )
         and "level_talent_acquisition" in (_stage2_authority(records[record_id]).get("allowed_kinds") or [])
         and ( _stage2_authority(records[record_id]).get("minimum_cl") or records[record_id].get("legality", {}).get("minimum_cl") or 1) <= 1
@@ -1327,17 +1373,19 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
     _validate_semantic_acquisition_intent(envelope, semantic_plan, selected)
 
     rows = creator._derive_stage2_rows_from_frozen_authority(run, project, canonical_intent)
-    native_background_sphere_id = next(
+    starting_row = next(row for row in rows if row["kind"] == "starting_state")
+    assert _stage2_authority(records[starting_row["record_id"]]).get("allowed_kinds") == ["starting_state"]
+    native_background_aspect_id = next(
         row["record_id"]
         for row in rows
-        if row["kind"] == "background_sphere_acquisition"
+        if row["kind"] == "background_aspect_acquisition"
     )
     materialized = next(
         row for row in rows if row["kind"] == "creation_training_talent_acquisition"
     )
     assert materialized["record_id"] == training_route["record_id"]
-    assert materialized["parameters"]["choice_type"] == "known_sphere_talent"
-    assert native_background_sphere_id == background_id
+    assert materialized["parameters"]["choice_type"] == "known_aspect_talent"
+    assert native_background_aspect_id == background_id
 
     compile_plan = {
         "canonical_selection_intent": canonical_intent.as_dict(),
@@ -1356,8 +1404,8 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
     }
     compiled = creator._derive_delegated_final_grant_plan(run, compile_plan, final_plan)
     grant_plan = compiled["canonical_grant_plan"]
-    assert canonical_id in grant_plan["acquired_canonical_sphere_ids"]
-    assert compiled["catalog_response_authority"]["accepted_background_canonical_sphere_ids"] == [canonical_id]
+    assert canonical_id in grant_plan["acquired_canonical_aspect_ids"]
+    assert compiled["catalog_response_authority"]["accepted_background_canonical_aspect_ids"] == [canonical_id]
 
     stage2 = RulesCausalStage2Service(creator.db)
     initial_rows = [
@@ -1366,7 +1414,7 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
         if row["kind"] in {
             "starting_state",
             "background_acquisition",
-            "background_sphere_acquisition",
+            "background_aspect_acquisition",
             "background_talent_acquisition",
         }
     ]
@@ -1381,7 +1429,7 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
             "choices": initial_rows,
         }
     )
-    background_sphere_event = None
+    background_aspect_event = None
     background_talent_event = None
     with creator.db.connection() as conn:
         proposal_row = stage2._proposal_row(conn, proposal["proposal_id"])
@@ -1402,14 +1450,14 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
             )
             assert blockers == []
             assert event is not None
-            if choice["kind"] == "background_sphere_acquisition":
-                background_sphere_event = event
+            if choice["kind"] == "background_aspect_acquisition":
+                background_aspect_event = event
             elif choice["kind"] == "background_talent_acquisition":
                 background_talent_event = event
             prefix.append(event)
             previous_hash = event["event_hash"]
 
-        resolved_background_sphere = creator.projects._resolve_locked_record_after_proof(
+        resolved_background_aspect = creator.projects._resolve_locked_record_after_proof(
             conn,
             run["project_id"],
             background_id,
@@ -1420,19 +1468,19 @@ def test_real_background_sphere_talent_uses_canonical_identity(catalog_environme
             selected["background_talent_choice"][0],
         )
 
-    assert native_background_sphere_id == background_id
-    assert resolved_background_sphere is not None
-    assert resolved_background_sphere["record_id"] == canonical_id
-    assert background_sphere_event is not None
-    assert background_sphere_event["subject"]["record_id"] == canonical_id
-    assert state["background_sphere"] == canonical_id
+    assert native_background_aspect_id == background_id
+    assert resolved_background_aspect is not None
+    assert resolved_background_aspect["record_id"] == canonical_id
+    assert background_aspect_event is not None
+    assert background_aspect_event["subject"]["record_id"] == canonical_id
+    assert state["background_aspect"] == canonical_id
     assert resolved_background_talent is not None
     assert background_talent_event is not None
     assert background_talent_event["subject"]["record_id"] == resolved_background_talent["record_id"]
     talent_authority = _stage2_authority(resolved_background_talent)
     assert (
-        talent_authority.get("sphere_id")
-        or talent_authority.get("owning_canonical_sphere_id")
+        talent_authority.get("aspect_id")
+        or talent_authority.get("owning_canonical_aspect_id")
     ) == canonical_id
     assert state["background_talent"] == resolved_background_talent["record_id"]
 
@@ -1441,17 +1489,17 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
     creator, project, run, intent, _trained_row = _real_creation_intent(
         catalog_environment,
         selected_background_id="tianxia.background.forest_hermit",
-        selected_background_sphere_id="tianxia.background_sphere.harvesting_and_gathering",
+        selected_background_aspect_id="tianxia.background_aspect.harvesting_and_gathering",
     )
     envelope = run["request"]["delegated_choice_envelope"]
     selected = intent.as_dict()["selected_by_slot"]
-    background_id = selected["background_sphere_choice"][0]
-    canonical_id = canonical_background_sphere_ids(
+    background_id = selected["background_aspect_choice"][0]
+    canonical_id = canonical_background_aspect_ids(
         [background_id], envelope["choices_by_slot"]
     )[background_id]
-    assert canonical_id == "tianxia.sphere.harvesting_gathering"
-    background_sphere_row = envelope["choices_by_slot"]["background_sphere_choice"][background_id]
-    assert background_sphere_row["canonical_sphere_id"] == canonical_id
+    assert canonical_id == "tianxia.aspect.harvesting_gathering"
+    background_aspect_row = envelope["choices_by_slot"]["background_aspect_choice"][background_id]
+    assert background_aspect_row["canonical_aspect_id"] == canonical_id
     package = next(
         package
         for package in (
@@ -1459,25 +1507,25 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
             .get("background_package_linkage")
             or {}
         )[selected["background_choice"][0]]
-        if package.get("background_sphere_choice_id") == background_id
+        if package.get("background_aspect_choice_id") == background_id
     )
-    assert package["sphere_record_id"] == background_id
-    assert package["canonical_sphere_id"] == canonical_id
+    assert package["aspect_record_id"] == background_id
+    assert package["canonical_aspect_id"] == canonical_id
 
-    # Keep this alias regression focused on the selected Background Sphere
-    # relation.  Use a known-Sphere training row so the test does not also
-    # exercise the separate new-Sphere grant accounting lane.
+    # Keep this alias regression focused on the selected Background Aspect
+    # relation.  Use a known-Aspect training row so the test does not also
+    # exercise the separate new-Aspect grant accounting lane.
     document = intent.as_dict()
     records = creator._locked_records_for_project(run["project_id"])
     contract = envelope["creation_training_contract"]
-    initial_talent_id = document["acquisition_intent"]["sphere_free_talent_pairs"][0]["talent_id"]
+    initial_talent_id = document["acquisition_intent"]["aspect_free_talent_pairs"][0]["talent_id"]
     excluded = {selected["background_talent_choice"][0], initial_talent_id}
     training_route = next(
         route
         for record_id, route in sorted(contract["records"].items())
         if route.get("content_type") == "talent"
-        and route.get("choice_type") == "known_sphere_talent"
-        and route.get("owning_sphere_id") == canonical_id
+        and route.get("choice_type") == "known_aspect_talent"
+        and route.get("owning_aspect_id") == canonical_id
         and record_id in records
         and record_id not in excluded
         and (route.get("minimum_cl") or 1) <= 1
@@ -1489,12 +1537,12 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
     intent = CanonicalSelectionIntent.from_document(document)
 
     rows = creator._derive_stage2_rows_from_frozen_authority(run, project, intent)
-    native_background_sphere_id = next(
+    native_background_aspect_id = next(
         row["record_id"]
         for row in rows
-        if row["kind"] == "background_sphere_acquisition"
+        if row["kind"] == "background_aspect_acquisition"
     )
-    assert native_background_sphere_id == background_id
+    assert native_background_aspect_id == background_id
     compile_plan = {
         "canonical_selection_intent": intent.as_dict(),
         "stage2_proposal": {"choices": rows},
@@ -1511,8 +1559,8 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
         },
     }
     compiled = creator._derive_delegated_final_grant_plan(run, compile_plan, final_plan)
-    assert canonical_id in compiled["canonical_grant_plan"]["acquired_canonical_sphere_ids"]
-    assert compiled["catalog_response_authority"]["accepted_background_canonical_sphere_ids"] == [canonical_id]
+    assert canonical_id in compiled["canonical_grant_plan"]["acquired_canonical_aspect_ids"]
+    assert compiled["catalog_response_authority"]["accepted_background_canonical_aspect_ids"] == [canonical_id]
 
     stage2 = RulesCausalStage2Service(creator.db)
     initial_rows = [
@@ -1521,7 +1569,7 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
         if row["kind"] in {
             "starting_state",
             "background_acquisition",
-            "background_sphere_acquisition",
+            "background_aspect_acquisition",
             "background_talent_acquisition",
         }
     ]
@@ -1536,7 +1584,7 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
             "choices": initial_rows,
         }
     )
-    background_sphere_event = None
+    background_aspect_event = None
     with creator.db.connection() as conn:
         proposal_row = stage2._proposal_row(conn, proposal["proposal_id"])
         state = _state(run["project_id"])
@@ -1556,27 +1604,27 @@ def test_real_harvesting_background_alias_uses_sealed_canonical_identity(catalog
             )
             assert blockers == []
             assert event is not None
-            if choice["kind"] == "background_sphere_acquisition":
-                background_sphere_event = event
+            if choice["kind"] == "background_aspect_acquisition":
+                background_aspect_event = event
             prefix.append(event)
             previous_hash = event["event_hash"]
-        resolved_background_sphere = creator.projects._resolve_locked_record_after_proof(
+        resolved_background_aspect = creator.projects._resolve_locked_record_after_proof(
             conn,
             run["project_id"],
             background_id,
         )
 
-    assert resolved_background_sphere is not None
-    assert resolved_background_sphere["record_id"] == canonical_id
-    assert background_sphere_event is not None
-    assert background_sphere_event["subject"]["record_id"] == canonical_id
-    assert state["background_sphere"] == canonical_id
+    assert resolved_background_aspect is not None
+    assert resolved_background_aspect["record_id"] == canonical_id
+    assert background_aspect_event is not None
+    assert background_aspect_event["subject"]["record_id"] == canonical_id
+    assert state["background_aspect"] == canonical_id
 
 
 def test_required_training_slot_without_legal_menu_fails_closed_instead_of_completing() -> None:
     from character_creation.creative_controller.linear_walk import LinearWalkError, next_step
 
-    # Control: the same rival/boss contract with sealed Sphere authority
+    # Control: the same rival/boss contract with sealed Aspect authority
     # presents the first required training slot as a menu.
     request, envelope, _routes = _menu_fixture(target_cl=1, required=3)
     # The identity step opens every walk (a13c3e3); start after it.
@@ -1597,11 +1645,11 @@ def test_required_training_slot_without_legal_menu_fails_closed_instead_of_compl
         assert build_creation_training_menu(request, envelope, CommittedState.empty(), cl=cl, slot=count + 1) is None
 
     # The owner's CL15 request shape: the frozen envelope published no typed
-    # authority for the Sphere slot, so no new-Sphere bundle is legal, and
-    # with no Sphere known no known-Sphere Talent is legal either.  The walk
+    # authority for the Aspect slot, so no new-Aspect bundle is legal, and
+    # with no Aspect known no known-Aspect Talent is legal either.  The walk
     # used to skip the slot and complete an incomplete character.
     request, envelope, routes = _menu_fixture(target_cl=1, required=3)
-    del envelope["typed_choice_authority_by_slot"]["sphere_priorities"]
+    del envelope["typed_choice_authority_by_slot"]["aspect_priorities"]
     assert build_creation_training_menu(request, envelope, CommittedState.empty(), cl=1, slot=1) is None
     with pytest.raises(LinearWalkError) as excinfo:
         next_step(request, envelope, CommittedState.empty().with_bounded("identity", {"name": "Test Name", "title": "Test Title", "concept": "Test concept."}), [])
@@ -1609,16 +1657,16 @@ def test_required_training_slot_without_legal_menu_fails_closed_instead_of_compl
     details = excinfo.value.details
     assert details["step_id"] == "creation_training:1:1"
     assert details["cl"] == 1 and details["slot"] == 1 and details["target_cl"] == 1
-    sphere_routes = [rid for rid, route in routes.items() if route["choice_type"] == "new_sphere"]
-    assert details["new_sphere_route_count"] == len(sphere_routes)
-    assert details["new_sphere_routes_without_exact_training_authority"] == len(sphere_routes)
-    assert details["known_sphere_ids"] == []
-    assert details["owner_sphere_priority_ids"] == ["sphere.z"]
+    aspect_routes = [rid for rid, route in routes.items() if route["choice_type"] == "new_aspect"]
+    assert details["new_aspect_route_count"] == len(aspect_routes)
+    assert details["new_aspect_routes_without_exact_training_authority"] == len(aspect_routes)
+    assert details["known_aspect_ids"] == []
+    assert details["owner_aspect_priority_ids"] == ["aspect.z"]
 
     # A standard contract is not required: the same empty state simply has
     # no training descriptor gap and the walk continues.
     request, envelope, _routes = _menu_fixture(target_cl=1, required=None)
-    del envelope["typed_choice_authority_by_slot"]["sphere_priorities"]
+    del envelope["typed_choice_authority_by_slot"]["aspect_priorities"]
     assert next_step(request, envelope, CommittedState.empty(), []).action in {"MENU", "AUTOCOMMITTED", "COMPLETE"}
 
 
@@ -1668,7 +1716,7 @@ def _menu_choice_ids_across_pages(request: dict, envelope: dict, state: Committe
     return result
 
 
-def test_real_frozen_request_publishes_exact_training_sphere_authority(catalog_environment) -> None:
+def test_real_frozen_request_publishes_exact_training_aspect_authority(catalog_environment) -> None:
     from character_creation.creative_controller.linear_menus import (
         _creation_training_choice_rows,
         _creation_training_route_row,
@@ -1685,30 +1733,30 @@ def test_real_frozen_request_publishes_exact_training_sphere_authority(catalog_e
     )
     assert field_repair["canonical_talent_id"] == "tianxia.talent.blacksmith.field_repair"
     assert field_repair["talent_record_id"] == "tianxia.background_talent.blacksmith.field_repair"
-    sphere_routes = {
+    aspect_routes = {
         record_id: route
         for record_id, route in contract["records"].items()
-        if route.get("choice_type") == "new_sphere"
+        if route.get("choice_type") == "new_aspect"
     }
-    assert sphere_routes
-    typed = envelope["typed_choice_authority_by_slot"]["sphere_priorities"]["stage2_authority_by_choice"]
+    assert aspect_routes
+    typed = envelope["typed_choice_authority_by_slot"]["aspect_priorities"]["stage2_authority_by_choice"]
     choice_rows = _creation_training_choice_rows(request, envelope)
-    for record_id, route in sphere_routes.items():
+    for record_id, route in aspect_routes.items():
         assert typed[record_id]["authority_complete"] is True
-        assert CREATION_TRAINING_SPHERE_KIND in typed[record_id]["allowed_kinds"]
+        assert CREATION_TRAINING_ASPECT_KIND in typed[record_id]["allowed_kinds"]
         assert _creation_training_kind_allowed(
             request,
             envelope,
             route,
             record_id,
-            "new_sphere",
-            _creation_training_route_row(request, envelope, record_id, "new_sphere", choice_rows),
-            CREATION_TRAINING_SPHERE_KIND,
+            "new_aspect",
+            _creation_training_route_row(request, envelope, record_id, "new_aspect", choice_rows),
+            CREATION_TRAINING_ASPECT_KIND,
         )
-    # A Sphere without an exact training route stays unauthorized for this lane.
+    # A Aspect without an exact training route stays unauthorized for this lane.
     unrouted = [record_id for record_id in typed if record_id not in contract["records"]]
     for record_id in unrouted:
-        assert CREATION_TRAINING_SPHERE_KIND not in (typed[record_id].get("allowed_kinds") or [])
+        assert CREATION_TRAINING_ASPECT_KIND not in (typed[record_id].get("allowed_kinds") or [])
 
     # Every published talent route resolves in the CAT3 canonical registry the
     # final validator uses; stat-block component rows are not routes.
@@ -1718,7 +1766,7 @@ def test_real_frozen_request_publishes_exact_training_sphere_authority(catalog_e
     talent_routes = {
         record_id: route
         for record_id, route in contract["records"].items()
-        if route.get("choice_type") == "known_sphere_talent"
+        if route.get("choice_type") == "known_aspect_talent"
     }
     assert talent_routes
     assert all(registry.resolve_talent_id(record_id) for record_id in talent_routes)
@@ -1729,33 +1777,33 @@ def test_real_frozen_request_publishes_exact_training_sphere_authority(catalog_e
     assert not any(name.endswith("stat block") for name in names)
     assert not any(record_id in talent_routes for record_id in registry._load()["legacy_non_talent_by_id"])
 
-    # The actual CL1 training menu offers new-Sphere bundles from those routes.
-    pair = intent.as_dict()["acquisition_intent"]["sphere_free_talent_pairs"][0]
-    state = CommittedState.empty().with_pair(pair["sphere_id"], pair["talent_id"])
+    # The actual CL1 training menu offers new-Aspect bundles from those routes.
+    pair = intent.as_dict()["acquisition_intent"]["aspect_free_talent_pairs"][0]
+    state = CommittedState.empty().with_pair(pair["aspect_id"], pair["talent_id"])
     offered = _menu_choice_ids_across_pages(request, envelope, state, cl=1, slot=1)
     bundles = [ids for ids in offered if len(ids) == 2]
     assert bundles
-    assert {ids[0] for ids in bundles} <= set(sphere_routes)
-    assert all(contract["records"][ids[1]]["owning_sphere_id"] == ids[0] for ids in bundles)
+    assert {ids[0] for ids in bundles} <= set(aspect_routes)
+    assert all(contract["records"][ids[1]]["owning_aspect_id"] == ids[0] for ids in bundles)
 
 
-def test_stage1_revalidation_accepts_sealed_background_sphere_relation_marker(catalog_environment) -> None:
+def test_stage1_revalidation_accepts_sealed_background_aspect_relation_marker(catalog_environment) -> None:
     _creator, project, run, intent, _trained_row = _real_creation_intent(catalog_environment)
     request = run["request"]
     selected = intent.as_dict()["selected_by_slot"]
-    sphere_id = selected["background_sphere_choice"][0]
+    aspect_id = selected["background_aspect_choice"][0]
     slots = {slot["slot_id"]: slot for slot in request["stage1_prompt"]["envelope"]["decision_slots"]}
-    row = next(choice for choice in slots["background_sphere_choice"]["choices"] if choice["choice_id"] == sphere_id)
+    row = next(choice for choice in slots["background_aspect_choice"]["choices"] if choice["choice_id"] == aspect_id)
     # Stage 1 publishes the canonical relation marker on the sealed prompt row.
-    assert "canonical_sphere_id" in row
-    assert row["canonical_sphere_id"] in set(request["delegated_choice_envelope"]["allowed_choice_ids_by_slot"]["sphere_priorities"])
+    assert "canonical_aspect_id" in row
+    assert row["canonical_aspect_id"] in set(request["delegated_choice_envelope"]["allowed_choice_ids_by_slot"]["aspect_priorities"])
     binding = row["content_binding"]
 
     def decisions_for(choice: dict) -> list[dict]:
         return [{
-            "slot_id": "background_sphere_choice",
+            "slot_id": "background_aspect_choice",
             "record_snapshots": [{
-                "record_id": sphere_id,
+                "record_id": aspect_id,
                 "record_hash": binding["record_hash"],
                 "pack_id": binding["pack_id"],
                 "pack_version": binding["pack_version"],
@@ -1770,16 +1818,16 @@ def test_stage1_revalidation_accepts_sealed_background_sphere_relation_marker(ca
     with db.transaction() as conn:
         # The exact sealed prompt row revalidates against the unchanged record.
         stage1._revalidate_snapshots(conn, project["project_id"], decisions_for(row))
-        # A marker naming a Sphere outside the lock fails even with a
+        # A marker naming an Aspect outside the lock fails even with a
         # recomputed self-consistent hash.
         forged = deepcopy(row)
-        forged["canonical_sphere_id"] = "tianxia.sphere.not_in_this_lock"
+        forged["canonical_aspect_id"] = "tianxia.aspect.not_in_this_lock"
         with pytest.raises(FoundryError) as excinfo:
             stage1._revalidate_snapshots(conn, project["project_id"], decisions_for(forged))
         assert excinfo.value.code == "STAGE1_RECORD_SNAPSHOT_CHANGED"
         # A snapshot whose stored hash no longer matches its own row fails.
         inconsistent = decisions_for(row)
-        inconsistent[0]["record_snapshots"][0]["choice_snapshot"]["canonical_sphere_id"] = None
+        inconsistent[0]["record_snapshots"][0]["choice_snapshot"]["canonical_aspect_id"] = None
         with pytest.raises(FoundryError) as excinfo:
             stage1._revalidate_snapshots(conn, project["project_id"], inconsistent)
         assert excinfo.value.code == "STAGE1_RECORD_SNAPSHOT_CHANGED"
@@ -1787,16 +1835,16 @@ def test_stage1_revalidation_accepts_sealed_background_sphere_relation_marker(ca
 
 def test_creation_training_contract_excludes_talents_the_canonical_registry_rejects() -> None:
     records = {
-        "sphere.allowed": _catalog_training_record("sphere.allowed", "sphere", [CREATION_TRAINING_SPHERE_KIND]),
-        "talent.real": _catalog_training_record("talent.real", "talent", [CREATION_TRAINING_TALENT_KIND], sphere_id="sphere.allowed"),
-        "talent.statblock": _catalog_training_record("talent.statblock", "talent", [CREATION_TRAINING_TALENT_KIND], sphere_id="sphere.allowed"),
+        "aspect.allowed": _catalog_training_record("aspect.allowed", "aspect", [CREATION_TRAINING_ASPECT_KIND]),
+        "talent.real": _catalog_training_record("talent.real", "talent", [CREATION_TRAINING_TALENT_KIND], aspect_id="aspect.allowed"),
+        "talent.statblock": _catalog_training_record("talent.statblock", "talent", [CREATION_TRAINING_TALENT_KIND], aspect_id="aspect.allowed"),
     }
     unfiltered = build_creation_training_contract(records, target_cl=3, power_band="standard")
-    assert set(unfiltered["records"]) == {"sphere.allowed", "talent.real", "talent.statblock"}
+    assert set(unfiltered["records"]) == {"aspect.allowed", "talent.real", "talent.statblock"}
 
     def resolver(record_id: str) -> str | None:
         return None if record_id == "talent.statblock" else record_id
 
     filtered = build_creation_training_contract(records, target_cl=3, power_band="standard", canonical_talent_resolver=resolver)
-    assert set(filtered["records"]) == {"sphere.allowed", "talent.real"}
+    assert set(filtered["records"]) == {"aspect.allowed", "talent.real"}
     assert not validate_creation_training_contract(filtered)

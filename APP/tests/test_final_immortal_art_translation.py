@@ -30,7 +30,7 @@ def _art(cl_created: int, *, name: str = "Featherfall", die_rolls: tuple[int, ..
     threshold = 6 if tier == "Immortal" else 3
     complexity = 2 + 2  # Aspect 2 + Factor 2, one source package, no bridge
     pressure = 2 * max(0, complexity - threshold)
-    dc = 10 + complexity + 1 + 1 + 1 + pressure  # spheres, aspects, escalation(1 Factor)
+    dc = 10 + complexity + 1 + 1 + 1 + pressure  # aspects, aspects, escalation(1 Factor)
     pb = 5 if cl_created <= 16 else 6
     attempts = []
     previous = None
@@ -60,7 +60,7 @@ def _art(cl_created: int, *, name: str = "Featherfall", die_rolls: tuple[int, ..
         "source_record_id": f"tianxia.path.qi_cultivation.feature.{name.lower().replace(' ', '_')}",
         "source_packet_ids": [f"packet.synthetic.{cl_created}"],
         "source_packages_used": ["tianxia.path.qi_cultivation"],
-        "source_spheres_used": 1,
+        "source_aspects_used": 1,
         "dao_aspect": {"aspect_id": "tianxia.dao_aspect.fortification", "display_name": "Fortification", "mandate_cost": 2, "cp_modifier": 2},
         "factors": [{"factor_id": "temporary_hp_fortification", "mandate_cost": 2, "cp_cost": 2}],
         "burdens": [],
@@ -88,7 +88,7 @@ def _art(cl_created: int, *, name: str = "Featherfall", die_rolls: tuple[int, ..
             "duration": "1 minute",
             "resource_name": "Qi",
             "limits": ["Does not grant flight or horizontal movement."],
-            "trigger": "You or a creature within 60 feet begins falling.",
+            "trigger": "You or any creature within 60 ft starts falling.",
             "trigger_frequency": "once per activation",
             "counterplay": "Preserve all source restrictions.",
             "cleanup": "Ends after 1 minute.",
@@ -230,7 +230,7 @@ def test_translation_produces_compiler_rows_allocations_and_tagged_actions(tmp_p
     assert first["dao_aspect"] == "Fortification"
     assert first["gained_at_cl"] == 15 and first["action_ids"] == ["action.synthetic.15"]
     assert first["limitations"] == ["Does not grant flight or horizontal movement.", "Trigger frequency: once per activation."]
-    assert first["behavior_hooks"][0] == "Trigger: You or a creature within 60 feet begins falling."
+    assert first["behavior_hooks"][0] == "Trigger: You or any creature within 60 ft starts falling."
     assert "Refinement DC 19" in first["acquisition_record"]
     assert "immortal_arts_none_state" not in ledger
 

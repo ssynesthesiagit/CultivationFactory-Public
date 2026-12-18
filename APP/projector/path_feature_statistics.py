@@ -2,7 +2,7 @@
 
 The sealed core baseline gives every character an unarmored AC of 10 + DEX
 "with no other applicable AC calculation".  A Body Refiner's CL1 Unarmored
-Defense (10 + CON + PB) is such an alternate calculation, and several Subpath
+Defense (10 + Body Refining key ability modifier + PB) is such an alternate calculation, and several Subpath
 features add +1 AC while that calculation is in use.  These are typed here,
 each anchored to its printed heading, so the ledger applies them instead of
 reporting the baseline number for every Path.  The rules the owner amendment

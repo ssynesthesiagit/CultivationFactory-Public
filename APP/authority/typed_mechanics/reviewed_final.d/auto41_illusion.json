@@ -1,0 +1,37 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_ILLUSION_MINOR_ILLUSION": {
+   "text_sha256": "18dba503a6763c1809cc4d1a8cdfee7020102a586bf0b514a674126a6c675105",
+   "activation": {
+    "economy": "action",
+    "source": "reviewed_final"
+   },
+   "compiled_by_plugin": true,
+   "effects": [],
+   "modifier": null,
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "cube",
+    "size_ft": 5
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "NoneConcentration: Not required"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 10,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  }
+ }
+}

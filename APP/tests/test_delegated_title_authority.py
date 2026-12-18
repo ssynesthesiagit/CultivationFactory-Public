@@ -134,7 +134,7 @@ def test_canonical_intent_preserves_title_without_inventing_one() -> None:
     plan = {
         "selection_intent": {"by_slot": {}},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": [],
             "insight_occurrences": [],
         },
@@ -479,7 +479,7 @@ def test_active_preferred_response_schema_requires_delegated_title() -> None:
         "request_sha256": "e" * 64,
         "selection_intent": {"by_slot": {}},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": [],
             "insight_occurrences": [],
         },

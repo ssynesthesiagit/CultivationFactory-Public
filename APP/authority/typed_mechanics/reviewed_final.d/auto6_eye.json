@@ -1,0 +1,399 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#find_gap": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#find_gap",
+   "text_sha256": "84b4dbeb1f2125e9c443b2d6e537a2d9ba865470aa0ac9f4724b5d83c9b7417a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms",
+   "text_sha256": "5ce5edcda78d2516198bcff0dcc630808bd2d4ca0242072aef70f086d1852ce9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.hidden_focus_120_ft": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.hidden_focus_120_ft",
+   "text_sha256": "59fd7192bf86d3ceebf4cdcd527f79b771868c7e2ccda3f0c4fe59e8421f6878",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.reflexive_stealth_reaction": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.reflexive_stealth_reaction",
+   "text_sha256": "746ff522744b920b4b0022277491ac2bac198ca5aab8187b71e9554ba2d1a681",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "You succeed on a Dexterity saving throw against an effect that targets an area.",
+    "trigger_events": [
+     {
+      "kind": "own_save_succeeded",
+      "save_abilities": [
+       "dex"
+      ]
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_THE_HIDDEN_EYE_ASSASSINATE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_THE_HIDDEN_EYE_ASSASSINATE",
+   "text_sha256": "4d8712b0ca262bb80d1f22a2da5aaf62ea17afc67ba535ce2ba6bdcab92bce58",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you reduce a creature to 0 Hit Points with an attack roll while hidden"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker",
+   "text_sha256": "e10346e9649509c254bfb99b8b94b5ea6bde48fe5cece23a5bd26fdb24c65e3e",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:91",
+     "flat": 0,
+     "formula": "none",
+     "on": "Wisdom (Perception) checks made to find you",
+     "origin": "model_v2",
+     "roll_target": {
+      "checks": [
+       "Perception"
+      ],
+      "inside": {
+       "exclude": true
+      },
+      "kind": "check",
+      "preview": {
+       "group": "wisdom (perception) checks made to find you",
+       "kind": "check"
+      }
+     },
+     "type": "disadvantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight",
+   "text_sha256": "0339d80aca0955b64fa56b8e1d73ef873db136052aaae938a3bc86c61b1bcb24",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#empirical_tracker": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#empirical_tracker",
+   "text_sha256": "e331887ff775f2f0279fe50210b9442bfffd9021295889b0acdf96784172a87d",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Analyze"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Analyze",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#physical_examination": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#physical_examination",
+   "text_sha256": "0714e7d5257c5a18c00d391d0a8d59f211a8233b2734995e544de5a24c7a1b8a",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Analyze"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.heaven_keeps_no_secret_from_the_patient_eye_absolute_exposure_assassination_mark": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.heaven_keeps_no_secret_from_the_patient_eye_absolute_exposure_assassination_mark",
+   "text_sha256": "0eeb2abbeff94777d7283224c1106aa359ce3140cdb042b2b5462061268cb349",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [],
+   "use_limit": "text:once per week",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "One creature you can perceive or your current rival"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft",
+   "text_sha256": "a6f10e207085da0410cb8406e9a653cae2a0a5a000ae007be87bf6de267ee287",
+   "automation_coverage": "FULL",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:67",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "gain_resource"
+    },
+    {
+     "ability": "none",
+     "applies_to": "ally",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:67",
+     "flat": 0,
+     "formula": "none",
+     "on": "Dexterity (Stealth) checks, using your recorded check total",
+     "origin": "model",
+     "roll_target": {
+      "checks": [
+       "Stealth"
+      ],
+      "kind": "check",
+      "preview": {
+       "group": "dexterity (stealth) checks, using your recorded check total",
+       "kind": "check"
+      }
+     },
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you successfully take the Hide action"
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#meridian_seeking_ledger": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#meridian_seeking_ledger",
+   "text_sha256": "6b6e878f4ac8e09d2651246029244f56943a593a54b008f303582cfb570d8e8d",
+   "effects": [
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:104",
+     "on": "its next attack roll against the target",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "group": "attack",
+       "kind": "attack"
+      }
+     },
+     "type": "advantage"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Analyze"
+    ],
+    "when": "success"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

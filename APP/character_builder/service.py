@@ -5,16 +5,16 @@ import re
 from copy import deepcopy
 from typing import Any
 
-from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError
+from app.core import CORE_PACK_ID, Database, FoundryError
 from app.power_band import DEFAULT_POWER_BAND
 from catalog.coverage import Stage1CatalogCoverageService
-from catalog.service import CatalogService, _exact_pack_version_matches
+from catalog.service import CatalogService, _exact_pack_version_matches, current_core_pack
 from canonical_catalog import CanonicalCatalogAuthorityService
 from content_packs.service import ContentPackManager
 from project_store.service import BUILDER_DEFAULT_LOCK_SOURCE, ProjectStore
-from non_sphere_authority import NonSphereAuthorityService
-from non_sphere_authority.service import _TRUSTED_INITIAL_CREATION_BOUNDARY
-from non_sphere_authority.foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
+from non_aspect_authority import NonAspectAuthorityService
+from non_aspect_authority.service import _TRUSTED_INITIAL_CREATION_BOUNDARY
+from non_aspect_authority.foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
 from app.foundation_cl_gate import refuse_foundation_below_acquisition_cl
 from path_method_authority import (
     CANONICAL_PATH_IDS,
@@ -43,7 +43,7 @@ CATEGORY_CONFIG: tuple[dict[str, Any], ...] = (
     # than collapsing the selection to one global "primary" Subpath.
     {"slot_id": "subpath_choice", "label": "Subpaths or Traditions", "kind": "multi", "max": 3},
     {"slot_id": "background_choice", "label": "Background", "kind": "single", "max": 1},
-    {"slot_id": "background_sphere_choice", "label": "Background Aspect", "kind": "single", "max": 1},
+    {"slot_id": "background_aspect_choice", "label": "Background Aspect", "kind": "single", "max": 1},
     {"slot_id": "background_talent_choice", "label": "Background Talent", "kind": "single", "max": 1},
     {"slot_id": "origin_insight_choice", "label": "Origin Insight", "kind": "single", "max": 1},
     {"slot_id": "method_choice", "label": "Cultivation Method", "kind": "single", "max": 1},
@@ -51,7 +51,7 @@ CATEGORY_CONFIG: tuple[dict[str, Any], ...] = (
     # Planning preferences are ordered hints, not an acquisition budget.  The
     # authoritative catalog and Stage 2 legal budget control actual Aspect
     # acquisitions; this surface must not impose an arbitrary fixed count.
-    {"slot_id": "sphere_priorities", "label": "Additional Aspects", "kind": "multiple", "max": None},
+    {"slot_id": "aspect_priorities", "label": "Additional Aspects", "kind": "multiple", "max": None},
     {"slot_id": "advancement_skeleton", "label": "Talent Priorities", "kind": "multiple", "max": None},
     {"slot_id": "insight_priorities", "label": "Additional Insights", "kind": "multiple", "max": 8},
     {"slot_id": "item_priorities", "label": "Items and Equipment", "kind": "multiple", "max": 8},
@@ -59,7 +59,7 @@ CATEGORY_CONFIG: tuple[dict[str, Any], ...] = (
 
 INTENT_OPTION_SLOTS = {
     "subpath_choice",
-    "sphere_priorities",
+    "aspect_priorities",
     "advancement_skeleton",
     "insight_priorities",
 }
@@ -94,33 +94,33 @@ def _dedupe_choice_rows(choices: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return result
 
 
-def _build_sphere_talent_index(categories: list[dict[str, Any]]) -> dict[str, Any]:
+def _build_aspect_talent_index(categories: list[dict[str, Any]]) -> dict[str, Any]:
     """Build exact source-backed mappings and a two-direction authority audit."""
     by_slot = {category["slot_id"]: category for category in categories}
-    spheres = by_slot.get("sphere_priorities", {}).get("choices", [])
+    aspects = by_slot.get("aspect_priorities", {}).get("choices", [])
     talents = by_slot.get("advancement_skeleton", {}).get("choices", [])
-    sphere_by_id = {choice["choice_id"]: choice for choice in spheres}
+    aspect_by_id = {choice["choice_id"]: choice for choice in aspects}
     talent_by_id = {choice["choice_id"]: choice for choice in talents}
-    sphere_ids = set(sphere_by_id)
+    aspect_ids = set(aspect_by_id)
     talent_ids = set(talent_by_id)
 
     forward: dict[str, set[str]] = {talent_id: set() for talent_id in talent_ids}
-    for sphere_id, sphere in sphere_by_id.items():
-        for related_id in sphere.get("related_choice_ids") or []:
+    for aspect_id, aspect in aspect_by_id.items():
+        for related_id in aspect.get("related_choice_ids") or []:
             if related_id in talent_ids:
-                forward[related_id].add(sphere_id)
+                forward[related_id].add(aspect_id)
 
     reverse: dict[str, set[str]] = {talent_id: set() for talent_id in talent_ids}
     for talent_id, talent in talent_by_id.items():
         for related_id in talent.get("related_choice_ids") or []:
-            if related_id in sphere_ids:
+            if related_id in aspect_ids:
                 reverse[talent_id].add(related_id)
 
-    by_sphere: dict[str, list[str]] = {sphere_id: [] for sphere_id in sorted(sphere_ids)}
+    by_aspect: dict[str, list[str]] = {aspect_id: [] for aspect_id in sorted(aspect_ids)}
     by_talent: dict[str, list[str]] = {}
     ambiguous: list[dict[str, Any]] = []
     unmapped: list[str] = []
-    multi_sphere = 0
+    multi_aspect = 0
     for talent_id in sorted(talent_ids):
         direct = forward[talent_id]
         backref = reverse[talent_id]
@@ -129,43 +129,43 @@ def _build_sphere_talent_index(categories: list[dict[str, Any]]) -> dict[str, An
         talent = talent_by_id[talent_id]
         if conflicting:
             talent["mapping_status"] = "ambiguous"
-            talent["sphere_choice_ids"] = []
-            talent["candidate_sphere_choice_ids"] = candidates
+            talent["aspect_choice_ids"] = []
+            talent["candidate_aspect_choice_ids"] = candidates
             ambiguous.append({
                 "talent_choice_id": talent_id,
-                "forward_sphere_choice_ids": sorted(direct),
-                "reverse_sphere_choice_ids": sorted(backref),
+                "forward_aspect_choice_ids": sorted(direct),
+                "reverse_aspect_choice_ids": sorted(backref),
             })
             by_talent[talent_id] = []
         elif candidates:
             talent["mapping_status"] = "mapped"
-            talent["sphere_choice_ids"] = candidates
-            talent["candidate_sphere_choice_ids"] = candidates
+            talent["aspect_choice_ids"] = candidates
+            talent["candidate_aspect_choice_ids"] = candidates
             by_talent[talent_id] = candidates
             if len(candidates) > 1:
-                multi_sphere += 1
-            for sphere_id in candidates:
-                by_sphere[sphere_id].append(talent_id)
+                multi_aspect += 1
+            for aspect_id in candidates:
+                by_aspect[aspect_id].append(talent_id)
         else:
             talent["mapping_status"] = "unmapped"
-            talent["sphere_choice_ids"] = []
-            talent["candidate_sphere_choice_ids"] = []
+            talent["aspect_choice_ids"] = []
+            talent["candidate_aspect_choice_ids"] = []
             by_talent[talent_id] = []
             unmapped.append(talent_id)
 
-    per_sphere: dict[str, dict[str, Any]] = {}
+    per_aspect: dict[str, dict[str, Any]] = {}
     zero = one = multiple = 0
     declared_excluded = declared_missing = 0
     authority_summary: dict[str, Any] = {}
-    for sphere_id, talent_choice_ids in by_sphere.items():
+    for aspect_id, talent_choice_ids in by_aspect.items():
         talent_choice_ids.sort(key=lambda talent_id: (
             _normalized_visible_name(talent_by_id[talent_id].get("name")), talent_id,
         ))
-        sphere = sphere_by_id[sphere_id]
-        sphere["talent_choice_ids"] = list(talent_choice_ids)
-        coverage = sphere.get("authority_coverage") if isinstance(sphere.get("authority_coverage"), dict) else {}
-        if not authority_summary and isinstance(sphere.get("authority_summary"), dict):
-            authority_summary = dict(sphere["authority_summary"])
+        aspect = aspect_by_id[aspect_id]
+        aspect["talent_choice_ids"] = list(talent_choice_ids)
+        coverage = aspect.get("authority_coverage") if isinstance(aspect.get("authority_coverage"), dict) else {}
+        if not authority_summary and isinstance(aspect.get("authority_summary"), dict):
+            authority_summary = dict(aspect["authority_summary"])
         declared_excluded += len(coverage.get("declared_relation_excluded_ids") or [])
         declared_missing += len(coverage.get("declared_relation_missing_ids") or [])
         count = len(talent_choice_ids)
@@ -173,9 +173,9 @@ def _build_sphere_talent_index(categories: list[dict[str, Any]]) -> dict[str, An
         one += int(count == 1)
         multiple += int(count > 1)
         disposition = str(coverage.get("disposition") or ("covered_multiple" if count > 1 else "covered_one" if count == 1 else "source_authority_gap"))
-        per_sphere[sphere_id] = {
-            "sphere_choice_id": sphere_id,
-            "sphere_name": sphere.get("canonical_name") or sphere.get("name") or sphere_id,
+        per_aspect[aspect_id] = {
+            "aspect_choice_id": aspect_id,
+            "aspect_name": aspect.get("canonical_name") or aspect.get("name") or aspect_id,
             "selectable_talent_count": count,
             "source_candidate_count": int(coverage.get("source_candidate_count") or 0),
             "disposition": disposition,
@@ -186,8 +186,8 @@ def _build_sphere_talent_index(categories: list[dict[str, Any]]) -> dict[str, An
                 if count else "Authority gap — no source-confirmed selectable Talents"
             ),
         }
-        sphere["coverage_disposition"] = disposition
-        sphere["coverage_label"] = per_sphere[sphere_id]["honest_label"]
+        aspect["coverage_disposition"] = disposition
+        aspect["coverage_label"] = per_aspect[aspect_id]["honest_label"]
 
     audit = {
         "source_talent_candidates_examined": int(authority_summary.get("source_talent_candidates_examined") or len(talent_ids)),
@@ -195,24 +195,24 @@ def _build_sphere_talent_index(categories: list[dict[str, Any]]) -> dict[str, An
         "rejected_non_talent_row_count": int(authority_summary.get("rejected_non_talent_rows") or 0),
         "rejected_by_reason": dict(authority_summary.get("rejected_by_reason") or {}),
         "unresolved_talent_candidate_count": int(authority_summary.get("unresolved_talent_candidates") or 0),
-        "sphere_count": len(sphere_ids),
+        "aspect_count": len(aspect_ids),
         "talent_count": len(talent_ids),
         "mapped_count": len(talent_ids) - len(unmapped) - len(ambiguous),
         "ambiguous_count": len(ambiguous),
         "unmapped_count": len(unmapped),
-        "multi_sphere_count": multi_sphere,
-        "spheres_zero_talents": zero,
-        "spheres_one_talent": one,
-        "spheres_multiple_talents": multiple,
+        "multi_aspect_count": multi_aspect,
+        "aspects_zero_talents": zero,
+        "aspects_one_talent": one,
+        "aspects_multiple_talents": multiple,
         "declared_relations_to_excluded_records": declared_excluded,
         "declared_relations_to_missing_records": declared_missing,
     }
     return {
-        "schema_version": "TianxiaFoundry.SphereTalentIndex.v2",
+        "schema_version": "TianxiaFoundry.AspectTalentIndex.v2",
         "authority_method": "exact pinned-source heading roles and exact stable Aspect IDs; no fuzzy or label inference",
-        "by_sphere": by_sphere,
+        "by_aspect": by_aspect,
         "by_talent": by_talent,
-        "per_sphere_coverage": per_sphere,
+        "per_aspect_coverage": per_aspect,
         "unassigned_talent_ids": sorted(set(unmapped) | {row["talent_choice_id"] for row in ambiguous}),
         "ambiguous_talents": ambiguous,
         "audit": audit,
@@ -220,10 +220,10 @@ def _build_sphere_talent_index(categories: list[dict[str, Any]]) -> dict[str, An
 
 
 def _qualify_duplicate_visible_names(categories: list[dict[str, Any]], index: dict[str, Any]) -> None:
-    sphere_category = next((row for row in categories if row["slot_id"] == "sphere_priorities"), None)
-    sphere_names = {
+    aspect_category = next((row for row in categories if row["slot_id"] == "aspect_priorities"), None)
+    aspect_names = {
         choice["choice_id"]: str(choice.get("name") or choice["choice_id"])
-        for choice in (sphere_category or {}).get("choices", [])
+        for choice in (aspect_category or {}).get("choices", [])
     }
     for category in categories:
         groups: dict[str, list[dict[str, Any]]] = {}
@@ -236,9 +236,9 @@ def _qualify_duplicate_visible_names(categories: list[dict[str, Any]], index: di
             provisional: dict[str, str] = {}
             for choice in rows:
                 canonical = str(choice.get("name") or choice["choice_id"])
-                sphere_ids = choice.get("sphere_choice_ids") or choice.get("candidate_sphere_choice_ids") or []
-                if sphere_ids:
-                    qualifier = " / ".join(sphere_names.get(sphere_id, sphere_id) for sphere_id in sphere_ids)
+                aspect_ids = choice.get("aspect_choice_ids") or choice.get("candidate_aspect_choice_ids") or []
+                if aspect_ids:
+                    qualifier = " / ".join(aspect_names.get(aspect_id, aspect_id) for aspect_id in aspect_ids)
                 else:
                     qualifier = f"{choice.get('pack_id') or 'authority'} {choice.get('pack_version') or ''}".strip()
                 provisional[choice["choice_id"]] = qualifier
@@ -266,7 +266,7 @@ def _subpath_hover(row: dict[str, Any]) -> str:
         return str(identity["primary_role"])
     parts = [str(identity.get(key)).strip().rstrip(".") for key in ("primary_identity", "primary_loop") if identity.get(key)]
     text = ". ".join(part[:1].upper() + part[1:] for part in parts)
-    synergies = [str(item) for item in identity.get("sphere_synergies") or [] if item]
+    synergies = [str(item) for item in identity.get("aspect_synergies") or [] if item]
     if synergies:
         text = f"{text}. Aspects: {', '.join(synergies)}" if text else f"Aspects: {', '.join(synergies)}"
     return (text + ".") if text and not text.endswith(".") else text or str(identity.get("identity") or row.get("display_name") or "")
@@ -324,14 +324,22 @@ class CharacterBuilderService:
         self.projects = ProjectStore(db)
 
 
-    def _sphere_owner_coverage(self) -> dict[str, dict[str, Any]]:
+    def _current_core_version(self) -> str:
+        """The installed core identity; CORE_PACK_VERSION is only its declared part."""
+        with self.db.connection() as conn:
+            row = current_core_pack(conn)
+        if row is None:
+            raise FoundryError("CORE_PACK_NOT_INSTALLED", "The canonical core rules pack is not installed.")
+        return row["version"]
+
+    def _aspect_owner_coverage(self) -> dict[str, dict[str, Any]]:
         return {
             row["display_name"]: {
                 "disposition": "covered",
                 "source_candidate_count": row["talent_count"],
                 "genuine_selectable_talent_count": row["talent_count"],
             }
-            for row in self.canonical_catalog.list_spheres()["records"]
+            for row in self.canonical_catalog.list_aspects()["records"]
         }
 
     @staticmethod
@@ -340,8 +348,9 @@ class CharacterBuilderService:
             return "Not currently creator-ready — no canonical selectable talent authority"
         return "Not currently creator-ready — source talent candidates remain unprojected by accepted canonical authority"
 
-    def _canonicalize_sphere_talent_options(self, categories: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    def _canonicalize_aspect_talent_options(self, categories: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         """Replace owner-facing Aspect/Talent categories with compiled CAT3 authority."""
+        core_version = self._current_core_version()
         authority_status = self.canonical_catalog.status()
         if not authority_status.get("ready"):
             raise FoundryError(
@@ -350,31 +359,31 @@ class CharacterBuilderService:
                 details=authority_status,
                 status_code=503,
             )
-        sphere_rows = self.canonical_catalog.list_spheres()["records"]
+        aspect_rows = self.canonical_catalog.list_aspects()["records"]
         talent_rows = self.canonical_catalog.list_talents()["records"]
-        owner_coverage = self._sphere_owner_coverage()
+        owner_coverage = self._aspect_owner_coverage()
         by_slot = {row["slot_id"]: row for row in categories}
-        sphere_category = by_slot["sphere_priorities"]
+        aspect_category = by_slot["aspect_priorities"]
         talent_category = by_slot["advancement_skeleton"]
-        sphere_choices: list[dict[str, Any]] = []
-        for row in sphere_rows:
+        aspect_choices: list[dict[str, Any]] = []
+        for row in aspect_rows:
             coverage = deepcopy(owner_coverage.get(row["display_name"]) or {})
             talent_count = int(row.get("talent_count") or 0)
             coverage_disposition = str(coverage.get("disposition") or ("covered" if talent_count else "source_candidates_unprojected"))
             creator_ready = talent_count > 0
             unavailable_reason = None if creator_ready else self._zero_talent_unavailable_reason(coverage_disposition)
-            sphere_choices.append({
-                "choice_id": row["canonical_sphere_id"],
+            aspect_choices.append({
+                "choice_id": row["canonical_aspect_id"],
                 "name": row["display_name"],
                 "canonical_name": row["display_name"],
                 "description": row["short_description"],
                 "short_description": row["short_description"],
                 "full_description": row.get("full_description") or row["short_description"],
-                "content_type": "sphere",
+                "content_type": "aspect",
                 "minimum_cl": None,
                 "pack_id": CORE_PACK_ID,
-                "pack_version": CORE_PACK_VERSION,
-                "related_choice_ids": [talent["canonical_talent_id"] for talent in talent_rows if talent["owning_canonical_sphere_id"] == row["canonical_sphere_id"]],
+                "pack_version": core_version,
+                "related_choice_ids": [talent["canonical_talent_id"] for talent in talent_rows if talent["owning_canonical_aspect_id"] == row["canonical_aspect_id"]],
                 "aliases": deepcopy(row["aliases"]),
                 "source_reference": deepcopy(row["source_reference"]),
                 "source_pack": row["source_pack"],
@@ -396,7 +405,7 @@ class CharacterBuilderService:
                 "canonical_authority": True,
                 "virtual_canonical_authority": True,
                 "authority_coverage": {"disposition": "canonical_owner_projection"},
-                "authority_summary": {"status": "CAT3_COMPILED", "stable_id": row["canonical_sphere_id"]},
+                "authority_summary": {"status": "CAT3_COMPILED", "stable_id": row["canonical_aspect_id"]},
             })
         talent_choices: list[dict[str, Any]] = []
         for row in talent_rows:
@@ -410,12 +419,12 @@ class CharacterBuilderService:
                 "content_type": "talent",
                 "minimum_cl": row["minimum_cl"],
                 "pack_id": CORE_PACK_ID,
-                "pack_version": CORE_PACK_VERSION,
-                "related_choice_ids": [row["owning_canonical_sphere_id"]],
-                "sphere_choice_ids": [row["owning_canonical_sphere_id"]],
+                "pack_version": core_version,
+                "related_choice_ids": [row["owning_canonical_aspect_id"]],
+                "aspect_choice_ids": [row["owning_canonical_aspect_id"]],
                 "mapping_status": "mapped",
-                "owning_canonical_sphere_id": row["owning_canonical_sphere_id"],
-                "owning_canonical_sphere_name": row["owning_canonical_sphere_name"],
+                "owning_canonical_aspect_id": row["owning_canonical_aspect_id"],
+                "owning_canonical_aspect_name": row["owning_canonical_aspect_name"],
                 "source_reference": deepcopy(row["source_reference"]),
                 "acquisition_route": deepcopy(row["acquisition_route"]),
                 "selection_disposition": row["selection_disposition"],
@@ -434,15 +443,15 @@ class CharacterBuilderService:
                 "authority_coverage": {"disposition": "canonical_owner_projection"},
                 "authority_summary": {"status": "CAT3_COMPILED", "stable_id": row["canonical_talent_id"]},
             })
-        sphere_category.update({"status": "offered", "choices": sphere_choices, "canonical_count": len(sphere_choices), "projection": "CAT3_CANONICAL"})
+        aspect_category.update({"status": "offered", "choices": aspect_choices, "canonical_count": len(aspect_choices), "projection": "CAT3_CANONICAL"})
         talent_category.update({"status": "offered", "choices": talent_choices, "canonical_count": len(talent_choices), "projection": "CAT3_CANONICAL"})
         index = {
-            "schema": "TianxiaFoundry.CanonicalSphereTalentIndex.v1",
-            "by_sphere": {row["canonical_sphere_id"]: sorted([talent["canonical_talent_id"] for talent in talent_rows if talent["owning_canonical_sphere_id"] == row["canonical_sphere_id"]]) for row in sphere_rows},
-            "by_talent": {row["canonical_talent_id"]: [row["owning_canonical_sphere_id"]] for row in talent_rows},
+            "schema": "TianxiaFoundry.CanonicalAspectTalentIndex.v1",
+            "by_aspect": {row["canonical_aspect_id"]: sorted([talent["canonical_talent_id"] for talent in talent_rows if talent["owning_canonical_aspect_id"] == row["canonical_aspect_id"]]) for row in aspect_rows},
+            "by_talent": {row["canonical_talent_id"]: [row["owning_canonical_aspect_id"]] for row in talent_rows},
             "unassigned_talent_ids": [],
             "ambiguous_talent_ids": [],
-            "per_sphere_coverage": {
+            "per_aspect_coverage": {
                 choice["choice_id"]: {
                     "talent_count": choice["selectable_talent_count"],
                     "selectable_talent_count": choice["selectable_talent_count"],
@@ -455,13 +464,13 @@ class CharacterBuilderService:
                     "unavailable_reason": choice["unavailable_reason"],
                     "honest_label": (f"{choice['selectable_talent_count']} canonical Talent{'s' if choice['selectable_talent_count'] != 1 else ''}" if choice["creator_ready"] else choice["unavailable_reason"]),
                 }
-                for choice in sphere_choices
+                for choice in aspect_choices
             },
             "audit": {
-                "sphere_count": len(sphere_rows), "talent_count": len(talent_rows), "mapped_talent_count": len(talent_rows),
-                "unassigned_talent_count": 0, "ambiguous_talent_count": 0, "multi_sphere_talent_count": 0,
+                "aspect_count": len(aspect_rows), "talent_count": len(talent_rows), "mapped_talent_count": len(talent_rows),
+                "unassigned_talent_count": 0, "ambiguous_talent_count": 0, "multi_aspect_talent_count": 0,
                 "owner_hidden_source_authority_gap_count": 0, "owner_hidden_source_authority_gap_ids": [],
-                "catalog_sphere_candidate_count": len(sphere_rows),
+                "catalog_aspect_candidate_count": len(aspect_rows),
             },
         }
         return categories, index
@@ -471,6 +480,7 @@ class CharacterBuilderService:
             return {}
         placeholders = ",".join("?" for _ in selectable_ids)
         with self.db.connection() as conn:
+            current_core = current_core_pack(conn) or {}
             rows = conn.execute(
                 f"""SELECT record_id,
                            json_extract(data_json, '$.display_name') AS display_name,
@@ -488,13 +498,13 @@ class CharacterBuilderService:
                            json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.authority_coverage') AS authority_coverage_json,
                            json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.authority_summary') AS authority_summary_json,
                            json_extract(data_json, '$.raw_record') AS raw_record_json,
-                           raw_projection_json
+                           json_extract(data_json, '$.compatibility.factory.raw_projection') AS raw_projection
                     FROM catalog_records
                     WHERE selected_authority=1 AND record_id IN ({placeholders})
                     ORDER BY record_id,
                              CASE WHEN pack_id=? AND pack_version=? THEN 0 ELSE 1 END,
                              row_id""",
-                [*sorted(selectable_ids), CORE_PACK_ID, CORE_PACK_VERSION],
+                [*sorted(selectable_ids), CORE_PACK_ID, current_core.get("version")],
             ).fetchall()
         result: dict[str, dict[str, Any]] = {}
         insight_occurrences: dict[str, list[dict[str, Any]]] = {}
@@ -526,7 +536,7 @@ class CharacterBuilderService:
             })
             raw_record = json.loads(row["raw_record_json"] or "{}")
             if not raw_record:
-                raw_projection = json.loads(row["raw_projection_json"] or "{}")
+                raw_projection = json.loads(row["raw_projection"] or "{}")
                 raw_record = raw_projection.get("raw_record") if isinstance(raw_projection, dict) else {}
             if row["content_type"] in {"cultivation_insight", "origin_insight", "insight"}:
                 base_reference = {
@@ -554,7 +564,7 @@ class CharacterBuilderService:
                         # hierarchy used by the owner surface.
                         for key in (
                             "insight_authority_type", "insight_group", "hierarchy_path",
-                            "owning_canonical_sphere_ids", "owning_canonical_sphere_id",
+                            "owning_canonical_aspect_ids", "owning_canonical_aspect_id",
                             "source_prerequisites_text", "compiled_prerequisite_ledger",
                             "repeatable_maximum", "canonical_insight_id", "compiler_version",
                         ):
@@ -589,7 +599,7 @@ class CharacterBuilderService:
         group_map = {
             "General": ("general_insights", "General Insights"),
             "General Cultivation": ("general_cultivation_insights", "General Cultivation Insights"),
-            "Sphere": ("sphere_insights", "Aspect Insights"),
+            "Aspect": ("aspect_insights", "Aspect Insights"),
             "Path": ("path_insights", "Path Insights"),
             "Technique-Forging": ("technique_forging_insights", "Technique-Forging Insights"),
             "Metatechnique": ("metatechnique_insights", "Metatechnique Insights"),
@@ -624,12 +634,13 @@ class CharacterBuilderService:
             choice["insight_group"] = group
             choice["insight_group_label"] = label
             choice["insight_hierarchy"] = deepcopy(authority.get("hierarchy_path") or [])
-            choice["insight_facets"] = deepcopy(authority.get("owning_canonical_sphere_ids") or [])
+            choice["insight_facets"] = deepcopy(authority.get("owning_canonical_aspect_ids") or [])
             choice["insight_authority"] = authority
         return result
 
     def _legacy_talent_findings(self) -> dict[str, dict[str, Any]]:
         with self.db.connection() as conn:
+            current_core = current_core_pack(conn) or {}
             rows = conn.execute(
                 """SELECT record_id,display_name,content_type,
                           json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.r6_6_5_source_role') AS source_role,
@@ -638,7 +649,7 @@ class CharacterBuilderService:
                    WHERE pack_id=? AND pack_version=? AND selected_authority=0
                      AND json_extract(data_json, '$.compatibility.factory.raw_projection.raw_record.r6_6_5_source_role') IS NOT NULL
                    ORDER BY record_id""",
-                (CORE_PACK_ID, CORE_PACK_VERSION),
+                (CORE_PACK_ID, current_core.get("version")),
             ).fetchall()
         return {
             row["record_id"]: {
@@ -659,8 +670,9 @@ class CharacterBuilderService:
             return str(reasons[0].get("message") or "No selectable authority is installed for this category.")
         return "No selectable authority is installed for this category."
 
-    def _decorate_non_sphere_options(self, categories: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-        authority = NonSphereAuthorityService(self.db)
+    def _decorate_non_aspect_options(self, categories: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        core_version = self._current_core_version()
+        authority = NonAspectAuthorityService(self.db)
         by_slot = {row["slot_id"]: row for row in categories}
 
         path_rows = {row["path_id"]: row for row in authority.path_catalog()["records"]}
@@ -673,8 +685,8 @@ class CharacterBuilderService:
                 base.update({
                     "choice_id": path_id, "name": record["display_name"],
                     "description": record["path_profile"]["primary_roles"], "content_type": "path",
-                    "pack_id": CORE_PACK_ID, "pack_version": CORE_PACK_VERSION,
-                    "minimum_cl": 1, "ns1r_authority": record, "canonical_non_sphere_authority": True,
+                    "pack_id": CORE_PACK_ID, "pack_version": core_version,
+                    "minimum_cl": 1, "ns1r_authority": record, "canonical_non_aspect_authority": True,
                 })
                 choices.append(base)
             path_category["choices"] = choices
@@ -708,8 +720,8 @@ class CharacterBuilderService:
                 "parent_relationships": [{"relation": "path_ownership", "record_id": row["owning_path_id"]}],
                 "minimum_cl": int(row.get("minimum_cl") or 3),
                 "pack_id": installed_choices.get(row["canonical_id"], {}).get("pack_id", CORE_PACK_ID),
-                "pack_version": installed_choices.get(row["canonical_id"], {}).get("pack_version", CORE_PACK_VERSION),
-                "access": deepcopy(row["access"]), "ns1r_authority": deepcopy(row), "canonical_non_sphere_authority": True,
+                "pack_version": installed_choices.get(row["canonical_id"], {}).get("pack_version", core_version),
+                "access": deepcopy(row["access"]), "ns1r_authority": deepcopy(row), "canonical_non_aspect_authority": True,
             } for row in authority.subpath_catalog()["records"]]
             subpath_category["status"] = "offered"
             subpath_category["kind"] = "multi"
@@ -722,7 +734,7 @@ class CharacterBuilderService:
                 "choice_id": row["method_id"], "name": row["name"],
                 "description": ((authority.methods[row["method_id"]].get("owner_readable") or {}).get("full_description") if isinstance(authority.methods[row["method_id"]].get("owner_readable"), dict) else authority.methods[row["method_id"]].get("owner_readable")) or authority.methods[row["method_id"]].get("source_text") or "",
                 "content_type": "method", "minimum_cl": None,
-                "pack_id": CORE_PACK_ID, "pack_version": CORE_PACK_VERSION,
+                "pack_id": CORE_PACK_ID, "pack_version": core_version,
                 "related_choice_ids": [],
                  "initial_creation_selectable": bool(row.get("initial_creation_selectable")),
                  "initial_creation_unavailable_reason": row.get("initial_creation_unavailable_reason"),
@@ -752,7 +764,7 @@ class CharacterBuilderService:
                   "exact_selection_available": bool((row.get("method_planning") or {}).get("exact_selection_available")),
                   "exact_lock_configurable": bool((row.get("method_planning") or {}).get("exact_selection_available")),
                   "ns1r_disposition": deepcopy(row["disposition"]), "ns1r_authority": deepcopy(row),
-                 "canonical_non_sphere_authority": True,
+                 "canonical_non_aspect_authority": True,
              } for row in authority.method_catalog(initial_creation=True)["records"]]
             for choice in method_category["choices"]:
                 choice["related_choice_ids"] = [
@@ -768,19 +780,19 @@ class CharacterBuilderService:
                 "choice_id": row["foundation_id"], "name": row["display_name"], "description": authority.foundation_owner_description(row),
                 "owner_description": authority.foundation_owner_description(row), "advanced_description": row["summary"],
                 "content_type": "foundation", "minimum_cl": None,
-                "pack_id": CORE_PACK_ID, "pack_version": CORE_PACK_VERSION,
+                "pack_id": CORE_PACK_ID, "pack_version": core_version,
                 "related_choice_ids": [
                     {"BODY_REFINING": "tianxia.path.body_refining", "QI_CULTIVATION": "tianxia.path.qi_cultivation", "SPIRIT_AWAKENING": "tianxia.path.spirit_awakening"}[pid]
                     for pid in row["compatible_path_ids"]
                 ],
                 "repair_practice_names": deepcopy(row["repair_practice_names"]),
-                "canonical_non_sphere_authority": True, "selectable": True,
+                "canonical_non_aspect_authority": True, "selectable": True,
             } for row in authority.foundation_catalog()["orthodox"]]
             foundation_category["status"] = "offered"
             foundation_category["theoretical_chakra_count_excluded"] = 32
 
         background_category = by_slot.get("background_choice")
-        background_sphere_category = by_slot.get("background_sphere_choice")
+        background_aspect_category = by_slot.get("background_aspect_choice")
         background_talent_category = by_slot.get("background_talent_choice")
         origin_insight_category = by_slot.get("origin_insight_choice")
         if isinstance(origin_insight_category, dict) and origin_insight_category.get("choices"):
@@ -856,7 +868,7 @@ class CharacterBuilderService:
                 "classification_code": "EXPLICIT_BACKGROUND_ORIGIN_INSIGHT_AUTHORITY",
                 "reason": "The accepted Background authority explicitly lists this suggested Origin Insight.",
                 "source_reference": {
-                    "source_file": "non_sphere_authority/authority/Background_Core_Authority_v1.json",
+                    "source_file": "non_aspect_authority/authority/Background_Core_Authority_v1.json",
                     "source_status": "accepted_authority",
                     "source_record_id": choice["choice_id"],
                     "background_ids": background_ids,
@@ -867,7 +879,7 @@ class CharacterBuilderService:
                 },
             }
             choice["ns1r_exact_origin_insight_authority"] = deepcopy(exact_insights)
-            choice["canonical_non_sphere_authority"] = True
+            choice["canonical_non_aspect_authority"] = True
 
         # Preserve the accepted CAT2 option inventories exactly. NS1R-R1 only
         # decorates those records with the shared authority needed for exact
@@ -878,7 +890,7 @@ class CharacterBuilderService:
                 if background_id in background_authority:
                     choice["ns1r_background_core_authority"] = deepcopy(background_authority[background_id])
                     choice["ns1r_exact_route_authority"] = deepcopy(authority.background_route_authority[background_id])
-                    choice["canonical_non_sphere_authority"] = True
+                    choice["canonical_non_aspect_authority"] = True
         if background_talent_category is not None:
             for choice in background_talent_category.get("choices", []):
                 route = route_authority_by_id.get(choice["choice_id"])
@@ -886,18 +898,18 @@ class CharacterBuilderService:
                     choice["ns1r_exact_route_authority"] = deepcopy(route)
                     choice["background_route_record_id"] = route["background_route_record_id"]
                     choice["record_commitment_sha256"] = route["record_commitment_sha256"]
-                    choice["canonical_non_sphere_authority"] = True
-        if background_sphere_category is not None:
-            for choice in background_sphere_category.get("choices", []):
+                    choice["canonical_non_aspect_authority"] = True
+        if background_aspect_category is not None:
+            for choice in background_aspect_category.get("choices", []):
                 exact_routes = []
                 for background_id, exact in authority.background_route_authority.items():
                     exact_routes.extend(
                         {**deepcopy(route), "background_id": background_id}
                         for route in exact.get("route_options", [])
-                        if route.get("background_sphere_choice_id") == choice["choice_id"]
+                        if route.get("background_aspect_choice_id") == choice["choice_id"]
                     )
                 choice["ns1r_exact_route_authority"] = {"route_options": exact_routes}
-                choice["canonical_non_sphere_authority"] = True
+                choice["canonical_non_aspect_authority"] = True
         if origin_insight_category is not None:
             for choice in origin_insight_category.get("choices", []):
                 exact_insights = insight_authority_by_name.get(_normalized_visible_name(choice["name"]), [])
@@ -916,7 +928,7 @@ class CharacterBuilderService:
             insight_category["groups"] = [
                 {"id": "general_insights", "label": "General Insights"},
                 {"id": "general_cultivation_insights", "label": "General Cultivation Insights"},
-                {"id": "sphere_insights", "label": "Aspect Insights"},
+                {"id": "aspect_insights", "label": "Aspect Insights"},
                 {"id": "path_insights", "label": "Path Insights"},
                 {"id": "technique_forging_insights", "label": "Technique-Forging Insights"},
                 {"id": "metatechnique_insights", "label": "Metatechnique Insights"},
@@ -950,7 +962,7 @@ class CharacterBuilderService:
         }
         records = self._choice_records(selectable_ids)
         categories: list[dict[str, Any]] = []
-        hidden_authority_gap_spheres: list[dict[str, Any]] = []
+        hidden_authority_gap_aspects: list[dict[str, Any]] = []
         for config in CATEGORY_CONFIG:
             category = by_slot.get(config["slot_id"])
             if not category:
@@ -986,12 +998,12 @@ class CharacterBuilderService:
                     "planning_priority_available": record.get("planning_priority_available", True),
                     "unavailable_reason": record.get("unavailable_reason"),
                 })
-            if config["slot_id"] == "sphere_priorities":
+            if config["slot_id"] == "aspect_priorities":
                 # Source-authority-gap rows remain in the catalog and evidence, but
                 # they are unresolved labels rather than proven owner-selectable
                 # Aspects. The disposition is authoritative; names are never used
                 # as a blacklist, alias, or fuzzy merge signal.
-                hidden_authority_gap_spheres.extend(
+                hidden_authority_gap_aspects.extend(
                     deepcopy(choice) for choice in choices
                     if _authority_disposition(choice) == "source_authority_gap"
                 )
@@ -1005,8 +1017,8 @@ class CharacterBuilderService:
                 "selection_semantics": "blueprint_intent_only" if config["slot_id"] in INTENT_OPTION_SLOTS else "strict_authority",
                 "choices": choices,
             })
-        categories, canonical_sphere_talent_index = self._canonicalize_sphere_talent_options(categories)
-        categories, non_sphere_authority_status = self._decorate_non_sphere_options(categories)
+        categories, canonical_aspect_talent_index = self._canonicalize_aspect_talent_options(categories)
+        categories, non_aspect_authority_status = self._decorate_non_aspect_options(categories)
         insight_category = next((row for row in categories if row["slot_id"] == "insight_priorities"), None)
         if insight_category is not None:
             for choice in insight_category.get("choices", []):
@@ -1040,8 +1052,8 @@ class CharacterBuilderService:
         for path_id in path_subpath_index:
             path_subpath_index[path_id].sort()
 
-        sphere_talent_index = canonical_sphere_talent_index
-        _qualify_duplicate_visible_names(categories, sphere_talent_index)
+        aspect_talent_index = canonical_aspect_talent_index
+        _qualify_duplicate_visible_names(categories, aspect_talent_index)
         from character_creation.acquisition_choices import definitions as acquisition_definitions
         result = {
             "schema_version": "TianxiaFoundry.CharacterSheetOptions.v3",
@@ -1056,7 +1068,7 @@ class CharacterBuilderService:
                 "auto_allowed": True,
             },
             "categories": categories,
-            "sphere_talent_index": sphere_talent_index,
+            "aspect_talent_index": aspect_talent_index,
             "path_subpath_index": path_subpath_index,
             "category_rules": {
                 "subpath_choice": {
@@ -1071,16 +1083,16 @@ class CharacterBuilderService:
             },
             "legacy_talent_findings": self._legacy_talent_findings(),
             "canonical_catalog_authority": self.canonical_catalog.status(),
-            "non_sphere_authority": non_sphere_authority_status,
+            "non_aspect_authority": non_aspect_authority_status,
             "background_only_routes": self.canonical_catalog.diagnostics()["background_only_routes"],
             "quarantined_authority_records": self.canonical_catalog.diagnostics()["quarantined"],
             "coverage_report_hash": coverage["report_hash"],
             "owner_surface_counts": {
-                "canonical_spheres": len(next(row for row in categories if row["slot_id"] == "sphere_priorities")["choices"]),
+                "canonical_aspects": len(next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"]),
                 "canonical_talents": len(next(row for row in categories if row["slot_id"] == "advancement_skeleton")["choices"]),
-                "automatic_base_components": sum(len(row.get("automatic_base_abilities") or []) for row in next(row for row in categories if row["slot_id"] == "sphere_priorities")["choices"]),
-                "resolved_automatic_base_components": sum(len(row.get("resolved_automatic_base_abilities") or []) for row in next(row for row in categories if row["slot_id"] == "sphere_priorities")["choices"]),
-                "zero_talent_spheres": sum(1 for row in next(row for row in categories if row["slot_id"] == "sphere_priorities")["choices"] if not row.get("creator_ready")),
+                "automatic_base_components": sum(len(row.get("automatic_base_abilities") or []) for row in next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"]),
+                "resolved_automatic_base_components": sum(len(row.get("resolved_automatic_base_abilities") or []) for row in next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"]),
+                "zero_talent_aspects": sum(1 for row in next(row for row in categories if row["slot_id"] == "aspect_priorities")["choices"] if not row.get("creator_ready")),
                 "quarantined_records": int(self.canonical_catalog.diagnostics()["quarantined"]["count"]),
             },
             "honest_limit": "Manual selections are hard locks. Aspect and talent priorities are non-authoritative planning preferences; canonical acquisitions are created only by validated Stage 2 authority.",
@@ -1106,7 +1118,7 @@ class CharacterBuilderService:
         advancing Paths later.
         """
         required = canonicalize_path_ids(selected_path_ids or [])
-        authority = NonSphereAuthorityService(self.db)
+        authority = NonAspectAuthorityService(self.db)
         catalog = authority.method_catalog(initial_creation=True)
         envelope = compatibility_envelope(required, catalog["records"])
         records = {
@@ -1349,7 +1361,7 @@ class CharacterBuilderService:
         if background_ids:
             background = selected_choices[background_ids[0]]
             allowed = set(background.get("related_choice_ids") or [])
-            for slot_id in ("background_sphere_choice", "background_talent_choice", "origin_insight_choice"):
+            for slot_id in ("background_aspect_choice", "background_talent_choice", "origin_insight_choice"):
                 incompatible = [choice_id for choice_id in normalized.get(slot_id, []) if choice_id not in allowed]
                 if incompatible:
                     raise FoundryError(
@@ -1357,15 +1369,15 @@ class CharacterBuilderService:
                         "That Background does not offer the selected Aspect, Talent, or Origin Insight.",
                         details={"background_id": background_ids[0], "category": slot_id, "choice_ids": incompatible},
                     )
-        sphere_ids = normalized.get("background_sphere_choice", [])
+        aspect_ids = normalized.get("background_aspect_choice", [])
         talent_ids = normalized.get("background_talent_choice", [])
-        if background_ids and (sphere_ids or talent_ids):
-            background_authority = NonSphereAuthorityService(self.db).background_route_authority[background_ids[0]]
+        if background_ids and (aspect_ids or talent_ids):
+            background_authority = NonAspectAuthorityService(self.db).background_route_authority[background_ids[0]]
             exact_routes = background_authority.get("route_options", [])
-            supplied_sphere = sphere_ids[0] if sphere_ids else None
+            supplied_aspect = aspect_ids[0] if aspect_ids else None
             supplied_talent = talent_ids[0] if talent_ids else None
             valid_partial = any(
-                (not supplied_sphere or route["background_sphere_choice_id"] == supplied_sphere)
+                (not supplied_aspect or route["background_aspect_choice_id"] == supplied_aspect)
                 and (not supplied_talent or route["background_talent_choice_id"] == supplied_talent)
                 for route in exact_routes
             )
@@ -1375,20 +1387,20 @@ class CharacterBuilderService:
                     "The selected Background Aspect and Talent are not one exact published Background route.",
                     details={
                         "background_id": background_ids[0],
-                        "selected_pair": (supplied_sphere, supplied_talent),
+                        "selected_pair": (supplied_aspect, supplied_talent),
                         "allowed_pairs": sorted(
-                            (route["background_sphere_choice_id"], route["background_talent_choice_id"])
+                            (route["background_aspect_choice_id"], route["background_talent_choice_id"])
                             for route in exact_routes
                         ),
                     },
                 )
-        if sphere_ids and talent_ids:
+        if aspect_ids and talent_ids:
             talent = selected_choices[talent_ids[0]]
-            if sphere_ids[0] not in set(talent.get("related_choice_ids") or []):
+            if aspect_ids[0] not in set(talent.get("related_choice_ids") or []):
                 raise FoundryError(
-                    "CHARACTER_SHEET_BACKGROUND_TALENT_SPHERE_MISMATCH",
+                    "CHARACTER_SHEET_BACKGROUND_TALENT_ASPECT_MISMATCH",
                     "That Background Talent belongs to a different Background Aspect.",
-                    details={"sphere_id": sphere_ids[0], "talent_id": talent_ids[0]},
+                    details={"aspect_id": aspect_ids[0], "talent_id": talent_ids[0]},
                 )
         # Shared initial-creator evaluator: target CL and build prerequisites
         # gate Subpaths/Traditions. Access labels are recorded provenance, not
@@ -1465,11 +1477,11 @@ class CharacterBuilderService:
         return normalized, selected_choices
 
     def _validated_planning_preferences(
-        self, sphere_priority_ids: list[str] | None, talent_priority_ids: list[str] | None,
+        self, aspect_priority_ids: list[str] | None, talent_priority_ids: list[str] | None,
     ) -> tuple[dict[str, list[str]], dict[str, dict[str, Any]]]:
         options = self.options()
         by_slot = {row["slot_id"]: row for row in options["categories"]}
-        spheres = {row["choice_id"]: row for row in by_slot["sphere_priorities"]["choices"]}
+        aspects = {row["choice_id"]: row for row in by_slot["aspect_priorities"]["choices"]}
         talents = {row["choice_id"]: row for row in by_slot["advancement_skeleton"]["choices"]}
 
         def unique_ids(values: list[str] | None, label: str) -> list[str]:
@@ -1481,18 +1493,18 @@ class CharacterBuilderService:
                     result.append(value)
             return result
 
-        sphere_ids = unique_ids(sphere_priority_ids, "Sphere")
+        aspect_ids = unique_ids(aspect_priority_ids, "Aspect")
         talent_ids = unique_ids(talent_priority_ids, "talent")
-        unavailable_spheres = [
-            {"sphere_id": sphere_id, "name": spheres.get(sphere_id, {}).get("name") or sphere_id, "reason": spheres.get(sphere_id, {}).get("unavailable_reason") or "Not available in accepted canonical authority."}
-            for sphere_id in sphere_ids
-            if sphere_id not in spheres or not spheres[sphere_id].get("planning_priority_available")
+        unavailable_aspects = [
+            {"aspect_id": aspect_id, "name": aspects.get(aspect_id, {}).get("name") or aspect_id, "reason": aspects.get(aspect_id, {}).get("unavailable_reason") or "Not available in accepted canonical authority."}
+            for aspect_id in aspect_ids
+            if aspect_id not in aspects or not aspects[aspect_id].get("planning_priority_available")
         ]
-        if unavailable_spheres:
+        if unavailable_aspects:
             raise FoundryError(
-                "CHARACTER_PLANNING_SPHERE_NOT_CREATOR_READY",
-                f"{unavailable_spheres[0]['name']} cannot be used as a character-planning priority: {unavailable_spheres[0]['reason']}",
-                details={"spheres": unavailable_spheres, "focus_field": "sheetSphereAdd"},
+                "CHARACTER_PLANNING_ASPECT_NOT_CREATOR_READY",
+                f"{unavailable_aspects[0]['name']} cannot be used as a character-planning priority: {unavailable_aspects[0]['reason']}",
+                details={"aspects": unavailable_aspects, "focus_field": "sheetAspectAdd"},
             )
         unavailable_talents = [
             {"talent_id": talent_id, "name": talents.get(talent_id, {}).get("canonical_name") or talents.get(talent_id, {}).get("name") or talent_id, "reason": "Restricted content is not selectable as a planning priority."}
@@ -1506,39 +1518,39 @@ class CharacterBuilderService:
                 details={"talents": unavailable_talents, "focus_field": "sheetTalentOptions"},
             )
         orphaned = [
-            {"talent_id": talent_id, "talent_name": talents[talent_id].get("canonical_name") or talents[talent_id].get("name") or talent_id, "required_sphere_id": talents[talent_id].get("owning_canonical_sphere_id"), "required_sphere_name": talents[talent_id].get("owning_canonical_sphere_name")}
+            {"talent_id": talent_id, "talent_name": talents[talent_id].get("canonical_name") or talents[talent_id].get("name") or talent_id, "required_aspect_id": talents[talent_id].get("owning_canonical_aspect_id"), "required_aspect_name": talents[talent_id].get("owning_canonical_aspect_name")}
             for talent_id in talent_ids
-            if talents[talent_id].get("owning_canonical_sphere_id") not in sphere_ids
+            if talents[talent_id].get("owning_canonical_aspect_id") not in aspect_ids
         ]
         if orphaned:
             raise FoundryError(
-                "CHARACTER_PLANNING_TALENT_REQUIRES_SPHERE_PRIORITY",
-                f"Prioritize {orphaned[0]['required_sphere_name']} before prioritizing {orphaned[0]['talent_name']}.",
-                details={"talents": orphaned, "focus_field": "sheetSphereAdd"},
+                "CHARACTER_PLANNING_TALENT_REQUIRES_ASPECT_PRIORITY",
+                f"Prioritize {orphaned[0]['required_aspect_name']} before prioritizing {orphaned[0]['talent_name']}.",
+                details={"talents": orphaned, "focus_field": "sheetAspectAdd"},
             )
         preferences = {}
-        if sphere_ids:
-            preferences["sphere_priority_ids"] = sphere_ids
+        if aspect_ids:
+            preferences["aspect_priority_ids"] = aspect_ids
         if talent_ids:
             preferences["talent_priority_ids"] = talent_ids
-        records = {choice_id: spheres[choice_id] for choice_id in sphere_ids}
+        records = {choice_id: aspects[choice_id] for choice_id in aspect_ids}
         records.update({choice_id: talents[choice_id] for choice_id in talent_ids})
         return preferences, records
 
-    def _validate_creator_ready_acquisitions(self, canonical_sphere_ids: list[str]) -> None:
-        if not canonical_sphere_ids:
+    def _validate_creator_ready_acquisitions(self, canonical_aspect_ids: list[str]) -> None:
+        if not canonical_aspect_ids:
             return
-        sphere_choices = {row["choice_id"]: row for row in next(row for row in self.options()["categories"] if row["slot_id"] == "sphere_priorities")["choices"]}
+        aspect_choices = {row["choice_id"]: row for row in next(row for row in self.options()["categories"] if row["slot_id"] == "aspect_priorities")["choices"]}
         blocked = [
-            {"sphere_id": sphere_id, "name": sphere_choices.get(sphere_id, {}).get("name") or sphere_id, "reason": sphere_choices.get(sphere_id, {}).get("unavailable_reason") or "No legal free talent authority is available."}
-            for sphere_id in canonical_sphere_ids
-            if sphere_id not in sphere_choices or not sphere_choices[sphere_id].get("creator_acquisition_available")
+            {"aspect_id": aspect_id, "name": aspect_choices.get(aspect_id, {}).get("name") or aspect_id, "reason": aspect_choices.get(aspect_id, {}).get("unavailable_reason") or "No legal free talent authority is available."}
+            for aspect_id in canonical_aspect_ids
+            if aspect_id not in aspect_choices or not aspect_choices[aspect_id].get("creator_acquisition_available")
         ]
         if blocked:
             raise FoundryError(
-                "CANONICAL_SPHERE_NOT_CREATOR_READY",
+                "CANONICAL_ASPECT_NOT_CREATOR_READY",
                 f"{blocked[0]['name']} cannot be acquired in character creation: {blocked[0]['reason']}",
-                details={"spheres": blocked},
+                details={"aspects": blocked},
             )
 
     @staticmethod
@@ -1576,39 +1588,39 @@ class CharacterBuilderService:
             )
 
         preferences = locks.get("character_sheet.planning_preferences") or {}
-        preferred_sphere_ids = list(preferences.get("sphere_priority_ids") or [])
+        preferred_aspect_ids = list(preferences.get("aspect_priority_ids") or [])
         preferred_talent_ids = list(preferences.get("talent_priority_ids") or [])
-        sphere_rows = self.canonical_catalog.list_spheres()["records"]
-        sphere_by_id = {row["canonical_sphere_id"]: row for row in sphere_rows}
-        ordered_sphere_ids: list[str] = []
-        for sphere_id in [*preferred_sphere_ids, *(row["canonical_sphere_id"] for row in sphere_rows)]:
-            canonical_id = self.canonical_catalog.resolve_sphere_id(sphere_id)
-            if canonical_id and canonical_id not in ordered_sphere_ids:
-                ordered_sphere_ids.append(canonical_id)
+        aspect_rows = self.canonical_catalog.list_aspects()["records"]
+        aspect_by_id = {row["canonical_aspect_id"]: row for row in aspect_rows}
+        ordered_aspect_ids: list[str] = []
+        for aspect_id in [*preferred_aspect_ids, *(row["canonical_aspect_id"] for row in aspect_rows)]:
+            canonical_id = self.canonical_catalog.resolve_aspect_id(aspect_id)
+            if canonical_id and canonical_id not in ordered_aspect_ids:
+                ordered_aspect_ids.append(canonical_id)
 
-        selected_sphere_id: str | None = None
-        selected_sphere_talents: list[dict[str, Any]] = []
+        selected_aspect_id: str | None = None
+        selected_aspect_talents: list[dict[str, Any]] = []
         free_talent_id: str | None = None
-        for sphere_id in ordered_sphere_ids:
-            if sphere_id not in sphere_by_id:
+        for aspect_id in ordered_aspect_ids:
+            if aspect_id not in aspect_by_id:
                 continue
-            sphere = self.canonical_catalog.get_sphere(sphere_id)
-            talents = list(sphere.get("talents") or [])
+            aspect = self.canonical_catalog.get_aspect(aspect_id)
+            talents = list(aspect.get("talents") or [])
             talent_by_id = {row.get("canonical_talent_id"): row for row in talents}
-            preferred_for_sphere = [
+            preferred_for_aspect = [
                 talent_by_id[talent_id]
                 for talent_id in preferred_talent_ids
                 if talent_id in talent_by_id
             ]
-            preferred_ids = {row.get("canonical_talent_id") for row in preferred_for_sphere}
-            ordered_talents = preferred_for_sphere + [
+            preferred_ids = {row.get("canonical_talent_id") for row in preferred_for_aspect}
+            ordered_talents = preferred_for_aspect + [
                 row for row in talents
                 if row.get("canonical_talent_id") not in preferred_ids
             ]
             free = next(
                 (
                     row for row in ordered_talents
-                    if row.get("free_sphere_talent_eligible") is True
+                    if row.get("free_aspect_talent_eligible") is True
                     and row.get("access_category") == "Open"
                     and row.get("creator_selectability_can_be_evaluated_safely") is True
                     and isinstance(row.get("minimum_cl"), int)
@@ -1617,12 +1629,12 @@ class CharacterBuilderService:
                 None,
             )
             if free is not None:
-                selected_sphere_id = sphere_id
-                selected_sphere_talents = ordered_talents
+                selected_aspect_id = aspect_id
+                selected_aspect_talents = ordered_talents
                 free_talent_id = free["canonical_talent_id"]
                 break
 
-        if not selected_sphere_id or not free_talent_id:
+        if not selected_aspect_id or not free_talent_id:
             raise FoundryError(
                 "CG1_NORMAL_FIRST_CYCLE_PLAN_UNAVAILABLE",
                 "The current canonical catalog cannot supply a legal first-cycle Aspect and free Talent.",
@@ -1630,7 +1642,7 @@ class CharacterBuilderService:
             )
 
         locked_choices = locks.get("character_sheet.locked_choices") or {}
-        selected_non_sphere_ids = sorted({
+        selected_non_aspect_ids = sorted({
             str(choice_id)
             for values in locked_choices.values()
             if isinstance(values, list)
@@ -1639,29 +1651,29 @@ class CharacterBuilderService:
         })
         context = {
             "target_cl": target_cl,
-            "acquired_sphere_ids": [selected_sphere_id],
-            "free_talent_grants": {selected_sphere_id: free_talent_id},
-            "path_ids": selected_non_sphere_ids,
-            "subpath_or_tradition_ids": selected_non_sphere_ids,
-            "method_ids": selected_non_sphere_ids,
-            "foundation_or_feature_ids": selected_non_sphere_ids,
-            "character_feature_ids": selected_non_sphere_ids,
+            "acquired_aspect_ids": [selected_aspect_id],
+            "free_talent_grants": {selected_aspect_id: free_talent_id},
+            "path_ids": selected_non_aspect_ids,
+            "subpath_or_tradition_ids": selected_non_aspect_ids,
+            "method_ids": selected_non_aspect_ids,
+            "foundation_or_feature_ids": selected_non_aspect_ids,
+            "character_feature_ids": selected_non_aspect_ids,
         }
         selected_talent_ids = {free_talent_id}
         ordinary_talent_ids: list[str] = []
         priority_ids = [
             talent_id for talent_id in preferred_talent_ids
             if talent_id != free_talent_id
-            and any(row.get("canonical_talent_id") == talent_id for row in selected_sphere_talents)
+            and any(row.get("canonical_talent_id") == talent_id for row in selected_aspect_talents)
         ]
         priority_id_set = set(priority_ids)
         ordered_progression = priority_ids + [
-            row["canonical_talent_id"] for row in selected_sphere_talents
+            row["canonical_talent_id"] for row in selected_aspect_talents
             if row.get("canonical_talent_id") not in {free_talent_id, *priority_id_set}
         ]
         talent_by_id = {
             row["canonical_talent_id"]: row
-            for row in selected_sphere_talents
+            for row in selected_aspect_talents
             if row.get("canonical_talent_id")
         }
         for effective_cl in range(1, target_cl + 1):
@@ -1692,13 +1704,13 @@ class CharacterBuilderService:
                 raise FoundryError(
                     "CG1_NORMAL_FIRST_CYCLE_PLAN_UNAVAILABLE",
                     "The current canonical catalog cannot supply one legal ordinary Talent for every first-cycle CL.",
-                    details={"target_cl": target_cl, "effective_cl": effective_cl, "sphere_id": selected_sphere_id},
+                    details={"target_cl": target_cl, "effective_cl": effective_cl, "aspect_id": selected_aspect_id},
                     status_code=409,
                 )
             ordinary_talent_ids.append(chosen)
             selected_talent_ids.add(chosen)
 
-        return [selected_sphere_id], {selected_sphere_id: free_talent_id}, ordinary_talent_ids
+        return [selected_aspect_id], {selected_aspect_id: free_talent_id}, ordinary_talent_ids
 
     def _resolved_pack_locks(self, selected_choices: dict[str, dict[str, Any]]) -> list[dict[str, str]]:
         packs = self.packs.list()
@@ -1723,6 +1735,12 @@ class CharacterBuilderService:
             canonical = [pack for pack in candidates if pack.get("authority") == "canonical"]
             if canonical:
                 required[pack_id] = canonical[0]["version"]
+        # The core identity is the installed published row, not the highest
+        # version string: its content digest does not order by recency.
+        with self.db.connection() as conn:
+            current_core = current_core_pack(conn)
+        if current_core and (CORE_PACK_ID, current_core["version"]) in by_key:
+            required[CORE_PACK_ID] = current_core["version"]
 
         for choice in selected_choices.values():
             key = (str(choice.get("pack_id") or ""), str(choice.get("pack_version") or ""))
@@ -1736,7 +1754,7 @@ class CharacterBuilderService:
             canonical = [pack for pack in candidates if pack.get("authority") == "canonical"]
             selected_version = canonical[0]["version"] if canonical else candidates[0]["version"]
             current = required.get(key[0])
-            if current is None or _version_key(selected_version) > _version_key(current):
+            if current is None or (key[0] != CORE_PACK_ID and _version_key(selected_version) > _version_key(current)):
                 required[key[0]] = selected_version
 
         queue = list(sorted(required))
@@ -1783,7 +1801,7 @@ class CharacterBuilderService:
 
     @staticmethod
     def _resolved_background_routes(
-        locked_choices: dict[str, list[str]], supplied: dict[str, Any], *, authority: NonSphereAuthorityService,
+        locked_choices: dict[str, list[str]], supplied: dict[str, Any], *, authority: NonAspectAuthorityService,
     ) -> dict[str, Any]:
         background_ids = locked_choices.get("background_choice") or []
         if not background_ids:
@@ -1794,7 +1812,7 @@ class CharacterBuilderService:
         exact = authority.background_route_authority[background_id]
         routes = deepcopy(supplied)
         talent_ids = locked_choices.get("background_talent_choice") or []
-        sphere_ids = locked_choices.get("background_sphere_choice") or []
+        aspect_ids = locked_choices.get("background_aspect_choice") or []
         insight_ids = locked_choices.get("origin_insight_choice") or []
 
         selected_route = None
@@ -1814,15 +1832,15 @@ class CharacterBuilderService:
                     "The selected Background Talent does not match the exact Background route record.",
                     details={"background_id": background_id, "selected_talent_id": talent_ids[0], "route": selected_route},
                 )
-            if sphere_ids and sphere_ids[0] != selected_route["background_sphere_choice_id"]:
+            if aspect_ids and aspect_ids[0] != selected_route["background_aspect_choice_id"]:
                 raise FoundryError(
-                    "NS1R_BACKGROUND_SPHERE_ROUTE_MISMATCH",
+                    "NS1R_BACKGROUND_ASPECT_ROUTE_MISMATCH",
                     "The selected Background Aspect does not match the exact Background route record.",
-                    details={"background_id": background_id, "selected_sphere_id": sphere_ids[0], "route": selected_route},
+                    details={"background_id": background_id, "selected_aspect_id": aspect_ids[0], "route": selected_route},
                 )
             routes["background_route_record_id"] = selected_route["background_route_record_id"]
             routes["background_talent_choice_id"] = selected_route["background_talent_choice_id"]
-            routes["background_sphere_choice_id"] = selected_route["background_sphere_choice_id"]
+            routes["background_aspect_choice_id"] = selected_route["background_aspect_choice_id"]
         elif talent_ids or requested_route_id:
             raise FoundryError(
                 "NS1R_BACKGROUND_ROUTE_ID_INVALID",
@@ -1841,7 +1859,7 @@ class CharacterBuilderService:
         self,
         project_id: str,
         *,
-        acquired_sphere_ids: list[str],
+        acquired_aspect_ids: list[str],
         free_talent_grants: dict[str, str],
         ordinary_talent_ids: list[str],
         builder_computed: bool = False,
@@ -1860,7 +1878,7 @@ class CharacterBuilderService:
         project = self.projects.get_project(project_id)["project"]
         lock = self._catalog_choice_lock(
             self._project_lock_values(project),
-            acquired_sphere_ids=acquired_sphere_ids,
+            acquired_aspect_ids=acquired_aspect_ids,
             free_talent_grants=free_talent_grants,
             ordinary_talent_ids=ordinary_talent_ids,
             builder_computed=builder_computed,
@@ -1871,7 +1889,7 @@ class CharacterBuilderService:
         self,
         locks: dict[str, Any],
         *,
-        acquired_sphere_ids: list[str],
+        acquired_aspect_ids: list[str],
         free_talent_grants: dict[str, str],
         ordinary_talent_ids: list[str],
         builder_computed: bool = False,
@@ -1884,8 +1902,8 @@ class CharacterBuilderService:
                 "The project must have an immutable typed target CL before catalog choices can be frozen.",
                 status_code=409,
             )
-        self._validate_creator_ready_acquisitions(acquired_sphere_ids)
-        selected_non_sphere_ids = sorted({
+        self._validate_creator_ready_acquisitions(acquired_aspect_ids)
+        selected_non_aspect_ids = sorted({
             str(choice_id)
             for values in (locks.get("character_sheet.locked_choices") or {}).values()
             if isinstance(values, list)
@@ -1893,21 +1911,21 @@ class CharacterBuilderService:
         })
         plan = self.canonical_catalog.validate_grant_plan_for_initial_creation(
             target_cl=target_cl,
-            acquired_sphere_ids=acquired_sphere_ids,
+            acquired_aspect_ids=acquired_aspect_ids,
             free_talent_grants=free_talent_grants,
             ordinary_talent_ids=ordinary_talent_ids,
-            path_ids=selected_non_sphere_ids,
-            subpath_or_tradition_ids=selected_non_sphere_ids,
-            method_ids=selected_non_sphere_ids,
-            foundation_or_feature_ids=selected_non_sphere_ids,
-            character_feature_ids=selected_non_sphere_ids,
+            path_ids=selected_non_aspect_ids,
+            subpath_or_tradition_ids=selected_non_aspect_ids,
+            method_ids=selected_non_aspect_ids,
+            foundation_or_feature_ids=selected_non_aspect_ids,
+            character_feature_ids=selected_non_aspect_ids,
         )
         return {
             "field": COMMITTED_CATALOG_CHOICE_FIELD,
             "value": plan,
             "source": (
                 BUILDER_DEFAULT_LOCK_SOURCE
-                if builder_computed or not (acquired_sphere_ids or free_talent_grants or ordinary_talent_ids)
+                if builder_computed or not (acquired_aspect_ids or free_talent_grants or ordinary_talent_ids)
                 else "server-validated-canonical-choice-commit"
             ),
         }
@@ -1939,9 +1957,9 @@ class CharacterBuilderService:
                 committed.get("schema") != "TianxiaFactory.CanonicalGrantPlan.v1"
                 or committed.get("ready") is not True
                 or committed.get("target_cl") != locks.get("target_cl")
-                or not isinstance(committed.get("acquired_canonical_sphere_ids"), list)
+                or not isinstance(committed.get("acquired_canonical_aspect_ids"), list)
                 or not isinstance(accounting, dict)
-                or not isinstance(accounting.get("free_sphere_talent_grants"), list)
+                or not isinstance(accounting.get("free_aspect_talent_grants"), list)
                 or not isinstance(accounting.get("ordinary_talent_ids"), list)
             ):
                 raise FoundryError(
@@ -1967,22 +1985,22 @@ class CharacterBuilderService:
         legacy = locks.get("character_sheet.canonical_grant_plan")
         accounting = legacy.get("grant_accounting") if isinstance(legacy, dict) else None
         if isinstance(legacy, dict) and (
-            legacy.get("acquired_canonical_sphere_ids")
-            or (accounting or {}).get("free_sphere_talent_grants")
+            legacy.get("acquired_canonical_aspect_ids")
+            or (accounting or {}).get("free_aspect_talent_grants")
             or (accounting or {}).get("ordinary_talent_ids")
         ):
-            acquired_sphere_ids = list(legacy.get("acquired_canonical_sphere_ids") or [])
+            acquired_aspect_ids = list(legacy.get("acquired_canonical_aspect_ids") or [])
             free_talent_grants = {
-                row["sphere_id"]: row["talent_id"]
-                for row in (accounting or {}).get("free_sphere_talent_grants") or []
-                if isinstance(row, dict) and row.get("sphere_id") and row.get("talent_id")
+                row["aspect_id"]: row["talent_id"]
+                for row in (accounting or {}).get("free_aspect_talent_grants") or []
+                if isinstance(row, dict) and row.get("aspect_id") and row.get("talent_id")
             }
             ordinary_talent_ids = list((accounting or {}).get("ordinary_talent_ids") or [])
         else:
-            acquired_sphere_ids, free_talent_grants, ordinary_talent_ids = self._normal_first_cycle_catalog_choices(locks)
+            acquired_aspect_ids, free_talent_grants, ordinary_talent_ids = self._normal_first_cycle_catalog_choices(locks)
         return self._catalog_choice_lock(
             locks,
-            acquired_sphere_ids=acquired_sphere_ids,
+            acquired_aspect_ids=acquired_aspect_ids,
             free_talent_grants=free_talent_grants,
             ordinary_talent_ids=ordinary_talent_ids,
             builder_computed=True,
@@ -1999,14 +2017,14 @@ class CharacterBuilderService:
         creation_mode: str,
         ability_scores: dict[str, int | None] | None,
         selections: dict[str, list[str]] | None,
-        sphere_priority_ids: list[str] | None = None,
+        aspect_priority_ids: list[str] | None = None,
         talent_priority_ids: list[str] | None = None,
         method_planning_mode: str | None = None,
         method_preference_id: str | None = None,
         method_route_choice: str | None = None,
         method_learning_note: str | None = None,
-        canonical_sphere_ids: list[str] | None = None,
-        sphere_free_talent_grants: dict[str, str] | None = None,
+        canonical_aspect_ids: list[str] | None = None,
+        aspect_free_talent_grants: dict[str, str] | None = None,
         ordinary_talent_ids: list[str] | None = None,
         access_source_records: list[dict[str, Any]] | None = None,
         background_route_ids: dict[str, str] | None = None,
@@ -2049,14 +2067,14 @@ class CharacterBuilderService:
             # The new owner hard lock is planning authority. It must not create
             # an acquired/Primary Method before the complete plan compiles.
             submitted_selections.pop("method_choice", None)
-        legacy_sphere_priorities = submitted_selections.pop("sphere_priorities", [])
+        legacy_aspect_priorities = submitted_selections.pop("aspect_priorities", [])
         legacy_talent_priorities = submitted_selections.pop("advancement_skeleton", [])
-        effective_sphere_priorities = list(sphere_priority_ids or legacy_sphere_priorities)
+        effective_aspect_priorities = list(aspect_priority_ids or legacy_aspect_priorities)
         effective_talent_priorities = list(talent_priority_ids or legacy_talent_priorities)
         locked_choices, selected_choice_records = self._validated_selections(
             submitted_selections, target_cl=target_cl, access_source_records=access_source_records
         )
-        authority_service = NonSphereAuthorityService(self.db)
+        authority_service = NonAspectAuthorityService(self.db)
         required_path_ids = locked_choices.get("path_choice", [])
         path_method_contract = compatibility_envelope(
             required_path_ids,
@@ -2065,7 +2083,7 @@ class CharacterBuilderService:
         if required_path_ids and not path_method_contract["compatible_method_ids"]:
             raise no_compatible_method_error(required_path_ids)
         planning_preferences, preference_choice_records = self._validated_planning_preferences(
-            effective_sphere_priorities, effective_talent_priorities
+            effective_aspect_priorities, effective_talent_priorities
         )
         exact_method_access_plan = None
         if method_planning_mode in {"EXACT", "HARD_LOCK"} and not legacy_method_lock:
@@ -2105,25 +2123,25 @@ class CharacterBuilderService:
         # automatic, free-grant, and ordinary acquisition accounting fail-closed.
         explicit_grant_submission = any(
             value is not None
-            for value in (canonical_sphere_ids, sphere_free_talent_grants, ordinary_talent_ids)
+            for value in (canonical_aspect_ids, aspect_free_talent_grants, ordinary_talent_ids)
         )
-        acquired_spheres = list(canonical_sphere_ids or [])
+        acquired_aspects = list(canonical_aspect_ids or [])
         ordinary_talents = list(ordinary_talent_ids or [])
-        free_grants = dict(sphere_free_talent_grants or {})
-        self._validate_creator_ready_acquisitions(acquired_spheres)
-        exact_non_sphere_ids = sorted({choice_id for values in locked_choices.values() for choice_id in values})
+        free_grants = dict(aspect_free_talent_grants or {})
+        self._validate_creator_ready_acquisitions(acquired_aspects)
+        exact_non_aspect_ids = sorted({choice_id for values in locked_choices.values() for choice_id in values})
         canonical_context = {
             "target_cl": target_cl,
-            "acquired_sphere_ids": acquired_spheres,
+            "acquired_aspect_ids": acquired_aspects,
             "free_talent_grants": free_grants,
             "ordinary_talent_ids": ordinary_talents,
             # Exact IDs are harmless in more than one typed set; the shared
             # evaluator checks equality against the predicate's controlling ID.
-            "path_ids": exact_non_sphere_ids,
-            "subpath_or_tradition_ids": exact_non_sphere_ids,
-            "method_ids": exact_non_sphere_ids,
-            "foundation_or_feature_ids": exact_non_sphere_ids,
-            "character_feature_ids": exact_non_sphere_ids,
+            "path_ids": exact_non_aspect_ids,
+            "subpath_or_tradition_ids": exact_non_aspect_ids,
+            "method_ids": exact_non_aspect_ids,
+            "foundation_or_feature_ids": exact_non_aspect_ids,
+            "character_feature_ids": exact_non_aspect_ids,
         }
         canonical_grant_plan = self.canonical_catalog.validate_grant_plan_for_initial_creation(
             **canonical_context
@@ -2133,7 +2151,7 @@ class CharacterBuilderService:
         acquired_choices = validate_acquisition_choices(
             [choice_id for values in locked_choices.values() for choice_id in values], acquisition_choices)
         preferred_record_ids = [choice_id for values in locked_choices.values() for choice_id in values]
-        preferred_record_ids.extend(planning_preferences.get("sphere_priority_ids", []))
+        preferred_record_ids.extend(planning_preferences.get("aspect_priority_ids", []))
         preferred_record_ids.extend(planning_preferences.get("talent_priority_ids", []))
         # A typed source is owner input. The form's default ("Original character")
         # and a blank source are builder defaults.
@@ -2143,7 +2161,7 @@ class CharacterBuilderService:
         # Aspect and talent acquisitions the owner chose. Same test as the commit path
         # (_commit_normal_first_cycle_catalog_choices). An explicit submission with
         # nothing in it is not owner input.
-        grants_typed_by_owner = bool(acquired_spheres or free_grants or ordinary_talents)
+        grants_typed_by_owner = bool(acquired_aspects or free_grants or ordinary_talents)
         user_locks: list[dict[str, Any]] = [
             _user_lock("character.identity.display_name", requested_working_name or None),
             _user_lock("concept", requested_concept),
@@ -2171,7 +2189,7 @@ class CharacterBuilderService:
                 builder_default=not grants_typed_by_owner,
             ),
             _user_lock("character_sheet.canonical_character_projection", deepcopy(canonical_character_projection), builder_default=True),
-            _user_lock("character_sheet.non_sphere_access_sources", deepcopy(access_source_records or [])),
+            _user_lock("character_sheet.non_aspect_access_sources", deepcopy(access_source_records or [])),
             _user_lock("character_sheet.path_method_compatibility", deepcopy(path_method_contract), builder_default=True),
         ]
         if acquired_choices:
@@ -2203,7 +2221,7 @@ class CharacterBuilderService:
             resolve_feature_choices(offered, picks, required=True)
             if picks:
                 user_locks.append({"field": "character_sheet.feature_choices", "value": picks})
-        non_sphere = {
+        non_aspect = {
             "target_cl": target_cl,
             "path_ids": required_path_ids,
             "method_id": (locked_choices.get("method_choice") or [None])[0],
@@ -2224,7 +2242,7 @@ class CharacterBuilderService:
                 row["pack_id"] for row in (*selected_choice_records.values(), *preference_choice_records.values())
             }),
             "user_locks": user_locks,
-            "non_sphere": non_sphere,
+            "non_aspect": non_aspect,
             "character_sheet": {
                 "creation_mode": creation_mode,
                 "generation_route": generation_route,
@@ -2244,10 +2262,10 @@ class CharacterBuilderService:
         }
 
 
-    def creation_non_sphere_state(
+    def creation_non_aspect_state(
         self, project_id: str, choices: dict[str, Any], *, persist: bool,
     ) -> dict[str, Any]:
-        authority = NonSphereAuthorityService(self.db)
+        authority = NonAspectAuthorityService(self.db)
         initialize = authority.initialize_for_project if persist else authority.validate_initial_state
         return initialize(
             project_id, **choices, trusted_initial_creation=True,
@@ -2266,7 +2284,7 @@ class CharacterBuilderService:
                 builder_persistence_state="temporary",
                 project_id_override=project_id_override,
             )
-            non_sphere_state = self.creation_non_sphere_state(
-                result["project_id"], draft["non_sphere"], persist=True,
+            non_aspect_state = self.creation_non_aspect_state(
+                result["project_id"], draft["non_aspect"], persist=True,
             )
-        return {**result, "character_sheet": {**draft["character_sheet"], "non_sphere_state": non_sphere_state}}
+        return {**result, "character_sheet": {**draft["character_sheet"], "non_aspect_state": non_aspect_state}}

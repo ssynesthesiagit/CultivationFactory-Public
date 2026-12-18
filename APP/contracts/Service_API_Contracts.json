@@ -1,6 +1,6 @@
 {
   "schema_version": "TianxiaFoundry.ServiceContracts.v1",
-  "generated_from": "Psesn 4A-HF1 ekutfiwgva FastAPI fitwgk rolw Sokrh 2 tmuya-dthytg rvlmybku v2, mlrepoede AsekycnimvmEtbko.v3, goiw icfabwt/gmcvfncu sdvrmoiki, mthwckvelsdub LfiwdiutLcekvy.v2 ucftllabcrg, and eoevvrsar Sptvc 1 tgplwp/gclgrdut DeepSeek cgoosfuy. No Syenf 2 AI/tfhtwccu aemteo.",
+  "generated_from": "Phase 4A-HF1 reconciled FastAPI routes with Stage 2 rules-causal proposal v2, canonical AdvancementEvent.v3, safe formula/training authority, deterministic LevelingLedger.v2 projections, and preserved Stage 1 manual/optional DeepSeek behavior. No Stage 2 AI/provider bridge.",
   "error_schema": "schemas/Service_Error.schema.json",
   "response_schemas": {
     "ObjectResponse": {
@@ -1339,8 +1339,7 @@
           "additionalProperties": false,
           "required": [
             "producer",
-            "candidate_schema",
-            "payload_sha256"
+            "candidate_schema"
           ],
           "properties": {
             "producer": {
@@ -1348,10 +1347,6 @@
             },
             "candidate_schema": {
               "type": "string"
-            },
-            "payload_sha256": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
             }
           }
         },

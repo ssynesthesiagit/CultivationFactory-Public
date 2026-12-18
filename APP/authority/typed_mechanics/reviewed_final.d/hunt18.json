@@ -1,0 +1,48 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.beastmastery.defensive_teamwork_reaction": {
+   "text_sha256": "472907b3e4e4365c9991d55eb6b2d456f11709b2e9c8cf30a3faff17923c194a",
+   "range_scale": "subject_reach",
+   "subject_relation": "beast_ally_or_self",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "target",
+     "flat": 2,
+     "duration": "triggering_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:54"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null,
+    "trigger_events": [
+     {
+      "includes_self": true,
+      "kind": "ally_attacked",
+      "range_ft": 5
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

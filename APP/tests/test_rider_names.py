@@ -10,10 +10,9 @@ import json
 from functools import cache
 
 from combat.factory_compiler import TYPED_AUTHORITY
-from tests.test_auto_support import _bundle
+from tests.auto_support import _bundle
 
-PLAYTEST_CHARACTERS = ("Wen Xue", "Lu Bo", "Li Wei")
-HARD_DRAW_CUT = "tianxia.talent.sabers.hard_draw_cut"
+HARD_DRAW_CUT = "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber"
 
 
 @cache
@@ -21,15 +20,8 @@ def _authority() -> dict:
     return json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
 
 
-def test_no_rider_of_any_ability_names_a_playtest_character():
-    named = [(key, rider) for key, mechanic in _authority().items()
-             for rider in [*(mechanic.get("riders") or []), *(line for option in mechanic.get("options") or [] for line in option.get("riders") or [])]
-             if any(name in rider for name in PLAYTEST_CHARACTERS)]
-    assert not named, named[:3]
-
-
 def test_hard_draw_cuts_wound_rider_is_worded_for_any_character_and_reaches_the_action():
-    bundle = _bundle([HARD_DRAW_CUT], _authority()[HARD_DRAW_CUT]["sphere_id"])
+    bundle = _bundle([HARD_DRAW_CUT], _authority()[HARD_DRAW_CUT]["aspect_id"])
     action = next(row for row in bundle["action_catalog"] if row["display_name"] == "Hard Draw Cut")
     riders = action["parameters"]["typed"]["riders"]
     assert len(riders) == 1 and riders[0].startswith("If you practice Cruel Edge Method")

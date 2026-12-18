@@ -9,14 +9,13 @@ import json
 def install_display_rules(tmp_path, monkeypatch, rules):
     from combat import status_text
     from factory_authoring import record_display
-    from factory_authoring.player_rules import build_player_text
 
     data = tmp_path / "display"
     data.mkdir()
+    # record_display projects cards from rules_text.json at read time.
     for name, value in {
         "rules_text.json": rules,
-        "player_text.json": build_player_text(rules, {}),
-        "owner_text_edits.json": {"records": {}},
+
         "record_sections.json": {},
     }.items():
         (data / name).write_text(json.dumps(value))

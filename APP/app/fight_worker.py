@@ -46,17 +46,15 @@ def serve(match_id, path):
     from app.core import Database, Settings
     from canonical_catalog import CanonicalCatalogAuthorityService
     from combat import fight_stream
-    from combat.ext import load_plug_ins
     from combat.fight_host import IDLE_S
     from combat.gate5_service import CombatService
-    from non_sphere_authority import NonSphereAuthorityService
+    from non_aspect_authority import NonAspectAuthorityService
 
     settings = Settings(**{k: Path(v) if v is not None else None for k, v in config['paths'].items()})
-    load_plug_ins()
     db = Database(settings)
-    authority = NonSphereAuthorityService(db)
+    authority = NonAspectAuthorityService(db)
     catalog = CanonicalCatalogAuthorityService(settings.root_dir, evidence_resolver=authority.resolve_evidence)
-    catalog.sphere_display_names(())  # Authenticate and load the compiled CAT3 store.
+    catalog.aspect_display_names(())  # Authenticate and load the compiled CAT3 store.
     app = FastAPI(openapi_url=None)
     register_error_handlers(app, db)
     prefix = f'/api/tabletop/matches/{match_id}'

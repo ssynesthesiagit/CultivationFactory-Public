@@ -196,12 +196,12 @@ def create_direct_install_receipt(
         conn.execute(
             """INSERT INTO content_pack_record_membership(
                pack_hash,pack_id,pack_version,record_set_hash,payload_files_hash,install_receipt_hash,
-               record_id,record_hash,record_path,semantic_hash,record_json,created_at)
-               VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+               record_id,record_hash,record_path,semantic_hash,created_at)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 pack_hash, pack_id, version, record_set_hash, payload_files_hash, receipt["receipt_hash"],
                 row["record_id"], row["record_hash"], row["record_path"], row["semantic_hash"],
-                row["record_json"], created_at,
+                created_at,
             ),
         )
     return verify_pack_seal(conn, pack_id=pack_id, version=version, expected_pack_hash=pack_hash, integrity=integrity)
@@ -344,9 +344,13 @@ def verify_pack_seal(
     members = [
         dict(row)
         for row in conn.execute(
-            """SELECT record_id,record_hash,record_path,semantic_hash,record_json,
-                      record_set_hash,payload_files_hash,install_receipt_hash,pack_id,pack_version,pack_hash
-               FROM content_pack_record_membership WHERE pack_hash=? ORDER BY record_id,record_path""",
+            """SELECT m.record_id,m.record_hash,m.record_path,m.semantic_hash,
+                      (SELECT c.data_json FROM catalog_records c
+                        WHERE c.record_hash=m.record_hash AND c.pack_id=m.pack_id
+                          AND c.pack_version=m.pack_version AND c.record_id=m.record_id
+                        ORDER BY c.selected_authority DESC,c.row_id LIMIT 1) AS record_json,
+                      m.record_set_hash,m.payload_files_hash,m.install_receipt_hash,m.pack_id,m.pack_version,m.pack_hash
+               FROM content_pack_record_membership m WHERE m.pack_hash=? ORDER BY m.record_id,m.record_path""",
             (pack_hash,),
         )
     ]
@@ -396,6 +400,12 @@ def verify_pack_seal(
                 "semantic_hash": member["semantic_hash"],
             })
             continue
+        if member["record_json"] is None:
+            raise FoundryError(
+                "PACK_MEMBERSHIP_RECORD_INVALID",
+                "An immutable membership record has no catalog bytes.",
+                details={"record_id": member["record_id"]},
+            )
         try:
             record = json.loads(member["record_json"])
         except json.JSONDecodeError as exc:

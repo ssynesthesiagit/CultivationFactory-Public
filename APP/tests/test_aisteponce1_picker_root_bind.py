@@ -14,7 +14,7 @@ from tests.worker2_support import fixture
 
 
 def _air(tmp_path):  # area placement (typed area, CELL target)
-    return fixture(tmp_path, ['TAL_AIR_COURT_OF_THE_FOUR_WINDS'])
+    return fixture(tmp_path, ['tianxia.talent.air.court_of_the_four_winds_air_domain'])
 
 
 def _any_cell(tmp_path):  # any-cell placement (Gate4 _any_cell_candidates)
@@ -58,30 +58,34 @@ def test_every_picker_root_binds_through_its_source(tmp_path, monkeypatch, make,
 
 def test_a_remote_origin_root_binds_cold_and_commits_through_the_table(tmp_path):
     """Shockwave from a Pressure Anchor: the root's identity is hashed inside the anchor's origin scope, so the source
-    walk that binds it must enter the same scope (gate2_engine._origin_scopes) or the choice is refused as stale."""
-    from combat.ext.needle import cell_id
+    walk that binds it must enter the same scope (gate2_engine._origin_scopes) or the choice is refused as stale.
+    The anchor is the live typed Set Anchor on a willing creature (SETANCHOR1 creature half; Shockwave's
+    origin_choice row offers that marked creature as its burst origin). The old square anchor lived in the
+    stripped Force add-on; placing an anchor on a 5-ft square remains the recorded NEEDS-SYSTEM rider."""
+    from combat.needle import cell_id
     from combat.gate2_runtime_models import Position
     from combat.placement_menu import CHOICE
-    from tests.worker2_support import OWNER, ROOT, CombatService, fixture, prompt_turn, reload, settle
+    from tests.worker2_support import ALLY, OWNER, ROOT, CombatService, fixture, prompt_turn, reload, settle
 
-    combat, table, mid = fixture(tmp_path, ['TAL_FORCE_SHOCKWAVE'])
-    anchor = Position(x=6, y=5)
-    set_anchor = next(c for c in combat._legal_candidates(combat._load_session(mid)) if c.display_name == 'Set Anchor — choose a square')
-    settle(table, mid, set_anchor.candidate_id, picks={CHOICE: cell_id(anchor, include_altitude=True)})
+    combat, table, mid = fixture(tmp_path, ['tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp'])
+    aim = Position(x=6, y=5)  # empty square beside the foe, inside the burst from the ally's square
+    set_anchor = next(c for c in combat._legal_candidates(combat._load_session(mid))
+                      if c.display_name == 'Set Anchor' and c.target_ids == (ALLY,))
+    settle(table, mid, set_anchor.candidate_id)
     settle(table, mid, table.state(mid)['menu']['end_turn'])
     prompt_turn(table, mid, OWNER)
 
     with query():
         menu = combat._load_session(mid).engine.legal_candidates()
-    remote = [c for c in menu if c.metadata.get('placement_picker') and (c.metadata.get('effect_origin') or {}).get('id') == 'force:6,5,0']
+    remote = [c for c in menu if c.metadata.get('placement_picker') and (c.metadata.get('effect_origin') or {}).get('id') == ALLY]
     assert len(remote) == 1 and 'Shockwave' in remote[0].display_name
     cold = CombatService(ROOT, tmp_path)._load_session(mid).engine
     assert [_row(c) for c in cold.candidates_for_intent(intent_for(remote[0]))] == [_row(remote[0])]
 
     before = len(reload(tmp_path, mid).events)
-    settle(table, mid, remote[0].candidate_id, picks={CHOICE: cell_id(anchor, include_altitude=True)})
+    settle(table, mid, remote[0].candidate_id, picks={CHOICE: cell_id(aim, include_altitude=True)})
     engine = reload(tmp_path, mid)
     assert engine.state.actors[OWNER].action_available is False
     new = engine.events[before:]
-    assert any((e.payload.get('effect_origin') or {}).get('id') == 'force:6,5,0' and 'Shockwave' in str(e.payload.get('log')) for e in new)
+    assert any((e.payload.get('effect_origin') or {}).get('id') == ALLY and 'Shockwave' in str(e.payload.get('log')) for e in new)
     assert any(e.event_type == 'SAVE_ROLLED' for e in new), 'the Shockwave must resolve from the anchor'

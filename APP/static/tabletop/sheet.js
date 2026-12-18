@@ -159,8 +159,7 @@ function presetError(key, error) {
   toast("error", `${control?.getAttribute("aria-label") || "Preset"} not saved`, `The previous choice was restored. ${error.message}`, 5200);
 }
 
-// A saved setting changes only its own row (owner 2026-10-20: "clicking on the no action options on the character
-// sheet still reloads the whole list, is this on purpose?" -- it was not). Sync the rows the server says changed,
+// A saved setting changes only its own row. Sync the rows the server says changed,
 // in place: the list, scroll, open sections, search and the active tab/filter all stay exactly as they were. A
 // refused save never reaches this branch; PresetQueue restores the old control and shows the existing toast.
 function presetPending(scope, pending, response, error) {
@@ -249,8 +248,8 @@ function featureInfo(id) {
   const raw = String(id || "");
   if (/^TAL_/i.test(raw)) {
     const parts = raw.slice(4).split("_");
-    const sphere = parts.length > 1 ? parts.shift() : "";
-    return { name: titleCase(parts), source: sphere ? `${titleCase([sphere])} talent` : "Talent" };
+    const aspect = parts.length > 1 ? parts.shift() : "";
+    return { name: titleCase(parts), source: aspect ? `${titleCase([aspect])} talent` : "Talent" };
   }
   if (raw.includes(".") && !raw.includes(" ")) {
     const segs = raw.split(".");
@@ -721,7 +720,7 @@ function actionRow(b) {
   else if (b.augment) sub.push(" · turn on or off · any number");
   else if (target) sub.push(` · ${targetLabel(target)}`);
   const gm = Number(d.gm_riders) || 0;
-  // A choice made by an optional modifier (owner 2026-09-25): "Water Lash + Water Whip" sits under Water Lash.
+  // A choice made by an optional modifier: "Water Lash + Water Whip" sits under Water Lash.
   const mod = b.variant_of ? b.modifier || {} : null;
   if (mod?.precondition) sub.push(` · only ${mod.precondition.replace(/^if /i, "if ")}`);
   const extraRules = mod ? additionalRuleText(describe(b), mod.description) : "";
@@ -924,8 +923,7 @@ function attackSectionNodes(items) {
   return nodes;
 }
 
-// Hover text (owner 2026-09-25): "when you hover over an action it should show the description of
-// that action so the player can know what they are doing."  Rules text comes from the library.
+// Hover text shows the description of an action, so the player can know what they are doing.  Rules text comes from the library.
 function indexLibraryText(lib) {
   state.textByButton = new Map();
   state.textByName = new Map();
@@ -938,7 +936,7 @@ function indexLibraryText(lib) {
     if (item.id) state.libraryById.set(String(item.id), {name: item.name, text, hover: item.hover});
   };
   for (const g of lib?.groups || []) {
-    for (const s of g.spheres || []) { visit(s); (s.entries || []).forEach(visit); }
+    for (const s of g.aspects || []) { visit(s); (s.entries || []).forEach(visit); }
     (g.entries || []).forEach(visit);
   }
 }
@@ -1009,10 +1007,9 @@ function actionGroupSection(g, items) {
     const most = Math.max(0, ...items.map((b) => Number(b.detail?.attacks) || 0));
     if (most > 1) note = `Attacks per Action: ${most}`;
   }
-  // Every reaction the character has sits here, next to the clickable ones (owner 2026-09-30: "nothing is being listed
-  // under reactions" -- Opportunity Attack alone hid Flowing Response, Stamina Guard and the rest).
+  // Every reaction the character has sits here, next to the clickable ones (Opportunity Attack alone hid Flowing Response, Stamina Guard and the rest).
   const shownNames = new Set(items.map((b) => norm(b.label)));
-  // An ability's option pickers sit indented under it (owner 2026-10-12: "Blossom: Medicinal Blossom (1 CP)" listed as its own row).
+  // An ability's option pickers sit indented under it.
   // Owner-approved (ATTACKLIST1): the attacks list is grouped by weapon (attack-groups.js), not one flat row per copy
   // and per mode. Every other section keeps its rows and its indented choices.
   const rows = g.key === "attacks"
@@ -1467,7 +1464,7 @@ function renderLibrary() {
   const lib = state.sheet.library || { groups: [] };
   const query = norm(state.libQuery);
   const groupsHost = $("lib-groups");
-  const count = (group) => (group.spheres ? group.spheres.reduce((n, sp) => n + sp.entries.length, 0) : group.entries.length);
+  const count = (group) => (group.aspects ? group.aspects.reduce((n, sp) => n + sp.entries.length, 0) : group.entries.length);
   groupsHost.replaceChildren(
     h("button", { type: "button", class: "filter", "aria-pressed": state.libGroup === "all" ? "true" : "false", "data-lib-group": "all" }, "All"),
     ...lib.groups.map((g) => h("button", { type: "button", class: "filter", "aria-pressed": state.libGroup === g.key ? "true" : "false", "data-lib-group": g.key },
@@ -1478,18 +1475,18 @@ function renderLibrary() {
   const sections = [];
   for (const group of lib.groups) {
     if (state.libGroup !== "all" && state.libGroup !== group.key) continue;
-    if (group.spheres) {
-      for (const sphere of group.spheres) {
-        const items = sphere.entries.filter((item) => libStatusOk(item) && libMatches(item, query));
-        const sphereHit = query && norm(`${sphere.name} ${sphere.text}`).includes(query);
-        if (!items.length && !sphereHit) continue;
+    if (group.aspects) {
+      for (const aspect of group.aspects) {
+        const items = aspect.entries.filter((item) => libStatusOk(item) && libMatches(item, query));
+        const aspectHit = query && norm(`${aspect.name} ${aspect.text}`).includes(query);
+        if (!items.length && !aspectHit) continue;
         shown += items.length;
-        const aboutOpen = state.libOpen.has(`sphere:${sphere.id}`);
-        sections.push(h("section", { class: "lib-group lib-sphere", "aria-label": `${sphere.name} Aspect` },
-          h("h3", { class: "agroup-title" }, `${sphere.name}${sphere.id ? " Aspect" : ""}`, h("span", { class: "count" }, items.length),
-            sphere.text ? h("button", { type: "button", class: "lib-about", "data-lib-toggle": `sphere:${sphere.id}`, "aria-expanded": aboutOpen ? "true" : "false" },
+        const aboutOpen = state.libOpen.has(`aspect:${aspect.id}`);
+        sections.push(h("section", { class: "lib-group lib-aspect", "aria-label": `${aspect.name} Aspect` },
+          h("h3", { class: "agroup-title" }, `${aspect.name}${aspect.id ? " Aspect" : ""}`, h("span", { class: "count" }, items.length),
+            aspect.text ? h("button", { type: "button", class: "lib-about", "data-lib-toggle": `aspect:${aspect.id}`, "aria-expanded": aboutOpen ? "true" : "false" },
               aboutOpen ? "Hide Aspect rules" : "About this Aspect") : null),
-          aboutOpen ? h("div", { class: "lib-card is-open lib-sphere-about" }, rulesText(sphere.text, query)) : null,
+          aboutOpen ? h("div", { class: "lib-card is-open lib-aspect-about" }, rulesText(aspect.text, query)) : null,
           !items.length && !aboutOpen ? h("p", { class: "lib-snippet" }, "Found in this Aspect's own rules — open “About this Aspect”.") : null,
           h("div", { class: "lib-cards" }, items.map((item) => libCard(item, query)))));
       }
@@ -1630,8 +1627,7 @@ function applyLegal() {
 
 const unavailableReason = (id) => String((state.unavailable || {})[id] || "");
 
-// A row the server refuses keeps its own rules card and adds the server's reason, so a greyed row says why
-// (owner 2026-10-20: "those shouldnt be clickable if i dont have any actions").
+// A row the server refuses keeps its own rules card and adds the server's reason, so a greyed row says why.
 const baseTipCards = new WeakMap();
 function explainUnavailable(el, reason) {
   if (!reason) {
@@ -2434,7 +2430,7 @@ async function showPicker(message) {
   $("char-name").textContent = "No character";
   $("link-pill").hidden = true;
   $("edit-buttons").hidden = true;
-  // The list can take a few seconds on a busy server, so say so until it arrives (owner 2026-10-18: "i cant get to the other characters").
+  // The list can take a few seconds on a busy server, so say so until it arrives.
   const loading = h("p", { class: "muted", role: "status", "aria-live": "polite" }, "Loading characters…");
   card.append(loading);
   let list;

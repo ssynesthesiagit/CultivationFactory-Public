@@ -11,17 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.record_impact_pytest import install as _install_record_impact
-
-_install_record_impact()
-pytest_plugins = ("tools.record_impact_pytest",)
-
 from tests.queue_guard import require_test_queue
 
 
 def pytest_configure(config):
     # Also covers batch runners that call pytest.main() in-process.
     require_test_queue()
+    config.addinivalue_line("markers", "slow: over 30 s a file; the pipe's nightly runs it, batches skip it (R3c)")
 
 
 # Safety (owner 2026-10-13, EMBEDMENU incident): a test run that called the
@@ -113,9 +109,9 @@ def pytest_runtest_setup(item):
     item.module.CAT = catalog_root
     item.module.DATA = data_root
 
-from app.core import Database, Settings, sha256_file
+from app.core import Database, Settings
 from vendor_adapter.service import FactoryAdapter
-from tests.r4v_harness import EXPECTED_FACTORY_SHA256, provision_external_test_key
+from tests.r4v_harness import provision_external_test_key
 
 _ORIGINAL_SETTINGS_FROM_ENV = Settings.from_env
 
@@ -130,24 +126,12 @@ Settings.from_env = staticmethod(_r4v_settings_from_env)
 
 
 @pytest.fixture(scope="session")
-def factory_zip() -> Path:
-    value = os.environ.get("TIANXIA_TEST_FACTORY_ZIP") or os.environ.get("TIANXIA_FACTORY_ZIP")
-    path = Path(value).resolve() if value else (ROOT / "BundledContent" / "Tianxia_Factory_HF05ZVK_R1H_Phase2I_HF2.zip").resolve()
-    assert path.is_file(), "The pinned Factory archive is missing from BundledContent and no trusted override was supplied."
-    actual = sha256_file(path)
-    assert actual == EXPECTED_FACTORY_SHA256, (
-        f"R4V_FACTORY_HASH_MISMATCH expected={EXPECTED_FACTORY_SHA256} actual={actual}"
-    )
-    return path
-
-
-@pytest.fixture(scope="session")
-def factory_environment(tmp_path_factory, factory_zip):
+def factory_environment(tmp_path_factory):
     data = tmp_path_factory.mktemp("vendor_session")
     settings = Settings.from_env(ROOT, data)
     db = Database(settings); db.migrate()
     adapter = FactoryAdapter(db)
-    config = adapter.configure(factory_zip)
+    config = adapter.configure()
     return {"settings": settings, "db": db, "adapter": adapter, "root": Path(config["factory_root"])}
 
 

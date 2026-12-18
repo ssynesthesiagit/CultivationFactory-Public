@@ -43,8 +43,8 @@ def _sheet(kit=None, *, dex=16, strength=16, base_ac=14, value=None, speed=30, h
            "ability_scores_and_statistics": stats,
            "path_and_subpath": {"path_feature_record_ids": list(mids)},
            "equipment": [{"starting_kit": kit or {"items": []}}],
-           "spheres_and_talents": {"sphere_record_ids": [], "learned_talent_record_ids": [],
-                                   "automatic_sphere_component_record_ids": []}}
+           "aspects_and_talents": {"aspect_record_ids": [], "learned_talent_record_ids": [],
+                                   "automatic_aspect_component_record_ids": []}}
     return out
 
 

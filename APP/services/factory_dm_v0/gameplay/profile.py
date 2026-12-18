@@ -1,19 +1,10 @@
-"""Pinned first-delivery rules. Text is data; only registered handlers execute."""
+"""Gameplay data profile. Text is data; only registered handlers execute."""
 from copy import deepcopy
 from functools import lru_cache
 from hashlib import sha256
 import json
-from pathlib import Path
 
 from .models import require
-from .trusted_producer import (
-    AUTHORITY_PACK_PATH,
-    AUTHORITY_PACK_SHA256,
-    LEVEL0_EXPORTER_SOURCE_SHA256,
-    PORTABLE_AUDIT_SOURCE_SHA256,
-    PRODUCER_SOURCE_MANIFEST,
-    _manifest_digest as producer_manifest_digest,
-)
 
 
 def digest(value):
@@ -39,46 +30,17 @@ SOURCES = {
                       "hash_kind": "retrieved_html", "retrieved": "2026-09-08"},
 }
 
-# The adapter consumes the producer's sealed-package audit result and verifies
-# the bytes again before deriving gameplay state.  This identity is a declared
-# external dependency, not a runtime import of the private creator checkout.
 ADMISSION_DEPENDENCIES = {
     "portable_character_audit": {
         "id": "PortableCharacterPackageService.audit",
         "schema": "TianxiaFoundry.PortableCharacterPackage.v1",
-        "source_path": "APP/portable_character/service.py",
-        "source_sha256": PORTABLE_AUDIT_SOURCE_SHA256,
         "contract": "ZIP safety, CRC, exact SHA256SUMS member bytes, nested project identity, choice snapshot and GM model schema",
     },
     "mortal_level0_exporter": {
         "id": "TianxiaFoundry.MortalLevel0PackageService",
         "schema": "TianxiaFoundry.MortalLevel0Export.v1",
-        "source_path": "APP/portable_character/level0.py",
-        "source_sha256": LEVEL0_EXPORTER_SOURCE_SHA256,
         "contract": "Published Background/Origin records, six abilities, 6+CON HP, one d6, hidden zero Paths, empty resources, complete portable package",
     },
-    "portable_producer_closure": {
-        "schema": "factory-gameplay.portable-producer-source-manifest.v1",
-        "source_manifest": PRODUCER_SOURCE_MANIFEST,
-        "source_manifest_sha256": producer_manifest_digest(PRODUCER_SOURCE_MANIFEST),
-        "authority_pack": {
-            "path": f"APP/{AUTHORITY_PACK_PATH}",
-            "sha256": AUTHORITY_PACK_SHA256,
-        },
-        "loader": "fresh-isolated-python-worker",
-        "contract": "Every executable APP module imported by the producer audit/export route is hash-bound; the expected authority-pack digest is fixed in the trusted bridge; a fresh worker reruns the mortal validators and exporter and compares the complete derived authority before admission.",
-    },
-}
-
-# This profile keeps the historical gameplay id for compatibility while making
-# the current creator/exporter binding explicit and versioned.  A new opening
-# campaign always records this binding in its profile digest.
-CURRENT_PRODUCER_PROFILE = {
-    "id": "factory-current-creator-level0",
-    "version": 1,
-    "source_manifest_sha256": producer_manifest_digest(PRODUCER_SOURCE_MANIFEST),
-    "portable_audit_source_sha256": PORTABLE_AUDIT_SOURCE_SHA256,
-    "level0_exporter_source_sha256": LEVEL0_EXPORTER_SOURCE_SHA256,
 }
 
 # Reuse the RAW registry vocabulary without importing its unrelated creation
@@ -163,27 +125,11 @@ COMMAND_RULES = {
     "damage": ["short_rest", "long_rest"],
 }
 
-# Stable labels identify the complete gameplay handler dependency surface.
-# The gameplay modules live beside this file; engine.py is the package
-# controller that owns gameplay request validation, commit, persistence and
-# replay. Paths are resolved from this module, while labels are persisted in
-# the profile so the binding remains independent of the checkout location.
-HANDLER_SOURCE_PATHS = (
-    ("gameplay/models.py", Path(__file__).with_name("models.py")),
-    ("gameplay/rules.py", Path(__file__).with_name("rules.py")),
-    ("gameplay/integration.py", Path(__file__).with_name("integration.py")),
-    ("gameplay/profile.py", Path(__file__).with_name("profile.py")),
-    ("gameplay/character_adapter.py", Path(__file__).with_name("character_adapter.py")),
-    ("gameplay/trusted_producer.py", Path(__file__).with_name("trusted_producer.py")),
-    ("engine.py", Path(__file__).parents[1] / "engine.py"),
-)
-
 
 @lru_cache(maxsize=1)
 def _manifest():
     value = {
         "id": "factory-dm-gameplay-2024", "version": 9, "sources": SOURCES,
-        "producer_profile": deepcopy(CURRENT_PRODUCER_PROFILE),
         "admission_dependencies": ADMISSION_DEPENDENCIES,
         "admission": {
             "schema": "factory-gameplay-level0-admission-v2",
@@ -208,10 +154,6 @@ def _manifest():
         "unsupported": ["source_blocked_stat_reduction",
                         "CP_zero_consequences", "concentration", "immunities", "periodic_damage",
                         "item_charges", "advancement", "general_creator_level0_route", "combat"],
-        "handler_sources": {
-            name: sha256(path.read_bytes()).hexdigest()
-            for name, path in HANDLER_SOURCE_PATHS
-        },
     }
     return {**value, "digest": digest(value)}
 
@@ -225,96 +167,8 @@ def identity():
     return {key: p[key] for key in ("id", "version", "digest")}
 
 
-# The one retained v9 profile whose source binding predates the current creator
-# refresh.  This immutable compatibility record is checked by the complete
-# profile digest and never synthesized from current source hashes, so a source
-# refresh cannot silently rewrite an existing save.
-RELEASED_CURRENT_PROFILE_V9_MANIFEST_DIGEST = "4443c6f6c8bac9d0e7884e576483d42cab322a7e79aa224ba6cdd52b828676f4"
-RELEASED_CURRENT_PROFILE_V9_IDENTITY = {
-    "id": "factory-dm-gameplay-2024",
-    "version": 9,
-    "digest": "66cc3be52b152f27637970b272d104e2afe4281ec73314bf137828a0768e9070",
-}
-PREVIOUS_PROFILE_V9_MANIFEST_DIGEST = "a4bc1a3bedc6f6f93d7c1c50b4b345fea3c50fdca22e207bf849399a77966ac7"
-PREVIOUS_PROFILE_V9_IDENTITY = {
-    "id": "factory-dm-gameplay-2024",
-    "version": 9,
-    "digest": "bf3d0b9beb349da392097e8fdf8810ad11e7cdb2d9d379d0480c7c2989b15a15",
-}
-PREVIOUS_CREATOR_PROFILE_V9_MANIFEST_DIGEST = "2688ba7b33210ae7e4c148dfb397020fe651a2325c95ffdc6a2219a02e0359a8"
-PREVIOUS_CREATOR_PROFILE_V9_IDENTITY = {
-    "id": "factory-dm-gameplay-2024",
-    "version": 9,
-    "digest": "d327c865b7d5b7390d115011912c73ada3050087ee06294d9525024f596bdad0",
-}
-LEGACY_PROFILE_V9_MANIFEST_DIGEST = "fc53639bb903e79d443b3657bd012fb0a6e8b9986a3300b74041d5ee7d954658"
-LEGACY_PROFILE_V9_IDENTITY = {
-    "id": "factory-dm-gameplay-2024",
-    "version": 9,
-    "digest": "ff59e53c6918f912c4250f725d116a9f3dbec33968951e3d34cc0a8cec535805",
-}
-
-
-def profile_identity_is_compatible(value):
-    """Return whether a command identity belongs to the current v9 lineage."""
-
-    return value in (
-        identity(),
-        RELEASED_CURRENT_PROFILE_V9_IDENTITY,
-        PREVIOUS_CREATOR_PROFILE_V9_IDENTITY,
-        PREVIOUS_PROFILE_V9_IDENTITY,
-        LEGACY_PROFILE_V9_IDENTITY,
-    )
-
-
-def _is_previous_creator_profile_v9(value):
-    return (
-        isinstance(value, dict)
-        and value.get("id") == PREVIOUS_CREATOR_PROFILE_V9_IDENTITY["id"]
-        and value.get("version") == PREVIOUS_CREATOR_PROFILE_V9_IDENTITY["version"]
-        and value.get("digest") == PREVIOUS_CREATOR_PROFILE_V9_IDENTITY["digest"]
-        and digest(value) == PREVIOUS_CREATOR_PROFILE_V9_MANIFEST_DIGEST
-    )
-
-
-def _is_released_current_profile_v9(value):
-    return (
-        isinstance(value, dict)
-        and value.get("id") == RELEASED_CURRENT_PROFILE_V9_IDENTITY["id"]
-        and value.get("version") == RELEASED_CURRENT_PROFILE_V9_IDENTITY["version"]
-        and value.get("digest") == RELEASED_CURRENT_PROFILE_V9_IDENTITY["digest"]
-        and digest(value) == RELEASED_CURRENT_PROFILE_V9_MANIFEST_DIGEST
-    )
-
-
-def _is_previous_profile_v9(value):
-    return (
-        isinstance(value, dict)
-        and value.get("id") == PREVIOUS_PROFILE_V9_IDENTITY["id"]
-        and value.get("version") == PREVIOUS_PROFILE_V9_IDENTITY["version"]
-        and value.get("digest") == PREVIOUS_PROFILE_V9_IDENTITY["digest"]
-        and digest(value) == PREVIOUS_PROFILE_V9_MANIFEST_DIGEST
-    )
-
-
-def _is_legacy_profile_v9(value):
-    return (
-        isinstance(value, dict)
-        and value.get("id") == LEGACY_PROFILE_V9_IDENTITY["id"]
-        and value.get("version") == LEGACY_PROFILE_V9_IDENTITY["version"]
-        and digest(value) == LEGACY_PROFILE_V9_MANIFEST_DIGEST
-    )
-
-
 def validate_profile(value):
-    require(
-        digest(value) == digest(_manifest())
-        or _is_released_current_profile_v9(value)
-        or _is_previous_creator_profile_v9(value)
-        or _is_previous_profile_v9(value)
-        or _is_legacy_profile_v9(value),
-        "PROFILE_OR_HANDLER_MISMATCH",
-    )
+    require(digest(value) == digest(_manifest()), "PROFILE_OR_HANDLER_MISMATCH")
 
 
 def rule_refs(command):

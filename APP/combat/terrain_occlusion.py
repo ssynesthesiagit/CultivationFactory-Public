@@ -381,3 +381,14 @@ def sight_geometry(grid):
     return {'volumes': volumes, 'lines': [row for row in getattr(grid, 'sight_line_sources', []) if row['segments']], 'roofs': [
         {'x': x, 'y': y, 'top_ft': top}
         for (x, y), top in sorted(getattr(grid, 'roof_tops', {}).items())]}
+
+
+def record_terrain_occlusion(engine):
+    bind_roofs(engine.grid, getattr(engine, 'battlefield_document', None) or {})
+    # Default maps with no thin geometry keep identical stock history bytes.
+    if not engine.grid.centerline_cells:
+        return
+    for event in engine.events:
+        if event.event_type == 'MATCH_CREATED':
+            event.payload['terrain_occlusion_policy'] = CROSS_POLICY
+            return

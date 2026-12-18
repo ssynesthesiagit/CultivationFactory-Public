@@ -1,5 +1,6 @@
 """Offline choices contract and real table commits; no inference or browsers."""
 from copy import deepcopy
+import hashlib
 import json
 
 import pytest
@@ -12,7 +13,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT
 from tests.test_agent_seats import runner_for, raw_state
 from tests.test_hunt5_player_choices import fixture, PLAYER, FOE
-from tests.test_seat_compact import large_fight
+from tests.seat_compact_support import large_fight
 
 
 def configure(runner, profile="choices"):
@@ -223,6 +224,12 @@ def test_ranked_staged_plans_execute_across_pages_and_reload(tmp_path, monkeypat
     monkeypatch.setattr(runner, "_builtin", rank)
     runner.set_seat(mid, PLAYER, "MODEL", "fake")
     assert runner.drive(mid, max_steps=2) == 2
+    if steps[1] == "Gather Current":
+        # Lazy area placement is a separate model decision before the action commits.
+        assert raw_state(runner, mid)["pending_action"]["reaction"]["context"]["reaction_source_id"] == "choice:placement_menu.square"
+        assert runner.drive(mid, max_steps=1) == 1
+        reaction = next(row for row in runner.decisions(mid) if row["kind"] == "REACTION")
+        assert not reaction["fallback"], reaction
     row = next(row for row in runner.decisions(mid) if row["kind"] == "TURN")
     assert not row["fallback"], row
     assert [option["action"].split(":", 1)[0] for option in row["chosen_menu"]] == [*steps, "End turn"]
@@ -383,7 +390,7 @@ def test_reaction_options_include_builtin_pass_and_mandatory_constraints():
     assert all(o[0]["selection"] == "USE" for o in reaction_options(legal, builtin))
 
 
-@pytest.mark.parametrize("mechanic", ["AIR_BASE_GATHER_CURRENT", "TAL_FENCING_FOOTWORK"])
+@pytest.mark.parametrize("mechanic", ["AIR_BASE_GATHER_CURRENT"])
 def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
     combat, table, mid, *_ = fixture(tmp_path, mechanic)
     combat.controller = LocalDeterministicController()
@@ -416,8 +423,25 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
 
 @pytest.mark.parametrize("automatic", [False, True])
 @pytest.mark.parametrize("repair", [False, True])
-def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
-    combat, table, mid, cid, _ = fixture(tmp_path, "TAL_FENCING_FOOTWORK")
+def test_real_opponent_turn_reaction_commit_reload(tmp_path, monkeypatch, automatic, repair):
+    # Public exports scramble the printed trigger. Supply its attack event as a
+    # test-local reading, retaining the actual reaction effects and table path.
+    from combat import factory_compiler, reaction_triggers
+    mechanic_id = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    mechanic = json.loads(factory_compiler.TYPED_AUTHORITY.read_text())["mechanics"][mechanic_id]
+    trigger = mechanic["activation"]["trigger"]
+    rows = reaction_triggers.READINGS_PATH.read_text(encoding="utf-8")
+    reading = {"mechanic_id": mechanic_id,
+               "text_sha256": hashlib.sha256(trigger.encode("utf-8")).hexdigest(),
+               "events": [{"kind": "attacked", "melee_only": True, "requires_sight": True}]}
+    path = tmp_path / "trigger-readings.jsonl"
+    path.write_text(rows + "\n" + json.dumps(reading) + "\n", encoding="utf-8")
+    monkeypatch.setattr(reaction_triggers, "READINGS_PATH", path)
+    monkeypatch.setattr(reaction_triggers, "_READINGS", {})
+    # A typed Ask-me reaction on the opponent's attack (Flowing Response, asked at
+    # ATTACK_DECLARED). Footwork's off-turn prompt lived in the stripped
+    # needle_footwork add-on; its typed record is passive with no trigger.
+    combat, table, mid, cid, _ = fixture(tmp_path, mechanic_id, melee_attack=True)
     prompts = []
     def model(config, prompt, png):
         prompts.append(prompt)
@@ -434,7 +458,7 @@ def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
     assert len(prompts) == 1 + repair
     # The reaction may move the fighter; assert the observation supplied to
     # the model before executing its response, using the fixture's positions.
-    assert all("Reaction" in p and "Footwork" in p and "HP:" in p and "Situation:" in p for p in prompts)
+    assert all("Reaction" in p and mechanic["name"] in p and "HP:" in p and "Situation:" in p for p in prompts)
     assert all("(3,6)" in p and "(4,6)" in p and "Threat:" in p for p in prompts)
     assert not runner.decisions(mid)[0]["fallback"]
     saved = CombatService(ROOT, tmp_path)._load_session(mid)

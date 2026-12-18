@@ -34,7 +34,7 @@ class DefinitionKind(StrEnum):
     PATH = "PATH"
     SUBPATH = "SUBPATH"
     FOUNDATION = "FOUNDATION"
-    SPHERE = "SPHERE"
+    ASPECT = "ASPECT"
     TALENT = "TALENT"
     ITEM = "ITEM"
     CREATURE = "CREATURE"
@@ -133,7 +133,7 @@ class MechanicalDefinition(StrictModel):
         DefinitionKind.PATH,
         DefinitionKind.SUBPATH,
         DefinitionKind.FOUNDATION,
-        DefinitionKind.SPHERE,
+        DefinitionKind.ASPECT,
         DefinitionKind.TALENT,
         DefinitionKind.ITEM,
         DefinitionKind.CREATURE,
@@ -241,7 +241,7 @@ class CharacterSourceMappingDefinition(StrictModel):
     item_ids: tuple[str, ...] = ()
     subpath_ids: tuple[str, ...] = ()
     foundation_ids: tuple[str, ...] = ()
-    sphere_ids: tuple[str, ...] = ()
+    aspect_ids: tuple[str, ...] = ()
     talent_ids: tuple[str, ...] = ()
     companion_ids: tuple[str, ...] = ()
     doctrine_source: DoctrineSource
@@ -256,7 +256,7 @@ class CharacterSourceMappingDefinition(StrictModel):
             raise ValueError("mapping stable_id must be character_mapping:<character_id>")
         for field_name in (
             "resource_ids", "action_ids", "reaction_ids", "passive_ids", "condition_immunity_ids",
-            "item_ids", "subpath_ids", "foundation_ids", "sphere_ids", "talent_ids", "companion_ids",
+            "item_ids", "subpath_ids", "foundation_ids", "aspect_ids", "talent_ids", "companion_ids",
         ):
             values = getattr(self, field_name)
             if tuple(sorted(values)) != values or len(set(values)) != len(values):
@@ -270,7 +270,7 @@ class CharacterSourceMappingDefinition(StrictModel):
         values = {self.primary_path_id}
         for field_name in (
             "resource_ids", "action_ids", "reaction_ids", "passive_ids", "condition_immunity_ids",
-            "item_ids", "subpath_ids", "foundation_ids", "sphere_ids", "talent_ids", "companion_ids",
+            "item_ids", "subpath_ids", "foundation_ids", "aspect_ids", "talent_ids", "companion_ids",
         ):
             values.update(getattr(self, field_name))
         return values
@@ -454,7 +454,7 @@ class CombatRuntimeProjectionCore(StrictModel):
     path_effects: tuple[dict[str, Any], ...]
     subpath_effects: tuple[dict[str, Any], ...]
     foundation_effects: tuple[dict[str, Any], ...]
-    spheres: tuple[dict[str, Any], ...]
+    aspects: tuple[dict[str, Any], ...]
     talents: tuple[dict[str, Any], ...]
     companions: tuple[dict[str, Any], ...]
     doctrine_source: DoctrineSource

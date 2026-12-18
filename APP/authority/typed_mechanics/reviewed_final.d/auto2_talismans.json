@@ -1,0 +1,24 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "A2TAL: owner printed combat choices through existing plug-in hooks. Noncombat crafting and unsupported possession/planar travel remain explicit; no saved catalog is rewritten.",
+ "mechanics": {
+  "tianxia.talent.talismans.talisman_affinity_repeatable": {
+   "text_sha256": "707f9466f5885b011ab3ac0920e0145338ed6a1c5db5fdec649d51fd614170cd",
+   "effects": [],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you craft a talisman from that family"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

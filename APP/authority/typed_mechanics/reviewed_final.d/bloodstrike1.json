@@ -1,0 +1,144 @@
+{
+ "mechanics": {
+  "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening": {
+   "text_sha256": "637f728a6109b71a5b78a281a868c26646855ce803121be1edd2e8c5d7cb7e3e",
+   "modifier": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "amount": 1,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "origin": "parser",
+     "type": "ac_bonus"
+    },
+    {
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "on": "the attack",
+     "origin": "parser",
+     "roll_target": null,
+     "type": "disadvantage"
+    },
+    {
+     "amount": 10,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "origin": "parser",
+     "type": "speed"
+    },
+    {
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "on": "checks to identify active curses, oath breaches, corrupted blessings, and false auspicious signs",
+     "origin": "parser",
+     "roll_target": null,
+     "type": "advantage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "temp_hp"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    },
+    {
+     "choice_owner": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
+     "kind": "bloodline_strike",
+     "type": "path_passive"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.blood.blood_armament": {
+   "text_sha256": "743348d4a5906077603a1a76a221e25421415b85ce1c8992f4c7ea3c3f3afbfb",
+   "effects": [
+    {
+     "type": "hp_cost",
+     "amount": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:57"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     },
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "hp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "hours"
+   }
+  }
+ }
+}

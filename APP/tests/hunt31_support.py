@@ -38,32 +38,15 @@ def send(combat, table, mid, cid, auto, answers=(), *, actor=OWNER):
         combat.set_controller_mode(mid, actor_id=actor, controller_mode='MANUAL')
 
 
-def fixture(monkeypatch, tmp_path, talents, *, dc=30, setup=(), resources=None, ally_talents=(), armed=False,
-            legacy_predator=False):
+def fixture(monkeypatch, tmp_path, talents, *, dc=30, setup=(), resources=None, ally_talents=(), armed=False):
     original = h.compile_character
     def compile(doc, **kw):
         doc['ability_scores_and_statistics']['technique_save_dc'] = dc
         if armed:
             from tests.test_carry import KIT
             doc['equipment'] = [{'starting_kit': KIT}]
-        if legacy_predator and kw['actor_id'] == FOE:
-            # The Predator-King die rides a hit, so the test needs one that certainly lands. Worn armour replaces the
-            # sheet's own armour-class calculation, so this opponent carries its pack and nothing else: its class is then
-            # the one below, and the to-hit drops out of the way. What is under test is the printed line's own gate on a
-            # hit the fight actually recorded, not whether the attacker can roll high enough.
-            doc['equipment'] = [{'starting_kit': {'items': [{'item_id': 'tianxia.mortal.gear.explorer_s_pack',
-                                                              'name': "Explorer's Pack", 'quantity': 1}]}}]
-            doc['ability_scores_and_statistics']['armor_class']['base_value'] = 1
         bundle = original(doc, **kw)
         actor = kw['actor_id']
-        if legacy_predator and actor == OWNER:
-            # The bundle a table sealed before the predator line became a question about the creature: its row reads the
-            # predator meal as a kind of Satiety of its own. A resumed match loads such a sealed bundle unchanged, so this
-            # is the shape the plug-in has to keep reading, and it is not something a rules edit can reach.
-            for row in bundle['typed_passives']:
-                if row.get('block') == 'lane9_hunger' and row.get('kind') == 'predator_king':
-                    row.pop('reads_provenance', None)
-                    row['reads'] = ['predator']
         if actor == OWNER:
             for pool, amount in (resources or {}).items():
                 pools = bundle['actor_template']['resources']

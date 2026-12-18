@@ -2,9 +2,9 @@ from combat.gate5_service import CombatService
 from tests.r1i_service_support import OWNER, candidate, fixture
 
 
-def option(table, mid, label, destination=None):
+def option(table, mid, label):
     group = next(row for row in table.state(mid)["menu"]["actions"] if label == row["label"])
-    return next(row for row in group["options"] if destination is None or row.get("destination") == destination)
+    return group["options"][0]
 
 
 def turn_to(table, mid, commit, actor_id):

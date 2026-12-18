@@ -4,17 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
-import {createRequire} from 'node:module';
-import {homedir} from 'node:os';
 import {flightStaticHandler} from './flight_ui_static_server.mjs';
+import {launch} from './playwright.mjs';
 
 test('rendered editor explains raised/zero spans and the complete grouped edit scope', {
   skip: process.env.RUN_MAPHEIGHT_BROWSER_TESTS !== '1',
 }, async () => {
-  const require = createRequire(import.meta.url);
-  const {chromium} = require(require.resolve('playwright', {paths: [
-    process.env.PLAYWRIGHT_MODULES || homedir() + '/Projects/hermes-agent/node_modules',
-  ]}));
   const defaults = JSON.parse(readFileSync(new URL('../combat/rules/objects.json', import.meta.url)));
   let saved = {map_id: 'height-fixture', display_name: 'Scenery height yard',
     width_squares: 12, height_squares: 8, background: {style: 'flagstone'}, display: {},
@@ -30,7 +25,7 @@ test('rendered editor explains raised/zero spans and the complete grouped edit s
   let browser;
   try {
     await new Promise((done, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', done); });
-    browser = await chromium.launch({executablePath: '/usr/bin/chromium', args: ['--no-sandbox']});
+    browser = await launch();
     const page = await browser.newPage({viewport: {width: 1600, height: 1000}});
     await page.route('**/api/**', async route => {
       const path = new URL(route.request().url()).pathname;

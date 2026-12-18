@@ -18,8 +18,8 @@ RECORDED_ART_EXPRESSION_KINDS = frozenset({
     "exact_base_ability",
     "exact_named_talent",
     "base_plus_ordered_augments",
-    "published_sphere_package",
-    "published_multi_sphere_expression",
+    "published_aspect_package",
+    "published_multi_aspect_expression",
     "preserved_forged_expression",
 })
 
@@ -165,19 +165,19 @@ def recorded_art_expression_issues(
         )
         if len(component_ids) < 2 or base_type not in {"path_feature_component", "manual_expression"} or base_role not in {"base_ability", "published_action"} or not augments_valid:
             issues.append({"code": "RECORDED_ART_ORDERED_AUGMENT_GRAMMAR_INVALID", "record_id": record_id, "component_record_ids": component_ids})
-    elif kind in {"published_sphere_package", "published_multi_sphere_expression"}:
-        expected_package_kind = "sphere_package" if kind == "published_sphere_package" else "multi_sphere_expression"
+    elif kind in {"published_aspect_package", "published_multi_aspect_expression"}:
+        expected_package_kind = "aspect_package" if kind == "published_aspect_package" else "multi_aspect_expression"
         package = component_authority(0).get("recorded_art_package_authority")
-        associated = art.get("associated_sphere_record_ids")
-        package_spheres = package.get("associated_sphere_record_ids") if isinstance(package, dict) else None
-        expected_sphere_count_ok = isinstance(associated, list) and (len(associated) == 1 if kind == "published_sphere_package" else len(associated) >= 2)
+        associated = art.get("associated_aspect_record_ids")
+        package_aspects = package.get("associated_aspect_record_ids") if isinstance(package, dict) else None
+        expected_aspect_count_ok = isinstance(associated, list) and (len(associated) == 1 if kind == "published_aspect_package" else len(associated) >= 2)
         if (
             len(component_ids) != 1
             or component_type(0) != "manual_expression"
             or not isinstance(package, dict)
             or package.get("package_kind") != expected_package_kind
-            or package_spheres != associated
-            or not expected_sphere_count_ok
+            or package_aspects != associated
+            or not expected_aspect_count_ok
         ):
             issues.append({"code": "RECORDED_ART_PUBLISHED_PACKAGE_GRAMMAR_INVALID", "record_id": record_id, "expression_kind": kind, "component_record_ids": component_ids})
     elif kind == "preserved_forged_expression":
@@ -251,14 +251,14 @@ STAGE2_KIND_CONTENT_TYPES: dict[str, frozenset[str]] = {
     "ability_score_change": frozenset({"path_feature"}),
     "cultivation_insight_acquisition": frozenset({"cultivation_insight"}),
     "background_acquisition": frozenset({"background"}),
-    "background_sphere_acquisition": frozenset({"sphere"}),
+    "background_aspect_acquisition": frozenset({"aspect"}),
     "background_talent_acquisition": frozenset({"talent"}),
     "origin_insight_acquisition": frozenset({"origin_insight"}),
     "path_acquisition": frozenset({"path"}),
     "subpath_acquisition": frozenset({"subpath"}),
-    "sect_trial_sphere_acquisition": frozenset({"sphere"}),
+    "sect_trial_aspect_acquisition": frozenset({"aspect"}),
     "sect_trial_talent_acquisition": frozenset({"talent"}),
-    "ai_bootstrap_sphere_acquisition": frozenset({"sphere"}),
+    "ai_bootstrap_aspect_acquisition": frozenset({"aspect"}),
     "ai_bootstrap_talent_acquisition": frozenset({"talent"}),
     "level_talent_acquisition": frozenset({"talent"}),
     "method_acquisition": frozenset({"cultivation_method"}),
@@ -266,19 +266,19 @@ STAGE2_KIND_CONTENT_TYPES: dict[str, frozenset[str]] = {
     "foundation_acquisition": frozenset({"foundation"}),
     "foundation_expression": frozenset({"foundation_expression"}),
     "foundation_stage": frozenset({"foundation"}),
-    "sphere_training_attempt": frozenset({"sphere"}),
+    "aspect_training_attempt": frozenset({"aspect"}),
     "talent_training_attempt": frozenset({"talent"}),
     "manual_training_attempt": frozenset({"recorded_art"}),
     "creation_recorded_art_acquisition": frozenset({"recorded_art"}),
-    "creation_training_sphere_acquisition": frozenset({"sphere"}),
+    "creation_training_aspect_acquisition": frozenset({"aspect"}),
     "creation_training_talent_acquisition": frozenset({"talent"}),
-    "new_sphere_bonus_talent_acquisition": frozenset({"talent"}),
+    "new_aspect_bonus_talent_acquisition": frozenset({"talent"}),
     "equipment_acquisition": frozenset({"item"}),
     "forged_technique_creation": frozenset({"forged_technique_component"}),
     "immortal_art_creation": frozenset({"immortal_art"}),
     "typed_none": frozenset({"source_document"}),
     # Explicit legacy v1 event kinds remain supported by explicit v1 clients.
-    "sphere_acquisition": frozenset({"sphere"}),
+    "aspect_acquisition": frozenset({"aspect"}),
     "talent_acquisition": frozenset({"talent"}),
     "manual_acquisition": frozenset({"recorded_art"}),
     "forged_technique_acquisition": frozenset({"forged_technique_component"}),
@@ -287,7 +287,7 @@ STAGE2_KIND_CONTENT_TYPES: dict[str, frozenset[str]] = {
 # Training-source access is a relation, not an acquisition of the source's
 # mechanics, so several published source forms are valid.
 STAGE2_TRAINING_SOURCE_CONTENT_TYPES = frozenset(
-    {"source_document", "sphere", "tradition", "item", "companion", *MANUAL_CONTENT_TYPES}
+    {"source_document", "aspect", "tradition", "item", "companion", *MANUAL_CONTENT_TYPES}
 )
 
 

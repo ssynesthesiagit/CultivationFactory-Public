@@ -1,0 +1,80 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.efficient-mandate": {
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "be33e56865c111ee2c461d102320c1bfba9c66b59ac2ed1657de216f62c4cfdf",
+   "automation_coverage": "FULL"
+  },
+  "insight.mandate-breaker": {
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "c4f42ad66adc6df39b2f736a721a9d93a35bb1250240ed4dada1c037cf05bc76"
+  },
+  "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#name_the_army_s_gear": {
+   "effects": [
+    {
+     "type": "army_mandate",
+     "maximum": 10,
+     "load": 3,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:111"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "min_cl": 15,
+   "text_sha256": "4ca70173525dfb43eb180cc797e7f170c87555d05db6c88c941836d55235cef3",
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

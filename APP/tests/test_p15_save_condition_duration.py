@@ -1,8 +1,10 @@
 """P15: save-branch durations through shared execution and real table reloads.
 
-The real Venom Pill has two different Poisoned outcomes. These tests assert the
-initial save result before inspecting duration; a successful initial save must
-keep its printed short condition without acquiring the failed branch's repeat.
+The real Venom Pill (pinned Bible, 02_alchemy.md Poison Pill) has two different
+outcomes. These tests assert the initial save result before inspecting duration;
+only a failed initial save applies Poisoned (for 1 minute, repeating at the end
+of the target's turns), while a successful save takes half damage only and
+acquires no condition or repeat.
 The Heaven's Roar row is the mixed-duration counterexample: its Deafened row's
 evidence also mentions a separate, shorter Concentration disadvantage.
 """
@@ -12,18 +14,18 @@ from copy import deepcopy
 import pytest
 
 from combat import typed_executor
-from combat.ext import effect_durations, states
+from combat import effect_endings
+from combat import typed_executor
 from combat.gate2_rolls import DeterministicRollAuthority
 from combat.gate2_runtime_models import ActionDefinition, EconomyKind
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, ME, FOE, duel, mechanics, script
-from tests.test_lock2_persistence import act
-from tests.test_tabletop_hunt6 import LEFT, RIGHT, table_fight
+from tests.lock2_support import act
+from tests.tabletop_support import LEFT, RIGHT, table_fight
 
 
-POISON_PILL = "TAL_ALCHEMY_POISON_PILL"
-VENOM_SUFFIX = POISON_PILL + "#opt0"
+POISON_PILL = "tianxia.talent.alchemy.poison_pill_recipe_volatile"
 ROAR = "tianxia.subpath.qi.kiai_master.feature.heaven_s_roar"
 POISONED = "condition:typed.poisoned"
 DEAFENED = "condition:typed.deafened"
@@ -75,9 +77,13 @@ def _condition(engine, condition_id, actor_id=RIGHT, source=None):
 
 
 def _pill_saves(engine):
+    # Only the Venom Pill is ever cast in these tests (the selector below
+    # requires its label), so its saves are exactly the target's Poison Pill
+    # saves, whether the recorded source carries the #opt0 option suffix or
+    # only the base Poison Pill id.
     return [event for event in engine.events
             if event.event_type == "SAVE_ROLLED" and event.actor_id == RIGHT
-            and event.source_definition_id.endswith(VENOM_SUFFIX)]
+            and POISON_PILL in event.source_definition_id]
 
 
 def _assert_replay(loaded):
@@ -89,15 +95,45 @@ def _assert_replay(loaded):
 def _cast_pill(tmp_path, pin_dice, *, initial_success=False):
     combat, table, mid = table_fight(tmp_path, [POISON_PILL], ally_talents=[])
     before = combat._load_session(mid).engine
-    # One real CON save followed by the actual six damage dice. Minimum damage
-    # leaves the synthetic target alive for the duration and repeat-save checks.
-    pin_dice(before, [20 if initial_success else 1, *([1] * 6)])
+    # One real CON save followed by the actual damage dice at CL 15: the
+    # pinned Bible Poison Pill scales to 10d8 at CL 15 (6d8 at CL 5-9, 8d8 at
+    # CL 10-14, in the typed dice_by_cl row). Minimum damage leaves the
+    # synthetic target alive for the duration and repeat-save checks.
+    pin_dice(before, [20 if initial_success else 1, *([1] * 10)])
     state = table.state(mid)
     menu = state["menu"]
     assert menu["actor_id"] == LEFT
-    group, = [group for group in menu["actions"]
-              if group["source_definition_id"].endswith(VENOM_SUFFIX)]
-    option, = [option for option in group["options"] if option["target_ids"] == [RIGHT]]
+    # Select by the option's own Venom label in every menu form (its own
+    # #opt0 action, a merged-group option, or a lazy-expanded header): the
+    # target alone also matches Nerve/Rotting options at the same target,
+    # whose success rows differ, so a target-only pick can silently cast the
+    # wrong formula.
+    def is_venom(option):
+        return "Venom" in str(option.get("label") or "")
+
+    options = [option for group in menu["actions"]
+               if POISON_PILL in group["source_definition_id"]
+               for option in group["options"]
+               if option["target_ids"] == [RIGHT] and is_venom(option)]
+    if not options:
+        # A lazy human menu carries this action as a header with no options;
+        # expand that one source through the table's own chooser.
+        errors = []
+        for group in menu["actions"]:
+            if POISON_PILL not in group["source_definition_id"]:
+                continue
+            try:
+                expanded = table.expand_action(mid, group["source_definition_id"],
+                                                menu["decision_id"], menu["state_version"])
+            except Exception as exc:
+                errors.append(exc)
+                continue
+            options += [option for expanded_group in expanded["actions"]
+                        for option in expanded_group["options"]
+                        if option["target_ids"] == [RIGHT] and is_venom(option)]
+        if not options and errors:
+            raise errors[0]
+    option, = options
     result = table.act(mid, option["candidate_id"], menu["decision_id"],
                        menu["state_version"], state["last_sequence"])
     assert result["status"] == "COMMITTED", result
@@ -128,7 +164,7 @@ def test_venom_failed_save_commits_ten_round_duration_and_repeat_metadata(tmp_pa
     _table, mid, before, loaded = _cast_pill(tmp_path, pin_dice)
     condition = _condition(loaded.engine, POISONED)
     assert condition is not None
-    assert effect_durations.parse_round(condition.expires_on) == (
+    assert effect_endings.parse_round(condition.expires_on) == (
         before.state.round_number + 10, before.state.current_slot_index)
     assert condition.data["repeat_save"] == {"ability": "CON", "when": "end", "dc": 16}
     assert condition.source_actor_id == LEFT
@@ -218,29 +254,22 @@ def test_venom_failed_repeats_keep_condition_until_exact_ten_round_cap(tmp_path,
     _assert_replay(loaded)
 
 
-def test_venom_initial_success_keeps_its_short_condition_without_repeat(tmp_path, pin_dice):
-    table, mid, _before, loaded = _cast_pill(tmp_path, pin_dice, initial_success=True)
-    condition = _condition(loaded.engine, POISONED)
-    assert condition.expires_on == "START_OF_SOURCE_NEXT_TURN"
-    assert "repeat_save" not in condition.data
+def test_venom_initial_success_half_damage_without_condition_or_repeat(tmp_path, pin_dice):
+    # Pinned Bible Poison Pill: "Success: Half damage only." A successful
+    # initial save applies no Poisoned condition (short or otherwise) and
+    # never acquires the failed branch's end-of-turn repeat.
+    table, mid, before, loaded = _cast_pill(tmp_path, pin_dice, initial_success=True)
+    # The ten pinned damage dice are all 1s (10 full damage), so a successful
+    # save takes exactly half: 5 HP.
+    assert (before.state.actors[RIGHT].current_hp
+            - loaded.engine.state.actors[RIGHT].current_hp) == 5
+    assert _condition(loaded.engine, POISONED) is None
     _assert_replay(loaded)
-    original_id = condition.instance_id
     for _ in loaded.engine.state.initiative_order:
         assert act(table, mid, "end")["status"] == "COMMITTED"
         loaded = _reload(tmp_path, mid)
         assert len(_pill_saves(loaded.engine)) == 1
-        if loaded.engine.state.current_actor_id == LEFT:
-            assert _condition(loaded.engine, POISONED) is None
-            break
-        assert _condition(loaded.engine, POISONED) is not None
-    else:
-        raise AssertionError("the source did not receive its next turn")
-    removal, = [event for event in loaded.engine.events
-                if event.event_type == "CONDITION_REMOVED"
-                and event.payload.get("instance_id") == original_id]
-    assert removal.actor_id == LEFT
-    assert removal.payload["checkpoint"] == "START_OF_TURN"
-    assert not removal.payload.get("repeat_save")
+        assert _condition(loaded.engine, POISONED) is None
     _assert_replay(loaded)
 
 
@@ -274,7 +303,7 @@ def test_heavens_roar_keeps_deafness_minute_separate_from_concentration_turn():
     assert save == original
     deafness = _condition(engine, DEAFENED, FOE)
     concentration = _condition(engine, CONCENTRATION_MODE, FOE)
-    assert effect_durations.parse_round(deafness.expires_on) == (applied_round + 10, applied_slot)
+    assert effect_endings.parse_round(deafness.expires_on) == (applied_round + 10, applied_slot)
     assert deafness.data["repeat_save"] == {"ability": "CON", "when": "end", "dc": 100}
     assert concentration.expires_on == f"END_OF_SOURCE_TURN_AT:{owner_turn + 1}"
     assert concentration.data["rule"]["concentration_mode"] == "DISADVANTAGE"
@@ -308,7 +337,7 @@ def test_supported_counted_effect_duration_precedes_other_effects_turn_prose(dur
     ctx = _shared_save_context(engine, [effect])
     _fail_shared_save(ctx)
     condition = _condition(engine, POISONED, FOE)
-    assert effect_durations.parse_round(condition.expires_on) == (
+    assert effect_endings.parse_round(condition.expires_on) == (
         engine.state.round_number + rounds, engine.state.current_slot_index)
     assert condition.data["repeat_save"] == {"ability": "CON", "when": "end", "dc": 100}
     assert condition.data["label"] == "Duration test"
@@ -316,9 +345,9 @@ def test_supported_counted_effect_duration_precedes_other_effects_turn_prose(dur
 
 
 @pytest.mark.parametrize("mechanic_id,effect_index", [
-    ("TAL_LIGHTNING_COURT_OF_CHARGED_PATHS", 2),
-    ("TAL_LIGHTNING_LIGHTNING_SOVEREIGN_INCARNATION", 4),
-    ("TAL_VOID_VOID_SOVEREIGN_INCARNATION", 2),
+    ("tianxia.talent.lightning.court_of_charged_paths_domain", 2),
+    ("tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form", 4),
+    ("tianxia.talent.void.void_sovereign_incarnation_sovereign_form", 2),
 ])
 def test_actual_states_keep_their_minute_despite_other_creatures_turn_prose(mechanic_id, effect_index):
     engine = duel([])
@@ -332,10 +361,10 @@ def test_actual_states_keep_their_minute_despite_other_creatures_turn_prose(mech
     application_clock = (engine.state.round_number, engine.state.current_slot_index)
     # Exercise the state block's real caller of effect_expiry, not just the
     # duration helper. Keep each production effect row byte-for-byte equivalent.
-    states.state(ctx, effect)
-    condition = states.active(engine, ctx.actor, effect["name"])
+    typed_executor.state(ctx, effect)
+    condition = typed_executor.active(engine, ctx.actor, effect["name"])
     assert condition is not None
-    assert effect_durations.parse_round(condition.expires_on) == (
+    assert effect_endings.parse_round(condition.expires_on) == (
         application_clock[0] + 10, application_clock[1])
     assert condition.data["range_for"] == effect.get("range_for", {})
     assert condition.data["ends_if_incapacitated"] is bool(effect.get("ends_if_incapacitated"))
@@ -343,7 +372,7 @@ def test_actual_states_keep_their_minute_despite_other_creatures_turn_prose(mech
     stored = condition.model_dump(mode="json")
     engine.end_turn()
     engine.end_turn()
-    retained = states.active(engine, ctx.actor, effect["name"])
+    retained = typed_executor.active(engine, ctx.actor, effect["name"])
     assert retained is not None
     assert retained.model_dump(mode="json") == stored
 
@@ -366,7 +395,7 @@ def test_explicit_target_next_start_keeps_its_holder_anchor_off_turn():
     ctx = _shared_save_context(engine, [{"type": "condition", "condition": "poisoned",
         "duration": "one_minute", "expires_on": "START_OF_TARGET_NEXT_TURN"}])
     _fail_shared_save(ctx)
-    assert effect_durations.parse(_condition(engine, POISONED, FOE).expires_on) == (
+    assert effect_endings.parse(_condition(engine, POISONED, FOE).expires_on) == (
         "start", FOE, next_holder_turn)
     engine.end_turn()
     assert engine.state.current_actor_id == ME
@@ -420,5 +449,127 @@ def test_counted_reaction_effect_uses_triggering_turn_slot_not_sources_slot():
     ctx = _shared_save_context(engine, [{"type": "condition", "condition": "poisoned", "duration": "one_minute",
         "evidence": "Poisoned for 1 minute; the separate penalty lasts until the end of your next turn."}])
     _fail_shared_save(ctx)
-    assert effect_durations.parse_round(_condition(engine, POISONED, FOE).expires_on) == (
+    assert effect_endings.parse_round(_condition(engine, POISONED, FOE).expires_on) == (
         engine.state.round_number + 10, engine.state.current_slot_index)
+
+
+CREEPING_LETHARGY = "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness"
+FEARFUL_DARKNESS = "TAL_DARK_FEARFUL_DARKNESS"
+UNCONSCIOUS = "condition:typed.unconscious"
+LETHARGIC = "condition:typed.creeping_lethargy"
+FRIGHTENED = "condition:typed.frightened"
+
+
+def _shipped_save(engine, mechanic_id):
+    """The shipped save row for ``mechanic_id`` in the shared-save harness, at a beatable DC."""
+    ctx = _shared_save_context(engine, [])
+    ctx.typed["numbers"]["save_dc"] = 10
+    return ctx, deepcopy(mechanics()[mechanic_id]["effects"][0])
+
+
+def _roll_shipped_save(engine, ctx, save, die):
+    script(engine, [die])
+    typed_executor.block_save(ctx, save)
+    return next(event for event in reversed(engine.events) if event.event_type == "SAVE_ROLLED")
+
+
+def _has(engine, condition_id, actor_id=FOE):
+    return any(c.condition_id == condition_id
+               for c in engine.state.actors[actor_id].conditions.values())
+
+
+def _foe_saves(engine):
+    return [event for event in engine.events
+            if event.event_type == "SAVE_ROLLED" and event.actor_id == FOE]
+
+
+def test_creeping_lethargy_shipped_zone_save_is_the_single_start_of_turn_save():
+    # Creeping Lethargy printed text (rules_text tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness): a creature that
+    # enters or starts inside saves (WIS); a failed save takes the Action-or-Bonus-only penalty;
+    # a creature suffering that penalty repeats the save at its next start inside and a failure
+    # puts it Unconscious for 1 minute; "A sleeping creature repeats the saving throw at the
+    # start of each of its turns, waking on a success." That is ONE save per turn, and the zone
+    # save is it: the shipped row must carry no second start-of-turn roll on the sleeping
+    # condition, and a successful zone save must wake the sleeper (RIDERRET16F1 review finding 2:
+    # repeat_save beside the zone save needed both rolls to succeed and never woke on the
+    # zone save's success). The harness calls block_save where the zone trigger would fire it
+    # at the foe's turn start; turn transitions themselves must roll nothing for the foe.
+    engine = duel([])
+    ctx, save = _shipped_save(engine, CREEPING_LETHARGY)
+
+    # First failed save: the Action-or-Bonus penalty only, not yet asleep.
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    assert _has(engine, LETHARGIC) and not _has(engine, UNCONSCIOUS)
+
+    # Second consecutive failed save while suffering the penalty: falls asleep.
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    asleep = next(c for c in engine.state.actors[FOE].conditions.values()
+                  if c.condition_id == UNCONSCIOUS)
+    assert "repeat_save" not in (asleep.data or {})
+
+    # The foe's turn starting rolls no second save beside the zone save. (The stage-1
+    # penalty's printed "until it starts a turn outside" lifetime has no expiry kind, so
+    # its default holder-next-turn expiry runs out across these transitions; the wake and
+    # re-escalation rolls below re-apply it through the shipped row itself.)
+    saves_before = len(_foe_saves(engine))
+    script(engine, [1])
+    engine.end_turn()  # our turn ends; the foe's turn starts
+    engine.end_turn()  # the foe's turn ends; our next turn starts
+    assert len(_foe_saves(engine)) == saves_before
+    assert _has(engine, UNCONSCIOUS)
+
+    # Re-apply the penalty through the shipped row (still asleep; no new sleep yet).
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    assert _has(engine, LETHARGIC) and _has(engine, UNCONSCIOUS)
+
+    # The next start-of-turn zone save succeeds: the sleeper wakes, penalty still on it.
+    assert _roll_shipped_save(engine, ctx, save, 20).payload["success"] is True
+    assert not _has(engine, UNCONSCIOUS)
+    assert _has(engine, LETHARGIC)
+
+    # A later failed save while still suffering the penalty puts it back to sleep.
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    assert _has(engine, UNCONSCIOUS)
+
+
+def test_fearful_darkness_shipped_zone_save_ends_frightened_on_success():
+    # Fearful Darkness printed text (rules_text TAL_DARK_FEARFUL_DARKNESS): "Failed Save:
+    # Frightened until it ends its turn outside the Darkness. A creature that succeeds but
+    # remains inside may repeat the saving throw at the start of each subsequent turn, ending
+    # the Frightened condition on itself on a success." One start-of-turn save per turn (the
+    # zone save), not a zone save plus a repeat_save on the condition (RIDERRET16F1: same
+    # double roll as Creeping Lethargy). The "ends its turn outside" lifetime has no expiry
+    # kind and is unchanged (NEEDS-SYSTEM, prior lane report).
+    engine = duel([])
+    ctx, save = _shipped_save(engine, FEARFUL_DARKNESS)
+
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    frightened = _condition(engine, FRIGHTENED, FOE)
+    assert frightened is not None
+    assert "repeat_save" not in (frightened.data or {})
+
+    saves_before = len(_foe_saves(engine))
+    script(engine, [1])
+    engine.end_turn()  # our turn ends; the foe's turn starts
+    engine.end_turn()  # the foe's turn ends; our next turn starts
+    assert len(_foe_saves(engine)) == saves_before
+
+    # Those transitions are not the wake. The printed "ends its turn outside
+    # the Darkness" lifetime has no expiry kind yet, so the shipped row's
+    # default holder-next-turn expiry can remove Frightened across them (the
+    # NEEDS-SYSTEM lifetime in the lane report). Re-apply Frightened through
+    # the shipped row and pin the wake non-vacuously: it is present
+    # immediately before the successful save and no turn transition
+    # intervenes, so only the save's on_success removal can take it off
+    # (RIDERRET16F1R optional: asserting absence only after those transitions
+    # passed on the expiry alone, even with the on_success row deleted).
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    assert _has(engine, FRIGHTENED)
+
+    # A successful start-of-turn save while inside ends the Frightened condition.
+    assert _roll_shipped_save(engine, ctx, save, 20).payload["success"] is True
+    assert not _has(engine, FRIGHTENED)
+
+    # A later failed save frightens it again.
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    assert _has(engine, FRIGHTENED)

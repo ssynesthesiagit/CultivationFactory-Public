@@ -1,0 +1,43 @@
+{
+  "about": "Replacement for the unavailable pipeline script: Dust Cloud at step 3 via its native square prompt, then Air Court and cold reload. Synthetic fixture explicitly uses Qi; no costs or action economy waived.",
+  "seed": "MENUSPEED7-BDIFF-DUST",
+  "owner_talents": [
+    "tianxia.subpath.qi.dust_cultivator.feature.dust_cloud",
+    "tianxia.talent.air.court_of_the_four_winds_air_domain"
+  ],
+  "kit": "axe",
+  "answers": [
+    {
+      "source": "choice:placement_menu.square",
+      "pick": "cell:4,6,0"
+    }
+  ],
+  "steps": [
+    {
+      "observe": "Owner owns Dust Cloud and has a Qi pool."
+    },
+    {
+      "observe": "The Bonus Action is still available."
+    },
+    {
+      "use": "Dust Cloud",
+      "by": "OWNER"
+    },
+    {
+      "reload_check": true
+    },
+    {
+      "end_turn": true
+    },
+    {
+      "turn": "OWNER"
+    },
+    {
+      "use": "Court of the Four Winds",
+      "by": "OWNER"
+    },
+    {
+      "reload_check": true
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.empyreal_administrator.feature.empyreal_investiture": {
+   "text_sha256": "ffd488d83e4eb698cd115ab61d59b1b80a5cf7dd98be349f4e4626167492d128",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "target": {
+    "kind": "self"
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "empyreal_investiture"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.empyreal_administrator.feature.edict_of_shared_purpose": {
+   "text_sha256": "7f0aa8b9b840bf8c2f0f3e72524455a50162ea7dcd9549eb1cff2a5df398c566",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_plugin_activation"
+   },
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.empyreal_administrator.feature.court_of_duty": {
+   "text_sha256": "debb9952156f3d16c35b74909e6e9f9f600901b528cf04479d2b4ff1257fe2c0",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_plugin_activation"
+   },
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.empyreal_administrator.feature.white_sun_judgment": {
+   "text_sha256": "64a72885f631107c584220fd7ecb3c043522fc051f9fa350db917fce0655ca87",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
+     "applies_to": "enemies_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "damage_types": [
+        "radiant"
+       ]
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn",
+       "turn_basis": "holder",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25179"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "empyreal_flare_protection"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.empyreal_administrator.feature.court_beneath_the_colorless_star": {
+   "text_sha256": "74855ff950ef3174df173ef84fd81ca6d931e5795f2d9f67d8bf069569f01f33",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 8,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "target": {
+    "kind": "self"
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "empyreal_investiture"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

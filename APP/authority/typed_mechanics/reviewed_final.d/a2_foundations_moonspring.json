@@ -1,0 +1,44 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.verdant_returning_spring_v0_2B.refined_moonspring_root": {
+   "text_sha256": "0fced5b736ea53cff9a69ef7ecc212b5495ba12e8e5eed4bedcb83f615d0bf56",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Verdant Spring Vessel",
+     "Returning-Spring Guard"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "precondition": "This rider is active while the Foundation is Refined.",
+    "add_range_ft": 30,
+    "requires_sight_of_subject": true
+   },
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "This rider is active while the Foundation is Refined."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "text:does not increase spring dew maximum and does not let the guard protect targets through total cover.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  }
+ }
+}

@@ -1,7 +1,6 @@
 """The shared hover card, run on the real client modules.
 
-Owner, 2026-10-03: "there needs to be a way to hover over the tooltip to scroll down with middle mouse roll
-button. wait for it to pop up, then move over to the box and select things or scroll down etc."
+The tooltip stays open while the pointer moves over it, so its box can be scrolled with the middle mouse button and things in it selected.
 
 These are client-only modules, so they are exercised with `node --test` in a DOM double rather than in a browser
 (no browser may be launched here). They are wired into pytest because a client regression that nothing runs is a

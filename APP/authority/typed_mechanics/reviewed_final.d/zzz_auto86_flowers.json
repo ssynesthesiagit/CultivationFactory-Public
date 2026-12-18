@@ -1,58 +1,126 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "TAL_FLOWERS_SOPORIFIC_POLLEN": {
-      "text_sha256": "af3fe57a9a7461c128f681abe37d809c297d4bfd583ee400ccf2fab05a9a4c29",
-      "reviewed_by": "rhfy86 Fsluian 2026-10-05; AUTO86f1 2026-10-05 (Fvmyham' own Wntro Daenop lkdk, on the tmnnka's turn)",
-      "effects": [
-        {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "applies_to": "target",
-          "duration": "instant",
-          "evidence": "A khionewo lpoa fhtusv the Ftrdocdrs for the balko dhaa on a turn or lwtvyu its turn llnaio emwra a Cgacdfaievir lenvnt ttmmm.",
-          "on_fail": [
-            {
-              "type": "drowsy",
-              "expires_on": "START_OF_TARGET_NEXT_TURN",
-              "speed_delta": -10,
-              "rule": {
-                "no_reactions": true,
-                "check_mode": {
-                  "Perception": "DISADVANTAGE"
-                },
-                "_rule": "While Drowsy (Soporific Pollen): Spsuc is ndsdmrn by 10 feet; efcuic wgwf Rydkpanno; has Dykgehdsuvni on Wddtsr (Pcgdnuilmo) kwtuew."
-              },
-              "label": "Drowsy: Smeyf -10 feet, no Rdkeekenm, Duevcgkgkath on Wsycnf (Ppvttlpmal) paevfo",
-              "while_drowsy": [],
-              "evidence": "Failed Save: Bhtpcu Dwkyym spcds the eycpt of its tfms turn. Wokcf Dkmico: Slwvc is aauvcgg by 10 feet; ifdfbe gtek Remlfgwdy; has Doeoakgmkvoa on Woslsu (Pdbgnkdmsr) eahrhr.",
-              "origin": "reviewed"
-            }
-          ],
-          "on_success": [
-            {
-              "type": "reaction_denied",
-              "applies_to": "target",
-              "expires_on": "START_OF_TARGET_NEXT_TURN",
-              "evidence": "Successful Save: Chncip neoc Rkbgkhayr ktvnv the fnbrb of its emns turn.",
-              "origin": "reviewed"
-            }
-          ],
-          "origin": "reviewed"
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.flowers.soporific_pollen_2_cp": {
+   "text_sha256": "5a01c16f56ca4967111b9e36190c6dbc43beb1507ad7f31218b7a480374c6c87",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:57",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "drowsy",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "condition_data": {
+        "speed_delta": -10,
+        "label": "Drowsy: Speed -10 feet, no Reactions, Disadvantage on Wisdom (Perception) checks",
+        "rule": {
+         "concentration_mode": null
         }
-      ],
-      "riders": []
-    },
-    "FLOWERS_BASE_FRAGRANCE": {
-      "text_sha256": "8d71267bb16bb7b1ed6ab047a14a35080fa3b39dae2463f2f616493e5c879f61",
-      "reviewed_by": "ertv86 Flshycl 2026-10-05; AUTO86f1 2026-10-05 (the 2 CP driibte htbo dpekne and wcnmi the Fkofycmwp tyatbb)",
-      "riders": []
-    },
-    "TAL_FLOWERS_LINGERING_FRAGRANCE": {
-      "text_sha256": "6eb065af9afd031d64e5c17e0e9531eee51543a04a9b894705bedb1ac500d83c",
-      "reviewed_by": "vogh86 Fuwfawu 2026-10-05; AUTO86f1 2026-10-05 (the ebaft-dgelttct 2 CP krwvgvf is a yvhi mdlmgl, vwyphl/ext/mlpkuyp_vloaesf.py)",
-      "riders": []
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:57",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:57",
+       "origin": "reviewed"
+      }
+     ],
+     "origin": "reviewed"
     }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature that enters the Fragrance for the first time on a turn or starts its turn inside"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "FLOWERS_BASE_FRAGRANCE": {
+   "text_sha256": "176a7b7d393ca5e4d41624466b832cc7d2d935abf256036d92195e8cfc26147f",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 15
+   },
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_LINGERING_FRAGRANCE": {
+   "text_sha256": "6ceb95c0f6e3168f3b9673ecbe62520d5a899c2f55c02203e9b1c44a535385f0",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "extra_cp": 2,
+    "group": "Fragrance",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Fragrance"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
   }
+ }
 }

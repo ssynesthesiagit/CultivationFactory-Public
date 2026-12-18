@@ -21,7 +21,6 @@ from gm_export import GMCharacterExportService
 from portable_character import PortableCharacterPackageService
 from project_store.service import ProjectStore
 from projector.verification import ProjectionVerifier
-from vendor_adapter.service import FactoryAdapter
 
 
 COMBAT_EVIDENCE_SCHEMA = "TianxiaFoundry.CharacterProductionCombatEvidence.v2"
@@ -258,7 +257,6 @@ class CharacterProductionReleaseAdapter:
 
     def __init__(self, db: Database):
         self.db = db
-        self.vendor = FactoryAdapter(db)
         self.portable = PortableCharacterPackageService(db)
         self.gm_export = GMCharacterExportService(db)
 
@@ -268,12 +266,12 @@ class CharacterProductionReleaseAdapter:
         "build_manifest_path",
         "candidate_zip",
         "consumer_root",
-        "copied_factory_zip",
         "deep_audit_path",
+        "factory_root",
+        "fixture_path",
         "gm_model_path",
         "gm_view_model_path",
         "harness_package_path",
-        "original_factory_zip",
         "package_path",
         "portable_character_zip",
         "seal_path",
@@ -297,6 +295,8 @@ class CharacterProductionReleaseAdapter:
         ("clean_import", "second", "installed_audit", "path"),
         ("clean_import", "gm_model", "installed_package_path"),
         ("factory_authoring", "workspace_path"),
+        ("authority_readiness", "factory", "factory_root"),
+        ("authority_readiness", "factory", "fixture_path"),
         ("completion_proof", "gm", "installed_package_path"),
         ("completion_proof", "gm", "producer_command5", "model_path"),
         ("completion_proof", "gm", "producer_command5", "view_path"),
@@ -901,14 +901,10 @@ class CharacterProductionReleaseAdapter:
             phase_started = time.perf_counter()
             settings = Settings.from_env(self.db.settings.root_dir, data)
             clean_db = Database(settings); clean_db.migrate()
-            clean_vendor = FactoryAdapter(clean_db).status()
-            factory_root = Path(clean_vendor.get("factory_root") or "")
-            if not factory_root.is_dir():
-                raise FoundryError("CG1_CLEAN_IMPORT_FACTORY_NOT_READY", "The clean import root does not retain authenticated Factory authority.", details=clean_vendor)
             _record_timing(_timing_sink, "clean_import.clean_db_migrate_vendor_status", phase_started)
 
             phase_started = time.perf_counter()
-            CatalogService(clean_db).rebuild_core(factory_root)
+            CatalogService(clean_db).rebuild_core(self.db.settings.root_dir)
             _record_timing(_timing_sink, "clean_import.catalog_rebuild", phase_started)
             phase_started = time.perf_counter()
             carry_over_retained_pack_locks(self.db, clean_db, project_id)
@@ -1218,11 +1214,16 @@ class CharacterProductionReleaseAdapter:
             }
 
     def readiness(self) -> dict[str, Any]:
-        vendor = self.vendor.status()
+        root = self.db.settings.root_dir
+        catalog = CatalogService(self.db).status()
         gm_archive = self.gm_export.bundled_gm_zip
         gm_hash = sha256_file(gm_archive) if gm_archive.is_file() else None
         checks = {
-            "authenticated_factory": bool(vendor.get("configured") and vendor.get("health") == "READY"),
+            "repo_catalog_built": bool(
+                root.is_dir()
+                and int(catalog.get("record_count") or 0) > 0
+                and int(catalog.get("installed_pack_count") or 0) > 0
+            ),
             "physical_gm_screen": bool(gm_hash == GM_SCREEN_SHA256),
             "exact_consumer_runtime": bool((self.db.settings.root_dir / "gm_export" / "exact_consumer_harness.py").is_file()),
             "command5_command6_route": bool(
@@ -1238,7 +1239,9 @@ class CharacterProductionReleaseAdapter:
             "schema": "TianxiaFoundry.CharacterProductionAuthorityReadiness.v1",
             "ready": all(checks.values()),
             "checks": checks,
-            "factory": vendor,
+            # Downstream services still take a factory_root argument; it is
+            # now the repo app root, never an extracted zip tree.
+            "factory": {"factory_root": str(root)},
             "gm_screen": {"expected_sha256": GM_SCREEN_SHA256, "actual_sha256": gm_hash},
         }
 

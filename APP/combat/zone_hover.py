@@ -34,7 +34,7 @@ def forged_area_hover(engine: Any, zone: dict[str, Any]) -> dict[str, Any]:
     # Resolve the saved paying pool before plain() consumes CP into generic
     # wording. This appended channel is displayed after the normal presenter,
     # so it must use the same public resource helper itself.
-    from .ext.resource_readings import paying_pool, expand_cp
+    from .resource_labels import paying_pool, expand_cp
 
     printed = expand_cp(printed, paying_pool(engine, None, zone, typed["forged_from"]))
     original = "\n".join(area_wording(plain(line), (profile.get("numbers") or {}).get("cl"))

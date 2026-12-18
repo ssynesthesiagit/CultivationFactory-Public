@@ -4,7 +4,7 @@ from combat.gate4_adapters import ManualControllerAdapter
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet, script
-from tests.test_lock2_persistence import act
+from tests.lock2_support import act
 from tests.iron_fist_support import answering_iron_fist  # Iron Fist damage-type question (L45)
 
 ME, FOE = "actor:factory.fix12", "actor:factory.fix12-foe"
@@ -84,9 +84,3 @@ def hit_dice(monkeypatch, *, critical=False, save_roll=None):
 
         monkeypatch.setattr(Gate4ControllerEngine, "_roll_save", roll_save)
 
-
-def event_hook(monkeypatch, function):
-    """Add a synthetic trigger without hiding shipped event subscribers."""
-    from combat import ext
-    ext.effects()
-    monkeypatch.setitem(ext._HOOKS, "event", [*ext._HOOKS["event"], function])

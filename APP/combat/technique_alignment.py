@@ -9,8 +9,8 @@ ELEMENTS = ("wood", "fire", "earth", "metal", "water")
 def eligible(typed):
     found = set(typed.get("elemental_alignments") or ())
     found.update(str(tag).lower() for tag in typed.get("tags") or ())
-    sphere = typed.get("sphere")
-    found.update(element for element in ELEMENTS if sphere == "tianxia.sphere." + element)
+    aspect = typed.get("aspect")
+    found.update(element for element in ELEMENTS if aspect == "tianxia.aspect." + element)
     return tuple(element for element in ELEMENTS if element in found)
 
 

@@ -1,0 +1,135 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_lock": {
+   "text_sha256": "ec70181dcea5b47a9357b806d47543ed29a0c1e7d07e362b957c9d57ace014b9",
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "STR",
+      "skill": "Athletics",
+      "label": "Strength (Athletics)"
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "save_dc",
+      "label": "your Source Save DC"
+     },
+     "on_success": [],
+     "on_fail": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:71"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "target": {
+    "text": "One unattended ordinary mineral object or one 5-foot section of mineral surface"
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "options": [],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#world_nail_source_seal": {
+   "text_sha256": "1abcdcb83de37c48574789ebd5a0289a00896484f630d0d2af992221f8894afe",
+   "effects": [
+    {
+     "type": "source_lock",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:101"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "target": {
+    "text": "One unattended ordinary mineral object or one 5-foot section of mineral surface"
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "options": []
+  },
+  "tianxia.talent.source.source_heaven_sealing_scripture": {
+   "text_sha256": "2b953904e759eac6885bc806fb8c38e36953b341fe5a3d3a861bc87088fd4ad5",
+   "effects": [
+    {
+     "type": "source_lock_extension",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:109"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Source Lock",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Source Lock on a mineral object, sealed container, stone door, coffin-stone, or 5-foot section of mineral surface"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#pulse_through_the_seam": {
+   "text_sha256": "4d6f4814dfb981bb0cd237ca8f9155211ed3d83050b37462637eb633115e9ba0",
+   "activation": {
+    "economy": "passive"
+   },
+   "effects": [
+    {
+     "type": "source_seam_origin",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:73"
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

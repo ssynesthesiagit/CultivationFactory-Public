@@ -1736,7 +1736,7 @@ class Command4ProviderAuthoring:
             raise FoundryError("LOCKED_MECHANICS_SOURCE_NOT_FOUND", "The ability has no typed mechanics.", details={"record_id": record_id})
         if any(issue.get("code") in {"LOCKED_MECHANICS_OWNER_MISMATCH", "LOCKED_MECHANICS_SOURCE_AMBIGUOUS_OR_OWNER_INVALID"}
                for issue in candidate.get("diagnostics", [])) or not _owns_packet_record(
-            record_id, candidate.get("parent_sphere_id"), mechanic, packet_ids, packets
+            record_id, candidate.get("parent_aspect_id"), mechanic, packet_ids, packets
         ):
             raise FoundryError("LOCKED_MECHANICS_OWNER_MISMATCH", "The character has no matching ability acquisition.", details={"record_id": record_id})
         return _typed_source_identity(record_id, mechanic)
@@ -2157,13 +2157,10 @@ class Command4ProviderAuthoring:
             response_schema_name=COMMAND4_PROVIDER_RESPONSE_SCHEMA_NAME,
             response_schema_max_output_tokens=LOCAL_COMMAND4_MAX_OUTPUT_TOKENS,
         )
-        if len(request_bytes) > self.max_request_bytes:
-            raise FoundryError(
-                "COMMAND4_PROVIDER_REQUEST_TOO_LARGE",
-                "The compact Command 4 authoring request exceeds its exact canonical wire cap.",
-                details={"request_bytes": len(request_bytes), "max_request_bytes": self.max_request_bytes},
-                status_code=413,
-            )
+        # No byte cap is enforced here: prepare() also serves the
+        # provider-free deterministic materialization, which sends nothing.
+        # author() enforces the cap on the exact settings-specific wire
+        # bytes before any provider call.
         return {
             "project_id": project_id,
             "workspace_path": str(root),

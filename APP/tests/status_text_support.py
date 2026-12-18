@@ -8,7 +8,7 @@ from combat.condition_text import all_conditions
 from combat.gate5_service import CombatService
 from combat.status_text import describe
 from combat.tabletop_service import TabletopService
-from tests.test_factory_combat_compiler import SHEET
+from tests.factory_character_support import SHEET
 
 
 ROOT = Path(__file__).resolve().parents[1]

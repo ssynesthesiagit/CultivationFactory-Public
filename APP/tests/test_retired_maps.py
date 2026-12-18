@@ -1,5 +1,6 @@
 """SOL213: retirement affects selection, never historical sealed arenas."""
 import json
+import zipfile
 
 import pytest
 
@@ -9,7 +10,14 @@ from combat.tabletop import TabletopMapStore, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.test_builtin_arenas import ROOT, RETIRED_IDS, CLASSIC
 from tests.retired_arena_support import HistoricalArenaWriter
-from tests.test_factory_live_match import _install
+from tests.factory_character_support import SHEET
+
+
+def _install(userdata, project_id):
+    folder = userdata / "portable_characters" / project_id
+    folder.mkdir(parents=True)
+    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
+        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
 
 
 def test_retirement_is_general_builtin_listing_metadata(tmp_path):
@@ -66,10 +74,10 @@ def _pre_retirement_fight(tmp_path, map_id):
     """Create a sealed historical fixture; also used by opt-in renderer checks."""
     class BeforeRetirement(CombatService):
         """Fixture writer exposes the unchanged geometry once to create an old save."""
-        def factory_arenas(self):
-            arenas = super().factory_arenas()
-            arenas["battlefield:map." + map_id] = to_battlefield(self.tabletop_maps.get(map_id))
-            return arenas
+        def factory_arena(self, arena_id, **kwargs):
+            if arena_id == "battlefield:map." + map_id:
+                return to_battlefield(self.tabletop_maps.get(map_id))
+            return super().factory_arena(arena_id, **kwargs)
 
     for pid in ("left", "right"):
         _install(tmp_path, pid)

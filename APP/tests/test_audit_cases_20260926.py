@@ -1,4 +1,4 @@
-"""Astra's audit counterexamples (owner 2026-09-26: "I'll have astra do an audit of the whole thing"), kept as
+"""Astra's audit counterexamples, kept as
 regression tests: 12 findings against b98077d, each asserting the printed rule. Adapted only to find the app
 directory from this file instead of PYTHONPATH; the original is /var/tmp/cfa-20260926/audit_cases.py.
 """
@@ -23,7 +23,7 @@ AUTH = json.loads((APP/'authority/Tianxia_Typed_Mechanics_Authority_R1.json').re
 
 def bundle(ids, **kw):
     sheet = deepcopy(SHEET)
-    sheet['spheres_and_talents'] = {'learned_talent_record_ids': ids}
+    sheet['aspects_and_talents'] = {'learned_talent_record_ids': ids}
     sheet.update(kw)
     return compile_character(sheet, actor_id=ACTOR)
 
@@ -52,11 +52,14 @@ def test_purify_removes_poison_instead_of_applying_it():
     assert not any(c.condition_id=='condition:typed.poisoned' for c in target.conditions.values()), [c.model_dump() for c in target.conditions.values()]
 
 # 2026-09-29 (sys-resources-states): Take the Blow left this list -- it is now a damage-sharing plug-in row, not a generic ally_damaged reaction
-@pytest.mark.parametrize('key', ['TAL_GUARDIAN_HEAVEN_DEFYING_BULWARK', 'TAL_MONKEY_STYLE_MONKEY_CATCHES_THE_MOON'])
-def test_compiler_preserves_normalized_reaction_kind(key):
+@pytest.mark.parametrize('grant_id,key', [
+    ('tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come',
+     'tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#heaven_defying_bulwark'),
+    ('tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon', 'tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon')])
+def test_compiler_preserves_normalized_reaction_kind(grant_id, key):
     expected = classify_mechanic(AUTH['mechanics'][key])
     assert expected.runnable
-    b = bundle([key])
+    b = bundle([grant_id])
     row = next((r for r in b['typed_reactions'] if r['feature_id']==key),None)
     assert row is not None and row['kind']==expected.kind, {'expected':expected.kind,'compiled':row,'skipped':b['diagnostics']['skipped']}
 
@@ -92,10 +95,10 @@ def test_auto_does_not_wait_for_a_guard_whose_required_resource_is_missing():
 
 def test_optional_variant_keeps_later_always_on_modifier():
     mechanics={
-        'LASH':{'name':'Lash','sphere_id':'s','activation':{'economy':'action'}},
-        'A_MENU':{'name':'Menu','sphere_id':'s','activation':{'economy':'passive'},'modifier':{'targets':['Lash'],'scope':'named','when':'hit','effects':[], 'options':[
+        'LASH':{'name':'Lash','aspect_id':'s','activation':{'economy':'action'}},
+        'A_MENU':{'name':'Menu','aspect_id':'s','activation':{'economy':'passive'},'modifier':{'targets':['Lash'],'scope':'named','when':'hit','effects':[], 'options':[
             {'label':'One','effects':[{'type':'extra_damage','flat':1}]}, {'label':'Two','effects':[{'type':'extra_damage','flat':2}]}]}},
-        'Z_ALWAYS':{'name':'Always','sphere_id':'s','activation':{'economy':'passive'},'modifier':{'targets':['Lash'],'scope':'named','when':'hit','effects':[{'type':'extra_damage','flat':3}]}}
+        'Z_ALWAYS':{'name':'Always','aspect_id':'s','activation':{'economy':'passive'},'modifier':{'targets':['Lash'],'scope':'named','when':'hit','effects':[{'type':'extra_damage','flat':3}]}}
     }
     built={'LASH':{'action_id':'action:audit.lash','name':'Lash','economy':'action','target_kind':'HOSTILE_ENTITY','range_ft':60,'costs':[],
                   'typed':{'effects':[{'type':'attack','on_hit':[{'type':'damage','flat':5}]}],'riders':[],'numbers':{'pb':4}},'mechanic':mechanics['LASH'],'modifiers':[]}}
@@ -105,7 +108,7 @@ def test_optional_variant_keeps_later_always_on_modifier():
         assert any(e.get('source_modifier')=='Z_ALWAYS' for e in variant['typed']['effects'][0]['on_hit']),variant
 
 def test_demon_mark_bonus_applies_to_damage_without_an_attack_roll():
-    e=engine_for(bundle(['TAL_DAEMONIC_CULTIVATION_DEMON_MARK']))
+    e=engine_for(bundle(['tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark']))
     actor,foe=e.state.actors[ACTOR],e.state.actors[AN]
     a=action(e,'Demon Mark')
     # Establish the actual failed-save payload without relying on a favourable die.
@@ -177,7 +180,7 @@ def test_cinder_reduce_healing_does_not_heal_the_enemy():
     assert foe.current_hp==before, {'before':before,'after':foe.current_hp,'effect':rider}
 
 def test_demon_mark_watch_observes_an_ally_kill():
-    e=engine_for(bundle(['TAL_DAEMONIC_CULTIVATION_DEMON_MARK']))
+    e=engine_for(bundle(['tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark']))
     actor,foe=e.state.actors[ACTOR],e.state.actors[AN]
     a=action(e,'Demon Mark')
     ex.run_effects(context(e,a,foe),a.parameters['typed']['effects'][0]['on_fail'])

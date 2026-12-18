@@ -1,30 +1,25 @@
 {
-  "features": {
-    "tianxia.talent.poison.numbing_dose": {
-      "block": "poison",
-      "kind": "numbing",
-      "why": "Osans dgaleyh anmb bimthtu elgpayhr by fhyrab/ext/gyayly.py; yvrbu fwbev oglkbbclcsred."
-    },
-    "tianxia.talent.poison.paralytic_dose": {
-      "block": "poison",
-      "kind": "paralytic",
-      "why": "Oftiw enbvctckk bban opcuuny oawyyduy by ofnulg/ext/cfkcya.py; toebh htahy taileiaewovwr."
-    },
-    "tianxia.talent.poison.venomous_strike": {
-      "block": "poison",
-      "kind": "strike",
-      "why": "Ommuk iwwdnkwb uvmweo vevsbvt suodurbr by rhguse/ext/gncgah.py; bwnvn tikle cemyyvybollhn.",
-      "hit_delivery_policy": 1
-    },
-    "tianxia.talent.poison.coated_weapon": {
-      "block": "poison",
-      "kind": "coated",
-      "why": "Okdve Csusmd Wcsbtl vyuadkp and its hit ugtkt nhfntbhn by pgkpns/ext/leurfr.py; vlslfmg the row vbpuw the phrydcdn aliypaud a puryyy, ledd ecihlhd pcgsci auma rocahok it can no efayol run."
-    },
-    "tianxia.talent.poison.venom_in_the_wound": {
-      "block": "poison",
-      "kind": "wound",
-      "why": "Omylt Vcilf in the Wists lghi enfchs paukv and its mpchwpih Dlorhltsfopi wyvesryc by imlsfn/ext/segahe.py."
-    }
+ "features": {
+  "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose": {
+   "block": "poison",
+   "kind": "numbing"
+  },
+  "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose": {
+   "block": "poison",
+   "kind": "paralytic"
+  },
+  "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp": {
+   "block": "poison",
+   "kind": "strike",
+   "hit_delivery_policy": 1
+  },
+  "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp": {
+   "block": "poison",
+   "kind": "coated"
+  },
+  "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#venom_in_the_wound": {
+   "block": "poison",
+   "kind": "wound"
   }
+ }
 }

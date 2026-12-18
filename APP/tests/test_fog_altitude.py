@@ -13,6 +13,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from combat.terrain_occlusion import sight_geometry, bind_roofs
 from tests.test_flightsight import table_yard
+from tests.lighting_darkness_support import darkness_rules  # noqa: F401 (fixture)
 
 APP = Path(__file__).resolve().parents[1]
 
@@ -250,3 +251,185 @@ def test_fog_geometry_uses_default_tree_height_when_map_omits_height():
     grid = SquareGrid(to_battlefield(document))
     rows = [row for row in sight_geometry(grid)['volumes'] if (row['x'],row['y']) == (3,3)]
     assert rows and {row['top_ft'] for row in rows} == {30}
+
+
+# Folded from test_bamboo_stands.py (SDMERGE39): every whole 3x3 block, then
+# every whole 2x2 block, of painted bamboo is a stand that blocks sight.
+@pytest.mark.parametrize('cells,expected_stands', [
+    ([[x, y] for x in range(2, 5) for y in range(2, 5)]
+     + [[x, y] for x in range(8, 10) for y in range(2, 4)] + [[0, 0], [12, 12]],
+     [(2, 2, 3), (8, 2, 2)]),
+    ([[x, y] for x in range(4) for y in range(4)], [(0, 0, 3)]),
+], ids=['3x3+2x2+singles', '4x4patch'])
+def test_bamboo_whole_blocks_are_stands_and_block_sight(cells, expected_stands):
+    from combat.tabletop import BAMBOO, bamboo_stands, rasterize
+    document = {"width_squares": 20, "height_squares": 20, "walls": [], "trees": [],
+                "materials": [{"material": BAMBOO, "cells": cells}]}
+    assert bamboo_stands(document) == expected_stands
+    blocked, sight = rasterize(document)
+    assert not blocked
+    assert sight == {tuple(cell) for cell in cells}
+
+
+# Folded from test_loslines3.py (SDMERGE39): builtin-map client fog parity.
+BUILTIN_MAPS = sorted((APP / 'combat/maps').glob('*.json'))
+
+
+def _builtin_disagreements(client, grid, origin, w, h):
+    """Cells where the client mask and the engine's creature sight disagree.
+
+    The one documented difference is left out: the engine lets a creature see
+    a solid wall or object cell at its near face, while the client draws that
+    wall as its lit edge and leaves the cell itself dark. Any other
+    disagreement is a fog bug."""
+    return [(x, y) for y in range(h) for x in range(w)
+            if client[y][x] != grid.line_of_sight(origin, Position(x=x, y=y))
+            and not (not client[y][x] and (x, y) in grid.blocked)]
+
+
+@pytest.mark.parametrize('path', BUILTIN_MAPS, ids=lambda p: p.stem)
+def test_builtin_client_fog_matches_engine_every_cell(path):
+    from combat.tabletop import normalize_map, to_battlefield
+    from tests.test_loslines2 import node
+    doc = normalize_map(json.loads(path.read_text()))
+    grid = SquareGrid(to_battlefield(doc))
+    origin = next(Position(x=x, y=y) for y in range(grid.height) for x in range(grid.width)
+                  if (x, y) not in grid.blocked | grid.opaque)
+    geometry = sight_geometry(grid)
+    visible = node("""
+import {readFileSync} from 'node:fs';
+import {blockerSegments,visibilityPolygons,fogPointVisible} from './static/tabletop/fog_polygon.js';
+const {geometry,origin,w,h}=JSON.parse(readFileSync(0,'utf8'));
+const ground=(geometry.volumes||[]).filter(r=>r.mode==='centerline' && r.bottom_ft<=0 && (r.top_ft==null || r.top_ft>0));
+const centerlineCells=ground.map(r=>[r.x,r.y]);
+const polys=visibilityPolygons([{x:origin.x+.5,y:origin.y+.5}],blockerSegments({sources:geometry.lines,centerlineCells}),w,h);
+console.log(JSON.stringify(Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>fogPointVisible(x+.5,y+.5,w,h,[],polys)))));
+""", {'geometry': geometry, 'origin': origin.model_dump(), 'w': grid.width, 'h': grid.height})
+    errors = _builtin_disagreements(visible, grid, origin, grid.width, grid.height)
+    assert not errors, errors[:20]
+
+
+# Folded from test_loslines3f2.py (SDMERGE39): occupied-screen client fog.
+@pytest.mark.parametrize('cells', [
+    [(4, 4)], [(4, 4), (4, 5), (4, 6)], [(4, 4), (6, 4)],
+])
+def test_bound_screen_client_outward_fog_matches_server(cells):
+    from tests.test_loslines2 import node
+    grid = SquareGrid({'width_squares': 10, 'height_squares': 10, 'square_size_ft': 5,
+        'starting_positions': {}, 'terrain_regions': [{'terrain_type': 'SIGHT_BLOCKED',
+        'movement_cost': 1, 'height_ft': 10, 'cells': [{'x': x, 'y': y} for x, y in cells]}]})
+    visible = node("""
+import {readFileSync} from 'node:fs';
+import {blockerSegments,visibilityPolygons,fogPointVisible} from './static/tabletop/fog_polygon.js';
+const geometry=JSON.parse(readFileSync(0,'utf8'));
+const polygons=visibilityPolygons([{x:4.5,y:4.5}],blockerSegments({sources:geometry.lines}),10,10);
+console.log(JSON.stringify(Array.from({length:10},(_,y)=>Array.from({length:10},(_,x)=>
+  fogPointVisible(x+.5,y+.5,10,10,[],polygons)))));
+""", sight_geometry(grid))
+    differences = [(x, y) for y in range(10) for x in range(10) if (x, y) not in cells
+        and visible[y][x] != grid.line_of_sight(Position(x=4, y=4), Position(x=x, y=y))]
+    assert not differences, differences
+
+
+# Folded from test_r24_perception_integration.py (SDMERGE39): an exposed
+# invisible target is seen by its owner after commit and reload.
+def test_exposed_invisible_target_is_seen_by_its_owner_after_commit_and_reload(tmp_path):
+    from combat.canonical import canonical_sha256
+    from tests.r1i_service_support import OWNER, FOE, candidate, fixture
+
+    def expose(bundles):
+        action = next(a for a in bundles[0]["action_catalog"] if a["display_name"] == "Seed-Thorn Strike")
+        action["parameters"]["typed"]["effects"] = [
+            {"type": "condition", "condition": "invisible", "applies_to": "target", "expires_on": "UNTIL_REMOVED"},
+            {"type": "exposed", "applies_to": "target", "benefits": "invisible", "against": "you", "expires_on": "UNTIL_REMOVED"},
+        ]
+        bundles[0].pop("bundle_sha256", None)
+        bundles[0]["bundle_sha256"] = canonical_sha256(bundles[0])
+
+    combat, table, mid, _, commit = fixture(tmp_path, ["TAL_VERDANT_GROWTH_SEED_THORN_STRIKE"],
+        positions={OWNER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}, bundle_transform=expose)
+    commit(candidate(table, mid, "Seed-Thorn Strike", FOE))
+    for current in (table, TabletopService(CombatService(combat.source_root, tmp_path), tmp_path)):
+        engine = current.combat._load_session(mid).engine
+        owner, target = engine.state.actors[OWNER], engine.state.actors[FOE]
+        assert any(c.condition_id == "condition:typed.invisible" for c in target.conditions.values())
+        before = canonical_sha256(engine.state.model_dump(mode="json"))
+        assert target_knowledge.can_see(engine, owner, target)
+        assert senses.sees_hidden(engine, owner, target)
+        assert FOE in current.state(mid, fog=True)["fog_perception"][OWNER]["creatures"]
+        assert canonical_sha256(engine.state.model_dump(mode="json")) == before
+    assert combat._load_session(mid).mechanical.replay()["status"] == "PASS"
+
+
+# Folded from test_tabletop_fog_blinded.py (SDMERGE39): a blinded viewer has
+# no ordinary fog vision (tremorsense pinpoints a creature, not squares).
+def test_blinded_viewer_has_no_ordinary_fog_vision(tmp_path):
+    from tests.h49_fog_support import assert_roundtrip
+    from tests.r1i_service_support import FOE, OWNER, SECOND, candidate, fixture
+    combat, table, mid, send, _commit = fixture(
+        tmp_path, ["tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp"],
+        foe_talents=["tianxia.subpath.body.heaven_thunder_drum_body.feature.heaven_drum_circulation"],
+        wide=True,
+        positions={OWNER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}, SECOND: {"x": 5, "y": 6}},
+    )
+    cid = candidate(table, mid, "10-Foot Emanation")
+    pending = send(cid)
+    assert pending["status"] == "REACTION_REQUIRED"
+    context = pending["reaction"]["context"]
+    assert context["reaction_source_id"] == "choice:needle.area_recipients"
+    assert FOE in [row["id"] for row in pending["reaction"]["choice"]["options"]]
+    assert send(cid, [{**context, "selection": "USE", "option_ids": [FOE]}])["status"] == "COMMITTED"
+    state = table.state(mid, fog=True)
+    foe = next(actor for actor in state["presentation"]["actors"] if actor["entity_id"] == FOE)
+    assert any(row["condition_id"] == "condition:typed.blinded" for row in foe["conditions"])
+    assert OWNER in state["fog_perception"][FOE]["creatures"]
+    assert [x for x, y in state["fog_perception"][FOE]["cells"] if (x, y) != (4, 6)] == []
+    assert_roundtrip(combat, tmp_path, mid)
+
+
+# Folded from test_tabletop_fog_darkness.py (SDMERGE39): darkness fog matches
+# the engine endpoint policy.
+def test_darkness_fog_matches_engine_endpoint_policy(tmp_path, darkness_rules, capsys):
+    from combat.needle import cell_id
+    from combat.placement_menu import CHOICE
+    from tests.h49_fog_support import assert_roundtrip
+    from tests.menu_identity import action_group
+    from tests.r1i_service_support import FOE, OWNER, SECOND, fixture
+    combat, table, mid, send, _commit = fixture(
+        tmp_path, ["DARK_BASE_DARKNESS"], allies=(SECOND,), wide=True,
+        positions={OWNER: {"x": 3, "y": 6}, FOE: {"x": 8, "y": 6}, SECOND: {"x": 12, "y": 6}},
+    )
+    state = table.state(mid)
+    menu = state["menu"]
+    with capsys.disabled():
+        print("Darkness fog setup menu:", json.dumps({
+            "actions": [{
+                "label": group["label"],
+                "source_definition_id": group["source_definition_id"],
+                "placement_picker": group.get("placement_picker", False),
+                "options": [{"keys": sorted(option), "destination": option.get("destination")}
+                            for option in group["options"]],
+            } for group in menu["actions"]],
+            "refused": state["unavailable_reasons"],
+        }, sort_keys=True), flush=True)
+    darkness = action_group(menu, "DARK_BASE_DARKNESS")
+    assert darkness["placement_picker"]
+    assert len(darkness["options"]) == 1
+    root = darkness["options"][0]
+    assert root["destination"] is None
+    result = send(root["candidate_id"])
+    assert result["status"] == "REACTION_REQUIRED", result
+    prompt = result["reaction"]
+    assert prompt["context"]["reaction_source_id"] == CHOICE, prompt
+    square = cell_id(Position(x=6, y=6, z=0), include_altitude=True)
+    assert square in {option["id"] for option in prompt["choice"]["options"]}
+    result = send(root["candidate_id"], [{
+        **prompt["context"], "selection": "USE", "option_ids": [square],
+    }])
+    assert result["status"] == "COMMITTED", result
+    perception = table.state(mid, fog=True)["fog_perception"][SECOND]
+    assert FOE not in perception["creatures"]
+    assert [3, 6] not in perception["cells"]
+    assert [2, 6] in perception["cells"]
+    assert_roundtrip(combat, tmp_path, mid)
+

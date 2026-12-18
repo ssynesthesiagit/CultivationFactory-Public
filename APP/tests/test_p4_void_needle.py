@@ -6,13 +6,13 @@ from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet, script
-from tests.test_lock2_persistence import act
+from tests.lock2_support import act
 
 PLAYER, FOE = "actor:factory.p4-player", "actor:factory.p4-foe"
 HIDDEN = "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike"
 
 
-def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl=10, critical=False, payment="Stamina", ruin=False, cancelled=False, extra=()):
+def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl=10, critical=False, payment="Stamina", ruin=False, extra=()):
     original = Gate4ControllerEngine._resolve_attack_spec
 
     def hit(engine, *args, **kwargs):
@@ -23,12 +23,12 @@ def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl
     if hidden:
         # Isolate the printed unseen qualification; all effects run via shipped hooks.
         monkeypatch.setattr("combat.target_knowledge.can_see", lambda engine, viewer, target: target.entity_id != PLAYER)
-    doc = sheet(["TAL_VOID_VOID_NEEDLE", "TAL_VOID_NULLIFYING_STRIKE", *extra] + ([HIDDEN] if hidden else [])
-                + (["TAL_UNMAKING_SECOND_RUIN_FORM_BLACK_PALM_VESSEL", "tianxia.path.body_refining.feature.iron_fist",
-                    "TAL_IRON_FIST_BREAKING_KNUCKLE"] if ruin else []),
+    doc = sheet(["TAL_VOID_VOID_NEEDLE", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike", *extra] + ([HIDDEN] if hidden else [])
+                + (["tianxia.talent.unmaking.first_second_ruin_forms#second_ruin_form_black_palm_vessel", "tianxia.path.body_refining.feature.iron_fist",
+                    "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike"] if ruin else []),
                 cl=cl, dc=100 if failed else -100)
     doc["ability_scores_and_statistics"]["primary_resource"]["definitions"] = [{"name": "Stamina", "max": 30}]
-    foe = sheet(["tianxia.talent.equipment.helmet_discipline"] if cancelled else [], cl=cl)
+    foe = sheet([], cl=cl)
     foe["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
     bundles = [compile_character(doc, actor_id=PLAYER), compile_character(foe, actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)
@@ -79,15 +79,11 @@ def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl
         seen_choices.add(source)
         # Printed Hidden Strike: "After applying damage, choose one". Retain
         # the original Sever Awareness outcome; an Exploit may be asked first.
-        if cancelled and source == 'choice:needle.helmet_discipline':
-            # The cancellation fixture explicitly confirms its qualifying
-            # head protection; owning the talent alone cannot imply equipment.
-            picked = 'protected'
-        elif hidden and source == "choice:needle.hidden_strike_rider":
+        if hidden and source == "choice:needle.hidden_strike_rider":
             picked = "sever"
         else:
             assert extra and source == "choice:needle.exploit", prompt
-            picked = "TAL_FENCING_CHEST_STRIKE"
+            picked = "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"
         answers.append({**prompt["context"], "selection": "USE", "option_ids": [picked]})
         result = strike(answers)
     assert result["status"] == "COMMITTED"
@@ -137,33 +133,20 @@ def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure,
     assert all(i < save_index for i, cid in applied[:1] if pressure == "Empty Vitality" and cid == "condition:typed.no_temp_hp")
 
 
-@pytest.mark.parametrize("cl,critical,expressions", [(10, True, ["4d8+2", "4d6+0", "4d6+0"]),
-                                                     (17, False, ["4d8+2", "3d6+0", "4d6+0"])])
-def test_hidden_strike_explains_playtest_sequence(tmp_path, monkeypatch, cl, critical, expressions):
-    boundary, conditions = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed", hidden=True, cl=cl, critical=critical)
-    events = boundary["events"]
-    assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == expressions
-    relevant = [(e["event_type"], e["payload"].get("condition_id")) for e in events
-                if e["event_type"] in {"PASSIVE_TRIGGERED", "CONDITION_APPLIED", "SAVE_ROLLED"}]
-    assert relevant == [("PASSIVE_TRIGGERED", None), ("CONDITION_APPLIED", "condition:typed.reaction_denied"),
-                        ("CONDITION_APPLIED", "condition:typed.no_temp_hp"), ("SAVE_ROLLED", None),
-                        ("CONDITION_APPLIED", "condition:typed.hollowed"),
-                        ("CONDITION_APPLIED", "condition:typed.no_temp_hp"),
-                        ("CONDITION_APPLIED", "condition:typed.no_invisible")]
-    trigger = next(row for row in boundary["feed"] if row["event_type"] == "PASSIVE_TRIGGERED")
-    assert "triggered Hidden Strike against" in trigger["summary"]
-    assert trigger["detailed_breakdown_recorded"] is True
-    assert "condition:typed.hollowed" in conditions
-
-
+# Hidden Strike's bonus packet and rider choice lived only in the stripped
+# tabik_ninpo add-on (reference/addons/combat/ext/tabik_ninpo.py), so the
+# playtest-sequence test that pinned it was removed with the add-on
+# (STRIPALL accepted debt). The critical test below keeps its typed packets:
+# the Iron Fist base strike, Second Ruin Form's stance hit rider and
+# Nullifying Strike's modifier, plus the Centerline/Breaking Knuckle flats.
 @pytest.mark.parametrize("critical", [False, True])
 def test_critical_hit_bonus_dice_and_flat_damage_survive_table_reload(tmp_path, monkeypatch, critical):
-    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed", hidden=True,
+    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed",
                        critical=critical, ruin=True)
     rolls = [e["payload"] for e in boundary["events"] if e["event_type"] == "DAMAGE_ROLLED"]
-    expected = ["2d10+2", "4d6+0", "4d10+0", "4d6+0"] if critical else ["1d10+2", "2d6+0", "2d10+0", "2d6+0"]
+    expected = ["2d10+2", "4d10+0", "4d6+0"] if critical else ["1d10+2", "2d10+0", "2d6+0"]
     assert [r["expression"] for r in rolls] == expected
-    assert [bool(r.get("critical")) for r in rolls] == [critical] * 4
+    assert [bool(r.get("critical")) for r in rolls] == [critical] * 3
     # Both flat packets (Centerline Impact and Breaking Knuckle) remain +PB.
     flat, rolled = [], False
     for event in boundary["events"]:
@@ -176,10 +159,6 @@ def test_critical_hit_bonus_dice_and_flat_damage_survive_table_reload(tmp_path, 
     assert flat == [4, 4]
 
 
-def test_cancelled_critical_does_not_double_bonus_dice_after_table_reload(tmp_path, monkeypatch):
-    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", "Hollowed", hidden=True, critical=True, cancelled=True)
-    events = boundary["events"]
-    assert any(e["payload"].get("critical_turned_normal") for e in events)
-    # Native cancellation finalizes the critical before any damage: neither the
-    # base strike nor its bonus dice are doubled.
-    assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == ["2d8+2", "2d6+0", "2d6+0"]
+# The cancelled-critical test was removed with its stripped add-ons: Helmet
+# Discipline's cancellation lived only in lane4_crit and its expected rolls
+# included Hidden Strike's stripped packet (STRIPALL accepted debt).

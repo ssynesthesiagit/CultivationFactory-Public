@@ -1,0 +1,65 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.taiyin_lunar_body_v0_2B.perfected_true_moon_yin_palace": {
+   "text_sha256": "d9348dc781b9a703dbb4b7d5593a6e02545b981061c72e6b5f120cda3d5b071f",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "text:your cultivation level + your path key ability modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1537",
+     "origin": "parser"
+    },
+    {
+     "type": "taiyin_palace",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1537",
+     "origin": "reviewed_final"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You are conscious and this Foundation is Perfected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1537",
+    "shape": "emanation",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self and chosen creatures in the emanation"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

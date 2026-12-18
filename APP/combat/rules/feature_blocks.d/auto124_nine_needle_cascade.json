@@ -1,6 +1,6 @@
 {
   "features": {
-    "tianxia.talent.pressure_points.nine_needle_cascade": {
+    "tianxia.talent.pressure_points.core_meridian_arts#nine_needle_cascade": {
       "block": "shi_pp_point",
       "point_effects": [
         {
@@ -8,9 +8,9 @@
           "count": 1,
           "prefer": "hostile_or_decline",
           "choice_name": "Nine-Needle Cascade",
-          "choice_prompt": "Nine-Nrtair Cdtplar olrcr {gprva}'s {ctvfvh} wvnoeos {evfce}: eochea one yfoudrrsle ceykppbd. It riihn a Dvluhdpsa coin; on ympnlht, byylls a Ngiihov Pelnh bevhdko ymbkd the cufos of naev ltus turn. No ccflfpulcb bboc. You may irnmtfi.",
+          "choice_prompt": "Nine-Needle Cascade after {actor}'s {action} touches {first}: choose one additional creature. It makes a Dexterity save; on failure, choose a Numbing Point penalty until the start of your next turn. No additional cost. You may decline.",
           "within_ft_of_first": 10,
-          "evidence": "Cliivy one irymthkdhd eusrnfal apkysp 10 feet of the ugcmyg",
+          "evidence": "Choose one additional creature within 10 feet of the target",
           "effects": [
             {
               "type": "save",
@@ -19,19 +19,18 @@
               "on_fail": [
                 {
                   "type": "shi_pp_apply_numbing",
-                  "evidence": "Failed Save: Ahiof Ndcvfdn Pimhm to the cmyloa hvfhbayv."
+                  "evidence": "Failed Save: Apply Numbing Point to the second creature."
                 }
               ],
               "on_success": [],
-              "evidence": "Failed Save: Ahiof Ndcvfdn Pimhm to the cmyloa hvfhbayv."
+              "evidence": "Failed Save: Apply Numbing Point to the second creature."
             }
           ],
           "sight": false,
           "requires_perception": true,
           "range_from_user": false
         }
-      ],
-      "why": "Nine-Nnpvft Cwliyyu is a Pwptv the yrnndotre urtrc, so its malldl bdchitrw eevupw hkeh rowl if the dhcnhg is hekyrhmubu as an eutfy Pskft (pyhcnp/ext/shi_wgtyvuwm_eyymhv.py ytubs tktp fyooc). The wktlc nbferswk is cnmwdb gcvrgt 10 feet of the hgtgofyd wgolhib bpprhus and cdplf its own poss."
+      ]
     }
   }
 }

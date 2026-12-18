@@ -1,14 +1,14 @@
 """Numbers a hand-written combat block reads from its feature's typed record instead of keeping a second copy.
 
-Owner 2026-09-30 (Qi Armor +3 -> +5): a number the owner changes in the printed text (authority/typed_mechanics/
-owner_text_edits.json) is changed once and every consumer follows it. Used by:
+Numbers come from the typed record in the built authority (typed from the Bible text or a reviewed final);
+fights read that record only. Used by:
 
 - combat/typed_reactions.py ``compile_blocks``: a combat/rules/feature_blocks.json value written as "typed" (``ac`` of a
   hit_ac block; ``cost`` of a hit_ac, save_rescue or damage_reduction block);
 - combat/character_runtime_adapter.py: the portable runtime's Qi Armor reaction parameters.
 
 Each reader returns None when the record does not state the number exactly once (no record, no such effect, two different
-values, a cost with alternatives), so a caller never guesses; tests/test_owner_text_edits.py checks every "typed" value in
+values, a cost with alternatives), so a caller never guesses; the typed-numbers tests check every "typed" value in
 feature_blocks resolves against the built authority.
 """
 

@@ -39,3 +39,77 @@ def test_a_recorded_pick_rescues_its_save_after_a_cold_reload(tmp_path, ability,
     script(engine, [8] * 20)
     untouched = engine._roll_save(me, other, 8 + me.saving_throws[other] + 1, TEMPERED)
     assert untouched.total == 8 + me.saving_throws[other]
+
+
+@pytest.mark.parametrize("proficient", [False, True])
+def test_two_recorded_disciplines_respect_save_proficiency_after_reload(tmp_path, proficient):
+    from combat.canonical import canonical_sha256
+
+    indomitable = "tianxia.path.body_refining.feature.indomitable_body"
+    features = [{"canonical_id": key, "display_name": key} for key in (TEMPERED, indomitable)]
+    picks = resolve(features, {TEMPERED: "dex", indomitable: "con"})
+
+    def configure(bundles):
+        bundle = bundles[0]
+        bundle["save_proficiencies"] = ["DEX"] if proficient else []
+        bundle.pop("bundle_sha256", None)
+        bundle["bundle_sha256"] = canonical_sha256(bundle)
+
+    combat, _, match_id, _, _ = fixture(
+        tmp_path, [], seed=f"BODYRIDERS-{proficient}", path_features=[TEMPERED, indomitable],
+        feature_build_choices=picks, bundle_transform=configure)
+    engine = CombatService(combat.source_root, tmp_path)._load_session(match_id).engine
+    me = engine.state.actors[OWNER]
+    row = next(r for r in engine.typed_reaction_rows[OWNER] if r.get("feature_id") == TEMPERED)
+    assert set(row["abilities"]) == {"DEX", "CON"}
+    me.resources[STAMINA] = 10
+    engine.typed_ask_reactors = frozenset()
+    for ability, applies in (("DEX", not proficient), ("CON", True), ("STR", False)):
+        me.turn_flags.clear()
+        script(engine, [8] * 20)
+        original = 8 + me.saving_throws[ability]
+        result = engine._roll_save(me, ability, original + 1, TEMPERED)
+        assert result.total == original + (row["bonus"] if applies else 0)
+
+
+def test_iron_fist_damage_types_match_the_printed_line_and_skip_a_resisted_type():
+    """Iron Fist's printed choice ("Choose the damage type when you make the attack") is made by
+    the shared typed engine under the owner's 2026-09-26 rule, not by a per-strike prompt or a
+    GM rider: every Iron Fist damage row carries exactly the printed types, and
+    ``choose_damage_type`` returns a type that lands on the target instead of the resisted one.
+    """
+    import json
+    import re
+
+    from combat.gate2_runtime_models import ActionIntent
+    from combat.typed_executor import Context, choose_damage_type
+    from tests.h1_support import FOE, ME, ROOT, duel
+
+    IRON_FIST = "tianxia.path.body_refining.feature.iron_fist"
+    from combat.status_text import printed_rules
+
+    assert "Bludgeoning, Piercing, or Slashing" in printed_rules()[IRON_FIST]
+    printed = ["bludgeoning", "piercing", "slashing"]
+
+    record = json.loads(
+        (ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text()
+    )["mechanics"][IRON_FIST]
+    damage_rows = [record["effects"][0], record["effects"][1]["on_hit"][0], record["modifier"]["effects"][0]]
+    for row in damage_rows:
+        assert row["damage_types"] == printed
+
+    engine = duel([IRON_FIST])
+    foe = engine.state.actors[FOE]
+    resisted = printed[0].upper()
+    engine._add_modifier(foe, "test:resist_iron_fist_first_type", "damage_resistance", "SET", resisted, "ALL",
+                         expires_on=None)
+    action = next(row for row in engine.action_catalog.values()
+                  if row.owner_id == ME and row.source_definition_id.endswith(".natural.iron_fist"))
+    intent = ActionIntent(intent_id="iron-fist-damage-type", decision_id="iron-fist-damage-type",
+                          candidate_id="iron-fist-damage-type", state_version=0, actor_id=ME,
+                          target_ids=(FOE,))
+    ctx = Context(engine=engine, actor=engine.state.actors[ME], action=action, intent=intent,
+                  typed=action.parameters.get("typed") or {}, targets=[foe], target=foe)
+    chosen = choose_damage_type(ctx, [kind.upper() for kind in printed], [foe])
+    assert chosen != resisted
+    assert chosen in [kind.upper() for kind in printed]

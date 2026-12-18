@@ -1,4 +1,4 @@
-"""Forms and stances (owner 2026-09-28: "we need to automate every aspect before another playtest"): a technique that says
+"""Forms and stances: a technique that says
 "for the duration: once per turn, when you hit with ..., add ..." -- the Unmaking Ruin Forms first. Using it applies a
 stance on its user for its duration; while it lasts, each hit that fits a rider runs that rider (once a turn where the text
 says so), and a rider "at the end of each of your turns in which you damaged a creature with this form" runs then.
@@ -10,7 +10,7 @@ its effects once the stance's data carries "surge" (combat/ext/unmaking_forms.su
 Backlash); "end_of_turn": [...] rows run at the end of each of the user's turns whether or not it damaged anyone; "on_end": [...]
 rows run on the user when the stance's duration runs out, and "unarmed_ruin": true lets its Unarmed Strikes deal Ruin (Force)
 damage ("melee_ruin": its melee weapon attacks too; both combat/ext/unmaking_forms.py). A hit rider's "weapon_words" limits it to
-weapons whose name has one of the words ("saber", "dao") or to the "or_sphere" Aspect's own techniques, its "if_target" ({"marks", "conditions", "bloodied"}) to a target in one
+weapons whose name has one of the words ("saber", "dao") or to the "or_aspect" Aspect's own techniques, its "if_target" ({"marks", "conditions", "bloodied"}) to a target in one
 of those states, checked before the once-per-turn use is spent (Execution Platform Presence); "kill_ends_frightened_ft" is read by
 combat/ext/sabers_riders.py. New hit rows may use turn_clock="current" to count once per current combat turn rather than the owner turn reset; kill_ally_consent is copied into the stance for that consumer. Absent fields preserve historical behavior.
 """
@@ -71,15 +71,21 @@ def after_hit(ctx: Any, target: Any, *, kind: str) -> None:
                     continue
             name_words = rider.get("weapon_name_words")
             if name_words:
-                from .ext.weapon_hits import weapon_item
-                name = str(weapon_item(ctx).get("name") or "").lower()
+                from .weapon_delivery import delivered_weapon_item
+                name = str(delivered_weapon_item(ctx).get("name") or "").lower()
                 if not any(word in name for word in name_words) and not (
-                        rider.get("or_sphere") and ctx.typed.get("sphere") == rider["or_sphere"]):
+                        rider.get("or_aspect") and ctx.typed.get("aspect") == rider["or_aspect"]):
                     continue
             words = rider.get("weapon_words")
             if words and not any(word in str(ctx.action.display_name).lower() for word in words) \
-                    and not (rider.get("or_sphere") and ctx.typed.get("sphere") == rider["or_sphere"]):
+                    and not (rider.get("or_aspect") and ctx.typed.get("aspect") == rider["or_aspect"]):
                 continue
+            groups = rider.get("weapon_groups")
+            if groups:
+                from .factory_compiler import in_group
+
+                if not any(in_group(ctx.typed, str(group)) for group in groups):
+                    continue
             if rider.get("if_target"):
                 if rider.get("target_at_hit"):
                     receipt = ctx.damage_cache.get("_stance_hit_targets", {}).get(target.entity_id, {})

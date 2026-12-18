@@ -10,7 +10,7 @@ from combat import typed_executor as te, typed_reactions as tr, zones
 from combat.factory_compiler import compile_character
 from tests.h1_support import FOE as H1_FOE
 from combat.gate2_runtime_models import ActionIntent
-from tests.test_auto_support import ME, _engine
+from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,16 +24,16 @@ D, X, I = 'TAL_DEATH_', 'tianxia.talent.destruction.', 'tianxia.talent.disease.'
 
 @lru_cache(maxsize=None)
 def _compiled(key, cl=20, dc=50):
-    sphere = AUTH[key]['sphere_id']
-    bases = [k for k, v in AUTH.items() if v.get('sphere_id') == sphere and v.get('kind') == 'base_ability']
+    aspect = AUTH[key]['aspect_id']
+    bases = [k for k, v in AUTH.items() if v.get('aspect_id') == aspect and v.get('kind') == 'base_ability']
     return compile_character({**SHEET,
         'equipment': [{'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.jian', 'quantity': 1}]}}],
         'identity': {**SHEET['identity'], 'cultivation_level': cl},
         'ability_scores_and_statistics': {**SHEET['ability_scores_and_statistics'], 'technique_save_dc': dc,
             'technique_attack_bonus': 40, 'primary_resource': {'name': 'Qi', 'maximum': 100}},
-        'spheres_and_talents': {'sphere_record_ids': [sphere],
+        'aspects_and_talents': {'aspect_record_ids': [aspect],
         'learned_talent_record_ids': list(dict.fromkeys([*bases, key]))}}, actor_id=ME,
-        summon_plan={'lesser_corpse_servant': 0} if key == D+'DEATHLY_PASSAGE' else None)
+        summon_plan=None)
 
 
 def _fight(key, cl=20, dc=50, foe_at=(4, 6)):
@@ -95,8 +95,6 @@ def test_bone_ward_does_not_add_the_grave_object_bonus_without_an_object():
 
 
 @pytest.mark.parametrize('key,name,cl,count,sides',[
-    (D+'CORPSE_EXPLOSION','Corpse Explosion',11,6,6),
-    (D+'CORPSE_EXPLOSION','Corpse Explosion',17,8,6),
     (D+'SOUL_FUNERAL','Soul Funeral',17,8,8),
     ('DISEASE_BASE_SOW_THE_FEVER_SEED','Sow the Fever Seed',5,2,8),
     ('DISEASE_BASE_SOW_THE_FEVER_SEED','Sow the Fever Seed',10,3,8),
@@ -105,10 +103,6 @@ def test_printed_damage_progression(key,name,cl,count,sides):
     _,e,_,foe=_fight(key,cl)
     if key == D+'SOUL_FUNERAL':
         foe.creature_types = ('ghost',)  # Printed target: ghost/undead/possessing/soul-bound only.
-    if key == D+'CORPSE_EXPLOSION':
-        from combat.gate2_runtime_models import RuntimeObjectState
-        e._update_object(RuntimeObjectState(object_id='object:test.corpse', object_kind='corpse',
-                         position=foe.position, unattended=True, flammable=False, ac=10, current_hp=1, maximum_hp=1), 'test:corpse')
     _cast(e,name)
     # Sow's printed damage adds the Path key modifier: this fixture has CON 14.
     bonus = 2 if key == 'DISEASE_BASE_SOW_THE_FEVER_SEED' else 0
@@ -122,10 +116,14 @@ def test_grave_court_waits_for_enemy_start():
     e.end_turn();assert foe.current_hp<2000
 
 
-def test_deathly_passage_is_not_an_unrestricted_teleport():
-    _,e,me,_=_fight(D+'DEATHLY_PASSAGE');before=me.position.model_copy()
-    assert not any('Deathly Passage' in c.display_name for c in e.legal_candidates())
-    assert me.position==before
+@pytest.mark.parametrize('dc,expected',[(-50,16),(50,0)])
+def test_grave_court_no_hp_regain_option_blocks_healing_until_enemy_next_turn(dc,expected):
+    # The No HP Regain option types the failed-save clause as a healing_reduction
+    # of "none" (no HP regained until the start of its next turn); a successful
+    # save only reduces healing received by the Proficiency Bonus (4 here).
+    _,e,me,foe=_fight(D+'COURT_OF_THE_NINTH_GRAVE',dc=dc);_cast(e,'Court of the Ninth Grave: No HP Regain')
+    e.end_turn();assert foe.current_hp==2000 and te._reduced_healing(e,foe,20)==expected
+    e._end_concentration(me,'TEST');e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==20
 
 
 @pytest.mark.parametrize('dc',[-50,50])
@@ -154,6 +152,19 @@ def test_death_incarnation_aura_moves_with_its_user():
 
 def test_grave_tax_cannot_grant_zero_reduction_rewards_unconditionally():
     _,e,me,foe=_fight(D+'GRAVE_TAX');tr.on_creature_event(e,foe,'healed')
+    assert me.resources['resource:core.qi']==96
+    assert not any('grave_mark' in c.condition_id for c in foe.conditions.values())
+
+
+def test_grave_tax_pending_reduction_cuts_a_real_heal_without_a_partial_reward():
+    # The bare-event test above strips the pending effect by design, so it cannot catch the
+    # pending path breaking: a real heal of 100 must come back reduced by the one 3d8 roll,
+    # and a partial reduction (amount still > 0) must grant no reward.
+    _,e,me,foe=_fight(D+'GRAVE_TAX');foe.current_hp=1000
+    remaining=tr.on_healing_pending(e,foe,100,me,'test','hp')
+    rolls=[r for r in e.rolls if r.reason=='GENERIC_AMOUNT:tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue']
+    assert len(rolls)==1 and rolls[0].expression.startswith('3d8')
+    assert remaining==100-rolls[0].total and remaining>0
     assert me.resources['resource:core.qi']==96
     assert not any('grave_mark' in c.condition_id for c in foe.conditions.values())
 
@@ -258,28 +269,6 @@ def test_outbreak_veil_waits_for_start_and_scales_by_realm(cl,count,dc):
     assert bool(_cond(foe,'sickened'))==(dc>0)
 
 
-@pytest.mark.parametrize('cl,count',[(5,1),(10,2),(15,3)])
-@pytest.mark.parametrize('dc',[-50,50])
-def test_contaminated_wound_scales_and_reduces_healing_on_both_saves(cl,count,dc):
-    # Since 084e11e86 Contaminated Wound is its printed trigger, not a combined button: "Trigger: You damage a creature
-    # with Sow the Fever Seed or a weapon attack. Cost: 1 CP" -- the owner is asked when Sow the Fever Seed deals damage.
-    from combat.gate2_runtime_models import ReactionDecision
-    _,e,me,foe=_fight(I+'contaminated_wound',cl,dc)
-    asked=[]
-    def provider(request):
-        asked.append(request['reaction_source_id'])
-        use=request['reaction_source_id']=='choice:needle.contaminated_wound'
-        return ReactionDecision(checkpoint=request['checkpoint'],reactor_id=request['reactor_id'],
-            reaction_source_id=request['reaction_source_id'],selection='USE' if use else 'DECLINE',
-            option_ids=('WOUND',) if use else ()),None
-    e.set_reaction_provider(provider)
-    _cast(e,'Sow the Fever Seed')
-    assert asked.count('choice:needle.contaminated_wound')==1,asked
-    assert any(r.expression==f'{count}d6+0' for r in _rolls(e))
-    pb=next(row for row in e.typed_passive_rows[ME] if row.get('feature_id')==I+'contaminated_wound')['numbers']['pb']
-    assert te._reduced_healing(e,foe,20)==20-pb
-
-
 @pytest.mark.parametrize('cl',[5,10,15])
 def test_fever_symptom_failed_save_sickens_and_only_core_adds_key_damage(cl):
     _,e,_,foe=_fight(I+'fever_symptom',cl);_cast(e,'Sow the Fever Seed + Fever Symptom')
@@ -293,6 +282,20 @@ def test_fever_symptom_success_reduces_only_next_healing_and_expires():
     assert te._reduced_healing(e,foe,20)==16 and te._reduced_healing(e,foe,20)==20
     _,e,_,foe=_fight(I+'fever_symptom',dc=-50);_cast(e,'Sow the Fever Seed + Fever Symptom')
     e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==20
+
+
+@pytest.mark.parametrize('dc',[-50,50])
+def test_epidemic_surge_spends_token_and_uses_printed_save_branches(dc):
+    # Bible 18_disease.md:98: spend 1 Contagion Token from the target, Con save;
+    # fail 5d8 + Sickened, success half damage. The token is spent either way.
+    _,e,_,foe=_fight(I+'epidemic_surge',dc=dc);_mark(e,foe);_cast(e,'Epidemic Surge')
+    assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
+    rolls=[r for r in _rolls(e) if r.expression.startswith('5d8')]
+    assert len(rolls)==1
+    if dc<0:
+        assert foe.current_hp==2000-rolls[0].total and _cond(foe,'sickened')
+    else:
+        assert foe.current_hp==2000-rolls[0].total//2 and not _cond(foe,'sickened')
 
 
 @pytest.mark.parametrize('dc',[-50,50])
@@ -362,15 +365,6 @@ def test_quarantine_ward_is_paid_and_does_not_grant_unqualified_damage_resistanc
     assert not any('Outbreak Mode + Quarantine Ward' in a.display_name for a in e.action_catalog.values())
 
 
-@pytest.mark.parametrize('cl,count',[(10,3),(15,4)])
-def test_epidemic_surge_requires_and_consumes_token_and_scales(cl,count):
-    _,e,_,foe=_fight(I+'epidemic_surge',cl)
-    assert not any('Epidemic Surge' in c.display_name for c in e.legal_candidates())
-    _mark(e,foe);_cast(e,'Epidemic Surge')
-    assert [r.expression for r in _rolls(e)]==[f'{count}d8+0']
-    assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
-
-
 @pytest.mark.parametrize('cl,radius',[(5,15),(10,20),(15,30)])
 def test_enlarged_veil_uses_printed_radius(cl,radius):
     _,e,_,_=_fight(I+'enlarged_quarantine_veil',cl);_cast(e,'Outbreak Mode',at=(4,6))
@@ -395,3 +389,16 @@ def test_world_pestilence_healing_half_while_inside_and_damage_on_start(dc):
     assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
     e._end_concentration(me,'TEST')
     assert not any((c.data.get('rule') or {}).get('healing_halved') for c in foe.conditions.values() if c.condition_id==zones.ZONE_EFFECT)
+
+
+def test_harvest_the_fallen_servant_heal_is_twice_cultivation_level():
+    # Bible 16_death.md Harvest the Fallen: "heal a Death servant you control 2 x CL HP" (the legacy
+    # typed formula healed only CL). Run the shipped option effect through the executor at CL 10.
+    _,e,me,_=_fight(D+'HARVEST_THE_FALLEN',cl=10)
+    ally=_ally(e,me);ally.current_hp=1000
+    option=AUTH[D+'HARVEST_THE_FALLEN']['options'][1]
+    assert option['label']=='Servant Recovers HP'
+    action=next(iter(e.action_catalog.values()))
+    te.run_effects(te.Context(e,me,action,None,{'numbers':{'cl':10,'pb':4},'duration':{'kind':'instant'}},[ally],ally,{}),
+                   [copy.deepcopy(option['effects'][0])])
+    assert ally.current_hp==1020

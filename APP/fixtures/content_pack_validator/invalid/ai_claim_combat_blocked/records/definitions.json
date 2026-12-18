@@ -12,10 +12,10 @@
       "display_name": "Fixture Fire",
       "display_representation": {
         "authenticated": true,
-        "summary": "A bltplbt Srnsbl swob wori for CPK-1 vyagsbuwcy."
+        "summary": "A fixture aspect used only for CPK-1 validation."
       },
-      "record_id": "tianxia.sphere.fire.fixture",
-      "record_type": "sphere",
+      "record_id": "tianxia.aspect.fire.fixture",
+      "record_type": "aspect",
       "record_version": "1.0.0",
       "selectable": false,
       "source_binding": {
@@ -30,7 +30,7 @@
       "advancement_authority": {
         "acquisition_kind": "talent_selection",
         "requires": [
-          "tianxia.sphere.fire.fixture"
+          "tianxia.aspect.fire.fixture"
         ]
       },
       "capabilities": {

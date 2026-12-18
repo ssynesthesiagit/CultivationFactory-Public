@@ -228,6 +228,31 @@ def test_incomplete_prepare_recovery_reproduces_local_choice(tmp_path, seat):
     assert verify["controller_open_transactions"] == []
     assert recovered.engine.state.state_version == 1
 
+    # The next action after recovery must continue the controller journal
+    # sequence the recovery append left behind (no duplicate sequence):
+    # the recovered session seeds _controller_record_sequence from journal
+    # rows, so counting rows read before recovery appended its
+    # CONTROLLER_COMMIT would write a duplicate record_sequence and the
+    # reloaded fight could no longer verify.
+    next_actor = recovered.engine.legal_candidates()[0].actor_id
+    next_policy, _ = policies.for_actor(next_actor)
+    if seat == "ai":
+        next_choice = controller.choose_primary_action(
+            build_decision_context(recovered.engine, next_policy, for_ai=True))
+        recovered.execute_controller_choice(next_choice, controller=controller,
+                                            policy_library=policies, for_ai=True)
+    else:
+        context = build_decision_context(recovered.engine, next_policy, for_ai=False)
+        candidate = context.legal_candidates[0]
+        manual = ManualControllerAdapter(lambda _: (candidate.candidate_id, tuple(candidate.option_ids)))
+        next_choice = manual.choose_primary_action(context)
+        recovered.submit_intent(next_choice.intent, primary_decision_record=next_choice.record,
+                                reaction_provider=None)
+    reloaded = Gate4Persistence(ROOT, tmp_path).load_match(match_id)
+    assert reloaded.verify()["status"] == "PASS"
+    assert reloaded.verify()["controller_open_transactions"] == []
+    assert reloaded.mechanical.replay()["status"] == "PASS"
+
 
 def test_fallback_policy_is_typed_and_reports_diagnostic():
     e = engine("GATE4-FALLBACK")

@@ -153,7 +153,7 @@ CUSTOM_EXAMPLE = {
         "attunement_slots": 1,
         "activation": "Bonus Action",
         "family": "Movement",
-        "sphere_influences": ["Wind", "Movement"],
+        "aspect_influences": ["Wind", "Movement"],
         "text": "Once per short rest, as a bonus action, you walk on air until the end of your turn. You fall if you end your turn in the air.",
     }],
 }
@@ -162,7 +162,7 @@ CUSTOM_INSTRUCTIONS = (
     '{"schema": "' + CUSTOM_SCHEMA + '", "items": [ ... ]}. Each item needs: kind ("wondrous" or "consumable"), name, '
     "item_type (Ring, Amulet, Talisman, Pill, Elixir, ...), grade (Mortal, Spiritual, Saint, Sovereign or Imperial), "
     "attunement_slots (0-3), activation (Action, Bonus Action, Reaction, Passive, ...), family (a short theme), "
-    "sphere_influences (a few Aspect names, optional) and text (the full rules, plain sentences, at most 4000 characters). "
+    "aspect_influences (a few Aspect names, optional) and text (the full rules, plain sentences, at most 4000 characters). "
     "Write rules the way the Tianxia books do: exact numbers, uses per rest, ranges and durations. No other keys."
 )
 
@@ -192,14 +192,14 @@ def normalize_custom(entry: dict[str, Any]) -> dict[str, Any]:
         raise _invalid("Attunement slots must be a number from 0 to 3.", item=entry.get("name")) from None
     if not 0 <= slots <= 3:
         raise _invalid("Attunement slots must be a number from 0 to 3.", item=entry.get("name"))
-    influences = entry.get("sphere_influences") or []
+    influences = entry.get("aspect_influences") or []
     if not isinstance(influences, list) or len(influences) > 8:
         raise _invalid("Aspect influences must be a short list of names.", item=entry.get("name"))
     return {
         "schema_version": CUSTOM_SCHEMA, "kind": kind,
         "name": text("name", 120, required=True), "item_type": text("item_type", 60), "grade": grade,
         "attunement_slots": slots, "activation": text("activation", 60), "family": text("family", 80),
-        "sphere_influences": [" ".join(str(value).split())[:40] for value in influences if str(value).strip()],
+        "aspect_influences": [" ".join(str(value).split())[:40] for value in influences if str(value).strip()],
         "text": text("text", 4000, required=True),
     }
 

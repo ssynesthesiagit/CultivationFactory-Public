@@ -60,7 +60,7 @@
           "ability_score_effects",
           "ability_scores_after_level",
           "background",
-          "background_sphere",
+          "background_aspect",
           "background_talent",
           "origin_insight",
           "path_acquisitions",
@@ -71,8 +71,8 @@
           "foundation",
           "free_level_talents",
           "trained_choices",
-          "new_sphere_acquisition",
-          "known_spheres_after_level",
+          "new_aspect_acquisition",
+          "known_aspects_after_level",
           "known_talents_after_level",
           "manual_acquisitions",
           "manuals_after_level",
@@ -261,7 +261,7 @@
               }
             ]
           },
-          "background_sphere": {
+          "background_aspect": {
             "oneOf": [
               {
                 "type": "string",
@@ -485,7 +485,7 @@
               }
             }
           },
-          "new_sphere_acquisition": {
+          "new_aspect_acquisition": {
             "oneOf": [
               {
                 "type": "object",
@@ -518,16 +518,16 @@
                 "additionalProperties": false,
                 "required": [
                   "state",
-                  "sphere_record_ids",
+                  "aspect_record_ids",
                   "bonus_talent_record_ids",
-                  "sphere_event_ids",
+                  "aspect_event_ids",
                   "bonus_talent_event_ids"
                 ],
                 "properties": {
                   "state": {
                     "const": "acquired"
                   },
-                  "sphere_record_ids": {
+                  "aspect_record_ids": {
                     "type": "array",
                     "minItems": 1,
                     "uniqueItems": true,
@@ -545,7 +545,7 @@
                       "minLength": 1
                     }
                   },
-                  "sphere_event_ids": {
+                  "aspect_event_ids": {
                     "type": "array",
                     "minItems": 1,
                     "uniqueItems": true,
@@ -567,7 +567,7 @@
               }
             ]
           },
-          "known_spheres_after_level": {
+          "known_aspects_after_level": {
             "type": "array",
             "minItems": 1,
             "uniqueItems": true,

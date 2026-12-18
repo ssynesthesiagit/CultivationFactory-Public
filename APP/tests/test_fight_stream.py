@@ -8,7 +8,7 @@ from app.api import create_app
 from app.core import Settings
 from combat import fight_stream, journal_feed
 from combat.fight_stream import FightStream
-from combat.gate3_storage import LocalMatchWriterLock
+from combat.gate3_storage import Gate3MatchStore, LocalMatchWriterLock
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService, _match_lock
 from fastapi.testclient import TestClient
@@ -106,12 +106,14 @@ def test_saved_action_publishes_once_after_writer_reservations(route, tmp_path, 
     before = journal_feed.last_sequence(match_dir)
     publish = fight_stream.publish
 
+    store = Gate3MatchStore(table.combat.userdata_root, match_id)
+
     def publish_after_release(mid, kind, payload):
         if kind == 'events':
             assert mid == match_id
             assert not _match_lock(mid)._is_owned()
             with (LocalMatchWriterLock(match_dir / '.tabletop_action.lock', mid),
-                  LocalMatchWriterLock(match_dir / '.writer.lock', mid)):
+                  store.writer_lock()):
                 assert payload['last_sequence'] == journal_feed.last_sequence(match_dir)
         publish(mid, kind, payload)
 

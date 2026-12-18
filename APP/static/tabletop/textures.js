@@ -27,7 +27,7 @@ export const STYLES = {
   shallows: "Shallow water",
   mountain: "Mountain rock",
   graveyard: "Graveyard",
-  // Biome floors (owner 2026-10-08: "we might need more floor terrain, jungle biom, etc"). Like every floor they are only
+  // Biome floors. Like every floor they are only
   // the look; what a square does comes from named terrain painted on it (combat/ground_text.py floor_reading).
   jungle: "Jungle floor",
   forest_loam: "Forest loam",
@@ -44,8 +44,8 @@ export const STYLES = {
 export const DEFAULT_STYLE = "flagstone";
 
 // Built, laid or maintained surfaces are "artificial"; raw ground, vegetation and undisturbed terrain are
-// "natural" (owner 2026-10-08: "sharper tile with a thin border" where an artificial floor meets any other
-// floor; natural-to-natural keeps the soft blended edge). Data per look, not a special case in board.js.
+// "natural". An artificial floor that meets any other floor gets a sharper tile with a thin border;
+// natural-to-natural keeps the soft blended edge. Data per look, not a special case in board.js.
 // Written as [key, kind] pairs, not `key: "value"` object literals -- this file's own key-collision test
 // (floor-art-indoor.test.mjs) regexes for two-space-indented `word: "quoted",` lines to find STYLES' keys, and
 // would mistake a literal object shaped the same way for more of them.
@@ -237,39 +237,12 @@ export function painter(style, seed, widthSquares, heightSquares, patch = false)
     };
   }
   if (style === "marsh") {
-    // Olive mud and moss broken by pools of dark standing water, reeds at the pool edges.
-    const shore = (x, y) => noise(x * 0.26, y * 0.26);
-    const paint = (x, y) => {
-      const n = shore(x, y), m = noise(x * 1.3 + 7, y * 1.3 + 2, 3), f = fine(x * 11, y * 11, 2);
-      const water = smoothstep(0.43, 0.37, n);
-      const moss = smoothstep(0.5, 0.66, m);
-      const gr = mix(88, 60, moss) + (f - 0.5) * 24, gg = mix(76, 92, moss) + (f - 0.5) * 24, gb = mix(50, 40, moss) + (f - 0.5) * 14;
-      const glint = Math.pow(fine(x * 0.9 + 3, y * 2.4, 2), 4) * 70;
-      const wr = 26 + glint * 0.55 + (m - 0.5) * 12, wg = 44 + glint * 0.75 + (m - 0.5) * 14, wb = 42 + glint * 0.9;
-      const bank = water > 0 && water < 1 ? 1 - Math.abs(water - 0.5) * 2 : 0;  // dark wet line at the waterline
-      return [mix(gr, wr, water) * (1 - bank * 0.35), mix(gg, wg, water) * (1 - bank * 0.35), mix(gb, wb, water) * (1 - bank * 0.3)];
+    // Olive mud and moss. A background paints no terrain-like feature: water is a map feature with its own rule
+    // (combat/tabletop.py _features; owner 2026-11-13).
+    return (x, y) => {
+      const m = noise(x * 1.3 + 7, y * 1.3 + 2, 3), f = fine(x * 11, y * 11, 2), moss = smoothstep(0.5, 0.66, m);
+      return [mix(88, 60, moss) + (f - 0.5) * 24, mix(76, 92, moss) + (f - 0.5) * 24, mix(50, 40, moss) + (f - 0.5) * 14];
     };
-    paint.decorate = (context, pps, rand) => {
-      const count = Math.round(widthSquares * heightSquares * 1.6);
-      context.lineCap = "round";
-      for (let index = 0; index < count; index += 1) {
-        const x = rand() * widthSquares, y = rand() * heightSquares, n = shore(x, y);
-        if (n < 0.37 || n > 0.5) continue;  // reeds grow on the banks, not in open water or dry ground
-        const blades = 3 + Math.floor(rand() * 5);
-        for (let b = 0; b < blades; b += 1) {
-          const angle = -Math.PI / 2 + (rand() - 0.5) * 1.1, length = (0.18 + rand() * 0.28) * pps;
-          const bx = x * pps + (rand() - 0.5) * 0.12 * pps, by = y * pps;
-          context.strokeStyle = `rgba(${110 + rand() * 50 | 0},${120 + rand() * 40 | 0},${58 + rand() * 20 | 0},0.85)`;
-          context.lineWidth = Math.max(0.8, pps * 0.025);
-          context.beginPath();
-          context.moveTo(bx, by);
-          context.quadraticCurveTo(bx + Math.cos(angle) * length * 0.5 + (rand() - 0.5) * pps * 0.08, by + Math.sin(angle) * length * 0.5,
-                                   bx + Math.cos(angle) * length, by + Math.sin(angle) * length);
-          context.stroke();
-        }
-      }
-    };
-    return paint;
   }
   if (style === "bamboo") {
     // Dark earth under a litter of fallen bamboo leaves, dappled by light through the canopy.
@@ -325,7 +298,7 @@ export function painter(style, seed, widthSquares, heightSquares, patch = false)
     return paint;
   }
   if (style === "dirt_road" && patch) {
-    // Painted as a floor patch (owner 2026-09-29: "dirt road material should be dirt"): packed earth and pebbles only --
+    // Painted as a floor patch: packed earth and pebbles only --
     // the road's ruts and grass verges belong to the whole-map background.
     return (x, y) => {
       const n = noise(x * 0.6, y * 0.6), f = fine(x * 12, y * 12, 2), pebble = fine(x * 22 + 3, y * 22, 1);
@@ -436,71 +409,14 @@ export function painter(style, seed, widthSquares, heightSquares, patch = false)
     };
   }
   if (style === "graveyard") {
-    // Patchy dead grass and grave dirt, grave mounds each with a small headstone. A perfectly even
-    // column*3/row*4 grid of these (even with each stone's own shape randomised) still reads as a
-    // stamped row (owner QA, ruined-spirit-shrine: "~9 near-identical blobs ... along the full bottom
-    // wall"), so alternate rows run in a staggered (running-bond) offset and every plot gets its own
-    // position jitter -- deterministic (from column/row, not the stateful rand()) so the ground hump
-    // painted per-pixel below and the headstone drawn in decorate() always land on the same spot.
-    const plot = (column, row) => {
-      const skip = mulberryHash(column * 131 + row * 7919 + seed) < 0.3;
-      const stagger = (row % 2) * 1.1;
-      const jx = (mulberryHash(column * 977 + row * 131 + seed + 11) - 0.5) * 1.3;
-      const jy = (mulberryHash(column * 311 + row * 653 + seed + 23) - 0.5) * 1.0;
-      return {skip, x: column * 3 + stagger + jx, y: row * 4 + jy};
-    };
-    // Index each complete shifted mound in every lookup cell its bounds touch.
-    // Painting and decoration share these positions; no per-pixel hashing or
-    // whole-map scan, and crossing an original grid boundary cannot clip a mound.
-    const plots = [], buckets = [], emptyPlots = [];
-    for (let column = 0; column * 3 < widthSquares; column += 1) for (let row = 0; row * 4 < heightSquares; row += 1) {
-      const p = plot(column, row);
-      if (p.skip) continue;
-      plots.push(p);
-      for (let bx = Math.floor((p.x + 0.85) / 3); bx <= Math.floor((p.x + 2.15) / 3); bx += 1)
-        for (let by = Math.floor((p.y + 1) / 4); by <= Math.floor((p.y + 3.3) / 4); by += 1) {
-          if (!buckets[by]) buckets[by] = [];
-          if (!buckets[by][bx]) buckets[by][bx] = [];
-          buckets[by][bx].push(p);
-        }
-    }
+    // Patchy dead grass and grave dirt. No mounds or headstones: they read as obstacles and have no rule
+    // (MAPSURVEY1 #21); a map that wants them places them as scenery.
     const paint = (x, y) => {
       const n = noise(x * 0.5, y * 0.5), m = noise(x * 1.4 + 6, y * 1.4, 3), f = fine(x * 12, y * 12, 2);
       const grass = smoothstep(0.45, 0.62, m);
-      let r = mix(98, 94, grass) + (f - 0.5) * 22 + (n - 0.5) * 18, g = mix(86, 100, grass) + (f - 0.5) * 22 + (n - 0.5) * 16, b = mix(72, 66, grass) + (f - 0.5) * 14;
-      for (const p of buckets[Math.floor(y / 4)]?.[Math.floor(x / 3)] || emptyPlots) {
-        const lx = x - p.x, ly = y - p.y;
-        if (lx <= 0.85 || lx >= 2.15 || ly <= 1 || ly >= 3.3) continue;
-        // A low hump: soft at the rim, lit from the upper left, a little barer than the grass.
-        const u = (lx - 1.5) / 0.55, v = (ly - 2.15) / 1.05, d = Math.sqrt(u * u * 0.7 + v * v);
-        const hump = smoothstep(1, 0.55, d), light = -(u * 0.6 + v * 0.4) * 16 * hump;
-        r = mix(r, 88 + light, hump * 0.85); g = mix(g, 74 + light, hump * 0.85); b = mix(b, 60 + light * 0.8, hump * 0.85);
-        break; // Shifted plot bounds cannot overlap with these spacing/jitter limits.
-      }
-      return [r, g, b];
+      return [mix(98, 94, grass) + (f - 0.5) * 22 + (n - 0.5) * 18, mix(86, 100, grass) + (f - 0.5) * 22 + (n - 0.5) * 16, mix(72, 66, grass) + (f - 0.5) * 14];
     };
     paint.decorate = (context, pps, rand) => {
-      for (const p of plots) {
-        const cx = (p.x + 1.5) * pps, top = (p.y + 0.82) * pps;
-        const width = (0.62 + rand() * 0.22) * pps, depth = (0.2 + rand() * 0.06) * pps, tilt = (rand() - 0.5) * 0.18;
-        const tone = 128 + rand() * 50;
-        context.save();
-        context.translate(cx, top);
-        context.rotate(tilt);
-        context.fillStyle = "rgba(0,0,0,0.35)";
-        context.fillRect(-width / 2 + depth * 0.4, depth * 0.3, width, depth * 1.4);
-        context.fillStyle = `rgb(${tone | 0},${tone * 0.98 | 0},${tone * 0.94 | 0})`;
-        context.beginPath();
-        context.moveTo(-width / 2, depth);
-        context.lineTo(-width / 2, 0);
-        context.quadraticCurveTo(0, -depth * 1.1, width / 2, 0);
-        context.lineTo(width / 2, depth);
-        context.closePath();
-        context.fill();
-        context.fillStyle = `rgba(255,255,255,0.18)`;
-        context.fillRect(-width / 2, 0, width, depth * 0.25);
-        context.restore();
-      }
       // Pale pebbles and bone-white scraps scattered through the grass.
       for (let index = 0; index < widthSquares * heightSquares * 0.8; index += 1) {
         context.fillStyle = `rgba(${200 + rand() * 30 | 0},${196 + rand() * 30 | 0},${182 + rand() * 30 | 0},0.55)`;
@@ -618,13 +534,10 @@ export function painter(style, seed, widthSquares, heightSquares, patch = false)
     return paint;
   }
   if (style === "swamp_mud") {
-    // Black-brown sucking mud with sheens of standing water, bubbles and floating scum.
+    // Black-brown sucking mud with bubbles; standing water is a map feature with its own rule, not painted here.
     const paint = (x, y) => {
-      const n = noise(x * 0.3, y * 0.3), m = noise(x * 1.4 + 5, y * 1.4 + 2, 3), f = fine(x * 12, y * 12, 2);
-      const wet = smoothstep(0.55, 0.64, n), scum = smoothstep(0.68, 0.78, m) * wet * 0.6;
-      const glint = Math.pow(fine(x * 1.1 + 3, y * 2.7, 2), 5) * 70 * wet;
-      const r = mix(84 + (n - 0.5) * 24 + (f - 0.5) * 22, 44 + glint * 0.6, wet), g = mix(68 + (n - 0.5) * 20 + (f - 0.5) * 20, 50 + glint * 0.7, wet), b = mix(46 + (f - 0.5) * 12, 38 + glint * 0.6, wet);
-      return [mix(r, 92, scum * 0.7), mix(g, 102, scum * 0.7), mix(b, 46, scum * 0.7)];
+      const n = noise(x * 0.3, y * 0.3), f = fine(x * 12, y * 12, 2);
+      return [84 + (n - 0.5) * 24 + (f - 0.5) * 22, 68 + (n - 0.5) * 20 + (f - 0.5) * 20, 46 + (f - 0.5) * 12];
     };
     paint.decorate = (context, pps, rand) => {
       for (let index = 0; index < widthSquares * heightSquares * 1.4; index += 1) {
@@ -661,12 +574,12 @@ export function painter(style, seed, widthSquares, heightSquares, patch = false)
     return paint;
   }
   if (style === "packed_dirt") {
-    // Trodden village earth: lighter worn paths, darker damp patches, wheel ruts, straw wisps, stones and puddle stains.
+    // Trodden village earth: lighter worn paths, darker damp patches, wheel ruts, straw wisps and stones (no puddles).
     const paint = (x, y) => {
       const n = noise(x * 0.35, y * 0.35), path = ridge(noise(x * 0.12 + 11, y * 0.12, 2), 6), f = fine(x * 14, y * 14, 2);
-      const stain = smoothstep(0.7, 0.78, noise(x * 0.9 + 1, y * 0.9 + 7, 2)), damp = smoothstep(0.55, 0.7, noise(x * 0.5 + 31, y * 0.5 + 3, 3));
+      const damp = smoothstep(0.55, 0.7, noise(x * 0.5 + 31, y * 0.5 + 3, 3));
       const rut = ridge(noise(x * 0.08 + 5, y * 0.5 + 2, 2), 22) * path;
-      const base = 112 + (n - 0.5) * 30 + (f - 0.5) * 24 + path * 24 - stain * 26 - damp * 16 - rut * 22;
+      const base = 112 + (n - 0.5) * 30 + (f - 0.5) * 24 + path * 24 - damp * 16 - rut * 22;
       return [base * 1.04, base * 0.88, base * 0.66];
     };
     paint.decorate = (context, pps, rand) => {
@@ -682,27 +595,17 @@ export function painter(style, seed, widthSquares, heightSquares, patch = false)
     return paint;
   }
   if (style === "churned_earth") {
-    // Mud churned by boots and hooves: dark ruts, trodden tufts of grass, a scorched patch or two, boot prints,
-    // scattered straw and spent arrows.
+    // Mud churned by boots and hooves: dark ruts, trodden tufts of grass, scattered straw and spent arrows
+    // (no pits or scorch marks: they read as terrain and have no rule).
     const paint = (x, y) => {
       const n = noise(x * 0.4, y * 0.4), rut = ridge(noise(x * 0.6 + 3, y * 0.25, 3), 10), f = fine(x * 13, y * 13, 3);
       const grass = smoothstep(0.66, 0.76, noise(x * 1.6 + 9, y * 1.6 + 2, 3)) * (0.5 + fine(x * 20, y * 20, 2) * 0.5);
-      const scorch = smoothstep(0.76, 0.84, noise(x * 0.35 + 21, y * 0.35 + 5, 2)), wet = smoothstep(0.6, 0.7, noise(x * 0.7 + 41, y * 0.7, 2));
+      const wet = smoothstep(0.6, 0.7, noise(x * 0.7 + 41, y * 0.7, 2));
       const base = 80 + (n - 0.5) * 26 + (f - 0.5) * 30 - rut * 30 - wet * 14;
-      let r = base * 1.0, g = base * 0.82, b = base * 0.6;
-      r = mix(r, 78, grass); g = mix(g, 86, grass); b = mix(b, 48, grass);
-      return [mix(r, 36, scorch), mix(g, 30, scorch), mix(b, 26, scorch)];
+      return [mix(base, 78, grass), mix(base * 0.82, 86, grass), mix(base * 0.6, 48, grass)];
     };
     paint.decorate = (context, pps, rand) => {
       context.lineCap = "round";
-      for (let index = 0; index < widthSquares * heightSquares * 0.9; index += 1) {  // boot prints
-        const x = rand() * widthSquares * pps, y = rand() * heightSquares * pps, a = rand() * Math.PI;
-        context.save(); context.translate(x, y); context.rotate(a);
-        context.fillStyle = "rgba(30,20,12,0.4)";
-        context.beginPath(); context.ellipse(0, 0, 0.05 * pps, 0.1 * pps, 0, 0, Math.PI * 2); context.fill();
-        context.beginPath(); context.ellipse(0, 0.14 * pps, 0.04 * pps, 0.045 * pps, 0, 0, Math.PI * 2); context.fill();
-        context.restore();
-      }
       for (let index = 0; index < widthSquares * heightSquares * 1.2; index += 1) {  // straw
         const x = rand() * widthSquares * pps, y = rand() * heightSquares * pps, a = rand() * Math.PI, l = (0.1 + rand() * 0.12) * pps;
         context.strokeStyle = `rgba(${196 + rand() * 30 | 0},${166 + rand() * 30 | 0},${90 + rand() * 30 | 0},0.7)`;

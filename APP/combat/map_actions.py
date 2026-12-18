@@ -4,16 +4,14 @@ JourneySession owns the locked revision/atomic save. A declaration only records
 intent; completion pays a six-second action interval and traverses its validated
 route before publishing the completion. This is not a GM success/fact input.
 The motion provider alone decides whether a completed action restores Focus.
-Consumers: JourneySession.menu/command, the default automatic journey caller
-(gate5_service.journey_auto_step, through auto_choice below) and future
-journey_action_completed hooks.
+Consumers: JourneySession.menu/command and the default automatic journey caller
+(gate5_service.journey_auto_step, through auto_choice below).
 """
 from __future__ import annotations
 
 import copy
 
 from . import motion
-from .ext import run_strict
 from .gate2_runtime_models import Position
 
 
@@ -132,20 +130,11 @@ def command(session, aid, kind, payload):
         return True
     require(actor['position'] == pending['position'], 'The creature moved; cancel and declare its route again.')
     destination, movement_cost = route(session, aid, pending['source'], pending['path'])
-    # Ordinary movement (journey.move) puts transported creatures in the
-    # elapsed moving set, and so must a mapped Action's interval; otherwise a
-    # carried traveller's owned stop-clock would wrongly advance while riding.
-    moving = ((aid, *(other_id for other_id, other in session.state['actors'].items()
-                      if other.get('carried_by') == aid)) if movement_cost else ())
-    session.tick(6, moving)
-    # Expiry providers may have changed admission during the action interval.
-    route(session, aid, pending['source'], pending['path'])
+    session.tick(6)
     actor['position'] = destination
     for other in session.state['actors'].values():
         if other.get('carried_by') == aid:
             other['position'] = dict(destination)
-    for other_id in session.state['actors']:
-        run_strict('journey_state_changed', session, other_id)
     receipt = {'id': pending['id'], 'source': pending['source'], 'economy': 'ACTION',
                'movement_cost_ft': movement_cost, 'position': destination, 'seconds_spent': 6}
     session.emit('MAP_ACTION_COMPLETED', aid, **receipt,
@@ -159,5 +148,4 @@ def command(session, aid, kind, payload):
                      action_source=receipt['source'], resource_id=motion.FOCUS,
                      before=before, gained=1, after=before + 1,
                      text=f"{actor['name']} regains one Martial Focus (their ki reserve).")
-    run_strict('journey_action_completed', session, aid, receipt)
     return True

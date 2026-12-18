@@ -2,15 +2,18 @@
 
 The runtime loader discovers feature_blocks.d with a glob. Public CI's static
 dependency export cannot infer that directory, so name the actual rule files
-here and verify the rows they compile. No passive is synthesized by this test.
+here and verify the rows they declare. No passive is synthesized by this test.
+
+The companion compile check (the canonical movement passives compiling only
+for their owners, with the one_breath/speed_boost numbers) is gone with
+STRIPALL: those passive rows were emitted by the retired Athletics add-on's
+compile hook (reference/addons/combat/ext/athletics.py), not by typed data,
+so nothing compiles them any more. The JSON-input check below stays live.
 """
 import json
 from pathlib import Path
 
 import pytest
-
-from combat.factory_compiler import compile_character
-from tests.h1_support import sheet
 
 
 APP = Path(__file__).resolve().parents[1]
@@ -18,17 +21,17 @@ APP = Path(__file__).resolve().parents[1]
 # and roof-movement consumers, rather than optional fixture output files.
 INPUTS = (
     ("combat/rules/feature_blocks.d/auto8-athletics.json", "athletics", {
-        "TAL_ATHLETICS_ONE_BREATH_TEN_THOUSAND_STEPS": "one_breath",
-        "TAL_ATHLETICS_SPEED_BOOST": "speed_boost",
-        "TAL_ATHLETICS_SUDDEN_FLANK": "sudden_flank",
-        "TAL_ATHLETICS_MIGHTY_CONDITIONING": "mighty_conditioning",
-        "TAL_ATHLETICS_FLASH_STEP": "flash_step",
+        "tianxia.talent.athletics.one_breath_ten_thousand_steps_sovereign_burst": "one_breath",
+        "tianxia.talent.athletics.speed_boost_focus": "speed_boost",
+        "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion": "sudden_flank",
+        "tianxia.talent.athletics.mighty_conditioning_strong_lungs_technique": "mighty_conditioning",
+        "tianxia.talent.athletics.flash_step_motion": "flash_step",
     }),
     ("combat/rules/feature_blocks.d/walkable-roofs.json", "athletics", {
-        "TAL_ATHLETICS_SPIDER_S_TOUCH": "spider_touch",
+        "tianxia.talent.athletics.spider_s_touch_shark_swim_realm_evolution#spider_s_touch": "spider_touch",
     }),
     ("combat/rules/feature_blocks.d/athletics-second-pass.json", "athletics", {
-        "TAL_ATHLETICS_SURE_GRIP": "sure_grip",
+        "tianxia.talent.athletics.wall_stunt_sure_grip_technique": "sure_grip",
     }),
 )
 
@@ -41,24 +44,3 @@ def test_movement_consumers_retain_their_canonical_rule_inputs(path, block, feat
         assert feature["block"] == block
         rules = feature.get("rules", [feature])
         assert any(rule.get("kind") == kind for rule in rules)
-
-
-def test_canonical_movement_passives_compile_only_for_their_owners():
-    expected = {(feature_id, block, kind)
-                for _, block, features in INPUTS for feature_id, kind in features.items()}
-    owned_ids = sorted(feature_id for feature_id, _, _ in expected)
-    owner = compile_character(sheet(owned_ids, cl=15), actor_id="actor:test.athletics_inputs")
-    unowned = compile_character(sheet([], cl=15), actor_id="actor:test.no_athletics_inputs")
-
-    def rows(bundle):
-        return {(row.get("feature_id"), row.get("block"), row.get("kind"))
-                for row in bundle["typed_passives"]}
-
-    assert expected <= rows(owner)
-    assert not expected & rows(unowned)
-    one_breath = next(row for row in owner["typed_passives"]
-                     if row.get("kind") == "one_breath")
-    speed_boost = next(row for row in owner["typed_passives"]
-                      if row.get("kind") == "speed_boost")
-    assert one_breath["focus_ft"] == 20
-    assert speed_boost["action_extra_ft"] == 10

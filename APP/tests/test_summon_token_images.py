@@ -1,5 +1,4 @@
-"""Every summoned creature has a picture of its own for its token (owner 2026-10-03: "Lesser Corpse Servant doesnt
-have an image for its token").
+"""Every summoned creature has a picture of its own for its token.
 
 A summon used to be drawn with bare initials unless a folder of pictures happened to exist for its kind under the
 owner's data directory. Fifteen of the thirty kinds in ``combat/rules/summons.json`` had no such folder, and on a fresh
@@ -31,9 +30,9 @@ GENERIC = TabletopService.GENERIC_SUMMON_KIND
 
 # Talents whose compiled character actually brings creatures to the table (combat/rules/summons.json sources).
 SUMMONING_TALENTS = [
-    "TAL_DEATH_CORPSE_SERVANT",
+    "tianxia.talent.death.corpse_servant_corpse_command",
     "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation",
-    "tianxia.talent.talismans.talisman_spirit",
+    "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit",
     "tianxia.talent.beastmastery.mounted_offense",
 ]
 
@@ -46,7 +45,7 @@ def _sheet(talents: list[str], pb: int = 4, cl: int = 10) -> dict:
             "primary_resource": {"name": "Qi", "maximum": 30}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
             "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 8,
         },
-        "spheres_and_talents": {"learned_talent_record_ids": talents},
+        "aspects_and_talents": {"learned_talent_record_ids": talents},
     }
 
 

@@ -13,7 +13,7 @@ from tests.test_grow3_levelup import BODY, PID, QI, ROOT, choices, service
 def test_subpath_rules_in_level_up_and_reopened_sheet(tmp_path, path, parent, feature):
     feature_id = f"{parent}.feature.{feature}"
     excerpts = json.loads(
-        (ROOT / "non_sphere_authority/authority/subpath_index_excerpts.json").read_bytes()
+        (ROOT / "non_aspect_authority/authority/subpath_index_excerpts.json").read_bytes()
     )
     expected = excerpts[feature_id]
     assert expected.startswith("#### CL3") and "\n" in expected

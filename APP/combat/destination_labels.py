@@ -2,7 +2,7 @@
 
 A finite-height map offers every legal standing level as a real landing:
 Gate4's height-aware enumeration (combat/gate4_engine.py) and the shared
-landing picker (combat/ext/teleport_steps.py) both add those elevated squares
+landing picker (combat/paid_relocation.py) both add those elevated squares
 to the legal destinations. This module only formats the labels of candidates
 that already passed legality: where one square has more than one legal level,
 the label names it plainly ("ground" or "10 ft up") so a player can tell the

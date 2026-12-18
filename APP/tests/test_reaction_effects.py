@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _mechanic(key: str, name: str, economy: str, effects: list, *, trigger: str | None = None) -> dict:
-    return {"mechanic_id": key, "name": name, "sphere_id": "tianxia.sphere.test", "kind": "talent",
+    return {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.test", "kind": "talent",
             "activation": {"economy": economy, "trigger": trigger}, "effects": effects, "riders": [],
             "range": None, "area": None, "duration": {"kind": "instant"}, "cost": []}
 
@@ -45,13 +45,13 @@ AUTHORITY = {"mechanics": {
 }}
 REACTOR = "actor:factory.reaction_effects_reactor"
 REACTOR_SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": list(AUTHORITY["mechanics"])},
+    "aspects_and_talents": {"learned_talent_record_ids": list(AUTHORITY["mechanics"])},
 }
 
 
@@ -187,7 +187,7 @@ def test_an_attacked_reaction_ac_bonus_counts_pb_and_lasts_until_the_next_turn()
         [{"type": "ac_bonus", "applies_to": "self", "formula": "pb", "flat": 0,
           "evidence": "Increase your AC against the triggering melee attack by your Proficiency Bonus."}],
         trigger="A creature makes an attack roll against you")}}
-    sheet = {**REACTOR_SHEET, "spheres_and_talents": {"learned_talent_record_ids": ["YIELD"]}}
+    sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["YIELD"]}}
     bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=authority)
     engine = Gate2Engine(ROOT, match_seed="REACTION-AC-DURATION", typed_bundles=(bundle,),
                          roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
@@ -222,7 +222,7 @@ def test_hold_up_and_auto():
         assert reactor.reaction_available is not fires, hold  # Auto and Hold Scale Ward keep it for the damage
     # With nothing to soak or reduce the damage, Auto uses the early reaction after all.
     only = {"mechanics": {"CLOUD_SLEEVE": AUTHORITY["mechanics"]["CLOUD_SLEEVE"]}}
-    sheet = {**REACTOR_SHEET, "spheres_and_talents": {"learned_talent_record_ids": ["CLOUD_SLEEVE"]}}
+    sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["CLOUD_SLEEVE"]}}
     bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=only)
     engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-NO-SOAK", typed_bundles=(bundle,),
                          roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
@@ -241,7 +241,7 @@ def test_auto_keeps_a_retaliation_for_the_damage_reduction():
                        [{"type": "damage", "applies_to": "attacker", "flat": 3, "evidence": "the attacker takes 3 piercing damage"}],
                        trigger="A creature hits you with a melee attack")
     authority = {"mechanics": {"SPINES": spines, "SCALE_WARD": AUTHORITY["mechanics"]["SCALE_WARD"]}}
-    sheet = {**REACTOR_SHEET, "spheres_and_talents": {"learned_talent_record_ids": ["SPINES", "SCALE_WARD"]}}
+    sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["SPINES", "SCALE_WARD"]}}
     for hold, fires in ((None, False), ("SPINES", True)):
         bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=authority, reaction_hold=hold)
         engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-SPINES", typed_bundles=(bundle,),
@@ -254,7 +254,7 @@ def test_auto_keeps_a_retaliation_for_the_damage_reduction():
 
 
 def test_an_order_of_importance_with_some_turned_off():
-    """Owner 2026-09-26: "having multiple you can hold up and order of importance on can some dont apply"."""
+    """Several reactions can be held up in order of importance; some may not apply."""
     plan = {"order": ["SCALE_WARD", "CLOUD_SLEEVE"], "off": ["IRON_WILL"]}
     bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_plan=plan)
     rows = {row["feature_id"]: row for row in bundle["typed_reactions"]}
@@ -283,3 +283,47 @@ def test_an_order_of_importance_with_some_turned_off():
     # Ranked first, Scale Ward then answers the damage itself.
     _bonus, engine, reactor = declared(["SCALE_WARD", "CLOUD_SLEEVE"])
     assert typed_reactions.on_damage(engine, reactor, 20, 0) < 20 and not reactor.reaction_available
+
+
+# A hit reaction carrying the one printed shape this file is about: an AC bonus and a rider that
+# happens only if that bonus makes the attack miss. Synthetic, so no shipped ability is needed.
+GUARD_STEP_AUTHORITY = {"mechanics": {
+    "GUARD_STEP": _mechanic("GUARD_STEP", "Guard Step", "reaction",
+        [{"type": "ac_bonus", "amount": 2},
+         {"type": "movement", "applies_to": "self", "distance_ft": 5, "only_if_miss": True}],
+        trigger="A creature hits you with a melee attack"),
+}}
+GUARD_STEP_SHEET = {
+    **REACTOR_SHEET,
+    "aspects_and_talents": {"learned_talent_record_ids": ["GUARD_STEP"]},
+}
+
+
+def _guard_step_engine() -> Gate2Engine:
+    bundle = compile_character(GUARD_STEP_SHEET, actor_id=REACTOR, typed_authority=GUARD_STEP_AUTHORITY)
+    return Gate2Engine(ROOT, match_seed="FINAL-MISS-RIDER", typed_bundles=(bundle,),
+                       roster_setup={"primary_actor_ids": [REACTOR, AN],
+                                     "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
+
+
+@pytest.mark.parametrize("replacement", ["none", "correction", "outcome"])
+def test_guard_step_waits_for_the_final_miss(replacement):
+    """The 5-foot rider is a consequence of the MISS, so it runs only after every later answer settled.
+
+    A correction or an outcome replacement can turn the miss back into a hit; the step must not have
+    happened by then (it used to run inside the paid Reaction, before that answer).
+    """
+    engine = _guard_step_engine()
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor.reaction_available = True
+    later = {}
+    if replacement == "correction":
+        later["correct_ac_miss"] = lambda total, armor_class: armor_class + 100
+    elif replacement == "outcome":
+        later["replace_ac_miss"] = lambda total, armor_class: True
+    _ac, hit = typed_reactions.on_attack_hit(
+        engine, attacker, reactor, {"range_ft": None, "attack_name": "Test Strike"},
+        total=14, natural=15, effective_ac=13, **later)
+    assert hit is (replacement != "none")
+    moved = [e for e in engine.events if e.event_type == "MOVEMENT_GRANTED" and e.actor_id == REACTOR]
+    assert bool(moved) is (replacement == "none")

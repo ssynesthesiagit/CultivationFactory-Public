@@ -4,6 +4,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {detectRoofRegions, insideRoof, roofOpacity, roofSettings} from '../static/tabletop/roof-regions.js';
 import {EAVE, roofGeometry, roofMarkup} from '../static/tabletop/roof-art.js';
 import {createBoard} from '../static/tabletop/board.js';
+import {unsealShapes} from '../static/tabletop/unseal-shapes.js';
 import {installDOM} from './objects_dom_stub.mjs';
 import {fogViewers} from '../static/tabletop/fog_view.js';
 import {perceivedCells, tokenHiddenByFog} from '../static/tabletop/vision.js';
@@ -143,7 +144,7 @@ test('separate seat audiences follow position refreshes without revealing unperc
 test('table/editor production projections carry roof overrides without booting a UI',()=>{
   const source=readFileSync(new URL('../static/tabletop/tabletop.js',import.meta.url),'utf8');
   const projection=source.slice(source.indexOf('function mapFromState(state) {'),source.indexOf('\nfunction groveCells(state)'));
-  const fromState=new Function('centerlineTerrain','groveCells',`${projection};return mapFromState;`)(()=>[],()=>new Set());
+  const fromState=new Function('centerlineTerrain','groveCells','unsealShapes',`${projection};return mapFromState;`)(()=>[],()=>new Set(),unsealShapes);
   const roofs={enabled:false,style:'red'};
   assert.deepEqual(fromState({map:{roofs},presentation:{battlefield:{width_squares:20,height_squares:20}}}).roofs,roofs);
   const editor=readFileSync(new URL('../static/tabletop/mapeditor.js',import.meta.url),'utf8');

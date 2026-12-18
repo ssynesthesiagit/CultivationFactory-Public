@@ -1,0 +1,119 @@
+{
+ "mechanics": {
+  "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#enduring_control": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#enduring_control",
+   "kind": "talent",
+   "name": "Enduring Control",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 79,
+    "end_line": 84,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "ceced521e9d7e81f82083fcaa9e6d5c894627eccfbad318b3225d22718b2655c"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Beast Tamer"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "duration": {
+     "kind": "hours",
+     "amount": 8,
+     "concentration": false
+    }
+   },
+   "text_sha256": "ceced521e9d7e81f82083fcaa9e6d5c894627eccfbad318b3225d22718b2655c",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beastmastery.the_first_pact_beneath_heaven": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.beastmastery.the_first_pact_beneath_heaven",
+   "kind": "talent",
+   "name": "The First Pact Beneath Heaven",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 155,
+    "end_line": 159,
+    "file_sha256": "4bd6f3aaa13ca693bf26cf98e0d3438339938266135b86b5f64e7e2225c7bf02",
+    "text_sha256": "050ca3ec0d778cf5d7e939ca2e62ddd21124d73c48600f9a00687c0855bc98e9"
+   },
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "ally",
+     "keep": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:155",
+     "origin": "reviewed"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "checked",
+   "structure_source": "reviewed",
+   "text_sha256": "050ca3ec0d778cf5d7e939ca2e62ddd21124d73c48600f9a00687c0855bc98e9"
+  }
+ }
+}

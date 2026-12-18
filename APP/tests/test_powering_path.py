@@ -21,21 +21,21 @@ def _mechanic(mechanic_id: str, name: str, cost: int, path_id: str | None = None
 
 
 AUTHORITY = {"mechanics": {
-    "TAL_GENERIC": _mechanic("TAL_GENERIC", "Sphere Trick", 3),
+    "TAL_GENERIC": _mechanic("TAL_GENERIC", "Aspect Trick", 3),
     "PATH_FEAT": _mechanic("PATH_FEAT", "Path Trick", 2, path_id="tianxia.path.spirit_awakening"),
 }}
 
 # Qi (primary, 24) and Resonance (44): a Spirit + Qi character, the owner's test case
 # (Lianhui of the Flowing Grave).
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 24, "definitions": [{"name": "Resonance", "max": 44}]},
         "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60}, "speed": {"walking_ft": 30},
         "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": ["TAL_GENERIC"]},
+    "aspects_and_talents": {"learned_talent_record_ids": ["TAL_GENERIC"]},
     "path_and_subpath": {"path_feature_record_ids": ["PATH_FEAT"]},
 }
 
@@ -48,17 +48,17 @@ def _cost_resource(bundle: dict, display_name: str) -> str:
 def test_two_pools_with_no_choice_pay_from_the_primary_pool():
     bundle = compile_character(SHEET, actor_id=ACTOR, typed_authority=AUTHORITY)
     assert bundle["powering"]["pools"] == ["Qi", "Resonance"]
-    assert _cost_resource(bundle, "Sphere Trick") == "resource:core.qi"
-    action_id = next(row["source_definition_id"] for row in bundle["action_catalog"] if row["display_name"] == "Sphere Trick")
+    assert _cost_resource(bundle, "Aspect Trick") == "resource:core.qi"
+    action_id = next(row["source_definition_id"] for row in bundle["action_catalog"] if row["display_name"] == "Aspect Trick")
     choice = bundle["powering"]["choices"][action_id]
-    assert choice == {"name": "Sphere Trick", "pool": "Qi"}
+    assert choice == {"name": "Aspect Trick", "pool": "Qi"}
 
 
-def test_a_saved_choice_moves_the_sphere_talent_to_the_chosen_pool():
+def test_a_saved_choice_moves_the_aspect_talent_to_the_chosen_pool():
     plain = compile_character(SHEET, actor_id=ACTOR, typed_authority=AUTHORITY)
-    action_id = next(row["source_definition_id"] for row in plain["action_catalog"] if row["display_name"] == "Sphere Trick")
+    action_id = next(row["source_definition_id"] for row in plain["action_catalog"] if row["display_name"] == "Aspect Trick")
     bundle = compile_character(SHEET, actor_id=ACTOR, typed_authority=AUTHORITY, powering={action_id: "resonance"})
-    assert _cost_resource(bundle, "Sphere Trick") == "resource:core.resonance"
+    assert _cost_resource(bundle, "Aspect Trick") == "resource:core.resonance"
     assert bundle["powering"]["choices"][action_id]["pool"] == "Resonance"
 
 
@@ -74,7 +74,7 @@ def test_a_path_feature_always_uses_its_own_path_and_is_not_choosable():
 
 def test_a_forged_technique_follows_the_saved_choice():
     technique = {"technique_id": "tianxia.constructed.forged_technique.test_powering", "name": "Channeled Strike",
-                "action_type": "action", "primary_sphere_effect": {"talent_id": "TAL_GENERIC"}, "cp_cost": {"final": 5}}
+                "action_type": "action", "primary_aspect_effect": {"talent_id": "TAL_GENERIC"}, "cp_cost": {"final": 5}}
     sheet = {**SHEET, "forged_techniques": [technique]}
     plain = compile_character(sheet, actor_id=ACTOR, typed_authority=AUTHORITY)
     assert _cost_resource(plain, "Channeled Strike") == "resource:core.qi"  # no choice made: primary pool

@@ -1,4 +1,4 @@
-// The sheet's Items tab (owner 2026-09-27: "we should have a tab for items and equipment"): everything the character
+// The sheet's Items tab: everything the character
 // owns with its weight, the load against its capacity (15 x Strength), and which items it brings to its next fights --
 // untick one to leave it behind (worn armour stays on). In a fight, the table's Items panel drops and picks things up.
 

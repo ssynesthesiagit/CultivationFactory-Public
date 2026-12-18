@@ -171,14 +171,15 @@ def collect(engine, actor, destination, path, cost, mode, can_jump_down, route_b
     rows = _routes.get()
     if rows is None:
         return False
-    from . import ext, lazy_menu
+    from . import lazy_menu
+    from .action_legality import vetoed as candidate_vetoed
     quote = RouteQuote(engine, actor, destination, path, cost, mode, route_bound, can_jump_down, passage)
-    # Preserve every plug-in veto. Nested legality probes must use native
+    # Preserve every engine veto. Nested legality probes must use native
     # candidates and must not append their routes to this table's quote list.
     token = _routes.set(None)
     try:
-        denied = ext.any_false('candidate_allowed', engine, actor, quote,
-                               engine.action_catalog.get(quote.source_definition_id))
+        denied = candidate_vetoed(engine, actor, quote,
+                                  engine.action_catalog.get(quote.source_definition_id))
     finally:
         _routes.reset(token)
     if denied:

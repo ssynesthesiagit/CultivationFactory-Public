@@ -1,0 +1,52 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "MGR-T17 (owner: make the Flowing River insight river-without-edges real). The printed passage clause is automated by combat/ext/flowing_river_edges.py through the native granted-movement seams; the printed Ability Increase is character construction, not a fight rule, so it is not typed here.",
+ "mechanics": {
+  "insight.river-without-edges": {
+   "text_sha256": "d1be2528bcdf23b03b19bf84b68e931a64e126083301d3316bfa7cb2ce25e5ee",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": 10,
+   "modifier": null,
+   "options": [],
+   "effects": [
+    {
+     "type": "river_without_edges",
+     "applies_to": "self",
+     "surfaces": [
+      "liquid",
+      "loose rubble",
+      "narrow branches",
+      "collapsing terrain",
+      "hostile occupied space"
+     ],
+     "must_end_supported": true,
+     "excludes": [
+      "flight",
+      "teleportation",
+      "movement not granted by Flowing Response"
+     ],
+     "origin": "reviewed",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1185"
+    }
+   ],
+   "automation_coverage": "FULL"
+  }
+ }
+}

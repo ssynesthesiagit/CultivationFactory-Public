@@ -1,0 +1,36 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.flowing-combination-adept": {
+   "effects": [
+    {
+     "type": "iron_fist_rider",
+     "kind": "flowing_adept"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "c0154985348b35b3b481b9dbff299e8e51bbaee4b220e85c0c6c3618943c8528",
+   "min_cl": 6,
+   "automation_coverage": "FULL"
+  }
+ }
+}

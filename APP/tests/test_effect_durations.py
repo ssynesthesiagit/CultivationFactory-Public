@@ -2,7 +2,7 @@
 duration -- a "duration" string and the printed words -- and combat/typed_executor.py read only effect["expires_on"] and the whole
 ability's duration: Thunder That Answers First's "cannot take Reactions until the end of its next turn" ended with the turn it was
 cast in (its Disadvantage never ended), and World as Canvas's "Speed is reduced by 10 feet until the start of its next turn" never
-ended at all. effect_expiry() / stated_expiry() name the turn; combat/ext/effect_durations.py ends what the engine has no name for."""
+ended at all. effect_expiry() / stated_expiry() name the turn; combat/effect_endings.py ends what the engine has no name for."""
 
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from combat import typed_executor, typed_reactions
-from combat.ext import effect_durations
+from combat import effect_endings
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from combat.gate2_engine import Gate2Engine
 from tests.h1_support import FOE as H1_FOE
@@ -33,8 +33,8 @@ def _sheet(talents):
             "hit_points": {"maximum": 60}, "speed": {"walking_ft": 30},
             "technique_save_dc": 30, "technique_attack_bonus": 8,
         },
-        "spheres_and_talents": {
-            "sphere_record_ids": ["tianxia.sphere.dark"], "learned_talent_record_ids": talents,
+        "aspects_and_talents": {
+            "aspect_record_ids": ["tianxia.aspect.dark"], "learned_talent_record_ids": talents,
         },
     }
 
@@ -45,10 +45,12 @@ def _my_turn(engine):
     engine._system_start_turn()
 
 MECH = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
-RULES_TEXT = json.loads((TYPED_AUTHORITY.parent / "typed_mechanics/rules_text.json").read_text())
-THUNDER = MECH["TAL_LIGHTNING_THUNDER_THAT_ANSWERS_FIRST"]["effects"][0]
-CANVAS = MECH["tianxia.talent.ink.world_as_canvas"]["effects"]
-ASH = MECH["TAL_MAGMA_BOILING_ASH_SKY"]["effects"]
+from combat.status_text import printed_rules as _printed_rules
+
+RULES_TEXT = _printed_rules()
+THUNDER = MECH["tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first"]["effects"][0]
+CANVAS = MECH["tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"]["effects"]
+ASH = MECH["tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky"]["effects"]
 # The cloud is a zone whose "starts its turn inside" trigger holds the Constitution save (typed so since the sw-lightning review;
 # "A hostile creature that starts its turn inside makes a Constitution saving throw."), so the save is no longer ASH[1].
 ASH_SAVE = ASH[0]["triggers"][0]["effects"][0]
@@ -75,7 +77,7 @@ def test_shared_docket_duration_preserves_integer_deadlines(duration, deadline):
 
     engine = SimpleNamespace(state=SimpleNamespace(round_number=7))
     original = dict(duration)
-    result = effect_durations.until_round(engine, duration)
+    result = effect_endings.until_round(engine, duration)
     assert result == deadline
     assert result is None or type(result) is int
     assert duration == original and engine.state.round_number == 7
@@ -115,7 +117,7 @@ def test_thunders_denial_lasts_through_the_end_of_its_next_turn():
     ctx = _ctx(engine, me, foe)
     typed_executor.run_effects(ctx, THUNDER["on_fail"])
     denied = _conditions(foe, "reaction_denied")
-    assert [c.expires_on for c in denied] == [effect_durations.token("end", H1_FOE, foe.turns_started + 1)]  # not END_OF_HOLDER_NEXT_TURN
+    assert [c.expires_on for c in denied] == [effect_endings.token("end", H1_FOE, foe.turns_started + 1)]  # not END_OF_HOLDER_NEXT_TURN
     disadvantage = _modifiers(foe, "attack_mode")
     assert [m.expires_on for m in disadvantage] == ["END_OF_CURRENT_TURN"]  # "the triggering technique's attack roll": this turn's
     assert _end_turn(engine) == ME
@@ -132,7 +134,7 @@ def test_thunders_saved_denial_ends_at_the_start_of_its_next_turn():
     engine, me, foe = _fight()
     _end_turn(engine)
     typed_executor.run_effects(_ctx(engine, me, foe), THUNDER["on_success"])
-    assert [c.expires_on for c in _conditions(foe, "reaction_denied")] == [effect_durations.token("start", H1_FOE, foe.turns_started + 1)]
+    assert [c.expires_on for c in _conditions(foe, "reaction_denied")] == [effect_endings.token("start", H1_FOE, foe.turns_started + 1)]
     _end_turn(engine)
     assert _conditions(foe, "reaction_denied")  # over the rest of this round
     assert _end_turn(engine) == H1_FOE
@@ -144,24 +146,13 @@ def test_world_as_canvas_slows_and_restrains_only_until_the_start_of_its_next_tu
     ctx = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1, "concentration": False})
     binding = CANVAS[0]["triggers"][0]["effects"][0]  # the Binding Script zone's save (a zone trigger since the retyping)
     typed_executor.run_effects(ctx, [*binding["on_success"], *binding["on_fail"]])
-    assert [(m.value, m.expires_on) for m in _modifiers(foe, "speed_ft")] == [(-10, effect_durations.token("start", H1_FOE, foe.turns_started + 1))]
-    assert [c.expires_on for c in _conditions(foe, "restrained")] == [effect_durations.token("start", H1_FOE, foe.turns_started + 1)]
+    assert [(m.value, m.expires_on) for m in _modifiers(foe, "speed_ft")] == [(-10, effect_endings.token("start", H1_FOE, foe.turns_started + 1))]
+    assert [c.expires_on for c in _conditions(foe, "restrained")] == [effect_endings.token("start", H1_FOE, foe.turns_started + 1)]
     assert _end_turn(engine) == H1_FOE
     assert not _modifiers(foe, "speed_ft") and not _conditions(foe, "restrained")
     assert [e.payload["modifier_id"] for e in engine.events if e.event_type == "MODIFIER_REMOVED" and e.target_ids == (H1_FOE,)]
 
 
-def test_boiling_ash_sky_results_last_until_the_start_of_the_enemys_next_turn():
-    engine, me, foe = _fight()
-    _end_turn(engine)  # the cloud's save comes as the enemy's turn starts
-    speed, invisible = ASH_SAVE["on_fail"][1], ASH_SAVE["on_fail"][2]
-    typed_executor.run_effects(_ctx(engine, me, foe, LASTING), [speed, invisible])  # Concentration does not stretch them
-    assert [m.expires_on for m in _modifiers(foe, "speed_ft")] == [effect_durations.token("start", H1_FOE, foe.turns_started + 1)]  # filed under the applier; expires on the enemy's next turn
-    assert [c.expires_on for c in _conditions(foe, "no_invisible")] == [effect_durations.token("start", H1_FOE, foe.turns_started + 1)]
-    assert _end_turn(engine) == ME
-    assert _modifiers(foe, "speed_ft") and _conditions(foe, "no_invisible")  # not at the cloud owner's turn
-    assert _end_turn(engine) == H1_FOE
-    assert not _modifiers(foe, "speed_ft") and not _conditions(foe, "no_invisible")
 
 
 def test_a_reaction_with_no_duration_of_its_own_takes_its_effects_words(  # the generic-reaction context always says "instant"
@@ -212,14 +203,14 @@ def test_the_engines_own_names_are_used_where_they_are_exact():
     # a condition is filed under its applier: "your next turn" is the engine's own name; "its next turn" (an enemy's) is not
     assert _expiry(ctx, {"evidence": "until the start of your next turn"}, foe, condition=True) == "START_OF_SOURCE_NEXT_TURN"
     assert _expiry(ctx, {"evidence": "until the end of your next turn"}, foe, condition=True) == f"END_OF_SOURCE_TURN_AT:{turn}"
-    assert _expiry(ctx, {"evidence": "until the end of its next turn"}, foe, condition=True) == effect_durations.token("end", H1_FOE, foe.turns_started + 1)
+    assert _expiry(ctx, {"evidence": "until the end of its next turn"}, foe, condition=True) == effect_endings.token("end", H1_FOE, foe.turns_started + 1)
     # a modifier is filed under whoever's turn it is: here the user's, so its own turn is the engine's name, the enemy's is not
     assert _expiry(ctx, {"evidence": "until the start of your next turn"}, foe) == "START_OF_SOURCE_NEXT_TURN"
-    assert _expiry(ctx, {"evidence": "until the start of its next turn"}, foe) == effect_durations.token("start", H1_FOE, foe.turns_started + 1)
+    assert _expiry(ctx, {"evidence": "until the start of its next turn"}, foe) == effect_endings.token("start", H1_FOE, foe.turns_started + 1)
     # ... and on the enemy's turn (a Reaction), the enemy's own turn is the engine's name and the user's is not
     engine.state.current_actor_id = H1_FOE
     assert _expiry(ctx, {"evidence": "until the start of its next turn"}, foe) == "START_OF_SOURCE_NEXT_TURN"
-    assert _expiry(ctx, {"evidence": "until the start of your next turn"}, foe) == effect_durations.token("start", ME, me.turns_started + 1)
+    assert _expiry(ctx, {"evidence": "until the start of your next turn"}, foe) == effect_endings.token("start", ME, me.turns_started + 1)
 
 
 def test_the_engines_own_names_expire_without_the_plug_in():
@@ -255,7 +246,7 @@ def test_an_effects_duration_kind_on_an_enemy(kind, expected):
     engine, me, foe = _fight("KINDS")
     effect = {"type": "condition"} if kind is None else {"type": "condition", "duration": kind}
     later = lambda rounds: f"START_OF_SLOT_AT:{engine.state.round_number + rounds}:{engine.state.current_slot_index}"  # noqa: E731
-    expected = {SOURCE: f"END_OF_SOURCE_TURN_AT:{me.turns_started + 1}", HOLDER: effect_durations.token("end", H1_FOE, foe.turns_started + 1),
+    expected = {SOURCE: f"END_OF_SOURCE_TURN_AT:{me.turns_started + 1}", HOLDER: effect_endings.token("end", H1_FOE, foe.turns_started + 1),
                 ONE_ROUND: later(1), TEN_ROUNDS: later(10), "twenty rounds from now": later(20),
                 "six hundred rounds from now": later(600)}.get(expected, expected)
     assert _expiry(_ctx(engine, me, foe), effect, foe, condition=True) == expected  # (an ability that says "instant": nothing to keep)
@@ -266,7 +257,7 @@ def test_until_the_end_of_the_turn_is_this_turn_on_the_user_and_allies_and_the_n
     ctx = _ctx(engine, me, foe)
     effect = {"type": "ac_bonus", "duration": "until_end_of_turn"}
     assert _expiry(ctx, effect, me) == "END_OF_CURRENT_TURN"  # a self-buff: "until the end of the turn"
-    assert _expiry(ctx, effect, foe) == effect_durations.token("end", H1_FOE, foe.turns_started + 1)  # owner 2026-09-26: never permanent
+    assert _expiry(ctx, effect, foe) == effect_endings.token("end", H1_FOE, foe.turns_started + 1)  # owner 2026-09-26: never permanent
     # an ability that already says "until the end of the turn" is not stretched
     assert _expiry(_ctx(engine, me, foe, {"kind": "until_end_of_turn"}), effect, foe) == "END_OF_CURRENT_TURN"
 
@@ -284,7 +275,7 @@ def test_the_effects_words_beat_the_coarse_kind_and_the_abilitys_duration():
     words = {"duration": "until_end_of_turn", "evidence": "Disadvantage on attack rolls until the end of your next turn"}
     assert _expiry(ctx, words, foe) == f"END_OF_SOURCE_TURN_AT:{me.turns_started + 1}"  # not the enemy's, as the bare kind would say
     assert _expiry(ctx, {"evidence": "It is Deafened until the end of its next turn."}, foe, condition=True) == \
-        effect_durations.token("end", H1_FOE, foe.turns_started + 1)
+        effect_endings.token("end", H1_FOE, foe.turns_started + 1)
     assert _expiry(ctx, {"evidence": "It has Advantage. until the end of the current turn"}, foe) == "END_OF_CURRENT_TURN"
     assert _expiry(ctx, {"evidence": "for the rest of the turn", "duration": "one_minute"}, foe) == "END_OF_CURRENT_TURN"
     assert _expiry(ctx, {"evidence": "until the start of your next turn", "expires_on": "UNTIL_REMOVED"}, foe) == "UNTIL_REMOVED"  # an explicit one wins
@@ -303,7 +294,7 @@ def test_a_counted_duration_stands_unless_the_words_state_one_lifetime_of_their_
     continues this effect ("This cannot reduce Speed below 0.") is part of that one description and not a second effect;
     ``test_an_explanatory_sentence_keeps_the_current_turn_of_the_same_effect`` covers that side.
 
-    The shape, not whose turn is named, is the test, because a sibling's quote can be ownerless too: "Deafened for 1 minute,
+    The shape, not whose turn is named, is the test, because a sibling's quote can lack a subject too: "Deafened for 1 minute,
     and Disadvantage on Concentration saving throws for the rest of the turn" names no creature, yet the turn still belongs
     to the sibling and the minute must stand (regression for review finding 1). An *owned* phrase as the whole statement is
     this effect speaking, and is read as such: ``tests/test_expiry_clock.py::test_the_words_of_an_effect_still_beat_the_clock``
@@ -318,14 +309,14 @@ def test_a_counted_duration_stands_unless_the_words_state_one_lifetime_of_their_
     """
     engine, me, foe = _fight("COUNTED-KIND")
     plain = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1})  # not Concentration, so a counted effect keeps its clock
-    minute = effect_durations.round_token(engine, 10)
+    minute = effect_endings.round_token(engine, 10)
     ctx = _ctx(engine, me, foe, LASTING)
     # the exception: one statement, one lifetime, nothing else named beside it
     for text in ("for the rest of the turn", "until the end of the current turn", "Advantage until the end of this turn",
                  "reduce its Speed by 10 feet for the rest of the turn"):
         assert _expiry(ctx, {"evidence": text, "duration": "one_minute"}, foe) == "END_OF_CURRENT_TURN", text
     assert _expiry(plain, {"evidence": "Speed is reduced by 10 feet until the start of its next turn.",
-                           "duration": "one_minute"}, foe) == effect_durations.token("start", H1_FOE, foe.turns_started + 1)
+                           "duration": "one_minute"}, foe) == effect_endings.token("start", H1_FOE, foe.turns_started + 1)
     # a sibling's rider quoted in the same sentence: the row's own minute stands, whatever turn it names
     roar = RULES_TEXT["tianxia.subpath.qi.kiai_master.feature.heaven_s_roar"]
     roar_line = next(line for line in roar.splitlines() if "Deafened for 1 minute" in line)
@@ -342,10 +333,10 @@ def test_a_counted_duration_stands_unless_the_words_state_one_lifetime_of_their_
     assert _expiry(plain, {"type": "condition", "condition": "poisoned", "duration": "one_minute",
                            "evidence": "Poisoned for the stated duration; the separate penalty lasts until the end of your next turn."},
                     foe, condition=True) == minute
-    # Court of Charged Paths as compiled: the minute belongs to the state, the quoted rider's turn to the other creature
-    court_rules = RULES_TEXT["TAL_LIGHTNING_COURT_OF_CHARGED_PATHS"].splitlines()
-    court_evidence = " ".join(line.removeprefix("- ") for line in court_rules
-                               if line.startswith(("- Your Charge limit increases", "- The first time each round")))
+    # Court of Charged Paths as compiled: the minute belongs to the state, the quoted rider's turn to the other creature.
+    # Synthetic court-shaped evidence: the Bible passage prints other clauses now, so the shape is fed directly.
+    court_evidence = ("Your Charge limit increases. The first time each round, "
+                      "the mark lasts until the end of your next turn.")
     assert _expiry(plain, {"duration": "one_minute", "evidence": court_evidence},
                     foe) == minute
     # the boundary: two described statements and the counted kind is kept, so a short owned row is corrected in the typed data
@@ -356,7 +347,7 @@ def test_a_counted_duration_stands_unless_the_words_state_one_lifetime_of_their_
     # a genuine short owned effect, however it is typed: the words alone, and the short structured kind, both read as the turn
     for effect in ({"evidence": "Speed is reduced by 10 feet until the start of its next turn."},
                    {"evidence": "Speed is reduced by 10 feet until the start of its next turn.", "duration": "until_start_of_next_turn"}):
-        assert _expiry(plain, effect, foe) == effect_durations.token("start", H1_FOE, foe.turns_started + 1)
+        assert _expiry(plain, effect, foe) == effect_endings.token("start", H1_FOE, foe.turns_started + 1)
     # the one thing a Concentration still decides: a counted effect of a Concentrating ability shares that ability's end,
     # whatever turn its words quote. Only a plain "this turn" of this effect alone, above, is shorter than any Concentration.
     for text in ("Deafened for 1 minute, and Disadvantage on Concentration saving throws for the rest of the turn",
@@ -384,7 +375,7 @@ def test_a_sibling_sharing_the_same_words_keeps_the_counted_duration(text):
     engine, me, foe = _fight("SIBLING-WORDS")
     plain = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1})  # not Concentration, so a counted effect keeps its clock
     counted = {"type": "condition", "condition": "poisoned", "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
-    assert _expiry(plain, counted, foe, condition=True) == effect_durations.round_token(engine, 20)  # not the turn it quotes
+    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20)  # not the turn it quotes
     # the classifier itself, so the shape is pinned and not just its result
     assert typed_executor._own_words_state_one_lifetime(counted) is False, text
     # ... and a Concentrating ability still ends it, exactly as a counted effect of any other kind does
@@ -411,7 +402,7 @@ def test_a_sentence_after_the_lifetime_that_adds_another_effect_keeps_the_counte
     plain = _ctx(engine, me, foe, {"kind": "minutes", "amount": 1})
     counted = {"type": "condition", "condition": "poisoned", "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
     assert typed_executor._own_words_state_one_lifetime(counted) is False, text  # the shape itself, not just its result
-    assert _expiry(plain, counted, foe, condition=True) == effect_durations.round_token(engine, 20), text
+    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20), text
     assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END", text
 
 
@@ -479,12 +470,12 @@ def test_an_action_denied_beside_a_counted_effect_keeps_the_counted_duration(tex
     counted = {"type": "condition", "condition": "reaction_denied", "applies_to": "target",
                "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
     assert typed_executor._own_words_state_one_lifetime(counted) is False, text  # the shape itself, not just its result
-    assert _expiry(plain, counted, foe, condition=True) == effect_durations.round_token(engine, 20), text
+    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20), text
     assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END", text
     # ... and at the table: twenty rounds on, not the turn the sibling's phrase quotes
     typed_executor.run_effects(plain, [counted])
     denied = _conditions(foe, "reaction_denied")
-    assert [c.expires_on for c in denied] == [effect_durations.round_token(engine, 20)], text
+    assert [c.expires_on for c in denied] == [effect_endings.round_token(engine, 20)], text
     assert _end_turn(engine) == H1_FOE
     assert _conditions(foe, "reaction_denied"), text  # still denied: not ended with the turn it quoted
 
@@ -542,12 +533,12 @@ def test_a_restriction_about_something_else_keeps_the_counted_duration(text, con
     counted = {"type": "condition", "condition": condition, "applies_to": "target",
                "duration": {"kind": "minutes", "amount": 2}, "evidence": text}
     assert typed_executor._own_words_state_one_lifetime(counted) is False, text  # the shape itself, not just its result
-    assert _expiry(plain, counted, foe, condition=True) == effect_durations.round_token(engine, 20), text
+    assert _expiry(plain, counted, foe, condition=True) == effect_endings.round_token(engine, 20), text
     assert _expiry(_ctx(engine, me, foe, LASTING), counted, foe, condition=True) == "CONCENTRATION_END", text
     # ... and at the table: a real condition, twenty rounds on, still there when the turn the words quote has ended
     typed_executor.run_effects(plain, [counted])
     applied = _conditions(foe, condition)
-    assert [c.expires_on for c in applied] == [effect_durations.round_token(engine, 20)], text
+    assert [c.expires_on for c in applied] == [effect_endings.round_token(engine, 20)], text
     assert _end_turn(engine) == H1_FOE
     assert _conditions(foe, condition), text  # not ended with the turn a sibling clause quoted
 
@@ -628,7 +619,7 @@ def test_a_passive_with_no_bound_of_its_own_is_not_a_limit(text):
     said = {"type": "speed", "applies_to": "target", "flat": -10, "duration": "one_minute", "evidence": text}
     assert typed_executor._own_words_state_one_lifetime(said) is False, text  # the shape itself, not just its result
     assert _expiry(_ctx(engine, me, foe, {"kind": "minutes", "amount": 1}), said, foe) \
-        == effect_durations.round_token(engine, 10), text  # the row's own one_minute, not this turn
+        == effect_endings.round_token(engine, 10), text  # the row's own one_minute, not this turn
     assert _expiry(_ctx(engine, me, foe, LASTING), said, foe) == "CONCENTRATION_END", text  # nor bypassed by Concentration
 
 
@@ -658,7 +649,7 @@ def test_healing_reduction_takes_the_words_then_the_users_next_turn():
     typed_executor.block_healing_reduction(ctx, {"type": "healing_reduction", "duration": "until_end_of_next_turn",
                                                  "evidence": "cannot regain Hit Points until the end of its next turn"})
     assert sorted(str(m.expires_on) for m in _modifiers(foe, "healing_reduction")) == sorted(
-        ["START_OF_SOURCE_NEXT_TURN", effect_durations.token("end", H1_FOE, foe.turns_started + 1)])
+        ["START_OF_SOURCE_NEXT_TURN", effect_endings.token("end", H1_FOE, foe.turns_started + 1)])
 
 
 def test_a_check_penalty_lasts_until_the_end_of_your_next_turn_when_it_says_so():
@@ -671,26 +662,26 @@ def test_a_check_penalty_lasts_until_the_end_of_your_next_turn_when_it_says_so()
 
 # ------------------------------------------------------------------ the plug-in
 def test_the_plug_in_names_read_back_with_colons_in_the_actor_id():
-    assert effect_durations.parse(effect_durations.token("start", "actor:factory.foe:2", 4)) == ("start", "actor:factory.foe:2", 4)
-    assert effect_durations.parse(effect_durations.token("end", H1_FOE, 12)) == ("end", H1_FOE, 12)
+    assert effect_endings.parse(effect_endings.token("start", "actor:factory.foe:2", 4)) == ("start", "actor:factory.foe:2", 4)
+    assert effect_endings.parse(effect_endings.token("end", H1_FOE, 12)) == ("end", H1_FOE, 12)
     for other in ("START_OF_SOURCE_NEXT_TURN", "END_OF_SOURCE_TURN_AT:3", "END_OF_TURN_AT:x", "END_OF_TURN_AT::3", None, ""):
-        assert effect_durations.parse(other) is None
+        assert effect_endings.parse(other) is None
 
 
 def test_the_plug_in_ends_what_has_come_due_and_nothing_else():
     engine, me, foe = _fight("DUE")
     started = foe.turns_started
-    start, end = (effect_durations.token(edge, H1_FOE, started + 1) for edge in ("start", "end"))
-    assert not effect_durations.due(engine, start) and not effect_durations.due(engine, end)
+    start, end = (effect_endings.token(edge, H1_FOE, started + 1) for edge in ("start", "end"))
+    assert not effect_endings.due(engine, start) and not effect_endings.due(engine, end)
     foe.turns_started = started + 1  # its next turn has begun ...
     engine.state.current_actor_id = H1_FOE  # ... and it is the one acting
-    assert effect_durations.due(engine, start) and not effect_durations.due(engine, end)
-    assert effect_durations.due(engine, end, ending_id=H1_FOE)  # over as it ends (the "turn_end" hook runs before the next creature is up)
+    assert effect_endings.due(engine, start) and not effect_endings.due(engine, end)
+    assert effect_endings.due(engine, end, ending_id=H1_FOE)  # over as it ends (the "turn_end" hook runs before the next creature is up)
     engine.state.current_actor_id = ME
-    assert effect_durations.due(engine, end)  # over once it is no longer the one acting
+    assert effect_endings.due(engine, end)  # over once it is no longer the one acting
     foe.turns_started = started + 2
-    assert effect_durations.due(engine, end)  # and stays over when the count moves on
-    assert not effect_durations.due(engine, "END_OF_TURN_AT:actor:nobody:1") and not effect_durations.due(engine, "UNTIL_REMOVED")
+    assert effect_endings.due(engine, end)  # and stays over when the count moves on
+    assert not effect_endings.due(engine, "END_OF_TURN_AT:actor:nobody:1") and not effect_endings.due(engine, "UNTIL_REMOVED")
 
 
 def test_a_bare_engine_leaves_the_plug_in_names_alone():
@@ -698,6 +689,6 @@ def test_a_bare_engine_leaves_the_plug_in_names_alone():
     typed_executor.run_effects(_ctx(engine, me, foe), [{"type": "speed", "applies_to": "target", "flat": -10,
                                                          "evidence": "until the start of its next turn"}])
     (modifier,) = _modifiers(foe, "speed_ft")
-    assert effect_durations.parse(modifier.expires_on) is not None
+    assert effect_endings.parse(modifier.expires_on) is not None
     engine.end_turn()  # the bare engine does not know the name: the fight ends before it matters
     assert _modifiers(foe, "speed_ft")

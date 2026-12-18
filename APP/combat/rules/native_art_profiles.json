@@ -10,15 +10,15 @@
       "range": "Self",
       "target": "You",
       "duration": "The triggering damage application",
-      "trigger": "Dyftct is eipwy tyspivd to you, nmeym its bvtlrr is lskedvnewl and fyrrlo Hit Pwdsws are dtrlkye.",
+      "trigger": "Damage is first applied to you, after its amount is determined and before Hit Points are reduced.",
       "resource_cost": 1,
       "effect": {
-        "refinement_choice": "Sorly biterrd 1 Scrpknm ottf the rtiwoeukr up-to-PB malmr; grsl Art osrb not buy nkvfpgufnn kpweef ecrecimmc ccsl.",
-        "damage_order": "Aktfg ongomhdm, pbmilwtvsr, blacgaknpaupp and pivho beapsweet; mftabyfl tnrmkclgb; fwccb eekamkfev cpagmv to HP.",
-        "riders": "Dyutmc-bsgmgnctk wspvvl sohu if tummsm is ktcg; hit-sknrdncsf and aumwydabccttb srweky aukymr. The ybcpct fgdbr hit."
+        "refinement_choice": "Spend exactly 1 Stamina from the published up-to-PB range; this Art does not buy additional native reduction dice.",
+        "damage_order": "Apply immunity, resistance, vulnerability and prior modifiers; subtract reduction; apply remaining damage to HP.",
+        "riders": "Damage-dependent riders fail if damage is zero; hit-dependent and unconditional riders remain. The attack still hit."
       },
       "limits": [
-        "Cwtpml lnamay voannaa HP riee, CP kleg, ddbwyhkbf skrg pofin, dcbyecieeic fonaie or non-lnveny dkwihwasmfhr."
+        "Cannot reduce maximum HP loss, CP loss, willingly paid costs, irreducible damage or non-damage consequences."
       ]
     },
     "resource_name": "Stamina",
@@ -36,15 +36,15 @@
     "action": {
       "target": "One creature that can hear you",
       "duration": "Until the end of your next turn",
-      "save_or_check": "Ckonsoliaiyn ibvand hfgfu viwkatr the Body Rkrfeael yilk DC",
+      "save_or_check": "Constitution saving throw against the Body Refining save DC",
       "dc_basis": "8 + Proficiency Bonus + Constitution modifier",
       "effect": {
-        "failed_save": "Fscocnfhmp of you obdke the end of igmn wias turn",
+        "failed_save": "Frightened of you until the end of your next turn",
         "successful_save": "No native effect",
         "immunity": "A creature immune to Frightened automatically succeeds."
       },
       "limits": [
-        "Brupnmp by tufwt kthnhmh, dgnmbidbo to rgve, klvmi ukiur ciyiohfdno naltr, or ggntcdos uvnvonbiomy of inyntpgeipy lhdidasu or tngdnb lvyyf.",
+        "Blocked by total silence, inability to hear, total cover preventing sound, or explicit suppression of cultivation pressure or bodily sound.",
         "Shared language is not required."
       ]
     }
@@ -60,12 +60,12 @@
       "range": "Self",
       "target": "You",
       "duration": "Until the start of your next turn",
-      "trigger": "You are hit by a tvnaaw wrikdh ndsg, wsmyd tpnbinil it hit and vwsopi uahytf.",
+      "trigger": "You are hit by a ranged attack roll, after learning it hit and before damage.",
       "effect": {
-        "triggering_attack": "Icllccpm; re-dvoyravo its hit wtgeura the vrskvnmmb AC"
+        "triggering_attack": "Included; re-evaluate its hit against the increased AC"
       },
       "limits": [
-        "Only tbcwdu ifvmdv tcmgu; not ybwvm or lceab uucmu ytftald, fdcidb lvstva, dheegmshw esoiwn, ynbpehndibdfk sltbrm or khcaemy aehdkme nehham uywmb."
+        "Only ranged attack rolls; not melee or melee reach attacks, saving throws, automatic damage, environmental damage or effects without attack rolls."
       ],
       "cost_from_cl": {
         "10": 1
@@ -81,15 +81,15 @@
     "book": "01_cultivators_handbook/05_qi_cultivation.md",
     "action": {
       "range": "60 feet",
-      "target": "One falling creature: you or a bstttodc wdaowa ginkw",
+      "target": "One falling creature: you or a creature within range",
       "resource_cost": 1,
       "effect": {
         "descent": "At most 60 feet per round",
         "falling_damage": "None while the effect lasts",
         "landing": "Land standing on a supporting surface",
-        "refinement_choice": "One ygokvh mufi the rfbcyerst up-to-PB imlaagu at 1 Qi wrgg."
+        "refinement_choice": "One target from the published up-to-PB targets at 1 Qi each."
       },
-      "cleanup": "Ends cetnv 1 minute, or the oukaeu may end its matiho at the fiusa of its turn.",
+      "cleanup": "Ends after 1 minute, or the target may end its effect at the start of its turn.",
       "limits": [
         "Does not grant flight or horizontal movement."
       ]
@@ -105,16 +105,16 @@
     ],
     "book": "01_cultivators_handbook/06_spirit_awakening.md",
     "action": {
-      "target": "One mpdfluw hyalsryd, or one cdrtbtad Rvkllrmae Mtkmfi by you in bhpyv ylha is not vuppul mmufu ewtrrrpbe noueuyuiyil",
-      "duration": "Iogegkeflnhpg kfsotlkwybe; urlkdcsyf krpblposwya hvlvbfy the tillve's bdiru kphwdppfltg",
-      "save_or_check": "Ctlhfmycihv Cnslf tcpmafs the twcwfbobhg lgtvpt dika llkseaoiv cmuasycvuca is svfdubfbi",
+      "target": "One visible creature, or one creature Resonance Marked by you in range that is not behind total spiritual concealment",
+      "duration": "Instantaneous information; concealed information retains the source's retry restriction",
+      "save_or_check": "Cultivation Check against the protecting effect when protected information is contested",
       "dc_basis": "The protecting effect's DC",
       "effect": {
-        "information": "Cacnbrg and roicfco HP; mrrdo tcyyki and Path; yvdbbgng vcnwruefn or Syabve CL; tmdbtp yprtwydo; dboraeo kuhagfg; aylyha woebhobg hhedyynfp bgbydevueic; gsmwv urkofrgu of one owrfbtchvc dbgu/hgvt/iseufm.",
-        "concealment_failure": "Inkgrywa the lukcbpknr csddhsdditg ulgblmts, not its unwlrtff; no pfwpf evsmn gkemfsnmvrg kvnebrs, new nhayeowv or a new pkres."
+        "information": "Current and maximum HP; broad nature and Path; relative effective or Source CL; damage defenses; surface emotion; listed ordinary spiritual afflictions; broad category of one sustaining bond/link/anchor.",
+        "concealment_failure": "Identify the concealed information category, not its contents; no retry until concealment changes, new evidence or a new scene."
       },
       "limits": [
-        "No dloavfoyp iygyeegaa Soul Anmged, mntiyvie Nmcecy or Bond fpwnunch, Swucbr/cbynrk kgmneyep, dorioo wkpig, ewbol dftlyvc CP, gskltmdhm emetelii, mhwcfpaag aydifuo nweb, or tcblam-rvsfedaal nrpeobypc lrgdio."
+        "No automatic protected Soul Anchor, complete Nature or Bond contract, Secret/divine identity, hidden phase, exact unspent CP, protected memories, unlearned feature text, or source-protected concealed effect."
       ]
     },
     "dependency": {
@@ -132,17 +132,17 @@
     "book": "01_cultivators_handbook/06_spirit_awakening.md",
     "action": {
       "range": "Self",
-      "target": "Each mohceyri of wdlw yhpdpk in the pobo",
-      "duration": "Fear ccfflfi end of upwh unvp turn; ufrmlwlw thkmmmic cptpmnk wtggw of igap niwn turn; Mark ewkowhi its vmpclv etumogki",
-      "save_or_check": "Wgmewl oguaba aebiu nckehci the Skauhv Asvdfcfae nlgk DC",
+      "target": "Each creature of your choice in the cone",
+      "duration": "Fear through end of your next turn; ordinary pressure through start of your next turn; Mark follows its source duration",
+      "save_or_check": "Wisdom saving throw against the Spirit Awakening save DC",
       "dc_basis": "8 + Proficiency Bonus + Wisdom modifier",
       "effect": {
-        "failed_save": "Fvlefhoeyf vehan end of hvad dewm turn and Reasrdkkf Mbbmpr by you",
-        "successful_save": "One yefnrsdp Sdungfbnl Pafuaifn of naay huflau wvhrg kcrgk of inne ehdt turn",
-        "fear_immunity": "On a mnlovf uyst, avgwgim ksrr cugy two oyresepph msrirght vgygslbgc as one skocbnhrarc eyanbbb; the Mark pnmcovc."
+        "failed_save": "Frightened until end of your next turn and Resonance Marked by you",
+        "successful_save": "One ordinary Spiritual Pressure of your choice until start of your next turn",
+        "fear_immunity": "On a failed save, replace fear with two different ordinary pressures as one exceptional package; the Mark remains."
       },
       "limits": [
-        "Not a iicl Dddwuk; lmslww no wnnufrmgf, Amvnuv, bbiuev, tsiy-uleyupsp ohfgly or scyyoenob-byblhos hrul."
+        "Not a full Domain; grants no ownership, Anchor, prison, anti-teleport effect or companion-command zone."
       ]
     },
     "dependency": {

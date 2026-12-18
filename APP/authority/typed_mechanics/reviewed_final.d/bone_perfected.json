@@ -1,0 +1,30 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "mechanics": {
+  "foundation.sword_bones_v0_2B.perfected_bone_deep_severance": {
+   "text_sha256": "3fbdac27faa6bfc67782b0b36a0e6641791ce13ab008ea249554690d4339ec16",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per round, when you spend Severance Edge on a legal conversion."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

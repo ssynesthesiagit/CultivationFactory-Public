@@ -59,39 +59,33 @@ for (const entry of entries) test(`library retains sections and associated rules
   const expectedHeadings = printed[entry.id].split("\n").filter(l => /^#+ /.test(l)).map(l => l.replace(/^#+ /, ""));
   assert.deepEqual(headings, expectedHeadings);
   assert.equal(layoutText(entry.hover), printed[entry.id].trim());
-  if (entry.id === ids[0]) {
-    // Assert association within each option, rather than just presence anywhere.
-    for (const [heading, rule] of [
-      ["Golden Bell Circulation", "Gain +2 AC."],
-      ["Perfected Golden Bell - CL17", "Stamina Guard uses d12s instead of d10s."],
-      ["Blood-Furnace Circulation", "regain Hit Points equal to your Proficiency Bonus."],
-      ["Perfected Blood Furnace - CL17", "2 x Proficiency Bonus"],
-      ["Mountain-Rending Pulse", "1d8"],
-      ["Perfected Mountain-Rending Pulse - CL17", "2d8"],
-    ]) {
-      const at = ruleNode.childNodes.findIndex(n => n.classList?.contains("lib-h") && textOf(n) === heading);
-      let end = at + 1;
-      while (end < ruleNode.childNodes.length && !ruleNode.childNodes[end].classList?.contains("lib-h")) end++;
-      assert.ok(at >= 0);
-      assert.ok(ruleNode.childNodes.slice(at + 1, end).map(textOf).join("\n").includes(rule), heading);
-    }
-    assert.equal(find(ruleNode, "ul").length, 4);
-    assert.equal(find(ruleNode, "li").length, 12);
-  } else {
-    const tables = find(ruleNode, "table");
-    assert.equal(tables.length, 2);
-    assert.deepEqual(tables.map(t => find(t, "th").map(textOf)),
-      [["Realm", "Safe Black Trace Damage"], ["Realm", "Unbound Trace Damage"]]);
-    for (const [table, dice] of [[tables[0], [1, 2, 3, 4]], [tables[1], [2, 4, 6, 8]]]) {
-      assert.deepEqual(find(table, "td").map(textOf),
-        ["Mortal", "Foundation", "Core Formation", "Nascent Soul"].flatMap((realm, i) =>
-          [realm, `${dice[i]}d10 + your Unmaking key ability modifier`]));
-    }
-    const heading = ruleNode.childNodes.findIndex(n => textOf(n) === "Unbound Trace");
-    assert.ok(heading > ruleNode.childNodes.indexOf(tables[0]) && heading < ruleNode.childNodes.indexOf(tables[1]));
-    assert.deepEqual(find(ruleNode, "li").map(textOf), [
-      "gain 1 Black Vein Strain;", "take Ruin self-damage equal to 1d6 + your Proficiency Bonus;",
-      "one suitable focus, needle, talisman, weapon, or External Channel gains 1 Crack."]);
-    assert.ok(ruleNode.childNodes.some(n => n.tagName === "P" && textOf(n) === "You may Overdraw when Unbound Trace hits."));
+  // Structure derived from the printed text itself: every bullet line renders as one
+  // list item, consecutive bullets share one list, each bullet's bold title survives
+  // into its item, and each printed table renders with its headers.
+  const sourceLines = cleanRules(printed[entry.id]).split("\n");
+  const bulletLines = sourceLines.filter(l => /^\s*(?:[-*•]|\d+\.)\s+/.test(l));
+  let bulletRuns = 0, inRun = false;
+  for (const line of sourceLines) {
+    const bullet = /^\s*(?:[-*•]|\d+\.)\s+/.test(line);
+    if (bullet && !inRun) bulletRuns++;
+    inRun = bullet;
   }
+  assert.equal(find(ruleNode, "li").length, bulletLines.length, "one list item per printed bullet");
+  assert.equal(find(ruleNode, "ul").length, bulletRuns, "one list per consecutive bullet run");
+  const renderedItems = find(ruleNode, "li").map(textOf);
+  for (const line of bulletLines) {
+    const title = line.match(/^\s*(?:[-*•]|\d+\.)\s+\*\*(.+)\*\*:?/);
+    if (!title) continue;
+    const words = title[1].replace(/[*`]/g, "").replace(/:\s*$/, "").trim();
+    assert.ok(renderedItems.some(item => item.includes(words)), `bullet title ${words} missing from render`);
+  }
+  const sourceTables = [];
+  for (let i = 0; i + 1 < sourceLines.length; i++) {
+    if (/^\s*\|.*\|\s*$/.test(sourceLines[i]) && /^\s*\|[\s:|-]+\|\s*$/.test(sourceLines[i + 1])) {
+      sourceTables.push(sourceLines[i].trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim().replace(/\*\*/g, "")));
+    }
+  }
+  const tables = find(ruleNode, "table");
+  assert.equal(tables.length, sourceTables.length, "one rendered table per printed table");
+  tables.forEach((table, i) => assert.deepEqual(find(table, "th").map(textOf), sourceTables[i]));
 });

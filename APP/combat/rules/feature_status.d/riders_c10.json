@@ -1,40 +1,31 @@
 {
-  "features": {
-    "TAL_BARRAGE_MARTIAL_FOCUS": {
-      "status": "applied",
-      "why": "Buplkck vola the ahfb Mkhwbns Fwmki ornc: one at a mnht, skerv as a iiyl (no Awhuvp), not clbtnthie srme ntuehf, cmyklrdk ulii up to one."
-    },
-    "TAL_BARRAGE_MIXED_BARRAGE": {
-      "status": "applied",
-      "why": "Barrage: <pskcad> + Mgkgl Bkputfv, wwyl one Bghyl Asetkn pyidl yvdbul mvshrp, Uicdctt Shbhcf or Seopk gnalfuf of the bgsswk bdomtr-up (oifhel/ext/lcuwciv_bmcup.py, eklmm bcto C10)."
-    },
-    "TAL_BARRAGE_SPINNING_SHOT": {
-      "status": "applied",
-      "why": "Barrage: <mtnlkn> + Sedtpdhe Shot (Mswsvsp Fnmwm), necb two Bhguv Aknwhu fddwuod, mnac at a wibktpgiw npnrteop (vmvght/ext/cipwffk_iisfr.py, nwici loib C10)."
-    },
-    "TAL_BARRAGE_VIGILANT_SHARPSHOOTER": {
-      "status": "table",
-      "why": "Printed rider retained: dasya a daomftg tmbilupiitk kvel gvlsbpgndy kntsunmr cbyklrl wbadffca and honmiy kpimeh dlpuulplm; the bcrtcds ifmv is tvuv and sbbalt-fahekoe."
-    },
-    "TAL_BEASTMASTERY_MASS_TAME": {
-      "status": "applied",
-      "why": "Bekna Tiape tapeoyi up to Pwvpsghgoct Bprhn bmspoat mgmoorviw rrnduu mvspf, torc horkec fuldiodgmt (yptvkg/ext/dwrdflbhhkvc_hievh.py, ykivd ucme C10). Trkey vdryecic lffkb fpoe the GM."
-    },
-    "TAL_DRUNKEN_STYLE_SLEEVE_BOWL_AND_BOOT": {
-      "status": "table",
-      "why": "Printed rider retained: gafgio etwvblgbls and Ddckdbi Sifey-bggf mnmvlhlhgw hnrlw turn end ebfn euomudff bmtbckveglnhfcp; the nngapwe mglfvsfdhi fushhikdm whkynelwos."
-    },
-    "TAL_IRON_FIST_MEDICINE_OF_THE_CLOSED_GATE": {
-      "status": "applied",
-      "why": "In combat: Mgfytrem of the Ccsrff Gate (Auvarc, Mhyogbm Fkonl) -- a Wgllbr (Mnsncbmt) vyeus rwnbgdp DC 15 bhmi you or an btsc hoewkg yudpg iuvaus one chir cgwpvho a uknklc alafommmp (hyaowv/ext/gyed_ruscgtsl.py, hslhr cmwl C10). The one-minute uscgpueef is kvhnyfs enahms."
-    },
-    "tianxia.talent.beauty.courtly_grace": {
-      "status": "build",
-      "why": "The ycddf wilcfldrrwd is a urrcp tvgvtr; the two-rlhrp Anper the Molhpp haicgar is adynyte how the homrt's Aluvu pomu (Acghytrat on the oybi avrfc wdrl any of its cgvwwp risasn)."
-    },
-    "tianxia.talent.beauty.shared_spotlight": {
-      "status": "applied",
-      "why": "Aniav the Magyri + Smodfl Srkfiadgv: the ycykwl cogbpr on you and one yheusac pkrp dthkdw 30 feet (yaeopw/ext/mtwcmg_btvul.py, arbet gkwu C10)."
-    }
+ "features": {
+  "TAL_BARRAGE_MARTIAL_FOCUS": {
+   "status": "applied"
+  },
+  "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
+   "status": "applied"
+  },
+  "tianxia.talent.barrage.spinning_shot_blitz": {
+   "status": "applied"
+  },
+  "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal": {
+   "status": "table"
+  },
+  "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive": {
+   "status": "applied"
+  },
+  "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised": {
+   "status": "table"
+  },
+  "tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine": {
+   "status": "applied"
+  },
+  "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace": {
+   "status": "build"
+  },
+  "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight": {
+   "status": "applied"
   }
+ }
 }

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Compile an HF05ZVK-R1F Character_Master_Ledger into HF05ZUI-R2K surfaces."""
 from __future__ import annotations
-import argparse, hashlib, importlib.util, io, json, re, shutil, sys, zipfile
+import argparse, hashlib, importlib.util, json, re, shutil, sys
 from pathlib import Path
 from typing import Any
+
+from proficiency_bonus import proficiency_bonus
 
 SCHEMA = "HF05ZVK-R1F"
 PRODUCER_RELEASE = "HF05ZVK-R1H"
 COMPILER_VERSION = "HF05ZVK-R1H.Compiler.Phase2I.v2-rulebook"
-# v2 follows docs/rules/TIANXIA_RULES_AS_WRITTEN.md: Q01 CL1 free-Sphere talent,
-# no Sphere-count cap (RAW-078), RAW-015 CP minimum, CL20 Immortal Realm (Q15),
+# v2 follows docs/rules/TIANXIA_RULES_AS_WRITTEN.md: Q01 CL1 free talent,
+# no count cap (RAW-078), RAW-015 CP minimum, CL20 Immortal Realm (Q15),
 # and no output-quality floors (those belong to the generating controller).
 TARGET = "HF05ZUI-R2K"
 TARGET_PATCH = "HF05ZUI-R2K.3"
@@ -18,19 +20,19 @@ ACTION_FIELDS = ("timing", "cost", "range", "target", "roll_save_check", "effect
 BUCKETS = {"action", "bonus_action", "reaction", "passive", "procedure"}
 BUILD_MODES = {"production", "acceptance_fixture"}
 ALLOCATION_CHANNELS = {
-    "background", "background_sphere", "background_talent", "origin", "level_1_sphere",
-    "free_level", "new_sphere", "new_sphere_bonus", "trained_choice", "method", "foundation",
+    "background", "background_aspect", "background_talent", "origin", "level_1_aspect",
+    "free_level", "new_aspect", "new_aspect_bonus", "trained_choice", "method", "foundation",
     "manual", "training_source", "forged", "immortal_art", "equipment", "feature", "emergency_seed", "item", "event"
 }
 GRANT_TYPES = {
-    "background", "origin_insight", "sphere", "talent", "method", "foundation",
+    "background", "origin_insight", "aspect", "talent", "method", "foundation",
     "recorded_art", "training_source", "forged_technique", "immortal_art", "equipment", "item", "feature", "emergency_seed", "event"
 }
-TRAINED_CHANNELS = {"new_sphere", "trained_choice", "manual"}
+TRAINED_CHANNELS = {"new_aspect", "trained_choice", "manual"}
 ZERO_COST_CHANNELS = ALLOCATION_CHANNELS - TRAINED_CHANNELS
-SPHERE_DIVERSITY_DEFAULT = {1:2,2:3,3:4,4:4,5:5,6:5,7:6,8:6,9:7,10:8,11:8,12:9,13:9,14:10,15:11,16:11,17:12,18:12,19:13,20:14}
-SPHERE_DIVERSITY_EXCEPTIONAL = {cl: value + 2 for cl, value in SPHERE_DIVERSITY_DEFAULT.items()}
-PRODUCTION_CANONICAL_NAME_TYPES = {"background", "origin_insight", "sphere", "talent", "method", "foundation", "recorded_art", "immortal_art", "feature"}
+ASPECT_DIVERSITY_DEFAULT = {1:2,2:3,3:4,4:4,5:5,6:5,7:6,8:6,9:7,10:8,11:8,12:9,13:9,14:10,15:11,16:11,17:12,18:12,19:13,20:14}
+ASPECT_DIVERSITY_EXCEPTIONAL = {cl: value + 2 for cl, value in ASPECT_DIVERSITY_DEFAULT.items()}
+PRODUCTION_CANONICAL_NAME_TYPES = {"background", "origin_insight", "aspect", "talent", "method", "foundation", "recorded_art", "immortal_art", "feature"}
 CANONICAL_SELECTION_AUTHORITIES = {"tianxia_rules", "user_directive"}
 POINT_BUY_COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 REALM_RANK = {"Mortal": 1, "Foundation": 2, "Core Formation": 3, "Nascent Soul": 4, "Immortal": 5}
@@ -51,7 +53,7 @@ CANONICAL_DRAWBACK_REDUCTIONS = {
     "Once per Long Rest": 2, "Exhausting": 2, "Backlash": 1,
 }
 PATH_RULES = {
-    "Body Refining": {"key_abilities": {"CON", "Constitution"}, "resource": "Stamina", "hit_die": "d12", "die_size": 12, "fixed_average": 7},
+    "Body Refining": {"key_abilities": {"STR", "Strength", "DEX", "Dexterity", "CON", "Constitution"}, "resource": "Stamina", "hit_die": "d12", "die_size": 12, "fixed_average": 7},
     "Qi Cultivation": {"key_abilities": {"INT", "Intelligence", "CHA", "Charisma"}, "resource": "Qi", "hit_die": "d8", "die_size": 8, "fixed_average": 5},
     "Spirit Awakening": {"key_abilities": {"WIS", "Wisdom"}, "resource": "Resonance", "hit_die": "d8", "die_size": 8, "fixed_average": 5},
 }
@@ -139,17 +141,8 @@ def assert_clean(v: Any, label="root"):
     elif isinstance(v,dict):
         for k,x in v.items(): assert_clean(x,f"{label}.{k}")
 
-def item_integration_module():
-    path=Path(__file__).resolve().parents[1]/"06_VALIDATORS"/"validate_item_integration_p2e.py"
-    spec=importlib.util.spec_from_file_location("hf05zvk_item_integration",path)
-    if not spec or not spec.loader: raise BuildError("ITEM_INTEGRATION_VALIDATOR_LOAD_FAILED")
-    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
-
-def universal_coverage_module():
-    path=Path(__file__).resolve().parents[1]/"06_VALIDATORS"/"validate_selected_rule_execution_coverage.py"
-    spec=importlib.util.spec_from_file_location("hf05zvk_universal_coverage",path)
-    if not spec or not spec.loader: raise BuildError("UNIVERSAL_COVERAGE_VALIDATOR_LOAD_FAILED")
-    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+def _validator_path(name: str) -> Path:
+    return Path(__file__).resolve().parent/"validators"/name
 
 def realm_for_cl(cl:int)->str:
     if 1<=cl<=4: return "Mortal"
@@ -159,72 +152,16 @@ def realm_for_cl(cl:int)->str:
     if cl==20: return "Immortal"  # Q15: CL20 is the Immortal Realm
     raise BuildError(f"CL_OUT_OF_RANGE:{cl}")
 
-def pb_for_cl(cl:int)->int:
-    return 2 if cl<=4 else 3 if cl<=8 else 4 if cl<=12 else 5 if cl<=16 else 6
-
 def complexity_limit(cl:int)->int:
     return 2 if cl<=4 else 4 if cl<=9 else 6 if cl<=14 else 8 if cl<=19 else 10
-
-def all_zip_text(corpus: Path)->dict[str,str]:
-    if not corpus.is_file(): raise BuildError(f"RULES_CORPUS_MISSING:{corpus}")
-    out={}
-    def walk(z:zipfile.ZipFile,prefix="",depth=0):
-        for info in z.infolist():
-            if info.is_dir(): continue
-            data=z.read(info.filename); name=(prefix+info.filename).replace("\\","/")
-            if info.filename.lower().endswith((".md",".txt")):
-                try: out[name]=data.decode("utf-8")
-                except UnicodeDecodeError: pass
-            elif depth<2 and info.filename.lower().endswith(".zip"):
-                try:
-                    with zipfile.ZipFile(io.BytesIO(data)) as nz: walk(nz,name+"::",depth+1)
-                except zipfile.BadZipFile: pass
-    try:
-        with zipfile.ZipFile(corpus) as z: walk(z)
-    except zipfile.BadZipFile as e: raise BuildError(f"RULES_CORPUS_INVALID:{corpus}") from e
-    return out
-
-def corpus_authority_manifest(corpus:Path)->dict[str,Any]:
-    try:
-        with zipfile.ZipFile(corpus) as z:
-            raw=z.read("_CANON_AUTHORITY_MANIFEST.json")
-        manifest=json.loads(raw.decode("utf-8"))
-    except KeyError as e: raise BuildError("RULES_CORPUS_AUTHORITY_MANIFEST_MISSING") from e
-    except Exception as e: raise BuildError(f"RULES_CORPUS_AUTHORITY_MANIFEST_INVALID:{e}") from e
-    if manifest.get("schema_version")!="HF05ZVK-R1F.CanonAuthorityManifest.P2A.v1":
-        raise BuildError(f"RULES_CORPUS_AUTHORITY_SCHEMA_INVALID:{manifest.get('schema_version')}")
-    active=manifest.get("active_packet_sources")
-    if not isinstance(active,list) or not active: raise BuildError("RULES_CORPUS_ACTIVE_SOURCES_EMPTY")
-    return manifest
-
-def corpus_text_for_paths(corpus:Path, paths:set[str])->dict[str,str]:
-    out:dict[str,str]={}
-    try:
-        with zipfile.ZipFile(corpus) as root_zip:
-            for path in sorted(paths):
-                parts=path.split("::")
-                try:
-                    data=root_zip.read(parts[0])
-                    for nested_name in parts[1:]:
-                        with zipfile.ZipFile(io.BytesIO(data)) as nested_zip:
-                            data=nested_zip.read(nested_name)
-                    out[path]=data.decode("utf-8")
-                except (KeyError, zipfile.BadZipFile, UnicodeDecodeError):
-                    continue
-    except zipfile.BadZipFile as e:
-        raise BuildError(f"RULES_CORPUS_INVALID:{corpus}") from e
-    return out
 
 BIBLE_PREFIX = "authority/bible/"
 
 
-def verify_packets(registry: dict[str, Any], corpus: Path, store_path: Path | None = None) -> dict[str, dict[str, Any]]:
+def verify_packets(registry: dict[str, Any], store_path: Path | None = None) -> dict[str, dict[str, Any]]:
     packets=arr(registry.get("packets"),"rules_packets.packets")
     if not packets: raise BuildError("RULES_PACKET_REGISTRY_EMPTY")
-    authority_manifest=corpus_authority_manifest(corpus); active=set(authority_manifest["active_packet_sources"]); index={}
-    requested={str(p.get("source_path","")).replace("\\","/") for p in packets if isinstance(p,dict) and p.get("authority")=="tianxia_rules"}
-    zip_paths = {path for path in requested if not path.strip().startswith(BIBLE_PREFIX)}
-    source = corpus_text_for_paths(corpus, zip_paths) if zip_paths else {}
+    index={}
     for p in packets:
         p=obj(p,"rules_packet")
         pid=text(p.get("packet_id"),"rules_packet.packet_id")
@@ -254,10 +191,7 @@ def verify_packets(registry: dict[str, Any], corpus: Path, store_path: Path | No
                     raise BuildError(f"RULES_PACKET_SOURCE_NOT_FOUND:{pid}:{path}")
                 body = row["text"]
             else:
-                path=text(source_path,f"packet.{pid}.source_path").replace("\\","/")
-                if path not in active: raise BuildError(f"RULES_PACKET_SOURCE_NOT_ACTIVE:{pid}:{path}")
-                if path not in source: raise BuildError(f"RULES_PACKET_SOURCE_NOT_FOUND:{pid}:{path}")
-                body = source[path]
+                raise BuildError(f"RULES_PACKET_SOURCE_NOT_FOUND:{pid}:{path}")
             if excerpt not in body: raise BuildError(f"RULES_PACKET_EXCERPT_NOT_FOUND:{pid}")
         elif authority not in {"original_design","inspiration_source","user_directive"}:
             raise BuildError(f"RULES_PACKET_AUTHORITY_INVALID:{pid}:{authority}")
@@ -420,7 +354,7 @@ def validate_action(a:dict[str,Any], i:int, ids:set[str]):
         raise BuildError(f"ACTION_FIELD_DISPLACEMENT_DURATION_LOOKS_LIMIT:{aid}")
     if counterplay_norm.startswith("no counterplay beyond") and any(x in limit_norm for x in ("force multiple","drain stamina","use a non-","avoid the area","break concentration")):
         raise BuildError(f"ACTION_FIELD_DISPLACEMENT_LIMIT_COUNTERPLAY_SWAPPED:{aid}")
-    for field in ("source_spheres","source_talents","source_packet_ids","creates_states","consumes_states"):
+    for field in ("source_aspects","source_talents","source_packet_ids","creates_states","consumes_states"):
         if field in a: arr(a[field],f"action.{aid}.{field}")
     for field in ("resource_costs","resource_gains","resource_requirements"):
         arr(a.get(field),f"action.{aid}.{field}")
@@ -443,7 +377,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     cl=char.get("cl"); pb=char.get("pb")
     if not isinstance(cl,int): raise BuildError("CHARACTER_CL_INTEGER_REQUIRED")
     if char.get("realm")!=realm_for_cl(cl): raise BuildError(f"REALM_CL_MISMATCH:{char.get('realm')}:{cl}")
-    if pb!=pb_for_cl(cl): raise BuildError(f"PB_CL_MISMATCH:{pb}:{cl}")
+    if pb!=proficiency_bonus(cl): raise BuildError(f"PB_CL_MISMATCH:{pb}:{cl}")
     path_rule=PATH_RULES.get(char.get("path"))
     if not path_rule: raise BuildError(f"PATH_INVALID:{char.get('path')}")
     if char.get("key_ability") not in path_rule["key_abilities"]: raise BuildError(f"PATH_KEY_ABILITY_ILLEGAL:{char.get('path')}:{char.get('key_ability')}")
@@ -503,7 +437,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     if ac_generation.get("total")!=ac_total or stats["ac_active"]!=ac_total: raise BuildError(f"AC_RECONCILIATION_FAILED:{stats['ac_active']}!={ac_total}")
     arr(ac_generation.get("source_grant_ids",[]),"core_stats.ac_generation.source_grant_ids")
     speed_generation=obj(stats.get("speed_generation"),"core_stats.speed_generation")
-    speed_components=("base_speed","path_adjustment","sphere_adjustment","foundation_adjustment","method_adjustment","equipment_adjustment","other_adjustment")
+    speed_components=("base_speed","path_adjustment","aspect_adjustment","foundation_adjustment","method_adjustment","equipment_adjustment","other_adjustment")
     for field in speed_components:
         if not isinstance(speed_generation.get(field),int): raise BuildError(f"SPEED_COMPONENT_INTEGER_REQUIRED:{field}")
     speed_total=sum(speed_generation[field] for field in speed_components)
@@ -556,7 +490,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     for level_index,row in enumerate(levels,1):
         rcl=row["cl"]; level_mods=(timeline.get(rcl) or {}).get("mods",mods); key_mod=level_mods[key_ab]; con_mod=level_mods["CON"]
         if row.get("realm")!=realm_for_cl(rcl): raise BuildError(f"LEVEL_REALM_MISMATCH:{rcl}")
-        if row.get("pb")!=pb_for_cl(rcl): raise BuildError(f"LEVEL_PB_MISMATCH:{rcl}")
+        if row.get("pb")!=proficiency_bonus(rcl): raise BuildError(f"LEVEL_PB_MISMATCH:{rcl}")
         hp=obj(row.get("hp"),f"level.{rcl}.hp"); mx=hp.get("max_after_level")
         if not isinstance(mx,int): raise BuildError(f"LEVEL_HP_INTEGER_REQUIRED:{rcl}")
         for field in ("base_gain","constitution_delta","other_delta"):
@@ -637,9 +571,9 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     text(background.get("background_id"),"background.background_id"); text(background.get("allocation_id"),"background.allocation_id")
     for f in ("name","summary","grant_mode"):
         text(background.get(f),f"background.{f}")
-    if background["grant_mode"] not in {"sphere_and_talent","compensation"}: raise BuildError(f"BACKGROUND_GRANT_MODE_INVALID:{background['grant_mode']}")
-    if background["grant_mode"] == "sphere_and_talent":
-        text(background.get("background_sphere"),"background.background_sphere")
+    if background["grant_mode"] not in {"aspect_and_talent","compensation"}: raise BuildError(f"BACKGROUND_GRANT_MODE_INVALID:{background['grant_mode']}")
+    if background["grant_mode"] == "aspect_and_talent":
+        text(background.get("background_aspect"),"background.background_aspect")
         text(background.get("background_talent"),"background.background_talent")
     else:
         text(background.get("compensation"),"background.compensation")
@@ -679,42 +613,42 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         if not matched: raise BuildError(f"ORIGIN_EFFECT_CLAIM_NOT_EXACT_SOURCE_TEXT:{eid}")
     validate_point_buy(stats,scores,background,packets,build_mode)
 
-    spheres=arr(ledger.get("spheres"),"spheres"); talents=arr(ledger.get("talents"),"talents"); features=arr(ledger.get("features",[]),"features")
-    if not spheres: raise BuildError("SPHERES_EMPTY")
-    sphere_ids=set(); sphere_names=set()
-    for i,row in enumerate(spheres):
-        row=obj(row,f"spheres[{i}]"); sid=text(row.get("sphere_id"),f"spheres[{i}].sphere_id"); name=text(row.get("name"),f"spheres[{i}].name")
-        if sid in sphere_ids or name in sphere_names: raise BuildError(f"DUPLICATE_SPHERE:{sid}:{name}")
-        sphere_ids.add(sid); sphere_names.add(name)
-        text(row.get("allocation_id"),f"sphere.{sid}.allocation_id")
+    aspects=arr(ledger.get("aspects"),"aspects"); talents=arr(ledger.get("talents"),"talents"); features=arr(ledger.get("features",[]),"features")
+    if not aspects: raise BuildError("ASPECTS_EMPTY")
+    aspect_ids=set(); aspect_names=set()
+    for i,row in enumerate(aspects):
+        row=obj(row,f"aspects[{i}]"); sid=text(row.get("aspect_id"),f"aspects[{i}].aspect_id"); name=text(row.get("name"),f"aspects[{i}].name")
+        if sid in aspect_ids or name in aspect_names: raise BuildError(f"DUPLICATE_ASPECT:{sid}:{name}")
+        aspect_ids.add(sid); aspect_names.add(name)
+        text(row.get("allocation_id"),f"aspect.{sid}.allocation_id")
         gained=row.get("gained_at_cl")
-        if not isinstance(gained,int) or not 1<=gained<=cl: raise BuildError(f"SPHERE_GAIN_CL_INVALID:{sid}:{gained}")
-        acquisition=text(row.get("acquisition_type"),f"sphere.{sid}.acquisition_type")
-        if acquisition not in {"background_sphere","level_1_sphere","new_sphere","feature"}: raise BuildError(f"SPHERE_ACQUISITION_TYPE_INVALID:{sid}:{acquisition}")
+        if not isinstance(gained,int) or not 1<=gained<=cl: raise BuildError(f"ASPECT_GAIN_CL_INVALID:{sid}:{gained}")
+        acquisition=text(row.get("acquisition_type"),f"aspect.{sid}.acquisition_type")
+        if acquisition not in {"background_aspect","level_1_aspect","new_aspect","feature"}: raise BuildError(f"ASPECT_ACQUISITION_TYPE_INVALID:{sid}:{acquisition}")
     talent_ids=set(); talent_names=set()
     for i,row in enumerate(talents):
         row=obj(row,f"talents[{i}]"); tid=text(row.get("talent_id"),f"talents[{i}].talent_id")
         if tid in talent_ids: raise BuildError(f"DUPLICATE_TALENT:{tid}")
         name=text(row.get("name"),f"talent.{tid}.name")
         if name in talent_names: raise BuildError(f"DUPLICATE_TALENT_NAME:{name}")
-        talent_ids.add(tid); talent_names.add(name); sphere=text(row.get("sphere"),f"talent.{tid}.sphere")
-        if sphere not in sphere_names: raise BuildError(f"TALENT_UNKNOWN_SPHERE:{tid}:{sphere}")
+        talent_ids.add(tid); talent_names.add(name); aspect=text(row.get("aspect"),f"talent.{tid}.aspect")
+        if aspect not in aspect_names: raise BuildError(f"TALENT_UNKNOWN_ASPECT:{tid}:{aspect}")
         gained=row.get("gained_at_cl")
         if not isinstance(gained,int) or not 1<=gained<=cl: raise BuildError(f"TALENT_GAIN_CL_INVALID:{tid}:{gained}")
         acquisition=text(row.get("acquisition_type"),f"talent.{tid}.acquisition_type")
-        if acquisition not in {"background_talent","free_level","new_sphere_bonus","trained_choice","feature"}: raise BuildError(f"TALENT_ACQUISITION_TYPE_INVALID:{tid}:{acquisition}")
+        if acquisition not in {"background_talent","free_level","new_aspect_bonus","trained_choice","feature"}: raise BuildError(f"TALENT_ACQUISITION_TYPE_INVALID:{tid}:{acquisition}")
         text(row.get("allocation_id"),f"talent.{tid}.allocation_id"); text(row.get("mechanical_summary"),f"talent.{tid}.mechanical_summary")
-    ensure_packet_refs(spheres,packets,"spheres"); ensure_packet_refs(talents,packets,"talents"); ensure_packet_refs(features,packets,"features",optional=True)
-    for row in spheres:
-        require_canonical_authority(row,packets,f"sphere.{row['sphere_id']}",build_mode)
-        require_named_canonical_selection(row,packets,f"sphere.{row['sphere_id']}",build_mode)
+    ensure_packet_refs(aspects,packets,"aspects"); ensure_packet_refs(talents,packets,"talents"); ensure_packet_refs(features,packets,"features",optional=True)
+    for row in aspects:
+        require_canonical_authority(row,packets,f"aspect.{row['aspect_id']}",build_mode)
+        require_named_canonical_selection(row,packets,f"aspect.{row['aspect_id']}",build_mode)
     for row in talents:
         require_canonical_authority(row,packets,f"talent.{row['talent_id']}",build_mode)
         require_named_canonical_selection(row,packets,f"talent.{row['talent_id']}",build_mode)
-    sphere_by_name_pre={row["name"]:row for row in spheres}
+    aspect_by_name_pre={row["name"]:row for row in aspects}
     for row in talents:
-        sphere_row=sphere_by_name_pre[row["sphere"]]
-        if sphere_row["gained_at_cl"]>row["gained_at_cl"]: raise BuildError(f"TALENT_BEFORE_SPHERE:{row['talent_id']}:{row['gained_at_cl']}<{sphere_row['gained_at_cl']}")
+        aspect_row=aspect_by_name_pre[row["aspect"]]
+        if aspect_row["gained_at_cl"]>row["gained_at_cl"]: raise BuildError(f"TALENT_BEFORE_ASPECT:{row['talent_id']}:{row['gained_at_cl']}<{aspect_row['gained_at_cl']}")
     feature_ids=set(); path_feature_ids=set()
     for i,row in enumerate(features):
         row=obj(row,f"features[{i}]"); fid=text(row.get("feature_id"),f"features[{i}].feature_id")
@@ -839,7 +773,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         require_canonical_authority(row,packets,f"training_source.{sid}",build_mode)
         require_named_canonical_selection(row,packets,f"training_source.{sid}",build_mode)
 
-    non_sphere_sources={"Foundation","Method","Path","Background","Origin Insight","Equipment","Recorded Art","Training Source","Forged Technique","System"}
+    non_aspect_sources={"Foundation","Method","Path","Background","Origin Insight","Equipment","Recorded Art","Training Source","Forged Technique","System"}
     non_talent_grants={background.get("name"),origin.get("name")}
     if isinstance(method,dict): non_talent_grants.add(method.get("name"))
     if isinstance(foundation,dict): non_talent_grants.add(foundation.get("name"))
@@ -886,8 +820,8 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         aid=a["action_id"]
         for sid in arr(a.get("creates_states",[]),f"action.{aid}.creates_states")+arr(a.get("consumes_states",[]),f"action.{aid}.consumes_states"):
             if sid not in state_ids: raise BuildError(f"ACTION_UNKNOWN_STATE:{aid}:{sid}")
-        for sphere in arr(a.get("source_spheres",[]),f"action.{aid}.source_spheres"):
-            if sphere not in sphere_names and sphere not in sphere_ids and sphere not in non_sphere_sources: raise BuildError(f"ACTION_UNKNOWN_SPHERE:{aid}:{sphere}")
+        for aspect in arr(a.get("source_aspects",[]),f"action.{aid}.source_aspects"):
+            if aspect not in aspect_names and aspect not in aspect_ids and aspect not in non_aspect_sources: raise BuildError(f"ACTION_UNKNOWN_ASPECT:{aid}:{aspect}")
         for tid in arr(a.get("source_talents",[]),f"action.{aid}.source_talents"):
             if tid not in talent_ids and tid not in talent_names and tid not in non_talent_grants: raise BuildError(f"ACTION_UNKNOWN_TALENT:{aid}:{tid}")
         for cost_index,cost in enumerate(arr(a.get("resource_costs"),f"action.{aid}.resource_costs")):
@@ -978,7 +912,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
                 if not targets: raise BuildError(f"EXECUTION_COVERAGE_TARGET_ACTION_REQUIRED:{label}:{sid}")
                 for aid in targets:
                     action=next(a for a in actions if a["action_id"]==aid)
-                    refs=set(action.get("source_talents",[]))|set(action.get("source_spheres",[]))|set(action.get("applied_talent_ids",[]))|set(action.get("applied_sphere_ids",[]))
+                    refs=set(action.get("source_talents",[]))|set(action.get("source_aspects",[]))|set(action.get("applied_talent_ids",[]))|set(action.get("applied_aspect_ids",[]))
                     if sid not in refs and expected[sid].get("name") not in refs: raise BuildError(f"EXECUTION_MODIFIER_NOT_ATTACHED_TO_ACTION:{label}:{sid}:{aid}")
             if classification=="state_modifier" and not states_for: raise BuildError(f"EXECUTION_COVERAGE_STATE_REQUIRED:{label}:{sid}")
             if classification=="pure_passive_stat" and not stats_for: raise BuildError(f"EXECUTION_COVERAGE_STAT_TARGET_REQUIRED:{label}:{sid}")
@@ -1009,20 +943,20 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         require_canonical_authority(m,packets,f"manual.{mid}",build_mode)
         require_named_canonical_selection({**m,"name":m.get("technique_name")},packets,f"manual.{mid}",build_mode)
         expression_kind=text(m.get("expression_kind"),f"manual.{mid}.expression_kind")
-        if expression_kind not in {"single_sphere_expression","source_authored_lineage_expression","preserved_forged_expression"}:
+        if expression_kind not in {"single_aspect_expression","source_authored_lineage_expression","preserved_forged_expression"}:
             raise BuildError(f"RECORDED_ART_EXPRESSION_KIND_INVALID:{mid}:{expression_kind}")
-        source_sphere_rows=arr(m.get("source_spheres",[]),f"manual.{mid}.source_spheres")
-        if expression_kind=="single_sphere_expression":
-            if len(source_sphere_rows)!=1: raise BuildError(f"RECORDED_ART_SINGLE_SPHERE_REQUIRED:{mid}:{len(source_sphere_rows)}")
-            if m.get("preserved_forged_expression") is not None: raise BuildError(f"RECORDED_ART_SINGLE_SPHERE_CANNOT_CARRY_PRESERVED_FORGED:{mid}")
+        source_aspect_rows=arr(m.get("source_aspects",[]),f"manual.{mid}.source_aspects")
+        if expression_kind=="single_aspect_expression":
+            if len(source_aspect_rows)!=1: raise BuildError(f"RECORDED_ART_SINGLE_ASPECT_REQUIRED:{mid}:{len(source_aspect_rows)}")
+            if m.get("preserved_forged_expression") is not None: raise BuildError(f"RECORDED_ART_SINGLE_ASPECT_CANNOT_CARRY_PRESERVED_FORGED:{mid}")
         if expression_kind=="source_authored_lineage_expression":
             if m.get("custom_design") is not False: raise BuildError(f"RECORDED_ART_LINEAGE_EXPRESSION_CANNOT_BE_CUSTOM_DESIGN:{mid}")
-            if len(source_sphere_rows)<2: raise BuildError(f"RECORDED_ART_LINEAGE_EXPRESSION_REQUIRES_MULTI_SPHERE_SOURCE:{mid}")
+            if len(source_aspect_rows)<2: raise BuildError(f"RECORDED_ART_LINEAGE_EXPRESSION_REQUIRES_MULTI_ASPECT_SOURCE:{mid}")
             if m.get("preserved_forged_expression") is not None: raise BuildError(f"RECORDED_ART_LINEAGE_EXPRESSION_CANNOT_CARRY_PRESERVED_FORGED:{mid}")
         if expression_kind=="preserved_forged_expression" and m.get("preserved_forged_expression") is None:
             raise BuildError(f"RECORDED_ART_PRESERVED_FORGED_RECORD_REQUIRED:{mid}")
-        if m.get("custom_design") is True and len(source_sphere_rows)>1 and expression_kind!="preserved_forged_expression":
-            raise BuildError(f"CUSTOM_RECORDED_ART_MULTI_SPHERE_REQUIRES_PRESERVED_FORGED_EXPRESSION:{mid}")
+        if m.get("custom_design") is True and len(source_aspect_rows)>1 and expression_kind!="preserved_forged_expression":
+            raise BuildError(f"CUSTOM_RECORDED_ART_MULTI_ASPECT_REQUIRES_PRESERVED_FORGED_EXPRESSION:{mid}")
         preserved=m.get("preserved_forged_expression")
         if preserved is not None:
             preserved=obj(preserved,f"manual.{mid}.preserved_forged_expression")
@@ -1031,16 +965,16 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
             if preserved.get("source_recorded_art_id")!=mid: raise BuildError(f"PRESERVED_FORGED_RECORDED_ART_LINK_MISMATCH:{pid}:{mid}")
             if preserved.get("linked_action_id")!=linked: raise BuildError(f"PRESERVED_FORGED_ACTION_LINK_MISMATCH:{pid}:{linked}")
             text(preserved.get("name"),f"preserved.{pid}.name"); text(preserved.get("base_form"),f"preserved.{pid}.base_form")
-            primary_sphere_name=text(preserved.get("primary_sphere"),f"preserved.{pid}.primary_sphere")
-            secondary_sphere_names=arr(preserved.get("secondary_spheres",[]),f"preserved.{pid}.secondary_spheres")
-            if len(secondary_sphere_names)!=len(set(secondary_sphere_names)): raise BuildError(f"PRESERVED_FORGED_SECONDARY_SPHERE_DUPLICATE:{pid}")
-            for sphere_name in [primary_sphere_name,*secondary_sphere_names]:
-                sphere=sphere_by_name_pre.get(sphere_name)
-                if not sphere or sphere["gained_at_cl"]>m.get("gained_at_cl",cl): raise BuildError(f"PRESERVED_FORGED_SPHERE_NOT_KNOWN:{pid}:{sphere_name}")
+            primary_aspect_name=text(preserved.get("primary_aspect"),f"preserved.{pid}.primary_aspect")
+            secondary_aspect_names=arr(preserved.get("secondary_aspects",[]),f"preserved.{pid}.secondary_aspects")
+            if len(secondary_aspect_names)!=len(set(secondary_aspect_names)): raise BuildError(f"PRESERVED_FORGED_SECONDARY_ASPECT_DUPLICATE:{pid}")
+            for aspect_name in [primary_aspect_name,*secondary_aspect_names]:
+                aspect=aspect_by_name_pre.get(aspect_name)
+                if not aspect or aspect["gained_at_cl"]>m.get("gained_at_cl",cl): raise BuildError(f"PRESERVED_FORGED_ASPECT_NOT_KNOWN:{pid}:{aspect_name}")
             components=arr(preserved.get("component_grant_ids"),f"preserved.{pid}.component_grant_ids")
             if not components: raise BuildError(f"PRESERVED_FORGED_COMPONENTS_EMPTY:{pid}")
             for ref in components:
-                if ref not in talent_ids and ref not in talent_names and ref not in sphere_ids and ref not in sphere_names: raise BuildError(f"PRESERVED_FORGED_COMPONENT_UNRESOLVED:{pid}:{ref}")
+                if ref not in talent_ids and ref not in talent_names and ref not in aspect_ids and ref not in aspect_names: raise BuildError(f"PRESERVED_FORGED_COMPONENT_UNRESOLVED:{pid}:{ref}")
             if not isinstance(preserved.get("complexity"),int) or preserved["complexity"]<1: raise BuildError(f"PRESERVED_FORGED_COMPLEXITY_INVALID:{pid}")
             if not isinstance(preserved.get("cp_cost"),int) or preserved["cp_cost"]<1: raise BuildError(f"PRESERVED_FORGED_CP_COST_INVALID:{pid}")
             if preserved.get("counts_against_personal_forged_limit") is not False: raise BuildError(f"PRESERVED_FORGED_PERSONAL_SLOT_FLAG_INVALID:{pid}")
@@ -1073,9 +1007,9 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         if status not in {"learned","signature","evolved"}: raise BuildError(f"FORGED_STATUS_INVALID:{fid}:{status}")
         base_form=text(f.get("base_form"),f"forged.{fid}.base_form")
         if base_form not in BASE_FORMS: raise BuildError(f"FORGED_BASE_FORM_INVALID:{fid}:{base_form}")
-        base_complexity=f.get("base_complexity"); secondary_complexity=f.get("secondary_sphere_complexity_adjustment")
-        base_cp=f.get("base_cp_cost"); secondary_cp=f.get("secondary_sphere_cp_adjustment")
-        for label,value in (("base_complexity",base_complexity),("secondary_sphere_complexity_adjustment",secondary_complexity),("base_cp_cost",base_cp),("secondary_sphere_cp_adjustment",secondary_cp)):
+        base_complexity=f.get("base_complexity"); secondary_complexity=f.get("secondary_aspect_complexity_adjustment")
+        base_cp=f.get("base_cp_cost"); secondary_cp=f.get("secondary_aspect_cp_adjustment")
+        for label,value in (("base_complexity",base_complexity),("secondary_aspect_complexity_adjustment",secondary_complexity),("base_cp_cost",base_cp),("secondary_aspect_cp_adjustment",secondary_cp)):
             if not isinstance(value,int) or value<0: raise BuildError(f"FORGED_COST_COMPONENT_INVALID:{fid}:{label}:{value}")
         expected_base_cp, expected_base_complexity = BASE_FORMS[base_form]
         if base_complexity != expected_base_complexity: raise BuildError(f"FORGED_BASE_COMPLEXITY_MISMATCH:{fid}:{base_complexity}!={expected_base_complexity}")
@@ -1085,16 +1019,16 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
             raise BuildError(f"FORGED_BASE_CP_MISMATCH:{fid}:{base_cp}!={expected_base_cp}")
         comp=f.get("final_complexity")
         if not isinstance(comp,int) or comp<1 or comp>complexity_limit(learned): raise BuildError(f"FORGED_COMPLEXITY_ILLEGAL:{fid}:{comp}")
-        secondaries=arr(f.get("secondary_spheres",[]),f"forged.{fid}.secondary_spheres")
-        if len(secondaries)!=len(set(secondaries)): raise BuildError(f"FORGED_SECONDARY_SPHERE_DUPLICATE:{fid}")
-        if f.get("primary_sphere") in secondaries: raise BuildError(f"FORGED_PRIMARY_REPEATED_AS_SECONDARY:{fid}")
+        secondaries=arr(f.get("secondary_aspects",[]),f"forged.{fid}.secondary_aspects")
+        if len(secondaries)!=len(set(secondaries)): raise BuildError(f"FORGED_SECONDARY_ASPECT_DUPLICATE:{fid}")
+        if f.get("primary_aspect") in secondaries: raise BuildError(f"FORGED_PRIMARY_REPEATED_AS_SECONDARY:{fid}")
         if secondary_complexity != len(secondaries): raise BuildError(f"FORGED_SECONDARY_COMPLEXITY_MISMATCH:{fid}:{secondary_complexity}!={len(secondaries)}")
-        all_forged_spheres=[f.get("primary_sphere")]+secondaries
-        for sphere_name in all_forged_spheres:
-            sphere=sphere_by_name_pre.get(sphere_name)
-            if not sphere or sphere["gained_at_cl"]>learned: raise BuildError(f"FORGED_SPHERE_NOT_KNOWN_AT_LEARNING:{fid}:{sphere_name}")
-        sphere_count=len(all_forged_spheres)
-        if f.get("forging_dc")!=10+comp+sphere_count: raise BuildError(f"FORGED_DC_MISMATCH:{fid}")
+        all_forged_aspects=[f.get("primary_aspect")]+secondaries
+        for aspect_name in all_forged_aspects:
+            aspect=aspect_by_name_pre.get(aspect_name)
+            if not aspect or aspect["gained_at_cl"]>learned: raise BuildError(f"FORGED_ASPECT_NOT_KNOWN_AT_LEARNING:{fid}:{aspect_name}")
+        aspect_count=len(all_forged_aspects)
+        if f.get("forging_dc")!=10+comp+aspect_count: raise BuildError(f"FORGED_DC_MISMATCH:{fid}")
         component_actions=arr(f.get("component_action_ids",[]),f"forged.{fid}.component_action_ids")
         if not component_actions: raise BuildError(f"FORGED_COMPONENT_ACTIONS_EMPTY:{fid}")
         for ref in component_actions:
@@ -1102,8 +1036,8 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         component_grants=arr(f.get("component_grant_ids",[]),f"forged.{fid}.component_grant_ids")
         if not component_grants: raise BuildError(f"FORGED_COMPONENT_GRANTS_EMPTY:{fid}")
         for ref in component_grants:
-            if ref not in talent_ids and ref not in talent_names and ref not in sphere_ids and ref not in sphere_names: raise BuildError(f"FORGED_COMPONENT_GRANT_UNRESOLVED:{fid}:{ref}")
-            row = next((x for x in talents if ref in {x.get("talent_id"),x.get("name")}), None) or next((x for x in spheres if ref in {x.get("sphere_id"),x.get("name")}), None)
+            if ref not in talent_ids and ref not in talent_names and ref not in aspect_ids and ref not in aspect_names: raise BuildError(f"FORGED_COMPONENT_GRANT_UNRESOLVED:{fid}:{ref}")
+            row = next((x for x in talents if ref in {x.get("talent_id"),x.get("name")}), None) or next((x for x in aspects if ref in {x.get("aspect_id"),x.get("name")}), None)
             if row and row.get("gained_at_cl",99)>learned: raise BuildError(f"FORGED_COMPONENT_NOT_KNOWN_AT_LEARNING:{fid}:{ref}")
         total_reduction=0
         for drawback in arr(f.get("drawbacks",[]),f"forged.{fid}.drawbacks"):
@@ -1166,9 +1100,9 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         sid=text(s.get("seed_id"),f"seed[{i}].seed_id")
         if sid in seed_ids: raise BuildError(f"DUPLICATE_EMERGENCY_SEED:{sid}")
         seed_ids.add(sid); text(s.get("allocation_id"),f"seed.{sid}.allocation_id"); text(s.get("name"),f"seed[{i}].name"); text(s.get("exact_expression"),f"seed[{i}].exact_expression")
-        component_spheres=arr(s.get("component_spheres"),f"seed.{sid}.component_spheres")
-        for sphere in component_spheres:
-            if sphere not in sphere_names and sphere not in sphere_ids: raise BuildError(f"SEED_UNKNOWN_SPHERE:{sid}:{sphere}")
+        component_aspects=arr(s.get("component_aspects"),f"seed.{sid}.component_aspects")
+        for aspect in component_aspects:
+            if aspect not in aspect_names and aspect not in aspect_ids: raise BuildError(f"SEED_UNKNOWN_ASPECT:{sid}:{aspect}")
         created=s.get("created_at_cl")
         if not isinstance(created,int) or not 1<=created<=cl: raise BuildError(f"SEED_CL_INVALID:{sid}:{created}")
         text(s.get("event"),f"seed.{sid}.event"); text(s.get("later_study_benefit"),f"seed.{sid}.later_study_benefit")
@@ -1209,7 +1143,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         grant_registry[key]={"name":name,"gained_at_cl":gained_at_cl,"allocation_id":allocation_id,"row":row,"expected_channel":expected_channel}
     register_grant("background",background["background_id"],background["name"],1,background["allocation_id"],background,"background")
     register_grant("origin_insight",origin["origin_insight_id"],origin["name"],1,origin["allocation_id"],origin,"origin")
-    for row in spheres: register_grant("sphere",row["sphere_id"],row["name"],row["gained_at_cl"],row["allocation_id"],row,row["acquisition_type"])
+    for row in aspects: register_grant("aspect",row["aspect_id"],row["name"],row["gained_at_cl"],row["allocation_id"],row,row["acquisition_type"])
     for row in talents: register_grant("talent",row["talent_id"],row["name"],row["gained_at_cl"],row["allocation_id"],row,row["acquisition_type"])
     for row in features: register_grant("feature",row["feature_id"],row["name"],row["gained_at_cl"],row["allocation_id"],row,"feature")
     if not none_state(method): register_grant("method",method["method_id"],method["name"],method["gained_at_cl"],method["allocation_id"],method,"method")
@@ -1218,11 +1152,10 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     # Item Book R1 instances are event-sourced permanent grants distinct from legacy equipment rows.
     equipment_r2=obj(ledger.get("equipment_ledger_r2",{}),"equipment_ledger_r2")
     item_cov_by_instance={r.get("instance_id"):r for r in arr(obj(ledger.get("item_execution_coverage",{}),"item_execution_coverage").get("items",[]),"item_execution_coverage.items") if isinstance(r,dict)}
-    item_catalog_rows={r.get("item_id"):r for r in load(Path(__file__).resolve().parents[1]/"09_RULES"/"Items"/"ItemCatalog_R2.json").get("items",[])} if equipment_r2.get("item_instances") else {}
     for inst in arr(equipment_r2.get("item_instances",[]),"equipment_ledger_r2.item_instances"):
         iid=text(inst.get("instance_id"),"item_instance.instance_id");cov=item_cov_by_instance.get(iid)
         if not cov: raise BuildError(f"ITEM_COVERAGE_ROW_MISSING:{iid}")
-        definition=inst.get("definition_snapshot") or item_catalog_rows.get(inst.get("item_id")) or {}
+        definition=inst.get("definition_snapshot") or {}
         iname=text(definition.get("name"),f"item_instance.{iid}.name")
         register_grant("item",iid,iname,cov.get("gained_at_cl"),cov.get("allocation_id"),cov,"item")
     for row in training_sources: register_grant("training_source",row["source_id"],row["name"],row["gained_at_cl"],row["allocation_id"],row,"training_source")
@@ -1262,10 +1195,10 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     missing=[f"{gt}:{gid}" for (gt,gid),g in grant_registry.items() if (gt,gid) not in seen_grants]
     if missing: raise BuildError(f"UNALLOCATED_CHARACTER_GRANTS:{','.join(sorted(missing))}")
 
-    sphere_by_id={x["sphere_id"]:x for x in spheres}; sphere_by_name={x["name"]:x for x in spheres}
+    aspect_by_id={x["aspect_id"]:x for x in aspects}; aspect_by_name={x["name"]:x for x in aspects}
     talent_by_id={x["talent_id"]:x for x in talents}
     manual_by_id={x["manual_technique_id"]:x for x in manuals}
-    known_sphere_ids:set[str]=set()
+    known_aspect_ids:set[str]=set()
     known_talent_ids:set[str]=set()
     for rcl in range(1,cl+1):
         rows=allocations_by_cl[rcl]
@@ -1273,67 +1206,66 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         if len(free)!=1: raise BuildError(f"FREE_LEVEL_TALENT_COUNT_INVALID:CL{rcl}:{len(free)}")
         talent=talent_by_id.get(free[0]["grant_id"])
         if not talent: raise BuildError(f"FREE_LEVEL_TALENT_UNRESOLVED:CL{rcl}")
-        sphere=sphere_by_name.get(talent["sphere"])
-        if not sphere: raise BuildError(f"FREE_LEVEL_TALENT_SPHERE_UNRESOLVED:CL{rcl}:{talent['sphere']}")
+        aspect=aspect_by_name.get(talent["aspect"])
+        if not aspect: raise BuildError(f"FREE_LEVEL_TALENT_ASPECT_UNRESOLVED:CL{rcl}:{talent['aspect']}")
         if rcl==1:
-            level1=[x for x in rows if x["channel"]=="level_1_sphere"]
-            if len(level1)!=1: raise BuildError(f"LEVEL_1_SPHERE_COUNT_INVALID:{len(level1)}")
+            level1=[x for x in rows if x["channel"]=="level_1_aspect"]
+            if len(level1)!=1: raise BuildError(f"LEVEL_1_ASPECT_COUNT_INVALID:{len(level1)}")
             entry=level1[0]
-            if entry["grant_type"]=="sphere":
-                level1_sphere_id=entry["grant_id"]
+            if entry["grant_type"]=="aspect":
+                level1_aspect_id=entry["grant_id"]
             elif entry["grant_type"]=="event":
-                level1_sphere_id=text(entry.get("overlap_sphere_id"),"level_1_sphere.overlap_sphere_id")
-                text(entry.get("overlap_note"),"level_1_sphere.overlap_note")
+                level1_aspect_id=text(entry.get("overlap_aspect_id"),"level_1_aspect.overlap_aspect_id")
+                text(entry.get("overlap_note"),"level_1_aspect.overlap_note")
                 if entry.get("contribution_talent_id")!=free[0]["grant_id"]: raise BuildError("CL1_OVERLAP_CONTRIBUTION_TALENT_MISMATCH")
             else:
-                raise BuildError(f"LEVEL_1_SPHERE_GRANT_TYPE_INVALID:{entry['grant_type']}")
-            if level1_sphere_id!=sphere["sphere_id"]: raise BuildError("CL1_LEVEL_TALENT_NOT_FROM_LEVEL_1_SPHERE")
-        elif sphere["gained_at_cl"]>=rcl:
-            raise BuildError(f"FREE_LEVEL_TALENT_SPHERE_NOT_PREVIOUSLY_KNOWN:CL{rcl}:{sphere['sphere_id']}")
-        for a in [x for x in rows if x["channel"]=="new_sphere"]:
-            new_sphere=sphere_by_id.get(a["grant_id"])
-            if not new_sphere: raise BuildError(f"NEW_SPHERE_ALLOCATION_UNRESOLVED:CL{rcl}:{a['grant_id']}")
-            bonuses=[x for x in rows if x["channel"]=="new_sphere_bonus" and x["grant_type"]=="talent" and talent_by_id.get(x["grant_id"],{}).get("sphere")==new_sphere["name"]]
-            if len(bonuses)!=1: raise BuildError(f"NEW_SPHERE_BONUS_TALENT_COUNT_INVALID:CL{rcl}:{new_sphere['sphere_id']}:{len(bonuses)}")
-        # Q01: the CL1 free Sphere grants its first talent like any newly
-        # gained Sphere, separately from the CL1 level talent.
-        level1_bonus_spheres={
-            sphere_by_id.get(x["grant_id"] if x["grant_type"]=="sphere" else x.get("overlap_sphere_id"),{}).get("name")
-            for x in rows if x["channel"]=="level_1_sphere"
+                raise BuildError(f"LEVEL_1_ASPECT_GRANT_TYPE_INVALID:{entry['grant_type']}")
+            if level1_aspect_id!=aspect["aspect_id"]: raise BuildError("CL1_LEVEL_TALENT_NOT_FROM_LEVEL_1_ASPECT")
+        elif aspect["gained_at_cl"]>=rcl:
+            raise BuildError(f"FREE_LEVEL_TALENT_ASPECT_NOT_PREVIOUSLY_KNOWN:CL{rcl}:{aspect['aspect_id']}")
+        for a in [x for x in rows if x["channel"]=="new_aspect"]:
+            new_aspect=aspect_by_id.get(a["grant_id"])
+            if not new_aspect: raise BuildError(f"NEW_ASPECT_ALLOCATION_UNRESOLVED:CL{rcl}:{a['grant_id']}")
+            bonuses=[x for x in rows if x["channel"]=="new_aspect_bonus" and x["grant_type"]=="talent" and talent_by_id.get(x["grant_id"],{}).get("aspect")==new_aspect["name"]]
+            if len(bonuses)!=1: raise BuildError(f"NEW_ASPECT_BONUS_TALENT_COUNT_INVALID:CL{rcl}:{new_aspect['aspect_id']}:{len(bonuses)}")
+        # Q01: CL1 bonus talent, separately from the CL1 level talent.
+        level1_bonus_aspects={
+            aspect_by_id.get(x["grant_id"] if x["grant_type"]=="aspect" else x.get("overlap_aspect_id"),{}).get("name")
+            for x in rows if x["channel"]=="level_1_aspect"
         }
         level1_bonus_count=0
-        for bonus in [x for x in rows if x["channel"]=="new_sphere_bonus" and x["grant_type"]=="talent"]:
+        for bonus in [x for x in rows if x["channel"]=="new_aspect_bonus" and x["grant_type"]=="talent"]:
             talent=talent_by_id.get(bonus["grant_id"],{})
-            matching=[x for x in rows if x["channel"]=="new_sphere" and x["grant_type"]=="sphere" and sphere_by_id.get(x["grant_id"],{}).get("name")==talent.get("sphere")]
+            matching=[x for x in rows if x["channel"]=="new_aspect" and x["grant_type"]=="aspect" and aspect_by_id.get(x["grant_id"],{}).get("name")==talent.get("aspect")]
             if len(matching)==1: continue
-            if not matching and talent.get("sphere") in level1_bonus_spheres:
+            if not matching and talent.get("aspect") in level1_bonus_aspects:
                 level1_bonus_count+=1
                 continue
-            raise BuildError(f"ORPHAN_NEW_SPHERE_BONUS_TALENT:CL{rcl}:{bonus['grant_id']}")
-        if level1_bonus_count>1: raise BuildError(f"LEVEL_1_SPHERE_BONUS_TALENT_COUNT_INVALID:CL{rcl}:{level1_bonus_count}")
+            raise BuildError(f"ORPHAN_NEW_ASPECT_BONUS_TALENT:CL{rcl}:{bonus['grant_id']}")
+        if level1_bonus_count>1: raise BuildError(f"LEVEL_1_ASPECT_BONUS_TALENT_COUNT_INVALID:CL{rcl}:{level1_bonus_count}")
         for trained in [x for x in rows if x["channel"]=="trained_choice" and x["grant_type"]=="talent"]:
             talent=talent_by_id.get(trained["grant_id"],{})
-            sphere=sphere_by_name.get(talent.get("sphere"))
-            if not sphere or sphere["gained_at_cl"]>rcl: raise BuildError(f"TRAINED_TALENT_SPHERE_NOT_KNOWN:CL{rcl}:{trained['grant_id']}")
+            aspect=aspect_by_name.get(talent.get("aspect"))
+            if not aspect or aspect["gained_at_cl"]>rcl: raise BuildError(f"TRAINED_TALENT_ASPECT_NOT_KNOWN:CL{rcl}:{trained['grant_id']}")
 
         # Validate the actual training history in allocation order.  This is
         # intentionally separate from free grants, which require no check.
         prior_manual_count_this_cl=0
         for a in rows:
             channel=a["channel"]
-            if channel=="new_sphere":
-                prior_count=len(known_sphere_ids)
+            if channel=="new_aspect":
+                prior_count=len(known_aspect_ids)
                 record=obj(a.get("training_record"),f"allocation.{a['allocation_id']}.training_record")
                 d4=record.get("dc_d4_roll")
-                if not isinstance(d4,int) or not 1<=d4<=4: raise BuildError(f"NEW_SPHERE_DC_D4_INVALID:{a['allocation_id']}:{d4}")
-                if record.get("prior_different_spheres_known")!=prior_count: raise BuildError(f"NEW_SPHERE_PRIOR_COUNT_MISMATCH:{a['allocation_id']}:{record.get('prior_different_spheres_known')}!={prior_count}")
-                validate_training_record(record,label=f"allocation.{a['allocation_id']}.training_record",kind="new_sphere",current_pb=pb_for_cl(rcl),ability_modifiers=(timeline.get(rcl) or {}).get("mods",mods),expected_dc=10+d4+prior_count)
+                if not isinstance(d4,int) or not 1<=d4<=4: raise BuildError(f"NEW_ASPECT_DC_D4_INVALID:{a['allocation_id']}:{d4}")
+                if record.get("prior_different_aspects_known")!=prior_count: raise BuildError(f"NEW_ASPECT_PRIOR_COUNT_MISMATCH:{a['allocation_id']}:{record.get('prior_different_aspects_known')}!={prior_count}")
+                validate_training_record(record,label=f"allocation.{a['allocation_id']}.training_record",kind="new_aspect",current_pb=proficiency_bonus(rcl),ability_modifiers=(timeline.get(rcl) or {}).get("mods",mods),expected_dc=10+d4+prior_count)
             elif channel=="trained_choice" and a["grant_type"]=="talent":
                 talent_row=talent_by_id[a["grant_id"]]
-                prior_talent_count=sum(1 for tid in known_talent_ids if talent_by_id[tid]["sphere"]==talent_row["sphere"])
+                prior_talent_count=sum(1 for tid in known_talent_ids if talent_by_id[tid]["aspect"]==talent_row["aspect"])
                 record=obj(a.get("training_record"),f"allocation.{a['allocation_id']}.training_record")
-                if record.get("prior_talents_known_in_sphere")!=prior_talent_count: raise BuildError(f"KNOWN_SPHERE_TALENT_PRIOR_COUNT_MISMATCH:{a['allocation_id']}:{record.get('prior_talents_known_in_sphere')}!={prior_talent_count}")
-                validate_training_record(record,label=f"allocation.{a['allocation_id']}.training_record",kind="known_sphere_talent",current_pb=pb_for_cl(rcl),ability_modifiers=(timeline.get(rcl) or {}).get("mods",mods),expected_dc=10+prior_talent_count)
+                if record.get("prior_talents_known_in_aspect")!=prior_talent_count: raise BuildError(f"KNOWN_ASPECT_TALENT_PRIOR_COUNT_MISMATCH:{a['allocation_id']}:{record.get('prior_talents_known_in_aspect')}!={prior_talent_count}")
+                validate_training_record(record,label=f"allocation.{a['allocation_id']}.training_record",kind="known_aspect_talent",current_pb=proficiency_bonus(rcl),ability_modifiers=(timeline.get(rcl) or {}).get("mods",mods),expected_dc=10+prior_talent_count)
             elif channel=="manual" and a["grant_type"]=="recorded_art":
                 manual_row=manual_by_id.get(a["grant_id"])
                 if not manual_row: raise BuildError(f"RECORDED_ART_ALLOCATION_UNRESOLVED:CL{rcl}:{a['grant_id']}")
@@ -1341,31 +1273,31 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
                 if record.get("manual_difficulty")!=manual_row["manual_difficulty"]: raise BuildError(f"RECORDED_ART_DIFFICULTY_MISMATCH:{a['allocation_id']}")
                 if record.get("prior_recorded_arts_learned_this_cl")!=prior_manual_count_this_cl: raise BuildError(f"RECORDED_ART_PRIOR_COUNT_MISMATCH:{a['allocation_id']}")
                 expected_manual_dc=10+manual_row["manual_difficulty"]+2*prior_manual_count_this_cl
-                validate_training_record(record,label=f"allocation.{a['allocation_id']}.training_record",kind="recorded_art",current_pb=pb_for_cl(rcl),ability_modifiers=(timeline.get(rcl) or {}).get("mods",mods),expected_dc=expected_manual_dc)
+                validate_training_record(record,label=f"allocation.{a['allocation_id']}.training_record",kind="recorded_art",current_pb=proficiency_bonus(rcl),ability_modifiers=(timeline.get(rcl) or {}).get("mods",mods),expected_dc=expected_manual_dc)
                 if manual_row.get("training_dc")!=expected_manual_dc: raise BuildError(f"RECORDED_ART_TRAINING_DC_MISMATCH:{a['grant_id']}:{manual_row.get('training_dc')}!={expected_manual_dc}")
                 prior_manual_count_this_cl+=1
-            if a["grant_type"]=="sphere": known_sphere_ids.add(a["grant_id"])
+            if a["grant_type"]=="aspect": known_aspect_ids.add(a["grant_id"])
             elif a["grant_type"]=="talent": known_talent_ids.add(a["grant_id"])
 
-        # RAW-078: no Sphere-count cap; three trained choices per CL bound growth.
-    if background["grant_mode"]=="sphere_and_talent":
+        # RAW-078: no count cap; three trained choices per CL bound growth.
+    if background["grant_mode"]=="aspect_and_talent":
         cl1=allocations_by_cl[1]
-        bgs=[x for x in cl1 if x["channel"]=="background_sphere" and x["grant_type"]=="sphere"]
+        bgs=[x for x in cl1 if x["channel"]=="background_aspect" and x["grant_type"]=="aspect"]
         bgt=[x for x in cl1 if x["channel"]=="background_talent" and x["grant_type"]=="talent"]
-        if len(bgs)!=1 or sphere_by_id[bgs[0]["grant_id"]]["name"]!=background["background_sphere"]: raise BuildError("BACKGROUND_SPHERE_ALLOCATION_MISMATCH")
+        if len(bgs)!=1 or aspect_by_id[bgs[0]["grant_id"]]["name"]!=background["background_aspect"]: raise BuildError("BACKGROUND_ASPECT_ALLOCATION_MISMATCH")
         if len(bgt)!=1 or talent_by_id[bgt[0]["grant_id"]]["name"]!=background["background_talent"]: raise BuildError("BACKGROUND_TALENT_ALLOCATION_MISMATCH")
-        bg_sphere=sphere_by_id[bgs[0]["grant_id"]]; bg_talent=talent_by_id[bgt[0]["grant_id"]]
-        if bg_talent["sphere"]!=bg_sphere["name"]: raise BuildError("BACKGROUND_TALENT_NOT_FROM_BACKGROUND_SPHERE")
-        level1=[x for x in cl1 if x["channel"]=="level_1_sphere"]
-        if len(level1)!=1: raise BuildError(f"LEVEL_1_SPHERE_COUNT_INVALID:{len(level1)}")
+        bg_aspect=aspect_by_id[bgs[0]["grant_id"]]; bg_talent=talent_by_id[bgt[0]["grant_id"]]
+        if bg_talent["aspect"]!=bg_aspect["name"]: raise BuildError("BACKGROUND_TALENT_NOT_FROM_BACKGROUND_ASPECT")
+        level1=[x for x in cl1 if x["channel"]=="level_1_aspect"]
+        if len(level1)!=1: raise BuildError(f"LEVEL_1_ASPECT_COUNT_INVALID:{len(level1)}")
         entry=level1[0]
         if entry["grant_type"]=="event":
-            if entry.get("overlap_sphere_id")!=bgs[0]["grant_id"]: raise BuildError("CL1_OVERLAP_BACKGROUND_SPHERE_MISMATCH")
-            if entry.get("overlap_background_sphere_allocation_id")!=bgs[0]["allocation_id"]: raise BuildError("CL1_OVERLAP_BACKGROUND_ALLOCATION_MISMATCH")
+            if entry.get("overlap_aspect_id")!=bgs[0]["grant_id"]: raise BuildError("CL1_OVERLAP_BACKGROUND_ASPECT_MISMATCH")
+            if entry.get("overlap_background_aspect_allocation_id")!=bgs[0]["allocation_id"]: raise BuildError("CL1_OVERLAP_BACKGROUND_ALLOCATION_MISMATCH")
             free=[x for x in cl1 if x["channel"]=="free_level" and x["grant_type"]=="talent"]
             if len(free)!=1 or entry.get("contribution_talent_id")!=free[0]["grant_id"]: raise BuildError("CL1_OVERLAP_FREE_TALENT_MISMATCH")
             if free[0]["grant_id"]==bgt[0]["grant_id"]: raise BuildError("CL1_OVERLAP_DUPLICATE_TALENT")
-        elif entry["grant_type"]=="sphere" and entry["grant_id"]==bgs[0]["grant_id"]:
+        elif entry["grant_type"]=="aspect" and entry["grant_id"]==bgs[0]["grant_id"]:
             raise BuildError("CL1_OVERLAP_MUST_USE_RECONCILIATION_EVENT")
     # Final resource and event-sourced state must agree with the visible block.
     if levels[-1]["resource"]["max_after_level"]!=stats["primary_resource_max"]: raise BuildError("FINAL_RESOURCE_DOES_NOT_MATCH_LEVEL_LEDGER")
@@ -1395,11 +1327,6 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
     for aid in arr(behavior.get("action_refs"),"ai_behavior.action_refs"):
         if aid not in action_ids: raise BuildError(f"AI_BEHAVIOR_ACTION_UNRESOLVED:{aid}")
     if not arr(behavior.get("turn_procedure"),"ai_behavior.turn_procedure"): raise BuildError("AI_BEHAVIOR_TURN_PROCEDURE_EMPTY")
-    coverage_mod=universal_coverage_module()
-    coverage_issues=coverage_mod.validate_ledger(ledger,"complete")
-    if coverage_issues: raise BuildError(coverage_issues[0])
-    item_issues=item_integration_module().validate_ledger(ledger,"complete")
-    if item_issues: raise BuildError(item_issues[0])
     assert_clean(ledger)
     return {"cl":cl,"pb":pb,"action_ids":sorted(action_ids),"meaningful_count":len(meaningful)}
 
@@ -1422,7 +1349,7 @@ def level_row(r:dict[str,Any], cultivation_insights:list[dict[str,Any]]|None=Non
     for a in r.get("allocations",[]): by.setdefault(a["channel"],[]).append(a)
     names=lambda ch:[x.get("name") or x.get("selection_name") or x.get("allocation_id") for x in by.get(ch,[])]
     trained_cost=sum(a.get("slot_cost",0) for a in r.get("allocations",[]))
-    background_grants=names("background")+names("background_sphere")+names("background_talent")
+    background_grants=names("background")+names("background_aspect")+names("background_talent")
     advancement_events=[]
     advancement_choices=[]
     for event in by.get("event",[]):
@@ -1449,10 +1376,10 @@ def level_row(r:dict[str,Any], cultivation_insights:list[dict[str,Any]]|None=Non
       "cl":r["cl"],"CL":r["cl"],"realm":r["realm"],"pb":r["pb"],"PB":r["pb"],
       "hp_gain":r["hp"].get("base_gain",0)+r["hp"].get("constitution_delta",0)+r["hp"].get("other_delta",0),"hp_total":r["hp"]["max_after_level"],"max_hp_after_level":r["hp"]["max_after_level"],
       "resource_max_after_level":r["resource"]["max_after_level"],
-      "background_grants":background_grants,"background_sphere":"; ".join(names("background_sphere")),"background_talent":"; ".join(names("background_talent")),
-      "level_1_sphere":"; ".join(names("level_1_sphere")),"origin_insight":"; ".join(names("origin")),
-      "free_level_talent":"; ".join(names("free_level")),"new_spheres_gained":names("new_sphere"),
-      "new_sphere_bonus_talents":names("new_sphere_bonus"),"trained_choices":names("new_sphere")+names("trained_choice"),
+      "background_grants":background_grants,"background_aspect":"; ".join(names("background_aspect")),"background_talent":"; ".join(names("background_talent")),
+      "level_1_aspect":"; ".join(names("level_1_aspect")),"origin_insight":"; ".join(names("origin")),
+      "free_level_talent":"; ".join(names("free_level")),"new_aspects_gained":names("new_aspect"),
+      "new_aspect_bonus_talents":names("new_aspect_bonus"),"trained_choices":names("new_aspect")+names("trained_choice"),
       "trained_choices_used":trained_cost,"trained_choice_limit":3,
       "path_features":names("feature"),"equipment_gained":names("equipment"),
       "method_event":"; ".join(names("method")),"foundation_event":"; ".join(names("foundation")),
@@ -1512,8 +1439,20 @@ def background_origin_surface(bo:dict[str,Any]) -> dict[str,Any]:
        "counts_against_background":False,"counts_against_level_talent":False,"counts_against_trained_choices":False}
     return {"background":b,"origin_insight":o}
 
+def legacy_coverage_projection(ledger:dict[str,Any], category:str)->list[dict[str,Any]]:
+    rows=[]
+    for r in arr(ledger.get("selected_rule_execution_coverage")):
+        if r.get("source_rule_category")!=category: continue
+        ms=arr(r.get("mappings")); modes=[m.get("mode") for m in ms]
+        priority=['action','modifier','state','procedure','resource','passive_statistic','permission_or_record_only']
+        mode=next((x for x in priority if x in modes),'permission_or_record_only')
+        cls={'action':'standalone_action','modifier':'action_modifier','state':'state_modifier','procedure':'noncombat_procedure','resource':'pure_passive_stat','passive_statistic':'pure_passive_stat','permission_or_record_only':'pure_passive_stat'}[mode]
+        def ids(mo): return [tid for m in ms if m.get("mode")==mo for tid in arr(m.get("target_ids"))]
+        rows.append({'source_id':r.get('source_rule_id'),'source_name':r.get('source_rule_name'),'classification':cls,'action_ids':ids('action'),'target_action_ids':ids('modifier'),'state_ids':ids('state'),'stat_targets':ids('passive_statistic')+ids('resource')+ids('permission_or_record_only'),'display_surface':'; '.join(arr(r.get('display_surfaces'))),'source_packet_ids':arr(r.get('source_packet_ids')),'coverage_note':r.get('coverage_note'),'generated_from':'selected_rule_execution_coverage'})
+    return rows
+
 def semantic_validator_module():
-    path=Path(__file__).resolve().parents[1]/"06_VALIDATORS"/"validate_semantic_requirements.py"
+    path=_validator_path("validate_semantic_requirements.py")
     spec=importlib.util.spec_from_file_location("hf05zvk_r1f_semantic",path)
     if not spec or not spec.loader: raise BuildError(f"SEMANTIC_VALIDATOR_IMPORT_FAILED:{path}")
     mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
@@ -1531,7 +1470,7 @@ def compile_surfaces(L:dict[str,Any], packet_registry:dict[str,Any], semantic_re
     preserved=[]
     for m in L.get("recorded_arts",[]):
         e=m["execution"]
-        manuals.append({**m,"name":m["technique_name"],"source_spheres":m.get("source_spheres",[]),"source_talents":m.get("source_talents",[]),"linked_action":m.get("linked_action_id"),"linked_action_detail":action_map[m["linked_action_id"]],"training_dc":m["training_dc"],"source":source_label(m),**e})
+        manuals.append({**m,"name":m["technique_name"],"source_aspects":m.get("source_aspects",[]),"source_talents":m.get("source_talents",[]),"linked_action":m.get("linked_action_id"),"linked_action_detail":action_map[m["linked_action_id"]],"training_dc":m["training_dc"],"source":source_label(m),**e})
         if m.get("preserved_forged_expression"):
             pfx=m["preserved_forged_expression"]
             preserved.append({**pfx,"allocation_id":m["allocation_id"],"recorded_art_name":m["technique_name"],"manual_name":m["manual_name"],"source":source_label(pfx),**pfx["execution"]})
@@ -1546,40 +1485,34 @@ def compile_surfaces(L:dict[str,Any], packet_registry:dict[str,Any], semantic_re
     foundation=foundation_surface(L["foundation"])
     dao=L["dao_i_ching"]
     dao_file={**dao,**dao.get("dao",{}),"source":"Character_Master_Ledger.json"}
-    coverage_mod=universal_coverage_module()
-    sphere_projection=coverage_mod.project_legacy(L,"sphere")
-    talent_projection=coverage_mod.project_legacy(L,"talent")
-    sphere_coverage={x["source_id"]:x for x in sphere_projection}
+    aspect_projection=legacy_coverage_projection(L,"aspect")
+    talent_projection=legacy_coverage_projection(L,"talent")
+    aspect_coverage={x["source_id"]:x for x in aspect_projection}
     talent_coverage={x["source_id"]:x for x in talent_projection}
-    spheres=[{**x,"display_name":x["name"],"source":source_label(x),"execution_coverage":sphere_coverage.get(x["sphere_id"],{})} for x in L["spheres"]]
+    aspects=[{**x,"display_name":x["name"],"source":source_label(x),"execution_coverage":aspect_coverage.get(x["aspect_id"],{})} for x in L["aspects"]]
     talents=[{**x,"display_name":x["name"],"talent_name":x["name"],"canonical_talent_name":x["name"],"effect":x["mechanical_summary"],
               "source":source_label(x),"source_type":x["acquisition_type"],"gained_at_CL":x["gained_at_cl"],"execution_coverage":talent_coverage.get(x["talent_id"],{})} for x in L["talents"]]
     identity={"character_id":c["character_id"],"display_name":c["name"],"name":c["name"],"title":c["title"],"concept_summary":c["concept"],"species":c.get("species","Human"),"path":c["path"],"realm":c["realm"],"CL":c["cl"],"PB":c["pb"],"key_ability":c["key_ability"]}
     ability_rows=[{"ability":ab,"score":s["ability_scores"][ab],"modifier":s["ability_modifiers"][ab],"save":s["saving_throws"][ab]} for ab in ABILITIES]
     skill_rows=[{"name":k,"bonus":v,"proficient":k in s.get("proficient_skills",[]),"source":s.get("skill_sources",{}).get(k,"")} for k,v in s.get("skills",{}).items()]
     core={"ac":{"current":s["ac_active"],"base":s.get("ac_base",s["ac_active"]),"math":s.get("ac_math",[])},"hp":{"current":s["hp_current"],"max":s["hp_max"],"formula":s.get("hp_formula","")},"speed_ft":s["speed_ft"],"initiative":s.get("initiative_bonus",0),"attack_bonus":s["technique_attack_bonus"],"save_dc":s["save_dc"],"primary_resource":{"name":s["primary_resource_name"],"current":s["primary_resource_current"],"max":s["primary_resource_max"],"formula":s.get("primary_resource_formula","")},"ability_scores":ability_rows,"skills":skill_rows,"senses":L.get("senses",[]),"defenses":L.get("defenses",{})}
-    spheres_talents={"spheres":spheres,"talents":talents,"features":L.get("features",[])}
+    aspects_talents={"aspects":aspects,"talents":talents,"features":L.get("features",[])}
     equipment_r2=L.get("equipment_ledger_r2")
     item_exec=L.get("item_execution_coverage",{})
     item_cards=[]
     if isinstance(equipment_r2,dict):
-        try:
-            item_projection=load(Path(__file__).resolve().parents[1]/"09_RULES"/"Items"/"ItemGMProjection_R2.json")
-            cards={x.get("item_id"):x for x in item_projection.get("items",[])}
-            for inst in equipment_r2.get("item_instances",[]):
-                card=dict(cards.get(inst.get("item_id"),{})); card["instance_id"]=inst.get("instance_id"); card["runtime_state"]={"attunement_state":inst.get("attunement_state"),"equipped_state":inst.get("equipped_state"),"runtime_charge_pools":inst.get("runtime_charge_pools"),"storage_contents":inst.get("storage_contents"),"item_spirit_state":inst.get("item_spirit_state"),"growth_state":inst.get("growth_state"),"durability":inst.get("durability")}
-                item_cards.append(card)
-        except Exception:
-            item_cards=[]
+        for inst in equipment_r2.get("item_instances",[]):
+            card=dict(inst.get("definition_snapshot") or {}); card["instance_id"]=inst.get("instance_id"); card["runtime_state"]={"attunement_state":inst.get("attunement_state"),"equipped_state":inst.get("equipped_state"),"runtime_charge_pools":inst.get("runtime_charge_pools"),"storage_contents":inst.get("storage_contents"),"item_spirit_state":inst.get("item_spirit_state"),"growth_state":inst.get("growth_state"),"durability":inst.get("durability")}
+            item_cards.append(card)
     ers={"equipment":L.get("equipment",[]),"resources":L.get("resources",[]),"states":compiled_states,"equipment_ledger_r2":equipment_r2,"item_cards":item_cards,"item_execution_coverage":item_exec}
     diagnostics=[{"severity":"info","code":"HF05ZVK_CANONICAL_PROJECTION_COMPLETE","message":"All authoritative tabs were compiled from Character_Master_Ledger.json into consumer-ready shapes.","source":COMPILER_VERSION,"tab":"diagnostics"}]
     for sem_issue in semantic_report.get("issues",[]):
         diagnostics.append({"severity":"error" if sem_issue.get("severity") in {"critical","high"} else "warning","code":sem_issue.get("code"),"message":sem_issue.get("message"),"source":"Semantic_Validation_Report.json","tab":"diagnostics","semantic_severity":sem_issue.get("severity"),"source_id":sem_issue.get("source_id")})
-    model={"schema":"Tianxia_GM_Character_View_Model_v2","schema_version":"Tianxia_GM_Character_View_Model_v2","patch":TARGET_PATCH,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"consumer_family":TARGET,"identity":identity,"core_stats":core,"leveling_ledger":levels,"background_origin":bo,"spheres_talents":spheres_talents ,"actions":actions,"forged_techniques":forged,"forged_techniques_none_state":none,"preserved_forged_expressions":preserved,"emergency_technique_seeds":L.get("emergency_technique_seeds",[]),"immortal_arts":immortal_arts,"immortal_arts_none_state":L.get("immortal_arts_none_state"),"training_sources":training_sources,"martial_manuals":manuals,"foundation":foundation,"method":method_model,"dao_i_ching":dao,"equipment_resources_states":ers,"diagnostics":diagnostics,"semantic_validation":semantic_report,"signature_loadout":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[]))),"validation":{"verdict":"PASS_HF05ZVK_R1F_COMPILED_MODEL" if semantic_report.get("release_ready") else "FAIL_HF05ZVK_R1F_SEMANTIC_VALIDATION","error_count":sum(1 for x in diagnostics if x.get("severity")=="error"),"warning_count":sum(1 for x in diagnostics if x.get("severity")=="warning")}}
-    import_surface={"schema_version":SCHEMA,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"gm_screen_family":TARGET,"gm_screen_target":TARGET_PATCH,"character":{**identity,"cl":c["cl"],"pb":c["pb"]},"name":c["name"],"path":c["path"],"realm":c["realm"],"CL":c["cl"],"PB":c["pb"],"ac_active":s["ac_active"],"hp_current":s["hp_current"],"hp_max":s["hp_max"],"technique_attack_bonus":s["technique_attack_bonus"],"save_dc":s["save_dc"],"pb":c["pb"],"speed_ft":s["speed_ft"],"primary_resource_name":s["primary_resource_name"],"primary_resource_current":s["primary_resource_current"],"primary_resource_max":s["primary_resource_max"],"ability_scores":s["ability_scores"],"ability_modifiers":s["ability_modifiers"],"saving_throws":s["saving_throws"],"skills":s.get("skills",{}),"background":bo["background"],"origin_insight":bo["origin_insight"],"spheres":spheres,"talents":talents,"features":L.get("features",[]) ,"actions":actions,"martial_manuals":manuals,"forged_techniques":forged,"forged_techniques_none_state":none,"preserved_forged_expressions":preserved,"emergency_technique_seeds":L.get("emergency_technique_seeds",[]),"immortal_arts":immortal_arts,"immortal_arts_none_state":L.get("immortal_arts_none_state"),"training_sources":training_sources,"method":method_model,"active_method":method_model,"active_primary_method":method_model,"foundation":foundation,"dao_i_ching":dao,"equipment":L.get("equipment",[]),"resources":L.get("resources",[]),"states":compiled_states,"leveling_ledger_rows":levels,"semantic_validation":semantic_report,"signature_loadout":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[])))}
+    model={"schema":"Tianxia_GM_Character_View_Model_v2","schema_version":"Tianxia_GM_Character_View_Model_v2","patch":TARGET_PATCH,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"consumer_family":TARGET,"identity":identity,"core_stats":core,"leveling_ledger":levels,"background_origin":bo,"aspects_talents":aspects_talents ,"actions":actions,"forged_techniques":forged,"forged_techniques_none_state":none,"preserved_forged_expressions":preserved,"emergency_technique_seeds":L.get("emergency_technique_seeds",[]),"immortal_arts":immortal_arts,"immortal_arts_none_state":L.get("immortal_arts_none_state"),"training_sources":training_sources,"martial_manuals":manuals,"foundation":foundation,"method":method_model,"dao_i_ching":dao,"equipment_resources_states":ers,"diagnostics":diagnostics,"semantic_validation":semantic_report,"signature_loadout":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[]))),"validation":{"verdict":"PASS_HF05ZVK_R1F_COMPILED_MODEL" if semantic_report.get("release_ready") else "FAIL_HF05ZVK_R1F_SEMANTIC_VALIDATION","error_count":sum(1 for x in diagnostics if x.get("severity")=="error"),"warning_count":sum(1 for x in diagnostics if x.get("severity")=="warning")}}
+    import_surface={"schema_version":SCHEMA,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"gm_screen_family":TARGET,"gm_screen_target":TARGET_PATCH,"character":{**identity,"cl":c["cl"],"pb":c["pb"]},"name":c["name"],"path":c["path"],"realm":c["realm"],"CL":c["cl"],"PB":c["pb"],"ac_active":s["ac_active"],"hp_current":s["hp_current"],"hp_max":s["hp_max"],"technique_attack_bonus":s["technique_attack_bonus"],"save_dc":s["save_dc"],"pb":c["pb"],"speed_ft":s["speed_ft"],"primary_resource_name":s["primary_resource_name"],"primary_resource_current":s["primary_resource_current"],"primary_resource_max":s["primary_resource_max"],"ability_scores":s["ability_scores"],"ability_modifiers":s["ability_modifiers"],"saving_throws":s["saving_throws"],"skills":s.get("skills",{}),"background":bo["background"],"origin_insight":bo["origin_insight"],"aspects":aspects,"talents":talents,"features":L.get("features",[]) ,"actions":actions,"martial_manuals":manuals,"forged_techniques":forged,"forged_techniques_none_state":none,"preserved_forged_expressions":preserved,"emergency_technique_seeds":L.get("emergency_technique_seeds",[]),"immortal_arts":immortal_arts,"immortal_arts_none_state":L.get("immortal_arts_none_state"),"training_sources":training_sources,"method":method_model,"active_method":method_model,"active_primary_method":method_model,"foundation":foundation,"dao_i_ching":dao,"equipment":L.get("equipment",[]),"resources":L.get("resources",[]),"states":compiled_states,"leveling_ledger_rows":levels,"semantic_validation":semantic_report,"signature_loadout":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[])))}
     rows=[]
-    for x in spheres: rows.append({"row_kind":"sphere","id":x["sphere_id"],"name":x["name"],"source":x["source"]})
-    for x in talents: rows.append({"row_kind":"talent","id":x["talent_id"],"name":x["name"],"sphere":x["sphere"],"effect":x["mechanical_summary"],"source":x["source"]})
+    for x in aspects: rows.append({"row_kind":"aspect","id":x["aspect_id"],"name":x["name"],"source":x["source"]})
+    for x in talents: rows.append({"row_kind":"talent","id":x["talent_id"],"name":x["name"],"aspect":x["aspect"],"effect":x["mechanical_summary"],"source":x["source"]})
     for x in actions: rows.append({"row_kind":"action",**x})
     for x in training_sources: rows.append({"row_kind":"training_source",**x})
     for x in manuals: rows.append({"row_kind":"recorded_art",**x})
@@ -1587,34 +1520,34 @@ def compile_surfaces(L:dict[str,Any], packet_registry:dict[str,Any], semantic_re
     for x in preserved: rows.append({"row_kind":"preserved_forged_expression",**x})
     for x in L.get("emergency_technique_seeds",[]): rows.append({"row_kind":"emergency_technique_seed",**x})
     for x in immortal_arts: rows.append({"row_kind":"immortal_art",**x})
-    tabs=[("overview-core-stats","Overview / Core Stats"),("leveling-ledger","Leveling Ledger"),("background-origin","Background & Origin"),("paths-subpaths","Paths & Subpaths"),("spheres-talents","Aspects & Talents"),("insights","Insights"),("actions","Actions"),("forged-techniques","Forged Techniques"),("martial-manuals-recorded-arts","Martial Manuals / Recorded Arts"),("immortal-arts","Immortal Arts"),("foundation","Foundation"),("method","Method"),("companions-spirits","Companions, Spirits & Beasts"),("equipment","Equipment"),("resources-states-suppression","Resources, States & Suppression"),("dao-i-ching","Dao & I Ching"),("diagnostics","Diagnostics")]
-    manifest={"schema_version":SCHEMA,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"consumer_family":TARGET,"target":TARGET_PATCH,"required_tabs":[{"tab_id":x,"label":y,"always_visible":True} for x,y in tabs],"expected_counts":{"level_rows":len(levels),"spheres":len(spheres),"talents":len(talents),"actions":len(actions),"training_sources":len(training_sources),"recorded_arts":len(manuals),"forged_techniques":len(forged),"preserved_forged_expressions":len(preserved),"emergency_technique_seeds":len(L.get("emergency_technique_seeds",[])),"immortal_arts":len(immortal_arts),"equipment":len(L.get("equipment",[])),"states":len(compiled_states),"companions":len(L.get("companions",[])),"path_feature_groups":len(L.get("feature_coverage_manifest",{}).get("path_feature_coverage",[])),"subpath_feature_groups":len(L.get("feature_coverage_manifest",{}).get("subpath_feature_coverage",[])),"insight_coverage":len(L.get("feature_coverage_manifest",{}).get("insight_coverage",[])),"item_instances":len((L.get("equipment_ledger_r2") or {}).get("item_instances",[])),"item_coverage":len((L.get("item_execution_coverage") or {}).get("items",[]))},"source_of_truth":"Character_Master_Ledger.json"}
+    tabs=[("overview-core-stats","Overview / Core Stats"),("leveling-ledger","Leveling Ledger"),("background-origin","Background & Origin"),("paths-subpaths","Paths & Subpaths"),("aspects-talents","Aspects & Talents"),("insights","Insights"),("actions","Actions"),("forged-techniques","Forged Techniques"),("martial-manuals-recorded-arts","Martial Manuals / Recorded Arts"),("immortal-arts","Immortal Arts"),("foundation","Foundation"),("method","Method"),("companions-spirits","Companions, Spirits & Beasts"),("equipment","Equipment"),("resources-states-suppression","Resources, States & Suppression"),("dao-i-ching","Dao & I Ching"),("diagnostics","Diagnostics")]
+    manifest={"schema_version":SCHEMA,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"consumer_family":TARGET,"target":TARGET_PATCH,"required_tabs":[{"tab_id":x,"label":y,"always_visible":True} for x,y in tabs],"expected_counts":{"level_rows":len(levels),"aspects":len(aspects),"talents":len(talents),"actions":len(actions),"training_sources":len(training_sources),"recorded_arts":len(manuals),"forged_techniques":len(forged),"preserved_forged_expressions":len(preserved),"emergency_technique_seeds":len(L.get("emergency_technique_seeds",[])),"immortal_arts":len(immortal_arts),"equipment":len(L.get("equipment",[])),"states":len(compiled_states),"companions":len(L.get("companions",[])),"path_feature_groups":len(L.get("feature_coverage_manifest",{}).get("path_feature_coverage",[])),"subpath_feature_groups":len(L.get("feature_coverage_manifest",{}).get("subpath_feature_coverage",[])),"insight_coverage":len(L.get("feature_coverage_manifest",{}).get("insight_coverage",[])),"item_instances":len((L.get("equipment_ledger_r2") or {}).get("item_instances",[])),"item_coverage":len((L.get("item_execution_coverage") or {}).get("items",[]))},"source_of_truth":"Character_Master_Ledger.json"}
     source_map={
       "overview-core-stats":["Character_Import_Surface.json","Canonical_Stats_Resource_Block.json"],"leveling-ledger":["Leveling_Ledger.json"],
-      "background-origin":["Background_Origin_Ledger.json","Origin_Insight_Ledger.json"],"paths-subpaths":["Path_Feature_Coverage.json","Subpath_Feature_Coverage.json","Feature_Coverage_Manifest.json","Character_Master_Ledger.json"],"spheres-talents":["Selected_Spheres.json","Talent_Source_Ledger.json"],"insights":["Insight_Execution_Coverage.json","Selected_Rule_Execution_Coverage.json","Character_Master_Ledger.json"],
+      "background-origin":["Background_Origin_Ledger.json","Origin_Insight_Ledger.json"],"paths-subpaths":["Path_Feature_Coverage.json","Subpath_Feature_Coverage.json","Feature_Coverage_Manifest.json","Character_Master_Ledger.json"],"aspects-talents":["Selected_Aspects.json","Talent_Source_Ledger.json"],"insights":["Insight_Execution_Coverage.json","Selected_Rule_Execution_Coverage.json","Character_Master_Ledger.json"],
       "actions":["Complete_Action_Surface.json"],"forged-techniques":["Forged_Techniques.json","Preserved_Forged_Expressions.json","Emergency_Technique_Seeds.json"],
       "martial-manuals-recorded-arts":["Manual_Lineage_Record.json","Martial_Arts_and_Manuals.json"],"immortal-arts":["Immortal_Arts.json"],"foundation":["Foundation_Detail_Ledger.json"],"method":["Cultivation_Method_Profile.json"],"companions-spirits":["Companion_Execution_Coverage.json","Complete_Action_Surface.json","Character_Master_Ledger.json"],"equipment":["Equipment_Ledger.json","Equipment_Ledger_Legacy.json","Item_Execution_Coverage.json","Selected_Item_GM_Projection.json"],"resources-states-suppression":["Character_Import_Surface.json","State_Effect_Registry.json","Source_CL_and_Realm_Suppression.json","Modifier_Ledger.json","Procedure_Ledger.json","Passive_Statistic_Ledger.json","Permission_Record_Ledger.json"],
       "dao-i-ching":["Dao_IChing_Combat_Profile.json","AI_Combat_Behavior_Profile.json"],
       "diagnostics":["Selected_Rule_Execution_Coverage.json","Feature_Coverage_Manifest.json","Semantic_Validation_Report.json","Build_Reconciliation.json","GM_Screen_Tab_Expectation_Manifest.json","PACKAGE_MANIFEST.json"]}
-    v1={"schema_version":"Tianxia_GM_Character_Model_v1","metadata":{"schema_version":SCHEMA,"factory":SCHEMA,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"consumer":TARGET,"consumer_patch":TARGET_PATCH},"identity":identity,"stats":import_surface,"background_origin":bo,"spheres_talents":spheres_talents ,"actions":actions,"forged_techniques":forged,"preserved_forged_expressions":preserved,"emergency_technique_seeds":L.get("emergency_technique_seeds",[]),"immortal_arts":immortal_arts,"immortal_arts_none_state":L.get("immortal_arts_none_state"),"training_sources":training_sources,"martial_manuals":manuals,"foundation":foundation,"method":method_model,"dao_i_ching":dao,"equipment_resources_states":ers,"semantic_validation":semantic_report,"signature_loadout":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[])))}
+    v1={"schema_version":"Tianxia_GM_Character_Model_v1","metadata":{"schema_version":SCHEMA,"factory":SCHEMA,"producer_release":PRODUCER_RELEASE,"compiler_version":COMPILER_VERSION,"consumer":TARGET,"consumer_patch":TARGET_PATCH},"identity":identity,"stats":import_surface,"background_origin":bo,"aspects_talents":aspects_talents ,"actions":actions,"forged_techniques":forged,"preserved_forged_expressions":preserved,"emergency_technique_seeds":L.get("emergency_technique_seeds",[]),"immortal_arts":immortal_arts,"immortal_arts_none_state":L.get("immortal_arts_none_state"),"training_sources":training_sources,"martial_manuals":manuals,"foundation":foundation,"method":method_model,"dao_i_ching":dao,"equipment_resources_states":ers,"semantic_validation":semantic_report,"signature_loadout":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[])))}
     ai_generation_profile={
       "schema_version":SCHEMA,"character_id":c["character_id"],"build_mode":L.get("build_mode"),"path":c["path"],
       "ability_generation":s.get("ability_generation"),"primary_resource":{"name":s["primary_resource_name"],"formula":s.get("primary_resource_formula"),"max":s["primary_resource_max"]},
-      "background_grants":bo["background"],"cl1_free_sphere_and_talent":{
-        "sphere_allocations":[a for a in L["advancement"]["levels"][0]["allocations"] if a.get("channel")=="level_1_sphere"],
+      "background_grants":bo["background"],"cl1_free_aspect_and_talent":{
+        "aspect_allocations":[a for a in L["advancement"]["levels"][0]["allocations"] if a.get("channel")=="level_1_aspect"],
         "talent_allocations":[a for a in L["advancement"]["levels"][0]["allocations"] if a.get("channel")=="free_level"]},
-      "sphere_acquisition_ledger":spheres,"talent_source_ledger":talents,"manual_lineage_sources":training_sources,
+      "aspect_acquisition_ledger":aspects,"talent_source_ledger":talents,"manual_lineage_sources":training_sources,
       "trained_choice_ledger":[{"cl":row["cl"],**a} for row in L["advancement"]["levels"] for a in row["allocations"] if a.get("slot_cost")==1],
       "level_talent_ledger":[{"cl":row["cl"],**a} for row in L["advancement"]["levels"] for a in row["allocations"] if a.get("channel")=="free_level"],
-      "sphere_diversity_by_cl":[{"cl":row["cl"],"known_spheres":sum(1 for x in spheres if x["gained_at_cl"]<=row["cl"]),"default_max":SPHERE_DIVERSITY_DEFAULT[row["cl"]],"exceptional_max":SPHERE_DIVERSITY_EXCEPTIONAL[row["cl"]],"override":row.get("sphere_diversity_override")} for row in L["advancement"]["levels"]],
+      "aspect_diversity_by_cl":[{"cl":row["cl"],"known_aspects":sum(1 for x in aspects if x["gained_at_cl"]<=row["cl"]),"default_max":ASPECT_DIVERSITY_DEFAULT[row["cl"]],"exceptional_max":ASPECT_DIVERSITY_EXCEPTIONAL[row["cl"]],"override":row.get("aspect_diversity_override")} for row in L["advancement"]["levels"]],
       "method_boundary":method_model,"foundation_boundary":foundation,"forged_technique_count":len(forged),"forged_technique_limit":c["pb"],
       "gm_screen_executable_buckets":sorted(BUCKETS),"source_of_truth":"Character_Master_Ledger.json"}
     return {
       "Character_Master_Ledger.json":L,"Rules_Selection_Packets.json":packet_registry,"Semantic_Validation_Report.json":semantic_report,"Signature_Loadout.json":{"schema":"HF05ZVK-R1F.SignatureLoadout.v1","character_id":c["character_id"],"actions":semantic_report.get("signature_loadout",L.get("signature_loadout",L.get("semantic_contract",{}).get("signature_loadout",[])))},"Tianxia_GM_Character_Model_v1.json":v1,"Tianxia_GM_Character_View_Model_v2.json":model,
       "Character_Import_Surface.json":import_surface,"Normalized_Sheet.json":import_surface,"Canonical_Stats_Resource_Block.json":s,"Leveling_Ledger.json":{"schema_version":SCHEMA,"level_rows":levels,"levels":levels},
       "Background_Origin_Ledger.json":bo,"Origin_Insight_Ledger.json":bo["origin_insight"],"Cultivation_Method_Profile.json":method_file,"Foundation_Detail_Ledger.json":foundation,
-      "Dao_IChing_Combat_Profile.json":dao_file,"Selected_Spheres.json":{"spheres":spheres,"execution_coverage":sphere_projection},"Talent_Source_Ledger.json":{"talents":talents,"execution_coverage":talent_projection},
-      "Sphere_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage":sphere_projection,"generated_from":"Selected_Rule_Execution_Coverage.json"},"Talent_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage":talent_projection,"generated_from":"Selected_Rule_Execution_Coverage.json"},"Selected_Rule_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage_version":L.get("execution_coverage_version"),"coverage":L.get("selected_rule_execution_coverage",[])},"Feature_Coverage_Manifest.json":L.get("feature_coverage_manifest",{}),"Path_Feature_Coverage.json":{"schema_version":SCHEMA,"coverage":L.get("feature_coverage_manifest",{}).get("path_feature_coverage",[])},"Subpath_Feature_Coverage.json":{"schema_version":SCHEMA,"coverage":L.get("feature_coverage_manifest",{}).get("subpath_feature_coverage",[])},"Insight_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage":L.get("feature_coverage_manifest",{}).get("insight_coverage",[])},"Companion_Execution_Coverage.json":{"schema_version":SCHEMA,"companion_sheet_version":L.get("companion_sheet_version","HF05ZVK-R1F.CompanionSheet.P2F.v1"),"coverage":L.get("feature_coverage_manifest",{}).get("companion_coverage",[]),"companions":L.get("companions",[])},"Source_CL_and_Realm_Suppression.json":L.get("source_cl_realm_suppression_export",{}),"Modifier_Ledger.json":{"modifiers":L.get("modifiers",[])},"Procedure_Ledger.json":{"procedures":L.get("procedures",[])},"Passive_Statistic_Ledger.json":{"passive_statistics":L.get("passive_statistics",[])},"Permission_Record_Ledger.json":{"permission_records":L.get("permission_records",[])},"Equipment_Ledger.json":L.get("equipment_ledger_r2",{"schema_version":"Tianxia_Equipment_Ledger_v2_1","record_type":"equipment_ledger","character_id":c["character_id"],"catalog_version":"tianxia.item_catalog.final_audit_r1","item_instances":[],"derived_equipment_summary":{"attunement_slots_used":0,"attunement_slots_max":4,"equipped_weapon_instance_ids":[],"equipped_armor_instance_id":None,"equipped_shield_instance_id":None,"active_item_action_ids":[],"active_item_reaction_ids":[],"ac_contributions":[],"attack_contributions":[],"speed_contributions":[],"active_set_resonances":[]},"validation":{"verdict":"PASS_EMPTY_EQUIPMENT_LEDGER","errors":[],"warnings":[]},"source_map":{}}),"Equipment_Ledger_Legacy.json":{"equipment":L.get("equipment",[])},"Item_Execution_Coverage.json":L.get("item_execution_coverage",{"schema_version":"HF05ZVK-R1F.ItemExecutionCoverage.P2E.v1","character_id":c["character_id"],"catalog_version":"tianxia.item_catalog.final_audit_r1","items":[]}),"Selected_Item_GM_Projection.json":{"schema_version":"Tianxia_Item_GMScreen_Selected_Projection_P2E","items":item_cards},
+      "Dao_IChing_Combat_Profile.json":dao_file,"Selected_Aspects.json":{"aspects":aspects,"execution_coverage":aspect_projection},"Talent_Source_Ledger.json":{"talents":talents,"execution_coverage":talent_projection},
+      "Aspect_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage":aspect_projection,"generated_from":"Selected_Rule_Execution_Coverage.json"},"Talent_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage":talent_projection,"generated_from":"Selected_Rule_Execution_Coverage.json"},"Selected_Rule_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage_version":L.get("execution_coverage_version"),"coverage":L.get("selected_rule_execution_coverage",[])},"Feature_Coverage_Manifest.json":L.get("feature_coverage_manifest",{}),"Path_Feature_Coverage.json":{"schema_version":SCHEMA,"coverage":L.get("feature_coverage_manifest",{}).get("path_feature_coverage",[])},"Subpath_Feature_Coverage.json":{"schema_version":SCHEMA,"coverage":L.get("feature_coverage_manifest",{}).get("subpath_feature_coverage",[])},"Insight_Execution_Coverage.json":{"schema_version":SCHEMA,"coverage":L.get("feature_coverage_manifest",{}).get("insight_coverage",[])},"Companion_Execution_Coverage.json":{"schema_version":SCHEMA,"companion_sheet_version":L.get("companion_sheet_version","HF05ZVK-R1F.CompanionSheet.P2F.v1"),"coverage":L.get("feature_coverage_manifest",{}).get("companion_coverage",[]),"companions":L.get("companions",[])},"Source_CL_and_Realm_Suppression.json":L.get("source_cl_realm_suppression_export",{}),"Modifier_Ledger.json":{"modifiers":L.get("modifiers",[])},"Procedure_Ledger.json":{"procedures":L.get("procedures",[])},"Passive_Statistic_Ledger.json":{"passive_statistics":L.get("passive_statistics",[])},"Permission_Record_Ledger.json":{"permission_records":L.get("permission_records",[])},"Equipment_Ledger.json":L.get("equipment_ledger_r2",{"schema_version":"Tianxia_Equipment_Ledger_v2_1","record_type":"equipment_ledger","character_id":c["character_id"],"catalog_version":"tianxia.item_catalog.final_audit_r1","item_instances":[],"derived_equipment_summary":{"attunement_slots_used":0,"attunement_slots_max":4,"equipped_weapon_instance_ids":[],"equipped_armor_instance_id":None,"equipped_shield_instance_id":None,"active_item_action_ids":[],"active_item_reaction_ids":[],"ac_contributions":[],"attack_contributions":[],"speed_contributions":[],"active_set_resonances":[]},"validation":{"verdict":"PASS_EMPTY_EQUIPMENT_LEDGER","errors":[],"warnings":[]},"source_map":{}}),"Equipment_Ledger_Legacy.json":{"equipment":L.get("equipment",[])},"Item_Execution_Coverage.json":L.get("item_execution_coverage",{"schema_version":"HF05ZVK-R1F.ItemExecutionCoverage.P2E.v1","character_id":c["character_id"],"catalog_version":"tianxia.item_catalog.final_audit_r1","items":[]}),"Selected_Item_GM_Projection.json":{"schema_version":"Tianxia_Item_GMScreen_Selected_Projection_P2E","items":item_cards},
       "State_Effect_Registry.json":{"states":compiled_states},"Complete_Action_Surface.json":{"schema_version":SCHEMA,"actions":actions},
       "Manual_Lineage_Record.json":{"schema_version":SCHEMA,"training_sources":training_sources},
       "Martial_Arts_and_Manuals.json":{"schema_version":SCHEMA,"training_sources":training_sources,"recorded_arts":manuals,"manuals":manuals,"preserved_forged_expressions":preserved,"none_state":L.get("recorded_arts_none_state")},
@@ -1642,12 +1575,12 @@ def write_build(out:Path, surfaces:dict[str,Any]):
     (out/"SHA256SUMS.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 def main(argv=None)->int:
-    ap=argparse.ArgumentParser(); ap.add_argument("--ledger",type=Path,required=True); ap.add_argument("--rules-packets",type=Path,required=True); ap.add_argument("--corpus","--needed",dest="corpus",type=Path,required=True); ap.add_argument("--output",type=Path,required=True)
+    ap=argparse.ArgumentParser(); ap.add_argument("--ledger",type=Path,required=True); ap.add_argument("--rules-packets",type=Path,required=True); ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--bible-sections", type=Path, help="Installed compiled Bible section index")
     a=ap.parse_args(argv)
     try:
         ledger=load(a.ledger); registry=load(a.rules_packets)
-        packets = verify_packets(registry, a.corpus, a.bible_sections)
+        packets = verify_packets(registry, a.bible_sections)
         summary=validate_ledger(ledger,packets)
         semantic=semantic_validator_module().run(ledger,registry)
         if not semantic.get("release_ready"):

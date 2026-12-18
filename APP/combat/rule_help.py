@@ -1,6 +1,6 @@
 """Printed text shared by tabletop description plug-ins; no mechanical evaluation.
 
-Used by description plug-ins and the target_eligibility/option_payments
+Used by description plug-ins and the target_eligibility/alternative_payments
 admission plug-ins. Resolve the module's fixed source path once, not for every
 candidate. The parsed document is keyed by path and file identity/version;
 each independent lookup checks for edits, including same-mtime replacements.

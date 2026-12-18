@@ -1,6 +1,5 @@
 // node --test APP/static/tabletop/hovercard.test.mjs
-// The shared hover card (owner 2026-10-03): "there needs to be a way to hover over the tooltip to scroll down with
-// middle mouse roll button. wait for it to pop up, then move over to the box and select things or scroll down etc."
+// The shared hover card.
 //
 // This is the regression for that report, at the level it showed. The card used to be painted with
 // pointer-events: none and given no height limit, so a long zone card (Darkness and its four riders, then a Court)
@@ -628,7 +627,6 @@ test('inflate and inside are the geometry the bridge is built from', () => {
 });
 
 // ----------------------------------------------------------------- 10. reaching the card
-// Owner, 2026-10-03: "wait for it to pop up, then move over to the box and select things or scroll down etc."
 // The card used to be PLACED AGAIN every time the pointer reached it, so it walked out from under the pointer: a
 // card opened at (154,114) moved to (174,134) as the pointer entered it at (160,120), and the pointer was outside
 // again. A card you cannot keep your pointer on is a card you cannot scroll.

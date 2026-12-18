@@ -175,7 +175,7 @@ def test_unembedded_tail_keeps_native_preference_over_lower_scored_other_slot():
 
 
 def test_goal_uses_sheet_dao_and_iching_but_never_playbooks():
-    sheet = {"character_dao": {"primary_sphere": "Water", "dao_verbs": ["adapt"],
+    sheet = {"character_dao": {"primary_aspect": "Water", "dao_verbs": ["adapt"],
               "layers": [{"name": "Water", "reality_principle": "flow"}],
               "hexagram": {"name": "The Well"}, "posture": {"natural": {"meaning": "respond with patience"}}},
              "dao_iching": {"dao": {"core_theme": "restore"}, "i_ching": {"change_rule": "yield under pressure"}},

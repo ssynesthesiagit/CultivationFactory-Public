@@ -1,0 +1,830 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn": {
+   "text_sha256": "12f452bc21f746224cfbedb39ce783548cfc5a345583e3d152f336734b852f8a",
+   "options": [
+    {
+     "label": "Tremorsense",
+     "effects": [
+      {
+       "type": "gain_sense",
+       "sense": "tremorsense",
+       "range_by_cl": [
+        [
+         1,
+         4,
+         15
+        ],
+        [
+         5,
+         9,
+         30
+        ],
+        [
+         10,
+         14,
+         45
+        ],
+        [
+         15,
+         20,
+         60
+        ]
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:75"
+      }
+     ]
+    },
+    {
+     "label": "Blindsight (expend Martial Focus)",
+     "effects": [
+      {
+       "type": "gain_sense",
+       "sense": "blindsight",
+       "range_by_cl": [
+        [
+         1,
+         4,
+         15
+        ],
+        [
+         5,
+         9,
+         30
+        ],
+        [
+         10,
+         14,
+         45
+        ],
+        [
+         15,
+         20,
+         60
+        ]
+       ],
+       "expend": "martial_focus",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:75"
+      }
+     ]
+    }
+   ],
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_start_of_next_turn"
+   }
+  },
+  "TAL_DARK_RAPID_MELD": {
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modifier": null,
+   "effects": [],
+   "automation_coverage": "FULL"
+  },
+  "TAL_DARK_PERSISTENT_MELD": {
+   "text_sha256": "fb74ead8c6e8888c54001332343d7415b3fa96b91e14acab4081664285e3fa0b",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Meld",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.fire.hungry_flame_ignite_augment": {
+   "text_sha256": "db736008d42da41a2b91fcf6dd68162335c7d1349a0aeb350c798cb35980d100",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "condition": "kindled",
+      "effects": [
+       {
+        "damage": {
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           20,
+           4,
+           6
+          ]
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:91",
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        },
+        "if_dropped": [
+         {
+          "duration": {
+           "kind": "until_start_of_next_turn"
+          },
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:91",
+          "terrain": "fire terrain",
+          "type": "terrain_patch"
+         }
+        ],
+        "type": "damage_then"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:91",
+      "type": "if_target"
+     }
+    ],
+    "extra_cp": 1,
+    "group": "Ignite Augment",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "reviewed",
+    "targets": [
+     "Ignite"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Ignite",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Ignite hits a Kindled target"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.berserker.heaven_shaking_batter_exertion_ruin": {
+   "text_sha256": "b1343c623a94f056a094cb6c8d5e716c88464bc29bb6eb7039ce27da6f3ec0d1",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "Exertion",
+    "limit": "none",
+    "optional": true,
+    "options": [
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 15,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:101",
+        "type": "forced_movement"
+       }
+      ],
+      "label": "Push 15 Feet"
+     },
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "condition": "prone",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:101",
+        "type": "condition"
+       }
+      ],
+      "label": "Knock Prone"
+     },
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:101",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       }
+      ],
+      "label": "Additional Force Damage"
+     },
+     {
+      "effects": [
+       {
+        "difficult": "all",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:101",
+        "name": "Shaken ground",
+        "radius_ft": 10,
+        "type": "terrain_patch"
+       }
+      ],
+      "label": "Difficult Terrain"
+     }
+    ],
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "reviewed",
+    "targets": [
+     "Batter"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Batter",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Batter deals damage"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#layered_bouquet": {
+   "text_sha256": "225ccd0215c0957ca92b36ee97b340b6b4f7d64889dd719b2f787d5158121b15",
+   "modifier": null,
+   "effects": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "zone_pair": {
+    "zone": "FLOWERS_BASE_FRAGRANCE",
+    "any": true
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#skewer": {
+   "text_sha256": "991fd754f341d3e8a1dc8b15c026a75f3f750fea9d63de66edca38445ababff9",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you apply an Exploit to an attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.scoundrel.double_dip_expend_focus": {
+   "text_sha256": "1fa79f51e65d3054f4fe219eeb64e15e87ba3d9d237e655ace74dceb0fa815c3",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dirty Trick",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you succeed on Dirty Trick"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#distracting_blades": {
+   "text_sha256": "43e512018b486bb11a1bd4b450b2596868442a1c14f28d03a9da9e5af6953067",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "no_opportunity_attacks",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:51"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#push_shot": {
+   "text_sha256": "0f5531b0237441b997c0277018f7c2d1bdd22c483d05f83218ceff49331a239b",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Snipe",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "away",
+      "distance_ft": 5,
+      "max_size_larger": 1,
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:44"
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "min_size_larger": 2,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:44",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 5
+       }
+      ],
+      "on_success": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:44"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#pinning_shot": {
+   "text_sha256": "50c1e7360f1becf1cd54e7fa6e13ab42b6ae53c6d79f98e58b48a1addf6351b8",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Snipe",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "grappled",
+        "applies_to": "target",
+        "until_escape": true,
+        "hold_kind": "ordinary_physical",
+        "condition_data": {
+         "hold_kind": "ordinary_physical",
+         "hold_cause": "terrain"
+        },
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:43"
+       }
+      ],
+      "on_success": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:43"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#targeted_assault": {
+   "text_sha256": "1bf1c7842caee8f7de56911a78ab1fe646ebb1bd8df8561dbf9efc565a3f9207",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Snipe",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing"
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:45"
+     }
+    ],
+    "martial_focus": true
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Snipe Shot",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When making a Snipe Shot"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#weapon_shot": {
+   "text_sha256": "388b9c266dbac0f8903d5513bce3d6b83fc7b6b3669f3bdd7aeecac46cbe2fa5",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Snipe",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "STR_OR_DEX",
+      "target_choice": true,
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:46"
+       }
+      ],
+      "on_success": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next attack roll made with that object",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:46"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:46"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#meridian_grazing_shot": {
+   "text_sha256": "1ff9bd856da05c189fa29db4031d107658cd47d36d4d3696d6d40c1cd7b9205d",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Snipe",
+    "precondition": "",
+    "effects": [],
+    "options": [
+     {
+      "label": "No Reactions",
+      "effects": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
+       }
+      ]
+     },
+     {
+      "label": "No Healing",
+      "effects": [
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "deny_temp_hp",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
+       }
+      ]
+     },
+     {
+      "label": "Concentration Disadvantage",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "concentration",
+         "next": true,
+         "preview": {
+          "kind": "save",
+          "group": "the next constitution saving throw it makes to maintain concentration"
+         },
+         "inside": {
+          "saves": [
+           "CON"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next Constitution saving throw it makes to maintain Concentration",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
+       }
+      ]
+     },
+     {
+      "label": "Disadvantage on next Str/Dex save",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "the next strength or dexterity saving throw it makes"
+         },
+         "inside": {
+          "saves": [
+           "STR",
+           "DEX"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next Strength or Dexterity saving throw it makes",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:69"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#spirit_weighted_projectile": {
+   "text_sha256": "328f50426d0b6d8ecacdce5101815d7ccba73bb155543e3594ba2b8e982287fa",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Snipe",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": [],
+    "options": [
+     {
+      "label": "Projectile Lodged",
+      "effects": [
+       {
+        "type": "state",
+        "name": "lodged_projectile",
+        "label": "Lodged Projectile: remains lodged until removed and cannot be casually shaken loose",
+        "applies_to": "target",
+        "duration": "until_removed",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:65"
+       }
+      ]
+     },
+     {
+      "label": "Speed Reduced by 10 Feet",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "duration": "until_end_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:65"
+       }
+      ]
+     },
+     {
+      "label": "Cannot Benefit From Invisibility",
+      "effects": [
+       {
+        "type": "rider",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:65"
+       }
+      ]
+     },
+     {
+      "label": "Concentration Disadvantage",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "concentration",
+         "next": true,
+         "preview": {
+          "kind": "save",
+          "group": "the target’s next Concentration saving throw before the start of your next turn"
+         },
+         "inside": {
+          "saves": [
+           "CON"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the target’s next Concentration saving throw before the start of your next turn",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:65"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Snipe Shot",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When making a Snipe Shot"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

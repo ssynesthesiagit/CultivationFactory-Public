@@ -6,7 +6,9 @@ so every test in those shards went unreported, including the ones that had passe
   main thread; a hang inside C code that the alarm cannot interrupt ends the process 120 s later, with every
   thread's stack on stderr);
 - PUBLIC_TEST_PROGRESS records test starts, phase reports and a done marker after each completed protocol, so a
-  killed shard can distinguish finished tests from interrupted ones (public_test_shard.progress_results).
+  killed shard can distinguish finished tests from interrupted ones (public_test_shard.progress_results), and one
+  collection record per test file, so a file pytest collected nothing from is not mistaken for a lost result
+  (public_test_shard.collection_results).
 """
 import faulthandler
 import json
@@ -51,6 +53,18 @@ def pytest_runtest_protocol(item, nextitem):
             faulthandler.cancel_dump_traceback_later()
     _log({'done': item.nodeid})
     return result
+
+
+def pytest_collectreport(report):
+    """One record per collected test file: clean collection and its item count, or the collection error."""
+    if not report.nodeid.endswith('.py'):
+        return
+    error = ''
+    if report.failed and report.longrepr:
+        lines = [line for line in str(report.longrepr).splitlines() if line.strip()]
+        error = (lines[-1] if lines else '')[:500]
+    _log({'collect': report.nodeid, 'outcome': report.outcome,
+          'count': len(report.result or ()) if report.outcome == 'passed' else 0, 'error': error})
 
 
 def pytest_runtest_logreport(report):

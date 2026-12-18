@@ -1,7 +1,7 @@
 """Pure packet classification and identity for cover and weapon-hit riders.
 
-attack_provenance adapts native/spec packets; ext.weapon_hits adapts typed hit
-Contexts. Hand occupancy shares the physical-weapon ancestry queries. None of
+attack_provenance adapts native/spec packets; the typed-hit adapters at the
+end of this module adapt typed hit Contexts. Hand occupancy shares the physical-weapon ancestry queries. None of
 these callers owns another copy of the delivery or identity rules.
 """
 
@@ -13,12 +13,8 @@ def weapon_variant_base(parameters):
     public metadata contract. An unmarked action remains its own weapon.
     """
     parameters = parameters or {}
-    parent = parameters.get('variant_of') or (parameters.get('typed') or {}).get('variant_of') or (parameters.get('reach_bonus') or {}).get('base')
-    if parent:
-        return parent
-    from . import ext
-    return next((value for value in ext.query('weapon_variant_parent', parameters)
-                 if isinstance(value, str) and value), None)
+    return (parameters.get('variant_of') or (parameters.get('typed') or {}).get('variant_of')
+            or (parameters.get('reach_bonus') or {}).get('base') or None)
 
 
 def physical_weapon_id(source, parameters=None):
@@ -107,14 +103,19 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     declaring action as its catalogue row. A native attack is not a wielded
     catalogue weapon, so grip, draw/stow and proficiency queries keep the default.
     """
-    from .ext.item_lifecycle import is_destroyed, retirement_record
+    from .catalog_queries import owned_actions
+    from .item_uses import is_destroyed, retirement_record
     disabled = {c.data.get("disables_action") for c in actor.conditions.values()
                 if retirement_record(c) or not include_busy or c.data.get("dropped_at") or c.data.get("held_by")
                 or c.condition_id == "condition:typed.disarmed"}
+    owned = owned_actions(engine, actor.entity_id)
+    # Borrowed equipment is the only reader of other creatures' possession conditions: only an actor
+    # with a requires_held_weapon action asks which items it holds.
     held = {c.data.get("disables_action") for owner in engine.state.actors.values()
             for c in owner.conditions.values() if c.data.get("held_by") == actor.entity_id
             and not is_destroyed(owner, key=str(c.data.get("item_key") or ""),
-                                 weapon=str(c.data.get("disables_action") or ""))}
+                                 weapon=str(c.data.get("disables_action") or ""))
+            } if any((action.parameters or {}).get("requires_held_weapon") for action in owned) else set()
     weapons = {}
     from . import carry
     carrying = carry.carrying_of(engine, actor.entity_id)
@@ -122,11 +123,9 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     for item in (carrying or {}).get("items") or []:
         if item.get("weapon_action"):
             by_weapon.setdefault(item["weapon_action"], item)
-    for action in engine.action_catalog.values():
-        # Ownership is independent of possession and variant hooks. Skip other
-        # actors before inspecting their metadata; all own-weapon checks stay live.
-        if action.owner_id != actor.entity_id:
-            continue
+    for action in owned:
+        # Ownership is independent of possession and variant hooks: only this
+        # actor's own catalog rows are read; all own-weapon checks stay live.
         source = action.source_definition_id
         item = by_weapon.get(source.split("#", 1)[0])
         if item is not None and carry.quantity_exhausted(engine, actor, item):
@@ -160,7 +159,7 @@ def ready_weapons(engine, actor, words=()):
     queries and legacy saved attachments remain unchanged. Actor equipment readiness
     is authoritative after Draw/Stow, service commit and cold reload.
     """
-    from .ext.hand_occupancy import supports_grips, weapon_grips
+    from .carry import supports_grips, weapon_grips
     weapons = available_weapons(engine, actor, words)
     if not supports_grips(engine, actor):
         return weapons
@@ -206,3 +205,56 @@ def weapon_identity(engine, source, typed, parameters=None, *, owner_id=None):
         parameters = action.parameters if action else {}
         typed = parameters.get("typed") or {}
     return str(source).split("#", 1)[0] if source else None
+
+
+# ------------------------------------------------------------------------------------------------ typed-hit adapters
+# These adapt a typed hit Context to the queries above. ``weapon_identity`` above already is the
+# one identity query (engine, source, typed, parameters), so the old weapon_hits ctx wrapper
+# is inlined at its call sites. ``delivered_weapon_item`` is the old weapon_hits ``weapon_item``
+# ctx query; it cannot keep that name here because ``weapon_item(engine, weapon)`` above already is
+# the shared catalogue-type query. An attached weapon counts only on a cultivation attack that
+# delivers weapon damage; an unarmed attack never becomes a weapon hit just because its Context
+# has a weapon.
+def triggered_melee_weapon(engine, actor, *, unarmed=False):
+    """Shared selection for independent triggered attacks and Moon-Falling Counter.
+
+    Choose the strongest usable, readied melee attack. Explicit Unarmed Strikes
+    prefer the actor's natural attack. Historical catalogs without managed grips
+    retain their existing hand policy through weapon_allowed's inert result.
+    """
+    from .carry import weapon_allowed
+    own = [action for action in available_weapons(engine, actor).values()
+           if not action.parameters['typed'].get('range_ft')
+           and weapon_allowed(engine, actor, action) is not False]
+    if unarmed:
+        natural = next((action for action in own if '.natural.' in action.source_definition_id), None)
+        if natural is not None:
+            return natural
+    return max(own, key=lambda action: int(action.parameters.get('expected_damage') or 0), default=None)
+
+
+def is_weapon_hit(ctx, attack):
+    return delivery_kind(ctx.typed, attack, ctx.action.parameters) == 'weapon'
+
+
+def delivered_weapon_item(ctx):
+    """Shared catalog metadata for weapon-family queries and Gravity proficiency.
+
+    Resolve delivered attacks and opportunity attacks to their actual weapon;
+    non-weapons and unknown catalog entries return an empty dictionary.
+    """
+    from factory_authoring.starting_kits import item_definition
+    action = ctx.engine.action_catalog.get(weapon_identity(
+        getattr(ctx, 'engine', None), ctx.action.source_definition_id, ctx.typed,
+        getattr(ctx.action, 'parameters', None), owner_id=getattr(ctx.action, 'owner_id', None)))
+    typed = ((action.parameters or {}).get('typed') or {}) if action is not None else {}
+    if not typed.get('weapon'):
+        return {}
+    return item_definition(str(typed.get('source') or ''))
+
+
+def weapon_has_family(ctx, family):
+    """Match an authoritative weapon-family word across deliveries and OAs."""
+    import re
+    item = delivered_weapon_item(ctx)
+    return str(family).lower() in re.findall(r'[a-z]+', str(item.get('weapon_family') or '').lower())

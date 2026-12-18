@@ -1,0 +1,23 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.yin.patient_moon_method_1_round": {
+   "text_sha256": "c3eb37c364d5a308c41e16ff94f9d1da9606e4a41783c84042031ed69e714e4c",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

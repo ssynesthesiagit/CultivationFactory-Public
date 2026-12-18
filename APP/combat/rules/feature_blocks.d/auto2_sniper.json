@@ -2,23 +2,19 @@
   "features": {
     "TAL_SNIPER_FAR_SHOT": {
       "block": "sniper_precision",
-      "kind": "far",
-      "why": "Sealed opt-in precision execution; predecessor catalogs unchanged."
+      "kind": "far"
     },
-    "TAL_SNIPER_PERFECT_SHOT": {
+    "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
       "block": "sniper_precision",
-      "kind": "perfect",
-      "why": "Sealed opt-in precision execution; predecessor catalogs unchanged."
+      "kind": "perfect"
     },
-    "TAL_SNIPER_HEAD_SHOT": {
+    "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#snipe_talents": {
       "block": "sniper_precision",
-      "kind": "head",
-      "why": "Sealed opt-in precision execution; predecessor catalogs unchanged."
+      "kind": "head"
     },
     "TAL_SNIPER_STILL_SCOPE_POSTURE": {
       "block": "sniper_precision",
-      "kind": "posture",
-      "why": "Sealed opt-in precision execution; predecessor catalogs unchanged."
+      "kind": "posture"
     }
   }
 }

@@ -19,9 +19,8 @@ def test_parser_only_types_key_ability_modifiers():
 
 
 @pytest.mark.parametrize("row,count,sides", [
-    ("tianxia.talent.ink.painted_beast", 2, 6),
+    ("tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast", 2, 6),
     ("tianxia.talent.ink.ten_thousand_illustrated_soldiers", 4, 8),
-    ("TAL_METAL_COMMAND_THE_HIDDEN_BLADE", 3, 8),
 ])
 @pytest.mark.parametrize("key_mod", [-2, 4])
 def test_catalog_damage_dice_keep_key_modifier(row, count, sides, key_mod):

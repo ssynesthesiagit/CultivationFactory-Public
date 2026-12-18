@@ -36,7 +36,7 @@ body.me-app { grid-template-rows: auto 1fr; }
 .tt-wall.is-hot { stroke: var(--danger) !important; stroke-width: .16 !important; }
 .tt-wall-styled.is-hot * { stroke: var(--danger) !important; }  /* a wall with a look (wall-art.js) */
 
-/* Narrow windows (owner 2026-09-28: "the menu is getting cut off in the map editor"): the tools panel never grows past
+/* Narrow windows: the tools panel never grows past
    its own width (long dropdowns and the terrain DC/PB boxes stay inside it), the tool grid reflows, and the layout
    drops to two columns (the right panel under the map), then stacks on a phone-sized window. */
 .me-tools { min-width: 0; overflow-x: hidden; }

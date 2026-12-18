@@ -1,6 +1,7 @@
 // Shared, read-only rule presentation for action help and the sheet library.
 // All content becomes text nodes; printed rules never become executable HTML.
 import {layoutText} from "./presentation.js?v=mmx104r2";
+import {RESOURCE_RULES} from "./newcomer-data.js?v=r25x2";
 import {variantActionLabel} from "./attack-groups.js?v=variants1";
 
 // The server's read-only history projection owns evidence-to-player wording.
@@ -56,7 +57,7 @@ function libraryTextFor(sheet, row) {
       if (!byName.has(String(item.name).toLowerCase())) byName.set(String(item.name).toLowerCase(), text);
     };
     for (const group of sheet.library?.groups || []) {
-      for (const sphere of group.spheres || []) { visit(sphere); (sphere.entries || []).forEach(visit); }
+      for (const aspect of group.aspects || []) { visit(aspect); (aspect.entries || []).forEach(visit); }
       (group.entries || []).forEach(visit);
     }
     sheet.textIndex = {byButton, byName};
@@ -115,7 +116,8 @@ export function renderRules(text, h, inline) {
       list.append(h("li", null, ...inline(bullet[1])));
     } else { list = null; blocks.push(h("p", null, ...inline(line.trim()))); }
   }
-  if (/\bCP\b/.test(cleanRules(text))) blocks.unshift(h("p", {class: "rule-glossary"}, "CP means cultivation points. For a combat action, the cost on its button names the pool you spend."));
+  const cpText = (RESOURCE_RULES.CP || []).map(row => row.text).join("\n\n");
+  if (/\bCP\b/.test(cleanRules(text)) && cpText) blocks.unshift(h("p", {class: "rule-glossary"}, cpText));
   return h("div", {class: "lib-text"}, ...blocks);
 }
 
@@ -315,14 +317,14 @@ export function actionTipCard(row, options = {}) {
 
 
 // ---------------------------------------------------------------------------------------------------------------
-// Readable full rules (owner 2026-10-08: "Clarify the rules ... make sure they follow the game logic"). The printed
+// Readable full rules. The printed
 // text, every word in printed order, made easier to scan -- never summarised, dropped or reordered:
 //   - each result / condition / timing clause ("Failed Save:", "On a hit,", "If ...,", "When ...,", "At the start
 //     ...") starts its own line, its trigger in bold;
 //   - dice, distances, DCs, durations and point costs in bold;
 //   - printed lists and "...:" option groups as real bullet lists under their lead line; headings as headings;
 //   - a line the owner wrote as a quotation (in-world flavour) sits behind a small "Lore" toggle, in place.
-// Invariant (tests/test_sol192_tooltip_digest.py): the text content, with Lore expanded, equals the printed text.
+// Invariant: the text content, with Lore expanded, equals the printed text.
 const TRIGGER_START = /(?:(?:On an? |On the )?(?:[Ff]ailed|[Ss]uccessful) (?:[Ss]ave|[Ss]aving [Tt]hrow|[Cc]heck)s?\s*[:,]|On an? (?:hit|miss|success|failure|failed save|successful save)\s*[:,]|(?:Hit|Miss|Success|Failure)\s*:|If\b[^.,:;]{1,90},|When\b[^.,:;]{1,90},|Whenever\b[^.,:;]{1,90},|At the (?:start|end) of\b[^.,:;]{1,60},|Once per\b[^.,:;]{1,40}[,:])/;
 const EMPHASIS = /(\b\d+d\d+(?:\s*[+\u2212-]\s*\d+)?\b|\bDC\s*\d+\b|\b\d+(?:[-\s](?:foot|feet|ft)\b)|\b\d+\s+(?:minutes?|hours?|rounds?|turns?|days?)\b|\b\d+\s+(?:CP|Qi|Stamina|Resonance)\b|[+\u2212-]\d+\b)/g;
 

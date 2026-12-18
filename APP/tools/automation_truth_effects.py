@@ -1,9 +1,16 @@
 """Conservative, read-only proof of the typed executor's effect paths.
 
 This module reads Python AST and JSON. It never imports combat modules, builds a
-fighter, loads extensions, or executes an effect. A handler registration is
-evidence of routing only. SUPPORTED below means the small, explicitly validated
-form is consumed by a core path; it is not a runtime test result.
+fighter, or executes an effect. A handler registration is evidence of routing
+only. SUPPORTED below means the small, explicitly validated form is consumed by
+a core path; it is not a runtime test result.
+
+Dispatch reads both registries in executor order: ``typed_executor.BLOCKS``
+first, then ``effect_kinds.EFFECTS``, then the dice-delivery seam. Each record
+states its registration: REGISTERED (first table, audited below),
+REGISTERED-UNPROVED (the executor resolves the kind but this audit proves no
+parameter form), NOT FOUND (no registry resolves it), or UNREADABLE (a registry
+needed to decide cannot be parsed). Registration alone never earns SUPPORTED.
 """
 from __future__ import annotations
 
@@ -16,14 +23,18 @@ from typing import Any
 
 
 _EXECUTOR = "APP/combat/typed_executor.py"
+_EFFECT_KINDS = "APP/combat/effect_kinds.py"
 _AMOUNTS = "APP/combat/typed_amounts.py"
 _MECHANICS = "APP/factory_authoring/typed_mechanics.py"
 _RULES = "APP/combat/rules/typed_conditions.json"
 _SOURCE_PATHS = (
-    _EXECUTOR, "APP/combat/area_recipients.py", "APP/combat/area_recipient_rules.py",
-    "APP/combat/effect_harm.py", "APP/combat/ext/__init__.py",
+    _EXECUTOR, _EFFECT_KINDS, "APP/combat/area_recipients.py", "APP/combat/area_recipient_rules.py",
+    "APP/combat/effect_harm.py",
     "APP/combat/rules/area_recipient_overrides.json", _AMOUNTS, _MECHANICS, _RULES,
 )
+# The executor resolves a custom row through block_dice_delivery only for these
+# deliveries (typed_executor._run_effects_in_chain).
+_DICE_DELIVERIES = {"damage", "healing", "temp_hp"}
 _BRANCHES = ("on_hit", "on_miss", "on_fail", "on_success", "effects", "then", "else")
 _METADATA = {"type", "evidence", "origin", "damage_label", "label"}
 _SCOPES = {"self", "target", "ally", "attacker", "enemies_in_area", "creatures_in_area"}
@@ -54,14 +65,40 @@ def _read_bytes(path: Path) -> bytes | None:
         return None
 
 
+def _literal_table(tree: ast.Module, name: str, path: str) -> dict[str, Any]:
+    """String keys of one ``NAME: dict = {...}`` literal, with source evidence per key."""
+    table: dict[str, Any] = {}
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else ([node.target] if isinstance(node, ast.AnnAssign) else [])
+        if not any(isinstance(t, ast.Name) and t.id == name for t in targets):
+            continue
+        if not isinstance(node.value, ast.Dict):
+            continue
+        for key, value in zip(node.value.keys, node.value.values):
+            if isinstance(key, ast.Constant) and isinstance(key.value, str):
+                table[key.value] = {
+                    "handler": value.id if isinstance(value, ast.Name) else ast.unparse(value),
+                    "evidence": f"{path}:{key.lineno}",
+                }
+    return table
+
+
 @lru_cache(maxsize=8)
 def _source_index(snapshot: tuple[tuple[str, bytes | None], ...]) -> dict[str, Any]:
-    """Cache the parsed index by exact captured source contents."""
+    """Cache the parsed index by exact captured source contents.
+
+    The two dispatch registries parse independently: ``blocks_unreadable`` or
+    ``effects_unreadable`` says which table this snapshot could not read, while
+    ``source_errors`` covers the auxiliary sources. ``errors`` keeps the combined
+    messages for existing readers.
+    """
     blobs = dict(snapshot)
-    result: dict[str, Any] = {"blocks": {}, "functions": {}, "rules": {}, "errors": []}
+    result: dict[str, Any] = {"blocks": {}, "effects": {}, "functions": {}, "rules": {},
+                              "errors": [], "source_errors": [],
+                              "blocks_unreadable": False, "effects_unreadable": False}
     for path, content in snapshot:
-        if content is None:
-            result["errors"].append(f"Cannot inspect source {path} (unavailable).")
+        if content is None and path not in (_EXECUTOR, _EFFECT_KINDS):
+            result["source_errors"].append(f"Cannot inspect source {path} (unavailable).")
     try:
         if blobs[_EXECUTOR] is None:
             raise OSError("Executor source is unavailable")
@@ -69,24 +106,30 @@ def _source_index(snapshot: tuple[tuple[str, bytes | None], ...]) -> dict[str, A
         for node in tree.body:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 result["functions"][node.name] = f"{_EXECUTOR}:{node.lineno}"
-            if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "BLOCKS":
-                if not isinstance(node.value, ast.Dict):
-                    continue
-                for key, value in zip(node.value.keys, node.value.values):
-                    if isinstance(key, ast.Constant) and isinstance(key.value, str):
-                        result["blocks"][key.value] = {
-                            "handler": value.id if isinstance(value, ast.Name) else ast.unparse(value),
-                            "evidence": f"{_EXECUTOR}:{key.lineno}",
-                        }
+        result["blocks"] = _literal_table(tree, "BLOCKS", _EXECUTOR)
         if not result["blocks"]:
+            result["blocks_unreadable"] = True
             result["errors"].append("No literal BLOCKS mapping was found in the executor source.")
     except (OSError, UnicodeError, SyntaxError) as exc:
+        result["blocks_unreadable"] = True
         result["errors"].append(f"Cannot inspect executor source ({type(exc).__name__}).")
+    try:
+        if blobs[_EFFECT_KINDS] is None:
+            raise OSError("Effect kinds source is unavailable")
+        result["effects"] = _literal_table(ast.parse(blobs[_EFFECT_KINDS].decode("utf-8")), "EFFECTS", _EFFECT_KINDS)
+        if not result["effects"]:
+            result["effects_unreadable"] = True
+            result["errors"].append("No literal EFFECTS mapping was found in the effect kinds source.")
+    except (OSError, UnicodeError, SyntaxError) as exc:
+        result["effects_unreadable"] = True
+        result["errors"].append(f"Cannot inspect effect kinds registry ({type(exc).__name__}).")
+    result["errors"] = [*result["source_errors"], *result["errors"]]
     try:
         rules = json.loads(blobs[_RULES]) if blobs[_RULES] is not None else None
         if isinstance(rules, dict):
             result["rules"] = rules
     except (ValueError, UnicodeError):
+        result["source_errors"].append("Cannot inspect condition rules.")
         result["errors"].append("Cannot inspect condition rules.")
     return result
 
@@ -272,18 +315,8 @@ def _fields_problem(effect: dict[str, Any], allowed: set[str]) -> str | None:
     return "Unsupported or unconsumed effect field(s): " + ", ".join(sorted(extras)) if extras else None
 
 
-def _plugin_refs(plugin_index: Any, kind: str) -> list[str]:
-    effects = (plugin_index.get("effects", {}) if isinstance(plugin_index, dict)
-               else getattr(plugin_index, "effects", {})) or {}
-    rows = effects.get(kind, []) if isinstance(effects, dict) else []
-    if isinstance(rows, dict):
-        rows = [rows]
-    return sorted({ref for row in rows if isinstance(row, dict)
-                   for ref in row.get("evidence", []) if isinstance(ref, str)})
-
-
 def analyze_effects(effects: Any, *, repo_root: Path, route: str = "action",
-                    mechanic: dict[str, Any] | None = None, plugin_index: Any = None) -> dict[str, Any]:
+                    mechanic: dict[str, Any] | None = None) -> dict[str, Any]:
     """Report exact effect paths without importing or running the combat system.
 
     STRUCTURAL records certify delivery syntax, not a state-changing effect.
@@ -300,8 +333,24 @@ def analyze_effects(effects: Any, *, repo_root: Path, route: str = "action",
     def refs(*names: str) -> list[str]:
         return list(dict.fromkeys(source["functions"].get(n, f"{_EXECUTOR}:1") for n in names))
 
-    def emit(path: str, kind: str, status: str, reason: str, evidence: list[str], code: str | None = None) -> None:
-        record = {"path": path, "kind": kind, "status": status, "reason": reason, "evidence": evidence}
+    def emit(path: str, kind: str, status: str, reason: str, evidence: list[str], code: str | None = None,
+             effect: Any = None) -> None:
+        # Executor order is first-match: BLOCKS, then EFFECTS, then the dice seam.
+        if source["blocks_unreadable"]:
+            registration, registry = "UNREADABLE", None
+        elif kind in source["blocks"]:
+            registration = "REGISTERED-UNPROVED" if code == "unreviewed_core_form" else "REGISTERED"
+            registry = "typed_executor.BLOCKS"
+        elif source["effects_unreadable"]:
+            registration, registry = "UNREADABLE", None
+        elif kind in source["effects"]:
+            registration, registry = "REGISTERED-UNPROVED", "effect_kinds.EFFECTS"
+        elif isinstance(effect, dict) and effect.get("dice_delivery") in _DICE_DELIVERIES:
+            registration, registry = "REGISTERED-UNPROVED", "typed_executor.dice_delivery"
+        else:
+            registration, registry = "NOT FOUND", None
+        record = {"path": path, "kind": kind, "status": status, "reason": reason, "evidence": evidence,
+                  "registration": registration, "registry": registry}
         records.append(record)
         if status in {"UNKNOWN", "MANUAL"}:
             issues.append({"code": code or f"effect_{status.lower()}", **record})
@@ -309,21 +358,27 @@ def analyze_effects(effects: Any, *, repo_root: Path, route: str = "action",
     def decide(effect: dict[str, Any], parent: dict[str, Any] | None, branch: str) -> tuple[str, str, list[str], str]:
         kind = str(effect.get("type") or "<missing>")
         block = source["blocks"].get(kind)
-        registered_refs = _plugin_refs(plugin_index, kind)
-        evidence = ([block["evidence"]] if block else registered_refs) or refs("_run_effects_in_chain")
-        if source["errors"]:
-            return "UNKNOWN", "; ".join(source["errors"]), evidence, "executor_source_unavailable"
+        effect_block = source["effects"].get(kind)
+        evidence = [block["evidence"]] if block else refs("_run_effects_in_chain")
+        if source["blocks_unreadable"]:
+            return "UNKNOWN", "The BLOCKS registry in typed_executor.py cannot be parsed, so first-match dispatch cannot be resolved.", evidence, "registry_unreadable"
+        if source["source_errors"]:
+            return "UNKNOWN", "; ".join(source["source_errors"]), evidence, "executor_source_unavailable"
         if effect.get("deferred"):
             return ("UNKNOWN", "Deferred effects need an admitted registration/watch or compiler rewrite; ordinary dispatch skips them.",
                     refs("_run_effects_in_chain", "_register_on_hit", "_register_watch"), "deferred_route_unproven")
-        if kind == "rider" and not block and not registered_refs:
+        if block is None and effect_block is not None:
+            return "UNKNOWN", "Registered in effect_kinds.EFFECTS, which the executor resolves after BLOCKS; registration alone proves no audited parameter form.", [effect_block["evidence"]], "registered_unproved"
+        if kind == "rider" and not block and not source["effects_unreadable"]:
             return "MANUAL", "An explicit rider is narrated through the fallback, not resolved mechanically.", refs("block_rider", "_run_effects_in_chain"), "explicit_rider"
         if kind in _CONTEXT_ONLY:
-            return "UNKNOWN", "This kind requires a specific reaction/checkpoint or extension reader; its registration alone is not execution proof.", evidence, "context_only_effect"
+            return "UNKNOWN", "This kind requires a specific reaction/checkpoint or engine reader; its registration alone is not execution proof.", evidence, "context_only_effect"
         if not block:
-            reason = ("An extension registers this kind, but its parameter semantics and admitting route are unproved."
-                      if registered_refs else "No core handler proves this kind; an unregistered kind falls back to a GM rider.")
-            return "UNKNOWN", reason, evidence, "extension_or_unknown_kind"
+            if source["effects_unreadable"]:
+                return "UNKNOWN", "The EFFECTS registry in effect_kinds.py cannot be parsed, so this kind cannot be told from a registered engine kind.", evidence, "registry_unreadable"
+            if effect.get("dice_delivery") in _DICE_DELIVERIES:
+                return "UNKNOWN", "No registry lists this kind; the executor's dice-delivery seam would resolve its dice, which this audit does not prove.", refs("block_dice_delivery", "_run_effects_in_chain"), "dice_delivery_unproved"
+            return "UNKNOWN", "No core handler in the native executor proves this kind; an unhandled kind falls back to a GM rider.", evidence, "unknown_kind"
         handler = block["handler"]
         if kind in _EXPECTED_HANDLERS and handler != _EXPECTED_HANDLERS[kind]:
             return "UNKNOWN", "The current BLOCKS binding differs from the expected core handler.", evidence, "handler_binding_changed"
@@ -472,7 +527,7 @@ def analyze_effects(effects: Any, *, repo_root: Path, route: str = "action",
             here = f"{path}[{i}]"
             if not isinstance(effect, dict):
                 unproved = blocked or ("The source is unavailable; fallback behavior is unproved."
-                                       if source["errors"] else None)
+                                       if source["blocks_unreadable"] or source["source_errors"] else None)
                 emit(here, "<non_object>", "MANUAL" if not unproved else "UNKNOWN",
                      "Non-object effects become GM narration." if not unproved else unproved,
                      refs("_run_effects_in_chain"), "non_object_effect")
@@ -482,7 +537,7 @@ def analyze_effects(effects: Any, *, repo_root: Path, route: str = "action",
                 status, reason, evidence, code = "UNKNOWN", blocked, refs("_run_effects_in_chain"), "parent_route_unproven"
             else:
                 status, reason, evidence, code = decide(effect, parent, branch)
-            emit(here, kind, status, reason, evidence, code)
+            emit(here, kind, status, reason, evidence, code, effect)
             allowed = {"save": {"on_fail", "on_success"}, "attack": {"on_hit", "on_miss"},
                        "if_marked": {"effects"}, "if_not_marked": {"effects"}}.get(kind, set())
             for key in _BRANCHES:
@@ -496,7 +551,7 @@ def analyze_effects(effects: Any, *, repo_root: Path, route: str = "action",
                     for j, option in enumerate(options):
                         if isinstance(option, dict):
                             visit(option.get("effects"), f"{here}.options[{j}].effects", effect, "options",
-                                  f"The parent at {here} does not prove this extension menu's option delivery.")
+                                  f"The parent at {here} does not prove this menu's option delivery.")
                 else:
                     emit(f"{here}.options", "<malformed>", "UNKNOWN", "Nested options are not a list.", refs("_run_effects_in_chain"), "malformed_effect_tree")
 

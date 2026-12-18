@@ -5,8 +5,8 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from app.core import CORE_PACK_ID, CORE_PACK_VERSION, Database, FoundryError, sha256_json
-from catalog.service import CatalogService
+from app.core import CORE_PACK_ID, Database, FoundryError, sha256_json
+from catalog.service import CatalogService, current_core_pack
 from contracts.canonical import canonical_record_hash
 
 
@@ -16,7 +16,7 @@ NON_AUTHORITATIVE_CHANNELS = {"administrative", "catalog-defined", "reference-on
 HASH_PATTERN = re.compile(r"^[a-f0-9]{64}$")
 INTENT_RELAXED_SLOTS = {
     "subpath_choice",
-    "sphere_priorities",
+    "aspect_priorities",
     "advancement_skeleton",
     "insight_priorities",
 }
@@ -32,19 +32,19 @@ class CategorySpec:
 
 
 # This is an authority-coverage contract, not a copy of a UI envelope.  In
-# particular, a background Sphere/Talent needs an authoritative relationship
+# particular, a background entry needs an authoritative relationship
 # to a published Background, and a Talent needs an authoritative parent Aspect.
 STAGE1_CATEGORY_SPECS: tuple[CategorySpec, ...] = (
     CategorySpec("path_choice", "Primary Path", ("path",)),
     CategorySpec("subpath_choice", "Subpath or Tradition", ("subpath", "tradition"), (("path",),)),
     CategorySpec("background_choice", "Background", ("background",)),
-    CategorySpec("background_sphere_choice", "Background Aspect", ("background_sphere",), (("background",),)),
-    CategorySpec("background_talent_choice", "Background Talent", ("background_talent",), (("background_sphere",), ("background",))),
+    CategorySpec("background_aspect_choice", "Background Aspect", ("background_aspect",), (("background",),)),
+    CategorySpec("background_talent_choice", "Background Talent", ("background_talent",), (("background_aspect",), ("background",))),
     CategorySpec("origin_insight_choice", "Origin Insight", ("origin_insight",)),
     CategorySpec("method_choice", "Proposed Cultivation Method", ("cultivation_method",)),
     CategorySpec("foundation_choice", "Proposed Foundation Expression", ("foundation_expression", "foundation")),
-    CategorySpec("sphere_priorities", "Additional Aspect Priorities", ("sphere",)),
-    CategorySpec("advancement_skeleton", "Published Talent Priorities", ("talent",), (("sphere",),)),
+    CategorySpec("aspect_priorities", "Additional Aspect Priorities", ("aspect",)),
+    CategorySpec("advancement_skeleton", "Published Talent Priorities", ("talent",), (("aspect",),)),
     CategorySpec("insight_priorities", "Additional Insight Priorities", ("cultivation_insight", "insight")),
     CategorySpec("item_priorities", "Preferred Items and Equipment", ("item", "equipment", "weapon", "armor", "treasure", "treasure_set", "consumable", "growth_treasure")),
     CategorySpec(
@@ -320,11 +320,12 @@ class Stage1CatalogCoverageService:
                WHERE r.selected_authority=1 AND p.lifecycle_state='published'
                ORDER BY r.record_id,r.pack_id,r.pack_version,r.row_id"""
         ).fetchall()
+        current_core = current_core_pack(conn)
         scoped_records = []
         for row in rows:
             record = json.loads(row["data_json"])
             binding = record.get("content_binding", {})
-            if binding.get("pack_id") == CORE_PACK_ID and binding.get("pack_version") != CORE_PACK_VERSION:
+            if current_core is not None and binding.get("pack_id") == CORE_PACK_ID and binding.get("pack_version") != current_core["version"]:
                 # Retain historical core versions for locked saved projects,
                 # but expose only the current core authority in unscoped owner options.
                 continue
@@ -368,7 +369,7 @@ class Stage1CatalogCoverageService:
         validated_reference_indexes = [
             record
             for record in scoped_records
-            if record.get("content_type") == "sphere"
+            if record.get("content_type") == "aspect"
             and self._validated_reference_index(base[_record_key(record)])
         ]
         selectable_by_id: dict[str, list[dict[str, Any]]] = {}
@@ -414,7 +415,7 @@ class Stage1CatalogCoverageService:
                 if spec.slot_id == "subpath_choice" and block_codes == {"PREREQUISITE_NOT_NORMALIZED"}:
                     intent_selectable = parent["status"] != "blocked_missing_authority"
                     intent_limitations.append("Prerequisite text is retained for later Factory validation.")
-                elif spec.slot_id == "sphere_priorities" and self._validated_reference_index(evaluation):
+                elif spec.slot_id == "aspect_priorities" and self._validated_reference_index(evaluation):
                     intent_selectable = True
                     intent_limitations.append("Aspect index selection expresses blueprint preference and does not grant Aspect mechanics.")
                 elif spec.slot_id == "advancement_skeleton" and block_codes == {"PARENT_RELATIONSHIP_AUTHORITY_MISSING"}:

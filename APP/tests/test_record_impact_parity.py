@@ -37,7 +37,7 @@ def sheet():
             "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
             "speed": {"walking_ft": 30}, "primary_resource": {"name": "Qi", "maximum": 30},
             "technique_save_dc": 16, "technique_attack_bonus": 8},
-        "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.water"],
+        "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.water"],
                                "learned_talent_record_ids": ["LASH", "WHIP", "EDGE"]},
     }
 

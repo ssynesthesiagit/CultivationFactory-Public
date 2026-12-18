@@ -1,0 +1,86 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice": {
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "ally",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:60",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "one attack roll, ability check, or saving throw",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:60",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "condition": "auspice_empress",
+     "applies_to": "ally",
+     "expires_on": "CONCENTRATION_END",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:60",
+     "origin": "a2_fate"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "a2_fate_review"
+   },
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One willing creature"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "91323a3b10e06680050b255cf9485089c18ffe8f1562cb922c9da405f43b87c6"
+  }
+ }
+}

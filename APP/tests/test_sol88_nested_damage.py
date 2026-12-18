@@ -11,7 +11,7 @@ import pytest
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from combat.ext import life_state
+from combat import life_state
 from tests.h1_support import ROOT, sheet, duel, ME, FOE
 
 SOURCE, TARGET, ALLY = (f"actor:factory.sol88-{name}" for name in ("source", "target", "ally"))
@@ -83,7 +83,7 @@ def test_periodic_plugin_damage_applies_life_consequences_and_survives_table_rel
 
 
 def test_periodic_plugin_damage_already_runs_native_concentration_save():
-    from combat.ext import afflictions
+    from combat import condition_text as afflictions
 
     engine = duel(["TAL_BERSERKER_DEATHLESS"], seed="SOL88-CONCENTRATION")
     target = engine.state.actors[ME]

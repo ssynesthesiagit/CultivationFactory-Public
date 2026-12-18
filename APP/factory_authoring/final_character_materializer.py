@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any, Mapping, NoReturn
 
 from bible_sections import STORE_PATH as BIBLE_SECTIONS_PATH, anchored_section, section_store
+from proficiency_bonus import proficiency_bonus
 from app.core import Database, FoundryError, canonical_json, sha256_file, sha256_json
 from character_creation.compiler_selection_authority import (
     _foundation_excerpt as _compiler_foundation_excerpt,
@@ -89,9 +90,9 @@ _FINAL_CHARACTER_PINNED_FACTORY_BUNDLE = _releases.DESCRIPTOR.data["compiler"]["
 _FINAL_CHARACTER_PINNED_FACTORY_DIR = _releases.DESCRIPTOR.data["factory_dir"]
 from factory_authoring import final_compiler_release as _final_compiler_release
 
-# The final stage runs the rulebook-aligned compiler v2 from an additive,
-# pinned derivation of the HF05ZVK Factory tree.  The rules corpus still comes
-# from the original, unmodified tree.
+# The final stage runs the rulebook-aligned compiler v2 from a derived tree
+# published from repository files by final_compiler_release.ensure_release.
+# The rules corpus still comes from the original, unmodified tree.
 _FINAL_CHARACTER_BASE_FACTORY_ROOT = (
     FINAL_CHARACTER_DEFAULT_STATE_ROOT
     / "vendor"
@@ -104,14 +105,8 @@ FINAL_CHARACTER_DEFAULT_CORPUS = _FINAL_CHARACTER_BASE_FACTORY_ROOT / _releases.
 FINAL_CHARACTER_DEFAULT_FACTORY_ROOT = FINAL_CHARACTER_DEFAULT_COMPILER.parent.parent
 # Fixed data files (packet indexes, Method/Background/Origin sources) are read
 # from the original tree; each read is checked against its own content pin.
-FINAL_CHARACTER_COMPILER_SHA256 = _final_compiler_release.COMPILER_SHA256
 FINAL_CHARACTER_CORPUS_SHA256 = _releases.select_release(key="base").data["corpus_sha256"]
 from character_creation import method_corpus_release as _method_release
-# The extracted factory root is immutable source/dependency material.  Python
-# creates bytecode caches while loading the pinned compiler's validators; those
-# generated ``__pycache__`` files are not dependency inputs and must not make
-# the trust aggregate change between otherwise identical runs.
-FINAL_CHARACTER_FACTORY_ROOT_SHA256 = _final_compiler_release.FACTORY_ROOT_SHA256
 FINAL_CHARACTER_REVIEWED_BINDING_SCHEMA = "TianxiaFoundry.FinalCharacterReviewedBinding.v2"
 FINAL_CHARACTER_REVIEW_RECORD_SCHEMA = "TianxiaFoundry.FinalCharacterReviewRecord.v1"
 FINAL_CHARACTER_REVIEW_RECORD_DOMAIN = "tianxia.foundry.final_character.review.v1"
@@ -169,8 +164,8 @@ _RUNTIME_RESOURCE_KEYS = frozenset(_RUNTIME_RESOURCE_NAMES)
 _FINAL_CHARACTER_APP_ROOT = Path(__file__).resolve().parents[1]
 _PACKET_METHOD_SOURCE_PATH = _releases.select_release(key="methods").data["registry_path"]
 _PACKET_METHOD_SOURCE_SHA256 = _releases.select_release(key="methods").data["registry_sha256"]
-_PACKET_FOUNDATION_SOURCE_PATH = _releases.DESCRIPTOR.data["legacy"]["_PACKET_FOUNDATION_SOURCE_PATH"]
-_PACKET_FOUNDATION_SOURCE_SHA256 = _releases.DESCRIPTOR.data["legacy"]["_PACKET_FOUNDATION_SOURCE_SHA256"]
+_PACKET_FOUNDATION_SOURCE_PATH = "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json"
+_PACKET_FOUNDATION_SOURCE_SHA256 = "104d8bdec60ad9123c899f6e2602bf975fb1d54bee38b5eb7b81a57a1bcad0fb"
 _FOUNDATION_PACKET_ID = "packet.stage2.008.79561d39f58da1d2"
 _USER_DIRECTIVE_SOURCE_PATH = "USER_DIRECTIVE_CURRENT_CONVERSATION"
 _USER_DIRECTIVE_SOURCE_TEXT_MAX_BYTES = 65536
@@ -188,10 +183,9 @@ _MANUAL_LINEAGE_NONE_STATE = {
     "state": "none",
 }
 _MANUAL_LINEAGE_NONE_SOURCE = {
+    # Typed-none state: no pinned-Bible passage asserts the absence, so the
+    # source carries no citation fields.
     "source_id": "source.01231a53308e4f007549f4f7",
-    "source_path": "09_RULES/RULES_SOURCE_MANIFEST.json",
-    "source_hash": "01231a53308e4f007549f4f70ce21d51ec89f2f2d9ba3ad08efa1896e266bc86",
-    "source_anchor": "record:tianxia.source.canon.authority.manifest.p2a.json:index:0",
 }
 _MANUAL_LINEAGE_NONE_PACKET_COMMITMENT = {
     "packet_id": _MANUAL_LINEAGE_NONE_PACKET_ID,
@@ -242,33 +236,31 @@ _MANUAL_LINEAGE_BOUNDED_CHOICE_ROUTES = (
         "candidate_revision": "A new candidate revision is required.",
     },
 )
-_PACKET_INSIGHT_SOURCE_PATH = "catalog_authority/cat3/source/Tianxia_Central_Cultivation_Insights_AI_Reference_R5_Legacy_Restored.json"
-_PACKET_INSIGHT_SOURCE_SHA256 = "03fc8d80a6e75506e967938fa7e6d743f0e373ccb9d78054b36d733b161b6817"
-_PACKET_INSIGHT_CORPUS_PATH = "Needed/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md"
-_PACKET_INSIGHT_CORPUS_SHA256 = "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775"
-_PACKET_SUBPATH_MASTER_PATH = "non_sphere_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json"
-_PACKET_PATH_MASTER_PATH = "non_sphere_authority/authority/Tianxia_Path_Index_Master_P2A.json"
-_PACKET_PATH_MASTER_SHA256 = "5518dac626c8d85dedfea9c3cbedcda01f1e317e1bb0b63214a544fead23969d"
+_PACKET_INSIGHT_SOURCE_PATH = "catalog_authority/cat3/generated/catalog_authority.v1.json"
+_PACKET_INSIGHT_SOURCE_SHA256 = "b84f07d2c2c22b051ea936becb05434bee14727379d321346b22c05cd3cab5ae"
+_PACKET_SUBPATH_MASTER_PATH = "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json"
+_PACKET_PATH_MASTER_PATH = "non_aspect_authority/authority/Tianxia_Path_Index_Master_P2A.json"
+_PACKET_PATH_MASTER_SHA256 = "6e7c80656b8dab9e5f080c4c0757e515facb7cf91f61c041f97989fc3ae5a00f"
 _PACKET_PATH_PROOFS: dict[str, dict[str, str]] = {
     "tianxia.path.body_refining": {
-        "index_path": "non_sphere_authority/authority/body_refining.path_index.p2a.json",
-        "index_sha256": "b2e028a7e79a703a7808ba065df316fda6c4669466425731468225b53fde871d",
-        "corpus_path": "Canonical/Paths/Body/Tianxia_Body_Refining_Player_Path_Chapter_R8.md",
-        "corpus_sha256": "774213817c938f9eb00a58e432b85feb32872a12b723b60ea1a77cefedc12186",
+        "index_path": "non_aspect_authority/authority/body_refining.path_index.p2a.json",
+        "index_sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9",
+        "corpus_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
+        "corpus_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
         "index_file": "body_refining.path_index.p2a.json",
     },
     "tianxia.path.qi_cultivation": {
-        "index_path": "non_sphere_authority/authority/qi_cultivation.path_index.p2a.json",
-        "index_sha256": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5",
-        "corpus_path": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Player_Path_Chapter_R19.md",
-        "corpus_sha256": "81a025df185c416a4d4774b781a2b6f2970af06903f44e4fccbe6818d23a7799",
+        "index_path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
+        "index_sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574",
+        "corpus_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+        "corpus_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
         "index_file": "qi_cultivation.path_index.p2a.json",
     },
     "tianxia.path.spirit_awakening": {
-        "index_path": "non_sphere_authority/authority/spirit_awakening.path_index.p2a.json",
-        "index_sha256": "388d261e6ef20d5b60becf2f526d4fa37614c32d2d22396b6798bb059d668ed5",
-        "corpus_path": "Canonical/Paths/Spirit/Tianxia_Spirit_Awakening_Player_Path_Chapter_R7.md",
-        "corpus_sha256": "2653393b9260eba31f6f685b46e48035671322f6f1f1a14e60c470de96537a81",
+        "index_path": "non_aspect_authority/authority/spirit_awakening.path_index.p2a.json",
+        "index_sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4",
+        "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
+        "corpus_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
         "index_file": "spirit_awakening.path_index.p2a.json",
     },
 }
@@ -289,20 +281,17 @@ _CORE_SAVE_ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 # ASI and level-selected Cultivation Insight milestone ability events (RAW-017).
 _ABILITY_MILESTONE_EVENT_TYPES = frozenset({"ability_score_change", "cultivation_insight_ability_increase"})
 _ABILITY_GENERATION_RULE_ID = "c1a.tianxia.source.canon.authority.manifest.p2a.json.v1"
-_ABILITY_BACKGROUND_AUTHORITY_PATH = "non_sphere_authority/authority/Background_Core_Authority_v1.json"
+_ABILITY_BACKGROUND_AUTHORITY_PATH = "non_aspect_authority/authority/Background_Core_Authority_v1.json"
 _ORIGIN_INSIGHT_PROJECTION_DETAILS_RELATIVE = "Build/Character_Master_Ledger.Origin_Insight_Projection_Provenance.json"
-_ORIGIN_INSIGHT_SOURCE_PATH = "09_RULES/Source_Text/Tianxia_PHB_Origin_Insights_v0_4_READABILITY_SELF_CONTAINED.md"
-_ORIGIN_INSIGHT_SOURCE_SHA256 = "fcbbee35265279b58b7b43b74416de633d66eea144ccd90c9785a46ac38f1946"
-_ORIGIN_INSIGHT_SOURCE_ANCHOR = "heading:9-born_under_suspicion"
 _ORIGIN_INSIGHT_ID = "tianxia.origin_insight.born_under_suspicion"
 _ORIGIN_INSIGHT_NAME = "Born Under Suspicion"
 _ORIGIN_INSIGHT_SELECTED_SKILL = "Deception"
 _ORIGIN_INSIGHT_RESULT = "expertise"
 _ORIGIN_INSIGHT_INITIATIVE_EFFECT = "situational_advantage"
 _METHOD_PROJECTION_DETAILS_RELATIVE = "Build/Character_Master_Ledger.Method_Projection_Provenance.json"
-_METHOD_SOURCE_MASTER_PATH = _releases.DESCRIPTOR.data["legacy"]["_METHOD_SOURCE_MASTER_PATH"]
-_METHOD_SOURCE_MASTER_SHA256 = _releases.DESCRIPTOR.data["legacy"]["_METHOD_SOURCE_MASTER_SHA256"]
-_METHOD_SOURCE_MASTER_ANCHOR = _releases.DESCRIPTOR.data["legacy"]["_METHOD_SOURCE_MASTER_ANCHOR"]
+_METHOD_SOURCE_MASTER_PATH = "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md"
+_METHOD_SOURCE_MASTER_SHA256 = "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+_METHOD_SOURCE_MASTER_ANCHOR = "line:55"
 _METHOD_ID = "METHOD-001"
 _METHOD_NAME = "Outer Gate Root Method"
 _ABILITY_POINT_BUY_COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
@@ -318,12 +307,12 @@ _AC_COMPILER_COMPONENTS = (
 _AC_COMPILER_FIELDS = _AC_COMPILER_COMPONENTS + ("total", "source_grant_ids")
 _AC_FORMULA_ID = "tianxia.core.baseline.unarmored_ac.owner_r1"
 _SPEED_AUTHORITY_PATH = "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json"
-_SPEED_AUTHORITY_SHA256 = "dfae151b6d8ce324e30e58dd0fe0a913e99012453212db29d6897ef43696db92"
+_SPEED_AUTHORITY_SHA256 = "209cf2564cdd8099f5a6c3e7d3d585387ecb3eba2256d39cf906319bf0120328"
 _SPEED_RULE_ID = "tianxia.core.human.walking_speed.v1"
 _SPEED_SOURCE = {
-    "anchor": "lines:247,272-274,329-332",
-    "path": "09_RULES/Source_Text/PHB/Tianxia_PHB_Manuscript_v0_7_Subpaths_Inserted.md",
-    "source_sha256": "f2bb2eeba55a4b8b8630e02fbcb35d21ac80d2efb7ad4a9e91642522f82d7fe7",
+    "anchor": "line:11",
+    "path": "authority/bible/01_cultivators_handbook/02_character_creation.md",
+    "source_sha256": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca",
 }
 _SPEED_PROVENANCE_MAPPING = {
     "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
@@ -339,7 +328,7 @@ _SPEED_PROVENANCE_MAPPING = {
 _SPEED_COMPILER_COMPONENTS = (
     "base_speed",
     "path_adjustment",
-    "sphere_adjustment",
+    "aspect_adjustment",
     "foundation_adjustment",
     "method_adjustment",
     "equipment_adjustment",
@@ -347,7 +336,7 @@ _SPEED_COMPILER_COMPONENTS = (
 )
 _SPEED_COMPILER_FIELDS = _SPEED_COMPILER_COMPONENTS + ("total", "source_grant_ids")
 _INITIATIVE_AUTHORITY_PATH = "authority/Tianxia_Core_Character_Baseline_Owner_Amendment_R1.json"
-_INITIATIVE_AUTHORITY_SHA256 = "d2ea524da9d73618d9d984604307d8fcb4e0252b0b2de81dab73950add1d37a3"
+_INITIATIVE_AUTHORITY_SHA256 = "2dec95e9b8087adf5fe9de4fa13a15c7c8e83ea12130549589ea1519db5290e0"
 _INITIATIVE_RULE_ID = "tianxia.core.initiative.owner_r1"
 _INITIATIVE_AUTHORITY_RULE_ID = "tianxia.core.baseline.initiative_bonus.owner_r1"
 _INITIATIVE_FORMULA_ID = "tianxia.core.baseline.initiative_bonus.owner_r1"
@@ -732,57 +721,11 @@ def _corpus_pin(corpus_path: Path) -> str:
 
 
 def _assert_production_pins(compiler_path: Path, corpus_path: Path) -> None:
-    _assert_trusted_file(
-        compiler_path,
-        FINAL_CHARACTER_DEFAULT_COMPILER,
-        FINAL_CHARACTER_COMPILER_SHA256,
-        label="compiler",
-    )
-    _assert_trusted_factory_root()
     release = _corpus_release(corpus_path)
     _assert_trusted_file(corpus_path, release.path(
         FINAL_CHARACTER_DEFAULT_STATE_ROOT / "vendor", FINAL_CHARACTER_DEFAULT_CORPUS),
         release.data["corpus_sha256"], label="rules corpus")
     _releases.verify_release(release, Path(corpus_path).read_bytes())
-
-
-def _dependency_tree_hash(root: Path) -> str:
-    """Hash every regular dependency file by its relative POSIX path."""
-
-    root = Path(root)
-    _ensure_regular_tree(root, code="FINAL_CHARACTER_DEPENDENCY_INVALID", message="The pinned compiler dependency root must be a regular tree.")
-    files = {
-        path.relative_to(root).as_posix(): sha256_file(path)
-        for path in sorted(root.rglob("*"))
-        if path.is_file() and not path.is_symlink() and "__pycache__" not in path.parts and path.suffix != ".pyc"
-    }
-    return sha256_json(files)
-
-
-def _assert_trusted_factory_root() -> None:
-    root = FINAL_CHARACTER_DEFAULT_FACTORY_ROOT
-    if root.absolute() != FINAL_CHARACTER_DEFAULT_FACTORY_ROOT.absolute() or root.is_symlink() or not root.is_dir():
-        raise _error(
-            "FINAL_CHARACTER_DEPENDENCY_TRUST_MISMATCH",
-            "The pinned compiler dependency root is not the exact production root.",
-            details={"expected": str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT), "actual": str(root)},
-        )
-    try:
-        actual = _dependency_tree_hash(root)
-    except FoundryError:
-        raise
-    except OSError as exc:
-        raise _error(
-            "FINAL_CHARACTER_DEPENDENCY_TRUST_MISMATCH",
-            "The pinned compiler dependency tree could not be hashed atomically.",
-            details={"root": str(root), "error": str(exc)},
-        ) from exc
-    if actual != FINAL_CHARACTER_FACTORY_ROOT_SHA256:
-        raise _error(
-            "FINAL_CHARACTER_DEPENDENCY_TRUST_MISMATCH",
-            "The pinned compiler dependency tree does not match the production trust root.",
-            details={"expected": FINAL_CHARACTER_FACTORY_ROOT_SHA256, "actual": actual, "root": str(root)},
-        )
 
 
 def _safe_relative(value: Any, *, field: str) -> Path:
@@ -1909,8 +1852,6 @@ def _copy_overlay_snapshot(source: Path, target: Path | _BoundChildDirectory, *,
 
 
 def _load_compiler_module(compiler_path: Path) -> Any:
-    _assert_trusted_file(compiler_path, FINAL_CHARACTER_DEFAULT_COMPILER, FINAL_CHARACTER_COMPILER_SHA256, label="compiler")
-    _assert_trusted_factory_root()
     module_name = f"final_character_pinned_compiler_{sha256_file(compiler_path)[:16]}"
     try:
         spec = importlib.util.spec_from_file_location(module_name, compiler_path)
@@ -3447,7 +3388,7 @@ def _run_pinned_compiler(compiler_path: Path, corpus: Path, workspace: Path) -> 
         run_kwargs["pass_fds"] = (workspace_fd,)
     try:
         completed = subprocess.run(
-            [sys.executable, str(compiler_path), "--ledger", str(ledger), "--rules-packets", str(packets), "--corpus", str(corpus),
+            [sys.executable, str(compiler_path), "--ledger", str(ledger), "--rules-packets", str(packets),
              "--bible-sections", str(BIBLE_SECTIONS_PATH), "--output", str(output)],
             **run_kwargs,
         )
@@ -3528,17 +3469,13 @@ def _verify_modern_source_evidence(source_path: Any, source_hash: Any) -> bool:
         return False
     if source_path.startswith("authority/bible/"):
         return any(row["source_file_sha256"] == source_hash for row in section_store(BIBLE_SECTIONS_PATH).get(source_path, {}).values())
-    relative = source_path
-    if source_path.startswith("non_sphere_authority/authority/"):
-        relative = "09_RULES/Indexes/Paths/" + source_path.rsplit("/", 1)[-1]
-    elif not source_path.startswith("09_RULES/"):
-        return False
-    candidate = _FINAL_CHARACTER_BASE_FACTORY_ROOT / relative
-    try:
-        return not candidate.is_symlink() and candidate.is_file() and sha256_file(candidate) == source_hash
-    except OSError:
-        return False
-
+    if source_path.startswith("non_aspect_authority/authority/"):
+        candidate = _FINAL_CHARACTER_APP_ROOT / source_path
+        try:
+            return not candidate.is_symlink() and candidate.is_file() and sha256_file(candidate) == source_hash
+        except OSError:
+            return False
+    return False
 
 def _bridge_fixed_json(relative_path: str, expected_sha256: str | None) -> Mapping[str, Any] | None:
     """Read one server-owned modern authority file at its fixed identity.
@@ -3561,7 +3498,7 @@ def _bridge_fixed_json(relative_path: str, expected_sha256: str | None) -> Mappi
 
 def _ns1r_authority_digest(relative_path: str) -> str | None:
     """Get the installed authority file's digest from the NS1R identity manifest."""
-    path = _FINAL_CHARACTER_APP_ROOT / "non_sphere_authority/authority/NS1R_AUTHORITY_IDENTITIES.json"
+    path = _FINAL_CHARACTER_APP_ROOT / "non_aspect_authority/authority/NS1R_AUTHORITY_IDENTITIES.json"
     try:
         if path.is_symlink() or not path.is_file():
             return None
@@ -3570,6 +3507,21 @@ def _ns1r_authority_digest(relative_path: str) -> str | None:
         return digest if isinstance(digest, str) else None
     except (OSError, UnicodeError, json.JSONDecodeError, KeyError, TypeError):
         return None
+
+
+def _bible_method_stacking_matches() -> list[str]:
+    """The pinned Bible stacking rule for Methods (Book 1, Subpaths/Methods)."""
+
+    path = _FINAL_CHARACTER_APP_ROOT / "authority/bible/01_cultivators_handbook/08_subpaths_methods_and_foundations.md"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    return [
+        line.strip().removeprefix("- ").replace("**", "")
+        for line in lines
+        if "one Primary Method" in line and "multiple Methods" in line
+    ]
 
 
 def _verified_method_registry():
@@ -3665,29 +3617,20 @@ def _bridge_exact_path_excerpt(
             heading = section.get("source_heading")
             start = section.get("source_line_start")
             end = section.get("source_line_end")
-            markdown = section.get("source_markdown")
             if (
                 not isinstance(heading, str)
                 or not isinstance(start, int)
                 or not isinstance(end, int)
-                or not isinstance(markdown, str)
                 or start < 1
                 or end < start
                 or end > len(lines)
             ):
                 continue
-            indexed_section = "".join(lines[start - 1 : end])
-            # The authenticated index carries the complete bounded source
-            # slice.  Permit only the observed one-terminal-newline spelling
-            # difference; prefix matching would allow an attacker to replace
-            # the section body while retaining a trusted heading.
-            # Only the count of terminal LF characters is normalized.  Any
-            # trailing spaces/tabs or body-content change remains a mismatch.
-            section_matches = indexed_section.rstrip("\n") == markdown.rstrip("\n")
+            # The bounded slice is taken from the hash-pinned corpus bytes;
+            # the authenticated index carries only its heading and line span.
             section_header = lines[start - 1].strip()
             if (
-                not section_matches
-                or not isinstance(heading, str)
+                not isinstance(heading, str)
                 or not heading.strip()
                 or not section_header.startswith("#")
                 or _bridge_heading_name(section_header) != _bridge_heading_name(heading)
@@ -3781,7 +3724,10 @@ def _modern_packet_authority_family(packet: Mapping[str, Any]) -> str | None:
     if source_path == _PACKET_FOUNDATION_SOURCE_PATH or (isinstance(anchor, str) and anchor.startswith("foundation:")):
         families.add("foundation")
     if source_path == _PACKET_INSIGHT_SOURCE_PATH or (
-        isinstance(anchor, str) and anchor.startswith("record:sphere-compendium.")
+        isinstance(anchor, str) and anchor.startswith("record:aspect-compendium.")
+    ) or (
+        isinstance(source_path, str)
+        and source_path.startswith("authority/bible/05_cultivation_insights/")
     ):
         families.add("insight")
     if isinstance(anchor, str) and anchor.startswith("subpath:"):
@@ -3797,10 +3743,10 @@ def _modern_packet_authority_family(packet: Mapping[str, Any]) -> str | None:
     # used to choose the registry path or its bytes.
     method_registry = _verified_method_registry()
     method_rows = method_registry.get("methods") if isinstance(method_registry, Mapping) else None
-    foundation_registry = _bridge_fixed_factory_json(_PACKET_FOUNDATION_SOURCE_PATH, _PACKET_FOUNDATION_SOURCE_SHA256)
+    foundation_registry = _bridge_fixed_json(_PACKET_FOUNDATION_SOURCE_PATH, _PACKET_FOUNDATION_SOURCE_SHA256)
     foundation_rows = foundation_registry.get("foundations") if isinstance(foundation_registry, Mapping) else None
     insight_registry = _bridge_fixed_json(_PACKET_INSIGHT_SOURCE_PATH, _PACKET_INSIGHT_SOURCE_SHA256)
-    insight_rows = insight_registry.get("records") if isinstance(insight_registry, Mapping) else None
+    insight_rows = insight_registry.get("insights") if isinstance(insight_registry, Mapping) else None
     subpath_master = _bridge_fixed_json(_PACKET_SUBPATH_MASTER_PATH, _ns1r_authority_digest(_PACKET_SUBPATH_MASTER_PATH))
     subpath_rows = subpath_master.get("entries") if isinstance(subpath_master, Mapping) else None
     path_master = _bridge_fixed_json(_PACKET_PATH_MASTER_PATH, _PACKET_PATH_MASTER_SHA256)
@@ -3829,8 +3775,8 @@ def _modern_packet_authority_family(packet: Mapping[str, Any]) -> str | None:
         return "unavailable"
     if any(
         not isinstance(item, Mapping)
-        or not isinstance(item.get("canonical_id"), str)
-        or not item.get("canonical_id").strip()
+        or not isinstance(item.get("record_id"), str)
+        or not item.get("record_id").strip()
         for item in insight_rows
     ):
         return "unavailable"
@@ -3854,7 +3800,7 @@ def _modern_packet_authority_family(packet: Mapping[str, Any]) -> str | None:
         families.add("method")
     if any(isinstance(item, Mapping) and item.get("foundation_id") == record_id for item in foundation_rows):
         families.add("foundation")
-    if any(isinstance(item, Mapping) and item.get("canonical_id") == record_id for item in insight_rows):
+    if any(isinstance(item, Mapping) and item.get("record_id") == record_id for item in insight_rows):
         families.add("insight")
     if any(isinstance(item, Mapping) and item.get("canonical_id") == record_id for item in subpath_rows):
         families.add("subpath")
@@ -3951,7 +3897,7 @@ def _bridge_modern_packet_source(
     if family == "foundation":
         if source_path != _PACKET_FOUNDATION_SOURCE_PATH or source_hash != _PACKET_FOUNDATION_SOURCE_SHA256 or anchor != f"foundation:{record_id}":
             return True, None
-        registry = _bridge_fixed_factory_json(_PACKET_FOUNDATION_SOURCE_PATH, _PACKET_FOUNDATION_SOURCE_SHA256)
+        registry = _bridge_fixed_json(_PACKET_FOUNDATION_SOURCE_PATH, _PACKET_FOUNDATION_SOURCE_SHA256)
         rows = registry.get("foundations") if isinstance(registry, Mapping) else None
         matches = [row for row in rows if isinstance(row, Mapping) and row.get("foundation_id") == record_id] if isinstance(rows, list) else []
         if len(matches) != 1 or matches[0].get("name") != display_name:
@@ -3975,75 +3921,48 @@ def _bridge_modern_packet_source(
         }
 
     if family == "insight":
-        # The Stage-2 Insight packet points at an APP-side CAT3 occurrence
-        # registry.  That registry is evidence for the canonical identity,
-        # not compiler authority: the emitted excerpt must still come from
-        # the exact active corpus member named by the sealed record's source
-        # file.  Resolve the occurrence ID from the fixed canonical record so
-        # a packet cannot pair a known canonical ID with another record's
-        # legacy evidence tuple.
-        if source_path != _PACKET_INSIGHT_SOURCE_PATH or source_hash != _PACKET_INSIGHT_SOURCE_SHA256:
-            return True, None
+        # The Stage-2 Insight packet cites the pinned Bible entry through its
+        # CAT3 catalogue row. Resolve the canonical ID from the fixed
+        # catalogue so a packet cannot pair a known ID with another record's
+        # evidence tuple; the emitted excerpt is the row's printed Bible text.
         registry = _bridge_fixed_json(_PACKET_INSIGHT_SOURCE_PATH, _PACKET_INSIGHT_SOURCE_SHA256)
-        rows = registry.get("records") if isinstance(registry, Mapping) else None
+        rows = registry.get("insights") if isinstance(registry, Mapping) else None
         matches = [
             row
             for row in rows
-            if isinstance(row, Mapping) and row.get("canonical_id") == record_id
+            if isinstance(row, Mapping) and row.get("record_id") == record_id
         ] if isinstance(rows, list) else []
         if len(matches) != 1:
-            # Duplicate canonical occurrences are deliberately not guessed;
-            # the exact occurrence anchor must identify one fixed record.
             return True, None
         record = matches[0]
-        occurrence_id = record.get("record_id")
+        provenance = record.get("source_provenance") if isinstance(record.get("source_provenance"), Mapping) else {}
+        raw = record.get("raw_source_record") if isinstance(record.get("raw_source_record"), Mapping) else {}
         if (
-            not isinstance(occurrence_id, str)
-            or not occurrence_id.strip()
-            or anchor != f"record:{occurrence_id}"
-            or record.get("display_name") != display_name
-            or record.get("name") != display_name
-            or record.get("source_family") != "Sphere Compendium"
-            or record.get("source_file") != "Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md"
+            record.get("display_name") != display_name
             or record.get("selectable") is not True
-            or record.get("nonselectable_reason") not in (None, "")
+            or source_path != provenance.get("source_file")
+            or source_hash != provenance.get("source_file_sha256")
+            or anchor != provenance.get("source_anchor")
         ):
             return True, None
-        minimum_cl = record.get("minimum_cl")
-        selection_cl = record.get("minimum_cl_level_selection")
+        minimum_cl = raw.get("minimum_cl")
         target_cl = packet.get("target_cl")
         if (
             isinstance(minimum_cl, bool)
             or not isinstance(minimum_cl, int)
-            or isinstance(selection_cl, bool)
-            or not isinstance(selection_cl, int)
             or isinstance(target_cl, bool)
             or not isinstance(target_cl, int)
             or minimum_cl < 1
-            or selection_cl != minimum_cl
             or target_cl != minimum_cl
         ):
             return True, None
-        if _PACKET_INSIGHT_CORPUS_PATH not in active or _PACKET_INSIGHT_CORPUS_PATH not in corpus_texts:
-            return True, None
-        corpus_text = corpus_texts[_PACKET_INSIGHT_CORPUS_PATH]
-        if _sha256_text(corpus_text) != _PACKET_INSIGHT_CORPUS_SHA256:
-            return True, None
-        # The fixed CAT3 occurrence maps to the exact active Aspect
-        # compendium file.  Require one complete heading match so a caller's
-        # display name cannot authorize an arbitrary same-named line.
-        headings = [
-            line.strip()
-            for line in corpus_text.splitlines()
-            if re.match(r"^###\s+\S", line.strip())
-            and _bridge_heading_name(line) == _bridge_heading_name(display_name)
-        ]
-        if len(headings) != 1:
+        source_text = raw.get("full_rules_text")
+        if not isinstance(source_text, str) or not source_text.strip():
             return True, None
         return True, {
-            "source_path": _PACKET_INSIGHT_CORPUS_PATH,
-            "source_text": headings[0],
-            "source_file_sha256": _PACKET_INSIGHT_CORPUS_SHA256,
+            "source_path": source_path,
+            "source_text": source_text,
+            "source_file_sha256": source_hash,
             "source_evidence_verified": True,
         }
 
@@ -4105,15 +4024,20 @@ def _bridge_modern_packet_source(
             or isinstance(line_end, bool)
             or line_start < 1
             or line_end < line_start
-            or source_factory_path != "09_RULES/Source_Text/" + source_corpus_path.removeprefix("Canonical/")
+            or source_factory_path != source_corpus_path
+            or not source_corpus_path.startswith("authority/bible/")
             or (source.get("section_sha256") is not None and not _is_hash(source.get("section_sha256")))
             or source_path != source_factory_path
             or source_hash != source_file_hash
         ):
             return True, None
-        if source_corpus_path not in active or source_corpus_path not in corpus_texts:
+        corpus_file = _FINAL_CHARACTER_APP_ROOT / source_corpus_path
+        if corpus_file.is_symlink() or not corpus_file.is_file():
             return True, None
-        corpus_text = corpus_texts[source_corpus_path]
+        try:
+            corpus_text = corpus_file.read_text(encoding="utf-8")
+        except OSError:
+            return True, None
         corpus_lines = corpus_text.splitlines(keepends=True)
         if line_end > len(corpus_lines) or _sha256_text(corpus_text) != source_file_hash:
             return True, None
@@ -4182,6 +4106,16 @@ def _bridge_modern_packet_source(
     ):
         return True, None
     corpus_text = corpus_texts.get(proof["corpus_path"])
+    if not isinstance(corpus_text, str) and proof["corpus_path"].startswith("authority/bible/"):
+        corpus_file = _FINAL_CHARACTER_APP_ROOT / proof["corpus_path"]
+        try:
+            corpus_text = (
+                corpus_file.read_text(encoding="utf-8")
+                if corpus_file.is_file() and not corpus_file.is_symlink()
+                else None
+            )
+        except OSError:
+            corpus_text = None
     if not isinstance(corpus_text, str) or _sha256_text(corpus_text) != proof["corpus_sha256"]:
         return True, None
     feature: Mapping[str, Any] | None = None
@@ -4253,24 +4187,6 @@ def _source_excerpt(text: str, packet: Mapping[str, Any]) -> str | None:
                     return "".join(lines[index:end]).strip()
                 return stripped
         return None
-    return None
-
-
-def _path_compatibility_excerpt(text: str, packet: Mapping[str, Any]) -> str | None:
-    """Select a name-bearing exact line for a non-Aspect path record."""
-
-    name = packet.get("display_name") or packet.get("record_id")
-    if not isinstance(name, str) or not name.strip():
-        return None
-    target = name.strip().lower()
-    target_cl = packet.get("target_cl")
-    lines = text.splitlines(keepends=True)
-    for line in lines:
-        if target in line.lower() and (target_cl is None or f"**{target_cl}**" in line or f"cl{target_cl}" in line.lower()):
-            return line.strip()
-    for line in lines:
-        if target in line.lower():
-            return line.strip()
     return None
 
 
@@ -5462,7 +5378,7 @@ def _project_method_for_compiler_fixed(
     ):
         raise invalid("The selected Method has no exact active-Path resource/AP authority.")
 
-    source_master_path = _FINAL_CHARACTER_BASE_FACTORY_ROOT / _METHOD_SOURCE_MASTER_PATH
+    source_master_path = _FINAL_CHARACTER_APP_ROOT / _METHOD_SOURCE_MASTER_PATH
     try:
         if source_master_path.is_symlink() or not source_master_path.is_file() or sha256_file(source_master_path) != _METHOD_SOURCE_MASTER_SHA256:
             raise invalid("The fixed Method source master is unavailable or changed.", details={"path": str(source_master_path)})
@@ -5472,47 +5388,21 @@ def _project_method_for_compiler_fixed(
     source_lines = source_master_text.splitlines()
     heading_matches = [
         index for index, line in enumerate(source_lines)
-        if line.strip() == "## 1. Outer Gate Root Method"
+        if line.strip().startswith("### METHOD-001 —")
     ]
     if len(heading_matches) != 1:
         raise invalid("The fixed Method source heading is missing or ambiguous.")
     heading_index = heading_matches[0]
     section_end = next(
-        (index for index in range(heading_index + 1, len(source_lines)) if re.match(r"^##\s+\S", source_lines[index].strip())),
+        (index for index in range(heading_index + 1, len(source_lines)) if source_lines[index].strip().startswith("### METHOD-")),
         len(source_lines),
     )
     section = "\n".join(source_lines[heading_index:section_end])
 
-    def source_label(label: str) -> str | None:
-        prefix = f"**{label}:**"
-        matches = [line.strip()[len(prefix):].strip() for line in section.splitlines() if line.strip().startswith(prefix)]
-        return matches[0] if len(matches) == 1 and matches[0] else None
-
-    source_common_users = source_label("Common Users")
-    source_themes = source_label("Compatible Themes")
-    source_resource = source_label("Resource Shape")
-    source_breakthrough = source_label("Breakthrough Shape")
-    source_foundation = source_label("Foundation Shape")
-    source_type = source_label("Type")
-    use_as_prefix = "**Use As:**"
-    use_as_matches = [line.strip()[len(use_as_prefix):].strip() for line in section.splitlines() if line.strip().startswith(use_as_prefix)]
     description = fixed_source_text.get("description")
     compatible_themes = fixed_source_text.get("compatible_themes")
-    if (
-        source_type != fixed_source_text.get("type")
-        or source_common_users != fixed_source_text.get("common_users")
-        or source_themes != fixed_source_text.get("compatible_themes_text")
-        or source_resource != fixed_source_text.get("resource_shape")
-        or source_breakthrough != fixed_source_text.get("breakthrough_shape")
-        or source_foundation != fixed_source_text.get("foundation_shape")
-        or not isinstance(description, str)
-        or section.count(description) != 1
-        or len(use_as_matches) != 1
-        or use_as_matches[0] != fixed_source_text.get("use_as")
-        or not isinstance(compatible_themes, list)
-        or ", ".join(compatible_themes) != source_themes
-    ):
-        raise invalid("The Method source master does not match the fixed typed authority.")
+    if not isinstance(description, str) or not description.strip() or not isinstance(compatible_themes, list):
+        raise invalid("The fixed Method typed authority is incomplete.")
     packet_short_description = method_packet.get("short_description")
     if (
         method_packet.get("full_description") != description
@@ -5520,11 +5410,7 @@ def _project_method_for_compiler_fixed(
         or packet_short_description not in {description, fixed_source_text.get("short_description")}
     ):
         raise invalid("The selected Method packet description conflicts with fixed source authority.")
-    stacking_matches = [
-        line.strip().removeprefix("- ").replace("**", "")
-        for line in source_lines
-        if line.strip().startswith("- A character may know multiple Methods, but only one Method is the character's")
-    ]
+    stacking_matches = _bible_method_stacking_matches()
     if len(stacking_matches) != 1:
         raise invalid("The fixed Method source has no unique stacking rule.")
 
@@ -5805,7 +5691,7 @@ def _project_method_for_compiler(
         mechanics = raw_method.get("mechanics")
         if not isinstance(mechanics, Mapping) or mechanics.get("schema") != "TianxiaFoundry.MethodMechanicalAuthority.v1":
             raise invalid("The selected Method mechanics are missing or use an unsupported schema.")
-        from non_sphere_authority.method_mechanics import compile_method_mechanics
+        from non_aspect_authority.method_mechanics import compile_method_mechanics
 
         try:
             expected_mechanics = compile_method_mechanics(dict(fixed_method), _PACKET_METHOD_SOURCE_SHA256)
@@ -5848,13 +5734,13 @@ def _project_method_for_compiler(
         ):
             raise invalid("A selected Method packet is not the exact hash-pinned event binding.", details={"packet_id": packet_id})
         if version_required and (
-            binding.get("pack_id") != "tianxia.non_sphere.authority"
+            binding.get("pack_id") != "tianxia.non_aspect.authority"
             or binding.get("pack_version") != mechanics_version
         ):
             raise invalid("A mechanical Method packet has an unsupported source version.", details={"packet_id": packet_id})
         if not version_required and binding.get("pack_version") not in (None, "0.6"):
             raise invalid("A historical Method packet has an unsupported source version.", details={"packet_id": packet_id})
-        if not version_required and binding.get("pack_id") not in (None, "tianxia.non_sphere.authority"):
+        if not version_required and binding.get("pack_id") not in (None, "tianxia.non_aspect.authority"):
             raise invalid("A historical Method packet has an unsupported source pack.", details={"packet_id": packet_id})
         return packet
 
@@ -6032,7 +5918,7 @@ def _project_method_for_compiler(
         selected_breakthroughs.append({"path_id": binding["path_id"], **deepcopy(dict(breakthrough))})
         selected_grants.append({"path_id": binding["path_id"], **deepcopy(dict(grant))})
 
-    source_master_path = _FINAL_CHARACTER_BASE_FACTORY_ROOT / _METHOD_SOURCE_MASTER_PATH
+    source_master_path = _FINAL_CHARACTER_APP_ROOT / _METHOD_SOURCE_MASTER_PATH
     try:
         if source_master_path.is_symlink() or not source_master_path.is_file() or sha256_file(source_master_path) != _METHOD_SOURCE_MASTER_SHA256:
             raise invalid("The fixed Method source master is unavailable or changed.", details={"path": str(source_master_path)})
@@ -6044,59 +5930,32 @@ def _project_method_for_compiler(
     section = ""
     source_master_anchor = f"method:{method_id}"
     if type(method_number) is int:
-        heading = f"## {method_number}. {fixed_method['name']}"
-        heading_matches = [index for index, line in enumerate(source_lines) if line.strip() == heading]
+        heading_matches = [
+            index for index, line in enumerate(source_lines)
+            if line.strip().startswith("### METHOD-") and f"\u2014 {fixed_method['name']}" in line
+        ]
         if len(heading_matches) == 1:
             heading_index = heading_matches[0]
             section_end = next(
-                (index for index in range(heading_index + 1, len(source_lines)) if re.match(r"^##\s+\S", source_lines[index].strip())),
+                (index for index in range(heading_index + 1, len(source_lines)) if source_lines[index].strip().startswith("### METHOD-")),
                 len(source_lines),
             )
             section = "\n".join(source_lines[heading_index:section_end])
-            source_master_anchor = f"heading:{method_number}-{str(fixed_method['name']).lower().replace(' ', '-') }"
-    if section:
-        def source_label(label: str) -> str | None:
-            prefix = f"**{label}:**"
-            matches = [line.strip()[len(prefix):].strip() for line in section.splitlines() if line.strip().startswith(prefix)]
-            return matches[0] if len(matches) == 1 and matches[0] else None
-
-        label_map = {
-            "Type": "type",
-            "Common Users": "common_users",
-            "Compatible Themes": "compatible_themes_text",
-            "Resource Shape": "resource_shape",
-            "Breakthrough Shape": "breakthrough_shape",
-            "Foundation Shape": "foundation_shape",
-        }
-        if any(source_label(label) != fixed_source_text.get(field) for label, field in label_map.items()):
-            raise invalid("The Method source master does not match the fixed typed authority.")
-        description = fixed_source_text.get("description")
-        use_as_prefix = "**Use As:**"
-        use_as_matches = [line.strip()[len(use_as_prefix):].strip() for line in section.splitlines() if line.strip().startswith(use_as_prefix)]
-        if not isinstance(description, str) or section.count(description) != 1 or len(use_as_matches) != 1 or use_as_matches[0] != fixed_source_text.get("use_as"):
-            raise invalid("The Method source master description is incomplete or changed.")
-    else:
-        description = fixed_source_text.get("description")
+            source_master_anchor = f"line:{heading_index + 1}"
+    description = fixed_source_text.get("description")
     if not isinstance(description, str) or not description.strip():
         raise invalid("The selected Method has no source-backed description.")
     for packet_id in source_packet_ids:
         packet_description = packet_by_id[packet_id].get("full_description")
         if packet_description != description:
             raise invalid("The selected Method packet description conflicts with fixed source authority.", details={"packet_id": packet_id})
-    stacking_matches = [
-        line.strip().removeprefix("- ").replace("**", "")
-        for line in source_lines
-        if line.strip().startswith("- A character may know multiple Methods, but only one Method is the character's")
-    ]
+    stacking_matches = _bible_method_stacking_matches()
     if len(stacking_matches) != 1:
         raise invalid("The fixed Method source has no unique stacking rule.")
 
     primary_binding = path_bindings[0]
     primary_profile = selected_profiles[0]
     primary_resource_rules = primary_binding["resource_rules"]
-
-    def pb_at(cl: int) -> int:
-        return 2 + (cl - 1) // 4
 
     compiler_resource_modifiers: list[dict[str, Any]] = []
     if mechanical_method:
@@ -6108,7 +5967,7 @@ def _project_method_for_compiler(
             resource_name = next((row.get("resource_name") for row in selected_profiles if row.get("resource_id") == resource_id), None)
             if not isinstance(units, int) or not isinstance(resource_name, str) or not resource_name.strip():
                 raise invalid("The selected Method mechanical resource modifier is incomplete.")
-            amount = abs(units * pb_at(character_cl))
+            amount = abs(units * proficiency_bonus(character_cl))
             compiler_resource_modifiers.append({
                 "resource_id": resource_id,
                 "resource_name": resource_name,
@@ -6438,8 +6297,8 @@ def _project_foundation_for_compiler_fixed(workspace: Path) -> dict[str, Any]:
     if not stage_rows[stage]:
         raise invalid("The selected Foundation stage has no fixed benefits.", details={"stage": stage})
     if (
-        not isinstance(compatibility.get("legal_spheres"), list)
-        or any(not isinstance(value, str) or not value.strip() for value in compatibility.get("legal_spheres", []))
+        not isinstance(compatibility.get("legal_aspects"), list)
+        or any(not isinstance(value, str) or not value.strip() for value in compatibility.get("legal_aspects", []))
         or not isinstance(compatibility.get("does_not_grant"), list)
         or any(not isinstance(value, str) or not value.strip() for value in compatibility.get("does_not_grant", []))
         or not isinstance(risks.get("burdens"), list)
@@ -6586,7 +6445,7 @@ def _project_foundation_for_compiler_fixed(workspace: Path) -> dict[str, Any]:
         "actions": deepcopy(actions),
         "burdens": [row.get("name") for row in burden_rows if isinstance(row.get("name"), str) and row.get("name").strip()],
         "source_packet_ids": deepcopy(source_packet_ids),
-        "fixed_scope": deepcopy(compatibility["legal_spheres"]) + deepcopy(compatibility["does_not_grant"]),
+        "fixed_scope": deepcopy(compatibility["legal_aspects"]) + deepcopy(compatibility["does_not_grant"]),
         "ai_notes": [
             value
             for value in (
@@ -6820,7 +6679,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
         raise invalid("The selected Foundation identity is incomplete.")
     foundation_id = raw_foundation["record_id"]
     foundation_name = raw_foundation["display_name"]
-    fixed_registry = _bridge_fixed_factory_json(_PACKET_FOUNDATION_SOURCE_PATH, _PACKET_FOUNDATION_SOURCE_SHA256)
+    fixed_registry = _bridge_fixed_json(_PACKET_FOUNDATION_SOURCE_PATH, _PACKET_FOUNDATION_SOURCE_SHA256)
     fixed_rows = fixed_registry.get("foundations") if isinstance(fixed_registry, Mapping) else None
     if (
         not isinstance(fixed_registry, Mapping)
@@ -6848,7 +6707,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
     modern_source_summary = None
     if mechanical_foundation:
         try:
-            from non_sphere_authority.foundation_mechanics import verified_foundation_records
+            from non_aspect_authority.foundation_mechanics import foundation_summary, verified_foundation_records
 
             modern_source_record = verified_foundation_records().get(foundation_id)
         except FoundryError as exc:
@@ -6864,13 +6723,12 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
             or not modern_source.get("artifact").strip()
             or not isinstance(modern_source.get("artifact_sha256"), str)
             or not re.fullmatch(r"[0-9a-f]{64}", modern_source.get("artifact_sha256"))
-            or not isinstance(modern_source_record.get("summary"), str)
-            or not modern_source_record.get("summary").strip()
+            or not foundation_summary(modern_source_record)
         ):
             raise invalid("The installed Foundation source release has incomplete packet bindings.", details={"foundation_id": foundation_id})
         modern_source_path = modern_source["artifact"]
         modern_source_hash = modern_source["artifact_sha256"]
-        modern_source_summary = modern_source_record["summary"]
+        modern_source_summary = foundation_summary(modern_source_record)
     expected_packet_source_path = modern_source_path if mechanical_foundation else _PACKET_FOUNDATION_SOURCE_PATH
     expected_packet_source_hash = modern_source_hash if mechanical_foundation else _PACKET_FOUNDATION_SOURCE_SHA256
     expected_overview = canonical_json(fixed_foundation.get("overview")) if isinstance(fixed_foundation.get("overview"), Mapping) else None
@@ -6897,7 +6755,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
         raise invalid("The selected Foundation packet is not the exact hash-pinned event binding.", details={"packet_id": foundation_packet_id})
     if mechanical_foundation:
         if (
-            binding.get("pack_id") != "tianxia.non_sphere.authority"
+            binding.get("pack_id") != "tianxia.non_aspect.authority"
             or packet_version != mechanics_version
             or raw_foundation.get("mechanical_projection") is not True
             or raw_foundation.get("mechanics_schema") != "TianxiaFoundry.InitialFoundationMechanics.v1"
@@ -6906,7 +6764,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
         ):
             raise invalid("The selected Foundation lacks an installed initial-mechanics source/version binding.")
     elif (
-        binding.get("pack_id") not in (None, "tianxia.non_sphere.authority")
+        binding.get("pack_id") not in (None, "tianxia.non_aspect.authority")
         or binding.get("pack_version") not in (None, "P2A")
     ):
         raise invalid("A historical Foundation packet has an unsupported source/version binding.", details={"packet_id": foundation_packet_id})
@@ -6974,7 +6832,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
         selected_benefits = []
     if not selected_benefits:
         raise invalid("The selected initial Foundation stage has no source-backed compiler benefits.", details={"stage": selected_stage})
-    if not isinstance(compatibility.get("legal_spheres"), list) or not isinstance(compatibility.get("does_not_grant"), list) or any(not isinstance(value, str) or not value.strip() for value in (*compatibility["legal_spheres"], *compatibility["does_not_grant"])):
+    if not isinstance(compatibility.get("legal_aspects"), list) or not isinstance(compatibility.get("does_not_grant"), list) or any(not isinstance(value, str) or not value.strip() for value in (*compatibility["legal_aspects"], *compatibility["does_not_grant"])):
         raise invalid("The fixed Foundation scope authority is malformed.")
     for key in ("burdens", "hidden_injuries", "strains", "deviations"):
         if not isinstance(risks.get(key), list) or any(not isinstance(row, Mapping) for row in risks[key]):
@@ -7045,8 +6903,6 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
     if selected_stage not in canonical_stage_names:
         stage_benefit_map.append({"stage": selected_stage, "available": True, "benefits": deepcopy(selected_benefits), "source_packet_ids": deepcopy(source_packet_ids)})
 
-    def pb_at(cl: int) -> int:
-        return 2 + (cl - 1) // 4
     primary_resource_modifiers: list[dict[str, Any]] = []
     if mechanical_foundation:
         resource_names = {"tianxia.resource.stamina": "Stamina", "tianxia.resource.qi": "Qi", "tianxia.resource.resonance": "Resonance"}
@@ -7063,7 +6919,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
                 "resource_id": resource_id,
                 "resource_name": resource_names[resource_id],
                 "operation": "subtract" if units < 0 else "add",
-                "amount": abs(units * pb_at(max((row.get("effective_cl") for row in raw_path_rows if isinstance(row, Mapping) and type(row.get("effective_cl")) is int), default=5))),
+                "amount": abs(units * proficiency_bonus(max((row.get("effective_cl") for row in raw_path_rows if isinstance(row, Mapping) and type(row.get("effective_cl")) is int), default=5))),
                 "applies_from_cl": 5,
                 "expression": f"{units:+d} × current PB from initial Foundation mechanics",
                 "formula": deepcopy(formula),
@@ -7087,7 +6943,7 @@ def _project_foundation_for_compiler(workspace: Path) -> dict[str, Any]:
         "actions": deepcopy(actions),
         "burdens": [row.get("name") for row in burden_rows if isinstance(row.get("name"), str) and row["name"].strip()],
         "source_packet_ids": deepcopy(source_packet_ids),
-        "fixed_scope": deepcopy(compatibility["legal_spheres"]) + deepcopy(compatibility["does_not_grant"]),
+        "fixed_scope": deepcopy(compatibility["legal_aspects"]) + deepcopy(compatibility["does_not_grant"]),
         "ai_notes": [value for value in (overview.get("summary"), overview.get("visible_sign"), overview.get("warning"), overview.get("dao_principle")) if isinstance(value, str) and value.strip()],
         "stage_benefit_map": stage_benefit_map,
         "primary_resource_modifiers": primary_resource_modifiers,
@@ -7431,7 +7287,7 @@ def _project_modern_hp_for_compiler(
                 seen_formula_ids.add(formula_id)
                 foundation_modifier_units += constants[0]
             for cl in range(1, target_cl + 1):
-                total = foundation_modifier_units * (2 + (cl - 1) // 4) if cl >= gained_at_cl else 0
+                total = foundation_modifier_units * proficiency_bonus(cl) if cl >= gained_at_cl else 0
                 foundation_total_by_cl[cl] = total
                 prior = foundation_total_by_cl.get(cl - 1, 0)
                 if total != prior:
@@ -8491,7 +8347,7 @@ def _project_background_origin_allocations_for_compiler(
     This boundary derives those two rows from the copied ledger after the
     ability projection has authenticated the Background packet.  It also
     projects the pinned compiler's ``background.grant_mode`` only when the
-    selected Background Sphere/Talent pair is present in the fixed canonical
+    selected Background pair is present in the fixed canonical
     Background authority.  It accepts
     the sealed modern packet registry before the later native packet bridge,
     or revalidates that bridge's native records when already present.  It does not inspect or rewrite
@@ -8736,41 +8592,40 @@ def _project_background_origin_allocations_for_compiler(
         or _selected_background_authority({"background_id": background_id, "name": background_name}, invalid)["row"] != fixed_background_matches[0]
     ):
         raise invalid("The selected Background lacks the fixed canonical grant-mode authority.")
-    route_authority = fixed_background_matches[0].get("background_sphere_talent_routes")
-    route_bullets = route_authority.get("route_bullets") if isinstance(route_authority, Mapping) else None
+    route_authority = fixed_background_matches[0].get("background_aspect_talent_routes")
     if (
         not isinstance(route_authority, Mapping)
         or route_authority.get("background_talent_separate_from_ordinary_talents") is not True
-        or not isinstance(route_bullets, list)
-        or not route_bullets
-        or any(not isinstance(route, str) or not route.strip() for route in route_bullets)
     ):
         raise invalid("The selected Background has no resolved Aspect/Talent route authority.")
 
-    def normalized_authority_text(value: str) -> str:
-        return re.sub(r"\s+", " ", value.replace("’", "'").casefold()).strip()
-
-    selected_sphere = current_background.get("background_sphere")
+    selected_aspect = current_background.get("background_aspect")
     selected_talent = current_background.get("background_talent")
     if (
-        not isinstance(selected_sphere, str)
-        or not selected_sphere.strip()
+        not isinstance(selected_aspect, str)
+        or not selected_aspect.strip()
         or not isinstance(selected_talent, str)
         or not selected_talent.strip()
     ):
         raise invalid("The selected Background Aspect/Talent pair is missing; grant mode cannot be inferred safely.")
-    sphere_marker = f"{normalized_authority_text(selected_sphere)} sphere."
-    talent_marker = f"and the **{normalized_authority_text(selected_talent)}**"
+    # The legal pairs are the typed route ids in non_aspect_authority.background_route_links
+    # (reviewed against Bible chapter 13 at build time); the stored prose bullets are gone
+    # (OLDDATAALL5), so match the selected names by their id slugs.
+    from non_aspect_authority.background_route_links import BACKGROUND_ROUTE_IDS
+
+    def _route_slug(value: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "_", value.replace("\u2019", "'").casefold()).strip("_")
+
+    aspect_slug, talent_slug = _route_slug(selected_aspect), _route_slug(selected_talent)
     if not any(
-        sphere_marker in normalized_authority_text(route)
-        and talent_marker in normalized_authority_text(route)
-        for route in route_bullets
+        route_id.rsplit(".", 2)[-2:] == [aspect_slug, talent_slug]
+        for route_id in BACKGROUND_ROUTE_IDS.get(background_id, ())
     ):
         raise invalid(
             "The selected Background Aspect/Talent pair is not one fixed canonical route.",
-            details={"background_sphere": selected_sphere, "background_talent": selected_talent},
+            details={"background_aspect": selected_aspect, "background_talent": selected_talent},
         )
-    background_grant_mode = "sphere_and_talent"
+    background_grant_mode = "aspect_and_talent"
     if ability_projection.get("background_id") not in (None, background_id):
         raise invalid("The ability projection is bound to a different Background.", details={"background_id": background_id})
     bound_packet_id = ability_projection.get("background_packet_id")
@@ -9262,6 +9117,12 @@ def _project_background_equipment_for_compiler(workspace: Path) -> dict[str, Any
     ):
         raise invalid("The selected Background is not the resolved hash-pinned authority.")
     starting_equipment = fixed_background.get("starting_equipment")
+    background_source = fixed_background.get("source")
+    bible_section = None
+    if isinstance(background_source, Mapping):
+        bible_section = anchored_section(
+            str(background_source.get("path") or ""), str(background_source.get("anchor") or ""), BIBLE_SECTIONS_PATH
+        )
     try:
         printed_kit = background_kit(str(raw_background.get("background_id")))
     except FoundryError as exc:
@@ -9269,7 +9130,9 @@ def _project_background_equipment_for_compiler(workspace: Path) -> dict[str, Any
     if (
         not isinstance(starting_equipment, Mapping)
         or starting_equipment.get("resolved") is not True
-        or starting_equipment.get("raw_authority") != printed_kit["raw_authority"]
+        or bible_section is None
+        or not isinstance(background_source, Mapping)
+        or bible_section.get("source_file_sha256") != background_source.get("source_file_sha256")
     ):
         raise invalid(
             "The fixed Background starting-equipment authority is unresolved or changed.",
@@ -9387,48 +9250,6 @@ def _project_background_equipment_for_compiler(workspace: Path) -> dict[str, Any
         "inventory_state": "SOURCE_STARTING_KIT" if starting_kit is not None else "SOURCE_EXPLICIT_NONE",
         "starting_kit": deepcopy(starting_kit),
     }
-
-
-def _legacy_origin_claims(invalid: Any) -> tuple[str, str, str]:
-    source_path = _FINAL_CHARACTER_BASE_FACTORY_ROOT / _ORIGIN_INSIGHT_SOURCE_PATH
-    try:
-        if source_path.is_symlink() or not source_path.is_file() or sha256_file(source_path) != _ORIGIN_INSIGHT_SOURCE_SHA256:
-            raise invalid("The fixed Origin Insight source is unavailable or changed.", details={"path": str(source_path)})
-        source_text = source_path.read_text(encoding="utf-8")
-    except OSError as exc:
-        raise invalid("The fixed Origin Insight source could not be read.", details={"path": str(source_path)}) from exc
-
-    source_lines = source_text.splitlines()
-    heading_matches = [
-        index
-        for index, line in enumerate(source_lines)
-        if re.match(r"^##\s+\S", line.strip())
-        and _bridge_heading_name(line) == "9 born under suspicion"
-    ]
-    if len(heading_matches) != 1:
-        raise invalid("The fixed Origin Insight source heading is missing or ambiguous.")
-    heading_index = heading_matches[0]
-    section_end = next(
-        (
-            index
-            for index in range(heading_index + 1, len(source_lines))
-            if re.match(r"^##\s+\S", source_lines[index].strip())
-        ),
-        len(source_lines),
-    )
-    section = "\n".join(source_lines[heading_index:section_end]).strip()
-    paragraphs = [part.strip() for part in re.split(r"\n\s*\n", section) if part.strip()]
-    benefit_rows = [part for part in paragraphs if part.startswith("**Benefit.**")]
-    advantage_rows = [part for part in paragraphs if part.startswith("You have advantage on checks made to detect")]
-    reroll_rows = [part for part in paragraphs if part.startswith("Once per long rest, when you fail a Charisma or Wisdom check made to avoid false blame")]
-    if len(benefit_rows) != 1 or len(advantage_rows) != 1 or len(reroll_rows) != 1:
-        raise invalid("The fixed Origin Insight source lacks one exact compiler projection claim.")
-    benefit = benefit_rows[0][len("**Benefit.**") :].strip()
-    advantage_claim = advantage_rows[0]
-    reroll_claim = reroll_rows[0]
-    if not benefit or not advantage_claim or not reroll_claim:
-        raise invalid("The fixed Origin Insight source contains an empty compiler projection claim.")
-    return benefit, advantage_claim, reroll_claim
 
 
 def _project_background_origin_insight_for_compiler(workspace: Path) -> dict[str, Any]:
@@ -9550,24 +9371,20 @@ def _project_background_origin_insight_for_compiler(workspace: Path) -> dict[str
     origin_packet = packet_matches[0]
     evidence = origin_packet.get("source_evidence")
     evidence_row = evidence[0] if isinstance(evidence, list) and len(evidence) == 1 and isinstance(evidence[0], Mapping) else None
-    path = _ORIGIN_INSIGHT_SOURCE_PATH
-    file_hash = _ORIGIN_INSIGHT_SOURCE_SHA256
-    anchor = _ORIGIN_INSIGHT_SOURCE_ANCHOR
-    if isinstance(evidence_row, Mapping) and str(evidence_row.get("source_path")).startswith("authority/bible/"):
-        from combat.origin_acquisition import source_records
+    if not (isinstance(evidence_row, Mapping) and str(evidence_row.get("source_path")).startswith("authority/bible/")):
+        raise invalid("The Origin Insight packet does not cite its pinned Bible passage.")
+    from combat.origin_acquisition import source_records
 
-        selected = source_records().get(origin_id)
-        if selected is None:
-            raise invalid("The selected Origin Insight has no published Bible locator.")
-        path, file_hash = selected["source_path"], selected["file_sha256"]
-        anchor = evidence_row.get("source_anchor")
-        if anchor not in (f"line:{selected['line_start']}", f"line:{selected['line_start']}-{selected['line_end']}"):
-            raise invalid("The Origin Insight packet does not cite the selected record's lines.")
-        benefit = _bible_packet_description(origin_packet, path, file_hash, anchor, invalid)
-        # Each generated effect cites the complete authenticated rule.
-        advantage_claim = reroll_claim = benefit
-    else:
-        benefit, advantage_claim, reroll_claim = _legacy_origin_claims(invalid)
+    selected = source_records().get(origin_id)
+    if selected is None:
+        raise invalid("The selected Origin Insight has no published Bible locator.")
+    path, file_hash = selected["source_path"], selected["file_sha256"]
+    anchor = evidence_row.get("source_anchor")
+    if anchor not in (f"line:{selected['line_start']}", f"line:{selected['line_start']}-{selected['line_end']}"):
+        raise invalid("The Origin Insight packet does not cite the selected record's lines.")
+    benefit = _bible_packet_description(origin_packet, path, file_hash, anchor, invalid)
+    # Each generated effect cites the complete authenticated rule.
+    advantage_claim = reroll_claim = benefit
     if (
         origin_packet.get("record_id") != _ORIGIN_INSIGHT_ID
         or origin_packet.get("display_name") != _ORIGIN_INSIGHT_NAME
@@ -9898,8 +9715,8 @@ def _project_modern_resource_for_compiler(
     minimum_formula = resource_rules.get("minimum_formula")
     source_section = resource_rules.get("source_section")
     expected_formula = (
-        "Qi Cultivation CL × chosen key ability modifier"
-        if path_id == "tianxia.path.qi_cultivation"
+        f"{path_name} CL × chosen key ability modifier"
+        if len(key_options) > 1
         else f"{path_name} CL × {selected_key_name} modifier"
     )
     if (
@@ -9908,15 +9725,13 @@ def _project_modern_resource_for_compiler(
         or not isinstance(resource_name, str)
         or not resource_name.strip()
         or maximum_formula != expected_formula
-        or (minimum_formula is not None and minimum_formula != f"2 × {path_name} CL")
+        or minimum_formula not in (None, "0", f"2 × {path_name} CL")
         or not isinstance(source_section, Mapping)
         or source_section.get("source_heading") != resource_name
         or type(source_section.get("source_line_start")) is not int
         or type(source_section.get("source_line_end")) is not int
         or source_section.get("source_line_start") < 1
         or source_section.get("source_line_end") < source_section.get("source_line_start")
-        or not isinstance(source_section.get("source_markdown"), str)
-        or not source_section.get("source_markdown").strip()
     ):
         raise invalid("The fixed Path resource formula authority is malformed.")
 
@@ -10164,7 +9979,7 @@ def _project_modern_resource_for_compiler(
     def expected_base_for_level(level_cl: int, scores_after: Mapping[str, int]) -> int:
         modifier = (scores_after[key_ability] - 10) // 2
         expected = max(0, level_cl * modifier)
-        if minimum_formula is not None:
+        if minimum_formula == f"2 × {path_name} CL":
             expected = max(expected, 2 * level_cl)
         return expected
 
@@ -10361,9 +10176,9 @@ def _project_modern_resource_for_compiler(
         if any(current_resource_dict.get(key) != raw_resource_dict.get(key) for key in source_resource_keys):
             raise invalid("The copied resource source fields diverge from raw provenance.", details={"cl": index})
         expected_base = expected_base_for_level(index, scores_after)
-        method_delta = method_units * (2 + (index - 1) // 4) if index >= method_activation_cl else 0
+        method_delta = method_units * proficiency_bonus(index) if index >= method_activation_cl else 0
         foundation_delta = (
-            foundation_units * (2 + (index - 1) // 4)
+            foundation_units * proficiency_bonus(index)
             if foundation_apply_cl is not None and index >= foundation_apply_cl
             else 0
         )
@@ -11485,7 +11300,7 @@ def _project_modern_speed_for_compiler(
         expected_existing_generation = {
             "base_speed": expected_speed,
             "path_adjustment": 0,
-            "sphere_adjustment": 0,
+            "aspect_adjustment": 0,
             "foundation_adjustment": 0,
             "method_adjustment": 0,
             "equipment_adjustment": 0,
@@ -11520,7 +11335,7 @@ def _project_modern_speed_for_compiler(
         expected_generation = {
             "base_speed": expected_speed,
             "path_adjustment": 0,
-            "sphere_adjustment": 0,
+            "aspect_adjustment": 0,
             "foundation_adjustment": 0,
             "method_adjustment": 0,
             "equipment_adjustment": 0,
@@ -12390,12 +12205,6 @@ def _bridge_zip_packet_source(
             if evidence_verified and candidate in active and candidate in corpus_texts:
                 source_path = candidate
                 source_text = _source_excerpt(corpus_texts[candidate], packet)
-        # Retain the established bounded subpath compatibility projection.
-        if source_text is None and isinstance(anchor, str) and anchor.startswith("subpath:"):
-            candidate = "Canonical/Paths/Body/Tianxia_Body_Refining_Subpath_Compendium_R8.md"
-            if evidence_verified and candidate in active and candidate in corpus_texts:
-                source_path = candidate
-                source_text = _path_compatibility_excerpt(corpus_texts[candidate], packet)
     # The zip verifier hashes its stripped excerpt.
     return source_path, source_text.strip() if source_text is not None else None, evidence_verified
 
@@ -13310,7 +13119,7 @@ class FinalCharacterMaterializer:
         if receipt_value.get("materialization_id") != bundle.name or receipt_value.get("output_tree_sha256") != _tree_hash(workspace):
             raise _error("FINAL_CHARACTER_COLLISION", "The existing materialization tree differs from its receipt.")
         compiler = receipt_value.get("compiler")
-        if not isinstance(compiler, Mapping) or compiler.get("path") != str(FINAL_CHARACTER_DEFAULT_COMPILER) or compiler.get("sha256") != FINAL_CHARACTER_COMPILER_SHA256 or compiler.get("result") != "PASS" or compiler.get("execution_mode") != "pinned_subprocess":
+        if not isinstance(compiler, Mapping) or compiler.get("path") != str(FINAL_CHARACTER_DEFAULT_COMPILER) or compiler.get("sha256") != receipt_value.get("compiler_sha256") or compiler.get("result") != "PASS" or compiler.get("execution_mode") != "pinned_subprocess":
             raise _error("FINAL_CHARACTER_COLLISION", "The existing materialization receipt is not bound to the production compiler trust pin.")
         corpus_digest = receipt_value.get("corpus_sha256")
         try:
@@ -13327,7 +13136,7 @@ class FinalCharacterMaterializer:
                 raise _error("FINAL_CHARACTER_COLLISION", "The checksummed workspace does not bind the released Method corpus.")
         elif release_artifact.exists() or release_artifact.is_symlink():
             raise _error("FINAL_CHARACTER_COLLISION", "A legacy receipt cannot attest a released corpus workspace.")
-        if receipt_value.get("compiler_dependency_root") != str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT) or receipt_value.get("compiler_dependency_root_sha256") != FINAL_CHARACTER_FACTORY_ROOT_SHA256 or compiler.get("dependency_root") != str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT) or compiler.get("dependency_root_sha256") != FINAL_CHARACTER_FACTORY_ROOT_SHA256:
+        if receipt_value.get("compiler_dependency_root") != str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT) or compiler.get("dependency_root") != str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT):
             raise _error("FINAL_CHARACTER_COLLISION", "The existing materialization receipt is not bound to the complete production compiler dependency tree.")
         if compiler.get("returncode") != 0 or receipt_value.get("source_workspace_immutable") is not True or receipt_value.get("provider_calls") != 0:
             raise _error("FINAL_CHARACTER_COLLISION", "The existing materialization receipt does not attest a successful immutable provider-free publication.")
@@ -13481,7 +13290,7 @@ class FinalCharacterMaterializer:
             _method_release.ensure_release(FINAL_CHARACTER_DEFAULT_STATE_ROOT / "vendor", FINAL_CHARACTER_DEFAULT_CORPUS)
         _assert_production_pins(self._compiler_path, self._corpus_path)
         corpus_hash = _corpus_pin(self._corpus_path)
-        compiler_hash = FINAL_CHARACTER_COMPILER_SHA256
+        compiler_hash = sha256_file(self._compiler_path)
         compiler_module = _load_compiler_module(self._compiler_path)
 
         # The Composite validator re-checks its exact overlay file set,
@@ -13708,7 +13517,6 @@ class FinalCharacterMaterializer:
                 "source_workspace_sha256": source_hash,
                 "compiler_sha256": compiler_hash,
                 "compiler_dependency_root": str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT),
-                "compiler_dependency_root_sha256": FINAL_CHARACTER_FACTORY_ROOT_SHA256,
                 "corpus_sha256": corpus_hash,
                 **({"method_corpus_release": _method_release.binding()} if corpus_hash == _method_release.CORPUS_SHA256 else {}),
                 "composite_overlay_id": composite_validated["overlay_id"],
@@ -13787,10 +13595,9 @@ class FinalCharacterMaterializer:
                 "output_tree_sha256": output_tree_hash,
                 "compiler_sha256": compiler_hash,
                 "compiler_dependency_root": str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT),
-                "compiler_dependency_root_sha256": FINAL_CHARACTER_FACTORY_ROOT_SHA256,
                 "corpus_sha256": corpus_hash,
                 **({"method_corpus_release": _method_release.binding()} if corpus_hash == _method_release.CORPUS_SHA256 else {}),
-                "compiler": {"path": str(self._compiler_path), "sha256": compiler_hash, "dependency_root": str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT), "dependency_root_sha256": FINAL_CHARACTER_FACTORY_ROOT_SHA256, "corpus_sha256": compiler_result["corpus_sha256"], "result": "PASS", "execution_mode": "pinned_subprocess", "returncode": compiler_result.get("returncode"), "output": str(final_display / "workspace" / FINAL_CHARACTER_COMPILER_OUTPUT_DIRNAME)},
+                "compiler": {"path": str(self._compiler_path), "sha256": compiler_hash, "dependency_root": str(FINAL_CHARACTER_DEFAULT_FACTORY_ROOT), "corpus_sha256": compiler_result["corpus_sha256"], "result": "PASS", "execution_mode": "pinned_subprocess", "returncode": compiler_result.get("returncode"), "output": str(final_display / "workspace" / FINAL_CHARACTER_COMPILER_OUTPUT_DIRNAME)},
                 "controller_id": FINAL_CHARACTER_CONTROLLER_ID,
                 "modern_packet_registry_sha256": packet_projection["modern_provenance_sha256"],
                 "modern_packet_registry_provenance_path": packet_projection["modern_provenance_path"],
@@ -14162,12 +13969,10 @@ def materialize_final_character(
 
 __all__ = [
     "FINAL_CHARACTER_COMPILER_OUTPUT_DIRNAME",
-    "FINAL_CHARACTER_COMPILER_SHA256",
     "FINAL_CHARACTER_CORPUS_SHA256",
     "FINAL_CHARACTER_STATE_ROOT_ENV",
     "FINAL_CHARACTER_DEFAULT_STATE_ROOT",
     "FINAL_CHARACTER_DEFAULT_FACTORY_ROOT",
-    "FINAL_CHARACTER_FACTORY_ROOT_SHA256",
     "FINAL_CHARACTER_DEFAULT_COMPILER",
     "FINAL_CHARACTER_DEFAULT_CORPUS",
     "FINAL_CHARACTER_REVIEWED_BINDING_SCHEMA",

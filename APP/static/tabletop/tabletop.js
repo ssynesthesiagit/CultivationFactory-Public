@@ -1,3 +1,4 @@
+import {unsealShapes} from './unseal-shapes.js';
 // Tianxia Table (owner 2026-09-25): human-played and AI combat on one grid.
 //
 // The engine decides every rule.  The table shows the state, offers the engine's legal
@@ -10,7 +11,6 @@ import {api, enc} from "./api.js?v=menuspeed6f3";
 import {InstantToggles} from './instant-toggle.js';
 import {combineLightPayloads} from "./light_layer.js";
 import {compactStatePath, expandMovementGrid} from './movement-grid.js?v=menuspeed6f3';
-import {GLASS_SCENE_CHOICES, glassSceneRequest, setGlassSceneVisibility} from "./glass-scene.js";
 import {OptionDraft, draftButtonStates, overlayButtonStates} from "./option-composition.js?v=optdraft1";
 import {doorMenu} from "./door-interaction.js";
 import {renderRankedMenu} from "./ranked-menu.js?v=embedmenus-3";
@@ -54,8 +54,7 @@ import {createMapRuler} from "./ruler.js?v=ruler2";
 
 installGlossary();
 
-// The shared hover card (owner 2026-10-03: "there needs to be a way to hover over the tooltip to scroll down with
-// middle mouse roll button. wait for it to pop up, then move over to the box and select things or scroll down etc.").
+// The shared hover card.
 // The condition pills, the action buttons and the sheet rows used to hang their text off the browser's own tooltip,
 // which cannot be scrolled, cannot be selected and closes the moment you move towards it. They now go through the
 // same card as the map's zone and token cards, so all of them wait, keep still while the pointer travels onto them,
@@ -70,8 +69,7 @@ const FACTORY = "actor:factory.";
 // A use that recorded nothing but these ran no rules of its own: its GM note is shown as a toast (gmNotice).
 const GM_ONLY_EVENTS = new Set(["REACTION_WINDOW_OPENED", "INTENT_ACCEPTED", "RESOURCE_SPENT", "TURN_ENDED", "MATCH_CREATED", "GM_RIDER"]);
 
-// What each condition does (owner 2026-09-27: "hover over conditions and have a mechanical description of its effects"),
-// loaded once from /api/tabletop/conditions; the hover card and the mini sheet's condition pills show it.
+// What each condition does, loaded once from /api/tabletop/conditions; the hover card and the mini sheet's condition pills show it.
 const conditionInfo = {rows: {}, loading: null};
 function loadConditionInfo() {
   conditionInfo.loading ||= fetch("/api/tabletop/conditions").then(response => (response.ok ? response.json() : null))
@@ -85,8 +83,7 @@ function loadConditionInfo() {
 // A player's standing pick for a choose-one ability ("Hammer Rebuke: <choice>", "... _choice") is a setting, not a condition.
 const shownCondition = row => !row?.hidden && !/\.(dropped_item|unburdened|shaping|augments|[a-z_]+_(?:choice|pick)|destruction_(?:blast|tether)_type|open_the_gate)$/.test(String(row?.condition_id || ""))
   && !/^condition:typed\.mark\.temporary_hit_points?\./.test(String(row?.condition_id || ""));
-// Buffs green, hindrances red, bookkeeping grey (owner 2026-09-28: "buffs should be green debuffs red"; 2026-09-30:
-// "debuffs shouldnt be green. green is for buffs not debuffs").
+// Buffs green, hindrances red, bookkeeping grey.
 //
 // The table decides this, in combat/condition_tone.py, and ships the answer as each condition's `tone` ("harmful",
 // "beneficial" or "neutral"), worked out from what the condition does to the creature carrying it and from which side
@@ -165,8 +162,7 @@ const board = createBoard($("#ttViewport"), {
   onFloorReady: () => refreshFloorMemory(),
 }, {rightDragMeasures: true});
 
-// RULER1 (owner feedback desk FD-17): "a ruler tool when you right click on a square and drag it to
-// another square it has a line to it and says the length". The ruler reads the same squares the
+// RULER1 (feedback desk FD-17). The ruler reads the same squares the
 // engine measures from, using the engine's own distance rule (ruler.js), and writes nothing.
 function wireMapRuler(viewport) {
   return createMapRuler({
@@ -340,8 +336,6 @@ function renderViewerIdentity(view = currentViewer()) {
   if (retry) retry.hidden = view.reason !== "seats-unavailable";
   const roofs = $("#ttRoofs");
   if (roofs) { roofs.disabled = view.status !== "gm"; roofs.hidden = view.status !== "gm"; }
-  const glassScene = $("#ttGlassScene");
-  if (glassScene) setGlassSceneVisibility(glassScene, view.status, Boolean(app.matchId));
   setFogPicker();
 }
 
@@ -447,7 +441,7 @@ function openViewerPicker(selectedIds = null) {
 function mapFromState(state) {
   const battlefield = state.presentation.battlefield;
   const table = state.map || {};
-  const scale = table.scale || 1;
+  const {walls, features} = unsealShapes(table);
   const regions = battlefield.terrain_regions || [];
   const background = table.background || {};
   return {
@@ -457,11 +451,12 @@ function mapFromState(state) {
       : {url: null, opacity: 1, style: background.style || "flagstone", seed: background.seed || 1},
     display: {gridOpacity: (table.display?.grid_opacity_pct ?? 35) / 100, detail: (table.display?.detail_pct ?? 100) / 100, gridColor: table.display?.grid_color,
               blend: (table.display?.blend_pct ?? 0) / 100},
-    walls: (table.walls || []).map(wall => ({...wall, points: wall.points.map(([x, y]) => [x / scale, y / scale])})),
+    walls,
     openings: table.openings || [],
     objects: table.objects || [],  // authored layout, independent of breaches/fog
     roofs: table.roofs,
     floors: table.floors || [],  // floor patches painted in the map editor (owner 2026-09-28)
+    features,
     ruleTerrain: table.terrain || [],
     terrainRegions: regions,
     materials: table.materials || [],
@@ -475,9 +470,9 @@ function mapFromState(state) {
       blocked: battlefield.blocked_cells || [], cover: battlefield.cover_cells || [], hazard: battlefield.hazard_cells || [],
       difficult: battlefield.difficult_cells || [],
       // A bamboo stand painted on the map shows that it blocks sight by its own look; the sight tint over it made a box
-      // around it (owner 2026-09-29: "there is a green box around it").
+      // around it.
       // Every square that blocks sight, for the fog; sightGhost is the ones drawn with a tint (not under a painted bamboo
-      // stand, whose own look shows it; owner 2026-09-29: "there is a green box around it").
+      // stand, whose own look shows it).
       sight: regions.filter(region => region.terrain_type === "SIGHT_BLOCKED").flatMap(region => region.cells),
       sightGhost: regions.filter(region => region.terrain_type === "SIGHT_BLOCKED").flatMap(region => region.cells)
         .filter(cell => !groveCells(state).has(`${cell.x},${cell.y}`)),
@@ -539,18 +534,29 @@ async function loadMatch(matchId) {
   $("#ttFeedJump").hidden = true;
   let loaded = false;
   try {
+    // The table is not settled until the initial history has been shown below: the first paint
+    // finishes before that history arrives, so without this mark the board can look ready with an empty log.
+    // Set only here, inside the try: the synchronous reset above cannot be painted over, and a throw
+    // there must not leave the mark (and its pointer-events) stuck on.
+    document.body.classList.add("is-working");
     // readTableState retries a transient save-in-progress once. A rejected saved
     // format has its own code and opens the notice below without retrying.
     app.seatStatus = null;
     // Seats and providers load beside the state; neither can fail the fight's opening (each catches its own errors).
     const seats = Promise.all([loadSeats(), app.providers?.length ? null : loadProviders()]);
+    // The initial history needs neither the state read, the seat read nor the first paint: start it
+    // beside them so the server works while this page reads and paints the board, instead of after
+    // the whole synchronous render (measured at about 15 s on the opening path). It is still awaited
+    // and shown below, after that same render and in the same order as before.
+    const everythingPromise = api(`/api/tabletop/matches/${enc(matchId)}/events?after=0`);
+    everythingPromise.catch(() => {});  // handled again by the await below; this covers the reads and paint in between
     const state = await readTableState(matchId, fog, false);
     await seats;
     if (!isCurrent()) return false;
     // The state provides the first paint and its cursor; the initial history can arrive later.
     // render resolves the stored binding before the first map or token is drawn.
     render(state, {fit: true});
-    const everything = await api(`/api/tabletop/matches/${enc(matchId)}/events?after=0`);
+    const everything = await everythingPromise;
     if (!isCurrent()) return false;
     app.lastSequence = Math.max(app.lastSequence, everything.last_sequence || 0);
     const first = state.presentation.initiative_order?.map(actorById).filter(Boolean).map(actor => actor.display_name).join(", ");
@@ -575,6 +581,7 @@ async function loadMatch(matchId) {
     if (app.loadRequest === loadRequest) {
       app.loadRequest = null;
       app.busy = false;
+      document.body.classList.remove("is-working");
       app.loadingMatch = null;
       app.loadingPresentation = null;
       renderActionBar();
@@ -765,10 +772,11 @@ function render(state, {fit = false, keepBar = false} = {}) {
 }
 
 let deferredMenuRead = null;
-function requestDeferredMenu() {
+function requestDeferredMenu(state = app.state) {
   // Only choices wait for this read. The committed tokens/feed are already
   // visible, and render cleared the previous candidate/decision binding.
-  const stateVersion = app.state?.menu_pending?.state_version;
+  // `state` lets a committer start the read before render replaces app.state.
+  const stateVersion = state?.menu_pending?.state_version;
   if (deferredMenuRead?.matchId === app.matchId && deferredMenuRead.stateVersion === stateVersion)
     return deferredMenuRead.promise;
   const read = {matchId: app.matchId, stateVersion};
@@ -782,11 +790,43 @@ function requestDeferredMenu() {
   });
   // Deferred state reads also run during AI/model turns. Only a manual
   // player waiting for their menu has choices to cancel here.
-  const current = app.state?.presentation?.actors?.find(actor => actor.entity_id === app.state.presentation.current_actor_id);
-  read.loadingHint = !!app.state?.menu_pending && !app.menu && current
+  const current = state?.presentation?.actors?.find(actor => actor.entity_id === state.presentation.current_actor_id);
+  read.loadingHint = !!state?.menu_pending && !app.menu && current
     && isManualActor(current) && current.active !== false;
   if (read.loadingHint) hint("Loading your turn choices…", () => cancelAbilityChoice());
-  read.promise = Promise.race([refresh({choiceRead: read}), cancellation]).finally(() => {
+  const matchId = app.matchId, fog = app.fog;
+  const request = ++refreshSequence;
+  const isCurrent = () => !read.cancelled && request === refreshSequence && app.matchId === matchId && app.fog === fog;
+  read.promise = Promise.race([(async () => {
+    try {
+      const fetched = await readTableState(matchId, fog, true);
+      if (!isCurrent() || !fetched) return;
+      // The committer already holds its events; the fetch overlaps their
+      // playback and this apply waits for that queued playback to finish.
+      await app.eventPlayback?.catch(() => {});
+      if (!isCurrent()) return;
+      // A seat runner may have acted while playback ran, leaving fetched
+      // ahead of the played cursor. Play that tail before render advances
+      // the cursor past it (the same prefix cap pollTable uses).
+      if (fetched.last_sequence > app.lastSequence) {
+        const events = await api(`/api/tabletop/matches/${enc(matchId)}/events?after=${app.lastSequence}`);
+        if (!isCurrent()) return;
+        const complete = await eventsThroughState(events, fetched, matchId);
+        if (!isCurrent()) return;
+        const prefix = (complete.events || []).filter(row => row.event_sequence <= fetched.last_sequence);
+        const rolls = new Set(prefix.map(row => row.roll_id).filter(Boolean));
+        await playEvents({...complete, events: prefix,
+          dice: (complete.dice || []).filter(roll => rolls.has(roll.roll_id)),
+          last_sequence: fetched.last_sequence}, {fast: true});
+        if (!isCurrent()) return;
+      }
+      if (app.waitingReaction?.changed(fetched)) app.waitingReaction.stop(fetched);
+      render(fetched);
+      resumeServerPrompt(fetched);
+    } catch (error) {
+      if (isCurrent() && !await handleUnavailableFight(error, matchId)) toast(error.message, true);
+    }
+  })(), cancellation]).finally(() => {
     if (deferredMenuRead === read) {
       deferredMenuRead = null;
       if (read.loadingHint && !app.abilityChoice && !app.targeting && !app.mapPick && !app.listPick) hint(null);
@@ -1063,8 +1103,7 @@ function renderTokens() {
       badge: actor.life_status_text === "Dead" ? "Dead" : actor.life_state === "DYING" ? "Dying" : actor.life_state === "STABLE" ? "Stable" : actor.life_state === "CONSCIOUS" ? "Conscious at 0 HP" : "",
       size: geometry.width, height: geometry.height, scale: geometry.scale,
       ridingOn: geometry.ridingOn, offsetX: geometry.offsetX, offsetY: geometry.offsetY,
-      // Its conditions (owner 2026-09-27: "When I hover over enemies id like to see what conditions they have"),
-      // shown on hover and marked on the token.
+      // Its conditions, shown on hover and marked on the token.
       conditions: hiddenByFog || actor.life_status_text === "Dead" ? [] : (actor.conditions || []).filter(shownCondition).map(row => ({
         name: row.display_name || "Condition",
         stacks: row.stacks || 1, until: row.expires_on || null, player_card: row.hover?.player_card, text: conditionText(row), tone: conditionTone(row)}))
@@ -1992,8 +2031,9 @@ async function renderActionBar(target = $("#ttActionBar")) {
     group.querySelector("h3").textContent = title;
     if (groupNames[0] === "attacks") {
       // One card per weapon (owner-approved ATTACKLIST1): the copies of one weapon are one card, not one button each.
-      // The ATTACKS section is exactly the weapon and natural-weapon rows (auto_buttons' group rule), and a variant of
-      // one of them is that weapon's own alternate form (VARIANTS26: "(Constitution)", Distant, ...). Its compiled id
+      // The ATTACKS section is every row whose typed effects include an attack (auto_buttons' group rule):
+      // weapon and natural rows, and ability attacks such as a talisman's. A variant of a weapon row
+      // is that weapon's own alternate form (VARIANTS26: "(Constitution)", Distant, ...). Its compiled id
       // keeps the weapon's family, so this reading already draws the variants as chips under the weapon -- and it keeps
       // the weapon's own reading with them (in-hand state, copies, attacks left). Routing variant rows to the shared
       // family renderer instead split a weapon into a chip-less card plus a floating family card, and drew a stowed
@@ -2028,7 +2068,7 @@ async function renderActionBar(target = $("#ttActionBar")) {
       markActive(group.lastChild.children[index], app.state.button_states?.[menu.actor_id]?.[`act:${entry.base}`]?.active);
     }
   }
-  // Items (owner 2026-09-27: "we should have a tab for items and equipment. Dropping things should also be an option"):
+  // Items:
   // one button with the load, opening the Items panel (Drop is free; Pick up within 5 ft).
   const load = (app.state.carrying || {})[menu.actor_id];
   if (load) {
@@ -2325,9 +2365,7 @@ function pendingChoiceText() {
   return "";
 }
 
-// A choice whose options are places is answered by clicking a square on the main map, never from a list
-// (owner 2026-10-03, round 24: "For any teleportation you can just click on an available square on the grid
-// rather than a tooltip"). This is the point-placement picker Darkness and the area placements already use:
+// A choice whose options are places is answered by clicking a square on the main map, never from a list. This is the point-placement picker Darkness and the area placements already use:
 // the legal squares light up, the click answers, Esc (or Cancel) keeps you where you are. The engine still owns
 // the squares and the answer binding -- choice.map_pick only says how to ask.
 // The squares a place choice can be answered on: the engine's own list, and only those that still match an option.
@@ -2850,7 +2888,7 @@ async function onCellClick(cell) {
 
 // A move is shown the moment it is clicked -- its path and a pulsing outline where the token is going -- and the
 // token itself only breathes, because the fight has not agreed to the move yet. It walks once, when the fight commits
-// the move (owner 2026-09-28: "theres lag when i choose to move but it doesn't show anything").
+// the move.
 async function moveTo(move) {
   if (app.busy) return false;
   app.pendingMove = {actorId: app.menu?.actor_id, path: move.path || [], destination: move.destination};
@@ -2906,8 +2944,8 @@ function onTokenPointerDown(id, event) {
 }
 
 // ------------------------------------------------------------------ doing things
-// Ask me reactions (owner 2026-09-26, step 16): "when a reaction can happen it stops and hands priority over to the
-// player who then hits something to keep going". Nothing is committed until every prompt is answered; the same call
+// Ask me reactions (step 16): a mode where manual reactions stop when a reaction can happen and hand priority over to the
+// player, who then hits something to keep going. Nothing is committed until every prompt is answered; the same call
 // is sent again with the answers so far.
 function decisionText(prompt) {
   // Both dialogs share the same complete, escaped decision explanation.
@@ -3343,6 +3381,7 @@ async function resumePendingAction(pending, reserved = false, present = true) {
       const result = await api(`/api/tabletop/matches/${enc(app.matchId)}/${endpoint}`, {body: {...request, after: app.lastSequence, reactions}});
       if (result.status !== "REACTION_REQUIRED") {
         if (present) {
+          if (result.state?.menu_pending) requestDeferredMenu(result.state);
           await playEvents(result.events, {finalizePause: true});
           render(result.state);
           gmNotice(result.events?.events || []);
@@ -3738,6 +3777,9 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
       invalidateTargeting();
       renderActionBar();
     }
+    // Start the next menu read now so it overlaps playback; the fetched
+    // state applies after playback (see requestDeferredMenu).
+    if (committed && result.state?.menu_pending) requestDeferredMenu(result.state);
     await playEvents(result.events, {finalizePause: true});
     if (app.matchId !== actionMatchId) return false;
     if (committed) {
@@ -3769,7 +3811,7 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
   }
 }
 
-// An ability the fight runs nothing for (owner 2026-09-28: "when i click them nothing happens"): a player's own use of
+// An ability the fight runs nothing for: a player's own use of
 // one says so on screen, not only in the log.
 function gmNotice(events) {
   const notice = riderNotice(events, GM_ONLY_EVENTS);
@@ -3814,7 +3856,6 @@ async function play() {
   }
 }
 
-// Owner 2026-09-25: "for the ai i have to hit step for each action it does, it should be automatic."
 // In a fight with a fighter you play, AI turns run by themselves; Pause holds them until your next turn.
 // All-AI fights still wait for Play, so opening a saved fight just shows it.
 function hasManualFighter() {
@@ -4240,12 +4281,10 @@ function appendTableLine(text) {
   settleFeed(1);
 }
 
-// The log follows new entries like a chat (owner 2026-09-27: "Id like to be able to scroll up on the feed and not be
-// brought down to the bottom automatically ... a small button that hovers over the bottom of the feed to push to have it
-// go back down to the auto follow on the new updates ... much like how twitchs chat works").
+// The log follows new entries like a chat: scrolling up stops the follow, and a small button over the bottom of the feed brings it back down.
 function settleFeed(added) {
   const feed = $("#ttFeed");
-  // Keep what you are reading where it is (owner 2026-09-28: "it still drops down just not all the way"): the first line
+  // Keep what you are reading where it is: the first line
   // on screen stays at the same height while old lines are trimmed. (Subtracting the trimmed height doubled the
   // browser's own scroll anchoring once the log passed 600 lines.)
   const anchor = !feedFollow.on && [...feed.children].find(li => li.offsetTop + li.offsetHeight > feed.scrollTop);
@@ -4703,8 +4742,7 @@ async function openLobby() {
 }
 
 let builderBuilt = false;
-// Buffs cast before the fight (owner 2026-09-29: "allow at the beginning of the fights 2 persistent buffs for each
-// entry"): up to two lasting 10 minutes or longer, one with Concentration, paid from the starting CP. The AI's picks are
+// Buffs cast before the fight: up to two lasting 10 minutes or longer, one with Concentration, paid from the starting CP. The AI's picks are
 // checked to begin with.
 const POOL_NAMES = {qi: "Qi", stamina: "Stamina", resonance: "Resonance", martial_focus: "Martial Focus"};
 function serializePrefight(entry) {
@@ -5149,7 +5187,7 @@ function singleTeamBar(side, characters, refreshers, sideName) {
   return bar;
 }
 
-// Saved team setups (owner 2026-09-29: "some kind of team saver"): sides, who plays each fighter, their buffs before the
+// Saved team setups: sides, who plays each fighter, their buffs before the
 // fight, the map and the fight name, kept by the Factory under its data folder.
 function presetBar(sides, fightName, mapSelect, characters, onArenaChange = () => {}) {
   const bar = document.createElement("div");
@@ -5256,28 +5294,6 @@ $("#ttRoofs").addEventListener("click", event => {
   const off = event.currentTarget.classList.toggle('is-off');
   event.currentTarget.setAttribute('aria-pressed', String(!off));
   if (app.state) renderTokens();
-});
-// Game Master declares the Refraction scene (plain choices; the server validates the creature and version).
-$("#ttGlassScene").addEventListener("click", () => {
-  if (!isGMView() || !app.matchId) return;
-  const bearers = $("#ttGlassSceneBearer");
-  bearers.replaceChildren(...(presentation()?.actors || []).map(actor =>
-    new Option(actor.display_name || "Unnamed creature", actor.entity_id)));
-  $("#ttGlassSceneChoice").replaceChildren(...GLASS_SCENE_CHOICES.map(choice => new Option(choice.label, choice.value)));
-  $("#ttGlassSceneDialog").showModal();
-});
-$("#ttGlassSceneForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  try {
-    const request = glassSceneRequest(app.matchId, {
-      bearerId: $("#ttGlassSceneBearer").value,
-      scene: $("#ttGlassSceneChoice").value,
-      stateVersion: app.state?.menu?.state_version,
-    });
-    await api(request.url, {body: request.body});
-    $("#ttGlassSceneDialog").close();
-    toast("Scene declared. Refraction can be used in this scene once.");
-  } catch (error) { toast(error.message, true); }
 });
 $("#ttZoomOut").addEventListener("click", () => board.zoomBy(1 / 1.2));
 $("#ttFit").addEventListener("click", () => board.fit());

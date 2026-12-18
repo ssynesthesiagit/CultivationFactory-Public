@@ -35,9 +35,9 @@ def _fight(tmp_path: Path):
                 "ability_scores_and_statistics": {**SHEET["ability_scores_and_statistics"],
                                                   "primary_resource": {"name": "Stamina", "maximum": 30}},
                 "path_and_subpath": {"path_feature_record_ids": ["tianxia.path.body_refining.feature.stamina_guard"]},
-                "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.flowing_river"],
+                "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.flowing_river"],
                                         "learned_talent_record_ids": ["TAL_FLOWING_RIVER_FLOWING_RESPONSE"]}}
-    foe_sheet = {**SHEET, "equipment": [{"starting_kit": KIT}], "spheres_and_talents": {"sphere_record_ids": [], "learned_talent_record_ids": []}}
+    foe_sheet = {**SHEET, "equipment": [{"starting_kit": KIT}], "aspects_and_talents": {"aspect_record_ids": [], "learned_talent_record_ids": []}}
     mine = compile_character(me_sheet, actor_id=ME, reaction_plan={"ask": True})
     theirs = compile_character(foe_sheet, actor_id=FOE)
     asks = {row["feature_id"]: row.get("ask") for row in mine["typed_reactions"]}

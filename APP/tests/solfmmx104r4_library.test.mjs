@@ -9,7 +9,9 @@ const root = new URL("../static/tabletop/", import.meta.url);
 const load = async name => import(new URL(name, root));
 const {actionCardModel, renderTipCard, cleanRules, ruleSummary} = await load("rules.js");
 const {layoutText} = await load("presentation.js");
-const printed = JSON.parse(readFileSync(new URL("../authority/typed_mechanics/rules_text.json", import.meta.url), "utf8"));
+// Expected clocks are derived from the rendered hover text itself, not from a printed
+// line shape: records print their clocks in more than one grammar now.
+const clockOf = (items, label) => items.find(item => item.startsWith(`${label}: `));
 const rawEntry = (await readStdinPayload()).trim();
 const entry = rawEntry ? JSON.parse(rawEntry) : {id: "", name: "no provided entry"};
 
@@ -25,12 +27,14 @@ vm.runInContext(source.slice(source.indexOf("function inlineMd("), source.indexO
 
 test(`expanded library distinguishes both printed clocks: ${entry.name}`, {skip: !rawEntry}, () => {
   assert.ok(entry.id, "Supplied library entry must include an id");
-  const casting = printed[entry.id].match(/^Time: (.+)$/m)[1];
-  const duration = printed[entry.id].match(/^Duration: (.+)$/m)[1];
+  const hoverItems = layoutText(entry.hover).split(/\n| · /).map(line => line.replace(/^- /, ""));
+  const casting = clockOf(hoverItems, "Time");
+  const duration = clockOf(hoverItems, "Duration");
+  assert.ok(casting && duration, "hover prints both clocks");
 
   function assertClocks(items) {
-    assert.deepEqual(items.filter(item => item.startsWith("Time:")), [`Time: ${casting}.`]);
-    assert.deepEqual(items.filter(item => item.startsWith("Duration:")), [`Duration: ${duration}`]);
+    assert.deepEqual(items.filter(item => item.startsWith("Time:")), [casting]);
+    assert.deepEqual(items.filter(item => item.startsWith("Duration:")), [duration]);
   }
   // The plain hover and its card-only fallback must each show both clocks.
   for (const hover of [entry.hover, {...entry.hover, text: ""}]) {

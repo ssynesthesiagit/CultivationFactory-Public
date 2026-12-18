@@ -1,0 +1,596 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.flowers.garden_of_the_hundred_blossoms_flower_domain": {
+   "text_sha256": "a706008036f1fbb7341b448eb939935849ffa7b99e5f8d7eb8ca205c9c1f4cb5",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "id": "hundred:ally",
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Garden of the Hundred Blossoms",
+         "result": "starts its turn in your garden; choose its benefit",
+         "options": [
+          {
+           "label": "Temporary HP",
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "pb"
+            }
+           ],
+           "display_label": "Temporary HP equal to your proficiency bonus"
+          },
+          {
+           "label": "End Poisoned",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "poisoned"
+            }
+           ],
+           "display_label": "End the Poisoned condition"
+          },
+          {
+           "label": "Increase Speed",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": 10,
+             "expires_on": "END_OF_CURRENT_TURN"
+            }
+           ],
+           "display_label": "Increase Speed by 10 feet until the end of this turn"
+          }
+         ]
+        }
+       ],
+       "choice_owner": "source"
+      },
+      {
+       "id": "hundred:enemy",
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Garden of the Hundred Blossoms",
+           "result": "starts its turn in your garden and failed its Constitution save; choose its penalty",
+           "options": [
+            {
+             "label": "Poisoned",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "poisoned",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "display_label": "Poisoned until the start of its next turn"
+            },
+            {
+             "label": "Reduce Speed",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -20,
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "display_label": "Reduce Speed by 20 feet until the start of its next turn"
+            },
+            {
+             "label": "No Reactions",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "display_label": "No Reactions until the start of its next turn"
+            },
+            {
+             "label": "Poison Damage",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 3,
+                "sides": 8
+               },
+               "damage_types": [
+                "poison"
+               ]
+              }
+             ],
+             "display_label": "Take 2d8 Poison damage now"
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ],
+       "choice_owner": "source"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": true,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "8c727baf00ad6967bd732fac77833d64dd09d71db6a4d721a0c821c0f9cfd0c5": "hostile"
+     }
+    },
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 7,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#beguiling_perfume": {
+   "text_sha256": "35f6885f9727417bca93a6dfe0a6df65db117956c809e5eeb2abdb88f9604f30",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "charmed",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "condition_data": {
+        "flowers_beguiling": 1
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:77"
+      }
+     ],
+     "on_success": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "its next attack roll",
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:77",
+       "origin": "model_v2",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature that enters the Fragrance for the first time on a turn or starts its turn inside"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowers.calming_perfume_1_cp": {
+   "text_sha256": "7efa755dcfe1dc468c572ab259cf74ca8e32c5f4e27a090158f5dc1bbab0d686",
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "triggers": [
+       {
+        "id": "calming:repeat",
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "repeat_save",
+          "conditions": [
+           "frightened"
+          ],
+          "count": "1",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:58"
+         },
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb",
+          "duration": "instant",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:58"
+         }
+        ],
+        "choice_owner": "recipient"
+       }
+      ],
+      "inside": [
+       {
+        "id": "calming:intimidation",
+        "name": "Calming Perfume",
+        "who": "hostile",
+        "rule": {
+         "check_mode": {
+          "Intimidation": "DISADVANTAGE"
+         }
+        },
+        "reading": "Disadvantage on Charisma (Intimidation) checks while inside."
+       }
+      ]
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_FLOWERS_THOUSAND_PETAL_STORM": {
+   "text_sha256": "e8ba83b162df6902cac92c71d61b49da59e3908dab622e50eb4a290eaaa02e36",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:94",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         14,
+         8,
+         6
+        ],
+        [
+         15,
+         20,
+         10,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "blinded",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:94",
+       "origin": "model_v2",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:94",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:94",
+       "origin": "model_v2",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:94",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "82492d9b92c63d6a71b71dd0d663cdc1eb268cbc441dd9d35b0cf422cd70502d": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 20
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#poison_blossom": {
+   "text_sha256": "35f6885f9727417bca93a6dfe0a6df65db117956c809e5eeb2abdb88f9604f30",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "poison"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:76",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         4,
+         6
+        ],
+        [
+         10,
+         14,
+         6,
+         6
+        ],
+        [
+         15,
+         20,
+         8,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "poisoned",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:76",
+       "origin": "model_v2",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:76",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature that enters the area for the first time on a turn or starts its turn inside"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

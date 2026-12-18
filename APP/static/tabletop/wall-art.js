@@ -1,4 +1,4 @@
-// Wall looks (owner 2026-10-08: "build different walls ... Ancient China and cultivation as inspiration"). A wall's
+// Wall looks. A wall's
 // optional `look` picks how it is drawn; a wall without one is drawn exactly as before (board.js, tabletop.css). The look
 // picks a default height when none was authored (map-heights.js); explicit heights always win.
 import {rock, seeded} from "./art-kit.js?v=sol196p2";
@@ -25,8 +25,7 @@ export const WALL_LOOKS = Object.freeze({
 
 // Looks that read as bare natural stone rather than construction: a filled circle in one of these
 // (or with no look at all, the old default) is a boulder/rock mass, not a built pillar; a filled rect
-// in one of these gets cracked-rock fill instead of brick coursing (MAPART2, owner QA: "mountain-pass
-// perimeter is brick ... should be able to read as rock cliff").
+// in one of these gets cracked-rock fill instead of brick coursing (MAPART2).
 const NATURAL_LOOKS = new Set(["rammed_earth", "ruined_stone", "stone_rampart", "rock_cliff"]);
 const BOULDER_TONE = {rammed_earth: "warm", ruined_stone: "moss", stone_rampart: "grey", rock_cliff: "grey"};
 

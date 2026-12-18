@@ -1,0 +1,119 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.silk-reeling-foundation": {
+   "text_sha256": "be2d8e6f0b993c6545c22e23a1eefb0a747464ce5a366a2e4146a4f1b85d3c8a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "source": "printed_trigger"
+   },
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Draw the Line",
+     "Threaded Strike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "label": "Silk-Reeling Foundation",
+      "no_oa_from_target": true,
+      "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3471"
+     }
+    ]
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "min_cl": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.thread.binding_knot_action_or_replace_1_attack_1_cp_or_focus": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "grappled",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:44",
+       "origin": "model_v2"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "options": null,
+   "modifier": null,
+   "range": {
+    "kind": "feet",
+    "feet": 20,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:44"
+   },
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "min_cl": null,
+   "text_sha256": "79066b9de8c555688251577779885377be605991ef461166933e4ff8cf1b1d7b"
+  }
+ }
+}

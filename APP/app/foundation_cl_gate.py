@@ -1,13 +1,13 @@
 """The published Foundation acquisition rule, in one place.
 
 A Foundation is only acquirable at the published acquisition CL carried by
-``non_sphere_authority.foundation_mechanics.INITIAL_FOUNDATION_MECHANICS_POLICY``.
+``non_aspect_authority.foundation_mechanics.INITIAL_FOUNDATION_MECHANICS_POLICY``.
 Four entry points have to enforce that rule: the creation form, the user-lock
 freeze, the post-creation Foundation picker and the target-level picker.
 
 Used by ``character_builder.service`` (creation request),
 ``project_store.service`` (user locks frozen before a build) and
-``non_sphere_authority.service`` (``select_foundation``, ``set_target_cl``).
+``non_aspect_authority.service`` (``select_foundation``, ``set_target_cl``).
 
 Callers pass the published acquisition CL in, so this module imports no owner
 authority data and its tests can run on the public CI.

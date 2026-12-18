@@ -26,7 +26,7 @@ from .forging_authority import (
     realm_at_least,
     realm_complexity_limit,
     realm_for_cl,
-    recommended_maximum_spheres,
+    recommended_maximum_aspects,
 )
 
 FORGED_TECHNIQUE_SCHEMA = "TianxiaFoundry.ForgedTechnique.v1"
@@ -68,8 +68,8 @@ def _rng(seed: str) -> random.Random:
     return random.Random(int(hashlib.sha256(seed.encode("utf-8")).hexdigest(), 16))
 
 
-def _clean_id(value: Any, field: str, *, sphere_effect: bool = False) -> str:
-    pattern = _EFFECT_ID_RE if sphere_effect else _ID_RE
+def _clean_id(value: Any, field: str, *, aspect_effect: bool = False) -> str:
+    pattern = _EFFECT_ID_RE if aspect_effect else _ID_RE
     if not isinstance(value, str) or not value or not pattern.fullmatch(value):
         raise _invalid("An identifier is missing or contains unsupported characters.", field=field, value=value)
     return value
@@ -104,33 +104,33 @@ def normalize_forged_technique_request(request: Mapping[str, Any]) -> dict[str, 
     key_ability = request.get("key_ability")
     if key_ability not in {"STR", "DEX", "CON", "INT", "WIS", "CHA"}:
         raise _invalid("The powering Path key ability must be a six-ability code.", field="key_ability", value=key_ability)
-    spheres_in = request.get("known_spheres")
+    aspects_in = request.get("known_aspects")
     talents_in = request.get("known_talents")
-    if not isinstance(spheres_in, list) or not isinstance(talents_in, list):
+    if not isinstance(aspects_in, list) or not isinstance(talents_in, list):
         raise _invalid("Known Aspects and known Aspect effects must be lists.")
-    known_spheres: dict[str, dict[str, Any]] = {}
-    for index, row in enumerate(spheres_in):
+    known_aspects: dict[str, dict[str, Any]] = {}
+    for index, row in enumerate(aspects_in):
         if not isinstance(row, Mapping):
-            raise _invalid("A known Aspect row must be an object.", field=f"known_spheres[{index}]")
-        sphere_id = _clean_id(row.get("sphere_id"), f"known_spheres[{index}].sphere_id")
-        known_spheres[sphere_id] = {
-            "sphere_id": sphere_id,
-            "display_name": _clean_text(row.get("display_name"), f"known_spheres[{index}].display_name", maximum=_MAX_NAME),
+            raise _invalid("A known Aspect row must be an object.", field=f"known_aspects[{index}]")
+        aspect_id = _clean_id(row.get("aspect_id"), f"known_aspects[{index}].aspect_id")
+        known_aspects[aspect_id] = {
+            "aspect_id": aspect_id,
+            "display_name": _clean_text(row.get("display_name"), f"known_aspects[{index}].display_name", maximum=_MAX_NAME),
         }
     known_talents: dict[str, dict[str, Any]] = {}
     for index, row in enumerate(talents_in):
         if not isinstance(row, Mapping):
             raise _invalid("A known talent row must be an object.", field=f"known_talents[{index}]")
-        talent_id = _clean_id(row.get("talent_id"), f"known_talents[{index}].talent_id", sphere_effect=True)
-        sphere_id = _clean_id(row.get("sphere_id"), f"known_talents[{index}].sphere_id")
-        if sphere_id not in known_spheres:
-            raise _invalid("A known talent names an Aspect the character does not know.", field=f"known_talents[{index}].sphere_id", value=sphere_id)
+        talent_id = _clean_id(row.get("talent_id"), f"known_talents[{index}].talent_id", aspect_effect=True)
+        aspect_id = _clean_id(row.get("aspect_id"), f"known_talents[{index}].aspect_id")
+        if aspect_id not in known_aspects:
+            raise _invalid("A known talent names an Aspect the character does not know.", field=f"known_talents[{index}].aspect_id", value=aspect_id)
         source = row.get("source")
         if not isinstance(source, Mapping) or not isinstance(source.get("source_hash"), str) or not isinstance(source.get("path"), str):
             raise _invalid("A known talent must carry its published source binding.", field=f"known_talents[{index}].source")
         known_talents[talent_id] = {
             "talent_id": talent_id,
-            "sphere_id": sphere_id,
+            "aspect_id": aspect_id,
             "display_name": _clean_text(row.get("display_name"), f"known_talents[{index}].display_name", maximum=_MAX_NAME),
             "record_hash": _clean_text(row.get("record_hash"), f"known_talents[{index}].record_hash", maximum=64),
             "source": {
@@ -157,9 +157,9 @@ def normalize_forged_technique_request(request: Mapping[str, Any]) -> dict[str, 
     }
     for field in ("base_form", "primary_talent_id"):
         if concept[field] is not None:
-            concept[field] = _clean_id(concept[field], f"concept.{field}", sphere_effect=field == "primary_talent_id")
+            concept[field] = _clean_id(concept[field], f"concept.{field}", aspect_effect=field == "primary_talent_id")
     for field in ("secondary_talent_ids", "augment_ids", "drawback_ids"):
-        concept[field] = [_clean_id(value, f"concept.{field}", sphere_effect=field == "secondary_talent_ids") for value in concept[field]]
+        concept[field] = [_clean_id(value, f"concept.{field}", aspect_effect=field == "secondary_talent_ids") for value in concept[field]]
     if concept["primary_talent_id"] and concept["primary_talent_id"] not in known_talents:
         raise _invalid("The concept's primary talent is not known to the character.", field="concept.primary_talent_id", value=concept["primary_talent_id"])
     for talent_id in concept["secondary_talent_ids"]:
@@ -176,17 +176,17 @@ def normalize_forged_technique_request(request: Mapping[str, Any]) -> dict[str, 
         "pb": pb,
         "path_id": path_id,
         "key_ability": key_ability,
-        "known_spheres": [known_spheres[key] for key in sorted(known_spheres)],
+        "known_aspects": [known_aspects[key] for key in sorted(known_aspects)],
         "known_talents": [known_talents[key] for key in sorted(known_talents)],
         "known_forged_technique_count": known_count,
         "concept": concept,
     }
 
 
-def _effect_row(talent: Mapping[str, Any], sphere: Mapping[str, Any]) -> dict[str, Any]:
+def _effect_row(talent: Mapping[str, Any], aspect: Mapping[str, Any]) -> dict[str, Any]:
     return {
-        "sphere_id": sphere["sphere_id"],
-        "sphere_name": sphere["display_name"],
+        "aspect_id": aspect["aspect_id"],
+        "aspect_name": aspect["display_name"],
         "talent_id": talent["talent_id"],
         "talent_name": talent["display_name"],
         "talent_record_hash": talent["record_hash"],
@@ -263,9 +263,9 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
         raise FoundryError("FORGING_KNOWN_LIMIT_REACHED", "Maximum known Forged Techniques equals Proficiency Bonus.", details={"known": normalized["known_forged_technique_count"], "pb": pb})
     limit = realm_complexity_limit(authority, realm)
     max_complexity = int(limit["maximum_complexity"])
-    max_spheres = recommended_maximum_spheres(authority, realm)
+    max_aspects = recommended_maximum_aspects(authority, realm)
     rng = _rng(normalized["seed"])
-    spheres = {row["sphere_id"]: row for row in normalized["known_spheres"]}
+    aspects = {row["aspect_id"]: row for row in normalized["known_aspects"]}
     talents = {row["talent_id"]: row for row in normalized["known_talents"]}
     concept = normalized["concept"]
     if generator_version == 3 and (not concept["primary_talent_id"] or not concept["base_form"]):
@@ -274,7 +274,7 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
     # Primary Aspect Effect: one effect from a known Aspect base ability or talent.
     primary_id = concept["primary_talent_id"] or rng.choice(sorted(talents))
     primary = talents[primary_id]
-    primary_effect = _effect_row(primary, spheres[primary["sphere_id"]])
+    primary_effect = _effect_row(primary, aspects[primary["aspect_id"]])
 
     # Base Form.  The concept may name one; otherwise pick a form whose
     # Complexity leaves room under the Realm cap.
@@ -288,33 +288,33 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
     else:
         form = dict(rng.choice(forms))
     complexity = int(form["complexity"])
-    spheres_used = [primary["sphere_id"]]
+    aspects_used = [primary["aspect_id"]]
 
     # Secondary Aspect Effects: each additional Aspect is +1 Complexity.
     secondary_effects: list[dict[str, Any]] = []
-    candidates = [tid for tid in sorted(talents) if talents[tid]["sphere_id"] not in spheres_used]
+    candidates = [tid for tid in sorted(talents) if talents[tid]["aspect_id"] not in aspects_used]
     if concept["secondary_talent_ids"] or generator_version == 3:
         chosen = [talents[tid] for tid in concept["secondary_talent_ids"]]
     else:
         # Most techniques express one or two Aspects; leave Complexity for Augments.
-        target_spheres = min(max_spheres, 1 + rng.choice([0, 0, 1, 1, 2])) if candidates else 1
+        target_aspects = min(max_aspects, 1 + rng.choice([0, 0, 1, 1, 2])) if candidates else 1
         chosen = []
-        while candidates and len(spheres_used) + len(chosen) < target_spheres:
+        while candidates and len(aspects_used) + len(chosen) < target_aspects:
             pick = talents[rng.choice(candidates)]
             chosen.append(pick)
-            candidates = [tid for tid in candidates if talents[tid]["sphere_id"] != pick["sphere_id"]]
+            candidates = [tid for tid in candidates if talents[tid]["aspect_id"] != pick["aspect_id"]]
     for talent in chosen:
-        if talent["sphere_id"] in spheres_used:
-            raise FoundryError("FORGING_SECONDARY_SPHERE_DUPLICATE", "A Secondary Aspect Effect repeats an Aspect already used.", details={"talent_id": talent["talent_id"]})
-        if len(spheres_used) >= max_spheres:
-            raise FoundryError("FORGING_SPHERE_LIMIT_EXCEEDED", "The technique uses more Aspects than the Realm's recommended maximum.", details={"realm": realm, "maximum_spheres": max_spheres})
-        if complexity + int(authority["secondary_sphere_effect"]["complexity_per_additional_sphere"]) > max_complexity:
+        if talent["aspect_id"] in aspects_used:
+            raise FoundryError("FORGING_SECONDARY_ASPECT_DUPLICATE", "A Secondary Aspect Effect repeats an Aspect already used.", details={"talent_id": talent["talent_id"]})
+        if len(aspects_used) >= max_aspects:
+            raise FoundryError("FORGING_ASPECT_LIMIT_EXCEEDED", "The technique uses more Aspects than the Realm's recommended maximum.", details={"realm": realm, "maximum_aspects": max_aspects})
+        if complexity + int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"]) > max_complexity:
             if concept["secondary_talent_ids"]:
                 raise FoundryError("FORGING_COMPLEXITY_EXCEEDED", "A Secondary Aspect Effect exceeds the Realm's Complexity limit.", details={"realm": realm, "maximum_complexity": max_complexity})
             break
-        complexity += int(authority["secondary_sphere_effect"]["complexity_per_additional_sphere"])
-        spheres_used.append(talent["sphere_id"])
-        secondary_effects.append(_effect_row(talent, spheres[talent["sphere_id"]]))
+        complexity += int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"])
+        aspects_used.append(talent["aspect_id"])
+        secondary_effects.append(_effect_row(talent, aspects[talent["aspect_id"]]))
 
     # Augments: fill remaining Complexity, honouring minimum Realm.
     augments: list[dict[str, Any]] = []
@@ -426,24 +426,24 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
         "powering_path_id": normalized["path_id"],
         "key_ability": normalized["key_ability"],
         "base_form": {"form_id": form["form_id"], "display_name": form["display_name"], "starting_cp": int(starting_cp), "complexity": int(form["complexity"]), "use": form["use"]},
-        "primary_sphere_effect": primary_effect,
-        "secondary_sphere_effects": secondary_effects,
+        "primary_aspect_effect": primary_effect,
+        "secondary_aspect_effects": secondary_effects,
         "augments": [{"augment_id": row["augment_id"], "display_name": row["display_name"], "tier": row["tier"], "complexity": int(row["complexity"]), "cp": int(row["cp"]), "minimum_realm": row["minimum_realm"]} for row in augments],
         "drawbacks": [{"drawback_id": row["drawback_id"], "display_name": row["display_name"], "cp_reduction": int(row["cp_reduction"]), "restriction": row["restriction"]} for row in drawbacks],
         "backlash": backlash,
         "exhausting": exhausting,
         "action_type": action_type,
         "cp_cost": {"base_form": int(starting_cp), "augments": augment_cp, "drawback_reduction": reduction, "final": gross_cp - reduction},
-        "complexity": {"base_form": int(form["complexity"]), "secondary_spheres": len(secondary_effects), "augments": sum(int(row["complexity"]) for row in augments), "final": complexity, "realm_maximum": max_complexity},
-        "spheres_used": len(spheres_used),
-        "sphere_ids_used": list(spheres_used),
+        "complexity": {"base_form": int(form["complexity"]), "secondary_aspects": len(secondary_effects), "augments": sum(int(row["complexity"]) for row in augments), "final": complexity, "realm_maximum": max_complexity},
+        "aspects_used": len(aspects_used),
+        "aspect_ids_used": list(aspects_used),
         "effect": {
             "summary": _effect_summary(form, primary_effect, secondary_effects, augments),
             "primary_effect_text": primary_effect["published_text"],
             "augment_names": [row["display_name"] for row in augments],
         },
         "limits": [row["restriction"] for row in drawbacks] + ([f"Backlash: {backlash['trigger']} -> {backlash['consequence']}"] if backlash else []),
-        "technique_forging_dc": _forging_dc(authority, complexity, len(spheres_used)),
+        "technique_forging_dc": _forging_dc(authority, complexity, len(aspects_used)),
         "research_days": max(int(authority["forging_check"]["research_days"]["minimum"]), int(authority["forging_check"]["research_days"]["per_complexity"]) * complexity),
         "material_cost_gp": int(authority["forging_check"]["material_cost_gp"]["per_complexity_squared"]) * complexity * complexity,
         "evolution_state": "base",
@@ -515,7 +515,7 @@ def validate_forged_design(technique):
     from .forge_design import design_issues
     from combat.forged import as_reaction, mechanic_for
     mechanics = design_mechanics()
-    primary = technique["primary_sphere_effect"]["talent_id"]
+    primary = technique["primary_aspect_effect"]["talent_id"]
     if primary not in mechanics:
         return
     mechanic = mechanic_for(technique, mechanics)
@@ -537,8 +537,8 @@ def design_mechanics():
 
 
 def _default_name(rng: random.Random, form: Mapping[str, Any], primary: Mapping[str, Any], secondary: Sequence[Mapping[str, Any]]) -> str:
-    lead = primary["sphere_name"]
-    tail = secondary[0]["sphere_name"] if secondary else primary["talent_name"]
+    lead = primary["aspect_name"]
+    tail = secondary[0]["aspect_name"] if secondary else primary["talent_name"]
     patterns = [
         f"{lead} {form['display_name']}",
         f"{tail} {form['display_name']} of {lead}",
@@ -548,17 +548,17 @@ def _default_name(rng: random.Random, form: Mapping[str, Any], primary: Mapping[
 
 
 def _effect_summary(form: Mapping[str, Any], primary: Mapping[str, Any], secondary: Sequence[Mapping[str, Any]], augments: Sequence[Mapping[str, Any]]) -> str:
-    parts = [f"A {form['display_name']} ({form['use']}) expressing {primary['talent_name']} ({primary['sphere_name']})"]
+    parts = [f"A {form['display_name']} ({form['use']}) expressing {primary['talent_name']} ({primary['aspect_name']})"]
     if secondary:
-        parts.append("with " + ", ".join(f"{row['talent_name']} ({row['sphere_name']})" for row in secondary))
+        parts.append("with " + ", ".join(f"{row['talent_name']} ({row['aspect_name']})" for row in secondary))
     if augments:
         parts.append("augmented by " + ", ".join(row["display_name"] for row in augments))
     return " ".join(parts) + "."
 
 
-def _forging_dc(authority: Mapping[str, Any], complexity: int, spheres: int) -> int:
+def _forging_dc(authority: Mapping[str, Any], complexity: int, aspects: int) -> int:
     dc = authority["forging_check"]["dc"]
-    return int(dc["base"]) + int(dc["per_complexity"]) * complexity + int(dc["per_sphere"]) * spheres
+    return int(dc["base"]) + int(dc["per_complexity"]) * complexity + int(dc["per_aspect"]) * aspects
 
 
 def forged_technique_acquisition_authority() -> dict[str, str]:
@@ -789,23 +789,23 @@ def compile_forged_technique(
     form = _base_form_row(authority, technique["base_form"]["form_id"])
     if form.get("starting_cp") is None:
         raise block("FORGING_BASE_FORM_CP_UNPUBLISHED", "The Ritual Base Form's CP is not published.")
-    primary = technique["primary_sphere_effect"]
-    effects = [primary, *technique.get("secondary_sphere_effects", [])]
+    primary = technique["primary_aspect_effect"]
+    effects = [primary, *technique.get("secondary_aspect_effects", [])]
     for row in effects:
         if row["talent_id"] not in known_talent_ids:
             raise block("FORGING_TALENT_NOT_KNOWN", "A Forged Technique cannot replace talents the character does not know.", talent_id=row["talent_id"], talent_name=row.get("talent_name"), technique_name=technique.get("name"))
-    sphere_ids = [row["sphere_id"] for row in effects]
-    if len(set(sphere_ids)) != len(sphere_ids):
-        raise block("FORGING_SECONDARY_SPHERE_DUPLICATE", "Each Aspect may supply one effect.")
-    if len(sphere_ids) > recommended_maximum_spheres(authority, realm):
-        raise block("FORGING_SPHERE_LIMIT_EXCEEDED", "The technique uses more Aspects than the Realm's recommended maximum.", realm=realm)
+    aspect_ids = [row["aspect_id"] for row in effects]
+    if len(set(aspect_ids)) != len(aspect_ids):
+        raise block("FORGING_SECONDARY_ASPECT_DUPLICATE", "Each Aspect may supply one effect.")
+    if len(aspect_ids) > recommended_maximum_aspects(authority, realm):
+        raise block("FORGING_ASPECT_LIMIT_EXCEEDED", "The technique uses more Aspects than the Realm's recommended maximum.", realm=realm)
     augments = [_augment_row(authority, row["augment_id"]) for row in technique.get("augments", [])]
     if len({row["augment_id"] for row in augments}) != len(augments):
         raise block("FORGING_AUGMENT_DUPLICATE", "An Augment is listed twice.")
     for row in augments:
         if not realm_at_least(realm, row["minimum_realm"]):
             raise block("FORGING_AUGMENT_REALM_TOO_LOW", "An Augment needs a higher Realm.", augment_id=row["augment_id"], minimum_realm=row["minimum_realm"])
-    complexity = int(form["complexity"]) + (len(effects) - 1) * int(authority["secondary_sphere_effect"]["complexity_per_additional_sphere"]) + sum(int(row["complexity"]) for row in augments)
+    complexity = int(form["complexity"]) + (len(effects) - 1) * int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"]) + sum(int(row["complexity"]) for row in augments)
     max_complexity = int(realm_complexity_limit(authority, realm)["maximum_complexity"])
     if complexity > max_complexity:
         raise block("FORGING_COMPLEXITY_EXCEEDED", "Final Complexity exceeds the Realm's limit.", complexity=complexity, maximum=max_complexity)
@@ -859,7 +859,7 @@ def compile_forged_technique(
     }
     expected_complexity = {
         "base_form": int(form["complexity"]),
-        "secondary_spheres": len(effects) - 1,
+        "secondary_aspects": len(effects) - 1,
         "augments": sum(int(row["complexity"]) for row in augments),
         "final": complexity,
         "realm_maximum": max_complexity,
@@ -867,15 +867,15 @@ def compile_forged_technique(
     expected = {
         "complexity": complexity,
         "cp_cost": final_cp,
-        "spheres_used": len(sphere_ids),
-        "technique_forging_dc": _forging_dc(authority, complexity, len(sphere_ids)),
+        "aspects_used": len(aspect_ids),
+        "technique_forging_dc": _forging_dc(authority, complexity, len(aspect_ids)),
         "research_days": max(int(authority["forging_check"]["research_days"]["minimum"]), int(authority["forging_check"]["research_days"]["per_complexity"]) * complexity),
         "material_cost_gp": int(authority["forging_check"]["material_cost_gp"]["per_complexity_squared"]) * complexity * complexity,
     }
     actual = {
         "complexity": (technique.get("complexity") or {}).get("final"),
         "cp_cost": (technique.get("cp_cost") or {}).get("final"),
-        "spheres_used": technique.get("spheres_used"),
+        "aspects_used": technique.get("aspects_used"),
         "technique_forging_dc": technique.get("technique_forging_dc"),
         "research_days": technique.get("research_days"),
         "material_cost_gp": technique.get("material_cost_gp"),
@@ -888,7 +888,7 @@ def compile_forged_technique(
         "cp_cost_breakdown": expected_cp_cost,
         "complexity_breakdown": expected_complexity,
         "action_type": action_type,
-        "sphere_ids_used": list(sphere_ids),
+        "aspect_ids_used": list(aspect_ids),
         "exhausting": any(row["drawback_id"] == "exhausting" for row in drawbacks),
     }
     actual_sealed_fields = {
@@ -898,7 +898,7 @@ def compile_forged_technique(
         "cp_cost_breakdown": technique.get("cp_cost"),
         "complexity_breakdown": technique.get("complexity"),
         "action_type": technique.get("action_type"),
-        "sphere_ids_used": technique.get("sphere_ids_used"),
+        "aspect_ids_used": technique.get("aspect_ids_used"),
         "exhausting": technique.get("exhausting"),
     }
     for key, expected_value in sealed_fields.items():

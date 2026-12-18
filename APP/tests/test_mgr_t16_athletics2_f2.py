@@ -33,7 +33,7 @@ def setup_consent(engine, named_source):
     engine._gate4_reaction_cache.clear()
     engine._gate4_reaction_provider = None
     display = {'actor_id': mover.entity_id, 'target_id': reactor.entity_id,
-               'source_id': 'TAL_ATHLETICS_WALL_STUNT', 'action_name': 'Wall Stunt'}
+               'source_id': 'tianxia.talent.athletics.wall_stunt_sure_grip_technique', 'action_name': 'Wall Stunt'}
     return mover, reactor, intent, answer, display
 
 
@@ -71,7 +71,7 @@ def test_explicit_intent_without_global_preserves_answer_and_display(consent_eng
         assert request['reactor_id'] == reactor.entity_id
         assert request['attacking_actor_id'] == mover.entity_id
         assert request['protected_target_id'] == reactor.entity_id
-        assert request['choice_trigger']['source_definition_id'] == 'TAL_ATHLETICS_WALL_STUNT'
+        assert request['choice_trigger']['source_definition_id'] == 'tianxia.talent.athletics.wall_stunt_sure_grip_technique'
         assert request['choice_trigger']['action_name'] == 'Wall Stunt'
 
 

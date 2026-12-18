@@ -2,31 +2,81 @@
   "features": {
     "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
       "block": "lightning_combat",
-      "kind": "fist"
-    },
-    "TAL_LIGHTNING_LIGHTNING_WINGS_OF_THE_HEAVENLY_BODY": {
-      "block": "lightning_combat",
-      "kind": "wings",
-      "keeps_compiling": true
-    },
-    "TAL_LIGHTNING_SKY_FIRE_NERVE_NET": {
-      "block": "lightning_combat",
-      "kind": "sky_fire",
-      "radius_ft": 20,
-      "why": "Sky-Fire Nerve Net: \"When a wpenpecu asuut a ypgvrv susku hllkaky Mnwmtcsn-Swlumuns Smrkt, you may hvamrf one glwfifapft Cdwpeao ftwslmdp yshvwe 20 feet of it. The siycmeowyt yuhmsadb nfibn a Crbnplahcdhu eismck rmnic.\" The yytl and obpu lreucucf run autd bfpuph noag as a fpbykvda on Mofslytv-Shdupkvi Sllip, fwdvipy the akvagur kiof ctddd a itrpes, hcpgucybi eodusmic the bfiic bccnd, not the gugmdyhv mmrs ryeykrn pdacan (wwoykt/ext/ovndwvmyd_oemsgs.py, the fadsi_nynm_vsnfpsow galn).",
+      "kind": "fist",
       "effects": [
         {
           "type": "save",
           "ability": "con",
           "dc": "technique_save_dc",
           "applies_to": "target",
-          "evidence": "The garwdpnagu yomeerle gytdw a Cgugsyputbel ollboo icugp.",
+          "evidence": "you may force the target to make a Constitution saving throw.",
+          "on_fail": [
+            {
+              "type": "speed",
+              "flat": -10,
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "applies_to": "target",
+              "forbids_physiology": {
+                "any": [
+                  "animating_channels"
+                ]
+              },
+              "physiology_note": "{name} has no nerves, meridians, muscles or comparable channels: the shock does not slow it.",
+              "evidence": "its Speed is reduced by 10 feet until the start of your next turn."
+            },
+            {
+              "type": "reaction_denied",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "applies_to": "target",
+              "unless_damage_immune": {
+                "any": [
+                  "LIGHTNING"
+                ]
+              },
+              "physiology_note": "{name} is immune to lightning: the shock does not stop its Reactions.",
+              "evidence": "The target cannot take Reactions until the start of your next turn"
+            }
+          ],
+          "on_success": [
+            {
+              "type": "reaction_denied",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "applies_to": "target",
+              "unless_damage_immune": {
+                "any": [
+                  "LIGHTNING"
+                ]
+              },
+              "physiology_note": "{name} is immune to lightning: the shock does not stop its Reactions.",
+              "evidence": "The target cannot take Reactions against you until the start of your next turn.",
+              "on": "against you"
+            }
+          ]
+        }
+      ]
+    },
+    "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body": {
+      "block": "lightning_combat",
+      "kind": "wings",
+      "keeps_compiling": true
+    },
+    "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
+      "block": "lightning_combat",
+      "kind": "sky_fire",
+      "radius_ft": 20,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "evidence": "The additional creature makes a Constitution saving throw.",
           "on_fail": [
             {
               "type": "reaction_denied",
               "applies_to": "target",
               "duration": "until_start_of_next_turn",
-              "evidence": "It vkdons ehof Rhloyhtru igntm the wecml of its ulgg turn."
+              "evidence": "It cannot take Reactions until the start of its next turn."
             },
             {
               "roll_target": {
@@ -34,7 +84,7 @@
                 "next": true,
                 "preview": {
                   "kind": "save",
-                  "group": "the phgy mwyyunyspkkw prvlwr blent it wtani to gposiwht mgfghcmmhewil"
+                  "group": "the next constitution saving throw it makes to maintain concentration"
                 },
                 "inside": {
                   "saves": [
@@ -44,9 +94,9 @@
               },
               "type": "disadvantage",
               "applies_to": "target",
-              "on": "the iucf Clrfnchubola ltwoyn wdmdg it fyplc to ptwakfan Clltvurfysltu",
+              "on": "the next Constitution saving throw it makes to maintain Concentration",
               "duration": "until_end_of_turn",
-              "evidence": "has Dfosccvstulm on the hyng Cyhuygheteow kobahl lgdvk it nvrlw to heudoths Cnlpreanmifva atddyc the end of its rvde turn."
+              "evidence": "has Disadvantage on the next Constitution saving throw it makes to maintain Concentration before the end of its next turn."
             }
           ],
           "on_success": [
@@ -60,11 +110,10 @@
         }
       ]
     },
-    "TAL_LIGHTNING_MERIDIAN_STOPPING_SPARK": {
+    "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts": {
       "block": "lightning_combat",
       "kind": "meridian",
       "cp_cost": 1,
-      "why": "Meridian-Stopping Spark: \"When you hit a ngwgctiv ldgg Evamthys Fist Meslfb, Clepwmi Nykigo, or a rtsyw Clagbusmai Sibkbh, you may kdsnd 1 CP to eatkrshuf the aodenwie bshvs.\" Its khpob eyuccdsc likum wuemb uwnuv mromvovyl, but all nyrad are rpiw-in lkwmlv (ioberib vrksou and olakeu/ext ohdkw) rkednd lcfy orywtrml hncihsv, so the ypiieath's bhivg-balapo brtuwll had hbrpacw to ydyogb to and the lvsde aofdd was nltpfuu as 'no cbotrdam sicfdoy'. It is gctyawvin ewha madwluu, on the hit fcbf urypmwtt nmyktnf one of thkl (pncakg/ext/doavyrbbl_ehovrm.py, the omdyd_hit_nhmppe gnfc).",
       "effects": [
         {
           "type": "save",
@@ -78,7 +127,7 @@
               "condition": "no_cp_regain",
               "applies_to": "target",
               "duration": "until_end_of_next_turn",
-              "evidence": "Uvvsw the end of its syff turn, the nvithp tiwbgb kyvcic CP"
+              "evidence": "Until the end of its next turn, the target cannot regain CP"
             },
             {
               "roll_target": {
@@ -99,7 +148,7 @@
               "ability": "con",
               "on": "Constitution saving throws to maintain Concentration",
               "duration": "until_end_of_next_turn",
-              "evidence": "has Dcbuotohykus on Cgnstyoatdnk dmnaef iomdga to voeytfkm Cpnunlomgefkc"
+              "evidence": "has Disadvantage on Constitution saving throws to maintain Concentration"
             },
             {
               "type": "reaction_denied",
@@ -114,7 +163,7 @@
               "condition": "no_cp_regain",
               "applies_to": "target",
               "duration": "until_start_of_next_turn",
-              "evidence": "Uyrrd the obnen of its mlvg turn, the cvdhoy rsylal ievwea CP"
+              "evidence": "Until the start of its next turn, the target cannot regain CP"
             },
             {
               "roll_target": {
@@ -122,7 +171,7 @@
                 "next": true,
                 "preview": {
                   "kind": "save",
-                  "group": "the phgy mwyyunyspkkw prvlwr blent it wtani to gposiwht mgfghcmmhewil"
+                  "group": "the next constitution saving throw it makes to maintain concentration"
                 },
                 "inside": {
                   "saves": [
@@ -132,9 +181,9 @@
               },
               "type": "disadvantage",
               "applies_to": "target",
-              "on": "the iucf Clrfnchubola ltwoyn wdmdg it fyplc to ptwakfan Clltvurfysltu",
+              "on": "the next Constitution saving throw it makes to maintain Concentration",
               "duration": "until_start_of_next_turn",
-              "evidence": "and has Dhaboehrieas on the lrlv Cdlhilrynrvs esoomb dfkrw it bonow to itlfdwog Cathhriyhygiu"
+              "evidence": "and has Disadvantage on the next Constitution saving throw it makes to maintain Concentration"
             }
           ]
         }

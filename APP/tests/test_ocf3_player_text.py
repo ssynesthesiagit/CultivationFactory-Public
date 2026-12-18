@@ -35,19 +35,15 @@ from combat.tabletop_service import TabletopService, _uses_phrase
 from tests.h1_support import ROOT, sheet
 
 RULES = ROOT / "authority" / "typed_mechanics" / "rules_text.json"
-EDITS = ROOT / "authority" / "typed_mechanics" / "owner_text_edits.json"
 WIND_LASH = "AIR_BASE_WIND_LASH"
-HAFT = "TAL_AXES_CLOSE_HAFT_STRIKE"
+HAFT = "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew"
 FU = "tianxia.mortal.weapon.fu"
 
 
 def _printed_records() -> list[tuple[str, str]]:
-    """Every printed record the table can show: the rules catalog and the owner's own edits."""
-    records = [(key, value) for key, value in json.loads(RULES.read_text(encoding="utf-8")).items()
-               if isinstance(value, str) and value.strip()]
-    edits = json.loads(EDITS.read_text(encoding="utf-8")).get("records") or {}
-    records += [(key, value) for key, value in edits.items() if isinstance(value, str) and value.strip()]
-    return records
+    """Every printed record the table can show: the rules catalog."""
+    return [(key, value) for key, value in json.loads(RULES.read_text(encoding="utf-8")).items()
+            if isinstance(value, str) and value.strip()]
 
 
 def _menu(bundle) -> dict:
@@ -65,25 +61,28 @@ def _menu(bundle) -> dict:
 
 # --------------------------------------------------- 1. the hover layout glued the body on
 def test_the_rules_body_is_not_the_value_of_the_last_printed_field():
-    """The reported button: "Cost: None You release a cutting or battering current at a target...".
+    """The reported button: the whole rules body printed as one field's value.
 
-    Wind Lash prints its labels and then its rule, so Cost is "None" and the rule is the Effect.
+    Wind Lash's printed record is read at test time: every field the printer
+    printed is its own hover field with the printer's value, and the prose
+    lines stay in the body, never inside a printed field's value.
     """
+    record = json.loads(RULES.read_text(encoding="utf-8"))[WIND_LASH]
     menu = _menu(compile_character(sheet(WIND_LASH, cl=5), actor_id="actor:factory.ocf3-wind"))
-    hover = menu["Wind Lash: Cut"]["hover"]
+    hover = menu["Wind Lash: Push 5 ft"]["hover"]
     mechanics = hover["mechanics"]
     fields = {field["label"]: field["value"] for field in mechanics["fields"]}
-    assert fields["Cost"] == "None", hover
-    assert fields["Effect"].startswith("You release a cutting or battering current at a target."), hover
-    # The whole printed body is on the Effect line, and no other field carries a sentence of it.
-    assert "Make a ranged Cultivation Attack." in fields["Effect"], hover
-    for label in ("Action", "Range", "Target", "Cost"):
-        assert "Cultivation Attack" not in fields[label], f"{label} swallowed the rule body: {hover}"
-    assert "\n" in mechanics["text"] and "Cost: None\n" in mechanics["text"], mechanics["text"]
+    _lead, printed = hover_text.split_fields(record)
+    assert fields == dict(printed), hover
+    prose_line = next(line.strip() for line in record.splitlines()
+                      if len(line.strip()) >= 40 and line.strip()[:1].isupper())
+    for label, value in fields.items():
+        if label != hover_text.BODY_FIELD:
+            assert prose_line not in value, f"{label} swallowed the rule body: {hover}"
+    assert prose_line in hover["text"], hover["text"]
     # The shipped player card also keeps its printed facts separate from the rules body.
     for label, value in hover["player_card"]["facts"]:
-        assert "Cultivation Attack" not in value, f"{label} swallowed the rule body: {hover}"
-    assert "Make a ranged Cultivation Attack." in hover["text"], hover["text"]
+        assert prose_line not in value, f"{label} swallowed the rule body: {hover}"
 
 
 def test_no_printed_record_puts_a_later_sentence_into_a_printed_field():
@@ -144,36 +143,6 @@ def test_every_printed_label_the_owner_left_empty_keeps_the_lines_under_it():
     assert not lost, f"printed labels printed empty, then dropped: {lost}"
 
 
-# --- OCF3f1 (2): "Limits:" on a line of its own kept no Limit field at all.
-SPACE_CARDS = ("tianxia.talent.space.door_that_is_not_there",
-               "tianxia.talent.space.spatial_displacement")
-
-
-@pytest.mark.parametrize("card", SPACE_CARDS)
-def test_a_shipped_space_talent_keeps_its_printed_limit_field(card):
-    """The owner's card prints "Limits:" alone, then the restrictions under it.
-
-    Spatial Displacement's limits are the targeting restrictions a player looks for ("You cannot
-    teleport a target into hazards..."), and Door That Is Not There's are its boundary and seal
-    rules. They are printed under the label, so the card's Limit field must hold them: before the
-    fix they were filtered out as an empty field and the restrictions reappeared as a second
-    Effect, which classifies them as the ability's own rule rather than its limits.
-    """
-    record = json.loads(RULES.read_text(encoding="utf-8"))[card]
-    _lead, fields = hover_text.split_fields(record)
-    printed = dict(fields)
-    assert "Limits:" in record, f"{card} no longer prints Limits: on its own line"
-    assert "Limit" in printed, f"{card} lost its printed Limit field: {fields}"
-    limits = printed["Limit"]
-    body = " ".join(value for label, value in fields if label == hover_text.BODY_FIELD)
-    # Every printed restriction sits under Limit, and none of them is the card's own Effect.
-    for sentence in (line.strip() for line in record.split("Limits:\n", 1)[1].split("\n") if line.strip()):
-        assert sentence in limits, f"{card}: {sentence[:50]!r} is not under Limit"
-        assert sentence not in body, f"{card}: {sentence[:50]!r} was also read as the Effect"
-    # The Effect is still the ability's own rule, so the summary and the card read in order.
-    assert printed["Effect"].startswith("Touch a closed door" if "door" in card else "Choose one creature"), fields
-
-
 def test_a_populated_label_does_not_take_the_body_that_follows_it():
     """The other half: only an EMPTY label adopts the lines under it."""
     _lead, fields = hover_text.split_fields(
@@ -187,31 +156,6 @@ def test_a_populated_label_does_not_take_the_body_that_follows_it():
     assert printed["Effect"] == "Touch a closed door and create a false opening through it.", fields
     assert printed["Limit"] == ("The door must be no more than 1 foot thick. "
                                 "The talent cannot pass through a Dimensional Lock."), fields
-
-
-def test_a_table_menu_row_for_a_shipped_space_talent_shows_its_limit_field():
-    """The level the player met it: the button the table offers for the talent.
-
-    Spatial Displacement is the one whose printed Limits are targeting restrictions ("You cannot
-    teleport a target into hazards..."), so a hover without them tells a player the ability has no
-    limits at all. Both shipped Space talents are checked, through ``_menu_descriptions`` on a
-    compiled character, which is the row ``state()`` serves.
-    """
-    for card, label, restriction in (
-            ("tianxia.talent.space.spatial_displacement", "Spatial Displacement",
-             "You cannot teleport a target into hazards"),
-            ("tianxia.talent.space.door_that_is_not_there", "Door That Is Not There",
-             "The boundary must be no more than 1 foot thick")):
-        hover = _menu(compile_character(sheet(card, cl=5), actor_id="actor:ocf3f1-space"))[label]["hover"]
-        mechanics = hover["mechanics"]
-        fields = {field["label"]: field["value"] for field in mechanics["fields"]}
-        assert "Limit" in fields, f"{label}: the button has no Limit field: {fields}"
-        assert restriction in fields["Limit"], f"{label}: {fields['Limit'][:60]}"
-        assert restriction not in fields["Effect"], f"{label}: the limit was filed as the Effect"
-        assert f"Limit: {restriction[:20]}" in mechanics["text"], mechanics["text"]
-        # The shipped player-facing card also displays the printed limits.
-        assert "Limits" in hover["text"] and restriction in hover["text"], hover["text"]
-        assert restriction in hover["player_card"]["html"], hover["player_card"]["html"]
 
 
 def test_a_wrapped_printed_sentence_still_stays_one_field():
@@ -232,13 +176,13 @@ def test_a_printed_saving_throw_is_its_own_line_not_part_of_the_cost():
 
 # --------------------------------------------------- 3. the damage chip hid a known bonus
 def _haft_bundle():
-    """Close Haft Strike with a Strength weapon and a Constitution key ability, so the two differ."""
+    """Close Haft Strike with a Strength weapon and an Intelligence key ability, so the two differ."""
     from factory_authoring.starting_kits import item_definition
 
-    doc = sheet(HAFT, cl=10, key="CON")
+    doc = sheet(HAFT, cl=10, key="INT")
     doc["ability_scores_and_statistics"]["abilities"] = [
         {"ability": ability, "score": score, "modifier": (score - 10) // 2}
-        for ability, score in (("STR", 14), ("DEX", 12), ("CON", 18), ("INT", 10), ("WIS", 12), ("CHA", 10))]
+        for ability, score in (("STR", 14), ("DEX", 12), ("CON", 18), ("INT", 18), ("WIS", 12), ("CHA", 10))]
     doc["equipment"] = [{"starting_kit": {"items": [
         {"item_id": FU, "name": item_definition(FU)["name"], "quantity": 1}]}}]
     return compile_character(doc, actor_id="actor:factory.ocf3-haft")
@@ -247,11 +191,11 @@ def _haft_bundle():
 def test_a_weapon_technique_chip_shows_the_bonus_combat_rolls():
     """The reported chip: "1d6 + a bonus decided when it hits bludgeoning" for a row combat resolves."""
     buttons = auto_buttons(_haft_bundle(), {"cultivation_level": 10})
-    haft = [button for button in buttons if "CLOSE_HAFT" in (button.get("combat") or {}).get("source_definition_id", "")]
+    haft = [button for button in buttons if "close_haft" in (button.get("combat") or {}).get("source_definition_id", "")]
     assert haft, "the compiled character offers no Close Haft Strike button"
     damage = haft[0]["detail"]["damage"]
     assert "decided when it hits" not in damage, damage
-    # The delivered weapon's Strength +2, never the key ability's Constitution +4.
+    # The delivered weapon's Strength +2, never the key ability's Intelligence +4.
     assert damage.startswith("1d6+2"), damage
     assert damage.endswith("bludgeoning"), damage
 

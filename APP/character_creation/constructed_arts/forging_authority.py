@@ -30,7 +30,7 @@ def load_forging_authority(root_dir: Path) -> dict[str, Any]:
     unsigned = {key: item for key, item in value.items() if key != "seal_sha256"}
     if value.get("seal_sha256") != sha256_json(unsigned):
         raise FoundryError("FORGING_AUTHORITY_INVALID", "The Forged Technique authority failed its canonical seal.", details={"path": str(path)})
-    for key in ("realm_complexity_limits", "recommended_maximum_spheres", "base_forms", "augments", "drawbacks", "forging_check", "known_limit", "access"):
+    for key in ("realm_complexity_limits", "recommended_maximum_aspects", "base_forms", "augments", "drawbacks", "forging_check", "known_limit", "access"):
         if key not in value:
             raise FoundryError("FORGING_AUTHORITY_INVALID", "The Forged Technique authority lacks a required table.", details={"table": key})
     return value
@@ -59,10 +59,10 @@ def realm_complexity_limit(authority: Mapping[str, Any], realm: str) -> dict[str
     raise FoundryError("FORGING_AUTHORITY_INVALID", "The Realm has no published Complexity limit.", details={"realm": realm})
 
 
-def recommended_maximum_spheres(authority: Mapping[str, Any], realm: str) -> int:
-    for row in authority["recommended_maximum_spheres"]:
+def recommended_maximum_aspects(authority: Mapping[str, Any], realm: str) -> int:
+    for row in authority["recommended_maximum_aspects"]:
         if row["realm"] == realm:
-            return int(row["maximum_spheres"])
+            return int(row["maximum_aspects"])
     raise FoundryError("FORGING_AUTHORITY_INVALID", "The Realm has no published Aspect maximum.", details={"realm": realm})
 
 
@@ -99,5 +99,5 @@ __all__ = [
     "realm_at_least",
     "realm_complexity_limit",
     "realm_for_cl",
-    "recommended_maximum_spheres",
+    "recommended_maximum_aspects",
 ]

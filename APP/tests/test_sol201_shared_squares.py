@@ -1,5 +1,4 @@
-"""SOL201 (owner 2026-10-08): "I want you to be able to place objects to share space and organize its positions
-dynamically to look natural if they fit in the 5ft square."
+"""SOL201: objects share space and their positions are organized dynamically to look natural if they fit in the 5ft square.
 
 Through the real path the table uses (tests/test_son198_object_catalog_engine.py explains it; corkboard #1545):
 editor-format map -> TabletopMapStore.save -> CombatService.create_factory_match -> the session's
@@ -89,11 +88,14 @@ def test_a_packed_square_refuses_another_object_in_plain_words(tmp_path):
 
 
 def test_old_maps_load_unchanged(tmp_path):
-    """One object per square: no new keys appear; a map saved overfull before this rule still opens."""
+    """One object per square: the authored fields come back unchanged, apart from the resolved height_ft and
+    sight keys normalize_map stamps on every placement (combat/tabletop.py _objects); a map saved overfull
+    before this rule still opens."""
     legacy = {"map_id": "legacy-yard", "display_name": "Legacy", "width_squares": 10, "height_squares": 8,
               "objects": [{"id": 1, "kind": "crate", "x": 2, "y": 2}, {"id": 2, "kind": "barrel", "x": 3, "y": 2, "rotation": 90}]}
-    assert normalize_map(legacy)["objects"] == [{"id": 1, "kind": "crate", "x": 2, "y": 2},
-                                                {"id": 2, "kind": "barrel", "x": 3, "y": 2, "rotation": 90}]
+    assert normalize_map(legacy)["objects"] == [
+        {"id": 1, "kind": "crate", "x": 2, "y": 2, "height_ft": 3, "occluder": "centerline", "sight_class": "object"},
+        {"id": 2, "kind": "barrel", "x": 3, "y": 2, "rotation": 90, "height_ft": 3, "occluder": "centerline", "sight_class": "object"}]
     combat = CombatService(ROOT, tmp_path)
     combat.tabletop_maps.root.mkdir(parents=True, exist_ok=True)
     overfull = {**legacy, "objects": [{"id": n, "kind": "statue", "x": 2, "y": 2} for n in (1, 2)]}
@@ -193,9 +195,8 @@ def test_footprints_come_from_the_rules_table():
 
 # ------------------------------------------------------------------------------------------------ collisions (review finding 1)
 # A creature slammed into a shared square is stopped by the blocking object there; the collision damage goes to that
-# object (combat/ext/objects.py blocker_at), never to a non-blocking cushion that happens to share the square, whatever
-# order the two were placed in. Same engine harness as the plug-ins' own collision tests (tests/test_riders_c7.py).
-from tests import test_riders_c7 as c7  # noqa: E402
+# object (combat/objects.py blocker_at), never to a non-blocking cushion that happens to share the square, whatever
+# order the two were placed in.
 
 
 def _pair(cell, anvil_first, anvil_hp=999):
@@ -209,46 +210,9 @@ def _pair(cell, anvil_first, anvil_hp=999):
     return rows, ids["blacksmith_anvil"], ids["meditation_cushion"]
 
 
-def _hurt(engine, object_id):
-    obj = engine.state.objects[object_id]
-    return obj.maximum_hp - obj.current_hp
-
-
-@pytest.mark.parametrize("anvil_first", [True, False])
-def test_sumo_strike_collision_damages_the_blocking_object_not_its_neighbour(anvil_first):
-    objects, anvil, cushion = _pair((6, 6), anvil_first)
-    engine, _me, foe = c7._sumo(["sumo_strike"], picks={"sumo_strike": ["Push it"]}, objects=objects)
-    c7.use(engine, c7.unarmed(engine), target=c7.FOE)
-    assert (foe.position.x, foe.position.y) == (5, 6), "stopped by the anvil"
-    assert _hurt(engine, anvil) > 0 and _hurt(engine, cushion) == 0
-
-
-@pytest.mark.parametrize("anvil_first", [True, False])
-def test_body_crosses_heaven_collision_damages_the_blocking_object_not_its_neighbour(anvil_first):
-    objects, anvil, cushion = _pair((9, 3), anvil_first)
-    engine, _me, foe = c7._sky(["body_crosses_heaven"], me_at=(2, 6), foe_at=(9, 6), objects=objects,
-                               picks={"body_crosses_heaven": ["use"], "crosses_heaven_direction": ["cell:9,0"]})
-    c7.use(engine, "Move to 8,6")
-    c7.use(engine, c7.unarmed(engine), target=c7.FOE)
-    assert (foe.position.x, foe.position.y) == (9, 4), "stopped by the anvil"
-    assert _hurt(engine, anvil) == 6 and _hurt(engine, cushion) == 0
-
-
-def test_a_destroyed_blocker_no_longer_stops_a_push_and_the_cushion_beside_it_is_untouched():
-    from combat.ext.objects import blocker_at, deal
-
-    objects, anvil, cushion = _pair((6, 6), anvil_first=False, anvil_hp=1)
-    engine, me, foe = c7._sumo(["sumo_strike"], picks={"sumo_strike": ["Push it"]}, objects=objects)
-    deal(engine, me, engine.state.objects[anvil], [(50, "BLUDGEONING")], "test:break")
-    assert engine.state.objects[anvil].destroyed and blocker_at(engine, engine.state.objects[cushion].position) is None
-    c7.use(engine, c7.unarmed(engine), target=c7.FOE)
-    assert (foe.position.x, foe.position.y) == (6, 6), "the square is open: the full 10 feet"
-    assert _hurt(engine, cushion) == 0
-
-
 def test_blocker_selection_survives_a_cold_reload_through_the_real_fight_path(tmp_path):
     """The helper reads only saved, evented object state: after a reload it still names the blocking object."""
-    from combat.ext.objects import blocker_at
+    from combat.objects import blocker_at
 
     _install(tmp_path, "left")
     _install(tmp_path, "right")

@@ -2,12 +2,14 @@
 import pytest
 
 from combat.gate5_service import CombatService
-from tests.test_tabletop_hunt6 import table_fight, LEFT, RIGHT, ALLY
-from tests.test_lock2_persistence import act
+from tests import tabletop_support as fixtures
+from tests.tabletop_support import table_fight, LEFT, RIGHT, ALLY
+from tests.lock2_support import act
+from tests.h1_support import sheet
 from tests.test_carry import KIT
 from tests.r10_fixup_support import cast_sender
 
-TEAMWORK = "TAL_BEASTMASTERY_DEFENSIVE_TEAMWORK"
+TEAMWORK = "tianxia.talent.beastmastery.defensive_teamwork_reaction"
 
 
 @pytest.mark.parametrize("owner_distance", [10, 15])
@@ -142,7 +144,7 @@ def test_teamwork_recipient_and_single_attack_lifetime(tmp_path, monkeypatch, au
 
 
 def test_attack_ac_scopes_suspend_parents_and_unwind_on_error():
-    from combat.ext.attack_defenses import grant, resolving_defenses
+    from combat.attack_provenance import grant, resolving_defenses
     from tests.test_forced_movement_reactions import _engine, REACTOR
     engine = _engine([])
     actor = engine.state.actors[REACTOR]
@@ -163,3 +165,40 @@ def test_attack_ac_scopes_suspend_parents_and_unwind_on_error():
                 raise RuntimeError("resolver aborted")
         assert engine._ac_modifier(actor) == 2
     assert not actor.modifiers
+
+
+def test_soul_gaze_offers_visible_enemy_without_hostile_effect(tmp_path, monkeypatch):
+    """Respect the explicit primary-pool fixture from fix/devour (83893b6d,
+    approved in QUEUE). codex/lock7-soul-gaze 076dbdcb (L7soul-gaze.review.md,
+    composition finding fixed in that head; merged by 5e6b03d6) supplies the
+    ANY_CREATURE contract, so this is now a passing acceptance test.
+    """
+    # The shared fixture defaults to Qi; Soul Gaze needs a payable Resonance pool.
+    def spirit_sheet(*args, **kwargs):
+        document = sheet(*args, **{**kwargs, "primary": "Resonance"})
+        document["identity"]["path"] = "Spirit Awakening"
+        return document
+    monkeypatch.setattr(fixtures, "sheet", spirit_sheet)
+    combat, table, mid = table_fight(tmp_path, ["tianxia.path.spirit_awakening.feature.soul_gaze"],
+                                     ally_talents=[])
+    engine = combat._load_session(mid).engine
+    assert engine._line_of_sight_actor_to_actor(engine.state.actors[LEFT], engine.state.actors[RIGHT])
+    # Hunt15 owns display text; identify the action independently of its label.
+    group = next(g for g in table.state(mid)["menu"]["actions"]
+                 if g["source_definition_id"].endswith("tianxia.path.spirit_awakening.feature.soul_gaze"))
+    targets = {t for option in group["options"] for t in option["target_ids"]}
+    assert ALLY in targets
+    assert RIGHT in targets
+
+
+def test_teamwork_names_opportunity_attack_during_movement(tmp_path):
+    combat, table, mid = table_fight(tmp_path, [TEAMWORK], kit={"starting_kit": KIT},
+                                     ask=True, ally_talents=[])
+    # A completed action cannot become the source of an attack nested in Move.
+    commit(cast_sender(combat, table, mid, "Hold position"))
+    prompts = commit(cast_sender(combat, table, mid, "Move", at=(0, 4)))
+    teamwork = next(p for p in prompts if p["reaction"] == "Defensive Teamwork")
+    assert "opportunity" in teamwork["trigger"].lower()
+    assert "Hold position" not in teamwork["trigger"]
+    assert "Left" in teamwork["trigger"] and "Right" in teamwork["trigger"]
+    assert CombatService(combat.source_root, tmp_path)._load_session(mid).mechanical.replay()["status"] == "PASS"

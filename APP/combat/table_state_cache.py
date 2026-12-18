@@ -155,18 +155,14 @@ def switches() -> tuple:
 
 
 def code_identity(*services: Any) -> tuple:
-    """Which functions a read would run: the plug-in registries and each service's own and class functions.
+    """Which functions a read would run: each service's own and class functions.
 
-    Production registers plug-ins once at start-up and never replaces a method, so this stays fixed there. A hook
-    registered later, or a seam replaced on an instance or class, changes it and the next read is built again.
+    There is no plug-in registry any more (the hook framework is deleted), so
+    nothing else enters the key. Production never replaces a method, so this
+    stays fixed there; a seam replaced on an instance or class changes it and
+    the next read is built again.
     """
-    from . import ext
-
-    ext.load_plug_ins()
-    # Asking for a hook point nobody registered adds an empty list to the registry; that is not a change.
-    rows: list = [id(ext._HOOKS), tuple((point, tuple(map(id, functions))) for point, functions in ext._HOOKS.items()
-                                        if functions),
-                  id(ext._EFFECTS), tuple(map(id, ext._EFFECTS.values())), id(ext._HOOK_PRIORITIES)]
+    rows: list = []
     for service in services:
         rows.append(tuple((name, id(value)) for name, value in vars(service).items() if callable(value)))
         rows.append(tuple(id(value) for value in vars(type(service)).values()))

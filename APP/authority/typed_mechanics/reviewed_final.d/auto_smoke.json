@@ -1,0 +1,326 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "SMOKE_BASE_SMOKE_VEIL": {
+   "text_sha256": "62834a30052191c57a77b4b448c205930edcb3b509e49b979dba2e2169145f65",
+   "area": {
+    "shape": "cube",
+    "size_ft": 10,
+    "centered_on_self": false,
+    "blocks_by_cl": null,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:32"
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 10,
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:32"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SMOKE_DENSE_VEIL": {
+   "text_sha256": "62b3f9377bf022f1a2f770b7188b60890d431c5a86651bd958b167bc7e3c1c92",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you create or move your Smoke Veil",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Smoke Veil"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "zone",
+      "obscured": "heavy",
+      "visual": {
+       "obscured": "heavy"
+      },
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:49"
+     }
+    ]
+   },
+   "effects": [],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SMOKE_SECOND_VEIL": {
+   "text_sha256": "075381e170a86a43cb7ba38a40437ab30a9728a7e8a57b74b89c814e61994f41",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you create a Smoke Veil",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Smoke Veil"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "smoke_second_veil",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:50",
+      "size_ft": 5,
+      "size_ft_by_cl": [
+       [
+        1,
+        4,
+        5
+       ],
+       [
+        5,
+        20,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   "effects": [],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.smoke.smother_the_breath_smoke_response_reaction_when_traced_foe_speaks_casts_verbal_spell_or_uses_breath_weapon": {
+   "text_sha256": "e639a3e2bc1410ad2d1f7a7d36212e3fdc316c9f959691fa62214a9ff0c9daf3",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "smoke",
+     "name": "Smoke Response"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Smoke Trace",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll": "triggering_attack",
+       "on": "the triggering attack roll or ability check",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55",
+       "origin": "reviewed"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "reaction_denied",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature with your Smoke Trace speaks, casts with a verbal component, uses a breath weapon, or begins a supernatural technique expressed through breath, voice, or exhalation",
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "requires_mark": "Smoke Trace"
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.smoke.blacken_the_flame_smoke_response_reaction_when_fire_damage_occurs_in_through_your_veil": {
+   "text_sha256": "ef47df98f9e75380622937dbf76cba97d6354f32c2aec68a521d6811dcf81862",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Fire damage is dealt inside your Smoke Veil or through your Smoke Veil",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "target",
+     "damage_types": [
+      "fire"
+     ],
+     "formula": "key_ability_modifier",
+     "duration": "instant",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 6,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:57"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Smoke Trace",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:57"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.smoke.soot_marked_witness_smoke_response_bonus_action_120_ft": {
+   "text_sha256": "a74739be0021990e04aa68f382d8b936b60411a1181c03cd3f48546e0568f44f",
+   "target": {
+    "requires_mark": "Smoke Trace"
+   },
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "smoke",
+     "name": "Smoke Response"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Smoke Trace",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:56"
+    },
+    {
+     "type": "smoke_witness_reveal",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:56"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend the target's Smoke Trace"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_start_of_next_turn"
+   }
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.death.deathless_guard_corpse_command": {
+   "text_sha256": "18c206c066c6c35383c1b8e246e3d44ddc842453c8ddedf2c57ed684777b8943",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "when a creature within 5 feet of the servant is hit by an attack",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_DEATH_CORPSE_SERVANT_STAT_BLOCK": {
+   "text_sha256": "3d61352732b006951f88f9b8e6e474d47fc61ad0286de463d264a387de898ed5",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.black-lantern-commander": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "7f3b54d4419fe5d8703fc4abb073e24d247bb099f3ea7965280773cee758cb28",
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -20,12 +20,14 @@ import time
 import uuid
 
 from combat import fight_stream, journal_feed
+from combat.gate3_storage import Gate3MatchStore
 from combat.gate4_models import ReactionContext
 from combat.tabletop import TabletopError
-from combat.tabletop_service import MANUAL_MODES, _match_lock, _table_action_lock
+from combat.tabletop_service import MANUAL_MODES, _existing_fight_lock, _existing_fight_table_lock, _match_lock
 from .choices import decision_payload
 from .decision_records import append as append_decision
 from .providers import ProviderRegistry, complete
+from .menu_pages import MORE_KEY, RankedPages
 from .snapshots import SnapshotRenderer, project_map
 from .protocol import VERSION, build_prompt, guidance_block, parse_reply, validate_answer, with_guidance
 
@@ -126,8 +128,16 @@ class SeatRunner:
         path = self.table._match_dir(mid) / "Agent_Playback.json"
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"paused": 0, "revision": 0}
 
+    def _writer_lock(self, mid):
+        """The fight's storage writer reservation, taken from its folder alone.
+
+        Seat writes go through the table's folder, so they need no combat
+        service handle to join the same reservation that delete takes.
+        """
+        return Gate3MatchStore.from_match_dir(self.table._match_dir(mid), mid).writer_lock()
+
     def set_paused(self, mid, paused):
-        with _match_lock(mid), _table_action_lock(self.table._match_dir(mid), mid):
+        with _match_lock(mid), _existing_fight_table_lock(self.table._match_dir(mid), mid):
             self.table.combat._load_session(mid)  # validate the fight before writing
             self._write_playback(mid, paused)
             self._plans.pop(mid, None)
@@ -138,13 +148,14 @@ class SeatRunner:
         return self.status(mid)
 
     def _write_playback(self, mid, paused):
-        """Write under the table writer lock, fencing pre-transition replies."""
-        prior = self.playback(mid)
-        value = {"paused": int(paused), "revision": prior["revision"] + 1}
-        path = self.table._match_dir(mid) / "Agent_Playback.json"
-        temporary = path.with_suffix(".tmp")
-        temporary.write_text(json.dumps(value) + "\n", encoding="utf-8")
-        temporary.replace(path)
+        """Write under the storage writer lock, fencing pre-transition replies."""
+        with self._writer_lock(mid):
+            prior = self.playback(mid)
+            value = {"paused": int(paused), "revision": prior["revision"] + 1}
+            path = self.table._match_dir(mid) / "Agent_Playback.json"
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(value) + "\n", encoding="utf-8")
+            temporary.replace(path)
 
     def set_seat(self, mid, actor_id, control, provider_id=None, style=None):
         if control not in {"MANUAL", "AI", "MODEL"}:
@@ -157,16 +168,17 @@ class SeatRunner:
             raise TabletopError("SEAT_PROVIDER_INVALID", "Choose an installed model provider.", 422)
         if control != "MODEL" and provider_id is not None:
             raise TabletopError("SEAT_INVALID", "Only a model seat needs a provider.", 422)
-        with _match_lock(mid), _table_action_lock(self.table._match_dir(mid), mid):
+        with _match_lock(mid), _existing_fight_table_lock(self.table._match_dir(mid), mid):
             rows = self.seats(mid)
             self.table.combat.set_controller_mode(mid, actor_id=actor_id,
                 controller_mode="LOCAL_AUTO" if control == "AI" else "MANUAL")
             rows[actor_id] = {"control": control, **({"provider_id": provider_id} if control == "MODEL" else {}),
                               **({"style": style} if style else {})}
-            path = self._path(mid)
-            temporary = path.with_suffix(".tmp")
-            temporary.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
-            temporary.replace(path)
+            with self._writer_lock(mid):
+                path = self._path(mid)
+                temporary = path.with_suffix(".tmp")
+                temporary.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+                temporary.replace(path)
             self._plans.pop(mid, None)
         self._publish_status(mid)
         # No model I/O here, even when enabling a seat during a pending reaction.
@@ -201,8 +213,9 @@ class SeatRunner:
         return result[-max(1, min(int(limit), 100)):]
 
     def _log(self, mid, row):
-        with (self.table._match_dir(mid) / "Agent_Decisions.jsonl").open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps({"recorded_at": int(time.time()), **row}, ensure_ascii=False) + "\n")
+        with self._writer_lock(mid):
+            with (self.table._match_dir(mid) / "Agent_Decisions.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps({"recorded_at": int(time.time()), **row}, ensure_ascii=False) + "\n")
 
     @staticmethod
     def _owner(state, actor_id):
@@ -321,7 +334,7 @@ class SeatRunner:
         if int(os.environ.get("WEB_CONCURRENCY", "1")) != 1:
             raise TabletopError("TABLETOP_EXECUTOR_CONFIG",
                                "Automatic turns require a single table server worker.", 409)
-        with _match_lock(mid), _table_action_lock(self.table._match_dir(mid), mid):
+        with _match_lock(mid), _existing_fight_table_lock(self.table._match_dir(mid), mid):
             if not (self.table._match_dir(mid) / "Manifest.json").is_file():
                 raise TabletopError("TABLETOP_NOT_FOUND", "That saved fight does not exist.", 404)
             was_paused = self.playback(mid)["paused"]
@@ -421,16 +434,16 @@ class SeatRunner:
                        bonus_action_available=actor.bonus_action_available, reaction_available=actor.reaction_available)
         policy, _ = self.table.combat.policies.for_actor(actor_id)
         # Roles and posture labels are already expressed in plain Dao language,
-        # derived by sphere_dao.controller_policy from the fighter's owner sheet.
+        # derived by aspect_dao.controller_policy from the fighter's owner sheet.
         from .dao import dao_view
         dao = dao_view(policy, self.table.combat.source_root)
         from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatServiceError
         if actor_id.startswith(FACTORY_ACTOR_PREFIX):
-            from factory_authoring.sphere_dao import character_dao, sheet_sphere_talents
+            from factory_authoring.aspect_dao import character_dao, sheet_aspect_talents
             try:
                 if actor_id not in self._dao:
                     sheet = self.table.combat._factory_owner_sheet(actor_id.removeprefix(FACTORY_ACTOR_PREFIX))
-                    self._dao[actor_id] = character_dao(sheet_sphere_talents(sheet))
+                    self._dao[actor_id] = character_dao(sheet_aspect_talents(sheet))
                 profile = self._dao[actor_id]
                 if profile:
                     dao = dao_view(policy, self.table.combat.source_root, profile)
@@ -438,25 +451,26 @@ class SeatRunner:
                 pass  # Native/saved-only fighters still have their policy role.
         # Sight memory records only observations, never hidden current positions.
         # It is separate from sealed engine state and survives service reloads.
-        # The caller holds the match locks (SeatRunner._prepare_step), which serialize the read/update/replace;
-        # provider work happens after they release.
-        path = self.table._match_dir(mid) / "Agent_Sight.json"
-        memory = json.loads(path.read_text()) if path.exists() else {}
-        prior = memory.setdefault(actor_id, {})
-        for actor in actors:
-            # Observed defeat invalidates the old search anchor. Keep the
-            # actor in this view for actions that can target downed bodies.
-            if actor.get("active") is False:
-                prior.pop(actor["entity_id"], None)
-                continue
-            if actor.get("position"):
-                prior[actor["entity_id"]] = {"position": dict(actor["position"]),
-                                           "round": session.engine.state.round_number,
-                                           "hostile": int(actor.get("team_id") != own.get("team_id"))}
-        last_seen = [row for entity_id, row in sorted(prior.items()) if entity_id not in known]
-        temporary = path.with_suffix(".tmp")
-        temporary.write_text(json.dumps(memory, sort_keys=True) + "\n")
-        temporary.replace(path)
+        # The caller holds the table locks. Share the storage writer's
+        # reservation for the full sight-memory read/update/replace.
+        with self._writer_lock(mid):
+            path = self.table._match_dir(mid) / "Agent_Sight.json"
+            memory = json.loads(path.read_text()) if path.exists() else {}
+            prior = memory.setdefault(actor_id, {})
+            for actor in actors:
+                # Observed defeat invalidates the old search anchor. Keep the
+                # actor in this view for actions that can target downed bodies.
+                if actor.get("active") is False:
+                    prior.pop(actor["entity_id"], None)
+                    continue
+                if actor.get("position"):
+                    prior[actor["entity_id"]] = {"position": dict(actor["position"]),
+                                               "round": session.engine.state.round_number,
+                                               "hostile": int(actor.get("team_id") != own.get("team_id"))}
+            last_seen = [row for entity_id, row in sorted(prior.items()) if entity_id not in known]
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(memory, sort_keys=True) + "\n")
+            temporary.replace(path)
         view = {"fighter": actor_id, "round": session.engine.state.round_number,
                 "match_id": mid, "state_version": session.engine.state.state_version,
                 "map": project_map(state.get("map"), seen["cells"], session.engine.grid.width,
@@ -648,13 +662,37 @@ class SeatRunner:
             if kind == "TURN" and ((slot_ranked and ranked_keys and menu_rank.enabled())
                                    or (profile == 'choices' and view.get('information'))):
                 from .providers import choices_settings
-                from .menu_pages import RankedPages, MORE_KEY, MORE_LINE
                 _, slot_cap = choices_settings(provider)
                 pages = RankedPages(legal, ranked_keys, builtin, slot_cap - 2)
                 if profile == "choices":
                     pages.cap = 1
                     pages.first = pages.first[:1]
+            reaction_choice = (legal.get("choice") or {}) if kind == "REACTION" else {}
+            if (profile in {"compact", "tiny"} and reaction_choice.get("options")
+                    and not reaction_choice.get("allow_decline", True)):
+                rows = {option["id"]: option for option in reaction_choice["options"]}
+                ranked = [key for candidate in (dao_policy_top2 or ()) for key in candidate["option_ids"]]
+                pages = RankedPages(rows, [*builtin["option_ids"], *ranked], None, None, ends=())
             selected_steps = []
+            saved_options = []
+
+            def paging_notes(offered):
+                more = (" Reply MORE to browse remaining legal options without acting."
+                        if pages.has_more(offered) else "")
+                if kind == "REACTION":
+                    # Providers receive standalone prompts. Carry forward only
+                    # earlier options the model explicitly marked for this choice.
+                    if reaction_choice["maximum"] > 1 and more:
+                        more += " To save options for a later page, reply MORE followed by their ids, separated by spaces."
+                    if saved_options:
+                        more += " Saved option ids (include any you still want): " + json.dumps(saved_options) + "."
+                    return more
+                # Standalone JSON prompts cannot rely on page memory.
+                return (more + " You may reply with active steps without End to build a plan; "
+                        "choose End explicitly to finish. Steps already chosen: "
+                        + json.dumps(selected_steps) + ". Reply DETAILS followed by a current menu key "
+                        "to read its next full rules page without acting.")
+
             if profile in {"compact", "tiny", "choices"}:
                 limit = min(limit, 3)
                 # Compact is text-only, avoiding image token/prefill overhead.
@@ -682,15 +720,19 @@ class SeatRunner:
             repair = None
             # Navigation is deadline-bounded, with no retries or action execution.
             # At most one page per legal key plus the ordinary repair allowance.
-            for attempt in range((len(legal) + 2) * (limit + 1) + sum(len(str(r)) for r in legal.values()) if pages is not None else 2):
+            max_attempts = 2
+            if pages is not None:
+                max_attempts = (len(pages.legal) + 1 if kind == "REACTION" else
+                                (len(legal) + 2) * (limit + 1) + sum(len(str(r)) for r in legal.values()))
+            for attempt in range(max_attempts):
                 stage = "deadline"
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise TimeoutError("Model deadline exceeded")
                 stage = "prompt"
-                page_legal = pages.menu() if pages is not None else legal
-                if pages is not None and profile != "choices":
-                    page_legal = pages.display_menu()
+                page_legal = legal
+                if pages is not None and kind == "TURN":
+                    page_legal = pages.menu() if profile == "choices" else pages.display_menu()
                 if profile == "choices":
                     page_options = options
                     if pages is not None:
@@ -702,25 +744,16 @@ class SeatRunner:
                         prompt, offered_choices = choice_prompt(view, page_options, kind, page_legal, repair,
                             choices_bytes, max_options, guidance=guidance)
                         offered_keys = {key for answer in offered_choices.values() for key in answer.get("plan", [])}
-                elif profile in {"compact", "tiny"}:
-                    page_builtin = builtin if kind != "TURN" or builtin in page_legal else next(iter(page_legal))
-                    prompt = build_prompt(view, page_legal, page_builtin, reason, kind, limit, repair, profile, ranked_keys, primer)
-                    offered_keys = set(json.loads(prompt.split("\n", 1)[1])["legal_menu"])
                 else:
                     page_builtin = builtin if kind != "TURN" or builtin in page_legal else next(iter(page_legal))
-                    prompt = build_prompt(view, page_legal, page_builtin, reason, kind, limit, repair, "full", (), primer)
-                    offered_keys = set(page_legal) if kind == "TURN" else set()
-                if pages is not None and profile != "choices" and pages.has_more(offered_keys):
-                    first_line, body = prompt.split("\n", 1)
-                    prompt = first_line + " Reply MORE to browse remaining legal options without acting.\n" + body
-                if pages is not None and profile != "choices":
-                    first_line, body = prompt.split("\n", 1)
-                    # HTTP providers receive standalone prompts: staged steps
-                    # must be explicit, rather than relying on page memory.
-                    prompt = (first_line + " You may reply with active steps without End to build a plan; "
-                              "choose End explicitly to finish. Steps already chosen: "
-                              + json.dumps(selected_steps) + ". Reply DETAILS followed by a current menu key "
-                              "to read its next full rules page without acting.\n" + body)
+                    prompt = build_prompt(view, page_legal, page_builtin, reason, kind, limit, repair, profile,
+                                          ranked_keys if profile in {"compact", "tiny"} else (), primer,
+                                          paging_notes if pages is not None else None,
+                                          pages if kind == "REACTION" else None)
+                    offered = (json.loads(prompt.split("\n", 1)[1])["legal_menu"]
+                               if profile in {"compact", "tiny"} else page_legal)
+                    offered_keys = (set(offered) if kind == "TURN" else
+                                    {o["id"] for o in offered["choice"]["options"]} if pages is not None else set())
                 prompt_chars += len(prompt)
                 seen_prompt, seen_profile = prompt, profile
                 try:
@@ -770,7 +803,7 @@ class SeatRunner:
                             repair = None
                             continue
                         if pages is not None:
-                            from .menu_pages import DETAIL_KEY, BACK_KEY, SITUATION_KEY, RankedPages
+                            from .menu_pages import DETAIL_KEY, BACK_KEY, SITUATION_KEY
                             if parsed.get("plan") == [BACK_KEY]:
                                 remember_frame(parsed, "navigation")
                                 pages.back()
@@ -799,23 +832,33 @@ class SeatRunner:
                                 parsed = {"plan": [*selected_steps, key]}
                         answer = validate_answer(parsed, legal, kind, limit + 1)
                     else:
-                        if pages is not None and str(reply).strip().startswith("DETAILS "):
+                        if pages is not None and kind == "TURN" and str(reply).strip().startswith("DETAILS "):
                             detail_key = str(reply).strip().split(" ", 1)[1]
                             if detail_key not in page_legal:
                                 raise ValueError("Details must use a current menu key.")
                             remember_frame({"plan": ["DETAILS " + detail_key]}, "navigation")
                             pages.more_rules(detail_key)
                             continue
-                        if pages is not None and str(reply).strip().upper() == "MORE" and pages.has_more(offered_keys):
-                            remember_frame({"plan": ["MORE"]}, "navigation")
+                        words = str(reply).split(maxsplit=1) if pages is not None else []
+                        if words and words[0].upper() == "MORE" and pages.has_more(offered_keys):
+                            frame_answer = {"plan": ["MORE"]}
+                            if len(words) > 1:
+                                if kind != "REACTION" or reaction_choice["maximum"] <= 1:
+                                    raise ValueError("Reply MORE on its own to browse remaining options")
+                                keep = words[1].split()
+                                if (len(set(keep)) != len(keep) or not set(keep) <= offered_keys or
+                                        len(keep) + len(saved_options) > reaction_choice["maximum"]):
+                                    raise ValueError("MORE may save unique current option ids up to the selection limit")
+                                saved_options.extend(keep)
+                                frame_answer = {"navigation": "MORE", "option_ids": keep}
+                            remember_frame(frame_answer, "navigation")
                             pages.advance(offered_keys)
                             repair = None
                             continue
-                        offered = json.loads(prompt.split("\n", 1)[1])["legal_menu"] if profile in {"compact", "tiny"} else page_legal
                         parsed = parse_reply(reply)
                         if pages is not None:
                             frame_answer = copy.deepcopy(parsed)
-                            from .menu_pages import RankedPages
+                        if pages is not None and kind == "TURN":
                             plan = parsed.get("plan") if isinstance(parsed, dict) else None
                             if (isinstance(plan, list) and plan and all(isinstance(k, str) and k in legal for k in plan)
                                     and plan[-1] not in pages.ends and pages.ends):
@@ -832,6 +875,10 @@ class SeatRunner:
                             if isinstance(plan, list):
                                 parsed = {**parsed, "plan": [*selected_steps, *plan]}
                         answer = validate_answer(parsed, legal if pages is not None else offered, kind, limit)
+                        if pages is not None and kind == "REACTION":
+                            issued = offered_keys | (pages.legal.keys() - pages.remaining.keys())
+                            if not set(answer["option_ids"]) <= issued:
+                                raise ValueError("option_ids must be offered on this page or an earlier page")
                     if pages is not None:
                         remember_frame(frame_answer)
                     break
@@ -917,12 +964,12 @@ class SeatRunner:
             else:
                 options = {k: (legal[k]["action"] if kind == "TURN" else answers[k])
                            for k in (answers or {}) if k in legal}
-                if metadata and metadata["record_type"] == "navigation":
-                    # JSON-profile navigation controls are prose instructions,
-                    # not combat keys. Give their actual replies a local binding.
-                    navigation = str(metadata["reply"]).strip()
-                    answers = {**(answers or {}), navigation: answer}
-                    options = {**options, navigation: navigation}
+            if profile != "choices" and metadata and metadata["record_type"] == "navigation":
+                # JSON-profile navigation controls are prose instructions,
+                # not combat keys. Give their actual replies a local binding.
+                navigation = str(metadata["reply"]).strip()
+                answers = {**(answers or {}), navigation: answer}
+                options = {**options, navigation: navigation}
             def offered_id(target):
                 return next((k for k, v in (answers or {}).items() if v == target), None)
             def built_in_offer():
@@ -1000,6 +1047,10 @@ class SeatRunner:
                  "spend_options": list(context.spend_options) or [0]}
         ids, inverse = {}, {}
         if legal["choice"]:
+            # Browser map rendering data is not part of the model's decision.
+            # The observed map and each option's cell remain available.
+            legal["choice"].pop("space_map", None)
+            legal["choice"].pop("map_pick", None)
             # Entity option IDs still identify targets here. Use only the
             # current own-view projection, before replacing IDs for transport.
             labels = [o.get("label") for o in legal["choice"]["options"]]
@@ -1072,7 +1123,7 @@ class SeatRunner:
             count = 0
             started = time.perf_counter()
             try:
-                with LocalMatchWriterLock(self.table._match_dir(mid) / ".automatic_owner.lock", mid):
+                with _existing_fight_lock(LocalMatchWriterLock(self.table._match_dir(mid) / ".automatic_owner.lock", mid)):
                     while True:
                         n = self._drive_quantum(mid, max_steps=max_steps)
                         count += n
@@ -1107,7 +1158,7 @@ class SeatRunner:
                 self._local.expected_seats = rows
                 self._local.expected_playback = self.playback(mid)
                 try:
-                    with _match_lock(mid), _table_action_lock(self.table._match_dir(mid), mid):
+                    with _match_lock(mid), _existing_fight_table_lock(self.table._match_dir(mid), mid):
                         step = self._prepare_step(mid, rows)
                     if step is None:
                         break

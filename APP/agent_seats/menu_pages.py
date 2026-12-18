@@ -27,14 +27,16 @@ def slot_candidate_keys(slots, options, builtin):
 
 
 class RankedPages:
-    def __init__(self, legal, ranked, builtin, cap):
+    def __init__(self, legal, ranked, builtin, cap, *, ends=None):
         self.legal = legal
-        self.cap = max(1, cap)
-        self.ends = [key for key, row in legal.items() if row.get("action") == "End turn"]
+        self.cap = max(1, cap) if cap is not None else None
+        self.ends = ([key for key, row in legal.items() if row.get("action") == "End turn"]
+                     if ends is None else ends)
         self.remaining = dict.fromkeys(key for key in [builtin, *ranked, *legal]
                                        if key in legal and key not in self.ends)
-        self.first = [key for key in dict.fromkeys([builtin, *ranked])
-                      if key in self.remaining][:self.cap]
+        self.first = (list(self.remaining) if cap is None else
+                      [key for key in dict.fromkeys([builtin, *ranked])
+                       if key in self.remaining][:self.cap])
         self.page_number = 0
         self.detail_offset = 0
         self.rule_offsets = {}
@@ -45,6 +47,29 @@ class RankedPages:
         keys = (self.history[self.page_number] if self.page_number < len(self.history)
                 else self.first if not self.page_number else list(self.remaining)[:self.cap])
         return {key: self.legal[key] for key in [*keys, *self.ends]}
+
+    def fit(self, render, budget):
+        """Fit a prefix of the ranked page using the rendered frame's size.
+
+        The renderer receives a keyed page including pinned entries. Try the
+        complete page first: dropping MORE on the last page can save space.
+        For partial pages, adding a row grows the rendered frame.
+        """
+        menu = self.menu()
+        prompt = render(menu)
+        if len(prompt) <= budget:
+            return prompt
+        keys = [key for key in menu if key not in self.ends]
+        low, high = 1, len(keys) - 1
+        best = None
+        while low <= high:
+            count = (low + high) // 2
+            prompt = render({key: menu[key] for key in [*keys[:count], *self.ends]})
+            if len(prompt) <= budget:
+                low, best = count + 1, prompt
+            else:
+                high = count - 1
+        return best
 
     def has_more(self, offered):
         return self.page_number < len(self.history) or any(key not in offered for key in self.remaining)

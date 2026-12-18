@@ -1,0 +1,964 @@
+{
+  "schema_version": "HF05ZVK-R1F.PathIndex.P2A.v1",
+  "index_release": "Phase 2A — Machine-Readable Path Indexes",
+  "canonical_id": "tianxia.path.body_refining",
+  "display_name": "Body Refining",
+  "publication_revision": "R8",
+  "publication_status": "current_canonical_player_path",
+  "source": {
+    "factory_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
+    "corpus_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
+    "sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
+    "bytes": 11216,
+    "line_count": 143
+  },
+  "path_profile": {
+    "key_ability": {
+      "options": [
+        "Strength",
+        "Dexterity",
+        "Constitution"
+      ],
+      "selection_timing": "choose at CL1",
+      "modifier_label": "chosen Body Refining key ability modifier"
+    },
+    "hit_die": "d12",
+    "cultivation_points": "Stamina",
+    "primary_roles": "Durable martial combatant, grappler, frontline protector, mobile physical threat",
+    "saving_throw_proficiencies": "None",
+    "armor_training": "Light armor, medium armor, shields",
+    "weapon_training": "Simple weapons, martial weapons",
+    "skills": "Choose two: Acrobatics, Athletics, Intimidation, Perception, Survival"
+  },
+  "cultivation_math": {
+    "save_dc": "8 + Proficiency Bonus + chosen Body Refining key ability modifier",
+    "attack_modifier": "Proficiency Bonus + chosen Body Refining key ability modifier",
+    "cultivation_check": "d20 + Proficiency Bonus + chosen Body Refining key ability modifier",
+    "source_section": {
+      "source_heading": "Cultivation Mathematics",
+      "source_line_start": 64,
+      "source_line_end": 74,
+      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
+    }
+  },
+  "resource_rules": {
+    "canonical_id": "tianxia.resource.stamina",
+    "name": "Stamina",
+    "maximum_formula": "Body Refining CL × chosen key ability modifier",
+    "minimum_formula": "0",
+    "short_rest": {
+      "amount": "half maximum Stamina, rounded down",
+      "limit": "twice between long rests"
+    },
+    "long_rest": {
+      "amount": "all missing Stamina",
+      "limit": "none beyond completing the rest"
+    },
+    "full_cultivation_session": {
+      "amount": "all missing Stamina",
+      "duration": "2 uninterrupted hours",
+      "limit": "once per long rest unless an explicit Source Rule states otherwise"
+    },
+    "zero_consequence": "When current Stamina is reduced from above 0 to exactly 0, gain 1 level of Exhaustion.",
+    "source_section": {
+      "source_heading": "Stamina",
+      "source_line_start": 1,
+      "source_line_end": 17
+    }
+  },
+  "source_cl_rules": {
+    "normal_effective_cl": "Body Refining CL",
+    "default_source_cl": "effective Body Refining CL",
+    "key_rule": "Source CL determines authority and interaction; it does not replace printed attacks, saves, costs, Anchors, or recovery.",
+    "source_section": {
+      "source_heading": "Effective CL and Source CL",
+      "source_line_start": 78,
+      "source_line_end": 81,
+      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
+    }
+  },
+  "realm_suppression": {
+    "heading": "Realm Suppression — Body Summary",
+    "suppresses": [
+      "features gained above suppressed CL",
+      "higher-CL scaling where lower versions exist",
+      "states granted solely by unavailable features"
+    ],
+    "preserves": [
+      "maximum Hit Points",
+      "Hit Dice",
+      "maximum Stamina",
+      "permanent anatomy",
+      "passive bodily durability unless expressly suppressed",
+      "existing Foundation unless expressly suppressed",
+      "existing injuries and severance"
+    ],
+    "special": [
+      "Transformations, stances, and projected bodily Assets granted solely by unavailable features become suppressed rather than destroyed.",
+      "Suppression does not heal or reconstruct anatomy or Assets."
+    ],
+    "source_section": {
+      "source_heading": "Realm Suppression — Body Summary",
+      "source_line_start": 151,
+      "source_line_end": 158,
+      "source_path": "authority/bible/01_cultivators_handbook/03_paths_and_multipathing.md"
+    }
+  },
+  "realm_integration": [
+    {
+      "realm": "Mortal",
+      "cl_range": "1-4",
+      "expression": "Iron Fist, Stomping Step, Stamina Guard, initial Subpath"
+    },
+    {
+      "realm": "Foundation",
+      "cl_range": "5-9",
+      "expression": "Extra Attack, Body Tempering, refined cultivation attacks, reinforced meridians"
+    },
+    {
+      "realm": "Core Formation",
+      "cl_range": "10-14",
+      "expression": "Core Tempering Expression, three attacks, Indomitable Body"
+    },
+    {
+      "realm": "Nascent Soul",
+      "cl_range": "15-19",
+      "expression": "Blood Pump, perfected circulation, four attacks, Heavenly Fist"
+    },
+    {
+      "realm": "Immortal",
+      "cl_range": "20",
+      "expression": "Immortal regeneration, bodily reconstruction, second Core Tempering Expression"
+    }
+  ],
+  "progression": [
+    {
+      "cl": 1,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response",
+          "display_name": "Tempered Response"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.unarmored_defense",
+          "display_name": "Unarmored Defense"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.iron_fist",
+          "display_name": "Iron Fist"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.stomping_step",
+          "display_name": "Stomping Step"
+        }
+      ]
+    },
+    {
+      "cl": 2,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.stamina_guard",
+          "display_name": "Stamina Guard"
+        }
+      ]
+    },
+    {
+      "cl": 3,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.body_refining_subpath",
+          "display_name": "Body Refining Subpath"
+        }
+      ]
+    },
+    {
+      "cl": 4,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 5,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.extra_attack",
+          "display_name": "Extra Attack"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.body_tempering",
+          "display_name": "Body Tempering"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.refined_iron_fist",
+          "display_name": "Refined Iron Fist"
+        }
+      ]
+    },
+    {
+      "cl": 6,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 7,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.meridian_reinforcement",
+          "display_name": "Meridian Reinforcement"
+        }
+      ]
+    },
+    {
+      "cl": 8,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 9,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.iron_voice",
+          "display_name": "Iron Voice"
+        }
+      ]
+    },
+    {
+      "cl": 10,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+          "display_name": "Core Tempering Expression"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 11,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.extra_attack_improvement",
+          "display_name": "Extra Attack Improvement"
+        }
+      ]
+    },
+    {
+      "cl": 12,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 13,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.indomitable_body",
+          "display_name": "Indomitable Body"
+        }
+      ]
+    },
+    {
+      "cl": 14,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 15,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.blood_pump",
+          "display_name": "Blood Pump"
+        }
+      ]
+    },
+    {
+      "cl": 16,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 17,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.extra_attack_improvement",
+          "display_name": "Extra Attack Improvement"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.heavenly_fist",
+          "display_name": "Heavenly Fist"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.perfected_core_tempering",
+          "display_name": "Perfected Core Tempering"
+        }
+      ]
+    },
+    {
+      "cl": 18,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 19,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 20,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body",
+          "display_name": "Immortal Body"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.second_core_tempering_expression",
+          "display_name": "Second Core Tempering Expression"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.tempered_response",
+      "display_name": "Tempered Response",
+      "aliases": [],
+      "feature_kind": "defensive_discipline",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 - Tempered Response",
+          "source_line_start": 47,
+          "source_line_end": 51
+        }
+      ],
+      "components": [
+        {
+          "title": "Rooted Frame",
+          "slug": "rooted_frame",
+          "heading_level": 3,
+          "source_line": 213,
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response.component.rooted_frame"
+        },
+        {
+          "title": "Flowing Frame",
+          "slug": "flowing_frame",
+          "heading_level": 3,
+          "source_line": 217,
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response.component.flowing_frame"
+        },
+        {
+          "title": "Enduring Frame",
+          "slug": "enduring_frame",
+          "heading_level": 3,
+          "source_line": 221,
+          "canonical_id": "tianxia.path.body_refining.feature.tempered_response.component.enduring_frame"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.unarmored_defense",
+      "display_name": "Unarmored Defense",
+      "aliases": [],
+      "feature_kind": "passive_statistic",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 - Unarmored Defense",
+          "source_line_start": 53,
+          "source_line_end": 54
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.iron_fist",
+      "display_name": "Iron Fist",
+      "aliases": [],
+      "feature_kind": "attack_chassis",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 - Iron Fist",
+          "source_line_start": 56,
+          "source_line_end": 57
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.stomping_step",
+      "display_name": "Stomping Step",
+      "aliases": [],
+      "feature_kind": "movement_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 - Stomping Step",
+          "source_line_start": 59,
+          "source_line_end": 61
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.stamina_guard",
+      "display_name": "Stamina Guard",
+      "aliases": [],
+      "feature_kind": "reaction",
+      "minimum_cl": 2,
+      "granted_at_cl": [
+        2
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL2 - Stamina Guard",
+          "source_line_start": 63,
+          "source_line_end": 67
+        }
+      ],
+      "components": [
+        {
+          "title": "Damage Procedure",
+          "slug": "damage_procedure",
+          "heading_level": 3,
+          "source_line": 286,
+          "canonical_id": "tianxia.path.body_refining.feature.stamina_guard.component.damage_procedure"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.body_refining_subpath",
+      "display_name": "Body Refining Subpath",
+      "aliases": [],
+      "feature_kind": "subpath_selection",
+      "minimum_cl": 3,
+      "granted_at_cl": [
+        3
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL3 - Body Refining Subpath",
+          "source_line_start": 69,
+          "source_line_end": 70
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+      "display_name": "Ability Score Improvement or Cultivation Insight",
+      "aliases": [],
+      "feature_kind": "advancement_choice",
+      "minimum_cl": 4,
+      "granted_at_cl": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL4, CL8, CL12, CL16, and CL19 - Ability Score Improvement or Cultivation Insight",
+          "source_line_start": 18,
+          "source_line_end": 41
+        }
+      ],
+      "components": [],
+      "shared_rule_id": "tianxia.shared.advancement.ability_score_improvement_or_cultivation_insight",
+      "authority_resolution": {
+        "status": "authority_overlay_applied",
+        "reason": "The pinned Bible Book 5 catalogue is the sole current Insight authority.",
+        "controlling_sources": [
+          "authority/bible/01_cultivators_handbook/04_body_refining.md",
+          "authority/bible/05_cultivation_insights/01_path_and_general_insights.md",
+          "authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.extra_attack",
+      "display_name": "Extra Attack",
+      "aliases": [],
+      "feature_kind": "attack_chassis",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL5 - Extra Attack",
+          "source_line_start": 72,
+          "source_line_end": 73
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.body_tempering",
+      "display_name": "Body Tempering",
+      "aliases": [],
+      "feature_kind": "passive_statistic",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL5 - Body Tempering",
+          "source_line_start": 75,
+          "source_line_end": 79
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.refined_iron_fist",
+      "display_name": "Refined Iron Fist",
+      "aliases": [],
+      "feature_kind": "scaling_improvement",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL5 - Refined Iron Fist",
+          "source_line_start": 81,
+          "source_line_end": 82
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+      "display_name": "Subpath Feature",
+      "aliases": [],
+      "feature_kind": "subpath_feature_slot",
+      "minimum_cl": 6,
+      "granted_at_cl": [
+        6,
+        10,
+        14,
+        18
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL3 - Body Refining Subpath",
+          "source_line_start": 69,
+          "source_line_end": 70
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.meridian_reinforcement",
+      "display_name": "Meridian Reinforcement",
+      "aliases": [],
+      "feature_kind": "passive_statistic",
+      "minimum_cl": 7,
+      "granted_at_cl": [
+        7
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL7 - Meridian Reinforcement",
+          "source_line_start": 84,
+          "source_line_end": 87
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.iron_voice",
+      "display_name": "Iron Voice",
+      "aliases": [],
+      "feature_kind": "activated_feature",
+      "minimum_cl": 9,
+      "granted_at_cl": [
+        9
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL9 - Iron Voice",
+          "source_line_start": 89,
+          "source_line_end": 91
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression",
+      "display_name": "Core Tempering Expression",
+      "aliases": [],
+      "feature_kind": "choice_feature",
+      "minimum_cl": 10,
+      "granted_at_cl": [
+        10
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL10 - Core Tempering Expression",
+          "source_line_start": 93,
+          "source_line_end": 101
+        }
+      ],
+      "components": [
+        {
+          "title": "Golden Bell Circulation",
+          "slug": "golden_bell_circulation",
+          "heading_level": 3,
+          "source_line": 409,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.golden_bell_circulation"
+        },
+        {
+          "title": "Perfected Golden Bell - CL17",
+          "slug": "perfected_golden_bell",
+          "heading_level": 4,
+          "source_line": 423,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_golden_bell"
+        },
+        {
+          "title": "Blood-Furnace Circulation",
+          "slug": "blood_furnace_circulation",
+          "heading_level": 3,
+          "source_line": 433,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.blood_furnace_circulation"
+        },
+        {
+          "title": "Perfected Blood Furnace - CL17",
+          "slug": "perfected_blood_furnace",
+          "heading_level": 4,
+          "source_line": 441,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_blood_furnace"
+        },
+        {
+          "title": "Mountain-Rending Pulse",
+          "slug": "mountain_rending_pulse",
+          "heading_level": 3,
+          "source_line": 447,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.mountain_rending_pulse"
+        },
+        {
+          "title": "Perfected Mountain-Rending Pulse - CL17",
+          "slug": "perfected_mountain_rending_pulse",
+          "heading_level": 4,
+          "source_line": 460,
+          "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.perfected_mountain_rending_pulse"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.extra_attack_improvement",
+      "display_name": "Extra Attack Improvement",
+      "aliases": [],
+      "feature_kind": "scaling_improvement",
+      "minimum_cl": 11,
+      "granted_at_cl": [
+        11,
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL11 - Extra Attack Improvement",
+          "source_line_start": 72,
+          "source_line_end": 73
+        },
+        {
+          "source_heading": "CL17 - Extra Attack Improvement",
+          "source_line_start": 72,
+          "source_line_end": 73
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.indomitable_body",
+      "display_name": "Indomitable Body",
+      "aliases": [],
+      "feature_kind": "defensive_feature",
+      "minimum_cl": 13,
+      "granted_at_cl": [
+        13
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL13 - Indomitable Body",
+          "source_line_start": 103,
+          "source_line_end": 104
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.blood_pump",
+      "display_name": "Blood Pump",
+      "aliases": [],
+      "feature_kind": "recovery_feature",
+      "minimum_cl": 15,
+      "granted_at_cl": [
+        15
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL15 - Blood Pump",
+          "source_line_start": 106,
+          "source_line_end": 108
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.heavenly_fist",
+      "display_name": "Heavenly Fist",
+      "aliases": [],
+      "feature_kind": "attack_improvement",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL17 - Heavenly Fist",
+          "source_line_start": 110,
+          "source_line_end": 113
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.perfected_core_tempering",
+      "display_name": "Perfected Core Tempering",
+      "aliases": [],
+      "feature_kind": "scaling_improvement",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL17 - Perfected Core Tempering",
+          "source_line_start": 110,
+          "source_line_end": 113
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.immortal_body",
+      "display_name": "Immortal Body",
+      "aliases": [],
+      "feature_kind": "capstone",
+      "minimum_cl": 20,
+      "granted_at_cl": [
+        20
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL20 - Immortal Body",
+          "source_line_start": 115,
+          "source_line_end": 121
+        }
+      ],
+      "components": [
+        {
+          "title": "Immortal Regeneration",
+          "slug": "immortal_regeneration",
+          "heading_level": 3,
+          "source_line": 537,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.immortal_regeneration"
+        },
+        {
+          "title": "Body Recalls Life",
+          "slug": "body_recalls_life",
+          "heading_level": 3,
+          "source_line": 541,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.body_recalls_life"
+        },
+        {
+          "title": "Immortal Reconstruction",
+          "slug": "immortal_reconstruction",
+          "heading_level": 3,
+          "source_line": 554,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.immortal_reconstruction"
+        },
+        {
+          "title": "Transcended Mortal Needs",
+          "slug": "transcended_mortal_needs",
+          "heading_level": 3,
+          "source_line": 562,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.transcended_mortal_needs"
+        },
+        {
+          "title": "Complete Defensive Tempering",
+          "slug": "complete_defensive_tempering",
+          "heading_level": 3,
+          "source_line": 570,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.complete_defensive_tempering"
+        },
+        {
+          "title": "Second Core Tempering Expression",
+          "slug": "second_core_tempering_expression",
+          "heading_level": 3,
+          "source_line": 574,
+          "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.second_core_tempering_expression"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.second_core_tempering_expression",
+      "display_name": "Second Core Tempering Expression",
+      "aliases": [],
+      "feature_kind": "choice_feature",
+      "minimum_cl": 20,
+      "granted_at_cl": [
+        20
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Second Core Tempering Expression",
+          "source_line_start": 93,
+          "source_line_end": 101
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    }
+  ],
+  "counts": {
+    "progression_levels": 20,
+    "unique_feature_records": 21,
+    "feature_components": 16
+  },
+  "authority_notes": [
+    "The player Path chapter is the controlling source for the Path chassis and features.",
+    "The shared PHB Path chapter controls universal Path mathematics and multi-Path rules where applicable.",
+    "Indexes locate and structure rules but do not independently grant abilities or override source text.",
+    "The effective_rules_text field applies recorded authority overlays; source_rules_text preserves the source section verbatim."
+  ]
+}

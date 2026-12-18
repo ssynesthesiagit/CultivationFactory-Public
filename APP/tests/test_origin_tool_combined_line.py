@@ -26,7 +26,7 @@ from projector.v3_bridge import _project_starting_proficiency_skills
 
 AUTHORITY = (
     Path(__file__).parents[1]
-    / "non_sphere_authority"
+    / "non_aspect_authority"
     / "authority"
     / "Background_Core_Authority_v1.json"
 )
@@ -118,7 +118,7 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
         profile = json.loads((authority / row["index_file"]).read_text())
         profiles[profile["canonical_id"]] = profile
     backgrounds = {row["background_id"]: row for row in _catalog_backgrounds()}
-    source = (authority / "Tianxia_PHB_Backgrounds_v2_BOOK_CLEAN_ORIGIN_RECONCILED_v0_6.md").read_text()
+    source = (authority.parent.parent / "authority/bible/01_cultivators_handbook/13_backgrounds.md").read_text()
     path_id = "tianxia.path.qi_cultivation"
     origin_id = "tianxia.origin_insight.quick_hands"
     selected = {
@@ -140,7 +140,7 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
                     "If you already have proficiency in the chosen option, gain expertise in it."
                 ),
                 "source_evidence": [{
-                    "source_path": "09_RULES/Source_Text/Tianxia_PHB_Origin_Insights_v0_4_READABILITY_SELF_CONTAINED.md",
+                    "source_path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",
                     "source_hash": "b" * 64,
                     "source_anchor": "heading:quick_hands",
                 }],
@@ -149,7 +149,7 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
         allowed_choice_ids_by_slot=selected,
         campaign_language_source_text=source,
         campaign_language_source={
-            "path": "09_RULES/Source_Text/Tianxia_PHB_Backgrounds_v2_BOOK_CLEAN_ORIGIN_RECONCILED_v0_6.md",
+            "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
             "source_hash": hashlib.sha256(source.encode()).hexdigest(),
         },
     )

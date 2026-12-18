@@ -10,18 +10,16 @@ formula's printed reach from the talisman to an object target with it. Any later
 or targeting consumer that must treat an object like a creature's body (a displaced or
 wide object is reached at its nearest square, never only at its anchor) uses it too.
 """
-from . import ext
 from .gate2_runtime_models import Position
 
 
 def target_cells(engine, obj):
     """Return one deterministic, nonempty occupied-cell tuple; never mutate state."""
-    answers = ext.run_strict("object_target_cells", engine, obj)
-    if not answers:
+    from .objects import rectangular_cells
+    answer = rectangular_cells(engine, obj)
+    if answer is None:
         return (obj.position,)
-    if len(answers) != 1:
-        raise ValueError("object_target_cells requires one geometry owner")
-    cells = tuple(answers[0])
+    cells = tuple(answer)
     if not cells or any(not isinstance(cell, Position) or not engine.grid.in_bounds((cell.x, cell.y))
                         for cell in cells):
         raise ValueError("object_target_cells requires nonempty in-bounds Positions")

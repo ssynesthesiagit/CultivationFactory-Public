@@ -1,5 +1,4 @@
-// FD-6 option B (owner-confirmed 2026-10-18: "it still reloads the menu when you select something that modifies a
-// talent or something and doesnt change the menu at all"). After a free choice, tabletop.js redraws the action bar
+// FD-6 option B. After a free choice, tabletop.js redraws the action bar
 // into a detached footer and keeps the live buttons when both draw the same controls. These helpers do the compare
 // and the in-place copy of the only things a free choice can change without changing the controls: the selection
 // marker (active.js markActive), and an Options button's "now" detail (its hover text data-tip/title and small text).

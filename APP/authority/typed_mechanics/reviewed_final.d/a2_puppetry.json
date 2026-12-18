@@ -1,0 +1,44 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.puppetry.core_stagecraft_substitutions#puppet_drinks_the_blow": {
+   "text_sha256": "c57f8488ec79170a8e34b1aefd5331a52db848567aa3406c15920d64fd23cfac",
+   "activation": {
+    "economy": "reaction"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.severed-thread-recovery": {
+   "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1",
+   "activation": {
+    "economy": "passive"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

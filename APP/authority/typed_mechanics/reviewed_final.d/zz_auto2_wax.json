@@ -1,0 +1,42 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.wax.medicinal_wax_augment": {
+   "text_sha256": "8e1cb1388cda9a5fe257ff5cf241f23bd88539955222520c2c5504b996953c1a",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Seal Wound",
+     "Waxen Shell"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "effects": [
+     {
+      "type": "wax_medicine",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:98"
+     }
+    ],
+    "options": []
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Seal Wound; Waxen Shell",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Seal Wound or Waxen Shell"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -62,8 +62,8 @@
     },
     "training_type": {
       "enum": [
-        "new_sphere",
-        "known_sphere_talent",
+        "new_aspect",
+        "known_aspect_talent",
         "recorded_art",
         "published_other"
       ]

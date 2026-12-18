@@ -1,0 +1,278 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.path.body_refining.feature.blood_pump": {
+   "text_sha256": "5c406be741d8397485ee933b9e60526508a77d151a88c64f409a075185edf2e1",
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1,
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:106"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You would be reduced to 0 Hit Points but are not killed outright."
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight": {
+   "text_sha256": "4453f1113ae3f210f99b681e8c268eb1f79e764428b19d2d7d07def2bfc7e7bb",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight": {
+   "text_sha256": "0da14f764a25292908442e6c878eab49cb45dc58471eac46940ca4853e268a1e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.path.body_refining.feature.stomping_step": {
+   "text_sha256": "a4e45c7fed6852515e63de49fa578d02a95e5ce1e16ff4710d74094de435b6e7",
+   "activation": {
+    "economy": "bonus_action",
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": [
+    {
+     "label": "Dash",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:59"
+      }
+     ]
+    },
+    {
+     "label": "Disengage",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 0,
+       "mode": "move",
+       "no_opportunity_attacks": true,
+       "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:59"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.proficiencies_mobility#armor_ease": {
+   "text_sha256": "81fc8e6ab6d3181fc3ef0bb7b0535669437d7a49c09d08e1ddf94a8d9d24c998",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.path.body_refining.feature.meridian_reinforcement": {
+   "text_sha256": "e4606cc7eb43ed1b3f8baa58188b68686df245bf04d2a4733f80e7b1d353f3c0",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "poisoned",
+       "disease",
+       "sickened",
+       "exhaustion"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against the Poisoned condition, disease, Exhaustion caused by physical exertion or environmental exposure, effects that obstruct breathing, and effects that directly disrupt your bodily meridians"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against the Poisoned condition, disease, Exhaustion caused by physical exertion or environmental exposure, effects that obstruct breathing, and effects that directly disrupt your bodily meridians",
+     "duration": "special",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:84"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_save",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "save",
+       "next": false,
+       "against": [
+        "poisoned",
+        "disease",
+        "sickened",
+        "exhaustion"
+       ],
+       "abilities": [],
+       "preview": {
+        "kind": "save",
+        "group": "saving throws against the poisoned condition, disease, exhaustion caused by physical exertion or environmental exposure, effects that obstruct breathing, and effects that directly disrupt your bodily meridians"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "saving throws against the Poisoned condition, disease, Exhaustion caused by physical exertion or environmental exposure, effects that obstruct breathing, and effects that directly disrupt your bodily meridians",
+      "duration": "special",
+      "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:84"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION": {
+   "text_sha256": "44c725d073b620a029c3d24b49aeed90be6d13ed52b9920d8e24a9e32bfecd0e",
+   "effects": [
+    {
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "condition": "battered",
+       "effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 8,
+          "sides": 10
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:136",
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        }
+       ],
+       "type": "if_condition"
+      }
+     ],
+     "on_miss": [],
+     "type": "attack"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -430,7 +430,7 @@ def _candidate(
         "source": deepcopy(card.get("source")),
         "source_packet_ids": deepcopy(values["source_packet_ids"]),
         "record_hash": deepcopy(card.get("record_hash")),
-        "parent_sphere_id": card.get("parent_sphere_id"),
+        "parent_aspect_id": card.get("parent_aspect_id"),
         "acquisition": {
             "acquisition_cl": deepcopy(card.get("acquisition_cl")),
             "acquisition_route": deepcopy(card.get("acquisition_route")),
@@ -463,13 +463,13 @@ def _candidate(
 
 
 _OWNER_KEYS = (
-    "owning_canonical_sphere_id",
-    "owning_sphere_id",
-    "sphere_id",
+    "owning_canonical_aspect_id",
+    "owning_aspect_id",
+    "aspect_id",
 )
 
 
-def _resolved_sphere_owner(value: Mapping[str, Any] | None) -> str | None:
+def _resolved_aspect_owner(value: Mapping[str, Any] | None) -> str | None:
     """Return one unambiguous owner from the sealed row's recognized aliases."""
 
     if not isinstance(value, Mapping):
@@ -506,7 +506,7 @@ def _locked_talents(projection_provenance: Mapping[str, Any] | None):
         for row in value.get("talent_dispositions") or []:
             if not isinstance(row, Mapping) or not (record_id := _locked_record_id(row)):
                 continue
-            if _resolved_sphere_owner(row) is None or records.setdefault(record_id, row) != row:
+            if _resolved_aspect_owner(row) is None or records.setdefault(record_id, row) != row:
                 ambiguous.add(record_id)
     return records, ambiguous
 
@@ -520,7 +520,7 @@ def _owns_packet_record(
     packet_ids: list[str] | None, packets: Mapping[str, Mapping[str, Any]],
 ) -> bool:
     owners = {record_id}
-    if mechanic.get("kind") == "base_ability" and parent_id and parent_id == mechanic.get("sphere_id"):
+    if mechanic.get("kind") == "base_ability" and parent_id and parent_id == mechanic.get("aspect_id"):
         owners.add(parent_id)
     return bool(packet_ids) and all(
         packets.get(packet_id, {}).get("record_id") in owners for packet_id in packet_ids
@@ -540,7 +540,7 @@ def _enrich_cards(
         record_id = card.get("record_id")
         mechanic = mechanics.get(record_id) if isinstance(record_id, str) else None
         locked = talents.get(record_id) if isinstance(record_id, str) else None
-        stated_owners = {card[key] for key in (*_OWNER_KEYS, "parent_sphere_id") if card.get(key)}
+        stated_owners = {card[key] for key in (*_OWNER_KEYS, "parent_aspect_id") if card.get(key)}
         code = None
         if isinstance(record_id, str) and record_id in ambiguous:
             code = "LOCKED_MECHANICS_SOURCE_AMBIGUOUS_OR_OWNER_INVALID"
@@ -549,17 +549,17 @@ def _enrich_cards(
             # whose mechanics are typed: a Talent (sealed lock or record id), an Aspect base ability, or
             # a constructed art. Any other selected record (Aspect, Path, Background...) is no action.
             if not (locked or (isinstance(record_id, str) and record_id.startswith(_TALENT_RECORD_PREFIXES))
-                    or card.get("section") == "sphere_automatic_components"
+                    or card.get("section") == "aspect_automatic_components"
                     or card.get("constructed_immortal_source_binding") or card.get("constructed_forged_source_binding")):
                 enriched.append(card)
                 continue
             code = "LOCKED_MECHANICS_SOURCE_NOT_FOUND"
-        elif (stated_owners and stated_owners != {mechanic.get("sphere_id")}) or (
-            locked is not None and _resolved_sphere_owner(locked) != mechanic.get("sphere_id")
+        elif (stated_owners and stated_owners != {mechanic.get("aspect_id")}) or (
+            locked is not None and _resolved_aspect_owner(locked) != mechanic.get("aspect_id")
         ):
             code = "LOCKED_MECHANICS_OWNER_MISMATCH"
         elif locked is None and not _owns_packet_record(
-            record_id, card.get("parent_sphere_id"), mechanic, card.get("source_packet_ids"), packets
+            record_id, card.get("parent_aspect_id"), mechanic, card.get("source_packet_ids"), packets
         ):
             code = "LOCKED_MECHANICS_OWNER_MISMATCH"
         card.pop("mechanics_source", None)

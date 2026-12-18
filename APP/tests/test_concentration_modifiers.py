@@ -48,7 +48,7 @@ def test_the_engines_own_ending_paths_all_reach_the_modifiers():
 
 
 def test_recasting_replaces_the_old_modifiers_and_keeps_the_new_ones():
-    # Owner ruling 2026-09-29: "they can hold any number of the same spells as long as they arent the same stacking buff". A
+    # Ruling: they can hold any number of the same spells as long as they are not the same stacking buff. A
     # recast no longer ends the first copy (it was REPLACED before); both are held, but the same buff on the same creature does
     # not stack: the newer copy's modifier takes the older one's place (REFRESHED), so each holder still has one of each.
     engine, me, foe = _fight()

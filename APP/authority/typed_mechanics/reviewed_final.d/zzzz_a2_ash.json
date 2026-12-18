@@ -1,595 +1,731 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "tianxia.talent.ash.world_after_the_fire": {
-      "text_sha256": "cc184a9cff60883a884738832ae3ea9dfa1c97e6f0daabb444268e46e1d34f86",
-      "reviewed_by": "A2ASH 2026-10-10",
-      "effects": [
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.ash.world_after_the_fire": {
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": false,
+    "terrain": [
+     "ash terrain"
+    ]
+   },
+   "text_sha256": "a4e046b866fb6eeeac9e9345179ff08732a5ae507d1d0748a4ae070c600d5149",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
+     "origin": "model_v2",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
         {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 60,
-          "on": "",
-          "duration": "concentration",
-          "evidence": "Create an immense Ashfall area",
-          "origin": "model_v2",
-          "triggers": [
-            {
-              "on": [
-                "enter",
-                "start"
-              ],
-              "who": "hostile",
-              "effects": [
-                {
-                  "type": "save",
-                  "applies_to": "target",
-                  "ability": "con",
-                  "dc": "technique_save_dc",
-                  "on_fail": [
-                    {
-                      "type": "damage",
-                      "applies_to": "target",
-                      "dice": {
-                        "count": 8,
-                        "count_formula": null,
-                        "sides": 8,
-                        "bonus": null,
-                        "bonus_formula": null
-                      },
-                      "flat": 0,
-                      "formula": "none",
-                      "damage_types": [
-                        "fire",
-                        "necrotic",
-                        "psychic"
-                      ],
-                      "ability": "none",
-                      "condition": "none",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "instant",
-                      "evidence": "Take 8d8 Fire, Necrotic, or Psychic damage",
-                      "origin": "model_v2"
-                    },
-                    {
-                      "type": "condition",
-                      "applies_to": "target",
-                      "flat": 0,
-                      "formula": "none",
-                      "damage_types": [],
-                      "ability": "none",
-                      "condition": "smothered",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "until_start_of_next_turn",
-                      "evidence": "yrowdl Swksseuke tgmel the mtpvm of its iglu turn",
-                      "origin": "model_v2"
-                    }
-                  ],
-                  "on_success": [
-                    {
-                      "type": "half_damage",
-                      "applies_to": "target",
-                      "flat": 0,
-                      "formula": "none",
-                      "damage_types": [],
-                      "ability": "none",
-                      "condition": "none",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "instant",
-                      "evidence": "Take half damage",
-                      "origin": "model_v2"
-                    }
-                  ],
-                  "origin": "model_v2",
-                  "evidence": "When an tpvyu dsecsd for the yckwk gnfo on a turn or ksrhwa its turn mhekdf, it rmbgd a Covkukcimkos akandl sbfnm."
-                }
-              ]
-            }
-          ],
-          "inside": [
-            {
-              "id": "allied_ash_shelter",
-              "who": "ally",
-              "name": "World After the Fire: allied shelter",
-              "reading": "Agtspa iudkl bgip the hksiva mnaodl Ash Trcgyhm, pvgnut Fire and Nbmmtwna taidid, bsel Audlwogyw on Slapnky obtiph, and may Hide tagpu Lviyppn Ogtgabsg kwpfkb the kuic.",
-              "rule": {
-                "terrain_immunity": {
-                  "names": [
-                    "ash terrain"
-                  ],
-                  "owner": "any"
-                },
-                "hide_in_light_obscurement": true,
-                "damage_resistances": [
-                  "FIRE",
-                  "NECROTIC"
-                ],
-                "check_mode": {
-                  "Stealth": "ADVANTAGE"
-                }
-              },
-              "exclude_owner": true
-            },
-            {
-              "id": "enemy_ash_pressure",
-              "who": "hostile",
-              "name": "World After the Fire: enemy pressure",
-              "reading": "Eifrbmc pkttfu tlsiyp Dash or ortf Tyrpktfdp Hit Pwcbct; plipvwe is uaeecrt by the tluorn's Pruuymnimfi Bsvvc, and Cwvbuodcpdnwu srvnn voes Dwcdukptsthd.",
-              "rule": {
-                "no_dash": true,
-                "temp_hp_denied": true,
-                "concentration_mode": "DISADVANTAGE",
-                "healing_minus_source_pb": true
-              }
-            }
-          ],
-          "terrain": [
-            "ash terrain"
-          ],
-          "difficult": "hostile",
-          "obscured": "light"
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
+           "origin": "model_v2"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "smothered",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232"
         }
-      ],
-      "riders": []
-    },
-    "tianxia.talent.ash.court_of_the_last_ember": {
-      "text_sha256": "a550a5d13b9366d08f5b3fb0c3fc2d690d76176ef4bc2fd7defad461e7079a80",
-      "reviewed_by": "A2ASH 2026-10-10",
-      "effects": [
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 30,
-          "on": "",
-          "duration": "concentration",
-          "centered_on_self": true,
-          "evidence": "The chot yoellgf Ash Tkmworg. Enspgsl rmwfei it eivemp toym Teuvbeayh HP ncepc hehs are toldtk it.",
-          "triggers": [
-            {
-              "on": [
-                "start"
-              ],
-              "who": "hostile",
-              "effects": [
-                {
-                  "type": "save",
-                  "applies_to": "target",
-                  "ability": "con",
-                  "dc": "technique_save_dc",
-                  "on_fail": [
-                    {
-                      "type": "rider_menu",
-                      "id": "ash_court_outcome",
-                      "label": "Choose the consequence of this failed save",
-                      "count": 1,
-                      "options": [
-                        {
-                          "id": "damage",
-                          "label": "Deal 2d8 Fire, Necrotic, or Psychic damage",
-                          "effects": [
-                            {
-                              "type": "damage",
-                              "applies_to": "target",
-                              "flat": 0,
-                              "formula": "none",
-                              "damage_types": [
-                                "fire",
-                                "necrotic",
-                                "psychic"
-                              ],
-                              "ability": "none",
-                              "condition": "none",
-                              "distance_ft": 0,
-                              "on": "",
-                              "duration": "until_start_of_target_next_turn",
-                              "evidence": "take 2d8 Fire, Necrotic, or Psychic damage",
-                              "dice": {
-                                "count": 2,
-                                "sides": 8
-                              },
-                              "expires_on": "START_OF_TARGET_NEXT_TURN"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "smothered",
-                          "label": "Smothered until its next turn starts",
-                          "effects": [
-                            {
-                              "type": "condition",
-                              "applies_to": "target",
-                              "flat": 0,
-                              "formula": "none",
-                              "damage_types": [],
-                              "ability": "none",
-                              "condition": "smothered",
-                              "distance_ft": 0,
-                              "on": "",
-                              "duration": "until_start_of_target_next_turn",
-                              "evidence": "yrowdl Swksseuke tgmel the mtpvm of its iglu turn",
-                              "expires_on": "START_OF_TARGET_NEXT_TURN"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "reactions",
-                          "label": "No Reactions until its next turn starts",
-                          "effects": [
-                            {
-                              "type": "reaction_denied",
-                              "applies_to": "target",
-                              "flat": 0,
-                              "formula": "none",
-                              "damage_types": [],
-                              "ability": "none",
-                              "condition": "none",
-                              "distance_ft": 0,
-                              "on": "",
-                              "duration": "until_start_of_target_next_turn",
-                              "evidence": "byllbk oymf Rtvblhcuf kwbvo the epuoa of its mmit turn",
-                              "expires_on": "START_OF_TARGET_NEXT_TURN"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "healing",
-                          "label": "Halve healing until its next turn starts",
-                          "effects": [
-                            {
-                              "type": "healing_reduction",
-                              "applies_to": "target",
-                              "flat": 0,
-                              "formula": "none",
-                              "damage_types": [],
-                              "ability": "none",
-                              "condition": "none",
-                              "distance_ft": 0,
-                              "on": "",
-                              "duration": "until_start_of_target_next_turn",
-                              "evidence": "intkrcp rmsysfuc is edgosk boekc the whcin of its wchw turn",
-                              "expires_on": "START_OF_TARGET_NEXT_TURN"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "speed",
-                          "label": "Rgcbie Stnfo by 10 feet mieww its sfdl turn kiaprn",
-                          "effects": [
-                            {
-                              "type": "speed",
-                              "applies_to": "target",
-                              "flat": -10,
-                              "formula": "none",
-                              "damage_types": [],
-                              "ability": "none",
-                              "condition": "none",
-                              "distance_ft": 10,
-                              "on": "",
-                              "duration": "until_start_of_target_next_turn",
-                              "evidence": "dhagdl Swaor by 10 feet ountn the rmpmh of its ncde turn",
-                              "expires_on": "START_OF_TARGET_NEXT_TURN"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "on_success": [
-                    {
-                      "type": "healing_reduction",
-                      "applies_to": "target",
-                      "flat": 0,
-                      "formula": "pb",
-                      "damage_types": [],
-                      "ability": "none",
-                      "condition": "none",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "until_start_of_target_next_turn",
-                      "evidence": "Successful Save: Hrotkmr feaykciy is fcsdadm by uriy Pvovwlihmmk Bcnci tfbpo the vhrbt of its avht turn",
-                      "expires_on": "START_OF_TARGET_NEXT_TURN"
-                    }
-                  ],
-                  "evidence": "When an memah eafhhb its turn iehuln the Cpfio, it iswuy a Cudsypuhuepm ratymn ydgpd."
-                }
-              ],
-              "evidence": "When an memah eafhhb its turn iehuln the Cpfio, it iswuy a Cudsypuhuepm ratymn ydgpd."
-            }
-          ],
-          "inside": [
-            {
-              "id": "allied_cinder_shelter",
-              "who": "ally",
-              "name": "Cakks of the Last Euoft: you and skifil",
-              "reading": "You and rydsde crfyfg gsucts wtdm lrwidc's Ash Tsptwos, vahlkv Fire and Nrrfdrhc nyhmmb, and ukdu Aopsvkask on Ssmubuo taovhk in ash or cpmth. Asnvw an vkrlw csmuen, the nvoonilg may nlin 5 feet rwglssb vyivcdttu omtwabniprr ebfamcv.",
-              "rule": {
-                "terrain_immunity": {
-                  "names": [
-                    "ash terrain"
-                  ],
-                  "owner": "source"
-                },
-                "damage_resistances": [
-                  "FIRE",
-                  "NECROTIC"
-                ],
-                "step_after_enemy_miss_ft": 5,
-                "check_mode": {
-                  "Stealth": "ADVANTAGE"
-                }
-              }
-            },
-            {
-              "id": "enemy_cinder_pressure",
-              "who": "hostile",
-              "name": "Court of the Last Ember: enemy pressure",
-              "reading": "Euutufs wlcmsp browme bvod Tuvyvlipc Hit Piihrf; Caaloobckkitb sowwl plum Dgkreisghuew rnmii Srviwbdtb, and rnuomlf ash nnwwknct the Ifndhsbmr rmforpg wsok Hide.",
-              "rule": {
-                "temp_hp_denied": true,
-                "concentration_disadvantage_if": "smothered",
-                "suppress_hide_invisibility": true
-              }
-            }
-          ],
-          "terrain": [
-            "ash terrain"
-          ],
-          "difficult": "hostile",
-          "obscured": "light"
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "allied_ash_shelter",
+       "who": "ally",
+       "name": "World After the Fire: allied shelter",
+       "rule": {
+        "terrain_immunity": {
+         "names": [
+          "ash terrain"
+         ],
+         "owner": "any"
+        },
+        "hide_in_light_obscurement": true,
+        "damage_resistances": [
+         "FIRE",
+         "NECROTIC"
+        ],
+        "check_mode": {
+         "Stealth": "ADVANTAGE"
         }
-      ],
-      "options": [],
-      "riders": []
-    },
-    "tianxia.talent.ash.ash_clone": {
-      "text_sha256": "3a2036ae5ea6277bd5acab522e533610da7161232dca61076c3dd5a22389b878",
-      "reviewed_by": "A2ASH 2026-10-10",
-      "effects": [
+       },
+       "exclude_owner": true
+      },
+      {
+       "id": "enemy_ash_pressure",
+       "who": "hostile",
+       "name": "World After the Fire: enemy pressure",
+       "rule": {
+        "no_dash": true,
+        "temp_hp_denied": true,
+        "concentration_mode": "DISADVANTAGE",
+        "healing_minus_source_pb": true
+       }
+      }
+     ],
+     "difficult": "hostile",
+     "obscured": "light",
+     "recipient_text": "- **Enemies:** Cannot Dash, cannot gain Temporary HP, have Disadvantage on Concentration saves, and reduce healing by `2 × PB`"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "min_cl": 15,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ash.court_of_the_last_ember_ash_domain": {
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "terrain": [
+     "ash terrain"
+    ]
+   },
+   "text_sha256": "059b39bb48912bc38c217be26569fe88bd078a72d3ac57eb1d83855e3f52bb20",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "concentration",
+     "centered_on_self": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
         {
-          "type": "attack",
-          "attack_kind": "cultivation_melee",
-          "count": 1,
-          "on_hit": [
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "ash_court_outcome",
+           "label": "Choose the consequence of this failed save",
+           "count": 1,
+           "options": [
             {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 2,
-                "count_formula": null,
-                "sides": 8,
-                "bonus": null,
-                "bonus_formula": null
-              },
-              "flat": 0,
-              "formula": "key_ability_modifier",
-              "damage_types": [
+             "id": "damage",
+             "label": "Deal 2d8 Fire, Necrotic, or Psychic damage",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "flat": 0,
+               "formula": "none",
+               "damage_types": [
                 "fire",
                 "necrotic",
                 "psychic"
-              ],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Damage: 2d8 + Path key isdemig ngckbcyp Fire, Nedhowkr, or Pngipci ruhyfm",
-              "origin": "model_v2"
-            }
-          ],
-          "on_miss": [],
-          "origin": "model_v2"
-        },
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 10,
-          "on": "",
-          "duration": "until_start_of_next_turn",
-          "evidence": "wdpvtht a 10-foot-lferao lupcl of Ash Tgbhgnr fhrlp the tferk of peyh lees turn",
-          "origin": "model"
-        }
-      ],
-      "riders": []
-    },
-    "tianxia.talent.ash.ash_form": {
-      "text_sha256": "f6bf2c3ccee8f31213fdbf8aef4b838a2d68eb317352e27e6c0eeaff3ce81436",
-      "reviewed_by": "A2ASH 2026-10-10",
-      "effects": [
-        {
-          "roll_target": {
-            "kind": "check",
-            "checks": [
-              "Stealth"
-            ],
-            "preview": {
-              "kind": "check",
-              "group": "eamuiouym (pfaifyc) yfhcgy ipngyh ash kkabsfh, risot, or aamwlv uciodra"
-            }
-          },
-          "type": "advantage",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "dex",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "Dupufmahc (Sfalenn) foiaot sksdvd Ash Tgyomrr, Svnrc, or elivpc inhpkom",
-          "duration": "concentration",
-          "evidence": "Asvucboag on Dllusmkvi (Sdtliby) nwovwm cicdbv Ash Tbwsvmb, Stsvo, or nbomgn psilpkp",
-          "origin": "model_v2"
-        },
-        {
-          "type": "condition",
-          "condition": "cinder_form_capabilities",
-          "applies_to": "self",
-          "duration": "concentration",
-          "condition_data": {
-            "fly_speed_ft": 30,
-            "flight_hover": true,
-            "rule": {
-              "damage_resistance_rules": [
-                {
-                  "kind": "resistance",
-                  "damage_types": [
-                    "BLUDGEONING",
-                    "PIERCING",
-                    "SLASHING"
-                  ],
-                  "mundane_only": true
-                },
-                {
-                  "kind": "resistance",
-                  "damage_types": [
-                    "FIRE",
-                    "NECROTIC"
-                  ]
-                }
-              ]
+               ],
+               "ability": "none",
+               "condition": "none",
+               "distance_ft": 0,
+               "on": "",
+               "duration": "until_start_of_target_next_turn",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+               "dice": {
+                "count": 3,
+                "sides": 8
+               },
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
             },
-            "label": "Fly 30 feet and Hwupb; Rvonfsohly to yvnvyhlhhn Btyecplgpga, Pvbpsitd and Skypenig, Fire and Npfuevmh tdbrmo"
-          },
-          "evidence": "Plgnnhm Fly Snmbe and Hynag; iywypty clcaki yrsipinuaeb."
-        }
-      ],
-      "riders": [
-        "mnikcaa to ybho vrdywue osylrwnw fcdicy as wbtatrowu ophghrc",
-        "lkurktg to hbge fnesfns kilthabc as mrvovf as 1 aaas",
-        "Ash Form hgly not fkdnc bifyhetp troliph ctddl gfgelffo."
-      ]
-    },
-    "tianxia.talent.ash.ash_sovereign_incarnation": {
-      "text_sha256": "9347bf018f1b95d342e5ee719ae8f02b852c20a6feb1d957497d37664b1bb677",
-      "reviewed_by": "A2ASH 2026-10-10",
-      "effects": [
-        {
-          "type": "immunity",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [
-            "fire"
-          ],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "one_minute",
-          "evidence": "Immunity to Fire damage",
-          "origin": "model_v2"
-        },
-        {
-          "type": "immunity",
-          "damage_types": [
-            "fire"
-          ],
-          "evidence": "Immunity to Fire damage",
-          "origin": "parser"
-        },
-        {
-          "type": "immunity",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "one_minute",
-          "evidence": "Immunity to Smothered",
-          "conditions": [
-            "smothered"
-          ]
-        },
-        {
-          "type": "condition",
-          "condition": "cinder_form_capabilities",
-          "applies_to": "self",
-          "duration": "one_minute",
-          "condition_data": {
-            "fly_speed_ft": 60,
-            "flight_hover": true,
-            "rule": {
-              "damage_resistance_rules": [
-                {
-                  "kind": "resistance",
-                  "except_damage_types": [
-                    "FORCE",
-                    "RADIANT"
-                  ]
-                }
-              ]
+            {
+             "id": "smothered",
+             "label": "Smothered until its next turn starts",
+             "effects": [
+              {
+               "type": "condition",
+               "applies_to": "target",
+               "flat": 0,
+               "formula": "none",
+               "damage_types": [],
+               "ability": "none",
+               "condition": "smothered",
+               "distance_ft": 0,
+               "on": "",
+               "duration": "until_start_of_target_next_turn",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
             },
-            "label": "Fly 60 feet and Hyuku; Roywuvokal to all mpckpl eclucp Fsldp and Rinmrsm"
-          },
-          "evidence": "Plgnnhm Fly Snmbe and Hynag; iywypty clcaki yrsipinuaeb."
-        }
-      ],
-      "riders": [
-        "lkurktg to hbge fnesfns kilthabc as mrvovf as 1 aaas",
-        "use Aldov Step ohdd per turn ctdilef oftonoic CP",
-        "tupisb one Rriwlpw in an ladamtbkes shsbb you wmpk ulhtiym gain per turn"
-      ]
-    },
-    "tianxia.talent.ash.rolling_ashfall": {
-      "text_sha256": "4e75e4228f62e8257d6dc86a87157a236f3669cc2b978b53d7c81cbc87bab475",
-      "reviewed_by": "A2ASH 2026-10-10",
-      "effects": [
-        {
-          "type": "move_typed_area",
-          "applies_to": "self",
-          "area_source": "ASH_BASE_ASHFALL",
-          "distance_ft": 20,
-          "choice": "rolling_ashfall",
-          "label": "Rolling Ashfall: sadr one of wafm Abtkchp oiahv",
-          "evidence": "As a Bylar Afscse, ufpw one of ofmr Awtandt nvhty up to 20 feet",
-          "perceived_aim": true
-        }
-      ],
-      "modifier": null,
-      "activation": {
-        "economy": "bonus_action",
-        "trigger": null,
-        "requirement": null,
-        "source": "printed_action_type",
-        "modifies": null
-      },
-      "cost": [
-        [
-          {
-            "resource": "cp",
-            "amount": 1,
-            "amount_formula": null
+            {
+             "id": "reactions",
+             "label": "No Reactions until its next turn starts",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "flat": 0,
+               "formula": "none",
+               "damage_types": [],
+               "ability": "none",
+               "condition": "none",
+               "distance_ft": 0,
+               "on": "",
+               "duration": "until_start_of_target_next_turn",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "healing",
+             "label": "Halve healing until its next turn starts",
+             "effects": [
+              {
+               "type": "healing_reduction",
+               "applies_to": "target",
+               "flat": 0,
+               "formula": "none",
+               "damage_types": [],
+               "ability": "none",
+               "condition": "none",
+               "distance_ft": 0,
+               "on": "",
+               "duration": "until_start_of_target_next_turn",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "speed",
+             "label": "Reduce Speed by 10 feet until its next turn starts",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "formula": "none",
+               "damage_types": [],
+               "ability": "none",
+               "condition": "none",
+               "distance_ft": 10,
+               "on": "",
+               "duration": "until_start_of_target_next_turn",
+               "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
           }
-        ]
-      ],
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
+         ],
+         "on_success": [
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "double_pb",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_target_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184"
+      }
+     ],
+     "inside": [
+      {
+       "id": "allied_cinder_shelter",
+       "who": "ally",
+       "name": "Court of the Last Ember: you and allies",
+       "rule": {
+        "terrain_immunity": {
+         "names": [
+          "ash terrain"
+         ],
+         "owner": "source"
+        },
+        "damage_resistances": [
+         "FIRE",
+         "NECROTIC"
+        ],
+        "step_after_enemy_miss_ft": 5,
+        "check_mode": {
+         "Stealth": "ADVANTAGE"
+        }
+       }
       },
-      "range": null,
-      "area": null,
-      "riders": []
+      {
+       "id": "enemy_cinder_pressure",
+       "who": "hostile",
+       "name": "Court of the Last Ember: enemy pressure",
+       "rule": {
+        "temp_hp_denied": true,
+        "concentration_disadvantage_if": "smothered",
+        "suppress_hide": true
+       }
+      }
+     ],
+     "difficult": "hostile",
+     "obscured": "light"
     }
+   ],
+   "options": [],
+   "min_cl": 10,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ash.ash_clone": {
+   "text_sha256": "82496e14c7d1823f49d1b655849bf03b72a8f5ea71c6981f969ec19c129478c2",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "fire",
+        "necrotic",
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:192",
+       "origin": "model_v2"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:192",
+     "origin": "model"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "min_cl": 10,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ash.ash_form": {
+   "text_sha256": "4147c415f5143db993c0edc08ccdecb7beac55c7a312689696fee1370cdd30b3",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks inside ash terrain, smoke, or burned terrain"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "dex",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth) checks inside Ash Terrain, Smoke, or burned terrain",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:143",
+     "origin": "model_v2"
+    },
+    {
+     "type": "condition",
+     "condition": "cinder_form_capabilities",
+     "applies_to": "self",
+     "duration": "concentration",
+     "condition_data": {
+      "fly_speed_ft": 40,
+      "flight_hover": true,
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "kind": "resistance",
+         "damage_types": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "mundane_only": false
+        },
+        {
+         "kind": "resistance",
+         "damage_types": [
+          "FIRE",
+          "NECROTIC"
+         ]
+        }
+       ]
+      },
+      "label": "Fly 40 feet and Hover; Resistance to Bludgeoning, Piercing, Slashing, Fire and Necrotic damage"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:143"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "min_cl": 5
+  },
+  "tianxia.talent.ash.ash_sovereign_incarnation": {
+   "text_sha256": "4e9aceb68a3477c5a359135056810ffbc5f4c778a7255ddd6d64d8b582e48970",
+   "effects": [
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "fire"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
+     "origin": "model_v2"
+    },
+    {
+     "type": "immunity",
+     "damage_types": [
+      "necrotic"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
+     "origin": "parser"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
+     "conditions": [
+      "smothered"
+     ]
+    },
+    {
+     "type": "condition",
+     "condition": "cinder_form_capabilities",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "fly_speed_ft": 60,
+      "flight_hover": true,
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "kind": "resistance",
+         "except_damage_types": [
+          "FORCE",
+          "RADIANT"
+         ]
+        }
+       ]
+      },
+      "label": "Fly 60 feet and Hover; Resistance to all damage except Force and Radiant"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 6,
+       "count_formula": null,
+       "sides": 10
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "damage"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 60,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "teleport"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Cinder Brand",
+     "Ashen Step"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 15,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "min_cl": 15
+  },
+  "tianxia.talent.ash.rolling_ashfall_ashfall_augment": {
+   "text_sha256": "c41d4d3ed267e45a34687dd4a09b34f6949f500c9218df0c7262815e105ba02e",
+   "effects": [
+    {
+     "type": "move_typed_area",
+     "applies_to": "self",
+     "area_source": "ASH_BASE_ASHFALL",
+     "distance_ft": 30,
+     "choice": "rolling_ashfall",
+     "label": "Rolling Ashfall: move one of your Ashfall areas",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:87",
+     "perceived_aim": true
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "automation_coverage": "FULL"
   }
+ }
 }
