@@ -133,7 +133,7 @@ def test_circle_cleaving_saber_marks_its_target_guard_pressured():
 
 def _refill(me):
     for pool in list(me.resources):
-        me.resources[pool] = 99
+        me.resources[pool] = me.resource_maximums.get(pool, me.resources[pool])
 
 
 def _clear_mark(foe, name):
@@ -211,7 +211,9 @@ def test_battleline_shove_cut_needs_the_move_and_then_pushes_or_prones():
     # (pushed 5 ft even on a successful save). Without the move the same hit forces no save.
     engine = _engine(_bundle(talents=[*SABERS_TALENTS, "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#battleline_shove_cut"]), foe_at=(8, 6))
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    variant = next(c.display_name for c in engine.legal_candidates() if " + Battleline Shove-Cut" in c.display_name)
+
+    def variant():
+        return next(c.display_name for c in engine.legal_candidates() if " + Battleline Shove-Cut" in c.display_name)
 
     def reset(foe_x):
         _ready(engine); _refill(me)
@@ -224,7 +226,7 @@ def test_battleline_shove_cut_needs_the_move_and_then_pushes_or_prones():
     for _ in range(8):  # adjacent, no movement this attempt: the hit alone forces no save
         reset(4)
         before = len(engine.events)
-        _use(engine, variant)
+        _use(engine, variant())
         if foe.current_hp < 2000:
             assert not any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
             break
@@ -241,7 +243,7 @@ def test_battleline_shove_cut_needs_the_move_and_then_pushes_or_prones():
         _ready(engine)
         hp_before = foe.current_hp
         before = len(engine.events)
-        _use(engine, variant)
+        _use(engine, variant())
         if foe.current_hp < hp_before:
             assert any(e.event_type == "SAVE_ROLLED" for e in engine.events[before:])
             assert any("prone" in c for c in foe.conditions) or foe.position.x >= 9

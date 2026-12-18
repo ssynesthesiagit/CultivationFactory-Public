@@ -273,9 +273,7 @@ def test_missing_path_key_correction_lists_the_legal_picks(catalog_environment, 
     # Path's legal picks, not only name them in the message.  path_keys.checked
     # carries them as options; the materializer re-raises with legal_candidates,
     # which _manual_bounded_legal_candidates turns into the listed choices.
-    from tests.test_creation_training_r4 import _real_creation_intent
-
-    creator, project, run, intent, _trained_row = _real_creation_intent(catalog_environment)
+    creator, project, run, intent = _frozen_creation_intent(catalog_environment)
     document = intent.as_dict()
     document["selected_by_slot"]["path_choice"] = [path_id]
     document["bounded_choices"][path_keys.CHOICE_FIELD] = {}
@@ -288,6 +286,112 @@ def test_missing_path_key_correction_lists_the_legal_picks(catalog_environment, 
     assert error.code == "CG1_BOUNDED_DECISION_REQUIRED" and error.details["field"] == field
     candidates = creator._manual_bounded_legal_candidates(run, {}, error.details, field)
     assert [row["id"] for row in candidates] == expected
+
+
+def _frozen_creation_intent(catalog_environment):
+    """Build a valid frozen creation request without the orthogonal R4 training route.
+
+    The shared R4 helper also asserts a CAT3 creation-training route, which is
+    unrelated to Path key correction.  This test only needs the frozen project,
+    run, envelope and intent that reach the Path key check first.
+    """
+    from app.core import canonical_json
+    from character_builder import CharacterBuilderService
+    from character_creation.response_materialization import CanonicalSelectionIntent
+    from character_creation.service import CharacterCreationExecutionService
+    from project_store.service import ProjectStore
+    from stage1.service import Stage1ClipboardService
+
+    db = catalog_environment["db"]
+    created = CharacterBuilderService(db).create_project(
+        working_name="Path key correction",
+        concept="A provider-free frozen request for Path key correction.",
+        target_cl=1,
+        power_band="standard",
+        source_reference=None,
+        creation_mode="detailed",
+        ability_scores={},
+        selections={},
+        generation_route="ai_bootstrap",
+    )
+    project_id = created["project_id"]
+    store = ProjectStore(db)
+    creator = CharacterCreationExecutionService(
+        db,
+        stage1=Stage1ClipboardService(db),
+        provider=None,
+        project_store=store,
+    )
+    request = creator._complete_request(
+        project_id,
+        execution_mode="MANUAL_CHAT",
+        idempotency_key="path-key-correction",
+    )
+    run_id = f"cg1.test.path-key-correction.{project_id}"
+    with db.transaction() as conn:
+        conn.execute(
+            """INSERT INTO character_creation_runs(
+                run_id,project_id,starting_revision,execution_mode,idempotency_key,
+                request_json,status,created_at,updated_at
+            ) VALUES(?,?,?,?,?,?,?,?,?)""",
+            (
+                run_id,
+                project_id,
+                request["project_revision"],
+                "MANUAL_CHAT",
+                "path-key-correction",
+                canonical_json(request),
+                "WAITING_FOR_RESPONSE",
+                "2026-08-17T00:00:00+00:00",
+                "2026-08-17T00:00:00+00:00",
+            ),
+        )
+    project = store.get_project(project_id)["project"]
+    envelope = request["delegated_choice_envelope"]
+    linkage = envelope["typed_choice_authority_by_slot"]["background_choice"].get("background_package_linkage") or {}
+    offered_origins = set(envelope["allowed_choice_ids_by_slot"]["origin_insight_choice"])
+    background_id, packages, origin_id = next(
+        (candidate_id, candidate_packages, relation["record_id"])
+        for candidate_id, candidate_packages in linkage.items()
+        if candidate_packages
+        for relation in envelope["choices_by_slot"]["background_choice"][candidate_id].get("parent_relationships") or []
+        if relation.get("record_id") in offered_origins
+    )
+    package = packages[0]
+    background_adjustment = (
+        envelope["typed_choice_authority_by_slot"]["background_choice"]
+        .get("ability_adjustment_by_choice", {})
+        .get(background_id)
+        or {}
+    )
+    allowed_abilities = background_adjustment.get("allowed_abilities") or []
+    allowed_amounts = background_adjustment.get("allowed_amounts") or background_adjustment.get("amount_choices") or []
+    background_ability = allowed_abilities[0] if allowed_abilities else None
+    background_amount = allowed_amounts[0] if allowed_amounts else background_adjustment.get("amount")
+    intent = CanonicalSelectionIntent.from_document(
+        {
+            "selected_by_slot": {
+                "path_choice": ["tianxia.path.body_refining"],
+                "background_choice": [background_id],
+                "background_aspect_choice": [package["background_aspect_choice_id"]],
+                "background_talent_choice": [package["background_talent_choice_id"]],
+                "origin_insight_choice": [origin_id],
+            },
+            "bounded_choices": {
+                "ability_scores": {"STR": 15, "DEX": 14, "CON": 13, "INT": 12, "WIS": 10, "CHA": 8},
+                path_keys.CHOICE_FIELD: {"tianxia.path.body_refining": "CON"},
+                **({"background_ability": background_ability} if background_ability else {}),
+                **({"background_ability_amount": background_amount} if background_amount is not None else {}),
+            },
+            "acquisition_intent": {
+                "aspect_free_talent_pairs": [],
+                "ordinary_talent_ids": [],
+                "insight_occurrences": [],
+                "trained_choices": [],
+            },
+        }
+    )
+    return creator, project, {"project_id": project_id, "request": request, "run_id": run_id}, intent
 
 
 # ------------------------------------------------------------------ cold table
