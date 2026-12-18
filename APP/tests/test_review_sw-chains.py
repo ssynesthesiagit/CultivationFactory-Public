@@ -19,9 +19,11 @@ from tests.test_zones import SHEET
 
 FAILS, PASSES = 30, 1
 CHAIN = 'tianxia.talent.chains.'
-DAEMON = 'TAL_DAEMONIC_CULTIVATION_'
 LASH = 'TAL_CHAINS_CHAIN_LASH_BASE'
 TOUGH = 2000
+CHAIN_SOVEREIGN = 'tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation'
+CHAIN_WEB = 'tianxia.talent.chains.chain_prison_chain_web_prison#chain_web'
+RESTRAINING_HOOK = 'tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook'
 
 
 @lru_cache(maxsize=None)
@@ -80,7 +82,7 @@ def test_set_tether_does_not_apply_the_object_pull_to_a_creature():
 
 
 def test_chain_armor_reduces_forced_movement_in_text_not_by_granting_movement():
-    _, engine = _fight('chains', CHAIN + 'chain_armor')
+    _, engine = _fight('chains', 'tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_armor')
     me = engine.state.actors[ME]
     before = me.movement_remaining_ft
     _cast(engine, 'Chain Armor')
@@ -89,10 +91,12 @@ def test_chain_armor_reduces_forced_movement_in_text_not_by_granting_movement():
 
 
 @pytest.mark.parametrize('talent,name', [
-    ('chain_clone', 'Chain Clone'), ('chain_the_door', 'Chain the Door'), ('oath_lock_chain', 'Oath-Lock Chain'),
+    ('tianxia.talent.chains.chain_clone', 'Chain Clone'),
+    ('tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_the_door', 'Chain the Door'),
+    ('tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#oath_lock_chain', 'Oath-Lock Chain'),
 ])
 def test_object_and_oath_riders_do_not_apply_their_effects_to_fighters_at_cast(talent, name):
-    _, engine = _fight('chains', CHAIN + talent)
+    _, engine = _fight('chains', talent)
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
     _cast(engine, name)
     assert not _events(engine, 'ATTACK_ROLLED', 'DAMAGE_COMMITTED', 'SAVE_ROLLED')
@@ -100,9 +104,12 @@ def test_object_and_oath_riders_do_not_apply_their_effects_to_fighters_at_cast(t
     assert me.temporary_hp == foe.temporary_hp == 0
 
 
-@pytest.mark.parametrize('talent,name', [('chain_prison', 'Chain Prison'), ('shackling_chain', 'Shackling Chain')])
+@pytest.mark.parametrize('talent,name', [
+    ('tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison', 'Chain Prison'),
+    ('tianxia.talent.chains.shackling_chain_tether_prison', 'Shackling Chain'),
+])
 def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
-    _, engine = _fight('chains', CHAIN + talent)
+    _, engine = _fight('chains', talent)
     foe = engine.state.actors[H1_FOE]
     _cast(engine, name)
     assert 'restrained' in _conditions(foe)
@@ -113,10 +120,10 @@ def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
 
 
 @pytest.mark.parametrize('aspect,talent,name,speed,flight', [
-    ('chains', CHAIN + 'chain_sovereign_incarnation', 'Chain-Sovereign Incarnation', 40, None),
+    ('chains', CHAIN_SOVEREIGN, 'Chain-Sovereign Incarnation', 40, None),
     # AUTO103: the printed text is "gain Fly Speed 60 feet and Hover" -- it grants flight and leaves the
     # walking Speed alone, so the flying numbers are checked through the flight profile, not _effective_speed.
-    ('daemonic_cultivation', DAEMON + 'DEMON_EMPEROR_INCARNATION', 'Demon Emperor Incarnation', 30, (60, True)),
+    ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_emperor_incarnation_sovereign_form', 'Demon Emperor Incarnation', 30, (60, True)),
     ('dark', 'TAL_DARK_ONE_WITH_THE_NIGHT', 'One With The Night', 30, None),
 ])
 def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_cast(aspect, talent, name, speed, flight):
@@ -142,11 +149,11 @@ def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_
 
 
 @pytest.mark.parametrize('aspect,talent,name,option', [
-    ('chains', CHAIN + 'chain_web', 'Chain Web', ''),
-    ('chains', CHAIN + 'world_bound_in_chains', 'World Bound in Chains', ''),
-    ('chains', CHAIN + 'chains_domain_court_of_the_ten_thousand_links', 'Chains Domain', ''),
+    ('chains', CHAIN_WEB, 'Chain Web', ''),
+    ('chains', 'tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains', 'World Bound in Chains', ''),
+    ('chains', 'tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain', 'Chains Domain', ''),
     ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant', 'Demon Sovereign Aura', ''),
-    ('daemonic_cultivation', DAEMON + 'HELL_OPENS_BENEATH_THE_SECT_GATE', 'Hell Opens', 'Damage'),
+    ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate', 'Hell Opens', 'Damage'),
 ])
 def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, name, option):
     _, engine = _fight(aspect, talent, dc=PASSES)
@@ -163,7 +170,7 @@ def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, nam
 
 @pytest.mark.parametrize('dc,condition', [(FAILS, 'restrained'), (PASSES, 'bound')])
 def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, condition):
-    _, engine = _fight('chains', CHAIN + 'chain_web', dc=dc)
+    _, engine = _fight('chains', CHAIN_WEB, dc=dc)
     foe = engine.state.actors[H1_FOE]
     _cast(engine, 'Chain Web')
     _foe_turn(engine)
@@ -175,7 +182,7 @@ def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, c
 
 
 def test_chain_web_also_triggers_on_entry_once_per_turn():
-    _, engine = _fight('chains', CHAIN + 'chain_web', foe_at=(12, 6))
+    _, engine = _fight('chains', CHAIN_WEB, foe_at=(12, 6))
     _cast(engine, 'Chain Web')
     foe = engine.state.actors[H1_FOE]
     start = Position(x=25, y=6)
@@ -186,7 +193,7 @@ def test_chain_web_also_triggers_on_entry_once_per_turn():
 
 
 def test_chain_sovereign_presence_saves_only_when_an_enemy_starts_inside():
-    _, engine = _fight('chains', CHAIN + 'chain_sovereign_incarnation', dc=PASSES)
+    _, engine = _fight('chains', CHAIN_SOVEREIGN, dc=PASSES)
     _cast(engine, 'Chain-Sovereign Incarnation')
     _foe_turn(engine)
     assert engine._effective_speed(engine.state.actors[H1_FOE]) == 25
@@ -195,20 +202,20 @@ def test_chain_sovereign_presence_saves_only_when_an_enemy_starts_inside():
 
 @pytest.mark.parametrize('cl,dice', [(11, '3d6'), (17, '4d6')])
 def test_grappling_chain_additional_dice_follow_realm(cl, dice):
-    _, engine = _fight('chains', LASH, CHAIN + 'grappling_chain', cl=cl)
+    _, engine = _fight('chains', LASH, 'tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain', cl=cl)
     _cast(engine, 'Chain Lash', 'Grappling Chain')
     assert any(e.payload['expression'].startswith(dice) for e in _events(engine, 'DAMAGE_ROLLED'))
 
 
 def test_heavenly_anchor_does_not_deny_reactions():
-    _, engine = _fight('chains', CHAIN + 'heavenly_anchor')
+    _, engine = _fight('chains', 'tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor')
     _cast(engine, 'Heavenly Anchor')
     assert 'reaction_denied' not in _conditions(engine.state.actors[H1_FOE])
 
 
 @pytest.mark.parametrize('dc,distance', [(PASSES, 5), (FAILS, 15)])
 def test_hooked_step_grants_only_its_save_branch_movement(dc, distance):
-    _, engine = _fight('chains', CHAIN + 'hooked_step', dc=dc)
+    _, engine = _fight('chains', 'tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step', dc=dc)
     _cast(engine, 'Hooked Step')
     assert sum(e.payload['distance_ft'] for e in _events(engine, 'MOVEMENT_GRANTED')) == distance
 
@@ -223,9 +230,9 @@ def test_lock_weapon_hand_does_not_add_a_blanket_unsaved_debuff():
 
 @pytest.mark.parametrize('dc,remaining,after', [(FAILS, 25, 0), (PASSES, 25, 15), (PASSES, 3, 0)])
 def test_restraining_hook_changes_only_the_movement_still_available(dc, remaining, after):
-    bundle, engine = _fight('chains', CHAIN + 'restraining_hook', dc=dc)
+    bundle, engine = _fight('chains', RESTRAINING_HOOK, dc=dc)
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
-    row = next(r for r in bundle['typed_reactions'] if r['feature_id'] == CHAIN + 'restraining_hook')
+    row = next(r for r in bundle['typed_reactions'] if r['feature_id'] == RESTRAINING_HOOK)
     _foe_turn(engine)
     foe.movement_remaining_ft = remaining
     typed_reactions._run_generic_effects(engine, me, foe, row, row['effects'])
@@ -242,7 +249,7 @@ def test_restraining_hook_changes_only_the_movement_still_available(dc, remainin
 
 
 def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
-    _, engine = _fight('daemonic_cultivation', DAEMON + 'DEMON_SHADOW_STEP')
+    _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step')
     foe = engine.state.actors[H1_FOE]
     # The printed teleport must land adjacent to a marked, Frightened, or below-half-HP creature.
     foe.current_hp = foe.maximum_hp // 2 - 1
@@ -262,7 +269,7 @@ def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
 
 
 def test_dread_appetite_lasts_through_the_caster_next_turn():
-    _, engine = _fight('daemonic_cultivation', DAEMON + 'DREAD_APPETITE')
+    _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite')
     foe = engine.state.actors[H1_FOE]
     _cast(engine, 'Dread Appetite: Frighten')
     assert 'frightened' in _conditions(foe)
@@ -275,7 +282,7 @@ def test_dread_appetite_lasts_through_the_caster_next_turn():
 
 
 def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
-    _, engine = _fight('daemonic_cultivation', DAEMON + 'INNER_DEMON_INCARNATION')
+    _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.inner_demon_incarnation_seed_mutant')
     me = engine.state.actors[ME]
     before = me.resources['resource:core.qi']
     _cast(engine, 'Inner Demon Incarnation')
@@ -285,7 +292,7 @@ def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
 
 
 def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
-    _, engine = _fight('daemonic_cultivation', DAEMON + 'WORLD_DEVOURING_MAW')
+    _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw')
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
     # The Maw asks the player which creatures inside are affected. Answer with the
     # tough foe only: nobody answering falls back to the whole area, which includes
@@ -324,5 +331,4 @@ def test_steal_heaven_does_not_apply_both_contested_outcomes_automatically():
     assert not _events(engine, 'RESOURCE_GAINED')
     assert me.resources == before
     assert not me.modifiers and not foe.modifiers
-
 

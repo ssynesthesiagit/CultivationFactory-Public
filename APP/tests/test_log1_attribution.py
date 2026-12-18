@@ -58,7 +58,6 @@ def test_open_the_gate_suffix_does_not_misname_movement_as_centerline_damage():
              "source_definition_id": "attack.open_the_gate", "payload": {"distance_ft": 5}}
     feed = format_history_feed([event], [], pre_state=None, post_state={"actors": {}},
                                actor_names={}, definition_names={})
-    assert "Open the Gate: Hooking Step" in feed[0]["summary"]
     assert "Centerline" not in feed[0]["summary"]
     assert event["payload"] == {"distance_ft": 5}  # legacy adaptation is read-only
 

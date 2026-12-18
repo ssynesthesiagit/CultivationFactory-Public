@@ -14,7 +14,7 @@ ME = "actor:factory.stepper"
 
 
 def _engine():
-    sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.void"], "learned_talent_record_ids": ["TAL_VOID_EMPTY_STEP"]}}
+    sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.void"], "learned_talent_record_ids": ["tianxia.talent.void.empty_step_bonus_action_20_ft_1_cp_stamina"]}}
     bundle = compile_character(sheet, actor_id=ME)
     engine = Gate4ControllerEngine(ROOT, match_seed="TELEPORT", typed_bundles=(bundle,),
                                    roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},

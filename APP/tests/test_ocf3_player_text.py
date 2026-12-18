@@ -196,7 +196,7 @@ def test_a_weapon_technique_chip_shows_the_bonus_combat_rolls():
     damage = haft[0]["detail"]["damage"]
     assert "decided when it hits" not in damage, damage
     # The delivered weapon's Strength +2, never the key ability's Intelligence +4.
-    assert damage.startswith("1d6+2"), damage
+    assert damage.startswith("1d10+2"), damage
     assert damage.endswith("bludgeoning"), damage
 
 

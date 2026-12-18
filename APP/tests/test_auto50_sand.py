@@ -3,7 +3,7 @@ import pytest
 from tests.cw2_service_support import add_action, seal
 from tests.worker2_support import OWNER, ALLY, FOE, candidate, fixture, reload, settle, turn
 
-P = 'TAL_SAND_'
+P = 'tianxia.talent.sand.glass_burial_mirage_arts#sand_coffin'
 
 
 
@@ -29,7 +29,7 @@ def test_sand_coffin_applies_only_the_printed_save_outcome_and_expiry(tmp_path, 
             'duration': 'one_minute'}])
         bundles[2]['actor_template']['saving_throws'].update(STR=100 if success else -100, CON=100 if success else -100)
         seal(bundles[2])
-    combat, table, mid = fixture(tmp_path, [P + 'SAND_COFFIN'], bundle_transform=prepare)
+    combat, table, mid = fixture(tmp_path, [P], bundle_transform=prepare)
     settle(table, mid, candidate(combat, mid, 'Prepare Sand Terrain').candidate_id)
     settle(table, mid, candidate(combat, mid, 'Prepare Burial', target=FOE).candidate_id)
     settle(table, mid, candidate(combat, mid, 'Sand Coffin', target=FOE).candidate_id)

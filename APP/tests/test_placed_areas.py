@@ -74,8 +74,8 @@ def test_a_line_whose_printed_range_exceeds_its_length_is_aimed_at_that_range():
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
     area = _placed_area(action)
     assert area["harmful_recipients"] == "all"
-    assert area["harmful_recipient_override"] == "other_creatures"
-    assert area["exclude_self"] is True and area["include_self"] is False
+    assert set(area["harmful_payload_scopes"].values()) == {"all", "hostile"}
+    assert area["exclude_self"] is False and area["include_self"] is True
     assert area["shape"] == "line" and area["size_ft"] == 30
     assert area["placed"] is True and area["centered_on_self"] is False
 
@@ -472,7 +472,7 @@ TERRAIN_CREATES = {
     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": ["adorned terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river": ["molten terrain"],
     "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": ["obsidian terrain"],
-    "tianxia.talent.magma.lava_burst_magma_armor": ["molten terrain"],
+    "tianxia.talent.magma.lava_burst_magma_armor#lava_burst": ["molten terrain"],
     "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow": ["molten terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain": ["obsidian terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption": ["molten terrain"],
@@ -480,14 +480,14 @@ TERRAIN_CREATES = {
     "SAND_BASE_GATHER_SAND": ["shallow sand terrain"],
     "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": ["deep sand terrain"],
     "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": ["glass terrain"],
-    "tianxia.talent.sand.dune_heart_sand_quicksand_gate": ["deep sand terrain"],
+    "tianxia.talent.sand.dune_heart_sand_quicksand_gate#quicksand_gate": ["deep sand terrain"],
     "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": ["storming sand terrain"],
 }
 TERRAIN_OPTIONS = {
     ("FIRE_BASE_IGNITE", "Fire Terrain Square"): ["fire terrain"],
 }
 TERRAIN_MENTIONS = {
-    "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain", "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin",
+    "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain", "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace",
     "tianxia.talent.magma.court_of_the_living_volcano_domain",
     "tianxia.talent.magma.furnace_step_bonus_action_1_cp", "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison", "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges",
     "tianxia.talent.sand.court_of_ten_thousand_dunes_domain", "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance", "tianxia.talent.sand.sand_step_dune_slide#dune_slide",
@@ -545,7 +545,7 @@ def _catalog_terrain(monkeypatch, prose):
 
 def _lava_burst_survives_scrambled_text(monkeypatch):
     monkeypatch.setattr(c, "_texts", lambda *args, **kwargs: "scrambled")
-    rows = _compile_terrain_zones(monkeypatch, {"tianxia.talent.magma.lava_burst_magma_armor"})
+    rows = _compile_terrain_zones(monkeypatch, {"tianxia.talent.magma.lava_burst_magma_armor#lava_burst"})
     assert rows and all(names == ["molten terrain"] for _, _, names in rows)
     ignite = _compile_terrain_zones(monkeypatch, {"FIRE_BASE_IGNITE"})
     assert any(option == "Fire Terrain Square" and names == ["fire terrain"] for _, option, names in ignite)

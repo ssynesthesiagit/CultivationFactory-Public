@@ -72,8 +72,8 @@ def _darkness_action_id(engine):
 
 
 def _setup(engine):
-    """Choose the PURE + HUNGRY shape, then place the base area on AN; return its zone and the foe."""
-    _shape(engine, [PURE, HUNGRY])
+    """Choose the HUNGRY shape, then place the base area on AN; return its zone and the foe."""
+    _shape(engine, [HUNGRY])
     _do(engine, _darkness_action_id(engine), at=(10, 6))  # the shaped area itself: shaping alone creates no zone
     zone = next(zone for zone in zones.typed_zones(engine) if zone.source_definition_id != "system:battlefield.terrain")
     return zone, engine.state.actors[AN]

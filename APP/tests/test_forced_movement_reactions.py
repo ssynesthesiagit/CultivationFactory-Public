@@ -139,13 +139,8 @@ def test_engpush175_movement_qualifier_rows_carry_the_general_forms():
     # (build_typed_mechanics_authority._self_reaction_denials), so asserting the
     # generated rows cannot fail; what can fail is the player-facing outcome
     # (no step, a provoking step, or the user's Reactions taken away).
-    # Flame-Wing Rush is parked: its ENGPUSH175 on_event healed/cinder_blood row
-    # could never fire (no committed heal names its source, a generic on-event
-    # context cannot carry the deferred extra_damage, and Cinder Blood is still
-    # a dead path_passive), so its printed clauses ride as GM riders until
-    # Karpal's forms land (see the row's reviewed_by). Shelter's threshold
-    # clauses stay riders for the same reason; its Reaction reduction keeps the
-    # general forced_movement row, and Mountain's Wrath keeps the sibling
+    # Shelter's threshold clauses stay riders; its Reaction reduction keeps
+    # the general forced_movement row, and Mountain's Wrath keeps the sibling
     # difficult-terrain zone form with the repair_tools profile, its object
     # block doubling temporary barriers as printed.
     authority = json.loads(MOVE_AUTHORITY.read_text())["mechanics"]
@@ -167,15 +162,6 @@ def test_engpush175_movement_qualifier_rows_carry_the_general_forms():
     assert mover.movement_remaining_ft - before == 5
     assert int(mover.turn_flags.get("oa_free_ft") or 0) == 5
     assert not any("reaction_denied" in c.condition_id for c in mover.conditions.values())
-
-    # Flame-Wing Rush parked: no row claims to fire; the printed clauses stay
-    # on the record as riders for the lane that lands the missing forms.
-    flame = "tianxia.subpath.body.phoenix_rebirth_body.feature.flame_wing_rush"
-    assert not _rider_rows(flame, "on_event")
-    assert not _rider_rows(flame, "path_passive")
-    flame_riders = authority[flame]["riders"]
-    assert len(flame_riders) == 3 and all(flame_riders)
-    assert len(set(flame_riders)) == 3
 
     shelter = "tianxia.subpath.body.vermilion_gate_guardian_body.feature.shelter_behind_the_gate"
     authority = json.loads(MOVE_AUTHORITY.read_text())["mechanics"]

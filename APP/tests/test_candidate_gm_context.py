@@ -23,6 +23,7 @@ from character_sheet.service import CharacterSheetService
 from non_aspect_authority.foundation_mechanics import (
     FOUNDATION_MECHANICS_PACK_VERSION,
     INITIAL_FOUNDATION_MECHANICS_POLICY,
+    foundation_summary,
     verified_foundation_records,
 )
 from non_aspect_authority.service import NonAspectAuthorityService
@@ -434,7 +435,7 @@ def _core_legacy_foundation_record(
         "record_id": foundation_id,
         "content_type": "foundation",
         "display_name": source["display_name"],
-        "summary": source["summary"],
+        "summary": foundation_summary(source),
         "content_binding": {
             "pack_id": CORE_PACK_ID,
             "pack_version": pack_version,

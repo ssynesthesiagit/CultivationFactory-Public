@@ -99,7 +99,7 @@ def cast(tmp_path, monkeypatch, pressure, null, *, failed=True, hidden=False, cl
     for condition in loaded.engine.state.actors[FOE].conditions.values():
         if condition.condition_id.startswith("condition:typed.") and not condition.condition_id.startswith("condition:typed.stance."):
             expected = ("END_OF_MARKER_NEXT_TURN" if condition.condition_id.startswith("condition:typed.mark.") else
-                        f"START_OF_TURN_AT:{FOE}:2" if not hidden and condition.condition_id.endswith(".reaction_denied") else "START_OF_SOURCE_NEXT_TURN")
+                        "START_OF_SOURCE_NEXT_TURN")
             assert condition.expires_on == expected
     slows = [m for m in loaded.engine.state.actors[FOE].modifiers.values() if m.target_field == "speed_ft"]
     assert len(slows) == int(failed and null == "Speed -10")
@@ -120,7 +120,7 @@ def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure,
             {"ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"}] == [
                 "ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"]
     # Owner 2026-09-30: Void Needle's main hit adds the Path key modifier (+2 here); Nullifying Strike does not.
-    assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == ["2d8+2", "2d6+0"]
+    assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == ["3d8+2", "2d6+0"]
     save_index = next(i for i, e in enumerate(events) if e["event_type"] == "SAVE_ROLLED")
     applied = [(i, e["payload"]["condition_id"]) for i, e in enumerate(events) if e["event_type"] == "CONDITION_APPLIED"]
     for condition, expected in [("hollowed", failed and null == "Hollowed"),

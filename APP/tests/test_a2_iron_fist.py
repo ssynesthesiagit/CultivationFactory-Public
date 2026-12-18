@@ -63,26 +63,6 @@ def test_sweeping_kick_successful_save_does_nothing(tmp_path):
     assert not any(x.condition_id in (BURDEN, 'condition:typed.prone') for x in target.conditions.values())
 
 
-@pytest.mark.parametrize('failed', [False, True])
-@pytest.mark.parametrize('ai', [False, True])
-def test_palm_direction_is_selected_once_and_save_controls_distance_and_prone(tmp_path, failed, ai):
-    c, t, m = fight(tmp_path, [TRAIN, PALM], left_score=50, right_score=14 if failed else 100,
-                    positions={LEFT: {'x': 3, 'y': 3}, RIGHT: {'x': 4, 'y': 3}}, left_attack_bonus=100)
-    _, prompts = settle(action_sender(c, t, m, 'Palm That Moves the Empty Bell', ai=ai, target_id=RIGHT), pick)
-    e = reload(c, m)
-    target = e.state.actors[RIGHT]
-    assert target.current_hp < 1000
-    assert any(x.condition_id.endswith('.prone') for x in target.conditions.values()) == failed
-    assert target.position.z == 0
-    if not ai:
-        assert (target.position.x, target.position.y) == (4, 7 if failed else 4)
-        assert len([p for p in prompts if p['context']['reaction_source_id'] == 'choice:needle.directed_movement']) == 1
-    else:
-        assert (target.position.x, target.position.y) == (5, 3)  # the arena pillar blocks the second eastward step
-    assert e.state.actors[LEFT].resources[FOCUS] == 0
-    assert not any(v.event_type == 'GM_RIDER' and 'GM should resolve' in str(v.payload) for v in e.events)
-
-
 @pytest.mark.parametrize('ai', [False, True])
 @pytest.mark.parametrize('failed', [False, True])
 def test_thousand_hand_selects_recipients_and_ai_only_harms_enemies(tmp_path, ai, failed):

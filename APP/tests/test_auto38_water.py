@@ -8,6 +8,7 @@ from tests.test_carry import KIT
 WHIP='tianxia.talent.water.living_current_water_pressure#water_whip'
 WAVE='tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp'
 SHIELD='tianxia.talent.water.living_current_water_pressure#water_shield'
+REACTION='reaction:typed.'+SHIELD
 
 
 def prepare(bundles,save=-100,attack=100,escape=100,rooted=False,area=False,fragile=False):
@@ -163,8 +164,8 @@ def test_water_shield_protects_area_damage_without_an_attack(tmp_path):
     combat,table,mid=fixture(tmp_path,[SHIELD],foe_position={'x':3,'y':5},bundle_transform=lambda b:prepare(b,area=True))
     turn(table,mid,FOE)
     prompts=settle(table,mid,candidate(combat,mid,'Fixture area damage',at=(3,6)).candidate_id,
-                   {'choice:needle.area_recipients':[OWNER],'reaction:typed.TAL_WATER_WATER_SHIELD':'use'})
-    assert any(p['context']['reaction_source_id']=='reaction:typed.TAL_WATER_WATER_SHIELD' for p in prompts)
+                   {'choice:needle.area_recipients':[OWNER],REACTION:'use'})
+    assert any(p['context']['reaction_source_id']==REACTION for p in prompts)
     e=reload(tmp_path,mid)
     receipt=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
     assert receipt.payload['pending_before']==30
@@ -177,8 +178,8 @@ def test_water_shield_protects_a_non_owner_ally_from_an_area_effect(tmp_path):
     combat,table,mid=fixture(tmp_path,[SHIELD],foe_position={'x':3,'y':5},bundle_transform=lambda b:prepare(b,area=True))
     turn(table,mid,FOE)
     prompts=settle(table,mid,candidate(combat,mid,'Fixture area damage',at=(3,6)).candidate_id,
-                   {'choice:needle.area_recipients':[ALLY],'reaction:typed.TAL_WATER_WATER_SHIELD':'use'})
-    assert any(p['context']['reactor_id']==OWNER and p['context']['reaction_source_id']=='reaction:typed.TAL_WATER_WATER_SHIELD'
+                   {'choice:needle.area_recipients':[ALLY],REACTION:'use'})
+    assert any(p['context']['reactor_id']==OWNER and p['context']['reaction_source_id']==REACTION
                for p in prompts)
     e=reload(tmp_path,mid)
     receipt=next(v for v in e.events if v.event_type=='REACTION_RESOLVED' and v.source_definition_id==SHIELD)
@@ -193,7 +194,7 @@ def test_water_shield_is_inert_without_its_compiled_owned_row(tmp_path):
     combat,table,mid=fixture(tmp_path,[],foe_position={'x':3,'y':5},foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},bundle_transform=prepare)
     turn(table,mid,FOE)
     prompts=settle(table,mid,candidate(combat,mid,'Bi Shou (Dagger) attack',target=OWNER).candidate_id)
-    assert not any(p['context']['reaction_source_id'].startswith('reaction:typed.TAL_WATER_WATER_SHIELD') for p in prompts)
+    assert not any(p['context']['reaction_source_id'].startswith(REACTION) for p in prompts)
     e=reload(tmp_path,mid)
     assert not any(v.source_definition_id==SHIELD for v in e.events)
     assert e.state.actors[OWNER].resources['resource:core.qi']==100

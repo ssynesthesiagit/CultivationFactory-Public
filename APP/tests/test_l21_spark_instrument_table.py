@@ -95,7 +95,7 @@ def _sparks(engine):
 
 def test_spark_uncharged_flash_has_no_penalty(tmp_path):
     _combat, table, mid = _fixture(tmp_path)
-    _act(table, mid, _candidate(table, mid, "Lightning Lash: Flash + Spark-Instrument Method", TARGET))
+    _act(table, mid, _candidate(table, mid, "Lightning Lash: Flash + Spark Lattice Preservation & Spark-Instrument Method", TARGET))
     _combat, _table, engine = _reload(tmp_path, mid)
     assert not _sparks(engine)
 

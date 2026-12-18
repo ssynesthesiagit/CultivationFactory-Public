@@ -67,8 +67,8 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
         talents.append('tianxia.talent.dark.eternal_darkness_shadow_walker')
     combat, table, mid = fixture(tmp_path, talents, bundle_transform=prepare)
     if eternal:
-        settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness').candidate_id)
-    settle(table, mid, candidate(combat, mid, 'Darkness' + (' + Eternal Darkness' if eternal else ''), at=(3, 6)).candidate_id)
+        settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness & Shadow Walker').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Darkness' + (' + Eternal Darkness & Shadow Walker' if eternal else ''), at=(3, 6)).candidate_id)
     engine = reload(tmp_path, mid)
     zone = next(z for z in engine.state.zones.values() if z.active)
     assert zone.duration_rounds == (None if eternal else 10)
@@ -93,7 +93,7 @@ def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path, ow
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[OWNER]
     assert loaded.engine._effective_speed(actor) == 45
-    assert profile(loaded.engine, actor).speed_ft == (30 if owned else 0)
+    assert profile(loaded.engine, actor).speed_ft == (40 if owned else 0)
     assert profile(loaded.engine, actor).hover == owned
     if owned:
         state = active(loaded.engine, actor, 'one_with_the_night')

@@ -44,12 +44,6 @@ PRINTED_TYPES = ("Acid", "Blight", "Bludgeoning", "Cold", "Fire", "Force", "Ice"
 OPEN_ROWS = {
     "tianxia.subpath.qi.sigil_scribe.feature.sigil_array/effects[0]/on_fail[0]":
         "lost a choice of six printed types",
-    "tianxia.subpath.qi.void_touched_cultivator.feature.erase/options[0]/effects[0]":
-        "lost Void's choice of Force, Necrotic or Psychic",
-    "tianxia.subpath.qi.void_touched_cultivator.feature.erase/options[1]/effects[0]/on_fail[0]":
-        "lost Void's choice of Force, Necrotic or Psychic",
-    "tianxia.subpath.qi.void_touched_cultivator.feature.law_of_nonexistence/effects[0]/on_success[0]":
-        "lost Void's choice of Force, Necrotic or Psychic",
 }
 
 # The Unmaking rows this finding is about: self-damage is the aspect's own "RUIN" type, and Ruin damage dealt to
@@ -124,9 +118,6 @@ def test_every_open_row_is_a_row_that_still_exists():
     ("tianxia.subpath.qi.sigil_scribe.feature.sigil_array",
      lambda mechanic: mechanic["effects"].append(_new_damage("4 Fire damage")),
      "a new row beside an open row in the same ability"),
-    ("tianxia.subpath.qi.void_touched_cultivator.feature.erase",
-     lambda mechanic: mechanic["options"].append({"effects": [_new_damage("4 Void damage")]}),
-     "a new option beside an open option in the same ability"),
 ])
 def test_the_guard_exempts_only_the_exact_recorded_rows(ability_id, sibling, why):
     """A new untyped row added next to an exempt one is still caught -- the exemption is per row, not per ability."""

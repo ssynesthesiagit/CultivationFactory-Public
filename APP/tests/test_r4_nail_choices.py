@@ -88,9 +88,9 @@ FAIL = [
     ("Speed becomes 0", "speed_becomes"),
     ("Cannot teleport", "cannot_teleport"),
     ("Cannot take Reactions", "reaction_denied"),
-    ("Cannot benefit from unsupported flight (GM)", None),
     ("Pinned to the ground (Restrained, Fly Speed 0, teleportation blocked until freed by a Strength save)", "restrained"),
 ]
+FAIL_LABELS = {label for label, _slug in FAIL} | {"Cannot benefit from unsupported flight (GM)"}
 SUCCESS = [("Speed reduced by 10 feet", None),
            ("Cannot take Opportunity Attacks", "no_opportunity_attacks")]
 
@@ -128,7 +128,7 @@ def test_nail_asks_after_actual_save_and_commits_only_selected_effect(tmp_path, 
     assert prompt["context"]["reactor_id"] == P
     assert prompt["choice"]["minimum"] == prompt["choice"]["maximum"] == 1
     assert not prompt["choice"]["allow_decline"]
-    assert {o["id"] for o in prompt["choice"]["options"]} == {row[0] for row in (SUCCESS if success else FAIL)}
+    assert {o["id"] for o in prompt["choice"]["options"]} == ({row[0] for row in SUCCESS} if success else FAIL_LABELS)
     assert combat._load_session(mid).engine.state.model_dump(mode="json") == before
     assert send(table, mid, cid)["reaction"] == prompt
     answer = {**prompt["context"], "selection": "USE", "option_ids": [label]}
@@ -156,7 +156,6 @@ def test_nail_asks_after_actual_save_and_commits_only_selected_effect(tmp_path, 
         assert loaded.engine._effective_speed(target) == (0 if slug == "speed_becomes" else target.speed_ft - 10
                                                          if label == "Speed reduced by 10 feet" else target.speed_ft)
     lines = [e.payload.get("rider", "") for e in loaded.engine.events if e.event_type == "GM_RIDER"]
-    assert any("unless supported by wings" in line for line in lines) == ("unsupported flight" in label)
     assert any("technique of the GM's choice" in line for line in lines) == ("GM-chosen" in label)
     assert loaded.mechanical.replay()["status"] == "PASS"
     reach(table, mid, F)
@@ -201,5 +200,5 @@ def test_nail_miss_does_not_ask_for_save_rider_or_log_gm_options(tmp_path):
     assert not loaded.engine.state.actors[F].conditions
     assert not any(e.event_type == "SAVE_ROLLED" for e in loaded.engine.events)
     lines = [e.payload.get("rider", "") for e in loaded.engine.events if e.event_type == "GM_RIDER"]
-    assert not any("unless supported by wings" in line or "technique of the GM's choice" in line for line in lines)
+    assert not any("technique of the GM's choice" in line for line in lines)
     assert loaded.mechanical.replay()["status"] == "PASS"

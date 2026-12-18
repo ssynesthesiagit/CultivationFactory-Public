@@ -4,10 +4,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Qi furnace route with unequal resource pressure.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nAn integrated Body + Qi furnace route with unequal resource pressure.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#623",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1011",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "jade_furnace_meridian_v0_2B",
       "foundation_name": "Jade Furnace Meridian",
@@ -22,10 +22,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Qi furnace route with unequal resource pressure.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nAn integrated Body + Qi furnace route with unequal resource pressure.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#623",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1011",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "sword_bones_v0_2B",
       "foundation_name": "Sword Bones",
@@ -40,10 +40,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Qi furnace route with unequal resource pressure.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nAn integrated Body + Qi furnace route with unequal resource pressure.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#623",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1011",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "furnace_heart_record_v0_2B",
       "foundation_name": "Furnace Heart Record",
@@ -58,10 +58,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Spirit covenant built on ancestry and embodied duty.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#628",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1020",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR",
       "foundation_name": "Empty Bowl Soul Anchor",
@@ -76,10 +76,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Spirit covenant built on ancestry and embodied duty.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#628",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1020",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_name": "Dream-Mirror Soul Anchor",
@@ -94,10 +94,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Spirit covenant built on ancestry and embodied duty.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#628",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1020",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "iron_oath_skin_v0_2B",
       "foundation_name": "Iron Oath Skin",
@@ -112,10 +112,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Body + Spirit covenant built on ancestry and embodied duty.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nAn integrated Body + Spirit covenant built on ancestry and embodied duty.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#628",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1020",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "beast_echo_marrow_v0_2A",
       "foundation_name": "Beast-Echo Marrow",
@@ -130,10 +130,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#633",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1029",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "origin_spirit_body_v0_2B",
       "foundation_name": "Origin-Spirit Body",
@@ -148,10 +148,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#633",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1029",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "moon_mirror_still_water_v0_2B",
       "foundation_name": "Moon-Mirror Still-Water",
@@ -166,10 +166,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#633",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1029",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_name": "Dream-Mirror Soul Anchor",
@@ -184,10 +184,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "An integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAn integrated Qi + Spirit scripture centered on reflection and truthful milestones.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#633",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1029",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "glass_heart_meridian_v0_2A",
       "foundation_name": "Glass Heart Meridian",
@@ -202,10 +202,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A severe triple-orthodox route whose burden is greater than its breadth.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nA severe triple-orthodox route whose burden is greater than its breadth.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#652",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "ancient_desolate_sacred_body_v0_2C",
       "foundation_name": "Ancient Desolate Sacred Body",
@@ -220,10 +220,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A severe triple-orthodox route whose burden is greater than its breadth.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nA severe triple-orthodox route whose burden is greater than its breadth.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#652",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "heavenly_body_v0_2F",
       "foundation_name": "Heavenly Body",
@@ -238,10 +238,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A severe triple-orthodox route whose burden is greater than its breadth.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nA severe triple-orthodox route whose burden is greater than its breadth.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#652",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1056",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "ash_born_remnant_core_v0_2B",
       "foundation_name": "Ash-Born Remnant Core",
@@ -256,10 +256,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#190",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "origin_spirit_body_v0_2B",
       "foundation_name": "Origin-Spirit Body",
@@ -274,10 +274,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#190",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "jade_furnace_meridian_v0_2B",
       "foundation_name": "Jade Furnace Meridian",
@@ -292,10 +292,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#190",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "mud_lotus_dantian_v0_2A",
       "foundation_name": "Mud Lotus Dantian",
@@ -310,10 +310,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nA fail-closed transitional Method that redirects future advancement into Qi without erasing history.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#190",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#298",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "glass_heart_meridian_v0_2A",
       "foundation_name": "Glass Heart Meridian",
@@ -328,10 +328,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#638",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1038",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "moon_mirror_still_water_v0_2B",
       "foundation_name": "Moon-Mirror Still-Water",
@@ -346,10 +346,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#638",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1038",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "weak_reed_tendons_v0_2B",
       "foundation_name": "Weak Reed Tendons",
@@ -364,10 +364,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#638",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1038",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_name": "Dream-Mirror Soul Anchor",
@@ -382,10 +382,10 @@
     {
       "active_path_intersection_required": true,
       "evidence": {
-        "direct_quote": "A setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
+        "direct_quote": "- **Resource Shape:** Per-Path Typed\n- **Breakthrough Shape:** Per-Path Typed\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nA setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.",
         "evidence_class": "DIRECT_AUTHORED_NAMED_RELATIONSHIP",
-        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#638",
-        "source_parent_sha256": "35bab71f8cac943f73c008713724378fbab8e558dfa491ddef87499d280892b7"
+        "source_field": "04_methods_and_foundations/01_cultivation_methods_catalog.md#1038",
+        "source_parent_sha256": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
       },
       "foundation_id": "iron_oath_skin_v0_2B",
       "foundation_name": "Iron Oath Skin",

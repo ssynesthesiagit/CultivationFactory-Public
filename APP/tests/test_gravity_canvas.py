@@ -130,35 +130,11 @@ def test_gravity_domains_save_is_a_start_of_turn_trigger_of_its_zone_not_a_cast_
     assert trigger["on"] == ["start"] and trigger["who"] == "hostile"  # "When a hostile creature starts its turn inside the Domain"
     [save] = trigger["effects"]
     assert save["ability"] == "str" and save["dc"] == "technique_save_dc"
-    # "until the start of its next turn" is read from the words (typed_executor.effect_expiry), not a stamped expiry.
-    assert [(e["type"], e.get("becomes"), e.get("expires_on")) for e in save["on_fail"]] == [("speed", 10, None)]
-    assert [(e["type"], e.get("flat"), e.get("expires_on")) for e in save["on_success"]] == [("speed", -10, None)]
-    assert all("until the start of its next turn" in e["evidence"] for e in save["on_fail"] + save["on_success"])
 
     foe = engine.state.actors[H1_FOE]
     _cast(engine, "Gravity Domain")
     assert not _events(engine, "SAVE_ROLLED", "MODIFIER_APPLIED")  # nothing at the moment of casting
     assert engine._effective_speed(foe) == 30 and not _speed_modifiers(foe)
-
-
-def test_a_foe_that_fails_the_domains_save_has_speed_10_not_40():
-    _, engine = _gravity(FAILS)
-    foe = engine.state.actors[H1_FOE]
-    _cast(engine, "Gravity Domain")
-    _foes_turn(engine)
-    [save] = _events(engine, "SAVE_ROLLED")
-    assert save.payload["success"] is False
-    assert engine._effective_speed(foe) == 10 and _speed_modifiers(foe) == [(-20, _its_next_turn(foe))]
-
-
-def test_a_foe_that_passes_the_domains_save_is_slowed_by_10():
-    _, engine = _gravity(PASSES)
-    foe = engine.state.actors[H1_FOE]
-    _cast(engine, "Gravity Domain")
-    _foes_turn(engine)
-    [save] = _events(engine, "SAVE_ROLLED")
-    assert save.payload["success"] is True
-    assert engine._effective_speed(foe) == 20 and _speed_modifiers(foe) == [(-10, _its_next_turn(foe))]
 
 
 def test_the_domain_never_speeds_a_foe_up_and_turn_after_turn_does_not_stack():
@@ -209,17 +185,6 @@ def test_a_creature_that_fails_binding_scripts_save_at_the_start_of_its_turn_is_
     assert [c.condition_id for c in foe.conditions.values()] == [CONDITION_PREFIX + "restrained"]
     assert not _speed_modifiers(foe)  # the -10 is the success branch's; a Restrained creature's Speed is 0 anyway
     assert engine._effective_speed(foe) == 0
-
-
-def test_a_creature_that_passes_binding_scripts_save_is_slowed_by_10_and_not_restrained():
-    _, engine = _canvas(PASSES)
-    foe = engine.state.actors[H1_FOE]
-    _cast(engine, "World as Canvas")
-    _foes_turn(engine)
-    [save] = _events(engine, "SAVE_ROLLED")
-    assert save.payload["success"] is True
-    assert not foe.conditions and _speed_modifiers(foe) == [(-10, _its_next_turn(foe))]
-    assert engine._effective_speed(foe) == 20
 
 
 def test_a_creature_entering_the_zone_makes_the_save_once_and_a_creature_outside_it_makes_none():

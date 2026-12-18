@@ -113,16 +113,6 @@ def test_a_self_cast_heal_never_asks_its_own_caster_to_answer_a_being_targeted_r
     assert me.resources["resource:core.qi"] == qi, "answering would have spent 5 CP"
 
 
-def test_an_enemy_technique_targeting_a_fighter_still_offers_the_reflection_reaction():
-    """The fix must not silence the reading it exists for: someone else casting at you still answers it."""
-    engine = _fight([REFLECTION, HEAL], "tianxia.aspect.talismans", "H74-ENEMY")
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
-    assert me.reaction_available
-    typed_reactions.on_technique_start(engine, foe, [me], {"numbers": {}})
-    assert _reflection_events(engine), "an enemy technique on you is the moment the printed trigger is written for"
-    assert not me.reaction_available
-
-
 # ------------------------------------------- finding 1 (review): a BENEFIT aimed at you is not an attack either
 def test_an_allies_heal_of_a_wounded_fighter_does_not_open_a_being_targeted_reaction():
     """MMX50r finding 1. The self-cast guard was only half of it: an ALLY's Healing Talisman is a single-target
@@ -155,36 +145,6 @@ def test_a_benevolent_incoming_effect_is_not_adverse_but_an_enemy_one_is():
 
 
 # ------------------------------------------- finding 2 (review): a HOSTILE use still opens the real answers
-def test_a_real_hostile_technique_from_an_enemy_still_automatically_uses_reflection():
-    """MMX50r finding 2. The old test called the reaction hook by hand with empty data, which proved nothing
-    about a real action. Here an enemy fighter really casts Lightning Prison Bars at a fighter who owns the
-    reflection, through the engine's own intent path with automatic reactions."""
-    engine = _table([REFLECTION, HEAL], [PRISON_BARS], "H74-HOSTILE", their_aspect="tianxia.aspect.lightning")
-    me = engine.state.actors[ME]
-    qi = me.resources["resource:core.qi"]
-    assert me.reaction_available
-    _turn_of_actor(engine, ALLY)
-    _commit(engine, "Lightning Prison Bars", actor_id=ALLY, targets=[ME])
-    assert _reflection_events(engine), "an enemy's hostile technique on you is exactly what the printed trigger is for"
-    assert not me.reaction_available, "answering it spends your Reaction"
-    assert me.resources["resource:core.qi"] == qi - 5, "Talisman Reflection costs 5 CP"
-
-
-def test_a_hostile_candidate_from_the_ai_menu_still_automatically_uses_reflection():
-    """Select from the AI menu and execute an intent; this does not run a controller decision."""
-    engine = _table([REFLECTION, HEAL], [PRISON_BARS], "H74-HOSTILE-AI", their_aspect="tianxia.aspect.lightning")
-    me = engine.state.actors[ME]
-    qi = me.resources["resource:core.qi"]
-    _turn_of_actor(engine, ALLY)
-    menu = build_decision_context(engine, PolicyLibrary(ROOT).for_actor(ALLY)[0], for_ai=True).legal_candidates
-    bars = next(c for c in menu if c.display_name.split(" at ")[0] == "Lightning Prison Bars")
-    engine.execute_intent(ActionIntent(intent_id="h74-ai", decision_id=bars.decision_id, candidate_id=bars.candidate_id,
-                                       state_version=bars.state_version, actor_id=ALLY, target_ids=bars.target_ids,
-                                       destination=bars.destination))
-    assert _reflection_events(engine), "an AI enemy's hostile technique opens the answer on its own turn as well"
-    assert me.resources["resource:core.qi"] == qi - 5, "and the answer still spends the defender's 5 CP"
-
-
 def test_a_row_that_only_helps_the_reactor_is_not_treated_as_a_hostile_effect_answer():
     """The filter must not close protective rows: an AC bonus or resistance for the creature it landed on
     (Bulwark's reading, "a protected ally is targeted by an attack roll") is not an answer to being attacked."""

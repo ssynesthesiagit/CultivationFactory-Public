@@ -74,9 +74,6 @@ def _printed_gate(entry_text, provenance):
     prefix = re.match(rf"({_STAGE_ALT})\s*(?::|—)\s+", name)
     if prefix:
         return _STAGE_ALIASES.get(prefix.group(1), prefix.group(1))
-    label = re.match(rf"({_STAGE_ALT})\s*:", rest)
-    if label:
-        return _STAGE_ALIASES.get(label.group(1), label.group(1))
     only = re.search(rf"\b({_STAGE_ALT}) only\b", rest)
     if only:
         return _STAGE_ALIASES.get(only.group(1), only.group(1))

@@ -244,7 +244,7 @@ def _zone_specs(aspect: str, talents: list[str]) -> dict[str, dict]:
 
 def test_a_strike_that_breaks_the_ground_leaves_a_crater_for_the_scene():
     # Falling Star is instant; "The impact area becomes difficult terrain until cleared".
-    spec = _zone_specs("tianxia.aspect.stars", ["tianxia.talent.stars.core_stellar_arts"])["Falling Star"]
+    spec = _zone_specs("tianxia.aspect.stars", ["tianxia.talent.stars.core_stellar_arts#falling_star"])["Falling Star"]
     assert spec["visual"]["material"] == "crater" and spec["difficult"] == "all" and spec["duration"]["kind"] == "scene"
     assert zones._duration_rounds(spec["duration"]) is None  # the whole fight
 

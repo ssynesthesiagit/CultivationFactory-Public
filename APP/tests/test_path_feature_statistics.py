@@ -51,7 +51,7 @@ def test_shipped_statistic_formulas_are_sealed_and_anchored() -> None:
     body = rules[UNARMORED]
     assert body["kind"] == "base_ac_calculation"
     assert body["source"]["heading"] == "CL1 - Unarmored Defense"
-    assert body["source"]["path"].endswith("Tianxia_Body_Refining_Player_Path_Chapter_R8.md")
+    assert body["source"]["path"].endswith("authority/bible/01_cultivators_handbook/04_body_refining.md")
     assert {rule["kind"] for rule in formulas["rules"]} == {"base_ac_calculation", "ac_bonus", "conditional_ac_bonus"}
     for rule in formulas["rules"]:
         if rule["kind"] == "ac_bonus":

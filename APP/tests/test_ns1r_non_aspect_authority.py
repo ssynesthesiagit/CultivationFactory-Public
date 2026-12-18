@@ -339,7 +339,7 @@ def test_cat2_catalog_exact_preservation():
     # unread membership/owner-readable/prerequisite outputs are gone, and
     # the 39 pre-Bible talent rows absent from the Bible catalog dropped.
     # PACKAGE_VERSION tracks the current CAT3 authority.
-    assert len(talents["records"]) == 1709
+    assert len(talents["records"]) == 1447
     assert status["canonical_talent_count"] == status["canonical_membership_count"] == 2985
     assert len(background_routes["records"]) == 77
     # OD4: the CSV audit projections carry no Factory-zip provenance.

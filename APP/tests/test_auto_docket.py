@@ -475,9 +475,9 @@ def test_layered_bouquet_offers_two_fragrance_talents_at_both_costs_plus_its_own
 # choices prove they come from the typed row alone. Helpers and the Pitch Black cases sit with these Layered Bouquet
 # ones: the file they used to live in (tests/test_darkness_and_stealth.py) was retired to reference/ on main.
 FRAGRANCE, LAYERED_BOUQUET = "FLOWERS_BASE_FRAGRANCE", "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden"
-POLLEN, PERFUME = "tianxia.talent.flowers.soporific_pollen_2_cp", "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances"
-DARKNESS, PITCH_BLACK = "DARK_BASE_DARKNESS", "tianxia.talent.dark.pure_darkness_pitch_black"
-PURE, NUMBING, HUNGRY = "tianxia.talent.dark.pure_darkness_pitch_black", "TAL_DARK_NUMBING_DARKNESS", "TAL_DARK_HUNGRY_DARKNESS"
+POLLEN, PERFUME = "tianxia.talent.flowers.soporific_pollen_2_cp", "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#beguiling_perfume"
+DARKNESS, PITCH_BLACK = "DARK_BASE_DARKNESS", "tianxia.talent.dark.pure_darkness_pitch_black#pitch_black"
+PURE, NUMBING, HUNGRY = "tianxia.talent.dark.pure_darkness_pitch_black#pure_darkness", "TAL_DARK_NUMBING_DARKNESS", "TAL_DARK_HUNGRY_DARKNESS"
 # Synthetic wordings matching none of the patterns the old printed-text pairing used ("Apply X in addition to one
 # other Y talent", "Apply two X talents to one Y instead of one", "Cost: +N CP"): the pairs must survive these.
 BOUQUET_WORDING = "### Layered Bouquet - Fragrance Augment\nStack two different Fragrance talents into one cloud for 2 extra CP."

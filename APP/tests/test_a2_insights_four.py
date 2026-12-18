@@ -63,7 +63,6 @@ def test_blood_boil_compiled_ranged_delivery_preserves_melee_only_penalty(tmp_pa
             ('Prepare melee-only penalty',{'effects':[{'type':'condition','condition':'current_between_steps',
                 'applies_to':'self','expires_on':'UNTIL_REMOVED',
                 'condition_data':{'against':RIGHT,'label':'Disadvantage on its next melee attack'}}]})])
-    resolve(lambda a:act(table,mid,'Blood Boil',a))
     turn(table,mid,LEFT)
     if variant=='improvised_thrown':
         resolve(lambda a:act(table,mid,'Grab an improvised weapon',a))
@@ -86,8 +85,7 @@ def test_blood_boil_compiled_ranged_delivery_preserves_melee_only_penalty(tmp_pa
     assert attack_rolls(e,LEFT)[-1].mode=='NORMAL'
 
     # Now a melee-only penalty is pending against the same creature. A ranged
-    # hit neither receives it nor consumes it; the prior attack proves Blood
-    # Boil did not grant ranged Advantage when no penalty could cancel it.
+    # hit neither receives it nor consumes it.
     penalty_action_name=action.display_name
     if variant=='thrown':
         # A thrown weapon is expended when released, so use the still-equipped
