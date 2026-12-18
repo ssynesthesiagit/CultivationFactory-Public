@@ -1,0 +1,432 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill": {
+   "text_sha256": "26316b35ffc6df9a786eb92be6ec6e6372429d1e15471696d3cd2a88c37a9224",
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save_bonus",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "hours",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:60",
+     "origin": "auto_lane1",
+     "against": [
+      "charmed",
+      "frightened",
+      "category:heart_demon",
+      "category:meditation_disruption"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "rarity": "Common.",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman": {
+   "text_sha256": "03b9c4fef6d4020e4ecc1aa0ea8773ffe0075976bfa9a1f072f79fb237f0157a",
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "options": [
+    {
+     "label": "Strength",
+     "effects": [
+      {
+       "type": "save_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "hours",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
+       "origin": "auto_lane1",
+       "abilities": [
+        "STR"
+       ],
+       "family": "warding_talisman"
+      }
+     ]
+    },
+    {
+     "label": "Dexterity",
+     "effects": [
+      {
+       "type": "save_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "hours",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
+       "origin": "auto_lane1",
+       "abilities": [
+        "DEX"
+       ],
+       "family": "warding_talisman"
+      }
+     ]
+    },
+    {
+     "label": "Constitution",
+     "effects": [
+      {
+       "type": "save_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "hours",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
+       "origin": "auto_lane1",
+       "abilities": [
+        "CON"
+       ],
+       "family": "warding_talisman"
+      }
+     ]
+    },
+    {
+     "label": "Intelligence",
+     "effects": [
+      {
+       "type": "save_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "hours",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
+       "origin": "auto_lane1",
+       "abilities": [
+        "INT"
+       ],
+       "family": "warding_talisman"
+      }
+     ]
+    },
+    {
+     "label": "Wisdom",
+     "effects": [
+      {
+       "type": "save_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "hours",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
+       "origin": "auto_lane1",
+       "abilities": [
+        "WIS"
+       ],
+       "family": "warding_talisman"
+      }
+     ]
+    },
+    {
+     "label": "Charisma",
+     "effects": [
+      {
+       "type": "save_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "hours",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
+       "origin": "auto_lane1",
+       "abilities": [
+        "CHA"
+       ],
+       "family": "warding_talisman"
+      }
+     ]
+    }
+   ],
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": {
+   "text_sha256": "27b46ba24aed8d110d0a3127feaaaa3bfdef37988dd405dc3e3164ac43b27049",
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:74",
+     "origin": "auto_lane1",
+     "conditions": [
+      "silenced",
+      "deafened",
+      "speech_knot"
+     ],
+     "choose_instance": true,
+     "check": {
+      "name": "Music Check",
+      "default_dc": 15,
+      "double_pb_from_cl": 15
+     },
+     "on_success": "end",
+     "on_failure": "none"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#wound_memory_suturing": {
+   "text_sha256": "8d86e7ad124e9d049b5689f2e4883ef7aa9963c38a5990b0897dc8bc730ac57f",
+   "options": [
+    {
+     "label": "Healing prevented or halved",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:103",
+       "origin": "auto_lane1",
+       "modifiers": [
+        "healing_reduction"
+       ],
+       "check": {
+        "name": "Cultivation Check",
+        "default_dc": 15
+       },
+       "on_failure": "suppress"
+      }
+     ]
+    },
+    {
+     "label": "No Temporary HP",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:103",
+       "origin": "auto_lane1",
+       "conditions": [
+        "no_temp_hp"
+       ],
+       "check": {
+        "name": "Cultivation Check",
+        "default_dc": 15
+       },
+       "on_failure": "suppress"
+      }
+     ]
+    },
+    {
+     "label": "Bleeding",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:103",
+       "origin": "auto_lane1",
+       "conditions": [
+        "bleeding"
+       ],
+       "check": {
+        "name": "Cultivation Check",
+        "default_dc": 15
+       },
+       "on_failure": "suppress"
+      }
+     ]
+    }
+   ],
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature"
+   }
+  },
+  "tianxia.talent.wrestling.last_chance_grapple_expend_focus": {
+   "text_sha256": "a237415e1f62518723e0d402b856f3336e96a0a493e2b35f6b7c25b06ac4cdb9",
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "last_chance_grapple",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:58",
+     "origin": "auto_lane1",
+     "harmful": true
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "martial_focus": true,
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Unarmed Strike Grapple option"
+    ],
+    "when": "success"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

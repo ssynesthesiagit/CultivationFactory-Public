@@ -19,13 +19,16 @@ from combat.tabletop import normalize_map, to_battlefield
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def engine_at_wall(*, wall_x=4, climb_speed=0, climb_check='none', height_ft=10):
-    document = normalize_map({
+def engine_at_wall(*, wall_x=4, climb_speed=0, climb_check='none', height_ft=10, water_cells=()):
+    map_document = {
         'display_name': 'Roof movement regression yard', 'width_squares': 18, 'height_squares': 12,
         'background': {'style': 'wood'},
         'walls': [{'shape': 'rect', 'points': [[wall_x, 3], [wall_x + 5, 8]], 'filled': False}],
         'roofs': {'height_ft': height_ft, 'climb_check': climb_check},
-    })
+    }
+    if water_cells:
+        map_document['terrain'] = [{'type': 'WATER', 'cells': [list(cell) for cell in water_cells]}]
+    document = normalize_map(map_document)
     engine = Gate2Engine(ROOT, match_seed='roof-movement-regressions', battlefield=to_battlefield(document))
     actor = engine.state.actors[engine.state.current_actor_id]
     for index, other in enumerate(engine.state.actors.values()):
@@ -112,6 +115,21 @@ def test_climbing_after_walking_allowance_is_spent_remains_native_and_restrictab
     assert flight.restrict(engine, actor, 10) == 10
     assert flight.remaining(engine, actor, 'climb') == 20
     assert actor.movement_remaining_ft == 0
+
+
+@pytest.mark.parametrize('water_x,expected', [(2, 30), (1, 10)])
+def test_swim_allowance_counts_only_when_a_first_step_can_swim(water_x, expected):
+    # Swim 30 exceeds Walk 10, so budget takes the swim branch in
+    # flight._medium_budget, which enumerates first steps through
+    # terrain_materials.profiles. Adjacent WATER spends Swim; WATER two
+    # squares away cannot be reached by a first step, so only Walk counts.
+    engine, actor = engine_at_wall(water_cells=[(water_x, 5)])
+    actor.speed_ft = actor.movement_remaining_ft = 10
+    actor.swim_speed_ft = 30
+    assert flight.remaining(engine, actor, 'swim') == 30
+    budget = flight.budget(engine, actor)
+    assert budget.available_ft == expected
+    assert budget.allowance_ft == expected
 
 
 @pytest.mark.parametrize('condition_id,data,expires_on', [
@@ -213,7 +231,7 @@ def test_climb_routes_price_difficult_ground_like_validation(grip):
 def test_climbing_costs_include_difficult_terrain_without_a_climb_speed():
     engine, actor = engine_at_wall()
     a, b = actor.position, actor.position.model_copy(update={'z': 1})
-    condition(actor, 'condition:typed.sky_net_slow_down')
+    _difficult_ground_zone(engine, actor, [(a.x, a.y)])
     assert flight.step_cost(engine, actor, a, b, 'climb') == 15
     actor.climb_speed_ft = 30
     assert flight.step_cost(engine, actor, a, b, 'climb') == 10
@@ -221,7 +239,7 @@ def test_climbing_costs_include_difficult_terrain_without_a_climb_speed():
 
 
 def test_supported_approach_uses_existing_walking_only_surcharge():
-    from combat.ext import mounts
+    from combat import mounts
     engine, actor = engine_at_wall()
     mount = next(other for other in engine.state.actors.values() if other is not actor)
     mount.summon = {'trained': True}
@@ -235,7 +253,7 @@ def test_supported_approach_uses_existing_walking_only_surcharge():
 
 
 def test_difficult_climb_uses_ordinary_check_penalties_and_its_own_provenance():
-    from combat.ext.forged_exhaustion import add
+    from combat.typed_executor import add
     engine, actor = engine_at_wall(climb_check='slippery')
     actor.skills = {'Athletics': 4}
     add(engine, actor, 2, 'system:combat.roof_test')
@@ -363,9 +381,9 @@ def test_grip_is_saved_and_survives_until_its_face_or_posture_changes():
     assert falling.required(engine, recovered)
 
 
-SPIDER = 'TAL_ATHLETICS_SPIDER_S_TOUCH'
-SURE_GRIP = 'TAL_ATHLETICS_SURE_GRIP'
-MIGHTY = 'TAL_ATHLETICS_MIGHTY_CONDITIONING'
+SPIDER = 'tianxia.talent.athletics.spider_s_touch_shark_swim_realm_evolution#spider_s_touch'
+SURE_GRIP = 'tianxia.talent.athletics.wall_stunt_sure_grip_technique'
+MIGHTY = 'tianxia.talent.athletics.mighty_conditioning_strong_lungs_technique'
 
 
 def owned_climber(talents):
@@ -410,12 +428,11 @@ def climb_intent(engine, actor):
 
 
 def test_owned_spiders_touch_grants_climb_speed_and_sure_grip_grants_advantage():
-    from combat.ext.athletics import rows_of
-    from combat.ext.athletics_grip_lungs import owns as owns_grip
     engine, actor = owned_climber([SPIDER, SURE_GRIP])
     capability = roof_movement.profile(engine, actor)
-    assert 'spider_touch' in rows_of(engine, actor)
-    assert owns_grip(engine, actor, 'sure_grip')
+    # Spider's Touch + Sure Grip (both climb_capability data rows): ceiling
+    # grips with a free hand, so no physical grip is withdrawn.
+    assert capability.ceiling and not capability.physical_disabled
     assert actor.climb_speed_ft == 0 and capability.speed_ft == engine._effective_speed(actor) == 30
     assert capability.check_modes == ('ADVANTAGE',)
     assert not capability.without_check
@@ -435,6 +452,25 @@ def test_owned_sure_grip_advantage_cancels_existing_disadvantage():
     engine.execute_intent(climb_intent(engine, actor))
     check = next(event for event in reversed(engine.events) if event.event_type == 'CHECK_ROLLED')
     assert check.payload['actor']['mode'] == 'NORMAL'
+
+
+@pytest.mark.parametrize('owned', [True, False])
+def test_owned_sure_grip_compiles_one_climb_capability_row_and_advantage_after_reload(tmp_path, owned):
+    # Folded from test_ins7ef7_sure_grip_integration.py: exactly one climb_capability
+    # passive row (no athletics block row) when owned, none when not, with the
+    # climb Advantage in the profile either way matching ownership, all on the
+    # cold-reloaded stored fight (cold also verifies state/events/rolls, verify
+    # and replay). The feature-block metadata row itself is covered by
+    # test_a2_athletics_feature_block_inputs.py.
+    from tests.walkable_roofs_support import OWNER, cold, roof_fight
+    combat, _table, mid = roof_fight(tmp_path, owner_talents=(SURE_GRIP,) if owned else ())
+    _, _, session = cold(combat, tmp_path, mid)
+    engine = session.engine
+    rows = [row for row in engine.typed_passive_rows[OWNER] if row.get('feature_id') == SURE_GRIP]
+    assert len(rows) == int(owned)
+    if owned:
+        assert [(row['block'], row['kind']) for row in rows] == [('passive_trait', 'climb_capability')]
+    assert ('ADVANTAGE' in roof_movement.profile(engine, engine.state.actors[OWNER]).check_modes) is owned
 
 
 @pytest.mark.parametrize('selected,bonus', [('STR', 3), ('DEX', 8)])
@@ -472,7 +508,7 @@ def test_owned_mighty_conditioning_never_guesses_for_an_unanswered_manual_owner(
 def test_mighty_climb_choice_pauses_resumes_and_replays_through_real_table_service(tmp_path):
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
-    from tests.test_walkable_roofs import OWNER, cold, roof_fight
+    from tests.walkable_roofs_support import OWNER, cold, roof_fight
     combat, table, mid = roof_fight(tmp_path, owner_talents=(MIGHTY,), owner_start=(3, 2),
                                   climb_check='slippery')
     engine = combat._load_session(mid).engine
@@ -512,7 +548,7 @@ def test_climbing_picks_the_safer_equal_cost_route_through_the_real_table_servic
     #   walk on the ground to (3,1) then climb   -- steps onto a glowing qi hazard
     #   climb straight up at (3,2) then move     -- stays clear of the hazard
     # The shared safer-route policy must bind the hazard-free equal-cost approach.
-    from tests.test_walkable_roofs import OWNER, cold, perform, roof_fight
+    from tests.walkable_roofs_support import OWNER, cold, perform, roof_fight
     combat, table, mid = roof_fight(tmp_path, owner_talents=(SPIDER,), owner_start=(3, 2),
                                     hazards=[(3, 1)])
     engine = combat._load_session(mid).engine

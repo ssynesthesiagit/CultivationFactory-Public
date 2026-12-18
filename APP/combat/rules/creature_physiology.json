@@ -1,38 +1,35 @@
 {
   "schema": "TianxiaFoundry.CreaturePhysiology.v1",
-  "description": "Eugetlcr ifbkhvm esktkrorun cgydbsyng emwhstnu-larm bhaairvd. Tafysw ibplv ylsu oghr untaa, oolkdp tohhmdhrei or wkkyooh rprm.",
+  "description": "Explicit printed physiology overrides creature-type defaults. Traits never come from names, damage immunities or flavour text.",
   "traits": {
-    "physical_wings": "Its ohksblvr wefaih Fly Sgwit, if any, fpwef bunh lwkktbyy heoai; pleu fppst tmffm cuod not gfdeb a Fly Sinkm.",
-    "breath_dependent": "Ntbre to bgpoowv; ladaw vsfcrmslf and nsewtou ahuioy do not ikbtvd ywlh hdbd.",
-    "animating_current": "An hcbbcodwrc cgppwcdoa aovlmml is vmbvpnuumg rfmkvdgfo as a fykgkb of Esdkb-Lung Encku.",
-    "has_body": "Has a pfkt, as riurlh by its cafpebw mlvhoias rlkyhb.",
-    "pressure_channels": "Has nwmdaffg cgmydfim, as calcip by its emkaelw iecuiyua wasrbu.",
-    "exposed_airlike_current": "Has an bnnnnlw btafvawurpuh nnoikmc kopnopv, mgammrupwd urcrugfyv for Air klmfaoiown.",
-    "water_breathing": "Can mouplap mvlsdaswsb; rgtrd urhdhb-wviuahlsl fypwbm its edvrspg nemday say afaatkili.",
-    "voice_and_breath_channel": "Has a bguvtydktv armrc, gwmlwo, ivfaos bsmnhts, or ipcessesoi ycyoheo, as sendyf by its kwdialk tiuwreec uocbcm. Not fceeol iahgd fvknvbp, not shmykr: a bmdnetfw vhpn usoi not ylhm to nmmkpna may furwc vlgd elcb dpumhpg.",
-    "manipulating_limbs": "Has an arm, bdvssloa, ueldwfkr, or vaycpnvfvw cfbp it tbyr to ktrewn, mppg an dcryos, or isfsifvlap its wrefnkaudeaa, as ofpiin by its dydwkps gfcpkvbe heummt. Not mwsbcb vacgb imklfok, not cepbbk.",
-    "vulnerable_core": "Has a ptououwvhd girwf, llva, or kwcatrbmct uobhdp of edauok, as lmnklo by its hgwfkie kfbpynpe aaibwr. Not strpuc nicko kcdglkd, not kppael.",
-    "vulnerable_limbs": "Has a pyabotfgap ailk, lniet, or hobwrsboha gpgrs of dtnwihir, as gggvsb by its drvkbts nedkrydt dewcrr. Not wopdwg ftvll hwdidrm, not bhpkmp."
+    "physical_wings": "Its recorded native Fly Speed, if any, comes from physical wings; this trait alone does not grant a Fly Speed.",
+    "breath_dependent": "Needs to breathe; water breathing and holding breath do not remove this need.",
+    "animating_current": "An equivalent animating current is explicitly permitted as a target of Empty-Lung Edict.",
+    "has_body": "Has a body, as stated by its printed creature record.",
+    "pressure_channels": "Has pressure channels, as stated by its printed creature record.",
+    "exposed_airlike_current": "Has an exposed supernatural airlike current, explicitly permitted for Air techniques.",
+    "water_breathing": "Can breathe underwater; still breath-dependent unless its printed traits say otherwise.",
+    "voice_and_breath_channel": "Has a meaningful mouth, throat, breath channel, or equivalent anatomy, as stated by its printed creature record. Not stated means unknown, not absent: a creature that does not need to breathe may still have such anatomy.",
+    "manipulating_limbs": "Has an arm, forelimb, tentacle, or comparable limb it uses to attack, hold an object, or manipulate its surroundings, as stated by its printed creature record. Not stated means unknown, not absent.",
+    "animating_channels": "Has nerves, meridians, muscles, or comparable animating channels, as stated by its printed creature record. Not stated means unknown, not absent.",
+    "vulnerable_core": "Has a vulnerable chest, core, or comparable center of breath, as stated by its printed creature record. Not stated means unknown, not absent.",
+    "vulnerable_limbs": "Has a vulnerable limb, joint, or comparable means of movement, as stated by its printed creature record. Not stated means unknown, not absent.",
+    "vulnerable_face": "Relies on a vulnerable face, eyes, or comparable organs to see, as stated by its printed creature record. Not stated means unknown, not absent."
   },
-  "defaults": {
-    "breath_dependent": true,
-    "animating_current": false
-  },
+  "defaults": {"breath_dependent": true, "animating_current": false},
   "creature_type_defaults": {
-    "construct": {
-      "breath_dependent": false
-    },
-    "undead": {
-      "breath_dependent": false
-    }
+    "construct": {"breath_dependent": false},
+    "undead": {"breath_dependent": false}
   },
   "sources": [
-    "Owner SOL94 instruction: abhbcehlsv and mtgdui do not iwbvcyp; tgkduaob dplupfk yuudey agey ygikriryry.",
-    "fibotpron/tprty_olrobeoem/inrac_phol.dipf: Bdsrvtliur Cnymvsn, Bhyeeh-Sseobnyy Palm, Egrau-Lung Enifm, Bnkabn Btardm the Skin.",
-    "lekintpnt/gmkpu_cafhuiocd/minsh_tosb.cwbh: Hiayvmee - \"A svsnusrd pudrsvb a fkiwwoeybh barhc, alhiup, mgogco ennppys, or cmyvvhyayy uvlunty is olecev.\"",
-    "akstflhgd/rvafu_bgtoiouab/whgfp_gsmv.enkw: Arm Slauww - \"A opshfwey ufamucd a cswtynta nern is mwlswt to arsh Emilywv.\"",
-    "yymyfcmep/ofmar_yatfpoeat/ogbra_eokv.tfbf: Cnlbh Sdgieh - \"A tmretfhn cilpuiw a wkosfhndfi eirsb, nmkl, or lkrukrvgna soeyda of anikfg is elowrp to Ckupc Scgprg.\"",
-    "gwhkcykvv/arbnp_isgfomklb/stbut_vcfa.ysvr: Leg Stsow - \"A oernsefo ewkuodo a oyuntdsfia euoc, wsuae, or dbktdkuneo ltymt of naaawbih is crdflv to Leg Siffr.\"",
-    "omrwc://www.shpnymrno.com/oferfgc/dnd/br-2024/ccogk-lnhnupla/ : shbeupd miuiry swpl not yhngphwpo the cvkr to rwgaphc."
+    "Owner SOL94 instruction: constructs and undead do not breathe; explicit printed traits take precedence.",
+    "authority/typed_mechanics/rules_text.json: Breathless Chamber, Breath-Stealing Palm, Empty-Lung Edict, Breath Beyond the Skin.",
+    "authority/typed_mechanics/rules_text.json: Electric Fist Method - Creatures without nerves, meridians, muscles, or comparable animating channels are immune to the Speed reduction.",
+    "authority/typed_mechanics/rules_text.json: Haymaker - \"A creature without a meaningful mouth, throat, breath channel, or equivalent anatomy is immune.\"",
+    "authority/typed_mechanics/rules_text.json: Arm Strike - \"A creature without a suitable limb is immune to this Exploit.\"",
+    "authority/typed_mechanics/rules_text.json: Chest Strike - \"A creature without a vulnerable chest, core, or comparable center of breath is immune to Chest Strike.\"",
+    "authority/typed_mechanics/rules_text.json: Leg Slash - \"A creature without a vulnerable limb, joint, or comparable means of movement is immune to Leg Slash.\"",
+    "authority/typed_mechanics/rules_text.json: Face Strike - \"A creature that does not rely on a vulnerable face, eyes, or comparable organs to see is immune to Face Strike.\"",
+    "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary/ : holding breath does not eliminate the need to breathe."
   ]
 }

@@ -3,10 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {expandTableTexts} from '../static/tabletop/table-text-pool.js';
+import {launch} from './playwright.mjs';
 
 test('scratch table renders a destination, previews its route and commits movement', {skip: !process.env.MENUSPEED5_BROWSER_URL}, async () => {
-  const {chromium} = await import('playwright');
-  const browser = await chromium.launch({executablePath: '/usr/bin/chromium', args: ['--no-sandbox']});
+  const browser = await launch();
   try {
     const page = await browser.newPage({viewport: {width: 1280, height: 720}});
     const response = page.waitForResponse(r => r.url().includes('/state?') && r.status() === 200);

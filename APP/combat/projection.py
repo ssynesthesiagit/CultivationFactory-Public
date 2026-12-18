@@ -110,7 +110,7 @@ def compile_projection(registry: TypedRegistry, mapping_id: str) -> CombatRuntim
         path_effects=(_project_definition(registry, mapping.primary_path_id),),
         subpath_effects=tuple(_project_definition(registry, item) for item in mapping.subpath_ids),
         foundation_effects=tuple(_project_definition(registry, item) for item in mapping.foundation_ids),
-        spheres=tuple(_project_definition(registry, item) for item in mapping.sphere_ids),
+        aspects=tuple(_project_definition(registry, item) for item in mapping.aspect_ids),
         talents=tuple(_project_definition(registry, item) for item in mapping.talent_ids),
         companions=tuple(_project_definition(registry, item) for item in mapping.companion_ids),
         doctrine_source=mapping.doctrine_source,

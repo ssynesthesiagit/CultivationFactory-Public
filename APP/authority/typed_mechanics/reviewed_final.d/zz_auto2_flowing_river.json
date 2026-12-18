@@ -1,0 +1,53 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#ten_thousand_edges_find_no_center": {
+   "text_sha256": "52da47ca0ee1194997e18510b9cb6dda34e33879966ad920465bb0af1e5fa000",
+   "effects": [
+    {
+     "type": "river_second_pass",
+     "kind": "ten_thousand"
+    }
+   ],
+   "modifier": null,
+   "options": [],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS": {
+   "text_sha256": "861f35837bbf921c547e4997999c9ed2a3182c10a7f70420920eb3c229d78c3d",
+   "effects": [
+    {
+     "type": "river_second_pass",
+     "kind": "between_steps"
+    }
+   ],
+   "modifier": null,
+   "options": [],
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

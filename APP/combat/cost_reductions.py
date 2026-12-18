@@ -12,11 +12,11 @@ block in combat/typed_executor.py is the general producer. combat/technique_cost
 reads every live row in the ordinary cost quote (``Engine.effective_costs``, used by
 availability, payment and the plug-in quotes), so suppressing, expiring or removing
 the benefit puts the cost back to its listed value. A row is an ordinary modifier: it
-persists, expires and is suppressed by combat/ext/benefit_suppression.py like any
+persists, expires and is suppressed by combat/gate2_engine.py like any
 other temporary benefit.
 
 Shared by combat/technique_costs.py (the cost quote) and
-combat/ext/benefit_suppression.py (the plain-language name of the benefit).
+combat/gate2_engine.py (the plain-language name of the benefit).
 """
 from __future__ import annotations
 

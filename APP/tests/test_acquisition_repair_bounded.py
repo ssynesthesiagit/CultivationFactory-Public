@@ -37,7 +37,7 @@ def _prior() -> str:
 
 
 def _payload(*, pair_count: int, pairs: int, per_cl: list[int]) -> dict[str, Any]:
-    presented_pairs = [{"sphere_id": f"S{i}", "talent_id": f"FREE-{i}"} for i in range(pairs)]
+    presented_pairs = [{"aspect_id": f"S{i}", "talent_id": f"FREE-{i}"} for i in range(pairs)]
     by_cl = {
         str(cl): [f"TAL-{cl}-{i}" for i in range(count)]
         for cl, count in enumerate(per_cl, start=1)
@@ -45,7 +45,7 @@ def _payload(*, pair_count: int, pairs: int, per_cl: list[int]) -> dict[str, Any
     return {
         "response_contract": {
             "expected_acquisition_counts": {
-                "sphere_free_talent_pairs": pair_count,
+                "aspect_free_talent_pairs": pair_count,
                 "ordinary_talent_ids": len(per_cl),
             },
             "presented_legal_first_cycle_pairs": presented_pairs,
@@ -58,7 +58,7 @@ def _old_algorithm(payload: dict[str, Any]) -> dict[str, dict[str, Any]] | None:
     """The enumeration the target performed before the pre-check, for a small space."""
     contract = payload["response_contract"]
     expected = contract["expected_acquisition_counts"]
-    pair_count = expected["sphere_free_talent_pairs"]
+    pair_count = expected["aspect_free_talent_pairs"]
     ordinary_count = expected["ordinary_talent_ids"]
     presented_pairs = contract["presented_legal_first_cycle_pairs"]
     by_cl = contract["presented_legal_ordinary_talent_ids_by_cl"]
@@ -72,7 +72,7 @@ def _old_algorithm(payload: dict[str, Any]) -> dict[str, dict[str, Any]] | None:
             if len(set(ordinary_tuple)) != len(ordinary_tuple) or any(v in free_ids for v in ordinary_tuple):
                 continue
             mapping = {
-                "sphere_free_talent_pairs": [deepcopy(row) for row in pair_tuple],
+                "aspect_free_talent_pairs": [deepcopy(row) for row in pair_tuple],
                 "ordinary_talent_ids": list(ordinary_tuple),
             }
             options["acq_" + sha256_json(mapping)[:20]] = mapping

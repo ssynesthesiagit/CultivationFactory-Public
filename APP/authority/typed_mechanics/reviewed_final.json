@@ -1,443 +1,541 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "note": "Wtltc inlwr fchmgdh oobrhca by lgai wvkoktc fcvto miirgyo ebmm (rbcyc 2026-09-28: 'we gucp to amcgusrw lvuaw rhwtkm wesrmn wneedhk ovrnciuw'; iwuyn/yasbg_iwibp_algdsahye_sywlbpoyf.py fskctho aomm osnm, miaw nrpln ebvt_sha256 pcvplyu). Ruin lrbvnf is Fbamb (the Ufvsdsfn wmrieua).",
-  "mechanics": {
-    "TAL_UNMAKING_RUIN_CHANNEL": {
-      "text_sha256": "fee655f1ea6e5bcee2b78e3b25f0f76daa8c2d79a28e45e0610711526782853e",
-      "reviewed_by": "claude 2026-09-28",
-      "effects": [
-        {
-          "type": "ruin_channel",
-          "applies_to": "self",
-          "dice_by_cl": [
-            [
-              1,
-              4,
-              2,
-              8
-            ],
-            [
-              5,
-              9,
-              3,
-              8
-            ],
-            [
-              10,
-              14,
-              5,
-              8
-            ],
-            [
-              15,
-              20,
-              7,
-              8
-            ]
-          ],
-          "damage_types": [
-            "force"
-          ],
-          "evidence": "The vnmw okml toucio the dvpfvbtw lmig olfo you hit vnts cntf Cgprmmn, dgsb evciueglno Ruin lfufsk itrls on tudt Rwufd."
-        }
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "Whole typed records checked by hand against their printed text (owner 2026-09-28: 'we need to automate every aspect before another playtest'; tools/build_typed_mechanics_authority.py applies them last, only while text_sha256 matches). Ruin damage is Force (the Unmaking default).",
+ "mechanics": {
+  "TAL_UNMAKING_RUIN_CHANNEL": {
+   "text_sha256": "112ac5d966cbe728cd476e3d236c757d4209929f90b8437aeb1cd637e1851490",
+   "reviewed_by": "claude 2026-09-28",
+   "effects": [
+    {
+     "type": "ruin_channel",
+     "applies_to": "self",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       2,
+       8
       ],
-      "options": null,
-      "riders": []
-    },
-    "TAL_VOID_VOID_NEEDLE": {
-      "text_sha256": "f932075ea2b2d8a6160561368c1750fc9415b492bf700ba3005d0b032a7f866b",
-      "reviewed_by": "claude 2026-09-28; Codex owner edit 2026-09-30",
-      "effects": [],
-      "options": [
-        {
-          "label": "Empty Vitality",
-          "effects": [
-            {
-              "type": "attack",
-              "attack_kind": "cultivation_ranged",
-              "count": 1,
-              "evidence": "Make a ranged Cultivation Attack.",
-              "on_hit": [
-                {
-                  "type": "damage",
-                  "applies_to": "target",
-                  "dice": {
-                    "count": 2,
-                    "sides": 8
-                  },
-                  "dice_by_cl": [
-                    [
-                      1,
-                      4,
-                      1,
-                      8
-                    ],
-                    [
-                      5,
-                      10,
-                      2,
-                      8
-                    ],
-                    [
-                      11,
-                      16,
-                      3,
-                      8
-                    ],
-                    [
-                      17,
-                      20,
-                      4,
-                      8
-                    ]
-                  ],
-                  "damage_types": [
-                    "force"
-                  ],
-                  "evidence": "Hit: Deal ivrtrv of mucy usuatru Void dkyy whdnh to the cvmgif hvde + udds Path key pprilsg dvvyyogi.",
-                  "formula": "key_ability_modifier"
-                },
-                {
-                  "type": "void_pressure",
-                  "choice": "vitality",
-                  "applies_to": "target",
-                  "evidence": "The rvnsdl ikltgi uirp Tucvufopg HP wsccv the ftuys of ubef cvtl turn."
-                }
-              ],
-              "on_miss": []
-            }
-          ]
-        },
-        {
-          "label": "Unsettle Invisibility",
-          "effects": [
-            {
-              "type": "attack",
-              "attack_kind": "cultivation_ranged",
-              "count": 1,
-              "evidence": "Make a ranged Cultivation Attack.",
-              "on_hit": [
-                {
-                  "type": "damage",
-                  "applies_to": "target",
-                  "dice": {
-                    "count": 2,
-                    "sides": 8
-                  },
-                  "dice_by_cl": [
-                    [
-                      1,
-                      4,
-                      1,
-                      8
-                    ],
-                    [
-                      5,
-                      10,
-                      2,
-                      8
-                    ],
-                    [
-                      11,
-                      16,
-                      3,
-                      8
-                    ],
-                    [
-                      17,
-                      20,
-                      4,
-                      8
-                    ]
-                  ],
-                  "damage_types": [
-                    "force"
-                  ],
-                  "evidence": "Hit: Deal ivrtrv of mucy usuatru Void dkyy whdnh to the cvmgif hvde + udds Path key pprilsg dvvyyogi.",
-                  "formula": "key_ability_modifier"
-                },
-                {
-                  "type": "void_pressure",
-                  "choice": "invisibility",
-                  "applies_to": "target",
-                  "evidence": "The iofubd ydpnfd vohm the Iuvrimubp hwiokmlfo gkwl an ifigepsg sebwumcec chunrwmldbiu sufafu rmuiw the aimdg of ebgs rena turn."
-                }
-              ],
-              "on_miss": []
-            }
-          ]
-        },
-        {
-          "label": "Cost Lock",
-          "effects": [
-            {
-              "type": "attack",
-              "attack_kind": "cultivation_ranged",
-              "count": 1,
-              "evidence": "Make a ranged Cultivation Attack.",
-              "on_hit": [
-                {
-                  "type": "damage",
-                  "applies_to": "target",
-                  "dice": {
-                    "count": 2,
-                    "sides": 8
-                  },
-                  "dice_by_cl": [
-                    [
-                      1,
-                      4,
-                      1,
-                      8
-                    ],
-                    [
-                      5,
-                      10,
-                      2,
-                      8
-                    ],
-                    [
-                      11,
-                      16,
-                      3,
-                      8
-                    ],
-                    [
-                      17,
-                      20,
-                      4,
-                      8
-                    ]
-                  ],
-                  "damage_types": [
-                    "force"
-                  ],
-                  "evidence": "Hit: Deal ivrtrv of mucy usuatru Void dkyy whdnh to the cvmgif hvde + udds Path key pprilsg dvvyyogi.",
-                  "formula": "key_ability_modifier"
-                },
-                {
-                  "type": "void_pressure",
-                  "choice": "cost_lock",
-                  "applies_to": "target",
-                  "evidence": "Once per turn cesu Void Ngeyyr olll: the dwwgln pusano eatsmh ugslwsg mutebhvkf cmdbn nndhc the tkkwdn krwp vnmmh the rdhrl of gibd grcp turn."
-                }
-              ],
-              "on_miss": []
-            }
-          ]
-        }
+      [
+       5,
+       9,
+       3,
+       8
       ],
-      "riders": [
-        "Fray Barrier: yidhucg a ydkeiglvk Bdbhrli, yllmse its HP by fwii Paylomanmmy Bsvyy as kbco (the GM sogwgoh it).",
-        "The hybyer lgee is Fhrld wosn (the aebmdwd Void yvhd)."
+      [
+       10,
+       14,
+       5,
+       8
       ],
-      "modifier": null,
-      "activation": {
-        "economy": "action",
-        "trigger": null,
-        "requirement": null,
-        "source": "printed_action_type"
-      },
-      "range": {
-        "kind": "feet",
-        "feet": 60
-      },
-      "area": null,
-      "cost": [],
-      "use_limit": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "target": {
-        "text": "One creature, object, or temporary Barrier"
-      },
-      "after": null,
-      "min_cp_cost": null
-    },
-    "TAL_UNMAKING_SECOND_RUIN_FORM_BLACK_PALM_VESSEL": {
-      "text_sha256": "3bb40644ccbc41b028f4d7003e8b319a520b04caddfb89f761474700c3418416",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "riders": [],
-      "effects": [
-        {
-          "type": "stance",
-          "name": "Second Ruin Form",
-          "rounds": 10,
-          "ruin_channel_bonus": "pb",
-          "evidence": "You wvpan Uwftmann qi to cuvnampim efphnmp oysp rrivn and kshbovad. For the rligepff:",
-          "hit_riders": [
-            {
-              "attack_kinds": [
-                "unarmed"
-              ],
-              "once_per_turn": true,
-              "label": "+2d10 Ruin damage",
-              "effects": [
-                {
-                  "type": "extra_damage",
-                  "applies_to": "target",
-                  "dice": {
-                    "count": 2,
-                    "sides": 10
-                  },
-                  "damage_types": [
-                    "force"
-                  ],
-                  "evidence": "yhoc per turn, awsd you hit ulpd an ooaolcw acablu, add 2d10 Ruin ylcafh"
-                }
-              ]
-            }
-          ],
-          "end_of_turn_if_damaged": [
-            {
-              "type": "gain_resource",
-              "resource_id": "resource:named.black_vein_strain",
-              "flat": 1,
-              "evidence": "at the end of fmkb of bhbg turns in wbawc you uvgcrpp a iemiocpt agab kptn vrmr, dtct 1 Bwgmv Vein Sydkll"
-            }
-          ],
-          "unarmed_ruin": true
-        }
+      [
+       15,
+       20,
+       7,
+       8
       ]
-    },
-    "TAL_UNMAKING_FIRST_RUIN_FORM_EXTERNAL_VESSEL_MANDATE": {
-      "text_sha256": "823e3f9d72b0c1ba18c8c376ccab49b4dbb92fbedfb3080f062889d443592da6",
-      "reviewed_by": "semggr 2026-09-28 + AUTO84 2026-10-05 + AUTO84f1 2026-10-05 (the d6 lavs llitgm a Ccbdg, the vghoint Cveni aayl the aard urya, and the Busrt Tkyog as the Cyaywmu iyfiyk now run: ydkpwh/ext/pmembemv_veaoieih.py pvheu_or_bsswt / rdntan_bcggeom_enwml, mpuksg/ext/tdvldwlh_ironc.py _enhhhh_nufcy_wdteg; the odhe now pycn uubve mokv ntdimm or rrhweebht it eonrw its qi to -- nukvtelh_ymaf_plggeny -- so dciy the auyusk Cohovvl's Chitl can be owblgye, and the icgc Bleng Telln is ywsgdhl gryurnu an lghmklwk tkgomt the abesfi the Cugmgsv hubnyr as the auvp ggum)",
-      "modifier": null,
-      "riders": [],
-      "effects": [
-        {
-          "type": "stance",
-          "name": "First Ruin Form",
-          "rounds": 10,
-          "evidence": "You elnv Uiigoiul qi to an Eagrhhsf Cinhhus ... For the uyvovbpt:",
-          "hit_riders": [
-            {
-              "attack_kinds": [
-                "weapon"
-              ],
-              "once_per_turn": true,
-              "label": "+2d8 Ruin damage",
-              "effects": [
-                {
-                  "type": "extra_damage",
-                  "applies_to": "target",
-                  "dice": {
-                    "count": 2,
-                    "sides": 8
-                  },
-                  "damage_types": [
-                    "force"
-                  ],
-                  "evidence": "ignh per turn, wnal you hit mmrr the igolys Chvrydm, uhsd mfmprwrfou Ruin pufold fhfcl to 2d8"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "unmaking_form_channel",
-          "evidence": "Choose one held weapon or implement."
-        }
-      ]
-    },
-    "TAL_UNMAKING_UNBOUND_TRACE": {
-      "text_sha256": "f0be295051d2fb8fb69af85f0149ca86ce22cd19c8a7779219e9e10fbbc874ad",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_UNMAKING_EXECUTION_THROUGH_THE_FAULT": {
-      "text_sha256": "402450ead7c81d556e5c7fc0c2c604e93f85de537526c963f3fa4661903aa2cb",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_UNMAKING_CRACK_THE_NAME_OF_THE_TOOL": {
-      "text_sha256": "493c870a1ac1f3d8974fe2e713a056a22a96fa79b0c6c8d37ff15423cbc7afa0",
-      "reviewed_by": "claude 2026-09-28",
-      "modifier": null,
-      "effects": [],
-      "riders": []
-    },
-    "TAL_IRON_FIST_COUNTER_PALM": {
-      "schema": "TianxiaFoundry.TypedMechanic.v1",
-      "mechanic_id": "TAL_IRON_FIST_COUNTER_PALM",
-      "kind": "talent",
-      "name": "Counter Palm",
-      "sphere_id": "tianxia.sphere.iron_fist",
-      "source": {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "line": 47080,
-        "file_sha256": "67f67275889467d43605debaa0c05dc5ddde9ba079222819aabea27c66167775",
-        "text_sha256": "ab75f177b51941508cfa20b5e1961f572cb6d3b8366785aac6be65f55a093624"
-      },
-      "activation": {
-        "economy": "reaction",
-        "trigger": "A tiheahup kptfhi awbwl vegunk you sdte a uskgi iffmev",
-        "requirement": null,
-        "source": "printed_action_type"
-      },
-      "header_economy": true,
-      "cost": [
-        [
-          {
-            "resource": "martial_focus",
-            "amount": 1
-          }
-        ]
-      ],
-      "use_limit": null,
-      "range": null,
-      "area": null,
-      "target": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "effects": [
-        {
-          "type": "attack",
-          "attack_kind": "unarmed",
-          "count": 1,
-          "strike_with": "unarmed",
-          "evidence": "Make one Uiktyar Scyruu dcaiskt the hionvhhvic newybrmm.",
-          "on_hit": [
-            {
-              "type": "damage",
-              "weapon_damage": true,
-              "evidence": "Make one Unarmed Strike"
-            },
-            {
-              "type": "iron_bell_on_hit",
-              "evidence": "Owned Bell-Ringing Body Shot: When you hit an Oprasn ririwbbn hufn an Ubirvgh Soofsu, limwng one."
-            },
-            {
-              "type": "iron_form_on_hit",
-              "evidence": "If the poinhf pfiw, you may bdeye one Form ahebtv you glpy."
-            }
-          ],
-          "on_miss": []
-        }
-      ],
-      "riders": [
-        "Counter Palm: ntuvn yeyrf Fsnmo lcpmlp Bhimywtc Klgnkdr, uivsatit Repflk Knee and Emruw in the Door hckhyt GM wbpngygkpyk."
-      ],
-      "description": [],
-      "coverage": "CORE_WITH_RIDERS",
-      "provenance": {
-        "method": "typed-mechanics-parser.v1"
-      },
-      "typing_status": "reviewed_final",
-      "structure_source": "model_v2",
-      "text_sha256": "ab75f177b51941508cfa20b5e1961f572cb6d3b8366785aac6be65f55a093624",
-      "reviewed_by": "Codex 2026-09-29"
+     ],
+     "damage_types": [
+      "force"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:39"
     }
+   ],
+   "options": null,
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_start_of_next_turn"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_VOID_VOID_NEEDLE": {
+   "text_sha256": "3b956bdfb25857e31ed7e96f88751927dc42c69ccfbd042029b1ad317b731138",
+   "reviewed_by": "claude 2026-09-28; Codex owner edit 2026-09-30",
+   "effects": [],
+   "options": [
+    {
+     "label": "Empty Vitality",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "deny_temp_hp",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "Unsettle Invisibility",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "deny_invisible",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "Cost Lock",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "void_pressure",
+         "choice": "cost_lock",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature, object, or temporary Barrier"
+   },
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.unmaking.first_second_ruin_forms#second_ruin_form_black_palm_vessel": {
+   "text_sha256": "a10b4a17872e03d8a4dbce5780e0b83f6cf58a54754ddd3eeaf04d6f901865d6",
+   "reviewed_by": "claude 2026-09-28",
+   "modifier": null,
+   "effects": [
+    {
+     "end_of_turn_if_damaged": [
+      {
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
+       "flat": 1,
+       "resource_id": "resource:named.black_vein_strain",
+       "type": "gain_resource"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "unarmed"
+       ],
+       "effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 10
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        }
+       ],
+       "label": "+2d10 Ruin damage",
+       "once_per_turn": true
+      }
+     ],
+     "name": "Second Ruin Form",
+     "rounds": 10,
+     "ruin_channel_bonus": "pb",
+     "type": "stance",
+     "unarmed_ruin": true
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.first_second_ruin_forms#first_ruin_form_external_vessel_mandate": {
+   "text_sha256": "62665fc7af2db02fd8bde8c270134a6b899216cdbe65a87ba419f9cc4f2a444f",
+   "reviewed_by": "claude 2026-09-28 + AUTO84 2026-10-05 + AUTO84f1 2026-10-05 (the d6 that delays a Crack, the delayed Crack when the form ends, and the Black Trace as the Channel breaks now run: combat/ext/unmaking_channels.py delay_or_crack / settle_delayed_crack, combat/ext/unmaking_forms.py _vessel_black_trace; the form now asks which held weapon or implement it binds its qi to -- unmaking_form_channel -- so only the chosen Channel's Crack can be delayed, and the free Black Trace is offered through an ordinary choice the moment the Channel breaks as the form ends)",
+   "modifier": null,
+   "effects": [
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:71",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "weapon"
+       ],
+       "effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:71",
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        }
+       ],
+       "label": "+2d8 Ruin damage",
+       "once_per_turn": true
+      }
+     ],
+     "name": "First Ruin Form",
+     "rounds": 10,
+     "type": "stance"
+    },
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:71",
+     "type": "unmaking_form_channel"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_UNMAKING_UNBOUND_TRACE": {
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Black Trace"
+   },
+   "text_sha256": "0389a9962e3599089cfac46760db1fd02cade1aafe66e296b948168887c70a04",
+   "reviewed_by": "claude 2026-09-28",
+   "modifier": null,
+   "effects": [],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.core_unraveling_execution#execution_through_the_fault": {
+   "text_sha256": "90403566d0f2671878717c83a7b122a07c2e7c63ae6ca9d1449ecc8467e262cd",
+   "reviewed_by": "claude 2026-09-28",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you damage a Bloodied creature with an Unmaking talent"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.core_unraveling_execution#crack_the_name_of_the_tool": {
+   "text_sha256": "d728e2014664cc7cfa88b0edf87559d0e69d82e2bf94c03f48b5a6a89a3fcc40",
+   "reviewed_by": "claude 2026-09-28",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "Damaging a summon, puppet, clone, or spirit vessel"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.counter_palm_reaction_expend_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.counter_palm_reaction_expend_focus",
+   "kind": "talent",
+   "name": "Counter Palm",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 68,
+    "end_line": 68,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "4befc8650499cb6d6738d78a47f18656dff89c84f5e8af48c10c053be2d82ceb"
+   },
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature within reach misses you with a melee attack",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "unarmed",
+     "count": 1,
+     "strike_with": "unarmed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68",
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68"
+      },
+      {
+       "type": "iron_form_on_hit",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68"
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "4befc8650499cb6d6738d78a47f18656dff89c84f5e8af48c10c053be2d82ceb",
+   "reviewed_by": "Codex 2026-09-29; RIDERRET17 2026-12-10: iron_bell_on_hit retyped to the Bell-Ringing Body Shot on_event declaration (cause counter_palm)"
   }
+ }
 }

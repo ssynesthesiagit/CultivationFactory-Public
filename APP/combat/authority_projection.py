@@ -8,14 +8,15 @@ never from feature IDs submitted in the accompanying statistics/equipment
 sheet. A portable exported character still compiles through the ordinary
 compiler.
 
-The bridge reads the printed prerequisite gate (non_sphere_authority/
+The bridge reads the printed prerequisite gate (non_aspect_authority/
 prerequisites.py) against the character sheet's own Aspects and the choice
 written at acquisition (combat/rules/acquisition_choices.json), so a project
 row alone cannot certify an ability the character could not have acquired.
 """
 from copy import deepcopy
 
-from non_sphere_authority.prerequisites import met as prerequisite_met
+from non_aspect_authority.prerequisites import met as prerequisite_met
+import path_keys
 
 
 def project_sheet(authority, project_id, sheet):
@@ -27,7 +28,7 @@ def project_sheet(authority, project_id, sheet):
                            'Resolve the character’s Path, Method and access requirements before starting combat.',
                            details={'blockers': state.get('readiness', {}).get('blockers') or []})
     out = deepcopy(sheet)
-    spheres = (out.get('spheres_and_talents') or {}).get('sphere_record_ids') or []
+    aspects = (out.get('aspects_and_talents') or {}).get('aspect_record_ids') or []
     active = [row for row in state['paths'] if row['status'] == 'ACTIVE']
     paths, subpaths, ids, source_cls = [], [], [], {}
     choices_by_parent = {}
@@ -37,7 +38,7 @@ def project_sheet(authority, project_id, sheet):
                       'acquisition_choices': deepcopy(row.get('acquisition_choices') or {}),
                       'subpath_or_tradition_id': row.get('subpath_or_tradition_id'),
                       'subpath_or_tradition_acquisition_provenance': deepcopy(row.get('subpath_or_tradition_acquisition_provenance') or {}),
-                      'key_ability': out.get('identity', {}).get('key_ability', 'INT')})
+                      'key_ability': path_keys.sheet_key(out, path_id)})
         profile = authority.project_locked_path_catalog_record(path_id)
         stage = profile['compatibility']['factory']['stage2_authority']
         for cl, grant in stage['progression_by_cl'].items():
@@ -50,7 +51,7 @@ def project_sheet(authority, project_id, sheet):
             record = authority.project_locked_subpath_catalog_record(selection)
             if record['owning_path_id'] != path_id:
                 raise FoundryError('COMBAT_PATH_OWNER_INVALID', 'The Subpath belongs to another Path.')
-            if not prerequisite_met(spheres, selection):
+            if not prerequisite_met(aspects, selection):
                 raise FoundryError('COMBAT_SUBPATH_PREREQUISITE_UNMET',
                                    'The character does not meet this Subpath’s printed Aspect prerequisite.',
                                    details={'subpath_id': selection})

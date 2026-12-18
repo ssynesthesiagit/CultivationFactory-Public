@@ -1,7 +1,7 @@
 """Lane MGR-T14-ling-base-sword-in-hand-1: the printed clauses of SWORD_BASE_SWORD_IN_HAND.
 
 "Sword in Hand - Sword Intent Strike" (APP/authority/typed_mechanics/rules_text.json,
-decoded-rules SHA256 460218ed9f085424dae1cc1920595480cf843f59d2da3d1d1b43b9e03b4819f1):
+decoded-rules SHA256 a0a89e8d397d3e14ce7d251e82e929df8700ce910f75ea75f5050d6460dd030e):
 
     Action Type: Action
     Timing Detail: Special Attack
@@ -37,7 +37,7 @@ from combat import typed_executor as te
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.h1_support import ROOT, sheet  # noqa: F401  (documents where the authority under test is read from)
+from tests.h1_support import ROOT, mechanics, sheet  # noqa: F401  (documents where the authority under test is read from)
 from tests.hunt12_support import FOE
 from tests.hunt12_support import ME as SERVICE_ME
 from tests.hunt12_support import candidate, fight, hit_dice, reload, send
@@ -45,7 +45,7 @@ from tests.hunt12_support import candidate, fight, hit_dice, reload, send
 MID = "SWORD_BASE_SWORD_IN_HAND"
 INTENT = "Sword Intent"
 JIAN = "tianxia.mortal.weapon.jian"
-SWORD_SPHERE = "tianxia.sphere.sword"
+SWORD_ASPECT = "tianxia.aspect.sword"
 SWORD_KIT = {"starting_kit": {"items": [{"item_id": JIAN, "name": "Jian", "quantity": 1}]}}
 ME = "actor:factory.mgrt14.sih"
 STRIKE = "Sword in Hand"
@@ -165,7 +165,7 @@ def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_u
     assert damage_rolls[1].modifier == 0
     assert engine.state.actors[FOE].current_hp == hp_before - sum(amounts)
 
-    from tests.test_lock2_persistence import act
+    from tests.lock2_support import act
 
     assert act(table, mid, "end")["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
@@ -240,8 +240,8 @@ def test_sword_in_hand_chooses_the_damage_type_that_lands():
 def test_sword_in_hand_is_absent_for_a_fighter_that_does_not_own_the_row(tmp_path):
     """A typed row is inert for a character that does not own it.
 
-    Sword in Hand is one of the Sword sphere's automatic base abilities, so the control is a fighter that owns no
-    Sword sphere at all: the build must offer it no Sword in Hand attack, and nothing may mark it with Sword Intent.
+    Sword in Hand is one of the Sword aspect's automatic base abilities, so the control is a fighter that owns no
+    Sword aspect at all: the build must offer it no Sword in Hand attack, and nothing may mark it with Sword Intent.
     """
     combat, table, mid = fight(tmp_path, [], cl=18, dc=100, kit=SWORD_KIT)
     engine = combat._load_session(mid).engine
@@ -277,9 +277,7 @@ def test_sword_intent_is_marked_by_the_striker_and_belongs_to_them(tmp_path, mon
 # ------------------------------------------------------------------ the printed record itself
 def test_sword_in_hand_records_no_gm_work_and_full_coverage():
     """"A printed line the table cannot resolve is KEPT as a GM rider." None is: the row is FULL."""
-    from tests import test_riders_c4 as C4
-
-    mechanic = C4.mech(MID)
+    mechanic = mechanics()[MID]
     assert mechanic["riders"] == [], f"{MID} still records GM rider lines"
     assert mechanic["coverage"] == "FULL"
     assert te.bears_mark  # the mark reader the printed Sword Intent clause is resolved through

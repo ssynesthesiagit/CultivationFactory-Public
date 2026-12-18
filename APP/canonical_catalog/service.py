@@ -9,13 +9,13 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
 from app.core import FoundryError, sha256_json
-from sphere_component_authority import build_sphere_automatic_component_authority
+from aspect_component_authority import build_aspect_automatic_component_authority
 
 
 CANONICAL_STATUS = "CAT3_P1R_CANONICAL_CATALOG_SOURCE_READY_FOR_INDEPENDENT_REVIEW"
 AUTHORITY_RELATIVE_PATH = Path("catalog_authority") / "cat3" / "generated" / "catalog_authority.v1.json"
 EXPECTED_SCHEMA = "Tianxia.CAT3.CanonicalCatalogAuthority.v1"
-EXPECTED_SPHERES = 85
+EXPECTED_ASPECTS = 85
 REALM_ENTRY_CL = {"Mortal": 1, "Foundation": 5, "Core Formation": 10, "Nascent Soul": 15, "Immortal": 20}
 _INITIAL_CREATION_AUTHORITY = object()
 _ACCEPTED_EVIDENCE_ROUTES = {"initial_character_finalization", "post_creation_acquisition"}
@@ -39,7 +39,7 @@ def _authored_insights() -> list:
     except ValueError as exc:
         raise FoundryError(
             "CANONICAL_BODY_REFINING_PIN_STALE",
-            "The Body Refining version authority does not verify against its pinned hash or source. Rebuild it with tools/build_body_refining_variants_authority.py and update the pin in factory_authoring/body_refining_variants.py.",
+            "The Body Refining version authority does not verify against its pinned hash or source. Update the pin in factory_authoring/body_refining_variants.py to the checked-in authority.",
             details={"cause": str(exc), "authority": "authority/Tianxia_Body_Refining_Variants_R1.json"},
             status_code=500,
         ) from exc
@@ -86,8 +86,8 @@ def _structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[
     """
     if predicate.get("kind") != "structural_authority" or predicate.get("scope") != "acquisition":
         return None
-    sphere = talent.get("owning_canonical_sphere_id")
-    if not isinstance(sphere, str) or not sphere.startswith("tianxia.sphere."):
+    aspect = talent.get("owning_canonical_aspect_id")
+    if not isinstance(aspect, str) or not aspect.startswith("tianxia.aspect."):
         return None
     if not predicate.get("clause_id") or not predicate.get("alternative_id") or not predicate.get("source_provenance"):
         return None
@@ -97,7 +97,7 @@ def _structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[
         if other.get("kind") != "realm" or realm not in REALM_ENTRY_CL:
             continue
         phrase = f"{realm} Realm"
-        target = "tianxia.structural." + sphere.removeprefix("tianxia.sphere.") + "." + _normalize_name(phrase).replace(" ", "_")
+        target = "tianxia.structural." + aspect.removeprefix("tianxia.aspect.") + "." + _normalize_name(phrase).replace(" ", "_")
         if (predicate.get("target_id") == target and predicate.get("display_name") == phrase
                 and predicate.get("raw_text") == phrase and other.get("raw_text") == phrase
                 and all(other.get(key) == predicate.get(key) for key in
@@ -360,7 +360,7 @@ def _base_ability_row(row: dict[str, Any]) -> dict[str, Any]:
     source_matrix = result.get("source_matrix")
     if isinstance(source_matrix, dict):
         source_matrix.pop("implementation_path", None)
-    result["owning_canonical_sphere_id"] = row.get("mapped_canonical_sphere_id")
+    result["owning_canonical_aspect_id"] = row.get("mapped_canonical_aspect_id")
     result["base_ability_id"] = row.get("runtime_component_id") or row.get("candidate_record_id")
     result["source_row_id"] = row.get("source_row_id") or row.get("candidate_record_id")
     result["source_reference"] = deepcopy(row.get("source_provenance") or {})
@@ -413,16 +413,16 @@ class CanonicalCatalogAuthorityService:
                 details={"declared": document.get("schema"), "required": EXPECTED_SCHEMA}, status_code=503,
             )
         counts = document.get("counts") or {}
-        spheres = document.get("spheres") or []
+        aspects = document.get("aspects") or []
         talents = document.get("talents") or []
         memberships = document.get("memberships") or []
         insights = document.get("insights") or []
-        sphere_base_ability_authority = document.get("sphere_base_ability_authority") or []
-        if len(spheres) != EXPECTED_SPHERES or counts.get("canonical_spheres") != EXPECTED_SPHERES:
+        aspect_base_ability_authority = document.get("aspect_base_ability_authority") or []
+        if len(aspects) != EXPECTED_ASPECTS or counts.get("canonical_aspects") != EXPECTED_ASPECTS:
             raise FoundryError(
-                "CANONICAL_SPHERE_IDENTITY_INVALID",
+                "CANONICAL_ASPECT_IDENTITY_INVALID",
                 "CAT3 authority must contain exactly 85 canonical Aspects.",
-                details={"records": len(spheres), "sealed_count": counts.get("canonical_spheres")}, status_code=503,
+                details={"records": len(aspects), "sealed_count": counts.get("canonical_aspects")}, status_code=503,
             )
         body = {key: value for key, value in document.items() if key != "registry_commitment_sha256"}
         actual_registry = hashlib.sha256(_canonical_bytes(body)).hexdigest()
@@ -433,9 +433,9 @@ class CanonicalCatalogAuthorityService:
                 details={"expected": document.get("registry_commitment_sha256"), "actual": actual_registry}, status_code=503,
             )
         committed_groups = (
-            spheres, talents, document.get("sphere_aliases_and_noncanonical_labels") or [],
+            aspects, talents, document.get("aspect_aliases_and_noncanonical_labels") or [],
             document.get("automatic_base_abilities") or [], document.get("automatic_base_ability_aliases") or [],
-            sphere_base_ability_authority, insights,
+            aspect_base_ability_authority, insights,
             document.get("background_only_routes") or [], document.get("quarantined_decision_packets") or [],
             document.get("legacy_non_talent_findings") or [],
         )
@@ -445,10 +445,10 @@ class CanonicalCatalogAuthorityService:
                     raise FoundryError(
                         "CANONICAL_RECORD_COMMITMENT_INVALID",
                         "A compiled CAT3 record commitment does not verify.",
-                        details={"record_id": row.get("canonical_talent_id") or row.get("canonical_sphere_id") or row.get("candidate_record_id") or row.get("record_id") or row.get("legacy_id")},
+                        details={"record_id": row.get("canonical_talent_id") or row.get("canonical_aspect_id") or row.get("candidate_record_id") or row.get("record_id") or row.get("legacy_id")},
                         status_code=503,
                     )
-        sphere_by_id = {row["canonical_sphere_id"]: row for row in spheres}
+        aspect_by_id = {row["canonical_aspect_id"]: row for row in aspects}
         talent_by_id = {row["canonical_talent_id"]: row for row in talents}
         insight_by_id = {row["canonical_insight_id"]: row for row in insights if row.get("canonical_insight_id")}
         if len(insight_by_id) != len(insights):
@@ -456,39 +456,38 @@ class CanonicalCatalogAuthorityService:
         selectable_insights = [row for row in insights if row.get("selectable") is True]
         source_occurrence_count = sum(len(row.get("source_occurrences") or []) for row in insights)
         if (
-            len(insights) != 547
-            or len(selectable_insights) != 542
-            or source_occurrence_count != 550
-            or counts.get("canonical_insights") != len(insights)
+            counts.get("canonical_insights") != len(insights)
             or counts.get("selectable_insights") != len(selectable_insights)
+            or counts.get("insight_source_occurrences") != source_occurrence_count
+            or counts.get("insight_unique_source_catalog_ids") != len(insight_by_id)
         ):
             raise FoundryError(
                 "CANONICAL_INSIGHT_AUTHORITY_INVALID",
-                "CAT3 R2 Insight authority counts do not match the accepted reconciliation.",
+                "CAT3 Insight authority counts do not match the compiled registry counts.",
                 details={"records": len(insights), "selectable": len(selectable_insights), "source_occurrences": source_occurrence_count}, status_code=503,
             )
-        if len(sphere_by_id) != len(spheres) or len(talent_by_id) != len(talents):
+        if len(aspect_by_id) != len(aspects) or len(talent_by_id) != len(talents):
             raise FoundryError("CANONICAL_CATALOG_DUPLICATE_ID", "Compiled CAT3 authority contains duplicate canonical IDs.", status_code=503)
-        by_sphere: dict[str, list[str]] = {sphere_id: [] for sphere_id in sphere_by_id}
+        by_aspect: dict[str, list[str]] = {aspect_id: [] for aspect_id in aspect_by_id}
         seen_memberships: set[str] = set()
         for edge in memberships:
-            sphere_id = edge.get("canonical_sphere_id")
+            aspect_id = edge.get("canonical_aspect_id")
             talent_id = edge.get("canonical_talent_id")
-            if sphere_id not in sphere_by_id or talent_id not in talent_by_id or talent_id in seen_memberships:
+            if aspect_id not in aspect_by_id or talent_id not in talent_by_id or talent_id in seen_memberships:
                 raise FoundryError("CANONICAL_MEMBERSHIP_INVALID", "Every canonical Talent must have one exact valid membership.", details=edge, status_code=503)
-            if talent_by_id[talent_id]["owning_canonical_sphere_id"] != sphere_id:
+            if talent_by_id[talent_id]["owning_canonical_aspect_id"] != aspect_id:
                 raise FoundryError("CANONICAL_MEMBERSHIP_DISAGREES", "Talent ownership and membership edge disagree.", details=edge, status_code=503)
-            by_sphere[sphere_id].append(talent_id)
+            by_aspect[aspect_id].append(talent_id)
             seen_memberships.add(talent_id)
         if seen_memberships != set(talent_by_id):
             raise FoundryError("CANONICAL_TALENT_ORPHANED", "Every canonical Talent must have one membership edge.", status_code=503)
-        alias_to_id = {_normalize_name(row["display_name"]): row["canonical_sphere_id"] for row in spheres}
-        for row in document.get("sphere_aliases_and_noncanonical_labels") or []:
-            if row.get("canonical_sphere_id"):
-                alias_to_id[_normalize_name(row["label"])] = row["canonical_sphere_id"]
-        for row in spheres:
+        alias_to_id = {_normalize_name(row["display_name"]): row["canonical_aspect_id"] for row in aspects}
+        for row in document.get("aspect_aliases_and_noncanonical_labels") or []:
+            if row.get("canonical_aspect_id"):
+                alias_to_id[_normalize_name(row["label"])] = row["canonical_aspect_id"]
+        for row in aspects:
             for alias in row.get("aliases") or []:
-                alias_to_id[_normalize_name(alias)] = row["canonical_sphere_id"]
+                alias_to_id[_normalize_name(alias)] = row["canonical_aspect_id"]
         migration_to_id = {
             row["legacy_id"]: row["canonical_id"]
             for row in document.get("stable_id_migrations") or []
@@ -511,56 +510,56 @@ class CanonicalCatalogAuthorityService:
                 legacy_non_talent_by_id.setdefault(talent_id, {
                     "record_id": talent_id,
                     "display_name": row.get("display_name"),
-                    "legacy_source_sphere_name": row.get("owning_canonical_sphere_name"),
+                    "legacy_source_aspect_name": row.get("owning_canonical_aspect_name"),
                     "finding": "stat_block_component_of_parent_talent",
                     "parent_talent_display_name": parent_name,
                     "source_citation": deepcopy(row.get("source_provenance")),
                 })
                 talent_by_id.pop(talent_id, None)
-                sphere_id = row.get("owning_canonical_sphere_id")
-                if sphere_id in by_sphere:
-                    by_sphere[sphere_id] = [value for value in by_sphere[sphere_id] if value != talent_id]
+                aspect_id = row.get("owning_canonical_aspect_id")
+                if aspect_id in by_aspect:
+                    by_aspect[aspect_id] = [value for value in by_aspect[aspect_id] if value != talent_id]
             talents = [row for row in talents if row["canonical_talent_id"] not in moved]
             counts = dict(counts)
             for key in ("canonical_talents", "ordinary_talents", "memberships"):
                 if isinstance(counts.get(key), int):
                     counts[key] = counts[key] - len(moved)
-        base_by_sphere: dict[str, list[dict[str, Any]]] = {sphere_id: [] for sphere_id in sphere_by_id}
+        base_by_aspect: dict[str, list[dict[str, Any]]] = {aspect_id: [] for aspect_id in aspect_by_id}
         base_source_rows_by_component: dict[str, list[dict[str, Any]]] = {}
         seen_components: set[str] = set()
         for row in document.get("automatic_base_abilities") or []:
-            sphere_id = row.get("mapped_canonical_sphere_id")
+            aspect_id = row.get("mapped_canonical_aspect_id")
             projected = _base_ability_row(row)
             component_id = projected.get("base_ability_id")
             base_source_rows_by_component.setdefault(str(component_id), []).append(projected)
-            if sphere_id in base_by_sphere and component_id not in seen_components:
-                base_by_sphere[sphere_id].append(projected)
+            if aspect_id in base_by_aspect and component_id not in seen_components:
+                base_by_aspect[aspect_id].append(projected)
                 seen_components.add(str(component_id))
-        base_package_by_sphere: dict[str, list[dict[str, Any]]] = {sphere_id: [] for sphere_id in sphere_by_id}
+        base_package_by_aspect: dict[str, list[dict[str, Any]]] = {aspect_id: [] for aspect_id in aspect_by_id}
         base_package_source_rows_by_component: dict[str, list[dict[str, Any]]] = {}
         seen_package_components: set[str] = set()
-        for row in sphere_base_ability_authority:
-            sphere_id = row.get("mapped_canonical_sphere_id")
+        for row in aspect_base_ability_authority:
+            aspect_id = row.get("mapped_canonical_aspect_id")
             projected = _base_ability_row(row)
             component_id = str(projected.get("base_ability_id"))
             base_package_source_rows_by_component.setdefault(component_id, []).append(projected)
-            if sphere_id in base_package_by_sphere and component_id not in seen_package_components:
-                base_package_by_sphere[sphere_id].append(projected)
+            if aspect_id in base_package_by_aspect and component_id not in seen_package_components:
+                base_package_by_aspect[aspect_id].append(projected)
                 seen_package_components.add(component_id)
-        if len(base_package_by_sphere) != EXPECTED_SPHERES or any(not rows for rows in base_package_by_sphere.values()):
+        if len(base_package_by_aspect) != EXPECTED_ASPECTS or any(not rows for rows in base_package_by_aspect.values()):
             raise FoundryError(
-                "CANONICAL_SPHERE_BASE_PACKAGE_INVALID",
+                "CANONICAL_ASPECT_BASE_PACKAGE_INVALID",
                 "Every canonical Aspect must expose a non-empty source-bound automatic base package.",
-                details={"empty_sphere_ids": sorted(sphere_id for sphere_id, rows in base_package_by_sphere.items() if not rows)}, status_code=503,
+                details={"empty_aspect_ids": sorted(aspect_id for aspect_id, rows in base_package_by_aspect.items() if not rows)}, status_code=503,
             )
         loaded = {
             "document": document, "source": document.get("source_authority") or {}, "counts": counts,
-            "spheres": spheres, "talents": talents, "sphere_by_id": sphere_by_id,
-            "talent_by_id": talent_by_id, "by_sphere": by_sphere, "alias_to_id": alias_to_id,
+            "aspects": aspects, "talents": talents, "aspect_by_id": aspect_by_id,
+            "talent_by_id": talent_by_id, "by_aspect": by_aspect, "alias_to_id": alias_to_id,
             "migration_to_id": migration_to_id, "legacy_non_talent_by_id": legacy_non_talent_by_id,
             "insights": insights, "insight_by_id": insight_by_id,
-            "base_by_sphere": base_by_sphere, "base_source_rows_by_component": base_source_rows_by_component,
-            "base_package_by_sphere": base_package_by_sphere,
+            "base_by_aspect": base_by_aspect, "base_source_rows_by_component": base_source_rows_by_component,
+            "base_package_by_aspect": base_package_by_aspect,
             "base_package_source_rows_by_component": base_package_source_rows_by_component,
         }
         self._GLOBAL_DATA_CACHE[cache_key] = loaded
@@ -571,21 +570,21 @@ class CanonicalCatalogAuthorityService:
         try:
             data = self._load()
         except FoundryError as exc:
-            return {"ready": False, "status": "CANONICAL_CATALOG_AUTHORITY_BLOCKED", "error": exc.to_dict()["error"], "canonical_sphere_count": 0, "canonical_talent_count": 0}
+            return {"ready": False, "status": "CANONICAL_CATALOG_AUTHORITY_BLOCKED", "error": exc.to_dict()["error"], "canonical_aspect_count": 0, "canonical_talent_count": 0}
         counts = data["counts"]
         return {
             "schema": "TianxiaFactory.CanonicalCatalogAuthorityStatus.v1", "ready": True,
             "status": CANONICAL_STATUS, "compiler_version": data["document"]["compiler_version"],
-            "source_corpus_sha256": data["source"]["archive_sha256"], "compendium_sha256": data["source"]["compendium_sha256"],
-            "canonical_sphere_count": counts["canonical_spheres"], "canonical_talent_count": counts["canonical_talents"],
+            "bible_pin": data["source"].get("source_pack") or "", "bible_stamp": data["source"].get("source_version") or "",
+            "canonical_aspect_count": counts["canonical_aspects"], "canonical_talent_count": counts["canonical_talents"],
             "canonical_membership_count": counts["memberships"], "ordinary_talent_count": counts["ordinary_talents"],
             "restricted_or_secret_talent_count": counts["restricted_or_secret_talents"],
             "background_only_route_count": counts["background_only_routes"], "quarantined_count": counts["quarantined_records"],
             "automatic_base_ability_source_row_count": counts["automatic_base_ability_records"],
             "automatic_base_ability_unique_count": counts["automatic_base_ability_unique_components"],
-            "resolved_sphere_base_ability_source_component_count": counts.get("resolved_sphere_base_ability_source_components", 0),
-            "resolved_sphere_base_ability_unique_count": counts.get("resolved_sphere_base_ability_unique_components", 0),
-            "resolved_sphere_base_ability_sphere_count": counts.get("resolved_sphere_base_ability_spheres", 0),
+            "resolved_aspect_base_ability_source_component_count": counts.get("resolved_aspect_base_ability_source_components", 0),
+            "resolved_aspect_base_ability_unique_count": counts.get("resolved_aspect_base_ability_unique_components", 0),
+            "resolved_aspect_base_ability_aspect_count": counts.get("resolved_aspect_base_ability_aspects", 0),
             "canonical_insight_count": counts.get("canonical_insights", len(data["insights"])),
             "selectable_insight_count": counts.get("selectable_insights", sum(row.get("selectable") is True for row in data["insights"])),
             "insight_source_occurrence_count": counts.get("insight_source_occurrences", sum(len(row.get("source_occurrences") or []) for row in data["insights"])),
@@ -596,16 +595,16 @@ class CanonicalCatalogAuthorityService:
             "raw_catalog_preserved": True, "owner_projection_ready": True,
         }
 
-    def resolve_sphere_id(self, value: str) -> str | None:
+    def resolve_aspect_id(self, value: str) -> str | None:
         if not isinstance(value, str) or not value.strip():
             return None
         data = self._load()
-        return value if value in data["sphere_by_id"] else data["alias_to_id"].get(_normalize_name(value))
+        return value if value in data["aspect_by_id"] else data["alias_to_id"].get(_normalize_name(value))
 
-    def sphere_display_names(self, sphere_ids: Iterable[str]) -> dict[str, str]:
+    def aspect_display_names(self, aspect_ids: Iterable[str]) -> dict[str, str]:
         """Read current display labels for canonical Aspect ids, without building cards."""
-        sphere_by_id = self._load()["sphere_by_id"]
-        return {sphere_id: sphere_by_id[sphere_id]["display_name"] for sphere_id in sphere_ids if sphere_id in sphere_by_id}
+        aspect_by_id = self._load()["aspect_by_id"]
+        return {aspect_id: aspect_by_id[aspect_id]["display_name"] for aspect_id in aspect_ids if aspect_id in aspect_by_id}
 
     def resolve_talent_id(self, value: str) -> str | None:
         data = self._load()
@@ -614,18 +613,18 @@ class CanonicalCatalogAuthorityService:
         migrated = data["migration_to_id"].get(value)
         return migrated if migrated in data["talent_by_id"] else None
 
-    def _sphere_row(self, row: dict[str, Any], *, include_full: bool = False) -> dict[str, Any]:
+    def _aspect_row(self, row: dict[str, Any], *, include_full: bool = False) -> dict[str, Any]:
         data = self._load()
         result = deepcopy(row)
-        legacy_package = deepcopy(data["base_by_sphere"].get(row["canonical_sphere_id"], []))
-        resolved_package = deepcopy(data["base_package_by_sphere"].get(row["canonical_sphere_id"], []))
+        legacy_package = deepcopy(data["base_by_aspect"].get(row["canonical_aspect_id"], []))
+        resolved_package = deepcopy(data["base_package_by_aspect"].get(row["canonical_aspect_id"], []))
         # The historical field remains the compact P1A compatibility surface;
         # the resolved package is the source-bound owner-facing authority for
-        # all 85 Aspects.  ``get_sphere`` promotes it into the main field.
+        # all 85 Aspects.  ``get_aspect`` promotes it into the main field.
         result["automatic_base_abilities"] = resolved_package if include_full else legacy_package
         result["resolved_automatic_base_abilities"] = resolved_package
-        result["automatic_component_authority"] = build_sphere_automatic_component_authority(
-            row["canonical_sphere_id"],
+        result["automatic_component_authority"] = build_aspect_automatic_component_authority(
+            row["canonical_aspect_id"],
             resolved_package,
             source_identity={
                 "source_path": row["source_provenance"].get("source_path"),
@@ -640,7 +639,7 @@ class CanonicalCatalogAuthorityService:
         result["short_description"] = _first_line(row.get("full_description") or "")
         result["source_reference"] = deepcopy(row["source_provenance"])
         result["source_pack"] = row["source_provenance"]["source_pack"]
-        result["stable_id"] = row["canonical_sphere_id"]
+        result["stable_id"] = row["canonical_aspect_id"]
         result["creator_disposition"] = "selectable_with_prerequisites"
         result["prerequisite_summary"] = "Available when the character satisfies exact canonical build prerequisites."
         if not include_full:
@@ -661,28 +660,28 @@ class CanonicalCatalogAuthorityService:
         result["unresolved_reason"] = row.get("unresolved_reason")
         return result
 
-    def list_spheres(self, *, q: str | None = None, include_full: bool = False) -> dict[str, Any]:
+    def list_aspects(self, *, q: str | None = None, include_full: bool = False) -> dict[str, Any]:
         data = self._load()
         query = _normalize_name(q or "")
         rows = [
-            self._sphere_row(row, include_full=include_full) for row in data["spheres"]
+            self._aspect_row(row, include_full=include_full) for row in data["aspects"]
             if not query or query in _normalize_name(row["display_name"]) or any(query in _normalize_name(alias) for alias in row.get("aliases") or [])
         ]
-        return {"schema": "TianxiaFactory.CanonicalSphereCollection.v1", "projection": "canonical_owner_facing", "count": len(rows), "records": rows}
+        return {"schema": "TianxiaFactory.CanonicalAspectCollection.v1", "projection": "canonical_owner_facing", "count": len(rows), "records": rows}
 
-    def list_talents(self, *, sphere_id: str | None = None, q: str | None = None) -> dict[str, Any]:
+    def list_talents(self, *, aspect_id: str | None = None, q: str | None = None) -> dict[str, Any]:
         data = self._load()
-        resolved = self.resolve_sphere_id(sphere_id) if sphere_id else None
-        if sphere_id and not resolved:
-            raise FoundryError("CANONICAL_SPHERE_NOT_FOUND", "That Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": sphere_id}, status_code=404)
-        ids = data["by_sphere"].get(resolved, []) if resolved else list(data["talent_by_id"])
+        resolved = self.resolve_aspect_id(aspect_id) if aspect_id else None
+        if aspect_id and not resolved:
+            raise FoundryError("CANONICAL_ASPECT_NOT_FOUND", "That Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": aspect_id}, status_code=404)
+        ids = data["by_aspect"].get(resolved, []) if resolved else list(data["talent_by_id"])
         query = _normalize_name(q or "")
         rows = [
             self._talent_row(data["talent_by_id"][talent_id]) for talent_id in ids
             if not query or query in _normalize_name(data["talent_by_id"][talent_id]["display_name"] + " " + data["talent_by_id"][talent_id]["full_description"])
         ]
-        rows.sort(key=lambda row: (row["owning_canonical_sphere_name"].casefold(), row["minimum_cl"], row["display_name"].casefold(), row["canonical_talent_id"]))
-        return {"schema": "TianxiaFactory.CanonicalTalentCollection.v1", "projection": "canonical_owner_facing", "canonical_sphere_id": resolved, "count": len(rows), "records": rows}
+        rows.sort(key=lambda row: (row["owning_canonical_aspect_name"].casefold(), row["minimum_cl"], row["display_name"].casefold(), row["canonical_talent_id"]))
+        return {"schema": "TianxiaFactory.CanonicalTalentCollection.v1", "projection": "canonical_owner_facing", "canonical_aspect_id": resolved, "count": len(rows), "records": rows}
 
     @staticmethod
     def _insight_row(row: dict[str, Any], *, include_full: bool = False) -> dict[str, Any]:
@@ -734,15 +733,15 @@ class CanonicalCatalogAuthorityService:
             raise FoundryError("CANONICAL_INSIGHT_NOT_FOUND", "That Insight is not in CAT3 canonical authority.", details={"insight_id": insight_id}, status_code=404)
         return self._insight_row(row, include_full=True)
 
-    def get_sphere(self, value: str) -> dict[str, Any]:
+    def get_aspect(self, value: str) -> dict[str, Any]:
         data = self._load()
-        resolved = self.resolve_sphere_id(value)
+        resolved = self.resolve_aspect_id(value)
         if not resolved:
-            raise FoundryError("CANONICAL_SPHERE_NOT_FOUND", "That Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": value}, status_code=404)
-        sphere = self._sphere_row(data["sphere_by_id"][resolved], include_full=True)
-        sphere["talents"] = [self._talent_row(data["talent_by_id"][talent_id]) for talent_id in data["by_sphere"][resolved]]
-        sphere["alias_resolution"] = {"input": value, "canonical_sphere_id": resolved, "canonical_display_name": sphere["display_name"]}
-        return sphere
+            raise FoundryError("CANONICAL_ASPECT_NOT_FOUND", "That Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": value}, status_code=404)
+        aspect = self._aspect_row(data["aspect_by_id"][resolved], include_full=True)
+        aspect["talents"] = [self._talent_row(data["talent_by_id"][talent_id]) for talent_id in data["by_aspect"][resolved]]
+        aspect["alias_resolution"] = {"input": value, "canonical_aspect_id": resolved, "canonical_display_name": aspect["display_name"]}
+        return aspect
 
     def get_talent(self, talent_id: str) -> dict[str, Any]:
         data = self._load()
@@ -763,8 +762,8 @@ class CanonicalCatalogAuthorityService:
     def diagnostics(self) -> dict[str, Any]:
         data = self._load()
         source_rows = [_base_ability_row(row) for row in data["document"]["automatic_base_abilities"]]
-        runtime_records = [deepcopy(row) for rows in data["base_by_sphere"].values() for row in rows]
-        resolved_records = [deepcopy(row) for rows in data["base_package_by_sphere"].values() for row in rows]
+        runtime_records = [deepcopy(row) for rows in data["base_by_aspect"].values() for row in rows]
+        resolved_records = [deepcopy(row) for rows in data["base_package_by_aspect"].values() for row in rows]
         return {
             "schema": "TianxiaFactory.CanonicalCatalogDiagnostics.v1", "status": self.status(),
             "background_only_routes": deepcopy(data["document"]["background_only_routes"]),
@@ -774,10 +773,10 @@ class CanonicalCatalogAuthorityService:
                 "source_rows": source_rows, "records": runtime_records,
                 "aliases": deepcopy(data["document"].get("automatic_base_ability_aliases") or []),
             },
-            "resolved_sphere_base_abilities": {
-                "source_matrix": deepcopy(data["document"].get("sphere_base_ability_authority_matrix") or {}),
-                "source_component_count": len(data["document"].get("sphere_base_ability_authority") or []),
-                "resolved_sphere_count": len(data["base_package_by_sphere"]),
+            "resolved_aspect_base_abilities": {
+                "source_matrix": deepcopy(data["document"].get("aspect_base_ability_authority_matrix") or {}),
+                "source_component_count": len(data["document"].get("aspect_base_ability_authority") or []),
+                "resolved_aspect_count": len(data["base_package_by_aspect"]),
                 "unique_component_count": len(resolved_records),
                 "records": resolved_records,
             },
@@ -790,7 +789,7 @@ class CanonicalCatalogAuthorityService:
             },
             "stable_id_migrations": deepcopy(data["document"]["stable_id_migrations"]),
             "legacy_non_talent_findings": deepcopy(data["document"]["legacy_non_talent_findings"]),
-            "noncanonical_labels": deepcopy(data["document"]["sphere_aliases_and_noncanonical_labels"]),
+            "noncanonical_labels": deepcopy(data["document"]["aspect_aliases_and_noncanonical_labels"]),
         }
 
     @staticmethod
@@ -866,8 +865,8 @@ class CanonicalCatalogAuthorityService:
             required = REALM_ENTRY_CL[str(predicate["value"])]
             passed = context["target_cl"] >= required
             reason = f"Requires {predicate['value']} Realm (CL{required}+)."
-        elif kind in {"owning_sphere", "sphere"}:
-            passed = predicate["target_id"] in context["acquired_sphere_ids"]
+        elif kind in {"owning_aspect", "aspect"}:
+            passed = predicate["target_id"] in context["acquired_aspect_ids"]
             reason = f"Requires the exact {predicate.get('display_name') or predicate['target_id']} Aspect."
         elif kind == "talent":
             passed = predicate["target_id"] in context["selected_talent_ids"]
@@ -973,7 +972,7 @@ class CanonicalCatalogAuthorityService:
         }
 
     def creator_projection(
-        self, *, target_cl: int, acquired_sphere_ids: Iterable[str] = (), background_sphere_ids: Iterable[str] = (),
+        self, *, target_cl: int, acquired_aspect_ids: Iterable[str] = (), background_aspect_ids: Iterable[str] = (),
         free_talent_grants: dict[str, str] | None = None, ordinary_talent_ids: Iterable[str] = (),
         trained_talent_acquisitions: Iterable[Mapping[str, Any]] = (),
         path_ids: Iterable[str] = (),
@@ -990,27 +989,27 @@ class CanonicalCatalogAuthorityService:
         acquired: list[str] = []
         explicit_acquired: set[str] = set()
         background_acquired: set[str] = set()
-        for raw in acquired_sphere_ids:
-            resolved = self.resolve_sphere_id(raw)
+        for raw in acquired_aspect_ids:
+            resolved = self.resolve_aspect_id(raw)
             if not resolved:
-                raise FoundryError("CANONICAL_SPHERE_REFERENCE_INVALID", "A selected Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": raw})
+                raise FoundryError("CANONICAL_ASPECT_REFERENCE_INVALID", "A selected Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": raw})
             if resolved not in acquired:
                 acquired.append(resolved)
             explicit_acquired.add(resolved)
-        for raw in background_sphere_ids:
-            resolved = self.resolve_sphere_id(raw)
+        for raw in background_aspect_ids:
+            resolved = self.resolve_aspect_id(raw)
             if not resolved:
-                raise FoundryError("CANONICAL_SPHERE_REFERENCE_INVALID", "A selected Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": raw})
+                raise FoundryError("CANONICAL_ASPECT_REFERENCE_INVALID", "A selected Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": raw})
             if resolved not in acquired:
                 acquired.append(resolved)
             background_acquired.add(resolved)
         free: dict[str, str] = {}
-        for raw_sphere, raw_talent in (free_talent_grants or {}).items():
-            sphere_id = self.resolve_sphere_id(raw_sphere)
+        for raw_aspect, raw_talent in (free_talent_grants or {}).items():
+            aspect_id = self.resolve_aspect_id(raw_aspect)
             talent_id = self.resolve_talent_id(raw_talent)
-            if not sphere_id or not talent_id:
-                raise FoundryError("FREE_SPHERE_TALENT_INVALID", "A free Aspect Talent grant requires canonical or migrated IDs.", details={"sphere": raw_sphere, "talent": raw_talent})
-            free[sphere_id] = talent_id
+            if not aspect_id or not talent_id:
+                raise FoundryError("FREE_ASPECT_TALENT_INVALID", "A free Aspect Talent grant requires canonical or migrated IDs.", details={"aspect": raw_aspect, "talent": raw_talent})
+            free[aspect_id] = talent_id
         ordinary = [self.resolve_talent_id(value) or value for value in ordinary_talent_ids]
         existing = [self.resolve_talent_id(value) or value for value in existing_talent_ids]
         trained: list[dict[str, Any]] = []
@@ -1052,7 +1051,7 @@ class CanonicalCatalogAuthorityService:
                 or not 1 <= effective_cl <= target_cl
                 or type(slot) is not int
                 or slot < 1
-                or choice_type != "known_sphere_talent"
+                or choice_type != "known_aspect_talent"
                 or not isinstance(channel, str)
                 or not channel
                 or not source_valid
@@ -1126,12 +1125,12 @@ class CanonicalCatalogAuthorityService:
         # sets are acquisitions already in this projection's context.
         automatic_component_ids = {
             row.get("runtime_component_id")
-            for sphere_id in acquired
-            for row in data["base_package_by_sphere"].get(sphere_id, [])
+            for aspect_id in acquired
+            for row in data["base_package_by_aspect"].get(aspect_id, [])
             if isinstance(row.get("runtime_component_id"), str)
         }
         context = {
-            "target_cl": target_cl, "acquired_sphere_ids": set(acquired), "selected_talent_ids": selected_ids,
+            "target_cl": target_cl, "acquired_aspect_ids": set(acquired), "selected_talent_ids": selected_ids,
             "selected_talent_tag_counts": selected_talent_tag_counts,
             "path_ids": set(path_ids), "subpath_or_tradition_ids": set(subpath_or_tradition_ids),
             "method_ids": set(method_ids), "foundation_or_feature_ids": set(foundation_or_feature_ids).union(character_feature_ids),
@@ -1143,7 +1142,7 @@ class CanonicalCatalogAuthorityService:
         dispositions: list[dict[str, Any]] = []
         for raw in data["talents"]:
             talent_id = raw["canonical_talent_id"]
-            sphere_id = raw["owning_canonical_sphere_id"]
+            aspect_id = raw["owning_canonical_aspect_id"]
             evaluation = self._evaluate_talent(raw, context)
             selectable = evaluation["selectable"]
             reason = evaluation["owner_reason"]
@@ -1161,22 +1160,22 @@ class CanonicalCatalogAuthorityService:
                     ),
                     reason,
                 )
-            elif "owning_sphere" in failed_kinds or "sphere" in failed_kinds:
-                disposition = "locked_by_sphere"
+            elif "owning_aspect" in failed_kinds or "aspect" in failed_kinds:
+                disposition = "locked_by_aspect"
             elif "talent" in failed_kinds:
                 disposition = "locked_by_prerequisite_talent"
             route = (
                 "constructed_training"
                 if talent_id in trained_by_id
-                else "free_sphere_talent_grant"
-                if free.get(sphere_id) == talent_id
+                else "free_aspect_talent_grant"
+                if free.get(aspect_id) == talent_id
                 else "ordinary_learned_or_trained"
                 if talent_id in ordinary
                 else "existing"
                 if talent_id in existing
                 else "none"
             )
-            if route == "free_sphere_talent_grant" and not raw["free_sphere_talent_eligible"]:
+            if route == "free_aspect_talent_grant" and not raw["free_aspect_talent_eligible"]:
                 selectable, disposition, reason = False, "not_free_grant_eligible", "This access-provenance Talent cannot fill the Aspect's free ordinary Talent grant."
             provenance = None
             if talent_id in selected_ids and raw["acquisition_provenance_required"]:
@@ -1224,7 +1223,7 @@ class CanonicalCatalogAuthorityService:
                     "evidence_ids": [] if initial_pending else matching_evidence_ids,
                 }
             disposition_row = {
-                "canonical_talent_id": talent_id, "owning_canonical_sphere_id": sphere_id, "display_name": raw["display_name"],
+                "canonical_talent_id": talent_id, "owning_canonical_aspect_id": aspect_id, "display_name": raw["display_name"],
                 "minimum_cl": raw["minimum_cl"], "realm_band": raw["realm_band"], "access_category": raw["access_category"],
                 "acquisition_provenance_required": raw["acquisition_provenance_required"], "disposition": disposition,
                 "owner_reason": reason, "selectable_now": selectable, "selected_acquisition_route": route,
@@ -1239,20 +1238,20 @@ class CanonicalCatalogAuthorityService:
             dispositions.append(disposition_row)
         disposition_by_id = {row["canonical_talent_id"]: row for row in dispositions}
         errors: list[dict[str, Any]] = []
-        for sphere_id in acquired:
-            talent_id = free.get(sphere_id)
+        for aspect_id in acquired:
+            talent_id = free.get(aspect_id)
             if not talent_id:
-                if sphere_id in background_acquired and sphere_id not in explicit_acquired:
+                if aspect_id in background_acquired and aspect_id not in explicit_acquired:
                     # Background route Talents are authenticated separately and
                     # never consume a free ordinary-Talent grant.
                     continue
-                errors.append({"code": "FREE_SPHERE_TALENT_REQUIRED", "sphere_id": sphere_id, "message": "Each acquired Aspect requires one owner-selected free ordinary Talent."})
+                errors.append({"code": "FREE_ASPECT_TALENT_REQUIRED", "aspect_id": aspect_id, "message": "Each acquired Aspect requires one owner-selected free ordinary Talent."})
                 continue
             talent = data["talent_by_id"].get(talent_id)
-            if not talent or talent["owning_canonical_sphere_id"] != sphere_id:
-                errors.append({"code": "FREE_SPHERE_TALENT_WRONG_SPHERE", "sphere_id": sphere_id, "talent_id": talent_id, "message": "The free Talent must belong to the acquired Aspect."})
+            if not talent or talent["owning_canonical_aspect_id"] != aspect_id:
+                errors.append({"code": "FREE_ASPECT_TALENT_WRONG_ASPECT", "aspect_id": aspect_id, "talent_id": talent_id, "message": "The free Talent must belong to the acquired Aspect."})
             elif not disposition_by_id[talent_id]["selectable_now"]:
-                errors.append({"code": "FREE_SPHERE_TALENT_NOT_SELECTABLE", "sphere_id": sphere_id, "talent_id": talent_id, "message": disposition_by_id[talent_id]["owner_reason"]})
+                errors.append({"code": "FREE_ASPECT_TALENT_NOT_SELECTABLE", "aspect_id": aspect_id, "talent_id": talent_id, "message": disposition_by_id[talent_id]["owner_reason"]})
         for talent_id in ordinary:
             if talent_id not in data["talent_by_id"]:
                 errors.append({"code": "ORDINARY_TALENT_NOT_CANONICAL", "talent_id": talent_id, "message": "The ordinary Talent is not canonical."})
@@ -1264,20 +1263,20 @@ class CanonicalCatalogAuthorityService:
             if talent is None:
                 errors.append({"code": "TRAINED_TALENT_NOT_CANONICAL", "talent_id": talent_id, "message": "The constructed Talent is not canonical."})
                 continue
-            owning_sphere = talent["owning_canonical_sphere_id"]
-            if owning_sphere not in acquired:
-                errors.append({"code": "TRAINED_TALENT_SPHERE_NOT_ACQUIRED", "talent_id": talent_id, "owning_sphere_id": owning_sphere, "message": "A constructed Talent requires its owning Aspect to be acquired."})
+            owning_aspect = talent["owning_canonical_aspect_id"]
+            if owning_aspect not in acquired:
+                errors.append({"code": "TRAINED_TALENT_ASPECT_NOT_ACQUIRED", "talent_id": talent_id, "owning_aspect_id": owning_aspect, "message": "A constructed Talent requires its owning Aspect to be acquired."})
             if not disposition_by_id[talent_id]["selectable_now"]:
                 errors.append({"code": "TRAINED_TALENT_NOT_SELECTABLE", "talent_id": talent_id, "message": disposition_by_id[talent_id]["owner_reason"]})
-        automatic = [deepcopy(row) for sphere_id in acquired for row in data["base_package_by_sphere"].get(sphere_id, [])]
+        automatic = [deepcopy(row) for aspect_id in acquired for row in data["base_package_by_aspect"].get(aspect_id, [])]
         accounting = {
             "automatic_base_abilities": automatic, "automatic_base_ability_count": len(automatic),
-            "automatic_base_ability_package": "resolved_source_bound_sphere_packages",
+            "automatic_base_ability_package": "resolved_source_bound_aspect_packages",
             "legacy_automatic_base_ability_source_row_count": len(data["document"].get("automatic_base_abilities") or []),
             "legacy_automatic_base_ability_unique_component_count": len({row.get("runtime_component_id") for row in data["document"].get("automatic_base_abilities") or []}),
             "automatic_base_abilities_counted_as_talent_choices": 0,
-            "free_sphere_talent_grants": [{"sphere_id": sphere_id, "talent_id": talent_id, "ordinary_slot_cost": 0, "training_slot_cost": 0} for sphere_id, talent_id in sorted(free.items())],
-            "free_sphere_talent_grant_count": len(free), "ordinary_talent_ids": ordinary,
+            "free_aspect_talent_grants": [{"aspect_id": aspect_id, "talent_id": talent_id, "ordinary_slot_cost": 0, "training_slot_cost": 0} for aspect_id, talent_id in sorted(free.items())],
+            "free_aspect_talent_grant_count": len(free), "ordinary_talent_ids": ordinary,
             "ordinary_talent_count": len(ordinary), "ordinary_talent_cost_count": len(ordinary),
             "total_distinct_talent_ids": len(set(free.values()).union(ordinary)), "double_count_detected": False,
             "acquisition_provenance": [row["acquisition_provenance"] for row in dispositions if row["acquisition_provenance"]],
@@ -1305,14 +1304,14 @@ class CanonicalCatalogAuthorityService:
         return {
             "schema": "TianxiaFactory.CanonicalCreatorProjection.v1", "ready": not errors,
             "target_cl": target_cl, "target_realm_band": _realm_for_cl(target_cl),
-            "acquired_canonical_sphere_ids": acquired,
-            "sphere_dispositions": [{
-                "canonical_sphere_id": row["canonical_sphere_id"], "display_name": row["display_name"],
-                "disposition": "selected" if row["canonical_sphere_id"] in acquired else "selectable_with_prerequisites",
-                "owner_reason": "Selected for this character." if row["canonical_sphere_id"] in acquired else "Available when exact build prerequisites are satisfied.",
-                "automatic_base_ability_count": len(data["base_package_by_sphere"].get(row["canonical_sphere_id"], [])),
+            "acquired_canonical_aspect_ids": acquired,
+            "aspect_dispositions": [{
+                "canonical_aspect_id": row["canonical_aspect_id"], "display_name": row["display_name"],
+                "disposition": "selected" if row["canonical_aspect_id"] in acquired else "selectable_with_prerequisites",
+                "owner_reason": "Selected for this character." if row["canonical_aspect_id"] in acquired else "Available when exact build prerequisites are satisfied.",
+                "automatic_base_ability_count": len(data["base_package_by_aspect"].get(row["canonical_aspect_id"], [])),
                 "canonical_talent_count": row["talent_count"],
-            } for row in data["spheres"]],
+            } for row in data["aspects"]],
             "talent_dispositions": dispositions, "grant_accounting": accounting,
             "validation_errors": errors, "projection_sha256": sha256_json(projection_basis),
         }
@@ -1334,13 +1333,13 @@ class CanonicalCatalogAuthorityService:
     def _validated_grant_plan(projection: dict[str, Any]) -> dict[str, Any]:
         if not projection["ready"]:
             raise FoundryError("CANONICAL_CREATOR_GRANT_PLAN_INVALID", "The canonical Aspect/Talent grant plan is incomplete or illegal.", details={"errors": projection["validation_errors"]}, status_code=422)
-        selected = {row["talent_id"] for row in projection["grant_accounting"]["free_sphere_talent_grants"]}.union(projection["grant_accounting"]["ordinary_talent_ids"])
+        selected = {row["talent_id"] for row in projection["grant_accounting"]["free_aspect_talent_grants"]}.union(projection["grant_accounting"]["ordinary_talent_ids"])
         selected.update(projection["grant_accounting"].get("trained_talent_ids") or [])
         return {
             "schema": "TianxiaFactory.CanonicalGrantPlan.v1", "ready": True,
             "target_cl": projection["target_cl"], "target_realm_band": projection["target_realm_band"],
-            "acquired_canonical_sphere_ids": deepcopy(projection["acquired_canonical_sphere_ids"]),
-            "selected_sphere_dispositions": [deepcopy(row) for row in projection["sphere_dispositions"] if row["canonical_sphere_id"] in projection["acquired_canonical_sphere_ids"]],
+            "acquired_canonical_aspect_ids": deepcopy(projection["acquired_canonical_aspect_ids"]),
+            "selected_aspect_dispositions": [deepcopy(row) for row in projection["aspect_dispositions"] if row["canonical_aspect_id"] in projection["acquired_canonical_aspect_ids"]],
             "selected_talent_dispositions": [deepcopy(row) for row in projection["talent_dispositions"] if row["canonical_talent_id"] in selected],
             "grant_accounting": deepcopy(projection["grant_accounting"]), "validation_errors": [],
             "projection_sha256": projection["projection_sha256"],
@@ -1354,10 +1353,10 @@ class CanonicalCatalogAuthorityService:
         result = {
             "schema": "TianxiaFactory.CanonicalCharacterGrantProjection.v1", "status": "READY",
             "automatic_base_abilities": deepcopy(accounting["automatic_base_abilities"]),
-            "free_sphere_talent_grants": deepcopy(accounting["free_sphere_talent_grants"]),
+            "free_aspect_talent_grants": deepcopy(accounting["free_aspect_talent_grants"]),
             "ordinary_talent_ids": deepcopy(accounting["ordinary_talent_ids"]),
             "acquisition_provenance": deepcopy(accounting["acquisition_provenance"]),
-            "cost_accounting": {"automatic_base_ability_cost": 0, "free_sphere_talent_grant_cost": 0, "ordinary_talent_cost": accounting["ordinary_talent_cost_count"]},
+            "cost_accounting": {"automatic_base_ability_cost": 0, "free_aspect_talent_grant_cost": 0, "ordinary_talent_cost": accounting["ordinary_talent_cost_count"]},
             "projection_sha256": grant_plan["projection_sha256"],
         }
         if accounting.get("trained_talent_acquisitions"):
@@ -1385,7 +1384,7 @@ def talent_prerequisite_gates() -> dict[str, list[list[list[str]]]]:
     import json as _json
 
     path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
-    walk_checked = {"minimum_cl", "realm", "owning_sphere", "sphere", "path", "acquisition_provenance"}
+    walk_checked = {"minimum_cl", "realm", "owning_aspect", "aspect", "path", "acquisition_provenance"}
     gates: dict[str, list[list[list[str]]]] = {}
     for row in _json.loads(path.read_text(encoding="utf-8")):
         talent_id = row.get("canonical_talent_id")
@@ -1450,41 +1449,41 @@ def structural_talent_gates() -> dict[str, list[list[str]]]:
     return {talent: [sorted(set(targets)) for _clause, targets in sorted(clauses.items())] for talent, clauses in sorted(gates.items())}
 
 
-_TALENT_SPHERE_NAMES: dict[str, str] | None = None
+_TALENT_ASPECT_NAMES: dict[str, str] | None = None
 
 
-def talent_sphere_display_names() -> dict[str, str]:
+def talent_aspect_display_names() -> dict[str, str]:
     """Talent id -> owning Aspect display name, for every canonical Talent.
 
     Covers both id styles (``TAL_AIR_...`` and ``tianxia.talent.sabers...``);
     the older sheet catalogs only know the first.  Display grouping only.
     """
-    global _TALENT_SPHERE_NAMES
-    if _TALENT_SPHERE_NAMES is None:
+    global _TALENT_ASPECT_NAMES
+    if _TALENT_ASPECT_NAMES is None:
         path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
         names: dict[str, str] = {}
         for row in json.loads(path.read_text(encoding="utf-8")):
-            talent_id, sphere = row.get("canonical_talent_id"), row.get("sphere")
-            if isinstance(talent_id, str) and isinstance(sphere, str) and sphere.strip():
-                names[talent_id] = sphere.strip()
-        _TALENT_SPHERE_NAMES = names
-    return _TALENT_SPHERE_NAMES
+            talent_id, aspect = row.get("canonical_talent_id"), row.get("aspect")
+            if isinstance(talent_id, str) and isinstance(aspect, str) and aspect.strip():
+                names[talent_id] = aspect.strip()
+        _TALENT_ASPECT_NAMES = names
+    return _TALENT_ASPECT_NAMES
 
 
-_TALENT_SPHERE_IDS: dict[str, str] | None = None
+_TALENT_ASPECT_IDS: dict[str, str] | None = None
 
 
-def talent_sphere_ids() -> dict[str, str]:
+def talent_aspect_ids() -> dict[str, str]:
     """Talent id -> owning Aspect id, for every canonical Talent (both id styles)."""
-    global _TALENT_SPHERE_IDS
-    if _TALENT_SPHERE_IDS is None:
+    global _TALENT_ASPECT_IDS
+    if _TALENT_ASPECT_IDS is None:
         path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
         owners: dict[str, str] = {}
         for row in json.loads(path.read_text(encoding="utf-8")):
             talent_id = row.get("canonical_talent_id")
             for predicate in row.get("typed_prerequisites") or []:
-                if predicate.get("kind") == "owning_sphere" and isinstance(predicate.get("target_id"), str) and isinstance(talent_id, str):
+                if predicate.get("kind") == "owning_aspect" and isinstance(predicate.get("target_id"), str) and isinstance(talent_id, str):
                     owners[talent_id] = predicate["target_id"]
                     break
-        _TALENT_SPHERE_IDS = owners
-    return _TALENT_SPHERE_IDS
+        _TALENT_ASPECT_IDS = owners
+    return _TALENT_ASPECT_IDS

@@ -3,7 +3,7 @@ from copy import deepcopy
 
 import pytest
 
-from combat.ext.hand_occupancy import occupancy, weapon_allowed, weapon_grips
+from combat.carry import occupancy, weapon_allowed, weapon_grips
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from factory_authoring.starting_kits import item_definition
@@ -113,7 +113,7 @@ def test_sword_and_shield_start_with_the_shield_in_use_and_its_armor_class(tmp_p
     """A one-handed sword leaves a hand for the Shield, so a trained fighter starts with it held, keeps its
     printed +2 Armor Class, and still has it after a table commit and a cold reload. Only a loadout the hands
     cannot hold (a Two-Handed weapon, see below) may stow the Shield."""
-    from combat.ext.shield_wielding import wielding_a_shield
+    from combat.armour import wielding_a_shield
 
     doc = owner([W + "jian", SHIELD])
     doc["proficiencies"] = {"armor": ["Shield"]}
@@ -172,12 +172,12 @@ def test_focus_occupies_only_the_available_offhand_after_reload(tmp_path):
     assert compiled["carrying"]["starting_loadout"]["held_items"] == [focus]
     assert sum(len(row) for row in occupancy(engine, actor).values()) == 2
     assert not any(row.condition_id == "condition:typed.disarmed" for row in actor.conditions.values())
-    from combat.ext import ai_restraint
+    from combat.ai_tactics import _has_own_attack, restraint
     grab = next((a for a in engine.action_catalog.values()
                  if a.owner_id == actor.entity_id and a.source_definition_id.endswith(".improvised.grab")), None)
     assert grab is not None
-    assert ai_restraint._has_own_attack(engine, actor)
-    assert ai_restraint.restraint(engine, actor, type("Candidate", (), {"source_definition_id": grab.source_definition_id})(), grab) is False
+    assert _has_own_attack(engine, actor)
+    assert restraint(engine, actor, type("Candidate", (), {"source_definition_id": grab.source_definition_id})(), grab) is False
 
 
 def test_saved_given_weapon_choice_uses_its_exact_inventory_key(tmp_path):
@@ -250,7 +250,7 @@ def test_unusable_starting_weapon_is_stowed_with_a_table_log(tmp_path):
 
 
 def test_unarmed_equipment_initializer_is_idempotent(tmp_path):
-    from combat.ext.equipment_hands import ready_starting_equipment
+    from combat.carry import ready_starting_equipment
     user, _, _, match, _ = fight(tmp_path, "shield-only-start", saved_bundle=bundle(owner([SHIELD])))
     engine = cold(user, match)
     before = engine.state.model_dump(mode="json")

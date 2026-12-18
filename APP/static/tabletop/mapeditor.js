@@ -126,7 +126,8 @@ function render({fit = false} = {}) {
     ruleTerrain: doc.terrain || [],
     materials: doc.materials || [],
     ground: GROUND,
-    floors: (doc.materials || []).filter(row => row.material.startsWith("floor:")).map(row => ({style: row.material.slice(6), cells: row.cells})),
+    floors: (doc.materials || []).filter(row => row.material.startsWith("floor:")).map(row => ({style: row.material.slice(6), cells: row.cells, from_features: row.from_features})),
+    features: doc.features || [],
   });
   // Named terrain painted on the map, drawn exactly as the fight's own areas will be.
   board.setLight(doc.display?.run_ambient ? editorLightPreview(doc) : null, null, {preview: true});
@@ -210,6 +211,8 @@ function renderStats() {
     ["Walls", doc.walls.length], ["Wall squares", editor.cells.blocked.length], ["Sight-only squares", editor.cells.sight.length],
     ["Team 1 starts", doc.starts.team1.length], ["Team 2 starts", doc.starts.team2.length],
     ["Objects", (doc.objects || []).length], ["Trees", (doc.trees || []).length], ["Bamboo squares", (doc.materials || []).filter(row => row.material === BAMBOO).reduce((n, row) => n + row.cells.length, 0)],
+    // The server's checks when this map was last opened or saved (combat/tabletop.py map_warnings).
+    ...(doc.warnings || []).map(text => ["Check", escapeHtml(text)]),
   ];
   $("#meStats").innerHTML = stats.map(([key, value]) => `<dt>${key}</dt><dd>${value}</dd>`).join("");
   const list = $("#meWallList");
@@ -499,7 +502,7 @@ function paintMaterial(cell, choice = $("#meMaterial").value) {
     if (row.material.startsWith(`${family}:`)) row.cells = row.cells.filter(([x, y]) => !(x === cell[0] && y === cell[1]));
   }
   if (!choice.startsWith("erase:")) {
-    let row = materials.find(entry => entry.material === choice);
+    let row = materials.find(entry => entry.material === choice && !entry.from_features);
     if (!row) { row = {material: choice, cells: []}; materials.push(row); }
     row.cells.push(cell);
   }
@@ -518,7 +521,7 @@ function paint(cell) {
   for (const row of terrain) row.cells = row.cells.filter(([x, y]) => !(x === cell[0] && y === cell[1]));
   if (type !== "ERASE") {
     const look = $("#meTerrainLook").value || undefined;
-    let row = terrain.find(entry => entry.type === type && (entry.look || "") === (look || ""));
+    let row = terrain.find(entry => entry.type === type && (entry.look || "") === (look || "") && !entry.from_features);
     if (!row) { row = {type, ...(look ? {look} : {}), cells: []}; terrain.push(row); }
     row.cells.push(cell);
   }
@@ -600,8 +603,7 @@ function tokenClick(_id) {
   // Handled on pointer up (startPointerDown captures the pointer): a click removes the spot, a drag moves it.
 }
 
-// Start spots are picked up and moved (owner 2026-09-28: "pick up and move the starting spawn points rather than delete
-// and replace"), in the start tools and with Pan.
+// Start spots are picked up and moved, in the start tools and with Pan.
 function startPointerDown(id, event) {
   if (event.button !== 0 || !["pan", "start1", "start2"].includes(editor.tool)) return;
   const [team, index] = id.split(":");
@@ -611,8 +613,7 @@ function startPointerDown(id, event) {
   board.viewport.setPointerCapture(event.pointerId);
 }
 
-// ------------------------------------------------------------------ trees (owner 2026-09-28: "trees as an option both
-// bamboo patches and larger trees").  A tree or great tree is a trunk (1 or 2x2 squares that block movement and sight)
+// ------------------------------------------------------------------ trees: bamboo patches and larger trees.  A tree or great tree is a trunk (1 or 2x2 squares that block movement and sight)
 // under a canopy that is only the look; a bamboo patch is painted "bamboo thicket" terrain (difficult, lightly obscured).
 function treeAt(cell) {
   return (editor.doc.trees || []).findIndex(tree => treeCells(tree).some(([x, y]) => x === cell[0] && y === cell[1]));
@@ -834,6 +835,7 @@ async function open(value) {
 async function save() {
   const doc = {...editor.doc};
   delete doc.cells;
+  delete doc.warnings;
   try {
     const saved = await api("/api/tabletop/maps", {body: {map: doc}});
     delete saved.cells;
@@ -901,7 +903,7 @@ const slider = (id, apply) => $(id).addEventListener("change", event => change(d
 slider("#meOpacity", (doc, value) => { doc.background = {...(doc.background || {}), opacity: value}; });
 slider("#meDetail", (doc, value) => { doc.display = {...(doc.display || {}), detail: value}; });
 slider("#meGrid", (doc, value) => { doc.display = {...(doc.display || {}), grid_opacity: value}; });
-// Blend edges (owner 2026-09-28: "a way to blend the different terrains together"): painted floors feather into each other.
+// Blend edges: painted floors feather into each other.
 slider("#meBlend", (doc, value) => { doc.display = {...(doc.display || {}), blend: value}; });
 
 // A building is selected by an interior square; settings persist in map data,
@@ -997,7 +999,7 @@ const floorGroupOptgroups = (valueFor, labelFor) => FLOOR_ART_GROUPS.map(group =
 $("#meStyle").innerHTML = Object.entries(STYLES).filter(([value]) => !FLOOR_ART_STYLE_KEYS.has(value))
   .map(([value, label]) => `<option value="${value}">${label}</option>`).join("")
   + floorGroupOptgroups(value => value, value => STYLES[value]);
-// The Material brush (owner 2026-09-28: "a map editor mode so i can make maps with the materials and save them").
+// The Material brush.
 function materialOptions() {
   // A dirt road painted as a patch is plain dirt (textures.js paintFloor patch); the road itself is a map background.
   const floors = Object.entries(STYLES).filter(([value]) => !FLOOR_ART_STYLE_KEYS.has(value))

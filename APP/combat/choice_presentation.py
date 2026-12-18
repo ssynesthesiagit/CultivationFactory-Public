@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from contextlib import contextmanager
 from typing import Any
 
 from .footprints import STANDARD_ACTOR_FOOTPRINT
@@ -59,20 +60,23 @@ def capture_space_positions(engine: Any, options: list[str], positions: dict[str
 def map_pick(engine: Any, choice: dict, context: dict) -> dict | None:
     """The main-map point picker for a space choice, or None to keep the list presentation.
 
-    The one general seam for "choose a square on the map": a plug-in answers the read-only
-    ``choice_map_pick`` hook for the choices it owns and the table shows those squares highlighted
+    The one general seam for "choose a square on the map": an engine picker answers read-only
+    for the choices it owns and the table shows those squares highlighted
     on the main map, clicked instead of listed. ``choice`` already carries each option's ``cell``.
     The answer is copied onto the payload as ``choice.map_pick`` with its legal squares, so the
-    client needs no ability knowledge. Nothing here decides legality or the answer: the hook is a
+    client needs no ability knowledge. Nothing here decides legality or the answer: the picker is a
     presentation vote, the option ids it points at are the ones the transport already carries.
 
-    Hooks enrich instructions/footprints for their own choices. Spatial choices
-    use the map even without a hook; multi-selection uses map toggles and a
+    Pickers enrich instructions/footprints for their own choices. Spatial choices
+    use the map even without a picker; multi-selection uses map toggles and a
     confirmation button, retaining the native minimum and maximum.
     """
-    from .ext import query
+    from .gate2_engine import destination_map_pick
+    from .placement_menu import map_pick as placement_map_pick
+    from .paid_relocation import map_pick as teleport_map_pick
 
-    for answer in query("choice_map_pick", engine, dict(choice), dict(context)):
+    args = (engine, dict(choice), dict(context))
+    for answer in (destination_map_pick(*args), placement_map_pick(*args), teleport_map_pick(*args)):
         if isinstance(answer, dict):
             return answer
     return None
@@ -143,3 +147,69 @@ def space_choice(prompt: dict, context: dict, engine: Any) -> dict:
         board.update(width=grid.width, height=grid.height, square_size_ft=getattr(grid, "square_size_ft", 5))
     return {**prompt, "title": prompt["title"] if prompt["title"] == "Reaction" else f"{prompt['reaction']}: choose a space",
             "choice": {**choice, "options": cells, "space_map": board, **({"map_pick": pick} if pick else {})}}
+
+
+# ------------------------------------------------------------------------------------------------ choice prompt context
+# Display-only choice context shared by Needle, Footwork, Thread correction, soul-return consent and rider menus.
+def initiating_actor(engine: Any, subject: Any, action: Any) -> Any:
+    """The creature whose own action this is, read from the action's sealed owner.
+
+    A hook Context carries the creature whose check is being resolved as ``actor``,
+    which on the defending side of an opposed check is *not* the creature whose action
+    asked for the check: the subject's roll rides another creature's action, and the
+    action is the only record of who started it. Naming the subject as the acting
+    creature then reports "the smith used the other creature's action on itself".
+
+    The action's own ``owner_id`` is that provenance. It is used only when it names a
+    creature present in the fight, so an action built at resolution time with no owner
+    (a reaction Context's ephemeral action) still falls back to the subject.
+    """
+    owner_id = str(getattr(action, "owner_id", "") or "")
+    owner = engine.state.actors.get(owner_id) if owner_id else None
+    return owner or subject
+
+
+def action_context(engine: Any, actor: Any, source_id: str, target: Any, *, action: Any = None) -> dict[str, str]:
+    """Identify the actual triggering action, its actor and affected creature.
+
+    Explicit action supports a reaction Context whose action is built at resolution
+    time and absent from the sealed catalog (Drunken Style hit-rider prompts).
+    Strings only; no decision, cost or event changes. Callers with a reaction
+    action must pass that action rather than the outer turn's intent.
+    """
+    action = action if action is not None else engine.action_catalog.get(source_id)
+    return {"source_definition_id": source_id,
+            "action_name": str(action.display_name if action else ""),
+            "action_actor_id": str(actor.entity_id if actor else ""),
+            "affected_id": str(target.entity_id)}
+
+
+def resource_gain_context(engine: Any, source_id: str, affected: Any) -> dict[str, str]:
+    """Display provenance for a gain, including suffixed payment/upkeep sources.
+
+    A gain scoped by its caller keeps that caller's actual action. Otherwise
+    resolve the longest catalog source prefix; never guess from the outer intent.
+    """
+    scoped = getattr(engine, "_resource_gain_context", None)
+    if scoped is not None and scoped[0] == source_id:
+        return {**scoped[1], "affected_id": str(affected.entity_id)}
+    action = max((a for key, a in engine.action_catalog.items()
+                  if source_id == key or source_id.startswith(key + ".")),
+                 key=lambda a: len(a.source_definition_id), default=None)
+    actor = engine.state.actors.get(action.owner_id) if action else None
+    return action_context(engine, actor, action.source_definition_id if action else source_id, affected)
+
+
+@contextmanager
+def resource_gain_scope(ctx: Any, source_id: str):
+    """Keep nested gain provenance local to the actual action; restore on pause."""
+    engine = ctx.engine
+    previous = getattr(engine, "_resource_gain_context", None)
+    engine._resource_gain_context = (source_id, action_context(engine, ctx.actor, ctx.action.source_definition_id, ctx.actor))
+    try:
+        yield
+    finally:
+        if previous is None:
+            del engine._resource_gain_context
+        else:
+            engine._resource_gain_context = previous

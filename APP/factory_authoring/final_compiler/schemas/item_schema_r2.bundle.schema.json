@@ -1,0 +1,2166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item_schema_r2.bundle.schema.json",
+  "title": "Tianxia Item Factory and GM Screen Schema Bundle R2",
+  "description": "Canonical item definitions, character-owned instances, equipment ledgers, treasure sets, and GM Screen projections.",
+  "$defs": {
+    "StatusText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "value",
+        "source_text"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "recorded",
+            "calculated",
+            "grade_default",
+            "formula_defined",
+            "not_applicable",
+            "not_assigned",
+            "not_recorded_source",
+            "unknown_requires_appraisal",
+            "unassigned"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "StatusNumber": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "value",
+        "applies_to",
+        "source_text"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "recorded",
+            "calculated",
+            "grade_default",
+            "formula_defined",
+            "not_applicable",
+            "not_assigned",
+            "not_recorded_source",
+            "unknown_requires_appraisal",
+            "unassigned"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "rank",
+        "dnd_compatibility",
+        "fixed_save_dc",
+        "fixed_attack_bonus",
+        "default_ac",
+        "default_hp"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "Mortal Item",
+            "Spiritual Treasure",
+            "Saint Treasure",
+            "Sovereign Treasure",
+            "Imperial Treasure",
+            "Immortal Artifact"
+          ]
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "dnd_compatibility": {
+          "type": "string"
+        },
+        "fixed_save_dc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixed_attack_bonus": {
+          "type": "integer"
+        },
+        "default_ac": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "default_hp": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Save": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "Strength",
+            "Dexterity",
+            "Constitution",
+            "Intelligence",
+            "Wisdom",
+            "Charisma"
+          ]
+        },
+        "dc_mode": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "item_save_dc_or_source",
+            "none"
+          ]
+        },
+        "fixed_dc": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "success_text": {
+          "type": "string"
+        }
+      }
+    },
+    "Attack": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "melee",
+            "ranged",
+            "item"
+          ]
+        },
+        "bonus_mode": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "item_attack_modifier_or_source",
+            "none"
+          ]
+        },
+        "fixed_bonus": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "Mechanic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "name",
+        "action_type",
+        "timing_text",
+        "trigger_text",
+        "range_text",
+        "target_text",
+        "cost_text",
+        "effect_text",
+        "duration_text",
+        "concentration",
+        "attack",
+        "save",
+        "charge_pool_ref",
+        "visibility"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "action",
+            "bonus_action",
+            "reaction",
+            "procedure",
+            "triggered_effect",
+            "object_interaction",
+            "passive"
+          ]
+        },
+        "timing_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trigger_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "range_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effect_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "concentration": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attack": {
+          "$ref": "#/$defs/Attack"
+        },
+        "save": {
+          "$ref": "#/$defs/Save"
+        },
+        "charge_pool_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "gm_visible",
+            "hidden_until_appraised",
+            "internal_only"
+          ]
+        }
+      }
+    },
+    "ChargePool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pool_id",
+        "name",
+        "maximum",
+        "current_default",
+        "recovery_text",
+        "shared_set_pool"
+      ],
+      "properties": {
+        "pool_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "maximum": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "current_default": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recovery_text": {
+          "type": "string"
+        },
+        "shared_set_pool": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DerivedModifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modifier_id",
+        "stat",
+        "operation",
+        "value",
+        "condition_text",
+        "stacking_rule",
+        "source_mechanic_id"
+      ],
+      "properties": {
+        "modifier_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "stat": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "set",
+            "advantage",
+            "disadvantage",
+            "resistance",
+            "immunity",
+            "other"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "condition_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stacking_rule": {
+          "type": "string"
+        },
+        "source_mechanic_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ItemDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "item_id",
+        "name",
+        "type",
+        "grade",
+        "attunement",
+        "primary_material",
+        "refinement",
+        "mechanics",
+        "aspect_influences",
+        "design_influences",
+        "storage_profile",
+        "item_spirit_defaults",
+        "growth_defaults",
+        "consumable_profile",
+        "set_membership",
+        "durability_defaults",
+        "gm_screen_defaults",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Item_Definition_v1_1"
+        },
+        "record_type": {
+          "const": "item_definition"
+        },
+        "item_id": {
+          "type": "string",
+          "pattern": "^tianxia\\.item\\.[a-z0-9_.]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "subtype",
+            "family",
+            "tags"
+          ],
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "weapon",
+                "armor",
+                "shield",
+                "wondrous",
+                "consumable",
+                "vehicle",
+                "ring",
+                "rod",
+                "formation",
+                "set_component",
+                "other"
+              ]
+            },
+            "subtype": {
+              "type": "string"
+            },
+            "family": {
+              "type": "string"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "grade": {
+          "$ref": "#/$defs/Grade"
+        },
+        "attunement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "slots",
+            "requirements",
+            "source_text"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "slots": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "primary_material": {
+          "$ref": "#/$defs/StatusText"
+        },
+        "refinement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refinement_bonus",
+            "equivalent_bonus",
+            "enhancement_capacity",
+            "occupied_capacity"
+          ],
+          "properties": {
+            "refinement_bonus": {
+              "$ref": "#/$defs/StatusNumber"
+            },
+            "equivalent_bonus": {
+              "$ref": "#/$defs/StatusNumber"
+            },
+            "enhancement_capacity": {
+              "$ref": "#/$defs/StatusNumber"
+            },
+            "occupied_capacity": {
+              "$ref": "#/$defs/StatusNumber"
+            }
+          }
+        },
+        "mechanics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "summary",
+            "passive_properties",
+            "actions",
+            "bonus_actions",
+            "reactions",
+            "procedures",
+            "triggered_effects",
+            "object_interactions",
+            "charge_pools",
+            "derived_modifiers",
+            "source_rules_text"
+          ],
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "passive_properties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "bonus_actions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "reactions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "procedures": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "triggered_effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "object_interactions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Mechanic"
+              }
+            },
+            "charge_pools": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ChargePool"
+              }
+            },
+            "derived_modifiers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DerivedModifier"
+              }
+            },
+            "source_rules_text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "aspect_influences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Air",
+              "Alchemy",
+              "Ash",
+              "Athletics",
+              "Axes",
+              "Barrage",
+              "Beastmastery",
+              "Beauty",
+              "Berserker",
+              "Blacksmith",
+              "Blood",
+              "Brute",
+              "Chains",
+              "Daemonic Cultivation",
+              "Dark",
+              "Death",
+              "Destruction",
+              "Disease",
+              "Dreams",
+              "Drunken Style",
+              "Dual Wielding",
+              "Earth",
+              "Equipment",
+              "Fate",
+              "Fire",
+              "Flowers",
+              "Flowing River",
+              "Force",
+              "Formations",
+              "Glass",
+              "Gravity",
+              "Guardian",
+              "Harvesting Gathering",
+              "The Hidden Eye",
+              "Hunger",
+              "Ice",
+              "Illusion",
+              "Imbuement",
+              "Ink",
+              "Iron Fist",
+              "Jester",
+              "Karma",
+              "Life",
+              "Lightning",
+              "Magma",
+              "Metal",
+              "Monkey Style",
+              "Music",
+              "The Piercing Needle",
+              "Poison",
+              "Pressure Points",
+              "Protection",
+              "Puppetry",
+              "Qiweaving",
+              "Radiance",
+              "Retribution",
+              "Sabers",
+              "Sand",
+              "Scoundrel",
+              "Sect Stewardship",
+              "Shadow",
+              "Shield",
+              "Smoke",
+              "Sniper",
+              "Sound",
+              "Source",
+              "Space",
+              "Spear",
+              "Spirit Companions",
+              "Stars",
+              "Sword",
+              "Talismans",
+              "Thread",
+              "Trap",
+              "Unmaking",
+              "Verdant Growth",
+              "Void",
+              "Warleader",
+              "Water",
+              "Wax",
+              "Weapons",
+              "Weather",
+              "Wrestling",
+              "Yang",
+              "Yin"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "design_influences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "storage_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "capacity_text",
+            "max_weight_lb",
+            "max_volume_cuft",
+            "creature_policy",
+            "contents_default"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "capacity_text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "creature_policy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "contents_default": {
+              "type": "array"
+            },
+            "max_weight_lb": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "max_volume_cuft": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "item_spirit_defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "awakening_tier",
+            "profile_status",
+            "independent_turn",
+            "companion_profile_required"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "awakening_tier": {
+              "type": "string",
+              "enum": [
+                "none",
+                "dormant_vessel",
+                "instinct",
+                "weapon_or_treasure_soul",
+                "item_spirit",
+                "independent_spirit_life"
+              ]
+            },
+            "profile_status": {
+              "type": "string"
+            },
+            "independent_turn": {
+              "type": "boolean"
+            },
+            "companion_profile_required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "growth_defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "is_growth_treasure",
+            "growth_stage",
+            "growth_reserve_value",
+            "milestones",
+            "target_grade"
+          ],
+          "properties": {
+            "is_growth_treasure": {
+              "type": "boolean"
+            },
+            "growth_stage": {
+              "type": "string"
+            },
+            "growth_reserve_value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "milestones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_grade": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null,
+                "Mortal Item",
+                "Spiritual Treasure",
+                "Saint Treasure",
+                "Sovereign Treasure",
+                "Imperial Treasure",
+                "Immortal Artifact"
+              ]
+            }
+          }
+        },
+        "consumable_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "is_consumable",
+            "activation_text",
+            "batch_yield",
+            "consumption_rule",
+            "saturating"
+          ],
+          "properties": {
+            "is_consumable": {
+              "type": "boolean"
+            },
+            "activation_text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "batch_yield": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "consumption_rule": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "saturating": {
+              "type": "boolean"
+            }
+          }
+        },
+        "set_membership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "set_ids",
+            "is_resonance_anchor"
+          ],
+          "properties": {
+            "set_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "is_resonance_anchor": {
+              "type": "boolean"
+            }
+          }
+        },
+        "durability_defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ac",
+            "hp_max",
+            "condition",
+            "core_state"
+          ],
+          "properties": {
+            "ac": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "hp_max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "condition": {
+              "type": "string",
+              "enum": [
+                "intact",
+                "operationally_damaged",
+                "broken",
+                "destroyed_with_core",
+                "core_lost",
+                "dormant"
+              ]
+            },
+            "core_state": {
+              "type": "string"
+            }
+          }
+        },
+        "gm_screen_defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tab",
+            "display_group",
+            "summary",
+            "badges",
+            "sort_key"
+          ],
+          "properties": {
+            "tab": {
+              "type": "string"
+            },
+            "display_group": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "badges": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sort_key": {
+              "type": "string"
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_file",
+            "source_entry",
+            "source_sha256",
+            "normalization_status",
+            "field_sources",
+            "warnings"
+          ],
+          "properties": {
+            "source_file": {
+              "type": "string"
+            },
+            "source_entry": {
+              "type": "string"
+            },
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "normalization_status": {
+              "type": "string",
+              "enum": [
+                "source_complete",
+                "source_complete_heuristic_projection",
+                "requires_manual_review"
+              ]
+            },
+            "field_sources": {
+              "type": "object"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ItemInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "instance_id",
+        "item_id",
+        "definition_snapshot",
+        "owner",
+        "bearer",
+        "attunement_state",
+        "equipped_state",
+        "quantity",
+        "runtime_charge_pools",
+        "storage_contents",
+        "item_spirit_state",
+        "growth_state",
+        "durability",
+        "temporary_modifiers",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Item_Instance_v1_1"
+        },
+        "record_type": {
+          "const": "item_instance"
+        },
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "item_id": {
+          "type": "string",
+          "pattern": "^tianxia\\.item\\.[a-z0-9_.]+$"
+        },
+        "definition_snapshot": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ItemDefinition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner_type",
+            "owner_id",
+            "ownership_status"
+          ],
+          "properties": {
+            "owner_type": {
+              "type": "string",
+              "enum": [
+                "character",
+                "party",
+                "sect",
+                "clan",
+                "state",
+                "spirit",
+                "unknown"
+              ]
+            },
+            "owner_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ownership_status": {
+              "type": "string",
+              "enum": [
+                "owned",
+                "loaned",
+                "issued",
+                "inherited",
+                "contested",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "bearer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bearer_id",
+            "custodian_id"
+          ],
+          "properties": {
+            "bearer_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "custodian_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "attunement_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "is_attuned",
+            "slots_used",
+            "recognized",
+            "recognition_state",
+            "bond_strain"
+          ],
+          "properties": {
+            "is_attuned": {
+              "type": "boolean"
+            },
+            "slots_used": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "recognized": {
+              "type": "boolean"
+            },
+            "recognition_state": {
+              "type": "string",
+              "enum": [
+                "not_applicable",
+                "hostile",
+                "unrecognized",
+                "accepted",
+                "loyal",
+                "united"
+              ]
+            },
+            "bond_strain": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        },
+        "equipped_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "equipment_slots",
+            "wielded",
+            "worn",
+            "installed",
+            "active"
+          ],
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "unassigned",
+                "carried",
+                "equipped",
+                "worn",
+                "wielded",
+                "installed",
+                "deployed",
+                "stored",
+                "consumed",
+                "lost"
+              ]
+            },
+            "equipment_slots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "wielded": {
+              "type": "boolean"
+            },
+            "worn": {
+              "type": "boolean"
+            },
+            "installed": {
+              "type": "boolean"
+            },
+            "active": {
+              "type": "boolean"
+            }
+          }
+        },
+        "quantity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "unit"
+          ],
+          "properties": {
+            "current": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "runtime_charge_pools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pool_id",
+              "current",
+              "maximum"
+            ],
+            "properties": {
+              "pool_id": {
+                "type": "string"
+              },
+              "current": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "maximum": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "storage_contents": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "capacity_text",
+            "current_weight_lb",
+            "current_volume_cuft",
+            "contents"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "capacity_text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "current_weight_lb": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "current_volume_cuft": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "contents": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "content_id",
+                  "name",
+                  "quantity",
+                  "weight_lb",
+                  "volume_cuft",
+                  "tags"
+                ],
+                "properties": {
+                  "content_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "weight_lb": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "volume_cuft": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "item_spirit_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "awakening_tier",
+            "spirit_id",
+            "spirit_name",
+            "profile_status",
+            "independent_turn",
+            "companion_profile_ref",
+            "desire",
+            "offering",
+            "taboo"
+          ],
+          "properties": {
+            "awakening_tier": {
+              "type": "string",
+              "enum": [
+                "none",
+                "dormant_vessel",
+                "instinct",
+                "weapon_or_treasure_soul",
+                "item_spirit",
+                "independent_spirit_life"
+              ]
+            },
+            "spirit_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "spirit_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "profile_status": {
+              "type": "string"
+            },
+            "independent_turn": {
+              "type": "boolean"
+            },
+            "companion_profile_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "desire": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "offering": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "taboo": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "growth_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "is_growth_treasure",
+            "growth_stage",
+            "growth_reserve_value",
+            "milestones",
+            "target_grade"
+          ],
+          "properties": {
+            "is_growth_treasure": {
+              "type": "boolean"
+            },
+            "growth_stage": {
+              "type": "string"
+            },
+            "growth_reserve_value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "milestones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_grade": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null,
+                "Mortal Item",
+                "Spiritual Treasure",
+                "Saint Treasure",
+                "Sovereign Treasure",
+                "Imperial Treasure",
+                "Immortal Artifact"
+              ]
+            }
+          }
+        },
+        "durability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "condition",
+            "hp_current",
+            "hp_max",
+            "core_state"
+          ],
+          "properties": {
+            "condition": {
+              "type": "string",
+              "enum": [
+                "intact",
+                "operationally_damaged",
+                "broken",
+                "destroyed_with_core",
+                "core_lost",
+                "dormant"
+              ]
+            },
+            "hp_current": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "hp_max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "core_state": {
+              "type": "string"
+            }
+          }
+        },
+        "temporary_modifiers": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_file",
+            "source_path",
+            "legacy_ids"
+          ],
+          "properties": {
+            "source_file": {
+              "type": "string"
+            },
+            "source_path": {
+              "type": "string"
+            },
+            "legacy_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "EquipmentLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "character_id",
+        "catalog_version",
+        "item_instances",
+        "derived_equipment_summary",
+        "validation",
+        "source_map"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Equipment_Ledger_v2_1"
+        },
+        "record_type": {
+          "const": "equipment_ledger"
+        },
+        "character_id": {
+          "type": "string"
+        },
+        "catalog_version": {
+          "type": "string"
+        },
+        "item_instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemInstance"
+          }
+        },
+        "derived_equipment_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attunement_slots_used",
+            "attunement_slots_max",
+            "equipped_weapon_instance_ids",
+            "equipped_armor_instance_id",
+            "equipped_shield_instance_id",
+            "active_item_action_ids",
+            "active_item_reaction_ids",
+            "ac_contributions",
+            "attack_contributions",
+            "speed_contributions",
+            "active_set_resonances"
+          ],
+          "properties": {
+            "attunement_slots_used": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attunement_slots_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "equipped_weapon_instance_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "equipped_armor_instance_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "equipped_shield_instance_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "active_item_action_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "active_item_reaction_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ac_contributions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DerivedContribution"
+              }
+            },
+            "attack_contributions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DerivedContribution"
+              }
+            },
+            "speed_contributions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DerivedContribution"
+              }
+            },
+            "active_set_resonances": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ActiveSetResonance"
+              }
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "errors",
+            "warnings"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "source_map": {
+          "type": "object"
+        }
+      }
+    },
+    "GMItemCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "instance_id",
+        "name",
+        "type",
+        "family",
+        "grade",
+        "attunement_badge",
+        "equipped_badge",
+        "primary_material",
+        "refinement_summary",
+        "passive_rows",
+        "action_rows",
+        "reaction_rows",
+        "charge_rows",
+        "aspect_badges",
+        "design_badges",
+        "storage_summary",
+        "spirit_summary",
+        "growth_summary",
+        "condition_badge",
+        "diagnostics",
+        "source_ref"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "instance_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "Mortal Item",
+            "Spiritual Treasure",
+            "Saint Treasure",
+            "Sovereign Treasure",
+            "Imperial Treasure",
+            "Immortal Artifact"
+          ]
+        },
+        "attunement_badge": {
+          "type": "string"
+        },
+        "equipped_badge": {
+          "type": "string"
+        },
+        "primary_material": {
+          "type": "string"
+        },
+        "refinement_summary": {
+          "type": "string"
+        },
+        "passive_rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "action_rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "reaction_rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "charge_rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "aspect_badges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "design_badges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "storage_summary": {
+          "type": "string"
+        },
+        "spirit_summary": {
+          "type": "string"
+        },
+        "growth_summary": {
+          "type": "string"
+        },
+        "condition_badge": {
+          "type": "string"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "GMProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "source_catalog_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Item_GMScreen_Projection_v1_1"
+        },
+        "record_type": {
+          "const": "gm_item_projection"
+        },
+        "source_catalog_version": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GMItemCard"
+          }
+        }
+      }
+    },
+    "SetDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "set_id",
+        "name",
+        "grade",
+        "set_type",
+        "attunement_rule",
+        "proper_use",
+        "resonance_anchor",
+        "resonance_burden",
+        "components",
+        "thresholds",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Treasure_Set_Definition_v1_1"
+        },
+        "record_type": {
+          "const": "treasure_set_definition"
+        },
+        "set_id": {
+          "type": "string",
+          "pattern": "^tianxia\\.set\\.[a-z0-9_.]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "set_type": {
+          "type": "string"
+        },
+        "attunement_rule": {
+          "type": "string"
+        },
+        "proper_use": {
+          "type": "string"
+        },
+        "resonance_anchor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resonance_burden": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component_id",
+              "item_id",
+              "name",
+              "definition_status",
+              "attunement_text"
+            ],
+            "properties": {
+              "component_id": {
+                "type": "string"
+              },
+              "item_id": {
+                "type": "string",
+                "pattern": "^tianxia\\.item\\.[a-z0-9_.]+$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "definition_status": {
+                "type": "string",
+                "enum": [
+                  "catalog_item",
+                  "embedded_set_component"
+                ]
+              },
+              "attunement_text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "thresholds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "threshold_id",
+              "name",
+              "required_component_count",
+              "required_component_item_ids",
+              "action_type",
+              "effect_text"
+            ],
+            "properties": {
+              "threshold_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "required_component_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "action_type": {
+                "type": "string",
+                "enum": [
+                  "action",
+                  "bonus_action",
+                  "reaction",
+                  "procedure",
+                  "triggered_effect",
+                  "object_interaction",
+                  "passive"
+                ]
+              },
+              "effect_text": {
+                "type": "string"
+              },
+              "required_component_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^tianxia\\.item\\.[a-z0-9_.]+$"
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_file",
+            "source_entry",
+            "source_sha256"
+          ],
+          "properties": {
+            "source_file": {
+              "type": "string"
+            },
+            "source_entry": {
+              "type": "string"
+            },
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "Catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "catalog_id",
+        "source_files",
+        "canonical_aspects",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Item_Catalog_v1_1"
+        },
+        "record_type": {
+          "const": "item_catalog"
+        },
+        "catalog_id": {
+          "type": "string"
+        },
+        "source_files": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "canonical_aspects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemDefinition"
+          }
+        }
+      }
+    },
+    "SetCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "catalog_id",
+        "sets"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "Tianxia_Treasure_Set_Catalog_v1_1"
+        },
+        "record_type": {
+          "const": "treasure_set_catalog"
+        },
+        "catalog_id": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SetDefinition"
+          }
+        }
+      }
+    },
+    "DerivedContribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contribution_id",
+        "source_instance_id",
+        "stat",
+        "operation",
+        "value",
+        "condition_text",
+        "active"
+      ],
+      "properties": {
+        "contribution_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "source_instance_id": {
+          "type": "string"
+        },
+        "stat": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "set",
+            "advantage",
+            "disadvantage",
+            "resistance",
+            "immunity",
+            "other"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "condition_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ActiveSetResonance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "set_id",
+        "threshold_id",
+        "component_instance_ids",
+        "active"
+      ],
+      "properties": {
+        "set_id": {
+          "type": "string",
+          "pattern": "^tianxia\\.set\\.[a-z0-9_.]+$"
+        },
+        "threshold_id": {
+          "type": "string"
+        },
+        "component_instance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

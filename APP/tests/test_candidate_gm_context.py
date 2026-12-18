@@ -17,24 +17,32 @@ from app.core import CORE_PACK_ID, CORE_PACK_VERSION, FoundryError, canonical_js
 import character_creation.service as creation_service
 import character_creation.production_release as production_release
 from character_creation.service import CharacterCreationExecutionService
-from character_creation.compiler_selection_authority import ACCEPTED_CORE_PACK_HASHES_BY_VERSION
 from contracts.canonical import ZERO_HASH, canonical_event_hash, canonical_record_hash
 from character_creation.candidate_gm import CandidateGMCapsuleStore
 from character_sheet.service import CharacterSheetService
-from non_sphere_authority.foundation_mechanics import (
+from non_aspect_authority.foundation_mechanics import (
     FOUNDATION_MECHANICS_PACK_VERSION,
     INITIAL_FOUNDATION_MECHANICS_POLICY,
     verified_foundation_records,
 )
-from non_sphere_authority.service import NonSphereAuthorityService
+from non_aspect_authority.service import NonAspectAuthorityService
 from projector.v3_bridge import _dynamic_display_contract
-from sphere_component_authority import normalize_sphere_automatic_components
+from aspect_component_authority import normalize_aspect_automatic_components
 
 
 PROJECT_ID = "project.gm-candidate"
 RUN_ID = "cg1.run.gm-candidate"
 LOCK_HASH = "c" * 64
 APP_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _core_pack_hash(pack_version: str) -> str:
+    """A stable synthetic content hash for a locked core version.
+
+    Core rows are content-addressed and a project keeps the row it locked, so
+    tests need an exact hash per version, not a hand-kept release table.
+    """
+    return sha256_bytes(f"core-pack:{pack_version}".encode())
 
 
 class _TestDB:
@@ -46,7 +54,6 @@ class _TestDB:
             data_dir=data_dir,
             db_path=data_dir / "foundry.sqlite3",
             security_dir=security_dir or root / "security",
-            factory_zip=None,
             fixture_path=None,
         )
         self.settings.security_dir.mkdir(parents=True, exist_ok=True)
@@ -229,10 +236,10 @@ def _record() -> tuple[dict, str, str]:
 
 def _automatic_component_source() -> tuple[dict, str, str, dict, dict]:
     component_id = "ATHLETICS_BASE_ATHLETIC_TRAINING"
-    parent_id = "tianxia.sphere.athletics"
+    parent_id = "tianxia.aspect.athletics"
     parent_source = {
-        "path": "09_RULES/Source_Text/Tianxia_Sphere_Compendium_Latest_R0I_85Spheres.md",
-        "anchor": "line:4251:column:1",
+        "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
+        "anchor": "line:31:column:1",
         "source_hash": "a" * 64,
     }
     component_row = {
@@ -241,14 +248,14 @@ def _automatic_component_source() -> tuple[dict, str, str, dict, dict]:
         "source_row_id": component_id,
         "display_name": "Athletic Training",
         "player_rules_text": (
-            "#### Athletic Training\nWhen you learn the Athletics sphere, "
+            "#### Athletic Training\nWhen you learn the Athletics aspect, "
             "gain proficiency in Strength (Athletics) or Dexterity (Acrobatics)."
         ),
         "source_component_structured_fields": {},
         "record_commitment_sha256": "b" * 64,
         "source_matrix_provenance": {
             "source_path": parent_source["path"],
-            "source_anchor": "Sphere of Athletics:lines:4255-4258:athletic_training",
+            "source_anchor": "Way of Athletics:lines:4255-4258:athletic_training",
             "source_file_sha256": parent_source["source_hash"],
             "source_authority_sha256": "c" * 64,
             "source_matrix_record_commitment_sha256": "d" * 64,
@@ -256,7 +263,7 @@ def _automatic_component_source() -> tuple[dict, str, str, dict, dict]:
     }
     parent_base = {
         "record_id": parent_id,
-        "content_type": "sphere",
+        "content_type": "aspect",
         "display_name": "Athletics",
         "source": parent_source,
         "compatibility": {
@@ -271,19 +278,19 @@ def _automatic_component_source() -> tuple[dict, str, str, dict, dict]:
     }
     parent_hash = canonical_record_hash(parent_base)
     parent = {**parent_base, "record_hash": parent_hash}
-    packet = normalize_sphere_automatic_components(parent)
+    packet = normalize_aspect_automatic_components(parent)
     component = next(row for row in packet["components"] if row["component_id"] == component_id)
     card = {
         "record_id": component_id,
         "record_hash": component["component_hash"],
         "display_name": component["display_name"],
-        "section": "sphere_automatic_components",
+        "section": "aspect_automatic_components",
         "source": {
             "path": component["source"]["source_path"],
             "anchor": component["source"]["source_anchor"],
             "sha256": component["source"]["source_file_sha256"],
         },
-        "parent_sphere_id": parent_id,
+        "parent_aspect_id": parent_id,
         "component_hash": component["component_hash"],
         "automatic_component_flags": {
             key: component[key]
@@ -297,7 +304,7 @@ def _automatic_component_source() -> tuple[dict, str, str, dict, dict]:
         },
         "automatic_component_authority": {
             "schema_version": packet["schema_version"],
-            "parent_sphere_id": parent_id,
+            "parent_aspect_id": parent_id,
             "package_hash": packet["package_hash"],
             "component_ids": [component_id],
         },
@@ -308,7 +315,7 @@ def _automatic_component_source() -> tuple[dict, str, str, dict, dict]:
 def _sheet_with_selected_card(fixture, card: dict) -> dict:
     sheet = deepcopy(fixture.sheet)
     owner_sheet = deepcopy(sheet["owner_character_sheet"])
-    owner_sheet["selected_record_sections"]["sphere_automatic_components"] = [deepcopy(card)]
+    owner_sheet["selected_record_sections"]["aspect_automatic_components"] = [deepcopy(card)]
     payload = (canonical_json(owner_sheet) + "\n").encode("utf-8")
     artifact_path = Path(sheet["sheet_artifact"]["path"])
     artifact_path.write_bytes(payload)
@@ -324,7 +331,7 @@ def _sheet_with_selected_card(fixture, card: dict) -> dict:
 def _method_card_and_records(project: dict) -> tuple[dict, dict, dict]:
     """Build the current projector-shaped Method card from authenticated authority."""
     authority_db = SimpleNamespace(settings=SimpleNamespace(root_dir=APP_ROOT))
-    authority = NonSphereAuthorityService(authority_db)
+    authority = NonAspectAuthorityService(authority_db)
     method = authority.project_locked_method_catalog_record("METHOD-083", mechanical=True)
     packet = {
         "packet_id": "packet.method.gm-candidate",
@@ -355,7 +362,7 @@ def _method_card_and_records(project: dict) -> tuple[dict, dict, dict]:
 def _core_legacy_method_record(method_id: str, pack_version: str) -> dict:
     """Build a public, source-shaped legacy core Method snapshot fixture."""
     authority_db = SimpleNamespace(settings=SimpleNamespace(root_dir=APP_ROOT))
-    authority = NonSphereAuthorityService(authority_db)
+    authority = NonAspectAuthorityService(authority_db)
     method = authority.methods[method_id]
     source_text = method["source_text"]
     raw_method = {
@@ -372,7 +379,7 @@ def _core_legacy_method_record(method_id: str, pack_version: str) -> dict:
         "foundation_shape": source_text["foundation_shape"],
         "foundation_shape_key": source_text["foundation_shape_key"],
         "use_as": source_text["use_as"],
-        "source_file": "09_RULES/Indexes/Cultivation_Methods_AI_Index_v0_1.json",
+        "source_file": "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md",
     }
     record = {
         "record_id": method_id,
@@ -381,10 +388,10 @@ def _core_legacy_method_record(method_id: str, pack_version: str) -> dict:
         "content_binding": {
             "pack_id": CORE_PACK_ID,
             "pack_version": pack_version,
-            "pack_hash": ACCEPTED_CORE_PACK_HASHES_BY_VERSION[pack_version],
+            "pack_hash": _core_pack_hash(pack_version),
         },
         "source": {
-            "path": "09_RULES/Indexes/Cultivation_Methods_AI_Index_v0_1.json",
+            "path": "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md",
             "anchor": f"record:{method_id}",
             "source_hash": "a" * 64,
         },
@@ -398,7 +405,7 @@ def _core_method_record(method_id: str) -> dict:
     from contracts.canonical import normalize_core_catalog_record
 
     projection = next(row for row in CoreCatalogImporter._methods() if row["record_id"] == method_id)
-    return normalize_core_catalog_record(projection, pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION[CORE_PACK_VERSION])
+    return normalize_core_catalog_record(projection, pack_hash=_core_pack_hash(CORE_PACK_VERSION))
 
 
 def _sheet_with_method_card(fixture, card: dict) -> dict:
@@ -431,7 +438,7 @@ def _core_legacy_foundation_record(
         "content_binding": {
             "pack_id": CORE_PACK_ID,
             "pack_version": pack_version,
-            "pack_hash": ACCEPTED_CORE_PACK_HASHES_BY_VERSION[pack_version],
+            "pack_hash": _core_pack_hash(pack_version),
         },
         "source": deepcopy(source["source"]),
         "compatibility": {
@@ -501,7 +508,7 @@ def _origin_insight_record() -> dict:
 def _background_record() -> dict:
     """Build a schema-valid source-backed Background fixture.
 
-    The record ID must be a real Background so the typed non-Sphere authority
+    The record ID must be a real Background so the typed non-Aspect authority
     can project its Stage-2 packages; the descriptive content is fixture text.
     """
     base = {
@@ -670,7 +677,7 @@ def _foundation_card_and_records(candidate_context) -> tuple[dict, dict, dict]:
         raw_record=raw,
         row_pack_id=CORE_PACK_ID,
         row_pack_version="2.9.5",
-        row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+        row_pack_hash=_core_pack_hash("2.9.5"),
         foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
         sealed_record_hash=raw["record_hash"],
     )
@@ -738,15 +745,15 @@ def _path_family_fixture_records(record_id: str, content_type: str) -> tuple[dic
     }
     raw = {**raw_base, "record_hash": canonical_record_hash(raw_base)}
     authority_db = SimpleNamespace(settings=SimpleNamespace(root_dir=APP_ROOT))
-    authority = NonSphereAuthorityService(authority_db)
+    authority = NonAspectAuthorityService(authority_db)
     projected_base = {
         "record_id": record_id,
         "content_type": content_type,
         "display_name": f"Projected {record_id}",
-        "pack_id": "tianxia.non_sphere.authority",
+        "pack_id": "tianxia.non_aspect.authority",
         "pack_version": "P2A",
         "content_binding": {
-            "pack_id": "tianxia.non_sphere.authority",
+            "pack_id": "tianxia.non_aspect.authority",
             "pack_version": "P2A",
             "pack_hash": authority.authority_snapshot_hash,
         },
@@ -811,7 +818,7 @@ def test_project_lock_snapshot_preserves_sealed_member_order_and_rejects_changed
     }
     extra = {
         "record_id": "a-authorized-extra",
-        "pack_id": "tianxia.non_sphere.authority",
+        "pack_id": "tianxia.non_aspect.authority",
         "pack_version": "P2A",
         "record_hash": "e" * 64,
         "record_json": canonical_json({"record_id": "a-authorized-extra", "value": "extra"}),
@@ -1668,7 +1675,7 @@ def test_capture_rejects_rebuild_receipt_not_bound_to_terminal_state(
     assert caught.value.details["candidate_project_revision"] == 9
 
 
-def test_capture_binds_locked_sphere_automatic_component_and_rejects_unbound_variants(candidate_context):
+def test_capture_binds_locked_aspect_automatic_component_and_rejects_unbound_variants(candidate_context):
     parent, parent_hash, parent_json, packet, card = _automatic_component_source()
     ordinary_collision_base = {
         "record_id": card["record_id"],
@@ -1710,7 +1717,7 @@ def test_capture_binds_locked_sphere_automatic_component_and_rejects_unbound_var
         for row in loaded["selected_record_source"]["locked_records"]
     }
     component_source = source_rows[card["record_id"]]
-    assert component_source["binding_kind"] == "locked_sphere_automatic_component"
+    assert component_source["binding_kind"] == "locked_aspect_automatic_component"
     assert component_source["parent_record_id"] == parent["record_id"]
     assert component_source["parent_record_hash"] == parent_hash
     assert component_source["automatic_component_package_hash"] == packet["package_hash"]
@@ -1726,7 +1733,7 @@ def test_capture_binds_locked_sphere_automatic_component_and_rejects_unbound_var
     absent["automatic_component_authority"]["component_ids"] = [absent["record_id"]]
     variants.append(absent)
     missing_binding = deepcopy(card)
-    missing_binding.pop("parent_sphere_id")
+    missing_binding.pop("parent_aspect_id")
     variants.append(missing_binding)
     unbound = deepcopy(card)
     unbound["automatic_component_authority"]["package_hash"] = "0" * 64
@@ -1745,7 +1752,7 @@ def test_capture_binds_locked_sphere_automatic_component_and_rejects_unbound_var
     assert caught.value.details["observed_card_hash"] == "f" * 64
     assert caught.value.details["expected_source_hash"] == card["component_hash"]
     assert caught.value.details["locked_source_identity"] == {
-        "binding_kind": "locked_sphere_automatic_component",
+        "binding_kind": "locked_aspect_automatic_component",
         "pack_id": "pack.fixture",
         "pack_version": "1.0.0",
         "parent_record_id": parent["record_id"],
@@ -1756,10 +1763,10 @@ def test_capture_binds_locked_sphere_automatic_component_and_rejects_unbound_var
     mismatched_parent_base = deepcopy(parent)
     mismatched_parent_base.pop("record_id")
     mismatched_parent_base.pop("record_hash")
-    mismatched_parent_base["canonical_sphere_id"] = "tianxia.sphere.mismatched"
+    mismatched_parent_base["canonical_aspect_id"] = "tianxia.aspect.mismatched"
     mismatched_parent_hash = canonical_record_hash(mismatched_parent_base)
     mismatched_parent = {**mismatched_parent_base, "record_hash": mismatched_parent_hash}
-    mismatched_packet = normalize_sphere_automatic_components(mismatched_parent)
+    mismatched_packet = normalize_aspect_automatic_components(mismatched_parent)
     mismatched_component = next(
         row
         for row in mismatched_packet["components"]
@@ -1844,7 +1851,7 @@ def test_capture_binds_path_family_cards_to_proof_bound_projection(
     }[record_id]
     assert source["record_hash"] == projected["record_hash"]
     assert source["record_json"] == canonical_json(projected)
-    assert source["pack_id"] == "tianxia.non_sphere.authority"
+    assert source["pack_id"] == "tianxia.non_aspect.authority"
     assert source["project_locked_pack_id"] == "pack.fixture"
     assert source["project_locked_pack_version"] == "1.0.0"
     assert source["project_locked_pack_hash"] == "a" * 64
@@ -1953,9 +1960,9 @@ def test_path_namespace_rejects_non_path_source_type(candidate_context, monkeypa
 
 def test_background_alias_remains_an_ordinary_locked_card(candidate_context):
     base = {
-        "record_id": "tianxia.background_sphere.scoundrel",
-        "content_type": "sphere",
-        "display_name": "Scoundrel sphere alias",
+        "record_id": "tianxia.background_aspect.scoundrel",
+        "content_type": "aspect",
+        "display_name": "Scoundrel aspect alias",
         "source": {"path": "fixture/background", "anchor": "alias", "source_hash": "s" * 64},
     }
     raw = {**base, "record_hash": canonical_record_hash(base)}
@@ -2051,7 +2058,7 @@ def test_capture_binds_versioned_method_card_to_candidate_source(candidate_conte
 
 
 @pytest.mark.parametrize("method_id", ["METHOD-001", "METHOD-080"])
-@pytest.mark.parametrize("pack_version", sorted(ACCEPTED_CORE_PACK_HASHES_BY_VERSION))
+@pytest.mark.parametrize("pack_version", sorted({*(f"2.9.{number}" for number in range(3, 17)), CORE_PACK_VERSION}))
 def test_versioned_core_method_snapshot_requires_a_published_source(
     candidate_context, method_id, pack_version
 ):
@@ -2059,7 +2066,7 @@ def test_versioned_core_method_snapshot_requires_a_published_source(
         record_id=method_id,
         row_pack_id=CORE_PACK_ID,
         row_pack_version=pack_version,
-        row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION[pack_version],
+        row_pack_hash=_core_pack_hash(pack_version),
         method_version="0.6.0-mechanics.1",
     )
     if pack_version != CORE_PACK_VERSION:
@@ -2077,12 +2084,12 @@ def test_versioned_core_method_snapshot_requires_a_published_source(
     )
 
     assert resolved["record_id"] == method_id
-    assert resolved["content_binding"]["pack_id"] == "tianxia.non_sphere.authority"
+    assert resolved["content_binding"]["pack_id"] == "tianxia.non_aspect.authority"
     assert resolved["content_binding"]["pack_version"] == "0.6.0-mechanics.1"
     assert identity == {
         "project_locked_pack_id": CORE_PACK_ID,
         "project_locked_pack_version": pack_version,
-        "project_locked_pack_hash": ACCEPTED_CORE_PACK_HASHES_BY_VERSION[pack_version],
+        "project_locked_pack_hash": _core_pack_hash(pack_version),
         "project_locked_record_hash": raw["record_hash"],
         "project_locked_record_json_sha256": sha256_bytes(canonical_json(raw).encode("utf-8")),
     }
@@ -2091,7 +2098,7 @@ def test_versioned_core_method_snapshot_requires_a_published_source(
 @pytest.mark.parametrize(
     "row_pack_id,row_pack_version,row_pack_hash",
     [
-        ("pack.unknown", CORE_PACK_VERSION, ACCEPTED_CORE_PACK_HASHES_BY_VERSION[CORE_PACK_VERSION]),
+        ("pack.unknown", CORE_PACK_VERSION, _core_pack_hash(CORE_PACK_VERSION)),
         (CORE_PACK_ID, "9.9.9", "b" * 64),
         (CORE_PACK_ID, CORE_PACK_VERSION, "b" * 64),
     ],
@@ -2125,7 +2132,7 @@ def test_versioned_core_method_snapshot_rejects_tampered_source(candidate_contex
             raw_record=raw,
             row_pack_id=CORE_PACK_ID,
             row_pack_version=CORE_PACK_VERSION,
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION[CORE_PACK_VERSION],
+            row_pack_hash=_core_pack_hash(CORE_PACK_VERSION),
             method_version="0.6.0-mechanics.1",
         )
     assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
@@ -2140,7 +2147,7 @@ def test_versioned_method_snapshot_rejects_unknown_selected_derivation(candidate
             raw_record=raw,
             row_pack_id=CORE_PACK_ID,
             row_pack_version=CORE_PACK_VERSION,
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION[CORE_PACK_VERSION],
+            row_pack_hash=_core_pack_hash(CORE_PACK_VERSION),
             method_version="0.7.0-unknown",
         )
     assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
@@ -2154,18 +2161,18 @@ def test_versioned_foundation_snapshot_projects_sealed_mechanics_and_preserves_r
         raw_record=raw,
         row_pack_id=CORE_PACK_ID,
         row_pack_version="2.9.5",
-        row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+        row_pack_hash=_core_pack_hash("2.9.5"),
         foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
         sealed_record_hash=raw["record_hash"],
     )
 
     assert resolved["record_id"] == raw["record_id"]
-    assert resolved["content_binding"]["pack_id"] == "tianxia.non_sphere.authority"
+    assert resolved["content_binding"]["pack_id"] == "tianxia.non_aspect.authority"
     assert resolved["content_binding"]["pack_version"] == FOUNDATION_MECHANICS_PACK_VERSION
     assert identity == {
         "project_locked_pack_id": CORE_PACK_ID,
         "project_locked_pack_version": "2.9.5",
-        "project_locked_pack_hash": ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+        "project_locked_pack_hash": _core_pack_hash("2.9.5"),
         "project_locked_record_hash": raw["record_hash"],
         "project_locked_record_json_sha256": sha256_bytes(canonical_json(raw).encode("utf-8")),
     }
@@ -2192,7 +2199,7 @@ def test_capture_binds_versioned_foundation_card_to_candidate_source(candidate_c
                 PROJECT_ID,
                 CORE_PACK_ID,
                 "2.9.5",
-                ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+                _core_pack_hash("2.9.5"),
                 "r" * 64,
                 "f" * 64,
                 "i" * 64,
@@ -2337,11 +2344,11 @@ def test_versioned_foundation_snapshot_preserves_legacy_p2a_route(candidate_cont
         raw_record=raw,
         row_pack_id=CORE_PACK_ID,
         row_pack_version="2.9.5",
-        row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+        row_pack_hash=_core_pack_hash("2.9.5"),
         foundation_version=None,
         sealed_record_hash=raw["record_hash"],
     )
-    assert resolved["content_binding"]["pack_id"] == "tianxia.non_sphere.authority"
+    assert resolved["content_binding"]["pack_id"] == "tianxia.non_aspect.authority"
     assert resolved["content_binding"]["pack_version"] == "P2A"
     assert identity["project_locked_record_hash"] == raw["record_hash"]
 
@@ -2349,12 +2356,12 @@ def test_versioned_foundation_snapshot_preserves_legacy_p2a_route(candidate_cont
 @pytest.mark.parametrize(
     "row_pack_id,row_pack_version,row_pack_hash",
     [
-        ("pack.unknown", "2.9.5", ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"]),
+        ("pack.unknown", "2.9.5", _core_pack_hash("2.9.5")),
         (CORE_PACK_ID, "9.9.9", "b" * 64),
         (CORE_PACK_ID, "2.9.5", "b" * 64),
         (CORE_PACK_ID, "2.9.5", None),
         (CORE_PACK_ID, "2.9.5", ""),
-        ("tianxia.non_sphere.authority", "9.9", "b" * 64),
+        ("tianxia.non_aspect.authority", "9.9", "b" * 64),
     ],
     ids=[
         "unknown-pack",
@@ -2386,7 +2393,7 @@ def test_versioned_foundation_snapshot_rejects_unsupported_pack_binding(
 def test_versioned_foundation_snapshot_rejects_self_rehashed_legacy_p2a_source(candidate_context):
     raw = _core_legacy_foundation_record()
     raw["content_binding"] = {
-        "pack_id": "tianxia.non_sphere.authority",
+        "pack_id": "tianxia.non_aspect.authority",
         "pack_version": "P2A",
     }
     raw["record_hash"] = canonical_record_hash(
@@ -2397,7 +2404,7 @@ def test_versioned_foundation_snapshot_rejects_self_rehashed_legacy_p2a_source(c
             candidate_context.scratch,
             record_id=raw["record_id"],
             raw_record=raw,
-            row_pack_id="tianxia.non_sphere.authority",
+            row_pack_id="tianxia.non_aspect.authority",
             row_pack_version="P2A",
             row_pack_hash=None,
             foundation_version=None,
@@ -2420,7 +2427,7 @@ def test_versioned_foundation_snapshot_rejects_malformed_factory_compatibility(c
             raw_record=malformed,
             row_pack_id=CORE_PACK_ID,
             row_pack_version="2.9.5",
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+            row_pack_hash=_core_pack_hash("2.9.5"),
             foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
             sealed_record_hash=malformed["record_hash"],
         )
@@ -2438,7 +2445,7 @@ def test_versioned_foundation_snapshot_rejects_tampered_source_and_policy_versio
             raw_record=tampered,
             row_pack_id=CORE_PACK_ID,
             row_pack_version="2.9.5",
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+            row_pack_hash=_core_pack_hash("2.9.5"),
             foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
             sealed_record_hash=raw["record_hash"],
         )
@@ -2456,7 +2463,7 @@ def test_versioned_foundation_snapshot_rejects_tampered_source_and_policy_versio
             raw_record=rehashed,
             row_pack_id=CORE_PACK_ID,
             row_pack_version="2.9.5",
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+            row_pack_hash=_core_pack_hash("2.9.5"),
             foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
             sealed_record_hash=raw["record_hash"],
         )
@@ -2469,7 +2476,7 @@ def test_versioned_foundation_snapshot_rejects_tampered_source_and_policy_versio
             raw_record=raw,
             row_pack_id=CORE_PACK_ID,
             row_pack_version="2.9.5",
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+            row_pack_hash=_core_pack_hash("2.9.5"),
             foundation_version="0.4D-mechanics.1",
             sealed_record_hash=raw["record_hash"],
         )
@@ -2478,7 +2485,7 @@ def test_versioned_foundation_snapshot_rejects_tampered_source_and_policy_versio
 
 def test_versioned_foundation_snapshot_rejects_mismatched_derived_version(candidate_context, monkeypatch):
     raw = _core_legacy_foundation_record()
-    original = NonSphereAuthorityService.project_locked_foundation_catalog_record
+    original = NonAspectAuthorityService.project_locked_foundation_catalog_record
 
     def wrong_version(self, foundation_id, *, snapshot_record=None, mechanical=False):
         projected = original(
@@ -2493,7 +2500,7 @@ def test_versioned_foundation_snapshot_rejects_mismatched_derived_version(candid
         return projected
 
     monkeypatch.setattr(
-        NonSphereAuthorityService,
+        NonAspectAuthorityService,
         "project_locked_foundation_catalog_record",
         wrong_version,
     )
@@ -2504,7 +2511,7 @@ def test_versioned_foundation_snapshot_rejects_mismatched_derived_version(candid
             raw_record=raw,
             row_pack_id=CORE_PACK_ID,
             row_pack_version="2.9.5",
-            row_pack_hash=ACCEPTED_CORE_PACK_HASHES_BY_VERSION["2.9.5"],
+            row_pack_hash=_core_pack_hash("2.9.5"),
             foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
             sealed_record_hash=raw["record_hash"],
         )
@@ -3189,5 +3196,36 @@ def test_traditions_are_path_family_cards_like_subpaths() -> None:
     assert predicate("tianxia.tradition.spirit.thrum_of_the_grave", {"content_type": "tradition"}) is True
     assert predicate("tianxia.subpath.body.kensei", {"content_type": "subpath"}) is True
     assert predicate("tianxia.tradition.spirit.thrum_of_the_grave", {"content_type": "talent"}) is False
-    assert predicate("tianxia.talent.alchemy.court_of_the_three_legged_cauldron") is False
+    assert predicate("tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain") is False
+
+
+def test_core_record_memo_bound_is_one_rebuild_working_set() -> None:
+    # The normalize memo retains full record text per entry, so a long-lived
+    # process must not accumulate every pack's records. The bound stays at
+    # one rebuild's ~6.3k working set and evicts oldest entries first; an
+    # evicted projection simply recomputes to the identical record.
+    import contracts.canonical as canonical_module
+    from contracts.canonical import normalize_core_catalog_record
+
+    canonical_module._CORE_RECORD_MEMO.clear()
+    try:
+        assert canonical_module._CORE_RECORD_MEMO_MAX <= 8_000
+
+        def filler_key(index: int) -> tuple[str, bytes]:
+            return (f"memo-filler-pack-{index}", b"x" * 32)
+        for index in range(canonical_module._CORE_RECORD_MEMO_MAX + 500):
+            canonical_module._CORE_RECORD_MEMO[filler_key(index)] = "{}"
+        projection = {
+            "record_id": "memo.fixture.record",
+            "content_type": "talent",
+            "display_name": "Memo Fixture",
+        }
+        result = normalize_core_catalog_record(projection, pack_hash="memo-fixture-pack")
+        assert result["record_id"] == "memo.fixture.record"
+        assert result["content_binding"]["pack_hash"] == "memo-fixture-pack"
+        assert len(canonical_module._CORE_RECORD_MEMO) <= canonical_module._CORE_RECORD_MEMO_MAX
+        assert filler_key(0) not in canonical_module._CORE_RECORD_MEMO
+        assert filler_key(canonical_module._CORE_RECORD_MEMO_MAX + 499) in canonical_module._CORE_RECORD_MEMO
+    finally:
+        canonical_module._CORE_RECORD_MEMO.clear()
 

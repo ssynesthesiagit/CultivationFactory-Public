@@ -30,7 +30,7 @@ HOW TO RUN
     built. Either way the two comparison guards at the bottom of the module play a stock
     fight of their own, since a control they do not play would prove nothing. There is no
     marker registry in this repository, so the module follows the existing opt-in
-    convention used by tests/test_log1_saved_ai_replay.py (an environment variable) rather
+    convention used by reference/addons/tests/test_log1_saved_ai_replay.py (an environment variable) rather
     than registering a marker in the shared tests/conftest.py.
 
 THE FIGHTS
@@ -86,7 +86,7 @@ STOCK_SEEDS = ("LOCK5-A", "LOCK5-B", "LOCK5-C", "GATE4-TEST", "GATE4-AN-1", "GAT
 
 #: A Factory character whose talents bring servants onto the battlefield.
 SUMMON_MIDS = ("tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation",
-               "tianxia.talent.talismans.talisman_spirit")
+               "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit")
 #: A Factory character whose talents leave burning areas on the map.
 ZONE_MIDS = ("SMOKE_BASE_SMOKE_VEIL", "FIRE_BASE_CONFLAGRATION")
 

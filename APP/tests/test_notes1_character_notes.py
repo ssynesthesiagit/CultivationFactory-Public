@@ -23,7 +23,7 @@ def _service(tmp_path):
             return None
 
         def _factory_owner_sheet(self, project_id):
-            return {"identity": {"name": "Test Character", "cultivation_level": 3}, "spheres_and_talents": {}}
+            return {"identity": {"name": "Test Character", "cultivation_level": 3}, "aspects_and_talents": {}}
 
     service.combat = Combat()
     return service
@@ -62,13 +62,13 @@ def test_notes_persist_across_reload(tmp_path):
 
 def test_normalized_keeps_notes_and_other_keys():
     assert "notes" in table_advance.empty()
-    document = {"spheres": [{"sphere_id": "tianxia.sphere.magma"}], "talents": [{"talent_id": "T1"}],
+    document = {"aspects": [{"aspect_id": "tianxia.aspect.magma"}], "talents": [{"talent_id": "T1"}],
                 "forged": [], "manuals": [{"manual_id": "M1"}],
                 "notes": [{"id": "a" * 32, "text": "kept", "created": "x", "updated": "x"},
                           {"id": "b" * 32},  # no text: dropped
                           "not a note"]}
     out = table_advance.normalized(document)
-    assert out["spheres"] == [{"sphere_id": "tianxia.sphere.magma"}]
+    assert out["aspects"] == [{"aspect_id": "tianxia.aspect.magma"}]
     assert out["talents"] == [{"talent_id": "T1"}] and out["manuals"] == [{"manual_id": "M1"}]
     assert [row["text"] for row in out["notes"]] == ["kept"]
     assert table_advance.normalized(None)["notes"] == []

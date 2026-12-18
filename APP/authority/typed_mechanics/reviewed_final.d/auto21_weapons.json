@@ -1,0 +1,342 @@
+{
+ "note": "Weapons (automation lane AUTO21, 2026-10-04; review fixes AUTO21r1f1). Printed effects the table now resolves itself; combat/ext/weapons_aspect.py is the only owner and combat/rules/feature_blocks.d/auto21_weapons.json holds its compiled rows. A key must not appear in two files. A printed rider states what this table does not decide; a talent with no entry here is not automated at all and keeps its printed text.",
+ "mechanics": {
+  "tianxia.talent.weapons.foundation_arsenal_mastery#break_the_guard": {
+   "text_sha256": "381e8a7c3bc260be581ac9e4bea39a4674207a259e08a598d1f04f8d49d73208",
+   "effects": [
+    {
+     "type": "weapon_method_breaking",
+     "applies_to": "target",
+     "cost": {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
+     "origin": "reviewed"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "amount": -2,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
+       "origin": "reviewed"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "str",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [],
+      "on_success": [],
+      "origin": "model_v2",
+      "type": "save"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "martial_focus": true,
+    "optional": true,
+    "precondition": "you hit a creature benefiting from a shield, parry, guard stance, weapon ward, or similar defensive state",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Breaking Method"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Breaking Method",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit a creature benefiting from a shield, parry, guard stance, weapon ward, or similar defensive state"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weapons.iron_against_iron": {
+   "text_sha256": "ffc3cf0e7f8e0319f5df084a846d75e2d0be4cad4fb28788558c02ca3c9f256d",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "auto21 weapons",
+    "targets": [
+     "Breaking Method"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "against a weapon, shield, or object held by a creature",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "weapons_item_disrupted",
+        "applies_to": "target",
+        "amount": 2,
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49"
+       }
+      ],
+      "on_success": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
+     "flat": -2,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "roll_target": null,
+     "type": "attack_modifier"
+    },
+    {
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Breaking Method",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Breaking Method against a weapon, shield, or object held by a creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.weapons.soft_weapon_discipline": {
+   "text_sha256": "b9b618ee126477fca751e76a4a859f00c53b801dda2bf72f0f496b3279d88da4",
+   "effects": [
+    {
+     "type": "pull_back_safely",
+     "applies_to": "self",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "label": "weapon pulled back safely",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:51",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "attacker",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:51",
+      "flat": 0,
+      "formula": "none",
+      "on": "the next opportunity attack against you",
+      "origin": "model_v2",
+      "roll_target": null,
+      "type": "disadvantage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "miss"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you miss with a Flexible weapon attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weapons.foundation_arsenal_mastery#shifting_grip_scripture": {
+   "text_sha256": "78ee7ddd8057fe287a22b01786b68df022abe59a8d83efa797b51b8175816ee4",
+   "effects": [
+    {
+     "type": "shifting_grip",
+     "applies_to": "self",
+     "label": "grip of the wielded weapon",
+     "options": [
+      {
+       "label": "Close Grip",
+       "effects": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+      },
+      {
+       "label": "Long Grip",
+       "effects": [
+        {
+         "type": "reach_bonus",
+         "applies_to": "self",
+         "feet": 5,
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+        },
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "self",
+         "on": "the holder's own attack rolls against creatures within 5 feet",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+      },
+      {
+       "label": "Guard Grip",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "amount": 1,
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "amount": -5,
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:73",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When wielding a Versatile, Staff, Polearm, Flexible, or Variable Reach weapon"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weapons.core_formation_cl_10#weapon_breaking_retort": {
+   "text_sha256": "8ca58137586366efb4290a2b2837880012b4a22676d382438a3f9f2b72b89540",
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:83",
+       "origin": "reviewed"
+      }
+     ],
+     "on_miss": [],
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature misses you with a melee weapon attack"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

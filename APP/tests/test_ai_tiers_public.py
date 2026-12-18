@@ -65,29 +65,29 @@ def test_synthetic_sheet_helper_does_not_import_native_runtime():
 
 def test_equal_build_sheets_are_independent_synthetic_records():
     records = {
-        "test:base": {"sphere_id": "test:sphere", "kind": "base_ability"},
-        "test:talent": {"sphere_id": "test:sphere", "kind": "talent"},
-        "test:other": {"sphere_id": "test:other_sphere", "kind": "base_ability"},
+        "test:base": {"aspect_id": "test:aspect", "kind": "base_ability"},
+        "test:talent": {"aspect_id": "test:aspect", "kind": "talent"},
+        "test:other": {"aspect_id": "test:other_aspect", "kind": "base_ability"},
     }
     left = sheet(["test:talent"], mechanics=records, name="Planner")
     right = sheet(["test:talent"], mechanics=records, name="Opponent")
-    assert left["spheres_and_talents"] == right["spheres_and_talents"] == {
-        "sphere_record_ids": ["test:sphere"],
+    assert left["aspects_and_talents"] == right["aspects_and_talents"] == {
+        "aspect_record_ids": ["test:aspect"],
         "learned_talent_record_ids": ["test:talent"],
-        "automatic_sphere_component_record_ids": ["test:base"],
+        "automatic_aspect_component_record_ids": ["test:base"],
     }
     assert left["ability_scores_and_statistics"] == right["ability_scores_and_statistics"]
     right["ability_scores_and_statistics"]["hit_points"]["maximum"] = 25
-    right["spheres_and_talents"]["learned_talent_record_ids"].clear()
+    right["aspects_and_talents"]["learned_talent_record_ids"].clear()
     assert left["ability_scores_and_statistics"]["hit_points"]["maximum"] == 60
-    assert left["spheres_and_talents"]["learned_talent_record_ids"] == ["test:talent"]
+    assert left["aspects_and_talents"]["learned_talent_record_ids"] == ["test:talent"]
     assert left["identity"]["name"] == "Planner"
     assert right["identity"]["name"] == "Opponent"
 
 
 def test_empty_opponent_sheet_needs_no_corpus_or_owner_data():
     doc = sheet([], mechanics={}, name="Opponent")
-    assert "spheres_and_talents" not in doc
+    assert "aspects_and_talents" not in doc
     assert "equipment" not in doc
     assert doc["ability_scores_and_statistics"]["primary_resource"] == {"name": "Qi", "maximum": 30}
     assert doc["ability_scores_and_statistics"]["technique_attack_bonus"] == 8

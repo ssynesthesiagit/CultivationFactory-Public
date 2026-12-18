@@ -2,8 +2,8 @@
 
 The existing Character Foundry routes remain authoritative for creation and
 project state.  This module only exposes the accepted opening gameplay service
-under ``/opening`` and ``/api/opening/*``.  Package and producer selection are
-server-owned configuration; request bodies contain gameplay actions only.
+under ``/opening`` and ``/api/opening/*``. The package is server-selected and
+the producer is this installation; request bodies contain gameplay actions only.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class OpeningRuntime:
         self.settings = settings
         self.data_root = (settings.data_dir / "opening_campaign").resolve()
         self._service: CampaignService | None = None
-        self._selected: tuple[Path, Path] | None = None
+        self._selected: Path | None = None
         self._lock = RLock()
 
     @property
@@ -57,34 +57,20 @@ class OpeningRuntime:
         except OSError:
             return False
 
-    def _validate_selection(self, package: Path, producer_root: Path) -> tuple[Path, Path]:
+    def _validate_selection(self, package: Path) -> Path:
         package_input = package.expanduser()
-        producer_input = producer_root.expanduser()
         if package_input.is_symlink():
             raise UiError("OPENING_PACKAGE_UNAVAILABLE", "The validated mortal record is unavailable", status=503)
-        if producer_input.is_symlink():
-            raise UiError("OPENING_PRODUCER_UNAVAILABLE", "The current creator binding is unavailable", status=503)
         package = package_input.resolve()
-        producer_root = producer_input.resolve()
         if not self._regular_file(package):
             raise UiError("OPENING_PACKAGE_UNAVAILABLE", "The validated mortal record is unavailable", status=503)
-        app_root = producer_root / "APP"
-        if producer_root.name == "APP":
-            app_root = producer_root
-        if not self._regular_directory(producer_root) or not self._regular_directory(app_root):
-            raise UiError("OPENING_PRODUCER_UNAVAILABLE", "The current creator binding is unavailable", status=503)
-        return package, producer_root
+        return package
 
-    def _configured_from_environment(self) -> tuple[Path, Path] | None:
+    def _configured_from_environment(self) -> Path | None:
         package_value = os.environ.get("TIANXIA_OPENING_PACKAGE") or os.environ.get("FACTORY_OPENING_UI_PACKAGE")
-        producer_value = os.environ.get("TIANXIA_OPENING_PRODUCER_ROOT") or os.environ.get("FACTORY_OPENING_UI_PRODUCER_ROOT")
-        if bool(package_value) != bool(producer_value):
-            raise UiError("OPENING_CONFIGURATION_INVALID", "Opening package and producer must be configured together", status=503)
-        if not package_value:
-            return None
-        return self._validate_selection(Path(package_value), Path(producer_value))
+        return self._validate_selection(Path(package_value)) if package_value else None
 
-    def _discovered_package(self) -> tuple[Path, Path] | None:
+    def _discovered_package(self) -> Path | None:
         """Select an installed source-validated mortal package by server state."""
 
         root = self.settings.data_dir / "portable_characters"
@@ -111,10 +97,10 @@ class OpeningRuntime:
                     continue
             except (OSError, ValueError, KeyError, TypeError, UnicodeError, json.JSONDecodeError, zipfile.BadZipFile):
                 continue
-            return self._validate_selection(package, self.settings.root_dir)
+            return self._validate_selection(package)
         return None
 
-    def _selection(self) -> tuple[Path, Path] | None:
+    def _selection(self) -> Path | None:
         if self._selected is not None:
             return self._selected
         selected = self._configured_from_environment()
@@ -141,12 +127,10 @@ class OpeningRuntime:
             selection = self._selection()
             if selection is None:
                 raise UiError("OPENING_PACKAGE_NOT_CONFIGURED", "A server-selected mortal record is required", status=503)
-            package, producer_root = selection
             try:
                 service = CampaignService(
                     data_root=self.data_root,
-                    package_path=package,
-                    producer_root=producer_root,
+                    package_path=selection,
                     allow_local_tests=self._allow_local_tests(),
                 )
             except UiError:

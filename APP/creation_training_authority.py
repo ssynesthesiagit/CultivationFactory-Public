@@ -18,26 +18,26 @@ CREATION_TRAINING_SOURCE_SCHEMA = "TianxiaFoundry.ConstructedTrainingSource.v1"
 CREATION_TRAINING_OUTCOME_SCHEMA = "TianxiaFoundry.ConstructedTrainingOutcome.v1"
 CREATION_TRAINING_CONTRACT_VERSION = 1
 CREATION_TRAINING_MAX_PER_CL = 3
-CREATION_TRAINING_SPHERE_KIND = "creation_training_sphere_acquisition"
+CREATION_TRAINING_ASPECT_KIND = "creation_training_aspect_acquisition"
 CREATION_TRAINING_TALENT_KIND = "creation_training_talent_acquisition"
-CREATION_TRAINING_BONUS_KIND = "new_sphere_bonus_talent_acquisition"
-CREATION_TRAINING_SPHERE_CHANNEL = "creation-training-published-sphere"
-CREATION_TRAINING_TALENT_CHANNEL = "creation-training-known-sphere-talent"
-CREATION_TRAINING_BONUS_CHANNEL = "new-sphere-bonus"
-CREATION_TRAINING_KINDS = frozenset({CREATION_TRAINING_SPHERE_KIND, CREATION_TRAINING_TALENT_KIND})
+CREATION_TRAINING_BONUS_KIND = "new_aspect_bonus_talent_acquisition"
+CREATION_TRAINING_ASPECT_CHANNEL = "creation-training-published-aspect"
+CREATION_TRAINING_TALENT_CHANNEL = "creation-training-known-aspect-talent"
+CREATION_TRAINING_BONUS_CHANNEL = "new-aspect-bonus"
+CREATION_TRAINING_KINDS = frozenset({CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND})
 CREATION_TRAINING_CHANNEL_BY_KIND = {
-    CREATION_TRAINING_SPHERE_KIND: CREATION_TRAINING_SPHERE_CHANNEL,
+    CREATION_TRAINING_ASPECT_KIND: CREATION_TRAINING_ASPECT_CHANNEL,
     CREATION_TRAINING_TALENT_KIND: CREATION_TRAINING_TALENT_CHANNEL,
     CREATION_TRAINING_BONUS_KIND: CREATION_TRAINING_BONUS_CHANNEL,
 }
-CREATION_TRAINING_CHOICE_TYPES = frozenset({"new_sphere", "known_sphere_talent"})
+CREATION_TRAINING_CHOICE_TYPES = frozenset({"new_aspect", "known_aspect_talent"})
 OPEN_ACCESS_CATEGORIES = frozenset({"open", "Open", "public", "Public"})
 _CREATION_STATIC_CONTEXT_SLOTS = frozenset({
     "path_choice",
     "method_choice",
     "foundation_choice",
     "background_choice",
-    "background_sphere_choice",
+    "background_aspect_choice",
     "background_talent_choice",
     "origin_insight_choice",
 })
@@ -53,26 +53,26 @@ def validate_mortal_level0_training(*, target_cl: int, training_choices: list[An
     return {"route": "completed_level0_mortal", "target_cl": 0, "training_choices": []}
 
 
-class SealedBackgroundSphereResolutionError(ValueError):
+class SealedBackgroundAspectResolutionError(ValueError):
     """A selected Background Aspect cannot be bound to one sealed Aspect ID."""
 
     def __init__(
         self,
-        background_sphere_id: str,
+        background_aspect_id: str,
         *,
         reason: str,
         display_name: str | None = None,
         candidate_ids: list[str] | None = None,
     ) -> None:
-        self.background_sphere_id = background_sphere_id
+        self.background_aspect_id = background_aspect_id
         self.reason = reason
         self.display_name = display_name
         self.candidate_ids = list(candidate_ids or [])
         super().__init__(reason)
 
 
-def canonical_background_sphere_ids(
-    background_sphere_ids: list[str] | tuple[str, ...],
+def canonical_background_aspect_ids(
+    background_aspect_ids: list[str] | tuple[str, ...],
     choices_by_slot: Mapping[str, Any] | None,
 ) -> dict[str, str]:
     """Resolve selected Background Aspect aliases through sealed Aspect rows.
@@ -86,10 +86,10 @@ def canonical_background_sphere_ids(
     """
 
     slots = choices_by_slot if isinstance(choices_by_slot, Mapping) else {}
-    background_choices = slots.get("background_sphere_choice")
+    background_choices = slots.get("background_aspect_choice")
     background_choices = background_choices if isinstance(background_choices, Mapping) else {}
     canonical_rows: list[Mapping[str, Any]] = []
-    for slot_id in ("sphere_priorities", "sphere_choice"):
+    for slot_id in ("aspect_priorities", "aspect_choice"):
         rows = slots.get(slot_id)
         if isinstance(rows, Mapping):
             canonical_rows.extend(row for row in rows.values() if isinstance(row, Mapping))
@@ -98,44 +98,44 @@ def canonical_background_sphere_ids(
 
     canonical_ids: set[str] = set()
     for row in canonical_rows:
-        sphere_id = next(
+        aspect_id = next(
             (
                 row.get(key)
-                for key in ("canonical_sphere_id", "choice_id", "sphere_id")
+                for key in ("canonical_aspect_id", "choice_id", "aspect_id")
                 if isinstance(row.get(key), str) and row.get(key)
             ),
             None,
         )
-        if not isinstance(sphere_id, str) or not sphere_id:
+        if not isinstance(aspect_id, str) or not aspect_id:
             continue
-        canonical_ids.add(sphere_id)
+        canonical_ids.add(aspect_id)
 
     resolved: dict[str, str] = {}
-    for raw_id in background_sphere_ids:
+    for raw_id in background_aspect_ids:
         if not isinstance(raw_id, str) or not raw_id:
-            raise SealedBackgroundSphereResolutionError(
-                str(raw_id), reason="background_sphere_id_invalid"
+            raise SealedBackgroundAspectResolutionError(
+                str(raw_id), reason="background_aspect_id_invalid"
             )
         choice = background_choices.get(raw_id)
         if not isinstance(choice, Mapping):
-            raise SealedBackgroundSphereResolutionError(
+            raise SealedBackgroundAspectResolutionError(
                 raw_id, reason="background_choice_unresolved"
             )
-        if "canonical_sphere_id" in choice:
-            explicit_canonical_id = choice.get("canonical_sphere_id")
+        if "canonical_aspect_id" in choice:
+            explicit_canonical_id = choice.get("canonical_aspect_id")
             if (
                 not isinstance(explicit_canonical_id, str)
                 or not explicit_canonical_id
                 or explicit_canonical_id not in canonical_ids
             ):
-                raise SealedBackgroundSphereResolutionError(
+                raise SealedBackgroundAspectResolutionError(
                     raw_id,
                     reason="background_canonical_relation_invalid",
                     candidate_ids=sorted(canonical_ids),
                 )
             resolved[raw_id] = explicit_canonical_id
             continue
-        raise SealedBackgroundSphereResolutionError(
+        raise SealedBackgroundAspectResolutionError(
             raw_id, reason="background_canonical_relation_missing"
         )
     return resolved
@@ -160,9 +160,9 @@ def canonical_background_package_ids(
         for value in selected_by_slot.get("background_choice") or []
         if isinstance(value, str) and value
     }
-    selected_spheres = {
+    selected_aspects = {
         value
-        for value in selected_by_slot.get("background_sphere_choice") or []
+        for value in selected_by_slot.get("background_aspect_choice") or []
         if isinstance(value, str) and value
     }
     selected_talents = {
@@ -183,7 +183,7 @@ def canonical_background_package_ids(
     if not isinstance(linkage, Mapping):
         return set(), set()
 
-    canonical_spheres: set[str] = set()
+    canonical_aspects: set[str] = set()
     canonical_talents: set[str] = set()
     for background_id, raw_packages in linkage.items():
         if not isinstance(background_id, str):
@@ -194,28 +194,28 @@ def canonical_background_package_ids(
         for package in packages:
             if not isinstance(package, Mapping):
                 continue
-            sphere_choice_id = package.get("background_sphere_choice_id")
+            aspect_choice_id = package.get("background_aspect_choice_id")
             talent_choice_id = package.get("background_talent_choice_id")
-            sphere_selected = isinstance(sphere_choice_id, str) and sphere_choice_id in selected_spheres
+            aspect_selected = isinstance(aspect_choice_id, str) and aspect_choice_id in selected_aspects
             talent_selected = isinstance(talent_choice_id, str) and talent_choice_id in selected_talents
-            if sphere_selected:
-                for key in ("canonical_sphere_id", "sphere_record_id"):
+            if aspect_selected:
+                for key in ("canonical_aspect_id", "aspect_record_id"):
                     value = package.get(key)
                     if isinstance(value, str) and value:
-                        canonical_spheres.add(value)
+                        canonical_aspects.add(value)
                         break
             # A package grants its Talent only as part of the same selected
-            # Sphere/Talent pair.  A Talent alias from another package must
+            # pair.  A Talent alias from another package must
             # not become canonical merely because it appears in the selected
             # Background Talent slot.
-            if sphere_selected and talent_selected:
+            if aspect_selected and talent_selected:
                 value = package.get("canonical_talent_id") or package.get("talent_record_id")
                 if isinstance(value, str) and value:
                     canonical_talents.add(value)
-    return canonical_spheres, canonical_talents
+    return canonical_aspects, canonical_talents
 
 
-def canonical_selected_background_sphere_ids(
+def canonical_selected_background_aspect_ids(
     selected_by_slot: Mapping[str, Any],
     choices_by_slot: Mapping[str, Any] | None,
     typed_choice_authority_by_slot: Mapping[str, Any] | None,
@@ -235,23 +235,23 @@ def canonical_selected_background_sphere_ids(
         for value in selected_by_slot.get("background_choice") or []
         if isinstance(value, str) and value
     }
-    sphere_ids = [
+    aspect_ids = [
         value
-        for value in selected_by_slot.get("background_sphere_choice") or []
+        for value in selected_by_slot.get("background_aspect_choice") or []
         if isinstance(value, str) and value
     ]
     # A Background may be selected while its dependent Aspect slot is still
     # dormant.  There are no Background holdings to expose until that slot has
     # a selected choice; the existing slot validator owns the required-choice
     # error.
-    if not sphere_ids:
+    if not aspect_ids:
         return {}
     if not background_ids:
-        raise SealedBackgroundSphereResolutionError(
-            sphere_ids[0], reason="background_package_selection_missing"
+        raise SealedBackgroundAspectResolutionError(
+            aspect_ids[0], reason="background_package_selection_missing"
         )
 
-    resolved = canonical_background_sphere_ids(sphere_ids, choices_by_slot)
+    resolved = canonical_background_aspect_ids(aspect_ids, choices_by_slot)
     typed = typed_choice_authority_by_slot if isinstance(typed_choice_authority_by_slot, Mapping) else {}
     background = typed.get("background_choice")
     background = background if isinstance(background, Mapping) else {}
@@ -261,20 +261,37 @@ def canonical_selected_background_sphere_ids(
         contract = contract if isinstance(contract, Mapping) else {}
         linkage = contract.get("background_package_linkage")
     if not isinstance(linkage, Mapping) or not linkage:
-        raise SealedBackgroundSphereResolutionError(
-            sphere_ids[0], reason="background_package_relation_missing"
+        raise SealedBackgroundAspectResolutionError(
+            aspect_ids[0], reason="background_package_relation_missing"
         )
-    package_spheres, _package_talents = canonical_background_package_ids(
+    package_aspects, _package_talents = canonical_background_package_ids(
         selected_by_slot,
         typed,
     )
-    if not package_spheres or set(resolved.values()) != package_spheres:
-        raise SealedBackgroundSphereResolutionError(
-            sphere_ids[0],
+    if not package_aspects or set(resolved.values()) != package_aspects:
+        raise SealedBackgroundAspectResolutionError(
+            aspect_ids[0],
             reason="background_package_relation_mismatch",
-            candidate_ids=sorted(package_spheres),
+            candidate_ids=sorted(package_aspects),
         )
     return resolved
+
+
+def _sealed_minimum_cl(row: Mapping[str, Any]) -> Any:
+    """Return one sealed choice row's minimum CL, or ``None`` when it seals none."""
+
+    minimum = row.get("effective_cl") if row.get("effective_cl") is not None else row.get("acquisition_cl")
+    if minimum is None:
+        minimum = row.get("minimum_cl")
+    if minimum is None:
+        availability = row.get("availability")
+        availability = availability if isinstance(availability, Mapping) else {}
+        minimum = availability.get("minimum_cl")
+    if minimum is None:
+        legality = row.get("legality")
+        legality = legality if isinstance(legality, Mapping) else {}
+        minimum = legality.get("minimum_cl")
+    return minimum
 
 
 def creation_context_ids(
@@ -286,11 +303,15 @@ def creation_context_ids(
 ) -> set[str]:
     """Return selected records available before a causal creation choice.
 
-    Paths, the initial Method/Foundation, and starting package choices are
-    present at creation.  A selected Subpath is added only when its sealed
-    attainment/minimum CL is at or before ``current_cl``.  Other unknown
-    non-planning slots are deliberately ignored so a future feature or Insight
-    cannot become prerequisite proof merely because it was selected.
+    Paths, the initial Method, and starting package choices are present at
+    creation.  A selected Foundation is added only when its sealed minimum
+    CL is at or before ``current_cl`` (mechanics Foundations seal CL5, the
+    CL Stage 2 acquires them; historical Foundations seal no minimum and
+    stay present at creation).  A selected Subpath is added only when its
+    sealed attainment/minimum CL is at or before ``current_cl``.  Other
+    unknown non-planning slots are deliberately ignored so a future feature
+    or Insight cannot become prerequisite proof merely because it was
+    selected.
     """
 
     if not isinstance(selected_by_slot, Mapping) or type(current_cl) is not int:
@@ -304,22 +325,32 @@ def creation_context_ids(
     # selected Aspect or Talent from becoming ownership proof when the
     # Background package is absent, mismatched, or still awaiting its Aspect.
     try:
-        canonical_background_ids = canonical_selected_background_sphere_ids(
+        canonical_background_ids = canonical_selected_background_aspect_ids(
             selected_by_slot,
             choices,
             typed,
         )
-    except SealedBackgroundSphereResolutionError:
+    except SealedBackgroundAspectResolutionError:
         canonical_background_ids = {}
     if canonical_background_ids:
         result.update(canonical_background_ids.values())
-        _package_spheres, package_talents = canonical_background_package_ids(selected_by_slot, typed)
+        _package_aspects, package_talents = canonical_background_package_ids(selected_by_slot, typed)
         result.update(package_talents)
     for slot_id, raw_values in selected_by_slot.items():
         if not isinstance(slot_id, str) or not isinstance(raw_values, (list, tuple)):
             continue
         values = [value for value in raw_values if isinstance(value, str) and value]
-        if slot_id in {"background_sphere_choice", "background_talent_choice"}:
+        if slot_id in {"background_aspect_choice", "background_talent_choice"}:
+            continue
+        if slot_id == "foundation_choice":
+            slot_rows = choices.get(slot_id)
+            slot_rows = slot_rows if isinstance(slot_rows, Mapping) else {}
+            for choice_id in values:
+                row = slot_rows.get(choice_id)
+                row = row if isinstance(row, Mapping) else {}
+                minimum = _sealed_minimum_cl(row)
+                if minimum is None or (type(minimum) is int and 0 <= minimum <= current_cl):
+                    result.add(choice_id)
             continue
         if slot_id in _CREATION_STATIC_CONTEXT_SLOTS:
             result.update(values)
@@ -337,21 +368,7 @@ def creation_context_ids(
             row = row if isinstance(row, Mapping) else {}
             minimum = minimum_by_choice.get(choice_id)
             if minimum is None:
-                availability = row.get("availability")
-                availability = availability if isinstance(availability, Mapping) else {}
-                legality = row.get("legality")
-                legality = legality if isinstance(legality, Mapping) else {}
-                minimum = (
-                    row.get("effective_cl")
-                    if row.get("effective_cl") is not None
-                    else row.get("acquisition_cl")
-                )
-                if minimum is None:
-                    minimum = row.get("minimum_cl")
-                if minimum is None:
-                    minimum = availability.get("minimum_cl")
-                if minimum is None:
-                    minimum = legality.get("minimum_cl")
+                minimum = _sealed_minimum_cl(row)
             if type(minimum) is int and minimum >= 0 and minimum <= current_cl:
                 result.add(choice_id)
     return result
@@ -423,7 +440,7 @@ def _open_route(record: Mapping[str, Any], *, content_type: str) -> bool:
     category = raw.get("access_category")
     if isinstance(category, str) and category not in OPEN_ACCESS_CATEGORIES:
         return False
-    if content_type == "sphere":
+    if content_type == "aspect":
         # A CAT3 Aspect is itself the published teaching/access authority.  A
         # future restricted Aspect must opt in explicitly as Open; an unknown
         # category is retained for the current published Aspect corpus.
@@ -431,8 +448,8 @@ def _open_route(record: Mapping[str, Any], *, content_type: str) -> bool:
             authority.get("authority_complete") is True
             and _authority_allows_kind_channel(
                 authority,
-                kind=CREATION_TRAINING_SPHERE_KIND,
-                channel=CREATION_TRAINING_SPHERE_CHANNEL,
+                kind=CREATION_TRAINING_ASPECT_KIND,
+                channel=CREATION_TRAINING_ASPECT_CHANNEL,
             )
             and bool(record_source_provenance(record))
         )
@@ -445,7 +462,7 @@ def _open_route(record: Mapping[str, Any], *, content_type: str) -> bool:
                 channel=CREATION_TRAINING_TALENT_CHANNEL,
             )
             and raw.get("creator_selectability_can_be_evaluated_safely") is not False
-            and isinstance(authority.get("sphere_id") or raw.get("owning_canonical_sphere_id"), str)
+            and isinstance(authority.get("aspect_id") or raw.get("owning_canonical_aspect_id"), str)
             and bool(record_source_provenance(record))
         )
     return False
@@ -491,32 +508,32 @@ def _legality_projection(record: Mapping[str, Any]) -> dict[str, Any]:
 
 def _record_route(record: Mapping[str, Any]) -> dict[str, Any] | None:
     content_type = record.get("content_type")
-    if content_type == "sphere" and _open_route(record, content_type="sphere"):
+    if content_type == "aspect" and _open_route(record, content_type="aspect"):
         route = {
             "record_id": record.get("record_id"),
-            "content_type": "sphere",
-            "choice_type": "new_sphere",
+            "content_type": "aspect",
+            "choice_type": "new_aspect",
             "source_route": "published_legal_teaching_route",
             "source_record_id": record.get("record_id"),
             "source_provenance": record_source_provenance(record),
-            "owning_sphere_id": None,
+            "owning_aspect_id": None,
             "bonus_talent_eligible": True,
         }
         route.update(_legality_projection(record))
         return route
     if content_type == "talent" and _open_route(record, content_type="talent"):
         authority = _authority(record)
-        sphere_id = authority.get("sphere_id") or _raw(record).get("owning_canonical_sphere_id")
+        aspect_id = authority.get("aspect_id") or _raw(record).get("owning_canonical_aspect_id")
         route = {
             "record_id": record.get("record_id"),
             "content_type": "talent",
-            "choice_type": "known_sphere_talent",
+            "choice_type": "known_aspect_talent",
             "source_route": "recorded_self_training",
-            "source_record_id": sphere_id,
+            "source_record_id": aspect_id,
             "source_provenance": record_source_provenance(record),
-            "owning_sphere_id": sphere_id,
+            "owning_aspect_id": aspect_id,
             "bonus_talent_eligible": (
-                bool(_raw(record).get("free_sphere_talent_eligible"))
+                bool(_raw(record).get("free_aspect_talent_eligible"))
                 and _authority_allows_kind_channel(
                     authority,
                     kind=CREATION_TRAINING_BONUS_KIND,
@@ -595,7 +612,7 @@ def build_creation_training_contract(
         "power_band": power_band,
         "max_choices_per_cl": CREATION_TRAINING_MAX_PER_CL,
         "required_choices_by_cl": required,
-        "bonus_rule": "new_sphere_one_same_sphere_talent_without_slot_cost",
+        "bonus_rule": "new_aspect_one_same_aspect_talent_without_slot_cost",
         "construction_mode": "published_route_success_without_rolls",
         "records": {key: routes[key] for key in sorted(routes)},
         "rule_ids": ["Q06", "RAW-079", "RAW-081"],
@@ -615,7 +632,7 @@ def validate_creation_training_contract(contract: Any) -> list[str]:
         errors.append("max_choices_per_cl")
     if contract.get("construction_mode") != "published_route_success_without_rolls":
         errors.append("construction_mode")
-    if contract.get("bonus_rule") != "new_sphere_one_same_sphere_talent_without_slot_cost":
+    if contract.get("bonus_rule") != "new_aspect_one_same_aspect_talent_without_slot_cost":
         errors.append("bonus_rule")
     if contract.get("rule_ids") != ["Q06", "RAW-079", "RAW-081"]:
         errors.append("rule_ids")
@@ -648,14 +665,14 @@ def validate_creation_training_contract(contract: Any) -> list[str]:
                 errors.append(f"record_route:{record_id}:record_id")
             content_type = route.get("content_type")
             choice_type = route.get("choice_type")
-            if (content_type, choice_type) not in {("sphere", "new_sphere"), ("talent", "known_sphere_talent")}:
+            if (content_type, choice_type) not in {("aspect", "new_aspect"), ("talent", "known_aspect_talent")}:
                 errors.append(f"record_route:{record_id}:type")
             if not isinstance(route.get("source_route"), str) or not isinstance(route.get("source_record_id"), str):
                 errors.append(f"record_route:{record_id}:source")
             if not isinstance(route.get("source_provenance"), Mapping) or not route.get("source_provenance"):
                 errors.append(f"record_route:{record_id}:source_provenance")
-            if content_type == "talent" and not isinstance(route.get("owning_sphere_id"), str):
-                errors.append(f"record_route:{record_id}:owning_sphere")
+            if content_type == "talent" and not isinstance(route.get("owning_aspect_id"), str):
+                errors.append(f"record_route:{record_id}:owning_aspect")
             if not isinstance(route.get("prerequisites"), list) or not isinstance(route.get("incompatibilities"), list):
                 errors.append(f"record_route:{record_id}:legality")
             access_category = route.get("access_category")
@@ -674,7 +691,7 @@ def constructed_source(route: Mapping[str, Any], *, choice_type: str) -> dict[st
     """Create the explicit construction provenance carried by one ledger row."""
 
     rule_ids = ["Q06", "RAW-079"]
-    if choice_type == "new_sphere":
+    if choice_type == "new_aspect":
         rule_ids.append("RAW-081")
     return {
         "schema": CREATION_TRAINING_SOURCE_SCHEMA,
@@ -850,7 +867,7 @@ def canonical_trained_choice(row: Mapping[str, Any]) -> dict[str, Any]:
         "source": deepcopy(row.get("source")),
         "outcome": row.get("outcome"),
     }
-    if row.get("choice_type") == "new_sphere":
+    if row.get("choice_type") == "new_aspect":
         result["bonus_talent_id"] = row.get("bonus_talent_id")
     return result
 
@@ -876,7 +893,7 @@ def validate_trained_choice_shape(row: Any) -> list[str]:
     outcome = row.get("outcome")
     if not isinstance(outcome, Mapping) or outcome.get("schema") != CREATION_TRAINING_OUTCOME_SCHEMA or outcome.get("result") != "learned" or outcome.get("dice_simulated") is not False or outcome.get("counts_against_limit") is not True or outcome.get("slot_cost") != 1:
         errors.append("outcome")
-    if row.get("choice_type") == "new_sphere":
+    if row.get("choice_type") == "new_aspect":
         if not isinstance(row.get("bonus_talent_id"), str) or not row["bonus_talent_id"]:
             errors.append("bonus_talent_id")
     elif "bonus_talent_id" in row:
@@ -889,10 +906,10 @@ __all__ = [
     "CREATION_TRAINING_SOURCE_SCHEMA",
     "CREATION_TRAINING_OUTCOME_SCHEMA",
     "CREATION_TRAINING_MAX_PER_CL",
-    "CREATION_TRAINING_SPHERE_KIND",
+    "CREATION_TRAINING_ASPECT_KIND",
     "CREATION_TRAINING_TALENT_KIND",
     "CREATION_TRAINING_BONUS_KIND",
-    "CREATION_TRAINING_SPHERE_CHANNEL",
+    "CREATION_TRAINING_ASPECT_CHANNEL",
     "CREATION_TRAINING_TALENT_CHANNEL",
     "CREATION_TRAINING_BONUS_CHANNEL",
     "CREATION_TRAINING_CHANNEL_BY_KIND",
@@ -901,7 +918,7 @@ __all__ = [
     "validate_creation_training_contract",
     "constructed_source",
     "constructed_outcome",
-    "canonical_selected_background_sphere_ids",
+    "canonical_selected_background_aspect_ids",
     "canonical_background_package_ids",
     "creation_context_ids",
     "creation_route_temporal_legality_errors",

@@ -2,10 +2,10 @@
 
 from combat.gate5_service import CombatService
 
-from tests.test_tabletop_hunt6 import ALLY, LEFT, table_fight
+from tests.tabletop_support import ALLY, LEFT, table_fight
 
 
-GREATER_INVISIBILITY = "tianxia.talent.illusion.greater_invisibility"
+GREATER_INVISIBILITY = "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility"
 
 
 def test_greater_invisibility_can_target_an_ally_and_survives_table_reload(tmp_path):

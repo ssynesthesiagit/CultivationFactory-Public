@@ -22,6 +22,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from proficiency_bonus import proficiency_bonus
 from app.core import FoundryError, sha256_json
 from character_creation.constructed_arts.forge_design import POLICY, design_issues
 from character_creation.constructed_arts.forged_technique import construct_forged_technique, design_mechanics
@@ -38,8 +39,8 @@ def audit_generated(cls=(5, 10, 20)):
     authority = load_forging_authority(ROOT)
     mechanics = design_mechanics()
     texts = json.loads((ROOT / "authority/typed_mechanics/rules_text.json").read_text())
-    ids = ["AIR_BASE_WIND_LASH", "tianxia.talent.poison.coated_weapon"]
-    talents = [{"talent_id": tid, "sphere_id": mechanics[tid]["sphere_id"],
+    ids = ["AIR_BASE_WIND_LASH", "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp"]
+    talents = [{"talent_id": tid, "aspect_id": mechanics[tid]["aspect_id"],
                 "display_name": mechanics[tid]["name"], "published_text": texts[tid],
                 "record_hash": sha256_json(mechanics[tid]),
                 "source": {"source_id": "offline-audit", "path": mechanics[tid]["source"]["path"],
@@ -68,7 +69,7 @@ def audit_generated(cls=(5, 10, 20)):
                             request = {"seed": "forge-design-audit", "project_id": "offline-audit", "cl": cl,
                                        "pb": 3 if cl == 5 else 4 if cl == 10 else 6,
                                        "path_id": "tianxia.path.body_refining", "key_ability": "CON",
-                                       "known_spheres": [{"sphere_id": t["sphere_id"], "display_name": t["sphere_id"].rsplit(".", 1)[-1]} for t in talents],
+                                       "known_aspects": [{"aspect_id": t["aspect_id"], "display_name": t["aspect_id"].rsplit(".", 1)[-1]} for t in talents],
                                        "known_talents": talents,
                                        "concept": {"base_form": form["form_id"], "primary_talent_id": primary,
                                                    "secondary_talent_ids": secondary,
@@ -93,7 +94,7 @@ def audit_generated(cls=(5, 10, 20)):
 
 def techniques(value):
     if isinstance(value, dict):
-        if "primary_sphere_effect" in value and "base_form" in value:
+        if "primary_aspect_effect" in value and "base_form" in value:
             yield value
         else:
             for child in value.values():
@@ -112,26 +113,26 @@ def alternative_design(technique, sheet, mechanics):
     """
     authority = load_forging_authority(ROOT)
     texts = json.loads((ROOT / "authority/typed_mechanics/rules_text.json").read_text())
-    ids = [technique["primary_sphere_effect"]["talent_id"],
-           *[r["talent_id"] for r in technique.get("secondary_sphere_effects", [])],
-           *(sheet.get("spheres_and_talents") or {}).get("learned_talent_record_ids", [])]
+    ids = [technique["primary_aspect_effect"]["talent_id"],
+           *[r["talent_id"] for r in technique.get("secondary_aspect_effects", [])],
+           *(sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids", [])]
     ids = list(dict.fromkeys(tid for tid in ids if tid in mechanics and tid in texts))
-    talents = [{"talent_id": tid, "sphere_id": mechanics[tid].get("sphere_id"),
+    talents = [{"talent_id": tid, "aspect_id": mechanics[tid].get("aspect_id"),
                 "display_name": mechanics[tid]["name"], "published_text": texts[tid],
                 "record_hash": sha256_json(mechanics[tid]),
                 "source": {"source_id": "offline-audit", "path": mechanics[tid]["source"]["path"],
                            "anchor": "offline-audit", "source_hash": mechanics[tid]["source"]["file_sha256"]}}
-               for tid in ids if mechanics[tid].get("sphere_id") and mechanics[tid].get("source", {}).get("file_sha256")]
+               for tid in ids if mechanics[tid].get("aspect_id") and mechanics[tid].get("source", {}).get("file_sha256")]
     if not talents:
         return None
     cl = int((sheet.get("identity") or {}).get("cultivation_level") or technique.get("cl_created") or 5)
-    spheres = sorted({t["sphere_id"] for t in talents})
+    aspects = sorted({t["aspect_id"] for t in talents})
     for source in talents:
         for form in dict.fromkeys([technique["base_form"]["form_id"], "projection", "ward", "movement"]):
             for augments in ([], ["major_condition"], ["severe_hindrance"]):
                 request = {"seed": "offline-refresh-proposal", "project_id": "offline-audit", "cl": cl,
-                           "pb": min(6, 2 + (cl - 1) // 4), "path_id": "tianxia.path.body_refining", "key_ability": "CON",
-                           "known_spheres": [{"sphere_id": sid, "display_name": sid.rsplit(".", 1)[-1]} for sid in spheres],
+                           "pb": proficiency_bonus(cl), "path_id": "tianxia.path.body_refining", "key_ability": "CON",
+                           "known_aspects": [{"aspect_id": sid, "display_name": sid.rsplit(".", 1)[-1]} for sid in aspects],
                            "known_talents": talents, "concept": {"name": technique.get("name") or "Refreshed Technique",
                            "primary_talent_id": source["talent_id"], "base_form": form, "secondary_talent_ids": [],
                            "augment_ids": augments, "drawback_ids": []}}

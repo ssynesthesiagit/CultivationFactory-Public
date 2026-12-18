@@ -35,32 +35,26 @@ from typing import Any
 from .sheet_fields import published_total
 
 # The printed names a typed row may use for a target check. Unknown names read as "own Save DC".
-BASES = ("save_dc", "cultivation", "sphere")
+BASES = ("save_dc", "cultivation", "aspect")
 DEFAULT = "save_dc"
 
 
 def numbers(engine: Any, actor: Any) -> dict[str, Any]:
     """The creature's own sealed combat numbers; ``{}`` when it compiled none."""
-    from .ext.needle import numbers_of
+    from .needle import numbers_of
 
     return dict(numbers_of(engine, actor) or {})
 
 
-def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, sphere_id: str | None = None) -> int:
+def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | None = None) -> int:
     """The number a check is compared against for this printed basis (see the module docstring)."""
     from .ability_checks import key_modifier
 
-    # Named-Aspect providers answer only their owned scope. Ordinary Save DC
-    # and Cultivation DC queries retain the historical formula.
-    if basis == "sphere" and sphere_id:
-        from .ext import run_strict
-
-        for value in run_strict("named_save_dc", engine, actor, sphere_id):
-            if value is not None:
-                return int(value)
+    # No engine provider names a per-Aspect Save DC (STRIPALL); ``aspect_id``
+    # stays accepted, and every basis uses the historical formula.
     sealed = numbers(engine, actor)
-    pb = int(sealed.get("pb") or getattr(actor, "proficiency_bonus", 0) or 2)
+    pb = published_total(sealed.get("pb") if sealed.get("pb") is not None else getattr(actor, "proficiency_bonus", None), default=2)
     formula = 8 + pb + key_modifier(engine, actor, numbers=sealed)
-    if str(basis) in ("cultivation", "sphere"):
+    if str(basis) in ("cultivation", "aspect"):
         return formula
     return published_total(sealed.get("save_dc"), default=formula)

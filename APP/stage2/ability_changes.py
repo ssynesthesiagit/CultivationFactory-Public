@@ -28,9 +28,9 @@ def published_path_records() -> dict[str, Any]:
     Unlike old proof packs, current installs retain native ns1r formula IDs.
     Root-only authority loading is read-only and never opens a project store.
     """
-    from non_sphere_authority.service import NonSphereAuthorityService
+    from non_aspect_authority.service import NonAspectAuthorityService
 
-    source = NonSphereAuthorityService(root_dir=Path(__file__).resolve().parents[1])
+    source = NonAspectAuthorityService(root_dir=Path(__file__).resolve().parents[1])
     records = {}
     for path_id in source.path_profiles:
         record = source.project_locked_path_catalog_record(path_id)

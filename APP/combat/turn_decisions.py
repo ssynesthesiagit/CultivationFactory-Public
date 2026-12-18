@@ -24,7 +24,7 @@ def omits_turn(engine, actor_id):
     if engine.state.rules.get("finalized_turns") != FINALIZED_TURNS:
         return False
     actor = engine.state.actors[actor_id]
-    from .ext.life_state import is_deceased
+    from .life_state import is_deceased
     return is_deceased(actor) or (not actor.active and actor.life_state not in ("DYING", "STABLE"))
 
 

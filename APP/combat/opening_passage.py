@@ -1,25 +1,16 @@
-"""Source-qualified body passage through explicitly authored object openings.
+"""Body passage through explicitly authored object openings.
 
-movement_opening_width(engine, actor) -> positive integer milliinches | None
-opts this actor into opening geometry. No provider returns the original grid.
-The projection is local to movement, never sight, targeting or other actors.
-An opening crosses the named object's full thickness in its anchor voxel;
-it does not remove an overlapping wall, object, roof or cultivated field.
-transit_stop_allowed(engine, actor) -> bool | None defers overlap recovery to
-the owning provider's turn-boundary settlement. Default movement still requires
-an unoccupied endpoint. Both queries are pure and must gate actual live state.
+grid_with_minimum(engine, minimum) is the explicit opening geometry for a body
+of at least that width in milliinches. The projection is local to movement,
+never sight, targeting or other actors. An opening crosses the named object's
+full thickness in its anchor voxel; it does not remove an overlapping wall,
+object, roof or cultivated field. No creature is opted in by default: grid_for
+keeps the original grid and legal_transit_position grants no temporary stop,
+so default movement requires an unoccupied endpoint.
 """
-from . import ext
 from .gate2_grid import SquareGrid
 from .read_queries import pure,memo
 from .space import point
-
-
-def may_stop(engine,actor):
-    answers=ext.run_strict('transit_stop_allowed',engine,actor)
-    if any(type(a) is not bool for a in answers):
-        raise ValueError('transit_stop_allowed requires boolean answers')
-    return True in answers and False not in answers
 
 
 class OpeningGrid(SquareGrid):
@@ -34,15 +25,6 @@ class OpeningGrid(SquareGrid):
         if kind=='BLOCKED' and point(cell) in self.opening_cells:
             return False
         return self.original.terrain_at(cell,kind)
-
-
-@pure
-def grid_for(engine,actor):
-    answers=ext.run_strict('movement_opening_width',engine,actor)
-    if any(type(a) is not int or not 1<=a<=60000 for a in answers):
-        raise ValueError('Opening capability requires positive integer milliinches')
-    if not answers:return engine.grid
-    return grid_with_minimum(engine,min(answers))
 
 
 @pure
@@ -91,15 +73,3 @@ def solid_grid(engine):
     return SquareGrid(doc)
 
 
-def legal_transit_position(engine,actor,position=None,*,observed=False):
-    """Pure temporary placement grant, including each actual passage scope.
-
-    Native route admission, post-commit invariants and transit recovery share
-    this check. The source still owns its turn-boundary legal-end settlement.
-    An opt-in alone never bypasses an ungranted occupant or solid obstruction.
-    """
-    if not may_stop(engine,actor):return False
-    from .creature_passage import volume_geometry
-    return grid_for(engine,actor).volume_legal(position or actor.position,
-        footprint=engine._footprint(actor),
-        occupied_cells=volume_geometry(engine,actor,observed=observed)[0])

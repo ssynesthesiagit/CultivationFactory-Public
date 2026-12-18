@@ -4,7 +4,7 @@
    "block": "yang_completing",
    "kind": "aim"
   },
-  "TAL_YANG_FURNACE_BACKLASH": {
+  "tianxia.talent.yang.furnace_backlash_1_cp_on_overheat_force": {
    "block": "yang_completing",
    "kind": "furnace"
   }

@@ -79,7 +79,6 @@ def consequence(ctx, work):
 
 def produces(row):
     """True for a row that runs while the hit is collected (its damage lands before any save)."""
-    from . import ext
     if not isinstance(row, dict):
         return False
     if row.get("deferred"):
@@ -87,7 +86,6 @@ def produces(row):
     if row.get("type") == "save":
         return False  # the save owns its entire outcome branch
     return (row.get("type") in {"damage", "extra_damage", "mark"}
-            or ext.effect_hit_damage(row.get("type"))
             or any(produces(child) for child in row.get("effects", [])))
 
 

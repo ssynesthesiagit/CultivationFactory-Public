@@ -1,14 +1,13 @@
 """Native flight capabilities and shared movement accounting.
 
-Ability owners grant flat, recorded condition data or answer the pure `flight`
-hook. The engine owns geometry, movement payment, opportunity attacks and falls.
+Ability owners grant flat, recorded condition data. The engine owns geometry, movement payment, opportunity attacks and falls.
 Zero/default capabilities do not change ground movement or serialized saves.
 """
 from dataclasses import dataclass
 import heapq
+from typing import Any
 from itertools import product, combinations
 
-from . import ext
 from .gate2_runtime_models import Position
 from .space import point, volume
 from .read_queries import memo, pure
@@ -45,16 +44,18 @@ def profile(engine, actor, *, excluding_conditions=()):
 
     excluded = frozenset(excluding_conditions)
     # The grant rows come from this creature's recorded conditions and the
-    # plug-in providers; they do not depend on its square, while the effective
-    # Speed restriction below does. Share the rows for one unchanged creature.
-    capability = shared_query(engine, ('flight_capability', id(actor), point(actor.position), excluded),
-                              lambda: _capability(engine, actor, excluded), refs=(actor,))
+    # plug-in providers, plus any standing area's inside rule at its square.
+    # Share the rows for one unchanged creature at one square, while the
+    # effective Speed restriction below is re-read live.
+    from .movement_speeds import grant_basis
+    with grant_basis(engine, actor):
+        capability = shared_query(engine, ('flight_capability', id(actor), point(actor.position), excluded),
+                                  lambda: _capability(engine, actor, excluded), refs=(actor,))
     speed, hover, suspended, disabled, cannot_ascend, wing_grant = capability
     if disabled:
         return Profile(0, False, False, not cannot_ascend)
-    effective = engine._effective_speed(actor)
-    if speed and effective <= 0:
-        speed = 0
+    with grant_basis(engine, actor):
+        effective = engine._effective_speed(actor)
     # Powerful Wings' Hover is "while you have a Fly Speed through your own
     # wings": it lapses with that Fly Speed, whether a recorded row zeroes it or
     # the creature's effective Speed is 0. A native Hover trait answers
@@ -65,18 +66,24 @@ def profile(engine, actor, *, excluding_conditions=()):
 
 
 def _capability(engine, actor, excluded):
-    speed, hover = actor.fly_speed_ft, actor.hover
-    bonus = 0
-    suspended = disabled = cannot_ascend = zeroed = wing_hover = wing_grant = False
-# Independent support: a named condition the caller is about to remove must not
-    # count as support for itself, and a plug-in may veto a grant per condition
-    # (drum_body). Both filters apply; each is inert when it has nothing to filter.
-    rows = [condition.data for iid, condition in actor.conditions.items()
-            if iid not in excluded
-            and False not in ext.run_strict('flight_grant_allowed', engine, actor, condition)]
-    if ext.has("flight"):
-        rows += [row for row in ext.run_strict("flight", engine, actor)
-                 if False not in ext.run_strict('flight_provider_allowed', engine, actor, row)]
+    hover = actor.hover
+    suspended = disabled = cannot_ascend = wing_hover = wing_grant = False
+    # Independent support: a named condition the caller is about to remove must not
+    # count as support for itself.
+    rows = [condition.data for iid, condition in actor.conditions.items() if iid not in excluded]
+    # A standing area can state in its inside rule that a creature cannot fly
+    # there unless it can Hover ("no_fly_unless_hover"). Read that rule pure at
+    # the creature's own square (typed zones, membership, hostility), so a
+    # projected position is judged by the area it would land in, not by
+    # conditions synced at the square it stands on.
+    from .zones import actor_inside_zone, hostile_to, typed_zones
+    area_rules = []
+    if actor.active:
+        for zone in typed_zones(engine):
+            rules = [row.get("rule") or {} for row in zone.trigger_profile.get("inside") or []
+                     if (row.get("rule") or {}).get("no_fly_unless_hover")]
+            if rules and hostile_to(engine, zone, actor) and actor_inside_zone(engine, actor, zone):
+                area_rules.extend(rules)
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError("flight providers must return a capability dictionary")
@@ -86,40 +93,42 @@ def _capability(engine, actor, excluded):
         added = row.get("fly_speed_bonus_ft", 0)
         if type(added) is not int or added < 0:
             raise ValueError("Fly Speed bonus must be nonnegative integer feet")
-        bonus += added
-        speed = max(speed, amount)
         hover |= bool(row.get("flight_hover", 0))
         wing_hover |= bool(row.get('flight_hover_requires_physical_wings', 0))
         suspended |= bool(row.get("flight_suspended", 0))
         disabled |= bool(row.get("flight_disabled", 0))
         cannot_ascend |= bool(row.get("cannot_gain_altitude", 0))
-        zeroed |= bool(row.get("fly_speed_zero", 0))
-    percent = 100
-    for row in rows:  # a weight that presses a Fly Speed down ("its Fly Speed is halved")
-        value = row.get("fly_speed_percent", 100)
-        if type(value) is not int or not 1 <= value <= 100:
-            raise ValueError("fly_speed_percent must be an integer percentage of Fly Speed")
-        percent = min(percent, value)
-    # Independent flat penalties stack; paired tracking conditions sharing a
-    # reduction key describe one effect and contribute only its largest penalty.
-    reductions = {}
-    for index, row in enumerate(rows):
-        amount = row.get("fly_speed_reduction_ft", 0)
-        if type(amount) is not int or amount < 0:
-            raise ValueError("fly_speed_reduction_ft must be nonnegative integer feet")
-        key = ("named", row["fly_speed_reduction_key"]) if row.get("fly_speed_reduction_key") else ("row", index)
-        reductions[key] = max(reductions.get(key, 0), amount)
-    # Bonuses modify an existing Speed before percentage restrictions. They
-    # do not create flight if the underlying capability disappears.
-    from .movement_speeds import resolve
-    speed = resolve(engine, actor, 'fly', actor.fly_speed_ft, rows)
-    speed = 0 if zeroed or speed <= 0 else max(0, (speed + bonus) * percent // 100 - sum(reductions.values()))
+    from .movement_speeds import speed as mode_speed
+    speed = mode_speed(engine, actor, 'fly', native=actor.fly_speed_ft, rows=rows)
     if wing_hover:
         from .physiology import trait
         wing_grant = (actor.fly_speed_ft > 0 and trait(actor, 'physical_wings') is True) or any(
             row.get('physical_wings') == 1 and row.get('fly_speed_ft', 0) > 0 for row in rows)
-    from .carry import speed_limit
-    speed = speed_limit(engine, actor, speed)
+    # A continuous zone rule may also state the same grounding as
+    # "flight_disabled" (with "flight_disabled_unless_hover"): read the pure
+    # inside grants for the square it occupies, so a projected creature
+    # answers for where it would land, not only where the saved condition was
+    # synced. Hover keeps flight, as printed — the same Hover profile()
+    # promotes below (native or granted Hover, or wing Hover while a Fly
+    # Speed actually stands). The typed-zone pre-check (the grants query's
+    # own source: stored, map and hooked zones alike) keeps fights without
+    # such a rule free of the grants query; the query decides eligibility
+    # (roster, immunity, geometry, newest copy).
+    hovers = hover or (wing_grant and speed > 0 and engine._effective_speed(actor) > 0)
+    if actor.active:
+        from .zones import typed_zones
+        if any((row.get("rule") or {}).get("flight_disabled")
+               for zone in typed_zones(engine)
+               for row in (zone.trigger_profile.get("inside") or [])):
+            from .zones import current_inside_grants
+            for _zone, row in current_inside_grants(engine, actor).values():
+                rule = row.get("rule") or {}
+                if rule.get("flight_disabled") and not (
+                        rule.get("flight_disabled_unless_hover") and hovers):
+                    disabled = True
+                    break
+    if any(row.get("no_fly_unless_hover") for row in area_rules) and not hover and not wing_grant:
+        speed = 0
     return speed, hover, suspended, disabled, cannot_ascend, wing_grant
 
 
@@ -129,22 +138,81 @@ def dash_count(actor):
     return max(native, int(actor.turn_flags.get("flight_native_dashes", 0))) + int(actor.turn_flags.get("flight_typed_dashes", 0))
 
 
+def _walking_pool(engine, actor, available):
+    from .movement_speeds import speed as mode_speed
+    # A keyed stop can arrive mid-route, after the turn granted its feet. The
+    # unspent shared pool still funds other modes, but this mode cannot use it.
+    return 0 if available > 0 and mode_speed(engine, actor, 'walk').keyed_zero else available
+
+
+def _independent_speed(engine, actor, mode):
+    """Return None when this mode uses the walking pool, 0 when it is stopped."""
+    if mode not in {'fly', 'climb', 'swim', 'burrow'}:
+        return None
+    from .movement_speeds import has_swim_speed, speed as mode_speed
+    speed = mode_speed(engine, actor, mode)
+    # An existing Swim Speed (even at zero) and Fly never borrow from Walk.
+    # Ordinary climbing can borrow, but not past a keyed stop.
+    if (speed > 0 or mode == 'fly' or getattr(speed, 'keyed_zero', False)
+            or (mode == 'swim' and has_swim_speed(engine, actor))):
+        return speed
+    return None
+
+
+def allowance(engine, actor, mode, grant_ft=None):
+    """A separate grant replaces the pool, not the mode's live admission."""
+    mode = _medium_payer(engine, actor, mode)
+    if grant_ft is None:
+        return remaining(engine, actor, mode)
+    if grant_ft <= 0:
+        return 0
+    speed = _independent_speed(engine, actor, mode)
+    if speed is not None:
+        return grant_ft if speed > 0 else 0
+    if mode in {'walk', 'jump_down'}:
+        return grant_ft if engine._effective_speed(actor) > 0 else 0
+    if mode == 'impulse':
+        return grant_ft  # the grant supplies its own scoped movement capability
+    return _walking_pool(engine, actor, grant_ft)
+
+
+def route_limits(engine, actor, mode, grant_ft=None):
+    """Return a search ceiling and, for mixed routes, a cumulative per-edge limit.
+
+    The largest usable pool bounds the search, not the price of any particular
+    edge. The edge limit is a read-only snapshot for one search; settlement
+    rechecks the same paying mode with the mover's live allowance.
+    """
+    from .movement_speeds import has_swim_speed
+    from .terrain_materials import profile as material_profile
+    modes = {_medium_payer(engine, actor, mode)}
+    if mode == 'climb' or (mode != 'walk' and material_profile(engine, actor, mode) is not None):
+        modes.add('walk')
+    if 'walk' in modes and engine.grid.terrain_spans.get('WATER') and has_swim_speed(engine, actor):
+        modes.add('swim')
+    allowances = {step: allowance(engine, actor, step, grant_ft) for step in modes}
+
+    def limit(previous, destination):
+        return allowances[edge_mode(engine, actor, previous, destination, mode)]
+
+    return max(allowances.values()), limit if len(modes) > 1 else None
+
+
 def remaining(engine, actor, mode="walk"):
     overrun = int(actor.turn_flags.get("flight_movement_overrun_ft", 0))
     available = actor.movement_remaining_ft - overrun
-    if mode in {"fly", "climb", "swim", "burrow"}:
-        from .movement_speeds import speed as mode_speed
-        speed = mode_speed(engine, actor, mode)
+    speed = _independent_speed(engine, actor, mode)
+    if speed is not None:
         if speed <= 0:
-            # A route provider may permit traversal without granting a distinct
-            # Speed (for example, swimming through a permitted material).
-            # Such traversal spends the ordinary pool; only flight requires
-            # an independent Speed to move at all.
-            return 0 if mode == 'fly' else max(0, available)
+            return 0
         # The walking allowance was granted before later Speed changes. Never
         # subtract today's walking Speed from yesterday's granted allowance.
         basis = actor.speed_ft * (1 + dash_count(actor)) + int(actor.turn_flags.get("movement_allowance_adjustment_ft", 0))
         available += speed * (1 + dash_count(actor)) - basis
+    else:
+        available = _walking_pool(engine, actor, available)
+        if mode in {'climb', 'swim', 'burrow'}:
+            return max(0, available)
     from .movement_budget import limit
     return max(0, limit(engine, actor, available)) + mode_credit(engine, actor, mode)
 
@@ -153,8 +221,7 @@ def credit_rows(engine, actor, mode):
     """Optional condition-scoped movement credit; normal movement has no credit.
 
     Integer feet, a native mode, and optional horizontal/vertical axis are the
-    whole persisted contract. movement_credit_allowed may veto one receipt
-    when an owned equipment or capability prerequisite is no longer true.
+    whole persisted contract.
     """
     rows = []
     for condition in actor.conditions.values():
@@ -164,8 +231,7 @@ def credit_rows(engine, actor, mode):
         feet = data.get('movement_credit_ft', 0)
         if type(feet) is not int or feet < 0 or data.get('movement_credit_axis') not in (None, 'horizontal', 'vertical'):
             raise ValueError('Movement credit requires integer feet and a valid axis')
-        if False not in ext.run_strict('movement_credit_allowed', engine, actor, condition):
-            rows.append(condition)
+        rows.append(condition)
     return rows
 
 
@@ -211,14 +277,49 @@ def path_credit(engine, actor, path, mode):
     return covered
 
 
-def path_allowance(engine, actor, path, mode):
-    """Quote the ordinary allowance plus credits usable by this exact path.
+def edge_allowance(engine, actor, previous, destination, mode, grant_ft=None):
+    """Live allowance for the next edge, with any applicable scoped credit."""
+    step = edge_mode(engine, actor, previous, destination, mode)
+    available = allowance(engine, actor, step, grant_ft)
+    if grant_ft is not None:
+        return available
+    credit = mode_credit(engine, actor, mode)
+    if not credit and step == mode:
+        return available
+    return (available - (credit if step == mode else mode_credit(engine, actor, step))
+            + (mode_credit(engine, actor, mode, previous, destination)
+               if credit and allowance(engine, actor, step, 1) else 0))
 
-    Planning, admission and execution share this pure quote. Axis-restricted
-    receipts cannot fund a different axis, nor pay more than their matching
-    edges cost. Actual steps still spend and journal the same credit rows.
+
+def path_limits(engine, actor, path, mode, *, grant_ft=None):
+    """Pure cumulative cost ceiling at each edge, including usable path credits.
+
+    An edge's mode owns the ordinary pool. Route-scoped receipts (for example
+    a pole vault) pay matching edges without borrowing from that pool, but
+    cannot open a mode whose Speed bars the step.
     """
-    return remaining(engine, actor, mode) - mode_credit(engine, actor, mode) + path_credit(engine, actor, path, mode)
+    has_credit = grant_ft is None and bool(mode_credit(engine, actor, mode))
+    allowances = {}
+    for i, (previous, destination) in enumerate(zip(path, path[1:]), 2):
+        step = edge_mode(engine, actor, previous, destination, mode)
+        if step not in allowances:
+            allowances[step] = allowance(engine, actor, step, grant_ft)
+        yield (_credit_limit(engine, actor, path[:i], mode, step, allowances[step])
+               if has_credit else allowances[step])
+
+
+def _credit_limit(engine, actor, path, mode, step, budget):
+    if allowance(engine, actor, step, 1):
+        budget += path_credit(engine, actor, path, mode)
+    return budget - mode_credit(engine, actor, step)
+
+
+def _last_path_limit(engine, actor, path, mode, grant_ft):
+    step = edge_mode(engine, actor, path[-2], path[-1], mode)
+    budget = allowance(engine, actor, step, grant_ft)
+    if grant_ft is None and mode_credit(engine, actor, mode):
+        budget = _credit_limit(engine, actor, path, mode, step, budget)
+    return budget
 
 
 def spend(actor, amount):
@@ -251,6 +352,39 @@ class Budget:
         return self.available_ft <= 0 and self.allowance_ft <= 0 and self.granted_ft > 0
 
 
+def _first_medium_steps(engine, actor):
+    """Native level neighbors and the anchors of each owned material route."""
+    from .gate2_grid import NEIGHBORS
+    from .terrain_materials import profiles, step_anchors
+
+    start = actor.position
+    for dx, dy in NEIGHBORS:
+        x, y = start.x + dx, start.y + dy
+        if engine.grid.in_bounds((x, y)):
+            yield 'walk', Position(x=x, y=y, z=start.z)
+    for row in profiles(engine, actor):
+        for destination in step_anchors(engine.grid, start):
+            yield row['mode'], destination
+
+
+@pure
+def _medium_budget(engine, actor, available):
+    """Count a medium's allowance only if it can pay for a live first step."""
+    media = {mode: remaining(engine, actor, mode) for mode in ('swim', 'burrow')}
+    largest = max(media.values())
+    if largest <= available:
+        return available
+
+    start = actor.position
+    for route, destination in _first_medium_steps(engine, actor):
+        feet = media.get(edge_mode(engine, actor, start, destination, route), 0)
+        if feet > available and step_allowed(engine, actor, start, destination, mode=route):
+            available = feet
+            if available == largest:
+                break
+    return available
+
+
 def budget(engine, actor) -> Budget:
     """Movement a creature can still spend this turn, over every mode it is in a position to use.
 
@@ -259,17 +393,14 @@ def budget(engine, actor) -> Budget:
     whose Fly Speed is slower than its walking Speed spends its walking pool instead. A creature
     without ground or solid terrain support can fly or use an eligible recorded climbing hold,
     including a virtual wall without roofs. One whose Speed is 0 cannot move at all.
-    Supported elevated creatures retain their walking pool. The single contract
+    Supported elevated creatures retain their walking pool. Swim and Burrow
+    count when a legal first step would use that mode. The single contract
     behind a printed "reduce its remaining movement" outcome: the gate that offers it, the
     reduction itself and the line the table logs afterwards all read this. Used by Chains'
-    ``chains_counter_success``, combat/ext/chains_sphere.py.
+    ``chains_counter_success``, combat/ext/chains_aspect.py.
     """
     walking, flying = remaining(engine, actor, "walk"), remaining(engine, actor, "fly")
     allowance = max(walking, flying)
-    from .movement_speeds import terrain_supports
-    for mode in ('swim', 'burrow'):
-        if terrain_supports(engine.battlefield_document, actor.position, mode):
-            allowance = max(allowance, remaining(engine, actor, mode))
     from .falling import supported
     supported_here = supported(engine, actor)
     available = allowance if supported_here else flying
@@ -279,7 +410,10 @@ def budget(engine, actor) -> Budget:
         allowance = max(allowance, climbing)
         if can_hold(engine, actor) or (supported_here and eligible(engine, actor) and faces(engine, actor, actor.position)):
             available = max(available, climbing)
-    if engine._effective_speed(actor) <= 0:
+    available = _medium_budget(engine, actor, available)
+    allowance = max(allowance, available)
+    from .movement_speeds import can_move
+    if not can_move(engine, actor):
         available = 0
     granted = actor.speed_ft * (1 + dash_count(actor)) + int(actor.turn_flags.get("movement_allowance_adjustment_ft", 0))
     return Budget(available, allowance, max(0, granted))
@@ -298,7 +432,7 @@ def restrict(engine, actor, feet):
     Returns the feet actually removed, which is fewer than ``feet`` once the creature's budget is
     smaller than the request; zero when it cannot move at all. Used by printed "reduce its
     remaining movement" outcomes that a flyer can be subject to (Chains'
-    ``chains_counter_success``, combat/ext/chains_sphere.py).
+    ``chains_counter_success``, combat/ext/chains_aspect.py).
     """
     wanted = min(int(feet or 0), budget(engine, actor).available_ft)
     if wanted <= 0:
@@ -347,11 +481,7 @@ def dash_reach(engine, actor) -> int:
     largest Speed the creature actually owns right now: its walking effective
     Speed, or the Fly or Climb Speed when that is the mode it would move
     through (a flying creature's Dash moves it by its Fly Speed, not its
-    walking one). Action-only Dash bonuses (Speed Boost's extra ten feet when
-    the Dash is the Action) are part of the distance the Dash moves, so
-    providers answer them through the documented ``dash_bonus_ft`` hook. Pure
-    read: nothing is granted, spent or persisted."""
-    from .ext import run_strict
+    walking one). Pure read: nothing is granted, spent or persisted."""
     from .roof_movement import profile as climbing_profile
 
     best = engine._effective_speed(actor)
@@ -361,17 +491,10 @@ def dash_reach(engine, actor) -> int:
     climbing = climbing_profile(engine, actor).speed_ft
     if climbing:
         best = max(best, climbing)
-    # Strict: a provider must answer None or a non-negative int. A bool, float or
-    # negative answer is a plug-in error, not a silently ignored bonus.
-    bonus = 0
-    for value in run_strict("dash_bonus_ft", engine, actor):
-        if type(value) is not int or value < 0:
-            raise ValueError(f"dash_bonus_ft must be None or a non-negative int, not {value!r}")
-        bonus += value
-    return max(0, best) + bonus
+    return max(0, best)
 
 
-def step_cost(engine, actor, previous, destination, mode="walk", difficult=(), *, passage_difficult=None):
+def step_cost(engine, actor, previous, destination, mode="walk", difficult=None, *, passage_difficult=None):
     """Price the actual segment, including a high jump's walking approach.
 
     Jump routes contain level walking followed by vertical ascent. Both route
@@ -381,6 +504,10 @@ def step_cost(engine, actor, previous, destination, mode="walk", difficult=(), *
     An area-scoped nonmagical-Difficult-Terrain exemption is re-read at the
     mover's current square for this one step (combat/motion.py repriced), so a
     servant that leaves its area pays and one that enters it does not.
+
+    ``difficult`` is the caller's ground-difficult set (searches pass theirs
+    once); ``None`` means none was supplied, and climb pricing then reads the
+    engine's own set instead of pricing the step as clear ground.
     """
     from .motion import repriced
 
@@ -388,9 +515,8 @@ def step_cost(engine, actor, previous, destination, mode="walk", difficult=(), *
         return _step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult)
 
 
-def _step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult, *, price_segment=True):
-    from .movement_costs import surcharge, elevation_surcharge
-    from .posture import walking_extra
+def _travel_mode(engine, actor, previous, destination, mode):
+    """Which kind of traversal prices this edge, independent of its paying pool."""
     if (mode == "jump" and previous.z == destination.z) or mode == "jump_down":
         mode = "walk"
     elif mode == 'climb':
@@ -403,6 +529,27 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
     if (capability is not None
             and not material_support(engine, actor, destination, capability)):
         mode = 'walk'
+    return mode
+
+
+def _medium_payer(engine, actor, mode):
+    from .movement_speeds import has_swim_speed
+    return 'walk' if mode == 'swim' and not has_swim_speed(engine, actor) else mode
+
+
+def edge_mode(engine, actor, previous, destination, mode):
+    """The mode whose Speed pays for this segment, not the route's label."""
+    from .swimming import in_water
+    mode = _travel_mode(engine, actor, previous, destination, mode)
+    if mode == 'walk' and in_water(engine, actor, destination):
+        mode = 'swim'
+    return _medium_payer(engine, actor, mode)
+
+
+def _step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult, *, price_segment=True):
+    from .movement_costs import surcharge, elevation_surcharge
+    from .posture import walking_extra
+    mode = _travel_mode(engine, actor, previous, destination, mode)
     if mode == "fly" or previous.z or destination.z:
         from .spatial_areas import difficult_at
         from .creature_passage import volume_geometry
@@ -419,6 +566,18 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
             if not ignores_difficult(engine, actor):
                 multiplier = max(2, multiplier)
         else:
+            # Difficult ground doubles a climb into its square, as it doubles a
+            # walking step into it; the vertical branch above only sees
+            # volumetric areas, so ground sources are read here, once, for
+            # every climb step. Searches pass their set in; a quote with none
+            # supplied reads the engine's own.
+            ground = difficult
+            if ground is None:
+                ground = engine._hostile_difficult_cells(actor)
+            footprint = {(x, y) for x, y, _z in engine._actor_volume(actor, destination)}
+            entered = footprint - {(x, y) for x, y, _z in engine._actor_volume(actor, previous)}
+            if any(cell in ground for cell in (entered or footprint)):
+                multiplier = max(2, multiplier)
             multiplier += extra_multiplier(engine, actor, previous, destination)
     elif mode == 'walk':
         multiplier += walking_extra(engine, actor)
@@ -426,37 +585,24 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
     from .terrain_materials import difficult as material_difficult
     if material_difficult(engine, actor, previous, destination, mode):
         multiplier = max(2, multiplier)
-    from .movement_costs import segment_surcharge
-    segment = segment_surcharge(engine, actor, previous, destination, mode) if price_segment else 0
     return (engine.grid.square_size_ft * multiplier + surcharge(engine, actor, mode)
             + swimming_surcharge(engine, actor, previous, destination, mode)
-            + elevation_surcharge(engine, actor, previous, destination, mode) + segment) * engine._drag_multiplier(actor)
+            + elevation_surcharge(engine, actor, previous, destination, mode)) * engine._drag_multiplier(actor)
 
 
-def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=False, passage=None):
-    from .opening_passage import grid_for
-    movement_grid=grid_for(engine,actor)
-    capabilities = ext.run_strict("movement_step_capability", engine, actor, previous, destination, mode)
-    if any(type(value) is not bool for value in capabilities):
-        raise ValueError("movement_step_capability must return bool or None")
-    if False in capabilities:
-        return False
+def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=False, occupied=None, passage=None):
+    movement_grid=engine.grid
     # Every per-edge gate passes here, so the search, the jump routes and the committed step (which recheck
     # each step) all honour a source-owned boundary, including a vertical jump ascent.
-    from .voluntary_movement import edge_allowed
-    if not edge_allowed(engine, actor, previous, destination):
-        return False
     from .terrain_materials import profile as material_profile, step_allowed as material_step
     if material_profile(engine, actor, mode) is not None:
-        return material_step(engine, actor, previous, destination, mode, observed=observed)
+        return material_step(engine, actor, previous, destination, mode, observed=observed, occupied=occupied)
     if mode == "climb":
         from .roof_movement import step_allowed as climb_step
-        return climb_step(engine, actor, previous, destination, observed=observed)
+        return climb_step(engine, actor, previous, destination, observed=observed, occupied=occupied)
     if mode == "jump_down":
         mode = "walk"
-    if True in capabilities:
-        pass  # Explicit scoped capability; ordinary volume geometry still applies.
-    elif mode == "fly":
+    if mode == "fly":
         capability = profile(engine, actor)
         if not capability.speed_ft or (destination.z > previous.z and not capability.can_ascend):
             return False
@@ -471,8 +617,9 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
             return False
     if mode == "fly" or previous.z or destination.z or engine.grid.finite_heights:
         from .creature_passage import volume_geometry
-        occupied = (volume_geometry(engine, actor, observed=observed) if passage is None
-                    else passage(volume_geometry))[0]
+        if occupied is None:
+            occupied = (volume_geometry(engine, actor, observed=observed) if passage is None
+                        else passage(volume_geometry))[0]
         return movement_grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
                                                occupied_cells=occupied)
     from .creature_passage import geometry
@@ -502,15 +649,18 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     Elevated walking continues through the existing supported spatial search;
     the ground-grid answer applies only to ground starts.
     """
-    from .opening_passage import grid_for
-    movement_grid=grid_for(engine,actor)
+    movement_grid=engine.grid
     capability = profile(engine, actor)
+    walk_budget, walk_limit = route_limits(engine, actor, 'walk', grant_ft)
     if Resources(engine, actor).groups:
         from .movement_routes import merge_modes
-        walking = receipt_routes(engine, actor, remaining(engine, actor, 'walk') if grant_ft is None else grant_ft, 'walk', path_selector=path_selector) or {}
+        walking = receipt_routes(engine, actor, walk_budget, 'walk',
+                                 path_selector=path_selector, edge_limit=walk_limit) or {}
         if mode == 'walk' or not capability.speed_ft:
             return walking if mode != 'fly' else {}
-        flying = Reachability(receipt_routes(engine, actor, remaining(engine, actor, 'fly') if grant_ft is None else grant_ft, 'fly', path_selector=path_selector) or {})
+        fly_budget, fly_limit = route_limits(engine, actor, 'fly', grant_ft)
+        flying = Reachability(receipt_routes(engine, actor, fly_budget, 'fly',
+                               path_selector=path_selector, edge_limit=fly_limit) or {})
         if mode == 'fly':
             return flying
         alternatives = []
@@ -521,9 +671,8 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     requested = mode
     if mode is None:
         mode = "fly" if capability.speed_ft else "walk"
-    budget = remaining(engine, actor, mode) if grant_ft is None else grant_ft
+    budget, edge_limit = (walk_budget, walk_limit) if mode == 'walk' else route_limits(engine, actor, mode, grant_ft)
     walking = {}
-    walk_budget = remaining(engine, actor, "walk") if grant_ft is None else grant_ft
     from .voluntary_movement import edge_predicate
     restriction = edge_predicate(engine, actor)
     def allowed(a, b):
@@ -534,8 +683,10 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
         from .creature_passage import geometry
         from .movement_costs import surcharge, walk_edge_surcharge
         occupied, end_blocked, extra_difficult, _ = geometry(engine, actor, observed=True)
-        walking = {destination: (path, cost * engine._drag_multiplier(actor), "walk") for destination, (path, cost) in movement_grid.reachable(
-            actor.position, movement_ft=walk_budget // engine._drag_multiplier(actor),
+        drag = engine._drag_multiplier(actor)
+        walking = {destination: (path, cost * drag, "walk") for destination, (path, cost) in movement_grid.reachable(
+            actor.position, movement_ft=walk_budget // drag,
+            edge_limit=(lambda a, b: walk_limit(a, b) // drag) if walk_limit else None,
             extra_step_cost_ft=surcharge(engine, actor),
             occupied_cells=occupied, end_blocked_cells=end_blocked,
             difficult_cells=engine._hostile_difficult_cells(actor) | extra_difficult,
@@ -546,16 +697,11 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
             **({'edge_allowed': allowed} if restriction is not None or edge_allowed is not None else {})).items()}
     if actor.position.z and engine.grid.roof_surfaces and mode == "fly":
         walking.update(_roof_walking(engine, actor, walk_budget, path_selector=path_selector,
-                                     crossing=crossing, edge_allowed=edge_allowed))
+                                     crossing=crossing, edge_allowed=edge_allowed, edge_limit=walk_limit))
     if requested is not None and mode == "walk" and not actor.position.z:
         return walking
     if not budget:
         return walking if requested is None else {}
-        return walking
-    if not budget:
-        return walking if requested is None else {}
-    if mode == "walk" and not actor.position.z:
-        return walking
     anchor = point(actor.position)
     start = (*anchor, crossing.phase(anchor)) if crossing is not None else anchor
     from .creature_passage import volume_geometry
@@ -597,22 +743,21 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     # only on its destination in this unchanged query. Reuse that base across
     # the up to 26 incoming edges; elevation providers still price each actual
     # segment. Execution continues through the unmodified per-step function.
-    from .movement_costs import elevation_surcharge, segment_surcharge
+    from .movement_costs import elevation_surcharge
     fly_prices = {}
     flight_drag = engine._drag_multiplier(actor) if mode == 'fly' else 1
     def search_cost(previous, destination):
         if mode != 'fly':
             return step_cost(engine, actor, previous, destination, mode, difficult,
                              passage_difficult=passage_difficult)
-        # The destination-only base never includes an edge term; the flown edge's elevation and segment prices are
-        # added per real (previous, destination) pair, so a segment provider prices the edge actually crossed.
+        # The destination-only base never includes an edge term; the flown edge's elevation price is added per
+        # real (previous, destination) pair.
         key = point(destination)
         if key not in fly_prices:
             # Inside the search's own repriced() context, which already fixes the exemption for every edge.
             fly_prices[key] = _step_cost(engine, actor, destination, destination, mode, difficult,
-                                         passage_difficult, price_segment=False)
-        return fly_prices[key] + (elevation_surcharge(engine, actor, previous, destination, mode)
-                                  + segment_surcharge(engine, actor, previous, destination, mode)) * flight_drag
+                                         passage_difficult)
+        return fly_prices[key] + elevation_surcharge(engine, actor, previous, destination, mode) * flight_drag
     def search():
         while queue:
             spent, cell = heapq.heappop(queue)
@@ -633,8 +778,9 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                     nxt = (*nxt, phase)
                 if edge_allowed is not None and not edge_allowed(position(cell), position(nxt)):
                     continue
-                cost = search_cost(position(cell), position(nxt))
-                if spent + cost > budget:
+                previous, destination = position(cell), position(nxt)
+                cost = search_cost(previous, destination)
+                if spent + cost > (edge_limit(previous, destination) if edge_limit else budget):
                     continue
                 if costs.get(nxt, budget+1) < spent+cost or not fits(nxt):
                     continue
@@ -690,7 +836,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     return result
 
 
-def _roof_walking(engine, actor, allowance, path_selector=None, crossing=None, edge_allowed=None):
+def _roof_walking(engine, actor, allowance, path_selector=None, crossing=None, edge_allowed=None, edge_limit=None):
     """Ground-speed alternatives on supported roof surfaces, even with flight.
 
     Equal-cost alternatives are retained in a predecessor DAG and offered to the
@@ -706,6 +852,12 @@ def _roof_walking(engine, actor, allowance, path_selector=None, crossing=None, e
     costs, parents, predecessors, positions = {start: 0}, {}, {}, {start: actor.position}
     queue = [(0, start)]
     fears = fear_sources(engine, actor)
+    # Read-only search: this mover's occupancy and passage cost are fixed for every edge, so price them once.
+    from .creature_passage import volume_geometry
+    from .motion import repriced
+    occupied = volume_geometry(engine, actor, observed=True)[0]
+    with repriced(engine, actor):
+        difficult = volume_geometry(engine, actor)[1]
     while queue:
         spent, cell = heapq.heappop(queue)
         if spent != costs[cell] or spent >= allowance or not supported(engine, actor, positions[cell]):
@@ -726,12 +878,12 @@ def _roof_walking(engine, actor, allowance, path_selector=None, crossing=None, e
                 positions[nxt] = b
             if edge_allowed is not None and not edge_allowed(a, b):
                 continue
-            if not step_allowed(engine, actor, a, b, observed=True):
+            if not step_allowed(engine, actor, a, b, observed=True, occupied=occupied):
                 continue
             if fears and blocking_source(engine, actor, a, b, sources=fears):
                 continue
-            cost = spent + step_cost(engine, actor, a, b)
-            if cost > allowance:
+            cost = spent + step_cost(engine, actor, a, b, passage_difficult=difficult)
+            if cost > (edge_limit(a, b) if edge_limit else allowance):
                 continue
             if cost < costs.get(nxt, allowance + 1):
                 costs[nxt], parents[nxt], predecessors[nxt] = cost, cell, {cell}
@@ -785,185 +937,44 @@ def _running_start(engine, actor, path):
 
 
 def jump_score(engine, actor):
-    """The ability score that measures this creature's jump, and the feet added to its distance.
+    """The ability score that measures this creature's jump (Strength), and the feet added to its distance.
 
-    ``jump_ability(engine, actor)`` is the pure `jump_ability` hook: "STR" or "DEX", the score a plug-in
-    substitutes for jump height and distance (Mighty Conditioning's "use Dexterity instead of Strength").
-    ``jump_bonus_ft(engine, actor)`` is the pure `jump_bonus_ft` hook: feet added flat (Polearm Vaulter's
-    Bonus Action increase), and ``ext.next_jump.bonus`` quotes an accepted next-jump receipt. Both are additive
-    feet: jump_distance adds them after the running/standing rule and the distance multiplier, so a multiplier
-    never scales them. All hooks default to no answer and no feet, so a creature with neither jumps exactly as it
-    did before. A jump bonus also supplies the ascent the minimum score gate otherwise asks for, because the
-    printed increase does not depend on Strength.
+    ``next_jump.bonus`` quotes an accepted next-jump receipt; jump_steps adds those feet after the
+    running/standing rule, so a standing start never halves them.
     """
-    from .ext.next_jump import bonus as receipt_bonus
-    next_bonus = receipt_bonus(engine, actor)
-    if not ext.has("jump_ability") and not ext.has("jump_bonus_ft"):
-        return actor.strength_score, next_bonus
-    ability = "STR"
-    for answer in ext.run_strict("jump_ability", engine, actor):
-        if answer is not None:
-            ability = str(answer).upper()
-    score = actor.dexterity_score if ability == "DEX" else actor.strength_score
-    bonus = max(0, max((int(value) for value in ext.run_strict("jump_bonus_ft", engine, actor)
-                        if isinstance(value, int)), default=0))
-    return int(score), bonus + next_bonus
+    return actor.strength_score, bonus(engine, actor)
 
 
 def jump_base_height(engine, actor, score):
-    """The score-derived height of one jump in feet, before the running/standing rule.
-
-    ``jump_height_multiplier(engine, actor)`` scales this height (default 1). The distance multiplier is a
-    separate step in jump_distance; answering both would triple the printed height twice.
-    """
-    multiplier = max(1, max((int(value) for value in ext.run_strict("jump_height_multiplier", engine, actor)
-                            if isinstance(value, int)), default=1))
-    return max(0, 3 + (int(score) - 10) // 2) * multiplier
+    """The score-derived height of one jump in feet, before the running/standing rule."""
+    return max(0, 3 + (int(score) - 10) // 2)
 
 
 def jump_distance(engine, actor, base_ft, feet_ft, running):
-    """One printed jump distance in feet, shared by high jumps and long jumps.
-
-    The distance multiplier scales the score-derived distance, the running/standing rule then halves or keeps that
-    whole multiplied distance (so a standing jump is exactly half the running jump the printed numbers describe),
-    and only then are the additive feet (flat jump increases and next-jump receipts) added. A multiplier therefore
-    never scales a flat extension and a standing start never halves one either. jump_steps and horizontal_jump_feet
-    are the two callers, so vertical and horizontal jumps cannot disagree about the order.
-    """
-    distance = base_ft * jump_distance_multiplier(engine, actor)
+    """One printed jump distance in feet: the score-derived distance, halved for a standing start, then the
+    additive feet, so a standing start never halves a flat extension."""
+    distance = base_ft
     if not running:
         distance //= 2
     return distance + max(0, int(feet_ft))
 
 
-def jump_steps(engine, actor, ground_path, *, preview=False):
-    """Quote whole grid steps, including a possible run-up extension in previews."""
+def jump_steps(engine, actor, ground_path):
+    """Quote whole grid steps of one high jump."""
     from .falling import supported
     if not ground_path or not supported(engine, actor, ground_path[-1]) or not profile(engine, actor).can_ascend:
         return 0
-    from .ext.next_jump import bonus as receipt_bonus
-    score, bonus = jump_score(engine, actor)
-    next_bonus = receipt_bonus(engine, actor)
-    flat_bonus = max((int(value) for value in ext.run_strict('jump_flat_bonus_ft', engine, actor)), default=0)
-    ordinary_bonus = max(0, bonus - next_bonus)
-    flat_bonus = max(0, min(flat_bonus, ordinary_bonus))
-    height = jump_distance(engine, actor, jump_base_height(engine, actor, score), ordinary_bonus - flat_bonus,
-                           _running_start(engine, actor, ground_path)) + flat_bonus
-    extension = jump_extension_ft(engine, actor)
-    if preview:
-        extension = max(extension, max((value for value in ext.run_strict('jump_extension_preview_ft', engine, actor, ground_path)
-                                       if type(value) is int and value >= 0), default=0))
-    # Both next-jump receipts and flat extension bonuses survive standing reduction.
-    return (height + next_bonus + extension) // 5
-
-
-def jump_distance_multiplier(engine, actor):
-    """Return the greatest validated long/high-jump distance multiplier."""
-    values = list(ext.run_strict('jump_distance_multiplier', engine, actor))
-    if any(type(value) is not int or value < 1 for value in values):
-        raise ValueError('A jump distance multiplier must be a positive integer.')
-    return max(values, default=1)
-
-
-def horizontal_jump_bonus(engine, actor):
-    """Default-inert horizontal jump distance bonus in integer feet."""
-    values = list(ext.run_strict('jump_distance_bonus_ft', engine, actor))
-    for value in values:
-        if type(value) is not int or value < 0:
-            raise ValueError('A horizontal jump distance bonus must be a nonnegative integer feet.')
-    return max(values, default=0) + jump_extension_ft(engine, actor)
-
-
-def jump_height_only_ft(engine, actor):
-    """Vertical-only feet (Polearm Vaulter's "jump height by 5 feet"), default 0.
-
-    Those feet are already inside jump_score, so they admit the height gate and whole-step height. They are never
-    long-jump feet: horizontal_jump_feet removes them. Pure strict query; greatest integer answer wins.
-    """
-    values = list(ext.run_strict('jump_height_only_ft', engine, actor))
-    return max(0, max((int(value) for value in values if isinstance(value, int)), default=0))
-
-
-def _long_jump_flat_ft(engine, actor):
-    """The flat feet a long jump takes: jump_score's feet less the vertical-only increase."""
-    _, feet = jump_score(engine, actor)
-    return max(0, feet - min(feet, jump_height_only_ft(engine, actor)))
-
-
-def straight_jump_path(start, end):
-    """Integer-grid straight horizontal jump, preserving altitude and adjacent steps."""
-    dx, dy = end.x - start.x, end.y - start.y
-    steps = max(abs(dx), abs(dy))
-    def offset(delta, i):
-        return (1 if delta >= 0 else -1) * ((abs(delta) * i + steps // 2) // steps)
-    return tuple(start.model_copy(update={'x': start.x + offset(dx, i), 'y': start.y + offset(dy, i)})
-                 for i in range(steps + 1)) if steps else (start,)
-
-
-def _horizontal_jump_enabled(engine, actor):
-    """A straight jump exists only for an explicit long-jump opt-in: a long-jump-only increase
-    (jump_distance_bonus_ft) or a validated distance multiplier (Feather). Flat jump feet alone (Flowing Pursuit's
-    "add 5 feet to one jump") raise the high jump only, so a fighter with no long jump gets no straight jump."""
-    return horizontal_jump_bonus(engine, actor) > 0 or jump_distance_multiplier(engine, actor) > 1
-
-
-def horizontal_jump_feet(engine, actor):
-    """Long-jump feet: the printed Strength-score base (halved standing), the multiplier, then every additive
-    foot. For a fighter that has opted into straight jumps (_horizontal_jump_enabled), flat jump feet and next-jump
-    receipts say "jump", not "high jump", so they reach its long jump too; a long-jump-only increase
-    (jump_distance_bonus_ft) is added alongside them. The vertical-only jump height
-    increase (jump_height_only_ft) is never a long-jump foot."""
-    score, _ = jump_score(engine, actor)
-    return jump_distance(engine, actor, max(0, int(score)), _long_jump_flat_ft(engine, actor) + horizontal_jump_bonus(engine, actor),
-                         _running_start(engine, actor, (actor.position,)))
-
-
-def _jump_quote_cost(engine, actor, path):
-    """Use full-path step validation/pricing for every jump quote's receipts.
-
-    Per-edge queries alone can reuse one limited passage on several creatures.
-    This is the same receipt-inventory query used by native path admission.
-    Callers bound jump height/distance and check free endpoints separately:
-    an ascent prefix may still be in transit through an occupied volume.
-    """
-    try:
-        return path_cost(engine, actor, tuple(path), 'jump')
-    except ValueError:
-        return None
-
-
-@pure
-def horizontal_jumps(engine, actor):
-    """Opt-in straight jumps; native admission prices and checks every crossed edge."""
-    from .falling import supported
-    if not _horizontal_jump_enabled(engine, actor) or not supported(engine, actor):
-        return {}
-    distance = min(horizontal_jump_feet(engine, actor), remaining(engine, actor, 'jump')) // engine.grid.square_size_ft
-    endpoint_occupied = engine._occupied_volumes_except(actor.entity_id, observed=True)
-    result = {}
-    for x in range(max(0, actor.position.x-distance), min(engine.grid.width, actor.position.x+distance+1)):
-        for y in range(max(0, actor.position.y-distance), min(engine.grid.height, actor.position.y+distance+1)):
-            end = actor.position.model_copy(update={'x': x, 'y': y})
-            path = straight_jump_path(actor.position, end)
-            if len(path) < 2 or not engine.grid.volume_legal(end, footprint=engine._footprint(actor),
-                                                           occupied_cells=endpoint_occupied):
-                continue
-            cost = _jump_quote_cost(engine, actor, path)
-            if cost is not None and cost <= path_allowance(engine, actor, path, 'jump'):
-                result[end] = (path, cost, 'jump')
-    return result
-
-
-def jump_extension_ft(engine, actor):
-    """Pure flat height/distance extension, applied after standing-jump scaling."""
-    return max((value for value in ext.run_strict('jump_extension_ft', engine, actor)
-                if type(value) is int and value >= 0), default=0)
+    score, next_bonus = jump_score(engine, actor)
+    height = jump_distance(engine, actor, jump_base_height(engine, actor, score), 0,
+                           _running_start(engine, actor, ground_path))
+    # Next-jump receipts survive standing reduction.
+    return (height + next_bonus) // 5
 
 
 def long_jump_ft(engine, actor, ground_path):
-    """Score-based distance plus flat extension, using native run-up history."""
+    """Score-based distance, using native run-up history."""
     score, _ = jump_score(engine, actor)
-    return score // (1 if _running_start(engine, actor, ground_path) else 2) + jump_extension_ft(engine, actor)
+    return score // (1 if _running_start(engine, actor, ground_path) else 2)
 
 
 def valid_jump(engine, actor, path, *, preview=False):
@@ -972,27 +983,25 @@ def valid_jump(engine, actor, path, *, preview=False):
     The ascent alone is bounded by jump height; the landing still pays movement
     and passes the ordinary step/occupancy/slab checks at admission/execution.
     No horizontal air travel or extra ascent is supplied by a landing.
+    ``preview`` no longer changes the answer.
     """
     from .falling import supported
     first = next((i for i in range(1, len(path)) if path[i].z != path[i-1].z), None)
     if first is None:
-        return bool(path and _horizontal_jump_enabled(engine, actor)
-                    and supported(engine, actor, path[0]) and path[0] != path[-1]
-                    and tuple(path) == straight_jump_path(path[0], path[-1])
-                    and (len(path)-1) * engine.grid.square_size_ft <= horizontal_jump_feet(engine, actor))
+        return False
     ground, air = path[:first], path[first:]
     if (len(air) >= 2 and air[-1].z == air[-2].z
             and engine.grid.distance_cells(air[-2], air[-1]) == 1
             and supported(engine, actor, air[-1])):
         air = air[:-1]
     start = ground[-1]
-    return (len(air) <= jump_steps(engine, actor, ground, preview=preview)
+    return (len(air) <= jump_steps(engine, actor, ground)
             and all(p.x == start.x and p.y == start.y and p.z == start.z+i
                     for i, p in enumerate(air, 1)))
 
 
 @pure
-def jumps(engine, actor, walking):
+def jumps(engine, actor, walking, *, grant_ft=None, destinations=None):
     """Grid high jumps: rise whole 5-ft steps, land on adjacent support or fall.
 
     One pure route search shares perception and terrain queries across its
@@ -1003,18 +1012,16 @@ def jumps(engine, actor, walking):
 
     Sub-square jumps have no new grid destination. Running starts can be in this
     route or the immediately preceding recorded movement in the same turn. The minimum
-    score gate is 14 for the score that measures this jump, which is the substituted one
-    when a plug-in substitutes it; a flat jump bonus answers the gate instead, because
-    the printed increase it buys does not depend on Strength. jump_steps still decides
-    how many whole steps that score and bonus actually earn, so a bonus too small to reach
-    one step produces no destination either way.
+    score gate is 14 for the score that measures this jump; a next-jump bonus answers the
+    gate instead, because the printed increase it buys does not depend on Strength.
+    jump_steps still decides how many whole steps that score and bonus actually earn, so a
+    bonus too small to reach one step produces no destination either way. ``destinations``,
+    when given, folds only walk routes that can land on those squares; landings on them are
+    unchanged and ``None`` prices every route as before.
     """
     score, bonus = jump_score(engine, actor)
-    extension = jump_extension_ft(engine, actor)
-    result = horizontal_jumps(engine, actor)
-    preview_allowed = True in ext.run_strict('jump_preview_allowed', engine, actor)
-    if (score < 14 and not bonus and not extension and not preview_allowed
-            and jump_distance_multiplier(engine, actor) == 1) or not profile(engine, actor).can_ascend:
+    result = {}
+    if (score < 14 and not bonus) or not profile(engine, actor).can_ascend:
         return result
     from .falling import supported
     from .creature_passage import endpoint_volumes
@@ -1022,9 +1029,19 @@ def jumps(engine, actor, walking):
     footprint = engine._footprint(actor)
     routes = [(actor.position,)] + [route[0] for route in getattr(walking,'runups',()) or walking.values()
                                    if len(route) == 2 or route[2] == "walk"]
+    if destinations is not None:
+        # A single-destination query (one previewed square) only needs
+        # landings on those squares. A jump rises vertically from a walk
+        # route's endpoint and lands on or beside the top cell, so only
+        # routes ending within one square of a wanted landing can reach it;
+        # folding every route's receipts for other landings was pure waste.
+        wanted = frozenset((d.x, d.y, d.z) for d in destinations)
+        routes = [route for route in routes
+                  if any(abs(route[-1].x - x) <= 1 and abs(route[-1].y - y) <= 1
+                         and route[-1].z <= z for x, y, z in wanted)]
     resources = Resources(engine, actor)
     for ground in routes:
-        steps = jump_steps(engine, actor, ground, preview=True)
+        steps = jump_steps(engine, actor, ground)
         if not steps:
             continue
         # Ground routes repeat prefixes. Keep each prefix's complete receipt
@@ -1033,24 +1050,24 @@ def jumps(engine, actor, walking):
         try:
             states = {resources.initial: 0}
             prefix = (point(ground[0]),)
-            for previous, destination in zip(ground, ground[1:]):
+            limits = path_limits(engine, actor, ground, 'jump', grant_ft=grant_ft)
+            for previous, destination, limit in zip(ground, ground[1:], limits):
                 prefix += (point(destination),)
                 states = memo(engine, ('jump_runup', resources, prefix),
                               lambda states=states, edge=(previous, destination):
-                              extend_cost(engine, actor, resources, states, [edge], 'jump'))
+                              extend_cost(engine, actor, resources, states, [edge], 'jump', limits=(limit,)))
         except ValueError:
             continue
         path = list(ground)
         for _ in range(steps):
             nxt = path[-1].model_copy(update={"z": path[-1].z+1})
             try:
-                states = extend_cost(engine, actor, resources, states, [(path[-1], nxt)], 'jump')
+                limit = _last_path_limit(engine, actor, (*path, nxt), 'jump', grant_ft)
+                states = extend_cost(engine, actor, resources, states, [(path[-1], nxt)], 'jump', limits=(limit,))
             except ValueError:
                 break
             path.append(nxt)
             paid = min(states.values())
-            if paid > path_allowance(engine, actor, path, 'jump'):
-                break
             if (engine.grid.volume_legal(nxt, footprint=footprint, occupied_cells=endpoint_occupied)
                     and (nxt not in result or result[nxt][1] > paid)):
                 result[nxt] = (tuple(path), paid, "jump")
@@ -1066,10 +1083,160 @@ def jumps(engine, actor, walking):
                         or not step_allowed(engine, actor, nxt, landing, mode="jump", observed=True)):
                     continue
                 try:
-                    landing_states = extend_cost(engine, actor, resources, states, [(nxt, landing)], 'jump')
+                    limit = _last_path_limit(engine, actor, (*path, landing), 'jump', grant_ft)
+                    landing_states = extend_cost(engine, actor, resources, states, [(nxt, landing)], 'jump', limits=(limit,))
                 except ValueError:
                     continue
                 landing_cost = min(landing_states.values())
-                if landing_cost <= path_allowance(engine, actor, (*path, landing), 'jump') and (landing not in result or result[landing][1] > landing_cost):
+                if landing not in result or result[landing][1] > landing_cost:
                     result[landing] = (tuple(path) + (landing,), landing_cost, "jump")
     return result
+
+
+FLIGHT_CONDITION = "condition:typed.general_flight"
+
+
+def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
+    """Explicit fixed self-flight, evented and bounded by the owning ability."""
+    from .condition_requirements import remove_instance
+    from .typed_executor import effect_expiry
+
+    speed = row.get("speed_ft")
+    if type(speed) is not int or speed <= 0 or row.get("applies_to") != "self":
+        raise ValueError("A fixed flight grant requires positive integer feet and a self recipient")
+    duration = row.get("duration") or {}
+    if (not isinstance(duration, dict) or duration.get("kind") not in {"rounds", "minutes", "hours", "days"}
+            or type(duration.get("amount")) is not int or duration["amount"] <= 0):
+        raise ValueError("A fixed flight grant requires a positive counted duration")
+    expires = effect_expiry(ctx, row, ctx.actor, condition=True)
+    if not expires:
+        raise ValueError("A fixed flight grant requires a finite ability duration")
+    # A second copy of this source refreshes it; another active flight source
+    # remains independent and may outlast this one.
+    previous = [instance for instance, held in ctx.actor.conditions.items()
+                if held.condition_id == FLIGHT_CONDITION and held.source_actor_id == ctx.actor.entity_id
+                and held.source_definition_id == ctx.source]
+    # Install before retiring the old instance: condition-removal events settle
+    # native falling immediately, so a refresh must never open a flight gap.
+    ctx.engine._apply_condition(ctx.actor, FLIGHT_CONDITION, ctx.source, ctx.actor.entity_id,
+                               expires_on=expires,
+                               data={"fly_speed_ft": speed, "flight_hover": int(bool(row.get("hover"))),
+                                     "label": f"Fly Speed {speed} feet" + ("; Hover" if row.get("hover") else "")})
+    for instance in previous:
+        remove_instance(ctx.engine, ctx.actor, instance, ctx.source)
+
+
+def compile_expertise(info: dict[str, Any]) -> dict[str, Any] | None:
+    """Upgrade only printed Expertise, preserving independent skill adjustments.
+
+    Explicit rank replaces the proficiency component of the final sheet total.
+    Legacy totals without rank remain unchanged, with a diagnostic; their
+    unknown proficiency component and independent adjustments are not guessed.
+    """
+    from .sheet_fields import canonical_skill_name
+
+    grants: dict[str, tuple[str, str]] = {}
+    source_skills: dict[str, set[str]] = {}
+    handled = []
+    for source in info["owned_ids"]:
+        mechanic = info["mechanics"].get(source) or {}
+        effects = mechanic.get("effects") or []
+        owned = [row for row in effects if isinstance(row, dict) and row.get("type") == "general_skill_expertise"]
+        for row in owned:
+            skill = canonical_skill_name(row["skill"])
+            grants.setdefault(skill, (str(row["ability"]), source))
+            source_skills.setdefault(source, set()).add(skill)
+        if owned and len(owned) == len(effects) and not mechanic.get("riders") and not mechanic.get("modifier"):
+            handled.append(source)
+    if not grants:
+        return None
+    rows = info["skill_rows"]
+    changed = []
+    notes = []
+    unresolved = set()
+    pb = int(info["pb"])
+    for skill, (ability, source) in sorted(grants.items()):
+        listed = rows.get(skill)
+        rank = listed.rank if listed is not None else 0
+        if rank is None:
+            unresolved.add(skill)
+            notes.append(f"{skill}: Expertise needs an explicit proficiency rank to preserve independent adjustments."
+                         " The legacy sheet total is unchanged; verify this skill's proficiency rank and bonus on the character sheet.")
+            continue
+        old = listed.total if listed is not None else info["mods"].get(ability, 0)
+        changed.append({**(listed.source if listed is not None else {}), "skill": skill,
+                        "bonus": old + (2 - rank) * pb, "proficiency": "expertise",
+                        "proficiency_multiplier": 2, "expertise": True, "expertise_source": source})
+    return {"skills": changed, "notes": notes,
+            "handled_features": [source for source in handled if not source_skills[source] & unresolved]}
+
+
+RECEIPT = "condition:typed.next_jump_receipt"
+
+
+def grant(ctx, row):
+    """Opt-in typed effect: feet, consent, label; source owns the expiry clock."""
+    from .targeting import asks_consent
+
+    subject = ctx.target
+    feet = int(row.get("feet") or 0)
+    if subject is None or feet <= 0:
+        return
+    label = str(row.get("label") or ctx.action.display_name)
+    if row.get("consent") and not asks_consent(
+            ctx.engine, ctx.intent, subject, label,
+            f"{ctx.actor.display_name}'s {label} hit {subject.display_name}: accept a "
+            f"{feet}-foot increase to your next jump before the start of "
+            f"{ctx.actor.display_name}'s next turn? This costs no Reaction.",
+            prefer_accept=subject.team_id == ctx.actor.team_id, asker=ctx.actor):
+        return
+    ctx.engine._apply_condition(
+        subject, RECEIPT, ctx.source, ctx.actor.entity_id,
+        expires_on="START_OF_SOURCE_NEXT_TURN",
+        data={"feet": feet, "label": f"{label}: next jump increases {feet} feet; "
+              f"ends at the start of {ctx.actor.display_name}'s next turn"})
+
+
+def bonus(engine, actor):
+    """Pure flat-feet quote. Repeated copies of one source do not stack."""
+    sources = {}
+    for held in actor.conditions.values():
+        if held.condition_id == RECEIPT:
+            key = held.source_definition_id
+            sources[key] = max(sources.get(key, 0), int(held.data.get("feet") or 0))
+    return sum(sources.values())
+
+
+def prepare(engine, actor, mode, path):
+    """Pure accepted-route snapshot; no receipt is reserved or spent yet."""
+    if mode not in ("jump", "jump_down"):
+        return ()
+    return tuple(held.instance_id for held in actor.conditions.values()
+                 if held.condition_id == RECEIPT)
+
+
+def commit(engine, actor, mode, prepared, traversed):
+    """Settle exact prepared instances only after a real takeoff/edge step.
+
+    An interrupted jump that already took off still is that next jump. An
+    interrupted run-up, zero-step route, or failed validation is not.
+    """
+    if not prepared:
+        return
+    from .falling import supported
+
+    success = (mode == "jump" and any(b.z > a.z for a, b in zip(traversed, traversed[1:])))
+    success = success or (mode == "jump_down" and any(
+        supported(engine, actor, a) and not supported(engine, actor, b)
+        for a, b in zip(traversed, traversed[1:])))
+    if not success:
+        return
+    for instance_id in prepared:
+        held = actor.conditions.get(instance_id)
+        if held is None or held.condition_id != RECEIPT:
+            continue
+        del actor.conditions[instance_id]
+        engine._append_event("CONDITION_REMOVED", held.source_definition_id,
+            actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+            payload={"condition_id": RECEIPT, "instance_id": instance_id,
+                     "reason": "NEXT_JUMP_COMMITTED"})

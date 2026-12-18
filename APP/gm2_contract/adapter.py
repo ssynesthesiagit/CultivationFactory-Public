@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
-from sphere_component_authority import build_sphere_automatic_component_authority
+from aspect_component_authority import build_aspect_automatic_component_authority
 
 GM_V1 = "Tianxia_GM_Character_Model_v1"
 GM_V2 = "Tianxia_GM_Character_Model_v2"
@@ -191,7 +191,7 @@ def detect_profile(model: Any, *, runtime_package: bool = False) -> str | None:
 def _v2_structural_issues(model: dict[str, Any]) -> list[str]:
     required = (
         "metadata", "identity", "cultivation", "combat", "ability_scores",
-        "skills", "spheres", "automatic_base_abilities", "talents", "actions",
+        "skills", "aspects", "automatic_base_abilities", "talents", "actions",
         "reactions", "methods", "recorded_arts", "forged_techniques",
         "equipment", "states", "companions", "provenance", "readiness",
         "incomplete_surfaces", "field_states",
@@ -332,7 +332,7 @@ def _record_source(record: Any, package_sha: str, model_path: str, model_sha: st
             p = src.get("path") or src.get("source_path") or model_path
             h = src.get("sha256") or model_sha
             a = src.get("anchor") or src.get("heading")
-            rid = record.get("record_id") or record.get("stable_id") or record.get("talent_id") or record.get("sphere_id")
+            rid = record.get("record_id") or record.get("stable_id") or record.get("talent_id") or record.get("aspect_id")
             return _source(package_sha, str(p), str(h) if h else None, anchor=str(a) if a else None, record_id=str(rid) if rid else None)
     return _source(package_sha, model_path, model_sha)
 
@@ -351,8 +351,8 @@ def _state(state: str, reason: str = "", source_path: str = "", value: Any = Non
 def _display_record(record: Any, package_sha: str, model_path: str, model_sha: str, *, fallback_id: str, fallback_name: str, acquisition_route: str = "") -> dict[str, Any]:
     if not isinstance(record, dict):
         return {"stable_id": fallback_id, "name": str(record or fallback_name), "short_description": "", "full_description": "", "source": _source(package_sha, model_path, model_sha), "acquisition_route": acquisition_route, "state": "present", "details": {}}
-    stable_id = record.get("stable_id") or record.get("record_id") or record.get("talent_id") or record.get("sphere_id") or record.get("feature_id") or record.get("id") or fallback_id
-    name = record.get("display_name") or record.get("name") or record.get("sphere_name") or record.get("title") or fallback_name
+    stable_id = record.get("stable_id") or record.get("record_id") or record.get("talent_id") or record.get("aspect_id") or record.get("feature_id") or record.get("id") or fallback_id
+    name = record.get("display_name") or record.get("name") or record.get("aspect_name") or record.get("title") or fallback_name
     short = record.get("short_description") or record.get("one_line_description") or record.get("mechanical_summary") or record.get("summary") or ""
     full = record.get("full_description") or record.get("description") or record.get("effect") or record.get("mechanical_summary") or ""
     excluded = {"source", "source_reference", "full_description", "short_description", "one_line_description", "description", "effect"}
@@ -360,19 +360,19 @@ def _display_record(record: Any, package_sha: str, model_path: str, model_sha: s
     return {"stable_id": str(stable_id), "name": str(name), "short_description": str(short), "full_description": str(full), "source": _record_source(record, package_sha, model_path, model_sha), "acquisition_route": str(record.get("acquisition_route") or record.get("acquisition_type") or acquisition_route), "state": str(record.get("state") or "present"), "details": details}
 
 
-def _automatic_component_projection(model: dict[str, Any], sphere_rows: list[Any]) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+def _automatic_component_projection(model: dict[str, Any], aspect_rows: list[Any]) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
     """Carry the locked Aspect component packets into the GM transport model."""
-    section = model.get("spheres_talents") or {}
+    section = model.get("aspects_talents") or {}
     packets: dict[str, dict[str, Any]] = {}
     candidates: list[Any] = []
-    candidates.extend(section.get("automatic_sphere_component_receipts") or [] if isinstance(section, dict) else [])
-    candidates.extend(model.get("automatic_sphere_component_receipts") or [])
-    candidates.extend(sphere_rows)
+    candidates.extend(section.get("automatic_aspect_component_receipts") or [] if isinstance(section, dict) else [])
+    candidates.extend(model.get("automatic_aspect_component_receipts") or [])
+    candidates.extend(aspect_rows)
     for row in candidates:
         if not isinstance(row, dict):
             continue
         packet = row.get("automatic_component_authority") if isinstance(row.get("automatic_component_authority"), dict) else row
-        parent = packet.get("parent_sphere_id") or row.get("stable_id") or row.get("sphere_id")
+        parent = packet.get("parent_aspect_id") or row.get("stable_id") or row.get("aspect_id")
         components = packet.get("components")
         if isinstance(parent, str) and parent and isinstance(components, list):
             candidate = {key: value for key, value in packet.items()}
@@ -382,19 +382,19 @@ def _automatic_component_projection(model: dict[str, Any], sphere_rows: list[Any
                 or [row.get("component_hash") for row in prior.get("components") or []]
                 != [row.get("component_hash") for row in candidate.get("components") or []]
             ):
-                raise GM2Error("GM2_CONFLICTING_SPHERE_COMPONENT_AUTHORITY", {"parent_sphere_id": parent})
+                raise GM2Error("GM2_CONFLICTING_ASPECT_COMPONENT_AUTHORITY", {"parent_aspect_id": parent})
             packets[parent] = candidate
 
     flat = []
-    flat.extend(section.get("automatic_sphere_components") or [] if isinstance(section, dict) else [])
-    flat.extend(model.get("automatic_sphere_components") or [])
+    flat.extend(section.get("automatic_aspect_components") or [] if isinstance(section, dict) else [])
+    flat.extend(model.get("automatic_aspect_components") or [])
     by_parent: dict[str, list[dict[str, Any]]] = {}
     for row in flat:
-        if isinstance(row, dict) and isinstance(row.get("parent_sphere_id"), str):
-            by_parent.setdefault(row["parent_sphere_id"], []).append(row)
+        if isinstance(row, dict) and isinstance(row.get("parent_aspect_id"), str):
+            by_parent.setdefault(row["parent_aspect_id"], []).append(row)
     for parent, rows in by_parent.items():
         if parent not in packets:
-            packets[parent] = build_sphere_automatic_component_authority(parent, rows)
+            packets[parent] = build_aspect_automatic_component_authority(parent, rows)
 
     components: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -556,7 +556,7 @@ def _skills_from_list(raw: list[Any], package_sha: str, model_path: str, model_s
 
 
 def _legacy_subpath(model: dict[str, Any], package_sha: str, model_path: str, model_sha: str) -> list[dict[str, Any]]:
-    features = ((model.get("spheres_talents") or {}).get("features") or [])
+    features = ((model.get("aspects_talents") or {}).get("features") or [])
     ids = [str(f.get("owning_subpath_id")) for f in features if isinstance(f,dict) and f.get("owning_subpath_id")]
     if not ids:
         return []
@@ -576,17 +576,17 @@ def _migrate_legacy(selected: dict[str, Any], package_sha: str) -> tuple[dict[st
     resources=[]
     if stats.get("primary_resource_name"):
         resources.append({"stable_id":f"tianxia.resource.{str(stats.get('primary_resource_name')).lower()}","name":str(stats.get("primary_resource_name")),"current":stats.get("primary_resource_current"),"maximum":stats.get("primary_resource_max"),"state":"present","recovery":"","path_id":next((p["path_id"] for p in paths if p["primary"]),""),"source":source})
-    sphere_rows=((model.get("spheres_talents") or {}).get("spheres") or [])
-    spheres=[_display_record(x,package_sha,path,msha,fallback_id=f"sphere.{i}",fallback_name=f"Aspect {i}") for i,x in enumerate(sphere_rows,1)]
-    sphere_packets, automatic_components = _automatic_component_projection(model, sphere_rows)
+    aspect_rows=((model.get("aspects_talents") or {}).get("aspects") or [])
+    aspects=[_display_record(x,package_sha,path,msha,fallback_id=f"aspect.{i}",fallback_name=f"Aspect {i}") for i,x in enumerate(aspect_rows,1)]
+    aspect_packets, automatic_components = _automatic_component_projection(model, aspect_rows)
     insights, insight_occurrences = _insight_projection(model, package_sha, path, msha)
-    for sphere in spheres:
-        packet=sphere_packets.get(sphere["stable_id"])
+    for aspect in aspects:
+        packet=aspect_packets.get(aspect["stable_id"])
         if packet:
-            sphere["automatic_component_authority"]=packet
-            sphere["automatic_component_ids"]=list(packet.get("component_ids") or [])
+            aspect["automatic_component_authority"]=packet
+            aspect["automatic_component_ids"]=list(packet.get("component_ids") or [])
     talents=[]
-    for i,x in enumerate(((model.get("spheres_talents") or {}).get("talents") or []),1):
+    for i,x in enumerate(((model.get("aspects_talents") or {}).get("talents") or []),1):
         r=_display_record(x,package_sha,path,msha,fallback_id=f"talent.{i}",fallback_name=f"Talent {i}")
         route=r["acquisition_route"]
         r["ordinary_advancement_cost"]=0 if "free" in route or "background" in route else 1
@@ -615,7 +615,7 @@ def _migrate_legacy(selected: dict[str, Any], package_sha: str) -> tuple[dict[st
       "cultivation":{"cultivation_level":cl,"realm":str(identity.get("realm") or stats.get("realm") or ""),"paths":paths,"primary_method":_state("present" if methods else "explicit_none",source_path=path,value=methods[0]["stable_id"] if methods else None,include_value=bool(methods)),"subpaths_traditions":_legacy_subpath(model,package_sha,path,msha),"foundation":_state("present" if foundation else "unavailable","Legacy source contains no Foundation record." if not foundation else "",path,value=foundation[0]["stable_id"] if foundation else None,include_value=bool(foundation)),"foundation_expressions":foundation,"active_path_expressions":[],"resources":resources},
       "combat":{"hit_points":{"current":stats.get("hp_current"),"maximum":stats.get("hp_max")},"armor_class":stats.get("ac_active"),"speed_ft":stats.get("speed_ft"),"attack_bonus":stats.get("technique_attack_bonus"),"save_dc":stats.get("save_dc"),"initiative_bonus":stats.get("initiative_bonus"),"saving_throws":_legacy_saves(stats),"runtime_contract":"not_duplicated"},
       "ability_scores":_ability_records_from_dict(stats.get("ability_scores") or {},stats.get("ability_modifiers") or {}),"skills":_skills_from_dict(stats.get("skills") or {},package_sha,path,msha),
-      "spheres":spheres,"automatic_base_abilities":automatic_components,"automatic_sphere_component_receipts":list(sphere_packets.values()),"automatic_sphere_components":automatic_components,"insights":insights,"cultivation_insight_occurrences":insight_occurrences,"talents":talents,"actions":actions,"reactions":reactions,"methods":methods,"recorded_arts":recorded,"forged_techniques":forged,"equipment":equipment,"states":states,"companions":[],
+      "aspects":aspects,"automatic_base_abilities":automatic_components,"automatic_aspect_component_receipts":list(aspect_packets.values()),"automatic_aspect_components":automatic_components,"insights":insights,"cultivation_insight_occurrences":insight_occurrences,"talents":talents,"actions":actions,"reactions":reactions,"methods":methods,"recorded_arts":recorded,"forged_techniques":forged,"equipment":equipment,"states":states,"companions":[],
       "provenance":{"source_package_sha256":package_sha,"selected_model_path":path,"selected_model_sha256":msha,"source_references":[source]},
       "readiness":{"gm_ready":True,"contract_valid":True,"combat_runtime_separate":True,"diagnostics":diagnostics},"incomplete_surfaces":incomplete,
       "field_states":{"automatic_base_abilities":_state("unavailable",incomplete[0]["reason"],path),"method_ap_authorized_paths":_state("unavailable",incomplete[1]["reason"],path),"active_path_expressions":_state("unavailable",incomplete[2]["reason"],path),"combat_runtime":_state("not_applicable","Combat Sheet/runtime model is a separate contract.",path)}
@@ -632,7 +632,7 @@ def _migrate_legacy(selected: dict[str, Any], package_sha: str) -> tuple[dict[st
 
 
 def _fire_record_ids(model: dict[str, Any], key: str) -> list[str]:
-    st=model.get("spheres_talents") or {}
+    st=model.get("aspects_talents") or {}
     value=st.get(key)
     return [str(x) for x in value] if isinstance(value,list) else []
 
@@ -713,17 +713,17 @@ def _migrate_fire(selected: dict[str, Any], package_sha: str) -> tuple[dict[str,
         definition = primary if _fire_record_is_present(primary) else {}
         resource_id = str(definition.get("resource_id") or "tianxia.resource.qi")
         resources.append({"stable_id":resource_id,"name":str(primary.get("name") or definition.get("name") or "Qi"),"current":primary.get("build_state_current") if isinstance(primary.get("build_state_current"),(int,float)) else definition.get("current"),"maximum":primary.get("maximum") if isinstance(primary.get("maximum"),(int,float)) else definition.get("max"),"state":"present","recovery":"","path_id":str(resource_paths.get(resource_id) or identity.get("path_id") or "tianxia.path.qi_cultivation"),"source":source})
-    sphere_ids=_fire_record_ids(model,"sphere_record_ids")
-    sphere_rows=((model.get("spheres_talents") or {}).get("spheres") or [])
-    spheres=[{"stable_id":sid,"name":" ".join(x.capitalize() for x in sid.split(".")[-1].split("_")),"short_description":"","full_description":"","source":_source(package_sha,path,msha,record_id=sid),"acquisition_route":"source_record_id","state":"present","details":{}} for sid in sphere_ids]
-    sphere_packets, automatic_components = _automatic_component_projection(model, sphere_rows)
+    aspect_ids=_fire_record_ids(model,"aspect_record_ids")
+    aspect_rows=((model.get("aspects_talents") or {}).get("aspects") or [])
+    aspects=[{"stable_id":sid,"name":" ".join(x.capitalize() for x in sid.split(".")[-1].split("_")),"short_description":"","full_description":"","source":_source(package_sha,path,msha,record_id=sid),"acquisition_route":"source_record_id","state":"present","details":{}} for sid in aspect_ids]
+    aspect_packets, automatic_components = _automatic_component_projection(model, aspect_rows)
     insights, insight_occurrences = _insight_projection(model, package_sha, path, msha)
-    for sphere in spheres:
-        packet=sphere_packets.get(sphere["stable_id"])
+    for aspect in aspects:
+        packet=aspect_packets.get(aspect["stable_id"])
         if packet:
-            sphere["automatic_component_authority"]=packet
-            sphere["automatic_component_ids"]=list(packet.get("component_ids") or [])
-    background_id=str((model.get("spheres_talents") or {}).get("background_talent_record_id") or "")
+            aspect["automatic_component_authority"]=packet
+            aspect["automatic_component_ids"]=list(packet.get("component_ids") or [])
+    background_id=str((model.get("aspects_talents") or {}).get("background_talent_record_id") or "")
     talent_ids=_fire_record_ids(model,"learned_talent_record_ids")
     talents=[]
     for tid in ([background_id] if background_id else [])+talent_ids:
@@ -767,7 +767,7 @@ def _migrate_fire(selected: dict[str, Any], package_sha: str) -> tuple[dict[str,
       "identity":{"character_id":str((model.get("metadata") or {}).get("project_id") or "c1a_fire_qi_proof"),"display_name":str(identity.get("display_name") or "Unnamed Character"),"species":str(identity.get("species") or ""),"creature_type":str(identity.get("creature_type") or ""),"size":str(identity.get("size") or ""),"title":_state("present" if identity.get("title") else "absent",str(identity.get("title_status") or "Owner omitted title."),path,value=identity.get("title"),include_value=bool(identity.get("title"))),"concept":str(identity.get("concept") or "")},
       "cultivation":{"cultivation_level":cl,"realm":str(identity.get("realm_display") or identity.get("realm") or ""),"paths":paths,"primary_method":_state(method_surface_state,method_surface_reason,path,value=methods[0]["stable_id"] if methods else None,include_value=bool(methods)),"subpaths_traditions":sub,"foundation":_state(foundation_surface_state,str(foundation_state.get("reason") or ("" if foundation else "No exact Foundation record is available.")),path,value=foundation[0]["stable_id"] if foundation else None,include_value=bool(foundation)),"foundation_expressions":foundation,"active_path_expressions":[],"resources":resources},
       "combat":{"hit_points":{"current":hp.get("build_state_current"),"maximum":hp.get("maximum")},"armor_class":ac.get("value"),"speed_ft":speed.get("walking_ft"),"attack_bonus":stats.get("technique_attack_bonus"),"save_dc":stats.get("technique_save_dc"),"initiative_bonus":stats.get("initiative_bonus"),"saving_throws":_fire_saves(stats),"runtime_contract":"not_duplicated"},
-      "ability_scores":_ability_records_from_list(stats.get("abilities") or []),"skills":_skills_from_list(stats.get("skills") or [],package_sha,path,msha),"spheres":spheres,"automatic_base_abilities":automatic_components,"automatic_sphere_component_receipts":list(sphere_packets.values()),"automatic_sphere_components":automatic_components,"insights":insights,"cultivation_insight_occurrences":insight_occurrences,"talents":talents,"actions":actions,"reactions":reactions,"methods":methods,"recorded_arts":recorded,"forged_techniques":forged,"equipment":equipment,"states":states,"companions":companions,
+      "ability_scores":_ability_records_from_list(stats.get("abilities") or []),"skills":_skills_from_list(stats.get("skills") or [],package_sha,path,msha),"aspects":aspects,"automatic_base_abilities":automatic_components,"automatic_aspect_component_receipts":list(aspect_packets.values()),"automatic_aspect_components":automatic_components,"insights":insights,"cultivation_insight_occurrences":insight_occurrences,"talents":talents,"actions":actions,"reactions":reactions,"methods":methods,"recorded_arts":recorded,"forged_techniques":forged,"equipment":equipment,"states":states,"companions":companions,
       "provenance":{"source_package_sha256":package_sha,"selected_model_path":path,"selected_model_sha256":msha,"source_references":[source]},"readiness":{"gm_ready":True,"contract_valid":True,"combat_runtime_separate":True,"diagnostics":diagnostics},"incomplete_surfaces":incomplete,
       "field_states":{"automatic_base_abilities":_state(incomplete[0]["state"],incomplete[0]["reason"],path),"current_primary_method":_state(incomplete[1]["state"],incomplete[1]["reason"],path),"method_ap_authorized_paths":_state("unavailable",incomplete[2]["reason"],path),"active_path_expressions":_state("unavailable",incomplete[3]["reason"],path),"combat_runtime":_state("not_applicable","Combat Sheet/runtime model remains a separate contract.","combat/Combat_Sheet.json" if selected["runtime_package"] else path)}
     }
@@ -818,10 +818,10 @@ def normalize_view(model: dict[str, Any]) -> dict[str, Any]:
             "resources": model["cultivation"]["resources"],
         },
         "sections": {
-            "spheres": model["spheres"],
+            "aspects": model["aspects"],
             "automatic_base_abilities": model["automatic_base_abilities"],
-            "automatic_sphere_component_receipts": model.get("automatic_sphere_component_receipts") or [],
-            "automatic_sphere_components": model.get("automatic_sphere_components") or [],
+            "automatic_aspect_component_receipts": model.get("automatic_aspect_component_receipts") or [],
+            "automatic_aspect_components": model.get("automatic_aspect_components") or [],
             "insights": insight_rows,
             "talents": model["talents"],
             "actions": model["actions"],

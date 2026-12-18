@@ -13,8 +13,32 @@ commit uses, for one damage type and for a native mixed packet;
 tests/test_riders_lane2.py plays the same bonus through a whole table fight.
 """
 from combat import typed_reactions
-from tests.h1_support import FOE as H1_FOE
-from tests.test_auto_body import ME, _bundle, _engine
+from combat.factory_compiler import compile_character
+from combat.gate4_engine import Gate4ControllerEngine
+from tests.h1_support import FOE as H1_FOE, ROOT
+from tests.auto_support import SHEET
+
+# Fixture helpers folded in from test_auto_body.py (SDMERGE32): that file had no test
+# functions left after STRIPRUN1, and this file was its only importer. Bodies unchanged;
+# SHEET now comes from test_auto_support (where test_zones re-exports it from) directly.
+ME = "actor:factory.body_test"
+
+
+def _bundle(talents, aspects=("tianxia.aspect.iron_fist",)):
+    sheet = {**SHEET, "equipment": [], "aspects_and_talents": {"aspect_record_ids": list(aspects), "learned_talent_record_ids": talents}}
+    return compile_character(sheet, actor_id=ME)
+
+
+def _engine(bundle, positions):
+    actor_ids = list(positions)
+    engine = Gate4ControllerEngine(ROOT, match_seed="BODY", typed_bundles=(bundle,),
+                                   roster_setup={"primary_actor_ids": actor_ids,
+                                                 "team_by_actor": {actor_id: ("team:a" if actor_id == ME else "team:b") for actor_id in actor_ids},
+                                                 "starting_positions": positions})
+    engine.state.current_slot_index = engine.state.initiative_order.index(ME)
+    engine.state.current_actor_id = ME
+    engine._system_start_turn()
+    return engine
 
 BONUS = 4  # the fixture's Proficiency Bonus
 PENDING = "condition:typed.damage_taken_bonus.pending"

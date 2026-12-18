@@ -1,0 +1,185 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinal.v1",
+ "mechanics": {
+  "SECT_STEWARDSHIP_BASE_SECT_CHECK": {
+   "text_sha256": "bcbf30c30d28f64276f5f580360e7302963eb00f57787eb002dade330ec82f3c",
+   "effects": [
+    {
+     "type": "sect_check",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:21",
+     "origin": "auto97"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a Sect Stewardship talent calls for a Sect Check"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "SECT_STEWARDSHIP_BASE_MERIT_DICE": {
+   "text_sha256": "5bc5976648629e93f17adacf4aaa847d3bf0e313ed5c1ecbf710d79287e7b6e7",
+   "effects": [
+    {
+     "type": "merit_dice_pool",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:23",
+     "origin": "auto97"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "SECT_STEWARDSHIP_BASE_PETITIONING_THE_HALL": {
+   "text_sha256": "606a4fe3ea1269c481c504bf0c6224967c9c35b431ebf8a71900b0e462b10a81",
+   "effects": [
+    {
+     "type": "petition_the_hall",
+     "topic": "ordinary",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:33",
+     "origin": "auto97"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sect_stewardship.communal_rice_bowl_household": {
+   "text_sha256": "b299d2e6845bc167a5069c3d4b5970285d8e89deb061f1b85cfb7d246ac5204a",
+   "effects": [
+    {
+     "type": "petition_the_hall",
+     "topic": "household",
+     "one_becomes": 3,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:44",
+     "origin": "auto97"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you Petition the Hall for food, lodging, work clothes, common tools, a bath, or safe storage for ordinary possessions"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#medicine_hall_queue": {
+   "text_sha256": "103f9f935f649f534c3c5bf1d3d477074ef97a5d5edfbb3362c64df91ee74ec1",
+   "effects": [
+    {
+     "type": "petition_the_hall",
+     "topic": "medical",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:68",
+     "origin": "auto97"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Petition the Hall"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you Petition the Hall for ordinary medical treatment, antidotes, bandages, supervised recovery, or a Medicine Hall appointment"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#contribution_exchange": {
+   "text_sha256": "338dab102e5fb386caef18b975105007f46d9dfa77e86b89b8c7835700acd9a3",
+   "effects": [
+    {
+     "type": "merit_reduce",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:61",
+     "origin": "auto97"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sect_stewardship.departmental_authority_logistics#department_ledger": {
+   "text_sha256": "e8a5c4d631a6be6ac89ab956f491d3cc3a3d6722769e6e922c1c8edd07a62400",
+   "effects": [
+    {
+     "type": "merit_reduce",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:78",
+     "origin": "auto97"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you supervise a non-combat downtime project for at least one day"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

@@ -48,7 +48,7 @@ def _unbind(bundle, suffix):
 
     combat/gate4_engine.py _action_candidates binds one square per legal square for a self-teleport; an action
     that declares a zero-size area is declined by that helper, so its single candidate carries no destination
-    and the destination question is asked instead (combat/ext/teleport_steps.py ask_destination).
+    and the destination question is asked instead (combat/paid_relocation.py ask_destination).
     """
     for action in bundle.get("action_catalog") or []:
         if str(action.get("source_definition_id") or "").endswith(suffix):

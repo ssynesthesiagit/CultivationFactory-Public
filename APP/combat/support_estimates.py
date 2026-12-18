@@ -48,7 +48,7 @@ def recovery(engine, actor, candidate, action, *, cache=None):
     if effects is None:
         return None
     from .typed_executor import Context, _default_subject, _area_targets, stored_healing_reductions, condition_rules
-    from .ext.life_state import is_dead
+    from .life_state import is_dead
     typed = action.parameters.get('typed') or {}
     targets = [engine.state.actors[aid] for aid in candidate.target_ids if aid in engine.state.actors]
     if candidate.destination and typed.get('area'):

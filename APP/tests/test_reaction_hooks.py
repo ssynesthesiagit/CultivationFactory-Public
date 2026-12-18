@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _mechanic(key: str, name: str, effects: list, *, trigger: str) -> dict:
-    return {"mechanic_id": key, "name": name, "sphere_id": "tianxia.sphere.test", "kind": "talent",
+    return {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.test", "kind": "talent",
             "activation": {"economy": "reaction", "trigger": trigger}, "effects": effects, "riders": [],
             "range": None, "area": None, "duration": {"kind": "instant"}, "cost": []}
 
@@ -48,13 +48,13 @@ ALLY = "actor:factory.hooks_ally"
 
 def _sheet(talent_ids: list[str]) -> dict:
     return {
-        "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+        "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
         "ability_scores_and_statistics": {
             "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
             "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
             "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
         },
-        "spheres_and_talents": {"learned_talent_record_ids": talent_ids},
+        "aspects_and_talents": {"learned_talent_record_ids": talent_ids},
     }
 
 

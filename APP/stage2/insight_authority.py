@@ -128,7 +128,7 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
         "allowed_cls": list(range(minimum_cl, 21)),
         "insight_authority_type": typed.get("insight_authority_type"),
         "insight_group": deepcopy(typed.get("insight_group") or {}),
-        "owning_canonical_sphere_ids": deepcopy(typed.get("owning_canonical_sphere_ids") or []),
+        "owning_canonical_aspect_ids": deepcopy(typed.get("owning_canonical_aspect_ids") or []),
         "typed_prerequisites": prerequisites,
         "ability_change": ability_change,
         # Kept as an explicit compatibility name for older read models.  The

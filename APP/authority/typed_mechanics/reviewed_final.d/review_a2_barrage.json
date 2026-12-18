@@ -1,0 +1,90 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz": {
+   "text_sha256": "6e46a1200aecff85d00300a8fc7bed01798ebf2b29789ed7c21853882372c23c",
+   "effects": [
+    {
+     "type": "barrage_second_pass",
+     "kind": "suppress",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:53"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Barrage"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "group": "Blitz",
+    "effects": [
+     {
+      "type": "barrage_second_pass",
+      "kind": "cover",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:54"
+     }
+    ],
+    "_choice": true
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Barrage",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card)."
+   ]
+  },
+  "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal": {
+   "text_sha256": "e2a074d3b8c36fc5b0ec21edbefee8cb6e3af239f86a500218560090e26d8927",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "While holding Martial Focus",
+    "effects": []
+   },
+   "activation": {
+    "economy": "no_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "While holding Martial Focus"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "name": "Vigilant Sharpshooter & Quick-Draw Arsenal *(Arsenal)*",
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card).",
+    "Not typed in this row: Vigilant Sharpshooter (authority/bible/02_aspects_of_the_dao/06_barrage.md:61).",
+    "Not typed in this row: Quick-Draw Arsenal & Scavenger (authority/bible/02_aspects_of_the_dao/06_barrage.md:62)."
+   ]
+  }
+ }
+}

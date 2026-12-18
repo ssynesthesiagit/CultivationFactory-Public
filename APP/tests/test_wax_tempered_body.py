@@ -1,5 +1,5 @@
 """Wax-Tempered Body: once per scene, Advantage on the saving throw against being Grappled, Restrained or knocked Prone."""
-from tests.test_a2_foundations3 import add_action
+from tests.foundation_table_support import add_action
 from tests.worker2_support import ALLY, FOE, OWNER, candidate, fixture, reload, settle, turn
 
 INSIGHT = 'insight.wax-tempered-body'

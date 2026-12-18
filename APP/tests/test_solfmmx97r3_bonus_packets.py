@@ -5,7 +5,7 @@ import pytest
 
 from combat.factory_compiler import _attach
 from combat.on_hit_data import seal_on_hit
-from tests.test_solfmmx97r2_damage_stages import damage, dealt, execute, save
+from tests.solfmmx97r2_damage_stages_support import damage, dealt, execute, save
 from tests.test_typed_executor import _engine_with, _intent
 
 

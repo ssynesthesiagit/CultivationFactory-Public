@@ -6,9 +6,9 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop import ButtonStore
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
-from tests.test_lock2_persistence import act
+from tests.lock2_support import act
 
-ANCHOR = "TAL_CHAINS_ANCHOR_LINK_BASE"
+ANCHOR = "CHAINS_BASE_ANCHOR_THE_LINK"
 PROJECTS = ("aaa11111", "aaa22222", "aaa33333")
 ME, FRIEND, FOE = (FACTORY_ACTOR_PREFIX + p for p in PROJECTS)
 
@@ -109,6 +109,6 @@ def push(service, table, mid, target, *, ai=False, monkeypatch=None):
         prompts.append(prompt)
         # An Ask-me player answers one printed option row ("Anchor the Link — <option>", 164883e2f): these tests mean
         # the forced-movement reduction (pushed 5 feet, ends 0 feet away), and pass on every other row.
-        anchor = prompt["reaction"] in ("Anchor the Link", "Anchor the Link — Reduce Forced Movement")
+        anchor = prompt["reaction"] in ("Anchor the Link", "Anchor the Link — Reduce forced movement by 15 feet")
         answers.append({**prompt["context"], "selection": "USE" if anchor else "DECLINE"})
     raise AssertionError("too many prompts")

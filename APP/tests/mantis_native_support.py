@@ -45,7 +45,7 @@ def native(tmp_path,cl=18,foe_kit=None,before_acquire=None,before_combat=None,co
         doc=sheet(list(foe_talents) if aid==FOE else list(ally_talents) if aid==ALLY else [],cl=cl,primary='Stamina' if owner else 'Qi',score=30 if owner else 10,dc=100 if owner else 16,kit=foe_kit if aid==FOE else None,
                   name='Mantis practitioner' if owner else 'Defender')
         if owner:
-            doc['identity']['path']='Body Refining'
+            doc['identity'].update(path='Body Refining', key_ability='CON')
             # The installed starting build has its automatic core attacks;
             # Mantis itself is acquired only by the native source operation.
             core=['tianxia.path.body_refining.feature.iron_fist']
@@ -53,7 +53,7 @@ def native(tmp_path,cl=18,foe_kit=None,before_acquire=None,before_combat=None,co
             doc['path_and_subpath']={'path_feature_record_ids':core}
         if aid==FOE and foe_size is not None:doc['identity']['size']=foe_size
         if aid==FOE and foe_body:
-            doc['identity']['path']='Body Refining'
+            doc['identity'].update(path='Body Refining', key_ability='CON')
             doc['path_and_subpath']={'path_feature_record_ids':['tianxia.path.body_refining.feature.body_tempering']}
         if aid==FOE and foe_kit:doc['equipment']=[{'starting_kit':foe_kit}]
         stats=doc['ability_scores_and_statistics']

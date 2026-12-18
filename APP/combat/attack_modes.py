@@ -5,7 +5,6 @@ Temporary typed strike provenance is scoped by attacker, target and source;
 it is not saved on modifiers and never changes their historical wire shape.
 """
 from contextlib import contextmanager
-from . import ext
 
 TOKENS = frozenset({'ADVANTAGE', 'ADVANTAGE:flanking', 'DISADVANTAGE:invisible',
                     'DISADVANTAGE:blinded', 'DISADVANTAGE:obscured', 'DISADVANTAGE:prone',
@@ -29,19 +28,21 @@ def typed_contribution(reply):
     return None
 
 
-def presentation_modes(engine, actor, target):
+def presentation_modes(engine, actor, target, ranged=None):
     """Read-only actor/target contributions for targeting menu presentation.
 
     Reuse the resolver's condition/modifier query and strict owned removals,
     plus the sight contributions normally materialized during an attack.
     Return uncancelled modes so consumers can explain normal-roll cancellation.
+    ``ranged=True`` previews a ranged shot (the remembered-square label), so
+    zone-crossing penalties show; ``None`` keeps the prior unclassified query.
     This does not predict later action-specific penalties or reaction choices.
     No modifiers, events, dice or persistent state are created or consumed.
     """
     from . import zones
     tokens = removed(engine, actor, target)
     modes = set()
-    engine._attack_mode(actor, target, removed=tokens, contributions=modes)
+    engine._attack_mode(actor, target, removed=tokens, contributions=modes, ranged=ranged)
     modes.update(mode for mode in zones.attack_modes(engine, actor, target)
                  if not (mode == 'DISADVANTAGE' and 'DISADVANTAGE:obscured' in tokens))
     if 'ADVANTAGE' in tokens:
@@ -49,26 +50,9 @@ def presentation_modes(engine, actor, target):
     return frozenset(modes)
 
 
-def contributed(engine, actor, target):
-    """Pure, strict attack_roll_modes query for every attack resolver.
-
-    Return uncancelled Advantage/Disadvantage contributions. None/empty is
-    inert. Each resolver combines these with its existing contributions before
-    cancellation; this reader adds no condition rules or choice provenance.
-    Providers must not roll, emit, consume or mutate state.
-    """
-    result = set()
-    for modes in ext.run_strict('attack_roll_modes', engine, actor, target):
-        if not isinstance(modes, (list, tuple, set, frozenset)) or any(
-                mode not in {'ADVANTAGE', 'DISADVANTAGE'} for mode in modes):
-            raise ValueError('attack_roll_modes requires Advantage/Disadvantage contributions')
-        result.update(modes)
-    return frozenset(result)
-
-
 def roll_attack(engine, actor, target):
     """Capture the typed attack being resolved, if it belongs to this pair."""
-    from .ext.attack_scope import current
+    from .attack_provenance import current
     frame = current(engine)
     if frame and frame['actor_id'] == actor.entity_id and frame['target_id'] == target.entity_id:
         return (frame['source'], frame['effect'])
@@ -78,7 +62,10 @@ def roll_attack(engine, actor, target):
 def removed(engine, actor, target, ranged=None, attack=None):
     """Pure query; None/empty replies preserve all existing contributions."""
     tokens = set()
-    for reply in ext.run_strict('attack_mode_removed', engine, actor, target, ranged, attack):
+    for reply in (owned_removals(engine, actor, target, ranged, attack),
+                  area_rows(engine, actor, target, ranged, attack)):
+        if reply is None:
+            continue
         if not isinstance(reply, (list, tuple, set, frozenset)) or any(
                 not isinstance(token, str) or token not in TOKENS for token in reply):
             raise ValueError('attack_mode_removed requires supported mode-removal tokens')
@@ -105,6 +92,57 @@ def provenance_for(engine, actor, target, source):
     return {**frame[3], '_obscuration': frame[4]} if len(frame) > 4 and frame[4] is not None else frame[3]
 
 
+def crossing_modes(engine, actor, target):
+    """(mode, roll reason) contributions a zone's typed effects impose across it.
+
+    A zone effect typed as a mode "on ranged attacks" with a ``distance_ft``
+    threshold ("Ranged attacks passing through at least 10 feet ... have
+    Disadvantage") applies when the centre-to-centre path travels at least
+    that far through the zone's effective volume. The reason names the zone
+    source action and its owner from the data, with the effect's own evidence
+    sentence as the why when the row carries one. The printed canopy text
+    exempts a shot that starts and ends inside the zone ("unless the attacker
+    is inside the canopy and attacking a target inside the canopy"); the typed
+    row has no field for that exception yet, so this seam applies it to any
+    zone typed this way. Read from the zone source action's typed effects, so
+    any zone typed this way gets the rule and no other zone changes.
+    """
+    from . import zones
+    from .roll_reasons import effect_name, source
+    from .zone_attack_geometry import path_distance_ft
+
+    rows = []
+    for zone in zones.typed_zones(engine):
+        action = engine.action_catalog.get(zone.source_definition_id)
+        typed = (action.parameters or {}).get('typed') or {} if action else {}
+        zone_name = str((zone.trigger_profile or {}).get('name') or '')
+        for effect in typed.get('effects') or []:
+            if not isinstance(effect, dict) or effect.get('type') not in ('advantage', 'disadvantage'):
+                continue
+            if 'ranged' not in str(effect.get('on') or '').lower():
+                continue
+            distance = effect.get('distance_ft')
+            if isinstance(distance, str) and distance.isdigit():
+                distance = int(distance)
+            if isinstance(distance, bool) or not isinstance(distance, int) or distance <= 0:
+                continue
+            if (zones.actor_inside_zone(engine, actor, zone)
+                    and zones.actor_inside_zone(engine, target, zone)):
+                continue
+            if path_distance_ft(engine, zone, actor, target) < distance - 1e-9:
+                continue
+            mode = str(effect['type']).upper()
+            label = effect_name(engine, zone.source_definition_id, zone_name or 'Attack geometry')
+            evidence = effect.get('evidence')
+            why = evidence if isinstance(evidence, str) and evidence.strip() else \
+                f"ranged attack passes through at least {distance} feet of {zone_name or label}"
+            row = (mode, source(engine, mode, effect=label,
+                                owner=engine.state.actors.get(zone.owner_id), why=why))
+            if row not in rows:
+                rows.append(row)
+    return tuple(rows)
+
+
 def geometry_modes(engine, actor, target, ranged, *, provenance=None):
     """Pure (mode, cause, optional roll reason) contributions for attacks.
 
@@ -119,9 +157,10 @@ def geometry_modes(engine, actor, target, ranged, *, provenance=None):
     if sight is None:
         sight = zones.attack_modes(engine, actor, target)
     result = [(mode, 'obscured' if mode == 'DISADVANTAGE' else '', None) for mode in sight]
-    replies = ext.run_strict('attack_geometry_mode', engine, actor, target, ranged)
-    if ranged is False and flanking.flanks(engine, actor, target):
-        replies = [flanking.rules()['melee_attack_mode'], *replies]
+    if ranged is True:
+        result.extend((mode, '', reason) for mode, reason in crossing_modes(engine, actor, target))
+    replies = ([flanking.rules()['melee_attack_mode']]
+               if ranged is False and flanking.flanks(engine, actor, target) else [])
     for reply in replies:
         contribution = typed_contribution(reply)
         if contribution:
@@ -238,6 +277,26 @@ def spend_incoming_advantage(engine, actor, target):
     return None
 
 
+def spend_shared_next_attack(engine, actor, target):
+    """"The first foe attacking an ally has Disadvantage": one grant shared by every recipient of one use.
+
+    The first real attack roll against any recipient spends it for all of them.
+    Only rows carrying the activation's application identity group together: native
+    NEXT_ATTACK grants written without one (application_id None) are single-target
+    grants spent by spend_incoming_advantage, never this shared spend.
+    """
+    used = {modifier.application_id for modifier in target.modifiers.values()
+            if modifier.target_field == "incoming_attack_mode" and modifier.applies_to == "NEXT_ATTACK"
+            and modifier.application_id and not modifier.consumed}
+    for holder in (engine.state.actors.values() if used else ()):
+        for mid, modifier in list(holder.modifiers.items()):
+            if (modifier.target_field == "incoming_attack_mode" and modifier.applies_to == "NEXT_ATTACK"
+                    and not modifier.consumed and modifier.application_id in used):
+                del holder.modifiers[mid]
+                engine._append_event("MODIFIER_REMOVED", modifier.source_definition_id, actor_id=actor.entity_id,
+                                     target_ids=(holder.entity_id,), payload={"modifier_id": mid, "reason": "CONSUMED"})
+
+
 def consume_targeted_next_attack(engine, actor, target):
     """Remove next-roll modes against this recipient; return removed IDs as a tuple.
 
@@ -260,3 +319,54 @@ def consume_targeted_next_attack(engine, actor, target):
                              target_ids=(actor.entity_id,), payload={"modifier_id": mid, "reason": "CONSUMED"})
         removed.append(mid)
     return tuple(removed)
+
+
+BLOCK = 'attack_mode_removal'
+
+
+def compile_removal(block, spec, row, numbers):
+    if block == BLOCK:
+        return [{**row, **{key: value for key, value in spec.items() if key not in {'why', 'resource'}},
+                 'keeps_compiling': True}]
+
+
+def owned_removals(engine, attacker, target, ranged, attack=None):
+    tokens = []
+    for owner, defensive in ((attacker, False), (target, True)):
+        for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
+            if row.get('block') != BLOCK or row.get('held_back'):
+                continue
+            if bool(row.get('defensive')) != defensive:
+                continue
+            if row.get('ranged') is not None and (ranged is None or bool(row['ranged']) != ranged):
+                continue
+            if row.get('range_ft') is not None and engine._distance_actor_to_actor(attacker, target) > row['range_ft']:
+                continue
+            if row.get('analyzed_by_owner'):
+                continue  # needs the owner's Analyzed mark; Analyze is not automated, so the row never applies
+            tokens.extend(row.get('remove') or ())
+    return tokens or None
+
+
+def area_rows(engine, attacker, target, ranged, attack=None):
+    """Zone data qualifies the attacker in the area and optionally the recipient."""
+    from . import relations, zones
+    tokens = []
+    for zone in zones.typed_zones(engine):
+        if not zone.active or not zones.actor_inside_zone(engine, attacker, zone):
+            continue
+        action = engine.action_catalog.get(zone.source_definition_id)
+        typed = (action.parameters.get('typed') or {}) if action else {}
+        rule = next((row[BLOCK] for row in typed.get('effects') or ()
+                     if row.get('type') == 'zone' and isinstance(row.get(BLOCK), dict)), None)
+        if not rule or (rule.get('ranged') is not None and rule['ranged'] != ranged):
+            continue
+        owner = engine.state.actors.get(zone.owner_id)
+        if rule.get('who') == 'hostile' and (owner is None or
+                relations.relation(engine, owner, attacker) != relations.ENEMY):
+            continue
+        if rule.get('against') == 'ally' and (owner is None or target is None or
+                relations.relation(engine, owner, target) != relations.ALLY):
+            continue
+        tokens.extend(rule.get('remove') or ())
+    return tokens or None

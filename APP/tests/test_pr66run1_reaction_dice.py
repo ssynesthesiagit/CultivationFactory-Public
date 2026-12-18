@@ -8,7 +8,7 @@ table commit and a cold reload: the committed hit is smaller by exactly the roll
 import pytest
 
 from tests.h1_support import script
-from tests.test_tabletop_hunt6 import HOLD, on_hold
+from tests.tabletop_support import HOLD, on_hold
 from tests.worker2_support import FOE, OWNER, fixture, reload, settle
 
 INCOMING = 30

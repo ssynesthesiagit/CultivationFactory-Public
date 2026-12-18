@@ -1,0 +1,80 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#heaven_sealing_source_pin": {
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:98"
+    },
+    {
+     "type": "heaven_sealing_teleport_save",
+     "applies_to": "creatures_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": "teleport_fails",
+     "once_per_turn": true,
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:98"
+    },
+    {
+     "type": "ends_if_incapacitated",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:98"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "143567f4c676d83249371165bdc850df1fc7f5311e66f8592235b912621860af"
+  }
+ }
+}

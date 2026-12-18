@@ -7,32 +7,6 @@ from contextlib import contextmanager
 from .gate2_runtime_models import Position
 
 
-def origins(engine, actor, action):
-    from . import ext
-    out = {}
-    for rows in ext.run_strict('effect_origins', engine, actor, action):
-        if not isinstance(rows, (list, tuple)):
-            raise ValueError('effect_origins must return a list of origin records')
-        for row in rows:
-            if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k] for k in ('id', 'label')):
-                raise ValueError('an origin requires a stable id and readable label')
-            pos = row.get('position')
-            if (not isinstance(pos, dict) or not {'x', 'y'} <= set(pos) <= {'x', 'y', 'z'}
-                    or any(type(v) is not int for v in pos.values()) or pos.get('z', 0) < 0):
-                raise ValueError('origin positions require integer x/y cells and optional nonnegative altitude z')
-            if not engine.grid.in_bounds((pos['x'], pos['y'])):
-                raise ValueError('origin must be inside the battlefield')
-            record = {'id': row['id'], 'label': row['label'], 'position': dict(pos)}
-            if 'attack_limit' in row:
-                if type(row['attack_limit']) is not int or row['attack_limit'] <= 0:
-                    raise ValueError('effect origin attack_limit must be a positive integer')
-                record['attack_limit'] = row['attack_limit']
-            if row['id'] in out:
-                raise ValueError('effect origin ids must be unique')
-            out[row['id']] = record
-    return sorted(out.values(), key=lambda row: row['id'])
-
-
 @contextmanager
 def activate(engine, actor, source, record, *, action=None):
     old = getattr(engine, '_effect_origin', None)
@@ -110,11 +84,36 @@ def volume(engine, actor):
     return {coordinates(point(engine, actor))} if row else engine._actor_volume(actor)
 
 
+def origins(engine, actor, action):
+    """Other places this action may start from: each "origin_choice" row offers every creature bearing the user's mark."""
+    from .senses import perceives
+    from .typed_executor import bears_mark
+    out = []
+    for row in ((action.parameters or {}).get('typed') or {}).get('effects') or ():
+        if row.get('type') != 'origin_choice':
+            continue
+        for other in engine.state.actors.values():
+            if other is actor or not other.active or not bears_mark(other, actor.entity_id, row.get('mark')):
+                continue
+            # Reach is measured from the user's own body, whatever origin is active.
+            flat = not (actor.position.z or other.position.z)
+            feet = engine.grid.distance_between_cell_sets_ft(
+                engine._actor_cells(actor) if flat else engine._actor_volume(actor),
+                engine._actor_cells(other) if flat else engine._actor_volume(other))
+            if feet > int(row.get('reach_ft') or 0) or not perceives(engine, actor, other):
+                continue
+            record = {'id': other.entity_id, 'label': other.display_name,
+                      'position': {'x': other.position.x, 'y': other.position.y, 'z': other.position.z}}
+            if record not in out:
+                out.append(record)
+    return out
+
+
 def valid(engine, actor, action):
     row = record_for(engine, actor, action.source_definition_id)
     if row is None or getattr(engine, '_effect_origin_committed', False):
         return True
-    # Providers validate against the actor's physical sight/range, not themselves.
+    # An origin chosen earlier must still be on offer (the mark may have ended, the creature may have moved).
     with activate(engine, actor, action.source_definition_id, None):
         return row in origins(engine, actor, action)
 

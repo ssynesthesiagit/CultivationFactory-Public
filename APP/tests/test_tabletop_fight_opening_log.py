@@ -31,7 +31,7 @@ def opening_fight(tmp_path):
     ids = [ME, ALLY, FOE, EAST]
     bundles = []
     for aid in ids:
-        document = sheet(["TAL_WATER_COURT_OF_THE_ENDLESS_TIDE"], cl=20, kit={"starting_kit": KIT})
+        document = sheet(["tianxia.talent.water.court_of_the_endless_tide_domain"], cl=20, kit={"starting_kit": KIT})
         document["identity"]["display_name"] = NAMES[aid]
         document["ability_scores_and_statistics"]["hit_points"]["maximum"] = 200
         document["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 100
@@ -121,10 +121,10 @@ def test_the_opening_survives_a_reload_and_keeps_its_cursor_after_a_commit(tmp_p
 
 
 # ----------------------------------------------------------------- pre-fight casts
-NIGHT_SIGHT = "tianxia.talent.stars.night_sight_meridian"  # 1 Qi, an hour, no Concentration
-KARMIC_SIGHT = "tianxia.talent.karma.karmic_sight"  # 1 Qi, Concentration, ten minutes
+NIGHT_SIGHT = "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp"  # 1 Qi, an hour, no Concentration
+KARMIC_SIGHT = "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp"  # 1 Qi, Concentration, ten minutes
 BUFF_TALENTS = [*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_CLEARSIGHT", NIGHT_SIGHT, KARMIC_SIGHT]
-BUFF_SPHERES = ["tianxia.sphere.dark", "tianxia.sphere.stars", "tianxia.sphere.karma"]
+BUFF_ASPECTS = ["tianxia.aspect.dark", "tianxia.aspect.stars", "tianxia.aspect.karma"]
 
 
 def _pick(bundle, name):
@@ -138,7 +138,7 @@ def prefight_fight(data_dir, preflight):
     """
     bundles = []
     for aid in (ME, FOE):
-        document = _sheet(BUFF_TALENTS, spheres=BUFF_SPHERES)
+        document = _sheet(BUFF_TALENTS, aspects=BUFF_ASPECTS)
         document["identity"]["display_name"] = NAMES[aid]
         document["ability_scores_and_statistics"]["hit_points"]["maximum"] = 200
         document["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 100
@@ -195,7 +195,7 @@ def test_a_buff_cast_before_the_fight_still_says_what_it_cost_and_whether_it_wor
     assert [row["summary"] for row in warned] == [
         f"{NAMES[ME]}'s Night-Sight Meridian on {NAMES[ME]}: additional effect reminder. "
         "Resolve only effects that the recorded outcomes have not already applied. "
-        f"Rule reminder: {sight_effect['evidence']}.",
+        f"Rule reminder: Advantage on {sight_effect['on']}.",
         f"{NAMES[FOE]}'s Prefight on {NAMES[FOE]}: additional effect reminder. "
         "Resolve only effects that the recorded outcomes have not already applied. "
         "Rule reminder: A buff cast before the fight did not take effect.",

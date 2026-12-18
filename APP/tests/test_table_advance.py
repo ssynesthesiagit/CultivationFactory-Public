@@ -1,6 +1,4 @@
-"""Growing a finished character at the table (owner 2026-09-27: "the character sheets be updated with new spheres etc so
-when the player is playing theres a way to interact with the sheets"; "composite techniques ... created and added";
-ruling: rules-checked with a GM override). combat/table_advance.py, combat/forged.py, TabletopService.forge."""
+"""Growing a finished character at the table (ruling: rules-checked with a GM override). combat/table_advance.py, combat/forged.py, TabletopService.forge."""
 
 import json
 from pathlib import Path
@@ -18,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PID = "0badc0de-0000-4000-8000-000000000001"
 BASE = {**SHEET, "identity": {**SHEET["identity"], "path_ids": ["tianxia.path.qi_cultivation"]},
         "path_and_subpath": {"path_record_id": "tianxia.path.qi_cultivation", "path_record_ids": ["tianxia.path.qi_cultivation"]},
-        "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.magma", "tianxia.sphere.stars"],
-                                "learned_talent_record_ids": ["TAL_MAGMA_LAVA_SPIT", "STARS_TAL_FALLING_STAR"]}}
+        "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.magma", "tianxia.aspect.stars"],
+                                "learned_talent_record_ids": ["tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp", "tianxia.talent.stars.core_stellar_arts"]}}
 
 
 @pytest.fixture(scope="module")
@@ -46,7 +44,7 @@ def _service(tmp_path, catalog):
 
 def test_a_talent_is_legal_only_when_its_prerequisites_hold():
     record = {"typed_constraints": [{"kind": "minimum_cl", "value": 5, "scope": "acquisition"},
-                                    {"kind": "owning_sphere", "target_id": "tianxia.sphere.stars", "scope": "acquisition"},
+                                    {"kind": "owning_aspect", "target_id": "tianxia.aspect.stars", "scope": "acquisition"},
                                     {"kind": "talent", "target_id": "TAL_X", "alternative_id": "a1", "scope": "acquisition", "display_name": "X"}],
               "prerequisite_clauses": [{"alternatives": [{"alternative_id": "a1"}], "body": "X, CL 5+", "scope": "acquisition"}]}
     have = table_advance.known(BASE)
@@ -63,7 +61,7 @@ def test_a_talent_is_legal_only_when_its_prerequisites_hold():
 def test_learning_at_the_table_is_rules_checked_and_the_gm_can_grant_past_them(tmp_path, catalog):
     service = _service(tmp_path, catalog)
     options = service.advancement(PID)
-    legal = next(row for row in options["talents"] if row["legal"] and row["sphere_id"] == "tianxia.sphere.stars")
+    legal = next(row for row in options["talents"] if row["legal"] and row["aspect_id"] == "tianxia.aspect.stars")
     blocked = next(row for row in options["talents"] if not row["legal"] and not row["gm"])
     service.add_advancement(PID, "talent", legal["id"])
     with pytest.raises(TabletopError) as refused:
@@ -72,19 +70,19 @@ def test_learning_at_the_table_is_rules_checked_and_the_gm_can_grant_past_them(t
     added = service.add_advancement(PID, "talent", blocked["id"], gm=True)["added"]["talents"]
     assert [(row["id"], row["gm"]) for row in added] == [(legal["id"], False), (blocked["id"], True)]
     sheet = service.combat._factory_owner_sheet(PID)
-    assert {legal["id"], blocked["id"]} <= set(sheet["spheres_and_talents"]["learned_talent_record_ids"])
-    service.add_advancement(PID, "sphere", "tianxia.sphere.air")
+    assert {legal["id"], blocked["id"]} <= set(sheet["aspects_and_talents"]["learned_talent_record_ids"])
+    service.add_advancement(PID, "aspect", "tianxia.aspect.air")
     sheet = service.combat._factory_owner_sheet(PID)
-    assert "tianxia.sphere.air" in sheet["spheres_and_talents"]["sphere_record_ids"]
-    assert "AIR_BASE_WIND_LASH" in sheet["spheres_and_talents"]["automatic_sphere_component_record_ids"]
+    assert "tianxia.aspect.air" in sheet["aspects_and_talents"]["aspect_record_ids"]
+    assert "AIR_BASE_WIND_LASH" in sheet["aspects_and_talents"]["automatic_aspect_component_record_ids"]
     service.remove_advancement(PID, "talent", blocked["id"])
-    assert blocked["id"] not in service.combat._factory_owner_sheet(PID)["spheres_and_talents"]["learned_talent_record_ids"]
+    assert blocked["id"] not in service.combat._factory_owner_sheet(PID)["aspects_and_talents"]["learned_talent_record_ids"]
 
 
 def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_path, catalog):
     service = _service(tmp_path, catalog)
-    design = {"name": "Meteor Spit", "base_form": "burst", "primary_talent_id": "TAL_MAGMA_LAVA_SPIT",
-              "secondary_talent_ids": ["STARS_TAL_FALLING_STAR"], "augment_ids": ["increased_damage", "major_condition"],
+    design = {"name": "Meteor Spit", "base_form": "burst", "primary_talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp",
+              "secondary_talent_ids": ["tianxia.talent.stars.core_stellar_arts"], "augment_ids": ["increased_damage", "major_condition"],
               "drawback_ids": [], "choices": {"major_condition": "blinded"}}
     preview = service.forge(PID, design)
     technique = preview["technique"]
@@ -124,7 +122,7 @@ def test_a_forged_zone_is_laid_on_the_map_in_a_fight():
     owner = "actor:factory.forger"
     technique = {"technique_id": "tianxia.constructed.forged_technique.test-zone", "name": "Magma Court", "action_type": "action",
                  "base_form": {"form_id": "zone", "display_name": "Zone"}, "cp_cost": {"final": 3}, "limits": [],
-                 "primary_sphere_effect": {"talent_id": "TAL_MAGMA_LAVA_SPIT"}, "augments": [], "drawbacks": []}
+                 "primary_aspect_effect": {"talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp"}, "augments": [], "drawbacks": []}
     bundle = compile_character({**BASE, "forged_techniques": [technique]}, actor_id=owner)
     engine = Gate2Engine(ROOT, match_seed="FORGED", typed_bundles=(bundle,),
                          roster_setup={"primary_actor_ids": [owner, AN], "team_by_actor": {owner: "team:a", AN: "team:b"},

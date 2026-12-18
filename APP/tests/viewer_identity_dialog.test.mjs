@@ -106,7 +106,11 @@ test('a same-match refreshed snapshot owns the pending prompt when initial histo
     return h.nextState;
   };
   const loading = h.loadMatch('match');
-  await until(() => requested, 'initial history is pending');
+  // History starts beside the state read on this branch, so the request flag alone no longer
+  // implies the first paint happened. Wait for that paint while the history promise is still
+  // unresolved (it is resolved below), which is the order this test protects: the refreshed
+  // snapshot rendered next must be the last paint before history completes.
+  await until(() => requested && h.app.state, 'initial history is pending and the first state has painted');
   const updated = {...h.nextState,pending_action:null};
   h.render(updated);
   history.resolve({events:[],dice:[],last_sequence:1});

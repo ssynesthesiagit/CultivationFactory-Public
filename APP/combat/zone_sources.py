@@ -60,7 +60,7 @@ def compile_profile(typed: dict[str, Any], mechanic: dict[str, Any], duration: d
     mundane = mundane_rows(area_rows, typed.get("mundane"))
     classification = {"mundane": int(mundane)} if mundane is not None else {}
     return {"schema": SCHEMA, "mechanic_id": str(typed.get("source") or mechanic.get("mechanic_id") or ""),
-            "sphere_id": str(typed.get("sphere") or mechanic.get("sphere_id") or ""),
+            "aspect_id": str(typed.get("aspect") or mechanic.get("aspect_id") or ""),
             "text_sha256": str(source.get("text_sha256") or ""), "source_tags": tags,
             "source_cl": int(numbers.get("cl") or 1), "save_dc": int(numbers.get("save_dc") or 0),
             "duration_kind": str(duration.get("kind") or ""),

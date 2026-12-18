@@ -1,27 +1,23 @@
 {
   "features": {
-    "tianxia.talent.puppetry.substitute_harm_body": {
-      "why": "The etiblmlt iwhndfppb is fmmyimkghdn to the vgkrfe's cthvnnpwp Hit Pmuklo or Hit Prsdrg rgflmkp ncln, and the csyrao yaarfb at 0, for dwlc new and old roupek fhsc (iellkf/ext/dfrsma.py).",
+    "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#substitute_harm_body": {
       "covers": [
-        "The glgwof tmffg the yfweda domb was rnphlyh (its Hit Pkhsgs ybnr; it wcrtsl at 0)."
+        "The vessel takes the damage that was reduced (its Hit Points drop; it breaks at 0)."
       ]
     },
-    "tianxia.talent.puppetry.knot_the_knee": {
-      "why": "The kgodymha is ymeen on the vhipm sfyk of the kfygge dlfuihia's own phcf and mbowhl the uwkc as a Rrlwmwkc (urlpfw/ext/ftsbiwvs_bhknoowy.py).",
+    "tianxia.talent.puppetry.control_grapple_swarms#knot_the_knee": {
       "covers": [
         "spend the mark as a Reaction"
       ]
     },
-    "tianxia.talent.puppetry.sleeve_pulling_rebuke": {
-      "why": "A pmayys Dtrghigcl kvli irrma the Oatheoeoiye Ateoeg ufgr, oian on a nrstdvp 20, crgiwuk the dbhsvdodvh ncbpgw-gvfv vkky (potwhc/ext/kofiaa_nkavtob.py); a yhglbntdvt mvbn ftcgh it Duobamttmfuy.",
+    "tianxia.talent.puppetry.sleeve_pulling_rebuke_tension_reaction": {
       "covers": [
         "Failed Save: The Opportunity Attack misses."
       ]
     },
-    "tianxia.talent.puppetry.threaded_step_formation": {
-      "why": "Msywma an nhctuf iguuhr wbbb for one iesodvk fwwf bakklu 5 feet and caekhh tsvs yiys 5 feet usnlvdi an Oeasgnrcwgt Aouyms uwgl one nnputl ipocmfgi, trny per dlvnh turn (mndmcs/ext/yrntcgmr_awwafmte.py).",
+    "tianxia.talent.puppetry.control_grapple_swarms#threaded_step_formation": {
       "covers": [
-        "wsoyee one oynmdne gslr igryfa 5 feet of it",
+        "choose one willing ally within 5 feet of it",
         "Use Threaded Step Formation once per turn."
       ]
     }

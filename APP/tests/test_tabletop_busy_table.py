@@ -147,3 +147,85 @@ def test_the_api_answers_a_busy_table_with_409_not_500(tmp_path, monkeypatch):
     # The same request with the table free must still work, so the guard is not simply refusing everything.
     free = client.post(f"/api/tabletop/matches/{mid}/auto-step", json=body, headers=headers)
     assert free.status_code == 200, f"an idle table answered {free.status_code}: {free.text[:300]}"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# WARMLOCK1 (PLAYQ10B, main 355fea8c84): step 27 of an all-AI fight answered TABLETOP_BUSY although nothing else
+# wrote to the fight. A background menu warm was replaying the whole fight, and that read-only load held the
+# fight's exclusive commit lock (.writer.lock) for the whole replay, so the next commit was refused.
+
+@pytest.fixture
+def offline(monkeypatch):
+    """No live embedding server or network in these table runs (checklist 14)."""
+    import socket
+    from types import SimpleNamespace
+
+    from combat import menu_rank
+
+    monkeypatch.setenv("CF_EMBED_MENU", "0")
+    monkeypatch.setattr(menu_rank, "_CLIENT", SimpleNamespace(
+        embed=lambda *a, **k: pytest.fail("No live embedding"), prefetch=lambda *a, **k: None))
+    monkeypatch.setattr(socket.socket, "connect", lambda *a, **k: pytest.fail("No live network"))
+
+
+def _ai_modes():
+    from tests.worker2_support import ALLY, FOE, OWNER
+
+    return {actor: "LOCAL_AUTO" for actor in (OWNER, ALLY, FOE)}
+
+
+@pytest.mark.parametrize("method", ["act", "auto_step"])
+def test_a_commit_lands_while_another_thread_is_loading_the_fight(tmp_path, monkeypatch, offline, method):
+    """A clean load in progress (held inside its replay) must not refuse a player's action or an AI step."""
+    from combat import gate3_storage
+    from tests.worker2_support import fixture as worker_fixture
+
+    monkeypatch.setattr(tabletop_service, "TABLE_BUSY_WAIT_S", 0.3)
+    combat, table, mid = worker_fixture(tmp_path, [], ask=False, seed="WARMLOCK1-" + method,
+                                        modes=_ai_modes() if method == "auto_step" else None)
+    before = table.state(mid)
+    combat.persistence.load_match(mid)  # any first-load repair is written now, so the load below is clean
+    entered, release = threading.Event(), threading.Event()
+    plan_load = gate3_storage.Gate3Persistence._plan_load
+
+    def held_inside_the_replay(self, *args, **kwargs):
+        if threading.current_thread().name == "warmlock-reader":
+            entered.set()
+            release.wait(30)
+        return plan_load(self, *args, **kwargs)
+
+    monkeypatch.setattr(gate3_storage.Gate3Persistence, "_plan_load", held_inside_the_replay)
+    loaded = []
+    reader = threading.Thread(target=lambda: loaded.append(combat.persistence.load_match(mid)),
+                              name="warmlock-reader", daemon=True)
+    reader.start()
+    try:
+        assert entered.wait(30), "the background load never reached its replay"
+        if method == "act":
+            menu = before["menu"]
+            result = table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"],
+                               before["last_sequence"])
+        else:
+            result = table.auto_step(mid, before["last_sequence"], [])
+    finally:
+        release.set()
+        reader.join(30)
+    assert result["status"] == "COMMITTED", result
+    assert table.state(mid)["last_sequence"] > before["last_sequence"]
+    assert loaded, "the background load did not finish"
+
+
+def test_an_ai_turn_after_a_commit_schedules_no_background_menu_load(tmp_path, monkeypatch, offline):
+    """The menu warm is for a player's next menu; before an AI turn it would replay the fight only to discard it."""
+    from tests.worker2_support import fixture as worker_fixture
+
+    combat, table, mid = worker_fixture(tmp_path, [], ask=False, seed="WARMLOCK1-warm", modes=_ai_modes())
+    table.prewarm_menus = True
+    warm_starts = []
+    monkeypatch.setattr(table, "_warm_menus", lambda: warm_starts.append(1))
+    result = table.auto_step(mid, 0, defer_menu=True)
+    assert result["status"] == "COMMITTED", result
+    engine = combat.persistence.load_match(mid).engine
+    assert engine.state.terminal_result is None and engine.state.current_actor_id
+    assert not table._warm_requests and not table._warm_running and not warm_starts, \
+        "a committed step before an AI turn scheduled a background load of the whole fight"

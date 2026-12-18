@@ -196,6 +196,13 @@ test("opening an old-format fight clears previous controls, stops autoplay, and 
   assert.equal(h.app.busy, true);
   dialog().keep.onclick();
   assert.equal(await pending, false);
+  // The refused open itself now reads history and state once each: the history read starts
+  // beside the state read (F8), before the state outcome is known, so both are refused here.
+  // What must stay impossible is any later request from the closed fight's stale controls.
+  const settled = h.requests.length;
+  assert.equal(settled, 2, "history and state were each read once for the refused open");
+  assert.match(h.requests[0].url, /\/events\?after=0/, "the history read started first");
+  assert.match(h.requests[1].url, /\/state\?/, "the state read followed");
   assert.equal(h.app.busy, false);
   assert.equal(h.context.lobbies, 1);
   assert.equal(h.context.autoplays, 0);
@@ -205,7 +212,7 @@ test("opening an old-format fight clears previous controls, stops autoplay, and 
   assert.equal(await h.context.act("old-turn"), false);
   assert.equal(await h.context.autoStep(), false);
   await h.context.pollTable();
-  assert.equal(h.requests.length, 1, "old controls and polling must not send another fight request");
+  assert.equal(h.requests.length, settled, "old controls and polling must not send another fight request");
   assert.deepEqual(calls, [], "the dialog made no mutation");
 });
 
@@ -219,6 +226,84 @@ test("a supported fight loads and current event history still opens without a di
   assert.equal(h.app.matchId, "current");
   assert.equal(h.context.autoplays, 1);
   assert.equal(nodes.filter(node => node.tag === "dialog").length, before);
+});
+
+test("the history request starts before the seat read and the first paint finish", async () => {
+  // Opening a fight used to start the history read only after the seats were awaited and the
+  // whole board was painted synchronously, so that paint sat between the state response and
+  // the history request (about 15 s measured). The history needs neither: it must be under
+  // way while the seats and the paint are still outstanding, and still be shown after them.
+  const h = tableHarness();
+  const current = {last_sequence: 2, menu: {manual: true}, presentation: {match_id: "current", actors: [],
+    battlefield: {display_name: "Current arena"}}};
+  let eventsRequested = false, finishEvents, finishSeats;
+  h.context.api = async url => {
+    if (url.includes("/events?")) { eventsRequested = true; return new Promise(resolve => { finishEvents = resolve; }); }
+    return current;
+  };
+  h.context.loadSeats = () => new Promise(resolve => { finishSeats = resolve; });
+  const pending = h.context.loadMatch("current");
+  await tick(); await tick();
+  assert.equal(eventsRequested, true, "history was not requested until the seats and paint were done");
+  assert.equal(h.context.renders, 0, "history must start before the first paint, not after it");
+  finishSeats(); finishEvents({events: [], last_sequence: 2});
+  assert.equal(await pending, true);
+  assert.equal(h.context.renders, 1);
+  assert.equal(h.app.state, current);
+});
+
+test("the table stays working until the initial history is shown, and history starts with the state read", async () => {
+  // Opening paints the board before the history arrives; the painted table must not look settled
+  // (body.is-working clear) while its log is still empty, and the history read must already be under
+  // way while the state read is still outstanding.
+  const h = tableHarness();
+  const current = {last_sequence: 2, menu: {manual: true}, presentation: {match_id: "current", actors: [],
+    battlefield: {display_name: "Current arena"}}};
+  const classes = new Set(), fed = [], lines = [];
+  const original = document.body.classList;
+  document.body.classList = {add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c)};
+  h.context.appendFeed = rows => fed.push(rows);
+  h.context.appendTableLine = text => lines.push(text);
+  let eventsRequested = false, finishEvents, finishState;
+  h.context.api = url => {
+    if (url.includes("/events?")) { eventsRequested = true; return new Promise(resolve => { finishEvents = resolve; }); }
+    return new Promise(resolve => { finishState = () => resolve(current); });
+  };
+  try {
+    const pending = h.context.loadMatch("current");
+    await tick(); await tick();
+    assert.equal(eventsRequested, true, "history was not requested while the state read was still outstanding");
+    assert.equal(h.context.renders, 0);
+    finishState();
+    for (let i = 0; i < 10 && !h.context.renders; i++) await tick();
+    assert.equal(h.context.renders, 1, "the first paint finished");
+    assert.deepEqual(fed, [], "history has not arrived yet");
+    assert.equal(classes.has("is-working"), true, "the painted table looks settled while its log is still empty");
+    finishEvents({events: [{sequence: 1}], last_sequence: 2});
+    assert.equal(await pending, true);
+    assert.equal(lines.length, 1, "the fight-started line was shown");
+    assert.deepEqual(fed, [[{sequence: 1}]], "the initial history was shown");
+    assert.equal(classes.has("is-working"), false, "the table never left the working state");
+  } finally {
+    document.body.classList = original;
+  }
+});
+
+test("a throw in the synchronous reset never leaves the table marked working", async () => {
+  // The is-working mark is set inside loadMatch's try, after the synchronous reset block: a throw
+  // there still rejects the load (as before), but it must not leave the mark — and its
+  // pointer-events-off — stuck on a table that never opened.
+  const h = tableHarness();
+  const classes = new Set();
+  const original = document.body.classList;
+  document.body.classList = {add: c => classes.add(c), remove: (...cs) => cs.forEach(c => classes.delete(c)), contains: c => classes.has(c)};
+  h.context.resetViewerPresentation = () => { throw new Error("reset boom"); };
+  try {
+    await assert.rejects(h.context.loadMatch("current"), /reset boom/);
+    assert.equal(classes.has("is-working"), false, "the table was left marked working by a failed reset");
+  } finally {
+    document.body.classList = original;
+  }
 });
 
 test("unsupported list entries retain their open route and confirmed manual delete", async () => {

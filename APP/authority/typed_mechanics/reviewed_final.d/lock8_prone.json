@@ -1,0 +1,38 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.kiai_master.feature.commanding_voice": {
+   "text_sha256": "bb4878702e511cf08874d5e4384726d14ed42adc6f6dce3e7f0163b0c66dea7a",
+   "effects": [],
+   "options": [],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature that can hear and understand you"
+   }
+  }
+ }
+}

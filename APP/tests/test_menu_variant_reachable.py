@@ -9,15 +9,15 @@ import pytest
 from agent_seats.menu_pages import RankedPages
 from agent_seats.runner import SeatRunner
 from combat import embedding_rank, menu_rank
-from combat.ext.attack_modifiers import variant_replaced
+from combat.critical_attacks import variant_replaced
 from combat.placement_menu import query as placement_query
 from tests.hunt36_support import LEFT, RIGHT, fight, turn, send
 
 
 @pytest.mark.parametrize("mode", ["MANUAL", "SUGGESTED"])
 @pytest.mark.parametrize("owned", [
-    ["TAL_VOID_VOID_NEEDLE", "TAL_VOID_NULLIFYING_STRIKE"],  # additive rider; Water Pull replaces a base effect
-    ["tianxia.path.body_refining.feature.iron_fist", "TAL_VOID_NULLIFYING_STRIKE"],
+    ["TAL_VOID_VOID_NEEDLE", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"],  # additive rider; Water Pull replaces a base effect
+    ["tianxia.path.body_refining.feature.iron_fist", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"],
 ])
 def test_all_legal_candidates_reachable_in_table_and_seat_pages(tmp_path, monkeypatch, mode, owned):
     def offline(*args, **kwargs):

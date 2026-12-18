@@ -262,12 +262,11 @@ def _useful_cui_command_exists(context: DecisionContext, mode: str) -> bool:
 
 
 def _movement_representatives(context: DecisionContext, rows: list[LegalCandidate], *, score_move=None) -> list[LegalCandidate]:
-    from . import ext
-    ordered = ext.run_strict('ai_movement_order', context, tuple(rows))
-    if ordered:
+    from .target_knowledge import movement_order
+    ids = movement_order(context, tuple(rows))
+    if ids is not None:
         # A ranked prefix is presentation/expansion order, never legality.
         # Require a permutation so every legal destination stays reachable.
-        ids = ordered[0]
         if len(ids) != len(rows) or set(ids) != {c.candidate_id for c in rows}:
             raise ValueError('ai_movement_order must retain every destination')
         by_id = {c.candidate_id: c for c in rows}
@@ -402,6 +401,11 @@ class LocalDeterministicController:
             return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids, total=value,
                 components=(ComponentScore(component='bystander', value=value,
                     explanation='Move away from danger, then Dodge to make attacks against you less likely to hit until your next turn.'),))
+        if (candidate.kind == CandidateKind.MOVE and candidate.metadata.get('pacing_in_contact')
+                and not candidate.metadata.get('hazard_exposure')):
+            return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids, total=-20000,
+                components=(ComponentScore(component='no_pacing_in_contact', value=-20000,
+                    explanation='Already in reach with no actions left; do not shuffle.'),))
         target = next((a for a in context.actors if candidate.target_ids and a.entity_id == candidate.target_ids[0]), None)
         command_mode = _command_mode(candidate, option_ids)
         components: list[ComponentScore] = []
@@ -639,9 +643,10 @@ class LocalDeterministicController:
         if context.no_progress_signals and candidate.kind in {CandidateKind.HOLD_POSITION,CandidateKind.END_TURN}: special -= 30
         components.append(ComponentScore(component="policy_sequence", value=special, explanation="Small typed character sequencing and no-progress rules."))
 
-        from . import ext
-        for extra in ext.run_strict('ai_score_components', context, candidate, option_ids):
-            components.extend(extra)
+        from .target_knowledge import movement_value
+        from .ai_tactics import repeated_setting_value
+        components.extend(movement_value(context, candidate, option_ids) or ())
+        components.extend(repeated_setting_value(context, candidate, option_ids) or ())
         total = sum(c.value for c in components)
         if candidate.metadata.get('nonenemy_area_count'):
             penalty = -40 * int(candidate.metadata['nonenemy_area_count'])

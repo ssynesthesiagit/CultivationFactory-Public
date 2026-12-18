@@ -1,0 +1,30 @@
+{
+ "mechanics": {
+  "tianxia.talent.sniper.rangefinding_breath_bonus_action": {
+   "text_sha256": "fca569b24dfb13407f02b133c2b832e0d05524722a7fccc44d68c35b4656b373",
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "aimed_line",
+     "duration": "until_end_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:54",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

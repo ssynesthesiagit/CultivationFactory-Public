@@ -1,6 +1,5 @@
 """Failure-path regressions: synthetic captures, no fights or nested pytest runs."""
 import hashlib
-import importlib
 import json
 from pathlib import Path
 import time
@@ -19,12 +18,14 @@ def _forbid_rich_diff(*args, **kwargs):
 
 @pytest.mark.parametrize('module_name,function_name', [
     ('test_a2_glass_stock', 'test_six_stock_captures_equal_main'),
-    ('test_wall_height_replays', 'compare_six_stock_ai_captures'),
 ])
 def test_large_failed_stock_guard_renders_within_five_seconds(
         tmp_path, monkeypatch, record_property, module_name, function_name):
     """Exercise each real guard and pytest failure rendering on >5 MB captures."""
-    module = importlib.import_module('tests.' + module_name)
+    # Literal imports (inside the test, to avoid the guard modules' circular import) so the
+    # public-test export can see which stock guards this exercises.
+    from tests import test_a2_glass_stock
+    module = {'test_a2_glass_stock': test_a2_glass_stock}[module_name]
     monkeypatch.setattr(module, 'replay_base_or_skip', lambda: 'synthetic-base')
     monkeypatch.setenv('CF_STOCK_EVIDENCE', str(tmp_path / 'evidence'))
     monkeypatch.delenv('WALLHEIGHT_REPLAY_EVIDENCE', raising=False)
@@ -70,5 +71,7 @@ def test_replay_scripts_compile_without_running_captures():
     """Standalone evidence scripts are opt-in; verify their edited syntax only."""
     root = Path(__file__).parent
     for name in ('cw2r1_replay_compare.py', 'hunt29_replay_compare.py',
-                 'hunt31_replay_compare.py', 'prompt_ui_replay.py'):
+                 'hunt31_replay_compare.py'):
         compile((root / name).read_text(), str(root / name), 'exec')
+    # prompt_ui_replay.py is read-only reference (not run, never shipped);
+    # its provenance check now lives beside it in reference/addons/tests.

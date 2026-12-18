@@ -27,7 +27,7 @@ export async function api(path, options = {}) {
   try { return await request(path, options); }
   catch (error) {
     // The Factory issues a new session token each time it starts; a page opened before a restart still holds the old
-    // one. Fetch the new one and try once more (owner 2026-09-29: "A valid local session token is required").
+    // one. Fetch the new one and try once more.
     if (error.status !== 403 || !/session token/i.test(error.diagnosticMessage)) throw error;
     tokenPromise = null;
     return request(path, options);

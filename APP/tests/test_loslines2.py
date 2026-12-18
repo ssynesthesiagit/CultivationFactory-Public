@@ -66,12 +66,14 @@ def test_near_half_caps_diagonal_peek_and_movement():
     assert grid.terrain_at((4,5),'BLOCKED'), 'movement keeps the whole cell'
 
 
-@pytest.mark.parametrize('cells', [
-    [(4,y) for y in range(3,8)], [(x,4) for x in range(3,8)],
-    [(4,3),(4,4),(4,6),(4,7)], [(3,3),(4,3),(4,4),(8,6)],
-    [(x,y) for x in (4,5) for y in range(3,8)],
+@pytest.mark.parametrize('cells,barrier_face_cells', [
+    ([(4,y) for y in range(3,8)], []),
+    ([(x,4) for x in range(3,8)], [(3,4)]),
+    ([(4,3),(4,4),(4,6),(4,7)], []),
+    ([(3,3),(4,3),(4,4),(8,6)], [(3,3),(4,4),(8,6)]),
+    ([(x,y) for x in (4,5) for y in range(3,8)], []),
 ])
-def test_server_client_segments_and_visible_centres_match(cells):
+def test_server_client_segments_and_visible_centres_match(cells,barrier_face_cells):
     grid=yard(cells)
     origin=Position(x=1,y=5)
     geometry=sight_geometry(grid)
@@ -87,9 +89,32 @@ console.log(JSON.stringify({segments,local:cellSegments(cells),
 """,{'cells':cells,'geometry':geometry})
     expected=[[[n/2 for n in p] for p in s] for row in geometry['lines'] for s in row['segments']]
     assert answer['segments']==expected==answer['local']
+    # MAINREDMISC7F2 documented difference (fog_polygon.js header,
+    # test_loslines3f8): engine sight lets a creature target a solid wall cell
+    # at its near face (sight_lines.hit clips the ray at that face plane and
+    # excludes a tie there), while the JS sampler blocks on the wall's own
+    # run/cap segment at that face. The differing centres are therefore wall
+    # cells whose ray meets a segment on the near-face plane: an end cell
+    # meeting its end cap (the horizontal wall's west end (3,4); the L-wall's
+    # (3,3), (4,4) and the single (8,6)). Pin those wall cells exactly; every
+    # other centre, wall or open, must match the engine exactly. A blocked
+    # cell behind another cell of the same wall is not that case and must
+    # agree (both hidden): for a two-deep wall whose centre run lies on the
+    # far column's near-face plane, MAINREDMUSE47 made sight_lines.hit treat
+    # that across-face run as blocking, so the far column agrees hidden and
+    # needs no barrier_face_cells entry.
     mismatches=[(x,y) for y in range(12) for x in range(12)
                 if answer['visible'][y][x] != grid.line_of_sight(origin,Position(x=x,y=y))]
-    assert not mismatches,mismatches
+    assert all(cell in cells for cell in barrier_face_cells)
+    assert mismatches==barrier_face_cells,mismatches
+    # Pin the thick-wall case directly as well: the two-cell-thick wall's
+    # east column lies behind its west column on the seam line and must stay
+    # hidden, while the exposed west front cell stays visible.
+    if set(cells)=={(x,y) for x in (4,5) for y in range(3,8)}:
+        assert grid.line_of_sight(origin,Position(x=4,y=5))
+        assert not grid.line_of_sight(origin,Position(x=5,y=5))
+        for y in range(3,8):
+            assert not grid.line_of_sight(origin,Position(x=5,y=y))
 
 
 def test_map_wall_object_tree_and_raised_terrain_share_exported_geometry(tmp_path):
@@ -119,7 +144,7 @@ def test_talisman_wall_maple_shrine_copy_commit_reload_and_fog(tmp_path):
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
     from tests.test_save_reload_equivalence import _install_factory
-    ids, bundles = _install_factory(tmp_path, 'portable-wall', ['TAL_MAGMA_LAVA_WALL'], 'Qi')
+    ids, bundles = _install_factory(tmp_path, 'portable-wall', ['tianxia.talent.magma.volcanic_control_siege_arts#lava_wall'], 'Qi')
     arena = to_battlefield(normalize_map({'width_squares':12,'height_squares':12}))
     combat = CombatService(APP,tmp_path)
     mid = combat._finish_factory_match(bundles, ids, {ids[0]:'team:a',ids[1]:'team:b'},

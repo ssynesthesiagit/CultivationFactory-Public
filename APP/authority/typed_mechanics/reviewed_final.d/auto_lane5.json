@@ -1,0 +1,389 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_BRUTE_PERPETUAL_MOTION": {
+   "text_sha256": "3268e8ebb3c8855d765ae2f9c48afa533666e03166868512c9c02755df3fb757",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Brutal Shove"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "target_check": {
+       "options": [
+        {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        {
+         "kind": "check",
+         "ability": "DEX",
+         "skill": "Acrobatics",
+         "label": "Dexterity (Acrobatics)"
+        }
+       ]
+      },
+      "on_success": [
+       {
+        "type": "menu",
+        "id": "perpetual_motion_shove_choice",
+        "name": "Perpetual Motion",
+        "label": "Choose the additional Brutal Shove outcome",
+        "count": 1,
+        "options": [
+         "Push the target 5 feet away",
+         "Knock the target Prone"
+        ],
+        "default": [
+         "Push the target 5 feet away"
+        ],
+        "cast_only": true,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
+        "origin": "reviewed"
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "away",
+        "menu": "perpetual_motion_shove_choice",
+        "option": "Push the target 5 feet away",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
+        "origin": "reviewed"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone",
+        "menu": "perpetual_motion_shove_choice",
+        "option": "Knock the target Prone",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
+        "origin": "reviewed"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          20,
+          4,
+          6
+         ]
+        ],
+        "flat": 0,
+        "formula": "attack_ability_modifier",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
+        "origin": "reviewed"
+       }
+      ],
+      "on_fail": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Brutal Shove",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_DARK_THICK_DARKNESS": {
+   "text_sha256": "9fc25548ed8e9860e106b683cec8dca1bef50d0fe00d39a73e105ce8d96300f6",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Darkness"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_BERSERKER_JUGGERNAUT": {
+   "text_sha256": "db364bdb775e9bc413017bf2f3bb810e39155037608917b92311a722072bb311",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor": {
+   "text_sha256": "0816d0e380d7c5db9a389ca3b4764486f45dae9f711440d5b3fa714c29e28aac",
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:101"
+    }
+   ],
+   "use_limit": "text:once per long rest",
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "when damage would reduce you to 0 HP but not kill you outright"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method": {
+   "text_sha256": "3a9fd562b0fc409773904b3c1019f7d4da846b1b5cb0ba5ba842e3cd1f4f3611",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Deliver the Dose",
+     "Five-Venom Formula"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "against spirits, ghosts, incorporeal creatures, possessing entities, or creatures without ordinary biology that have a soul, animating spirit, or spiritual pattern",
+    "damage_type": [
+     "psychic",
+     "necrotic"
+    ],
+    "effects": []
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Deliver the Dose",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Deliver the Dose, Ingrain the Toxin, Lingering Meridian Venom, or Five-Venom Formula"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper#edge_before_blood": {
+   "text_sha256": "3a8338af1680bcc03c4683086ae07187a0cd7b975d60ec136e91bb2634025adf",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "choose one damage type the weapon already deals",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Set Edge"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Set Edge",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Set Edge on a weapon"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis": {
+   "text_sha256": "9c65581b8f9869846c68726080c7a2a198db669248ccc9ca07f6a9b538074715",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Analyze",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#part_breaker": {
+   "text_sha256": "eea1e7b08325b4ab52053102cf29bea6086935478c004a1b67cca7b382581910",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You make a weapon attack or Unarmed Strike against a creature."
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.lightning.grounding_breath_reaction_0_cp": {
+   "text_sha256": "fd4e115d89703de02a5fed3b583ceb2ac3d1712650b26e337e178605a3059496",
+   "effects": [
+    {
+     "type": "roll_modifier",
+     "applies_to": "self",
+     "roll": "save",
+     "amount": "pb",
+     "consume": "held",
+     "once_per_turn": "grounding_breath",
+     "against": [
+      "damage:lightning",
+      "damage:thunder",
+      "paralyzed",
+      "prone"
+     ],
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:54"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.the_piercing_needle.guard_thrust_arts#needle_catching_reversal": {
+   "text_sha256": "422c7704e467c1d95cfde7296d6ecbf9cfd7a1ee02964df7db1158f7649f3bd9",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:91"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Parry and Riposte",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Parry and Riposte reduces the triggering attack’s damage to 0"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

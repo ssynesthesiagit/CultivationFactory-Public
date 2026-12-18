@@ -1,12 +1,10 @@
-// The fighter picker in Fights > New fight (owner 2026-10-04: "I want the character selection with add fighter to be
-// better organized, listed by recency would be good, but also better ways to choose; organize the UI to be larger and
-// more visual, with searches, maybe the tokens to select").
+// The fighter picker in Fights > New fight.
 //
 // "+ Add fighter" (or a team's fighter slot) opens a large panel: a search box (name, Path, Subpath, Aspect), Path and
 // CL filters, sort by Recent / Name / CL, a "Recently used" row, and a card per character with its table token. A pick
 // only sets the slot's old "— choose —" dropdown and fires its change event, so a fight is created exactly as before.
 //
-// The list comes from GET /api/combat/factory-characters (subpath, spheres, edited_at and token_url are read-only card
+// The list comes from GET /api/combat/factory-characters (subpath, aspects, edited_at and token_url are read-only card
 // fields, combat/fighter_picker.py); "played" comes from the saved fights the lobby already lists (created_at,
 // updated_at and participant_control_modes per fight). The top half of this file is plain functions (node tests in
 // tests/fighter_picker.test.mjs); open() builds the panel.
@@ -22,7 +20,7 @@ const pathsOf = row => row.paths?.length ? row.paths : (row.path ? [row.path] : 
 
 /** Everything a search matches against: name, Path, Subpath and Aspect names. */
 export function searchText(row) {
-  return fold([row.display_name, row.path_summary, ...pathsOf(row), row.subpath, ...(row.spheres || [])].filter(Boolean).join(" "));
+  return fold([row.display_name, row.path_summary, ...pathsOf(row), row.subpath, ...(row.aspects || [])].filter(Boolean).join(" "));
 }
 
 /** Every word typed must appear somewhere ("fire qi" finds a Qi Cultivation character with the Way of Fire). */
@@ -103,9 +101,9 @@ export function describe(row) {
 
 /** What a screen reader hears for a card. */
 export function cardLabel(row, teamName, taken = false) {
-  const spheres = (row.spheres || []).length ? `; Aspects: ${row.spheres.join(", ")}` : "";
+  const aspects = (row.aspects || []).length ? `; Aspects: ${row.aspects.join(", ")}` : "";
   const bits = [row.display_name, describe(row)].filter(Boolean).join(", ");
-  return taken ? `${bits}${spheres}. Already in this fight.` : `Add ${bits}${spheres} to ${teamName}`;
+  return taken ? `${bits}${aspects}. Already in this fight.` : `Add ${bits}${aspects} to ${teamName}`;
 }
 
 /** Fill a team slot from a pick: the same dropdown value and change event the old "— choose —" list produced. */
@@ -166,12 +164,12 @@ function card(row, teamName, taken) {
   button.tabIndex = -1;
   if (taken) { button.disabled = true; button.classList.add("is-taken"); }
   button.setAttribute("aria-label", cardLabel(row, teamName, taken));
-  const spheres = el("span", "tt-pick-spheres");
-  for (const name of (row.spheres || []).slice(0, 4)) spheres.appendChild(el("span", "tt-pick-chip", name));
-  if ((row.spheres || []).length > 4) spheres.appendChild(el("span", "tt-pick-chip", `+${row.spheres.length - 4}`));
-  button.append(face(row, "tt-pick-face"), el("strong", "tt-pick-name", row.display_name), el("small", "tt-pick-line", describe(row)), spheres);
+  const aspects = el("span", "tt-pick-aspects");
+  for (const name of (row.aspects || []).slice(0, 4)) aspects.appendChild(el("span", "tt-pick-chip", name));
+  if ((row.aspects || []).length > 4) aspects.appendChild(el("span", "tt-pick-chip", `+${row.aspects.length - 4}`));
+  button.append(face(row, "tt-pick-face"), el("strong", "tt-pick-name", row.display_name), el("small", "tt-pick-line", describe(row)), aspects);
   if (taken) button.appendChild(el("span", "tt-pick-taken", "In this fight"));
-  button.title = [row.display_name, describe(row), (row.spheres || []).length ? `Aspects: ${row.spheres.join(", ")}` : "", taken ? "Already in this fight" : ""].filter(Boolean).join("\n");
+  button.title = [row.display_name, describe(row), (row.aspects || []).length ? `Aspects: ${row.aspects.join(", ")}` : "", taken ? "Already in this fight" : ""].filter(Boolean).join("\n");
   return button;
 }
 

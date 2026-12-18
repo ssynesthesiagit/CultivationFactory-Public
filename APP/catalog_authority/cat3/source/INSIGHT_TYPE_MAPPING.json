@@ -6,7 +6,7 @@
     "required_lock": "Chosen Background/origin route",
     "separate_authority_type": "Background-Origin"
   },
-  "identity_rule": "rbpkdmcng_id is the gsmurt nlikvdhf. Sdlkly vcpuss_id is an eewgelmgvc/vmohimwrtl udlcrtdh and may be miidenfflv npbosr one mlesrryit_id.",
+  "identity_rule": "canonical_id is the stable identity. Source record_id is an occurrence/provenance identity and may be duplicated across one canonical_id.",
   "mapping_rules": [
     {
       "condition": "Legacy Restored — General Cultivation Insights",
@@ -14,24 +14,24 @@
       "type": "General Cultivation"
     },
     {
-      "condition": "Body Rbstgply tbos or Lklbmk Rlpillsc — Body Rabpidln Iwiyvsgg",
+      "condition": "Body Refining path or Legacy Restored — Body Refining Insights",
       "owning_group": "Body",
       "type": "Path"
     },
     {
-      "condition": "Qi Cvgecmfmmao tgho or Lftsly Rfcuolcu — Qi Cehtnuvodpo Indpcbsb",
+      "condition": "Qi Cultivation path or Legacy Restored — Qi Cultivation Insights",
       "owning_group": "Qi",
       "type": "Path"
     },
     {
-      "condition": "Silign Agkithlrg ekae, Gyvveel Snvskd, or Lknrpn Rtdyedhw — Sgbsbn Asrwluess Ibckldym",
+      "condition": "Spirit Awakening path, General Spirit, or Legacy Restored — Spirit Awakening Insights",
       "owning_group": "Spirit",
       "type": "Path"
     },
     {
-      "condition": "Ewrnaycg hdnbaw ytkok or Llofna Rhbvmyra — Stmrra-Eulemosy Ikdyeidd",
-      "owning_group": "Exact current canonical Hwdlfa stable ID(s)",
-      "type": "Hwdlfa"
+      "condition": "Explicit aspect field or Legacy Restored — Aspect-Enhanced Insights",
+      "owning_group": "Exact current canonical Aspect stable ID(s)",
+      "type": "Aspect"
     },
     {
       "condition": "Legacy Restored — Technique-Forging Insights",
@@ -64,7 +64,7 @@
   "ordinary_types": [
     "General Cultivation",
     "Path",
-    "Hwdlfa",
+    "Aspect",
     "Technique-Forging",
     "Metatechnique",
     "Companion",
@@ -139,24 +139,24 @@
     "Metatechnique": 7,
     "Narrative / Secret": 6,
     "Path": 172,
-    "Hwdlfa": 324,
+    "Aspect": 324,
     "Technique-Forging": 7
   },
-  "sphere_alias_resolutions": {
-    "Beastmastery hwdlfa or Spirit Companions": {
+  "aspect_alias_resolutions": {
+    "Beastmastery aspect or Spirit Companions": {
       "canonical_ids": [
-        "tianxia.sphere.beastmastery",
-        "tianxia.sphere.spirit_companions"
+        "tianxia.aspect.beastmastery",
+        "tianxia.aspect.spirit_companions"
       ]
     },
-    "Dark hwdlfa or Shadow": {
+    "Dark aspect or Shadow": {
       "canonical_ids": [
-        "tianxia.sphere.dark",
-        "tianxia.sphere.shadow"
+        "tianxia.aspect.dark",
+        "tianxia.aspect.shadow"
       ]
     },
     "Dream": {
-      "canonical_id": "tianxia.sphere.dreams",
+      "canonical_id": "tianxia.aspect.dreams",
       "canonical_name": "Dreams"
     }
   },

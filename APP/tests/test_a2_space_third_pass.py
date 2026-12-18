@@ -1,11 +1,24 @@
-"""Space disappearance through saved CombatService table transactions/replay."""
+"""Space disappearance through saved CombatService table transactions/replay.
+
+Anchored Soul's spatial-save Advantage is typed data
+(``insight.anchored-soul`` path_passive save_advantage in
+reviewed_final.d/a2_space_insights.json, read by path_numbers.save_mode and
+the general save paths), so its positive table tests below stay: the
+multi-save scoping test and the Exile initial+repeat test prove it. Its
+optional immediate return was implemented only by the stripped
+combat/ext/space_anchored_soul.py add-on (STRIPALL 2026-12-07, now in
+reference/addons/); the return table tests were cut with that add-on and stay
+accepted debt until a typed-data lane reimplements them in the engine. The
+negative tests below also stay: an ordinary save, a willing transport and an
+unrelated repeat save still get no Advantage, no prompt and no spent allowance.
+"""
 import pytest
 from tests.test_hunt32_edge import OWNER, FOE, act, match, reload
-from combat.ext.spatial_absence import absent, ABSENT, RETURN
+from combat.typed_executor import absent, ABSENT, RETURN
 from tests.h1_support import ROOT
 
-PRISON = 'tianxia.talent.space.fold_prison'
-EXILE = 'tianxia.talent.space.exile_beyond_the_horizon'
+PRISON = 'tianxia.talent.space.core_dimensional_arts#fold_prison'
+EXILE = 'tianxia.talent.space.sovereign_dimensional_arts#sovereign_dimensional_arts'
 VOID = 'tianxia.talent.space.void_between_worlds'
 ALLY = 'actor:factory.h32-ally'
 
@@ -158,7 +171,21 @@ def test_ai_harms_enemy_with_ally_and_enemy_in_range(tmp_path,mid,label):
     assert not absent(engine.state.actors[OWNER])
 
 ANCHOR='insight.anchored-soul'
-DISPLACE='tianxia.talent.space.spatial_displacement'
+DISPLACE='tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement'
+
+
+def _admit_anchor(monkeypatch):
+    # Public exports scramble source prose, so insight admission by source
+    # verification fails there; admit Anchored Soul synthetically while
+    # leaving the shipped typed mechanic and its effects untouched.
+    # Admission's source-verification behavior is covered separately in
+    # test_insights_are_chosen.
+    from factory_authoring import insight_sources
+    from tests.h1_support import mechanics
+    source = mechanics()[ANCHOR]['source']
+    monkeypatch.setattr(insight_sources, 'current_insight_sources', lambda app: {
+        ANCHOR: {'source': source, 'insight_selectable': True},
+    })
 
 
 def _answered_action(table,fight,label,target,*,returning=True):
@@ -181,36 +208,8 @@ def _answered_action(table,fight,label,target,*,returning=True):
     return prompts
 
 
-@pytest.mark.parametrize('mode',['MANUAL','LOCAL_AUTO'])
-@pytest.mark.parametrize('returning',[True,False])
-def test_anchored_soul_advantage_optional_return_and_spent_allowance(tmp_path,mode,returning):
-    combat,table,fight=match(tmp_path,[DISPLACE],foe_mids=[ANCHOR])
-    # Synthetic foe still owns its actual feature; use recorded mode before
-    # genesis rather than mutate a live actor. match() makes foes MANUAL.
-    if mode=='LOCAL_AUTO':
-        combat.set_controller_mode(fight,actor_id=FOE,controller_mode='LOCAL_AUTO')
-    start=reload(combat,tmp_path,fight).state.actors[FOE].position
-    prompts=_answered_action(table,fight,'Spatial Displacement',FOE,returning=returning)
-    engine=reload(combat,tmp_path,fight)
-    target=engine.state.actors[FOE]
-    rolls=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'spatial_displacement' in str(e.source_definition_id)]
-    assert rolls and rolls[-1].payload['mode']=='ADVANTAGE'
-    use=mode=='LOCAL_AUTO' or returning
-    assert (target.position==start)==use
-    assert target.reaction_available
-    assert any(c.condition_id=='condition:typed.anchored_soul_used' for c in target.conditions.values())==use
-    assert any('anchored_soul' in str(p['context']) for p in prompts)==(mode=='MANUAL')
-
-
-def test_anchored_soul_does_not_grant_advantage_to_ordinary_save(tmp_path):
-    combat,table,fight=match(tmp_path,['tianxia.talent.space.spatial_severance'],foe_mids=[ANCHOR])
-    assert act(table,fight,'Spatial Severance',FOE)['status']=='COMMITTED'
-    engine=reload(combat,tmp_path,fight)
-    rolls=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'spatial_severance' in str(e.source_definition_id)]
-    assert rolls and rolls[-1].payload['mode']=='NORMAL'
-
-
-def test_anchored_soul_advantage_is_scoped_to_the_spatial_save_in_a_multi_save_action(tmp_path):
+def test_anchored_soul_advantage_is_scoped_to_the_spatial_save_in_a_multi_save_action(tmp_path, monkeypatch):
+    _admit_anchor(monkeypatch)
     saves=[
         {'type':'save','ability':'cha','on_fail':[{'type':'spatial_absence','applies_to':'target','expires_on':'END_OF_SOURCE_NEXT_TURN'}]},
         {'type':'save','ability':'wis','on_fail':[{'type':'condition','condition':'frightened','applies_to':'target'}]},
@@ -224,6 +223,14 @@ def test_anchored_soul_advantage_is_scoped_to_the_spatial_save_in_a_multi_save_a
     assert [r.payload['mode'] for r in rolls]==['ADVANTAGE','NORMAL']
 
 
+def test_anchored_soul_does_not_grant_advantage_to_ordinary_save(tmp_path):
+    combat,table,fight=match(tmp_path,['tianxia.talent.space.core_dimensional_arts#spatial_severance'],foe_mids=[ANCHOR])
+    assert act(table,fight,'Spatial Severance',FOE)['status']=='COMMITTED'
+    engine=reload(combat,tmp_path,fight)
+    rolls=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'spatial_severance' in str(e.source_definition_id)]
+    assert rolls and rolls[-1].payload['mode']=='NORMAL'
+
+
 def test_explicit_willing_transport_does_not_prompt_or_spend_anchored_soul(tmp_path):
     combat,table,fight=match(tmp_path,[DISPLACE],foe_mids=[ANCHOR],setup_actions=[{
         'name':'Willing teleport','target':'ANY_CREATURE','effects':[{'type':'teleport','applies_to':'target',
@@ -233,32 +240,6 @@ def test_explicit_willing_transport_does_not_prompt_or_spend_anchored_soul(tmp_p
     assert not any('anchored_soul' in str(p.get('context')) for p in prompts)
     assert not any(c.condition_id=='condition:typed.anchored_soul_used' for c in engine.state.actors[FOE].conditions.values())
 
-
-def test_ai_spatial_action_pauses_for_manual_anchored_soul_owner(tmp_path):
-    combat,table,fight=match(tmp_path,[DISPLACE],mode='LOCAL_AUTO',foe_mids=[ANCHOR])
-    from combat.gate4_controller import LocalDeterministicController
-    from combat.gate4_policy import PolicyLibrary
-    from combat.gate4_context import build_decision_context
-    table.state(fight)
-    session=combat._load_session(fight)
-    action=next(a for a in session.engine.action_catalog.values()
-                if a.owner_id==OWNER and a.parameters.get('typed',{}).get('source')==DISPLACE)
-    policy,_=PolicyLibrary(ROOT).for_actor(OWNER)
-    policy=policy.model_copy(update={'action_priorities':{action.source_definition_id:200}})
-    choice=LocalDeterministicController().choose_primary_action(build_decision_context(session.engine,policy,for_ai=True))
-    assert next(c for c in session.engine.legal_candidates() if c.candidate_id==choice.intent.candidate_id).target_ids==(FOE,)
-    class FixedController:
-        def choose_primary_action(self, context):
-            return choice
-        def choose_reaction(self, context):
-            return LocalDeterministicController().choose_reaction(context)
-    combat.controller=FixedController()
-    result=table.auto_step(fight,table.state(fight)['last_sequence'])
-    assert result['status']=='REACTION_REQUIRED'
-    assert result['reaction']['context']['reactor_id']==FOE
-    assert 'anchored_soul' in str(result['reaction']['context'])
-    engine=reload(combat,tmp_path,fight)
-    assert not any(c.condition_id=='condition:typed.anchored_soul_used' for c in engine.state.actors[FOE].conditions.values())
 
 @pytest.mark.parametrize('mid,label',[(PRISON,'Fold Prison'),(EXILE,'Exile Beyond the Horizon')])
 def test_concentration_damage_releases_before_target_turn(tmp_path,mid,label):
@@ -335,7 +316,8 @@ def test_void_preserves_victim_concentration_until_return_damage(tmp_path, bonus
     assert any(e.event_type=='DAMAGE_ROLLED' and 'void_between_worlds' in str(e.source_definition_id) for e in engine.events)
 
 
-def test_anchored_soul_exile_initial_and_repeat_advantage_after_reload(tmp_path):
+def test_anchored_soul_exile_initial_and_repeat_advantage_after_reload(tmp_path, monkeypatch):
+    _admit_anchor(monkeypatch)
     combat,table,fight=match(tmp_path,[EXILE],foe_mids=[ANCHOR])
     assert act(table,fight,'Exile Beyond the Horizon',FOE)['status']=='COMMITTED'
     engine=reload(combat,tmp_path,fight)

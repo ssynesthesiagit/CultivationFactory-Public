@@ -15,14 +15,9 @@ fight both read — so it fails if the number regresses, not just the helper.
 """
 from __future__ import annotations
 
-import importlib.util
-from pathlib import Path
-
 from combat.factory_compiler import compile_character
 
-_spec = importlib.util.spec_from_file_location("_mmx14_athletics", Path(__file__).with_name("test_review_sw-athletics.py"))
-H = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(H)
+from tests import athletics_sweep_support as H
 
 SHIELD = "tianxia.mortal.armor.shield"
 # 12 + Dex modifier (max +2): 2024 medium armour caps Dexterity at +2.
@@ -51,7 +46,7 @@ def _sheet(kit, *, dex=20, strength=16, base_ac=14, speed=30):
         },
         "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]},
         "equipment": [{"starting_kit": kit}],
-        "spheres_and_talents": {"sphere_record_ids": [], "learned_talent_record_ids": [], "automatic_sphere_component_record_ids": []},
+        "aspects_and_talents": {"aspect_record_ids": [], "learned_talent_record_ids": [], "automatic_aspect_component_record_ids": []},
     }
 
 
@@ -182,7 +177,7 @@ def test_worn_armour_replaces_the_unarmored_calculation_when_it_is_better():
 def test_armour_worse_than_the_unarmored_defense_is_carried_not_worn():
     """A Path's Unarmored Defense of 16 beats light armour's 13, so the armour is carried, not worn.
 
-    ``owner 2026-10-02``: "a real player wouldn't wear worse armor".  Carrying it means it gives no AC, no
+    Carrying it means it gives no AC, no
     Dexterity cap and no Strength requirement, and the unarmored calculation is the one that applies.
     """
     assert _ac(_kit(LIGHT), dex=14, base_ac=16) == 16

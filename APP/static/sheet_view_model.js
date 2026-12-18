@@ -62,7 +62,7 @@
     "leveling",
     "background",
     "paths_subpaths",
-    "spheres_talents",
+    "aspects_talents",
     "insights",
     "actions",
     "forged_techniques",
@@ -82,7 +82,7 @@
     leveling: "Leveling",
     background: "Background",
     paths_subpaths: "Paths & Subpaths",
-    spheres_talents: "Aspects & Talents",
+    aspects_talents: "Aspects & Talents",
     insights: "Insights",
     actions: "Actions",
     forged_techniques: "Forged Techniques",
@@ -229,14 +229,14 @@
   // Human labels for selected_record_sections groups. Groups missing here are
   // rendered under Advanced / Developer instead of being invented into a tab.
   const GROUP_LABELS = Object.freeze({
-    spheres: "Spheres",
+    aspects: "Aspects",
     talents: "Learned Talents",
     background_talent: "Background Talent",
     insights: "Cultivation Insights",
     background_origin: "Background & Origin",
     path_features: "Path Features",
     advancement_features: "Advancement Features",
-    sphere_automatic_components: "Automatic Aspect Components",
+    aspect_automatic_components: "Automatic Aspect Components",
     path_subpath: "Paths & Subpaths",
   });
 
@@ -246,9 +246,9 @@
     "background_talent",
     "path_features",
     "advancement_features",
-    "spheres",
+    "aspects",
     "insights",
-    "sphere_automatic_components",
+    "aspect_automatic_components",
   ]);
 
   function abilityGroups(selectedRecordSections) {
@@ -266,7 +266,7 @@
           source: firstNonEmpty([card && card.subsection, card && card.section]) || "Source-backed",
           timing: firstNonEmpty([card && card.timing_or_category]) || null,
           acquiredAtCL: Number.isFinite(Number(card && card.acquisition_cl)) ? Number(card.acquisition_cl) : null,
-          parentSphereId: firstNonEmpty([card && card.parent_sphere_id]) || null,
+          parentAspectId: firstNonEmpty([card && card.parent_aspect_id]) || null,
           summary: firstNonEmpty([card && card.one_line_description]) || "",
           fullText: firstNonEmpty([card && card.full_description]) || "",
           combatNote: firstNonEmpty([card && card.combat_execution_note]) || null,
@@ -469,7 +469,7 @@
     const pathSurface = snapshot.path_and_subpath || {};
     const method = snapshot.method || {};
     const foundation = snapshot.foundation || {};
-    const sphereSurface = snapshot.spheres_and_talents || {};
+    const aspectsurface = snapshot.aspects_and_talents || {};
     const groups = abilityGroups(snapshot.selected_record_sections);
     const notesGearSurface = notesGear(snapshot);
 
@@ -483,11 +483,11 @@
     const concept = firstNonEmpty([identity.concept, snapshotIdentity.concept]) || "";
 
     const counts = {
-      spheres: Array.isArray(sphereSurface.sphere_record_ids) ? sphereSurface.sphere_record_ids.length : 0,
-      talents: Array.isArray(sphereSurface.learned_talent_record_ids) ? sphereSurface.learned_talent_record_ids.length : 0,
-      insights: Array.isArray(sphereSurface.cultivation_insight_record_ids) ? sphereSurface.cultivation_insight_record_ids.length : 0,
-      automaticComponents: Array.isArray(sphereSurface.automatic_sphere_component_record_ids)
-        ? sphereSurface.automatic_sphere_component_record_ids.length
+      aspects: Array.isArray(aspectsurface.aspect_record_ids) ? aspectsurface.aspect_record_ids.length : 0,
+      talents: Array.isArray(aspectsurface.learned_talent_record_ids) ? aspectsurface.learned_talent_record_ids.length : 0,
+      insights: Array.isArray(aspectsurface.cultivation_insight_record_ids) ? aspectsurface.cultivation_insight_record_ids.length : 0,
+      automaticComponents: Array.isArray(aspectsurface.automatic_aspect_component_record_ids)
+        ? aspectsurface.automatic_aspect_component_record_ids.length
         : 0,
     };
 

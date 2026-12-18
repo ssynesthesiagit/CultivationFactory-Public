@@ -3,13 +3,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile, mkdir} from 'node:fs/promises';
+import {readFile, mkdir, mkdtemp, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {launch} from './playwright.mjs';
 
 test('visible clouds above overlapping darkness and fog, real browser',
-  {skip: process.env.RUN_TABLETOP_BROWSER_TESTS !== '1'}, async () => {
-    const {chromium} = await import('playwright');
+  {skip: process.env.RUN_TABLETOP_BROWSER_TESTS !== '1'}, async t => {
+    const out = process.env.SOL144_SCREENSHOT_DIR || await mkdtemp(resolve(tmpdir(), 'zone-visibility-'));
+    if (!process.env.SOL144_SCREENSHOT_DIR) t.after(() => rm(out, {recursive: true, force: true}));
     const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
     const server = createServer(async (req, res) => {
       const path = new URL(req.url, 'http://localhost').pathname;
@@ -37,7 +40,7 @@ test('visible clouds above overlapping darkness and fog, real browser',
     let browser;
     await new Promise(done => server.listen(0, '127.0.0.1', done));
     try {
-      browser = await chromium.launch({executablePath: '/usr/bin/chromium', args: ['--no-sandbox']});
+      browser = await launch();
       const page = await browser.newPage({viewport: {width: 1000, height: 800}});
       const errors = []; page.on('pageerror', error => errors.push(error.message));
       await page.goto(`http://127.0.0.1:${server.address().port}/`);
@@ -107,10 +110,8 @@ test('visible clouds above overlapping darkness and fog, real browser',
         assert.match(text, /Cloud caster/); assert.match(text, /7 rounds left/); assert.match(text, /Concentration/);
         assert.doesNotMatch(text, /Ended cloud/);
         // Screenshots are evidence for the lead's visual review, not pixel assertions.
-        if (process.env.SOL144_SCREENSHOT_DIR) {
-          await mkdir(process.env.SOL144_SCREENSHOT_DIR, {recursive: true});
-          await page.screenshot({path: resolve(process.env.SOL144_SCREENSHOT_DIR, `zones-${fogOn ? 'fog' : 'open'}.png`)});
-        }
+        await mkdir(out, {recursive: true});
+        await page.screenshot({path: resolve(out, `zones-${fogOn ? 'fog' : 'open'}.png`)});
         await page.mouse.move(950, 750);
       }
       assert.deepEqual(errors, []);

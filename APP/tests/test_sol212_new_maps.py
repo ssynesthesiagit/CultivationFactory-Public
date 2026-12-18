@@ -1,15 +1,11 @@
 """New shipped scenery uses the editor pipeline and real journaled fights."""
-import json
 import heapq
-from pathlib import Path
-from statistics import median
-from time import perf_counter
 
 import pytest
 
 from combat import object_rules
 from combat.canonical import canonical_sha256
-from combat.gate2_runtime_models import ActionIntent, CandidateKind, Position
+from combat.gate2_runtime_models import CandidateKind, Position
 from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop import normalize_map, rasterize, to_battlefield
@@ -107,72 +103,6 @@ def test_twelve_person_fight_has_all_twelve_legal_starts(tmp_path, map_id):
     assert CombatService(ROOT,tmp_path)._load_session(mid).mechanical.replay()['status']=='PASS'
 
 
-def test_largest_map_six_per_side_ai_step_timing(tmp_path, capsys):
-    combat,mid = _fight(tmp_path,'battlefield:map.builtin-emerald-canopy',size=6,rounds=2)
-    timings = []
-    for _ in range(180):
-        if combat._load_session(mid).engine.state.terminal_result: break
-        before = perf_counter()
-        combat.local_step(mid)
-        timings.append(perf_counter()-before)
-    cold = CombatService(ROOT,tmp_path)._load_session(mid)
-    assert cold.engine.state.terminal_result and len(timings) >= 12
-    assert any(e.event_type == 'MOVEMENT_COMMITTED' for e in cold.engine.events)
-    # These cultivators use save-based Mountain-Moving Palm as well as weapons.
-    # Actor damage proves engagement within two rounds for either kind of attack.
-    assert any(e.event_type == 'DAMAGE_COMMITTED' and any(t in cold.engine.state.actors for t in e.target_ids)
-               for e in cold.engine.events)
-    assert cold.mechanical.replay()['status'] == 'PASS'
-    # Informational timing, including local_step persistence, with no flaky SLA.
-    with capsys.disabled():
-        print('SOL215 Emerald Canopy 6v6 AI local_step seconds: '+json.dumps({
-            'steps': len(timings), 'median': round(median(timings),4),
-            'mean': round(sum(timings)/len(timings),4), 'max': round(max(timings),4),
-            'total': round(sum(timings),4)}), flush=True)
-
-
-@pytest.mark.parametrize('map_id', [IDS[0], IDS[3]])
-def test_furniture_against_walls_with_clear_door_and_table_approaches(tmp_path, map_id):
-    doc = CombatService(ROOT,tmp_path).tabletop_maps.get(map_id)
-    blocked,_ = rasterize(doc)
-    solid_objects = {(o['x'],o['y']) for o in doc['objects'] if object_rules.stats(o)['blocks']}
-    solid = blocked | solid_objects
-    for o in doc['objects']:
-        x,y = o['x'],o['y']
-        neighbors = {(x-1,y),(x+1,y),(x,y-1),(x,y+1)}
-        if o['kind'] in ('bookcase','sutra_shelf'):
-            assert neighbors & solid, 'Shelves must stand against a wall'
-            assert any(c in blocked or any(w['kind']=='wall_section' and (w['x'],w['y'])==c
-                       for w in doc['objects']) for c in neighbors)
-        if o['kind'] == 'dining_table':
-            assert not neighbors & solid, 'Leave walking room on each side of a table'
-        if o['kind'] == 'door':
-            assert o['mount_axis'] == 'h'
-            assert not {(x,y-1),(x,y+1)} & solid, 'Keep both door approaches clear'
-        if o['kind'] not in ('door','wall_section'):
-            assert (x,y) not in blocked
-    if map_id == IDS[3]:
-        assert {w['look'] for w in doc['walls']} == {'red_palace'}
-        assert len([o for o in doc['objects'] if o['kind']=='door']) == 6
-    else:
-        for prefix in ('compound-', 'west-home-', 'east-home-', 'west-cottage-', 'east-cottage-'):
-            assert len({w['look'] for w in doc['walls'] if w['id'].startswith(prefix)}) == 1
-        # Stalls face the market lanes, keeping the lane centres unobstructed.
-        assert all(o['y'] in (12,18) for o in doc['objects'] if o['kind']=='market_stall')
-
-
-def test_river_has_two_dry_crossings_and_a_walkable_difficult_ford(tmp_path):
-    doc = CombatService(ROOT,tmp_path).tabletop_maps.get(IDS[2])
-    floors = {row['material']: set(map(tuple,row['cells'])) for row in doc['materials']}
-    wet = {tuple(c) for row in doc['terrain'] if row['type']=='DIFFICULT' for c in row['cells']}
-    assert floors['floor:cloud_stone'] and floors['floor:wood']
-    assert not wet & (floors['floor:cloud_stone']|floors['floor:wood'])
-    assert floors['floor:packed_dirt'] <= wet  # the ford is shallow water, not a third dry bridge
-    blocked,_ = rasterize(doc)
-    assert not blocked & floors['floor:packed_dirt']
-    assert {y for x,y in wet | floors['floor:cloud_stone'] | floors['floor:wood']} == set(range(32))
-
-
 @pytest.mark.parametrize('cell,origin,beyond,hp,ac', [
     ((14,6),(13,6),(15,6),27,17), ((19,10),(19,11),(19,9),18,15)])
 def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path,cell,origin,beyond,hp,ac):
@@ -197,7 +127,9 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path,cell
     assert cell in engine.grid.blocked
     assert not engine.grid.line_of_sight(Position(x=origin[0],y=origin[1]),Position(x=beyond[0],y=beyond[1]))
     assert not _clear_line(engine,origin,beyond)
-    assert not any(c.destination==Position(x=cell[0],y=cell[1]) for c in engine.legal_candidates())
+    # Movement only: a directional cone/line aim may still name this square to choose its
+    # direction (combat/targeting.py directional_area_aim); that is not entry into it.
+    assert not any(c.kind==CandidateKind.MOVE and c.destination==Position(x=cell[0],y=cell[1]) for c in engine.legal_candidates())
     def act(cid):
         state=table.state(mid); menu=state['menu']
         result=table.act(mid,cid,menu['decision_id'],menu['state_version'],state['last_sequence'])

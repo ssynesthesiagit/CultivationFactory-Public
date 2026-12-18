@@ -7,7 +7,7 @@ aggregate dependency, not an inference from the records returned this time.
 
 The pytest recorder subscribes to events; without a subscriber these operations
 only read data. The cache uses boundary_read to distinguish its internal file IO
-from an unconverted whole-file reader. See tools/record_impact.schema.json.
+from an unconverted whole-file reader.
 """
 from __future__ import annotations
 

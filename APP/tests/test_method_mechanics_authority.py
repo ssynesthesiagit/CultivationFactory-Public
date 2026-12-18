@@ -9,14 +9,14 @@ import pytest
 from app.core import FoundryError, sha256_file, sha256_json
 from contracts.canonical import canonical_record_hash
 from contracts.registry import SchemaRegistry
-from non_sphere_authority.method_mechanics import (
+from non_aspect_authority.method_mechanics import (
     INITIAL_METHOD_MECHANICS_POLICY,
     METHOD_MECHANICS_PACK_VERSION,
     compile_method_mechanics,
     uses_initial_method_mechanics,
 )
-from non_sphere_authority.service import NonSphereAuthorityService
-from stage2.service import RulesCausalStage2Service
+from non_aspect_authority.service import NonAspectAuthorityService
+from stage2.service import RulesCausalStage2Service, _state
 from projector.method_mechanics import project_initial_method_mechanics
 
 
@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="module")
 def authority():
-    context = object.__new__(NonSphereAuthorityService)
+    context = object.__new__(NonAspectAuthorityService)
     context.root = ROOT
-    context.authority_root = ROOT / "non_sphere_authority/authority"
+    context.authority_root = ROOT / "non_aspect_authority/authority"
     context.identity = json.loads((context.authority_root / "NS1R_AUTHORITY_IDENTITIES.json").read_text())
     context._verify_authority_identity()
     path = context.authority_root / "Tianxia_Methods_Typed_Registry_v0_6.json"
@@ -50,11 +50,12 @@ def test_every_method_uses_existing_causal_engine_with_exact_deltas_and_no_refil
     causal._equal_initial_path_records = lambda *_args: None
     causal._resolve_record_after_proof = lambda *_args: method
     causal._foundation_modifier_record = lambda *_args: None
-    state = {
+    state = _state("project")
+    state.update({
         "record_event_ids": {method_id: "method-activation", "path": "path-acquisition"},
         "method": {"record_id": method_id, "state": "active"},
         "foundation": None, "equipment": [], "ability_scores": {}, "ability_modifiers": {},
-    }
+    })
     for profile in authority.methods[method_id]["per_path_resource_profiles"]:
         rid = profile["resource_id"]
         path = {

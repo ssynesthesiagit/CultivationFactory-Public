@@ -8,14 +8,15 @@ import pytest
 
 
 APP = Path(__file__).resolve().parents[1]
+# Only static modules need a wrapper. CI runs tests/*.test.mjs directly.
 NODE_TESTS = [
     "static/tabletop/board-terrain.test.mjs",
     "static/tabletop/fog_memory_board.test.mjs",
     "static/tabletop/objects.test.mjs",
     "static/tabletop/region-wall-art.test.mjs",
     "static/tabletop/board.test.mjs",
-    "tests/tabletop_event_sync.test.mjs",
-    "tests/fog_view.test.mjs",
+    "static/tabletop/occluders.test.mjs",
+    "static/tabletop/fog_polygon.test.mjs",
 ]
 # The public exporter's literal dependency scan does not strip import cache
 # query strings yet. Declare the resources used by these offline harnesses so

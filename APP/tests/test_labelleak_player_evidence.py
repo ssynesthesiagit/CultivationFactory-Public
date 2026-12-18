@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from combat.ext.paid_hit import effect_text
+from combat.loadout import effect_text
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWED = sorted(glob.glob(str(ROOT / "authority/typed_mechanics/reviewed_final.d/*.json")))
@@ -32,7 +32,7 @@ def _evidence_strings(node, out):
 
 def test_plague_rider_label_reads_plainly_without_reviewer_note():
     record = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
-    effects = record["mechanics"]["tianxia.talent.disease.plague_bearing_body"]["effects"]
+    effects = record["mechanics"]["tianxia.talent.disease.plague_bearing_body_bonus_action_1_min_3_cp"]["effects"]
     text = effect_text(effects)
     assert REVIEWER_NOTE not in text
     assert "You are immune to ordinary disease and to Sickened." in text

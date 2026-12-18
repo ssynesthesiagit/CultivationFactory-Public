@@ -1,0 +1,30 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.hard-meridian-breathing": {
+   "text_sha256": "9a3f254c4836aaeed77868a02546812093aec06bf1a912c034ad22c416076e78",
+   "effects": [
+    {
+     "type": "d20_rewrite",
+     "kind": "metal_hard_meridian_breathing"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

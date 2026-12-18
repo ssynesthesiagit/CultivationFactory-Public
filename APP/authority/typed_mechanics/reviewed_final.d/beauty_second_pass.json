@@ -1,0 +1,159 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.blade-hesitation-adept": {
+   "text_sha256": "505e442a72eb43e994100f64bced1785fa1d5e342e8631f0d5b72a3382f144be",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.poise-tempered-presence": {
+   "text_sha256": "4192e802acfefc4c92b960638a47f7d34e383265b7cb51859cc0f206d3b07c58",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.unbroken-grace": {
+   "text_sha256": "74e48a5c5368b2d2359de0ca7111bf3f1b43ed474659d410f3f7eb028aebad98",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#perfect_entrance": {
+   "text_sha256": "d4827411acc42a6cbc329edc023f7428558165553b1bf668aeff3349936a1458",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you enter a scene",
+    "requirement": null
+   },
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Beauty Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:117",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 5
+  },
+  "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence": {
+   "text_sha256": "245efff77bd21bbde1a4343c1ea4c8efd7de8e5fc4c3b6476d9f2892d9ac9a0d",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "awe_before_violence",
+     "applies_to": "self",
+     "duration": "concentration",
+     "condition_data": {
+      "bar": {
+       "declare_save": {
+        "ability": "wis",
+        "vs": "source",
+        "perception": true,
+        "immune_until": "start_of_source_next_turn",
+        "passes": 3
+       }
+      },
+      "label": "Awe Before Violence: the first time each creature's turn it targets you with an attack, it saves or loses that attack"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:106"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "min_cl": 5
+  }
+ }
+}

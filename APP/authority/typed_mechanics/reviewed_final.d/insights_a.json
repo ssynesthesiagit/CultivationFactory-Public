@@ -1,0 +1,305 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.alchemical-constitution": {
+   "text_sha256": "02c425feedfae0f1f050ae16a76a2cac53688c468dce07fceefb4d34742d689d",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "poisoned",
+      "damage:poison",
+      "poison",
+      "alchemical_backlash",
+      "category:poisoned",
+      "category:damage:poison",
+      "category:poison",
+      "category:alchemical_backlash"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:113"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Alchemy or Body Refining, CL8+"
+  },
+  "insight.body-of-thorns-and-spores": {
+   "text_sha256": "b6de81a9e22b9d3405a9ff816071489683ac76bb7adbe34de189637af6d01697",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "poisoned",
+      "damage:poison",
+      "poison",
+      "disease",
+      "spores",
+      "irritating_pollen",
+      "mundane_thorns",
+      "environmental_heat",
+      "environmental_cold",
+      "hunger",
+      "thirst",
+      "bad_air",
+      "harvest_site_hazard",
+      "category:poisoned",
+      "category:damage:poison",
+      "category:poison",
+      "category:disease",
+      "category:spores",
+      "category:irritating_pollen",
+      "category:mundane_thorns",
+      "category:environmental_heat",
+      "category:environmental_cold",
+      "category:hunger",
+      "category:thirst",
+      "category:bad_air",
+      "category:harvest_site_hazard"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1305"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Body Refining, Way of the Harvest, CL4+"
+  },
+  "insight.bone-tempering-insight": {
+   "text_sha256": "67861019bf2c1c78df8d7a0dda46e8acde768a2714dc611243ca2caaa3bc8050",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "prone",
+      "forced_transformation",
+      "bone_breaking",
+      "physical_paralysis",
+      "category:prone",
+      "category:forced_transformation",
+      "category:bone_breaking",
+      "category:physical_paralysis"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:249"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Bones Aspect, CL 4+"
+  },
+  "insight.cold-star-heart": {
+   "text_sha256": "65e578321bb0b28feb22159e2e0b428c05b4431acbf1e00e6fc54347842cfeef",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.fall-seven-ways": {
+   "text_sha256": "84cafc056c7a8dc14604f67ef43f476aaaee6080a2181879d66dac3536b011b7",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.frozen-golden-core": {
+   "text_sha256": "8cee31dc5ec38d5a7c5e3a1a6a878350e8eab7794cfbbd6817a1b9dbad9d02e4",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.furnace-core-survivor": {
+   "text_sha256": "9c919fab68e8110843ff0a7de145f4996d48109cac48d984db20bdd0330abf42",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.furnace-heart-discipline": {
+   "text_sha256": "73f85af65f9e9dbf0c604ffa0cf23d7a5c7cfb8fd58f25f7f2f9194797df73eb",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "burning"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2040"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.furnace-tyrant-s-stomach": {
+   "text_sha256": "f20dbef2405e864e4b0209a7b21f18db2a7f359adbbbe1aeb856e3dd6f3a85b3",
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

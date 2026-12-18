@@ -1,0 +1,63 @@
+{
+ "mechanics": {
+  "tianxia.talent.pressure_points.core_meridian_arts#nine_needle_cascade": {
+   "text_sha256": "7b2e88ad3344a391b818f4b2dab8587184b5fc27acdb7ce6dd01bc4c13684b8d",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "count": 1,
+     "prefer": "hostile_or_decline",
+     "choice_name": "Nine-Needle Cascade",
+     "choice_prompt": "Nine-Needle Cascade after {actor}'s {action} touches {first}: choose one additional creature. It makes a Dexterity save; on failure, choose a Numbing Point penalty until the start of your next turn. No additional cost. You may decline.",
+     "within_ft_of_first": 10,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "shi_pp_apply_numbing",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102"
+        }
+       ],
+       "on_success": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102"
+      }
+     ],
+     "sight": false,
+     "requires_perception": true,
+     "range_from_user": false
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "Point",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Touch the Point",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You apply a Pressure Point through Touch the Point"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

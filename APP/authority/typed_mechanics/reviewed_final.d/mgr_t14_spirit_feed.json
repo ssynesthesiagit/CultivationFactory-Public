@@ -1,0 +1,69 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit": {
+   "text_sha256": "6f31b2f56242375fc6b80b6d72a85561e2e3ab1e27d439fc10befd4db99b3a9b",
+   "effects": [
+    {
+     "type": "attack_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key",
+     "roll_target": {
+      "kind": "save"
+     },
+     "on": "the ally’s triggering saving throw or cultivation check",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:177",
+     "origin": "reviewed"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "formula": "pb",
+     "on": "if this changes the failure into a success",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:177",
+     "origin": "reviewed"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After seeing the ally’s failed saving throw or cultivation check.",
+    "trigger_events": [
+     {
+      "kind": "creature_save_failed",
+      "allies": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "range": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spirit-Source Dew"
+     }
+    ]
+   ],
+   "use_limit": "text:1 Spirit-Source Dew from an earlier event, spent after seeing the failed roll; only the ally’s triggering saving throw or cultivation check, not ordinary attack rolls, ordinary damage rolls, or unrelated skill checks.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "The ally whose saving throw or cultivation check failed"
+   }
+  }
+ }
+}

@@ -6,7 +6,7 @@
       "records": [
         "TAL_BERSERKER_BATTER"
       ],
-      "sphere": "tianxia.sphere.berserker",
+      "aspect": "tianxia.aspect.berserker",
       "kinds": [
         "melee",
         "unarmed",
@@ -28,7 +28,7 @@
       "records": [
         "TAL_SNIPER_SNIPER_TRAINING"
       ],
-      "sphere": "tianxia.sphere.sniper",
+      "aspect": "tianxia.aspect.sniper",
       "kinds": [
         "ranged",
         "thrown"
@@ -41,7 +41,7 @@
       "key": "barrage",
       "name": "Barrage",
       "records": [],
-      "sphere": "tianxia.sphere.barrage",
+      "aspect": "tianxia.aspect.barrage",
       "kinds": [
         "ranged",
         "thrown"
@@ -57,14 +57,14 @@
       "records": [
         "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
       ],
-      "sphere": "tianxia.sphere.drunken_style",
+      "aspect": "tianxia.aspect.drunken_style",
       "kinds": [
         "melee",
         "unarmed",
         "natural"
       ],
       "plain": true,
-      "sphere_grants": false,
+      "aspect_grants": false,
       "one_talent": false,
       "source_record": true,
       "on_hit": [
@@ -83,7 +83,7 @@
               "asked": true
             }
           ],
-          "evidence": "Miss by 5 or Less: You may pnfluf to vtcpwo a Ftsuf Ossnlvs for the hhrsig."
+          "evidence": "Miss by 5 or Less: You may choose to create a False Opening for the target."
         }
       ]
     }

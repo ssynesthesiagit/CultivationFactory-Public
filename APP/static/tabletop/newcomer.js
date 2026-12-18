@@ -4,28 +4,21 @@ import {suppressNativeTooltip} from "./hovercard.js?v=barheight-3";
 
 // Summaries of owner rules_text.json: source ids below are documentation, not
 // dispatch keys. Variants retain their own printed effect/cost/target/duration.
+const bibleText = name => (RESOURCE_RULES[name] || []).map(row => row.text).join("\n\n");
 export const GLOSSARY = [
-  {terms: ["CP", "cultivation point", "cultivation points"], text: "CP means cultivation points, the energy spent on cultivation abilities. The paying pool is Stamina (Body Refining), Qi (Qi Cultivation), or Resonance (Spirit Awakening); an ability can specify a different cost."},
-  {terms: ["Qi"], text: "Qi is the Qi Cultivation energy pool. Abilities spend it when their cost says so. Short rest: regain your cultivation level in Qi, once per long rest. Long rest: regain half your maximum. A 2-hour cultivation session restores all missing Qi, once per long rest, with a calm environment and sufficient spiritual energy or a suitable substitute."},
-  {terms: ["Stamina"], text: "Stamina is the Body Refining energy pool, spent on abilities that list its cost. Short rest: regain half your maximum, rounded down, twice between long rests. Long rest: restore all missing Stamina. A 2-hour uninterrupted cultivation session restores all missing Stamina, once per long rest."},
-  {terms: ["Resonance"], text: "Resonance is the Spirit Awakening energy pool, spent on abilities that list its cost. Short rest: regain your Spirit Awakening cultivation level, once per long rest. Long rest: regain half your maximum, rounded down. A 2-hour uninterrupted cultivation session restores all missing Resonance, once per long rest, in a safe spiritual environment with a suitable practice."},
-  // RETRIBUTION_BASE_MARTIAL_FOCUS; TAL_BARRAGE_MARTIAL_FOCUS
-  {terms: ["Martial Focus"], text: "Martial Focus is one available use of martial readiness. Some talents spend it; spending it is not an Action. You cannot spend it when absent or hold more than one. A talent's stated trigger can restore it when absent."},
-  // EARTH_BASE_SPENDING_A_BURDEN_MARK; TAL_LIGHTNING_GATHER_CHARGE
-  {terms: ["Mark", "Marks"], text: "A Mark is a named effect placed on a creature, object, or location. Each ability defines what its Mark does, how it is spent, and when it ends; different Marks do not share one effect."},
+  {terms: ["CP", "cultivation point", "cultivation points"], text: bibleText("CP")},
+  {terms: ["Qi"], text: bibleText("Qi")},
+  {terms: ["Stamina"], text: bibleText("Stamina")},
+  {terms: ["Resonance"], text: bibleText("Resonance")},
   // TAL_DARK_MELD; TAL_DARK_RAPID_MELD; TAL_DARK_PERSISTENT_MELD
-  {terms: ["Meld", "Melds"], text: "A Meld takes one Action to grant a Dark-Aspect talent you know to a creature you touch. It lasts up to 1 hour while you maintain Concentration; an unwilling creature can resist with a Wisdom save. Meld costs no CP. Persistent Meld costs 2 CP and removes Concentration for the rest of its duration. Each talent describes its benefit or harm."},
-  // TAL_LIGHTNING_COURT_OF_CHARGED_PATHS and other printed Domain rules
-  {terms: ["Court", "Courts", "Domain", "Domains"], text: "Courts and Domains are named cultivation effects, often an area around their creator. Their abilities specify the area, who benefits or suffers, cost and duration. A Court of Charged Paths changes Lightning Charge; it does not create Weather. Other Courts and Domains have their own rules."},
-  // SMOKE_BASE_SMOKE_TRACE; SMOKE_BASE_SMOKE_RESPONSES
-  {terms: ["Trace", "Traces", "Smoke Trace"], text: "A Trace is a named residue or tracking effect with ability-specific rules. A Smoke Trace can mark a creature, object or 5-foot space after a listed event in your Smoke Veil. You can hold up to your proficiency bonus; it lasts until the end of your next turn. Spending one enables a Smoke Response, normally once per round."},
+  {terms: ["Meld", "Melds"], text: bibleText("Meld")},
+  // SMOKE_BASE_SMOKE_TRACE
+  {terms: ["Smoke Trace"], text: bibleText("Smoke Trace")},
   // TAL_LIGHTNING_GATHER_CHARGE
-  {terms: ["Charge", "Charges", "Charged"], text: "Lightning Charge is a temporary effect placed by Gather Charge: Bonus Action, no CP, range 30 feet, until the start of your next turn. On your held weapon, spend it on a hit for extra lightning damage equal to your proficiency bonus. On yourself, it gives Advantage on the next qualifying Dexterity save. A charged space can damage its first entrant. Other abilities specify their own Charge rules."},
-  // TAL_FATE_BORROWED_LIFESPAN_TALISMAN, TAL_FATE_CALAMITY_FINDS_A_PATH
-  {terms: ["Heaven's Notice", "Heaven’s Notice", "Heavens Notice"], text: "Heaven's Notice is a counter increased by some Fate techniques. Those abilities specify the amount. The glossary has no general penalty or removal rule to display; if the table supplies no consequence, the GM resolves that part."},
-  // TAL_BRUTE_ROOTED_STANCE; tianxia.subpath.body.kensei.feature.flowing_blade_stance
-  {terms: ["Stance", "Stances"], text: "A Stance is a fighting posture whose ability lists its benefits and requirements. Some are always active while holding Martial Focus; others require a Bonus Action, a resource cost and a stated duration. Entering one does not grant the rules of a different Stance."},
-  {terms: ["CL", "cultivation level"], text: "CL means cultivation level. An ability uses the level and Path specified in its rules to determine its strength."},
+  {terms: ["Charge", "Charges", "Charged"], text: bibleText("Charge")},
+  // tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune, tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster
+  {terms: ["Heaven's Notice", "Heaven’s Notice", "Heavens Notice"], text: bibleText("Heaven's Notice")},
+  {terms: ["CL", "cultivation level"], text: bibleText("CL")},
 ];
 
 const escapeRE = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -35,7 +28,7 @@ const counterPatterns = Object.keys(RESOURCE_RULES).filter(name => name.includes
 
 export function glossaryDefinitions(text, includeCounters = true) {
   const value = String(text || "");
-  const definitions = GLOSSARY.filter((_, i) => patterns[i].test(value)).map(row => row.text);
+  const definitions = GLOSSARY.filter((_, i) => patterns[i].test(value)).map(row => row.text).filter(Boolean);
   if (includeCounters) for (const {name, pattern} of counterPatterns) {
     if (!pattern.test(value)) continue;
     const rules = RESOURCE_RULES[name];
@@ -71,7 +64,7 @@ export function resourceText(row, abilities = []) {
   const details = [...references, ...examples].map(rule => `${rule.name}\n${rule.text}`).join("\n\n");
   const fallback = !details && !genericCP ? "The table reports this counter but has no matching spending or recovery summary. Ask the GM which of your abilities changes it; do not assume it recovers on a rest." : "";
   return [`${name}: ${current} current / ${maximum} maximum.`, help,
-    core ? "Spend this pool when an ability lists its cost (CP means cultivation points). Printed rest recovery happens outside this fight; the table does not run rests or cultivation sessions."
+    core ? "Spend this pool on abilities that list its cost."
       : genericCP ? "This label does not identify the paying Path pool. Ask the GM which of Qi, Stamina or Resonance pays before spending it; recovery depends on that Path."
       : "This counter changes only as its abilities specify. Use it for the abilities that name it. Rest and cultivation-session recovery happen outside this fight.",
     examples.length ? "Printed examples below apply only if you have the named ability. They do not grant it or make every part automatic." : "",

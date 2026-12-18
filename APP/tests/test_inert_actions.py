@@ -35,7 +35,7 @@ def test_does_something_reads_through_deliveries_and_ignores_text():
 
 
 def _mechanic(key: str, name: str, effects: list) -> dict:
-    return {"mechanic_id": key, "name": name, "sphere_id": "tianxia.sphere.test", "kind": "talent",
+    return {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.test", "kind": "talent",
             "activation": {"economy": "bonus_action"}, "effects": effects, "riders": [],
             "range": {"kind": "feet", "feet": 60}, "area": None, "duration": {"kind": "instant"}, "cost": []}
 
@@ -46,13 +46,13 @@ AUTHORITY = {"mechanics": {
                                                        "on_fail": [{"type": "damage", "dice": {"count": 2, "sides": 6}, "damage_types": ["fire"]}]}]),
 }}
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": ["BARE_RECALL", "REAL_BOLT"]},
+    "aspects_and_talents": {"learned_talent_record_ids": ["BARE_RECALL", "REAL_BOLT"]},
 }
 
 

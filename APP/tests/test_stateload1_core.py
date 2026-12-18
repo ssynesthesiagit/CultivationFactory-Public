@@ -202,6 +202,40 @@ def test_presentation_queries_share_only_one_unchanged_engine_and_reset_on_error
     assert len(calls) == 3
 
 
+def test_one_perception_answer_casts_each_sight_ray_once(tmp_path, monkeypatch):
+    # PERFSTATE1: one perception answer asks the same sight ray several times
+    # (the perceives ray, then the lighting check's ray to the same square).
+    # The grid raycast is the expensive step in a fog read, so each distinct
+    # pair of cell sets may reach the grid only once per answer.
+    combat, session = setup(tmp_path)
+    engine = session.engine
+    viewer = engine.state.actors[ME]
+    from combat.gate2_grid import SquareGrid
+    from combat.senses import perception
+
+    calls = []
+    original = SquareGrid.line_of_sight_between_cell_sets
+
+    def counted(self, a_cells, b_cells, *, obscured_cells=None):
+        def norm(cells):
+            rows = []
+            for cell in cells:
+                if hasattr(cell, "x"):
+                    rows.append((int(cell.x), int(cell.y), int(cell.z)))
+                else:
+                    values = tuple(int(v) for v in cell)
+                    rows.append(values if len(values) == 3 else (values[0], values[1], 0))
+            return tuple(sorted(set(rows)))
+
+        calls.append((norm(a_cells), norm(b_cells)))
+        return original(self, a_cells, b_cells, obscured_cells=obscured_cells)
+
+    monkeypatch.setattr(SquareGrid, "line_of_sight_between_cell_sets", counted)
+    answer = perception(engine, viewer)
+    assert answer["cells"], 'the viewer sees squares, so sight rays were cast'
+    assert len(calls) == len(set(calls)), 'one perception answer cast the same sight ray twice'
+
+
 def test_phone_paints_before_its_deferred_menu_and_ignores_late_reads(capsys):
     require_runtime_assets()
     result = subprocess.run(['node', '--test', '--test-isolation=none', '--test-reporter=tap',

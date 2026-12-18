@@ -1,0 +1,35 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge": {
+   "text_sha256": "1054e3c230c7577104e576ba9f4ef59c343c691b4f14f989c042c835e5cadc34",
+   "effects": [
+    {
+     "type": "spirit_tradition",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5872"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  }
+ }
+}

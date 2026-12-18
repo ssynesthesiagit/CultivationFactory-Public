@@ -1,0 +1,23 @@
+{
+ "schema": "TianxiaFoundry.ReviewFinal.d.v1",
+ "note": "ENGPUSH146: the Iron Fist Die clause is already compiled in combat; proficiency, ability and talent selections are learning-time choices that stay as riders.",
+ "mechanics": {
+  "TAL_IRON_FIST_IRON_FIST_TRAINING": {
+   "text_sha256": "50cdb893f018d80f1fd56ecb83c4e3670163fa72d537a7f5a20972807408d0f7",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

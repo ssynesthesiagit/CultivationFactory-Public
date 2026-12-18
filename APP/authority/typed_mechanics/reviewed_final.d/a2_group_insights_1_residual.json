@@ -1,0 +1,192 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.brutal-momentum": {
+   "text_sha256": "0bb81478d7e3991f0480dd2c8816f056f1f6d3e91722599c646f02f09a28064b",
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": "self",
+   "after": null,
+   "min_cp_cost": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "brutal_momentum",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:462"
+    }
+   ],
+   "prerequisite": "Body Refining, CL8+"
+  },
+  "insight.ancestral-bloodline-awakening": {
+   "text_sha256": "a967d3a05886c01e046850672952c14be43de9b97c96ebfe89c68c7035ac5f7b",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "lineage_gift",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:700"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "A recorded bloodline source gained through discovered heritage, absorbed ancestral essence, bloodline event, or another explicit Source Rule"
+  },
+  "insight.borrowed-golden-form": {
+   "text_sha256": "a847749cda91f65d2dbc219205ce6bc9f98334ff6db2b5e7111b03a689f159a2",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "borrowed_golden_form",
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:1540"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "special",
+    "amount": null,
+    "concentration": false,
+    "text": "Until the scene ends"
+   },
+   "target": "self",
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Qi Cultivation, CL16+"
+  },
+  "insight.bone-general": {
+   "text_sha256": "d60bf34b0ff68f042ff1daa5eb051a680d53d99bbcf44ae4795d04b502bda2f0",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "bone_general",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:665"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "when you use a Bonus Action to command Death servants",
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_command",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": "one commanded servant",
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Corpse Servant, CL 8+"
+  },
+  "insight.battle-musician": {
+   "text_sha256": "4a944ca345ec23c0644a93b18ffe010055cbe7d916f6c91b53b4b115e6f9c961",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "battle_musician",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2239"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Body Refining, Way of Music, CL4+"
+  },
+  "insight.body-as-center": {
+   "text_sha256": "596d6d868cb5ab67abd477cbdb63a855d4f06ad804bcfed52a9f20a6b4eaa13f",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "body_as_center",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1233"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "prerequisite": "Body Refining, Way of Gravity, CL8+"
+  }
+ }
+}

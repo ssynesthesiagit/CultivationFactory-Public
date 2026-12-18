@@ -5,7 +5,6 @@ from pathlib import Path
 from time import perf_counter
 
 import pytest
-from tests.legacy_fight_support import legacy_zero_hp
 
 from combat import object_rules, zones
 from combat.canonical import canonical_sha256
@@ -25,7 +24,7 @@ NEW_IDS = ["builtin-willow-village-compound", "builtin-emerald-canopy",
            "builtin-cloudwater-crossing", "builtin-jade-sutra-hall"]
 MAPS3_IDS = ["builtin-realm-sunken-marsh", "builtin-realm-market-quarter",
              "builtin-realm-waterfall-gorge", "builtin-realm-maple-shrine"]
-# MAPS4 (owner 2026-10-13: "further away, bigger areas, interesting layouts"): four big
+# MAPS4: four big
 # builtin-frontier-* arenas, 6 sheltered starts per team, >=25 squares apart, no enemy LoS.
 MAPS4_IDS = ["builtin-frontier-bandit-camp", "builtin-frontier-salt-caravanserai",
              "builtin-frontier-bamboo-imperial-tomb", "builtin-frontier-frozen-fishing-lake"]
@@ -192,7 +191,7 @@ def test_new_team_fights_start_and_reload_with_painted_scenery(tmp_path, map_id,
 
 
 @pytest.mark.parametrize("arena_id", ["battlefield:map." + i for i in ACTIVE_IDS] + CLASSIC)
-def test_ai_short_fights_complete_and_classic_saves_replay(tmp_path, arena_id, legacy_zero_hp):
+def test_ai_short_fights_complete_and_classic_saves_replay(tmp_path, arena_id):
     service, mid = _fight(tmp_path, arena_id)
     saved = service._load_session(mid).engine.battlefield_document
     for _ in range(350):
@@ -334,7 +333,7 @@ def test_maps1_big_arenas_have_sheltered_distant_starts(tmp_path, map_id):
 
 
 @pytest.mark.parametrize("map_id", MAPS1_ACTIVE)
-def test_maps1_big_arenas_run_a_short_ai_fight_and_replay(tmp_path, map_id, legacy_zero_hp):
+def test_maps1_big_arenas_run_a_short_ai_fight_and_replay(tmp_path, map_id):
     service, mid = _fight(tmp_path, "battlefield:map." + map_id, size=2, rounds=3)
     saved = service._load_session(mid).engine.battlefield_document
     table = TabletopService(service, tmp_path)
@@ -474,7 +473,7 @@ def test_frontier_arenas_are_legal_big_sheltered_maps(tmp_path, map_id):
     assert grid.blocked  # real terrain shelters the starts
 
 
-def test_frontier_map_runs_a_full_ai_fight_and_reloads(tmp_path, legacy_zero_hp):
+def test_frontier_map_runs_a_full_ai_fight_and_reloads(tmp_path):
     map_id = MAPS4_IDS[0]  # one representative end-to-end fight; the rest are proven above
     service, mid = _fight(tmp_path, "battlefield:map." + map_id, size=2, rounds=3)
     sealed = service._load_session(mid).engine.battlefield_document

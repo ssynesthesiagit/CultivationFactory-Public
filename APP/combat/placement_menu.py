@@ -5,7 +5,7 @@ per action/origin. A placeholder is bound through an ordinary persisted square
 choice before paying or resolving the action. Exact-cell intents remain native.
 """
 
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 from contextvars import ContextVar
 
 _QUERY = ContextVar('placement_menu_query', default=False)
@@ -64,8 +64,8 @@ def representative(engine, actor, action, candidate, *, intent=None):
     """Return a legal placeholder, or None; absent query preserves enumeration."""
     if not _QUERY.get() or intent is not None:
         return None
-    from . import ext
-    if ext.any_false('candidate_allowed', engine, actor, candidate, action):
+    from .action_legality import vetoed as candidate_vetoed
+    if candidate_vetoed(engine, actor, candidate, action):
         return None
     root = engine._candidate(candidate.kind, actor, action.source_definition_id,
         action.display_name + ' — choose a square', option_ids=candidate.option_ids,
@@ -106,30 +106,30 @@ def exact(engine, root, position, *, cache=None):
     hint = ActionIntent(intent_id='intent:placement-query', candidate_id=cid,
         decision_id=root.decision_id, state_version=root.state_version,
         actor_id=root.actor_id, target_ids=(), destination=position, option_ids=())
-    from . import ext
+    from .action_legality import vetoed as candidate_vetoed
     actor = engine.state.actors[root.actor_id]
     action = engine.action_catalog[root.source_definition_id]
     # The unchanged-state placeholder has already passed the global turn,
     # loadout and action gates. Recheck this action's native costs, geometry and
-    # plug-in cell gates without walking every unrelated action in its catalog.
+    # engine cell gates without walking every unrelated action in its catalog.
     found = next((c for c in engine._action_candidates(actor, action, intent=hint)
                   if c.candidate_id == cid and c.destination == position
-                  and not ext.any_false('candidate_allowed', engine, actor, c, action)), None)
+                  and not candidate_vetoed(engine, actor, c, action)), None)
     if cache_key is not None:
         cache[cache_key] = found
     return found
 
 
-def cells(engine, root, *, origins=None, share_pass=False):
+def cells(engine, root, *, origins=None):
     """Exhaustive legal second-stage choices, including represented altitudes.
 
     ``origins`` optionally batches roots of the same source; None keeps this
-    root alone. ``share_pass`` is only for an unchanged read-only candidate
-    pass and retains its declared invariant caches; ordinary pickers own a
+    root alone. Inside a caller's unchanged read-only candidate pass the pass
+    is joined with its declared invariant caches; an ordinary picker owns a
     fresh scope. Every action/origin still has its separate geometry frame.
     """
-    from . import ext
-    from .read_queries import candidate_pass, enumeration_cache
+    from .action_legality import action_vetoed, vetoed as candidate_vetoed
+    from .read_queries import candidate_pass
     actor = engine.state.actors[root.actor_id]
     action = engine.action_catalog[root.source_definition_id]
     # Full authority is needed only for a picker or a sample miss. Native bulk
@@ -139,15 +139,17 @@ def cells(engine, root, *, origins=None, share_pass=False):
     token = _QUERY.set(False)
     range_token = _RANGE.set((engine, actor, action))
     try:
-        with (nullcontext() if share_pass and enumeration_cache(engine) is not None else candidate_pass(engine)):
+        with candidate_pass(engine):
             rows = engine._action_candidates(actor, action)
     finally:
         _RANGE.reset(range_token)
         _QUERY.reset(token)
     origins = (root.metadata.get('effect_origin'),) if origins is None else origins
+    # Actor-and-ability vetoes do not vary across this action's squares: ask once.
+    blocked = action_vetoed(engine, actor, action)
     for row in rows:
         if (row.destination is not None and row.metadata.get('effect_origin') in origins
-                and not ext.any_false('candidate_allowed', engine, actor, row, action)):
+                and not candidate_vetoed(engine, actor, row, action, action_blocked=blocked)):
             yield row
 
 
@@ -177,23 +179,22 @@ def native_rows(engine, candidates):
             # _action_candidates already visits all origins. Expand a source
             # once, rather than regenerate every origin for each root.
             rows.extend(cells(engine, batch[0],
-                origins=tuple(root.metadata.get('effect_origin') for root in batch), share_pass=True))
+                origins=tuple(root.metadata.get('effect_origin') for root in batch)))
     return ordered_candidates(rows)
 
 
-def search(engine, root, context, *, budget=None, exact_cache=None, share_pass=False):
+def search(engine, root, context, *, budget=None, exact_cache=None):
     """Score a rotating, well-spread sample, then refine the best's neighbors.
 
     The sample is a ranking heuristic, not the legal choice set. On a miss,
-    enumerate the legal set unless an ability-owned proof rules out every score.
-    Such a proof never changes exhaustive picker or exact-aim authority.
+    enumerate the legal set.
     Scores use the ordinary controller unchanged; exhaustive choices remain
     available through cells() and explicit aims through exact().
 
     ``exact_cache`` is the annotation pass's read-only exact-cell sharing (see
-    exact()); None gives every probe its own fresh query. ``share_pass`` tells
-    the caller (annotate()) it already owns one immutable candidate pass, so the
-    option roots of every ability share declared pass-invariant perception
+    exact()); None gives every probe its own fresh query. When the caller
+    (annotate()) already owns one immutable candidate pass, search joins it, so
+    the option roots of every ability share declared pass-invariant perception
     instead of reopening it per root. Nothing survives the pass.
 
     Optional deterministic work budget (see work_budget) bounds refinement AFTER
@@ -250,7 +251,16 @@ def search(engine, root, context, *, budget=None, exact_cache=None, share_pass=F
     def best_row():
         safe = [item for item in scored if item[2].metadata.get('hostiles_in_area')
                 and not item[2].metadata.get('unavoidable_allies_in_area')]
-        return min(safe or scored, key=lambda item: (-item[0], item[1]))[2] if scored else None
+        # Equal scores are common (one hostile in the area is worth the same from
+        # any square that covers it), so the tie-break decides the recommendation.
+        # It is the square itself, never the candidate id: a candidate id is a hash
+        # of the decision identity (gate2_engine._candidate_identity embeds
+        # decision_id and state_version), so the same board scored at the menu and
+        # again at its execution checkpoint ranked the same tied squares in a
+        # different order and recommended a different one (CLICKSTATE1: click play
+        # and engine play placed the zone on different squares).
+        return min(safe or scored, key=lambda item: (
+            -item[0], item[2].destination.x, item[2].destination.y, item[2].destination.z))[2] if scored else None
     def probe(point, row=None):
         key = (point.x, point.y, point.z)
         if key in seen or not (0 <= point.x < width and 0 <= point.y < height):
@@ -262,9 +272,9 @@ def search(engine, root, context, *, budget=None, exact_cache=None, share_pass=F
             row = exact(engine, root, point, cache=exact_cache)
         if row is None:
             return
-        from . import ext
+        from .gate2_engine import ai_candidate_vetoed
         action = engine.action_catalog[root.source_definition_id]
-        if (ext.any_false('ai_candidate_allowed', engine, actor, row, action)
+        if (ai_candidate_vetoed(engine, actor, row, action)
                 or (row.metadata.get('empty_area') and not action.parameters.get('ai_allow_empty_area'))):
             return
         row = row.model_copy(update={'metadata': {**shared, **row.metadata}})
@@ -276,8 +286,8 @@ def search(engine, root, context, *, budget=None, exact_cache=None, share_pass=F
     # across sampled aims, exactly as cells()/native_rows() do. Shot geometry
     # still owns each action/origin frame; nothing survives this search or is
     # reused by execution/the next decision. annotate() may already own the pass
-    # for every root; share_pass keeps that one instead of reopening it.
-    with observed(engine), (nullcontext() if share_pass else candidate_pass(engine)):
+    # for every root; candidate_pass joins it instead of reopening it.
+    with observed(engine), candidate_pass(engine):
         if budget is not None:
             # Seed each legal root before refining any one root. These are
             # already projected creatures, not hidden battlefield positions.
@@ -297,11 +307,7 @@ def search(engine, root, context, *, budget=None, exact_cache=None, share_pass=F
                     if 0 <= best.x + dx < width and 0 <= best.y + dy < height:
                         probe(Position(x=best.x + dx, y=best.y + dy, z=best.z))
         else:
-            from . import ext
-            action = getattr(engine, 'action_catalog', {}).get(getattr(root, 'source_definition_id', None))
-            if action is not None and ext.any_false('placement_search_possible', engine, actor, action, root, context):
-                return None  # A plug-in proved no admissible score; authority stays exhaustive.
-            for row in cells(engine, root, share_pass=share_pass):
+            for row in cells(engine, root):
                 probe(row.destination, row)
                 if scored:
                     break  # First usable fallback; ranking need not find a global optimum.
@@ -325,7 +331,7 @@ def annotate(engine, context, *, budget=None):
         for root in context.legal_candidates:
             if root.metadata.get('placement_picker'):
                 best = search(engine, root, context, budget=budget,
-                              exact_cache=exact_cache, share_pass=True)
+                              exact_cache=exact_cache)
                 if best is None:
                     # A completed miss (or an ability-owned impossibility proof)
                     # is not a usable preview. Retain authority for explicit
@@ -342,13 +348,37 @@ def annotate(engine, context, *, budget=None):
 
 
 def context_for_payload(engine, context, payload):
-    """Immutably admit a freshly validated legacy exact-cell selection."""
+    """Immutably admit a freshly validated legacy exact-cell selection.
+
+    ``target_ids`` and ``option_ids`` default to empty, exactly as
+    ActionIntent and gate5_service._intent_from_payload treat them, so a
+    submit without ``option_ids`` reaches the caller's stale-candidate
+    rejection instead of raising KeyError here.
+    """
     if payload.get('destination') is None or any(c.candidate_id == payload.get('candidate_id')
                                                 for c in context.legal_candidates):
         return context
-    from .gate2_runtime_models import ActionIntent
-    hint = ActionIntent(intent_id='intent:exact-placement', **{key: payload[key] for key in (
-        'candidate_id', 'decision_id', 'state_version', 'actor_id', 'target_ids', 'destination', 'option_ids')})
+    from .gate2_runtime_models import ActionIntent, CandidateKind
+    # target_ids/option_ids may be omitted (ActionIntent defaults both to (),
+    # and gate5 reads them with .get): a missing key admits no candidate here
+    # and the caller raises the stale-intent rejection, instead of a KeyError.
+    hint = ActionIntent(intent_id='intent:exact-placement', **{
+        **{key: payload[key] for key in ('candidate_id', 'decision_id', 'state_version', 'actor_id', 'destination')},
+        'target_ids': payload.get('target_ids') or (), 'option_ids': payload.get('option_ids') or ()})
+    # A candidate ID is the hash of its generation identity (kind, actor,
+    # source, targets, destination, decision, state version, origin). If no
+    # source/kind/origin identity hashes to the payload ID, no candidate
+    # query can produce it: return the context unchanged and let the caller
+    # raise the stale rejection, instead of running full and projected
+    # candidate generation for an ID that was never issued.
+    actor = engine.deciding_actor()
+    if actor is None or not any(
+            engine._identity_matches(hint, kind, actor, source)
+            for source in engine.action_sources(actor)
+            if engine.action_catalog.get(source) is not None
+            for _ in engine._origin_scopes(actor, engine.action_catalog[source])
+            for kind in CandidateKind):
+        return context
     candidate = next((c for c in engine.candidates_for_intent(hint)
                       if c.candidate_id == hint.candidate_id and
                       engine.action_catalog.get(c.source_definition_id) is not None and
@@ -374,11 +404,10 @@ def bind_preview_aim(executing_intent, bind):
 
 def resolve(engine, actor, action, root, intent):
     """Bind a placeholder through the existing saved player/model choice path."""
-    if not root.metadata.get('placement_picker'):
-        if intent.placement_destination is not None:
-            raise ValueError('A placement aim requires a square-placement menu choice')
+    if not root.metadata.get('placement_picker') and intent.placement_destination is None:
         return root, intent
-    from .ext import needle, ai_controlled
+    from . import needle
+    from .control_modes import ai_controlled
     from .gate4_context import build_decision_context
     from .gate4_policy import PolicyLibrary
     def policy_for_actor():
@@ -428,7 +457,6 @@ def resolve(engine, actor, action, root, intent):
             mode = modes.get(actor.owner_id) or modes.get(actor.entity_id)
             if mode == 'LOCAL_AUTO':
                 raise ValueError('Choose a legal square to use this action')
-    from .ext.placement_picker import area_previews
     selected = needle.ask(engine, intent, 'placement:' + intent.intent_id, actor,
         CHOICE, list(by_id), name=action.display_name,
         space_areas=area_previews(engine, actor, action, rows),
@@ -447,3 +475,53 @@ def resolve(engine, actor, action, root, intent):
     if preview is not None and preview[0] is intent:
         preview[1](chosen.destination)
     return chosen, intent.model_copy(update={'destination': chosen.destination})
+
+
+# Presentation of the engine's general lazy square-placement checkpoint.
+def area_previews(engine, actor, action, rows):
+    """Native footprints for the selected lazy action only, at its paused origin.
+
+    Used by placement_menu.resolve; the eager root menu stays geometry-free.
+    This is display data, never a source of legal aims or AI creature knowledge.
+    """
+    from .action_geometry import activate, point
+    from .typed_executor import area_cells
+    from .zones import wall_cells_for
+    from .needle import cell_id
+
+    area = (action.parameters.get('typed') or {}).get('area') or {}
+    if not area.get('size_ft'):
+        return {}
+    previews = {}
+    for row in rows:
+        if row.area is None:
+            continue
+        # resolve() runs before execution activates the selected origin. Scope
+        # each native row explicitly, so relayed cones/lines start there too.
+        with activate(engine, actor, action.source_definition_id, row.metadata.get('effect_origin')):
+            cells = (wall_cells_for(engine, actor, row.destination, int(area['size_ft']),
+                                    int(area.get('thick_ft') or 5)) if area.get('shape') == 'wall'
+                     else area_cells(engine, point(engine, actor), row.destination, area))
+        previews[cell_id(row.destination, include_altitude=True)] = [
+            cell.model_dump(mode='json') for cell in cells]
+    return previews
+
+
+def choice_options(engine, intent, checkpoint, reactor_id, choice_id, context):
+    from .needle import option_spec
+    return option_spec(choice_id, context, CHOICE)
+
+
+def map_pick(engine, choice, context):
+    if context.get('reaction_source_id') == CHOICE:
+        import json
+        areas = json.loads((context.get('choice_trigger') or {}).get('space_areas') or '{}')
+        ids = {option['id'] for option in choice.get('options') or []}
+        trigger = context.get('choice_trigger') or {}
+        action = engine.action_catalog.get(trigger.get('source_definition_id'))
+        label = trigger.get('action_name') or 'This ability'
+        return {'prompt': (action.parameters.get('placement_prompt') if action else None)
+                         or f'{label}: choose a square.',
+                'instruction': 'Click any highlighted legal square for this ability.',
+                'areas': {key: value for key, value in areas.items() if key in ids}}
+    return None

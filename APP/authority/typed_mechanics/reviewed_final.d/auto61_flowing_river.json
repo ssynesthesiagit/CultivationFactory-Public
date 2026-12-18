@@ -1,0 +1,31 @@
+{
+ "mechanics": {
+  "tianxia.talent.flowing_river.river_breaks_the_charge_borrowed_momentum": {
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY",
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per turn when a creature is moved by one of your Flowing River talents",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Flowing Response"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "3867ebb5604d92e4a129fb1ddb1c1abf829f05ef0fe4229690820aa669712a3e",
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card).",
+    "Not typed in this row: River Breaks the Charge (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:100).",
+    "Not typed in this row: Borrowed Momentum (1/turn when moving a foe via Way of the Flowing River) (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:101)."
+   ]
+  }
+ }
+}

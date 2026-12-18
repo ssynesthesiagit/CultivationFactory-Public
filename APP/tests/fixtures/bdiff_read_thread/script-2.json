@@ -1,0 +1,63 @@
+{
+ "about": "Same Read the Thread prediction, but FOE declines the predicted action (waits instead). The prediction must not fulfil, so no Resonance Mark and no free move.",
+ "seed": "BDIFF-read-thread-branch-declined",
+ "owner_talents": [
+  "tianxia.tradition.spirit.fate_reader.feature.read_the_thread"
+ ],
+ "talents_by_actor": {
+  "FOE": []
+ },
+ "ask_actors": [
+  "FOE"
+ ],
+ "tweaks": [
+  {
+   "actor": "OWNER",
+   "armor_class": 0
+  },
+  {
+   "actor": "OWNER",
+   "resources": {
+    "resource:core.resonance": 10
+   }
+  },
+  {
+   "actor": "FOE",
+   "action": "Unarmed Strike",
+   "attack_bonus": 100
+  }
+ ],
+ "steps": [
+  {
+   "use": "Read the Thread",
+   "target": "FOE",
+   "answer": {
+    "which observed subject": "USE",
+    "choose one question": "USE"
+   }
+  },
+  {
+   "use": "Mark the Branch: record a prediction",
+   "answer": {
+    "choose one creature involved": "USE",
+    "answered action": "USE"
+   }
+  },
+  {
+   "turn": "FOE"
+  },
+  {
+   "wait": true
+  },
+  {
+   "observe": "FOE declined; the predicted branch should remain unfulfilled with no Resonance Mark"
+  },
+  {
+   "end_turn": true
+  }
+ ],
+ "prefer": [
+  "check",
+  "Cultivation"
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "mechanics": {
+  "foundation.dragon_wind_vessel_v0_2E.generate_dragon_wind_momentum": {
+   "text_sha256": "ea9271c92c04394f8791fb4d250c9453d9e73da69c9de6140d151284f0401373",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you move at least 20 ft with movement you control before hitting a creature with an attack or technique."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until end of your next turn."
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dragon_wind_vessel_v0_2E.wind_opened_body": {
+   "text_sha256": "56d516a57563156179341afc03d547a489bc129139d28f188487f4e6efd12f18",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Foundation active."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "text:always active while dragon-wind vessel is active; improves at awakened.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Passive while the Foundation is active."
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dragon_wind_vessel_v0_2E.momentum_step": {
+   "text_sha256": "3a9755aca9e5b4da254db2d30bdb76ee6de748875b1f687940353a3a2b98e3eb",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "During your turn, before or after movement you control, while holding pre-existing Dragon-Wind Momentum."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Dragon-Wind Momentum"
+     }
+    ]
+   ],
+   "use_limit": "text:requires 1 pre-existing dragon-wind momentum. does not grant a movement mode you do not possess.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until end of current turn."
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.dragon_wind_vessel_v0_2E.momentum_guard": {
+   "text_sha256": "e438a9c9654976ebd4714b767cb0cad9084d5cbfcb0b5a56c9a58bb9c69e3231",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:792",
+     "origin": "reviewed"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:792",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take damage while holding pre-existing Dragon-Wind Momentum."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Reaction + spend 1 Dragon-Wind Momentum"
+     }
+    ]
+   ],
+   "use_limit": "text:requires reaction and 1 pre-existing dragon-wind momentum. cannot guard the same event that generated momentum unless a future feature explicitly says otherwise.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.dragon_wind_vessel_v0_2E.momentum_drive": {
+   "text_sha256": "237e820e97bd7b8b5f0c507513116bd63df57b168d11069727d7bacac28fcf1f",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:791",
+     "flat": 1,
+     "formula": "none",
+     "on": "",
+     "origin": "reviewed",
+     "type": "spend_resource"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "thunder",
+      "lightning",
+      "force",
+      "slashing"
+     ],
+     "distance_ft": 0,
+     "duration": "instant",
+     "effect_slot": "momentum_drive_added_damage",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:791",
+     "flat": 0,
+     "formula": "pb",
+     "inherit_damage_type": true,
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "reviewed",
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You hit with an attack or technique while holding pre-existing Dragon-Wind Momentum."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Dragon-Wind Momentum"
+     }
+    ]
+   ],
+   "use_limit": "text:requires 1 pre-existing dragon-wind momentum. cannot use on the same hit that generated the momentum. one momentum spend selects one conversion unless perfected sovereign momentum applies.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hit you just made after Momentum was already available"
+   }
+  },
+  "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard": {
+   "text_sha256": "3f75aac8eb3cf247a7432a78e44f7fc3d77717408302b3ad725203b561845e99",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Momentum Guard"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 5,
+      "distance_ft_by_cause": {
+       "thunder": 10,
+       "lightning": 10,
+       "system:combat.falling": 10
+      },
+      "no_opportunity_attacks": true,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:797",
+      "origin": "reviewed",
+      "source_modifier": "foundation.dragon_wind_vessel_v0_2E.storm_marrow_guard"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Momentum Guard resolves while this refinement is selected."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "No additional action; modifies Momentum Guard"
+     }
+    ]
+   ],
+   "use_limit": "text:requires refined or higher and storm-marrow guard selected. movement must be legal and cannot pass through illegal barriers.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.furnace_heart_record_v0_2B.banked_coals": {
+   "text_sha256": "91d6174a09ee60a2e2b5dc6670a9101f6d5a1e2c68689c85785a3b1e972e7b5b",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After generating event has resolved"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": "text:requires furnace heat; cannot spend on same event that generated it.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.furnace_heart_record_v0_2B.heart_cauldron_body": {
+   "text_sha256": "824dbf517ad6c43ec7c9f2c9f286a4dbbc245673f0882ac18458dbc9e629e260",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2004",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "type": "temp_hp"
+     },
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2004",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "origin": "model_v2",
+      "type": "damage_modifier"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2004",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Banked Coals",
+     "Furnace Guard",
+     "Venting Strike"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Perfected passive rider"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  }
+ }
+}

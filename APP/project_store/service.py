@@ -201,7 +201,7 @@ class ProjectStore:
             integrity=self.integrity,
         )
 
-    def _cached_non_sphere_authority(self):
+    def _cached_non_aspect_authority(self):
         """Load the authenticated non-Aspect authority once per store.
 
         Proof-bound record reconstruction can visit the same authority surface
@@ -211,12 +211,12 @@ class ProjectStore:
         snapshot-vs-live boundary.  Callers may still inject a service for
         tests or an already-authenticated transaction.
         """
-        authority = getattr(self, "_non_sphere_authority_cache", None)
+        authority = getattr(self, "_non_aspect_authority_cache", None)
         if authority is None:
-            from non_sphere_authority import NonSphereAuthorityService
+            from non_aspect_authority import NonAspectAuthorityService
 
-            authority = NonSphereAuthorityService(self.db)
-            self._non_sphere_authority_cache = authority
+            authority = NonAspectAuthorityService(self.db)
+            self._non_aspect_authority_cache = authority
         return authority
 
     @classmethod
@@ -774,7 +774,7 @@ class ProjectStore:
                 record = None
             binding = record.get("content_binding") if isinstance(record, dict) and isinstance(record.get("content_binding"), dict) else {}
             if not isinstance(record, dict) or binding.get("pack_id") not in {
-                "tianxia.non_sphere.authority",
+                "tianxia.non_aspect.authority",
                 CUSTOM_TRAINING_SOURCE_PACK_ID,
                 *CONSTRUCTED_ART_PACK_IDS,
             }:
@@ -1078,7 +1078,7 @@ class ProjectStore:
 
         source_content_types = {
             "source_document",
-            "sphere",
+            "aspect",
             "tradition",
             "item",
             "companion",
@@ -1683,9 +1683,9 @@ class ProjectStore:
         normalized = [record for record in records if isinstance(record, dict)]
         if not normalized:
             return self.get_project(project_id)
-        from non_sphere_authority import NonSphereAuthorityService
+        from non_aspect_authority import NonAspectAuthorityService
 
-        authority = NonSphereAuthorityService(self.db)
+        authority = NonAspectAuthorityService(self.db)
         with self.db.transaction() as conn:
             project = conn.execute(
                 "SELECT project_id FROM projects WHERE project_id=?",
@@ -1697,7 +1697,7 @@ class ProjectStore:
             for record in normalized:
                 record_id = record.get("record_id")
                 binding = record.get("content_binding") if isinstance(record.get("content_binding"), dict) else {}
-                if not isinstance(record_id, str) or binding.get("pack_id") != "tianxia.non_sphere.authority":
+                if not isinstance(record_id, str) or binding.get("pack_id") != "tianxia.non_aspect.authority":
                     raise FoundryError(
                         "PROJECT_SERVER_LOCK_RECORD_INVALID",
                         "Only authenticated non-Aspect authority projections may be added to a project snapshot.",
@@ -1732,7 +1732,7 @@ class ProjectStore:
                     )
                     if exact_server_projection:
                         continue
-                    if existing["pack_id"] != "tianxia.non_sphere.authority":
+                    if existing["pack_id"] != "tianxia.non_aspect.authority":
                         # The Stage 1 prompt prefers an exact record already in
                         # the project's sealed pack snapshot.  Some historical
                         # Method IDs also exist in the newer non-Aspect registry;
@@ -1877,10 +1877,10 @@ class ProjectStore:
             return
         stage2 = record.get("compatibility", {}).get("factory", {}).get("stage2_authority") or {}
         background_content_projection = (
-            record.get("content_type") in {"sphere", "talent"}
-            and any(kind in (stage2.get("allowed_kinds") or []) for kind in ("background_sphere_acquisition", "background_talent_acquisition"))
+            record.get("content_type") in {"aspect", "talent"}
+            and any(kind in (stage2.get("allowed_kinds") or []) for kind in ("background_aspect_acquisition", "background_talent_acquisition"))
         )
-        if record.get("content_binding", {}).get("pack_id") == "tianxia.non_sphere.authority" or background_content_projection or str(record.get("record_id") or "").startswith(("tianxia.background.", "tianxia.background_", "tianxia.origin_insight.")):
+        if record.get("content_binding", {}).get("pack_id") == "tianxia.non_aspect.authority" or background_content_projection or str(record.get("record_id") or "").startswith(("tianxia.background.", "tianxia.background_", "tianxia.origin_insight.")):
             fallback = self._resolve_project_locked_authority_projection_after_proof(conn, project_id, record["record_id"])
             if fallback and canonical_json(fallback) == canonical_json(record):
                 return
@@ -1900,7 +1900,7 @@ class ProjectStore:
             # Exact initial Methods may be authenticated by the non-Aspect
             # registry rather than by ordinary HF2 pack membership.  Rebuild the
             # same deterministic projection and compare the complete bytes.
-            fallback = self._resolve_project_locked_non_sphere_after_proof(conn, project_id, record["record_id"])
+            fallback = self._resolve_project_locked_non_aspect_after_proof(conn, project_id, record["record_id"])
             valid = bool(fallback and canonical_json(fallback) == canonical_json(record))
         if not valid:
             raise FoundryError(
@@ -1919,9 +1919,7 @@ class ProjectStore:
         contract = constructed_art_contract(record)
         kwargs: dict[str, Any] = {"root_dir": self.db.settings.root_dir}
         if isinstance(contract, dict) and contract.get("kind") in {"manual", "recorded_art", "immortal_art"}:
-            from character_creation.constructed_arts.sources import installed_factory_root
-
-            kwargs["factory_root"] = installed_factory_root(self.db.settings.vendor_dir)
+            kwargs["factory_root"] = self.db.settings.root_dir
         return validate_constructed_art_record(record, **kwargs)
 
     def _assert_constructed_art_snapshot_record(self, conn, project_id: str, record: dict[str, Any]) -> None:
@@ -2102,9 +2100,11 @@ class ProjectStore:
 
     def list_projects(self) -> list[dict[str, Any]]:
         with self.db.connection() as conn:
+            # project_json is stored last in the projects table; columns
+            # stored after it force a full overflow-page walk per row, so
+            # this read selects only the columns stored before it.
             rows = [dict(r) for r in conn.execute(
                 """SELECT p.project_id,p.working_name,p.status,p.revision,p.created_at,p.updated_at,
-                          p.compatibility_projection_status,p.compile_status,p.consumer_verification_status,p.contract_status,
                           l.persistence_state AS builder_persistence_state,l.lifecycle_source,l.created_at AS lifecycle_created_at,l.updated_at AS lifecycle_updated_at,
                           (SELECT COUNT(*) FROM character_creation_runs r WHERE r.project_id=p.project_id) AS character_creation_run_count
                    FROM projects p LEFT JOIN character_builder_project_lifecycle l ON l.project_id=p.project_id
@@ -2127,6 +2127,21 @@ class ProjectStore:
                 row["builder_lifecycle"] = lifecycle
                 row["builder_persistence_state"] = lifecycle["persistence_state"]
             return rows
+
+    def compile_statuses(self, project_ids: list[str]) -> dict[str, str | None]:
+        """Read the compile status for the given project ids in one query.
+
+        list_projects deliberately reads no column stored after project_json,
+        so a caller that needs compile_status for a bounded set of projects
+        uses this single query instead of per-project get_project reads.
+        """
+        if not project_ids:
+            return {}
+        placeholders = ",".join("?" for _ in project_ids)
+        sql = "SELECT project_id, compile_status FROM projects WHERE project_id IN (" + placeholders + ")"
+        with self.db.connection() as conn:
+            rows = conn.execute(sql, tuple(project_ids)).fetchall()
+        return {str(row["project_id"]): row["compile_status"] for row in rows}
 
     def get_project(self, project_id: str) -> dict[str, Any]:
         with self.db.connection() as conn:
@@ -2154,7 +2169,7 @@ class ProjectStore:
         shares one implementation.
         """
         from app.foundation_cl_gate import refuse_early_foundation_locks
-        from non_sphere_authority.foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
+        from non_aspect_authority.foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
 
         refuse_early_foundation_locks(
             old_locks=old_locks,
@@ -2712,9 +2727,9 @@ class ProjectStore:
         return projected
 
     def _resolve_project_locked_background_content_after_proof(self, conn, project_id: str, record_id: str) -> dict[str, Any] | None:
-        """Add the Background route kind to canonical Sphere/Talent records.
+        """Add the Background route kind to canonical records.
 
-        Background package events use the executable canonical Sphere/Talent
+        Background package events use the executable canonical
         records after owner-facing route IDs are resolved.  The base catalog
         authority must therefore expose the additional Background event kind
         without changing the immutable snapshot bytes.
@@ -2728,7 +2743,7 @@ class ProjectStore:
         if not row:
             return None
         record = json.loads(row["record_json"])
-        if record.get("content_type") not in {"sphere", "talent"}:
+        if record.get("content_type") not in {"aspect", "talent"}:
             return None
         self._validate_or_raise(record, boundary="background_content_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         projected = deepcopy(record)
@@ -2739,8 +2754,8 @@ class ProjectStore:
         allowed_kinds = list(stage2_authority.get("allowed_kinds") or [])
         allowed_channels = list(stage2_authority.get("allowed_channels") or [])
         background_kind = (
-            "background_sphere_acquisition"
-            if record.get("content_type") == "sphere"
+            "background_aspect_acquisition"
+            if record.get("content_type") == "aspect"
             else "background_talent_acquisition"
         )
         if background_kind not in allowed_kinds:
@@ -2767,7 +2782,7 @@ class ProjectStore:
         authorized_delegated_path_ids: Collection[str] | None = None,
     ) -> dict[str, Any] | None:
         return (
-            self._resolve_project_locked_non_sphere_after_proof(
+            self._resolve_project_locked_non_aspect_after_proof(
                 conn,
                 project_id,
                 record_id,
@@ -2779,7 +2794,7 @@ class ProjectStore:
             or self._resolve_project_locked_background_content_after_proof(conn, project_id, record_id)
         )
 
-    def _resolve_project_locked_non_sphere_after_proof(
+    def _resolve_project_locked_non_aspect_after_proof(
         self,
         conn,
         project_id: str,
@@ -2841,12 +2856,12 @@ class ProjectStore:
             )
         self._validate_or_raise(
             snapshot,
-            boundary="non_sphere_subpath_snapshot_reconstruct",
+            boundary="non_aspect_subpath_snapshot_reconstruct",
             family="rules_catalog_record",
             key=record_id,
             conn=conn,
         )
-        authority = authority_service or self._cached_non_sphere_authority()
+        authority = authority_service or self._cached_non_aspect_authority()
         # Rebuild the typed event contract from the exact immutable snapshot
         # row.  The live registry may authenticate the projection schema, but
         # it must not supply project-specific ownership/features after the
@@ -2857,13 +2872,13 @@ class ProjectStore:
         )
         if projected.get("record_id") != snapshot.get("record_id"):
             raise FoundryError(
-                "PROJECT_LOCK_NON_SPHERE_IDENTITY_MISMATCH",
+                "PROJECT_LOCK_NON_ASPECT_IDENTITY_MISMATCH",
                 "The typed Subpath/Tradition projection does not match the immutable project snapshot identity.",
                 details={"project_id": project_id, "record_id": record_id, "snapshot_record_id": snapshot.get("record_id"), "projection_record_id": projected.get("record_id")},
             )
         self._validate_or_raise(
             projected,
-            boundary="non_sphere_subpath_locked_record_reconstruct",
+            boundary="non_aspect_subpath_locked_record_reconstruct",
             family="rules_catalog_record",
             key=record_id,
             conn=conn,
@@ -2914,13 +2929,13 @@ class ProjectStore:
             return None
         self._validate_or_raise(
             snapshot,
-            boundary="non_sphere_foundation_snapshot_reconstruct",
+            boundary="non_aspect_foundation_snapshot_reconstruct",
             family="rules_catalog_record",
             key=record_id,
             conn=conn,
         )
-        authority = authority_service or self._cached_non_sphere_authority()
-        from non_sphere_authority.foundation_mechanics import FOUNDATION_MECHANICS_PACK_VERSION
+        authority = authority_service or self._cached_non_aspect_authority()
+        from non_aspect_authority.foundation_mechanics import FOUNDATION_MECHANICS_PACK_VERSION
         if version not in {None, "P2A", FOUNDATION_MECHANICS_PACK_VERSION}:
             raise FoundryError("PROJECT_FOUNDATION_VERSION_UNSUPPORTED", "The selected Foundation derivation is not installed.", details={"version": version}, status_code=409)
         projected = authority.project_locked_foundation_catalog_record(
@@ -2930,13 +2945,13 @@ class ProjectStore:
         )
         if projected.get("record_id") != snapshot.get("record_id"):
             raise FoundryError(
-                "PROJECT_LOCK_NON_SPHERE_IDENTITY_MISMATCH",
+                "PROJECT_LOCK_NON_ASPECT_IDENTITY_MISMATCH",
                 "The typed Foundation projection does not match the immutable project snapshot identity.",
                 details={"project_id": project_id, "record_id": record_id, "snapshot_record_id": snapshot.get("record_id"), "projection_record_id": projected.get("record_id")},
             )
         self._validate_or_raise(
             projected,
-            boundary="non_sphere_foundation_locked_record_reconstruct",
+            boundary="non_aspect_foundation_locked_record_reconstruct",
             family="rules_catalog_record",
             key=record_id,
             conn=conn,
@@ -2948,7 +2963,7 @@ class ProjectStore:
         authority_service: Any | None = None,
     ) -> dict[str, Any] | None:
         derived = [binding for binding in bindings if isinstance(binding, dict)
-                   and binding.get("pack_id") == "tianxia.non_sphere.authority"]
+                   and binding.get("pack_id") == "tianxia.non_aspect.authority"]
         record = self._resolve_project_locked_foundation_after_proof(
             conn, project_id, record_id, authority_service=authority_service,
             version=derived[0].get("pack_version") if derived else None,
@@ -2962,11 +2977,11 @@ class ProjectStore:
             raise FoundryError("PROJECT_FOUNDATION_EVENT_VERSION_MISMATCH", "Historical Foundation bindings do not match one exact source-proved version.", details={"record_id": record_id}, status_code=409)
         return record
 
-    def _sphere_talent_snapshot_rows(self, conn, project_id: str, canonical_sphere_id: str) -> list[dict[str, Any]]:
+    def _aspect_talent_snapshot_rows(self, conn, project_id: str, canonical_aspect_id: str) -> list[dict[str, Any]]:
         """Parsed locked talent rows of one Aspect, once per operation scope."""
 
         memo = _PROJECT_LOCK_SCOPE_MEMO.get()
-        memo_key = ("sphere_talent_snapshot_rows", id(self.db), str(project_id), str(canonical_sphere_id))
+        memo_key = ("aspect_talent_snapshot_rows", id(self.db), str(project_id), str(canonical_aspect_id))
         if memo is not None:
             cached = memo.get(memo_key)
             if cached is not None:
@@ -2977,9 +2992,9 @@ class ProjectStore:
                WHERE project_id=?
                  AND (record_id LIKE 'TAL\\_%' ESCAPE '\\' OR record_id LIKE 'tianxia.talent.%')
                  AND json_extract(record_json, '$.content_type') = 'talent'
-                 AND json_extract(record_json, '$.compatibility.factory.stage2_authority.sphere_id') = ?
+                 AND json_extract(record_json, '$.compatibility.factory.stage2_authority.aspect_id') = ?
                ORDER BY record_id""",
-            (project_id, canonical_sphere_id),
+            (project_id, canonical_aspect_id),
         ):
             if not candidate["record_id"].startswith(("TAL_", "tianxia.talent.")):
                 continue
@@ -2992,7 +3007,7 @@ class ProjectStore:
         """Attach typed C1A authority to the owner-facing Background projections.
 
         The Background supplement intentionally owns the stable creator-facing
-        IDs, while the typed C1A sphere/talent rows own the executable Stage 2
+        IDs, while the typed C1A aspect/talent rows own the executable Stage 2
         rules.  Rebuild the alias only from the complete immutable project
         snapshot; never consult the live catalog for this authority boundary.
         """
@@ -3039,12 +3054,12 @@ class ProjectStore:
         # route/ability contract is published by the authenticated non-Aspect
         # authority.  Keep the route-to-canonical relation together for every
         # Background-shaped record so alias rows never fall back to a guessed
-        # ``tianxia.sphere.<suffix>`` ID.
-        from non_sphere_authority import NonSphereAuthorityService
+        # ``tianxia.aspect.<suffix>`` ID.
+        from non_aspect_authority import NonAspectAuthorityService
 
         authority = getattr(self, "_background_authority_cache", None)
         if authority is None:
-            authority = NonSphereAuthorityService(self.db)
+            authority = NonAspectAuthorityService(self.db)
             self._background_authority_cache = authority
         route_authority = authority.background_route_authority.get(record_id) or {}
         route_authority_sources = (
@@ -3057,14 +3072,14 @@ class ProjectStore:
             for route in authority_source.get("route_options") or []:
                 if not isinstance(route, dict):
                     continue
-                target = route.get("canonical_sphere_id")
+                target = route.get("canonical_aspect_id")
                 target = target if isinstance(target, str) and target else None
-                for choice_key in ("background_sphere_choice_id", "background_talent_choice_id"):
+                for choice_key in ("background_aspect_choice_id", "background_talent_choice_id"):
                     choice_id = route.get(choice_key)
                     if isinstance(choice_id, str) and choice_id:
                         route_targets_by_choice.setdefault(choice_id, set()).add(target)
 
-        def authenticated_canonical_sphere_id(choice_id: str) -> str | None:
+        def authenticated_canonical_aspect_id(choice_id: str) -> str | None:
             targets = route_targets_by_choice.get(choice_id)
             if not targets or len(targets) != 1:
                 return None
@@ -3076,15 +3091,15 @@ class ProjectStore:
             if background is None:
                 return None
 
-            def executable_talent_id(owner_talent_id: str, canonical_sphere_id: str) -> str:
+            def executable_talent_id(owner_talent_id: str, canonical_aspect_id: str) -> str:
                 suffix = owner_talent_id.removeprefix("tianxia.background_talent.")
-                sphere_suffix = canonical_sphere_id.removeprefix("tianxia.sphere.")
+                aspect_suffix = canonical_aspect_id.removeprefix("tianxia.aspect.")
                 talent_slug = suffix.rsplit(".", 1)[-1]
-                sphere_tokens = (sphere_suffix.replace("_", "").upper(), sphere_suffix.upper())
+                aspect_tokens = (aspect_suffix.replace("_", "").upper(), aspect_suffix.upper())
                 direct_candidates = tuple(dict.fromkeys(
                     [
-                        *(f"TAL_{token}_{talent_slug.upper()}" for token in sphere_tokens),
-                        f"tianxia.talent.{sphere_suffix}.{talent_slug}",
+                        *(f"TAL_{token}_{talent_slug.upper()}" for token in aspect_tokens),
+                        f"tianxia.talent.{aspect_suffix}.{talent_slug}",
                         f"TAL_{suffix.replace('.', '_').upper()}",
                         f"tianxia.talent.{suffix}",
                     ]
@@ -3101,7 +3116,7 @@ class ProjectStore:
                     if (
                         value.get("content_type") == "talent"
                         and candidate_authority.get("authority_complete")
-                        and candidate_authority.get("sphere_id") == canonical_sphere_id
+                        and candidate_authority.get("aspect_id") == canonical_aspect_id
                     ):
                         return candidate_id
                 return owner_talent_id
@@ -3110,28 +3125,28 @@ class ProjectStore:
             for route in route_authority.get("route_options") or []:
                 if not isinstance(route, dict):
                     continue
-                sphere_choice_id = route.get("background_sphere_choice_id")
+                aspect_choice_id = route.get("background_aspect_choice_id")
                 talent_choice_id = route.get("background_talent_choice_id")
-                if not isinstance(sphere_choice_id, str) or not isinstance(talent_choice_id, str):
+                if not isinstance(aspect_choice_id, str) or not isinstance(talent_choice_id, str):
                     continue
-                canonical_sphere_id = authenticated_canonical_sphere_id(sphere_choice_id)
-                if canonical_sphere_id is None:
+                canonical_aspect_id = authenticated_canonical_aspect_id(aspect_choice_id)
+                if canonical_aspect_id is None:
                     raise FoundryError(
-                        "PROJECT_LOCK_BACKGROUND_CANONICAL_SPHERE_UNRESOLVED",
+                        "PROJECT_LOCK_BACKGROUND_CANONICAL_ASPECT_UNRESOLVED",
                         "An authenticated Background package has no unique canonical Aspect target.",
                         details={
                             "project_id": project_id,
                             "background_id": record_id,
-                            "background_sphere_choice_id": sphere_choice_id,
+                            "background_aspect_choice_id": aspect_choice_id,
                         },
                         status_code=409,
                     )
                 packages.append({
                     "route_record_id": route.get("background_route_record_id"),
-                    "sphere_record_id": canonical_sphere_id,
-                    "talent_record_id": executable_talent_id(talent_choice_id, canonical_sphere_id),
+                    "aspect_record_id": canonical_aspect_id,
+                    "talent_record_id": executable_talent_id(talent_choice_id, canonical_aspect_id),
                 })
-            from non_sphere_authority.service import derive_background_ability_adjustment
+            from non_aspect_authority.service import derive_background_ability_adjustment
             ability_adjustment = derive_background_ability_adjustment(background)
             stage2_authority: dict[str, Any] = {
                 "authority_complete": True,
@@ -3151,21 +3166,21 @@ class ProjectStore:
             authority_record["compatibility"] = compatibility
             authority_record["record_hash"] = canonical_record_hash(authority_record)
             return authority_record
-        if record_id.startswith("tianxia.background_sphere."):
-            canonical_sphere_id = authenticated_canonical_sphere_id(record_id)
-            if canonical_sphere_id is None:
+        if record_id.startswith("tianxia.background_aspect."):
+            canonical_aspect_id = authenticated_canonical_aspect_id(record_id)
+            if canonical_aspect_id is None:
                 raise FoundryError(
-                    "PROJECT_LOCK_BACKGROUND_CANONICAL_SPHERE_UNRESOLVED",
+                    "PROJECT_LOCK_BACKGROUND_CANONICAL_ASPECT_UNRESOLVED",
                     "An owner-facing Background Aspect has no unique authenticated canonical Aspect target.",
                     details={"project_id": project_id, "record_id": record_id},
                     status_code=409,
                 )
-            authority_record = snapshot_record_for(canonical_sphere_id)
+            authority_record = snapshot_record_for(canonical_aspect_id)
         elif record_id.startswith("tianxia.background_talent."):
-            canonical_sphere_id = authenticated_canonical_sphere_id(record_id)
-            if canonical_sphere_id is None:
+            canonical_aspect_id = authenticated_canonical_aspect_id(record_id)
+            if canonical_aspect_id is None:
                 raise FoundryError(
-                    "PROJECT_LOCK_BACKGROUND_CANONICAL_SPHERE_UNRESOLVED",
+                    "PROJECT_LOCK_BACKGROUND_CANONICAL_ASPECT_UNRESOLVED",
                     "An owner-facing Background Talent has no unique authenticated canonical Aspect target.",
                     details={"project_id": project_id, "record_id": record_id},
                     status_code=409,
@@ -3179,7 +3194,7 @@ class ProjectStore:
             # parsed rows of one Aspect are reused within an operation scope
             # (locked rows are immutable), so each Background Talent of the
             # same Aspect does not re-parse the whole Aspect.
-            for value in self._sphere_talent_snapshot_rows(conn, project_id, canonical_sphere_id):
+            for value in self._aspect_talent_snapshot_rows(conn, project_id, canonical_aspect_id):
                 candidate_authority = value.get("compatibility", {}).get("factory", {}).get("stage2_authority") or {}
                 candidate_name = "".join(character.casefold() for character in str(value.get("display_name") or "") if character.isalnum())
                 if (
@@ -3189,7 +3204,7 @@ class ProjectStore:
                         "background_talent_acquisition" in candidate_authority.get("allowed_kinds", [])
                         or "level_talent_acquisition" in candidate_authority.get("allowed_kinds", [])
                     )
-                    and candidate_authority.get("sphere_id") == canonical_sphere_id
+                    and candidate_authority.get("aspect_id") == canonical_aspect_id
                     and candidate_name == folded_name
                 ):
                     matches.append(deepcopy(value))
@@ -3202,14 +3217,14 @@ class ProjectStore:
                     details={"project_id": project_id, "record_id": record_id, "matches": [item["record_id"] for item in matches]},
                     status_code=409,
                 )
-        if authority_record is not None and record_id.startswith(("tianxia.background_sphere.", "tianxia.background_talent.")):
+        if authority_record is not None and record_id.startswith(("tianxia.background_aspect.", "tianxia.background_talent.")):
             authority_record = deepcopy(authority_record)
             compatibility = deepcopy(authority_record.get("compatibility") or {})
             stage2_authority = deepcopy(compatibility.setdefault("factory", {}).get("stage2_authority") or {})
             allowed_kinds = list(stage2_authority.get("allowed_kinds") or [])
-            if record_id.startswith("tianxia.background_sphere."):
-                if "background_sphere_acquisition" not in allowed_kinds:
-                    allowed_kinds.append("background_sphere_acquisition")
+            if record_id.startswith("tianxia.background_aspect."):
+                if "background_aspect_acquisition" not in allowed_kinds:
+                    allowed_kinds.append("background_aspect_acquisition")
             elif "background_talent_acquisition" not in allowed_kinds:
                 allowed_kinds.append("background_talent_acquisition")
             allowed_channels = list(stage2_authority.get("allowed_channels") or [])
@@ -3238,7 +3253,7 @@ class ProjectStore:
         extra record must independently pass the unchanged source proof first.
         No supplied mechanics, record hash, or live catalog row is consumed.
         """
-        authority = authority_service or self._cached_non_sphere_authority()
+        authority = authority_service or self._cached_non_aspect_authority()
         source = self._resolve_project_locked_method_after_proof(
             conn, project_id, record_id, authority_service=authority,
         )
@@ -3246,10 +3261,10 @@ class ProjectStore:
             return None
         expected = authority.reconstruct_locked_method_catalog_record({
             "record_id": record_id,
-            "content_binding": {"pack_id": "tianxia.non_sphere.authority", "pack_version": version},
+            "content_binding": {"pack_id": "tianxia.non_aspect.authority", "pack_version": version},
         })
         self._validate_or_raise(
-            expected, boundary="non_sphere_method_version_reconstruct",
+            expected, boundary="non_aspect_method_version_reconstruct",
             family="rules_catalog_record", key=record_id, conn=conn,
         )
         return expected
@@ -3265,7 +3280,7 @@ class ProjectStore:
         the Method mechanics version.
         """
         derived_bindings = [binding for binding in bindings if isinstance(binding, dict)
-                            and binding.get("pack_id") == "tianxia.non_sphere.authority"]
+                            and binding.get("pack_id") == "tianxia.non_aspect.authority"]
         if not derived_bindings:
             return self._resolve_project_locked_method_after_proof(
                 conn, project_id, record_id, authority_service=authority_service,
@@ -3314,8 +3329,8 @@ class ProjectStore:
             "SELECT pack_id,pack_version,record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
             (project_id, record_id),
         ).fetchone()
-        if snapshot_row and snapshot_row["pack_id"] == "tianxia.non_sphere.authority":
-            authority = authority_service or self._cached_non_sphere_authority()
+        if snapshot_row and snapshot_row["pack_id"] == "tianxia.non_aspect.authority":
+            authority = authority_service or self._cached_non_aspect_authority()
             expected = authority.reconstruct_locked_method_catalog_record({
                 "record_id": record_id,
                 "content_binding": {
@@ -3336,7 +3351,7 @@ class ProjectStore:
                 )
             self._validate_or_raise(
                 expected,
-                boundary="non_sphere_method_offered_record_reconstruct",
+                boundary="non_aspect_method_offered_record_reconstruct",
                 family="rules_catalog_record",
                 key=record_id,
                 conn=conn,
@@ -3366,26 +3381,26 @@ class ProjectStore:
                 )
             self._validate_or_raise(
                 snapshot,
-                boundary="non_sphere_method_legacy_snapshot_reconstruct",
+                boundary="non_aspect_method_legacy_snapshot_reconstruct",
                 family="rules_catalog_record",
                 key=record_id,
                 conn=conn,
             )
-            authority = authority_service or self._cached_non_sphere_authority()
+            authority = authority_service or self._cached_non_aspect_authority()
             projected = authority.project_locked_method_catalog_record(
                 record_id,
                 snapshot_record=snapshot,
             )
             if projected.get("record_id") != snapshot.get("record_id"):
                 raise FoundryError(
-                    "PROJECT_LOCK_NON_SPHERE_IDENTITY_MISMATCH",
+                    "PROJECT_LOCK_NON_ASPECT_IDENTITY_MISMATCH",
                     "The typed Method projection does not match the immutable project snapshot identity.",
                     details={"project_id": project_id, "method_id": record_id},
                     status_code=409,
                 )
             self._validate_or_raise(
                 projected,
-                boundary="non_sphere_method_legacy_locked_record_reconstruct",
+                boundary="non_aspect_method_legacy_locked_record_reconstruct",
                 family="rules_catalog_record",
                 key=record_id,
                 conn=conn,
@@ -3400,7 +3415,7 @@ class ProjectStore:
         access_plan = locks.get("character_sheet.method_access_plan")
         if not isinstance(access_plan, dict) or access_plan.get("method_id") != record_id:
             return None
-        authority = authority_service or self._cached_non_sphere_authority()
+        authority = authority_service or self._cached_non_aspect_authority()
         method = authority.methods.get(record_id)
         if method is None:
             return None
@@ -3434,7 +3449,7 @@ class ProjectStore:
         }
         authority._validate_authority_targets("method_access", evidence_targets)
         record = authority.project_locked_method_catalog_record(record_id)
-        self._validate_or_raise(record, boundary="non_sphere_method_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
+        self._validate_or_raise(record, boundary="non_aspect_method_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         return record
 
     def _project_user_lock_values(self, conn, project_id: str) -> dict[Any, Any] | None:
@@ -3503,7 +3518,7 @@ class ProjectStore:
                 ).fetchone()
                 if not snapshot_row:
                     return None
-            authority = authority_service or self._cached_non_sphere_authority()
+            authority = authority_service or self._cached_non_aspect_authority()
             memo = _PROJECT_LOCK_SCOPE_MEMO.get()
             memo_key = ("path_catalog_record", authority.authority_snapshot_hash, feature_path_id, record_id) if memo is not None else None
             if memo is not None and memo_key in memo:
@@ -3514,7 +3529,7 @@ class ProjectStore:
                     memo[memo_key] = deepcopy(record)
             self._validate_or_raise(
                 record,
-                boundary="non_sphere_path_feature_locked_record_reconstruct",
+                boundary="non_aspect_path_feature_locked_record_reconstruct",
                 family="rules_catalog_record",
                 key=record_id,
                 conn=conn,
@@ -3552,12 +3567,12 @@ class ProjectStore:
                 )
             self._validate_or_raise(
                 snapshot,
-                boundary="non_sphere_delegated_path_snapshot_reconstruct",
+                boundary="non_aspect_delegated_path_snapshot_reconstruct",
                 family="rules_catalog_record",
                 key=record_id,
                 conn=conn,
             )
-        authority = authority_service or self._cached_non_sphere_authority()
+        authority = authority_service or self._cached_non_aspect_authority()
         memo = _PROJECT_LOCK_SCOPE_MEMO.get()
         memo_key = ("path_catalog_record", authority.authority_snapshot_hash, record_id) if memo is not None else None
         if memo is not None and memo_key in memo:
@@ -3572,7 +3587,7 @@ class ProjectStore:
                 "The authenticated Path projection does not preserve the requested stable identity.",
                 details={"project_id": project_id, "record_id": record_id, "projection_record_id": record.get("record_id")},
             )
-        self._validate_or_raise(record, boundary="non_sphere_path_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
+        self._validate_or_raise(record, boundary="non_aspect_path_locked_record_reconstruct", family="rules_catalog_record", key=record_id, conn=conn)
         return record
 
     @staticmethod
@@ -3872,7 +3887,7 @@ class ProjectStore:
                         or rid.startswith("FOUNDATION_")
                     ):
                         if authority is None:
-                            authority = self._cached_non_sphere_authority()
+                            authority = self._cached_non_aspect_authority()
                     cache[rid] = (
                         self._resolve_locked_record_after_proof(
                             conn, project_id, rid, authority_service=authority,
@@ -4236,7 +4251,7 @@ class ProjectStore:
             "projector_input_available": True,
             "phase3_sections_required": [
                 "identity", "source_profile", "build_profile", "advancement", "background_origin", "paths_subpaths",
-                "spheres_talents", "insights", "foundation", "cultivation_method", "equipment", "companions",
+                "aspects_talents", "insights", "foundation", "cultivation_method", "equipment", "companions",
                 "actions", "states", "modifiers", "resources", "procedures", "recorded_arts", "forged_techniques",
                 "dao_iching", "semantic_contract", "release_metadata",
             ],
@@ -4267,10 +4282,10 @@ class ProjectStore:
             "replay.json": canonical_json(replay).encode("utf-8"),
             "compatibility-projection-status.json": canonical_json(self.compatibility_projection_status(project_id)).encode("utf-8"),
         }
-        from non_sphere_authority import NonSphereAuthorityService
-        non_sphere_export = NonSphereAuthorityService(self.db).export_state(project_id)
-        if non_sphere_export is not None:
-            files["non-sphere-authority.json"] = canonical_json(non_sphere_export).encode("utf-8")
+        from non_aspect_authority import NonAspectAuthorityService
+        non_aspect_export = NonAspectAuthorityService(self.db).export_state(project_id)
+        if non_aspect_export is not None:
+            files["non-aspect-authority.json"] = canonical_json(non_aspect_export).encode("utf-8")
         checksums = {name: sha256_bytes(data) for name, data in files.items()}
         manifest = {
             "schema_version": "TianxiaFoundry.ProjectExport.v1",
@@ -4358,15 +4373,15 @@ class ProjectStore:
         # row does not exist yet, so this is the authenticated import boundary's
         # exact project document rather than a database lookup.
         self._validate_or_raise(project, boundary="project_import_parse", family="character_project", key=project_id)
-        imported_non_sphere_state = None
-        imported_non_sphere_hash = None
-        imported_non_sphere_ledger = None
-        if "non-sphere-authority.json" in contents:
-            from non_sphere_authority import NonSphereAuthorityService
-            from non_sphere_authority.service import _TRUSTED_PROJECT_IMPORT_BOUNDARY
-            imported_non_sphere_state, imported_non_sphere_hash, imported_non_sphere_ledger = NonSphereAuthorityService(self.db).validate_import_payload(
+        imported_non_aspect_state = None
+        imported_non_aspect_hash = None
+        imported_non_aspect_ledger = None
+        if "non-aspect-authority.json" in contents:
+            from non_aspect_authority import NonAspectAuthorityService
+            from non_aspect_authority.service import _TRUSTED_PROJECT_IMPORT_BOUNDARY
+            imported_non_aspect_state, imported_non_aspect_hash, imported_non_aspect_ledger = NonAspectAuthorityService(self.db).validate_import_payload(
                 project_id,
-                json.loads(contents["non-sphere-authority.json"]),
+                json.loads(contents["non-aspect-authority.json"]),
                 project_document=project,
                 _project_document_authority=_TRUSTED_PROJECT_IMPORT_BOUNDARY,
             )
@@ -4461,9 +4476,9 @@ class ProjectStore:
             imported_non_pack_records: list[dict[str, Any]] = []
             extra_record_ids = sorted(set(supplied_exported_records) - set(expected_exported_records))
             if extra_record_ids:
-                from non_sphere_authority import NonSphereAuthorityService
+                from non_aspect_authority import NonAspectAuthorityService
 
-                authority = NonSphereAuthorityService(self.db)
+                authority = NonAspectAuthorityService(self.db)
                 invalid_extra_record_ids: list[str] = []
                 records_by_id = {record["record_id"]: record for record in records}
                 from character_creation.constructed_arts.records import CONSTRUCTED_ART_PACK_IDS
@@ -4485,7 +4500,7 @@ class ProjectStore:
                         )
                         imported_non_pack_records.append(record)
                         continue
-                    if not isinstance(binding, dict) or binding.get("pack_id") != "tianxia.non_sphere.authority":
+                    if not isinstance(binding, dict) or binding.get("pack_id") != "tianxia.non_aspect.authority":
                         invalid_extra_record_ids.append(record_id)
                         continue
                     try:
@@ -4498,14 +4513,14 @@ class ProjectStore:
                     expected_binding = expected.get("content_binding")
                     if (
                         not isinstance(expected_binding, dict)
-                        or expected_binding.get("pack_id") != "tianxia.non_sphere.authority"
+                        or expected_binding.get("pack_id") != "tianxia.non_aspect.authority"
                         or canonical_json(expected) != canonical_json(record)
                     ):
                         invalid_extra_record_ids.append(record_id)
                         continue
                     self._validate_or_raise(
                         expected,
-                        boundary="non_sphere_method_import_record",
+                        boundary="non_aspect_method_import_record",
                         family="rules_catalog_record",
                         key=record_id,
                         conn=conn,
@@ -4542,7 +4557,7 @@ class ProjectStore:
                 record_id = (event.get("subject") or {}).get("record_id")
                 binding = event.get("content_binding") or {}
                 if (isinstance(record_id, str) and record_id.startswith("METHOD-")
-                        and binding.get("pack_id") == "tianxia.non_sphere.authority"):
+                        and binding.get("pack_id") == "tianxia.non_aspect.authority"):
                     method_bindings.setdefault(record_id, []).append(binding)
             for record_id, bindings in method_bindings.items():
                 # The package retains original packed/extra source snapshots.
@@ -4578,10 +4593,10 @@ class ProjectStore:
             if project["event_stream"]["head_hash"] != replay["latest_event_hash"] or project["event_stream"]["count"] != len(events):
                 raise FoundryError("PROJECT_EVENT_STREAM_MISMATCH", "Canonical project event stream metadata differs from imported events.")
             conn.execute("INSERT INTO snapshots(project_id,sequence_no,state_hash,state_json,created_at) VALUES(?,?,?,?,?)", (project_id, len(events), replay["state_hash"], canonical_json(replay["state"]), utcnow()))
-            if imported_non_sphere_state is not None:
-                from non_sphere_authority import NonSphereAuthorityService
-                ns = NonSphereAuthorityService(self.db)
-                for evidence in (imported_non_sphere_ledger or {}).get("evidence", []):
+            if imported_non_aspect_state is not None:
+                from non_aspect_authority import NonAspectAuthorityService
+                ns = NonAspectAuthorityService(self.db)
+                for evidence in (imported_non_aspect_ledger or {}).get("evidence", []):
                     if evidence.get("project_id") != project_id:
                         raise FoundryError("NS1R_IMPORTED_EVIDENCE_PROJECT_MISMATCH", "Imported evidence belongs to another project.")
                     source = ns._source_authority_semantics(
@@ -4592,18 +4607,18 @@ class ProjectStore:
                         or canonical_json(semantics.get("targets")) != evidence["targets_json"]
                         or semantics.get("amount_awarded") != evidence.get("amount_awarded")):
                         raise FoundryError("NS1R_IMPORTED_EVIDENCE_MISMATCH", "Imported evidence does not match its exact imported source semantics.")
-                    conn.execute("""INSERT INTO non_sphere_authority_evidence(evidence_id,project_id,authority_type,targets_json,source_kind,source_identity,source_hash,project_revision,event_sequence,amount_awarded,amount_consumed,creation_authority,valid,revoked_at,evidence_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    conn.execute("""INSERT INTO non_aspect_authority_evidence(evidence_id,project_id,authority_type,targets_json,source_kind,source_identity,source_hash,project_revision,event_sequence,amount_awarded,amount_consumed,creation_authority,valid,revoked_at,evidence_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                         tuple(evidence[k] for k in ("evidence_id","project_id","authority_type","targets_json","source_kind","source_identity","source_hash","project_revision","event_sequence","amount_awarded","amount_consumed","creation_authority","valid","revoked_at","evidence_hash","created_at")))
-                for consumption in (imported_non_sphere_ledger or {}).get("ap_consumptions", []):
-                    conn.execute("INSERT INTO non_sphere_ap_consumptions(project_id,evidence_id,idempotency_key,operation_hash,amount,transaction_json,created_at) VALUES(?,?,?,?,?,?,?)", tuple(consumption[k] for k in ("project_id","evidence_id","idempotency_key","operation_hash","amount","transaction_json","created_at")))
-                access_ids=[row.get("evidence_id") for row in imported_non_sphere_state.get("access_source_records",[]) if isinstance(row,dict)]
-                imported_ids={row.get("evidence_id") for row in (imported_non_sphere_ledger or {}).get("evidence",[])}
+                for consumption in (imported_non_aspect_ledger or {}).get("ap_consumptions", []):
+                    conn.execute("INSERT INTO non_aspect_ap_consumptions(project_id,evidence_id,idempotency_key,operation_hash,amount,transaction_json,created_at) VALUES(?,?,?,?,?,?,?)", tuple(consumption[k] for k in ("project_id","evidence_id","idempotency_key","operation_hash","amount","transaction_json","created_at")))
+                access_ids=[row.get("evidence_id") for row in imported_non_aspect_state.get("access_source_records",[]) if isinstance(row,dict)]
+                imported_ids={row.get("evidence_id") for row in (imported_non_aspect_ledger or {}).get("evidence",[])}
                 if any(evidence_id not in imported_ids for evidence_id in access_ids):
                     raise FoundryError("NS1R_IMPORTED_EVIDENCE_MISMATCH", "Imported state references evidence absent from its immutable ledger.")
-                imported_non_sphere_hash=sha256_json(imported_non_sphere_state)
+                imported_non_aspect_hash=sha256_json(imported_non_aspect_state)
                 conn.execute(
-                    "INSERT INTO non_sphere_character_states(project_id,schema_version,authority_snapshot_hash,state_json,state_hash,updated_at) VALUES(?,?,?,?,?,?)",
-                    (project_id, imported_non_sphere_state["schema_version"], imported_non_sphere_state["authority_snapshot_hash"], canonical_json(imported_non_sphere_state), imported_non_sphere_hash, imported_non_sphere_state["updated_at"]),
+                    "INSERT INTO non_aspect_character_states(project_id,schema_version,authority_snapshot_hash,state_json,state_hash,updated_at) VALUES(?,?,?,?,?,?)",
+                    (project_id, imported_non_aspect_state["schema_version"], imported_non_aspect_state["authority_snapshot_hash"], canonical_json(imported_non_aspect_state), imported_non_aspect_hash, imported_non_aspect_state["updated_at"]),
                 )
             self._validate_or_raise(project, boundary="project_import_persist", family="character_project", key=project_id, conn=conn)
         result = {"imported": True, "project_id": project_id, "project_hash": canonical_project_hash(project), "state_hash": replay["state_hash"], "latest_event_hash": replay["latest_event_hash"], "event_count": len(events)}

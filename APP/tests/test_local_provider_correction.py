@@ -726,7 +726,7 @@ def _target_scoped_prior_response(run: dict) -> str:
             },
         },
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": ["talent-001"],
             "insight_occurrences": [],
         },
@@ -816,7 +816,7 @@ def _ordinary_duplicate_run() -> dict:
         "TAL_PREREQ",
         "TAL_BLOCKED",
         "TAL_UNAVAILABLE",
-        "TAL_OTHER_SPHERE",
+        "TAL_OTHER_ASPECT",
     ]
 
     def source_row(choice_id: str, name: str, description: str) -> dict:
@@ -828,13 +828,13 @@ def _ordinary_duplicate_run() -> dict:
             "publication_state": "published",
         }
 
-    def authority(choice_id: str, *, sphere_id: str = "sphere.scoundrel", minimum_cl: int = 1) -> dict:
+    def authority(choice_id: str, *, aspect_id: str = "aspect.scoundrel", minimum_cl: int = 1) -> dict:
         return {
             "authority_complete": True,
             "allowed_channels": ["level-choice"],
             "allowed_kinds": ["level_talent_acquisition"],
             "minimum_cl": minimum_cl,
-            "sphere_id": sphere_id,
+            "aspect_id": aspect_id,
         }
 
     rows = {
@@ -846,7 +846,7 @@ def _ordinary_duplicate_run() -> dict:
         for choice_id in ordinary_ids
     }
     authorities["TAL_HIGH_CL"]["minimum_cl"] = 3
-    authorities["TAL_OTHER_SPHERE"]["sphere_id"] = "sphere.other"
+    authorities["TAL_OTHER_ASPECT"]["aspect_id"] = "aspect.other"
     availability = {
         choice_id: {
             "availability": {
@@ -905,7 +905,7 @@ def _ordinary_duplicate_required_two_run() -> dict:
             "allowed_channels": ["level-choice"],
             "allowed_kinds": ["level_talent_acquisition"],
             "minimum_cl": 1,
-            "sphere_id": "sphere.scoundrel",
+            "aspect_id": "aspect.scoundrel",
         }
         availability[choice_id] = {
             "availability": {
@@ -954,7 +954,7 @@ def _ordinary_duplicate_oversized_run() -> dict:
             "allowed_channels": ["level-choice"],
             "allowed_kinds": ["level_talent_acquisition"],
             "minimum_cl": 1,
-            "sphere_id": "sphere.scoundrel",
+            "aspect_id": "aspect.scoundrel",
         }
         availability[choice_id] = {
             "availability": {
@@ -996,7 +996,7 @@ def _ordinary_duplicate_oversized_diagnostic() -> dict:
     return {
         "schema": "TianxiaFoundry.CharacterCreationDiagnostic.v2",
         "code": "CG1_DELEGATED_DUPLICATE_CHOICE",
-        "message": "The compact advancement shortlist repeated legal same-sphere anchors.",
+        "message": "The compact advancement shortlist repeated legal same-aspect anchors.",
         "details": {
             "choice_ids": _ordinary_duplicate_oversized_ids(),
             "slot_id": "advancement_skeleton",
@@ -1011,32 +1011,32 @@ def _ordinary_duplicate_repaired_response_context() -> tuple[dict, str, dict, di
     # draws only from the frozen advancement authority; this slot merely lets
     # the surrounding compact preflight validate the retained pair unchanged.
     envelope = run["request"]["delegated_choice_envelope"]
-    sphere_id = "sphere.scoundrel"
-    envelope["allowed_choice_ids_by_slot"]["sphere_priorities"] = [sphere_id]
-    envelope["offered_choice_ids_by_slot"]["sphere_priorities"] = [sphere_id]
-    envelope["nonselectable_choice_ids_by_slot"]["sphere_priorities"] = []
-    envelope["unavailable_or_rejected_choice_ids_by_slot"]["sphere_priorities"] = []
-    envelope["choices_by_slot"]["sphere_priorities"] = {
-        sphere_id: {
-            "choice_id": sphere_id,
-            "id": sphere_id,
-            "content_type": "sphere",
-            "name": "Scoundrel Sphere",
-            "description": "A synthetic sphere for this provider-free authority fixture.",
+    aspect_id = "aspect.scoundrel"
+    envelope["allowed_choice_ids_by_slot"]["aspect_priorities"] = [aspect_id]
+    envelope["offered_choice_ids_by_slot"]["aspect_priorities"] = [aspect_id]
+    envelope["nonselectable_choice_ids_by_slot"]["aspect_priorities"] = []
+    envelope["unavailable_or_rejected_choice_ids_by_slot"]["aspect_priorities"] = []
+    envelope["choices_by_slot"]["aspect_priorities"] = {
+        aspect_id: {
+            "choice_id": aspect_id,
+            "id": aspect_id,
+            "content_type": "aspect",
+            "name": "Scoundrel Aspect",
+            "description": "A synthetic aspect for this provider-free authority fixture.",
             "publication_state": "published",
         },
     }
-    envelope["typed_choice_authority_by_slot"]["sphere_priorities"] = {
+    envelope["typed_choice_authority_by_slot"]["aspect_priorities"] = {
         "stage2_authority_by_choice": {
-            sphere_id: {
+            aspect_id: {
                 "authority_complete": True,
-                "allowed_channels": ["sect-trial-cl1-sphere"],
-                "allowed_kinds": ["sect_trial_sphere_acquisition"],
+                "allowed_channels": ["sect-trial-cl1-aspect"],
+                "allowed_kinds": ["sect_trial_aspect_acquisition"],
             },
         },
     }
-    envelope["prerequisites_and_availability"]["sphere_priorities"] = {
-        sphere_id: {
+    envelope["prerequisites_and_availability"]["aspect_priorities"] = {
+        aspect_id: {
             "availability": {
                 "minimum_cl": 1,
                 "realm_rules": {},
@@ -1403,9 +1403,9 @@ def _ordinary_duplicate_prior_response(run: dict, *, ordinary_ids: list[str] | N
     return canonical_json({
         "schema": "TianxiaFoundry.CharacterCreationPlan.v2",
         "request_sha256": run["request"]["request_sha256"],
-        "selection_intent": {"by_slot": {"background_sphere_choice": ["background-sphere.scoundrel"]}},
+        "selection_intent": {"by_slot": {"background_aspect_choice": ["background-aspect.scoundrel"]}},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [{"sphere_id": "sphere.scoundrel", "talent_id": "TAL_FREE"}],
+            "aspect_free_talent_pairs": [{"aspect_id": "aspect.scoundrel", "talent_id": "TAL_FREE"}],
             "ordinary_talent_ids": ordinary_ids or ["TAL_FREE"],
             "insight_occurrences": [],
         },
@@ -1422,7 +1422,7 @@ def _ordinary_duplicate_diagnostic(*, ordinary_ids: list[str] | None = None) -> 
     return {
         "schema": "TianxiaFoundry.CharacterCreationDiagnostic.v2",
         "code": "CG1_DELEGATED_DUPLICATE_CHOICE",
-        "message": "A free Sphere Talent cannot be repeated as an ordinary Talent acquisition.",
+        "message": "A free Aspect Talent cannot be repeated as an ordinary Talent acquisition.",
         "details": {
             "free_talent_ids": ["TAL_FREE"],
             "ordinary_talent_ids": ordinary_ids or ["TAL_FREE"],
@@ -1458,7 +1458,7 @@ def _insight_unavailable_run() -> dict:
         "INS_BAD",
         "INS_SAFE",
         "INS_PATH",
-        "INS_OTHER_SPHERE",
+        "INS_OTHER_ASPECT",
         "INS_HIGH",
         "INS_BLOCKED",
         "INS_UNAVAILABLE",
@@ -1503,7 +1503,7 @@ def _insight_unavailable_run() -> dict:
     availability["INS_BAD"]["availability"]["minimum_cl"] = 8
     availability["INS_HIGH"]["availability"]["minimum_cl"] = 3
     availability["INS_PATH"]["prerequisites"] = [{"target_id": "path.qi"}]
-    availability["INS_OTHER_SPHERE"]["prerequisites"] = [{"target_id": "sphere.other"}]
+    availability["INS_OTHER_ASPECT"]["prerequisites"] = [{"target_id": "aspect.other"}]
     envelope = {
         "frozen_owner_target_cl": {"value": 1},
         "selection_limits_by_slot": {
@@ -1536,13 +1536,13 @@ def _insight_unavailable_prior_response(run: dict) -> str:
         "selection_intent": {
             "by_slot": {
                 "path_choice": ["path.qi"],
-                "background_sphere_choice": ["sphere.scoundrel"],
+                "background_aspect_choice": ["aspect.scoundrel"],
                 "insight_priorities": ["INS_BAD"],
             },
         },
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [
-                {"sphere_id": "sphere.scoundrel", "talent_id": "TAL_FREE"},
+            "aspect_free_talent_pairs": [
+                {"aspect_id": "aspect.scoundrel", "talent_id": "TAL_FREE"},
             ],
             "ordinary_talent_ids": ["TAL_SAFE_TALENT"],
             "insight_occurrences": [],
@@ -1587,9 +1587,9 @@ def _insight_unavailable_response(run: dict, prior_response: str, option_index: 
     return canonical_json({"option_id": option_id})
 
 
-def _free_talent_sphere_run() -> dict:
+def _free_talent_aspect_run() -> dict:
     run = _run()
-    sphere_id = "sphere.scoundrel"
+    aspect_id = "aspect.scoundrel"
     talent_id = "TAL_FREE"
 
     def availability(minimum_cl: int = 1) -> dict:
@@ -1600,12 +1600,12 @@ def _free_talent_sphere_run() -> dict:
             "suppression": {},
         }
 
-    sphere_row = {
-        "choice_id": sphere_id,
-        "content_type": "sphere",
+    aspect_row = {
+        "choice_id": aspect_id,
+        "content_type": "aspect",
         "authority": "canonical",
         "publication_state": "published",
-        "acquisition_channels": ["sphere-acquisition"],
+        "acquisition_channels": ["aspect-acquisition"],
         "availability": availability(),
         "prerequisites": [],
         "incompatibilities": [],
@@ -1616,17 +1616,17 @@ def _free_talent_sphere_run() -> dict:
         "content_type": "talent",
         "authority": "canonical",
         "publication_state": "published",
-        "acquisition_channels": ["ordinary-sphere-talent"],
+        "acquisition_channels": ["ordinary-aspect-talent"],
         "availability": availability(),
         "prerequisites": [],
         "incompatibilities": [],
-        "parent_relationships": [{"record_id": sphere_id, "relation": "dependency"}],
+        "parent_relationships": [{"record_id": aspect_id, "relation": "dependency"}],
         "name": "Free Talent",
     }
     envelope = {
         "frozen_owner_target_cl": {"value": 1},
         "selection_limits_by_slot": {
-            "sphere_priorities": {
+            "aspect_priorities": {
                 "allow_none": True,
                 "final_min": 0,
                 "final_max": None,
@@ -1635,29 +1635,29 @@ def _free_talent_sphere_run() -> dict:
             },
         },
         "allowed_choice_ids_by_slot": {
-            "sphere_priorities": [sphere_id],
+            "aspect_priorities": [aspect_id],
             "advancement_skeleton": [talent_id],
         },
         "offered_choice_ids_by_slot": {
-            "sphere_priorities": [sphere_id],
+            "aspect_priorities": [aspect_id],
             "advancement_skeleton": [talent_id],
         },
         "nonselectable_choice_ids_by_slot": {
-            "sphere_priorities": [],
+            "aspect_priorities": [],
             "advancement_skeleton": [],
         },
         "unavailable_or_rejected_choice_ids_by_slot": {
-            "sphere_priorities": [],
+            "aspect_priorities": [],
             "advancement_skeleton": [],
         },
-        "owner_locks": {"by_slot": {"sphere_priorities": []}},
+        "owner_locks": {"by_slot": {"aspect_priorities": []}},
         "choices_by_slot": {
-            "sphere_priorities": {sphere_id: sphere_row},
+            "aspect_priorities": {aspect_id: aspect_row},
             "advancement_skeleton": {talent_id: talent_row},
         },
         "prerequisites_and_availability": {
-            "sphere_priorities": {
-                sphere_id: {
+            "aspect_priorities": {
+                aspect_id: {
                     "availability": availability(),
                     "prerequisites": [],
                     "incompatibilities": [],
@@ -1670,7 +1670,7 @@ def _free_talent_sphere_run() -> dict:
         "envelope": {
             "decision_slots": [
                 {
-                    "slot_id": "sphere_priorities",
+                    "slot_id": "aspect_priorities",
                     "min_selections": 1,
                     "max_selections": None,
                 },
@@ -1683,20 +1683,20 @@ def _free_talent_sphere_run() -> dict:
     return run
 
 
-def _free_talent_sphere_prior_response(run: dict) -> str:
+def _free_talent_aspect_prior_response(run: dict) -> str:
     return canonical_json({
         "schema": "TianxiaFoundry.DelegatedSelectionIntentResponse.v1",
         "request_sha256": run["request"]["request_sha256"],
         "selection_intent": {
             "by_slot": {
                 "path_choice": ["path.qi"],
-                "sphere_priorities": [],
+                "aspect_priorities": [],
                 "insight_priorities": ["insight.safe"],
             },
         },
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [
-                {"sphere_id": "sphere.scoundrel", "talent_id": "TAL_FREE"},
+            "aspect_free_talent_pairs": [
+                {"aspect_id": "aspect.scoundrel", "talent_id": "TAL_FREE"},
             ],
             "ordinary_talent_ids": ["TAL_ORDINARY"],
             "insight_occurrences": [],
@@ -1710,32 +1710,32 @@ def _free_talent_sphere_prior_response(run: dict) -> str:
     })
 
 
-def _free_talent_sphere_diagnostic() -> dict:
+def _free_talent_aspect_diagnostic() -> dict:
     return {
         "schema": "TianxiaFoundry.CharacterCreationDiagnostic.v2",
-        "code": "CG1_DELEGATED_FREE_TALENT_SPHERE_MISMATCH",
-        "message": "Every accepted free Sphere Talent must belong to an accepted Sphere grant.",
+        "code": "CG1_DELEGATED_FREE_TALENT_ASPECT_MISMATCH",
+        "message": "Every accepted free Aspect Talent must belong to an accepted Aspect grant.",
         "details": {
-            "owning_sphere_id": "sphere.scoundrel",
-            "sphere_ids": [],
+            "owning_aspect_id": "aspect.scoundrel",
+            "aspect_ids": [],
             "talent_id": "TAL_FREE",
         },
     }
 
 
 def _free_talent_not_legal_run() -> dict:
-    run = _free_talent_sphere_run()
+    run = _free_talent_aspect_run()
     envelope = run["request"]["delegated_choice_envelope"]
-    envelope["choices_by_slot"]["sphere_priorities"]["sphere.legal"] = {
-        "choice_id": "sphere.legal",
-        "content_type": "sphere",
+    envelope["choices_by_slot"]["aspect_priorities"]["aspect.legal"] = {
+        "choice_id": "aspect.legal",
+        "content_type": "aspect",
         "authority": "canonical",
         "publication_state": "published",
-        "acquisition_channels": ["ai-bootstrap-free-cl1-sphere"],
+        "acquisition_channels": ["ai-bootstrap-free-cl1-aspect"],
         "availability": {"minimum_cl": 1, "realm_rules": {}, "source_cl": {}, "suppression": {}},
         "prerequisites": [],
         "incompatibilities": [],
-        "name": "Legal Sphere",
+        "name": "Legal Aspect",
     }
     envelope["choices_by_slot"]["advancement_skeleton"]["TAL_LEGAL"] = {
         "choice_id": "TAL_LEGAL",
@@ -1746,26 +1746,26 @@ def _free_talent_not_legal_run() -> dict:
         "availability": {"minimum_cl": 1, "realm_rules": {}, "source_cl": {}, "suppression": {}},
         "prerequisites": [],
         "incompatibilities": [],
-        "parent_relationships": [{"record_id": "sphere.legal", "relation": "dependency"}],
+        "parent_relationships": [{"record_id": "aspect.legal", "relation": "dependency"}],
         "name": "Legal Free Talent",
     }
     for slot_id, choice_id in (
-        ("sphere_priorities", "sphere.legal"),
+        ("aspect_priorities", "aspect.legal"),
         ("advancement_skeleton", "TAL_LEGAL"),
     ):
         envelope["allowed_choice_ids_by_slot"][slot_id].append(choice_id)
         envelope["offered_choice_ids_by_slot"][slot_id].append(choice_id)
     typed = envelope["typed_choice_authority_by_slot"] = {
-        "sphere_priorities": {"stage2_authority_by_choice": {
-            "sphere.scoundrel": {
+        "aspect_priorities": {"stage2_authority_by_choice": {
+            "aspect.scoundrel": {
                 "authority_complete": True,
-                "allowed_kinds": ["background_sphere_acquisition"],
+                "allowed_kinds": ["background_aspect_acquisition"],
                 "allowed_channels": ["background-grant"],
             },
-            "sphere.legal": {
+            "aspect.legal": {
                 "authority_complete": True,
-                "allowed_kinds": ["ai_bootstrap_sphere_acquisition"],
-                "allowed_channels": ["ai-bootstrap-free-cl1-sphere"],
+                "allowed_kinds": ["ai_bootstrap_aspect_acquisition"],
+                "allowed_channels": ["ai-bootstrap-free-cl1-aspect"],
             },
         }},
         "advancement_skeleton": {"stage2_authority_by_choice": {
@@ -1773,17 +1773,17 @@ def _free_talent_not_legal_run() -> dict:
                 "authority_complete": True,
                 "allowed_kinds": ["ai_bootstrap_talent_acquisition"],
                 "allowed_channels": ["ai-bootstrap-free-cl1-talent"],
-                "owning_canonical_sphere_id": "sphere.scoundrel",
+                "owning_canonical_aspect_id": "aspect.scoundrel",
                 "minimum_cl": 1,
-                "free_sphere_talent_eligible": True,
+                "free_aspect_talent_eligible": True,
             },
             "TAL_LEGAL": {
                 "authority_complete": True,
                 "allowed_kinds": ["ai_bootstrap_talent_acquisition"],
                 "allowed_channels": ["ai-bootstrap-free-cl1-talent"],
-                "owning_canonical_sphere_id": "sphere.legal",
+                "owning_canonical_aspect_id": "aspect.legal",
                 "minimum_cl": 1,
-                "free_sphere_talent_eligible": True,
+                "free_aspect_talent_eligible": True,
             },
         }},
     }
@@ -1803,12 +1803,12 @@ def _free_talent_not_legal_diagnostic() -> dict:
         "code": "CG1_DELEGATED_FREE_TALENT_NOT_LEGAL",
         "message": "The selected Aspect/free-Talent pair is not legal for the frozen generation route.",
         "details": {
-            "sphere_id": "sphere.scoundrel",
+            "aspect_id": "aspect.scoundrel",
             "talent_id": "TAL_FREE",
             "route": "ai_bootstrap",
-            "required_sphere_kind": "ai_bootstrap_sphere_acquisition",
+            "required_aspect_kind": "ai_bootstrap_aspect_acquisition",
             "required_talent_kind": "ai_bootstrap_talent_acquisition",
-            "advertised_sphere_kinds": ["background_sphere_acquisition"],
+            "advertised_aspect_kinds": ["background_aspect_acquisition"],
             "advertised_talent_kinds": ["ai_bootstrap_talent_acquisition"],
         },
     }
@@ -1816,23 +1816,23 @@ def _free_talent_not_legal_diagnostic() -> dict:
 
 def _add_route_legal_free_talent_candidate(
     run: dict,
-    sphere_id: str,
+    aspect_id: str,
     talent_id: str,
     *,
-    sphere_name: str | None = None,
+    aspect_name: str | None = None,
     talent_name: str | None = None,
 ) -> None:
     envelope = run["request"]["delegated_choice_envelope"]
-    sphere_row = {
-        "choice_id": sphere_id,
-        "content_type": "sphere",
+    aspect_row = {
+        "choice_id": aspect_id,
+        "content_type": "aspect",
         "authority": "canonical",
         "publication_state": "published",
-        "acquisition_channels": ["ai-bootstrap-free-cl1-sphere"],
+        "acquisition_channels": ["ai-bootstrap-free-cl1-aspect"],
         "availability": {"minimum_cl": 1, "realm_rules": {}, "source_cl": {}, "suppression": {}},
         "prerequisites": [],
         "incompatibilities": [],
-        "name": sphere_name or sphere_id,
+        "name": aspect_name or aspect_id,
     }
     talent_row = {
         "choice_id": talent_id,
@@ -1843,13 +1843,13 @@ def _add_route_legal_free_talent_candidate(
         "availability": {"minimum_cl": 1, "realm_rules": {}, "source_cl": {}, "suppression": {}},
         "prerequisites": [],
         "incompatibilities": [],
-        "parent_relationships": [{"record_id": sphere_id, "relation": "dependency"}],
+        "parent_relationships": [{"record_id": aspect_id, "relation": "dependency"}],
         "name": talent_name or talent_id,
     }
-    envelope["choices_by_slot"]["sphere_priorities"][sphere_id] = sphere_row
+    envelope["choices_by_slot"]["aspect_priorities"][aspect_id] = aspect_row
     envelope["choices_by_slot"]["advancement_skeleton"][talent_id] = talent_row
     for slot_id, choice_id in (
-        ("sphere_priorities", sphere_id),
+        ("aspect_priorities", aspect_id),
         ("advancement_skeleton", talent_id),
     ):
         if choice_id not in envelope["allowed_choice_ids_by_slot"][slot_id]:
@@ -1857,18 +1857,18 @@ def _add_route_legal_free_talent_candidate(
         if choice_id not in envelope["offered_choice_ids_by_slot"][slot_id]:
             envelope["offered_choice_ids_by_slot"][slot_id].append(choice_id)
     typed = envelope.setdefault("typed_choice_authority_by_slot", {})
-    typed.setdefault("sphere_priorities", {}).setdefault("stage2_authority_by_choice", {})[sphere_id] = {
+    typed.setdefault("aspect_priorities", {}).setdefault("stage2_authority_by_choice", {})[aspect_id] = {
         "authority_complete": True,
-        "allowed_kinds": ["ai_bootstrap_sphere_acquisition"],
-        "allowed_channels": ["ai-bootstrap-free-cl1-sphere"],
+        "allowed_kinds": ["ai_bootstrap_aspect_acquisition"],
+        "allowed_channels": ["ai-bootstrap-free-cl1-aspect"],
     }
     typed.setdefault("advancement_skeleton", {}).setdefault("stage2_authority_by_choice", {})[talent_id] = {
         "authority_complete": True,
         "allowed_kinds": ["ai_bootstrap_talent_acquisition"],
         "allowed_channels": ["ai-bootstrap-free-cl1-talent"],
-        "owning_canonical_sphere_id": sphere_id,
+        "owning_canonical_aspect_id": aspect_id,
         "minimum_cl": 1,
-        "free_sphere_talent_eligible": True,
+        "free_aspect_talent_eligible": True,
     }
 
 
@@ -3978,18 +3978,18 @@ def test_insight_unavailable_automatic_run_is_retained_and_explicit_path_reuses_
     assert explicit_apply_calls[0]["transport"]["local_correction"]["target_kind"] == "insight_unavailable"
 
 
-def test_free_talent_sphere_mismatch_derives_one_legal_deterministic_mapping_and_preserves_fields():
-    run = _free_talent_sphere_run()
-    prior_response = _free_talent_sphere_prior_response(run)
-    diagnostic = _free_talent_sphere_diagnostic()
+def test_free_talent_aspect_mismatch_derives_one_legal_deterministic_mapping_and_preserves_fields():
+    run = _free_talent_aspect_run()
+    prior_response = _free_talent_aspect_prior_response(run)
+    diagnostic = _free_talent_aspect_diagnostic()
     target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
         diagnostic,
         run=run,
         prior_response=prior_response,
     )
     assert target is not None
-    assert target["target_kind"] == "free_talent_sphere_server_repair"
-    assert target["selected_sphere_ids"] == ["sphere.scoundrel"]
+    assert target["target_kind"] == "free_talent_aspect_server_repair"
+    assert target["selected_aspect_ids"] == ["aspect.scoundrel"]
     assert target["required_count"] == 1
     assert target["selection_limits"]["final_min"] == 0
     assert target["selection_limits"]["final_max"] is None
@@ -4003,8 +4003,8 @@ def test_free_talent_sphere_mismatch_derives_one_legal_deterministic_mapping_and
     )
     before = json.loads(prior_response)
     after = json.loads(merged)
-    assert after["selection_intent"]["by_slot"]["sphere_priorities"] == ["sphere.scoundrel"]
-    before["selection_intent"]["by_slot"]["sphere_priorities"] = ["sphere.scoundrel"]
+    assert after["selection_intent"]["by_slot"]["aspect_priorities"] == ["aspect.scoundrel"]
+    before["selection_intent"]["by_slot"]["aspect_priorities"] = ["aspect.scoundrel"]
     assert after == before
     assert evidence["provider_called"] is False
     assert evidence["deterministic_server_repair"] is True
@@ -4012,10 +4012,10 @@ def test_free_talent_sphere_mismatch_derives_one_legal_deterministic_mapping_and
     assert evidence["applied_response_sha256"] == sha256_bytes(merged.encode("utf-8"))
 
 
-def test_free_talent_sphere_mismatch_explicit_and_automatic_paths_make_no_provider_call(monkeypatch):
-    run = _free_talent_sphere_run()
-    prior_response = _free_talent_sphere_prior_response(run)
-    diagnostic = _free_talent_sphere_diagnostic()
+def test_free_talent_aspect_mismatch_explicit_and_automatic_paths_make_no_provider_call(monkeypatch):
+    run = _free_talent_aspect_run()
+    prior_response = _free_talent_aspect_prior_response(run)
+    diagnostic = _free_talent_aspect_diagnostic()
 
     first = _blocked_result(
         run,
@@ -4025,7 +4025,7 @@ def test_free_talent_sphere_mismatch_explicit_and_automatic_paths_make_no_provid
     )
     first["validation"]["last_submission_error"] = diagnostic
     corrected_response = json.loads(prior_response)
-    corrected_response["selection_intent"]["by_slot"]["sphere_priorities"] = ["sphere.scoundrel"]
+    corrected_response["selection_intent"]["by_slot"]["aspect_priorities"] = ["aspect.scoundrel"]
     corrected_response = canonical_json(corrected_response)
     second = _blocked_result(
         run,
@@ -4047,7 +4047,7 @@ def test_free_talent_sphere_mismatch_explicit_and_automatic_paths_make_no_provid
     assert len(service.provider.calls) == 1
     assert len(apply_calls) == 2
     assert result["transport"]["automatic_retries"] == 0
-    assert json.loads(apply_calls[1]["response_text"])["selection_intent"]["by_slot"]["sphere_priorities"] == ["sphere.scoundrel"]
+    assert json.loads(apply_calls[1]["response_text"])["selection_intent"]["by_slot"]["aspect_priorities"] == ["aspect.scoundrel"]
     assert apply_calls[1]["transport"]["provider_called"] is False
     assert apply_calls[1]["transport"]["local_correction"]["deterministic_server_repair"] is True
 
@@ -4071,15 +4071,15 @@ def test_free_talent_sphere_mismatch_explicit_and_automatic_paths_make_no_provid
     assert len(explicit_apply_calls) == 1
     assert explicit_apply_calls[0]["transport"]["provider_called"] is False
     assert explicit_apply_calls[0]["transport"]["local_correction"]["explicit"] is True
-    assert json.loads(explicit_apply_calls[0]["response_text"])["selection_intent"]["by_slot"]["sphere_priorities"] == ["sphere.scoundrel"]
+    assert json.loads(explicit_apply_calls[0]["response_text"])["selection_intent"]["by_slot"]["aspect_priorities"] == ["aspect.scoundrel"]
 
 
-def test_free_talent_sphere_mismatch_is_exact_and_fails_closed_for_ambiguity_or_generic_shape():
-    run = _free_talent_sphere_run()
-    prior_response = _free_talent_sphere_prior_response(run)
-    diagnostic = _free_talent_sphere_diagnostic()
+def test_free_talent_aspect_mismatch_is_exact_and_fails_closed_for_ambiguity_or_generic_shape():
+    run = _free_talent_aspect_run()
+    prior_response = _free_talent_aspect_prior_response(run)
+    diagnostic = _free_talent_aspect_diagnostic()
     for bad_diagnostic in (
-        {**diagnostic, "details": {**diagnostic["details"], "sphere_ids": ["sphere.scoundrel"]}},
+        {**diagnostic, "details": {**diagnostic["details"], "aspect_ids": ["aspect.scoundrel"]}},
         {**diagnostic, "details": {**diagnostic["details"], "extra": "unexpected"}},
         {**diagnostic, "code": "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID"},
     ):
@@ -4090,7 +4090,7 @@ def test_free_talent_sphere_mismatch_is_exact_and_fails_closed_for_ambiguity_or_
         ) is None
 
     conflicting = json.loads(prior_response)
-    conflicting["selection_intent"]["by_slot"]["sphere_priorities"] = ["sphere.other"]
+    conflicting["selection_intent"]["by_slot"]["aspect_priorities"] = ["aspect.other"]
     assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
         diagnostic,
         run=run,
@@ -4098,8 +4098,8 @@ def test_free_talent_sphere_mismatch_is_exact_and_fails_closed_for_ambiguity_or_
     ) is None
 
     ambiguous = json.loads(prior_response)
-    ambiguous["acquisition_intent"]["sphere_free_talent_pairs"].append(
-        {"sphere_id": "sphere.other", "talent_id": "TAL_OTHER"}
+    ambiguous["acquisition_intent"]["aspect_free_talent_pairs"].append(
+        {"aspect_id": "aspect.other", "talent_id": "TAL_OTHER"}
     )
     assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
         diagnostic,
@@ -4108,7 +4108,7 @@ def test_free_talent_sphere_mismatch_is_exact_and_fails_closed_for_ambiguity_or_
     ) is None
 
     no_authority = deepcopy(run)
-    del no_authority["request"]["delegated_choice_envelope"]["choices_by_slot"]["sphere_priorities"]["sphere.scoundrel"]
+    del no_authority["request"]["delegated_choice_envelope"]["choices_by_slot"]["aspect_priorities"]["aspect.scoundrel"]
     assert CharacterCreationExecutionService._provider_target_scoped_repair_target(
         diagnostic,
         run=no_authority,
@@ -4116,22 +4116,22 @@ def test_free_talent_sphere_mismatch_is_exact_and_fails_closed_for_ambiguity_or_
     ) is None
 
 
-def test_free_talent_sphere_repair_rejects_negative_or_inverted_frozen_bounds():
-    run = _free_talent_sphere_run()
-    prior_response = _free_talent_sphere_prior_response(run)
-    diagnostic = _free_talent_sphere_diagnostic()
+def test_free_talent_aspect_repair_rejects_negative_or_inverted_frozen_bounds():
+    run = _free_talent_aspect_run()
+    prior_response = _free_talent_aspect_prior_response(run)
+    diagnostic = _free_talent_aspect_diagnostic()
     cases = []
     for field, value in (("final_min", -1), ("owner_lock_min", -1)):
         broken = deepcopy(run)
-        broken["request"]["delegated_choice_envelope"]["selection_limits_by_slot"]["sphere_priorities"][field] = value
+        broken["request"]["delegated_choice_envelope"]["selection_limits_by_slot"]["aspect_priorities"][field] = value
         cases.append(broken)
     broken = deepcopy(run)
-    limits = broken["request"]["delegated_choice_envelope"]["selection_limits_by_slot"]["sphere_priorities"]
+    limits = broken["request"]["delegated_choice_envelope"]["selection_limits_by_slot"]["aspect_priorities"]
     limits["final_min"] = 1
     limits["final_max"] = 0
     cases.append(broken)
     broken = deepcopy(run)
-    limits = broken["request"]["delegated_choice_envelope"]["selection_limits_by_slot"]["sphere_priorities"]
+    limits = broken["request"]["delegated_choice_envelope"]["selection_limits_by_slot"]["aspect_priorities"]
     limits["owner_lock_min"] = 1
     limits["owner_lock_max"] = 0
     cases.append(broken)
@@ -4151,9 +4151,9 @@ def test_free_talent_sphere_repair_rejects_negative_or_inverted_frozen_bounds():
         ) is None
 
 
-def test_free_talent_not_legal_target_filters_background_only_sphere_and_builds_compact_prompt():
+def test_free_talent_not_legal_target_filters_background_only_aspect_and_builds_compact_prompt():
     run = _free_talent_not_legal_run()
-    prior_response = _free_talent_sphere_prior_response(run) + " "  # distinctive retained-only evidence
+    prior_response = _free_talent_aspect_prior_response(run) + " "  # distinctive retained-only evidence
     diagnostic = _free_talent_not_legal_diagnostic()
     target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
         diagnostic,
@@ -4166,7 +4166,7 @@ def test_free_talent_not_legal_target_filters_background_only_sphere_and_builds_
     assert target["expected_pair_count"] == 1
     assert target["candidate_summaries"]
     assert all(
-        option["sphere_id"] == "sphere.legal" and option["talent_id"] == "TAL_LEGAL"
+        option["aspect_id"] == "aspect.legal" and option["talent_id"] == "TAL_LEGAL"
         for option in target["options"].values()
     )
     assert target["response_schema"]["additionalProperties"] is False
@@ -4179,26 +4179,26 @@ def test_free_talent_not_legal_target_filters_background_only_sphere_and_builds_
         repair_target=target,
     )
     assert "distinctive retained-only evidence" not in prompt
-    for internal_value in ("sphere.legal", "TAL_LEGAL", "sphere.scoundrel", "TAL_FREE"):
+    for internal_value in ("aspect.legal", "TAL_LEGAL", "aspect.scoundrel", "TAL_FREE"):
         assert internal_value not in prompt
     for internal_key in ("options", "failing_pair", "validator_diagnostic", "repair_target"):
         assert f'"{internal_key}"' not in prompt
     prompt_payload = json.loads(prompt)
     assert prompt_payload["allowed_option_ids"] == target["option_ids"]
     assert prompt_payload["presented_choices"][0]["option_id"] in target["option_ids"]
-    assert prompt_payload["presented_choices"][0]["sphere_name"] == "Legal Sphere"
+    assert prompt_payload["presented_choices"][0]["aspect_name"] == "Legal Aspect"
     assert prompt_payload["presented_choices"][0]["talent_name"] == "Legal Free Talent"
     assert "option_id" in prompt
     assert len(prompt.encode("utf-8")) <= PROVIDER_PROMPT_HARD_CAP_BYTES
 
 
-def test_free_talent_not_legal_shortlist_filters_route_kind_before_two_per_sphere_cap():
+def test_free_talent_not_legal_shortlist_filters_route_kind_before_two_per_aspect_cap():
     run = _free_talent_not_legal_run()
     _add_route_legal_free_talent_candidate(
         run,
-        "sphere.ordered",
+        "aspect.ordered",
         "TAL_Z_LEGAL",
-        sphere_name="Ordered Sphere",
+        aspect_name="Ordered Aspect",
         talent_name="Late Legal Talent",
     )
     envelope = run["request"]["delegated_choice_envelope"]
@@ -4212,7 +4212,7 @@ def test_free_talent_not_legal_shortlist_filters_route_kind_before_two_per_spher
             "availability": {"minimum_cl": 1, "realm_rules": {}, "source_cl": {}, "suppression": {}},
             "prerequisites": [],
             "incompatibilities": [],
-            "parent_relationships": [{"record_id": "sphere.ordered", "relation": "dependency"}],
+            "parent_relationships": [{"record_id": "aspect.ordered", "relation": "dependency"}],
             "name": talent_id,
         }
         envelope["allowed_choice_ids_by_slot"]["advancement_skeleton"].append(talent_id)
@@ -4221,20 +4221,20 @@ def test_free_talent_not_legal_shortlist_filters_route_kind_before_two_per_spher
             "authority_complete": True,
             "allowed_kinds": ["ordinary_talent_acquisition"],
             "allowed_channels": ["ordinary-talent"],
-            "owning_canonical_sphere_id": "sphere.ordered",
+            "owning_canonical_aspect_id": "aspect.ordered",
             "minimum_cl": 1,
-            "free_sphere_talent_eligible": False,
+            "free_aspect_talent_eligible": False,
         }
 
     target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
         _free_talent_not_legal_diagnostic(),
         run=run,
-        prior_response=_free_talent_sphere_prior_response(run),
+        prior_response=_free_talent_aspect_prior_response(run),
     )
 
     assert target is not None
     assert any(
-        option == {"sphere_id": "sphere.ordered", "talent_id": "TAL_Z_LEGAL"}
+        option == {"aspect_id": "aspect.ordered", "talent_id": "TAL_Z_LEGAL"}
         for option in target["options"].values()
     )
     assert not any(
@@ -4247,9 +4247,9 @@ def test_free_talent_not_legal_shortlist_skips_explicit_false_or_prerequisite_ro
     run = _free_talent_not_legal_run()
     _add_route_legal_free_talent_candidate(
         run,
-        "sphere.complete",
+        "aspect.complete",
         "TAL_Z_COMPLETE",
-        sphere_name="Complete Sphere",
+        aspect_name="Complete Aspect",
         talent_name="Late Complete Talent",
     )
     envelope = run["request"]["delegated_choice_envelope"]
@@ -4264,7 +4264,7 @@ def test_free_talent_not_legal_shortlist_skips_explicit_false_or_prerequisite_ro
             "availability": {"minimum_cl": 1, "realm_rules": {}, "source_cl": {}, "suppression": {}},
             "prerequisites": [] if index == 0 else [{"record_id": "tianxia.talent.unmet"}],
             "incompatibilities": [],
-            "parent_relationships": [{"record_id": "sphere.complete", "relation": "dependency"}],
+            "parent_relationships": [{"record_id": "aspect.complete", "relation": "dependency"}],
             "name": talent_id,
         }
         envelope["choices_by_slot"]["advancement_skeleton"][talent_id] = source_row
@@ -4274,25 +4274,25 @@ def test_free_talent_not_legal_shortlist_skips_explicit_false_or_prerequisite_ro
             "authority_complete": True,
             "allowed_kinds": ["ai_bootstrap_talent_acquisition"],
             "allowed_channels": ["ai-bootstrap-free-cl1-talent"],
-            "owning_canonical_sphere_id": "sphere.complete",
+            "owning_canonical_aspect_id": "aspect.complete",
             "minimum_cl": 1,
-            "free_sphere_talent_eligible": False if index == 0 else True,
+            "free_aspect_talent_eligible": False if index == 0 else True,
         }
 
     # The frozen authority may omit the legacy compatibility flag.  Missing is
     # allowed by the canonical validator; it must not consume the cap as an
     # invalid row or be excluded from the scoped repair target.
-    authority_by_choice["TAL_Z_COMPLETE"].pop("free_sphere_talent_eligible", None)
+    authority_by_choice["TAL_Z_COMPLETE"].pop("free_aspect_talent_eligible", None)
 
     target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
         _free_talent_not_legal_diagnostic(),
         run=run,
-        prior_response=_free_talent_sphere_prior_response(run),
+        prior_response=_free_talent_aspect_prior_response(run),
     )
 
     assert target is not None
     assert any(
-        option == {"sphere_id": "sphere.complete", "talent_id": "TAL_Z_COMPLETE"}
+        option == {"aspect_id": "aspect.complete", "talent_id": "TAL_Z_COMPLETE"}
         for option in target["options"].values()
     )
     assert not any(
@@ -4304,13 +4304,13 @@ def test_free_talent_not_legal_shortlist_skips_explicit_false_or_prerequisite_ro
 def test_free_talent_not_legal_target_unavailable_fails_closed_without_provider_or_response_loss(monkeypatch):
     run = _free_talent_not_legal_run()
     envelope = run["request"]["delegated_choice_envelope"]
-    envelope["choices_by_slot"]["sphere_priorities"].pop("sphere.legal")
+    envelope["choices_by_slot"]["aspect_priorities"].pop("aspect.legal")
     envelope["choices_by_slot"]["advancement_skeleton"].pop("TAL_LEGAL")
-    for slot_id, choice_id in (("sphere_priorities", "sphere.legal"), ("advancement_skeleton", "TAL_LEGAL")):
+    for slot_id, choice_id in (("aspect_priorities", "aspect.legal"), ("advancement_skeleton", "TAL_LEGAL")):
         envelope["allowed_choice_ids_by_slot"][slot_id].remove(choice_id)
         envelope["offered_choice_ids_by_slot"][slot_id].remove(choice_id)
         envelope["typed_choice_authority_by_slot"][slot_id]["stage2_authority_by_choice"].pop(choice_id)
-    prior_response = _free_talent_sphere_prior_response(run)
+    prior_response = _free_talent_aspect_prior_response(run)
     diagnostic = _free_talent_not_legal_diagnostic()
     run.update({
         "status": "NEEDS_REVIEW",
@@ -4343,7 +4343,7 @@ def test_free_talent_not_legal_target_unavailable_fails_closed_without_provider_
 
 def test_explicit_scoped_correction_recovers_one_proof_bound_prior_response(monkeypatch):
     run = _free_talent_not_legal_run()
-    prior_response = _free_talent_sphere_prior_response(run)
+    prior_response = _free_talent_aspect_prior_response(run)
     diagnostic = _free_talent_not_legal_diagnostic()
     bad_response = canonical_json({"request_sha256": run["request"]["request_sha256"]})
     prior_attempt_id = "cg1.attempt.24"
@@ -4427,13 +4427,13 @@ def test_explicit_scoped_correction_recovers_one_proof_bound_prior_response(monk
     assert apply_calls[0]["kwargs"]["prior_attempt_id"] == latest_attempt_id
     applied_payload = json.loads(apply_calls[0]["response_text"])
     prior_payload = json.loads(prior_response)
-    prior_payload["acquisition_intent"]["sphere_free_talent_pairs"] = applied_payload["acquisition_intent"]["sphere_free_talent_pairs"]
+    prior_payload["acquisition_intent"]["aspect_free_talent_pairs"] = applied_payload["acquisition_intent"]["aspect_free_talent_pairs"]
     assert applied_payload == prior_payload
 
 
 def test_explicit_scoped_correction_rejects_tampered_one_hop_recovery(monkeypatch):
     run = _free_talent_not_legal_run()
-    prior_response = _free_talent_sphere_prior_response(run)
+    prior_response = _free_talent_aspect_prior_response(run)
     diagnostic = _free_talent_not_legal_diagnostic()
     bad_response = canonical_json({"request_sha256": run["request"]["request_sha256"]})
     request_sha256 = run["request"]["request_sha256"]
@@ -4489,22 +4489,22 @@ def test_explicit_scoped_correction_rejects_tampered_one_hop_recovery(monkeypatc
 def test_free_talent_not_legal_target_caps_large_legal_catalog_after_sealed_shortlist():
     run = _free_talent_not_legal_run()
     for index in range(140):
-        sphere_id = f"sphere.bulk.{index:03d}"
+        aspect_id = f"aspect.bulk.{index:03d}"
         _add_route_legal_free_talent_candidate(
             run,
-            sphere_id,
+            aspect_id,
             f"TAL_BULK_{index:03d}_A",
-            sphere_name=f"Bulk Sphere {index:03d}",
+            aspect_name=f"Bulk Aspect {index:03d}",
             talent_name=f"Bulk Talent A {index:03d}",
         )
         _add_route_legal_free_talent_candidate(
             run,
-            sphere_id,
+            aspect_id,
             f"TAL_BULK_{index:03d}_B",
-            sphere_name=f"Bulk Sphere {index:03d}",
+            aspect_name=f"Bulk Aspect {index:03d}",
             talent_name=f"Bulk Talent B {index:03d}",
         )
-    prior_response = _free_talent_sphere_prior_response(run)
+    prior_response = _free_talent_aspect_prior_response(run)
     target = CharacterCreationExecutionService._provider_target_scoped_repair_target(
         _free_talent_not_legal_diagnostic(),
         run=run,
@@ -4514,24 +4514,24 @@ def test_free_talent_not_legal_target_caps_large_legal_catalog_after_sealed_shor
     assert 0 < len(target["option_ids"]) <= 256
     assert len(target["option_ids"]) == 256
     assert all(
-        option["sphere_id"].startswith("sphere.bulk.") or option["sphere_id"] == "sphere.legal"
+        option["aspect_id"].startswith("aspect.bulk.") or option["aspect_id"] == "aspect.legal"
         for option in target["options"].values()
     )
 
 
-def test_free_talent_not_legal_excludes_retained_sphere_or_talent_reuse_at_target_and_merge():
+def test_free_talent_not_legal_excludes_retained_aspect_or_talent_reuse_at_target_and_merge():
     run = _free_talent_not_legal_run()
     _add_route_legal_free_talent_candidate(
         run,
-        "sphere.alt",
+        "aspect.alt",
         "TAL_ALT",
-        sphere_name="Alternate Sphere",
+        aspect_name="Alternate Aspect",
         talent_name="Alternate Talent",
     )
-    prior_payload = json.loads(_free_talent_sphere_prior_response(run))
-    prior_payload["acquisition_intent"]["sphere_free_talent_pairs"] = [
-        {"sphere_id": "sphere.scoundrel", "talent_id": "TAL_FREE"},
-        {"sphere_id": "sphere.legal", "talent_id": "TAL_LEGAL"},
+    prior_payload = json.loads(_free_talent_aspect_prior_response(run))
+    prior_payload["acquisition_intent"]["aspect_free_talent_pairs"] = [
+        {"aspect_id": "aspect.scoundrel", "talent_id": "TAL_FREE"},
+        {"aspect_id": "aspect.legal", "talent_id": "TAL_LEGAL"},
     ]
     prior_response = canonical_json(prior_payload)
     diagnostic = _free_talent_not_legal_diagnostic()
@@ -4543,16 +4543,16 @@ def test_free_talent_not_legal_excludes_retained_sphere_or_talent_reuse_at_targe
     assert target is not None
     assert target["options"]
     assert all(
-        option["sphere_id"] != "sphere.legal" and option["talent_id"] != "TAL_LEGAL"
+        option["aspect_id"] != "aspect.legal" and option["talent_id"] != "TAL_LEGAL"
         for option in target["options"].values()
     )
     assert any(
-        option == {"sphere_id": "sphere.alt", "talent_id": "TAL_ALT"}
+        option == {"aspect_id": "aspect.alt", "talent_id": "TAL_ALT"}
         for option in target["options"].values()
     )
     for option in (
-        {"sphere_id": "sphere.legal", "talent_id": "TAL_ALT"},
-        {"sphere_id": "sphere.alt", "talent_id": "TAL_LEGAL"},
+        {"aspect_id": "aspect.legal", "talent_id": "TAL_ALT"},
+        {"aspect_id": "aspect.alt", "talent_id": "TAL_LEGAL"},
     ):
         malicious = deepcopy(target)
         malicious_id = "ftp_malicious_reuse"
@@ -4567,14 +4567,14 @@ def test_free_talent_not_legal_excludes_retained_sphere_or_talent_reuse_at_targe
             )
         assert exc_info.value.code == "CG1_LOCAL_CORRECTION_TARGET_INVALID"
         assert exc_info.value.details["reason"] in {
-            "replacement_sphere_reuses_retained_pair",
+            "replacement_aspect_reuses_retained_pair",
             "replacement_talent_reuses_retained_pair",
         }
 
 
 def test_free_talent_not_legal_merge_replaces_only_failing_pair_and_rejects_invalid_option():
     run = _free_talent_not_legal_run()
-    prior_payload = json.loads(_free_talent_sphere_prior_response(run))
+    prior_payload = json.loads(_free_talent_aspect_prior_response(run))
     prior_payload["unrelated_retained_field"]["must_remain"].append("preserve")
     prior_response = canonical_json(prior_payload)
     diagnostic = _free_talent_not_legal_diagnostic()
@@ -4596,10 +4596,10 @@ def test_free_talent_not_legal_merge_replaces_only_failing_pair_and_rejects_inva
     )
     before = json.loads(prior_response)
     after = json.loads(merged)
-    assert after["acquisition_intent"]["sphere_free_talent_pairs"] == [
-        {"sphere_id": "sphere.legal", "talent_id": "TAL_LEGAL"},
+    assert after["acquisition_intent"]["aspect_free_talent_pairs"] == [
+        {"aspect_id": "aspect.legal", "talent_id": "TAL_LEGAL"},
     ]
-    before["acquisition_intent"]["sphere_free_talent_pairs"] = after["acquisition_intent"]["sphere_free_talent_pairs"]
+    before["acquisition_intent"]["aspect_free_talent_pairs"] = after["acquisition_intent"]["aspect_free_talent_pairs"]
     assert after == before
     assert evidence["target_kind"] == "free_talent_not_legal"
     assert evidence["raw_provider_completion_sha256"] == sha256_bytes(canonical_json({"option_id": option_id}).encode("utf-8"))
@@ -4624,7 +4624,7 @@ def test_free_talent_not_legal_merge_replaces_only_failing_pair_and_rejects_inva
 
 def test_free_talent_not_legal_target_is_explicit_only_and_explicit_call_uses_strict_schema(monkeypatch):
     run = _free_talent_not_legal_run()
-    prior_response = _free_talent_sphere_prior_response(run)
+    prior_response = _free_talent_aspect_prior_response(run)
     diagnostic = _free_talent_not_legal_diagnostic()
     first = _blocked_result(run, prior_response, provider_id="local", diagnostic_code=diagnostic["code"])
     first["validation"]["last_submission_error"] = diagnostic
@@ -4666,8 +4666,8 @@ def test_free_talent_not_legal_target_is_explicit_only_and_explicit_call_uses_st
     assert explicit_service.provider.calls[0]["response_schema"] == target["response_schema"]
     assert len(explicit_apply_calls) == 1
     applied = json.loads(explicit_apply_calls[0]["response_text"])
-    assert applied["acquisition_intent"]["sphere_free_talent_pairs"] == [
-        {"sphere_id": "sphere.legal", "talent_id": "TAL_LEGAL"},
+    assert applied["acquisition_intent"]["aspect_free_talent_pairs"] == [
+        {"aspect_id": "aspect.legal", "talent_id": "TAL_LEGAL"},
     ]
 
 
@@ -5159,7 +5159,7 @@ def _bounded_field_cleanup_response(run: dict, *, value: object = None) -> str:
         "request_sha256": run["request"]["request_sha256"],
         "selection_intent": {"by_slot": {}},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": [],
             "insight_occurrences": [],
         },
@@ -5868,7 +5868,7 @@ def _advancement_choice_run(*, insight: bool = False) -> tuple[dict, str, dict]:
         "request_sha256": run["request"]["request_sha256"],
         "selection_intent": {"by_slot": {"path_choice": ["path.body"]}},
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": [],
             "insight_occurrences": [{
                 "milestone_id": "other.milestone",
@@ -6900,7 +6900,7 @@ class _HistoricalAdvancementCatalog:
 def _historical_authority_service(monkeypatch):
     monkeypatch.setattr(
         character_creation_service,
-        "NonSphereAuthorityService",
+        "NonAspectAuthorityService",
         _HistoricalAdvancementCatalog,
     )
     service = object.__new__(CharacterCreationExecutionService)

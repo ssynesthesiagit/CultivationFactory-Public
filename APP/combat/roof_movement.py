@@ -74,13 +74,7 @@ def physical_wall_surfaces(engine, actor):
 
 
 def surfaces(engine, actor):
-    from . import ext
-    result = list(engine.grid.roof_surfaces)
-    for rows in ext.run_strict('climb_surfaces', engine, actor):
-        if not isinstance(rows, (tuple, list)) or any(not isinstance(row, ClimbSurface) for row in rows):
-            raise ValueError('climb_surfaces requires a sequence of ClimbSurface records')
-        result.extend(rows)
-    return tuple(result)
+    return tuple(engine.grid.roof_surfaces)
 
 
 @dataclass(frozen=True)
@@ -97,6 +91,10 @@ class Climbing:
     virtual_hold: bool = False
     physical_disabled: bool = False
     as_difficult_ground: bool = False
+    virtual_hold_condition: str = ''
+    virtual_hold_turns: int = 0
+    virtual_hold_label: str = ''
+    virtual_hold_source: str = ''
 
 
 def profile(engine, actor):
@@ -108,14 +106,16 @@ def profile(engine, actor):
     """
     from .read_queries import shared_query
     from .space import point
-    return shared_query(engine, ('roof_movement.profile', id(actor), point(actor.position)),
-                        lambda: (actor, _profile(engine, actor)))[1]
+    from .movement_speeds import grant_basis
+    with grant_basis(engine, actor):
+        return shared_query(engine, ('roof_movement.profile', id(actor), point(actor.position)),
+                            lambda: (actor, _profile(engine, actor)))[1]
 
 
 def _profile(engine, actor):
-    """Recorded capabilities, with an optional pure ``climbing`` provider.
+    """Recorded capabilities, with the passive traits' climb grant and climb_capability rows.
 
-    Providers return climb_speed_ft, climb_without_check, climbing_disabled,
+    Condition data, that grant and those rows carry climb_speed_ft, climb_without_check, climbing_disabled,
     climb_physical_disabled (physical grips only, preserving virtual walls),
     climb_check_abilities (STR/DEX), climb_check_modes (Advantage/Disadvantage)
     and, for an owned ability that opens a Strength/Dexterity choice,
@@ -123,14 +123,19 @@ def _profile(engine, actor):
     climb_check_choice_source (its source id). No ability name is interpreted by
     the movement engine; the readable name is only shown to the player.
     """
-    from . import ext, carry
+    from . import carry
+    from .source_compilation import climb_capabilities, movement_speed_grant
     without_check = disabled = ceiling = virtual_wall = virtual_hold = physical_disabled = False
     as_difficult_ground = False
     abilities, modes = {'STR'}, set()
     choice_name, choice_source = '', ''
+    hold_condition = hold_label = hold_source = ''
+    hold_turns = 0
     rows = [condition.data for condition in actor.conditions.values()]
-    if ext.has('climbing'):
-        rows += ext.run_strict('climbing', engine, actor)
+    grant = movement_speed_grant(engine, actor)
+    if grant is not None:
+        rows.append(grant)
+    rows.extend(climb_capabilities(engine, actor))
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError('Climbing providers must return a capability dictionary')
@@ -144,6 +149,14 @@ def _profile(engine, actor):
         ceiling |= bool(row.get('climb_ceiling'))
         virtual_wall |= bool(row.get('climb_virtual_wall'))
         virtual_hold |= bool(row.get('climb_hold_virtual'))
+        hold_row_condition = row.get('climb_virtual_hold_condition', '')
+        hold_row_turns = row.get('climb_virtual_hold_turns', 0)
+        # The first provider's hold terms govern, as the choice name/source below
+        # already do; a second virtual-wall provider never removes the first grip.
+        if hold_row_condition and type(hold_row_turns) is int and hold_row_turns > 0 and not hold_condition:
+            hold_condition, hold_label = hold_row_condition, str(row.get('climb_virtual_hold_label') or '')
+            hold_source = str(row.get('climb_virtual_hold_source') or '')
+            hold_turns = hold_row_turns
         offered = row.get('climb_check_abilities', ())
         check_modes = row.get('climb_check_modes', ())
         if (not isinstance(offered, (tuple, list)) or any(value not in {'STR', 'DEX'} for value in offered)
@@ -158,22 +171,55 @@ def _profile(engine, actor):
         modes.update(check_modes)
         choice_name = choice_name or str(row.get('climb_check_choice_name') or '')
         choice_source = choice_source or str(row.get('climb_check_choice_source') or '')
-    from .movement_speeds import resolve
-    speed = resolve(engine, actor, 'climb', actor.climb_speed_ft, rows)
+    from .movement_speeds import speed as mode_speed
     scope = route_capability(engine, actor)
+    speed = mode_speed(engine, actor, 'climb', native=actor.climb_speed_ft, rows=rows,
+                       route_speed=scope[2] if scope is not None else 0)
     if scope is not None:
         speed = max(speed, carry.speed_limit(engine, actor, scope[2]))
+    held = bool(virtual_wall and hold_condition
+                and any(condition.condition_id == hold_condition for condition in actor.conditions.values()))
     return Climbing(speed, without_check, disabled,
                     tuple(value for value in ('STR', 'DEX') if value in abilities), tuple(sorted(modes)),
-                    choice_name, choice_source, ceiling, virtual_wall, virtual_hold, physical_disabled, as_difficult_ground)
+                    choice_name, choice_source, ceiling, virtual_wall, virtual_hold or held,
+                    physical_disabled, as_difficult_ground, hold_condition, hold_turns, hold_label, hold_source)
+
+
+def hold_virtual_wall(engine, actor, path):
+    """Record a chosen climb into the air as a held grip, for the data row's length.
+
+    One generic rule for every virtual-wall capability that names a hold
+    condition and a positive length in owner turns: a route that leaves the
+    ground (any square on it above the ground) records that condition on the
+    climber before the first step, expiring at the end of the owner's
+    ``climb_virtual_hold_turns``-th turn end after the climb -- with length 1,
+    the end of the turn in progress when the climb is made on the owner's own
+    turn, or of the owner's next turn when it is made off-turn. Without a
+    named condition/length the capability confers no hold, and falling
+    settles the climber as it settles anyone unsupported. The expiry itself
+    is the engine's END_OF_SOURCE_TURN_AT:<N> clock (gate2_engine); when it
+    comes down at a turn end, the ordinary condition-removal settlement in
+    _append_event drops anyone the grip was keeping aloft.
+    """
+    capability = profile(engine, actor)
+    if (not capability.virtual_wall or not capability.virtual_hold_condition
+            or capability.virtual_hold_turns <= 0
+            or not any(getattr(square, 'z', 0) for square in path)):
+        return
+    boundary = (actor.turns_started + capability.virtual_hold_turns - 1
+                + int(engine.state.current_actor_id != actor.entity_id))
+    engine._apply_condition(actor, capability.virtual_hold_condition, capability.virtual_hold_source or 'system:combat.climbing',
+                            actor.entity_id, expires_on=f'END_OF_SOURCE_TURN_AT:{boundary}',
+                            data={'label': capability.virtual_hold_label})
 
 
 def eligible(engine, actor):
     """One posture/capability gate for climbing menus, quotes and execution."""
     # A scoped rope/ladder route supplies its own handholds for exactly that route (climb_route_capability).
+    from .movement_speeds import can_move
     aided = route_capability(engine, actor) is not None
     if ((not surfaces(engine, actor) and not profile(engine, actor).virtual_wall and not aided) or not actor.active or actor.current_hp <= 0
-            or engine._effective_speed(actor) <= 0 or profile(engine, actor).disabled):
+            or not can_move(engine, actor) or profile(engine, actor).disabled):
         return False
     from .typed_executor import condition_rules
     return (not engine._has_condition(actor, 'condition:core.prone')
@@ -202,8 +248,8 @@ def max_remaining(engine, actor):
 
 def step_remaining(engine, actor, previous, destination):
     """Remaining allowance for this actual edge, after already executed steps."""
-    from .flight import remaining
-    return remaining(engine, actor, step_mode(engine, actor, previous, destination))
+    from .flight import edge_allowance
+    return edge_allowance(engine, actor, previous, destination, 'climb')
 
 
 def faces(engine, actor, at, *, include_virtual=True):
@@ -275,7 +321,7 @@ def step_allowed(engine, actor, previous, destination, *, observed=False, occupi
     if delta[2] and (delta[0] or delta[1]) and not (aided_edge or profile(engine, actor).virtual_wall):
         return False  # climb the face, then step onto the top; no diagonal wall clipping
     if not engine.grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
-            occupied_cells=volume_geometry(engine, actor, observed=observed)[0] if occupied is None else occupied):
+            occupied_cells=occupied if occupied is not None else volume_geometry(engine, actor, observed=observed)[0]):
         return False
     before, after = supported(engine, actor, previous), supported(engine, actor, destination)
     if aided_edge:
@@ -310,7 +356,7 @@ def valid_climb(engine, actor, path):
     return any(step_mode(engine, actor, a, b) == 'climb' for a, b in zip(path, path[1:])) or actor.climbing
 
 
-def routes(engine, actor, path_selector=None):
+def routes(engine, actor, path_selector=None, *, grant_ft=None):
     """Bounded native climb routes, retaining only routes that actually climb.
 
     Equal-cost alternatives are retained in a predecessor DAG and offered to the
@@ -323,12 +369,12 @@ def routes(engine, actor, path_selector=None):
     if (not eligible(engine, actor)
             or (not supported(engine, actor) and not can_hold(engine, actor))):
         return {}
-    allowances = {mode: flight.remaining(engine, actor, mode) for mode in ('walk', 'climb')}
-    allowance = max(allowances.values())
+    allowance, edge_limit = flight.route_limits(engine, actor, 'climb', grant_ft)
     if allowance < engine.grid.square_size_ft:
         return {}
     from .passage_routes import reachable as receipt_routes
-    limited = receipt_routes(engine, actor, allowance, 'climb', path_selector=path_selector)
+    limited = receipt_routes(engine, actor, allowance, 'climb',
+                             path_selector=path_selector, edge_limit=edge_limit)
     if limited is not None:
         return limited
     start = (*point(actor.position), bool(actor.climbing))
@@ -339,17 +385,17 @@ def routes(engine, actor, path_selector=None):
     if virtual:
         ceiling = max(ceiling, actor.position.z + allowance // engine.grid.square_size_ft)
     fears = fear_sources(engine, actor)
+    # Read-only search: this mover's occupancy and passage cost are fixed for every edge, so price them once.
+    from .creature_passage import geometry, volume_geometry
+    from .motion import repriced
+    occupied = volume_geometry(engine, actor, observed=True)[0]
+    with repriced(engine, actor):
+        passage_difficult = volume_geometry(engine, actor)[1]
+    difficult = engine._hostile_difficult_cells(actor) | geometry(engine, actor, observed=True)[2]
     offsets = tuple((x, y, 0) for x in (-1, 0, 1) for y in (-1, 0, 1) if x or y) + ((0, 0, -1), (0, 0, 1))
     if virtual:
         offsets = tuple((x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z)
     edge_cache = {}
-    # Creature geometry is constant throughout this pure search (as in flight's route search): build it once,
-    # not twice per edge. Each keeps the observation its per-step call used.
-    from .creature_passage import geometry, volume_geometry
-    transit = volume_geometry(engine, actor, observed=True)[0]
-    passage_difficult = volume_geometry(engine, actor)[1]
-    # The same difficult cells validation prices this route with (granted_movement.native_path_cost).
-    difficult = engine._hostile_difficult_cells(actor) | geometry(engine, actor, observed=True)[2]
     def position(cell):
         key = cell[:3]
         if key not in positions:
@@ -365,15 +411,15 @@ def routes(engine, actor, path_selector=None):
             if not (0 <= xyz[0] < engine.grid.width and 0 <= xyz[1] < engine.grid.height and 0 <= xyz[2] <= ceiling):
                 continue
             b = position(xyz)
-            mode = step_mode(engine, actor, a, b)
+            mode = flight.edge_mode(engine, actor, a, b, 'climb')
             nxt = (*xyz, cell[3] or mode == 'climb')
             key = (cell[:3], xyz)
             if key not in edge_cache:
-                edge_cache[key] = step_allowed(engine, actor, a, b, observed=True, occupied=transit)
+                edge_cache[key] = step_allowed(engine, actor, a, b, observed=True, occupied=occupied)
             if not edge_cache[key] or (fears and blocking_source(engine, actor, a, b, sources=fears)):
                 continue
             cost = spent + flight.step_cost(engine, actor, a, b, 'climb', difficult, passage_difficult=passage_difficult)
-            if cost > allowances[mode]:
+            if cost > edge_limit(a, b):
                 continue
             if cost < costs.get(nxt, allowance + 1):
                 costs[nxt], parents[nxt], predecessors[nxt] = cost, cell, {cell}
@@ -422,7 +468,7 @@ def needs_check(engine, actor, previous, destination):
 def _check_ability(engine, actor, capability, intent, bonuses):
     if len(capability.check_abilities) == 1:
         return capability.check_abilities[0]
-    from .ext.needle import ask, answered, answerable, checkpoint_id
+    from .needle import ask, answered, answerable, checkpoint_id
     intent = intent or getattr(engine, '_active_intent', None)
     if intent is None:
         raise ValueError('A climbing ability choice requires a recorded movement intent')
@@ -460,7 +506,9 @@ def climb_check(engine, actor, previous, destination, intent):
     from .ability_checks import skill_bonus
     from .typed_executor import Context, check_modes
     from .gate2_runtime_models import ActionDefinition, EconomyKind
-    from . import ext
+    from .roll_checkpoints import floored
+    from . import ext  # floored: a d20 floor on the check
+    from .typed_executor import _exhaustion_check_penalty
     from .roll_checkpoints import rewrite_d20
     source = 'system:combat.climbing'
     capability = profile(engine, actor)
@@ -479,20 +527,19 @@ def climb_check(engine, actor, previous, destination, intent):
                               owner_id=actor.entity_id, economy=EconomyKind.NONE,
                               resolution_kind='CHECK', target_kind='SELF', parameters={'typed': typed})
     context = Context(engine, actor, action, intent, typed, [actor], actor)
-    for value in ext.run_strict('check_bonus', context, actor):
+    value = _exhaustion_check_penalty(context, actor)
+    if value is not None:
         if type(value) is not int:
             raise ValueError('Check bonuses must be integer modifiers')
         bonus += value
     modes = check_modes(actor, ability, 'Athletics', engine=engine, hazards=('climbing',))
     modes.update(capability.check_modes)
-    modes.update(value for value in ext.run('skill_check_mode', context, actor, ability, 'Athletics')
-                 if value in {'ADVANTAGE', 'DISADVANTAGE'})
     mode = next(iter(modes)) if len(modes) == 1 else 'NORMAL'
     with engine.d20_scope({'kind': 'check', 'actor_id': actor.entity_id, 'source_id': source,
                           'source_actor_id': actor.entity_id, 'ability': ability, 'skill': 'Athletics', 'dc': 15}):
         roll = engine.roller.raw_d20(modifier=bonus, actor_id=actor.entity_id, reason=f'CHECK:{source}:Athletics', mode=mode)
         roll = rewrite_d20(engine, roll)
-        roll = ext.floored(engine, actor, roll, 15)
+        roll = floored(engine, actor, roll, 15)
     engine._record_roll(roll)
     success = roll.total >= 15
     engine._append_event('CHECK_ROLLED', source, actor_id=actor.entity_id,

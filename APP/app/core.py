@@ -19,8 +19,7 @@ from typing import Any, Iterator
 APP_VERSION = "0.6.6.9.2-CAT2-CANONICAL-CATALOG"
 APP_STATUS = "CANONICAL_CATALOG_PRODUCT_INTEGRATION_READY_COMBATANT_LIBRARY_PRE_ENCOUNTER"
 CORE_PACK_ID = "tianxia.core.factory.hf05zvk.r1h.phase2i.hf2"
-CORE_PACK_VERSION = "2.9.12"
-EXPECTED_FACTORY_HASH = "4daf167cf634f27efef4dd2f1c8700bb4b7037cc6234c32be1af90aea5916385"
+CORE_PACK_VERSION = "2.9.16"
 from app.authorities import GM_SCREEN_SHA256
 EXPECTED_GM_SCREEN_HASH = GM_SCREEN_SHA256
 FACTORY_VERSION = "HF05ZVK-R1H"
@@ -279,14 +278,12 @@ class Settings:
     logs_dir: Path
     backups_dir: Path
     security_dir: Path
-    factory_zip: Path | None = None
     fixture_path: Path | None = None
 
     @classmethod
     def from_env(cls, root_dir: Path | None = None, data_dir: Path | None = None) -> "Settings":
         root = Path(root_dir or Path(__file__).resolve().parents[1]).resolve()
         data = Path(data_dir or os.getenv("TIANXIA_FOUNDRY_DATA", root / "runtime_data")).resolve()
-        factory = os.getenv("TIANXIA_FACTORY_ZIP")
         fixture = os.getenv("TIANXIA_FACTORY_FIXTURE")
         security = os.getenv("TIANXIA_FOUNDRY_SECURITY_DIR")
         return cls(
@@ -300,7 +297,6 @@ class Settings:
             logs_dir=data / "logs",
             backups_dir=data / "backups",
             security_dir=Path(security).resolve() if security else data / "security",
-            factory_zip=Path(factory).resolve() if factory else None,
             fixture_path=Path(fixture).resolve() if fixture else None,
         )
 
@@ -316,6 +312,61 @@ class Settings:
             self.security_dir,
         ):
             p.mkdir(parents=True, exist_ok=True)
+
+
+def stored_data_path(path: Path | str, data_dir: Path | str) -> str:
+    """String to persist for ``path`` in a file or row under the data root.
+
+    A path under ``data_dir`` is stored relative to it (POSIX separators), so
+    a copied or moved data folder still points at its own files. A path
+    outside ``data_dir`` (for example a system binary or the bundled corpus
+    in the app tree) is stored unchanged.
+    """
+    candidate = Path(path)
+    try:
+        return candidate.resolve().relative_to(Path(data_dir).resolve()).as_posix()
+    except ValueError:
+        return str(candidate)
+
+
+def resolve_stored_data_path(value: Path | str, data_dir: Path | str) -> Path:
+    """Resolve a persisted path against the current data root.
+
+    Relative values are under ``data_dir``. An absolute value under the
+    current ``data_dir`` is used as is. An absolute value written by a data
+    root at another location (a save from before the folder moved) is
+    rebased onto the current root by the longest tail of the stored path
+    that exists under it; if no tail exists there, the stored path is
+    returned unchanged, so paths outside the data root keep their meaning.
+    """
+    text = str(value)
+    if not text:
+        return Path(text)
+    root = Path(data_dir)
+    resolved_root = root.resolve()
+    raw = Path(text)
+    if not raw.is_absolute():
+        return resolved_root / raw
+    try:
+        resolved = raw.resolve()
+    except OSError:
+        return raw
+    try:
+        raw.relative_to(resolved_root)
+        return raw
+    except ValueError:
+        pass
+    try:
+        resolved.relative_to(resolved_root)
+        return resolved
+    except ValueError:
+        pass
+    parts = resolved.parts[1:]
+    for index in range(len(parts)):
+        candidate = root.joinpath(*parts[index:])
+        if candidate.exists():
+            return candidate
+    return raw
 
 
 class FoundryError(Exception):
@@ -502,7 +553,7 @@ class Database:
             row = conn.execute("SELECT backup_path FROM schema_migration_journal WHERE version=?", (version,)).fetchone()
         if not row or not row[0]:
             raise FoundryError("MIGRATION_BACKUP_NOT_FOUND", "No durable pre-migration backup is recorded.", details={"version": version}, status_code=404)
-        backup = Path(row[0])
+        backup = resolve_stored_data_path(row[0], self.settings.data_dir)
         if not backup.is_file():
             raise FoundryError("MIGRATION_BACKUP_NOT_FOUND", "The recorded pre-migration backup is missing.", details={"version": version, "path": str(backup)}, status_code=404)
         failed = self.settings.backups_dir / f"failed_before_restore_{Path(version).stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.sqlite3"
@@ -556,6 +607,11 @@ class Database:
         with self.connection() as conn:
             self._ensure_migration_journal(conn)
             already_applied = self._migrations_already_applied(conn, migrations)
+            has_applied_migrations = conn.execute("SELECT 1 FROM schema_migrations LIMIT 1").fetchone() is not None
+        # One pre-migration backup per migrate() call, taken before the first
+        # pending migration; a fresh database (nothing applied yet) has no
+        # bytes worth protecting, so it gets none.
+        pre_migration_backup: Path | None = None
         for path in (() if already_applied else migrations):
             script = path.read_text(encoding="utf-8")
             script_hash = sha256_text(script)
@@ -583,14 +639,15 @@ class Database:
                 if journal and (journal["script_sha256"] != script_hash or int(journal["statement_count"]) != len(statements)):
                     raise FoundryError("MIGRATION_SCRIPT_CHANGED", "A migration changed after an interrupted application.", details={"version": path.name}, status_code=500)
                 if journal is None:
-                    backup = self.settings.backups_dir / f"pre_migration_{path.stem}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.sqlite3"
-                    if self.settings.db_path.exists() and self.settings.db_path.stat().st_size:
-                        with closing(sqlite3.connect(self.settings.db_path)) as src, closing(sqlite3.connect(backup)) as dst:
-                            src.backup(dst)
+                    if has_applied_migrations and pre_migration_backup is None:
+                        pre_migration_backup = self.settings.backups_dir / f"pre_migration_{path.stem}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.sqlite3"
+                        if self.settings.db_path.exists() and self.settings.db_path.stat().st_size:
+                            with closing(sqlite3.connect(self.settings.db_path)) as src, closing(sqlite3.connect(pre_migration_backup)) as dst:
+                                src.backup(dst)
                     now = utcnow()
                     conn.execute(
                         "INSERT INTO schema_migration_journal(version,script_sha256,status,next_statement_index,statement_count,backup_path,started_at,updated_at,error_json) VALUES(?,?,?,?,?,?,?,?,NULL)",
-                        (path.name, script_hash, "in_progress", 0, len(statements), str(backup) if backup.exists() else None, now, now),
+                        (path.name, script_hash, "in_progress", 0, len(statements), stored_data_path(pre_migration_backup, self.settings.data_dir) if pre_migration_backup is not None and pre_migration_backup.exists() else None, now, now),
                     )
                     next_index = 0
                 else:

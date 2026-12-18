@@ -1,0 +1,53 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.ash_born_remnant_core_v0_2B.survivor_cinder_breath": {
+   "text_sha256": "de62504136bba4d6206359bd3c6c92ed277f3e7dd4c45ba15df250f90d9e9a6d",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "You have Remnant Cinder and choose yourself or one willing creature within 30 feet.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "target": {
+    "text": "Self or one willing creature",
+    "kind": "any_creature"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Remnant Cinder"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "dice": {
+      "bonus_formula": "key_ability_modifier"
+     },
+     "flat": 0,
+     "formula": "pb",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2567"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "coverage": "FULL",
+   "automation_coverage": "FULL"
+  }
+ }
+}

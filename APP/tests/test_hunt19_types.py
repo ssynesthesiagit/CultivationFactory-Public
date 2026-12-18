@@ -2,14 +2,14 @@
 import pytest
 
 from tests.hunt19_support import fight, send, reload, LEFT, RIGHT
-from tests.test_lock2_persistence import act
+from tests.lock2_support import act
 
 
 @pytest.mark.parametrize('types,allowed', [((), False), (('beast',), False), (('undead',), False),
     (('ghost',), True), (('possessing spirit',), True), (('incorporeal undead',), True),
     (('undead', 'incorporeal'), True), (('soul-bound creature',), True)])
 def test_soul_hook_only_offers_printed_types_and_reloads(tmp_path, types, allowed):
-    combat, table, mid = fight(tmp_path, ['TAL_DEATH_SOUL_HOOK'], right_types=types)
+    combat, table, mid = fight(tmp_path, ['tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook'], right_types=types)
     targets = [o['target_ids'] for g in table.state(mid)['menu']['actions'] if g['label'] == 'Soul Hook' for o in g['options']]
     assert ([RIGHT] in targets) is allowed
     if allowed:
@@ -27,8 +27,8 @@ def test_soul_hook_only_offers_printed_types_and_reloads(tmp_path, types, allowe
     assert engine.state.actors[RIGHT].creature_types == types
 
 
-@pytest.mark.parametrize('label,key,good', [('Command the Unquiet', 'TAL_DEATH_COMMAND_THE_UNQUIET', 'undead'),
-                                         ('Soul Funeral', 'TAL_DEATH_SOUL_FUNERAL', 'ghost')])
+@pytest.mark.parametrize('label,key,good', [('Command the Unquiet', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'undead'),
+                                         ('Soul Funeral', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'ghost')])
 @pytest.mark.parametrize('qualifies', [False, True])
 def test_other_printed_type_targets_use_the_same_guard(tmp_path, label, key, good, qualifies):
     combat, table, mid = fight(tmp_path, [key], right_types=(good,) if qualifies else ('beast',))
@@ -39,15 +39,15 @@ def test_other_printed_type_targets_use_the_same_guard(tmp_path, label, key, goo
 
 
 def test_local_ai_never_immobilizes_unknown_or_beast_targets(tmp_path):
-    combat, table, mid = fight(tmp_path, ['TAL_DEATH_SOUL_HOOK'], right_types=('beast',), mode='LOCAL_AUTO', ask=False)
+    combat, table, mid = fight(tmp_path, ['tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook'], right_types=('beast',), mode='LOCAL_AUTO', ask=False)
     result = table.auto_step(mid, table.state(mid)['last_sequence'])
     assert result['status'] == 'COMMITTED'
     engine = reload(combat, tmp_path, mid)
-    assert not any(e.source_definition_id.endswith('TAL_DEATH_SOUL_HOOK') and e.event_type == 'INTENT_ACCEPTED' for e in engine.events)
+    assert not any(e.source_definition_id.endswith('tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook') and e.event_type == 'INTENT_ACCEPTED' for e in engine.events)
 
 
 def test_soul_hook_excludes_an_ordinary_persisted_warhorse(tmp_path):
-    combat, table, mid = fight(tmp_path, ['TAL_DEATH_SOUL_HOOK'], right_rider=True)
+    combat, table, mid = fight(tmp_path, ['tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook'], right_rider=True)
     engine = combat._load_session(mid).engine
     horse = next(a for a in engine.state.actors.values() if a.owner_id == RIGHT and (a.summon or {}).get('mountable'))
     assert not any(horse.entity_id in o['target_ids'] for g in table.state(mid)['menu']['actions']

@@ -1,10 +1,9 @@
-"""Sphere, Path and Foundation resources are generated, placed and tracked (owner 2026-09-26: "we need the
-different resources to be generated and placed on characters, like does yin work?").
+"""Aspect, Path and Foundation resources are generated, placed and tracked.
 
 Combat tracked only Qi, Resonance, Stamina, Martial Focus and each Foundation's pool; Devoured Essence, Edge
 Momentum and the rest were rules text, costs in them were dropped (the ability ran free), and marks typed as
 resources were never placed. tools/type_resources.py names each owner's resources; the builder records them;
-the compiler gives a character a combat resource for each pool of a Sphere/Foundation/Path it has; own-act
+the compiler gives a character a combat resource for each pool of an Aspect/Foundation/Path it has; own-act
 triggers (typed_reactions.on_own_event) run the generators.
 """
 
@@ -22,16 +21,16 @@ ESSENCE = "resource:named.devoured_essence"
 
 
 def _mechanic(key, name, economy, effects, *, trigger=None, cost=None):
-    return {"mechanic_id": key, "name": name, "sphere_id": "tianxia.sphere.daemonic", "kind": "talent",
+    return {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.daemonic", "kind": "talent",
             "activation": {"economy": economy, "trigger": trigger}, "effects": effects, "riders": [],
             "range": {"kind": "feet", "feet": 60}, "area": None, "duration": {"kind": "minutes", "amount": 1}, "cost": cost or []}
 
 
 AUTHORITY = {
-    "sphere_names": {"tianxia.sphere.daemonic": "Daemonic Cultivation"},
+    "aspect_names": {"tianxia.aspect.daemonic": "Daemonic Cultivation"},
     "resources": {
-        "devoured essence": {"name": "Devoured Essence", "kind": "pool", "max": 5, "start": 0, "owners": ["Sphere: Daemonic Cultivation"]},
-        "edge momentum": {"name": "Edge Momentum", "kind": "pool", "max": "pb", "start": 0, "owners": ["Sphere: Blades"]},
+        "devoured essence": {"name": "Devoured Essence", "kind": "pool", "max": 5, "start": 0, "owners": ["Aspect: Daemonic Cultivation"]},
+        "edge momentum": {"name": "Edge Momentum", "kind": "pool", "max": "pb", "start": 0, "owners": ["Aspect: Blades"]},
     },
     "mechanics": {
         # A generator: free, own hit, once per round.
@@ -49,13 +48,13 @@ AUTHORITY = {
 }
 ACTOR = "actor:factory.named_resources"
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": ["HUNGER", "FEAST", "MARK"]},
+    "aspects_and_talents": {"learned_talent_record_ids": ["HUNGER", "FEAST", "MARK"]},
 }
 
 
@@ -119,9 +118,9 @@ def _yin_yang_engine():
 
     authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
     mechanics = authority["mechanics"]
-    base = [key for key in ("TAL_YIN_BASE_SPHERE_ABILITIES", "TAL_YIN_MARKING_A_CREATURE", "TAL_YIN_SPENDING_A_WANING_MARK",
+    base = [key for key in ("TAL_YIN_MARKING_A_CREATURE", "TAL_YIN_SPENDING_A_WANING_MARK",
                             "TAL_YANG_APPLYING_A_RISING_MARK", "TAL_YANG_KINDLED_RESPONSES", "TAL_YANG_OVERKINDLED_RESPONSES") if key in mechanics]
-    sheet = {**SHEET, "spheres_and_talents": {"learned_talent_record_ids": [], "automatic_sphere_component_record_ids": base}}
+    sheet = {**SHEET, "aspects_and_talents": {"learned_talent_record_ids": [], "automatic_aspect_component_record_ids": base}}
     bundle = compile_character(sheet, actor_id=ACTOR)
     engine = Gate2Engine(ROOT, match_seed="YIN-YANG", typed_bundles=(bundle,),
                          roster_setup={"primary_actor_ids": [ACTOR, AN], "team_by_actor": {ACTOR: "team:a", AN: "team:b"}})
@@ -136,7 +135,7 @@ def _use(engine, bundle, name, target):
 
 
 def test_yin_places_waning_marks_and_spends_one_to_diminish_force():
-    """Owner 2026-09-26: "like does yin work?" -- Mark the Waning marks; the marked creature's damage is reduced
+    """Mark the Waning marks; the marked creature's damage is reduced
     by Diminish Force (1d6..4d6 by CL + key modifier), which spends the mark, once per round, no Reaction."""
     from combat.typed_executor import bears_mark
 

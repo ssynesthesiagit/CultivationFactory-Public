@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import pytest
+
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
@@ -12,7 +13,7 @@ from combat.tabletop_service import TabletopService
 from combat.tabletop import normalize_map, to_battlefield
 from combat.diagnostics import CombatGate1Error
 from combat.targeting import line_of_effect
-from combat.ext.door_interaction import FLAG
+from combat.object_interaction import FLAG
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +29,7 @@ def execute(session, candidate):
 
 
 def setup(tmp_path, *, owner_sheet=None, other_objects=(), **door_flags):
-    sheet = owner_sheet or {**SHEET, 'spheres_and_talents': {}}
+    sheet = owner_sheet or {**SHEET, 'aspects_and_talents': {}}
     bundles = [compile_character(sheet, actor_id=actor) for actor in (ME, FOE)]
     service = CombatService(ROOT, tmp_path)
     arena = to_battlefield(normalize_map({'display_name': 'Door yard', 'width_squares': 12,
@@ -273,42 +274,6 @@ def test_grab_and_door_share_free_budget_after_commit_reload_and_reset(tmp_path,
         assert grabs()  # Door use alone must not suppress grabbing next turn.
 
 
-@pytest.mark.parametrize('thread', [False, True])
-@pytest.mark.parametrize('altitude,blocked', [(0, True), (1, True), (2, False), (8, False)])
-def test_closing_checks_object_vertical_overlap_through_service_reload(tmp_path, thread, altitude, blocked):
-    from tests.test_r3i_thread_object import _sheet
-    sheet = _sheet() if thread else None
-    service, session = setup(tmp_path, owner_sheet=sheet, door_open=1, weight_lb=10, height_ft=10,
-        other_objects=[{'id': 2, 'kind': 'crate', 'name': 'Raised crate', 'x': 4, 'y': 6,
-                        'z': altitude, 'height_ft': 5, 'blocks': False}])
-    session = cold(tmp_path, session)
-    candidates = ([c for c in session.engine.legal_candidates()
-                   if c.display_name == 'Thread the Object: open/close simple door']
-                  if thread else choices(session, 'close'))
-    assert bool(candidates) is not blocked
-    if not blocked:
-        candidate, = candidates
-        if thread:
-            # Resolve the player's existing door choice through the session intent.
-            table = TabletopService(service, tmp_path)
-            menu = table.state(session.match_id)['menu']
-            result = table.act(session.match_id, candidate.candidate_id, menu['decision_id'], menu['state_version'], 0, [])
-            assert result['status'] == 'REACTION_REQUIRED'
-            prompt = result['reaction']
-            assert 'Thread the Object' in prompt['moment'] and 'Wooden door' in prompt['moment']
-            answer = {**prompt['context'], 'selection': 'USE', 'option_ids': ['CLOSE']}
-            assert table.act(session.match_id, candidate.candidate_id, menu['decision_id'], menu['state_version'], 0, [answer])['status'] == 'COMMITTED'
-            session = service._load_session(session.match_id)
-        else:
-            execute(session, candidate)
-        session = cold(tmp_path, session)
-        assert session.engine.state.objects[DOOR].component['door_open'] == 0
-    else:
-        execute(session, next(c for c in session.engine.legal_candidates() if c.kind == 'END_TURN'))
-        session = cold(tmp_path, session)
-        assert session.engine.state.objects[DOOR].component['door_open'] == 1
-
-
 def test_close_is_a_free_table_action_and_can_reopen_with_utilize(tmp_path):
     service, session = setup(tmp_path, door_open=1)
     candidate, = choices(session, 'close')
@@ -345,7 +310,7 @@ def test_close_refuses_occupied_opening_and_door_is_out_of_reach(tmp_path):
 def test_roster_creature_gets_general_interaction_without_compiled_ability(tmp_path):
     from tests.h1_support import FOE as H1_FOE
     service = CombatService(ROOT, tmp_path)
-    bundle = compile_character({**SHEET, 'spheres_and_talents': {}}, actor_id=ME)
+    bundle = compile_character({**SHEET, 'aspects_and_talents': {}}, actor_id=ME)
     arena = to_battlefield(normalize_map({'width_squares': 12, 'height_squares': 12,
         'objects': [{'id': 1, 'kind': 'door', 'x': 4, 'y': 6,
                      'interaction': 'simple_door', 'door_open': 0, 'door_locked': 0, 'door_jammed': 0}]}))

@@ -3,7 +3,7 @@
 One implementation, used by two callers:
 
 * ``Gate2Engine._check_victory`` at damage and resolution boundaries;
-* ``combat.ext.life_state.resolve_stable_opponents`` at a turn boundary, so a
+* ``combat.life_state.resolve_stable_opponents`` at a turn boundary, so a
   helpless last opponent ends the fight after end-of-turn effects instead of
   waiting for a saving throw.
 
@@ -68,14 +68,12 @@ def recovers_alone(engine: Any, actor: Any) -> bool:
     """Whether a downed creature itself can come back without another creature's help."""
     if not actor.active or actor.life_state not in ("DYING", "STABLE"):
         return False
-    from . import ext
+    from .life_state import scheduled_recovery
 
-    for answer in ext.run_strict("self_recovery", engine, actor):
-        if type(answer) is not bool:
-            raise ValueError("self_recovery must return bool or None")
-        if answer:
-            return True
-    return False
+    answer = scheduled_recovery(engine, actor)
+    if answer is not None and type(answer) is not bool:
+        raise ValueError("self_recovery must return bool or None")
+    return bool(answer)
 
 
 def decided(engine: Any) -> bool:

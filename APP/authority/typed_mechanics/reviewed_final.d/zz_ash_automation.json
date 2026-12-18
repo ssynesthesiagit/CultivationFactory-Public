@@ -1,108 +1,250 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "ASH_TAL_CINDER_BURST": {
-      "text_sha256": "97f81f7bf6034435599696d4a48d8f774454ed186519a805d94077a8c6678a5e",
-      "reviewed_by": "AUTO75 2026-10-05",
-      "riders": []
-    },
-    "tianxia.talent.ash.heaven_cremating_ashstorm": {
-      "text_sha256": "14fe1e720b3188a196a2045651f72216334bf644bfbd43ae18528a215f1dd00a",
-      "reviewed_by": "AUTO75 2026-10-05",
-      "effects": [
-        {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 12,
-                "count_formula": null,
-                "sides": 10,
-                "bonus": null,
-                "bonus_formula": null
-              },
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [
-                "fire",
-                "necrotic",
-                "psychic"
-              ],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Take 12d10 Fire, Necrotic, or Psychic damage",
-              "origin": "model_v2"
-            },
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "smothered",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_end_of_your_next_turn",
-              "evidence": "and idalya Sfwugkwvl oaoiw the end of hpvh bfye turn",
-              "origin": "AUTO75"
-            }
-          ],
-          "on_success": [
-            {
-              "type": "half_damage",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Successful Save: Take half damage",
-              "origin": "model_v2"
-            },
-            {
-              "type": "reaction_denied",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "tsohoi urge Rkrftodsy gpseu the yorac of agdw kmci turn.",
-              "origin": "model_v2"
-            }
-          ],
-          "origin": "model_v2"
-        },
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 120,
-          "on": "",
-          "duration": "one_minute",
-          "evidence": "The pilf fpnklff Ash Tdipukh for 1 minute.",
-          "origin": "model_v2"
-        }
-      ],
-      "riders": []
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "ASH_TAL_CINDER_BURST": {
+   "text_sha256": "1879cef604f0090e827466f58fd6dcb20eea396d4edad37cb5add3f7768af6b7",
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "fire",
+        "necrotic"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 2,
+        "count_formula": null,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         2,
+         6
+        ],
+        [
+         11,
+         16,
+         4,
+         6
+        ],
+        [
+         17,
+         20,
+         6,
+         6
+        ]
+       ],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:63",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "damage"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:63",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "on_success": [
+      {
+       "origin": "model_v2",
+       "type": "half_damage"
+      }
+     ],
+     "origin": "model_v2",
+     "type": "save"
     }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "1961d2d67e0fb730d967a6549bfbb7c861548a706564321190b53fdf36723ef0": "hostile"
+     }
+    },
+    "shape": "cone",
+    "size_ft": 15
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.ash.heaven_cremating_ashstorm": {
+   "area": {
+    "shape": "cone",
+    "size_ft": 120,
+    "centered_on_self": false,
+    "terrain": [
+     "ash terrain"
+    ]
+   },
+   "text_sha256": "97a32215c77b79663bf996857fd2b108ac7ec5153e1657916f2b5b8374f5b6ff",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "fire",
+        "necrotic",
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "smothered",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
+       "origin": "AUTO75"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 120,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 15,
+   "automation_coverage": "FULL"
   }
+ }
 }

@@ -3,24 +3,33 @@ from types import SimpleNamespace
 
 import pytest
 
-from combat import ext, typed_executor as te
+from combat import typed_executor as te
 
 
 @pytest.fixture(autouse=True)
 def no_stored_rule_rows(monkeypatch):
-    """Read the core combination alone: no stored rule row and no plug-in row answers.
+    """Read the core combination alone: no stored check-mode row answers by default.
 
-    These tests stand in for the fight engine with ``object()`` because they read ``check_modes``'
-    own combination of the creature's declared mode and one condition's named hazard. The seam
-    reads the engine for stored rule rows and dispatches the strict hazard seams
-    (``ability_check_hazard_mode``, ``ability_check_hazards`` and ``check_hazard_mode``), each of
-    which belongs to a real engine and creature, so every one of them answers nothing here and the
-    condition's own ``check_against`` rule is the only hazard source. Stub ``run_strict`` alone:
-    ``run_checkpoint`` dispatches through it.
+    These tests stand in for the fight engine with ``object()`` because they read
+    ``check_modes``' own combination of the creature's declared mode and one
+    condition's named hazard. The seam now reads stored rule rows directly
+    (``condition_rules`` / ``condition_rule_instances``) and calls the Dim Light
+    checks in ``combat.lighting`` directly; the old ``combat.ext`` hook dispatch
+    (``run`` / ``run_strict``) was deleted by HOOKCUT5A/HOOKCUT, so nothing is
+    stubbed on ``ext``. The Dim Light answers in ``check_modes`` return nothing
+    for a non-Perception skill without reading the engine, so ``object()`` is
+    safe here. The creature doubles therefore carry the ``entity_id`` /
+    ``team_id`` a real ``ActorState`` always has: the vessel seam in
+    ``check_modes`` reads those before looking up vessel rows, and the row
+    lookup reads no attributes the placeholder engine lacks, so it finds no
+    rows and stays inert. Stubbing the stored rows to nothing leaves the
+    condition's own ``check_against`` rule as the only hazard source. A test
+    that needs a creature check-mode contribution stubs
+    ``condition_rule_instances`` with that row: the live typed data path
+    ``check_modes`` reads when an engine is supplied.
     """
     monkeypatch.setattr(te, "condition_rules", lambda _, *, engine=None: [])
     monkeypatch.setattr(te, "condition_rule_instances", lambda _, *, engine=None: [])
-    monkeypatch.setattr(ext, "run_strict", lambda *args, **kwargs: [])
 
 
 @pytest.mark.parametrize("creature_mode,hazard_mode,expected", [
@@ -30,18 +39,21 @@ def no_stored_rule_rows(monkeypatch):
 ])
 def test_creature_and_hazard_sources_combine_before_cancellation(
         monkeypatch, creature_mode, hazard_mode, expected):
-    actor = SimpleNamespace(conditions={"buff": SimpleNamespace(
-        condition_id=te.CONDITION_PREFIX + "check_against",
-        data={"rule": {"check_against": {"abilities": ["STR"],
-              "against": ["grappled"], "mode": hazard_mode}}})})
-    engine, opponent = object(), object()
+    actor = SimpleNamespace(entity_id="actor", team_id="team:actor",
+        conditions={"buff": SimpleNamespace(
+            condition_id=te.CONDITION_PREFIX + "check_against",
+            data={"rule": {"check_against": {"abilities": ["STR"],
+                  "against": ["grappled"], "mode": hazard_mode}}})})
+    engine = object()
+    opponent = SimpleNamespace(entity_id="opponent", team_id="team:opponent")
 
-    def contribution(name, actual_engine, subject, ability, skill, against):
-        assert (name, actual_engine, subject, ability, skill, against) == (
-            "ability_check_mode", engine, actor, "STR", "Athletics", opponent)
-        return [creature_mode]
+    def creature_rows(actual_actor, *, engine=None, _expected=engine):
+        assert actual_actor is actor and engine is _expected
+        # Both keys: check_modes reads a check_mode row by ability or by skill.
+        return [(None, {"check_mode": {"STR": creature_mode,
+                                        "Athletics": creature_mode}})]
 
-    monkeypatch.setattr(ext, "run", contribution)
+    monkeypatch.setattr(te, "condition_rule_instances", creature_rows)
     kwargs = {"engine": engine, "against_creature": opponent, "hazards": ("grappled",)}
     assert te.check_modes(actor, "STR", "Athletics", **kwargs) == {creature_mode, hazard_mode}
     assert te.check_mode(actor, "STR", "Athletics", **kwargs) == expected
@@ -55,16 +67,12 @@ def test_creature_and_hazard_sources_combine_before_cancellation(
     ("suppressed.check_against", ("grappled",), "STR", "NORMAL"),
 ])
 def test_hazards_are_explicit_and_suppressed_scopes_are_inert(
-        monkeypatch, condition_name, hazards, ability, expected):
+        condition_name, hazards, ability, expected):
     actor = SimpleNamespace(conditions={"buff": SimpleNamespace(
         condition_id=te.CONDITION_PREFIX + condition_name,
         data={"rule": {"check_against": {"abilities": ["STR"],
               "against": ["grappled"], "mode": "ADVANTAGE"}}})})
 
-    def unexpected_hook(*args):
-        pytest.fail("Creature hooks require both engine and opposing creature")
-
-    monkeypatch.setattr(ext, "run", unexpected_hook)
     assert te.check_mode(actor, ability, hazards=hazards) == expected
     assert te.check_mode(actor, ability, engine=object(), hazards=hazards) == expected
     assert te.check_mode(actor, ability, against_creature=object(), hazards=hazards) == expected

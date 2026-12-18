@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from combat.ext.weapon_actions import weapon_attacks
+from combat.factory_compiler import weapon_attacks
 from combat.gate2_runtime_models import EconomyKind
 
 
@@ -74,12 +74,12 @@ def test_shared_query_preserves_input_order_and_accepts_serialized_economy():
 
 @pytest.mark.parametrize('suffix', ['#thrown', '#offhand', '#disarm', '#method_push'])
 def test_weapon_identity_keeps_delivery_variants_together(suffix):
-    from combat.ext.weapon_actions import strike_identity
+    from combat.factory_compiler import strike_identity
     assert strike_identity(action('action:test.sword' + suffix)) == 'action:test.sword'
     assert strike_identity(action('action:test.other' + suffix)) != 'action:test.sword'
 
 
 @pytest.mark.parametrize('field', ['option_of', 'variant_of'])
 def test_weapon_identity_follows_explicit_compiler_parent(field):
-    from combat.ext.weapon_actions import strike_identity
+    from combat.factory_compiler import strike_identity
     assert strike_identity(action('action:test.modified', typed={field: 'action:test.natural.claw#disarm'})) == 'action:test.natural.claw'

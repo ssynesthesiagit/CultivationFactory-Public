@@ -1,9 +1,9 @@
 """A damage row whose printed text names a damage type commits that type (hunt 84 finding 1, MMX70).
 
-"Unmake the Answer" and "Last Inch Control" took *Ruin self-damage* and the table committed it as UNTYPED:
+"Last Inch Control" took *Ruin self-damage* and the table committed it as UNTYPED:
 ``typed_executor._damage_roll`` reads an empty ``damage_types`` as "no type", so the committed packet had no type
 for resistances, immunities or type-triggered riders to see. The same rows in "Ruin Wave" and "Severing Wave" left
-*target* damage UNTYPED even though the Unmaking sphere's own rule is that Ruin damage lands as Force.
+*target* damage UNTYPED even though the Unmaking aspect's own rule is that Ruin damage lands as Force.
 
 The rows are read from the generated authority the table actually ships (built from
 ``authority/typed_mechanics/reviewed_final.d``), and are run through the real engine's typed executor and damage
@@ -52,11 +52,11 @@ OPEN_ROWS = {
         "lost Void's choice of Force, Necrotic or Psychic",
 }
 
-# The Unmaking rows this finding is about: self-damage is the sphere's own "RUIN" type, and Ruin damage dealt to
+# The Unmaking rows this finding is about: self-damage is the aspect's own "RUIN" type, and Ruin damage dealt to
 # another creature lands as Force (combat/unmaking.py: "Ruin damage is Force here ... Self-damage from Unmaking is
 # its own type (\"RUIN\"), which nothing resists").
-SELF_DAMAGE_ROWS = ("TAL_UNMAKING_UNMAKE_THE_ANSWER", "TAL_UNMAKING_LAST_INCH_CONTROL")
-FORCE_ROWS = ("TAL_UNMAKING_RUIN_WAVE", "TAL_UNMAKING_THIRD_RUIN_FORM_SEVERING_WAVE")
+SELF_DAMAGE_ROWS = ("tianxia.talent.unmaking.last_inch_control_black_vein_1_turn",)
+FORCE_ROWS = ("tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave", "tianxia.talent.unmaking.third_fourth_ruin_forms#third_ruin_form_severing_wave")
 
 
 def _mechanics():
@@ -149,12 +149,29 @@ def test_unmaking_self_damage_commits_as_ruin(ability_id):
     engine, actor, action = _engine_with(ability_id)
     typed = _typed(ability_id)
     # "Last Inch Control" is a save the caster makes about itself, so the caster is the save's subject.
-    typed_executor.run_effects(typed_executor.Context(engine, actor, action, None, typed, [actor], actor),
+    # Its printed success branch pays PB Ruin self-damage instead of gaining Strain (the failure branch gains the
+    # Strain and deals nothing), so force the success here: an unbeatable DC the other way round.
+    target = actor
+    if ability_id == "tianxia.talent.unmaking.last_inch_control_black_vein_1_turn":
+        typed = {**typed, "numbers": {**typed["numbers"], "save_dc": -99}}
+    typed_executor.run_effects(typed_executor.Context(engine, actor, action, None, typed, [target], target),
                                typed["effects"])
     committed = [e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and actor.entity_id in (e.target_ids or ())]
     assert committed, f"{ability_id} committed no self-damage"
     assert [str(e.payload.get("damage_type")) for e in committed] == ["RUIN"] * len(committed)
     assert all(int(e.payload.get("hp_damage") or 0) > 0 for e in committed)
+
+
+def test_last_inch_control_failure_branch_deals_no_self_damage():
+    """Last Inch Control (Bible 75_unmaking.md:63): the PB Ruin self-damage is paid on a successful Con
+    save only; the failure branch gains the Strain and deals nothing. ``_typed`` carries save_dc 99, so
+    the caster's save fails here."""
+    engine, actor, action = _engine_with("tianxia.talent.unmaking.last_inch_control_black_vein_1_turn")
+    typed = _typed("tianxia.talent.unmaking.last_inch_control_black_vein_1_turn")
+    typed_executor.run_effects(typed_executor.Context(engine, actor, action, None, typed, [actor], actor),
+                               typed["effects"])
+    committed = [e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and actor.entity_id in (e.target_ids or ())]
+    assert not committed, "Last Inch Control dealt self-damage on its failed save"
 
 
 @pytest.mark.parametrize("ability_id", FORCE_ROWS)
@@ -182,12 +199,12 @@ def test_ruin_damage_type_survives_a_table_commit_and_reload(tmp_path):
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
 
-    ability_id = "TAL_UNMAKING_RUIN_WAVE"
+    ability_id = "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave"
     bundles = []
     for actor_id in (ME, OPP):
         sheet = {**SHEET, "equipment": [{"starting_kit": KIT}],
                  "identity": {**SHEET.get("identity", {}), "display_name": f"Fighter {actor_id[-2:]}"},
-                 "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.unmaking"],
+                 "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.unmaking"],
                                          "learned_talent_record_ids": [ability_id]}}
         bundles.append(compile_character(sheet, actor_id=actor_id))
 
@@ -268,7 +285,7 @@ def _engine_with(ability_id):
     from combat.gate2_runtime_content import AN
 
     sheet = {**SHEET, "equipment": [{"starting_kit": KIT}],
-             "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.unmaking"],
+             "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.unmaking"],
                                      "learned_talent_record_ids": [ability_id]}}
     from combat.factory_compiler import compile_character
 

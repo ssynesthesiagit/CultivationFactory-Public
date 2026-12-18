@@ -17,7 +17,7 @@ def printed_insight_rules():
     return json.loads((Path(__file__).resolve().parents[1] / "authority/typed_mechanics/rules_text.json").read_text())
 
 
-def sphere_attack_abilities(sphere_ids):
+def aspect_attack_abilities(aspect_ids):
     """Explicit actor attack/DC formulas in owned base Aspect rules.
 
     Shared by automatic menu ranking and the portable audit. Target saving
@@ -25,9 +25,12 @@ def sphere_attack_abilities(sphere_ids):
     formulas count; unknown or Path-key formulas keep the Path fallback.
     """
     names = {"Strength": "STR", "Dexterity": "DEX", "Constitution": "CON",
-             "Intelligence": "INT", "Wisdom": "WIS", "Charisma": "CHA"}
-    prefixes = {sphere.split(".")[-1].upper() + "_BASE_" for sphere in sphere_ids
-                if sphere.startswith("tianxia.sphere.")}
+             "Intelligence": "INT", "Wisdom": "WIS", "Charisma": "CHA",
+             "STR": "STR", "DEX": "DEX", "CON": "CON",
+             "INT": "INT", "WIS": "WIS", "CHA": "CHA"}
+    ability_modifier = re.compile(r"\b(" + "|".join(names) + r") (?:modifier|mod)\b")
+    prefixes = {aspect.split(".")[-1].upper() + "_BASE_" for aspect in aspect_ids
+                if aspect.startswith("tianxia.aspect.")}
     if not prefixes:
         return set()
     result = set()
@@ -39,8 +42,7 @@ def sphere_attack_abilities(sphere_ids):
                 continue
             for line in paragraph.splitlines():
                 if "+" in line:
-                    result.update(names[name] for name in re.findall(
-                        r"\b(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) modifier\b", line))
+                    result.update(names[name] for name in ability_modifier.findall(line))
     return result
 
 
@@ -59,8 +61,8 @@ def _printed_skill_grants():
     result = []
     for record, (heading, skill) in grants.items():
         mechanic = mechanics.get(record, {})
-        if mechanic.get("kind") == "base_ability" and mechanic.get("sphere_id"):
-            result.append((mechanic["sphere_id"], 0, skill))
+        if mechanic.get("kind") == "base_ability" and mechanic.get("aspect_id"):
+            result.append((mechanic["aspect_id"], 0, skill))
         elif mechanic.get("kind") == "subpath_feature" and mechanic.get("subpath_id"):
             level = re.match(r"^#+\s+CL\s*(\d+)\b", heading)
             if level:
@@ -68,12 +70,12 @@ def _printed_skill_grants():
     return tuple(result)
 
 
-def granted_skill_proficiencies(sphere_ids, subpath_levels):
+def granted_skill_proficiencies(aspect_ids, subpath_levels):
     """Printed grants from known Aspects and earned Subpath features, not skill mentions."""
-    if not sphere_ids and not any(subpath_levels.values()):
+    if not aspect_ids and not any(subpath_levels.values()):
         return set()
     return {skill for owner, level, skill in _printed_skill_grants()
-            if (owner in sphere_ids if level == 0 else subpath_levels.get(owner, 0) >= level)}
+            if (owner in aspect_ids if level == 0 else subpath_levels.get(owner, 0) >= level)}
 
 
 AUTOMATIC_INSIGHT_ADVICE = (
@@ -101,7 +103,7 @@ POINT_BUY_STEP_ADVICE = (
 
 
 MECHANICAL_BUILD_STEPS = frozenset({"point_buy_preset", "point_buy_assignment", "background_ability",
-                                  "asi_or_insight", "asi_milestone", "insight_occurrence"})
+                                  "asi_or_insight", "asi_milestone", "insight_occurrence", "path_key_ability"})
 
 
 def recommended_build_option(menu, *, model_choice=False):
@@ -134,6 +136,7 @@ def build_choice_reason(menu, option, detail=None):
         "asi_or_insight": "Take a useful Insight when its +1 matches the increase's modifier gain; otherwise focus the normal increase.",
         "asi_milestone": "Concentrate on the attack/save ability until its cap, then support other used abilities.",
         "insight_occurrence": "Take the Insight whose benefit the build uses and put its +1 on the next ability to raise.",
+        "path_key_ability": "Choose the Path's permanent key ability; the first option is the recommendation.",
     }
     return reasons.get(menu.step_kind, "Select a legal build option.") + " " + (detail or option.cue)
 
@@ -147,7 +150,7 @@ PATH_RESOURCES = {
     "tianxia.path.spirit_awakening": "Resonance",
 }
 # Every owned Aspect talent is activated with Cultivation Points.
-SPHERE_RESOURCE_PATTERN = r"\bCP\b|Cultivation Points?"
+ASPECT_RESOURCE_PATTERN = r"\bCP\b|Cultivation Points?"
 # Paragraphs about downtime, travel, training, pills, spirit stones or hours-long
 # procedures are not combat or resource use. A benefit is downtime-only when
 # no other paragraph shows use; mixed benefits keep their combat/resource use.
@@ -162,12 +165,12 @@ COMBAT_USE_WORDS = {"attack roll": "attack rolls", "saving throw": "saving throw
                     "ac": "Armor Class", "damage": "damage", "hit points": "Hit Points", "temporary hp": "temporary Hit Points",
                     "initiative": "initiative", "reaction": "Reactions", "bonus action": "Bonus Actions",
                     "resistance": "resistance"}
-_SYNERGY_KINDS = {"sphere", "talent", "subpath", "tradition"}
+_SYNERGY_KINDS = {"aspect", "talent", "subpath", "tradition"}
 _REALM_WORDS = ("mortal", "foundation", "core formation", "nascent soul", "realm")
 
 
 def _words(value):
-    return " ".join(re.sub(r"^tianxia\.(?:sphere|path|subpath|tradition|talent)\.|[._\-]+|\bsphere\b", " ",
+    return " ".join(re.sub(r"^tianxia\.(?:aspect|path|subpath|tradition|talent)\.|[._\-]+|\baspect\b", " ",
                            str(value).lower()).split())
 
 
@@ -188,11 +191,15 @@ def unverified_prerequisites(row, present_ids):
     match = re.search(r"\*\*Prerequisites?:\*\*\s*([^\n]*)", _printed_text(row))
     if not match:
         return []
+    # The Bible prints prerequisite, Ability Bonus and Repeatable as one
+    # middle-dot separated header line; the prerequisite clause ends at the
+    # next printed field (the cat3 compiler splits the same way).
+    prerequisite_text = re.split(r"\s+[\u00b7|]\s+", match.group(1), maxsplit=1)[0]
     known = [_words(relation.get("target_id")) for relation in row.get("prerequisites") or []
              if isinstance(relation, dict) and relation.get("target_id")]
     known += [_words(value) for value in present_ids]
     missing = []
-    for clause in re.split(r",|;|\band\b", match.group(1).rstrip(". ")):
+    for clause in re.split(r",|;|\band\b", prerequisite_text.rstrip(". ")):
         clause = _words(re.sub(r"\bCL\s*\d+\+?", "", clause, flags=re.I))
         if not clause or any(word in clause for word in _REALM_WORDS):
             continue
@@ -214,7 +221,7 @@ def insight_use(row, present_ids, names=None):
     present = set(present_ids)
     authority = row.get("stage2_authority") or {}
     relations = list(row.get("prerequisites") or []) + list(row.get("parent_relationships") or [])
-    synergy = set(authority.get("owning_canonical_sphere_ids") or [])
+    synergy = set(authority.get("owning_canonical_aspect_ids") or [])
     paths = set()
     for relation in relations:
         if isinstance(relation, dict) and isinstance(relation.get("target_id"), str):
@@ -257,8 +264,8 @@ def _active_use(text, present):
     for path, resource in PATH_RESOURCES.items():
         if path in present and re.search(r"\b" + resource + r"\b", text, re.I):
             return INSIGHT_USE_TIERS["resource"], f"uses your {resource}"
-    owns_sphere = any(value.startswith("tianxia.sphere.") for value in present)
-    if owns_sphere and re.search(SPHERE_RESOURCE_PATTERN, text):
+    owns_aspect = any(value.startswith("tianxia.aspect.") for value in present)
+    if owns_aspect and re.search(ASPECT_RESOURCE_PATTERN, text):
         return INSIGHT_USE_TIERS["resource"], "spends or restores Cultivation Points for your Aspect talents"
     found = [label for word, label in COMBAT_USE_WORDS.items()
              if re.search(r"\b" + re.escape(word) + r"s?\b", text, re.I)]

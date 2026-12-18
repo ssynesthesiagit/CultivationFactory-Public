@@ -1,0 +1,100 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.seven_star_sword_heart_v0_2B.perfected_seven_star_sword_court": {
+   "text_sha256": "46450a6ed4bb056c31b7bc5dc64c1afa7dc80ec7cbb88624b94b398cdc10f7b3",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "text:your cultivation level + your path key ability modifier",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1805",
+     "origin": "reviewed"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "damage_types": [],
+     "duration": "one_minute",
+     "deferred": true,
+     "once_per_turn": true,
+     "on_hit_bonus": {
+      "trigger": "hit",
+      "limit": "once_per_turn",
+      "bound": false,
+      "named": false,
+      "clause": " on your Marked Star with a qualifying attack or Foundation-aligned technique",
+      "attach_to_attack": true
+     },
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1805",
+     "origin": "reviewed"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "formula": "none",
+     "duration": "one_minute",
+     "on": "saving throws and checks against fear, charm, illusion, decoy pressure, and false-target effects created by your Marked Star",
+     "roll_target": {
+      "kind": "save",
+      "abilities": [],
+      "against": [
+       "charmed",
+       "frightened"
+      ],
+      "next": false
+     },
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1805",
+     "origin": "reviewed"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "formula": "none",
+     "duration": "one_minute",
+     "on": "saving throws and checks against fear, charm, illusion, decoy pressure, and false-target effects created by your Marked Star",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "ALL"
+      ],
+      "against": [
+       "charmed",
+       "frightened"
+      ],
+      "next": false
+     },
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1805",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per long rest as a Bonus Action, you establish a Seven-Star Sword Court for 1 minute."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "one_minute"
+   },
+   "target": {
+    "text": "Self and your Marked Star"
+   }
+  }
+ }
+}

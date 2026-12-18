@@ -1,0 +1,71 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.master-calligrapher": {
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_effect"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "text_sha256": "06f4701cc37929f7ab5cc3ca7decf6f401cf0db8775e87cc81902700975d29cd",
+   "effects": [
+    {
+     "type": "state",
+     "name": "ink_master",
+     "deferred": true,
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1646"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.brush-armed-guard": {
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_effect"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "text_sha256": "4fb4ae8f3b34b7e2e9b30915fe9b58531ea9cdf1b97826aed385bd423c2dafef",
+   "effects": [
+    {
+     "type": "state",
+     "name": "ink_guard",
+     "deferred": true,
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1632"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -26,9 +26,7 @@ _ENTRY = re.compile(
     r"^### (?P<name>[^\n]+)\n(?P<meta>\*\*Grade:\*\* [^\n]+)\n"
     r"(?P<body>.*?)(?=^#{1,3} |^---$|\Z)", re.M | re.S,
 )
-# The pinned chapter prints the affinity list as "*Aspects: ...*" (older
-# sources said "*Spheres: ...*"); both name the same catalog field.
-_FIELD = re.compile(r"\*\*([A-Za-z ]+):\*\* (.+)|\*(?:Aspects|Spheres): (.+)\*")
+_FIELD = re.compile(r"\*\*([A-Za-z ]+):\*\* (.+)|\*(?:Aspects): (.+)\*")
 _ENHANCEMENT = re.compile(
     r"\*\*\+(\d+) enhancement bonus to (Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\*\*",
     re.I,
@@ -45,8 +43,8 @@ def _entries(raw: bytes):
             field = _FIELD.fullmatch(part)
             if field is None:
                 raise SystemExit(f"unreadable metadata for {match['name']}: {part!r}")
-            key, value, spheres = field.groups()
-            fields[key or "Spheres"] = value or spheres
+            key, value, aspects = field.groups()
+            fields[key or "Aspects"] = value or aspects
         yield match["name"], fields, match["body"].strip(), {
             "line_start": start, "line_end": start + section.count("\n"),
             "section_sha256": sha256_bytes(section.encode("utf-8")),
@@ -122,7 +120,7 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
                    identity: f"tianxia.treasure.{kind}.{next_number:03d}.{slug(name)}"}
             next_number += 1
         row = {**old, **parse_fields(name, fields, body), "name": name, "grade": fields["Grade"], "text": body,
-               "sphere_influences": [sphere.strip() for sphere in fields["Spheres"].split(",")],
+               "aspect_influences": [aspect.strip() for aspect in fields["Aspects"].split(",")],
                "source": source}
         if name in by_name:
             changed = [key for key in guarded_fields if old[key] != row[key]]

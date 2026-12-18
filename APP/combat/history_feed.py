@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import Any, Iterable
 from .history_text import reaction_words, duration_clause, expiry_text, history_name, modifier_text, passive_text, rider_text
 from .condition_names import condition_label
-from .ext.item_lifecycle import DESTROYED
-from .ext.retained_updates import is_retained_update
+from .item_uses import DESTROYED
+from .state_events import is_retained_update
 from .feed_brief import brief
 from .unmaking import NO_REACTIONS_AGAINST
 
@@ -12,11 +12,12 @@ from .unmaking import NO_REACTIONS_AGAINST
 def concealed_condition_instances(state: dict[str, Any] | None) -> set[str]:
     """Condition instance ids hidden from the viewer-facing prose feed.
 
-    Uses the same ``presentation_hidden_conditions`` hook as the condition list
-    (gate5_service.presentation), so a concealed row is absent from both.
-    Display only: the rules state is not changed.
+    Uses the same private-declaration and private-information readers as the
+    condition list (gate5_service.presentation), so a concealed row is absent
+    from both. Display only: the rules state is not changed.
     """
-    from .ext import run as run_hooks
+    from .fact_consent_admission import private_declarations
+    from .observer_information import private_information
     from .gate2_runtime_models import ActorState
 
     hidden: set[str] = set()
@@ -26,7 +27,8 @@ def concealed_condition_instances(state: dict[str, Any] | None) -> set[str]:
         actor_state = {key: value for key, value in (actor or {}).items() if key in ActorState.model_fields}
         if not actor_state:
             continue
-        for answer in run_hooks("presentation_hidden_conditions", None, ActorState.model_validate(actor_state)):
+        actor_row = ActorState.model_validate(actor_state)
+        for answer in (private_declarations(None, actor_row), private_information(None, actor_row)):
             hidden.update(str(instance_id) for instance_id in (answer or ()))
     return hidden
 
@@ -406,15 +408,17 @@ def format_history_feed(
     dead_entities = {state.get("entity_id"): {row.get("condition_id")
                      for row in (state.get("conditions") or {}).values() if row.get("condition_id") in death_markers}
                      for state in states}
+    from .concentration import deadline_history
+    from .table_facts import owner_source_history
     for event in events:
         payload = event.get("payload") or {}
-        from . import ext
 
-        # Pure plug-in adapters supply display metadata for older saved records.
+        # Pure engine adapters supply display metadata for older saved records.
         # Persisted metadata wins; neither path recalculates fight outcomes.
         adapted = {}
-        for metadata in ext.query("history_event_metadata", event, events):
-            adapted.update(metadata)
+        for metadata in (deadline_history(event, events), owner_source_history(event, events)):
+            if metadata is not None:
+                adapted.update(metadata)
         payload = {**adapted, **payload}
         if payload.get("history_hidden"):
             continue
@@ -645,7 +649,7 @@ def format_history_feed(
                 # unable to tell when a labelled condition ends or who put it there (MMX118f1 review #1).
                 # A label is the condition's pill: often what it does ("Its next attack roll deals 8 less
                 # damage"). A producer that also records the condition's ``name`` (combat/ext/oni_blood.py,
-                # next_attack_damage.py) is named by it, and its label follows as what it does.
+                # gate4_engine.py's next-attack damage) is named by it, and its label follows as what it does.
                 condition_name = str(data.get("name") or data["label"])
                 effect = f" {str(data['label']).rstrip('.')}." if condition_name != data["label"] else ""
                 summary = (f"{actor} applied the {condition_name} condition to "
@@ -957,3 +961,11 @@ def format_history_feed(
             "raw": event,
         })
     return rows
+
+
+def note(engine: Any, source: str, actor: Any, text: str, targets: Any = (), **payload: Any) -> None:
+    """One plain log line for the table's history (sys-resources-states 2026-09-29): a PASSIVE_TRIGGERED event whose
+    payload carries the sentence, which combat/history_feed.py shows as it is. The reducer treats the event as
+    non-mutating, so it is safe in a saved fight."""
+    engine._append_event("PASSIVE_TRIGGERED", source, actor_id=getattr(actor, "entity_id", actor),
+                         target_ids=tuple(getattr(target, "entity_id", target) for target in targets), payload={"log": text, **payload})

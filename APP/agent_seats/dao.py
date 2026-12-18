@@ -21,7 +21,7 @@ def dao_view(policy, source_root, profile=None):
         result["name"] = " / ".join(layer["name"] for layer in profile["layers"][:2])
         result["tenets"] = [layer["dao_trail"] for layer in profile["layers"]]
         result["temperament"] = {
-            "spheres": [layer["name"] for layer in profile["layers"]],
+            "aspects": [layer["name"] for layer in profile["layers"]],
             "verbs": profile["dao_verbs"],
             "fighting": ", ".join(profile["dao_verbs"]),
             **{kind: profile["posture"][kind]["meaning"]
@@ -30,8 +30,8 @@ def dao_view(policy, source_root, profile=None):
         # Older installed portable actors can have an Aspect-derived policy
         # without an accessible owner sheet. Its existing role names the Dao;
         # its posture label identifies the same authority's plain meaning.
-        if policy.source_doctrine_id == "tianxia.sphere_dao.R1":
-            from factory_authoring.sphere_dao import authority
+        if policy.source_doctrine_id == "tianxia.aspect_dao.R1":
+            from factory_authoring.aspect_dao import authority
             result["name"] = next((r.removeprefix("Dao: ") for r in policy.role
                                    if r.startswith("Dao: ")), "Unnamed Dao")
             default = (policy.posture_labels or {}).get("default")

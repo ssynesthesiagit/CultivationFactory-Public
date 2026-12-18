@@ -1,0 +1,466 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_UNMAKING_BLACK_TRACE": {
+   "text_sha256": "b7fb988b0de91756287e108df0e4fec50f4435f44642277c95f6eb8c459c0d91",
+   "effects": [],
+   "options": [
+    {
+     "label": "Fray",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        },
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    },
+    {
+     "label": "Sting",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        },
+        {
+         "type": "deny_reactions_against",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    },
+    {
+     "label": "Mark",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        },
+        {
+         "type": "mark",
+         "mark": "Black Trace Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    },
+    {
+     "label": "Fray, Unbound Trace",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           10
+          ],
+          [
+           5,
+           9,
+           4,
+           10
+          ],
+          [
+           10,
+           14,
+           6,
+           10
+          ],
+          [
+           15,
+           20,
+           8,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        },
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    },
+    {
+     "label": "Sting, Unbound Trace",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           10
+          ],
+          [
+           5,
+           9,
+           4,
+           10
+          ],
+          [
+           10,
+           14,
+           6,
+           10
+          ],
+          [
+           15,
+           20,
+           8,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        },
+        {
+         "type": "deny_reactions_against",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    },
+    {
+     "label": "Mark, Unbound Trace",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           10
+          ],
+          [
+           5,
+           9,
+           4,
+           10
+          ],
+          [
+           10,
+           14,
+           6,
+           10
+          ],
+          [
+           15,
+           20,
+           8,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        },
+        {
+         "type": "mark",
+         "mark": "Black Trace Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    },
+    {
+     "label": "Crack",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 10
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ],
+         "bonus_if_kind": {
+          "kinds": [
+           "construct"
+          ],
+          "formula": "pb"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature or object you can see"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

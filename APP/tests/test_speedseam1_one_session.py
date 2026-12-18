@@ -7,7 +7,7 @@ import pytest
 from combat import placement_menu, tabletop_service
 from combat.choice_presentation import option_cell
 from combat.diagnostics import CombatGate1Error
-from combat.ext import needle
+from combat import needle
 from combat.gate2_runtime_models import Position
 from combat.gate3_storage import LocalMatchWriterLock
 from combat.gate4_engine import Gate4ControllerEngine
@@ -64,7 +64,7 @@ class TraceCounter(_Counter):
 
 def test_area_picker_answer_then_commit_does_not_rechoose(tmp_path, monkeypatch):
     monkeypatch.setenv('CF_EMBED_MENU', '0')
-    combat, table, mid = fixture(tmp_path, ['TAL_AIR_COURT_OF_THE_FOUR_WINDS'])
+    combat, table, mid = fixture(tmp_path, ['tianxia.talent.air.court_of_the_four_winds_air_domain'])
     menu = table.state(mid)['menu']
     root = next(c for c in combat._legal_candidates(table.fights.session(mid))
                 if c.metadata.get('placement_picker') and 'Gather Current: Press' in c.display_name)
@@ -92,21 +92,28 @@ def test_area_picker_answer_then_commit_does_not_rechoose(tmp_path, monkeypatch)
     # The picker has already paused. Count the continuation, its preview and commit.
     result = table.act(mid, root.candidate_id, menu['decision_id'], menu['state_version'], 0, [answer])
     assert result['status'] == 'COMMITTED'
-    assert len(counts.slow_sites) == 1, counts.counts()
+    # The supplied square is bound into the intent before the commit play, so
+    # the picker search does not run again at all; exact placement revalidates
+    # the one cell.
+    assert len(counts.slow_sites) == 0, counts.counts()
     assert len(counts.load_sites) <= 1, counts.counts()
     assert len(counts.build_sites) <= 2, counts.counts()
-    assert selected_cells == [option]
+    # The square is already bound into the intent, so the continuation does
+    # not ask the picker again; the supplied option is the chosen square.
+    assert selected_cells == []
     session = table.fights.session(mid)
     journal, _ = session.store.scan_journal()
     commit = next(row for row in reversed(journal) if row['record_type'] == 'COMMIT')
-    selected_position = Position.model_validate(option_cell(selected_cells[0]))
+    prepare = next(row for row in reversed(journal) if row['record_type'] == 'PREPARE')
+    selected_position = Position.model_validate(option_cell(option))
     assert Position.model_validate(commit['intent']['placement_destination']) == selected_position
+    assert Position.model_validate(prepare['intent']['placement_destination']) == selected_position
     assert any(z.center == selected_position for z in session.engine.state.zones.values())
 
 
 def test_reaction_menu_discovery_uses_the_already_chosen_square(tmp_path, monkeypatch):
     monkeypatch.setenv('CF_EMBED_MENU', '0')
-    combat, table, mid = fixture(tmp_path, ['TAL_AIR_COURT_OF_THE_FOUR_WINDS'])
+    combat, table, mid = fixture(tmp_path, ['tianxia.talent.air.court_of_the_four_winds_air_domain'])
     menu = table.state(mid)['menu']
     root = next(c for c in combat._legal_candidates(table.fights.session(mid))
                 if c.metadata.get('placement_picker') and 'Gather Current: Press' in c.display_name)
@@ -131,7 +138,9 @@ def test_reaction_menu_discovery_uses_the_already_chosen_square(tmp_path, monkey
     assert second['status'] == 'REACTION_REQUIRED'
     assert second['reaction']['context']['reaction_source_id'] == later_choice
     assert visited == [selection, selection], 'The real preview and menu discovery must use the same aim.'
-    assert len(counts.slow_sites) == 1, counts.counts()
+    # As above: the supplied square rides in the intent, so neither the commit
+    # play nor the discovery replay runs the picker search.
+    assert len(counts.slow_sites) == 0, counts.counts()
 
 
 def test_local_run_uses_one_load_for_several_steps(tmp_path, monkeypatch):
@@ -193,7 +202,7 @@ def test_local_run_clears_running_flag_when_execution_fails(tmp_path, monkeypatc
         assert combat._read_metadata(mid)['local_auto_running'] is False
 
 
-def test_readers_load_isolated_sessions_without_changing_warm_session(tmp_path, monkeypatch):
+def test_readers_reuse_the_warm_session_without_changing_it(tmp_path, monkeypatch):
     monkeypatch.setenv('CF_EMBED_MENU', '0')
     combat, table, mid = fixture(tmp_path, [], ask=False)
     table.prewarm_menus = False
@@ -202,7 +211,6 @@ def test_readers_load_isolated_sessions_without_changing_warm_session(tmp_path, 
     before = session.engine.state.model_dump(mode='json')
     grid = session.engine.grid
     geometry = (set(grid.blocked), set(grid.opaque), set(grid.cover), dict(grid.base_movement_cost))
-    containers = (grid.blocked, grid.opaque, grid.cover, grid.base_movement_cost)
     counts = TraceCounter(monkeypatch).watch(combat)
     source = menu['actions'][0]['source_definition_id']
     move = next(m for m in menu['moves'] if m['movement_mode'] == 'walk')
@@ -215,19 +223,25 @@ def test_readers_load_isolated_sessions_without_changing_warm_session(tmp_path, 
         ('summary', lambda: table.summary(mid)),
         ('state with menu', lambda: table.state(mid, fog=True)),
     ]
+    # Every reader reuses the warm session (no disk load) and leaves its
+    # state and grid contents unchanged. Container identity is not kept:
+    # preview_destination's sync_walls rebuilds equal wall containers on the
+    # engine it now shares (zones.sync_walls), which is content, not change.
     for name, call in calls:
         counts.reset()
         call()
-        assert len(counts.load_sites) == 1, f'{name}: {counts.counts()}'
+        assert len(counts.load_sites) == 0, f'{name}: {counts.counts()}'
+        assert table.fights.session(mid) is session, name
         assert session.engine.state.model_dump(mode='json') == before, name
         assert (grid.blocked, grid.opaque, grid.cover, grid.base_movement_cost) == geometry, name
-        assert all(a is b for a, b in zip(containers, (grid.blocked, grid.opaque, grid.cover, grid.base_movement_cost))), name
 
-    # Exercise the worker synchronously; no background test jobs.
+    # Exercise the worker synchronously; no background test jobs. It too
+    # reuses the warm session instead of loading the fight again.
     counts.reset()
     table._warm_requests[mid] = menu['state_version']
     table._warm_menus()
-    assert len(counts.load_sites) == 1, f'warm_menus: {counts.counts()}'
+    assert len(counts.load_sites) == 0, f'warm_menus: {counts.counts()}'
+    assert table.fights.session(mid) is session
     assert session.engine.state.model_dump(mode='json') == before
 
 
@@ -255,3 +269,20 @@ def test_auto_step_does_not_build_a_player_menu_for_an_ai_turn(tmp_path, monkeyp
     result = table.auto_step(mid, 0, defer_menu=True)
     assert result['status'] == 'COMMITTED', result
     assert len(counts.build_sites) <= 1, counts.counts()
+
+
+def test_unsealed_warm_step_is_reloaded_not_reused(tmp_path, monkeypatch):
+    """PERFHOST1: the revision check replaces the whole-state hash, but an engine step that never went through
+    committed() must still force the ordinary verified reload (no file changes, so only the revision can tell)."""
+    monkeypatch.setenv('CF_EMBED_MENU', '0')
+    combat, table, mid = fixture(tmp_path, [], ask=False)
+    session = table.fights.session(mid)
+    before = table.fights.acquisitions
+    state = session.engine.state
+    actor = next(iter(state.actors.values()))
+    actor.turn_flags['test_unsealed'] = 1
+    state.event_sequence += 1  # the bookkeeping a recorded engine event does, without committed()
+    reloaded = table.fights.session(mid)
+    assert table.fights.acquisitions == before + 1
+    assert reloaded is not session
+    assert reloaded.engine.state.actors[actor.entity_id].turn_flags.get('test_unsealed') is None

@@ -34,3 +34,19 @@ def roster(engine, viewer):
         from .target_knowledge import actors_for
         return actors_for(engine, viewer)
     return list(engine.state.actors.values())
+
+
+# --- Folded from APP/combat/ext/ai_search_policy.py (ENGINEIN2D).
+from .ai_search import KEY as SEARCH_KEY, VERSION as SEARCH_VERSION, saved_policy as search_saved_policy
+
+
+def record_search_policy(engine):
+    for event in engine.events:
+        if event.event_type == 'MATCH_CREATED':
+            event.payload[SEARCH_KEY] = SEARCH_VERSION
+            return
+
+
+def renew_search_observations(engine):
+    """Search orders sightings against travel, including an unchanged square."""
+    return True if search_saved_policy(engine.events) == SEARCH_VERSION else None

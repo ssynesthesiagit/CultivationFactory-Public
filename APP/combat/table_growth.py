@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError, sha256_json
+import path_keys
 from character_creation.constructed_arts.immortal_art import (
     compile_immortal_art, construct_immortal_art, immortal_art_count_ceiling,
     load_immortal_art_authority,
@@ -36,7 +37,7 @@ def source_note(value: str) -> str:
 
 
 def insight_ids(sheet: dict[str, Any]) -> list[str]:
-    block = sheet.get("spheres_and_talents") or {}
+    block = sheet.get("aspects_and_talents") or {}
     occurrences = [row.get("insight_id") or row.get("record_id")
                    for row in block.get("cultivation_insight_occurrences") or []]
     # The ID list and occurrence list are two views, not two acquisitions.
@@ -87,7 +88,7 @@ def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str
         reasons.append(record.get("nonselectable_reason") or "This Insight is reference-only, not a selectable Insight.")
     if have["cl"] < rule["minimum_cl"]:
         reasons.append(f"Needs cultivation level {rule['minimum_cl']}.")
-    present = set(insight_ids(sheet)) | have["spheres"] | have["talents"] | set(have["paths"])
+    present = set(insight_ids(sheet)) | have["aspects"] | have["talents"] | set(have["paths"])
     paths = sheet.get("path_and_subpath") or {}
     present.update(paths.get("subpath_record_ids") or [])
     for key in ("subpath_record_id", "tradition_record_id"):
@@ -102,7 +103,7 @@ def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str
         if kind == "any_of":
             if not present.intersection(row.get("value") or []):
                 reasons.append("Needs one of: " + ", ".join(str(v).split(".")[-1].replace("_", " ") for v in row.get("value") or []))
-        elif kind in {"sphere", "path", "talent", "insight", "subpath_or_tradition"}:
+        elif kind in {"aspect", "path", "talent", "insight", "subpath_or_tradition"}:
             if target not in present:
                 reasons.append("Needs " + str(row.get("display_name") or target).split(".")[-1].replace("_", " ").replace("-", " ") + ".")
         else:
@@ -123,7 +124,7 @@ def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str
         if not choice.strip():
             reasons.append("Record the choice required by this Insight: " + repeat_text)
         manual.append("Confirm this choice follows the Insight's printed rule: " + repeat_text)
-        previous = (sheet.get("spheres_and_talents") or {}).get("cultivation_insight_occurrences") or []
+        previous = (sheet.get("aspects_and_talents") or {}).get("cultivation_insight_occurrences") or []
         # Re-choosing is not itself a distinctness rule: only the printed
         # requirement to choose a different option forbids a duplicate.
         if "choose a different" in repeat_text.casefold() and choice.strip() and any(
@@ -247,10 +248,7 @@ def construct_art(sheet: dict[str, Any], design: dict[str, Any], project_id: str
     level = path_cl(sheet, pid)
     if level < 15:
         reject("The powering Path must have reached cultivation level 15.")
-    path_row = next((row for row in (sheet.get("identity") or {}).get("paths") or []
-                     if row.get("path_id") == pid), {})
-    key = {"tianxia.path.body_refining": "CON", "tianxia.path.spirit_awakening": "WIS"}.get(
-        pid, path_row.get("key_ability") or have["key_ability"])
+    key = path_keys.sheet_key(sheet, pid)
     score = ta.current_scores(sheet).get(key)
     if score is None:
         reject("The powering Path needs a recorded key ability score.")
@@ -259,7 +257,7 @@ def construct_art(sheet: dict[str, Any], design: dict[str, Any], project_id: str
                "path_name": pid.split(".")[-1].replace("_", " ").title(),
                "key_ability": key, "key_ability_modifier": ta.ability_modifier(score),
                "owning_path_cl": level, "path_realm": "Immortal" if level >= 20 else "Nascent Soul",
-               "known_spheres": [{"sphere_id": key, "display_name": key} for key in sorted(have["spheres"])],
+               "known_aspects": [{"aspect_id": key, "display_name": key} for key in sorted(have["aspects"])],
                "known_sources": [source], "source_record_id": source["record_id"],
                # Ordinal is a creation recipe selector, not the campaign count.
                # The Realm count ceiling above is the campaign acquisition rule.
@@ -326,7 +324,7 @@ def art_description(art: dict[str, Any]) -> str:
 
 def project(sheet: dict[str, Any], table: dict[str, Any]) -> None:
     """Overlay stored acquisitions onto an already copied sheet, in place."""
-    block = sheet.setdefault("spheres_and_talents", {})
+    block = sheet.setdefault("aspects_and_talents", {})
     sections = sheet.setdefault("selected_record_sections", {})
     for row in table["insights"]:
         key = row["id"]

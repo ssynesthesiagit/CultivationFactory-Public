@@ -5,8 +5,11 @@ across its own AI steps (ExecutionSession, deleted). Now the table keeps one ses
 auto_step, the human's clicks and the seat runner's steps alike. The journal stays the authority:
 
 - ``session()`` is called under the match's table locks. It reuses the warm engine only while every input it was
-  loaded from is unchanged (journal fingerprint, match-folder files, shared inputs, switches) and its state hash is
-  the one it was sealed with; any other writer, or an unsealed edit, makes it load again the ordinary verified way.
+  loaded from is unchanged (journal fingerprint, match-folder files, shared inputs, switches) and its state revision
+  (``state_version``, ``event_sequence``, ``roll_counter``) is the one it was sealed with; any other writer, or an
+  unsealed edit, makes it load again the ordinary verified way. Every engine mutation advances that revision (a
+  transaction bumps ``state_version``; a recorded event bumps ``event_sequence``; a roll bumps ``roll_counter``), so
+  the revision is the whole-state hash's cheap stand-in: sealing and checking it never walk the state.
 - ``committed()`` seals the engine a command just committed, with the same post-commit proof as the presentation
   path (exact journal tail and post-state hash); if the proof fails the warm session is dropped.
 - At most ``CAP`` fights stay warm; a fight unused for ``IDLE_S`` is dropped (lead rulings 2026-11-16 section 3).
@@ -19,7 +22,6 @@ import weakref
 from collections import OrderedDict
 from typing import Any
 
-from .gate3_reducer import canonical_state_sha256
 from . import table_state_cache as inputs
 
 CAP = 4
@@ -27,13 +29,18 @@ IDLE_S = 30 * 60
 _SKIP = ("Journal.ndjson", "Manifest.json", "Agent_Decisions.jsonl", "Dao_IChing_Audit.jsonl")
 
 
+def _revision(state) -> tuple[int, int, int]:
+    """The state's own revision counters, the identity gate5_service seals loads with (``_cf_state_key``)."""
+    return (state.state_version, state.event_sequence, state.roll_counter)
+
+
 class _Warm:
-    __slots__ = ("session", "binding", "state_hash", "used")
+    __slots__ = ("session", "binding", "state_key", "used")
 
     def __init__(self):
         self.session: Any = None
         self.binding: Any = None
-        self.state_hash: str | None = None
+        self.state_key: tuple[int, int, int] | None = None
         self.used = time.monotonic()
 
 
@@ -87,7 +94,7 @@ class FightHost:
         """The fight's session for one command or read. Call under the match's table locks."""
         warm = self._warm(match_id)
         if (warm.session is None or self._inputs(match_id) != warm.binding
-                or canonical_state_sha256(warm.session.engine.state) != warm.state_hash):
+                or _revision(warm.session.engine.state) != warm.state_key):
             start = time.perf_counter()
             # Reuse a recovery load only when every binding input stayed put.
             # Otherwise sample first and load again: a concurrent writer or the
@@ -100,7 +107,7 @@ class FightHost:
             self.acquisition_ms += (time.perf_counter() - start) * 1000
             self.acquisitions += 1
             warm.binding = binding
-            warm.state_hash = canonical_state_sha256(warm.session.engine.state)
+            warm.state_key = _revision(warm.session.engine.state)
         metadata = self.combat._read_metadata(match_id, warm.session)
         self.combat.refresh_execution_controls(warm.session, metadata)
         return warm.session
@@ -119,7 +126,7 @@ class FightHost:
         metadata = self.combat._read_metadata(match_id, session)
         self.combat.refresh_execution_controls(session, metadata)
         warm.binding = binding
-        warm.state_hash = canonical_state_sha256(session.engine.state)
+        warm.state_key = _revision(session.engine.state)
 
     def drop(self, match_id):
         with self._guard:

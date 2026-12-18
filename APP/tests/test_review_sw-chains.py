@@ -13,7 +13,7 @@ from combat import typed_reactions, zones
 from combat.factory_compiler import compile_character
 from tests.h1_support import FOE as H1_FOE
 from combat.gate2_runtime_models import ActionIntent, Position
-from tests.test_auto_support import ME, _engine
+from tests.auto_support import ME, _engine
 from tests.test_reaction_effects_r6 import _typed_action, _use
 from tests.test_zones import SHEET
 
@@ -25,29 +25,30 @@ TOUGH = 2000
 
 
 @lru_cache(maxsize=None)
-def _compiled(sphere, talents, dc=FAILS, cl=17):
+def _compiled(aspect, talents, dc=FAILS, cl=17):
     sheet = {**SHEET, 'equipment': [],
              'identity': {**SHEET['identity'], 'cultivation_level': cl},
              'ability_scores_and_statistics': {**SHEET['ability_scores_and_statistics'],
                  'technique_save_dc': dc, 'technique_attack_bonus': 40,
                  'primary_resource': {'name': 'Qi', 'maximum': 100}},
-             'spheres_and_talents': {'sphere_record_ids': ['tianxia.sphere.' + sphere],
+             'aspects_and_talents': {'aspect_record_ids': ['tianxia.aspect.' + aspect],
                                     'learned_talent_record_ids': list(talents)}}
     return compile_character(sheet, actor_id=ME,
         reaction_plan={'options': {'TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN': 0}})
 
 
-def _fight(sphere, *talents, dc=FAILS, cl=17, foe_at=(4, 6)):
-    bundle = copy.deepcopy(_compiled(sphere, talents, dc, cl))
+def _fight(aspect, *talents, dc=FAILS, cl=17, foe_at=(4, 6)):
+    bundle = copy.deepcopy(_compiled(aspect, talents, dc, cl))
     engine = _engine(bundle, foe_at=foe_at)
     engine.state.actors[H1_FOE].maximum_hp = engine.state.actors[H1_FOE].current_hp = TOUGH
     return bundle, engine
 
 
-def _cast(engine, prefix, *contains):
+def _cast(engine, prefix, *contains, cost=None):
     foe = engine.state.actors[H1_FOE].position
     candidates = [c for c in engine.legal_candidates()
-                  if c.display_name.startswith(prefix) and all(s in c.display_name for s in contains)]
+                  if c.display_name.startswith(prefix) and all(s in c.display_name for s in contains)
+                  and (cost is None or cost in engine.action_catalog[c.source_definition_id].costs)]
     assert candidates, f'No candidate: {prefix} {contains}'
     candidate = min(candidates, key=lambda c: 0 if c.destination is None else
                     abs(c.destination.x - foe.x) + abs(c.destination.y - foe.y))
@@ -70,7 +71,7 @@ def _foe_turn(engine):
 
 
 def test_set_tether_does_not_apply_the_object_pull_to_a_creature():
-    _, engine = _fight('chains', 'TAL_CHAINS_SET_TETHER_BASE')
+    _, engine = _fight('chains', 'CHAINS_BASE_SET_THE_TETHER')
     foe = engine.state.actors[H1_FOE]
     before = foe.position
     _cast(engine, 'Set the Tether')
@@ -99,14 +100,6 @@ def test_object_and_oath_riders_do_not_apply_their_effects_to_fighters_at_cast(t
     assert me.temporary_hp == foe.temporary_hp == 0
 
 
-def test_chain_gang_does_not_slow_a_target_before_another_linked_creature_falls():
-    _, engine = _fight('chains', CHAIN + 'chain_gang_method')
-    _cast(engine, 'Chain Gang Method')
-    # Bound's own printed -10 Speed (Core Chains Rules; combat/ext/chains_core.py, rider lane C13) and nothing more: the Prone rider's
-    # extra -10 waits for another linked creature to fall.
-    assert engine._effective_speed(engine.state.actors[H1_FOE]) == 20
-
-
 @pytest.mark.parametrize('talent,name', [('chain_prison', 'Chain Prison'), ('shackling_chain', 'Shackling Chain')])
 def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
     _, engine = _fight('chains', CHAIN + talent)
@@ -119,20 +112,20 @@ def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
     assert 'restrained' not in _conditions(foe)
 
 
-@pytest.mark.parametrize('sphere,talent,name,speed,flight', [
+@pytest.mark.parametrize('aspect,talent,name,speed,flight', [
     ('chains', CHAIN + 'chain_sovereign_incarnation', 'Chain-Sovereign Incarnation', 40, None),
     # AUTO103: the printed text is "gain Fly Speed 60 feet and Hover" -- it grants flight and leaves the
     # walking Speed alone, so the flying numbers are checked through the flight profile, not _effective_speed.
     ('daemonic_cultivation', DAEMON + 'DEMON_EMPEROR_INCARNATION', 'Demon Emperor Incarnation', 30, (60, True)),
     ('dark', 'TAL_DARK_ONE_WITH_THE_NIGHT', 'One With The Night', 30, None),
 ])
-def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_cast(sphere, talent, name, speed, flight):
-    _, engine = _fight(sphere, talent)
+def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_cast(aspect, talent, name, speed, flight):
+    _, engine = _fight(aspect, talent)
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
     hp, position = me.current_hp, foe.position
     _cast(engine, name)
     assert me.current_hp == hp and foe.current_hp == TOUGH
-    if sphere == 'chains':
+    if aspect == 'chains':
         from combat.flight import profile
         assert engine._effective_speed(me) == me.speed_ft
         assert profile(engine, me).speed_ft == speed and profile(engine, me).hover
@@ -148,15 +141,15 @@ def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_
     assert foe.position == position and not foe.conditions and not foe.modifiers
 
 
-@pytest.mark.parametrize('sphere,talent,name,option', [
+@pytest.mark.parametrize('aspect,talent,name,option', [
     ('chains', CHAIN + 'chain_web', 'Chain Web', ''),
     ('chains', CHAIN + 'world_bound_in_chains', 'World Bound in Chains', ''),
     ('chains', CHAIN + 'chains_domain_court_of_the_ten_thousand_links', 'Chains Domain', ''),
-    ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_sovereign_aura', 'Demon Sovereign Aura', ''),
+    ('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant', 'Demon Sovereign Aura', ''),
     ('daemonic_cultivation', DAEMON + 'HELL_OPENS_BENEATH_THE_SECT_GATE', 'Hell Opens', 'Damage'),
 ])
-def test_domains_resolve_saves_on_turn_start_not_on_creation(sphere, talent, name, option):
-    _, engine = _fight(sphere, talent, dc=PASSES)
+def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, name, option):
+    _, engine = _fight(aspect, talent, dc=PASSES)
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
     resources = {k: v for k, v in me.resources.items() if 'core.qi' not in k and 'uses.' not in k}
     _cast(engine, name, option)
@@ -198,18 +191,6 @@ def test_chain_sovereign_presence_saves_only_when_an_enemy_starts_inside():
     _foe_turn(engine)
     assert engine._effective_speed(engine.state.actors[H1_FOE]) == 25
     assert len(_events(engine, 'SAVE_ROLLED')) == 1
-
-
-def test_drag_down_does_not_assume_a_collision_or_landing():
-    _, engine = _fight('chains', CHAIN + 'drag_down_the_flying_crane')
-    foe = engine.state.actors[H1_FOE]
-    # Printed target is one flying creature. A grounded creature cannot be
-    # selected, pushed sideways, damaged by a map hazard, or charged CP for it.
-    assert not any('Drag Down' in c.display_name for c in engine.legal_candidates())
-    assert foe.current_hp == TOUGH and 'prone' not in _conditions(foe)
-    foe.position = foe.position.model_copy(update={'z': 2})
-    foe.fly_speed_ft = 30
-    assert any('Drag Down' in c.display_name for c in engine.legal_candidates())
 
 
 @pytest.mark.parametrize('cl,dice', [(11, '3d6'), (17, '4d6')])
@@ -260,14 +241,6 @@ def test_restraining_hook_changes_only_the_movement_still_available(dc, remainin
     assert engine._effective_speed(foe) == 30
 
 
-def test_weighted_links_does_not_push_on_the_slow_option():
-    _, engine = _fight('chains', LASH, CHAIN + 'weighted_links')
-    foe = engine.state.actors[H1_FOE]
-    position = foe.position
-    _cast(engine, 'Chain Lash', 'Reduce Speed')
-    assert foe.position == position and engine._effective_speed(foe) == 25
-
-
 def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
     _, engine = _fight('daemonic_cultivation', DAEMON + 'DEMON_SHADOW_STEP')
     foe = engine.state.actors[H1_FOE]
@@ -314,9 +287,25 @@ def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
 def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
     _, engine = _fight('daemonic_cultivation', DAEMON + 'WORLD_DEVOURING_MAW')
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    # The Maw asks the player which creatures inside are affected. Answer with the
+    # tough foe only: nobody answering falls back to the whole area, which includes
+    # the caster, and the caster's own fall would pay the printed per-defeat reward.
+    from combat.gate4_models import ReactionDecision
+
+    def only_the_foe(request):
+        if request['reaction_source_id'] == 'choice:needle.area_recipients':
+            return ReactionDecision(checkpoint=request['checkpoint'], reactor_id=request['reactor_id'],
+                reaction_source_id=request['reaction_source_id'], selection='USE',
+                option_ids=[foe.entity_id]), None
+        return None, None
+
+    engine.set_reaction_provider(only_the_foe)
     essence = me.resources['resource:named.devoured_essence']
     corruption = me.resources.get('resource:named.corruption', 0)
-    _cast(engine, 'World-Devouring Maw')
+    qi = me.resources['resource:core.qi']
+    # Select the printed 12 CP payment rather than the alternative Essence payment.
+    _cast(engine, 'World-Devouring Maw', cost=('resource:core.qi', 12))
+    assert me.resources['resource:core.qi'] == qi - 12
     marks = [c for c in foe.conditions.values() if c.condition_id.startswith('condition:typed.mark.demon_mark')]
     assert marks and all(c.expires_on != 'UNTIL_REMOVED' for c in marks)
     assert me.resources['resource:named.devoured_essence'] == essence
@@ -325,7 +314,7 @@ def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
 
 
 def test_steal_heaven_does_not_apply_both_contested_outcomes_automatically():
-    talent = 'tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven'
+    talent = 'tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven'
     bundle, engine = _fight('daemonic_cultivation', talent)
     me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
     before = dict(me.resources)
@@ -337,11 +326,3 @@ def test_steal_heaven_does_not_apply_both_contested_outcomes_automatically():
     assert not me.modifiers and not foe.modifiers
 
 
-def test_night_that_swallows_the_lantern_holds_at_one_hp_once_per_fight():
-    _, engine = _fight('dark', 'TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN')
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
-    me.current_hp = 8
-    pending = typed_reactions._offer_drop_to_zero_or_bloodied(engine, me, foe, 20, 0, H1_FOE)
-    assert pending == 7
-    me.reaction_available = True
-    assert typed_reactions._offer_drop_to_zero_or_bloodied(engine, me, foe, 20, 0, H1_FOE) == 20

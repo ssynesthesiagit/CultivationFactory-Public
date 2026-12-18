@@ -3,9 +3,6 @@
    the words' look is added by the caller's own class (.tt-zone-tip, .tt-token-card) or by the defaults here.
    Loaded by tabletop.html and sheet.html, so the two pages cannot drift apart.
 
-   Owner, 2026-10-03: "there needs to be a way to hover over the tooltip to scroll down with middle mouse roll
-   button. wait for it to pop up, then move over to the box and select things or scroll down etc."
-
    Three things here are the whole fix:
      - pointer-events: auto. The cards used to be painted with pointer-events: none, so the pointer could never reach
        them: no scrolling, no selecting, and moving towards the card closed it.

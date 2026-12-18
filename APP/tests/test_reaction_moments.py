@@ -1,4 +1,4 @@
-"""The combat moments R3-R5 add for the trigger readings (owner 2026-09-26: "i want all the reactions usable"): other
+"""The combat moments R3-R5 add for the trigger readings: other
 creatures' actions, reactions and rolls; turn starts and initiative; moving into range or out of reach; grapples; an ally
 about to drop to 0; one effect damaging several creatures; your own Dodge and named follow-ups.
 """
@@ -14,13 +14,13 @@ from combat.gate2_runtime_models import Position
 ROOT = Path(__file__).resolve().parents[1]
 REACTOR = "actor:factory.moments"
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
         "speed": {"walking_ft": 30}, "technique_save_dc": 15, "technique_attack_bonus": 7,
     },
-    "spheres_and_talents": {"learned_talent_record_ids": []},
+    "aspects_and_talents": {"learned_talent_record_ids": []},
 }
 TEMP = [{"type": "temp_hp", "flat": 3, "applies_to": "self", "evidence": "gain 3 temporary Hit Points"}]
 

@@ -46,22 +46,17 @@ _full_names.update({
 _NAME = "(?:" + _alternatives(_full_names) + ")"
 _FULL = "(?:" + _alternatives(_names.values()) + ")"
 _NAME_ONLY = re.compile(_LEFT + _NAME + _RIGHT, re.I)
-_PREFIX = re.compile(_LEFT + r"(?P<term>Sphere) of[ \t]+(?P<name>" + _NAME + ")" + _RIGHT, re.I)
 _SUFFIX = re.compile(
     _LEFT + rf"(?P<names>(?:{_FULL}|{_NAME})(?:(?:,[ \t]*(?:(?:or|and)[ \t]+)?"
-    rf"|[ \t]+(?:or|and)[ \t]+)(?:{_FULL}|{_NAME}))*)[ \t]+(?P<term>spheres?)" + _RIGHT,
+    rf"|[ \t]+(?:or|and)[ \t]+)(?:{_FULL}|{_NAME}))*)[ \t]+(?P<term>aspects?)" + _RIGHT,
     re.I,
 )
-# Inline emphasis keeps the name inside the markup. A trailing term can be
-# outside the emphasis ("**Fire** Sphere") or inside ("**Fire Sphere**").
-_EMPHASIS = re.compile(r"(?P<mark>\*{1,2})(?P<name>" + _NAME + r")(?P=mark)[ \t]+spheres?" + _RIGHT, re.I)
-_REQUIRED = re.compile(r"^(\s*(?:\*\*)?Required Sphere:(?:\*\*)?[ \t]*)(.*)$", re.I)
-_LEGAL = re.compile(r"^\s*(?:\*\*)?Legal Sphere[s]?:(?:\*\*)?[ \t]*$", re.I)
-_BULLET = re.compile(r"^(\s*[-*][ \t]+)(\*{0,2})(" + _NAME + r")(\2)([ \t]*[.]?[ \t]*)$", re.I)
+# Inline emphasis keeps the name inside the markup.
+_EMPHASIS = re.compile(r"(?P<mark>\*{1,2})(?P<name>" + _NAME + r")(?P=mark)[ \t]+aspects?" + _RIGHT, re.I)
 
 _generic = TERMS["generic_term_map"]
 _shape = TERMS["kept_shape_rule"]
-_SPHERE = re.compile(_LEFT + _shape["regex_word"] + _RIGHT)
+_ASPECT = re.compile(_LEFT + _shape["regex_word"] + _RIGHT)
 _MEASURE = re.compile(_shape["regex_measure_before_word"], re.I)
 _SHAPE_WORD = re.compile(_shape["regex_shape_word_before"], re.I)
 _SHAPE_LIST_BEFORE = re.compile(_shape["regex_shape_list_before"], re.I)
@@ -132,34 +127,14 @@ def _short_listing(match: re.Match[str]) -> str:
 def aspect_terms(text: str) -> str:
     """Apply the Bible's context-independent term changes in source order."""
     folded = text.casefold()
-    if "sphere" not in folded and "aspect" not in folded and "way of" not in folded and not _CL_BRACKET.search(text):
+    if "aspect" not in folded and "aspect" not in folded and "way of" not in folded and not _CL_BRACKET.search(text):
         return text
 
     lines = []
-    legal = False
     for raw in text.splitlines(keepends=True):
         line = raw.rstrip("\r\n")
         eol = raw[len(line):]
         line = _legacy(line)
-        if _LEGAL.fullmatch(line):
-            legal = True
-        elif legal and (bullet := _BULLET.fullmatch(line)):
-            line = bullet[1] + bullet[2] + _full_names[bullet[3].casefold()] + bullet[4] + bullet[5]
-        elif line.strip():
-            legal = False
-        # Only the prerequisite list needs expansion, not the equivalent-access
-        # prose that may follow it.
-        required = _REQUIRED.fullmatch(line)
-        if required:
-            prefix, equivalent, tail = re.split(
-                r"([,]?[ \t]+or[ \t]+an equivalent\b)", required[2], maxsplit=1, flags=re.I
-            ) if re.search(r"[ \t]+or[ \t]+an equivalent\b", required[2], re.I) else (required[2], "", "")
-            line = required[1] + _named_list(prefix) + equivalent + tail
-
-        line = _PREFIX.sub(
-            lambda m: m[0] if _is_shape(m.string, *m.span("term")) else _full_names[m["name"].casefold()],
-            line,
-        )
         line = _EMPHASIS.sub(lambda m: m["mark"] + _full_names[m["name"].casefold()] + m["mark"], line)
         line = _SUFFIX.sub(
             lambda m: m[0] if m["names"].islower() and _is_shape(m.string, *m.span("term"))
@@ -167,7 +142,7 @@ def aspect_terms(text: str) -> str:
             line,
         )
 
-        line = _SPHERE.sub(_generic_term, _titles(line))
+        line = _ASPECT.sub(_generic_term, _titles(line))
         line = _COMPACT_LIST.sub(_short_listing, line)
         line = _CL_BRACKET.sub(lambda m: "(" + _short_names[m[1].casefold()], line)
         # The table only changes the article, preserving capitalization and

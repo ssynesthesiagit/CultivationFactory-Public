@@ -1,0 +1,140 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace": {
+   "text_sha256": "5fc46e78556ab8a2f6cfd0c933062599c5c31a909e60131a4f3dff958c3f7390",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:73",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "no_dash",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "condition_data": {
+        "rule": {
+         "no_dash": true
+        },
+        "label": "Cannot take the Dash action"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:73",
+       "origin": "reviewed_final"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:73",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 CP and one Reagent Stock."
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Corrosive Distillate (authority/bible/02_aspects_of_the_dao/02_alchemy.md:72)."
+   ]
+  },
+  "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#seven_flavor_furnace": {
+   "text_sha256": "60f9fcb9408a7a7818ddf5717c1caa0242f0966ef6eedbf7a50348a7aa52c6c4",
+   "effects": [
+    {
+     "type": "alchemy_seven_flavor_types",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "origin": "reviewed_final",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:146"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "Volatile",
+    "limit": "none",
+    "optional": true,
+    "precondition": "You must have ingredients, furnace fuel, or recipe logic that supports the selected damage types.",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_aspect_technique",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

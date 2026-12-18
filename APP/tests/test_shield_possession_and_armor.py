@@ -83,6 +83,40 @@ def test_a_broken_shield_still_in_hand_loses_its_bonus_once():
     assert _effective_ac(engine) == int(actor.armor_class) - 2
 
 
+def test_a_broken_orbiting_shield_no_longer_counts_as_wielded():
+    """An orbiting Shield still counts as wielded, but a broken one does not: neither the Shield Bonus nor a
+    talent that needs a wielded Shield may read the broken Shield through the orbit."""
+    from combat.armour import ORBITING_CONDITION, shield_bonus_held, wielding_a_shield
+
+    engine = _fight(_shielded())
+    actor = engine.state.actors[ME]
+    _do(engine, "Drop Shield")
+    engine._apply_condition(actor, ORBITING_CONDITION, "system:test", ME, expires_on="UNTIL_REMOVED",
+                            data={"label": "Orbiting Shield Disc: the Shield counts as wielded and stays in reach"})
+    assert wielding_a_shield(engine, actor)
+    engine._apply_condition(actor, armour.BROKEN_SHIELD, "system:test", ME, expires_on="UNTIL_REMOVED",
+                            data={"label": "Shield broken: no Shield Bonus (-2 AC)"})
+    assert not wielding_a_shield(engine, actor)
+    assert shield_bonus_held(engine, actor) == 0
+
+
+def test_a_shield_taken_by_another_creature_no_longer_counts_the_orbiting_shield_as_wielded():
+    from combat.armour import ORBITING_CONDITION, wielding_a_shield
+
+    engine = _fight(_shielded())
+    actor = engine.state.actors[ME]
+    key = armour.shield_item_key(engine, actor)
+    assert key, "the compiler must mark the shield in the item list for this to be findable"
+    _do(engine, "Drop Shield")
+    engine._apply_condition(actor, ORBITING_CONDITION, "system:test", ME, expires_on="UNTIL_REMOVED",
+                            data={"label": "Orbiting Shield Disc: the Shield counts as wielded and stays in reach"})
+    assert wielding_a_shield(engine, actor)
+    engine._apply_condition(actor, carry.DROPPED, "system:test", ME, expires_on="UNTIL_REMOVED",
+                            data={"item_key": key, "item_name": "Shield", "held_by": H1_FOE,
+                                  "dropped_at": actor.position.model_dump(mode="json")})
+    assert not wielding_a_shield(engine, actor)
+
+
 def test_a_fighter_carrying_no_shield_is_left_alone():
     """Inert for everyone who does not own the shield bonus: no row, no subtraction."""
     engine = _fight(_sheet(_kit(AXE)))
@@ -107,12 +141,12 @@ def test_a_shield_row_whose_item_cannot_be_identified_keeps_its_bonus():
 
 def test_guard_broken_takes_the_bonus_once_when_the_shield_is_also_dropped():
     """A talent that denies Shield AC and a dropped shield are the same +2; neither may take it twice."""
-    from combat.ext import guard_broken
+    from combat import armour
 
     engine = _fight(_shielded())
     actor = engine.state.actors[ME]
-    engine.__dict__[guard_broken.CURRENT] = {"attacker": H1_FOE, "target": ME, "ranged": False, "axe": False}
-    engine._apply_condition(actor, guard_broken.CONDITION, "system:test", H1_FOE, expires_on="UNTIL_REMOVED",
+    engine.__dict__[armour.CURRENT] = {"attacker": H1_FOE, "target": ME, "ranged": False, "axe": False}
+    engine._apply_condition(actor, armour.CONDITION, "system:test", H1_FOE, expires_on="UNTIL_REMOVED",
                             data={"shield": True, "cover": False, "next": False, "axe": False, "by": "source"})
     _do(engine, "Drop Shield")
     assert _effective_ac(engine) == int(actor.armor_class) - 2

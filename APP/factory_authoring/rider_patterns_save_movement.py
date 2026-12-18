@@ -141,7 +141,7 @@ def _movement(mechanic: dict[str, Any], rider: str, source_text: str) -> tuple[l
     movement["no_oa"] = True
     if "visible" in evidence or "you can see" in evidence:
         movement["visible_destination"] = True
-    return [path], "combat.ext.general_save_movement -> rider_step/native granted movement (no_oa, one separately capped path)"
+    return [path], "combat.granted_movement.step (_rider_step, via effect_kinds general_rider_step/rider_step) -> native granted movement (no_oa, one separately capped path)"
 
 
 def convert(mechanic: dict[str, Any], source_text: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:

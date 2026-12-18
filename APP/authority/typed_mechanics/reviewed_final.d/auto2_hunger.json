@@ -1,0 +1,95 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle#hundred_flavour_mantle": {
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you activate Digestive Mantle",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Digestive Mantle"
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "cost": [],
+   "use_limit": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "hundred_flavour_mantle",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:75"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "text_sha256": "5512273b6b198e531e24430c03846fb205d18da6a954faf546ef40c89646efc7",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#maw_of_ten_thousand_courses": {
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you activate Digestive Mantle",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "cost": [],
+   "use_limit": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "maw_of_ten_thousand_courses",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:86"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "text_sha256": "ab95bfa5f1c80aa31101124ccdfefe14b39455b33dd1d4067645e9255a348e34",
+   "automation_coverage": "FULL"
+  },
+  "insight.iron-belly-foundation": {
+   "effects": [
+    {
+     "type": "state",
+     "name": "iron_belly_foundation",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1436"
+    }
+   ],
+   "activation": {
+    "economy": "passive"
+   },
+   "modifier": null,
+   "options": null,
+   "text_sha256": "cc8c90b90c9ba16435e1b68ff096074e25bc2eb26eefde49c96431eed3feefcf",
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

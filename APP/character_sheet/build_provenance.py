@@ -84,8 +84,8 @@ def present_build_provenance(snapshot):
     """
     if not isinstance(snapshot, dict):
         return snapshot
-    rows = (snapshot.get("selected_record_sections") or {}).get("sphere_automatic_components") or []
-    components = {r.get("component_id"): r for r in (snapshot.get("spheres_and_talents") or {}).get("automatic_sphere_components") or []}
+    rows = (snapshot.get("selected_record_sections") or {}).get("aspect_automatic_components") or []
+    components = {r.get("component_id"): r for r in (snapshot.get("aspects_and_talents") or {}).get("automatic_aspect_components") or []}
     moved, references, kept = [], [], []
     for row in rows:
         display = effective_component_rules(row, components.get(row.get("record_id")) or {})
@@ -99,7 +99,7 @@ def present_build_provenance(snapshot):
     if not moved and not references and kept == rows:
         return snapshot
     out = deepcopy(snapshot)
-    out["selected_record_sections"]["sphere_automatic_components"] = deepcopy(kept)
+    out["selected_record_sections"]["aspect_automatic_components"] = deepcopy(kept)
     if moved:
         out.setdefault("build_provenance", {})["grant_instructions"] = moved
     if references:

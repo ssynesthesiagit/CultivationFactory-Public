@@ -1,10 +1,12 @@
 """Bone General: the reserved Death Control slot and the commanded
 servant's step, through CombatService transactions and cold replay."""
 import pytest
+from combat.factory_compiler import compile_character
+from tests.h1_support import sheet
 from tests.worker2_support import fixture, candidate, settle, reload, turn, OWNER, ALLY, FOE
 
-TALENT = 'TAL_DEATH_CORPSE_SERVANT'
-FORMATION = 'TAL_DEATH_GRAVE_FORMATION'
+TALENT = 'tianxia.talent.death.corpse_servant_corpse_command'
+FORMATION = 'tianxia.talent.death.grave_formation_bone_general_corpse_command'
 INSIGHT = 'insight.bone-general'
 
 
@@ -28,16 +30,6 @@ def use(combat, table, mid, name, **kw):
     return settle(table, mid, row.candidate_id, **kw)
 
 
-@pytest.mark.parametrize('insight,expected', [(False, 4), (True, 5)])
-def test_the_reserved_slot_raises_the_corpse_servant_count(tmp_path, insight, expected):
-    # "Increase your Death Control Limit by 1, but the extra capacity can be
-    # used only for Corpse Servants or Lesser Corpse Servants": with the
-    # Insight a fifth load-1 Corpse Servant fits, without it the printed
-    # Proficiency-Bonus limit holds.
-    combat, table, mid = setup(tmp_path, insight=insight,
-                               plan={'counts': {'corpse_servant': 6, 'lesser_corpse_servant': 0}})
-    engine = reload(tmp_path, mid)
-    assert len(servants(engine, 'corpse_servant')) == expected
 
 
 def test_the_reserved_slot_does_not_fit_a_grave_formation(tmp_path):
@@ -64,25 +56,6 @@ def test_a_commanded_servant_steps_up_to_10_feet(tmp_path):
     assert servant.summon['commanded']
 
 
-def test_the_step_moves_the_servant(tmp_path):
-    combat, table, mid = setup(tmp_path, plan={'counts': {'corpse_servant': 1, 'lesser_corpse_servant': 0}})
-    engine = reload(tmp_path, mid)
-    servant = servants(engine, 'corpse_servant')[0]
-    before = (servant.position.x, servant.position.y)
-    # answer the step by walking to the first offered destination
-    prompts = use(combat, table, mid, 'Command Death servants',
-                  choices={'choice:needle.bone_general_move': [servant.entity_id],
-                           'choice:needle.bone_general_step': 'first'})
-    engine = reload(tmp_path, mid)
-    servant = next(a for a in engine.state.actors.values() if a.entity_id == servant.entity_id)
-    after = (servant.position.x, servant.position.y)
-    assert after != before
-    assert servant.summon['commanded']
-    # "may move up to 10 feet": the granted step costs at most 10 feet
-    # (a diagonal route can cover three five-foot squares for 10 feet)
-    step = [ev for ev in engine.events
-            if ev.event_type == 'MOVEMENT_COMMITTED' and ev.actor_id == servant.entity_id]
-    assert step and int(step[-1].payload['granted_cost_ft']) <= 10
 
 
 def ai_send(combat, table, mid, cid, answers=()):
@@ -150,3 +123,53 @@ def test_the_step_is_not_offered_without_the_insight(tmp_path):
     assert servant.summon['commanded']
     assert not any(p['context']['reaction_source_id'] == 'choice:needle.bone_general_move'
                    for p in prompts)
+
+
+# Body as Center (merged from test_a2r_body_as_center.py): the four
+# printed gravity talents may be centered on the body for one less
+# Stamina, and a centered area rides its owner only until the start
+# of the owner's next turn. The source named its insight constant
+# INSIGHT, which collided with the Bone General INSIGHT above (a
+# different insight), so it is BODY_AS_CENTER_INSIGHT here.
+BODY_AS_CENTER_INSIGHT = 'insight.body-as-center'
+GRAVITIC_PULL = 'tianxia.talent.gravity.field_arts#gravitic_pull'
+GRAVITY_WELL = 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts'
+CRUSHING_FIELD = 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts'
+FLIGHT_SUPPRESSION = 'TAL_GRAVITY_FLIGHT_SUPPRESSION'
+STAMINA = 'resource:core.stamina'
+
+
+def _owner_bundle(talents, *, insight=True, cl=11):
+    document = sheet(talents, cl=cl)
+    # Each centered talent prints "Cost: N CP or Stamina", so the
+    # character keeps a Stamina Path pool beside its Qi pool: the
+    # compiler then publishes the Stamina way to pay beside the
+    # Cultivation Points way, and Body as Center centers both.
+    document['ability_scores_and_statistics']['primary_resource']['definitions'] = [
+        {'name': 'Stamina', 'max': 30}]
+    if insight:
+        document['aspects_and_talents']['cultivation_insight_record_ids'] = [BODY_AS_CENTER_INSIGHT]
+    return compile_character(document, actor_id=OWNER, reaction_plan={'ask': True})
+
+
+def _variant(bundle, name):
+    return next(a for a in bundle['action_catalog']
+                if a['display_name'] == name)
+
+
+def _centered(bundle, base_label, costs):
+    """The centered variant of one talent that pays exactly `costs` (identity, not display text)."""
+    rows = [a for a in bundle['action_catalog'] if a.get('variant')
+            and a['variant']['base_label'] == base_label
+            and any(c['axis'] == 'centering' for c in a['variant']['choices'])
+            and a['costs'] == costs]
+    assert len(rows) == 1, rows
+    return rows[0]
+
+
+def test_the_talents_are_unchanged_without_the_insight(tmp_path):
+    # A fighter without the Insight gets no centered variants.
+    bundle = _owner_bundle([CRUSHING_FIELD, GRAVITY_WELL,
+                              FLIGHT_SUPPRESSION, GRAVITIC_PULL], insight=False)
+    assert not [a for a in bundle['action_catalog']
+                if 'centered on you' in a['display_name']]

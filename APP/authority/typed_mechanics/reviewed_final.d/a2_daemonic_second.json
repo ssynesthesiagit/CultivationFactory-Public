@@ -1,0 +1,32 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.devil-qi-circulation": {
+   "text_sha256": "c9402cf4c2d7951ea403a7b1514bbb268e3a8dac3d4b1c4279c25fe2099a021a",
+   "activation": {
+    "economy": "passive"
+   },
+   "effects": [
+    {
+     "type": "devil_qi_circulation_marker",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:520"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

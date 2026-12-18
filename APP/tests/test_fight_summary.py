@@ -1,19 +1,95 @@
-"""SOL143: journal-only statistics across the table commit/reload boundary."""
+"""SOL143: journal-only statistics across the table commit/reload boundary.
+
+The scenario seam is the engine's own accepted action: a callback runs after the engine has
+appended HOLD_POSITION_COMMITTED, with the transaction, reaction prompts, COMMIT and reload all
+untouched. It replaces the deleted combat.ext event hook (combat/ext/__init__.py is a docstring
+now); the fighters come from tests.h1_support.sheet, compiled from the shipped authority, and the
+table is driven through its menu exactly as a player's click would be.
+"""
+import json
 from copy import deepcopy
 import gc
 from types import SimpleNamespace as NS
 import time
+import zipfile
 from statistics import median
 import pytest
 
-from combat import ext, summons, typed_executor
+from combat import summons, typed_executor
 from combat.fight_summary import build_summary, metrics
 from combat.gate2_runtime_models import DiceSpec
-from combat.gate5_service import CombatService
+from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from tests.persistence_support import inventory
 from combat.tabletop_service import TabletopService
-from tests.h1_support import ROOT, script
-from tests.test_tabletop_hunt6 import table_fight, answer_action, LEFT, ALLY, RIGHT, HOLD
+from tests.h1_support import ROOT, script, sheet
+
+PROJECTS = {"left": "11111111", "ally": "22222222", "right": "33333333"}
+LEFT, ALLY, RIGHT = [FACTORY_ACTOR_PREFIX + PROJECTS[name] for name in ("left", "ally", "right")]
+HOLD = "system:combat.hold_position"
+
+
+def table_fight(tmp_path, talents, *, cl=15, kit=None, ask=False, ally_talents=None, kits=None,
+                control_modes=None, starts=None, primary=None):
+    for name in ("left", "ally", "right"):
+        owned = [] if name == "right" else ally_talents if name == "ally" and ally_talents is not None else talents
+        document = sheet(owned, cl=cl, kit=(kits or {}).get(name, kit), **({"primary": primary} if primary is not None else {}))
+        document["identity"]["display_name"] = name.title()
+        folder = tmp_path / "portable_characters" / PROJECTS[name]
+        folder.mkdir(parents=True)
+        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
+            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+    if ask:
+        from combat.tabletop import ButtonStore
+        ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS["left"], {"mode": "ask"}, {"opportunity_attack"})
+    combat = CombatService(ROOT, tmp_path)
+    combat.tabletop_maps.save({"display_name": "Hunt6 yard", "width_squares": 12, "height_squares": 8,
+                              "walls": [], "starts": starts or {"team1": [[3, 4], [3, 5]], "team2": [[4, 4]]}})
+    mid = combat.create_factory_match(project_ids=[PROJECTS["left"], PROJECTS["ally"]], opponent_actor_ids=[RIGHT],
+                                     control_modes=control_modes or {a: "MANUAL" for a in (LEFT, ALLY, RIGHT)},
+                                     arena_id="battlefield:map.hunt6-yard", match_seed="HUNT6-TABLE")["match_id"]
+    table = TabletopService(combat, tmp_path)
+    while table.state(mid)["menu"]["actor_id"] != LEFT:
+        assert act(table, mid, "end")["status"] == "COMMITTED"
+    return combat, table, mid
+
+
+def on_hold(monkeypatch, callback):
+    """Run a scenario inside a real accepted Hold Position, where the deleted event hook used to run it."""
+    from combat.gate4_engine import Gate4ControllerEngine
+    original = Gate4ControllerEngine._append_event
+    def run(engine, event_type, *args, **kwargs):
+        result = original(engine, event_type, *args, **kwargs)
+        if event_type == "HOLD_POSITION_COMMITTED":
+            callback(engine)
+        return result
+    monkeypatch.setattr(Gate4ControllerEngine, "_append_event", run)
+
+
+def act(table, mid, source):
+    from tests.iron_fist_support import answering_iron_fist
+    from tests.menu_identity import action_group
+    state = table.state(mid)
+    menu = state["menu"]
+    cid = menu["end_turn"] if source == "end" else action_group(menu, source)["options"][0]["candidate_id"]
+    return answering_iron_fist(lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"],
+                                                         state["last_sequence"], answers))()
+
+
+def answer_action(table, mid, source, pick=None):
+    state = table.state(mid)
+    menu = state["menu"]
+    cid = next(g["options"][0]["candidate_id"] for g in menu["actions"] if source in g["source_definition_id"])
+    answers = []
+    for _ in range(12):
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        if result["status"] == "COMMITTED":
+            return result
+        prompt = result["reaction"]
+        answer = {**prompt["context"], "selection": "USE"}
+        if prompt.get("choice"):
+            answer["option_ids"] = [pick or prompt["choice"]["options"][0]["id"]]
+        answers.append(answer)
+    raise AssertionError("too many reaction prompts")
 
 
 def test_recorded_metrics_and_corrections_without_engine_calls():
@@ -76,11 +152,10 @@ def test_terminal_table_commit_reload_and_warm_refresh(tmp_path, monkeypatch):
     summon = "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation"
     combat, table, mid = table_fight(tmp_path, [guard, summon], primary="Stamina")
     assert "summary" not in table.state(mid)
-    # A test scenario uses the documented event hook during a real accepted table
-    # action, so preview, reaction choices, COMMIT and reload all execute normally.
-    ext.effects()
-    def scenario(engine, kind, event):
-        if kind != "HOLD_POSITION_COMMITTED" or event.get("actor_id") != LEFT:
+    # The scenario runs inside a real accepted table action, so preview, reaction
+    # choices, COMMIT and reload all execute normally.
+    def scenario(engine):
+        if engine.state.current_actor_id != LEFT:
             return
         left, ally, right = [engine.state.actors[key] for key in (LEFT, ALLY, RIGHT)]
         source = next(key for key, action in engine.action_catalog.items() if action.owner_id == LEFT)
@@ -105,7 +180,7 @@ def test_terminal_table_commit_reload_and_warm_refresh(tmp_path, monkeypatch):
         for _ in range(3):
             if right.active:
                 engine._commit_damage(right, 1, "FORCE", source, LEFT, None, reaction_depth=0)
-    monkeypatch.setitem(ext._HOOKS, "event", [*ext._HOOKS.get("event", []), scenario])
+    on_hold(monkeypatch, scenario)
     assert answer_action(table, mid, HOLD)["status"] == "COMMITTED"
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     events = loaded.engine.events
@@ -259,17 +334,19 @@ def test_sparse_historical_metrics_do_not_invent_outcomes():
     assert len(result["limitations"]) == 6
 
 
-@pytest.mark.parametrize("case", ["defense", "auto_save", "cancelled_critical", "qualified_critical"])
+@pytest.mark.parametrize("case", ["defense", "auto_save", "qualified_critical"])
 def test_final_outcomes_through_table_commit_reload(tmp_path, monkeypatch, case):
-    """Use real resolvers and their receipts, including typed self-defense shape."""
+    """Use real resolvers and their receipts, including typed self-defense shape.
+
+    A fourth case, "cancelled_critical", is an engine gap recorded in the batch report: the only way to cancel an
+    already-qualified critical was the ``critical_cancel`` provider of the deleted hook framework (combat/ext/__init__.py
+    is a docstring, f9f5ca2fb8). combat/critical_attacks.resolve() now records ``cancelled: False`` unconditionally, so no
+    table action can produce a cancelled critical to summarise.
+    """
     armor = "tianxia.path.qi_cultivation.feature.qi_armor"
     combat, table, mid = table_fight(tmp_path, [armor] if case == "defense" else [])
-    ext.effects()
-    if case == "cancelled_critical":
-        monkeypatch.setitem(ext._HOOKS, "critical_cancel", [lambda *args: True])
-
-    def scenario(engine, kind, event):
-        if kind != "HOLD_POSITION_COMMITTED" or event.get("actor_id") != LEFT:
+    def scenario(engine):
+        if engine.state.current_actor_id != LEFT:
             return
         left, right = [engine.state.actors[key] for key in (LEFT, RIGHT)]
         source = next(key for key, action in engine.action_catalog.items() if action.owner_id == LEFT)
@@ -283,7 +360,7 @@ def test_final_outcomes_through_table_commit_reload(tmp_path, monkeypatch, case)
                                     expires_on="END_OF_CURRENT_TURN")
         # First attack points the opposite way from the later self-defense;
         # a bad attribution must not rewrite this earlier attack against Right.
-        script(engine, [20 if case == "cancelled_critical" else 10] + [1] * 100)
+        script(engine, [10] + [1] * 100)
         engine._resolve_attack_spec(left, right, {"reach_ft": 5, "attack_bonus": 100,
             "damage": DiceSpec(count=1, sides=4), "damage_type": "FORCE"},
             engine._active_intent, source_definition_id=source, attack_index=1)
@@ -293,7 +370,7 @@ def test_final_outcomes_through_table_commit_reload(tmp_path, monkeypatch, case)
                 "damage": DiceSpec(count=1, sides=4), "damage_type": "FORCE"},
                 engine._active_intent, source_definition_id="test:incoming", attack_index=2)
 
-    monkeypatch.setitem(ext._HOOKS, "event", [*ext._HOOKS.get("event", []), scenario])
+    on_hold(monkeypatch, scenario)
     assert answer_action(table, mid, HOLD)["status"] == "COMMITTED"
     fresh = CombatService(ROOT, tmp_path)
     session = fresh._load_session(mid)
@@ -316,7 +393,7 @@ def test_final_outcomes_through_table_commit_reload(tmp_path, monkeypatch, case)
         receipt = next(e for e in events if e.event_type == "ATTACK_CRITICAL_RESOLVED")
         critical = case == "qualified_critical"
         assert receipt.payload["critical"] is critical
-        assert receipt.payload["cancelled"] is (not critical)
+        assert receipt.payload["cancelled"] is False  # the cancel seam is gone (see the docstring)
         assert rows[LEFT]["attacks"] == {**metrics()["attacks"], "made": 1,
                                        "hits": 1, "critical_hits": int(critical)}
     assert session.mechanical.replay()["status"] == "PASS"

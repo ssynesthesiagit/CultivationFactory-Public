@@ -25,7 +25,7 @@ class PolicyLibrary:
         self.policy_root = self.source_root / "combat_gate4/policies"
         self._cache: dict[str, LocalControllerPolicy] = {}
         # Factory characters have no bespoke file; their policy is derived
-        # from their Dao (factory_authoring.sphere_dao.controller_policy).
+        # from their Dao (factory_authoring.aspect_dao.controller_policy).
         self._actor_policy = actor_policy
 
     def _load(self, filename: str) -> LocalControllerPolicy:

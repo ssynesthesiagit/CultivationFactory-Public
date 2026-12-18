@@ -25,13 +25,13 @@ from tests.worker2_support import OWNER, candidate, fixture, settle
 
 # The rows whose redundant header line was dropped, with the cost the printed text demands.
 DROPPED = {
-    'TAL_YIN_BLACK_MOON_READS_THE_FLAME': None,
-    'TAL_YIN_MOONLIT_PRESERVATION': 2,
-    'TAL_YIN_NO_DAWN_REPEATS_ITSELF': 8,
-    'TAL_YIN_SEAL_THE_REPETITION': 3,
-    'TAL_YIN_SOVEREIGN_YIN_INCARNATION': 15,
-    'TAL_YIN_THE_QUIET_AFTER_SPEECH': 1,
-    'TAL_YIN_THE_STILL_CORPSE_REMEMBERS': 10,
+    'tianxia.talent.yin.core_receptive_suppression#black_moon_reads_the_flame': None,
+    'tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp': 2,
+    'tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself': 8,
+    'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step': 3,
+    'tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form': 15,
+    'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe': 1,
+    'tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers': 10,
 }
 
 # This lane's reviewed overrides; each is keyed by ability id and may supply effects.
@@ -67,7 +67,7 @@ def test_the_printed_cost_duration_and_use_limit_are_still_typed_for_each_droppe
         # A row printing "Cost: None" legitimately carries an empty cost list.
         expected = [] if cost is None else [[{'resource': 'cp', 'amount': cost, 'amount_formula': None}]]
         assert mechanics[key]['cost'] == expected, key
-    sovereign = mechanics['TAL_YIN_SOVEREIGN_YIN_INCARNATION']
+    sovereign = mechanics['tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form']
     assert sovereign['duration'] == {'kind': 'minutes', 'amount': 1, 'concentration': False}
     assert sovereign['use_limit'] == 'once_per_long_rest'
 
@@ -75,15 +75,15 @@ def test_the_printed_cost_duration_and_use_limit_are_still_typed_for_each_droppe
 def test_the_lines_still_left_to_the_gm_are_the_real_untyped_ones():
     """Only genuinely untyped work stays; dropping a header must not empty a row that needs the GM."""
     mechanics, overrides = _authority(), _overrides()
-    for key in ('TAL_YIN_NO_DAWN_REPEATS_ITSELF', 'TAL_YIN_SEAL_THE_REPETITION'):
+    for key in ('tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself', 'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step'):
         assert mechanics[key]['riders'] == overrides[key]['riders'], key
-    assert mechanics['TAL_YIN_SOVEREIGN_YIN_INCARNATION']['riders'][0] == 'Your Mark Limit doubles.'
+    assert mechanics['tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form']['riders'][0] == 'Your Mark Limit doubles.'
 
 
 def test_the_printed_cp_cost_is_still_paid_by_the_table(tmp_path):
     """Sovereign Yin Incarnation prints "Cost: 15 CP"; the table charges exactly that with no
     reminder line to back it up, so removing the line changed no gameplay."""
-    combat, table, mid = fixture(tmp_path, ['TAL_YIN_SOVEREIGN_YIN_INCARNATION'], cl=15, seed='YIN-AUTO137')
+    combat, table, mid = fixture(tmp_path, ['tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form'], cl=15, seed='YIN-AUTO137')
     before = combat._load_session(mid).engine.state.actors[OWNER].resources['resource:core.qi']
     settle(table, mid, candidate(combat, mid, 'Sovereign Yin Incarnation', target=None).candidate_id)
     after = combat._load_session(mid).engine.state.actors[OWNER].resources['resource:core.qi']
@@ -101,7 +101,7 @@ def test_a_rider_only_cleanup_never_changed_what_an_ability_does():
     """
     mechanics, overrides = _authority(), _overrides()
     pinned = {key: final['effects'] for key, final in overrides.items() if 'effects' in final}
-    assert 'TAL_YIN_THE_QUIET_AFTER_SPEECH' in pinned, 'the one row whose parser duplicate came back must pin its effects'
+    assert 'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe' in pinned, 'the one row whose parser duplicate came back must pin its effects'
     for key, effects in pinned.items():
         assert mechanics[key]['effects'] == effects, key
 
@@ -114,7 +114,7 @@ def test_the_quiet_after_speech_keeps_one_disadvantage_that_ends_at_the_start_of
     disadvantage condition that outlived the correctly timed one, and whose check label
     still quoted the unautomated "more than 30 feet away" rider as if the table ran it.
     """
-    effects = _authority()['TAL_YIN_THE_QUIET_AFTER_SPEECH']['effects']
+    effects = _authority()['tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe']['effects']
     disadvantages = [effect for effect in effects if effect['type'] == 'disadvantage']
     assert len(disadvantages) == 1, 'the disadvantage the parser restated must not run beside the typed one'
     assert disadvantages[0]['duration'] == 'until_start_of_next_turn'

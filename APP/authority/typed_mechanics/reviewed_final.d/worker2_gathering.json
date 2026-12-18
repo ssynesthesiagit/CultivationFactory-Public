@@ -1,0 +1,220 @@
+{
+ "mechanics": {
+  "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina": {
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "auto99_reviewed",
+    "trigger": "When a Natural 1 on Clean Harvest would trigger a poison or spore hazard"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [],
+   "header_economy": false,
+   "kind": "talent",
+   "mechanic_id": "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "auto99r1_reviewed",
+    "targets": [
+     "Clean Harvest"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "When a Natural 1 on Clean Harvest would trigger a poison or spore hazard",
+    "extra_cp": 1,
+    "effects": [],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1,
+       "amount_formula": null
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 1,
+       "amount_formula": null
+      }
+     ]
+    ]
+   },
+   "name": "Bitter-Spore Caution",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "range": null,
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "line": 56,
+    "end_line": 56,
+    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0",
+    "text_sha256": "b1a1cc2eec2a05d0279d4991b607554af32758e7c79db8e3eae4f3cecdeda203"
+   },
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "structure_source": "auto99_reviewed",
+   "target": null,
+   "text_sha256": "b1a1cc2eec2a05d0279d4991b607554af32758e7c79db8e3eae4f3cecdeda203",
+   "typing_status": "auto99_reviewed",
+   "use_limit": null
+  },
+  "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft": {
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you succeed on Clean Harvest for a Common plant or fungus by 5 or more"
+   },
+   "area": null,
+   "cost": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [
+    {
+     "roll_target": null,
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:51",
+     "flat": 0,
+     "formula": "none",
+     "on": "Gathering Checks to identify and harvest Common medicinal herbs, edible plants, fungi, roots, berries, and ordinary field materials",
+     "origin": "model_v2",
+     "type": "advantage"
+    }
+   ],
+   "header_economy": false,
+   "kind": "talent",
+   "mechanic_id": "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft",
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "When you succeed on Clean Harvest for a Common plant or fungus by 5 or more",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Clean Harvest"
+    ],
+    "when": "success"
+   },
+   "name": "Common Herbcraft",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "range": null,
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "line": 51,
+    "end_line": 51,
+    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0",
+    "text_sha256": "4f56e8cdbdddc1c3d2e26d127ab1330c0d98d2db75304c42f3186ba799cc5135"
+   },
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "structure_source": "model_v2",
+   "target": null,
+   "text_sha256": "4f56e8cdbdddc1c3d2e26d127ab1330c0d98d2db75304c42f3186ba799cc5135",
+   "typing_status": "model_v2_unchecked",
+   "use_limit": null
+  },
+  "tianxia.talent.harvesting_gathering.camp_gatherer_first_aid_poultice": {
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "auto99_reviewed",
+    "trigger": "On a treated creature's first poison, disease or travel-Exhaustion save"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [],
+   "header_economy": false,
+   "kind": "talent",
+   "mechanic_id": "tianxia.talent.harvesting_gathering.camp_gatherer_first_aid_poultice",
+   "modifier": null,
+   "name": "First-Aid Poultice",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "range": null,
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "line": 58,
+    "end_line": 58,
+    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0",
+    "text_sha256": "565184f6a3b8f50558c0a8cd1ac2e8208d42ed3e4ffd6c8316fa69c2c082ebc2"
+   },
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "structure_source": "auto99_reviewed",
+   "target": null,
+   "text_sha256": "565184f6a3b8f50558c0a8cd1ac2e8208d42ed3e4ffd6c8316fa69c2c082ebc2",
+   "typing_status": "auto99_reviewed",
+   "use_limit": null
+  },
+  "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest": {
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "auto99_reviewed",
+    "trigger": "When you spend 1 CP or 1 Stamina before a harvest attempt"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "effects": [],
+   "header_economy": false,
+   "kind": "talent",
+   "mechanic_id": "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest",
+   "modifier": null,
+   "name": "Hazardous Harvest",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "range": null,
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "line": 73,
+    "end_line": 73,
+    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0",
+    "text_sha256": "cec7a037baa3e3aa6a62102c42e4d896d5c5fbba8143b88b7419b38257cb69f4"
+   },
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "structure_source": "auto99_reviewed",
+   "target": null,
+   "text_sha256": "cec7a037baa3e3aa6a62102c42e4d896d5c5fbba8143b88b7419b38257cb69f4",
+   "typing_status": "auto99_reviewed",
+   "use_limit": null
+  }
+ }
+}

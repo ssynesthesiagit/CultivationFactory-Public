@@ -1,7 +1,6 @@
 """Settled legacy attack notifications, using the existing typed hook contract."""
 from copy import deepcopy
 from dataclasses import dataclass
-import json
 
 from .gate2_runtime_models import ActionDefinition, EconomyKind
 
@@ -38,25 +37,6 @@ def is_melee_hit(ctx):
     return "range_ft" in ctx.typed and ctx.typed["range_ft"] is None
 
 
-def capture(engine, actor, target, attack_context, intent):
-    """Copy pure, namespaced hit-time receipts before any damage can remove their source.
-
-    Used by native, typed and portable attacks. Receipts are transient JSON values,
-    never callbacks or engine flags; nested attacks each own a separate copy.
-    """
-    from . import ext
-
-    receipts = {}
-    for reply in ext.run_strict('hit_snapshot', engine, actor, target, attack_context, intent):
-        if not isinstance(reply, dict) or any(not isinstance(k, str) or not k for k in reply):
-            raise ValueError('hit_snapshot must return a namespaced mapping or None')
-        if receipts.keys() & reply.keys():
-            raise ValueError('duplicate hit_snapshot namespace')
-        json.dumps(reply, allow_nan=False)
-        receipts.update(deepcopy(reply))
-    return receipts
-
-
 def finish(ctx, target, kind, spec, *, point="hit_final"):
     """Deliver a hit phase with copied receipts, restoring context even on pause.
 
@@ -68,7 +48,6 @@ def finish(ctx, target, kind, spec, *, point="hit_final"):
     try:
         ctx.hit_snapshots = deepcopy(spec.get('hit_snapshots') or {})
         ctx.attack_damage_context = spec.get('resolved_attack_context')
-        ctx.engine._run_final_riders(point, ctx, target, kind)
     finally:
         ctx.hit_snapshots, ctx.attack_damage_context = previous_receipts, previous_damage
 
@@ -85,19 +64,12 @@ def notify(engine, actor, target, spec, intent, source_id, hit, attack_index=1):
     The notice is immutable; action/typed metadata are copies, not catalog edits.
     Unknown legacy weapon kinds remain 'other' rather than being guessed from damage.
     """
-    from . import ext
     from .typed_executor import Context
 
     if spec.get("portable_declaration"):
-        from .ext.attack_defenses import finish_portable_declaration
+        from .attack_provenance import finish_portable_declaration
 
         finish_portable_declaration(engine, actor, source_id, attack_index)
-    point = 'after_hit' if hit else 'after_miss'
-    choice_point = 'after_hit_choice' if hit else 'after_miss_choice'
-    if not ext.has(point) and not ext.has(choice_point) and not (hit and (ext.has('hit_final') or ext.has('hit_settled'))):
-        if hit and spec.get('resolved_attack_context') is not None:
-            engine._run_final_riders('attack_damage_final', engine, actor, target, spec['resolved_attack_context'], intent)
-        return
     action = engine.action_catalog.get(source_id) or engine.action_catalog.get(spec.get('source_definition_id'))
     if action is None:
         action = ActionDefinition(source_definition_id=source_id, display_name='Attack', owner_id=actor.entity_id,
@@ -123,12 +95,28 @@ def notify(engine, actor, target, spec, intent, source_id, hit, attack_index=1):
     ctx.attack_damage_context = spec.get('resolved_attack_context') if hit else None
     ctx.critical_hit = bool(ctx.attack_damage_context and ctx.attack_damage_context.critical)
     if hit:
-        ext.run_strict('after_hit_choice', ctx, target, kind)
-        ext.run(point, ctx, target, kind)
+        from .creature_types import kind_bonus_landed, unarmed_kind_landed
+        from .loadout import paid_hit
+        from .path_numbers import paid_hit as path_paid_hit
+        from .typed_executor import melee_hit
+        from .granted_movement import step_after_a_finishing_hit
+
+        paid_hit(ctx, target, kind)
+        unarmed_kind_landed(ctx, target, kind)
+        kind_bonus_landed(ctx, target, kind)
+        path_paid_hit(ctx, target, kind)
+        melee_hit(ctx, target, kind)
+        step_after_a_finishing_hit(ctx, target, kind)
         finish(ctx, target, kind, spec)
     else:
-        ext.run_strict('after_miss_choice', ctx, target, spec)
-        ext.run(point, ctx, target)
+        from .creature_types import kind_bonus_missed, unarmed_kind_missed
+        from .zones import field_step
+        from .roll_modifiers import release_reservation
+
+        unarmed_kind_missed(ctx, target)
+        kind_bonus_missed(ctx, target)
+        field_step(ctx, target)
+        release_reservation(ctx, target)
     if hit and spec.get('resolved_attack_context') is not None:
         engine._run_final_riders('attack_damage_final', engine, actor, target, spec['resolved_attack_context'], intent)
         finish(ctx, target, kind, spec, point='hit_settled')

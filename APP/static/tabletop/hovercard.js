@@ -1,7 +1,6 @@
 // The shared hover card for the combat table, the map and the sheets.
 //
-// Owner, 2026-10-03: "there needs to be a way to hover over the tooltip to scroll down with middle mouse roll
-// button. wait for it to pop up, then move over to the box and select things or scroll down etc." The card used to be
+// The card used to be
 // a picture of the text you could not touch: it was drawn with `pointer-events: none`, it had no height limit, and
 // a long one (Darkness, then Pure Darkness, Hungry Darkness, Eternal, Greater Darkness, then Court of Charged Paths)
 // simply ran off the bottom of the screen with the text you wanted out of reach.

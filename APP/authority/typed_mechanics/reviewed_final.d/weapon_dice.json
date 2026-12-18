@@ -1,0 +1,466 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.dual_wielding.cyclone_cut_realm_evolution": {
+   "text_sha256": "7519179093ca78a64eeafd7938081549303beedce6b742b00daff8a4298e9819",
+   "effects": [
+    {
+     "type": "save",
+     "exclude_self": true,
+     "applies_to": "creatures_in_area",
+     "recipient_text": "Each other creature in the area makes a Dexterity saving throw against your Cultivation Save DC.",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:65",
+       "origin": "reviewed",
+       "dice": {
+        "count": 2,
+        "sides": 4,
+        "weapon": true,
+        "weapon_group": "pair"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:65",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "min_cl": 5,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 15,
+    "centered_on_self": true,
+    "explicit_harmful_recipients": "other_creatures"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": "Wielding a Qualifying Pair",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.sun_piercing_bow_body.feature.sun_chasing_line": {
+   "area": {
+    "shape": "line",
+    "size_ft": 120,
+    "width_ft": 5,
+    "centered_on_self": true
+   },
+   "text_sha256": "6d48cb9b3fc3e795a0d62d7c26a522c185e2f762571da42d5cdf1a4239e6acac",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "ability": "con",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2115",
+       "origin": "model"
+      },
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2115",
+       "origin": "reviewed",
+       "dice": {
+        "count": 1,
+        "sides": 4,
+        "weapon": true,
+        "weapon_group": "bow"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2115",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Attack action",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you take the Attack action with a Bow, replace one attack with a line"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.still_water_draw_body.feature.one_breath_three_horizons": {
+   "area": {
+    "shape": "line",
+    "size_ft": 30,
+    "width_ft": 5,
+    "centered_on_self": true
+   },
+   "text_sha256": "80a4c3225ce6bf11b57feff8a2f9413296a701791e805f4e24b7d8d7fb291498",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "ability": "con",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
+       "origin": "model"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
+       "origin": "reviewed",
+       "dice": {
+        "count": 2,
+        "sides": 4,
+        "weapon": true,
+        "weapon_group": "melee"
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you take the Attack action"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_reaping_circle": {
+   "text_sha256": "ba7b31fe9ac5a64fd0692cf46edb9dc2ec79c75ad22ef47eb18671607cd1c727",
+   "effects": [
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "con",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 3,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "damage"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4,
+        "weapon": true,
+        "weapon_group": "polearm"
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "on": "",
+       "origin": "reviewed",
+       "type": "damage"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "away",
+       "distance_ft": 5,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "forced_movement"
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "on_success": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "half_damage"
+      }
+     ],
+     "origin": "model_v2",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 10,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
+     "flat": 0,
+     "formula": "none",
+     "no_opportunity_attacks": true,
+     "on": "",
+     "origin": "model_v2",
+     "type": "movement"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you take the Attack action with a Polearm"
+   },
+   "area": {
+    "shape": "special",
+    "size_ft": null,
+    "text": "Every hostile creature of your choice within your weapon's reach"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

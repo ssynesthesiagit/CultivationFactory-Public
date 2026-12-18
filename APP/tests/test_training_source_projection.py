@@ -200,6 +200,43 @@ def test_training_source_access_calculation_is_replay_bound_and_tamper_evident()
     assert exc.value.code == "TRAINING_SOURCE_ACCESS_CALCULATION_INVALID"
 
 
+@pytest.mark.parametrize(
+    "held_id,hold",
+    [
+        ("aspect.held", lambda s: s["known_aspects"].append("aspect.held")),
+        ("talent.held", lambda s: s["known_talents"].append("talent.held")),
+        ("path.held", lambda s: s["paths"].append("path.held")),
+        ("subpath.held", lambda s: s["subpaths"].append("subpath.held")),
+        ("insight.held", lambda s: s["cultivation_insights"].append("insight.held")),
+        ("equipment.held", lambda s: s["equipment"].append("equipment.held")),
+        ("source.held", lambda s: s["training_sources"].append("source.held")),
+        ("background.held", lambda s: s.__setitem__("background", "background.held")),
+        ("background-aspect.held", lambda s: s.__setitem__("background_aspect", "background-aspect.held")),
+        ("background-talent.held", lambda s: s.__setitem__("background_talent", "background-talent.held")),
+        ("origin-insight.held", lambda s: s.__setitem__("origin_insight", "origin-insight.held")),
+        ("sect-trial-aspect.held", lambda s: s.__setitem__("sect_trial_aspect", "sect-trial-aspect.held")),
+        ("sect-trial-talent.held", lambda s: s.__setitem__("sect_trial_talent", "sect-trial-talent.held")),
+        ("bootstrap-aspect.held", lambda s: s.__setitem__("ai_bootstrap_aspect", "bootstrap-aspect.held")),
+        ("bootstrap-talent.held", lambda s: s.__setitem__("ai_bootstrap_talent", "bootstrap-talent.held")),
+        ("method.held", lambda s: s.__setitem__("method", {"record_id": "method.held"})),
+        ("foundation.held", lambda s: s.__setitem__("foundation", {"record_id": "foundation.held"})),
+        ("expression.held", lambda s: s.__setitem__("foundation", {"record_id": None, "expression_record_id": "expression.held"})),
+        ("recorded-art.held", lambda s: s["recorded_arts"].append({"record_id": "recorded-art.held"})),
+        ("immortal-art.held", lambda s: s["immortal_arts"].append({"art_id": "immortal-art.held"})),
+    ],
+)
+def test_stage2_presence_ids_cover_every_holding_category(held_id: str, hold):
+    # The generic prerequisite check and the creation-training route checks
+    # read the same presence set; a category missing here rejects a legal
+    # route at Stage 2 after the earlier stages accepted it.
+    state = _state("project.presence")
+    hold(state)
+    stage2 = object.__new__(RulesCausalStage2Service)
+    assert held_id in stage2._present_ids(state)
+    assert stage2._record_in_final_state(state, held_id)
+    assert not stage2._record_in_final_state(state, "record.absent")
+
+
 def test_bridge_requires_root_created_records_and_exact_rule_trace():
     event = _source_event()
     record = _source_record()
@@ -371,10 +408,10 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
             }
         },
     }
-    sphere = {
-        "record_id": "sphere.alpha",
-        "content_type": "sphere",
-        "display_name": "Alpha Sphere",
+    aspect = {
+        "record_id": "aspect.alpha",
+        "content_type": "aspect",
+        "display_name": "Alpha Aspect",
         "record_hash": "b" * 64,
         "publication": {"status": "published"},
     }
@@ -388,7 +425,7 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
             "factory": {
                 "stage2_authority": {
                     "authority_complete": True,
-                    "sphere_id": sphere["record_id"],
+                    "aspect_id": aspect["record_id"],
                 }
             }
         },
@@ -401,7 +438,7 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
     art_authority = {
         "parent_manual_record_id": parent["record_id"],
         "technique_name": "Alpha Form",
-        "associated_sphere_record_ids": [sphere["record_id"]],
+        "associated_aspect_record_ids": [aspect["record_id"]],
         "expression_kind": "exact_named_talent",
         "reproduced_component_record_ids": [talent["record_id"]],
         "execution_derivation": {
@@ -414,7 +451,7 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
         "allowed_study_abilities": ["INT", "WIS"],
         "requirements": [],
         "fixed_expression_only": True,
-        "grants_sphere": False,
+        "grants_aspect": False,
         "grants_talent": False,
         "grants_modification_permission": False,
     }
@@ -448,7 +485,7 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
     }
     locked_records = {
         parent["record_id"]: parent,
-        sphere["record_id"]: sphere,
+        aspect["record_id"]: aspect,
         talent["record_id"]: talent,
         record["record_id"]: record,
     }
@@ -466,8 +503,8 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
         "lineage_source": "published-alpha-manual",
         "technique_name": "Alpha Form",
         "dm_facing_line": "Alpha Aspect — Alpha Form — Alpha Talent — Difficulty 1",
-        "associated_sphere_record_ids": [sphere["record_id"]],
-        "associated_sphere_names": [sphere["display_name"]],
+        "associated_aspect_record_ids": [aspect["record_id"]],
+        "associated_aspect_names": [aspect["display_name"]],
         "reproduced_component_record_ids": [talent["record_id"]],
         "reproduced_component_names": [talent["display_name"]],
         "expression_kind": "exact_named_talent",

@@ -490,7 +490,9 @@ class SquareGrid:
         extra_step_multiplier: int = 0,
         extra_step_cost_ft: int = 0,
         edge_surcharge: Callable[[Position, Position], int] | None = None,
+        edge_limit: Callable[[Position, Position], int] | None = None,
     ) -> tuple[tuple[Position, ...], int] | None:
+        """Shortest legal route; edge_limit may further cap cumulative cost at each step."""
         start_t, goal_t = (start.x, start.y), (goal.x, goal.y)
         occupied_t = self._cell_set(occupied)
         if occupied_cells is not None:
@@ -541,6 +543,8 @@ class SquareGrid:
                 new_cost = cost + self.square_size_ft * multiplier + extra_step_cost_ft + extra
                 if max_cost_ft is not None and new_cost > max_cost_ft:
                     continue
+                if edge_limit is not None and new_cost > edge_limit(Position(x=cell[0], y=cell[1]), Position(x=nxt[0], y=nxt[1])):
+                    continue
                 if new_cost < best.get(nxt, 10**9):
                     best[nxt] = new_cost
                     previous[nxt] = {cell}
@@ -585,6 +589,7 @@ class SquareGrid:
         extra_step_multiplier: int = 0,
         path_selector=None,
         crossing=None,
+        edge_limit: Callable[[Position, Position], int] | None = None,
     ) -> dict[Position, tuple[tuple[Position, ...], int]]:
         """Cost-optimal legal paths; an optional pure edge predicate prunes steps.
 
@@ -595,6 +600,7 @@ class SquareGrid:
         Optional granted_movement.CrossingConstraint adds a progress coordinate
         to search nodes (x, y, phase); geometry and prices still use (x, y).
         Selectors, if supplied, see that expanded cost-optimal DAG.
+        Optional edge_limit further caps cumulative cost at each real edge.
         """
         if type(extra_step_cost_ft) is not int or extra_step_cost_ft < 0:
             raise ValueError("Movement surcharge requires nonnegative integer feet")
@@ -641,6 +647,8 @@ class SquareGrid:
                     raise ValueError('Movement edge surcharge requires nonnegative integer feet')
                 new_cost = cost + self.square_size_ft * multiplier + extra_step_cost_ft + extra
                 if new_cost > movement_ft:
+                    continue
+                if edge_limit is not None and new_cost > edge_limit(Position(x=cell[0], y=cell[1]), Position(x=nxt[0], y=nxt[1])):
                     continue
                 if new_cost < best.get(nxt, 10**9):
                     best[nxt] = new_cost

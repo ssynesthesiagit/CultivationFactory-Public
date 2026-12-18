@@ -2,9 +2,9 @@
 
 The adapter owns no campaign state.  The generic contract path consumes only a
 clearly labeled provider-free fixture.  Portable producer bytes enter through
-the trusted exact-byte audit boundary and fail closed when its pinned closure
-or persisted evidence is unavailable.  It derives only the ordinary level-0
-baseline and leaves the campaign to own all mutable values.
+the trusted exact-byte audit boundary and fail closed when fresh derivation
+does not match the package or persisted evidence. It derives only the ordinary
+level-0 baseline and leaves the campaign to own all mutable values.
 """
 
 from __future__ import annotations
@@ -20,7 +20,6 @@ from ..domain import (Ability, Character, CharacterKind, Resource, Trait, _primi
 from .models import Actor, Condition, HitDice, Item, Reduction, identifier
 from .profile import (
     EFFECTS,
-    LEGACY_PROFILE_V9_IDENTITY,
     RULES,
     SOURCES,
     digest,
@@ -34,8 +33,6 @@ ADAPTER_ID = "factory-dm-gameplay.level0-character-adapter"
 ADAPTER_VERSION = 2
 PORTABLE_PACKAGE_SCHEMA = "TianxiaFoundry.PortableCharacterPackage.v1"
 PORTABLE_AUDIT_ID = "PortableCharacterPackageService.audit"
-PORTABLE_AUDIT_SOURCE_SHA256 = "e572cb39a5a5975a1c54365ed6e3607fee2833dedd3a04403d33f6bd5baa8865"
-PORTABLE_EXPORTER_SOURCE_SHA256 = "fbda9748973bb858cdccd6c61836d46891c2b0df874c9600744153a461147827"
 PORTABLE_EVIDENCE_SCHEMA = "factory-gameplay-portable-evidence-v1"
 
 _ABILITY_NAMES = ("str", "dex", "con", "int", "wis", "cha")
@@ -101,8 +98,7 @@ def _sha_field(value: Any, field: str) -> str:
 
 def _portable_evidence(value: Any) -> Mapping[str, Any]:
     evidence = _exact(value, {
-        "schema", "package_b64", "package_sha256", "producer_root", "source_manifest",
-        "source_manifest_sha256", "authority_pack_sha256", "audit_receipt",
+        "schema", "package_b64", "package_sha256", "authority_pack_sha256", "audit_receipt",
     }, "portable_evidence")
     if evidence["schema"] != PORTABLE_EVIDENCE_SCHEMA:
         _fail("PORTABLE_EXPORT_EVIDENCE_SCHEMA_UNSUPPORTED")
@@ -118,14 +114,6 @@ def _portable_evidence(value: Any) -> Mapping[str, Any]:
     _sha_field(evidence["package_sha256"], "portable_evidence.package_sha256")
     if _sha256_bytes(package_bytes) != evidence["package_sha256"]:
         _fail("PORTABLE_EXPORT_EVIDENCE_HASH_MISMATCH")
-    _text(evidence["producer_root"], "portable_evidence.producer_root")
-    manifest = evidence["source_manifest"]
-    if not isinstance(manifest, Mapping) or not manifest:
-        _fail("PORTABLE_EXPORT_SOURCE_MANIFEST_REQUIRED")
-    for path, source_hash in manifest.items():
-        _text(path, "portable_evidence.source_manifest.path")
-        _sha_field(source_hash, f"portable_evidence.source_manifest.{path}")
-    _sha_field(evidence["source_manifest_sha256"], "portable_evidence.source_manifest_sha256")
     _sha_field(evidence["authority_pack_sha256"], "portable_evidence.authority_pack_sha256")
     receipt = _exact(evidence["audit_receipt"], {
         "valid", "sha256", "member_inventory_sha256", "checksum_manifest_sha256", "coverage_status",
@@ -181,17 +169,15 @@ def _validate_source(
     expected_package_schema = PORTABLE_PACKAGE_SCHEMA if authority_kind == "validated_portable_export" else "factory-gameplay-fixture.v1"
     if source["package_schema"] != expected_package_schema:
         _fail("FIXTURE_SCHEMA_MISMATCH", package_schema=source["package_schema"])
-    raw_chain = _mapping(source["validation_chain"], "source.validation_chain")
-    if authority_kind == "validated_portable_export" and raw_chain.get("exporter_source_sha256") != PORTABLE_EXPORTER_SOURCE_SHA256:
-        _fail("PORTABLE_EXPORT_VALIDATION_REQUIRED", dependency="TianxiaFoundry.MortalLevel0PackageService")
-    chain_keys = {"id", "status", "source_sha256", "artifact_sha256", "bytes_verified"}
-    if authority_kind == "validated_portable_export":
-        chain_keys.add("exporter_source_sha256")
-    chain = _exact(raw_chain, chain_keys, "source.validation_chain")
+    chain_keys = {"id", "status", "artifact_sha256", "bytes_verified"}
+    if authority_kind == "validated_level0_fixture":
+        chain_keys.add("source_sha256")
+    chain = _exact(source["validation_chain"], chain_keys, "source.validation_chain")
     _text(chain["id"], "source.validation_chain.id")
     if chain["status"] != "PASS" or chain["bytes_verified"] is not True:
         _fail("SOURCE_VALIDATION_REQUIRED", status=chain["status"], bytes_verified=chain["bytes_verified"])
-    _sha_field(chain["source_sha256"], "source.validation_chain.source_sha256")
+    if authority_kind == "validated_level0_fixture":
+        _sha_field(chain["source_sha256"], "source.validation_chain.source_sha256")
     if chain["artifact_sha256"] != artifact_hash:
         _fail("SOURCE_ARTIFACT_HASH_MISMATCH", expected=artifact_hash, actual=chain["artifact_sha256"])
     commitments = _exact(source["commitments"], {
@@ -206,9 +192,7 @@ def _validate_source(
         if commitments[field] != identity_value[field]:
             _fail("SOURCE_IDENTITY_MISMATCH", field=field)
     if authority_kind == "validated_portable_export":
-        if not trusted_portable:
-            _fail("PORTABLE_EXPORT_VALIDATION_REQUIRED", dependency=PORTABLE_AUDIT_ID)
-        if chain["id"] != PORTABLE_AUDIT_ID or chain["source_sha256"] != PORTABLE_AUDIT_SOURCE_SHA256:
+        if chain["id"] != PORTABLE_AUDIT_ID:
             _fail("PORTABLE_EXPORT_AUDIT_BINDING_MISMATCH")
         if package_sha256 is None or commitments["package_sha256"] != package_sha256:
             _fail("PORTABLE_EXPORT_PACKAGE_HASH_MISMATCH")
@@ -447,11 +431,9 @@ def _portable_evidence_from_checked(checked: Mapping[str, Any]) -> dict[str, Any
     }
     evidence = {
         "schema": PORTABLE_EVIDENCE_SCHEMA,
+        # The exact ZIP retains the full level-0 authority verified by fresh derivation.
         "package_b64": base64.b64encode(checked["package_bytes"]).decode("ascii"),
         "package_sha256": checked["package_sha256"],
-        "producer_root": checked["producer_root"],
-        "source_manifest": deepcopy(checked["source_manifest"]),
-        "source_manifest_sha256": checked["source_manifest_sha256"],
         "authority_pack_sha256": checked["authority_pack_sha256"],
         "audit_receipt": receipt,
     }
@@ -498,19 +480,12 @@ def _revalidate_portable_evidence(evidence_value: Any) -> tuple[Mapping[str, Any
     evidence = _portable_evidence(evidence_value)
     try:
         package_bytes = base64.b64decode(evidence["package_b64"].encode("ascii"), validate=True)
-        from .trusted_producer import audit_exact_package_bytes, source_manifest_is_compatible
-        checked = audit_exact_package_bytes(package_bytes, producer_root=evidence["producer_root"])
+        from .trusted_producer import audit_exact_package_bytes
+        checked = audit_exact_package_bytes(package_bytes)
     except Exception as exc:
         _fail("PORTABLE_EXPORT_TRUST_FAILED", reason=str(exc), dependency=PORTABLE_AUDIT_ID)
     if checked["package_sha256"] != evidence["package_sha256"]:
         _fail("PORTABLE_EXPORT_EVIDENCE_HASH_MISMATCH")
-    if not source_manifest_is_compatible(
-        checked["source_manifest"],
-        checked["source_manifest_sha256"],
-        dict(evidence["source_manifest"]),
-        evidence["source_manifest_sha256"],
-    ):
-        _fail("PORTABLE_EXPORT_SOURCE_MANIFEST_MISMATCH")
     if checked["authority_pack_sha256"] != evidence["authority_pack_sha256"]:
         _fail("PORTABLE_EXPORT_AUTHORITY_PACK_MISMATCH")
     receipt = evidence["audit_receipt"]
@@ -531,35 +506,10 @@ def validate_persisted_portable_admission(contract: Mapping[str, Any], evidence:
 
     checked, trusted_export = _revalidate_portable_evidence(evidence)
     current_contract = _contract_from_export(trusted_export)
-    if not _persisted_contract_is_compatible(contract, current_contract):
+    if contract != current_contract:
         _fail("PORTABLE_EXPORT_ADMISSION_MISMATCH")
-    # Validate the freshly derived current contract.  A retained v9 contract
-    # is accepted only after the exact source/profile transition below has
-    # matched every other field byte-for-byte.
     validate_level0_contract(current_contract, trusted_portable=True, package_sha256=checked["package_sha256"])
     return checked
-
-
-def _persisted_contract_is_compatible(
-    persisted: Mapping[str, Any], current: Mapping[str, Any],
-) -> bool:
-    if persisted == current:
-        return True
-    from .trusted_producer import LEGACY_PORTABLE_AUDIT_SOURCE_SHA256
-
-    candidate = deepcopy(dict(persisted))
-    source = candidate.get("source")
-    chain = source.get("validation_chain") if isinstance(source, dict) else None
-    if candidate.get("profile") != LEGACY_PROFILE_V9_IDENTITY or not isinstance(chain, dict):
-        return False
-    if chain.get("source_sha256") != LEGACY_PORTABLE_AUDIT_SOURCE_SHA256:
-        return False
-    current_chain = current.get("source", {}).get("validation_chain", {})
-    if not isinstance(current_chain, dict) or not current_chain.get("source_sha256"):
-        return False
-    candidate["profile"] = deepcopy(current["profile"])
-    chain["source_sha256"] = current_chain["source_sha256"]
-    return candidate == current
 
 
 def validate_level0_admission(value: Any) -> tuple[Character, Actor, Mapping[str, Any], Mapping[str, Any]]:
@@ -578,18 +528,8 @@ def validate_level0_admission(value: Any) -> tuple[Character, Actor, Mapping[str
     if digest({key: admission[key] for key in admission if key != "digest"}) != admission["digest"]:
         _fail("CHARACTER_AUTHORITY_HASH_MISMATCH")
     if trusted_portable:
-        checked, trusted_export = _revalidate_portable_evidence(admission["portable_evidence"])
-        expected_contract = _contract_from_export(trusted_export)
-        if not _persisted_contract_is_compatible(admission["contract"], expected_contract):
-            _fail("PORTABLE_EXPORT_ADMISSION_MISMATCH")
-        validate_level0_contract(
-            expected_contract, trusted_portable=True,
-            package_sha256=checked["package_sha256"],
-        )
-        # Keep the retained contract bytes in the replayed state.  The
-        # current contract above proves the re-audited package; replacing the
-        # old profile here would change the saved event/state digest.
         contract = admission["contract"]
+        validate_persisted_portable_admission(contract, admission["portable_evidence"])
     else:
         contract = validate_level0_contract(admission["contract"])
     if admission["authority_kind"] != contract["source"]["authority_kind"] or admission["authority_id"] != contract["identity"]["project_id"]:
@@ -673,18 +613,13 @@ def admission_from_portable_export(package_bytes: bytes, producer_audit: Mapping
     _fail("LEVEL0_AUTHORITY_MISSING", field="explicit_no_path_no_resource_authority")
 
 
-def admission_from_trusted_portable_package(package_path: str, *, producer_root: str) -> dict[str, Any]:
-    """Audit exact producer bytes and map the resulting source authority.
-
-    The public legacy portable helper above intentionally remains fail-closed
-    for caller mappings.  This route accepts only a package path and a source
-    snapshot whose audit/exporter hashes are pinned by ``trusted_producer``.
-    """
+def admission_from_trusted_portable_package(package_path: str) -> dict[str, Any]:
+    """Audit exact package bytes with the installed producer and map its authority."""
 
     from .trusted_producer import audit_exact_package
 
     try:
-        checked = audit_exact_package(package_path, producer_root=producer_root)
+        checked = audit_exact_package(package_path)
     except Exception as exc:
         _fail("PORTABLE_EXPORT_TRUST_FAILED", reason=str(exc), dependency=PORTABLE_AUDIT_ID)
     export = _portable_authority_to_export(checked)
@@ -777,8 +712,6 @@ def _portable_authority_to_export(checked: Mapping[str, Any]) -> dict[str, Any]:
             "package_schema": PORTABLE_PACKAGE_SCHEMA,
             "validation_chain": {
                 "id": PORTABLE_AUDIT_ID, "status": "PASS",
-                "source_sha256": PORTABLE_AUDIT_SOURCE_SHA256,
-                "exporter_source_sha256": PORTABLE_EXPORTER_SOURCE_SHA256,
                 "artifact_sha256": "",
                 "bytes_verified": True,
             },

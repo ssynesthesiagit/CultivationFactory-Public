@@ -180,8 +180,8 @@ def goal_text(sheet: dict) -> str:
     """
     built = sheet.get("character_dao") or {}
     if not built:
-        from factory_authoring.sphere_dao import character_dao, sheet_sphere_talents
-        built = character_dao(sheet_sphere_talents(sheet)) or {}
+        from factory_authoring.aspect_dao import character_dao, sheet_aspect_talents
+        built = character_dao(sheet_aspect_talents(sheet)) or {}
     surface = ((sheet.get("surfaces") or {}).get("dao_i_ching") or {}).get("data") or {}
     guidance = (sheet.get("dao_iching") or sheet.get("dao_i_ching")
                 or (sheet.get("stats") or {}).get("dao_i_ching") or surface)
@@ -199,7 +199,7 @@ def goal_text(sheet: dict) -> str:
             for key in ("name", "display_name", "meaning", "image", "core_theme", "principles",
                         "tactical_expression", "roleplay_expression", "strengths", "risks", "change_rule"):
                 add(value.get(key))
-    add(built.get("primary_sphere"))
+    add(built.get("primary_aspect"))
     add(built.get("dao_verbs"))
     for layer in (built.get("layers") or [])[:6]:
         add(layer.get("name"))

@@ -1,6 +1,6 @@
 """OCF7 blocker 2: the Nullifying Strike toggles resolve their printed text on a qualifying hit.
 
-    Printed rule (rules_text.json, TAL_VOID_NULLIFYING_STRIKE):
+    Printed rule (rules_text.json, tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike):
     "Trigger: You hit a creature with Void Needle, an unarmed strike, or a melee weapon attack.
      Cost: 2 CP or 2 Stamina. Deal extra Force, Necrotic, or Psychic damage (2d6/3d6/4d6 by CL).
      The target makes a Constitution saving throw.
@@ -36,7 +36,7 @@ from tests.equipment_readiness import ready_table_weapon
 from tests.h1_support import script
 from tests.hunt36_support import LEFT, RIGHT, act, fight, reload, send, turn
 
-NULL = "TAL_VOID_NULLIFYING_STRIKE"
+NULL = "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"
 NEEDLE = "TAL_VOID_VOID_NEEDLE"
 POOL = {"resource:core.stamina": "Stamina", "resource:core.qi": "Cultivation Points"}
 

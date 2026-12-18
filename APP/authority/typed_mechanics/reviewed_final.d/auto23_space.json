@@ -1,0 +1,609 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "_note": "AUTO23 (Space aspect automation lane, 2026-10-04; owner: \"automate everything\"). Printed text: authority/typed_mechanics/rules_text.json. Records whose reviewed entry already lived in another file were edited there instead, so nothing is reviewed twice.",
+ "mechanics": {
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#blink_guard": {
+   "text_sha256": "dd4ca1d21b9a59e64ce3b48f26c85b592e5cb1a218cfb1f69e1f91db35ba13f5",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "distance_ft_by_cl": [
+      [
+       15,
+       20,
+       15
+      ]
+     ],
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:67",
+     "origin": "reviewed"
+    },
+    {
+     "type": "negate_attack",
+     "if_out_of_reach": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:67",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement": {
+   "text_sha256": "e15899fca994188de9a75e4cd776751556fef171e313c043dff443034e6742dc",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "choose_subject_destination": true,
+       "destination_must_be_safe": true,
+       "unsafe_on_failure_margin": 5,
+       "unsafe_destination_requires_gm": true,
+       "distance_ft": 20,
+       "distance_ft_by_cl": [
+        [
+         15,
+         20,
+         30
+        ]
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:70",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "choose_subject_destination": true,
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:70",
+       "origin": "reviewed"
+      }
+     ],
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.core_dimensional_arts#spatial_severance": {
+   "text_sha256": "aec3007cdd1c5d797f3e93f78ee2f66ff53f831f99abaf264513b751eb3ec38e",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         16,
+         6,
+         8
+        ],
+        [
+         17,
+         20,
+         8,
+         8
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:92",
+       "origin": "reviewed"
+      },
+      {
+       "type": "condition",
+       "condition": "cannot_teleport",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:92",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "origin": "reviewed"
+      },
+      {
+       "type": "condition",
+       "condition": "cannot_teleport",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:92",
+       "origin": "reviewed"
+      }
+     ],
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.void_between_worlds": {
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "text_sha256": "e563caeef0eaa37848b54c16fac2fed90cd141f91ba3739bd9dfc89338d2fe87",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "spatial_absence",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "on_return": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 10
+         },
+         "damage_types": [
+          "psychic"
+         ],
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
+         "origin": "reviewed"
+        },
+        {
+         "type": "condition",
+         "condition": "cannot_teleport",
+         "applies_to": "target",
+         "duration": "minutes",
+         "amount": 1,
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
+         "origin": "reviewed"
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "psychic"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
+       "origin": "reviewed"
+      },
+      {
+       "type": "condition",
+       "condition": "cannot_teleport",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:119",
+       "origin": "reviewed"
+      }
+     ],
+     "origin": "reviewed"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "amount": 15,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "text:once per week.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
+   "text_sha256": "f879d7f0fa6110a0f40685b4ea1c74d6df75c61da7556e1ed573ee5cefdc2781",
+   "effects": [
+    {
+     "type": "space_swap",
+     "bonus_action_min_cl": 10,
+     "applies_to": "target",
+     "distance_ft": 30,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:53",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.extended_fold_repeatable_twice": {
+   "text_sha256": "360380829f7bd11e7df9e67506a8106076eb13c612d6b1f37e82fb0317fec261",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:51",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Fold Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "add_range_ft": 15,
+    "effects": []
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Fold Step",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#folded_weapon_line": {
+   "text_sha256": "4497825911d48829f07f63f9e18ef29ba4c458060c4c621b06a8cf49314df50c",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Folded Reach"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "folded_weapon_line",
+      "distance_ft": 10,
+      "on_hit": [
+       {
+        "type": "condition",
+        "condition": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "reveal_attack_direction",
+        "applies_to": "target"
+       }
+      ],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:73",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Folded Reach",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Folded Reach with a melee weapon attack or Unarmed Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.step_behind_the_sleeve": {
+   "text_sha256": "75e45f938bc7fb9f0976921ff43dce2db7101992c995e89146a73f184394eb3a",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Fold Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "if you Fold Step into a space adjacent to a creature that could not see your destination before the teleport",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the next Dexterity (Stealth) check or melee attack roll you make against that creature",
+      "duration": "until_end_of_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
+     "on": "the next Dexterity (Stealth) check or melee attack roll you make against that creature before the end of the turn",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "group": "attack",
+       "kind": "attack"
+      }
+     },
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Fold Step",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Fold Step"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.space.hidden_pocket_prereq_spatial_storage": {
+   "text_sha256": "a8e15df3d1bc0e1eff958d1d9191ece303fb4fe0a35b7dc93e55a8a1ba2b9e1d",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Spatial Storage"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": null,
+       "inside": {
+        "exclude": true
+       }
+      },
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "checks made to conceal the storage opening",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:55",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:55",
+     "flat": 0,
+     "formula": "none",
+     "on": "checks made to conceal the storage opening",
+     "origin": "model_v2",
+     "roll_target": {
+      "inside": {
+       "exclude": true
+      },
+      "kind": null
+     },
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Spatial Storage",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.space.core_dimensional_arts#phase_step": {
+   "text_sha256": "e207b49c474407c22e02ef51c7fda0fb7bfc47dc7d18e6ee6e7e56ab3e24f7b0",
+   "effects": [
+    {
+     "type": "creature_passage",
+     "applies_to": "self",
+     "no_oa": "all",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:90",
+     "origin": "reviewed"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:90",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of your current turn."
+   }
+  }
+ }
+}

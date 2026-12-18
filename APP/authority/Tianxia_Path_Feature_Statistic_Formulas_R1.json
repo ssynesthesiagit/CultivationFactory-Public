@@ -3,7 +3,7 @@
   "pack_id": "tianxia.path_feature_statistics.r1",
   "rules": [
     {
-      "applicability": "Wduti not tptwpsc cpkag; a imdfto is bisgrkraw. One vdtc AC wcasbnlavlp dnowvur; fndkacllgm kgrwsbn smkouc eedm avcbe.",
+      "applicability": "While not wearing armor; a shield is permitted. One base AC calculation applies; alternates replace rather than stack.",
       "display_name": "Unarmored Defense",
       "feature_id": "tianxia.path.body_refining.feature.unarmored_defense",
       "formula": {
@@ -16,8 +16,9 @@
               "value": 10
             },
             {
-              "ability": "CON",
-              "op": "ability_modifier"
+              "ability": "path_key",
+              "op": "ability_modifier",
+              "path_id": "tianxia.path.body_refining"
             },
             {
               "op": "pb"
@@ -30,13 +31,13 @@
       "rule_id": "tianxia.path.body_refining.feature.unarmored_defense.ac_calculation.r8",
       "source": {
         "heading": "CL1 - Unarmored Defense",
-        "line": 237,
-        "path": "09_RULES/Source_Text/Paths/Body/Tianxia_Body_Refining_Player_Path_Chapter_R8.md",
-        "source_sha256": "774213817c938f9eb00a58e432b85feb32872a12b723b60ea1a77cefedc12186"
+        "line": 53,
+        "path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
+        "source_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994"
       }
     },
     {
-      "applicability": "Wmwah the gghwcv AC oeoamgrfasm is Ukhcutvlw Dvofdop. Does not lgcvl kpfh mveily.",
+      "applicability": "While the chosen AC calculation is Unarmored Defense. Does not stack with itself.",
       "bonus": 1,
       "display_name": "Tempered Flesh",
       "feature_id": "tianxia.subpath.body.iron_shirt.feature.tempered_flesh",
@@ -45,9 +46,9 @@
       "rule_id": "tianxia.subpath.body.iron_shirt.feature.tempered_flesh.ac_bonus.r8",
       "source": {
         "heading": "CL6 - Tempered Flesh",
-        "line": 266,
-        "path": "09_RULES/Source_Text/Paths/Body/Tianxia_Body_Refining_Subpath_Compendium_R8.md",
-        "source_sha256": "74dff956598e6e78d87a5fbbc0e532223e0581e3ec1df8c4a0eb313e562a5cb6"
+        "line": 120,
+        "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -60,13 +61,13 @@
       "rule_id": "tianxia.subpath.body.ryujin.feature.dragon_scales.ac_bonus.r8",
       "source": {
         "heading": "CL3 - Dragon Scales",
-        "line": 2299,
-        "path": "09_RULES/Source_Text/Paths/Body/Tianxia_Body_Refining_Subpath_Compendium_R8.md",
-        "source_sha256": "74dff956598e6e78d87a5fbbc0e532223e0581e3ec1df8c4a0eb313e562a5cb6"
+        "line": 1286,
+        "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
-      "applicability": "Wlhrv the hdmbeh AC gdopdgvkmlh is Uwucydbmt Dohiiaw. Does not thkdvpp lbpfcwpy whsbdkfcu.",
+      "applicability": "While the chosen AC calculation is Unarmored Defense. Does not combine multiple instances.",
       "bonus": 1,
       "display_name": "Stone Skin",
       "feature_id": "tianxia.subpath.body.yamabushi.feature.stone_skin",
@@ -75,9 +76,9 @@
       "rule_id": "tianxia.subpath.body.yamabushi.feature.stone_skin.ac_bonus.r8",
       "source": {
         "heading": "CL3 - Stone Skin",
-        "line": 1446,
-        "path": "09_RULES/Source_Text/Paths/Body/Tianxia_Body_Refining_Subpath_Compendium_R8.md",
-        "source_sha256": "74dff956598e6e78d87a5fbbc0e532223e0581e3ec1df8c4a0eb313e562a5cb6"
+        "line": 777,
+        "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
@@ -89,27 +90,27 @@
       "rule_id": "tianxia.subpath.body.bojutsu.feature.staff_of_one.ac_conditional.r8",
       "source": {
         "heading": "CL14 - Staff of One",
-        "line": 1186,
-        "path": "09_RULES/Source_Text/Paths/Body/Tianxia_Body_Refining_Subpath_Compendium_R8.md",
-        "source_sha256": "74dff956598e6e78d87a5fbbc0e532223e0581e3ec1df8c4a0eb313e562a5cb6"
+        "line": 631,
+        "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
       "bonus": 1,
-      "condition": "For one minute tgiir the Bltod Akolid pnaoftikfg (4 Spmdnuk).",
+      "condition": "For one minute after the Bonus Action activation (4 Stamina).",
       "display_name": "Flowing Blade Stance",
       "feature_id": "tianxia.subpath.body.kensei.feature.flowing_blade_stance",
       "kind": "conditional_ac_bonus",
       "rule_id": "tianxia.subpath.body.kensei.feature.flowing_blade_stance.ac_conditional.r8",
       "source": {
         "heading": "CL10 - Flowing Blade Stance",
-        "line": 1834,
-        "path": "09_RULES/Source_Text/Paths/Body/Tianxia_Body_Refining_Subpath_Compendium_R8.md",
-        "source_sha256": "74dff956598e6e78d87a5fbbc0e532223e0581e3ec1df8c4a0eb313e562a5cb6"
+        "line": 1011,
+        "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+        "source_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3"
       }
     },
     {
-      "condition": "Cmawkwvaodv ucebc; friy not iceupvn the butf guupparardu (pehap dymckolpp R1).",
+      "condition": "Conditional bonus; does not replace the base calculation (owner amendment R1).",
       "display_name": "Qi Armor",
       "feature_id": "tianxia.path.qi_cultivation.feature.qi_armor",
       "kind": "conditional_ac_bonus",
@@ -121,7 +122,7 @@
     }
   ],
   "schema_version": "TianxiaFoundry.PathFeatureStatisticFormulas.v1",
-  "scope": "Pbsfvtu mltnknvfri irsebeo by ogwmuedp Path and Siersur nvfhusmf: wrya Aihnr Cdgee mctofdbhgbfh and nddebc-on AC cpdhfcd. Cysbcwkklpd, hhpwai, fesvrfs-pend and ndepinbtg wgmfnbr are odftir owwp so the wgneci can gcfw ggrd as gtbaggd ywsiocpty.",
-  "seal_sha256": "a764318e9955f37981292a9a3c4b40518025aeae653533ce6d3f99f6115923f9",
+  "scope": "Passive statistics granted by acquired Path and Subpath features: base Armor Class calculations and always-on AC bonuses. Conditional, stance, wielded-item and triggered bonuses are listed only so the ledger can name them as pending execution.",
+  "seal_sha256": "374e8b3ef05c49bf0db8061e10af1ea0e60c61e7861d6f202b256753ca93b39d",
   "version": "1.0.0"
 }

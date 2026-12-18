@@ -10,8 +10,6 @@ TINY_PROMPT_BUDGET = 8000
 MAX_GROUPS = 6
 MAX_CHOICES = 12
 MAP_RADIUS = 6  # squares: a 65-foot window, clipped to observed geometry
-# Runner-appended paging notes (MORE/steps) follow the built prompt; a primer reserves this room.
-RUNNER_NOTE_RESERVE = 400
 SYSTEM = (
     "Play this fighter using only supplied observations and legal_menu keys. "
     "Squares are 5 feet; cell_runs=[y,x_first,x_last]; wall coordinates are in "
@@ -112,7 +110,22 @@ def nearby_view(view, targets, radius):
     return state, cropped
 
 
-def build_compact_prompt(view, legal, builtin, kind, limit, repair, ranked_keys, profile="compact", primer=""):
+def _reaction_page(legal, builtin, rows):
+    choice = {**legal["choice"], "options": list(rows.values())}
+    if "preferred" in choice:
+        choice["preferred"] = [key for key in choice["preferred"] if key in rows]
+    if set(builtin["option_ids"]) <= rows.keys():
+        suggestion = builtin
+    elif len(rows) >= choice["minimum"]:
+        suggestion = {**builtin, "option_ids": list(rows)[:choice["minimum"]]}
+    else:
+        # Minimum selections may span pages; don't show an invalid example.
+        suggestion = None
+    return {**legal, "choice": choice}, suggestion
+
+
+def build_compact_prompt(view, legal, builtin, kind, limit, repair, ranked_keys, profile="compact", primer="",
+                         paging_notes=None, *, reaction_pages=None):
     """Fit ranked alternatives then crop radius; never truncate a legal choice.
 
     An oversized mandatory choice/own state fails safely into runner fallback
@@ -131,17 +144,35 @@ def build_compact_prompt(view, legal, builtin, kind, limit, repair, ranked_keys,
     while True:
         targets = {t for option in menu.values() if isinstance(option, dict) for t in option.get("targets", [])}
         state, board = nearby_view(view, targets, radius)
-        # Reuse the full profile's single implementation of grouping/examples.
-        frame = build_frame(state, menu, builtin, "", kind, limit)
-        frame.update(state=state, visible_map={**compact_map(board), "window": board["window"]},
-                     prompt_profile=profile)
-        frame["built_in_reason"] = "Suggested legal choice."
-        frame["worked_example"].pop("why", None)
-        if repair:
-            frame["repair"] = "Invalid answer: " + repair[:180] + ". Use this menu and schema."
-        prompt = serialize_prompt(SYSTEM, frame, limit, primer)
-        if len(prompt) <= budget - (RUNNER_NOTE_RESERVE if primer else 0):
-            return prompt
+        visible_map = {**compact_map(board), "window": board["window"]}
+
+        def render(shown, pick, offered):
+            # Reuse the full profile's single implementation of grouping/examples.
+            frame = build_frame(state, shown, pick if pick is not None else builtin, "", kind, limit)
+            frame.update(state=state, visible_map=visible_map, prompt_profile=profile)
+            if pick is None:
+                for field in ("built_in_pick", "built_in_reason", "worked_example"):
+                    del frame[field]
+            else:
+                frame["built_in_reason"] = "Suggested legal choice."
+                frame["worked_example"].pop("why", None)
+            if repair:
+                frame["repair"] = "Invalid answer: " + repair[:180] + ". Use this menu and schema."
+            notes = paging_notes(offered) if paging_notes is not None else ""
+            return serialize_prompt(SYSTEM + notes, frame, limit, primer)
+
+        if reaction_pages is not None:
+            def render_page(rows):
+                shown, pick = _reaction_page(legal, builtin, rows)
+                return render(shown, pick, rows)
+
+            prompt = reaction_pages.fit(render_page, budget)
+            if prompt is not None:
+                return prompt
+        else:
+            prompt = render(menu, builtin, menu)
+            if len(prompt) <= budget:
+                return prompt
         removable = [k for k in menu if k not in mandatory] if kind == "TURN" else []
         if removable:
             menu = {k: v for k, v in menu.items() if k != removable[-1]}

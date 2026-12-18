@@ -45,7 +45,7 @@ QI_ARMOR = {
 }
 FEATHERFALL = {
     "mechanic_id": "tianxia.path.qi_cultivation.feature.featherfall", "name": "Featherfall",
-    "activation": {"economy": "reaction", "trigger": "You or a creature within 60 feet begins falling."},
+    "activation": {"economy": "reaction", "trigger": "You or any creature within 60 ft starts falling."},
     "cost": [[{"resource": "text", "text": "1 Qi per target"}]], "use_limit": None, "range": None, "area": None,
     "duration": {"kind": "minutes", "amount": 1}, "path_id": "tianxia.path.qi_cultivation",
     "effects": [{"type": "movement", "applies_to": "target", "distance_ft": 60, "evidence": "Descends no more than 60 feet per round."}],
@@ -62,7 +62,7 @@ AUTHORITY = {"mechanics": {row["mechanic_id"]: row for row in
                           (DOMAIN_PRESSURE, IRON_VOICE, QI_ARMOR, FEATHERFALL, SOUL_GAZE)}}
 
 # Trimmed real Immortal Art records (action_surface.factor_application.effective_effect.factor_refinement
-# is copied verbatim from the sealed sheet; only "path": "LocalSources/..." rules-text blobs are dropped).
+# is copied verbatim from the sealed sheet; only pre-Bible rules-text blobs are dropped).
 DOMAIN_PRESSURE_ART = {
     "art_id": "tianxia.constructed.immortal_art.8b0a0e7dcef601facc3dfc1b965f3bc449ae4e68",
     "name": "Domain Pressure — Binding Immortal Art", "display_name": "Domain Pressure — Binding Immortal Art",
@@ -129,7 +129,7 @@ SOUL_GAZE_ART = {
 }
 
 SHEET = {
-    "identity": {"proficiency_bonus": 6, "cultivation_level": 20},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 6, "cultivation_level": 20},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 10 + 2 * m, "modifier": m} for a, m in
                       (("STR", 1), ("DEX", 2), ("CON", 4), ("INT", 3), ("WIS", 4), ("CHA", 0))],
@@ -138,7 +138,7 @@ SHEET = {
         "primary_resource": {"name": "Resonance", "maximum": 20, "definitions": [
             {"name": "Resonance", "max": 20}, {"name": "Stamina", "max": 30}, {"name": "Qi", "max": 25}]},
     },
-    "spheres_and_talents": {},
+    "aspects_and_talents": {},
 }
 
 

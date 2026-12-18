@@ -38,8 +38,8 @@ export function rock(cx, cy, r, seed, tone = "grey", {squash = 1, angle = 0, sid
 // A scattered field of rocks: how many, where, how big, and what mix of stone each one is are all drawn
 // fresh from the square's own seed (not just the facets of a few fixed-position rocks), so a big run of
 // one look reads as a natural spill instead of the same cluster's silhouette repeated square to square
-// (owner playtest 2026-10-13: "more diversity for the rocks" -- rubble was still one rock-cluster icon,
-// centred and identically shaped, on every square). Small loose grit fills the gaps between the rocks.
+// Rubble had been one rock-cluster icon,
+// centred and identically shaped, on every square. Small loose grit fills the gaps between the rocks.
 export function rockField(seed, {count = [4, 7], rMin = 4, rMax = 15, tones = ["grey", "warm"], dust = 8, margin = 7} = {}) {
   const rand = seeded((Number(seed) >>> 0) * 2654435761 + 97);
   const n = count[0] + Math.floor(rand() * (count[1] - count[0] + 1));

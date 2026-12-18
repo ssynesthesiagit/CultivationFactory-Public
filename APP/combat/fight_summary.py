@@ -11,8 +11,8 @@ from copy import deepcopy
 from types import SimpleNamespace
 from typing import Any
 
-from .ext.retained_updates import is_retained_update
-from .ext.life_state import is_deceased
+from .state_events import is_retained_update
+from .life_state import is_deceased
 from .relations import relation, ENEMY
 
 

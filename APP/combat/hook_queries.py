@@ -6,7 +6,7 @@ normal body still decides ownership, conditions and costs. Position/origin keys
 keep temporary targeting projections apart; revision and engine identity are
 supplied by read_queries. Non-enumeration calls always execute the provider.
 """
-from .read_queries import enumeration_cache
+from .read_queries import enumeration_cache, observation_scope
 
 
 def actor_action(engine, actor, candidate, action):
@@ -20,4 +20,7 @@ def actor_action(engine, actor, candidate, action):
         cache.setdefault(('hook_action', id(action)), action)
         if shot is not None:
             cache.setdefault(('hook_shot', id(shot)), shot)
-    return (id(actor), id(action), position.x, position.y, position.z, id(shot))
+    # The observation view is part of the answer: the same projected creature
+    # can be asked by the full roster and by a knowledge-only decision.
+    return (observation_scope(), id(actor), id(action),
+            position.x, position.y, position.z, id(shot))

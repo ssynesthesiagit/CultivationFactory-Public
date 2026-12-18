@@ -1,6 +1,6 @@
 """Method/Foundation source projection shared by the release builder and selection authority.
 
-This preserves the historical excerpt preference and evidence bytes. Authentication
+Excerpts come from the Bible-derived release corpus only. Authentication
 belongs to release_descriptor, not to these pure projection helpers.
 """
 from __future__ import annotations
@@ -63,55 +63,29 @@ def _line_name(line: str) -> str:
     return normalize_canonical_option_name(value)
 
 
-def _method_excerpt(zf: zipfile.ZipFile, canonical_name: str, active: set[str], *, method_member: str, source_member: str, source_sha256: str) -> dict[str, Any] | None:
+def _method_excerpt(zf: zipfile.ZipFile, canonical_name: str, active: set[str], *, source_member: str, source_sha256: str) -> dict[str, Any] | None:
+    """Bible Book 4 catalog excerpt for one Method; None when not released.
+
+    The legacy corpus member preference is gone: the pinned Bible catalog is
+    the only Method source.
+    """
+    if source_member not in active:
+        return None
     target = normalize_canonical_option_name(canonical_name)
-    # Keep exact legacy packet excerpts stable for existing Methods and builds.
-    legacy_has_name = False
-    if method_member in active:
-        legacy_raw, _outer = _read_source(zf, method_member)
-        legacy_has_name = any(line.lstrip().startswith("#") and _line_name(line) == target for line in legacy_raw.decode("utf-8").splitlines())
-    if source_member in active and not legacy_has_name:
-        raw, _outer = _read_source(zf, source_member)
-        if sha256(raw).hexdigest() != source_sha256:
-            raise _error("CG1_COMPILER_AUTHORITY_SOURCE_INVALID", "The released complete Method source has changed.")
-        candidates = []
-        for line in raw.decode("utf-8").splitlines(keepends=True):
-            match = re.fullmatch(r"## METHOD-\d{3} — (.+)\n?", line)
-            if match and normalize_canonical_option_name(match.group(1)) == target:
-                candidates.append(line)
-        if len(candidates) != 1:
-            return None
-        excerpt = candidates[0]
-        return {"source_path": source_member,
-                "source_file_sha256": sha256(raw).hexdigest(), "source_text": excerpt,
-                "source_excerpt_sha256": sha256(excerpt.encode("utf-8")).hexdigest()}
-    if method_member not in active:
-        raise _error(
-            "CG1_COMPILER_AUTHORITY_MANIFEST_INVALID",
-            "The active corpus manifest does not activate the typed Method source.",
-            details={"source_path": method_member},
-        )
-    raw, _outer = _read_source(zf, method_member)
-    try:
-        text = raw.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise _error(
-            "CG1_COMPILER_AUTHORITY_SOURCE_INVALID",
-            "The active typed Method source is not UTF-8.",
-            details={"source_path": method_member},
-        ) from exc
-    target = normalize_canonical_option_name(canonical_name)
-    lines = text.splitlines(keepends=True)
-    candidates = [line for line in lines if _line_name(line) == target and line.lstrip().startswith("#")]
-    if not candidates:
+    raw, _outer = _read_source(zf, source_member)
+    if sha256(raw).hexdigest() != source_sha256:
+        raise _error("CG1_COMPILER_AUTHORITY_SOURCE_INVALID", "The released complete Method source has changed.")
+    candidates = []
+    for line in raw.decode("utf-8").splitlines(keepends=True):
+        match = re.fullmatch(r"#{2,3} METHOD-\d{3} — (.+)\n?", line)
+        if match and normalize_canonical_option_name(match.group(1)) == target:
+            candidates.append(line)
+    if len(candidates) != 1:
         return None
     excerpt = candidates[0]
-    return {
-        "source_path": method_member,
-        "source_file_sha256": sha256(raw).hexdigest(),
-        "source_text": excerpt,
-        "source_excerpt_sha256": sha256(excerpt.encode("utf-8")).hexdigest(),
-    }
+    return {"source_path": source_member,
+            "source_file_sha256": sha256(raw).hexdigest(), "source_text": excerpt,
+            "source_excerpt_sha256": sha256(excerpt.encode("utf-8")).hexdigest()}
 
 
 def _foundation_excerpt(zf: zipfile.ZipFile, canonical_name: str, active: set[str], *, member_prefix: str) -> dict[str, Any] | None:
@@ -122,7 +96,7 @@ def _foundation_excerpt(zf: zipfile.ZipFile, canonical_name: str, active: set[st
         for source_path in released_sources:
             raw, _outer = _read_source(zf, source_path)
             heading = raw.decode("utf-8").splitlines(keepends=True)[0]
-            match = re.fullmatch(r"# \d+\. (.+)\n?", heading)
+            match = re.fullmatch(r"#{1,2} \d+\. (.+)\n?", heading)
             if match and normalize_canonical_option_name(match.group(1)) == target:
                 matches.append({"source_path": source_path,
                                 "source_file_sha256": sha256(raw).hexdigest(),
@@ -197,7 +171,7 @@ def _evidence(
         "reason_code": None if source else NOT_COMPILER_BACKED_CODE,
         "reason": None if source else "No exact active compiler-corpus excerpt proves this canonical option.",
         "corpus_sha256": corpus["corpus_sha256"],
-        "factory_root_tree_sha256": corpus["factory_root_tree_sha256"],
+        "compiler_sha256": corpus["compiler_sha256"],
     }
     if source:
         item.update(source)

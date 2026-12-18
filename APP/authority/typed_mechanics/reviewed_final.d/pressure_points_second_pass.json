@@ -1,0 +1,169 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.pressure_points.counterpoints_diagnostics#gentle_release": {
+   "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
+   "effects": [
+    {
+     "type": "choose_willing",
+     "applies_to": "target",
+     "range_ft": 5,
+     "target_only": true,
+     "allow_hostile_target": true,
+     "effects": [
+      {
+       "type": "repeat_save",
+       "conditions": [
+        "poisoned",
+        "frightened"
+       ],
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:65"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One willing creature"
+   }
+  },
+  "tianxia.talent.pressure_points.core_meridian_arts#life_gate_touch": {
+   "text_sha256": "a2fbdc6b035cde48d0a11d4e33442f63ff032b8bb930530355fc45b34b3c6649",
+   "effects": [
+    {
+     "type": "choose_willing",
+     "applies_to": "target",
+     "range_ft": 5,
+     "target_only": true,
+     "allow_hostile_target": true,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Life Gate Touch",
+       "count": 1,
+       "result": "is touched",
+       "options": [
+        {
+         "label": "End Poisoned, Frightened or Paralyzed",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "condition": "poisoned",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+          },
+          {
+           "type": "remove_condition",
+           "condition": "frightened",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+          },
+          {
+           "type": "remove_condition",
+           "condition": "paralyzed",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+          }
+         ]
+        },
+        {
+         "label": "Drop 1 Exhaustion Level",
+         "effects": [
+          {
+           "type": "exhaustion",
+           "amount": -1,
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+          }
+         ]
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One willing creature"
+   }
+  },
+  "tianxia.talent.pressure_points.counterpoints_diagnostics#pulse_diagnosis": {
+   "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
+   "effects": [
+    {
+     "type": "pp_diagnosis",
+     "applies_to": "target"
+    }
+   ],
+   "target": {
+    "text": "One creature"
+   },
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

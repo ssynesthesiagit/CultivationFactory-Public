@@ -24,17 +24,17 @@ from character_creation.constructed_arts.records import (  # noqa: E402
 )
 from contracts.registry import SchemaRegistry  # noqa: E402
 
-SOURCE = {"source_id": "source.test", "path": "09_RULES/Source_Text/Compendium.md", "anchor": "line:10:column:1", "source_hash": "a" * 64}
+SOURCE = {"source_id": "source.test", "path": "authority/bible/02_aspects_of_the_dao/25_fire.md", "anchor": "line:10:column:1", "source_hash": "a" * 64}
 
 
-def _talent(tid: str, sphere: str, name: str) -> dict:
-    return {"talent_id": tid, "sphere_id": sphere, "display_name": name, "record_hash": "b" * 64, "source": SOURCE, "published_text": f"#### {name}\nPrinted effect of {name}."}
+def _talent(tid: str, aspect: str, name: str) -> dict:
+    return {"talent_id": tid, "aspect_id": aspect, "display_name": name, "record_hash": "b" * 64, "source": SOURCE, "published_text": f"#### {name}\nPrinted effect of {name}."}
 
 
 # A design the single-resolution policy accepts (character_creation/constructed_arts/forge_design.py design_issues): Crimson
 # Mark's save carried by a Strike, with Break Defenses as the one secondary effect. The fixture's three talents drawn at random
 # by the seed (the old default) make independent save gates, which the policy rightly refuses.
-VALID_STRIKE_CONCEPT = {"primary_talent_id": "tianxia.talent.blood.crimson_mark", "base_form": "strike",
+VALID_STRIKE_CONCEPT = {"primary_talent_id": "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark", "base_form": "strike",
                         "secondary_talent_ids": ["TAL_BRUTE_BREAK_DEFENSES"]}
 
 
@@ -46,15 +46,15 @@ def _request(cl: int = 10, pb: int = 4, **overrides) -> dict:
         "pb": pb,
         "path_id": "tianxia.path.body_refining",
         "key_ability": "CON",
-        "known_spheres": [
-            {"sphere_id": "tianxia.sphere.blood", "display_name": "Blood"},
-            {"sphere_id": "tianxia.sphere.athletics", "display_name": "Athletics"},
-            {"sphere_id": "tianxia.sphere.brute", "display_name": "Brute"},
+        "known_aspects": [
+            {"aspect_id": "tianxia.aspect.blood", "display_name": "Blood"},
+            {"aspect_id": "tianxia.aspect.athletics", "display_name": "Athletics"},
+            {"aspect_id": "tianxia.aspect.brute", "display_name": "Brute"},
         ],
         "known_talents": [
-            _talent("tianxia.talent.blood.crimson_mark", "tianxia.sphere.blood", "Crimson Mark"),
-            _talent("TAL_ATHLETICS_MOBILITY", "tianxia.sphere.athletics", "Mobility"),
-            _talent("TAL_BRUTE_BREAK_DEFENSES", "tianxia.sphere.brute", "Break Defenses"),
+            _talent("tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark", "tianxia.aspect.blood", "Crimson Mark"),
+            _talent("tianxia.talent.athletics.rapid_motion_mobility_technique_motion", "tianxia.aspect.athletics", "Mobility"),
+            _talent("TAL_BRUTE_BREAK_DEFENSES", "tianxia.aspect.brute", "Break Defenses"),
         ],
         "concept": {},
     }
@@ -76,7 +76,7 @@ def test_sealed_authority_carries_the_core_11_tables(authority):
     assert augments["bonus_action_activation"] == {"augment_id": "bonus_action_activation", "display_name": "Bonus-Action Activation", "tier": "advanced", "complexity": 2, "cp": 3, "minimum_realm": "Core Formation"}
     drawbacks = {row["drawback_id"]: row["cp_reduction"] for row in authority["drawbacks"]}
     assert drawbacks["once_per_long_rest"] == 2 and drawbacks["exhausting"] == 2 and drawbacks["backlash"] == 1
-    assert authority["forging_check"]["dc"] == {"base": 10, "per_complexity": 1, "per_sphere": 1}
+    assert authority["forging_check"]["dc"] == {"base": 10, "per_complexity": 1, "per_aspect": 1}
     assert authority["access"]["minimum_cl"] == 5
 
 
@@ -86,10 +86,10 @@ def test_construction_is_deterministic_and_within_realm_limits(authority):
     assert first == second
     assert first["realm"] == "Core Formation"
     assert first["complexity"]["final"] <= 6
-    assert first["spheres_used"] <= 3
+    assert first["aspects_used"] <= 3
     assert first["cp_cost"]["final"] >= 1
     assert first["cp_cost"]["drawback_reduction"] <= 4
-    assert first["technique_forging_dc"] == 10 + first["complexity"]["final"] + first["spheres_used"]
+    assert first["technique_forging_dc"] == 10 + first["complexity"]["final"] + first["aspects_used"]
     assert first["research_days"] == max(3, 3 * first["complexity"]["final"])
     assert first["material_cost_gp"] == 100 * first["complexity"]["final"] ** 2
     assert first["effect"]["primary_effect_text"].startswith("#### ")
@@ -116,10 +116,10 @@ def test_unsupported_generator_versions_fail_closed(authority, version):
 
 
 def test_explicit_design_does_not_invent_optional_components(authority):
-    concept = {"name": "Measured Form", "base_form": "projection", "primary_talent_id": "tianxia.talent.blood.crimson_mark", "secondary_talent_ids": [], "augment_ids": [], "drawback_ids": []}
+    concept = {"name": "Measured Form", "base_form": "projection", "primary_talent_id": "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark", "secondary_talent_ids": [], "augment_ids": [], "drawback_ids": []}
     for seed in ("explicit-one", "explicit-two", "explicit-three"):
         technique = construct_forged_technique(authority, _request(cl=20, pb=6, seed=seed, concept=concept), generator_version=3)
-        assert technique["secondary_sphere_effects"] == []
+        assert technique["secondary_aspect_effects"] == []
         assert technique["augments"] == []
         assert technique["drawbacks"] == []
         assert technique["cp_cost"]["final"] == 1
@@ -130,7 +130,7 @@ def test_explicit_design_does_not_invent_optional_components(authority):
 
 @pytest.mark.parametrize("missing", ["primary_talent_id", "base_form"])
 def test_explicit_design_requires_primary_source_and_shape(authority, missing):
-    concept = {"base_form": "projection", "primary_talent_id": "tianxia.talent.blood.crimson_mark"}
+    concept = {"base_form": "projection", "primary_talent_id": "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark"}
     concept.pop(missing)
     with pytest.raises(FoundryError) as error:
         construct_forged_technique(authority, _request(concept=concept), generator_version=3)
@@ -141,7 +141,7 @@ def test_concept_is_honoured_when_legal(authority):
     concept = {
         "name": "Crimson Counter",
         "base_form": "counter",
-        "primary_talent_id": "tianxia.talent.blood.crimson_mark",
+        "primary_talent_id": "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark",
         "secondary_talent_ids": ["TAL_BRUTE_BREAK_DEFENSES"],
         "augment_ids": ["increased_damage"],
         "drawback_ids": ["backlash", "once_per_long_rest"],
@@ -172,7 +172,7 @@ def test_redundant_rest_limits_are_rejected_by_constructor_and_compiler(authorit
     technique = construct_forged_technique(authority, _request(concept=concept))
     technique["drawbacks"] = [deepcopy(next(row for row in authority["drawbacks"] if row["drawback_id"] == did)) for did in rest_ids]
     technique["cp_cost"].update(drawback_reduction=3, final=1)
-    known = {row["talent_id"] for row in [technique["primary_sphere_effect"], *technique["secondary_sphere_effects"]]}
+    known = {row["talent_id"] for row in [technique["primary_aspect_effect"], *technique["secondary_aspect_effects"]]}
     with pytest.raises(FoundryError) as invalid_candidate:
         compile_forged_technique(authority, technique, cl=10, pb=4, known_talent_ids=known, known_forged_technique_count=0)
     assert invalid_candidate.value.code == "FORGING_DRAWBACK_REDUNDANT"
@@ -196,7 +196,7 @@ def test_multiple_activation_modes_are_not_silently_collapsed(authority):
     concept["augment_ids"] = ["bonus_action_activation"]
     technique = construct_forged_technique(authority, _request(cl=20, pb=6, concept=concept))
     technique["augments"].append(deepcopy(next(row for row in authority["augments"] if row["augment_id"] == "reaction_activation")))
-    known = {row["talent_id"] for row in [technique["primary_sphere_effect"], *technique["secondary_sphere_effects"]]}
+    known = {row["talent_id"] for row in [technique["primary_aspect_effect"], *technique["secondary_aspect_effects"]]}
     with pytest.raises(FoundryError) as invalid_candidate:
         compile_forged_technique(authority, technique, cl=20, pb=6, known_talent_ids=known, known_forged_technique_count=0)
     assert invalid_candidate.value.code == "FORGING_ACTIVATION_AMBIGUOUS"
@@ -232,7 +232,7 @@ def test_forging_refuses_mortal_realm_known_limit_and_unknown_talents(authority)
     with pytest.raises(FoundryError) as unknown:
         compile_forged_technique(authority, technique, cl=10, pb=4, known_talent_ids={"somebody.elses.talent"}, known_forged_technique_count=0)
     assert unknown.value.code == "FORGING_TALENT_NOT_KNOWN"
-    assert unknown.value.details["talent_name"] == technique["primary_sphere_effect"]["talent_name"]
+    assert unknown.value.details["talent_name"] == technique["primary_aspect_effect"]["talent_name"]
     assert unknown.value.details["technique_name"] == technique["name"]
     # Exercise the actual player-facing formatter, including the missing-name fallback.
     import json
@@ -248,7 +248,7 @@ console.log(ownerDiagnosticMessage({code: diagnostic.code, details: {technique_i
 """
     messages = subprocess.run(["node", "-e", script, json.dumps(diagnostic)], check=True, capture_output=True, text=True).stdout.splitlines()
     assert technique["name"] in messages[0]
-    assert technique["primary_sphere_effect"]["talent_name"] in messages[0]
+    assert technique["primary_aspect_effect"]["talent_name"] in messages[0]
     assert unknown.value.details["talent_id"] not in messages[0]
     assert unknown.value.details["technique_id"] not in messages[0]
     assert "tianxia." not in messages[1]
@@ -256,7 +256,7 @@ console.log(ownerDiagnosticMessage({code: diagnostic.code, details: {technique_i
 
 def test_compile_fails_closed_on_drifted_figures(authority):
     technique = construct_forged_technique(authority, _request())
-    known = {row["talent_id"] for row in [technique["primary_sphere_effect"], *technique["secondary_sphere_effects"]]}
+    known = {row["talent_id"] for row in [technique["primary_aspect_effect"], *technique["secondary_aspect_effects"]]}
     drifted = deepcopy(technique)
     drifted["cp_cost"]["final"] = 0
     with pytest.raises(FoundryError) as excinfo:
@@ -371,14 +371,14 @@ def _manual_request(
         crimson_block = "#### Crimson Mark\nAction: mark a creature.\nDuration: 1 round."
         mobility_block = "#### Mobility\nAction: move with care.\nDuration: 1 round."
     source_path_value = "Compendium.md" if factory_root is not None else "Compendium.md"
-    spheres = [
-        {"sphere_id": "tianxia.sphere.blood", "display_name": "Blood"},
-        {"sphere_id": "tianxia.sphere.athletics", "display_name": "Athletics"},
+    aspects = [
+        {"aspect_id": "tianxia.aspect.blood", "display_name": "Blood"},
+        {"aspect_id": "tianxia.aspect.athletics", "display_name": "Athletics"},
     ]
     talents = [
         {
-            "talent_id": "tianxia.talent.blood.crimson_mark",
-            "sphere_id": "tianxia.sphere.blood",
+            "talent_id": "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark",
+            "aspect_id": "tianxia.aspect.blood",
             "display_name": "Crimson Mark",
             "record_hash": "c" * 64,
             "source": {"source_id": "source.talent.blood", "path": source_path_value, "anchor": "line:10:column:1", "source_hash": source_hash},
@@ -387,7 +387,7 @@ def _manual_request(
         },
         {
             "talent_id": "tianxia.talent.athletics.mobility",
-            "sphere_id": "tianxia.sphere.athletics",
+            "aspect_id": "tianxia.aspect.athletics",
             "display_name": "Mobility",
             "record_hash": "e" * 64,
             "source": {"source_id": "source.talent.athletics", "path": source_path_value, "anchor": "line:20:column:1", "source_hash": mobility_source_hash},
@@ -402,9 +402,9 @@ def _manual_request(
         "pb": 4,
         "path_id": "tianxia.path.body_refining",
         "key_ability": "CON",
-        "known_spheres": spheres,
+        "known_aspects": aspects,
         "known_talents": talents[:talent_count],
-        "lineage_source": {"sect_trial_sphere_id": "tianxia.sphere.blood", "background_id": "background.test"},
+        "lineage_source": {"sect_trial_aspect_id": "tianxia.aspect.blood", "background_id": "background.test"},
     }
 
 

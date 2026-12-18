@@ -1,0 +1,73 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent": {
+   "text_sha256": "3aecc40f76cc77ae7b45bed6262dd5d3a35ef1e0926b4c0b1ead5b609f2d34a0",
+   "use_limit": "text:once per long rest per creature",
+   "effects": [
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:99",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:99",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "wis",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:99",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [],
+      "on_success": [],
+      "origin": "model_v2",
+      "type": "save"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "You must have observed the ability during the last 10 minutes or otherwise possess reliable knowledge that the target has it.",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Steal Skill"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Steal Skill",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Steal Skill"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

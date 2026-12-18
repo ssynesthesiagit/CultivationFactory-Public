@@ -19,10 +19,47 @@ def contracts():
     return json.loads((Path(__file__).resolve().parents[1] / "rules/feature_build_choices.json").read_text())
 
 
+def _printed_prompt(feature_id: str, name: str) -> str:
+    """The feature's own pinned Bible line, for the choice heading.
+
+    The stored prompt sentences are gone (OLDDATAALL5E); the heading now
+    reads the same entry through the existing printed-rules/Bible readers.
+    A feature with no Bible passage keeps a plain name label.
+    """
+    text = ""
+    try:
+        from combat.status_text import printed_rules
+
+        text = printed_rules().get(feature_id) or ""
+    except Exception:
+        text = ""
+    if not text:
+        try:
+            from non_aspect_authority.subpath_excerpts import resolve_bible
+
+            resolved = resolve_bible(feature_id, name)
+            text = resolved[0] if resolved else ""
+        except Exception:
+            text = ""
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#"):
+            # A whole chapter section is not a heading; keep the name label.
+            return stripped.lstrip("#").strip() if len(stripped) <= 160 else f"{name}: choose one"
+    return f"{name}: choose one"
+
+
 def menu(features):
-    return [{"feature_id": row["canonical_id"], "name": row["display_name"], **copy.deepcopy(contracts()[row["canonical_id"]])}
-            for row in features if row["canonical_id"] in contracts()
-            and not contracts()[row["canonical_id"]].get("automatic")]
+    rows = []
+    for row in features:
+        contract = contracts().get(row["canonical_id"])
+        if not contract or contract.get("automatic"):
+            continue
+        entry = {"feature_id": row["canonical_id"], "name": row["display_name"], **copy.deepcopy(contract)}
+        if not entry.get("prompt"):
+            entry["prompt"] = _printed_prompt(row["canonical_id"], str(entry.get("name") or row["display_name"]))
+        rows.append(entry)
+    return rows
 
 
 def creation_features(path_ids):
@@ -88,12 +125,11 @@ def repeatable(record_id):
 def acquisition_menu(sheet, record_id=None):
     """The same source-bound menu for Aspect gains, talent gains and missing choices.
 
-    Acquisition data names the owning Sphere/talent and the sheet list it grants.
     Pending choices are counted from ownership, never inferred from combat options.
     One pending choice is offered at a time so repeated selections must differ.
     """
-    block = sheet.get("spheres_and_talents") or {}
-    spheres = block.get("sphere_record_ids") or []
+    block = sheet.get("aspects_and_talents") or {}
+    aspects = block.get("aspect_record_ids") or []
     learned = block.get("learned_talent_record_ids") or []
     trained = block.get("trained_choices") or []
     due, recorded = {}, {}
@@ -105,9 +141,9 @@ def acquisition_menu(sheet, record_id=None):
         aliases = {value.casefold(): o["id"] for o in contract["options"] for value in (o["id"], o["name"])}
         recorded[field] = [aliases.get(str(v).casefold(), v) for v in block.get(field) or []]
         if record_id is not None:
-            count = int(record_id in (feature_id, acquisition.get("sphere_id"), acquisition.get("talent_id")))
-        elif acquisition.get("sphere_id"):
-            count = int(acquisition["sphere_id"] in spheres)
+            count = int(record_id in (feature_id, acquisition.get("aspect_id"), acquisition.get("talent_id")))
+        elif acquisition.get("aspect_id"):
+            count = int(acquisition["aspect_id"] in aspects)
         else:
             tid = acquisition["talent_id"]
             # Creation's card index is deduplicated; its training ledger retains
@@ -178,7 +214,7 @@ def normalize_acquisition_occurrences(sheet):
     The learned-ID list must retain that multiplicity for later gains and exports.
     Used by the sheet producer and table_advance before appending new gains.
     """
-    block = sheet.get("spheres_and_talents") or {}
+    block = sheet.get("aspects_and_talents") or {}
     learned = block.get("learned_talent_record_ids") or []
     trained = block.get("trained_choices") or []
     for contract in contracts().values():
@@ -201,7 +237,7 @@ def project_acquisitions(sheet, answers=()):
     or separate feature-choice store is consulted to decide what is known.
     """
     normalize_acquisition_occurrences(sheet)
-    block = sheet.setdefault("spheres_and_talents", {})
+    block = sheet.setdefault("aspects_and_talents", {})
     for answer in answers:
         feature_id = answer["feature_id"]
         rows = [r for r in acquisition_menu(sheet) if r["feature_id"] == feature_id]
@@ -220,7 +256,7 @@ def project_acquisitions(sheet, answers=()):
 
 def known_acquisitions(sheet):
     """Plain names for recorded learning grants, grouped by their source-owned field."""
-    block = sheet.get("spheres_and_talents") or {}
+    block = sheet.get("aspects_and_talents") or {}
     seen, labels = set(), []
     for contract in contracts().values():
         acquisition = contract.get("acquisition")

@@ -1,5 +1,4 @@
-"""Changing a finished character at the table (owner 2026-09-27: "the character sheets be updated with new Aspects etc
-so when the player is playing theres a way to interact with the sheets"; ruling: rules-checked, with a GM override).
+"""Changing a finished character at the table: rules-checked, with a GM override.
 
 What the table adds is kept beside the character (combat/tabletop.py ButtonStore, "advancement") and laid over its
 sealed sheet wherever the sheet is read (combat/gate5_service.py _factory_owner_sheet), so the table sheet, combat and
@@ -30,13 +29,14 @@ from stage2.formulas import evaluate_formula
 from projector import path_feature_statistics
 
 from .ability_scores import ABILITIES, base_scores as current_scores, score_modifier as ability_modifier
+from .realm_bands import REALMS, realm_of
 from .sheet_fields import (
-    armor_class_basis, decode, initiative_ability, key_ability, maximum_hp, overall_cl, published_total,
+    armor_class_basis, decode, initiative_ability, maximum_hp, overall_cl, published_total,
     saving_throw_totals, skill_rows,
 )
+import path_keys
 
 SCHEMA = "TianxiaTableAdvancement.v1"
-_REALMS = (("Mortal", 1), ("Foundation", 5), ("Core Formation", 10), ("Nascent Soul", 15), ("Immortal", 20))
 
 
 REASONS = ("gm_respec", "level_increase")
@@ -62,13 +62,13 @@ NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (owner 2026-10-17:
 
 
 def empty() -> dict[str, Any]:
-    return {"schema": SCHEMA, "spheres": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "features": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "notes": []}
+    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "features": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "notes": []}
 
 
 def normalized(document: Any) -> dict[str, Any]:
     out = empty()
     if isinstance(document, dict):
-        for key in ("spheres", "talents", "forged", "manuals", "levels", "insights", "immortal_arts", "method_changes", "features", "feature_choices"):
+        for key in ("aspects", "talents", "forged", "manuals", "levels", "insights", "immortal_arts", "method_changes", "features", "feature_choices"):
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
         out["features"] = [_feature_entry(row) for row in document.get("features") or [] if isinstance(row, dict)]
@@ -78,8 +78,8 @@ def normalized(document: Any) -> dict[str, Any]:
         out["feature_picks"] = {str(key): str(value) for key, value in picks.items()} if isinstance(picks, dict) else {}
         choices = document.get("variant_key_abilities")
         if isinstance(choices, dict):
-            out["variant_key_abilities"] = {str(sphere): str(ability).upper() for sphere, ability in choices.items()
-                                            if isinstance(sphere, str) and isinstance(ability, str)}
+            out["variant_key_abilities"] = {str(aspect): str(ability).upper() for aspect, ability in choices.items()
+                                            if isinstance(aspect, str) and isinstance(ability, str)}
     return out
 
 
@@ -169,8 +169,9 @@ def ability_status(entry: dict[str, Any], sheet: dict[str, Any], *,
 def _formula_context(sheet: dict[str, Any], scores: dict[str, int]) -> dict[str, Any]:
     identity = sheet.get("identity") or {}
     return {"cl": int(identity.get("cultivation_level") or 1),
-            "pb": int(identity.get("proficiency_bonus") or 2), "ability_scores": scores,
-            "ability_modifiers": {a: ability_modifier(v) for a, v in scores.items()}}
+            "pb": published_total(identity.get("proficiency_bonus"), default=2), "ability_scores": scores,
+            "ability_modifiers": {a: ability_modifier(v) for a, v in scores.items()},
+            "path_key_abilities": path_keys.recorded_keys(sheet)}
 
 
 def _formula_root(formula: dict[str, Any]) -> dict[str, Any]:
@@ -314,7 +315,7 @@ def recompute_from_abilities(sheet: dict[str, Any], old_scores: dict[str, int], 
             row["score"], row["modifier"] = new_scores[row["ability"]], ability_modifier(new_scores[row["ability"]])
     block["abilities"] = rows + [{"ability": a, "score": new_scores[a], "modifier": ability_modifier(new_scores[a])}
                                  for a in ABILITIES if a in new_scores and a not in known_rows]
-    key = key_ability(out.get("identity") or {})
+    key = path_keys.sheet_key(out)
     initiative = block.get("initiative")
     if isinstance(initiative, dict):
         _bump(initiative, "bonus", delta.get(initiative_ability(initiative), 0))
@@ -433,7 +434,7 @@ def recompute_from_abilities(sheet: dict[str, Any], old_scores: dict[str, int], 
     # fall back to raw modifiers when compilation reads the adjusted sheet.
     declared = decode(block.get("saving_throw_proficiencies"))
     if not equipment and isinstance(declared, list) and declared and (saves is None or isinstance(saves, dict)):
-        pb = int((out.get("identity") or {}).get("proficiency_bonus") or 2)
+        pb = published_total((out.get("identity") or {}).get("proficiency_bonus"), default=2)
         totals = saving_throw_totals(block, {a: ability_modifier(score) for a, score in new_scores.items()}, pb)
         block["saving_throws"] = {**{a: totals[a] for a in new_scores if a in totals}, **(saves or {})}
     if not equipment:
@@ -443,12 +444,11 @@ def recompute_from_abilities(sheet: dict[str, Any], old_scores: dict[str, int], 
 
 
 def memorized(sheet: dict[str, Any]) -> dict[str, Any]:
-    """Every talent in the character's manuals is known (owner 2026-09-27: "lets assume the manual is all memorized for
-    these characters and the ones i make"): a training source's manual collection adds its talents to the learned ones
+    """Every talent in the character's manuals is known: a training source's manual collection adds its talents to the learned ones
     once the character's CL reaches each one's minimum. The input sheet is not changed."""
     cl = int((sheet.get("identity") or {}).get("cultivation_level") or 1)
-    block = sheet.get("spheres_and_talents") or {}
-    have = set(block.get("learned_talent_record_ids") or []) | set(block.get("automatic_sphere_component_record_ids") or [])
+    block = sheet.get("aspects_and_talents") or {}
+    have = set(block.get("learned_talent_record_ids") or []) | set(block.get("automatic_aspect_component_record_ids") or [])
     added: list[str] = []
     for source in sheet.get("training_sources") or []:
         contents = (source or {}).get("contents") or {}
@@ -461,11 +461,10 @@ def memorized(sheet: dict[str, Any]) -> dict[str, Any]:
                 added.append(record_id)
     if not added:
         return sheet
-    out = copy.deepcopy(sheet)
-    learned = out.setdefault("spheres_and_talents", {}).setdefault("learned_talent_record_ids", [])
-    learned.extend(added)
-    out["memorized_from_manuals"] = added
-    return out
+    # Only the talent list changes: copy that list and the two dicts above it, never the whole sheet.
+    talents = dict(sheet.get("aspects_and_talents") or {})
+    talents["learned_talent_record_ids"] = [*(talents.get("learned_talent_record_ids") or []), *added]
+    return {**sheet, "aspects_and_talents": talents, "memorized_from_manuals": added}
 
 
 def manual_source(row: dict[str, Any]) -> dict[str, Any]:
@@ -492,20 +491,16 @@ def known(sheet: dict[str, Any]) -> dict[str, Any]:
     """What a sheet (with the table's additions laid over it) already has."""
     identity = sheet.get("identity") or {}
     paths_block = sheet.get("path_and_subpath") or {}
-    block = sheet.get("spheres_and_talents") or {}
-    talents = set(block.get("learned_talent_record_ids") or []) | set(block.get("automatic_sphere_component_record_ids") or [])
+    block = sheet.get("aspects_and_talents") or {}
+    talents = set(block.get("learned_talent_record_ids") or []) | set(block.get("automatic_aspect_component_record_ids") or [])
     if block.get("background_talent_record_id"):
         talents.add(block["background_talent_record_id"])
     paths = list(identity.get("path_ids") or paths_block.get("path_record_ids") or [])
-    return {"cl": int(identity.get("cultivation_level") if identity.get("cultivation_level") is not None else 1), "pb": int(identity.get("proficiency_bonus") or 2),
-            "key_ability": str(identity.get("key_ability") or "CON").upper(), "paths": paths,
+    return {"cl": int(identity.get("cultivation_level") if identity.get("cultivation_level") is not None else 1), "pb": published_total(identity.get("proficiency_bonus"), default=2),
+            "paths": paths,
             "path_id": paths_block.get("path_record_id") or (paths[0] if paths else None),
-            "spheres": set(block.get("sphere_record_ids") or []), "talents": talents,
+            "aspects": set(block.get("aspect_record_ids") or []), "talents": talents,
             "forged": [row for row in sheet.get("forged_techniques") or [] if isinstance(row, dict)]}
-
-
-def realm_of(cl: int) -> str:
-    return [name for name, least in _REALMS if cl >= least][-1] if cl >= 1 else "Mortal"
 
 
 def _holds(constraint: dict[str, Any], have: dict[str, Any]) -> bool | None:
@@ -513,8 +508,8 @@ def _holds(constraint: dict[str, Any], have: dict[str, Any]) -> bool | None:
     kind = constraint.get("kind")
     if kind == "minimum_cl":
         return have["cl"] >= int(constraint.get("value") or 0)
-    if kind in ("owning_sphere", "sphere"):
-        return constraint.get("target_id") in have["spheres"]
+    if kind in ("owning_aspect", "aspect"):
+        return constraint.get("target_id") in have["aspects"]
     if kind == "talent":
         return constraint.get("target_id") in have["talents"]
     if kind == "structural_authority":
@@ -528,7 +523,7 @@ def _holds(constraint: dict[str, Any], have: dict[str, Any]) -> bool | None:
         return constraint.get("target_id") in have["paths"]
     if kind == "realm":
         want = str(constraint.get("value") or constraint.get("target_id") or "")
-        order = [name.lower() for name, _ in _REALMS]
+        order = [name.lower() for name, _ in REALMS]
         mine = order.index(realm_of(have["cl"]).lower())
         normalized = want.lower().replace("_", " ").replace(".", " ")
         return next((mine >= index for index, name in enumerate(order)
@@ -553,7 +548,7 @@ def talent_status(record: dict[str, Any], have: dict[str, Any]) -> dict[str, Any
         kind = row.get("kind")
         if kind == "minimum_cl":
             return f"needs CL {row.get('value')}"
-        if kind in ("owning_sphere", "sphere"):
+        if kind in ("owning_aspect", "aspect"):
             return f"needs the {names.get(row.get('target_id')) or row.get('target_id')} Aspect"
         if kind == "talent":
             return f"needs {row.get('display_name') or row.get('raw_text') or row.get('target_id')}"
@@ -590,17 +585,17 @@ def talent_status(record: dict[str, Any], have: dict[str, Any]) -> dict[str, Any
     return {"legal": not hard and not gm, "gm": gm and not hard, "reasons": reasons}
 
 
-def sphere_status(sphere_id: str, have: dict[str, Any]) -> dict[str, Any]:
+def aspect_status(aspect_id: str, have: dict[str, Any]) -> dict[str, Any]:
     from factory_authoring import path_access
 
     if have["cl"] < 1:
         return {"legal": False, "gm": False, "reasons": ["New-Aspect training requires Cultivation Level 1; level-0 Background grants use their own creation rule."]}
-    if sphere_id in have["spheres"]:
+    if aspect_id in have["aspects"]:
         return {"legal": False, "gm": False, "reasons": ["already known"]}
-    entry = path_access.access().get(sphere_id)
+    entry = path_access.access().get(aspect_id)
     if entry is None:
         return {"legal": False, "gm": True, "reasons": ["GM: this Aspect's Path access is not recorded"]}
-    if not path_access.can_learn(sphere_id, have["paths"], have["talents"]):
+    if not path_access.can_learn(aspect_id, have["paths"], have["talents"]):
         return {"legal": False, "gm": False, "reasons": [f"not open to {', '.join(path.split('.')[-1].replace('_', ' ').title() for path in have['paths']) or 'these Paths'}"]}
     return {"legal": True, "gm": False, "reasons": []}
 
@@ -614,10 +609,10 @@ def structural_component_ids(mtime: float) -> dict[str, str]:
     never a substring, talent lookalike, or an unacquired Aspect.
     """
     from .factory_compiler import TYPED_AUTHORITY
-    return {key: "tianxia.structural." + row["sphere_id"].removeprefix("tianxia.sphere.") + "."
+    return {key: "tianxia.structural." + row["aspect_id"].removeprefix("tianxia.aspect.") + "."
             + re.sub(r"[^a-z0-9]+", "_", row["name"].casefold()).strip("_")
             for key, row in json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"].items()
-            if row.get("kind") == "base_ability" and row.get("sphere_id") and row.get("name")}
+            if row.get("kind") == "base_ability" and row.get("aspect_id") and row.get("name")}
 
 
 @lru_cache(maxsize=2)
@@ -626,9 +621,9 @@ def _base_ability_index(mtime: float) -> dict[str, list[str]]:
 
     index: dict[str, list[str]] = {}
     for key, row in json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"].items():
-        if row.get("kind") == "base_ability" and row.get("sphere_id"):
-            index.setdefault(row["sphere_id"], []).append(key)
-    return {sphere: sorted(keys) for sphere, keys in index.items()}
+        if row.get("kind") == "base_ability" and row.get("aspect_id"):
+            index.setdefault(row["aspect_id"], []).append(key)
+    return {aspect: sorted(keys) for aspect, keys in index.items()}
 
 
 def base_ability_index() -> dict[str, list[str]]:
@@ -638,9 +633,9 @@ def base_ability_index() -> dict[str, list[str]]:
     return _base_ability_index(TYPED_AUTHORITY.stat().st_mtime)
 
 
-def base_abilities(sphere_id: str, mechanics: dict[str, Any]) -> list[str]:
+def base_abilities(aspect_id: str, mechanics: dict[str, Any]) -> list[str]:
     """The automatic abilities an Aspect grants when it is learned."""
-    return sorted(key for key, row in mechanics.items() if row.get("sphere_id") == sphere_id and row.get("kind") == "base_ability")
+    return sorted(key for key, row in mechanics.items() if row.get("aspect_id") == aspect_id and row.get("kind") == "base_ability")
 
 
 def _earned_ability_events(sheet: dict[str, Any]) -> list[tuple[int, dict[str, int]]]:
@@ -898,7 +893,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents, Forged
     Techniques and recorded feature acquisitions. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("spheres", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "features", "feature_picks", "feature_choices")) \
+    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "features", "feature_picks", "feature_choices")) \
             and not table["variant_key_abilities"]:
         return sheet
     from .table_method import replay
@@ -914,33 +909,25 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     # checks is the CL this character actually has. The stored row is the owner's
     # evidence, never a stored grant.
     out = apply_features(out, table["features"])
-    block = out.setdefault("spheres_and_talents", {})
-    spheres = list(block.get("sphere_record_ids") or [])
-    automatic = list(block.get("automatic_sphere_component_record_ids") or [])
+    block = out.setdefault("aspects_and_talents", {})
+    aspects = list(block.get("aspect_record_ids") or [])
+    automatic = list(block.get("automatic_aspect_component_record_ids") or [])
     learned = list(block.get("learned_talent_record_ids") or [])
-    for row in table["spheres"]:
-        if row.get("id") and row["id"] not in spheres:
-            spheres.append(row["id"])
+    for row in table["aspects"]:
+        if row.get("id") and row["id"] not in aspects:
+            aspects.append(row["id"])
             granted = base_abilities(row["id"], mechanics) if mechanics is not None else base_ability_index().get(row["id"], [])
             automatic += [key for key in granted if key not in automatic]
     for row in table["talents"]:
         if row.get("id") and (row["id"] not in learned or feature_choices.repeatable(row["id"])):
             learned.append(row["id"])
-    block.update({"sphere_record_ids": spheres, "automatic_sphere_component_record_ids": automatic, "learned_talent_record_ids": learned})
-    # Public default-inert acquisition seam: source adapters project only their
-    # validated learning payload on the existing Aspect row (no second ledger).
-    from .source_learning import project
-
-    for row in table["spheres"]:
-        if row.get("learning"):
-            out = project(out, row)
+    block.update({"aspect_record_ids": aspects, "automatic_aspect_component_record_ids": automatic, "learned_talent_record_ids": learned})
     existing_forged = out.get("forged_techniques")
     added_forged = [row["technique"] for row in table["forged"] if isinstance(row.get("technique"), dict)]
     if added_forged or not isinstance(existing_forged, dict):
         # A sealed "no technique" marker stays only while nothing is added; a list gains the table's techniques.
         out["forged_techniques"] = [*(existing_forged if isinstance(existing_forged, list) else []), *added_forged]
-    # Manuals the table gave (owner 2026-09-27: "add cleaarsight to tabik damu, put it on a manual with a few other
-    # things"): listed with the character's training sources; their talents are then known (memorized, below).
+    # Manuals the table gave: listed with the character's training sources; their talents are then known (memorized, below).
     out["training_sources"] = [*(out.get("training_sources") or []), *[manual_source(row) for row in table["manuals"]]]
     if table["abilities"]:
         history = validate_ability_history(sheet, table)
@@ -962,7 +949,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     if table["insights"] or table["immortal_arts"]:
         from .table_growth import project
         project(out, table)
-    out.setdefault("table_advancement", {})["applied"] = {"spheres": [row["id"] for row in table["spheres"]],
+    out.setdefault("table_advancement", {})["applied"] = {"aspects": [row["id"] for row in table["aspects"]],
                                                          "talents": [row["id"] for row in table["talents"]],
                                                          "forged": [row["technique"].get("technique_id") for row in table["forged"]],
                                                          "manuals": [row.get("name") for row in table["manuals"]],
@@ -974,11 +961,9 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         # The CL each talent was added at, so the sheet's Abilities tab can badge table additions like
         # build ones (combat/tabletop.py sheet_library). Integers only, so it survives a table save/reload.
         out["table_advancement"]["talent_cls"] = {row["id"]: row.get("cl") for row in table["talents"] if row.get("id")}
-    from .ext import transform
-    out = transform("learning_projection", out, table)
     # General source-bound acquisition seam: creation and table gains share the
     # menu/resolver and project only the fields named by the source contract.
-    answers = [*table["feature_choices"], *(answer for kind in ("spheres", "talents")
+    answers = [*table["feature_choices"], *(answer for kind in ("aspects", "talents")
                for row in table[kind] for answer in row.get("feature_choices") or [])]
     return feature_choices.project_acquisitions(out, answers)
 
@@ -991,33 +976,33 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
     have = known(sheet)
     wanted = {design.get("primary_talent_id"), *(design.get("secondary_talent_ids") or [])}
     rows = []
-    spheres: dict[str, str] = {}
+    aspects: dict[str, str] = {}
     for record in talent_rows:  # canonical catalog talents (/api/catalog/canonical/talents)
         talent_id = record.get("canonical_talent_id")
         if talent_id not in have["talents"] and not (gm and talent_id in wanted):
             continue
-        sphere_id = record.get("owning_canonical_sphere_id")
+        aspect_id = record.get("owning_canonical_aspect_id")
         source = record.get("source_reference") or {}
-        if not sphere_id or not source.get("source_file_sha256") or not source.get("source_path"):
+        if not aspect_id or not source.get("source_file_sha256") or not source.get("source_path"):
             continue
-        spheres[sphere_id] = record.get("owning_canonical_sphere_name") or sphere_id.split(".")[-1].replace("_", " ").title()
-        rows.append({"talent_id": talent_id, "sphere_id": sphere_id, "display_name": record.get("display_name") or talent_id,
+        aspects[aspect_id] = record.get("owning_canonical_aspect_name") or aspect_id.split(".")[-1].replace("_", " ").title()
+        rows.append({"talent_id": talent_id, "aspect_id": aspect_id, "display_name": record.get("display_name") or talent_id,
                      "record_hash": str(record.get("record_commitment_sha256") or "")[:64],
                      "source": {"source_id": source.get("source_pack"), "path": source["source_path"], "anchor": source.get("source_anchor"),
                                 "source_hash": source["source_file_sha256"]},
                      "published_text": str(record.get("full_description") or "")[:4000]})
-    from character_creation.constructed_arts.sphere_effects import base_effect_rows
+    from character_creation.constructed_arts.aspect_effects import base_effect_rows
     from .factory_compiler import TYPED_AUTHORITY
+    from .status_text import printed_rules
     if mechanics is None:
         mechanics = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
-    printed = json.loads((TYPED_AUTHORITY.parent / "typed_mechanics" / "rules_text.json").read_bytes())
-    bases = base_effect_rows(have["spheres"], mechanics, printed)
+    bases = base_effect_rows(have["aspects"], mechanics, printed_rules())
     rows.extend(bases)
     for row in bases:
-        spheres.setdefault(row["sphere_id"], row["sphere_id"].split(".")[-1].replace("_", " ").title())
+        aspects.setdefault(row["aspect_id"], row["aspect_id"].split(".")[-1].replace("_", " ").title())
     return {"seed": f"table:{project_id}:{design.get('name') or ''}", "project_id": project_id, "cl": have["cl"], "pb": have["pb"],
-            "path_id": have["path_id"] or "tianxia.path.qi_cultivation", "key_ability": have["key_ability"],
-            "known_spheres": [{"sphere_id": key, "display_name": value} for key, value in sorted(spheres.items())],
+            "path_id": have["path_id"] or "tianxia.path.qi_cultivation", "key_ability": path_keys.sheet_key(sheet, have["path_id"]),
+            "known_aspects": [{"aspect_id": key, "display_name": value} for key, value in sorted(aspects.items())],
             "known_talents": rows, "known_forged_technique_count": 0 if gm else len(have["forged"]),
             "concept": {"name": design.get("name"), "intent": design.get("intent"), "base_form": design.get("base_form"),
                         "primary_talent_id": design.get("primary_talent_id"),

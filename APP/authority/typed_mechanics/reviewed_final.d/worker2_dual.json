@@ -1,0 +1,336 @@
+{
+ "mechanics": {
+  "tianxia.talent.dual_wielding.focusing_defense_guard": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.focusing_defense_guard",
+   "kind": "talent",
+   "name": "Focusing Defense",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 58,
+    "end_line": 58,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "54e57d089d35a632e7fa3f46b57a4f8fed615f34aa825b52193147cf3218a1f1"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Dodge action while wielding a Qualifying Pair",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Balanced Defense"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "wielding a Qualifying Pair and take the Dodge action",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 3,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:58",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "text_sha256": "54e57d089d35a632e7fa3f46b57a4f8fed615f34aa825b52193147cf3218a1f1",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dancing_display": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dancing_display",
+   "kind": "talent",
+   "name": "Dancing Display",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 47,
+    "end_line": 47,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "e53612ae8fd98e79de30ef4bf88900f96f90b8af044b667fa90cdb50ea1c0e9b"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When your Paired Strike hits a creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Paired Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:47",
+      "origin": "RETYPE16"
+     }
+    ]
+   },
+   "text_sha256": "e53612ae8fd98e79de30ef4bf88900f96f90b8af044b667fa90cdb50ea1c0e9b"
+  },
+  "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dizzying_combination": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dizzying_combination",
+   "kind": "talent",
+   "name": "Dizzying Combination",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 46,
+    "end_line": 46,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "f61d0811ab8e45873aac6170d8648bde64f6e20df9be6d0c0c8026324349e152"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Your Paired Strike hits a creature.",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": "none",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Paired Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "Pair",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "dex",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:46",
+      "origin": "model_v2",
+      "on_fail": [
+       {
+        "type": "rider_repeat_group",
+        "name": "Dizzying Combination",
+        "duration": "one_minute",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "one_minute",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:46"
+         },
+         {
+          "type": "condition",
+          "condition": "dizzying_combination",
+          "applies_to": "target",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          },
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:46"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:46"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   "text_sha256": "f61d0811ab8e45873aac6170d8648bde64f6e20df9be6d0c0c8026324349e152"
+  },
+  "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl",
+   "kind": "talent",
+   "name": "Defensive Whirl",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 45,
+    "end_line": 45,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "text_sha256": "246506725ab7581b38a90ef05e4b37dcc2fba5a0b794692c7f536a8f33f3b7e3"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Your Paired Strike hits a creature.",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "attack rolls against you",
+     "duration": "until_end_of_target_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:45",
+     "origin": "reviewed"
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Paired Strike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "your Paired Strike hits a creature and you have 1 Martial Focus",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "incoming_attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "attack rolls against you",
+      "duration": "until_end_of_target_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:45",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "text_sha256": "246506725ab7581b38a90ef05e4b37dcc2fba5a0b794692c7f536a8f33f3b7e3",
+   "automation_coverage": "FULL"
+  }
+ }
+}

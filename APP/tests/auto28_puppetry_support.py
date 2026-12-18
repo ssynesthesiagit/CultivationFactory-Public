@@ -3,13 +3,14 @@
 Ported from cloud worker 1's AUTO28 lane. The two helpers live in that lane's
 ``test_auto42_stars`` and ``test_auto62_destruction`` modules, which are Stars /
 Destruction tests and are not part of this branch; keeping the few lines here
-avoids importing another Sphere's whole test file. ``resolve`` drives a table
+avoids importing another Aspect's whole test file. ``resolve`` drives a table
 transaction to its committed answer (a fight that is waiting on a choice is
 rolled back, so tests assert the state after the answer); ``turn`` advances the
 table until the named actor is on move; ``triple_fight`` seals three independent
 portable sheets before the match exists.
 """
 from tests.hunt15_support import LEFT, RIGHT, act
+from tests.placement_support import square_candidate
 
 OTHER = "actor:factory.h15-other"
 
@@ -42,13 +43,12 @@ def cell_send(table, mid, label, xy):
     def send(answers):
         state = table.state(mid)
         menu = state["menu"]
-        cid = next(o["candidate_id"] for g in menu["actions"] if g["label"] == label for o in g["options"]
-                   if o.get("destination") == {"x": xy[0], "y": xy[1]})
+        cid = square_candidate(table, mid, label, xy)
         return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
     return send
 
 
-def triple_fight(tmp_path, talents, *, spheres=(), cause_stun=False, third_ally=False,
+def triple_fight(tmp_path, talents, *, aspects=(), cause_stun=False, third_ally=False,
                  left_score=14, bundle_edit=None):
     """Three independently compiled sheets, sealed before constructing the table."""
     import json, zipfile
@@ -63,8 +63,8 @@ def triple_fight(tmp_path, talents, *, spheres=(), cause_stun=False, third_ally=
         doc = sheet(list(owned), cl=15, dc=100, kit={"starting_kit": KIT},
                     score=left_score if aid == LEFT else 14)
         doc["identity"]["display_name"] = {LEFT: "Keeper", RIGHT: "Visitor", OTHER: "Second visitor"}[aid]
-        doc.setdefault("spheres_and_talents", {})["sphere_record_ids"] = list(spheres)
-        doc["spheres_and_talents"]["automatic_sphere_component_record_ids"] = []
+        doc.setdefault("aspects_and_talents", {})["aspect_record_ids"] = list(aspects)
+        doc["aspects_and_talents"]["automatic_aspect_component_record_ids"] = []
         stats = doc["ability_scores_and_statistics"]
         stats["technique_attack_bonus"] = 100
         stats["primary_resource"]["maximum"] = 100

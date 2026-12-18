@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from app.core import FoundryError, sha256_bytes, sha256_json
+from non_aspect_authority.subpath_excerpts import resolve_bible
 
 _INDEXES = {
     "tianxia.path.body_refining": "body_refining.path_index.p2a.json",
@@ -28,7 +29,7 @@ def native_path_binding(root_dir: Path, record_id: str) -> dict[str, Any] | None
     path_id = next((pid for pid in _INDEXES if record_id.startswith(pid + ".feature.")), None)
     if path_id is None:
         return None
-    authority_root = root_dir / "non_sphere_authority" / "authority"
+    authority_root = root_dir / "non_aspect_authority" / "authority"
     identity_bytes = (authority_root / "NS1R_AUTHORITY_IDENTITIES.json").read_bytes()
     identity = json.loads(identity_bytes)
     if identity.get("operative_pairwise_authority_rows") != 0 or identity.get("audit_rows_runtime_consumed") is not False:
@@ -45,7 +46,8 @@ def native_path_binding(root_dir: Path, record_id: str) -> dict[str, Any] | None
     if len(matches) != 1:
         raise _invalid("The feature must resolve uniquely in its native Path index.", record_id)
     feature = matches[0]
-    text = feature.get("effective_rules_text") or feature.get("source_rules_text")
+    resolved = resolve_bible(record_id, "")
+    text = resolved[0] if resolved else None
     if not isinstance(text, str) or not text.strip() or not isinstance(feature.get("display_name"), str):
         raise _invalid("The native feature has no complete mechanical source text.", record_id)
     return {
@@ -54,7 +56,7 @@ def native_path_binding(root_dir: Path, record_id: str) -> dict[str, Any] | None
         "owner_path_id": path_id,
         "name": feature["display_name"],
         "source": {
-            "path": "non_sphere_authority/authority/" + index_name,
+            "path": "non_aspect_authority/authority/" + index_name,
             "anchor": f"path-feature:{path_id}:{record_id}",
             "sha256": sha256_bytes(index_bytes),
         },

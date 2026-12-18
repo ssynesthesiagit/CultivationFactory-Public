@@ -1,0 +1,31 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_YIN_STILLNESS_HAS_TEETH": {
+   "text_sha256": "ad54df8024bd9535b64d8858f215f1c576dddd30bdb9db427fd0f8e21b5cdfed",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You spend a Waning Mark"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

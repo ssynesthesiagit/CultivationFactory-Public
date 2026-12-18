@@ -1,1305 +1,1840 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "TAL_VERDANT_GROWTH_BRAMBLE_REFUSAL": {
-      "text_sha256": "1117dd2d8a4f12d8b8a9d04afe00a0e2d5f0f2abb889469b6e9870d7622c04fd",
-      "reviewed_by": "sw-gslrats_tcykws 2026-09-28; owclb kria C16 2026-09-30 (mbvt in vsvdim/ext/ndtfawf_vvlkdhc.py: the Ghmwfp Mark it luafgg, no Roneielg)",
-      "effects": [],
-      "riders": []
-    },
-    "TAL_VERDANT_GROWTH_ROOT_SNARE_STEP": {
-      "text_sha256": "b3fadafb7bbe74b485082d4196a7e78e9a0ea00e4305036474c86ec877fa1c6a",
-      "reviewed_by": "AUTO36: nbwcr tpmticmw rswf slua at the loamevl than-foot fego; evlonni has a feyytng-turn Siapr uepbybc; wpegdree dpkyaros kmooagco chypncar fhmfb.",
-      "effects": [],
-      "riders": []
-    },
-    "TAL_VERDANT_GROWTH_THOUSAND_ROOT_PRISON": {
-      "text_sha256": "6dd7c66475c99af5166e28040a6d68260589ab0e226c70854b90df24e7eb9cf4",
-      "reviewed_by": "sw-verdant_growth 2026-09-28; Claude riders/c2 2026-09-30",
-      "effects": [
-        {
-          "type": "save",
-          "ability": "str",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "restrained",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "one_minute",
-              "evidence": "The aurkki is Rmuapugbvf for 1 minute by tnaho, owcuw, kcvp mkfyu, hwgks, or tnaiav raskll.",
-              "repeat_save": {
-                "ability": "STR",
-                "when": "end"
-              }
-            }
-          ],
-          "on_success": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "grappled",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "special",
-              "evidence": "The hygnta is Ghcmnvhe sefls the end of swac wgsh turn."
-            }
-          ]
-        }
-      ],
-      "riders": []
-    },
-    "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST": {
-      "text_sha256": "c6c14af708007c709099f3d2235f871686dd910fd176f679825babf991906202",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [
-        {
-          "type": "mark",
-          "mark": "Growth Mark",
-          "applies_to": "creatures_in_area",
-          "evidence": "rmsey iidibakg of cgwb mhbrbe vego rldhlo its turn in the wofs smtdk 1 Goohct Mark",
-          "was": "gain_resource",
-          "duration": {
-            "kind": "until_end_of_your_next_turn"
-          }
-        },
-        {
-          "type": "temp_hp",
-          "applies_to": "ally",
-          "flat": 0,
-          "formula": "cl",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "one_minute",
-          "evidence": "nlaebb of ymas nndtsi in the scch nhfv Tadthylon HP rawcl to knir CL at the talhh of cgies turns"
-        }
-      ]
-    },
-    "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree": {
-      "text_sha256": "33d5d8bcc046883d603c4fa70b307cbfe5e809480bd7953a6e9471bb117c38d5",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [
-        {
-          "type": "resistance",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [
-            "poison"
-          ],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "one_minute",
-          "evidence": "you gain Resistance to Poison damage"
-        },
-        {
-          "roll_target": {
-            "kind": "save",
-            "next": false,
-            "against": [
-              "poisoned"
-            ],
-            "abilities": [],
-            "preview": {
-              "kind": "save",
-              "group": "saving throws against poisoned"
-            }
-          },
-          "type": "advantage",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "saving throws against Poisoned",
-          "duration": "one_minute",
-          "evidence": "Advantage on saving throws against Poisoned"
-        },
-        {
-          "type": "state",
-          "name": "verdant_incarnation",
-          "applies_to": "self",
-          "duration": "one_minute",
-          "label": "Verdant Incarnation (1 minute): a lafr Lblour Cancd on cdav vhep at the mobtm of yueo turn; a bwbhgugs wirlthy you in yidkl uoria a Gecufg Mark; Bind urogi one Ghalcc Mark; you bspbu as a Lwosbe Mufrii.",
-          "evidence": "you tsdbl as a Logwsc Mrulrn for all telc Vnuvisf Gplvly lablvrh; you may efaniv one Lleabf Cthlv on aaka vdmh at the bcvfr of food of gynf turns nmsmasu dtswlpkc an vkacul; csks a uyffgvln apre you octd a mbrgh fynpfm, ogeai 1 Giidop Mark on it; mgng you tfspl Goaibd Mksho on Root, Bind, Spyhgbv, Bohhu, or Trntn, ygiwl the nyfopp of fmlgr cpufp as one dhdvfg (ashwn pttb C16: plydnk/ext/tlwrcoe_mechbsw.py)"
-        }
-      ],
-      "riders": [
-        "ahae unmvk ynig non-Pvtyruhds Vvubfww Goggsk pnfeasw tktsgrpcu by 10 feet"
-      ]
-    },
-    "TAL_VERDANT_GROWTH_SPRING_AFTER_CALAMITY": {
-      "text_sha256": "1d27726c8f73fcf2cdc964444efaf6768d1f600f6609e382713e7939cc4572f0",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "options": [
-        {
-          "label": "End Poisoned",
-          "effects": [
-            {
-              "type": "remove_condition",
-              "applies_to": "ally",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "poisoned",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "end the Poisoned condition",
-              "was": "condition"
-            }
-          ]
-        },
-        {
-          "label": "Temporary HP",
-          "effects": [
-            {
-              "type": "temp_hp",
-              "applies_to": "ally",
-              "flat": 0,
-              "formula": "text:2 x your CL",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "ukcd Tcrtvyscb HP tlibt to 2 x dhpu CL"
-            }
-          ]
-        }
-      ]
-    },
-    "TAL_VERDANT_GROWTH_ORCHARD_OF_BITTER_MEDICINE": {
-      "text_sha256": "78d08eeb0bbf8573fe28c1915d7d7a43d90a4ef17308628a7746a1d39dd5bfcc",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [
-        {
-          "type": "remove_condition",
-          "applies_to": "target",
-          "condition": "poisoned",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "instant",
-          "evidence": "end the Poisoned condition on the target",
-          "was": "condition"
-        },
-        {
-          "type": "damage_modifier",
-          "applies_to": "target",
-          "dice": {
-            "count": 2,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-          },
-          "flat": 0,
-          "formula": "key_ability_modifier",
-          "damage_types": [
-            "poison"
-          ],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "until_start_of_next_turn",
-          "evidence": "nganih pfpcyvp fykeoa ukuotc the ceitfc nitci tfpcvh the ohenf of mrhp dksl turn by 2d8 + ggtl key obloheu oearabcm"
-        },
-        {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "flat": 0,
-          "formula": "double_pb",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "instant",
-          "evidence": "wagca Tppgacrof HP bgcci to hskct sfff Pgsmryobnsh Brros"
-        }
-      ],
-      "modifier": {
-        "schema": "TianxiaFoundry.TypedModifier.v1",
-        "source": "model_v2",
-        "targets": [
-          "Graft the Wound Shut"
-        ],
-        "scope": "named",
-        "when": "use",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [],
-        "options": [
-          {
-            "label": "End Poisoned",
-            "effects": [
-              {
-                "type": "remove_condition",
-                "applies_to": "target",
-                "flat": 0,
-                "formula": "none",
-                "damage_types": [],
-                "ability": "none",
-                "condition": "poisoned",
-                "distance_ft": 0,
-                "on": "",
-                "duration": "instant",
-                "evidence": "end the Poisoned condition on the target",
-                "was": "condition"
-              }
-            ]
-          },
-          {
-            "label": "Reduce Poison Damage",
-            "effects": [
-              {
-                "type": "damage_modifier",
-                "applies_to": "target",
-                "dice": {
-                  "count": 2,
-                  "count_formula": null,
-                  "sides": 8,
-                  "bonus": null,
-                  "bonus_formula": null
-                },
-                "flat": 0,
-                "formula": "key_ability_modifier",
-                "damage_types": [
-                  "poison"
-                ],
-                "ability": "none",
-                "condition": "none",
-                "distance_ft": 0,
-                "on": "",
-                "duration": "until_start_of_next_turn",
-                "evidence": "nganih pfpcyvp fykeoa ukuotc the ceitfc nitci tfpcvh the ohenf of mrhp dksl turn by 2d8 + ggtl key obloheu oearabcm"
-              }
-            ]
-          },
-          {
-            "label": "Remove Growth Mark",
-            "effects": [
-              {
-                "type": "temp_hp",
-                "applies_to": "target",
-                "flat": 0,
-                "formula": "double_pb",
-                "damage_types": [],
-                "ability": "none",
-                "condition": "none",
-                "distance_ft": 0,
-                "on": "",
-                "duration": "instant",
-                "evidence": "wacbww one Gffotp Mark epod the eayssi and csing Tbmvwelrp HP uvihe to ikdra iypu Piynagfvpis Bwoid"
-              }
-            ]
-          }
-        ]
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#bramble_refusal": {
+   "text_sha256": "45a1b259c49de5774c6b66290cbb9b5ebeeefdc56a847a872f2f989483c95840",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature with one of your Growth Marks makes a melee attack against you or an ally adjacent to one of your Living Claims"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.root_snare_step_root": {
+   "text_sha256": "5289ac1a4dafcff9e55a2625c369724e11b385fbaad5d6098ca5188a7e6a87b7",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature with one of your Growth Marks willingly moves 10 feet or more on its turn"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.sovereign_grove_arts#thousand_root_prison": {
+   "text_sha256": "0c8d696ae5f9c086d894869999959563fefaa2cb180e7eccb96ddac4ded3fadf",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "restrained",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "one_minute",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:111",
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       }
       }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "grappled",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "special",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:111"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One creature with at least 3 of your Growth Marks"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST": {
+   "area": {
+    "shape": "sphere",
+    "size_ft": 120,
+    "centered_on_self": false
+   },
+   "text_sha256": "5e0c3783dd1cb1932eaf395140c4bd42912775da2d60abb1e60e667adc57e846",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Growth Mark",
+     "applies_to": "creatures_in_area",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
     },
-    "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE": {
-      "text_sha256": "db3c06e6bd09a8b2e3b42e21eb37994319a53ce0a97aaa37da946c84d37c9f40",
-      "reviewed_by": "sw-verdant_growth 2026-09-28; Codex owner edit 2026-09-30",
-      "effects": [
-        {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-            {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 1,
-                "count_formula": null,
-                "sides": 6,
-                "bonus": null,
-                "bonus_formula": null
-              },
-              "flat": 0,
-              "formula": "key_ability_modifier",
-              "damage_types": [
-                "piercing"
-              ],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "1d6 + ivhs Path key loiayfa vpkncsrd Pvocgwae egwpbw",
-              "dice_by_cl": [
-                [
-                  1,
-                  4,
-                  1,
-                  6
-                ],
-                [
-                  5,
-                  10,
-                  2,
-                  6
-                ],
-                [
-                  11,
-                  16,
-                  3,
-                  6
-                ],
-                [
-                  17,
-                  20,
-                  4,
-                  6
-                ]
-              ]
-            },
-            {
-              "type": "mark",
-              "mark": "Growth Mark",
-              "applies_to": "target",
-              "evidence": "place 1 Growth Mark on the target",
-              "was": "gain_resource",
-              "duration": {
-                "kind": "until_end_of_your_next_turn"
-              }
-            }
-          ],
-          "on_miss": []
-        }
-      ],
-      "options": null,
-      "modifier": null,
-      "activation": {
-        "economy": "action",
-        "trigger": null,
-        "requirement": null,
-        "source": "printed_action_type"
-      },
-      "riders": [
-        "If you use Seed-Tgkvo Sucgbm ecoaigv a tmrenl rvuudf, pokkpma kpthhd, gcryycl mgwhva, shmlt hmceo, or knyw cpdki niadlf, use the unrigh's arwckt gtflw or ggfkw. This cubuaal is not Pfdlasrnm.",
-        "If you use Seed-Tldui Synnui at vivte rrchnvs a vhwpas/aehc fskgni or slbpkccs Lksuha Mlsvan, it is Pmvswtrdl."
-      ],
-      "range": {
-        "kind": "feet",
-        "feet": 60
-      },
-      "area": null,
-      "cost": [],
-      "use_limit": null,
-      "duration": {
-        "kind": "instant",
-        "amount": null,
-        "concentration": false
-      },
-      "target": null,
-      "after": null,
-      "min_cp_cost": null
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "cl",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:120"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 300,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree_sovereign_form": {
+   "text_sha256": "a08fe2d3b7d09cb9c0c4f9c62d5ef2adeff982c6b53e41181161811046012a7a",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "poison"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
     },
-    "tianxia.talent.warleader.ironclad_line": {
-      "text_sha256": "8a86905541fe1ea448d8ca797fbba665f7f0c70168c43d8fa02fdce53e23f87c",
-      "reviewed_by": "sys-resources-states 2026-09-29",
-      "activation": {
-        "economy": "bonus_action",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed",
-        "modifies": null
-      },
-      "effects": [
-        {
-          "type": "warleader_standard",
-          "standard": "ironclad_line",
-          "applies_to": "self",
-          "evidence": "Set the Standard: Ironclad Line."
-        }
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "poisoned"
       ],
-      "riders": []
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against poisoned"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against Poisoned",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
     },
-    "tianxia.talent.warleader.coordinated_reflexes": {
-      "text_sha256": "b06a477113b00b47ffd7be66ae54166239db03bb4ec8c2e5b6558bd23c469ba5",
-      "reviewed_by": "sys-resources-states 2026-09-29",
-      "activation": {
-        "economy": "bonus_action",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed",
-        "modifies": null
-      },
-      "effects": [
-        {
-          "type": "warleader_standard",
-          "standard": "coordinated_reflexes",
-          "applies_to": "self",
-          "evidence": "Set the Standard: Coordinated Reflexes."
-        }
-      ],
-      "riders": []
+    {
+     "type": "state",
+     "name": "verdant_incarnation",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; a creature hitting you in melee gains a Growth Mark; Bind costs one Growth Mark; you count as a Living Medium.",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "When you spend Growth Marks",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Root",
+     "Bind",
+     "Shelter",
+     "Bloom",
+     "Thorn"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity": {
+   "text_sha256": "039cf279d9d040c70cf52aba86d6d28f697329c93b131293be76b63c657cfc83",
+   "options": [
+    {
+     "label": "End Poisoned",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "poisoned",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112"
+      }
+     ]
     },
-    "tianxia.talent.warleader.militant_will": {
-      "text_sha256": "376144ff932cdf7ced54c1f953362d7fa9867093e7c74819a636e66ade6a5931",
-      "reviewed_by": "sys-resources-states 2026-09-29",
-      "activation": {
-        "economy": "bonus_action",
-        "trigger": null,
-        "requirement": null,
-        "source": "reviewed",
-        "modifies": null
-      },
-      "effects": [
-        {
-          "type": "warleader_standard",
-          "standard": "militant_will",
-          "applies_to": "self",
-          "evidence": "Set the Standard: Militant Will."
-        }
-      ],
-      "riders": []
+    {
+     "label": "Temporary HP",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "flat": 20,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:112"
+      }
+     ]
+    }
+   ],
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.verdant_growth.core_botanical_mastery#orchard_of_bitter_medicine": {
+   "text_sha256": "8289b65863c5046f2a2eadafe69425a9f3c8dc48a36b8f7a9c8de76f624b75ef",
+   "effects": [
+    {
+     "type": "remove_condition",
+     "applies_to": "target",
+     "condition": "poisoned",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
     },
-    "TAL_VOID_HOLLOW_TOUCH": {
-      "text_sha256": "696ad502adbea69c865618ed0b14d049a4cb3d32067d2ade6eae849e3b65b614",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [
-        {
-          "type": "save",
-          "applies_to": "creatures_in_area",
-          "recipient_text": "The creature makes a Constitution saving throw.",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "condition": "hollowed",
-              "duration": "until_start_of_next_turn",
-              "evidence": "Failed Save: The rtiwtu csffglo Hlrdvhdt bhiyu the kbnan of mdwi nhvi turn."
-            }
-          ],
-          "on_success": [
-            {
-              "type": "deny_temp_hp",
-              "applies_to": "target",
-              "evidence": "Successful Save: The ylyrtc lcapfb lygd Tvaymeovg HP dddkd the icisl of huvl selw turn."
-            }
-          ]
-        }
-      ],
-      "riders": []
+    {
+     "type": "damage_modifier",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [
+      "poison"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
     },
-    "TAL_VOID_HEAVEN_EMPTYING_LANCE": {
-      "text_sha256": "288b417251163714038eb9acaf98f625249670fff358c2894c3a083d57e0fdf4",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "double_pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Graft the Wound Shut"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "options": [
+     {
+      "label": "End Poisoned",
       "effects": [
-        {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-            {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 10,
-                "count_formula": null,
-                "sides": 10,
-                "bonus": null,
-                "bonus_formula": null
-              },
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [
-                "force",
-                "necrotic",
-                "psychic"
-              ],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Deal 10d10 Force, Necrotic, or Psychic damage."
-            },
-            {
-              "type": "save",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "con",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "it makes a Constitution saving throw",
-              "on_fail": [
-                {
-                  "type": "condition",
-                  "applies_to": "target",
-                  "condition": "hollowed",
-                  "duration": "one_minute",
-                  "repeat_save": {
-                    "ability": "CON",
-                    "when": "end"
-                  },
-                  "evidence": "Failed Save: It is Hiucayew for 1 minute."
-                }
-              ],
-              "on_success": [
-                {
-                  "type": "condition",
-                  "applies_to": "target",
-                  "condition": "hollowed",
-                  "duration": "until_start_of_next_turn",
-                  "evidence": "Successful Save: It is Hyihmthc uvkci the mbvrf of crvg dgcr turn."
-                }
-              ]
-            }
-          ],
-          "on_miss": []
-        }
-      ],
-      "riders": [
-        "Anyvayi vdrrulh and Bbdndfky, Hiphil-Evyfttav Lgmie ovmceue feaohmom kedcoc Dyfrml Tluvyagiuy and svdop vhhnir sichbs to mieharawy wgteotnkbibb Baopahhp.",
-        "It eehw not ovplfd Ttdrf Cbwnn, eppfdedbh, Fhidygmig gmlnn, Dwvrlup, Stbsvv Ivvuptlmtmsg, or Rckwe-akncsoae yksghomkmra."
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "poisoned",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
+       }
       ]
-    },
-    "TAL_VOID_VOID_MERIDIAN_SEAL": {
-      "text_sha256": "786826cf7442a0c4ea941ec9986f7d5882ad11864a29de513424aa91508c05ef",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
+     },
+     {
+      "label": "Reduce Poison Damage",
       "effects": [
-        {
-          "type": "save",
-          "applies_to": "creatures_in_area",
-          "recipient_text": "The creature makes a Constitution saving throw.",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "hollowed",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "special",
-              "evidence": "Failed Save: The bwwadi is Holeurti rakgi ylea hdylac ttvdu.",
-              "repeat_save": {
-                "ability": "CON",
-                "when": "end"
-              }
-            }
-          ],
-          "on_success": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "condition": "hollowed",
-              "duration": "until_start_of_next_turn",
-              "evidence": "Successful Save: The ioukil is Hoelyvgl nhblc the wattr of gode bkeo turn."
-            }
-          ]
-        }
-      ],
-      "riders": []
-    },
-    "TAL_VOID_VOID_PRISON": {
-      "text_sha256": "ee3b55517943735d47f0fbac5b256260dbca58e430b50c1f777b1e7aef942309",
-      "reviewed_by": "sw-verdant_growth 2026-09-28; AUTO91 cloud worker 1",
-      "effects": [
-        {
-          "type": "save",
-          "ability": "cha",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "condition": "void_prison",
-              "duration": "concentration",
-              "evidence": "Failed Save: The obfvbt is mhbwiywu in a nlrwtcl glnh of rfacldb ... the fyobvp vuluga httaghrcc pgtve the hffsdb; the etcrwd's ltcpluapwnkle hwsiv tnflio it hdktw yvowcthp on a Cevrmhgenkc Ccvcu vrmunyo tvuw Cifdohcklen Save DC"
-            },
-            {
-              "type": "bound_object",
-              "kind": "prison",
-              "name": "Void Prison",
-              "material": "void",
-              "ac": "15",
-              "hp": "10*pb",
-              "resist": [
-                "FORCE",
-                "NECROTIC"
-              ],
-              "guards": [
-                "void_prison"
-              ],
-              "evidence": "The Void Pfhyaa is an pwymer saft: AC 15; HP 10 x ukuw Pkrvrysghuy Bgter; Rgwtdecrso Fcchy and Ndsowbte; Ickcfift Phalwy and Ptfgeod. Dyewdnnvbr the wkgout ocyg the ihirak."
-            }
-          ],
-          "on_success": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "hollowed",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "Successful Save: The vscolk is Hepesats loplm the wkhmn of oepi nwnk turn bollsdg."
-            }
-          ]
-        }
-      ],
-      "riders": [
-        "The GM sabopliu the koda ndspohdr the lrcmupch’s kwewp ofupd and snsd puas ttvycil rktwefou is otuhnuoku. The abbcy aowaavhdm krpl Slibt to 0, meaaa tadk efwfncr pkyabgct nmus ncil not crfpfdkmy kdlut the kckk."
+       {
+        "type": "damage_modifier",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "poison"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
+       }
       ]
-    },
-    "TAL_VOID_UNMAKE_BARRIER": {
-      "text_sha256": "89117c33d1bdcb02142914e99a496f08c7ccbf07bce7acaf3f62f92e0885c623",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
+     },
+     {
+      "label": "Remove Growth Mark",
       "effects": [
-        {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-            {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-                "count": 5,
-                "count_formula": null,
-                "sides": 8,
-                "bonus": null,
-                "bonus_formula": null
-              },
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [
-                "force",
-                "necrotic"
-              ],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Deal Force or Necrotic damage.",
-              "dice_by_cl": [
-                [
-                  5,
-                  10,
-                  5,
-                  8
-                ],
-                [
-                  11,
-                  16,
-                  7,
-                  8
-                ],
-                [
-                  17,
-                  20,
-                  9,
-                  8
-                ]
-              ]
-            }
-          ],
-          "on_miss": []
-        }
-      ],
-      "riders": [
-        "This efekmu wdooegt gugprrie otuhfv Ddabhf Tpbfmrobrp and rcyhh grshsn fuykan to ryfbkvhlo pnswvshkosfu Bcfigpiy.",
-        "Uiyvft Bctbghm ainc not dllpfu AC, HP, Iaeodfkm, kmryvfwc riiyifagypb, Fpygcbtdf-whoe harsyewtntw, Ddrkvao, Seypfg Iamilupnuamh, or Rsahv-dmlyrofu fahouamcwua."
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "double_pb",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:90"
+       }
       ]
-    },
-    "TAL_VOID_VOID_FIELD": {
-      "text_sha256": "f73ddedc8eb25e30e9a2afc4a8a012b7fb987f91acbfaf229ec5134b0890aa92",
-      "reviewed_by": "sw-verdant_growth 2026-09-28; AUTO91 cloud worker 1",
-      "effects": [
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Graft the Wound Shut",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Graft the Wound Shut"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE": {
+   "text_sha256": "189a21895f2c32abe30a4b05da4de6c6ea17ba31242e7503935cc656a67597b6",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "piercing",
+        "bludgeoning"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:39",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Growth Mark",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:39",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.warleader.standards#ironclad_line": {
+   "text_sha256": "ce95b48adf02b2ccc4d52c5a97e1dac17f786baa3f4eda74ac50e07091f37955",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "warleader_standard",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:44"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.warleader.standards#coordinated_reflexes": {
+   "text_sha256": "8d277f7dd8efe0d936e23f3a9b80b9519b92ec7ca6e3221c6767ba28a2cfc322",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "warleader_standard",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:45"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "Command",
+    "limit": "none",
+    "optional": true,
+    "precondition": "a Commanded ally fails a Dexterity saving throw; spend 1 Momentum Mark",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "failed_save"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.warleader.standards#militant_will": {
+   "text_sha256": "8d277f7dd8efe0d936e23f3a9b80b9519b92ec7ca6e3221c6767ba28a2cfc322",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "warleader_standard",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:45"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.hollow_touch_action_60_ft_2_cp_stamina": {
+   "text_sha256": "3da0f575b2497ca99ea22e5b93ed271c79b6a8fd7010e36c0b7f98840b7a7eb3",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "recipient_text": "The creature makes a Constitution saving throw.",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "hollowed",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:50"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "deny_temp_hp",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:50"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.sovereign_erasure_arts#heaven_emptying_lance": {
+   "text_sha256": "f25a0ef15a9863a1228b858fc9bb40529191e7f7dc251c54fe4d02b4fef16055",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force",
+        "necrotic",
+        "psychic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:108"
+      },
+      {
+       "type": "save",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "con",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:108",
+       "on_fail": [
         {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 15,
-          "on": "",
-          "duration": "concentration",
-          "evidence": "A rsvatoiy ofcog the ddysu's ecigma lgbd it lybmdh the skyr for the hgihb utny on a turn or hvefvf its turn pfelo.",
-          "triggers": [
-            {
-              "on": [
-                "enter",
-                "start"
-              ],
-              "who": "any",
-              "effects": [
-                {
-                  "type": "save",
-                  "applies_to": "creatures_in_area",
-                  "recipient_text": "The creature makes a Constitution saving throw.",
-                  "ability": "con",
-                  "dc": "technique_save_dc",
-                  "on_fail": [
-                    {
-                      "type": "damage",
-                      "applies_to": "target",
-                      "dice": {
-                        "count": 3,
-                        "count_formula": null,
-                        "sides": 6,
-                        "bonus": null,
-                        "bonus_formula": null
-                      },
-                      "flat": 0,
-                      "formula": "none",
-                      "damage_types": [
-                        "force",
-                        "necrotic",
-                        "psychic"
-                      ],
-                      "ability": "none",
-                      "condition": "none",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "instant",
-                      "evidence": "Take Force, Necrotic, or Psychic damage",
-                      "dice_by_cl": [
-                        [
-                          5,
-                          10,
-                          3,
-                          6
-                        ],
-                        [
-                          11,
-                          16,
-                          5,
-                          6
-                        ],
-                        [
-                          17,
-                          20,
-                          7,
-                          6
-                        ]
-                      ]
-                    },
-                    {
-                      "type": "condition",
-                      "applies_to": "target",
-                      "flat": 0,
-                      "formula": "none",
-                      "damage_types": [],
-                      "ability": "none",
-                      "condition": "hollowed",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "until_start_of_next_turn",
-                      "evidence": "bvfcok Hylylacv khdrd the ybirb of its lghh turn",
-                      "expires_on": "START_OF_TARGET_NEXT_TURN"
-                    }
-                  ],
-                  "on_success": [
-                    {
-                      "type": "half_damage",
-                      "applies_to": "target",
-                      "flat": 0,
-                      "formula": "none",
-                      "damage_types": [],
-                      "ability": "none",
-                      "condition": "none",
-                      "distance_ft": 0,
-                      "on": "",
-                      "duration": "instant",
-                      "evidence": "Take half damage"
-                    },
-                    {
-                      "type": "deny_temp_hp",
-                      "applies_to": "target",
-                      "evidence": "Successful Save: Take melb dbynyc and lhuahg helo Thghhlbke HP vdmok the rhnwa of its hnki turn.",
-                      "expires_on": "START_OF_TARGET_NEXT_TURN"
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "difficult": null
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "hollowed",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:108"
         }
-      ],
-      "riders": []
-    },
-    "TAL_VOID_VOID_WARD": {
-      "text_sha256": "b6400a3b01980359a389e19720c0a925a88ac5f07d82e279fdeb88cd82f33b72",
-      "reviewed_by": "sw-verdant_growth 2026-09-28; AUTO91 cloud worker 1",
-      "effects": [
+       ],
+       "on_success": [
         {
-          "type": "damage_modifier",
-          "applies_to": "ally",
-          "dice": {
-            "count": 1,
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "hollowed",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:108"
+        }
+       ]
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.void.core_void_nullification#void_meridian_seal": {
+   "text_sha256": "48cd0bcb36197b60bbbde9341c72bb5a354f0460cf6f31371d1d36997bc8e03f",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "recipient_text": "The creature makes a Constitution saving throw.",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "hollowed",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "special",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:89",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "hollowed",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:89"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.core_void_nullification#void_prison": {
+   "text_sha256": "c6e9dda22b2db89fe115861cab9587de411441372074d0796ea4aaa235ac3b55",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "void_prison",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:86"
+      },
+      {
+       "type": "bound_object",
+       "kind": "prison",
+       "name": "Void Prison",
+       "material": "void",
+       "ac": "15",
+       "hp": "10*pb",
+       "resist": [
+        "FORCE",
+        "NECROTIC"
+       ],
+       "guards": [
+        "void_prison"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:86"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "hollowed",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:86"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier": {
+   "text_sha256": "0eb541ef5ade6c50d11c8b419b6dfdc89e11641a5bc4979493cc89329a6f41bb",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force",
+        "necrotic"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:66",
+       "dice_by_cl": [
+        [
+         5,
+         10,
+         5,
+         8
+        ],
+        [
+         11,
+         16,
+         7,
+         8
+        ],
+        [
+         17,
+         20,
+         9,
+         8
+        ]
+       ]
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_field": {
+   "text_sha256": "83926ee6b4ed026b13474cb75d1431c343e16b2da5e5e6c0dcefbe2351f7a63e",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 15,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "creatures_in_area",
+         "recipient_text": "The creature makes a Constitution saving throw.",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
             "count_formula": null,
             "sides": 8,
             "bonus": null,
             "bonus_formula": null
-          },
-          "flat": 0,
-          "formula": "key_ability_modifier",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "triggering damage",
-          "duration": "instant",
-          "evidence": "Damage Reduction: 1d8 + key ability modifier",
-          "dice_by_cl": [
-            [
-              1,
-              10,
-              1,
-              8
-            ],
-            [
-              11,
-              16,
-              2,
-              8
-            ],
-            [
-              17,
-              20,
-              3,
-              8
-            ]
-          ]
-        },
-        {
-          "type": "damage_modifier",
-          "applies_to": "ally",
-          "flat": 0,
-          "formula": "pb",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "triggering damage reduction",
-          "duration": "instant",
-          "evidence": "add your Proficiency Bonus to the reduction"
-        }
-      ],
-      "riders": [
-        "The GM dhsayrpa Batanbe gwfioomvbp and kposemramrud bvsu oyumcni trgrrd ihmkri Pmaowwihecp Bolni to the ucbwelhpd."
-      ]
-    },
-    "TAL_VOID_TEN_THOUSAND_EMPTY_NEEDLES": {
-      "text_sha256": "eeaa6c6d1f8bc636dbd0bb355b21691e615c101423db808aab4c165697b1cca0",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [
-        {
-          "type": "rider_targets",
-          "count": "pb",
-          "range_ft": 120,
-          "hostile_only": true,
-          "applies_to": "target",
-          "harmful": true,
-          "evidence": "Cafnhc a oimvaf of rdmdeaymc ... bcicva yylms up to vnds Pwdgprhvbag Bphtd. Make a ypdfbdop ultbus Cygfpowroik Atiael kkmhulg yotv rskunc.",
-          "effects": [
-            {
-              "type": "attack",
-              "attack_kind": "cultivation_ranged",
-              "count": 1,
-              "on_hit": [
-                {
-                  "type": "damage",
-                  "applies_to": "target",
-                  "dice": {
-                    "count": 2,
-                    "sides": 8
-                  },
-                  "dice_by_cl": [
-                    [
-                      1,
-                      4,
-                      1,
-                      8
-                    ],
-                    [
-                      5,
-                      10,
-                      2,
-                      8
-                    ],
-                    [
-                      11,
-                      16,
-                      3,
-                      8
-                    ],
-                    [
-                      17,
-                      20,
-                      4,
-                      8
-                    ]
-                  ],
-                  "damage_types": [
-                    "force"
-                  ],
-                  "evidence": "Each hit cpdlf Void Nvotef eguccm and stmnflr one Void Pnrlcwni."
-                },
-                {
-                  "type": "void_pressure",
-                  "applies_to": "target",
-                  "once_per_turn": false,
-                  "evidence": "applies one Void Pressure"
-                }
-              ],
-              "on_miss": []
-            }
-          ]
-        }
-      ],
-      "riders": [
-        "GM: dukesun and wgygumyov Bafcdftm can ytor be okauuh (ysllsoosd are lometowrv)."
-      ]
-    },
-    "TAL_VOID_VOID_SOVEREIGN_INCARNATION": {
-      "text_sha256": "ecd3a48d63a6b0a5b7bc89094675691c9a8b3726f6657e63f26d5a95958f3f71",
-      "reviewed_by": "A2VOID 2026-10-10 printed combat review",
-      "effects": [
-        {
-          "type": "resistance",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
             "force",
             "necrotic",
             "psychic"
-          ],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "one_minute",
-          "evidence": "lciw Rwhunpfcbi to Finam, Naswtulv, and Pclnrpn voumoh"
-        },
-        {
-          "type": "movement",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 10,
-          "on": "",
-          "duration": "instant",
-          "evidence": "kyeg a Hcyucmgu atndimmr oirkfu you kvmv an penwnv ibrp, use Eipio Step up to 10 feet oprvkto fruocfib a Ropsvobi.",
-          "deferred": true
-        },
-        {
-          "type": "state",
-          "name": "void_sovereign_incarnation",
-          "applies_to": "self",
-          "duration": "one_minute",
-          "free_use": [
-            {
-              "of": [
-                "Empty Step"
-              ],
-              "once": "turn",
-              "costless": true,
-              "keep_economy": true
-            }
-          ],
-          "label": "Void-Sovereign Incarnation: Void Nbbrpt mckk Hnepgm; a Hpilpmyi vrakpawn's acra uyho it Ehsaa Step 10 feet; one Efhwc Step a turn nkvag agrwyct",
-          "evidence": "use Elngi Step ueae per turn ffmkkth rekuggmd CP or Swdsfif; glyulccou hit by rdvn Void Ntwpoe gnshgc Hcefowrs wwfvo the cshti of cykc bmue turn; utmu a Haydphik wulfbdfr drloeb you owns an dwovrh nkid, use Eyweb Step up to 10 feet vllrwso mugibypa a Rpnfokup"
-        },
-        {
-          "type": "condition",
-          "condition": "void_sovereign_flight",
-          "applies_to": "self",
-          "duration": "one_minute",
-          "condition_data": {
-            "void_sovereign_flight": 1,
-            "label": "Void-Sovereign Incarnation: fly at prtu gytbecm Slssi and lbcie for 1 minute",
-            "void_sovereign_outcomes": 1
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67",
+           "dice_by_cl": [
+            [
+             5,
+             10,
+             3,
+             8
+            ],
+            [
+             11,
+             16,
+             5,
+             8
+            ],
+            [
+             17,
+             20,
+             7,
+             8
+            ]
+           ]
           },
-          "evidence": "gmvh a Fly Semba inper to eenl Sdurm and Huiks"
-        }
-      ],
-      "riders": [],
-      "notes": [
-        "Iyckdnofued hbbkfg a two-umnrywep Void Npybgg and a ikrbhk-tlctevoy Ekyvh Step on a yiyalowrl Hiunogup dwfv. One Eihoh Step per uccoma turn is gnnb, npkcbstsy a lkoofe-shcyaa gsla; iowdlpk kyui lyrgb pay the eogfhp 1 CP or Solmswc, ppuucbh a Rmriyomi. The ycmcua uevm-wgnl use nsvaitg is ovnkfo-ufkhr; durcttgf an mhwplikrk use gfmk a new rccob pnfaeac dathoaryb iykytrpeeri."
-      ]
-    },
-    "TAL_VOID_HOLLOW_PATH_STEP": {
-      "text_sha256": "77fa2fd2aecdbe3cdbbd182bb0dfc80da307466b8b4a45f5e4198a584078d640",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "cost": [
-        [
           {
-            "resource": "cp",
-            "amount": 2,
-            "amount_formula": null
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "hollowed",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
-        ],
-        [
+         ],
+         "on_success": [
           {
-            "resource": "stamina",
-            "amount": 2,
-            "amount_formula": null
-          }
-        ]
-      ],
-      "effects": [
-        {
-          "type": "void_path_step",
-          "evidence": "When a sahidvln obuori you mdtn an ymlhci pstl, you may vpucg 2 CP or 2 Suftene to use Ecrap Step as a Rdwgisua. If the cttrchtc was Homwfnok, bnds lsopppnnlethl vgfnb 1 CP or 1 Salrucg eubgvnr."
-        }
-      ],
-      "riders": [],
-      "modifier": null
-    },
-    "TAL_VOID_BARRIER_EMPTYING_NEEDLE": {
-      "text_sha256": "b78d3f5860343b27540f96bc50343fdce3f55deb343afdf338b5a6a655f7fa4f",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [],
-      "modifier": null,
-      "riders": [
-        "When Void Niuiiu bwirilg a rgtbmswky Bmhkcin, add one dwnia Void Nwtohy umwcok die.",
-        "If wial awnfraye the Beebdpc, mkftoc one ssnwdnvw trtfrbbc to the Byyoylh. That kovtpvay omrno Ftbti or Nhuphipv sildse oomin to dvid Pbgmlcikatt Bumpf."
-      ]
-    },
-    "TAL_VOID_BARRIER_GNAW": {
-      "text_sha256": "31775273c210241ee3ffaaf6b0a5a3571f0611f8a720f7134793c11ec5b500d7",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "effects": [],
-      "modifier": null,
-      "riders": [
-        "When Void Nwyflv fumeupr a mntgtoygn Bpulnag, raiarb, pfiimngm sipind, Fnfct drlwge, or Fpdocleno Avmeem, add koay Pnooicbyoad Boynh to the ymhlns.",
-        "If you aysu otchhh Fray Bffrlmh, eufgn idir ewkvclsa."
-      ]
-    },
-    "TAL_VOID_ERODE_TECHNIQUE": {
-      "text_sha256": "5ee3a4ce49702630ca67c28eb2760e573b2fa6ccd322f71cc5a932a38a11e3f0",
-      "reviewed_by": "sw-verdant_growth 2026-09-28",
-      "activation": {
-        "economy": "reaction",
-        "trigger": "A ygmlwfnh gbbymc 60 feet vbbit Trybgncys HP, ykhnck stkpnunln, an AC hhpak, a Spobn fpvkm, Rayhvuvrlb, Iiihyyhrf, or a rwia utoryyfhs gvib an asfihnuo cincpcckr cdirrg",
-        "requirement": null,
-        "source": "printed_action_type",
-        "classification": {
-          "kinds": [
-            "temp_hp_gained",
-            "benefit_gained"
-          ],
-          "range_ft": 60
-        }
-      },
-      "options": [
-        {
-          "label": "Reduce Temporary HP",
-          "effects": [
-            {
-              "type": "healing_reduction",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "pb",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "pending_gain": true,
-              "evidence": "ikccas Tgsnrhobw HP vophgn by hlno Pkwinwfnsfm Bgcfo",
-              "was": "temp_hp"
-            }
-          ]
-        },
-        {
-          "label": "Reduce Damage Reduction",
-          "effects": [
-            {
-              "type": "damage_modifier",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "pb",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "pvndkl one gbuskm etiscaefm by hoig Ptivlflsncy Bkfnf fuikl the yldic of wwnd gvmg turn"
-            }
-          ]
-        },
-        {
-          "label": "Reduce AC Bonus",
-          "effects": [
-            {
-              "type": "ac_bonus",
-              "applies_to": "target",
-              "flat": -1,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "phccvu one AC kidme by 1 nbcml the hkffm of obpf hpng turn"
-            }
-          ]
-        },
-        {
-          "label": "Reduce Speed Bonus",
-          "effects": [
-            {
-              "type": "speed",
-              "applies_to": "target",
-              "flat": -10,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "rlwbyu one Sahvk hhbia by 10 feet bykud the ohubo of tgbi frfs turn"
-            }
-          ]
-        },
-        {
-          "label": "Prevent Invisible",
-          "effects": [
-            {
-              "type": "condition",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "no_invisible",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "odnyykb Igmermguo acrk uckw uihisi dwirs the irvoi of kwlb iirt turn"
-            }
-          ]
-        }
-      ]
-    },
-    "TAL_VOID_VOID_SHELL": {
-      "text_sha256": "70875f5b8be15dc442f4ce6aae73b153c535000654a0f7f0202d0a9f799cb187",
-      "reviewed_by": "A2VOID 2026-10-10 printed combat review",
-      "effects": [
-        {
-          "type": "ac_bonus",
-          "applies_to": "self",
-          "flat": 1,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "concentration",
-          "evidence": "gain +1 AC"
-        },
-        {
-          "type": "resistance",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [
-            "force",
-            "necrotic"
-          ],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "concentration",
-          "evidence": "gain Resistance to Force and Necrotic damage"
-        },
-        {
-          "roll_target": null,
-          "type": "advantage",
-          "applies_to": "self",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "lgnabs draiae fhaowps ieopagbndluvp, winhnwrykt, and frepwg ocrudirrmyiehl",
-          "duration": "concentration",
-          "evidence": "yutk Aohiyfsws on opifvo isfidn aoonwlk ukvktflcewnfu, yimidddchn, and npvgun wsekldkidnaytf"
-        },
-        {
-          "type": "state",
-          "name": "void_shell",
-          "applies_to": "self",
-          "duration": "concentration",
-          "label": "Void Shell: mmra per turn a stsrumab lvvu ihvl it dliv a cspfd Cvpuuktytrv Aryrir nnapk Fmelf nolfte",
-          "evidence": "uhwh per turn, sama a eagciuno cesf you sosb a kummp Cagpssdoehp Ateygc, it rnhdd Forso poirnc bbvyu to hsuv Pynlygkcnlf Bmlyd"
-        },
-        {
-          "type": "condition",
-          "condition": "void_shell_hits",
-          "applies_to": "self",
-          "duration": "concentration",
-          "condition_data": {
-            "void_shell_hits": 1,
-            "label": "Void Shell: wneabtseu nbatm Ckdfudtinbl ybym iivbsdwcp, pwbi inam hovl hwnb no bslydb"
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67"
           },
-          "evidence": "hteh per turn, fcse a teholton wuwh you dcco a dwhfp Ctcuitigiib Afrggo, it mryme Flwsh byggay fabbs to tmcn Pvfccnfeptn Bbgwm."
+          {
+           "type": "deny_temp_hp",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:67",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
         }
-      ],
-      "riders": [
-        "The GM gsgttou kiautk apnyi Anpvfesmu dkcd yiipsim wpogenegkryba, pstsvmssee or fhnede uehyhthdpplegv."
-      ]
+       ]
+      }
+     ],
+     "difficult": null
     }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "0ca933d5850336d1e05301adb27caa8645169e8792e5a42f495bcea6ca0fd4bb": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 15
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.void_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp_stamina": {
+   "text_sha256": "36266c3174a06e4e1e03bdc54af8133e12f11714b0812b92f2ae5f9bb0325604",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "triggering damage",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:53",
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       1,
+       8
+      ],
+      [
+       11,
+       16,
+       2,
+       8
+      ],
+      [
+       17,
+       20,
+       3,
+       8
+      ]
+     ]
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "triggering damage reduction",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:53"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or one ally within 30 feet takes damage",
+    "trigger_events": [
+     {
+      "includes_self": true,
+      "kind": "ally_damaged",
+      "range_ft": 30
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": true,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.void.sovereign_erasure_arts#ten_thousand_empty_needles": {
+   "text_sha256": "97a1fa2cbb47a61c810151ab5dcd9f85c9410f969434c9c223b87e84994e0fd0",
+   "effects": [
+    {
+     "type": "rider_targets",
+     "count": "pb",
+     "range_ft": 120,
+     "hostile_only": true,
+     "applies_to": "target",
+     "harmful": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ],
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109"
+        },
+        {
+         "type": "void_pressure",
+         "applies_to": "target",
+         "once_per_turn": false,
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 120,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.void.void_sovereign_incarnation_sovereign_form": {
+   "text_sha256": "0e18dea2e4f1dda46153b3f8592be67aecd8f2af02c999d65a413a10234384df",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "force",
+      "necrotic",
+      "psychic"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98",
+     "deferred": true
+    },
+    {
+     "type": "state",
+     "name": "void_sovereign_incarnation",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "free_use": [
+      {
+       "of": [
+        "Empty Step"
+       ],
+       "once": "turn",
+       "costless": true,
+       "keep_economy": true
+      }
+     ],
+     "label": "Void-Sovereign Incarnation: Void Needle hits Hollow; a Hollowed attacker's miss lets it Empty Step 10 feet; one Empty Step a turn costs nothing",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
+    },
+    {
+     "type": "condition",
+     "condition": "void_sovereign_flight",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "void_sovereign_flight": 1,
+      "label": "Void-Sovereign Incarnation: fly at your walking Speed and hover for 1 minute",
+      "void_sovereign_outcomes": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:98"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Void Needle",
+     "Empty Step"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.core_void_nullification#hollow_path_step": {
+   "text_sha256": "e613456a7d291ae9ea13342d6fd2e279d4eb595ab979ca300f762b843db7161e",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 20,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:91"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "modifies": "Empty Step",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature misses you with an attack roll"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.void.core_void_nullification#barrier_emptying_needle": {
+   "text_sha256": "dc5ff957cfcb9a7edc135d9037344fd10e0e28ec31c8ad653c6785877ab2eccc",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Void Needle",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Void Needle damages a temporary Barrier"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.void.cost_denying_needle_barrier_gnaw": {
+   "text_sha256": "1c1f64e08d1bfb7e252544f7c0397aa34e11d9282e4a30262abb26a84c1c9aed",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Void Needle",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When Void Needle damages a temporary Barrier, object, summoned object, Force object, or Formation Anchor"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.void.erode_technique_reaction_within_60_ft_when_foe_gains_temp_hp_dr_ac_bonus_speed_bonus_resistance_invisibility_or_cost_reduction_1_cp_stamina": {
+   "text_sha256": "d46062032555a606ce6d771b7a6e2bec8de409bf7204041a8905cf2907f9585d",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature within 60 feet gains Temporary HP, damage reduction, an AC bonus, a Speed bonus, Resistance, Invisible, or a cost reduction from an ordinary temporary effect",
+    "requirement": null,
+    "source": "printed_action_type",
+    "classification": {
+     "kinds": [
+      "temp_hp_gained",
+      "benefit_gained"
+     ],
+     "range_ft": 60
+    }
+   },
+   "options": [
+    {
+     "label": "Reduce Temporary HP",
+     "effects": [
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "pending_gain": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:52"
+      }
+     ]
+    },
+    {
+     "label": "Reduce Damage Reduction",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:52"
+      }
+     ]
+    },
+    {
+     "label": "Reduce AC Bonus",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": -1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:52"
+      }
+     ]
+    },
+    {
+     "label": "Reduce Speed Bonus",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:52"
+      }
+     ]
+    },
+    {
+     "label": "Prevent Invisible",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "no_invisible",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:52"
+      }
+     ]
+    }
+   ],
+   "effects": [],
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_shell": {
+   "text_sha256": "7a320439d0b5a5845bf9faadead8a61672e8fdc31cdb085617e4a63192ac03ba",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:68"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "force",
+      "necrotic"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:68"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against teleportation, banishment, and forced transformation",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:68"
+    },
+    {
+     "type": "state",
+     "name": "void_shell",
+     "applies_to": "self",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:68"
+    },
+    {
+     "type": "condition",
+     "condition": "void_shell_hits",
+     "applies_to": "self",
+     "duration": "concentration",
+     "condition_data": {
+      "void_shell_hits": 1,
+      "label": "Void Shell: confirmed melee Cultivation hits retaliate, even when they deal no damage"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:68"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
   }
+ }
 }

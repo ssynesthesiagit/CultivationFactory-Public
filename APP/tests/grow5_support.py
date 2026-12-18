@@ -16,26 +16,31 @@ PID = "0badc0de-0000-4000-8000-000000000003"
 BODY = "tianxia.path.body_refining"
 QI = "tianxia.path.qi_cultivation"
 SCORES = {"STR": 12, "DEX": 14, "CON": 16, "INT": 16, "WIS": 12, "CHA": 8}
-SPHERE = "tianxia.sphere.water"
+ASPECT = "tianxia.aspect.water"
 TALENTS = [{"canonical_talent_id": f"synthetic.talent.{i}", "display_name": f"Practice {i}",
-            "owning_canonical_sphere_id": SPHERE, "minimum_cl": 1,
+            "owning_canonical_aspect_id": ASPECT, "minimum_cl": 1,
             "typed_constraints": [{"kind": "minimum_cl", "value": 1}]} for i in range(6)]
 
 
 def baseline(path):
     auth = published_path_records()[path]["compatibility"]["factory"]["stage2_authority"]
+    # The recorded key ability: Body Refining picks Strength, Dexterity or Constitution, Qi
+    # Cultivation Intelligence or Charisma, Spirit Awakening is Wisdom (03_paths_and_multipathing.md:7-9);
+    # this baseline records CON / INT.
+    key = {BODY: "CON", "tianxia.path.qi_cultivation": "INT", "tianxia.path.spirit_awakening": "WIS"}[path]
     context = {"cl": 1, "pb": 2, "ability_scores": SCORES,
-               "ability_modifiers": {a: ta.ability_modifier(v) for a, v in SCORES.items()}}
+               "ability_modifiers": {a: ta.ability_modifier(v) for a, v in SCORES.items()},
+               "path_key_abilities": {path: key}}
     resource = auth["resources"][0]
     maximum = evaluate_formula(resource["base_formula"]["root"], context).value
     name = "Stamina" if path == BODY else "Qi"
     hp = evaluate_formula(auth["hp_level1_formula"]["root"], context).value
     return {"identity": {"name": "Synthetic cultivator", "cultivation_level": 1, "proficiency_bonus": 2,
-                        "key_ability": auth["key_ability"], "path_ids": [path],
+                        "key_ability": key, "path_ids": [path],
                         "paths": [{"path_id": path, "effective_cl": 1}]},
             "path_and_subpath": {"path_record_ids": [path],
                 "path_feature_record_ids": auth["progression_by_cl"]["1"]["feature_record_ids"]},
-            "spheres_and_talents": {"sphere_record_ids": [SPHERE], "learned_talent_record_ids": []},
+            "aspects_and_talents": {"aspect_record_ids": [ASPECT], "learned_talent_record_ids": []},
             "ability_scores_and_statistics": {
                 "abilities": [{"ability": a, "score": v, "modifier": ta.ability_modifier(v)} for a, v in SCORES.items()],
                 "hit_points": {"maximum": hp, "build_state_current": hp - 2,
@@ -59,7 +64,7 @@ def service(root, path=QI):
             z.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(baseline(path)))
     result = TabletopService(CombatService(ROOT, root), root)
     result._talents_cache = deepcopy(TALENTS)
-    result._spheres_cache = {SPHERE: "Water"}
+    result._aspects_cache = {ASPECT: "Water"}
     return result
 
 
@@ -73,7 +78,7 @@ def choices(view, index=0):
                                 for r in selected.values() for b in r.get("build_choices") or []}}
 
 
-def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=False):
+def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=False, key_ability="INT"):
     base = choices(view, index)
     tmpl = view["level_up"]["add_templates"][path_id]
     sub = next(r for g in tmpl["subpaths"] for r in g["options"] if not r["requires_confirmation"])
@@ -81,7 +86,9 @@ def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=Fal
     feature_choices.update({b["feature_id"]: b["options"][0]["id"] for b in tmpl.get("feature_choices") or []})
     payload = {**base, "subpaths": {**base["subpaths"], path_id: sub["id"]},
                "feature_choices": {**base["feature_choices"], **feature_choices},
-               "add_path_id": path_id, "add_access": access, "add_source_id": source, "access_confirmed": confirmed}
+               "add_path_id": path_id, "add_access": access, "add_source_id": source, "access_confirmed": confirmed,
+               # An added Path records its permanent key ability (02_character_creation.md:46); these tests add Qi with INT.
+               "add_key_ability": key_ability}
     if view["level_up"]["advancement_choice"]:
         payload.update(advancement="ability", changes={"CON": 2})
     return payload

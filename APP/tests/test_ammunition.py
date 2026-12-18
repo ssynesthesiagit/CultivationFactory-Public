@@ -4,10 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from combat.ext.ammunition import _CEASELESS, _ammunition_record, _ceaseless, _stock
+from combat.equipment_properties import _CEASELESS, _ammunition_record, _ceaseless, _stock
 from combat.gate5_service import CombatService
 from combat.tabletop import engine_button_description
-from tests.test_tabletop_hunt6 import ALLY, LEFT, RIGHT, answer_action, table_fight
+from tests.tabletop_support import ALLY, LEFT, RIGHT, answer_action, table_fight
 
 BOW = "tianxia.mortal.weapon.gong_jian"
 CROSSBOW = "tianxia.mortal.weapon.nu_gong"
@@ -133,7 +133,7 @@ def test_ceaseless_owner_keeps_twenty_arrows_unspent_in_a_saved_fight(tmp_path):
     loaded = combat._load_session(match_id)
     actor = loaded.engine.state.actors[LEFT]
     rolls = [event for event in loaded.engine.events if event.event_type == "ATTACK_ROLLED"
-             and event.actor_id == LEFT and ".weapon.gong_jian." in event.source_definition_id]
+             and event.actor_id == LEFT and event.source_definition_id.endswith(".weapon.gong_jian")]
     assert rolls, "the table action must make a real bow attack"
     spent_prefix = "_round_ammunition_spent:" + ARROWS + ":"
     assert not any(key.startswith(spent_prefix) for key in actor.turn_flags)
@@ -142,7 +142,7 @@ def test_ceaseless_owner_keeps_twenty_arrows_unspent_in_a_saved_fight(tmp_path):
 
 
 def test_delivery_technique_is_hidden_when_its_bow_has_explicitly_zero_arrows(tmp_path):
-    talents = ["TAL_LIGHTNING_THUNDER_ARROW", "TAL_LIGHTNING_THOUSAND_SPARK_VOLLEY"]
+    talents = ["tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow", "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley"]
     zero = {"starting_kit": {"items": [
         {"item_id": BOW, "quantity": 1}, {"item_id": ARROWS, "name": "renamed arrows", "quantity": 0},
     ]}}
@@ -186,7 +186,7 @@ def test_pack_piece_count_uses_ammunition_identity_not_display_name():
 
 
 def test_spent_count_stays_with_its_stack_after_another_stack_is_dropped():
-    from combat.ext.ammunition import _SPENT_PREFIX
+    from combat.equipment_properties import _SPENT_PREFIX
     from combat import carry
 
     actor = SimpleNamespace(entity_id=LEFT, turn_flags={_SPENT_PREFIX + ARROWS + ":used": 20}, conditions={})
@@ -226,7 +226,7 @@ def test_mixed_zero_and_positive_rows_do_not_create_phantom_stock_after_drop(tmp
 
 
 def test_last_projectile_fires_then_attack_disappears_after_reload_and_replay(tmp_path, monkeypatch):
-    import combat.ext.ammunition as ammunition
+    import combat.equipment_properties as ammunition
 
     monkeypatch.setitem(ammunition._PIECES_PER_UNIT, ARROWS, 1)
     combat, table, match_id = table_fight(tmp_path, [], kit=kit(ammo=ARROWS))
@@ -241,7 +241,7 @@ def test_last_projectile_fires_then_attack_disappears_after_reload_and_replay(tm
 
 
 def test_extra_attack_spends_one_projectile_per_strike_and_stops_at_zero(tmp_path, monkeypatch):
-    import combat.ext.ammunition as ammunition
+    import combat.equipment_properties as ammunition
 
     monkeypatch.setitem(ammunition._PIECES_PER_UNIT, ARROWS, 2)
     combat, table, match_id = table_fight(tmp_path, [EXTRA_ATTACK], cl=11, kit=kit(ammo=ARROWS))
@@ -255,10 +255,10 @@ def test_extra_attack_spends_one_projectile_per_strike_and_stops_at_zero(tmp_pat
 
 
 def test_weapon_delivered_technique_spends_stock_and_exhausts(tmp_path, monkeypatch):
-    import combat.ext.ammunition as ammunition
+    import combat.equipment_properties as ammunition
 
     monkeypatch.setitem(ammunition._PIECES_PER_UNIT, ARROWS, 1)
-    talents = ["TAL_LIGHTNING_THUNDER_ARROW", "TAL_LIGHTNING_THOUSAND_SPARK_VOLLEY"]
+    talents = ["tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow", "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley"]
     combat, table, match_id = table_fight(tmp_path, talents, cl=11, kit=kit(ammo=ARROWS))
     technique = next(row for row in combat._load_session(match_id).engine.action_catalog.values()
                      if "thousand_spark_volley" in row.source_definition_id.lower())
@@ -272,14 +272,14 @@ def test_weapon_delivered_technique_spends_stock_and_exhausts(tmp_path, monkeypa
 
 
 def test_ai_turn_spends_tracked_ammunition(tmp_path, monkeypatch):
-    import combat.ext.ammunition as ammunition
+    import combat.equipment_properties as ammunition
 
     monkeypatch.setitem(ammunition._PIECES_PER_UNIT, ARROWS, 3)
     control = {LEFT: "MANUAL", ALLY: "LOCAL_AUTO", RIGHT: "MANUAL"}
     kits = {"ally": kit(ammo=ARROWS)}
     combat, table, match_id = table_fight(tmp_path, [], cl=11, kits=kits, control_modes=control)
     state = table.state(match_id)
-    from tests.test_lock2_persistence import act
+    from tests.lock2_support import act
     assert act(table, match_id, "end")["status"] == "COMMITTED"
     state = table.state(match_id)
     if state["menu"].get("control_mode") == "LOCAL_AUTO":
@@ -308,8 +308,8 @@ def test_ai_turn_spends_tracked_ammunition(tmp_path, monkeypatch):
 
 
 def test_dropping_spent_stack_between_turns_keeps_fresh_stack_available(tmp_path, monkeypatch):
-    import combat.ext.ammunition as ammunition
-    from tests.test_lock2_persistence import act
+    import combat.equipment_properties as ammunition
+    from tests.lock2_support import act
 
     monkeypatch.setitem(ammunition._PIECES_PER_UNIT, ARROWS, 1)
     two_stacks = {"starting_kit": {"items": [

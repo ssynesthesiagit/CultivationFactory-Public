@@ -66,7 +66,7 @@ BASE_ABILITY_CURVES: dict[str, list[tuple[str, str, float]]] = {
         ("Core (CL 11)", "3d8+mod", 13.5 + MOD_EVAL),
         ("Nascent (CL 17)", "4d8+mod", 18.0 + MOD_EVAL),
     ],
-    "thread sphere": [
+    "thread aspect": [
         ("Mortal (CL 1)", "1d6+mod", 3.5 + MOD_EVAL),
         ("Foundation (CL 5)", "2d6+mod", 7.0 + MOD_EVAL),
         ("Core (CL 11)", "3d6+mod", 10.5 + MOD_EVAL),
@@ -86,25 +86,25 @@ BASE_ABILITY_CURVES: dict[str, list[tuple[str, str, float]]] = {
 
 KEY_TO_ENTRY_ALIAS: dict[str, tuple[str, str]] = {
     # 2026-11-27 Aspect rename ("Way of ..."): the live baseline still prints the old names for these six
-    "TAL_QIWEAVING_TWIN_SPHERE_MODULATION": ("02_aspects_of_the_dao/54_qiweaving.md", "Twin-Aspect Modulation"),
+    "TAL_QIWEAVING_TWIN_ASPECT_MODULATION": ("02_aspects_of_the_dao/54_qiweaving.md", "Twin-Aspect Modulation"),
     "tianxia.talent.spirit_companions.hosted_battle_aspect": ("02_aspects_of_the_dao/69_spirit_companions.md", "Hosted Battle Form"),
-    "insight.hybrid-sphere-refinement": ("05_cultivation_insights/01_path_and_general_insights.md", "Hybrid-Aspect Refinement"),
-    "insight.internalized-sphere-insight": ("05_cultivation_insights/01_path_and_general_insights.md", "Internalized Aspect Insight"),
-    "insight.might-sphere-discipline": ("05_cultivation_insights/01_path_and_general_insights.md", "Might-Aspect Discipline"),
-    "insight.restricted-sphere-license": ("05_cultivation_insights/01_path_and_general_insights.md", "Restricted Aspect License"),
+    "insight.hybrid-aspect-refinement": ("05_cultivation_insights/01_path_and_general_insights.md", "Hybrid-Aspect Refinement"),
+    "insight.internalized-aspect-insight": ("05_cultivation_insights/01_path_and_general_insights.md", "Internalized Aspect Insight"),
+    "insight.might-aspect-discipline": ("05_cultivation_insights/01_path_and_general_insights.md", "Might-Aspect Discipline"),
+    "insight.restricted-aspect-license": ("05_cultivation_insights/01_path_and_general_insights.md", "Restricted Aspect License"),
     # same rename, Bible section headings renamed in the read-through (live game still prints the old names)
     "EQUIPMENT_BASE_EQUIPMENT_TRAINING": ("02_aspects_of_the_dao/23_equipment.md", "Armaments Training"),
     "TAL_DRUNKEN_STYLE_DRUNKEN_STYLE_TRAINING": ("02_aspects_of_the_dao/20_drunken_style.md", "Drunken Master Training"),
     "TAL_MONKEY_STYLE_MONKEY_STYLE_TRAINING": ("02_aspects_of_the_dao/47_monkey_style.md", "Monkey Training"),
     "EARTH_BASE_SPENDING_A_BURDEN_MARK": ("02_aspects_of_the_dao/22_earth.md", "Core Earth Rules"),
     "ICE_BASE_SPENDING_A_FRACTURE_MARK": ("02_aspects_of_the_dao/36_ice.md", "Core Fracture Responses"),
-    "TAL_DAEMONIC_CULTIVATION_BASE_SPHERE_ABILITIES": ("02_aspects_of_the_dao/14_daemonic_cultivation.md", "Base Abilities"),
+    "TAL_DAEMONIC_CULTIVATION_BASE_ASPECT_ABILITIES": ("02_aspects_of_the_dao/14_daemonic_cultivation.md", "Base Abilities"),
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE": ("02_aspects_of_the_dao/31_gravity.md", "Base Abilities"),
     "TAL_SPEAR_SPEAR_SOVEREIGN_INCARNATION": ("02_aspects_of_the_dao/68_spear.md", "Spear-Sovereign Zenith"),
-    "TAL_WAX_BASE_SPHERE_ABILITIES": ("02_aspects_of_the_dao/80_wax.md", "Base Abilities"),
+    "TAL_WAX_BASE_ASPECT_ABILITIES": ("02_aspects_of_the_dao/80_wax.md", "Base Abilities"),
     "TAL_YANG_APPLYING_A_RISING_MARK": ("02_aspects_of_the_dao/84_yang.md", "Core Yang Rules"),
-    "TAL_YANG_BASE_SPHERE_ABILITIES": ("02_aspects_of_the_dao/84_yang.md", "Base Abilities"),
-    "TAL_YIN_BASE_SPHERE_ABILITIES": ("02_aspects_of_the_dao/85_yin.md", "Base Abilities"),
+    "TAL_YANG_BASE_ASPECT_ABILITIES": ("02_aspects_of_the_dao/84_yang.md", "Base Abilities"),
+    "TAL_YIN_BASE_ASPECT_ABILITIES": ("02_aspects_of_the_dao/85_yin.md", "Base Abilities"),
     "TAL_YIN_MARKING_A_CREATURE": ("02_aspects_of_the_dao/85_yin.md", "Core Yin Rules"),
     "TRAP_BASE_DART_MECHANISM": ("02_aspects_of_the_dao/74_trap.md", "Dart Mechanism"),
     "tianxia.talent.stars.stars_domain": ("02_aspects_of_the_dao/70_stars.md", "Court of the Celestial Compass"),
@@ -135,7 +135,7 @@ KEY_TO_ENTRY_ALIAS: dict[str, tuple[str, str]] = {
     "SECT_STEWARDSHIP_BASE_LEARNING_SECT_STEWARDSHIP": ("02_aspects_of_the_dao/60_sect_stewardship.md", "Core Sect Stewardship Rules"),
     "TAL_FLOWERS_UNWILLING_CREATURE": ("02_aspects_of_the_dao/26_flowers.md", "Core Flower Rules"),
     "TAL_SPIRIT_COMPANIONS_MANIFESTATION_LIMITS": ("02_aspects_of_the_dao/69_spirit_companions.md", "Core Spirit Companions Rules"),
-    "TAL_THE_HIDDEN_EYE_BASE_SPHERE_FEATURES": ("02_aspects_of_the_dao/34_the_hidden_eye.md", "Base Abilities"),
+    "TAL_THE_HIDDEN_EYE_BASE_ASPECT_FEATURES": ("02_aspects_of_the_dao/34_the_hidden_eye.md", "Base Abilities"),
     "TAL_YANG_KINDLED_AND_OVERKINDLED_MARKS": ("02_aspects_of_the_dao/84_yang.md", "Core Yang Rules"),
     "TAL_YANG_MARK_LIMIT": ("02_aspects_of_the_dao/84_yang.md", "Core Yang Rules"),
     "TAL_YANG_YANG_SAVES": ("02_aspects_of_the_dao/84_yang.md", "Core Yang Rules"),
@@ -170,7 +170,7 @@ HAND_MATCHED_ACCOUNTING_KEYS: set[str] = {
     "SECT_STEWARDSHIP_BASE_LEARNING_SECT_STEWARDSHIP",
     "TAL_FLOWERS_UNWILLING_CREATURE",
     "TAL_SPIRIT_COMPANIONS_MANIFESTATION_LIMITS",
-    "TAL_THE_HIDDEN_EYE_BASE_SPHERE_FEATURES",
+    "TAL_THE_HIDDEN_EYE_BASE_ASPECT_FEATURES",
     "TAL_YANG_KINDLED_AND_OVERKINDLED_MARKS",
     "TAL_YANG_YANG_SAVES",
     "TAL_YIN_MARKED_ALLIES",
@@ -336,7 +336,7 @@ RESTORED_KEYS: dict[str, str] = {
     "TAL_SAND_DESERT_DRINKS_THE_RIVER": "Restored 4 CP cost, Necrotic or Force choice, and 6d8 Desiccate the Object damage",
     "TAL_MAGMA_MANTLE_BREACH": "Restored Fire or Bludgeoning choice, object/Barrier target, and mundane hardness/Resistance bypass",
     "TAL_IRON_FIST_ONE_INCH_HEAVENQUAKE": "Restored Force or Bludgeoning choice and Opened Bludgeoning/Force Resistance bypass",
-    "TAL_DAEMONIC_CULTIVATION_BASE_SPHERE_ABILITIES": "Restored Demon Seed Force option and Daemonic Augment Resistance bypass",
+    "TAL_DAEMONIC_CULTIVATION_BASE_ASPECT_ABILITIES": "Restored Demon Seed Force option and Daemonic Augment Resistance bypass",
     "TAL_LIGHTNING_LIGHTNING_GOD_BODY": "Restored live 1 CP cost (+PB hit and 1d8+PB arc preserved)",
     "TAL_METAL_NINEFOLD_ADAMANT_BODY": "Restored live 8 CP cost and removed added 1/Long Rest limit",
     "TAL_LIGHTNING_CONDUCTIVE_STRIKE": "Restored live 0 CP cost (+1d8/2d8/3d8+PB Charge boost preserved)",
@@ -648,12 +648,12 @@ class BibleIndex:
             "qi_cultivation": "01_cultivators_handbook/05_qi_cultivation.md",
             "spirit_awakening": "01_cultivators_handbook/06_spirit_awakening.md",
         }
-        self.sphere_files: dict[str, str] = {}
+        self.aspect_files: dict[str, str] = {}
         for p in sorted((root / "02_aspects_of_the_dao").glob("*.md")):
             if p.name == "00_how_aspects_work.md":
                 continue
             slug = re.sub(r"^\d+_", "", p.stem)
-            self.sphere_files[slug] = f"02_aspects_of_the_dao/{p.name}"
+            self.aspect_files[slug] = f"02_aspects_of_the_dao/{p.name}"
 
     def get_lines(self, rel: str) -> list[str]:
         if rel not in self.cache:
@@ -894,67 +894,83 @@ class BibleIndex:
 
         if k.startswith("insight."):
             slug = norm(k.split(".", 1)[1].replace("-", " ").replace("_", " "))
+            # Pre-unification `insight.legacy-*` duplicates keep their own passages in each
+            # Book 5 file's closing "Additional ... Insights" appendix, under the canonical
+            # name without the legacy prefix (curly apostrophes fold in norm()).
+            legacy = slug.startswith("legacy ")
+            if legacy:
+                slug = slug[len("legacy "):]
             for rel in (
                 "05_cultivation_insights/01_path_and_general_insights.md",
                 "05_cultivation_insights/02_aspect_cultivation_insights.md",
             ):
                 lines = self.get_lines(rel)
-                ln = self.find_feat_in_range(rel, 1, len(lines), [slug])
+                lo = 1
+                if legacy:
+                    lo = next((i for i, l in enumerate(lines, 1) if re.match(r"^##\s+Additional\b", l)), None)
+                    if lo is None:
+                        continue
+                ln = self.find_feat_in_range(rel, lo, len(lines), [slug])
                 if ln:
                     s, e, btext = self.slice_entry_block(rel, ln)
                     return (rel, s, e, btext), None
             return None, f"insight not found: '{slug}'"
 
-        sphere_slug, feat_slug = None, ""
+        aspect_slug, feat_slug = None, ""
         if k.startswith("tianxia.talent."):
             parts = k.split(".")
-            sphere_slug = parts[2]
+            aspect_slug = parts[2]
             feat_slug = norm(parts[3].replace("_", " "))
         elif k.startswith("TAL_"):
             rest = k[4:].lower()
-            for s in sorted(self.sphere_files.keys(), key=len, reverse=True):
+            for s in sorted(self.aspect_files.keys(), key=len, reverse=True):
                 if rest.startswith(s + "_"):
-                    sphere_slug = s
+                    aspect_slug = s
                     feat_slug = norm(rest[len(s) + 1 :].replace("_", " "))
                     break
-            if not sphere_slug:
+            if not aspect_slug:
                 for alias, target in (
                     ("dream_", "dreams"),
                     ("fencing_", "the_piercing_needle"),
                     ("hidden_eye_", "the_hidden_eye"),
                 ):
                     if rest.startswith(alias):
-                        sphere_slug = target
+                        aspect_slug = target
                         feat_slug = norm(rest[len(alias) :].replace("_", " "))
                         break
         elif "_BASE_" in k or "_TAL_" in k:
             sp, rest = re.split(r"_(?:BASE|TAL)_", k, maxsplit=1)
-            sphere_slug = sp.lower()
+            aspect_slug = sp.lower()
             feat_slug = norm(rest.replace("_", " "))
         elif k.startswith("printed_option:"):
             feat_slug = norm(k.split(":", 1)[1].replace(".", " ").replace("_", " "))
 
-        if sphere_slug == "hidden_eye":
-            sphere_slug = "the_hidden_eye"
-        elif sphere_slug == "piercing_needle":
-            sphere_slug = "the_piercing_needle"
-        elif sphere_slug == "dream":
-            sphere_slug = "dreams"
+        if aspect_slug == "hidden_eye":
+            aspect_slug = "the_hidden_eye"
+        elif aspect_slug == "piercing_needle":
+            aspect_slug = "the_piercing_needle"
+        elif aspect_slug == "dream":
+            aspect_slug = "dreams"
 
-        if sphere_slug in self.sphere_files:
-            rel = self.sphere_files[sphere_slug]
+        if aspect_slug in self.aspect_files:
+            rel = self.aspect_files[aspect_slug]
             lines = self.get_lines(rel)
             cands = [norm(short_h), norm(raw_h), feat_slug]
             if ":" in raw_h:
                 cands.append(norm(raw_h.split(":", 1)[1]))
+            # A record whose own text is a bullet (no heading of its own) is named by its
+            # bullet title in the Bible, which need not match the key's slug.
+            bm = next((m for l in v.splitlines() if (m := _BULLET_BOLD_TITLE_RE.match(l))), None)
+            if bm:
+                cands.append(norm(bm.group(1)))
             ln = self.find_feat_in_range(rel, 1, len(lines), cands, skip_top_table=True)
             if ln:
                 s, e, btext = self.slice_entry_block(rel, ln)
                 return (rel, s, e, btext), None
-            return None, f"sphere entry {cands} not found in {rel}"
+            return None, f"aspect entry {cands} not found in {rel}"
 
         if k.startswith("printed_option:"):
-            for rel in self.sphere_files.values():
+            for rel in self.aspect_files.values():
                 lines = self.get_lines(rel)
                 cands = [norm(short_h)] if norm(short_h) else []
                 if feat_slug not in cands:
@@ -1679,7 +1695,8 @@ def extract_live_events(key: str, text: str) -> list[dict]:
     )
     if re.search(r"\brelease(?:s|ing)?\s+your\s+Destructive\s+Blast\b", text, re.I):
         has_hostile_damage = True
-    for m in ref_pat.finditer(text):
+    ref_text = re.sub(r"\bthread sphere\b", "thread aspect", text, flags=re.I)
+    for m in ref_pat.finditer(ref_text):
         ref_name = norm(m.group(1) or m.group(2))
         extra_mod = bool(m.group(3))
         if ref_name in BASE_ABILITY_CURVES:
@@ -1837,11 +1854,11 @@ def evaluate_ability_events(
 ) -> list[tuple[dict, bool, str]]:
     """
     Strict 1-to-1 RollCurve pairing with SAME-LEVEL tier comparison (ZERO 'covers' reuse,
-    ZERO hard-coded per-key or per-sphere exceptions).
+    ZERO hard-coded per-key or per-aspect exceptions).
     """
     bible_tokens = extract_role_typed_tokens(btext, is_bible=True)
     bible_curves = build_bible_curves(bible_tokens)
-    sphere_core = "\n".join(bible_idx.get_lines(rel)[:30]) if rel.startswith("02_aspects_of_the_dao/") else ""
+    aspect_core = "\n".join(bible_idx.get_lines(rel)[:30]) if rel.startswith("02_aspects_of_the_dao/") else ""
 
     out_map: dict[int, tuple[dict, bool, str]] = {}
 
@@ -1850,7 +1867,7 @@ def evaluate_ability_events(
         kind = ev["kind"]
         expr = ev["expr"]
         if kind == "multiplier":
-            combined = btext + "\n" + sphere_core
+            combined = btext + "\n" + aspect_core
             m = re.search(r"\b(triple damage|tripled|double damage|doubled|vulnerability to [a-z ,]*damage)\b", combined, re.I)
             if m:
                 found = m.group(1).lower()
@@ -2447,7 +2464,7 @@ ORIGIN_LIMIT_CLAUSES = (
 
 
 def find_inheritance_entry(body_lines: list[str], name: str) -> list[str] | None:
-    """The named Secret Inheritance's own text in a sphere file: a headed entry, a bullet, or an inline record."""
+    """The named Secret Inheritance's own text in a aspect file: a headed entry, a bullet, or an inline record."""
     for i, ln in enumerate(body_lines):
         if ln.startswith("#") and name in ln:
             j = i + 1
@@ -2502,7 +2519,7 @@ def check_all_origin_rows(bible_root: Path) -> list[str]:
         i, m = rows[0]
         entry = find_inheritance_entry(lines[:cut], m.group(1))
         if entry is None:
-            errs.append(f"Origin row at {p.name}:{i + 1}: inheritance '{m.group(1)}' is not in the sphere's own text")
+            errs.append(f"Origin row at {p.name}:{i + 1}: inheritance '{m.group(1)}' is not in the aspect's own text")
             continue
         errs.extend(f"Origin row at {p.name}:{i + 1} ({m.group(1)}): {e}" for e in check_origin_row(m.group(2), entry))
     return errs
@@ -2700,6 +2717,8 @@ def run_pipeline(write_ledger: bool) -> int:
             f"expected {BASELINE_SHA256}, got {actual_sha256}"
         )
     rt = json.loads(raw_baseline.decode("utf-8"))
+    # Normalize legacy identifiers from the frozen baseline, not its rules text.
+    rt = {k.replace("_SPHERE_", "_ASPECT_").replace("-sphere-", "-aspect-"): v for k, v in rt.items()}
     bible_idx = BibleIndex(BIBLE_ROOT)
 
     dmg_gate = re.compile(

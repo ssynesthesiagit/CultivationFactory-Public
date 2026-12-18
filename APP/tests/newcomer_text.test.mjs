@@ -73,11 +73,13 @@ test('terms have whole-word, case-insensitive help without changing text', () =>
     assert.ok(glossaryText(`Cost: ${term.toLowerCase()}!`).includes(row.text), term);
   }
   assert.equal(glossaryText('equipment, recharge, resonanceful, domainless, bookmark'), '');
-  assert.match(glossaryText('2 CP'), /cultivation points/);
-  assert.match(glossaryText('Meld'), /one Action.*costs no CP.*Persistent Meld costs 2 CP/);
+  assert.match(glossaryText('2 CP'), /Cultivation Points/);
+  assert.match(glossaryText('Meld'), /one Meld talent/);
+  assert.match(glossaryText('Meld'), /Persistent Meld \(\+2 CP\)/);
   assert.doesNotMatch(glossaryText('Meld'), /Rapid Meld|10 minutes/);
   assert.match(glossaryText('Black Vein Strain'), /named counter or effect.*Printed examples/s);
-  assert.match(glossaryText('Heavens Notice'), /Fate techniques/);
+  assert.match(glossaryText('Heavens Notice'), /imperial astrology/);
+  assert.match(glossaryText('CL 5'), /highest attained Path level/);
 });
 
 test('resources explain live amounts and distinct recovery, never infer an unknown rule', () => {
@@ -86,21 +88,22 @@ test('resources explain live amounts and distinct recovery, never infer an unkno
     assert.match(text, /0 current \/ 51 maximum/);
     assert.match(text, /Short Rest|Short rest/);
     assert.match(text, /Long Rest|Long rest/);
-    assert.match(text, /outside this fight/);
     assert.match(text, /spend|Spend/);
   }
-  assert.match(resourceText({name: 'Stamina', current: 23, maximum: 51}), /twice between long rests/);
-  assert.match(resourceText({name: 'Resonance'}), /half your maximum/);
+  assert.match(resourceText({name: 'Stamina', current: 23, maximum: 51}), /half max Stamina/);
+  assert.match(resourceText({name: 'Resonance'}), /Half max Resonance/);
   assert.match(resourceText({name: 'Black Vein Strain', current: 2, maximum: 3}), /Printed examples.*only if you have/s);
   assert.match(resourceText({name: 'Unknown resource'}), /no matching spending or recovery summary.*Ask the GM/s);
-  assert.match(resourceText({name: 'Martial Focus'}), /hold more than one/);
+  assert.match(resourceText({name: 'Unknown resource'}), /outside this fight/);
+  assert.match(resourceText({name: 'Martial Focus'}), /hold 1 at a time/);
   const abilities = [{label: 'Technique', detail: {cost: '2 Qi, 1 use'}}, {label: 'Other', detail: {cost: '2 Devil Qi'}}];
   const help = resourceText({name: 'Qi'}, abilities);
   assert.match(help, /Your sheet's listed costs:\nTechnique: 2 Qi, 1 use/);
   assert.doesNotMatch(help, /Other: 2 Devil Qi/);
   assert.match(resourceText({name: 'CP'}), /Ask the GM which of Qi, Stamina or Resonance pays/);
-  assert.match(resourceText({name: 'Edict Seal'}), /Generation Limit: Once per round/);
-  assert.match(resourceText({name: 'Edict Seal'}), /Printed spending examples.*Cost: 1 Edict Seal/s);
+  assert.equal(RESOURCE_RULES['Edict Seal'][0].source,
+    'authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md');
+  assert.match(resourceText({name: 'Edict Seal'}), /Frequency: Once per round/);
   assert.doesNotMatch(resourceText({name: 'Edict Seal'}), /\|---|\| Maximum/);
 });
 
@@ -178,7 +181,7 @@ test('glossary enriches the one native tooltip instead of opening its own popup'
   assert.deepEqual([...events.keys()].sort(), ['focusin', 'pointerover']);
   const button = element('Spend 2 CP', 'Existing cost explanation');
   events.get('pointerover')({target: button});
-  assert.match(button.getAttribute('title'), /^Existing cost explanation\n\nCP means cultivation points/);
+  assert.match(button.getAttribute('title'), /^Existing cost explanation\n\nCultivation Points:/);
   assert.equal(button.textContent, 'Spend 2 CP');
   // Hovering again (or focusing) does not append twice.
   const once = button.getAttribute('title');
@@ -188,11 +191,11 @@ test('glossary enriches the one native tooltip instead of opening its own popup'
   // A re-render that replaces the title is enriched again from the new text.
   button.setAttribute('title', 'New cost text');
   events.get('pointerover')({target: button});
-  assert.match(button.getAttribute('title'), /^New cost text\n\nCP means/);
+  assert.match(button.getAttribute('title'), /^New cost text\n\nCultivation Points:/);
   // Plain text with a term gets a title; text without one is left alone.
   const pill = element('Martial Focus');
   events.get('pointerover')({target: pill});
-  assert.match(pill.getAttribute('title'), /hold more than one/);
+  assert.match(pill.getAttribute('title'), /hold 1 at a time/);
   const plain = element('Longsword');
   events.get('pointerover')({target: plain});
   assert.equal(plain.getAttribute('title'), null);
@@ -207,12 +210,16 @@ test('glossary enriches the one native tooltip instead of opening its own popup'
   picker.querySelectorAll = () => [{textContent: 'Tabik Damu · BodyShi Xunyun · Resonance user', selectedOptions: [{textContent: 'Tabik Damu · Body'}]}];
   events.get('pointerover')({target: picker});
   assert.equal(picker.getAttribute('title'), null);
-  // Definitions already in the title are not repeated; the native limit is respected.
+  // The Qi definition already in the title is not repeated. The generated
+  // glossary still adds the CP and CL definitions its words trigger, in
+  // GLOSSARY order; the native limit is respected below.
   const explained = element('Qi', resourceText({name: 'Qi', current: 2, maximum: 5}));
   const before = explained.getAttribute('title');
   events.get('pointerover')({target: explained});
-  assert.equal(explained.getAttribute('title'), before);
-  const long = element('Stamina Qi Resonance Mark Meld Court Trace Charge Stance', 'x');
+  const generated = term => GLOSSARY.find(row => row.terms.includes(term)).text;
+  assert.equal(explained.getAttribute('title'),
+    `${before}\n\n${generated('CP')}\n\n${generated('CL')}`);
+  const long = element('Stamina Qi Resonance Meld Charge Stance', 'x');
   events.get('pointerover')({target: long});
   assert.ok(long.getAttribute('title').length <= 1000);
 });
@@ -237,8 +244,16 @@ test('every canonical duration uses the engine deadline in player language', () 
   }
   assert.equal(rules.durations.target_next_turn, 'END_OF_HOLDER_NEXT_TURN');
   assert.equal(rules.durations.until_end_of_turn, 'END_OF_CURRENT_TURN');
-  const known = fs.readFileSync(new URL('./test_expiry_names.py', import.meta.url), 'utf8');
-  for (const expiry of Object.values(rules.durations).filter(Boolean)) assert.ok(known.includes(expiry), expiry);
+  // The expiry names the engine actually removes (KNOWN in the retired expiry-names guard, copied
+  // here so this text test needs no file outside APP/tests): a duration naming anything else would
+  // last the rest of the fight.
+  const known = new Set([
+    'START_OF_SELF_NEXT_TURN', 'START_OF_TARGET_NEXT_TURN', 'END_OF_CURRENT_TURN',
+    'START_OF_SOURCE_NEXT_TURN', 'END_OF_HOLDER_NEXT_TURN', 'STAND_UP', 'UNTIL_SHORT_REST',
+    'UNTIL_REMOVED', 'CONSUMED', 'CONCENTRATION_END', 'UNTIL_AREA_ENDS',
+    'START_OF_MARKER_NEXT_TURN', 'END_OF_MARKER_NEXT_TURN', 'SOURCE_EFFECT_END',
+  ]);
+  for (const expiry of Object.values(rules.durations).filter(Boolean)) assert.ok(known.has(expiry), expiry);
 });
 
 // Minimal element for the sheet's h() helper; renderDefenses only builds rows and reads their dataset.
@@ -294,7 +309,7 @@ test('actual table and sheet resource renderers explain changing amounts without
   assert.match($('#ttInspector').innerHTML, /data-tip="Qi: 7 current \/ 51 maximum/);
   assert.match($('#ttInspector').innerHTML, />Condition<\/span>/);
   assert.doesNotMatch($('#ttInspector').innerHTML, /internal_secret_condition/);
-  assert.match($('#ttInspector').innerHTML, /Short rest/);
+  assert.match($('#ttInspector').innerHTML, /Short [Rr]est/);
   // The sheet's Resources list: real rows, each tooltip from resourceText, spent amounts refreshed by renderLive.
   const rows = () => {
     const found = [];

@@ -290,3 +290,35 @@ def test_benchmark_round_cap_survives_native_match_reload(tmp_path):
     assert engine.state.round_number >= 10
     assert engine.state.terminal_result is None
     assert OWNER in engine.state.actors
+
+
+def _score(candidate):
+    from combat.gate4_models import CandidateScore
+    return CandidateScore(candidate_id=candidate.candidate_id, option_ids=(), total=0, components=())
+
+
+def test_rollout_builds_continuation_contexts_without_placement_previews(tmp_path, monkeypatch):
+    """PERFAILOOK1: the rollout loop is a lookahead, so it must not pay for placement previews.
+
+    Moved here by the SDCUT1RB1 merge: main added this test (612449fe1c) to
+    test_ai_mastermind_native_menu_and_rollout.py after ci/suite-del-2a had
+    deleted that file as redundant, so the deletion stands and the new test
+    lives in this surviving rollout/budget file instead. The offline client
+    comes from this module's autouse fixture, replacing the old file's
+    explicit offline(monkeypatch) call.
+    """
+    from combat import gate4_context
+    combat, _, session = fight(tmp_path, ["FIRE_TAL_FLAME_LASH"], band="rival/boss", foe_at={"x": 3, "y": 7})
+    context = context_for(combat, session)
+    end = next(c for c in context.legal_candidates if c.kind == "END_TURN")
+    previews = []
+    original = gate4_context.build_decision_context
+
+    def counted(*args, **kwargs):
+        previews.append(kwargs.get("placement_previews"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(gate4_context, "build_decision_context", counted)
+    assert ai_lookahead.verify(context, [_score(end)], {end.candidate_id: end})
+    assert len(previews) >= 2, previews
+    assert all(flag is False for flag in previews), previews

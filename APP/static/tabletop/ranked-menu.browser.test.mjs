@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {launch} from '../../tests/playwright.mjs';
 test('Assisted slot controls render and expand in Chromium', {skip: process.env.EMBEDMENU_BROWSER !== '1'}, async () => {
-  const {chromium} = await import('playwright');
-  const browser = await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+  const browser = await launch();
   try {
     const page = await browser.newPage();
     // Serve real sibling modules in-memory; relative flight UI imports need

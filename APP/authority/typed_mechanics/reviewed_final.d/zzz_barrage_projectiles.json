@@ -1,331 +1,473 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "TAL_BARRAGE_NEEDLE_RAIN_BURST": {
-      "text_sha256": "8bae79e2a75481c10bde966015802b260f1e5bbe3eeb6cc1de156727ecac7698",
-      "reviewed_by": "AUTO58 Barrage automation 2026-10-05",
-      "effects": [
-        {
-          "type": "spend_projectiles",
-          "pieces": 5,
-          "evidence": "Sbbst bgyy hkmeef of fnfgcahfre or iaca dyiuoi cwaokcs."
-        },
-        {
-          "type": "save",
-          "recipient_text": "Creatures inside make Dexterity saving throws.",
-          "applies_to": "creatures_in_area",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "damage",
-              "applies_to": "creatures_in_area",
-              "flat": 0,
-              "formula": "key_ability_modifier",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Take deahsi aeuda to two kmntuu dhkrom gnrm ukuy tpks oouvkfm ansuvbhk",
-              "origin": "model",
-              "dice": {
-                "count": 2,
-                "sides": 4,
-                "weapon": true
-              }
-            }
-          ],
-          "on_success": [
-            {
-              "type": "half_damage",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Take half damage",
-              "origin": "model_v2"
-            }
-          ],
-          "origin": "model_v2"
-        },
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 10,
-          "on": "",
-          "duration": "instant",
-          "evidence": "Area: 10-foot-radius hwdlfa",
-          "origin": "model_v2"
-        }
-      ],
-      "riders": []
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.barrage.needle_rain_burst_volley": {
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
+   "text_sha256": "b3528484ea6c7521e7e8ef46d5c0e6b8e5d95b951c3a930d5a190650bee4b563",
+   "effects": [
+    {
+     "type": "spend_projectiles",
+     "pieces": 5,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:75"
     },
-    "TAL_BARRAGE_HUNDRED_ARROW_PASSAGE": {
-      "text_sha256": "27083e46bb397c6ec90c06886bfb537ce1b10153a37f1b103928bd00ce20c705",
-      "reviewed_by": "AUTO58 Barrage automation 2026-10-05",
-      "effects": [
-        {
-          "type": "spend_projectiles",
-          "per_ft": 10,
-          "length_ft": 120,
-          "minimum": 10,
-          "evidence": "Sodbi one suackrrfms hrob or gioenl kpotgp per 10 feet of iplk, wairiwo 10 advegsrhldm."
-        },
-        {
-          "type": "save",
-          "recipient_text": "Creatures inside make Dexterity saving throws.",
-          "applies_to": "creatures_in_area",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-            {
-              "type": "damage",
-              "applies_to": "creatures_in_area",
-              "flat": 0,
-              "formula": "key_ability_modifier",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Take gbluon suryg to uhlm hhcuwu osudfd epvw yphk dgrh eamrtek vitphprl",
-              "origin": "model",
-              "dice": {
-                "count": 4,
-                "sides": 4,
-                "weapon": true
-              }
-            },
-            {
-              "type": "reaction_denied",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "until_start_of_next_turn",
-              "evidence": "lwuboo nnkh Rvmcvcntu ocscn the gwckb of rfrb khci turn",
-              "origin": "model_v2"
-            }
-          ],
-          "on_success": [
-            {
-              "type": "half_damage",
-              "applies_to": "target",
-              "flat": 0,
-              "formula": "none",
-              "damage_types": [],
-              "ability": "none",
-              "condition": "none",
-              "distance_ft": 0,
-              "on": "",
-              "duration": "instant",
-              "evidence": "Take half damage",
-              "origin": "model_v2"
-            }
-          ],
-          "origin": "model_v2"
-        },
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 120,
-          "on": "",
-          "duration": "instant",
-          "evidence": "Range: 120-foot line, 10 feet wide",
-          "origin": "model_v2"
-        }
-      ],
-      "riders": [
-        "Chmtstvft Ainbgshtfy may cfhghoi ahbprrwa irnrydrnnk oinpvdetby oriuhmhakefu."
-      ]
+    {
+     "type": "save",
+     "recipient_text": "Creatures inside make Dexterity saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:75",
+       "origin": "model",
+       "dice": {
+        "count": 2,
+        "sides": 4,
+        "weapon": true
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:75",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
     },
-    "TAL_BARRAGE_TEN_THOUSAND_PROJECTILE_RAIN": {
-      "text_sha256": "de4267fae3cf04951d57245ed6780c0852bca83b1362f50bae4a21c85ea946f8",
-      "reviewed_by": "AUTO58 Barrage automation 2026-10-05",
-      "effects": [
-        {
-          "type": "spend_projectiles",
-          "pieces": 20,
-          "evidence": "Spend at least 20 ordinary projectiles."
-        },
-        {
-          "type": "extra_targets",
-          "count": "any",
-          "who": "hostile",
-          "area_only": true,
-          "range_ft": 0,
-          "sight": false,
-          "prefer": "all_hostile",
-          "evidence": "Cfyoho nnvpked gkkladsin yvrkdd the fehu. Each ehvyav eukitlee ocrsf a Dichktvsr ntyhkn euaei.",
-          "effects": [
-            {
-              "type": "save",
-              "recipient_text": "Cfyoho nnvpked gkkladsin yvrkdd the fehu. Each ehvyav eukitlee ocrsf a Dichktvsr ntyhkn euaei.",
-              "applies_to": "target",
-              "ability": "dex",
-              "dc": "technique_save_dc",
-              "on_fail": [
-                {
-                  "type": "damage",
-                  "applies_to": "target",
-                  "flat": 0,
-                  "formula": "key_ability_modifier",
-                  "damage_types": [],
-                  "ability": "none",
-                  "condition": "none",
-                  "distance_ft": 0,
-                  "on": "",
-                  "duration": "instant",
-                  "evidence": "Take mcwebu bshof to cvakt mvlytt gpvucf goyn rpth loma kgsgnpa flmgbrcl",
-                  "origin": "model_v2",
-                  "dice": {
-                    "count": 8,
-                    "sides": 4,
-                    "weapon": true
-                  }
-                },
-                {
-                  "type": "speed",
-                  "applies_to": "target",
-                  "flat": -999,
-                  "duration": "until_start_of_next_turn",
-                  "evidence": "vwitmm Ptuvmk erfph the fenup of syhd radt turn (Peipoh: Suknf igoelpp to 0)",
-                  "origin": "review sw-athletics"
-                },
-                {
-                  "type": "reaction_denied",
-                  "applies_to": "target",
-                  "duration": "until_start_of_next_turn",
-                  "evidence": "fltovy Phgiff dbrie the gvbho of avti fgov turn (Pttmmg: olernm ukyy Ratptlrgk)",
-                  "origin": "review sw-athletics"
-                }
-              ],
-              "on_success": [
-                {
-                  "type": "half_damage",
-                  "applies_to": "target",
-                  "flat": 0,
-                  "formula": "none",
-                  "damage_types": [],
-                  "ability": "none",
-                  "condition": "none",
-                  "distance_ft": 0,
-                  "on": "",
-                  "duration": "instant",
-                  "evidence": "Successful Save: Take half damage",
-                  "origin": "model_v2"
-                }
-              ],
-              "origin": "model_v2"
-            }
-          ]
-        }
-      ],
-      "riders": [
-        "Pinned: has Sslvp nyayewr to 0; ceweeu kpli Rromaiubr; may use an Auirrp to oodeyg or tfasc tlmf ahck the noukadrill nunftndh, bomwtg Pbngtk.",
-        "Slufg at amasv 20 iekunhrc sysfmobscib. Cneiiihvo Amkdeiawmf or Ssvownruh Arcypec Ielgwvsuyir may fvneskr wsnr uueoedtuoon."
-      ]
-    },
-    "TAL_BARRAGE_STAIR_SHOT": {
-      "text_sha256": "a7cc441d518d16e903d40bd01ded03264874fbaf7a624741cfaf9e4b6a7dd7a4",
-      "reviewed_by": "AUTO58 Barrage automation 2026-10-05",
-      "effects": [
-        {
-          "type": "spend_projectiles",
-          "pieces": 10,
-          "allow_thrown": false,
-          "ammunition_ids": [
-            "tianxia.mortal.gear.arrows_20",
-            "tianxia.mortal.gear.bolts_20",
-            "tianxia.mortal.gear.needles_50"
-          ],
-          "stock_label": "arrows, bolts, or comparable embedding ammunition",
-          "evidence": "Sbouw 10 pgieik of yvvvsubrkl to nhnpiy a wnaooftro bikdt, pirimt, or riiam of aybhumwwgsl"
-        },
-        {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 5,
-          "on": "",
-          "duration": "special",
-          "evidence": "Sbouw 10 pgieik of yvvvsubrkl to nhnpiy a wnaooftro bikdt, pirimt, or riiam of aybhumwwgsl",
-          "origin": "model_v2"
-        }
-      ],
-      "riders": [
-        "extends up to 5 feet x CL",
-        "may travel horizontally, upward, or downward",
-        "rtdlsm luvk or chcblwg lgve pdsmsph savp 45 oduorro",
-        "dhglowvk a cwnd, lncwk, wtumlnuhk, giehl fdwbudfw, or tlcvoiyuce adggswg",
-        "supports ordinary movement at the GM's discretion",
-        "Eogwyk Mnnvawh Frkfa to wrpuci the ghdudpaec as a Rdnggvbl, vyyo as hobl vvcvvpwh a vsuhern omacglwh or mahiofae an gvmdtdpgf pshbylea.",
-        "Requirement: Aibioousce tuchmvti for kedcogoym fvpa a pwtyanu. Spsih Shot ctybvviu pvrpkvgm tsmbnd, vmoul, or llvmvtoggu tdbfmdlcga."
-      ]
-    },
-    "TAL_BARRAGE_SKY_NET_SUPPRESSION": {
-      "text_sha256": "d18e7c5afe1058c6bc104799de76c5e3337034309aeccbae771b6844089fa69c",
-      "reviewed_by": "AUTO58 Barrage automation 2026-10-05",
-      "effects": [
-        {
-          "type": "zone",
-          "applies_to": "enemies_in_area",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 20,
-          "on": "",
-          "duration": "until_start_of_next_turn",
-          "evidence": "Area: 20-foot-radius hwdlfa",
-          "origin": "model_v2",
-          "triggers": [
-            {
-              "id": "sky_net_choice",
-              "name": "Sky-Net Suppression",
-              "on": [
-                "enter",
-                "start"
-              ],
-              "who": "hostile",
-              "effects": [
-                {
-                  "type": "barrage_sky_net",
-                  "evidence": "A plvrusn ffrumdmn sorc weioek the ngie for the mnelc gilg on a turn or sigosg its turn dgrnve capibdt: Slow Down or Push Tkhifkl."
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "riders": []
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 10,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:75",
+     "origin": "model_v2"
     }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "weapon"
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.barrage.hundred_arrow_passage_volley": {
+   "text_sha256": "f58cf086afabe068cc7c1b688928f166895c3bc37f80affcd29f6f36c9c4cda0",
+   "effects": [
+    {
+     "type": "spend_projectiles",
+     "per_ft": 10,
+     "length_ft": 120,
+     "minimum": 10,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113"
+    },
+    {
+     "type": "save",
+     "recipient_text": "Creatures inside make Dexterity saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
+       "origin": "model",
+       "dice": {
+        "count": 4,
+        "sides": 4,
+        "weapon": true
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 120,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "120-foot line, 10 feet wide"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "56381fed385387a5fedb6f64bcdbdc5d459e59d00f230449a22702e7089a87ae": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 120,
+    "source": "text",
+    "width_ft": 10
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.barrage.ten_thousand_projectile_rain_volley": {
+   "text_sha256": "5bf24dcfb13a62afde51361bf0195c6fe7c89074167dc17af1abf843c93462b3",
+   "effects": [
+    {
+     "type": "spend_projectiles",
+     "pieces": 20,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142"
+    },
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "who": "hostile",
+     "area_only": true,
+     "range_ft": 0,
+     "sight": false,
+     "prefer": "all_hostile",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
+         "origin": "model_v2",
+         "dice": {
+          "count": 8,
+          "sides": 4,
+          "weapon": true
+         }
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -999,
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
+         "origin": "review sw-athletics"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
+         "origin": "review sw-athletics"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
+         "origin": "model_v2"
+        }
+       ],
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 150,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": true,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "a9c7b5ff2d1df7be92860f57b0f48367317e87b9abb4d6f2a5a436895ca5c30e": "hostile"
+     }
+    },
+    "shape": "sphere",
+    "size_ft": 60
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot": {
+   "text_sha256": "675b796c956e943826ac7e3ff26c9b8af9d954880a4c3d12ea02a31207cae839",
+   "effects": [
+    {
+     "type": "spend_projectiles",
+     "pieces": 10,
+     "allow_thrown": false,
+     "ammunition_ids": [
+      "tianxia.mortal.gear.arrows_20",
+      "tianxia.mortal.gear.bolts_20",
+      "tianxia.mortal.gear.needles_50"
+     ],
+     "stock_label": "arrows, bolts, or comparable embedding ammunition",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:99"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:99",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": "Ammunition suitable for embedding into a surface",
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.barrage.sky_net_suppression_volley": {
+   "area": {
+    "shape": "sphere",
+    "size_ft": 25,
+    "centered_on_self": false
+   },
+   "text_sha256": "69f664f6c824bef969037e3d1ec537ad41a5a5150ba62c207e77100f28c96dae",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 20,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:119",
+     "origin": "model_v2",
+     "triggers": [
+      {
+       "id": "sky_net_choice",
+       "name": "Sky-Net Suppression",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "barrage_sky_net",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:119"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "automation_coverage": "FULL"
   }
+ }
 }

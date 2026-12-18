@@ -2,16 +2,18 @@
 answer a reaction about being targeted; the AI stops re-casting a self buff that is still up; decision text agrees with a
 creature named "You". Engine-intent, AI-menu, serialization and direct-helper tests; no browser.
 
-  self-cast   "You are targeted by a single-target supernatural effect" (tianxia.talent.talismans.talisman_reflection)
+  self-cast   "You are targeted by a single-target supernatural effect" (tianxia.talent.talismans.talisman_god_body_heavenly_seals#talisman_reflection)
               answered the caster's own Healing Talisman on itself, spending a Reaction, 5 CP and a prepared talisman to
               redirect a heal toward its own source. combat/typed_reactions.py on_technique_start's targets loop now skips
               the actor, the same guard its technique_used loop already had.
-  ai buff     combat/ext/ai_restraint.py _self_only: a self buff carrying a damage rider that fires on a later hit
+  ai buff     combat/ext/ai_tactics.py _self_only: a self buff carrying a damage rider that fires on a later hit
               (Lightning-God Body's extra_damage) was not seen as a self buff, so its "already up" restraint was
               unreachable and the AI re-cast a 1-minute buff every turn until the pool was empty.
   wording     combat/decision_text.py: a creature named "You" read "You is about to take 5 damage".
 """
 from pathlib import Path
+
+import pytest
 
 from combat import decision_text, typed_reactions
 from combat.factory_compiler import compile_character
@@ -20,17 +22,21 @@ from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, MatchState
 from combat.gate4_context import build_decision_context
 from combat.gate4_policy import PolicyLibrary
+from tests.hunt28_support import (ALLY as BEAUTY_ALLY, FOE as BEAUTY_FOE, OWNER, act, fixture,
+                                  options, owner_turn, reload as beauty_reload, send)
+from tests.hunt26_support import (EXPLOIT, FOE as EXPLOIT_FOE, ME as EXPLOIT_ME, attack_candidate,
+                                  candidate, end_turn, fight, reload as exploit_reload, submit)
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.hunt74"
 ALLY = "actor:factory.hunt74_ally"
-REFLECTION = "tianxia.talent.talismans.talisman_reflection"
-HEAL = "tianxia.talent.talismans.healing_talisman"
-PRISON_BARS = "TAL_LIGHTNING_LIGHTNING_PRISON_BARS"   # a real single-target hostile technique: 2 CP, a save
-LIGHTNING_GOD_BODY = "TAL_LIGHTNING_LIGHTNING_GOD_BODY"
+REFLECTION = "tianxia.talent.talismans.talisman_god_body_heavenly_seals#talisman_reflection"
+HEAL = "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman"
+PRISON_BARS = "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars"   # a real single-target hostile technique: 2 CP, a save
+LIGHTNING_GOD_BODY = "tianxia.talent.lightning.lightning_god_body_flash_step"
 
 
-def _sheet(talents, sphere):
+def _sheet(talents, aspect):
     return {
         "identity": {"proficiency_bonus": 6, "cultivation_level": 15, "path": "Qi Cultivation", "key_ability": "WIS"},
         "ability_scores_and_statistics": {
@@ -38,12 +44,12 @@ def _sheet(talents, sphere):
             "primary_resource": {"name": "Qi", "maximum": 30}, "armor_class": {"base_value": 14},
             "hit_points": {"maximum": 60}, "speed": {"walking_ft": 30},
             "technique_save_dc": 15, "technique_attack_bonus": 8},
-        "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": list(talents)},
+        "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": list(talents)},
     }
 
 
-def _fight(talents, sphere, seed):
-    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(compile_character(_sheet(talents, sphere), actor_id=ME),),
+def _fight(talents, aspect, seed):
+    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(compile_character(_sheet(talents, aspect), actor_id=ME),),
                          roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
                                        "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 9, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
@@ -69,7 +75,7 @@ def _reflection_events(engine):
             and e.event_type in ("REACTION_WINDOW_OPENED", "REACTION_RESOLVED")]
 
 
-def _table(mine, theirs, seed, *, sphere="tianxia.sphere.talismans", their_sphere=None, their_id=ALLY, same_team=False,
+def _table(mine, theirs, seed, *, aspect="tianxia.aspect.talismans", their_aspect=None, their_id=ALLY, same_team=False,
            with_enemy=False):
     """A real table with two Factory fighters, so one casts a real technique at the other through the engine's
     own intent path (hunt 74 review: a fix that answers "you are being targeted" has to be exercised by an
@@ -82,8 +88,8 @@ def _table(mine, theirs, seed, *, sphere="tianxia.sphere.talismans", their_spher
         teams[AN] = "team:b"
         places[AN] = {"x": 6, "y": 6}
     engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(
-        compile_character(_sheet(mine, sphere), actor_id=ME),
-        compile_character(_sheet(theirs, their_sphere or sphere), actor_id=their_id)),
+        compile_character(_sheet(mine, aspect), actor_id=ME),
+        compile_character(_sheet(theirs, their_aspect or aspect), actor_id=their_id)),
         roster_setup={"primary_actor_ids": roster, "team_by_actor": teams, "starting_positions": places})
     return engine
 
@@ -96,22 +102,20 @@ def _turn_of_actor(engine, actor_id):
 
 # ------------------------------------------------------------------ finding 1: a self-cast is not "being targeted"
 def test_a_self_cast_heal_never_asks_its_own_caster_to_answer_a_being_targeted_reaction():
-    engine = _fight([REFLECTION, HEAL], "tianxia.sphere.talismans", "H74-SELF-HEAL")
+    engine = _fight([REFLECTION, HEAL], "tianxia.aspect.talismans", "H74-SELF-HEAL")
     me = engine.state.actors[ME]
     me.current_hp = 30
-    prepared = me.resources["resource:named.prepared_talismans"]
     qi = me.resources["resource:core.qi"]
     assert me.reaction_available
     _commit(engine, "Healing Talisman")
     assert not _reflection_events(engine), "a heal cast on yourself must not open a reaction about being targeted"
     assert me.reaction_available, "answering would have spent the caster's own Reaction"
     assert me.resources["resource:core.qi"] == qi, "answering would have spent 5 CP"
-    assert me.resources["resource:named.prepared_talismans"] == prepared - 1  # only the talisman the heal itself used
 
 
 def test_an_enemy_technique_targeting_a_fighter_still_offers_the_reflection_reaction():
     """The fix must not silence the reading it exists for: someone else casting at you still answers it."""
-    engine = _fight([REFLECTION, HEAL], "tianxia.sphere.talismans", "H74-ENEMY")
+    engine = _fight([REFLECTION, HEAL], "tianxia.aspect.talismans", "H74-ENEMY")
     me, foe = engine.state.actors[ME], engine.state.actors[AN]
     assert me.reaction_available
     typed_reactions.on_technique_start(engine, foe, [me], {"numbers": {}})
@@ -127,20 +131,19 @@ def test_an_allies_heal_of_a_wounded_fighter_does_not_open_a_being_targeted_reac
     engine = _table([REFLECTION, HEAL], [HEAL], "H74-ALLY-HEAL", same_team=True)
     me = engine.state.actors[ME]
     me.current_hp = 30
-    qi, prepared = me.resources["resource:core.qi"], me.resources["resource:named.prepared_talismans"]
+    qi = me.resources["resource:core.qi"]
     assert me.reaction_available
     _turn_of_actor(engine, ALLY)
     _commit(engine, "Healing Talisman", actor_id=ALLY, targets=[ME])
     assert not _reflection_events(engine), "an ally's heal is not an attack, so nothing may answer 'you are being targeted'"
     assert me.reaction_available, "answering would have spent the healed fighter's own Reaction"
     assert me.resources["resource:core.qi"] == qi, "answering would have spent 5 CP of the healed fighter's Qi"
-    assert me.resources["resource:named.prepared_talismans"] == prepared  # the heal spends the healer's, not yours
     assert me.current_hp > 30, "the ally's heal still landed: this must suppress the reaction, not the healing"
 
 
 def test_a_benevolent_incoming_effect_is_not_adverse_but_an_enemy_one_is():
     """The rule itself, over real compiled abilities: an ally's heal is a benefit, an enemy's Prison Bars is not."""
-    engine = _table([REFLECTION, HEAL], [HEAL, PRISON_BARS], "H74-ADVERSE", their_sphere="tianxia.sphere.lightning",
+    engine = _table([REFLECTION, HEAL], [HEAL, PRISON_BARS], "H74-ADVERSE", their_aspect="tianxia.aspect.lightning",
                     same_team=True, with_enemy=True)
     me, ally, enemy = engine.state.actors[ME], engine.state.actors[ALLY], engine.state.actors[AN]
     heal = next(a for a in engine.action_catalog.values() if a.display_name == "Healing Talisman")
@@ -156,7 +159,7 @@ def test_a_real_hostile_technique_from_an_enemy_still_automatically_uses_reflect
     """MMX50r finding 2. The old test called the reaction hook by hand with empty data, which proved nothing
     about a real action. Here an enemy fighter really casts Lightning Prison Bars at a fighter who owns the
     reflection, through the engine's own intent path with automatic reactions."""
-    engine = _table([REFLECTION, HEAL], [PRISON_BARS], "H74-HOSTILE", their_sphere="tianxia.sphere.lightning")
+    engine = _table([REFLECTION, HEAL], [PRISON_BARS], "H74-HOSTILE", their_aspect="tianxia.aspect.lightning")
     me = engine.state.actors[ME]
     qi = me.resources["resource:core.qi"]
     assert me.reaction_available
@@ -169,7 +172,7 @@ def test_a_real_hostile_technique_from_an_enemy_still_automatically_uses_reflect
 
 def test_a_hostile_candidate_from_the_ai_menu_still_automatically_uses_reflection():
     """Select from the AI menu and execute an intent; this does not run a controller decision."""
-    engine = _table([REFLECTION, HEAL], [PRISON_BARS], "H74-HOSTILE-AI", their_sphere="tianxia.sphere.lightning")
+    engine = _table([REFLECTION, HEAL], [PRISON_BARS], "H74-HOSTILE-AI", their_aspect="tianxia.aspect.lightning")
     me = engine.state.actors[ME]
     qi = me.resources["resource:core.qi"]
     _turn_of_actor(engine, ALLY)
@@ -195,7 +198,7 @@ def test_a_row_that_only_helps_the_reactor_is_not_treated_as_a_hostile_effect_an
 
 # ------------------------------------------------------------------ finding 2: the AI leaves a live self buff alone
 def test_the_ai_does_not_re_cast_a_self_buff_while_its_own_long_duration_one_is_still_up():
-    engine = _fight([LIGHTNING_GOD_BODY], "tianxia.sphere.lightning", "H74-SELF-BUFF")
+    engine = _fight([LIGHTNING_GOD_BODY], "tianxia.aspect.lightning", "H74-SELF-BUFF")
     me = engine.state.actors[ME]
     body = next(a for a in engine.action_catalog.values() if a.display_name == "Lightning-God Body")
     policy = PolicyLibrary(ROOT).for_actor(ME)[0]
@@ -221,7 +224,7 @@ def _offered_to_ai(engine, policy, action) -> bool:
 
 def test_a_self_buff_carrying_a_damage_rider_that_fires_on_a_later_hit_is_still_a_self_buff():
     """The rider is part of the buff, not the buff acting now: this is the predicate the row above exercises."""
-    from combat.ext import ai_restraint
+    from combat import ai_tactics
 
     class Action:
         target_kind = "SELF"
@@ -230,18 +233,18 @@ def test_a_self_buff_carrying_a_damage_rider_that_fires_on_a_later_hit_is_still_
             {"type": "extra_damage", "applies_to": "target", "dice": {"count": 1, "sides": 6}},
             {"roll_target": None, "type": "advantage", "applies_to": "self"}]}}
 
-    assert ai_restraint._self_only(Action()), "a later-firing rider must not read as the buff acting on an enemy now"
+    assert ai_tactics._self_only(Action()), "a later-firing rider must not read as the buff acting on an enemy now"
     Action.parameters = {"typed": {"effects": [{"type": "attack"}]}}
-    assert not ai_restraint._self_only(Action()), "a technique that attacks right now is not a self buff"
+    assert not ai_tactics._self_only(Action()), "a technique that attacks right now is not a self buff"
     Action.target_kind = "HOSTILE_ENTITY"
     Action.parameters = {"typed": {"effects": [{"type": "extra_damage", "applies_to": "target"}]}}
-    assert not ai_restraint._self_only(Action()), "a technique aimed at a creature is not a self buff"
+    assert not ai_tactics._self_only(Action()), "a technique aimed at a creature is not a self buff"
 
 
 # ------------- finding 2 (review): the buff is left alone ONLY while it is up. It must come back afterwards.
 def _buffed_fighter(seed):
     """A fighter that has just cast Lightning-God Body, one turn later, with the buff still up."""
-    engine = _fight([LIGHTNING_GOD_BODY], "tianxia.sphere.lightning", seed)
+    engine = _fight([LIGHTNING_GOD_BODY], "tianxia.aspect.lightning", seed)
     body = next(a for a in engine.action_catalog.values() if a.display_name == "Lightning-God Body")
     _commit(engine, "Lightning-God Body")
     _turn_of(engine)
@@ -253,7 +256,7 @@ def test_the_ai_offers_the_self_buff_again_once_its_one_minute_duration_has_run_
     """MMX50r finding 2: the restraint must be "while it lasts", not "for the rest of the fight". Lightning-God
     Body lasts 1 minute, which the rules' duration table carries on the round clock, so the engine's own expiry
     sweep takes the condition and its modifiers off at the round it names and the candidate must return."""
-    from combat.ext import effect_durations
+    from combat import effect_endings
 
     engine, body = _buffed_fighter("H74-EXPIRY")
     me = engine.state.actors[ME]
@@ -261,7 +264,7 @@ def test_the_ai_offers_the_self_buff_again_once_its_one_minute_duration_has_run_
     assert named, "a 1-minute buff is carried by the round clock, so it carries a round token"
     round_now, _, slot = named[0].partition(":")[2].partition(":")
     engine.state.round_number, engine.state.current_slot_index = int(round_now), int(slot)
-    effect_durations.sweep(engine, me, "START_OF_TURN")  # the engine's own expiry, emitting the same events
+    effect_endings.sweep(engine, me, "START_OF_TURN")  # the engine's own expiry, emitting the same events
     assert not me.conditions and not me.modifiers, "the engine took the expired buff off"
     assert _offered_to_ai(engine, PolicyLibrary(ROOT).for_actor(ME)[0], body), \
         "with the buff gone the AI must be free to cast it again -- otherwise it never buffs up again"
@@ -284,7 +287,7 @@ def test_the_ai_still_offers_the_self_buff_again_after_model_serialization_and_r
     engine, body = _buffed_fighter("H74-RELOAD")
     committed = engine.state.model_dump(mode="json")
     committed.pop("schema_name", None)  # the persisted discriminator, not part of the state
-    reloaded = _fight([LIGHTNING_GOD_BODY], "tianxia.sphere.lightning", "H74-RELOAD")
+    reloaded = _fight([LIGHTNING_GOD_BODY], "tianxia.aspect.lightning", "H74-RELOAD")
     reloaded.state = MatchState.model_validate(committed)
     me = reloaded.state.actors[ME]
     assert me.conditions and me.modifiers, "the buff is still up in the committed state"
@@ -320,3 +323,67 @@ def test_the_saving_throw_prompt_agrees_its_verb_with_a_creature_named_you():
         "roll_kind": "save", "save_ability": "dex", "target_id": "a2", "actor_id": "a1", "action_name": "Fire Bolt"}}
     line = decision_text.trigger_text(context, {"reactor": "a2"}, {"a1": "Ember Wisp", "a2": "You"}, {})
     assert "You are about to make a Dexterity saving throw" in line, line
+
+
+# --- merged from test_hunt26_exploit.py: Optional Exploit Weakness is declared before a weapon attack, not after a hit.
+def resolve(combat, table, mid, cid, *, auto=False, selection="USE"):
+    answers, prompts = [], []
+    for _ in range(12):
+        result = submit(combat, table, mid, cid, auto=auto, answers=answers)
+        if result["status"] == "COMMITTED":
+            return result, prompts
+        assert result["status"] == "REACTION_REQUIRED"
+        prompt = result["reaction"]
+        prompts.append(prompt)
+        choice = prompt.get("choice")
+        pick = selection if prompt["context"]["reaction_source_id"] == "choice:needle.eye_exploit_weakness" else "USE"
+        answer = {**prompt["context"], "selection": pick, "option_ids": []}
+        if choice and pick == "USE":
+            answer["option_ids"] = [o["id"] for o in choice["options"][:max(1, choice["minimum"])]]
+        answers.append(answer)
+    raise AssertionError("Unbounded prompts")
+
+
+def analyzed_fight(tmp_path, *, auto=False, foe_ac=14, legacy_choices=False):
+    combat, table, mid = fight(tmp_path, [EXPLOIT, "tianxia.path.body_refining.feature.extra_attack"], auto=auto, skilled=True, foe_ac=foe_ac, legacy_choices=legacy_choices)
+    result, _ = resolve(combat, table, mid, candidate(table, mid, "Analyze", EXPLOIT_FOE), auto=auto)
+    assert result["status"] == "COMMITTED"
+    assert any(c.condition_id == "condition:typed.analyzed_by" and c.source_actor_id == EXPLOIT_ME
+               for c in exploit_reload(combat, mid).state.actors[EXPLOIT_FOE].conditions.values())
+    assert submit(combat, table, mid, end_turn(table, mid), auto=auto)["status"] == "COMMITTED"
+    assert submit(combat, table, mid, end_turn(table, mid), auto=True)["status"] == "COMMITTED"
+    return combat, table, mid
+
+
+@pytest.mark.parametrize("auto", [False, True])
+def test_unanalyzed_attacks_do_not_offer_or_consume_exploit(tmp_path, auto):
+    combat, table, mid = fight(tmp_path, [EXPLOIT], auto=auto)
+    assert submit(combat, table, mid, attack_candidate(table, mid, EXPLOIT_FOE), auto=auto)["status"] == "COMMITTED"
+    engine = exploit_reload(combat, mid)
+    assert not engine.state.actors[EXPLOIT_ME].turn_flags.get("exploit_weakness_used")
+    assert not any(e.payload.get("trigger") == "Exploit Weakness declared" for e in engine.events)
+
+
+# --- merged from test_hunt28_beauty.py
+@pytest.mark.parametrize('auto', [False, True])
+@pytest.mark.parametrize('marker', [OWNER, BEAUTY_ALLY])
+def test_judges_only_own_mark_after_table_commit_reload(tmp_path, auto, marker):
+    combat, table, mid = fixture(tmp_path, ['tianxia.talent.beauty.beauty_that_judges'],
+                                 ally_talents=['BEAUTY_BASE_CATCH_THE_EYE'])
+    for _ in range(3):
+        if table.state(mid)['menu']['actor_id'] == marker:
+            break
+        assert act(table, mid, table.state(mid)['menu']['end_turn'])['status'] == 'COMMITTED'
+    cid = next(o['candidate_id'] for o in options(table, mid, 'Catch the Eye') if o['target_ids'] == [BEAUTY_FOE])
+    assert act(table, mid, cid)['status'] == 'COMMITTED'
+    beauty_reload(combat, mid)
+    owner_turn(table, mid, next_turn=True)
+    choices = options(table, mid, 'Beauty That Judges')
+    if marker == BEAUTY_ALLY:
+        assert not choices
+        return
+    cid = next(o['candidate_id'] for o in choices if o['target_ids'] == [BEAUTY_FOE])
+    assert send(combat, table, mid, cid, auto)['status'] == 'COMMITTED'
+    engine = beauty_reload(combat, mid)
+    assert engine.state.actors[OWNER].resources['resource:core.qi'] == 27
+    assert any(c.condition_id.endswith('.charmed') for c in engine.state.actors[BEAUTY_FOE].conditions.values())

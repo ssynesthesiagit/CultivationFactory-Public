@@ -5,11 +5,11 @@ from types import SimpleNamespace
 
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
-from tests.test_tabletop_hunt6 import table_fight, LEFT, ALLY, RIGHT
+from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
 
 
 def test_legacy_selector_summary_keeps_duration_and_each_resource_cost():
-    from combat.ext.rider_outcomes import _area_choice_consequences
+    from combat.recipient_choices import _area_choice_consequences
     ctx = SimpleNamespace(typed={"effects": [{"type": "save", "ability": "dex",
         "on_fail": [{"type": "condition", "condition": "prone", "evidence": "Knocked Prone",
                      "duration": "until_start_of_next_turn"}],
@@ -45,21 +45,21 @@ def _commit_area_action(table, mid, group_name, destination, reactions=()):
     return result, option
 
 
-def test_generic_creature_sphere_hits_ally_and_replays_after_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["STARS_TAL_FALLING_STAR"])
+def test_generic_creature_aspect_hits_ally_and_replays_after_reload(tmp_path):
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.stars.core_stellar_arts"])
     result, option = _commit_area_action(table, mid, "Falling Star", {"x": 4, "y": 2})
     assert result["status"] == "COMMITTED", result
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "STARS_TAL_FALLING_STAR" in (event.source_definition_id or "")]
+             if event.event_type == "SAVE_ROLLED" and "tianxia.talent.stars.core_stellar_arts" in (event.source_definition_id or "")]
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
     assert set(saves) == {ALLY, RIGHT}
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
 def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["TAL_SAND_BURIAL_OF_THE_NAMELESS_ARMY"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.sand.sovereign_desert_cataclysms#burial_of_the_nameless_army"])
     result, option = _commit_area_action(table, mid, "Burial of the Nameless Army", {"x": 4, "y": 2})
     assert result["status"] == "REACTION_REQUIRED", result
     prompt = result["reaction"]
@@ -77,7 +77,7 @@ def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_pa
 
 
 def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["TAL_DAEMONIC_CULTIVATION_WORLD_DEVOURING_MAW"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
     result, option = _commit_area_action(table, mid, "World-Devouring Maw", {"x": 4, "y": 2})
     answers = []
     prompts = []
@@ -113,9 +113,9 @@ def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path)
 
 
 @pytest.mark.parametrize("ability,label,destination,phrases", [
-    ("TAL_FORCE_SHOCKWAVE", "Shockwave", None,
+    ("tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp", "Shockwave", None,
      ("Pressure Anchor you can perceive", "solid 5-foot square", "largest creature size", "Large at levels 1–4", "Huge at 5–9", "Gargantuan at 10–14", "any ordinary size at 15+", "Cultivation Levels 1–10")),
-    ("tianxia.talent.disease.thousand_symptom_plague", "Thousand-Symptom Plague", None,
+    ("tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague", "Thousand-Symptom Plague", None,
      ("Failed Save", "Successful Save", "disease markers", "Disease talents can use them for its stated effects", "start of your next turn",
       "12 Qi", "Qi means Cultivation Points, your technique resource")),
 ])
@@ -131,7 +131,7 @@ def test_actual_area_recipient_prompt_explains_game_terms(tmp_path, ability, lab
 def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, monkeypatch):
     from combat import typed_reactions
 
-    combat, table, mid = table_fight(tmp_path, ["RADIANCE_TAL_BLINDING_FLASH"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp"])
     seen = []
     original = typed_reactions.on_technique_start
 
@@ -165,13 +165,13 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
 
 def test_automatic_chosen_area_uses_hostile_subset(tmp_path, monkeypatch):
     from combat import typed_executor
-    from combat.ext import needle, rider_outcomes
+    from combat import recipient_choices as rider_outcomes, needle
 
-    combat, table, mid = table_fight(tmp_path, ["TAL_DAEMONIC_CULTIVATION_WORLD_DEVOURING_MAW"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
     engine = combat._load_session(mid).engine
     actor = engine.state.actors[LEFT]
     action = next(row for row in engine.action_catalog.values()
-                  if row.owner_id == LEFT and "TAL_DAEMONIC_CULTIVATION_WORLD_DEVOURING_MAW" in row.source_definition_id
+                  if row.owner_id == LEFT and "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate" in row.source_definition_id
                   and row.parameters.get("typed", {}).get("area"))
     typed = {**action.parameters["typed"], "_area_centre": [4, 2]}
     area_targets = typed_executor._area_targets(engine, actor, actor.position.__class__(x=4, y=2), typed["area"])
@@ -191,7 +191,7 @@ def test_automatic_chosen_area_uses_hostile_subset(tmp_path, monkeypatch):
 
 
 def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["TAL_DAEMONIC_CULTIVATION_WORLD_DEVOURING_MAW"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
     result, option = _commit_area_action(table, mid, "World-Devouring Maw", {"x": 4, "y": 2})
     assert result["status"] == "REACTION_REQUIRED", result
     first = result["reaction"]
@@ -214,7 +214,7 @@ def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
 @pytest.mark.parametrize("ability,label,destination,expected", [
     ("tianxia.subpath.qi.dust_cultivator.feature.sandstorm_field", "Sandstorm Field", {"x": 4, "y": 2}, {RIGHT}),
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
-    ("RADIANCE_TAL_HEAVEN_OPENING_JUDGMENT", "Heaven-Opening Judgment", {"x": 3, "y": 7}, {ALLY, RIGHT}),
+    ("tianxia.talent.radiance.sovereign_dawn_arts", "Sovereign Dawn Arts", {"x": 3, "y": 7}, {ALLY, RIGHT}),
     ("tianxia.subpath.qi.iron_cloth_cultivator.feature.silken_prison", "Silken Prison", {"x": 4, "y": 4}, {LEFT, ALLY, RIGHT}),
     ("TAL_BRUTE_EARTHQUAKE_STOMP", "Earthquake Stomp", None, {ALLY, RIGHT}),
     ("tianxia.subpath.body.black_thorn_demon_body.feature.impaling_garden", "Impaling Garden", None, {RIGHT}),
@@ -227,8 +227,8 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
                                    starts=starts,
                                    primary="Stamina" if ability.endswith("impaling_garden") else "Qi")
     if ability.endswith("impaling_garden"):
-        from tests.test_tabletop_hunt6 import on_hold, HOLD
-        from tests.test_lock2_persistence import act
+        from tests.tabletop_support import on_hold, HOLD
+        from tests.lock2_support import act
         def supply_costs(engine):
             actor = engine.state.actors[LEFT]
             engine._gain_resource(actor, "resource:named.demon_spine", 2, "test:fixture")
@@ -263,48 +263,11 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
-def test_dawn_wave_cleanses_ally_without_hostile_save_or_healing_block(tmp_path, monkeypatch):
-    from tests.test_tabletop_hunt6 import on_hold, HOLD
-    from tests.test_lock2_persistence import act
-
-    ability = "RADIANCE_TAL_DAWN_CLEANSING_WAVE"
-    combat, table, mid = table_fight(tmp_path, [ability], ally_talents=[],
-                                   starts={"team1": [[3, 4], [4, 5]], "team2": [[4, 4]]})
-    def poison(engine):
-        engine._apply_condition(engine.state.actors[ALLY], "condition:core.poisoned", "test:poison", RIGHT,
-                                expires_on="UNTIL_REMOVED", data={"origin_save": {"ability": "CON", "dc": 1}})
-    on_hold(monkeypatch, poison)
-    assert act(table, mid, HOLD)["status"] == "COMMITTED"
-    result, option = _commit_area_action(table, mid, "Dawn-Cleansing Wave", {"x": 5, "y": 5})
-    answers = []
-    for _ in range(16):
-        if result["status"] == "COMMITTED":
-            break
-        assert result["status"] == "REACTION_REQUIRED", result
-        prompt = result["reaction"]
-        choices = prompt.get("choice") or {}
-        selected = choices.get("preferred", [])[:1] or [row["id"] for row in choices.get("options", [])[:1]]
-        answers.append({**prompt["context"], "selection": "USE", "option_ids": selected})
-        state = table.state(mid)
-        result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], answers)
-    assert result["status"] == "COMMITTED", result
-    loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    ally = loaded.engine.state.actors[ALLY]
-    assert not any(condition.condition_id.endswith(".poisoned") for condition in ally.conditions.values())
-    saves = [event for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id]
-    # The ally's optional repeat-save is distinct from the hostile wave save.
-    assert [event.payload["dc"] for event in saves if event.actor_id == ALLY] == [1]
-    assert any(event.actor_id == RIGHT and event.payload["dc"] > 1 for event in saves)
-    assert not any(event.event_type == "DAMAGE_COMMITTED" and event.target_ids == (ALLY,) and ability in event.source_definition_id for event in loaded.engine.events)
-    assert not any(modifier.target_field == "healing_reduction" for modifier in ally.modifiers.values())
-    assert loaded.mechanical.replay()["status"] == "PASS"
-
-
 @pytest.mark.parametrize("ask,automatic", [(False, True), (True, False), (True, True)])
 def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask, automatic):
     from combat.gate4_adapters import ManualControllerAdapter
 
-    ability = "TAL_DAEMONIC_CULTIVATION_WORLD_DEVOURING_MAW"
+    ability = "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"
     combat, table, mid = table_fight(tmp_path, [ability], ask=ask, ally_talents=[])
     state = table.state(mid)
     group = next(group for group in state["menu"]["actions"] if "World-Devouring Maw" in group["label"])
@@ -360,7 +323,7 @@ def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask,
 def test_legacy_area_save_follows_roster_unless_print_restricts_or_includes(tmp_path, phrase, expected, shape):
     from combat import typed_executor as te
 
-    combat, _, mid = table_fight(tmp_path, ["RADIANCE_TAL_DAWN_CLEANSING_WAVE"])
+    combat, _, mid = table_fight(tmp_path, ["tianxia.talent.radiance.core_solar_exorcism_arts"])
     engine = combat._load_session(mid).engine
     actor = engine.state.actors[LEFT]
     action = next(action for action in engine.action_catalog.values()

@@ -1,0 +1,395 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.drunken_style.slapstick_escape_sway": {
+   "text_sha256": "213e56945b5e298ce274533e2c8b503a85bb8610dd3be33a2419ebd81c829ebc",
+   "modifier": null,
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:63",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 10,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:63",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "movement"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature misses you with a melee attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove": {
+   "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
+   "modifier": null,
+   "effects": [
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55",
+     "on": "its saving throw",
+     "origin": "parser",
+     "roll_target": null,
+     "type": "disadvantage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "movement"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Shove",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use the Shove option of Unarmed Strike against an Off-Rhythm creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats": {
+   "text_sha256": "0ffed56f5f7a631ee1593905e97038905fa2c5bfdf271e914bce301f155d6062",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Broken-Rhythm Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "you hit an Off-Rhythm creature",
+    "martial_focus": true,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+       },
+       {
+        "type": "condition",
+        "condition": "drunken_dazed",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "choose_effects",
+        "name": "The Floor Betrays You",
+        "count": 1,
+        "result": "succeeded on the Dexterity saving throw",
+        "options": [
+         {
+          "label": "Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+           }
+          ]
+         },
+         {
+          "label": "Dazed",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "drunken_dazed",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+           }
+          ]
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115"
+       }
+      ]
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+     "on_fail": [
+      {
+       "condition": "prone",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "type": "condition"
+      }
+     ],
+     "on_success": [
+      {
+       "condition": "prone",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "type": "condition"
+      },
+      {
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "type": "condition"
+      }
+     ],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "prone",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "condition"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "reaction_denied"
+    },
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+     "on_fail": [
+      {
+       "condition": "prone",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "type": "condition"
+      }
+     ],
+     "on_success": [
+      {
+       "condition": "prone",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "type": "condition"
+      },
+      {
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:115",
+       "type": "condition"
+      }
+     ],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Broken-Rhythm Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit an Off-Rhythm creature with Broken-Rhythm Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 10,
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Unreliable Center Stance (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:116).",
+    "Not typed in this row: Borrowed Misfortune (Reaction, 60 ft) (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:117).",
+    "Not typed in this row: No Beat Repeats (1/turn) (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:118)."
+   ]
+  },
+  "tianxia.talent.drunken_style.lucky_looking_miss_counter": {
+   "text_sha256": "9a75ebe5422584cf4e4aebc860ccbe85df77bd4f3976b0de7e304f363975de71",
+   "modifier": null,
+   "effects": [
+    {
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:66",
+     "on": "the next attack roll you make against it before the end of your next turn",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "group": "attack",
+       "kind": "attack"
+      }
+     },
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Broken-Rhythm Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you miss a creature with Broken-Rhythm Strike by 5 or less and create a False Opening"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.laughing_feint": {
+   "text_sha256": "8f8f0ac65ca3b22006d44a96f9e8e6acbdbc6833254cd78d7b445d942652a2c4",
+   "effects": [
+    {
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53",
+     "on_hit": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "on_miss": [],
+     "origin": "structure",
+     "type": "attack"
+    },
+    {
+     "ability": "none",
+     "applies_to": "attacker",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53",
+     "flat": 0,
+     "formula": "none",
+     "on": "the next attack roll against it by a creature other than you",
+     "origin": "model_v2",
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "group": "attack",
+       "kind": "attack"
+      }
+     },
+     "type": "advantage"
+    },
+    {
+     "ability": "wis",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:53",
+     "flat": 0,
+     "formula": "none",
+     "on": "next Wisdom (Perception) or Wisdom (Insight) check",
+     "origin": "model_v2",
+     "roll_target": {
+      "checks": [
+       "Insight",
+       "Perception"
+      ],
+      "kind": "check",
+      "preview": {
+       "group": "next wisdom (perception) or wisdom (insight) check",
+       "kind": "check"
+      }
+     },
+     "type": "disadvantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature becomes Off-Rhythm from you"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

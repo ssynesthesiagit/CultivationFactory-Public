@@ -14,6 +14,7 @@ from typing import Any
 from collections.abc import Mapping, Sequence
 
 from creation_training_authority import training_slot_count
+import path_keys
 
 from .linear_menus import (
     progression_step_expected,
@@ -26,10 +27,10 @@ from .linear_menus import (
     StepMenu,
     StepOption,
     build_step_menu,
-    build_sphere_free_talent_pair_menu,
-    build_sphere_route_menu,
+    build_aspect_free_talent_pair_menu,
+    build_aspect_route_menu,
     build_ordinary_talent_menu,
-    build_sphere_priorities_menu,
+    build_aspect_priorities_menu,
     build_insight_priorities_menu,
     build_insight_occurrence_menu,
     build_asi_milestone_menu,
@@ -153,10 +154,10 @@ def _lock_pairs(value: Any) -> list[tuple[str, str]]:
     for row in rows:
         if not isinstance(row, Mapping):
             continue
-        sphere_id = row.get("sphere_id")
+        aspect_id = row.get("aspect_id")
         talent_id = row.get("talent_id")
-        if isinstance(sphere_id, str) and sphere_id and isinstance(talent_id, str) and talent_id:
-            result.append((sphere_id, talent_id))
+        if isinstance(aspect_id, str) and aspect_id and isinstance(talent_id, str) and talent_id:
+            result.append((aspect_id, talent_id))
     return result
 
 
@@ -188,16 +189,16 @@ def _apply_owner_locks(request: Any, envelope: Any, state: CommittedState) -> Co
         "foundation_choice",
         "foundation_initial_stage",
         "background_choice",
-        "background_sphere_choice",
+        "background_aspect_choice",
         "background_talent_choice",
         "background_ability",
         "origin_insight_choice",
         "point_buy_preset",
         "point_buy_assignment",
-        "sphere_free_talent_pair",
-        "sphere_route",
+        "aspect_free_talent_pair",
+        "aspect_route",
         "ordinary_talent",
-        "sphere_priorities",
+        "aspect_priorities",
         "insight_priorities",
         "insight_occurrence",
         "asi_or_insight",
@@ -312,19 +313,19 @@ def _apply_owner_locks(request: Any, envelope: Any, state: CommittedState) -> Co
                 else:
                     result = result.with_bounded("identity", deepcopy(value))
             continue
-        if key == "sphere_route":
+        if key == "aspect_route":
             route_id = value.get("route_id") if isinstance(value, Mapping) else value
             if isinstance(route_id, str) and result.route_id is None:
                 result = result.with_route(route_id)
             continue
-        if key == "sphere_free_talent_pair":
-            for sphere_id, talent_id in _lock_pairs(value):
+        if key == "aspect_free_talent_pair":
+            for aspect_id, talent_id in _lock_pairs(value):
                 if not any(
-                    row.get("sphere_id") == sphere_id and row.get("talent_id") == talent_id
+                    row.get("aspect_id") == aspect_id and row.get("talent_id") == talent_id
                     for row in result.pairs
                     if isinstance(row, Mapping)
                 ):
-                    result = result.with_pair(sphere_id, talent_id)
+                    result = result.with_pair(aspect_id, talent_id)
             continue
         if key == "ordinary_talent" and isinstance(value, Mapping):
             for cl, talent_id in sorted(value.items(), key=lambda item: str(item[0])):
@@ -379,14 +380,14 @@ def _apply_owner_locks(request: Any, envelope: Any, state: CommittedState) -> Co
     # forms above.  Apply them before descriptor construction so the model
     # never sees a menu for an already-owned pair, CL Talent, or occurrence.
     for key in sorted(locks):
-        if key.startswith("sphere_free_talent_pair:") and key != "sphere_free_talent_pair":
-            for sphere_id, talent_id in _lock_pairs(locks[key]):
+        if key.startswith("aspect_free_talent_pair:") and key != "aspect_free_talent_pair":
+            for aspect_id, talent_id in _lock_pairs(locks[key]):
                 if not any(
-                    row.get("sphere_id") == sphere_id and row.get("talent_id") == talent_id
+                    row.get("aspect_id") == aspect_id and row.get("talent_id") == talent_id
                     for row in result.pairs
                     if isinstance(row, Mapping)
                 ):
-                    result = result.with_pair(sphere_id, talent_id)
+                    result = result.with_pair(aspect_id, talent_id)
         elif key.startswith("ordinary_talent:") and key != "ordinary_talent":
             cl = key.split(":", 1)[1]
             value = locks[key]
@@ -623,11 +624,11 @@ def replay_committed_state(events: Sequence[Mapping[str, Any]] | None, initial: 
             continue
         if step_id == "identity":
             continue
-        if step_id.startswith("sphere_free_talent_pair:"):
+        if step_id.startswith("aspect_free_talent_pair:"):
             if len(ids) >= 2:
                 result = result.with_pair(ids[0], ids[1])
             continue
-        if step_id == "sphere_route":
+        if step_id == "aspect_route":
             route_id = payload.get("route_id") if isinstance(payload.get("route_id"), str) else (ids[0] if ids else None)
             if route_id:
                 result = result.with_route(route_id)
@@ -652,7 +653,7 @@ def replay_committed_state(events: Sequence[Mapping[str, Any]] | None, initial: 
                     result = result.with_trained_choice({
                         "cl": cl,
                         "slot": slot,
-                        "choice_type": "new_sphere",
+                        "choice_type": "new_aspect",
                         "record_id": ids[0],
                         "bonus_talent_id": ids[1],
                     })
@@ -660,7 +661,7 @@ def replay_committed_state(events: Sequence[Mapping[str, Any]] | None, initial: 
                     result = result.with_trained_choice({
                         "cl": cl,
                         "slot": slot,
-                        "choice_type": "known_sphere_talent",
+                        "choice_type": "known_aspect_talent",
                         "record_id": ids[0],
                     })
             continue
@@ -724,6 +725,10 @@ def replay_committed_state(events: Sequence[Mapping[str, Any]] | None, initial: 
             if deltas:
                 result = result.with_ability_score_changes(milestone_id, deltas)
             continue
+        if step_id.startswith("path_key_ability:"):
+            if ids:
+                result = _commit_path_key(result, step_id.partition(":")[2], ids[0])
+            continue
         if step_id.startswith("path_progression:"):
             cl = step_id.split(":", 1)[1]
             if ids:
@@ -759,6 +764,14 @@ def replay_committed_state(events: Sequence[Mapping[str, Any]] | None, initial: 
             current = list(result.by_slot.get(slot_id, []))
             result = result.with_slot(slot_id, current + [value for value in ids if value not in current])
     return result
+
+
+def _commit_path_key(state: CommittedState, path_id: str, key: str) -> CommittedState:
+    """Record a selected Path's key ability pick once; it cannot change later in the walk."""
+    picks = dict(_map(state.bounded.get(path_keys.CHOICE_FIELD)))
+    if path_id in picks and picks[path_id] != key:
+        _error("DCC_LINEAR_PATH_KEY_CONFLICT", "A Path's key ability is chosen once and cannot change.", details={"path_id": path_id})
+    return state.with_bounded(path_keys.CHOICE_FIELD, {**picks, path_id: path_keys.checked(path_id, key)})
 
 
 def _selected_count(state: CommittedState, slot_id: str) -> int:
@@ -819,6 +832,14 @@ def _step_descriptors(request: Any, envelope: Any, state: CommittedState) -> lis
     path_max = min(path_max, max(1, len(owner_paths)))
     if len(paths) < path_max:
         descriptors.append((f"path_choice:{len(paths) + 1}", "path_choice", "path_choice"))
+    # Right after a Path is picked: its permanent key ability, when it offers more than one.
+    # Only the three indexed Paths have a key ability; any other path id asks nothing
+    # (key_options raises for it), so the walk must not ask it for options.
+    picked_keys = _map(bounded.get(path_keys.CHOICE_FIELD))
+    for path_id in paths:
+        if path_keys.is_path(path_id) and len(path_keys.key_options(path_id)) > 1 and path_id not in picked_keys:
+            step_id = f"path_key_ability:{path_id}"
+            descriptors.append((step_id, "path_key_ability", step_id))
     # Subpaths are evaluated in canonical path order and only after all path
     # picks currently present have been committed.
     if paths:
@@ -863,9 +884,9 @@ def _step_descriptors(request: Any, envelope: Any, state: CommittedState) -> lis
         descriptors.append((step_id, "subpath_choice", step_id))
     if not state.by_slot.get("background_choice"):
         descriptors.append(("background_choice", "background_choice", "background_choice"))
-    if state.by_slot.get("background_choice") and not state.by_slot.get("background_sphere_choice"):
-        descriptors.append(("background_sphere_choice", "background_sphere_choice", "background_sphere_choice"))
-    if state.by_slot.get("background_sphere_choice") and not state.by_slot.get("background_talent_choice"):
+    if state.by_slot.get("background_choice") and not state.by_slot.get("background_aspect_choice"):
+        descriptors.append(("background_aspect_choice", "background_aspect_choice", "background_aspect_choice"))
+    if state.by_slot.get("background_aspect_choice") and not state.by_slot.get("background_talent_choice"):
         descriptors.append(("background_talent_choice", "background_talent_choice", "background_talent_choice"))
     if state.by_slot.get("background_choice") and not state.by_slot.get("origin_insight_choice"):
         descriptors.append(("origin_insight_choice", "origin_insight_choice", "origin_insight_choice"))
@@ -890,7 +911,7 @@ def _step_descriptors(request: Any, envelope: Any, state: CommittedState) -> lis
     # Select all free Aspects before assigning starting scores: their printed
     # attack/save formulas may use a different ability from the Path key.
     # Existing scores (including owner locks and resumed walks) stay intact.
-    expected_pairs = _expected_count(request, envelope, "sphere_free_talent_pairs")
+    expected_pairs = _expected_count(request, envelope, "aspect_free_talent_pairs")
     if len(state.pairs) >= expected_pairs and state.by_slot.get("background_choice") and "background_ability" not in bounded:
         descriptors.append(("background_ability", "background_ability", "background_ability"))
     if len(state.pairs) >= expected_pairs and not isinstance(bounded.get("ability_scores"), Mapping):
@@ -901,12 +922,12 @@ def _step_descriptors(request: Any, envelope: Any, state: CommittedState) -> lis
             if build_step_menu(request, envelope, state, step_id="point_buy_assignment", ordinal=1) is not None:
                 descriptors.append(("point_buy_assignment", "point_buy_assignment", "point_buy_assignment"))
     if expected_pairs and len(state.pairs) < expected_pairs:
-        descriptors.append((f"sphere_free_talent_pair:{len(state.pairs) + 1}", "sphere_free_talent_pair", "sphere_free_talent_pair"))
-    elif expected_pairs and state.route_id is None and build_sphere_route_menu(request, envelope, state) is not None:
+        descriptors.append((f"aspect_free_talent_pair:{len(state.pairs) + 1}", "aspect_free_talent_pair", "aspect_free_talent_pair"))
+    elif expected_pairs and state.route_id is None and build_aspect_route_menu(request, envelope, state) is not None:
         # A server route script exists only for the sample Aspects it
         # shortlisted.  An owner-priority Aspect outside that sample has no
         # route; its level talents come from the typed rows below instead.
-        descriptors.append(("sphere_route", "sphere_route", "sphere_route"))
+        descriptors.append(("aspect_route", "aspect_route", "aspect_route"))
     else:
         # Newer frozen envelopes name this capacity as ordinary_talent_count
         # and publish the typed advancement rows directly, without the
@@ -942,8 +963,8 @@ def _step_descriptors(request: Any, envelope: Any, state: CommittedState) -> lis
                 if str(cl) not in state.ordinary_by_cl:
                     descriptors.append((f"ordinary_talent:{cl}", "ordinary_talent", f"ordinary_talent:{cl}"))
                     break
-        if expected_ordinary and len(state.ordinary_by_cl) >= expected_ordinary and not state.by_slot.get("sphere_priorities"):
-            descriptors.append(("sphere_priorities", "sphere_priorities", "sphere_priorities"))
+        if expected_ordinary and len(state.ordinary_by_cl) >= expected_ordinary and not state.by_slot.get("aspect_priorities"):
+            descriptors.append(("aspect_priorities", "aspect_priorities", "aspect_priorities"))
     _insight_min, insight_max, _ = _selection_limits(
         request,
         envelope,
@@ -1204,11 +1225,11 @@ def commit_option(menu: StepMenu, option_id: str, committed: CommittedState | Ma
                 raise LinearWalkError("DCC_LINEAR_TRAINED_CHOICE", "A constructed-training skip requires a numeric CL.") from exc
             return state.with_trained_choice_skip(cl)
         return state
-    if menu.step_kind == "sphere_free_talent_pair":
+    if menu.step_kind == "aspect_free_talent_pair":
         if len(option.choice_ids) != 2:
             _error("DCC_LINEAR_PAIR_ID", "A free-Talent pair option must carry exactly two typed IDs.")
         return state.with_pair(option.choice_ids[0], option.choice_ids[1])
-    if menu.step_kind == "sphere_route":
+    if menu.step_kind == "aspect_route":
         if len(option.choice_ids) != 1:
             _error("DCC_LINEAR_ROUTE_ID", "A route option must carry exactly one route ID.")
         if state.route_id is not None:
@@ -1243,10 +1264,10 @@ def commit_option(menu: StepMenu, option_id: str, committed: CommittedState | Ma
         except (TypeError, ValueError) as exc:
             raise LinearWalkError("DCC_LINEAR_TRAINED_CHOICE", "A constructed training step requires numeric CL and slot values.") from exc
         if len(option.choice_ids) == 2:
-            choice_type = "new_sphere"
+            choice_type = "new_aspect"
             record_id, bonus_id = option.choice_ids
         elif len(option.choice_ids) == 1:
-            choice_type = "known_sphere_talent"
+            choice_type = "known_aspect_talent"
             record_id = option.choice_ids[0]
             bonus_id = None
         else:
@@ -1335,6 +1356,8 @@ def commit_option(menu: StepMenu, option_id: str, committed: CommittedState | Ma
         return state.with_proficiency(field, owner_id, [*prior, option.choice_ids[0]])
     if set(option.choice_ids) & set(current):
         _error("DCC_LINEAR_COMMIT_DUPLICATE", "The option repeats a choice already committed in this slot.")
+    if menu.step_kind == "path_key_ability":
+        return _commit_path_key(state, menu.step_id.partition(":")[2], option.choice_ids[0])
     if menu.step_kind == "foundation_initial_stage":
         if len(option.choice_ids) != 1:
             _error("DCC_LINEAR_FOUNDATION_STAGE", "An initial Foundation stage commits one published value.")

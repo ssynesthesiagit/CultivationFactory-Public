@@ -1,14 +1,12 @@
 {
   "features": {
-    "TAL_WAX_MELTING_REBUKE": {
+    "tianxia.talent.wax.melting_rebuke_wick_talent": {
       "block": "wax_second_pass",
-      "kind": "TAL_WAX_MELTING_REBUKE",
-      "why": "combat.ext.wax_second_pass resolves the owned printed combat triggers."
+      "kind": "tianxia.talent.wax.melting_rebuke_wick_talent"
     },
-    "TAL_WAX_WAXEN_TRAIL": {
+    "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents": {
       "block": "wax_second_pass",
-      "kind": "TAL_WAX_WAXEN_TRAIL",
-      "why": "combat.ext.wax_second_pass resolves the owned printed combat triggers."
+      "kind": "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents"
     }
   }
 }

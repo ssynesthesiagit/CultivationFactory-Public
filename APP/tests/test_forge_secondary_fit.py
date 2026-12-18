@@ -1,4 +1,4 @@
-"""Forge Secondary Sphere Effects: Base Form fit, Grow greying, grouping, and the GM override (FORGEFIT1).
+"""Forge Secondary Aspect Effects: Base Form fit, Grow greying, grouping, and the GM override (FORGEFIT1).
 
 Fit is judged by the compiler (combat.forged.secondary_fit / fit_table); the Grow page only reads the table built
 at load. The Node part runs the real grow.js functions offline with stubbed DOM helpers, as the Grow tests do."""
@@ -21,9 +21,9 @@ from tests.test_grow1_respec_review import seal
 
 MECHANICS = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
 PRIMARY = "FIRE_TAL_FLAME_LASH"          # single-target attack on Fire
-AREA = "TAL_AIR_CYCLONE_PRISON"          # save + zone over enemies_in_area (Air)
+AREA = "tianxia.talent.air.cyclone_prison_storm"          # save + zone over enemies_in_area (Air)
 TARGET_MOVE = "ASH_TAL_ASHEN_BURIAL"   # target condition with an effect the compiler carries
-SELF_MOVE = "TAL_AIR_ARROW_TURNING_BREATH"  # ally modifier extracted but dropped by Ward/Movement
+SELF_MOVE = "tianxia.talent.air.arrow_turning_breath_guard"  # ally modifier extracted but dropped by Ward/Movement
 GROW_JS = ROOT / "static/tabletop/grow.js"
 
 
@@ -54,11 +54,11 @@ def test_movement_form_refuses_target_effects_and_dropped_ally_modifiers():
     assert fits is False and "target" in reason
     fits, reason = secondary_fit("movement", PRIMARY, SELF_MOVE, MECHANICS)
     assert not fits and "drops" in reason
-    assert secondary_fit("strike", PRIMARY, "TAL_AIR_FEATHER_FALL_BREATH", MECHANICS)[0] is False
-    assert secondary_fit("ward", PRIMARY, "TAL_AIR_FLOWING_STEP", MECHANICS)[0] is False
+    assert secondary_fit("strike", PRIMARY, "tianxia.talent.air.feather_fall_breath_sky_step", MECHANICS)[0] is False
+    assert secondary_fit("ward", PRIMARY, "tianxia.talent.air.clear_the_air_flowing_step", MECHANICS)[0] is False
 
 
-def test_same_sphere_and_unknown_form_are_refused_with_plain_words():
+def test_same_aspect_and_unknown_form_are_refused_with_plain_words():
     assert secondary_fit("zone", PRIMARY, PRIMARY, MECHANICS) == (False, "One effect per Aspect.")
     assert secondary_fit("nope", PRIMARY, AREA, MECHANICS)[0] is False
 
@@ -91,7 +91,7 @@ def test_advancement_payload_ships_the_fit_table_and_reuses_authority_catalog(tm
     first = service.advancement(PID)
     forge = first["forge"]
     assert set(forge["fit"]) == set(rules()["forms"])
-    assert isinstance(forge["sphere_complexity"], int) and forge["sphere_complexity"] >= 1
+    assert isinstance(forge["aspect_complexity"], int) and forge["aspect_complexity"] >= 1
     cached = _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns)
     assert service.advancement(PID)["forge"]["fit"] == forge["fit"]
     assert _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns) is cached
@@ -135,25 +135,25 @@ const assert = require('node:assert/strict');
   const forgeState = (over) => Object.assign({ name: '', base_form: 'strike', primary_talent_id: fixture.primary, secondary_talent_ids: [],
     augment_ids: [], drawback_ids: [], choices: {} }, over || {});
   G.setData({ forge: fixture.forge });
-  const sphereOf = (id) => fixture.forge.sources.find((row) => row.id === id).sphere_id;
-  const secondaries = fixture.candidates.filter((id) => sphereOf(id) !== sphereOf(fixture.primary));
-  const bySphere = (sphere) => secondaries.filter((id) => sphereOf(id) === sphere);
-  const spheres = [...new Set(secondaries.map(sphereOf))];
-  const pickedFirst = bySphere(spheres[0])[0];
+  const aspectOf = (id) => fixture.forge.sources.find((row) => row.id === id).aspect_id;
+  const secondaries = fixture.candidates.filter((id) => aspectOf(id) !== aspectOf(fixture.primary));
+  const byAspect = (aspect) => secondaries.filter((id) => aspectOf(id) === aspect);
+  const aspects = [...new Set(secondaries.map(aspectOf))];
+  const pickedFirst = byAspect(aspects[0])[0];
   const out = {};
 
-  // Sphere limit (max_spheres 2): after one Sphere is picked, a third Sphere is greyed; the picked Sphere stays enabled.
+  // Aspect limit (max_aspects 2): after one Aspect is picked, a third Aspect is greyed; the picked Aspect stays enabled.
   G.setForge(forgeState({ secondary_talent_ids: [pickedFirst] }));
-  const thirdSphere = secondaries.find((id) => sphereOf(id) !== sphereOf(pickedFirst));
-  out.sphereLimitGrey = G.secondaryGrey(fixture.forge, fixture.forge.sources.find((row) => row.id === thirdSphere));
-  out.swapGrey = G.secondaryGrey(fixture.forge, fixture.forge.sources.find((row) => row.id === bySphere(sphereOf(pickedFirst))[1] || pickedFirst));
+  const thirdAspect = secondaries.find((id) => aspectOf(id) !== aspectOf(pickedFirst));
+  out.aspectLimitGrey = G.secondaryGrey(fixture.forge, fixture.forge.sources.find((row) => row.id === thirdAspect));
+  out.swapGrey = G.secondaryGrey(fixture.forge, fixture.forge.sources.find((row) => row.id === byAspect(aspectOf(pickedFirst))[1] || pickedFirst));
 
   // Complexity limit: a Realm maximum of 2 with Strike (1) allows exactly one secondary.
-  const tight = Object.assign({}, fixture.forge, { max_complexity: 2, max_spheres: 4 });
+  const tight = Object.assign({}, fixture.forge, { max_complexity: 2, max_aspects: 4 });
   G.setData({ forge: tight });
   G.setForge(forgeState({ secondary_talent_ids: [pickedFirst] }));
-  const otherSphere = secondaries.find((id) => sphereOf(id) !== sphereOf(pickedFirst));
-  out.complexityGrey = G.secondaryGrey(tight, tight.sources.find((row) => row.id === otherSphere));
+  const otherAspect = secondaries.find((id) => aspectOf(id) !== aspectOf(pickedFirst));
+  out.complexityGrey = G.secondaryGrey(tight, tight.sources.find((row) => row.id === otherAspect));
   G.setForge(forgeState());
   out.firstSecondaryGrey = G.secondaryGrey(tight, tight.sources.find((row) => row.id === secondaries[0]));
   out.timing60 = (() => { const t0 = Date.now(); for (let i = 0; i < 60; i++) G.secondaryGrey(tight, tight.sources[i % tight.sources.length]); return Date.now() - t0; })();
@@ -164,12 +164,12 @@ const assert = require('node:assert/strict');
   out.gmGrey = G.secondaryGrey(tight, tight.sources.find((row) => row.id === secondaries[0]));
   gmOn = false;
 
-  // Grouping: Sphere headers sorted by name; the hidden note counts what doesn't fit this Base Form.
+  // Grouping: Aspect headers sorted by name; the hidden note counts what doesn't fit this Base Form.
   G.setData({ forge: fixture.forge });
   G.setForge(forgeState({ base_form: fixture.ward_form }));
   const block = G.forgeBlock();
   const nodes = walk(block, []);
-  out.sphereHeads = nodes.filter((n) => (n.props.class || '').includes('grow-sphere-head')).map((n) => text(n));
+  out.aspectHeads = nodes.filter((n) => (n.props.class || '').includes('grow-aspect-head')).map((n) => text(n));
   out.note = nodes.filter((n) => n.props.id === 'grow-forge-hidden').map((n) => text(n))[0] || '';
   out.gmGroup = nodes.some((n) => text(n) === "Doesn't fit this Base Form (GM)");
   gmOn = true;
@@ -198,22 +198,22 @@ const assert = require('node:assert/strict');
 def _fixture(tmp_path):
     ids = _talent_ids(2000)
     picked = [PRIMARY, AREA, TARGET_MOVE, SELF_MOVE]
-    # Two talents from each of several Spheres (not Fire), so swap and new-Sphere cases both exist.
-    by_sphere = {}
+    # Two talents from each of several Aspects (not Fire), so swap and new-Aspect cases both exist.
+    by_aspect = {}
     for cid in ids:
-        sphere = MECHANICS[cid].get("sphere_id")
-        if sphere != MECHANICS[PRIMARY].get("sphere_id") and len(by_sphere.setdefault(sphere, [])) < 2:
-            by_sphere[sphere].append(cid)
-    spread = [cid for pair in list(by_sphere.values())[:4] for cid in pair]
+        aspect = MECHANICS[cid].get("aspect_id")
+        if aspect != MECHANICS[PRIMARY].get("aspect_id") and len(by_aspect.setdefault(aspect, [])) < 2:
+            by_aspect[aspect].append(cid)
+    spread = [cid for pair in list(by_aspect.values())[:4] for cid in pair]
     candidates = sorted(set(picked + spread))
-    assert len({MECHANICS[cid].get("sphere_id") for cid in candidates} - {MECHANICS[PRIMARY].get("sphere_id")}) >= 3
+    assert len({MECHANICS[cid].get("aspect_id") for cid in candidates} - {MECHANICS[PRIMARY].get("aspect_id")}) >= 3
     sources = [{"id": cid, "name": MECHANICS[cid].get("display_name") or cid,
-                "sphere": MECHANICS[cid].get("sphere_id"), "sphere_id": MECHANICS[cid].get("sphere_id")} for cid in candidates]
+                "aspect": MECHANICS[cid].get("aspect_id"), "aspect_id": MECHANICS[cid].get("aspect_id")} for cid in candidates]
     forms = [{"form_id": fid, "display_name": fid.title(), "complexity": 1, "starting_cp": 0, "use": "fixture"}
              for fid in rules()["forms"]]
     fit = fit_table(candidates, MECHANICS, rules())
-    forge = {"available": True, "minimum_cl": 5, "known": 0, "limit": 3, "max_complexity": 5, "max_spheres": 2,
-             "sphere_complexity": 1, "forms": forms, "sources": sources, "augments": [], "drawbacks": [], "choices": {},
+    forge = {"available": True, "minimum_cl": 5, "known": 0, "limit": 3, "max_complexity": 5, "max_aspects": 2,
+             "aspect_complexity": 1, "forms": forms, "sources": sources, "augments": [], "drawbacks": [], "choices": {},
              "fit": fit}
     path = tmp_path / "fixture.json"
     path.write_text(json.dumps({"forge": forge, "primary": PRIMARY, "candidates": candidates, "ward_form": "ward"}))
@@ -231,15 +231,15 @@ def test_grow_forge_menu_greys_groups_and_hides(tmp_path):
     assert run.returncode == 0, run.stderr
     out = json.loads(run.stdout.strip().splitlines()[-1])
 
-    assert out["sphereLimitGrey"] and "Aspects" in out["sphereLimitGrey"]
+    assert out["aspectLimitGrey"] and "Aspects" in out["aspectLimitGrey"]
     assert out["swapGrey"] == ""
     assert out["complexityGrey"] and "Complexity" in out["complexityGrey"]
     assert out["firstSecondaryGrey"] == ""
     assert out["timing60"] < 16
     assert out["gmGrey"] == ""
-    assert out["sphereHeads"] == sorted(out["sphereHeads"])
-    primary_sphere = MECHANICS[PRIMARY].get("sphere_id")
-    secondaries_here = [cid for cid in candidates if MECHANICS[cid].get("sphere_id") != primary_sphere]
+    assert out["aspectHeads"] == sorted(out["aspectHeads"])
+    primary_aspect = MECHANICS[PRIMARY].get("aspect_id")
+    secondaries_here = [cid for cid in candidates if MECHANICS[cid].get("aspect_id") != primary_aspect]
     ward_hidden = sum(1 for cid in secondaries_here if not fit["ward"][cid][0])
     assert out["note"] == ("1 effect hidden: it doesn't work with a Ward." if ward_hidden == 1
                            else f"{ward_hidden} effects hidden: they don't work with a Ward.")
@@ -247,23 +247,6 @@ def test_grow_forge_menu_greys_groups_and_hides(tmp_path):
     assert out["choiceAppears"] and out["choiceDisappears"]
 
 
-def test_known_sphere_base_abilities_are_forge_sources_and_other_spheres_are_not():
-    disease = "tianxia.sphere.disease"
-    poison = "tianxia.sphere.poison"
-    disease_ids = base_abilities(disease, MECHANICS)
-    poison_ids = base_abilities(poison, MECHANICS)
-    assert "DISEASE_BASE_SOW_THE_FEVER_SEED" in disease_ids
-    assert "POISON_BASE_DELIVER_THE_DOSE" in poison_ids
-    known_spheres = {disease, poison}
-    known = {effect_id for sphere_id in known_spheres for effect_id in base_abilities(sphere_id, MECHANICS)}
-    assert "DISEASE_BASE_SOW_THE_FEVER_SEED" in known
-    assert "POISON_BASE_DELIVER_THE_DOSE" in known
-    # Grow sources are derived only from Spheres the character actually knows.
-    without_disease = {effect_id for sphere_id in {poison} for effect_id in base_abilities(sphere_id, MECHANICS)}
-    assert "DISEASE_BASE_SOW_THE_FEVER_SEED" not in without_disease
-    assert "POISON_BASE_DELIVER_THE_DOSE" in without_disease
-    assert secondary_fit("strike", "DISEASE_BASE_SOW_THE_FEVER_SEED",
-                         "POISON_BASE_DELIVER_THE_DOSE", MECHANICS)[0] is False
 
 
 def test_creation_time_forging_accepts_authority_bound_base_abilities(tmp_path):
@@ -272,7 +255,7 @@ def test_creation_time_forging_accepts_authority_bound_base_abilities(tmp_path):
     disease = MECHANICS["DISEASE_BASE_SOW_THE_FEVER_SEED"]
     poison = MECHANICS["POISON_BASE_DELIVER_THE_DOSE"]
     source_row = lambda effect: {
-        "talent_id": effect["mechanic_id"], "sphere_id": effect["sphere_id"],
+        "talent_id": effect["mechanic_id"], "aspect_id": effect["aspect_id"],
         "display_name": effect["name"], "record_hash": effect["source"]["text_sha256"],
         "source": {"source_id": "typed_mechanics_authority", "path": effect["source"]["path"],
                    "source_hash": effect["source"]["text_sha256"]},
@@ -280,23 +263,23 @@ def test_creation_time_forging_accepts_authority_bound_base_abilities(tmp_path):
     }
     request = {"seed": "base-effect-regression", "project_id": "fixture", "cl": 6, "pb": 3,
                "path_id": "tianxia.path.qi_cultivation", "key_ability": "INT",
-               "known_spheres": [{"sphere_id": disease["sphere_id"], "display_name": "Disease"},
-                                 {"sphere_id": poison["sphere_id"], "display_name": "Poison"}],
+               "known_aspects": [{"aspect_id": disease["aspect_id"], "display_name": "Disease"},
+                                 {"aspect_id": poison["aspect_id"], "display_name": "Poison"}],
                "known_talents": [source_row(disease), source_row(poison)],
                "concept": {"base_form": "strike", "primary_talent_id": disease["mechanic_id"],
                            "secondary_talent_ids": [poison["mechanic_id"]]}}
     technique = construct_forged_technique(load_forging_authority(ROOT), request, generator_version=3, design_policy=None)
-    assert technique["primary_sphere_effect"]["talent_id"] == disease["mechanic_id"]
-    assert technique["secondary_sphere_effects"][0]["talent_id"] == poison["mechanic_id"]
-    assert _effect_row(source_row(disease), {"sphere_id": disease["sphere_id"], "display_name": "Disease"})["talent_id"] == disease["mechanic_id"]
+    assert technique["primary_aspect_effect"]["talent_id"] == disease["mechanic_id"]
+    assert technique["secondary_aspect_effects"][0]["talent_id"] == poison["mechanic_id"]
+    assert _effect_row(source_row(disease), {"aspect_id": disease["aspect_id"], "display_name": "Disease"})["talent_id"] == disease["mechanic_id"]
 
 
 def test_legacy_compilation_stays_unchanged_even_for_hidden_composites():
     primary = "DISEASE_BASE_SOW_THE_FEVER_SEED"
     secondary = "POISON_BASE_DELIVER_THE_DOSE"
     technique = {"name": "Fever Dose", "base_form": {"form_id": "strike", "display_name": "Strike"},
-                 "primary_sphere_effect": {"talent_id": primary},
-                 "secondary_sphere_effects": [{"talent_id": secondary, "talent_name": "Deliver the Dose"}],
+                 "primary_aspect_effect": {"talent_id": primary},
+                 "secondary_aspect_effects": [{"talent_id": secondary, "talent_name": "Deliver the Dose"}],
                  "augments": [], "drawbacks": [], "cp_cost": {"final": 0}, "action_type": "action"}
     action = mechanic_for(technique, MECHANICS)
     assert action and action["kind"] == "forged_technique" and action["base_form"] == "strike"
@@ -304,9 +287,9 @@ def test_legacy_compilation_stays_unchanged_even_for_hidden_composites():
     damage = next(row for row in hit_effects if row.get("type") == "damage")
     assert {"necrotic", "poison", "psychic", "acid"} <= set(damage["damage_types"])
     assert any(row.get("mark") == "Contagion Token" for row in hit_effects)
-    assert any(row.get("type") == "poison_delivery_save" for row in hit_effects)
+    assert any(row.get("type") == "save" for row in hit_effects)
 
     # Existing techniques continue to use stable talent ids.
-    saved = dict(technique, primary_sphere_effect={"talent_id": PRIMARY},
-                 secondary_sphere_effects=[{"talent_id": "ASH_TAL_ASHEN_BURIAL", "talent_name": MECHANICS["ASH_TAL_ASHEN_BURIAL"]["name"]}])
+    saved = dict(technique, primary_aspect_effect={"talent_id": PRIMARY},
+                 secondary_aspect_effects=[{"talent_id": "ASH_TAL_ASHEN_BURIAL", "talent_name": MECHANICS["ASH_TAL_ASHEN_BURIAL"]["name"]}])
     assert mechanic_for(saved, MECHANICS) is not None

@@ -1,0 +1,1081 @@
+{
+  "schema_version": "HF05ZVK-R1F.PathIndex.P2A.v1",
+  "index_release": "Phase 2A — Machine-Readable Path Indexes",
+  "canonical_id": "tianxia.path.qi_cultivation",
+  "display_name": "Qi Cultivation",
+  "publication_revision": "R19",
+  "publication_status": "current_canonical_player_path",
+  "source": {
+    "factory_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+    "corpus_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+    "sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
+    "bytes": 11724,
+    "line_count": 127
+  },
+  "path_profile": {
+    "key_ability": {
+      "options": [
+        "Intelligence",
+        "Charisma"
+      ],
+      "selection_timing": "choose at CL1",
+      "modifier_label": "chosen Qi Cultivation key ability modifier"
+    },
+    "hit_die": "d8",
+    "cultivation_points": "Qi",
+    "primary_roles": "Martial combatant, hybrid weapon-and-technique cultivator, ranged combatant, controller, healer, artisan, scholar, and supernatural specialist",
+    "saving_throw_proficiencies": "None",
+    "armor_training": "Light armor",
+    "weapon_training": "Simple weapons",
+    "skills": "Choose two: Arcana, History, Insight, Investigation, Medicine, Nature, Perception, Persuasion, Religion"
+  },
+  "cultivation_math": {
+    "save_dc": "8 + Proficiency Bonus + chosen Qi Cultivation key ability modifier",
+    "attack_modifier": "Proficiency Bonus + chosen Qi Cultivation key ability modifier",
+    "cultivation_check": "d20 + Proficiency Bonus + chosen Qi Cultivation key ability modifier",
+    "source_section": {
+      "source_heading": "Cultivation Math",
+      "source_line_start": 64,
+      "source_line_end": 74,
+      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
+    }
+  },
+  "resource_rules": {
+    "canonical_id": "tianxia.resource.qi",
+    "name": "Qi",
+    "maximum_formula": "Qi Cultivation CL × chosen key ability modifier",
+    "minimum_formula": "2 × Qi Cultivation CL",
+    "short_rest": {
+      "amount": "Qi equal to Qi Cultivation CL",
+      "limit": "once per long rest"
+    },
+    "long_rest": {
+      "amount": "half maximum Qi, rounded down",
+      "limit": "none beyond completing the rest"
+    },
+    "full_cultivation_session": {
+      "amount": "all missing Qi",
+      "duration": "2 uninterrupted hours",
+      "limit": "once per long rest"
+    },
+    "zero_consequence": "When current Qi is reduced from above 0 to exactly 0, gain 1 level of Exhaustion.",
+    "source_section": {
+      "source_heading": "Qi",
+      "source_line_start": 1,
+      "source_line_end": 15
+    }
+  },
+  "source_cl_rules": {
+    "normal_effective_cl": "Qi Cultivation CL",
+    "default_source_cl": "effective Qi Cultivation CL",
+    "key_rule": "Source CL determines authority and interaction; it does not replace printed attacks, saves, Anchors, costs, or recovery.",
+    "source_section": {
+      "source_heading": "Effective CL and Source CL",
+      "source_line_start": 78,
+      "source_line_end": 81,
+      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
+    }
+  },
+  "realm_suppression": {
+    "heading": "Realm Suppression — Qi Summary",
+    "suppresses": [
+      "features gained above suppressed CL",
+      "higher-CL scaling",
+      "higher-CL Subpath and Insight access",
+      "Domain Armament and Golden Core expressions unavailable at suppressed CL"
+    ],
+    "preserves": [
+      "Hit Points",
+      "Hit Dice",
+      "maximum Qi",
+      "passive Foundation quality",
+      "existing created consequences unless their Source Rule says otherwise"
+    ],
+    "special": [
+      "Realm Suppression cannot refund costs, erase setup requirements, avoid Variant conversion, or lower the authority of an already-created consequence."
+    ],
+    "source_section": {
+      "source_heading": "Realm Suppression — Qi Summary",
+      "source_line_start": 151,
+      "source_line_end": 158,
+      "source_path": "authority/bible/01_cultivators_handbook/03_paths_and_multipathing.md"
+    }
+  },
+  "realm_integration": [
+    {
+      "realm": "Mortal, CL1–4",
+      "expression": "Qi perception, technique potency, defensive circulation, meridian regulation"
+    },
+    {
+      "realm": "Foundation, CL5–9",
+      "expression": "Ranged Qi defense, safe descent, external Domain Armament"
+    },
+    {
+      "realm": "Core Formation, CL10–14",
+      "expression": "Golden Core Form, cost efficiency, advanced armament projection, remote origin"
+    },
+    {
+      "realm": "Nascent Soul, CL15–19",
+      "expression": "Autonomous circulation, reinforced Concentration, perfect perception, perfected Golden Core"
+    },
+    {
+      "realm": "Immortal, CL20",
+      "expression": "Continuous Qi, twin armaments, permanent gaze, multiple perfected Core forms"
+    }
+  ],
+  "progression": [
+    {
+      "cl": 1,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.cultivated_response",
+          "display_name": "Cultivated Response"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.qi_sensing",
+          "display_name": "Qi Sensing"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.qi_technique_potency",
+          "display_name": "Qi Technique Potency"
+        }
+      ]
+    },
+    {
+      "cl": 2,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.meridian_regulation",
+          "display_name": "Meridian Regulation"
+        }
+      ]
+    },
+    {
+      "cl": 3,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.qi_cultivation_subpath",
+          "display_name": "Qi Cultivation Subpath"
+        }
+      ]
+    },
+    {
+      "cl": 4,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 5,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.qi_armor",
+          "display_name": "Qi Armor"
+        }
+      ]
+    },
+    {
+      "cl": 6,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 7,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.featherfall",
+          "display_name": "Featherfall"
+        }
+      ]
+    },
+    {
+      "cl": 8,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 9,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+          "display_name": "Domain Armament"
+        }
+      ]
+    },
+    {
+      "cl": 10,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+          "display_name": "Golden Core Form"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 11,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_efficiency",
+          "display_name": "Golden Core Efficiency"
+        }
+      ]
+    },
+    {
+      "cl": 12,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 13,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament_link",
+          "display_name": "Domain Armament Link"
+        }
+      ]
+    },
+    {
+      "cl": 14,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 15,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nascent_soul",
+          "display_name": "Nascent Soul"
+        }
+      ]
+    },
+    {
+      "cl": 16,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 17,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze",
+          "display_name": "Nine Heavens Gaze"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.perfected_golden_core",
+          "display_name": "Perfected Golden Core"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament_damage_increase",
+          "display_name": "Domain Armament damage increase"
+        }
+      ]
+    },
+    {
+      "cl": 18,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 19,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 20,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+          "display_name": "Immortal of Qi"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.second_golden_core_form",
+          "display_name": "Second Golden Core Form"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.cultivated_response",
+      "display_name": "Cultivated Response",
+      "aliases": [],
+      "feature_kind": "defensive_discipline",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 — Cultivated Response",
+          "source_line_start": 45,
+          "source_line_end": 49
+        }
+      ],
+      "components": [
+        {
+          "title": "Reflexive Circulation",
+          "slug": "reflexive_circulation",
+          "heading_level": 3,
+          "source_line": 185,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.cultivated_response.component.reflexive_circulation"
+        },
+        {
+          "title": "Calculated Circulation",
+          "slug": "calculated_circulation",
+          "heading_level": 3,
+          "source_line": 189,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.cultivated_response.component.calculated_circulation"
+        },
+        {
+          "title": "Imperious Circulation",
+          "slug": "imperious_circulation",
+          "heading_level": 3,
+          "source_line": 193,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.cultivated_response.component.imperious_circulation"
+        },
+        {
+          "title": "Response Procedure",
+          "slug": "response_procedure",
+          "heading_level": 4,
+          "source_line": 197,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.cultivated_response.component.response_procedure"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.qi_sensing",
+      "display_name": "Qi Sensing",
+      "aliases": [],
+      "feature_kind": "sense_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 — Qi Sensing",
+          "source_line_start": 51,
+          "source_line_end": 54
+        }
+      ],
+      "components": [
+        {
+          "title": "Passive Sensing",
+          "slug": "passive_sensing",
+          "heading_level": 3,
+          "source_line": 225,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.qi_sensing.component.passive_sensing"
+        },
+        {
+          "title": "Analyze Qi",
+          "slug": "analyze_qi",
+          "heading_level": 3,
+          "source_line": 260,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.qi_sensing.component.analyze_qi"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.qi_technique_potency",
+      "display_name": "Qi Technique Potency",
+      "aliases": [],
+      "feature_kind": "technique_chassis",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL1 — Qi Technique Potency",
+          "source_line_start": 56,
+          "source_line_end": 57
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.meridian_regulation",
+      "display_name": "Meridian Regulation",
+      "aliases": [],
+      "feature_kind": "defensive_feature",
+      "minimum_cl": 2,
+      "granted_at_cl": [
+        2
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL2 — Meridian Regulation",
+          "source_line_start": 59,
+          "source_line_end": 63
+        }
+      ],
+      "components": [
+        {
+          "title": "Effect with Repeat Saves",
+          "slug": "effect_with_repeat_saves",
+          "heading_level": 3,
+          "source_line": 359,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_with_repeat_saves"
+        },
+        {
+          "title": "Effect without Repeat Saves",
+          "slug": "effect_without_repeat_saves",
+          "heading_level": 3,
+          "source_line": 365,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_without_repeat_saves"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.qi_cultivation_subpath",
+      "display_name": "Qi Cultivation Subpath",
+      "aliases": [],
+      "feature_kind": "subpath_selection",
+      "minimum_cl": 3,
+      "granted_at_cl": [
+        3
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Qi Cultivation Subpaths",
+          "source_line_start": 66,
+          "source_line_end": 67
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
+      "display_name": "Ability Score Improvement or Cultivation Insight",
+      "aliases": [],
+      "feature_kind": "advancement_choice",
+      "minimum_cl": 4,
+      "granted_at_cl": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Ability Score Improvement or Cultivation Insight",
+          "source_line_start": 16,
+          "source_line_end": 39
+        }
+      ],
+      "components": [],
+      "shared_rule_id": "tianxia.shared.advancement.ability_score_improvement_or_cultivation_insight",
+      "authority_resolution": {
+        "status": "authority_overlay_applied",
+        "reason": "The pinned Bible Book 5 catalogue is the sole current Insight authority.",
+        "controlling_sources": [
+          "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
+          "authority/bible/05_cultivation_insights/01_path_and_general_insights.md",
+          "authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.qi_armor",
+      "display_name": "Qi Armor",
+      "aliases": [],
+      "feature_kind": "defensive_feature",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL5 — Qi Armor",
+          "source_line_start": 69,
+          "source_line_end": 73
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+      "display_name": "Subpath Feature",
+      "aliases": [],
+      "feature_kind": "subpath_feature_slot",
+      "minimum_cl": 6,
+      "granted_at_cl": [
+        6,
+        10,
+        14,
+        18
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Qi Cultivation Subpaths",
+          "source_line_start": 66,
+          "source_line_end": 67
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.featherfall",
+      "display_name": "Featherfall",
+      "aliases": [],
+      "feature_kind": "movement_feature",
+      "minimum_cl": 7,
+      "granted_at_cl": [
+        7
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL7 — Featherfall",
+          "source_line_start": 75,
+          "source_line_end": 77
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament",
+      "display_name": "Domain Armament",
+      "aliases": [],
+      "feature_kind": "asset_feature",
+      "minimum_cl": 9,
+      "granted_at_cl": [
+        9
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL9 — Domain Armament",
+          "source_line_start": 79,
+          "source_line_end": 87
+        }
+      ],
+      "components": [
+        {
+          "title": "Manifest Domain Armament",
+          "slug": "manifest_domain_armament",
+          "heading_level": 3,
+          "source_line": 473,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.manifest_domain_armament"
+        },
+        {
+          "title": "Binding a Real Weapon or Shield",
+          "slug": "binding_a_real_weapon_or_shield",
+          "heading_level": 3,
+          "source_line": 502,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.binding_a_real_weapon_or_shield"
+        },
+        {
+          "title": "Call or Release Bound Item",
+          "slug": "call_or_release_bound_item",
+          "heading_level": 3,
+          "source_line": 533,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.call_or_release_bound_item"
+        },
+        {
+          "title": "Domain Armament Modes",
+          "slug": "domain_armament_modes",
+          "heading_level": 3,
+          "source_line": 550,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.domain_armament_modes"
+        },
+        {
+          "title": "Assault Mode — Domain Armament Attack",
+          "slug": "assault_mode_domain_armament_attack",
+          "heading_level": 4,
+          "source_line": 558,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.assault_mode_domain_armament_attack"
+        },
+        {
+          "title": "Bound Weapon Attack",
+          "slug": "bound_weapon_attack",
+          "heading_level": 4,
+          "source_line": 572,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_weapon_attack"
+        },
+        {
+          "title": "Guard Mode — Projected Shield",
+          "slug": "guard_mode_projected_shield",
+          "heading_level": 4,
+          "source_line": 600,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_projected_shield"
+        },
+        {
+          "title": "Guard Mode — Bound Shield",
+          "slug": "guard_mode_bound_shield",
+          "heading_level": 4,
+          "source_line": 624,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_bound_shield"
+        },
+        {
+          "title": "Bound Shield Assault",
+          "slug": "bound_shield_assault",
+          "heading_level": 4,
+          "source_line": 637,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_shield_assault"
+        },
+        {
+          "title": "Bound Item Vulnerability",
+          "slug": "bound_item_vulnerability",
+          "heading_level": 3,
+          "source_line": 645,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_item_vulnerability"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form",
+      "display_name": "Golden Core Form",
+      "aliases": [],
+      "feature_kind": "choice_feature",
+      "minimum_cl": 10,
+      "granted_at_cl": [
+        10
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL10 — Golden Core Form",
+          "source_line_start": 89,
+          "source_line_end": 96
+        }
+      ],
+      "components": [
+        {
+          "title": "Stable Golden Core",
+          "slug": "stable_golden_core",
+          "heading_level": 3,
+          "source_line": 675,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.stable_golden_core"
+        },
+        {
+          "title": "Perfected Stable Golden Core",
+          "slug": "perfected_stable_golden_core",
+          "heading_level": 4,
+          "source_line": 685,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_stable_golden_core"
+        },
+        {
+          "title": "Circulating Golden Core",
+          "slug": "circulating_golden_core",
+          "heading_level": 3,
+          "source_line": 691,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.circulating_golden_core"
+        },
+        {
+          "title": "Perfected Circulating Golden Core",
+          "slug": "perfected_circulating_golden_core",
+          "heading_level": 4,
+          "source_line": 706,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_circulating_golden_core"
+        },
+        {
+          "title": "Golden Core Reservoir",
+          "slug": "golden_core_reservoir",
+          "heading_level": 3,
+          "source_line": 714,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.golden_core_reservoir"
+        },
+        {
+          "title": "Perfected Golden Core Reservoir",
+          "slug": "perfected_golden_core_reservoir",
+          "heading_level": 4,
+          "source_line": 723,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.perfected_golden_core_reservoir"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_efficiency",
+      "display_name": "Golden Core Efficiency",
+      "aliases": [],
+      "feature_kind": "resource_efficiency",
+      "minimum_cl": 11,
+      "granted_at_cl": [
+        11
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL11 — Golden Core Efficiency",
+          "source_line_start": 98,
+          "source_line_end": 99
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament_link",
+      "display_name": "Domain Armament Link",
+      "aliases": [],
+      "feature_kind": "remote_origin_feature",
+      "minimum_cl": 13,
+      "granted_at_cl": [
+        13
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL13 — Domain Armament Link",
+          "source_line_start": 101,
+          "source_line_end": 103
+        }
+      ],
+      "components": [
+        {
+          "title": "Remote Technique Origin",
+          "slug": "remote_technique_origin",
+          "heading_level": 3,
+          "source_line": 769,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament_link.component.remote_technique_origin"
+        },
+        {
+          "title": "Weapon-Delivered Remote Technique",
+          "slug": "weapon_delivered_remote_technique",
+          "heading_level": 3,
+          "source_line": 804,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament_link.component.weapon_delivered_remote_technique"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.nascent_soul",
+      "display_name": "Nascent Soul",
+      "aliases": [],
+      "feature_kind": "major_transformation",
+      "minimum_cl": 15,
+      "granted_at_cl": [
+        15
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL15 — Nascent Soul",
+          "source_line_start": 105,
+          "source_line_end": 110
+        }
+      ],
+      "components": [
+        {
+          "title": "Second Defensive Discipline",
+          "slug": "second_defensive_discipline",
+          "heading_level": 3,
+          "source_line": 826,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nascent_soul.component.second_defensive_discipline"
+        },
+        {
+          "title": "Nascent Continuity",
+          "slug": "nascent_continuity",
+          "heading_level": 3,
+          "source_line": 830,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nascent_soul.component.nascent_continuity"
+        },
+        {
+          "title": "Independent Concentration",
+          "slug": "independent_concentration",
+          "heading_level": 3,
+          "source_line": 839,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nascent_soul.component.independent_concentration"
+        },
+        {
+          "title": "Nascent Armament Conduction",
+          "slug": "nascent_armament_conduction",
+          "heading_level": 3,
+          "source_line": 850,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nascent_soul.component.nascent_armament_conduction"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze",
+      "display_name": "Nine Heavens Gaze",
+      "aliases": [],
+      "feature_kind": "sense_feature",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL17 — Nine Heavens Gaze",
+          "source_line_start": 112,
+          "source_line_end": 115
+        }
+      ],
+      "components": [
+        {
+          "title": "Heavenly Analysis",
+          "slug": "heavenly_analysis",
+          "heading_level": 3,
+          "source_line": 872,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.heavenly_analysis"
+        },
+        {
+          "title": "Perfected Golden Core",
+          "slug": "perfected_golden_core",
+          "heading_level": 3,
+          "source_line": 906,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.perfected_golden_core"
+        },
+        {
+          "title": "Domain Armament Damage",
+          "slug": "domain_armament_damage",
+          "heading_level": 3,
+          "source_line": 910,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.nine_heavens_gaze.component.domain_armament_damage"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.perfected_golden_core",
+      "display_name": "Perfected Golden Core",
+      "aliases": [],
+      "feature_kind": "scaling_improvement",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Perfected Golden Core",
+          "source_line_start": 112,
+          "source_line_end": 115
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament_damage_increase",
+      "display_name": "Domain Armament damage increase",
+      "aliases": [],
+      "feature_kind": "scaling_improvement",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Domain Armament Damage",
+          "source_line_start": 79,
+          "source_line_end": 87
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi",
+      "display_name": "Immortal of Qi",
+      "aliases": [],
+      "feature_kind": "capstone",
+      "minimum_cl": 20,
+      "granted_at_cl": [
+        20
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL20 — Immortal of Qi",
+          "source_line_start": 117,
+          "source_line_end": 121
+        }
+      ],
+      "components": [
+        {
+          "title": "Immortal Circulation",
+          "slug": "immortal_circulation",
+          "heading_level": 3,
+          "source_line": 918,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.immortal_circulation"
+        },
+        {
+          "title": "Permanent Nine Heavens Gaze",
+          "slug": "permanent_nine_heavens_gaze",
+          "heading_level": 3,
+          "source_line": 924,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.permanent_nine_heavens_gaze"
+        },
+        {
+          "title": "Twin Domain Armaments",
+          "slug": "twin_domain_armaments",
+          "heading_level": 3,
+          "source_line": 932,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_domain_armaments"
+        },
+        {
+          "title": "Twin Assault",
+          "slug": "twin_assault",
+          "heading_level": 4,
+          "source_line": 947,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_assault"
+        },
+        {
+          "title": "Twin Guard",
+          "slug": "twin_guard",
+          "heading_level": 4,
+          "source_line": 957,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.twin_guard"
+        },
+        {
+          "title": "Remote Origins",
+          "slug": "remote_origins",
+          "heading_level": 4,
+          "source_line": 963,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.remote_origins"
+        },
+        {
+          "title": "Complete Cultivated Response",
+          "slug": "complete_cultivated_response",
+          "heading_level": 3,
+          "source_line": 967,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.complete_cultivated_response"
+        },
+        {
+          "title": "Second Golden Core Form",
+          "slug": "second_golden_core_form",
+          "heading_level": 3,
+          "source_line": 971,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.second_golden_core_form"
+        },
+        {
+          "title": "Immortal Physiology",
+          "slug": "immortal_physiology",
+          "heading_level": 3,
+          "source_line": 977,
+          "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.immortal_physiology"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.second_golden_core_form",
+      "display_name": "Second Golden Core Form",
+      "aliases": [],
+      "feature_kind": "choice_feature",
+      "minimum_cl": 20,
+      "granted_at_cl": [
+        20
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Second Golden Core Form",
+          "source_line_start": 89,
+          "source_line_end": 96
+        }
+      ],
+      "components": [],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    }
+  ],
+  "counts": {
+    "progression_levels": 20,
+    "unique_feature_records": 19,
+    "feature_components": 42
+  },
+  "authority_notes": [
+    "The player Path chapter is the controlling source for the Path chassis and features.",
+    "The shared PHB Path chapter controls universal Path mathematics and multi-Path rules where applicable.",
+    "Indexes locate and structure rules but do not independently grant abilities or override source text.",
+    "The effective_rules_text field applies recorded authority overlays; source_rules_text preserves the source section verbatim."
+  ]
+}

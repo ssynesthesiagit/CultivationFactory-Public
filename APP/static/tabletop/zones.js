@@ -75,8 +75,7 @@ export function normalizeLight(light) {
   return {radiusFt, radiusCells: radiusFt / 5, color: validColor(light.color) || "#ffd28a", level: light.level === "dim" ? "dim" : "bright"};
 }
 
-// Walls (owner 2026-09-27: "theres a lava wall, maybe a sand wall? theres various walls, those should be
-// able to be placed and block los when applicable as well as movement").  A wall is a zone whose
+// Walls: zones that can be placed and block los when applicable as well as movement.  A wall is a zone whose
 // trigger_profile.wall carries its rule, as the engine lays it on the grid (combat/zones.py sync_walls):
 // blocks_movement -> impassable, and it hides what is behind it like a map's BLOCKED square;
 // blocks_sight -> hides but can be walked through; cover; move_cost -> each square costs that many times
@@ -133,7 +132,7 @@ function nameFromDefinition(id) {
   return tail.replace(/[_-]+/g, " ").toLowerCase().replace(/\b\p{L}/gu, letter => letter.toUpperCase()).trim() || "Zone";
 }
 
-// The shades an area of magical darkness can be drawn in. combat/ext/tabik_dark.py decides which one an area
+// The shades an area of magical darkness can be drawn in. combat/effect_kinds.py decides which one an area
 // gets, from the typed rows that shaped it; the drawing is board.js.
 // An area the engine never tagged is not one of these looks at all -- another Aspect's darkness, or one saved
 // before the looks existed -- and is drawn exactly as it always was (see darknessComposition).
@@ -203,8 +202,7 @@ export const MAP_TERRAIN_SOURCE = "system:battlefield.terrain";
 
 // Is this natural ground the map itself was painted with?
 //
-// Owner 2026-10-03: "there's still some surrounding grids around various terrain, I think it was loose gravel?" --
-// ground that was always part of the map is not an effect, so nothing is drawn round it: its own art and the hover
+// Ground that was always part of the map is not an effect, so nothing is drawn round it: its own art and the hover
 // card are what describe it, and it blends into the squares beside it.  An effect someone cast keeps its team-coloured
 // edge, because that says whose it is and where it stops.
 //
@@ -227,8 +225,7 @@ export function roundsLeft(zone, round) {
 const capitalise = text => text.charAt(0).toUpperCase() + text.slice(1);
 
 // Tooltip text: {title, lines}.  owner is the caster's display name when the table knows it.
-// What typed effects do, in a line (owner 2026-09-27: "when hovering over terrains showing what my character would know
-// about it, like silence or difficult terrain or damage or poisoned or whatever it does").
+// What typed effects do, in a line.
 export {effectText} from "./zone-text.js?v=r25x2";
 
 // Who a trigger reaches, from the viewer's side (foe: the zone's creator is the viewer's foe).

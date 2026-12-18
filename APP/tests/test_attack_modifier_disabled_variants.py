@@ -9,15 +9,15 @@ from types import SimpleNamespace
 import pytest
 
 from combat import embedding_rank, menu_rank
-from combat.ext.attack_modifiers import CONDITION, enabled_variant, variant_replaced
+from combat.critical_attacks import CONDITION, enabled_variant, project_rows, variant_replaced
 from combat.placement_menu import query as placement_query
 from tests.hunt36_support import LEFT, RIGHT, fight, reload, send, turn
 
 
 @pytest.mark.parametrize("mode", ["MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"])
 @pytest.mark.parametrize("owned", [
-    ["TAL_VOID_VOID_NEEDLE", "TAL_VOID_NULLIFYING_STRIKE"],  # additive rider; Water Pull replaces a base effect
-    ["tianxia.path.body_refining.feature.iron_fist", "TAL_VOID_NULLIFYING_STRIKE"],
+    ["TAL_VOID_VOID_NEEDLE", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"],  # additive rider; Water Pull replaces a base effect
+    ["tianxia.path.body_refining.feature.iron_fist", "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"],
 ])
 def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_path, monkeypatch, mode, owned):
     def offline(*args, **kwargs):
@@ -133,3 +133,22 @@ def test_no_owned_replacement_and_legacy_paid_defaults_remain_inert():
     assert enabled_variant(engine, actor, None, action) is False
     action.owner_id = "someone_else"
     assert enabled_variant(engine, actor, None, action) is None
+
+
+def test_sheet_projection_of_canonical_rider_needs_no_fight_state():
+    """Sheet attack-modifier rows reuse the live renderer on a stub engine.
+
+    A canonical rider (its family is its own source) asks which weapons the
+    actor possesses; outside a fight there is no fight state, so the stub
+    projection must still answer instead of raising on the catalog index.
+    """
+    parent = SimpleNamespace(source_definition_id="parent", owner_id="actor", display_name="Parent attack",
+        parameters={"typed": {"weapon": True, "attack_modifier_family": "parent",
+            "attack_modifier_loadout": [{"id": "one", "name": "Rider one",
+                "options": [{"id": "opt", "payments": [], "effects": []}]}]}})
+    toggle = SimpleNamespace(source_definition_id="toggle-one", owner_id="actor", display_name="Rider one: on",
+        parameters={"attack_modifier_setting": {"family": "parent", "modifier": "one", "field": "on", "value": 1}})
+    rows = project_rows({"parent": parent, "toggle-one": toggle}, "actor", [], None)
+    assert [row["name"] for row in rows] == ["Rider one"]
+    assert rows[0]["button_id"] == "act:toggle-one"
+    assert rows[0]["on"] is False

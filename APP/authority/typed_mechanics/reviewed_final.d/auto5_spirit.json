@@ -1,0 +1,573 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinal.v1",
+ "note": "AUTO5 (round 24 live 42e43e14, branch auto/spirit-companions): the Spirit Companions aspect's combat surface. Binding Seal, its Punishing/Ward/Host consequences, and the two printed Cultivation Checks that were never rolled. Companion plug-in: APP/combat/ext/spirit_seals.py. Non-combat text (downtime, crafting, social, story) stays a rider by design.",
+ "mechanics": {
+  "TAL_SPIRIT_COMPANIONS_BINDING_SEAL": {
+   "text_sha256": "8ffc045e0fc3fbb29532a9a136e003f4a5d9eef9a53065594350e4665794ccbe",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "harmful": true,
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Binding Seal",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:25",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:25",
+     "origin": "reviewed",
+     "disadvantage_if_marked": "Violent Ghost"
+    }
+   ],
+   "target": {
+    "any_side": true,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:25"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#bind_the_violent_ghost": {
+   "text_sha256": "6971605b56faad5c07af4ff8eef1803fd09dfd68a389d0787f2537425afb9661",
+   "activation": {
+    "economy": "passive",
+    "trigger": "When placing a Binding Seal on a spirit that has attacked you or your allies during the current scene",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Binding Seal"
+   },
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the Binding check",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+     "origin": "reviewed"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "WIS"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "the binding seal's wisdom saving throw"
+      },
+      "inside": {
+       "saves": [
+        "WIS"
+       ]
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the Binding Seal's Wisdom saving throw",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Binding Seal"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "a spirit that has attacked you or your allies during the current scene",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "save",
+       "next": false,
+       "against": [],
+       "abilities": [
+        "WIS"
+       ],
+       "preview": {
+        "kind": "save",
+        "group": "the binding seal's wisdom saving throw"
+       },
+       "inside": {
+        "saves": [
+         "WIS"
+        ]
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "the Binding Seal's Wisdom saving throw",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+      "origin": "reviewed"
+     }
+    ]
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#name_binding": {
+   "text_sha256": "23f02be5b4ded5e5ff8eb07a1eff663da84c025e00fd057e87eebb8ca2755ba9",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Binding Seal"
+   },
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.bond_strain",
+     "flat": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Binding Seal"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "a spirit whose true or partial Name you know",
+    "effects": []
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.spirit_companions.painful_binding_seal_restricted": {
+   "text_sha256": "70778181d87119e22f25d5b5eb50d3afe449de91a208cf23f1eb091d2365037c",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.bond_strain",
+     "flat": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:52"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#punishing_seal": {
+   "text_sha256": "6971605b56faad5c07af4ff8eef1803fd09dfd68a389d0787f2537425afb9661",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [
+      "psychic",
+      "force"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a spirit bound by your Binding Seal disobeys a command that the seal can lawfully enforce",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal": {
+   "text_sha256": "6971605b56faad5c07af4ff8eef1803fd09dfd68a389d0787f2537425afb9661",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78"
+   },
+   "target": {
+    "any_side": true,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78"
+   },
+   "effects": [
+    {
+     "type": "contest_against",
+     "harmful": true,
+     "applies_to": "target",
+     "actor_check": {
+      "kind": "cultivation",
+      "label": "Cultivation Check"
+     },
+     "target_check": {
+      "kind": "dc",
+      "of": "seal_binder",
+      "label": "the binder's Cultivation Save DC"
+     },
+     "on_success": [],
+     "on_fail": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+     "origin": "reviewed"
+    }
+   ],
+   "options": [
+    {
+     "label": "Weaken the seal for 1 minute",
+     "effects": [
+      {
+       "type": "contest_against",
+       "harmful": true,
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "of": "seal_binder",
+        "label": "the binder's Cultivation Save DC"
+       },
+       "on_success": [
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "seal_command",
+           "possession",
+           "forced_manifestation",
+           "seal_punishment",
+           "category:seal_command",
+           "category:possession",
+           "category:forced_manifestation",
+           "category:seal_punishment"
+          ],
+          "abilities": []
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "saving throws to resist commands, possession, forced manifestation, or punishment through the seal",
+         "duration": "one_minute",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+         "origin": "reviewed"
+        }
+       ],
+       "on_fail": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "Suppress the seal until the end of your next turn",
+     "effects": [
+      {
+       "type": "contest_against",
+       "harmful": true,
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "of": "seal_binder",
+        "label": "the binder's Cultivation Save DC"
+       },
+       "on_success": [
+        {
+         "type": "seal_suppress",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_end_of_your_next_turn",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+         "origin": "reviewed"
+        }
+       ],
+       "on_fail": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:78",
+       "origin": "reviewed"
+      }
+     ]
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy": {
+   "text_sha256": "23f02be5b4ded5e5ff8eb07a1eff663da84c025e00fd057e87eebb8ca2755ba9",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97"
+   },
+   "target": {
+    "any_side": true,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97"
+   },
+   "effects": [
+    {
+     "type": "contest_against",
+     "harmful": true,
+     "applies_to": "target",
+     "actor_check": {
+      "kind": "cultivation",
+      "label": "Cultivation Check"
+     },
+     "target_check": {
+      "kind": "dc",
+      "of": "seal_binder",
+      "label": "the spirit's Cultivation Save DC or its binder's"
+     },
+     "on_success": [],
+     "on_fail": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+     "origin": "reviewed"
+    }
+   ],
+   "options": [
+    {
+     "label": "The host has Advantage on its next saving throw against possession",
+     "effects": [
+      {
+       "type": "contest_against",
+       "harmful": true,
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "of": "seal_binder",
+        "label": "the spirit's Cultivation Save DC or its binder's"
+       },
+       "on_success": [
+        {
+         "roll_target": null,
+         "type": "advantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "its next saving throw against possession",
+         "duration": "special",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+         "origin": "reviewed"
+        }
+       ],
+       "on_fail": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "One layer of the Binding Seal on this creature ends (another binder's layer, if any, still holds)",
+     "effects": [
+      {
+       "type": "contest_against",
+       "harmful": true,
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "of": "seal_binder",
+        "label": "the spirit's Cultivation Save DC or its binder's"
+       },
+       "on_success": [
+        {
+         "type": "seal_release",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+         "origin": "reviewed"
+        }
+       ],
+       "on_fail": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "label": "The spirit cannot be commanded for 1 minute",
+     "effects": [
+      {
+       "type": "contest_against",
+       "harmful": true,
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "of": "seal_binder",
+        "label": "the spirit's Cultivation Save DC or its binder's"
+       },
+       "on_success": [
+        {
+         "type": "seal_suppress",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "one_minute",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+         "origin": "reviewed"
+        }
+       ],
+       "on_fail": [],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97",
+       "origin": "reviewed"
+      }
+     ]
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

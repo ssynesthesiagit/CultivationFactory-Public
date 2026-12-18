@@ -6,14 +6,13 @@ ignore_sight routes are for source-backed attacks that need location, not sight.
 """
 from contextlib import contextmanager
 from copy import deepcopy
-from . import ext
 from .gate2_runtime_models import Position
 
 
 @contextmanager
 def scope(engine, actor, action, bound=None):
     old = getattr(engine, '_shot_geometry', None)
-    engine._shot_geometry = {'actor_id':actor.entity_id,'action':action,'bound':bound,'cache':{}}
+    engine._shot_geometry = {'actor_id':actor.entity_id,'action':action,'bound':bound}
     try:
         yield
     finally:
@@ -119,32 +118,7 @@ def route(engine, actor, target, supplied_action=None):
     bound=frame.get('bound')
     if bound and bound.get('target_id')==target.entity_id and bound.get('route'):
         return bound['route']
-    key=(target.entity_id,target.position.x,target.position.y,target.position.z)
-    if key in frame['cache']:
-        return frame['cache'][key]
-    replies=ext.run_strict('sight_path',engine,actor,target)
-    routes=[]
-    for row in replies:
-        if not isinstance(row,dict) or set(row)-{'source_id','label','path','ignore_sight','surface_contacts'}:
-            raise ValueError('sight_path requires a route record')
-        if not all(isinstance(row.get(k),str) and row[k] for k in ('source_id','label')) or type(row.get('ignore_sight',False)) is not bool:
-            raise ValueError('sight_path needs source, label and a boolean sight exception')
-        path=row.get('path')
-        if not isinstance(path,list) or not 2<=len(path)<=8:
-            raise ValueError('sight_path requires two to eight integer cells')
-        contacts=row.get('surface_contacts',[])
-        if not isinstance(contacts,list):
-            raise ValueError('surface_contacts must be a list')
-        for cell in path:
-            if (not isinstance(cell,dict) or not {'x','y'} <= set(cell) <= {'x','y','z'}
-                    or any(type(cell[k]) is not int for k in cell) or cell.get('z',0)<0
-                    or not engine.grid.in_bounds((cell['x'],cell['y']))):
-                raise ValueError('invalid sight_path cell')
-        if valid(engine,actor,target,row):
-            routes.append(deepcopy(row))
-    chosen=min(routes,key=lambda r:(length(engine,r),r['source_id'],[(p['y'],p['x'],p.get('z',0)) for p in r['path']])) if routes else None
-    frame['cache'][key]=chosen
-    return chosen
+    return None  # no engine rule supplies an unbound route
 
 
 def length(engine,row):
@@ -203,14 +177,13 @@ def source_cells(engine,actor,target):
 
 
 def reduce_cover(engine,actor,target,cover):
-    replies=ext.run_strict('cover_reduction',engine,actor,target,cover)
-    if any(type(n) is not int or n<0 for n in replies):
-        raise ValueError('cover_reduction must return None or nonnegative integer steps')
+    from .effect_cover import reduction
+    steps=reduction(engine,actor,target,cover)
     levels=[0,2,5,99]
-    if not replies or sum(replies)==0:
+    if not steps:
         return cover
     level=next((i for i,value in enumerate(levels) if cover<=value),3)
-    return levels[max(0,level-sum(replies))]
+    return levels[max(0,level-steps)]
 
 
 def receipt(engine,actor,target):

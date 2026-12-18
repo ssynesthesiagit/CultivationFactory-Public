@@ -1,5 +1,4 @@
-"""Character tokens for the table (owner 2026-09-27: "Id like to be able to have the ability to put a custom image in and
-have it cut a circle making a token, and also use the model to create a token as well").
+"""Character tokens for the table: a custom image, or one the model creates, is cut to a circle making a token.
 
 The sheet's token dialog (static/tabletop/portrait.js) crops an uploaded or generated picture to a circle in the browser
 and sends the finished PNG; it is kept per character under <data>/tabletop_tokens/<project_id>.png and drawn on the
@@ -33,7 +32,7 @@ NEGATIVE = ("blurry, low quality, malformed hands, extra limbs, duplicate person
             "grid, collage, text, calligraphy, kanji, chinese characters, letters, title, logo, watermark, signature, frame, border, "
             "cropped head")
 # What an Aspect looks like on a person (the rest are named as an aura of that Aspect).
-_SPHERE_LOOKS = {
+_ASPECT_LOOKS = {
     "death": "pale bone ornaments, faint ghostly green wisps", "ash": "ash-grey embers drifting around them", "fire": "flickering flame motifs",
     "magma": "glowing molten cracks on dark stone ornaments", "ice": "frost crystals, cold blue breath", "water": "flowing water ribbons",
     "lightning": "crackling blue-white lightning", "air": "wind-swept robes and hair", "earth": "stone and jade ornaments",
@@ -55,9 +54,7 @@ def png_size(raw: bytes) -> tuple[int, int]:
 
 
 class TokenStore:
-    """Round tokens (512 px) -- and, with ``kind="picture"``, the character's full picture the token is cut from
-    (owner 2026-09-27: "I think we should do a full picture in creation ... the token can be created from the main
-    picture. Probably just a little circle frame we can put over the head part")."""
+    """Round tokens (512 px) -- and, with ``kind="picture"``, the character's full picture the token is cut from."""
 
     def __init__(self, root: Path, kind: str = "token"):
         self.root = Path(root)
@@ -114,9 +111,9 @@ FRAMINGS = {  # the full picture's framing -> (words, width, height)
 def portrait_prompt(sheet: dict[str, Any], look: str | None = None, framing: str = "portrait") -> str:
     """An anime picture of the character, from its sheet and the owner's own words (``look`` comes first: it wins)."""
     identity = sheet.get("identity") or {}
-    block = sheet.get("spheres_and_talents") or {}
-    spheres = [str(sphere).split(".")[-1].replace("_", " ") for sphere in block.get("sphere_record_ids") or []]
-    cues = [_SPHERE_LOOKS.get(name) or f"a subtle {name} aura" for name in spheres[:3]]
+    block = sheet.get("aspects_and_talents") or {}
+    aspects = [str(aspect).split(".")[-1].replace("_", " ") for aspect in block.get("aspect_record_ids") or []]
+    cues = [_ASPECT_LOOKS.get(name) or f"a subtle {name} aura" for name in aspects[:3]]
     species = str(identity.get("species") or "human").lower()
     title = str(identity.get("title") or "").strip()
     concept = re.sub(r"\s+", " ", str(identity.get("concept") or "")).strip()

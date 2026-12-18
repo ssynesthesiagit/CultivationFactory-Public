@@ -9,3 +9,6 @@ from combat.gate5_service import CombatService
 class HistoricalArenaWriter(CombatService):
     def factory_arenas(self, *, include_retired=False):
         return super().factory_arenas(include_retired=True)
+
+    def factory_arena(self, arena_id, *, include_retired=False):
+        return super().factory_arena(arena_id, include_retired=True)

@@ -1,0 +1,260 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.weather.foundation_weather_field_storm_birth#foundation_weather_field": {
+   "text_sha256": "277fc0e7e96b5b1e8826b943a606fd15e6b3d8c96c7c6953f275c97608537c1f",
+   "effects": [
+    {
+     "type": "weather_runtime",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:58"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you gather a Weather Sign"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.core_stormlord_arts#core_weather_field": {
+   "text_sha256": "8c072fc9cbf5df9dfa802fda01ccd4917e43c7115a2b6dddc7ea8827fb284c1c",
+   "effects": [
+    {
+     "type": "weather_runtime",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:83"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you gather a Weather Sign"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.foundation_weather_field_storm_birth#storm_birth": {
+   "text_sha256": "277fc0e7e96b5b1e8826b943a606fd15e6b3d8c96c7c6953f275c97608537c1f",
+   "effects": [
+    {
+     "type": "weather_runtime",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:59"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your gathered Wind and gathered Rain or Dry overlap"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.foundation_atmospheric_control#severe_shroud": {
+   "text_sha256": "88296b8bbf1e6e3bd300fdb60a3ee1619cad07be06c67abfd8cbcb003592bbc1",
+   "effects": [
+    {
+     "type": "weather_runtime",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:63"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Cloud Shroud",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you place a Cloud Shroud on a creature standing inside gathered weather of the same sign"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.weather.foundation_atmospheric_control#sudden_shift": {
+   "text_sha256": "62c4b34c5a02ba04f02ce71e9eb23a83a050a66719a543e859d24415cceb69f2",
+   "effects": [
+    {
+     "type": "weather_shift"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "source": "reviewed"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "range": {
+    "kind": "self"
+   },
+   "duration": {
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "WEATHER_BASE_GATHER_WEATHER": {
+   "text_sha256": "0e28461d0410034cdc5f6e18fa4ad941f16416bc222e07afc677d24b90c60daa",
+   "effects": [
+    {
+     "type": "weather_gather",
+     "radius": 20,
+     "maximum": 1
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "area": {
+    "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 20
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.core_stormlord_arts#stormlord_s_finger": {
+   "text_sha256": "df8c3a921674e7a60945e6f61847620674ff4342ba3838a91d1bac3360b0d82e",
+   "activation": {
+    "economy": "action",
+    "source": "reviewed"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3
+     }
+    ]
+   ],
+   "area": {
+    "shape": "sphere",
+    "size_ft": 5
+   },
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:84",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:84"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:84"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weather.scent_of_coming_rain_sky_bound_range_weather_cut": {
+   "text_sha256": "674d839e0f5dc1784ba1aaecfe35ab77f687fa20de65110b2272316560679112",
+   "effects": [
+    {
+     "type": "weather_runtime",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:50"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Cloud Shroud and Gather Weather",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.iron_fist.falling_leaf_sweep_form_prereq_sweeping_kick": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.iron_fist.falling_leaf_sweep_form_prereq_sweeping_kick",
+   "kind": "talent",
+   "name": "Falling Leaf Sweep",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 82,
+    "end_line": 82,
+    "file_sha256": "680cea71aa6d1dd95c932b285e6f8ee307c9493b62ccd5988468c2341654e60b",
+    "text_sha256": "7ff8d32abf6d51fe219859c06abaf37406bd1b9186d4d6f9fef20bc0cc00b4fa"
+   },
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "watcher": "target",
+     "condition": "prone",
+     "cause": "unarmed.shove_prone",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:82",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "prefer": "hostile_or_decline",
+       "choice_name": "Falling Leaf Sweep",
+       "within_ft_of_first": 5,
+       "sight": false,
+       "requires_perception": true,
+       "range_from_user": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:82"
+          }
+         ],
+         "on_success": []
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:82"
+      }
+     ]
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "7ff8d32abf6d51fe219859c06abaf37406bd1b9186d4d6f9fef20bc0cc00b4fa",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#ashen_blindfold": {
+   "text_sha256": "f0fbd281cefb98896d20c776ca0b370bf4d69d226811dfd7a605dfc6449bd90d",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "body",
+    "targets": [
+     "Smoke Responses"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "on_fail": [
+       {
+        "type": "zone_view_restriction",
+        "name": "Ashen Blindfold",
+        "zone_name": "Smoke Veil",
+        "zone_source": "SMOKE_BASE_SMOKE_VEIL",
+        "preserve_senses": [
+         "blindsight",
+         "truesight"
+        ],
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73"
+       }
+      ],
+      "on_success": [],
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Blind the Line",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Blind the Line"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

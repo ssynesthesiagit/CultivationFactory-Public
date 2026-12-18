@@ -1,0 +1,34 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.culinary_cultivator.feature.body_tempering_meal": {
+   "text_sha256": "1e7ea458c909deaef207ba975697b7380a2e2f567c4341d051b6f1b6e6e0669b",
+   "effects": [],
+   "activation": {
+    "economy": "ritual",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of the target's next long rest"
+   },
+   "target": {
+    "text": "Yourself and up to `2 × PB` willing creatures"
+   }
+  }
+ }
+}

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from app.core import FoundryError, canonical_json, sha256_bytes, sha256_json
-from .sources import native_source_catalog, published_section
+from .sources import bible_provenance, dao_aspect_section, native_source_catalog, published_section
 
 NATIVE_COMMITMENT_KIND = "native_path_progression_commitment_v1"
 _APP = Path(__file__).resolve().parents[2]
@@ -149,17 +149,35 @@ def native_factor_application(aspect: Mapping[str, Any], factor: Mapping[str, An
             or binding.get("source_record_id") != fid or binding.get("source_record_hash") != source.get("record_hash")):
         raise _invalid("The native source does not authenticate this Factor.")
     # Include definitions and counterplay, not just a table cell referring to
-    # an undefined Package or Fettered Movement. These come from sealed rules.
-    ranges = {"temporary_hp_fortification": (35, 126), "speed_reduction": (35, 125), "detect_presence": (398, 437)}
-    start, end = ranges[factor["factor_id"]]
-    rules = "\n".join(aspect["source_text"].splitlines()[start - 1:end])
+    # an undefined Package or Fettered Movement. These come from the pinned
+    # Bible Dao Divinity sections for the selected Aspect.
+    bible_headings = {
+        "temporary_hp_fortification": ("2. Defined Terms", "3. Shared Fortification Chassis", "4.1 Temporary HP Fortification"),
+        "speed_reduction": ("3. Defined Terms", "4.1 Fettered Movement"),
+        "detect_presence": ("4.1 Detect Presence",),
+    }
+    headings = bible_headings.get(factor["factor_id"])
+    if headings is None:
+        raise _invalid("The native source factor has no pinned Bible section.", factor_id=factor["factor_id"])
+    display_name = str(aspect.get("display_name") or "")
+    try:
+        picked = [dao_aspect_section(display_name, heading) for heading in headings]
+    except (KeyError, ValueError) as exc:
+        raise _invalid("The native source factor has no pinned Bible section.", factor_id=factor["factor_id"], aspect=display_name) from exc
+    rules = "\n\n".join(section.text for section in picked)
+    rules_sha256 = sha256_bytes(rules.encode("utf-8"))
+    aspect_source = aspect.get("source") if isinstance(aspect.get("source"), Mapping) else {}
+    aspect_source_id = aspect_source.get("source_id")
+    factor_source = bible_provenance(picked[0], aspect_source_id if isinstance(aspect_source_id, str) else None)
+    factor_source.update({"line_end": picked[-1].line_end, "section_sha256": rules_sha256})
+    start, end = picked[0].line_start, picked[-1].line_end
     refinements = {
         "temporary_hp_fortification": {"temporary_hp": "PBd6", "duration": "1 minute", "stacking": "Does not stack with the same source", "cleanup": "Ends when depleted, dispelled or expired"},
         "speed_reduction": {"binding_save": "Strength saving throw against art save DC", "failed_save": "Speed reduced by 10 feet × PB for 1 minute", "failure_by_5": "Speed becomes 0 until start of binder's next turn", "successful_save": "No additional Speed reduction", "counterplay": "Action Break Attempt against Binding DC; retain the published suppression/break result bands"},
         "detect_presence": {"category": "ordinary spiritual afflictions listed by Soul Gaze on its legal target", "check": "Revelation Check against highest relevant DC", "success": "Whether at least one legal affliction is present", "success_by_5": "Rough number or strongest presence category", "success_by_10": "Strongest source category", "duration": "Instantaneous information; no continuing tracking"},
     }
-    factor_rules = {"source": deepcopy(aspect["source"]), "line_start": start, "line_end": end,
-                    "text": rules, "sha256": sha256_bytes(rules.encode())}
+    factor_rules = {"source": factor_source, "line_start": start, "line_end": end,
+                    "text": rules, "sha256": rules_sha256}
     return {**deepcopy(dict(base)), "mode": "native_path_source_factor_v1",
         "factor_rules": factor_rules,
         "effective_effect": {"base_source_effect": deepcopy(source["action_surface"]["effect"]),

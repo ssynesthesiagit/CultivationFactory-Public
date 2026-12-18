@@ -1,4 +1,10 @@
-"""Local drafts retain the engine's full legal choices and commit through the table."""
+"""Local drafts retain the engine's full legal choices and commit through the table.
+
+The retired ``combat.ext.blossom`` plug-in owned its own setup condition and its own scene fixture. The live
+storage-only chooser contract is ``combat.ext.setting_choices.composition_spec``: the compiler seals a
+``shape_zone``/``toggle_augment`` effect on a free self action and the manifest is read back off that action's own
+parameters, so the same drafts can be exercised with any character that owns one kind of area and one augment.
+"""
 import json
 import os
 import re
@@ -8,27 +14,56 @@ from pathlib import Path
 
 import pytest
 
-from combat.ext import blossom, placed
+from combat import factory_compiler, option_text, status_text, zones
+from combat.factory_compiler import compile_character
 from combat.option_composition import prepare
-from combat.tabletop import TabletopError
-from tests.test_a2_flowers import scene
-from tests.hunt12_support import ME, reload
+from combat.tabletop import TabletopError, auto_buttons
+from tests.hunt36_support import LEFT, fight, turn
+from tests.option_tooltip_support import OWNER, sheet
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# One kind of area with two talents that change it (so Shape has more than one option), an augment on that same
+# technique, and a second kind of area with its own shape -- three independent stored choices in one draft.
+TALENTS = ['DARK_BASE_DARKNESS', 'TAL_DARK_NUMBING_DARKNESS', 'tianxia.talent.dark.pure_darkness_pitch_black', 'TAL_DARK_THICK_DARKNESS',
+           'TAL_DARK_PERSISTENT_DARKNESS', 'FLOWERS_BASE_FRAGRANCE', 'TAL_FLOWERS_LINGERING_FRAGRANCE']
+NUMBING = 'Shape Darkness: Numbing Darkness'
+PERSISTENT = 'Augment Darkness: Persistent Darkness'
+FRAGRANT = 'Shape Fragrance: Fragrant Veil'
+
+
+def reload(root, mid):
+    """Read the committed match back from disk in a fresh service, and prove the journal replays."""
+    from combat.gate5_service import CombatService
+    loaded = CombatService(ROOT, root)._load_session(mid)
+    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    return loaded.engine
+
+
+def _manifest(menu: dict) -> dict:
+    return menu.get('composition') or {}
+
+
+def _pick(menu: dict, label: str) -> dict:
+    """One manifest entry by the label the fight button shows."""
+    return next(spec for spec in _manifest(menu).values() if spec['label'] == label)
 
 
 @pytest.fixture
 def draft_fight(tmp_path, monkeypatch):
     monkeypatch.setenv('CF_EMBED_MENU', '0')
-    combat, table, mid = scene(tmp_path, ['TAL_FLOWERS_CULTIVATE_BLOSSOM', blossom.SEED, blossom.GARDEN, blossom.THORN])
-    state = table.state(mid)
-    menu = state['menu']
-    specs = menu['composition']
-    sources = [next(row['source'] for row in specs.values() if row['source'].endswith(suffix))
-               for suffix in ('blossom.seed.poison', 'blossom.pick.seed', 'blossom.garden.off')]
-    action = next(row['source_definition_id'] for row in menu['actions']
-                  if row['source_definition_id'].endswith('blossom.cultivate_bloom'))
-    payload = dict(actor_id=ME, decision_id=menu['decision_id'], state_version=menu['state_version'],
-                   sources=sources, source_definition_id=action, request_id='three-choices')
+    combat, table, mid = fight(tmp_path, TALENTS, cl=5, seed='OPTCOMP')
+    turn(combat, table, mid)
+    menu = table.state(mid)['menu']
+    shape, augment, fragrance = _pick(menu, NUMBING), _pick(menu, PERSISTENT), _pick(menu, FRAGRANT)
+    sources = [shape['source'], augment['source'], fragrance['source']]
+    payload = dict(actor_id=LEFT, decision_id=menu['decision_id'], state_version=menu['state_version'],
+                   sources=sources, source_definition_id=shape['family'], request_id='three-choices')
     return combat, table, mid, payload
+
+
+def _conditions(engine, condition_id):
+    return [c.data for c in engine.state.actors[LEFT].conditions.values() if c.condition_id == condition_id]
 
 
 def test_three_choices_preview_is_read_only_and_scoped_then_commit_reloads(draft_fight, tmp_path, monkeypatch):
@@ -54,15 +89,20 @@ def test_three_choices_preview_is_read_only_and_scoped_then_commit_reloads(draft
     assert all(o['destination'] is not None for o in options)
     assert not any(g.get('placement_picker') for g in result['menu']['actions'])
     assert {o['candidate_id'] for o in options} == {c.candidate_id for c in native}
-    # A willing self target removes attack-roll variance from the persistence check.
-    chosen = next(o for o in options if o['target_ids'] == [ME]
-                  or (o.get('destination') or {}).get('x') == 3 and (o.get('destination') or {}).get('y') == 6)
+    chosen = next(o for o in options if o['destination'] is not None)
     reply = table.commit_composition(mid, payload, chosen['candidate_id'], 0)
     assert reply['status'] == 'COMMITTED'
     engine = reload(tmp_path, mid)
-    config = next(c.data for c in engine.state.actors[ME].conditions.values() if c.condition_id == blossom.SETUP)
-    assert (config['seed'], config['bloom'], config['garden']) == ('poison', 'seed', 'off')
-    assert any(placed.data(zone).get('state') == 'seed' for zone in placed.of(engine, 'blossom', owner_id=ME))
+    # All three stored choices landed, each on its own key: the shaped talents of the Darkness, its augment, and the
+    # second kind of area's own shape.
+    shapes = {row['zone']: row['talents'] for row in _conditions(engine, zones.SHAPING)}
+    assert shapes == {'DARK_BASE_DARKNESS': ['TAL_DARK_NUMBING_DARKNESS'],
+                      'FLOWERS_BASE_FRAGRANCE': ['TAL_FLOWERS_FRAGRANT_VEIL']}, shapes
+    assert [row['augments'] for row in _conditions(engine, 'condition:typed.augments')] == [
+        ['TAL_DARK_PERSISTENT_DARKNESS']]
+    zone = next(z for z in zones.typed_zones(engine) if z.owner_id == LEFT)
+    assert zone.trigger_profile['talents'] == ['Numbing Darkness']
+    assert zone.trigger_profile['augments'] == ['Persistent Darkness']
 
 
 def test_invalid_and_stale_drafts_cannot_write(draft_fight):
@@ -80,24 +120,26 @@ def test_invalid_and_stale_drafts_cannot_write(draft_fight):
 
 def test_client_choice_combinations_equal_server_validated_set(draft_fight):
     from combat.canonical import canonical_sha256
-    from combat.ext.setting_choices import COMPOSITION_KIND, validate_batch
+    from combat.settings_service import COMPOSITION_KIND, validate_batch
     from combat.gate2_runtime_models import ActionIntent
     combat, table, mid, payload = draft_fight
     engine = combat._load_session(mid).engine
     menu = table.state(mid)['menu']
+    family = _pick(menu, NUMBING)['family']
     groups = {}
-    for cid, spec in menu['composition'].items():
-        if spec['key'][0] == 'blossom' and spec['key'][1] in {'seed', 'bloom', 'garden'}:
+    for cid, spec in _manifest(menu).items():
+        # A clear row is not an independent choice: it retires the family's toggles instead of setting one.
+        if spec['mode'] != 'clear' and spec['family'] == family:
             groups.setdefault(tuple(spec['key']), []).append(cid)
-    assert len(groups) == 3
+    assert len(groups) == 2, groups
     combinations = list(product(*groups.values()))
     expected = []
     for ids in combinations:
-        sources = [menu['composition'][cid]['source'] for cid in ids]
-        binding = {'kind':COMPOSITION_KIND, 'sources':sources}
-        intent = ActionIntent(intent_id='test:choices',decision_id='settings:v1',
-            candidate_id=canonical_sha256(binding), actor_id=ME,target_ids=(ME,),state_version=engine.state.state_version)
-        assert len(validate_batch(engine,intent,binding)) == 3
+        sources = [_manifest(menu)[cid]['source'] for cid in ids]
+        binding = {'kind': COMPOSITION_KIND, 'sources': sources}
+        intent = ActionIntent(intent_id='test:choices', decision_id='settings:v1',
+            candidate_id=canonical_sha256(binding), actor_id=LEFT, target_ids=(LEFT,), state_version=engine.state.state_version)
+        assert len(validate_batch(engine, intent, binding)) == len(sources)
         expected.append(sources)
     script = """
       import {OptionDraft} from './static/tabletop/option-composition.js';
@@ -108,30 +150,29 @@ def test_client_choice_combinations_equal_server_validated_set(draft_fight):
         return draft.request('ability','request').sources;
       })));
     """
-    result = subprocess.run(['node','--input-type=module','-e',script],
-        input=json.dumps({'menu':menu,'combinations':combinations}),text=True,capture_output=True)
+    result = subprocess.run(['node', '--input-type=module', '-e', script], cwd=str(ROOT),
+        input=json.dumps({'menu': menu, 'combinations': combinations}), text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == expected
 
 
 def test_composed_setting_batch_is_journaled_once_across_retry_and_reload(draft_fight):
-    from combat.ext.setting_choices import COMPOSITION_KIND
+    from combat.settings_service import COMPOSITION_KIND
     from combat.settings_service import match_batch
     combat, table, mid, payload = draft_fight
-    receipt = match_batch(table, mid, ME, payload['sources'], 'three-setting-choices', kind=COMPOSITION_KIND)
+    receipt = match_batch(table, mid, LEFT, payload['sources'], 'three-setting-choices', kind=COMPOSITION_KIND)
     journal = combat._load_session(mid).store.journal_path.read_bytes()
-    assert match_batch(table, mid, ME, payload['sources'], 'three-setting-choices', kind=COMPOSITION_KIND) == receipt
+    assert match_batch(table, mid, LEFT, payload['sources'], 'three-setting-choices', kind=COMPOSITION_KIND) == receipt
     assert combat._load_session(mid).store.journal_path.read_bytes() == journal
     engine = reload(combat.userdata_root, mid)
-    config = next(c.data for c in engine.state.actors[ME].conditions.values()
-                  if c.condition_id == blossom.SETUP)
-    assert (config['seed'], config['bloom'], config['garden']) == ('poison', 'seed', 'off')
+    assert _conditions(engine, zones.SHAPING)[0]['talents'] == ['TAL_DARK_NUMBING_DARKNESS']
+    assert _conditions(engine, 'condition:typed.augments')[0]['augments'] == ['TAL_DARK_PERSISTENT_DARKNESS']
 
 
 def test_client_composition_and_real_click_handlers():
     result = subprocess.run(['node', '--test', 'tests/option_composition.test.mjs',
         'tests/mobile_option_composition.test.mjs', 'tests/optdraft_sheet_overlay.test.mjs'],
-        text=True, capture_output=True)
+        cwd=str(ROOT), text=True, capture_output=True)
     assert result.returncode == 0, result.stdout + result.stderr
 
 
@@ -139,10 +180,10 @@ def test_http_scoped_preview_and_play_share_table_path(draft_fight, tmp_path, mo
     import httpx
     from app.api import create_app
     from app.core import Settings
-    from tests.h1_support import ROOT
+    from tests.h1_support import ROOT as APP_ROOT
     from tests.async_support import run_asgi
     _combat, _table, mid, payload = draft_fight
-    app = create_app(Settings.from_env(ROOT, tmp_path))
+    app = create_app(Settings.from_env(APP_ROOT, tmp_path))
     app.state.agent_seats.background = False
     table = app.state.agent_seats.table
     def no_state(*args, **kwargs):
@@ -152,7 +193,7 @@ def test_http_scoped_preview_and_play_share_table_path(draft_fight, tmp_path, mo
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://127.0.0.1:8000') as client:
             token = (await client.get('/api/session')).json()['token']
             reply = await client.post(f'/api/tabletop/matches/{mid}/composition/preview',
-                headers={'x-foundry-token':token},json=payload)
+                headers={'x-foundry-token': token}, json=payload)
             assert reply.status_code == 200, reply.text
             assert reply.json()['menu']['actions']
             assert b'play.js' in (await client.get('/play')).content
@@ -179,14 +220,12 @@ def test_browser_option_clicks():
         page.locator('#ttViewerApply').click()
         page.locator('#ttActionBar .tt-btn').first.wait_for()
         page.evaluate('window.optionRequests = []; const original = window.fetch; window.fetch = (...args) => { window.optionRequests.push(String(args[0])); return original(...args); };')
-        for suffix in ['blossom.seed.poison', 'blossom.pick.seed', 'blossom.seed.piercing']:
-            page.evaluate('suffix => { const {app, runButton} = window.tabletop; const spec = Object.values(app.menu.composition).find(x => x.source.endsWith(suffix)); return runButton({label: spec.label, combat:{source_definition_id:spec.source}}, app.menu.actor_id); }', suffix)
+        for label in (NUMBING, PERSISTENT):
+            page.evaluate('label => { const {app, runButton} = window.tabletop; const spec = Object.values(app.menu.composition).find(x => x.label === label); return runButton({label: spec.label, combat:{source_definition_id:spec.source}}, app.menu.actor_id); }', label)
         assert page.evaluate('window.optionRequests') == []
         selected = page.evaluate('window.tabletop.app.optionDraft?.request("unused", "test").sources')
-        assert selected is not None, 'Choose My fighters in the scratch browser view before testing'
-        assert any(s.endswith('blossom.pick.seed') for s in selected)
-        assert any(s.endswith('blossom.seed.piercing') for s in selected)
-        assert not any(s.endswith('blossom.seed.poison') for s in selected)
+        assert selected, 'Choose My fighters in the scratch browser view before testing'
+        assert len(selected) == 2, selected
         browser.close()
 
 
@@ -199,13 +238,45 @@ def test_optdraft_overlay_test_wired_into_runner():
 
 def test_option_composition_browser_modules_are_cache_busted():
     """Finding: option-composition.js import and changed HTML script tags lack version bumps."""
-    root = Path(__file__).resolve().parent.parent
-    tabletop_js = (root / 'static/tabletop/tabletop.js').read_text()
+    tabletop_js = (ROOT / 'static/tabletop/tabletop.js').read_text()
     assert 'option-composition.js?v=' in tabletop_js, \
         'tabletop.js imports option-composition.js without a ?v= cache-bust tag'
-    tabletop_html = (root / 'static/tabletop/tabletop.html').read_text()
+    tabletop_html = (ROOT / 'static/tabletop/tabletop.html').read_text()
     assert re.search(r'<script[^>]*src="/static/tabletop/tabletop\.js\?v=[^"]+"', tabletop_html), \
         'tabletop.html does not load /static/tabletop/tabletop.js with a non-empty ?v= cache-bust tag'
-    sheet_html = (root / 'static/tabletop/sheet.html').read_text()
+    sheet_html = (ROOT / 'static/tabletop/sheet.html').read_text()
     assert re.search(r'<script[^>]*src="/static/tabletop/sheet\.js\?v=[^"]+"', sheet_html), \
         'sheet.html does not load /static/tabletop/sheet.js with a non-empty ?v= cache-bust tag'
+
+
+# Moved from tests/test_option_compiler_rules_seam.py (SDMERGE23): MUTUALKO1F13 finding 2 --
+# the compiler used to classify an area talent by the "### Numbing Darkness - Darkness"
+# heading in its own private copy of rules_text.json. On the public export the printed prose
+# is scrambled, so the heading vanished and the legal "Shape Darkness: Numbing Darkness"
+# option silently disappeared. The compiler now reads the live printed-rules file and takes
+# the family from the typed record's catalog tags, so a redacted heading still offers the
+# option. Uses only synthetic rules prose and the public real-sheet fixture, so it runs on
+# the scrambled public copy where the bug appeared.
+def test_shape_option_survives_a_synthetic_printed_rules_file(tmp_path, monkeypatch):
+    # The export also scrambles typed description prose, which used to be the
+    # only evidence that a lasting area is a zone. Keep the typed area and
+    # duration and remove the prose, exactly as the public copy does.
+    monkeypatch.setattr(factory_compiler, "_texts", lambda mechanic, **kwargs: "")
+    rules = {
+        # The public export replaces the printed heading with this marker. The typed
+        # record's tags still say the talent belongs to Darkness, and its typed
+        # area and duration still make it a zone, so the option stands.
+        "TAL_DARK_NUMBING_DARKNESS": "[text redacted: public export]",
+        "printed_option:Numbing Darkness": (
+            "###### Numbing Darkness\nApply Numbing Darkness to the selected area."),
+    }
+    path = tmp_path / "synthetic-rules.json"
+    path.write_text(json.dumps(rules))
+    monkeypatch.setattr(status_text, "RULES_TEXT_PATH", path)
+    option_text._names.cache_clear()
+    try:
+        compiled = compile_character(sheet(), actor_id=OWNER)
+        labels = [button["label"] for button in auto_buttons(compiled, {"cultivation_level": 10})]
+        assert "Shape Darkness: Numbing Darkness" in labels
+    finally:
+        option_text._names.cache_clear()

@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError, canonical_json
-from non_sphere_authority.method_mechanics import METHOD_MECHANICS_SCHEMA
+from non_aspect_authority.method_mechanics import METHOD_MECHANICS_SCHEMA
 
 
 def validate_initial_method_mechanics(
@@ -31,10 +31,10 @@ def validate_initial_method_mechanics(
         invalid("unsupported_authority")
     # Derive the installed version independently; a self-consistent rehash of
     # supplied modifiers cannot become mechanical authority.
-    from non_sphere_authority.service import project_locked_method_catalog_records_from_authority
+    from non_aspect_authority.service import project_locked_method_catalog_records_from_authority
 
     expected = next((row for row in project_locked_method_catalog_records_from_authority(
-        root_dir / "non_sphere_authority/authority", project_root=root_dir, mechanical=True,
+        root_dir / "non_aspect_authority/authority", project_root=root_dir, mechanical=True,
     ) if row["record_id"] == record.get("record_id")), None)
     if expected is None or canonical_json(record) != canonical_json(expected):
         invalid("source_record_mismatch")

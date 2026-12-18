@@ -1,0 +1,62 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.the_hidden_eye.court_of_the_hidden_eye_martial_domain": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.court_of_the_hidden_eye_martial_domain",
+   "kind": "talent",
+   "name": "Court of the Hidden Eye",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 122,
+    "end_line": 128,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "8fc686bcac03fe3aa0c102727ff983477707e2f42ae881a4c8db59d732bfb7c1"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": "once_per_short_rest",
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "attack_mode_removal": {
+      "remove": [
+       "ADVANTAGE:flanking"
+      ],
+      "who": "hostile",
+      "against": "ally"
+     }
+    },
+    {
+     "type": "eye_domain"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "8fc686bcac03fe3aa0c102727ff983477707e2f42ae881a4c8db59d732bfb7c1"
+  }
+ }
+}

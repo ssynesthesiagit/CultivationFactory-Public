@@ -22,7 +22,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Armor_Authority_R1.json"
-AUTHORITY_SHA256 = "e15163327f4ac6ef6dda0507aa71c8abaaa6d2f505c0f4ee249efaa079b328c8"
+AUTHORITY_SHA256 = "a909a0a6ee5ba9675734a1711927d8bb9be30b7e32237df6a5cc67d739acc641"
 # Share of what the weapon leaves that the armour may take.
 ARMOR_BUDGET_SHARE = 0.6
 CATEGORY_ORDER = ("light", "medium", "heavy")
@@ -118,7 +118,7 @@ def material_options(grade: str, chassis_id: str) -> list[dict[str, Any]]:
 
 
 def _opposed(material: Mapping[str, Any], enhancement: Mapping[str, Any]) -> bool:
-    words = " ".join([enhancement["name"], enhancement.get("family", ""), *enhancement.get("sphere_influences", [])])
+    words = " ".join([enhancement["name"], enhancement.get("family", ""), *enhancement.get("aspect_influences", [])])
     return any(re.search(rf"\b{re.escape(keyword)}\b", words, re.I) for keyword in material.get("opposed_keywords", []))
 
 

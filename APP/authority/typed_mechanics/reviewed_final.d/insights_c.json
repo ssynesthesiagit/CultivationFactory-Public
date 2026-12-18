@@ -1,0 +1,259 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.mountain-core-stability": {
+   "text_sha256": "0374fc633c8ce2f3789035665404336bd8f5ad3f743f78e316a89fefcccda680",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.storm-eye-meditation": {
+   "text_sha256": "0391386b063d0f0d17577a2121b54d51c222d6a1c9170b51847a1e950380510a",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2576"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.solar-heart": {
+   "text_sha256": "356adcc53b126c8037071e8fbaeeddc1ace79873bfaaf2471ec6cabc4cbc04f6",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.reeling-immortal-adept": {
+   "text_sha256": "0827424fe7102620b88b0f3f0341477435a403c8694676360b77f41206557028",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.unyielding-grip": {
+   "text_sha256": "7f0760b04e9e6d3f484b9c13a3ef660d2b12d74a36d45ecaa60c9b30be642f98",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.wrestling-body-adept": {
+   "text_sha256": "09bb8bd50cc4275ea9d639884ff5350f455d9be1f11a5d057bb0d258a3895d61",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.quarantine-adept": {
+   "text_sha256": "517faaf099e37e56463779979da02ed5af6ab06a845cc343374b3cce7b3008df",
+   "effects": [],
+   "options": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Raise the Quarantine Veil"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "cost": [],
+    "add_area_ft": 5
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  },
+  "insight.plague-physician": {
+   "text_sha256": "499ddf25da9b44bcf2359a29b2a082674fc17e759fa524f111585239c08fc3bd",
+   "effects": [],
+   "options": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Purging Breath"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "cost": [],
+    "add_range_ft": 25,
+    "options": [
+     {
+      "label": "Action at 30 feet",
+      "modifier": {
+       "economy": "action"
+      },
+      "effects": []
+     },
+     {
+      "label": "Bonus Action at 30 feet",
+      "modifier": {
+       "economy": "bonus_action"
+      },
+      "effects": []
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_partial_clause"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "weapon_delivery": null
+  }
+ }
+}

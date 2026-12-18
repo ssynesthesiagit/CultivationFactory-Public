@@ -1,0 +1,245 @@
+{
+ "mechanics": {
+  "tianxia.talent.pressure_points.breath_catching_point": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "concentration",
+      "next": true,
+      "preview": {
+       "kind": "save",
+       "group": "the next constitution saving throw to maintain concentration"
+      },
+      "inside": {
+       "saves": [
+        "CON"
+       ]
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "on": "the next Constitution saving throw to maintain Concentration",
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "concentration",
+       "next": true,
+       "preview": {
+        "kind": "save",
+        "group": "its next Constitution save"
+       },
+       "inside": {
+        "saves": [
+         "CON"
+        ]
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:48",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "You apply a Pressure Point through Touch the Point",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "0683cec59979ceebde82dfcb1f95ab29f31f3b63a10cf1d66566363295069cad"
+  },
+  "tianxia.talent.pressure_points.counterpoints_diagnostics#patient_hand": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Medicine",
+       "Sleight of Hand"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "the next wisdom (medicine), dexterity (sleight of hand), or cultivation check you make to read or touch that creature's pressure points"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the next Wisdom (Medicine), Dexterity (Sleight of Hand), or Cultivation Check you make to read or touch that creature's pressure points",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:64",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you take the Dodge, Search, or Study action and can perceive a hostile creature within 30 feet",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "c56228a3291ac16d8b1dfb7f5b771828a8832e3782977aeead1700a66c3c62a0"
+  },
+  "PRESSURE_POINTS_BASE_NUMBING_POINT": {
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Pressure Point",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_removed"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:39",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "options": [
+     {
+      "label": "Numb Arm",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "the next weapon/unarmed attack",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
+        "origin": "model_options"
+       }
+      ]
+     },
+     {
+      "label": "Numb Leg",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
+        "origin": "model_options"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "Opportunity Attacks",
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
+        "origin": "model_options"
+       }
+      ]
+     },
+     {
+      "label": "Numb Breath",
+      "effects": []
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Touch the Point",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "36af6c127228ecfe6a75ba5d39078ebb6d3461ac5a942852ef8443649e33b415"
+  }
+ }
+}

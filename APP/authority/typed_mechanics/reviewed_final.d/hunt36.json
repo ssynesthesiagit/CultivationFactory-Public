@@ -1,0 +1,321 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike": {
+   "text_sha256": "c45ac0b9022e809fb47fcb518a651425605c8134a1c16b6645220bbb8427aba4",
+   "modifier": {
+    "cost": [
+     [
+      {
+       "amount": 2,
+       "amount_formula": null,
+       "resource": "cp"
+      }
+     ],
+     [
+      {
+       "amount": 2,
+       "amount_formula": null,
+       "resource": "stamina"
+      }
+     ]
+    ],
+    "effects": [],
+    "extra_cp": 2,
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "options": [
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          5,
+          10,
+          2,
+          6
+         ],
+         [
+          11,
+          16,
+          3,
+          6
+         ],
+         [
+          17,
+          20,
+          4,
+          6
+         ]
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "type": "reaction_denied"
+         }
+        ],
+        "on_success": [
+         {
+          "applies_to": "target",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "type": "deny_temp_hp"
+         }
+        ],
+        "type": "save"
+       }
+      ],
+      "label": "No Reactions"
+     },
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          5,
+          10,
+          2,
+          6
+         ],
+         [
+          11,
+          16,
+          3,
+          6
+         ],
+         [
+          17,
+          20,
+          4,
+          6
+         ]
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "flat": -10,
+          "type": "speed"
+         }
+        ],
+        "on_success": [
+         {
+          "applies_to": "target",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "type": "deny_temp_hp"
+         }
+        ],
+        "type": "save"
+       }
+      ],
+      "label": "Speed -10"
+     },
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          5,
+          10,
+          2,
+          6
+         ],
+         [
+          11,
+          16,
+          3,
+          6
+         ],
+         [
+          17,
+          20,
+          4,
+          6
+         ]
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "condition": "hollowed",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "type": "condition"
+         }
+        ],
+        "on_success": [
+         {
+          "applies_to": "target",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "type": "deny_temp_hp"
+         }
+        ],
+        "type": "save"
+       }
+      ],
+      "label": "Hollowed"
+     },
+     {
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          5,
+          10,
+          2,
+          6
+         ],
+         [
+          11,
+          16,
+          3,
+          6
+         ],
+         [
+          17,
+          20,
+          4,
+          6
+         ]
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       {
+        "ability": "con",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "fields": [
+           "damage_resistance"
+          ],
+          "type": "void_suppress_benefit",
+          "until": "owner_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "applies_to": "target",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
+          "type": "deny_temp_hp"
+         }
+        ],
+        "type": "save"
+       }
+      ],
+      "label": "Suppress Resistance"
+     }
+    ],
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "reviewed",
+    "targets": [
+     "Void Needle",
+     "Unarmed Strike",
+     "Melee weapon attack"
+    ],
+    "when": "hit"
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You hit a creature with Void Needle, an unarmed strike, or a melee weapon attack"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

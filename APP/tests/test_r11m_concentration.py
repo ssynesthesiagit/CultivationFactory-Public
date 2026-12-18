@@ -6,7 +6,7 @@ from combat import concentration, factory_compiler
 from tests.h1_support import FOE as H1_FOE
 from combat.gate5_service import CombatService
 from tests.test_auto_docket import ROOT
-from tests.test_multi_concentration import _engine
+from tests.multi_concentration_support import _engine
 
 
 def test_builtin_sample_fight_keeps_one_slot():

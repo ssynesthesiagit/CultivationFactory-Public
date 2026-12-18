@@ -1,0 +1,91 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan": {
+   "text_sha256": "f1bc824322d7baa031366f4f0699d4de3e428d1050cbe4cecd4a20401941f03d",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "piercing"
+       ]
+      },
+      {
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "the next weapon attack roll",
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
+    },
+    {
+     "type": "metal_fan_scrap",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:61"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "92b2c4b5a9172901342a979d118cfc7594368444a4ad7b077bae0e3c7ea0252e": "hostile"
+     }
+    },
+    "shape": "cone",
+    "size_ft": 15
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

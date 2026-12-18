@@ -1,5 +1,4 @@
-// New placeable object art catalog (owner 2026-10-08: "add more assets ... give them hp ac etc ... have it work on
-// building lots of various assets that make sense"). Same hand as object-art.js: top-down, one 64x64 square, lit
+// New placeable object art catalog. Same hand as object-art.js: top-down, one 64x64 square, lit
 // from the north-west, each prop standing on a soft blurred contact shadow that falls south-east (a tall prop's
 // falls further); no frame round the square; rotation and shadow wrapping are object-art.js's job (objectArt()),
 // not this file's -- every case here only returns {sil, defs, body, tall?}, exactly like object-art.js's own prop().

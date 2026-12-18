@@ -1,0 +1,269 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal": {
+   "text_sha256": "8622e5aa6ad3c0b0900720ae304cdf84002d9be7c8efb20df1b9e90224a7492b",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "silenced",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57"
+      },
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "concentration saving throws"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "Concentration saving throws",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You close a Seal through Touch the Point"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of the target's next turn"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#locked_breath_method": {
+   "text_sha256": "ff2417051869a48b608da5f3c5a36a949bd0341f7df762f82e6df3378a59af83",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "silenced",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
+      },
+      {
+       "type": "concentration_save",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
+      }
+     ],
+     "on_success": [
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": true,
+        "preview": {
+         "kind": "save",
+         "group": "its next concentration saving throw"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "its next Concentration saving throw",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": "Touch the Point",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You close a Seal through Touch the Point"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of the target's next turn"
+   }
+  },
+  "tianxia.talent.pressure_points.speech_knot_point": {
+   "text_sha256": "b51c68f182cdfaee2ba148fc427505a717bcae8419b7edbbd96ec16204bbbd72",
+   "effects": [
+    {
+     "type": "speech_knot",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:51"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You apply a Pressure Point through Touch the Point"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_start_of_next_turn"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.pressure_points.the_point_between_heartbeats": {
+   "text_sha256": "7f925a92381ccda09ec1fc8e384b05b61808be0feeb10f93006896fead5cca1d",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "con",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "incapacitated",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "silenced",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "type": "lose_concentration",
+       "applies_to": "target"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "the next attack roll made against it",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "type": "pp_heartbeat_opening",
+       "applies_to": "target",
+       "damage": true,
+       "duration": "until_end_of_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "concentration saving throws"
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "Concentration saving throws",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "the next attack roll made against it",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     },
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

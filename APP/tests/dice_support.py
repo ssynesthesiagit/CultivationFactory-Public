@@ -3,7 +3,8 @@
 A fight rolls through the engine's own seeded authority; forcing one natural result (optionally only for one actor or
 one reason) keeps the fight real while making the decided roll deterministic. Nothing here reads repository history.
 
-Users: tests/test_riders_c15.py, tests/test_auto4_methods.py.
+Users in APP: tests/test_lock8_radiance.py. (tests/test_riders_c15.py and tests/test_auto4_methods.py
+moved to reference/addons/tests under STRIPALL; their reference copies still import force_d20 from here.)
 """
 
 

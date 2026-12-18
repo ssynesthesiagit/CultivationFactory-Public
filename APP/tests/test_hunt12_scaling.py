@@ -31,7 +31,7 @@ def test_scaling_changes_only_count_and_sides(bonus):
 
 @pytest.mark.parametrize("cl,count", [(1, 1), (5, 2), (17, 4)])
 @pytest.mark.parametrize("key_mod", [-1, 4])
-def test_reviewed_needle_flick_keeps_its_sphere_bonus(cl, count, key_mod):
+def test_reviewed_needle_flick_keeps_its_aspect_bonus(cl, count, key_mod):
     from tests.h1_support import mechanics
     effect = mechanics()["TAL_METAL_NEEDLE_FLICK"]["effects"][0]["on_hit"][0]
     ctx = Context(None, None, None, None, {"numbers": {"cl": cl, "key_mod": key_mod}}, [])

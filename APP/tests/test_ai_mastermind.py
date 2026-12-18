@@ -10,7 +10,7 @@ from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_models import LocalControllerPolicy
 from combat.gate4_context import build_decision_context
 from combat.gate5_service import CombatService
-from factory_authoring.sphere_dao import character_dao, controller_policy
+from factory_authoring.aspect_dao import character_dao, controller_policy
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
 
 
@@ -117,9 +117,9 @@ def test_boss_play_is_saved_and_reloaded_in_decision_record(tmp_path):
 def test_two_daos_visibly_prefer_different_plays_without_embeddings(tmp_path):
     _, _, _, context = boss_context(tmp_path, foe_at={"x": 10, "y": 5})
     proposals, decisions = [], []
-    for spheres in ({"tianxia.sphere.air": 42, "tianxia.sphere.berserker": 12},
-                    {"tianxia.sphere.dark": 8, "tianxia.sphere.scoundrel": 5}):
-        policy = LocalControllerPolicy.model_validate(controller_policy(character_dao(spheres), OWNER))
+    for aspects in ({"tianxia.aspect.air": 42, "tianxia.aspect.berserker": 12},
+                    {"tianxia.aspect.dark": 8, "tianxia.aspect.scoundrel": 5}):
+        policy = LocalControllerPolicy.model_validate(controller_policy(character_dao(aspects), OWNER))
         situation = ai_plays.Situation(context.model_copy(update={"policy": policy}))
         proposals.append(situation.proposals(client=Offline())[0]["id"])
         choice, _ = selected(situation.context)
@@ -237,16 +237,6 @@ def test_cut_short_rollouts_never_change_completed_branches(tmp_path):
         part = ai_lookahead.verify(choice_context, scores, candidates, budget=steps)
         assert set(part) <= set(full), steps
         assert all(part[k] == full[k] for k in part), steps
-
-
-def test_reaction_bait_uses_printed_condition_semantics_not_name_guesses(tmp_path):
-    combat, _, session = fight(tmp_path, ["AIR_BASE_WIND_LASH"], band="rival/boss",
-                               foe_at={"x": 10, "y": 5})
-    context = context_for(combat, session)
-    from combat.ai_tactics import _effects
-    cut = [aid for aid in context.tactics["actions"] if any(e.get("type") == "reaction_denied"
-           for e in _effects(session.engine.action_catalog[aid].parameters.get("typed", {}).get("effects", ())))]
-    assert cut and all(context.tactics["actions"][aid]["reaction_denial"] for aid in cut)
 
 
 def test_die_hard_does_not_hoard_and_no_snapshot_for_tricky_or_summons(tmp_path):

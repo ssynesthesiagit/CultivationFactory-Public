@@ -53,7 +53,7 @@ _HEADER_KEYS = {
 # "Available At" (a Foundation stage gate) and "Attack or Save" (a Foundation category
 # note) are Foundation-catalog-only fields (owner 2026-09-25): recognized so they don't
 # end the header early, but not stored -- stage lives in the Foundation feature record
-# (non_sphere_authority/foundation_features.py), and delivery is inferred from the
+# (non_aspect_authority/foundation_features.py), and delivery is inferred from the
 # effect text like every other source.
 #
 # Bookkeeping and label lines the catalogs print among the real fields (hunt 3, 2026-09-29: Ember Talisman's "Range: 60
@@ -100,14 +100,108 @@ def _formula(text: str | None) -> str | None:
     return f"text:{lowered}"
 
 
-def _types(text: str) -> tuple[list[str], bool]:
-    found = [kind for kind in DAMAGE_TYPES if re.search(rf"\b{kind}\b", text, re.I)]
-    return found, bool(re.search(r"\bor\b", text)) and len(found) > 1
+def _types(text: str) -> list[str]:
+    """The damage types a printed line names, in the canonical order.  A printed "or" needs no flag of its own:
+    two listed types ARE the choice, and the damage block reads them with choose_damage_type."""
+    return [kind for kind in DAMAGE_TYPES if re.search(rf"\b{kind}\b", text, re.I)]
 
 
 # ------------------------------------------------------------------ header
-def parse_header(lines: list[str]) -> tuple[dict[str, str], list[str]]:
+# The Bible prints a subpath feature's use header as a bold block under its own
+# subheading ("**Bonus Action**" / "**Ritual Time:** 10 minutes" then Range/Cost
+# lines), a talent's as a title parenthetical ("*(Bonus Action, Conc 1 min, 3 CP)*"),
+# a pipe line ("**Prerequisite:** CL 10+ | **Action** | **Duration:** ... | **Cost:** 7 CP"),
+# or a bold semicolon line ("**Action; Range 60 feet; Duration 1 minute; Cost 4 Qi.**").
+# None of those forms is a compendium "Action Type:" line, so parse_header reads them
+# into a side dict and fills only fields the printed header above did not already give:
+# the first printed Bible header block wins, exactly as the first header field wins.
+_ECONOMY_PHRASE = re.compile(r"(Bonus Action|Free Action|No Action|Magic Action|Action|Reaction)", re.I)
+_BIBLE_TIME = re.compile(r"^(ritual time|setup time|procedure time)\s*:\s*(.*)$", re.I)
+_TITLE_PARENTHETICAL = re.compile(r"^-\s*\*\*[^*]+?\*+\s*\(([^()]*)\)")
+
+
+def _bible_duration(amount: str, unit: str) -> str:
+    unit = {"min": "minute", "mins": "minute", "minute": "minute", "minutes": "minute",
+            "round": "round", "rounds": "round", "hour": "hour", "hours": "hour",
+            "day": "day", "days": "day"}[unit.lower()]
+    return f"{amount} {unit}{'s' if int(amount) != 1 else ''}"
+
+
+def _parenthetical_fields(paren: str) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    economy = _ECONOMY_PHRASE.search(paren)
+    if economy:
+        fields["action_type"] = economy.group(1)
+    cost = re.search(r"(\d+)\s+(CP|Qi|Stamina|Resonance)\b", paren)
+    if cost:
+        fields["cost"] = f"{cost.group(1)} {cost.group(2)}"
+    elif re.search(r"\bexpend\s+(?:Martial\s+)?Focus\b", paren, re.I):
+        fields["cost"] = "Expend Martial Focus"
+    conc = re.search(r"\bConc\.?\s+(\d+)\s*(minutes?|mins?|rounds?|hours?|days?)\b", paren, re.I)
+    if conc:
+        fields["duration"] = _bible_duration(conc.group(1), conc.group(2))
+        fields["concentration"] = "Required"
+    else:
+        bare = re.search(r"\b(\d+)\s*(minutes?|mins?|rounds?|hours?|days?)\b", paren, re.I)
+        if bare:
+            fields["duration"] = _bible_duration(bare.group(1), bare.group(2))
+        if re.search(r"\bno\s+Conc\b", paren, re.I):
+            fields["concentration"] = "not required"
+        elif re.search(r"\bConc\b", paren):
+            fields["concentration"] = "Required"
+    return fields
+
+
+def _bible_line_fields(raw: str, line: str, prose_economy: bool = False) -> dict[str, str]:
+    """Fields one Bible-printed header form on this line states (economy, cost, duration, ...)."""
+    fields: dict[str, str] = {}
+    title = _TITLE_PARENTHETICAL.match(raw.strip())
+    if title:
+        fields.update(_parenthetical_fields(title.group(1)))
+    if "|" in line:
+        for segment in line.split("|"):
+            segment = segment.strip()
+            if _norm(segment).lower() in ECONOMY:
+                fields.setdefault("action_type", segment)
+                continue
+            seg = re.match(r"^([A-Za-z][A-Za-z ]{1,30}):\s*(.*)$", segment)
+            if seg:
+                seg_key = seg.group(1).strip().lower()
+                if seg_key == "concentration":
+                    fields.setdefault("concentration", seg.group(2).strip())
+                elif seg_key in _HEADER_KEYS:
+                    fields.setdefault(_HEADER_KEYS[seg_key], seg.group(2).strip())
+    bold = re.match(r"^\*\*(.+?)\*\*", raw.strip())
+    if bold:
+        segments = bold.group(1).split(";")
+        economy = _ECONOMY_PHRASE.match(segments[0].strip())
+        if economy and (len(segments) > 1 or segments[0].strip().lower().rstrip(".") in ECONOMY):
+            fields.setdefault("action_type", economy.group(1))
+            for segment in segments[1:]:
+                segment = segment.strip().rstrip(".")
+                seg = re.match(r"^(Range|Area|Duration|Cost|Target)\s+(.+)$", segment, re.I)
+                colon = re.match(r"^([A-Za-z][A-Za-z ]{1,30}):\s*(.*)$", segment)
+                if seg:
+                    fields.setdefault(seg.group(1).lower(), seg.group(2).strip())
+                elif colon and colon.group(1).strip().lower() in _HEADER_KEYS:
+                    fields.setdefault(_HEADER_KEYS[colon.group(1).strip().lower()], colon.group(2).strip())
+                elif segment.lower() == "concentration":
+                    fields.setdefault("concentration", "Required")
+    # Path and subpath features print the use as prose ("As a Bonus Action, begin one
+    # Foundation Mantra"); in a talent such a sentence is a sub-use of a passive record,
+    # so type_mechanic enables this form only for features (prose_economy).
+    if prose_economy:
+        prose = re.match(r"^As (?:a|an|your) (Bonus Action|Action|Reaction)\b", line, re.I) or \
+            re.search(r",\s*or as (?:a|an) (Bonus Action|Action|Reaction)\b", line, re.I)
+        if prose:
+            fields.setdefault("action_type", prose.group(1))
+    return fields
+
+
+def parse_header(lines: list[str], prose_economy: bool = False) -> tuple[dict[str, str], list[str]]:
     header: dict[str, str] = {}
+    bible: dict[str, str] = {}  # fields the Bible header forms state; printed header fields above win at the merge
+    bible_block = False  # inside the first Bible header block: its Range/Cost/... lines are header lines however far down they print
     body: list[str] = []
     in_header = True
     prose = 0  # body lines that are not header fields; a header field may follow an intro by only a few of them
@@ -115,6 +209,21 @@ def parse_header(lines: list[str]) -> tuple[dict[str, str], list[str]]:
         # Path chapters print headers in bold markdown ("**Cost:** 1 Qi", "**Reaction**").
         line = raw.strip().replace("**", "").strip()
         if not line or line.startswith("#") or line == "---":
+            continue
+        had_bible_economy = "action_type" in bible
+        for key, value in _bible_line_fields(raw.strip(), line, prose_economy).items():
+            bible.setdefault(key, value)
+        bare_economy = _norm(line).lower().rstrip(".") in ECONOMY
+        time_line = _BIBLE_TIME.match(line)
+        if not had_bible_economy and time_line and "action_type" not in bible:
+            bible["action_type"] = "Ritual Procedure" if time_line.group(1).lower() == "ritual time" else "Special"
+        opens_bible_block = not had_bible_economy and "action_type" in bible and (bare_economy or time_line)
+        if opens_bible_block:
+            # The first Bible bare-economy / time line opens its header block; later ones stay body text.
+            # The block's fields are header fields (first wins), so a later sub-use's printed
+            # Cost line cannot take the header place the first block already filled.
+            header.setdefault("action_type", bible["action_type"])
+            bible_block = True
             continue
         if in_header and "action_type" not in header and _norm(line).lower() in ECONOMY:
             header["action_type"] = line
@@ -125,6 +234,12 @@ def parse_header(lines: list[str]) -> tuple[dict[str, str], list[str]]:
         # consume compound stat blocks or additional rules beginning "Time:".
         if key == "time" and not re.fullmatch(r"\d+\s+(?:minutes?|hours?|days?)\.?", match.group(2).strip(), re.I):
             key = None
+        if bible_block and match and (key in _HEADER_KEYS or key in _IGNORED_HEADERS):
+            if key == "concentration":
+                header.setdefault("concentration", match.group(2).strip())
+            if key in _HEADER_KEYS:
+                header.setdefault(_HEADER_KEYS[key], match.group(2).strip())
+            continue
         if in_header and match and (key in _HEADER_KEYS or key in _IGNORED_HEADERS):
             if key == "concentration":
                 header.setdefault("concentration", match.group(2).strip())  # "**Concentration:** Required" in the header block
@@ -146,11 +261,15 @@ def parse_header(lines: list[str]) -> tuple[dict[str, str], list[str]]:
         # A field the header already has (a "Canonical Action Type:" under the "Action Type:", a second "Cost:") stays body
         # text, but is not one of the lines a header may follow an intro by: it does not close the window on a "Range:".
         if not in_header and match and key in _HEADER_KEYS and _HEADER_KEYS[key] in header and prose <= 3:
+            bible_block = False
             body.append(line)
             continue
         in_header = False
+        bible_block = False
         body.append(line)
         prose += 1
+    for key, value in bible.items():
+        header.setdefault(key, value)
     return header, body
 
 
@@ -173,7 +292,7 @@ def _cost(value: str | None) -> list[list[dict[str, Any]]]:
         parts = []
         for part in re.split(r"\s+and\s+", option):
             part = part.strip()
-            if re.match(r"^expend martial focus$", part, re.I):
+            if re.match(r"^expend (?:martial )?focus$", part, re.I):
                 parts.append({"resource": "martial_focus", "amount": 1})
                 continue
             match = re.match(r"^(\d+|PB)\s+(.+)$", part, re.I)
@@ -341,19 +460,76 @@ def dice_for_cl(table: list[list[int]] | None, cl: int | None) -> dict[str, int]
     return {"count": row[2], "sides": row[3]}
 
 
+# A clause governed by a negation states the absence of an effect, never the effect: "weather do not impose
+# Disadvantage on your greatbow attacks" is not a disadvantage, "the target cannot gain Temporary HP" grants no
+# temp HP, "does not fall Prone" inflicts no condition.  The regexes below match keywords wherever they appear on
+# the line, so each match is checked against the clause that governs it (the text back to the last clause break --
+# a period, semicolon, colon or bullet).  PARSENEG1.
+_NEGATION_RE = re.compile(
+    r"\b(?:do not|does not|did not|doesn't|don't|is not|are not|isn't|aren't|cannot|can't|can not|never|no longer|"
+    r"without|not|nor|neither|fails? to|failed to|unable to)\b", re.I)
+_CONDITION_GUARD_RE = re.compile(r"\b(if|while|unless|when|whenever|until|ends?|cannot|can't|immune|against|except)\b", re.I)
+
+
+def _clause_start(line: str, index: int) -> int:
+    """The start of the clause holding ``line[index]``: just after the last clause break before it."""
+    return max(line.rfind(mark, 0, index) for mark in ".•;:") + 1
+
+
+def _negated(line: str, index: int) -> bool:
+    """True when a negation in this clause governs the effect starting at ``index``.
+
+    A negation governs what follows it in its own clause, up to a coordinating break ("and", "but", a comma):
+    "cannot use Reactions and has Disadvantage" still imposes the Disadvantage, and a conditional "if the drinker
+    is not affected, it gains Advantage" is a real grant once its condition is met.  A negation after the effect
+    ("it gains Advantage unless ...") or in an earlier clause governs nothing here.
+    """
+    head = line[_clause_start(line, index):index]
+    hits = [(match.end(), match.group(0).lower()) for match in _NEGATION_RE.finditer(head)]
+    # A conditional clause that ends at a comma ("if ... is not ..., it gains ...") hands its effect to the main
+    # clause: the negation sits in the condition, not over the grant.
+    if re.search(r"\b(?:if|while|when|whenever|unless)\b[^,;:.]*,\s*$", head, re.I):
+        return False
+    for end, word in hits:
+        tail = head[end:]
+        # `without provoking` / `without exceeding` scope governs only the gerund phrase they introduce, and a
+        # `without` before a noun phrase ("a creature without eyes has Advantage ...") governs that noun phrase
+        # only -- the verb that follows it is a real grant (Grit in the Eyes).
+        if word == "without" and not re.match(r"\s*\w+ing\b", tail, re.I):
+            continue
+        if re.match(r"\s*(?:provoking|exceeding)\b", tail, re.I):
+            continue
+        if re.search(r"[,;:]|\b(?:and|but)\b", tail, re.I):
+            continue  # the negation governs only up to the break; a fresh verb follows it ("or" shares the negation: "cannot regain HP or gain Temporary HP")
+        # "not currently affected" / "not suppressed" scope over a participle, not the main verb that follows a comma.
+        return True
+    return False
+
+
 def _line_effects(line: str) -> list[dict[str, Any]]:
-    """Every typed effect a single rules line states, each with its evidence."""
+    """Every typed effect a single rules line states, each with its evidence.
+
+    A match a negation governs is skipped (PARSENEG1): the clause stays a rider for the model-reviewed rows and
+    the GM, and no positive effect is invented from its absence.  The one true negation effect, "cannot take
+    Reactions", is emitted by its own pattern, which is itself a negation.
+    """
     effects: list[dict[str, Any]] = []
     for match in _DAMAGE_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         dice = _dice(match.group(1))
-        types, choice = _types(match.group(2))
+        types = _types(match.group(2))
         if dice and types:
-            effects.append({"type": "damage", "dice": dice, "damage_types": types, "type_choice": choice, "evidence": match.group(0)})
-    if re.search(r"\bnormal weapon damage\b", line, re.I):
+            effects.append({"type": "damage", "dice": dice, "damage_types": types, "evidence": match.group(0)})
+    match = re.search(r"\bnormal weapon damage\b", line, re.I)
+    if match and not _negated(line, match.start()):
         effects.append({"type": "damage", "weapon_damage": True, "evidence": "normal weapon damage"})
-    if _HALF_RE.search(line):
-        effects.append({"type": "half_damage", "evidence": _HALF_RE.search(line).group(0)})
+    match = _HALF_RE.search(line)
+    if match and not _negated(line, match.start()):
+        effects.append({"type": "half_damage", "evidence": match.group(0)})
     for match in _FORCED_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         direction = match.group(2).lower()
         effects.append({"type": "forced_movement", "distance_ft": int(match.group(1)),
                         "direction": "away" if "away" in direction else "toward" if "toward you" in direction
@@ -361,39 +537,57 @@ def _line_effects(line: str) -> list[dict[str, Any]]:
                         "evidence": match.group(0)})
     for match in _CONDITION_RE.finditer(line):
         # "The court ends if you are Incapacitated" names a condition; it does not inflict one.
-        clause = re.split(r"[.;:]", line[:match.start()])[-1]
-        if re.search(r"\b(if|while|unless|when|whenever|until|ends?|cannot|can't|immune|against|except)\b", clause, re.I):
+        clause = line[_clause_start(line, match.start()):match.start()]
+        if _CONDITION_GUARD_RE.search(clause) or _negated(line, match.start()):
             continue
         effects.append({"type": "condition", "condition": match.group(1).lower(), "evidence": match.group(0)})
     if not any(effect["type"] == "condition" for effect in effects):
         bare = re.match(r"^(?:•\s*)?(?:fall |be knocked )?(prone|restrained|frightened|stunned|blinded|poisoned|grappled|charmed|deafened)[.;]?$", line.strip(), re.I)
-        if bare:
+        if bare and not _negated(line, bare.start()):
             effects.append({"type": "condition", "condition": bare.group(1).lower(), "evidence": line.strip()})
     for match in _AC_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": "ac_bonus", "amount": int(match.group(1) or match.group(2)), "evidence": match.group(0)})
     for match in _RESIST_RE.finditer(line):
-        types, _ = _types(match.group(2))
+        if _negated(line, match.start()):
+            continue
+        types = _types(match.group(2))
         if types:
             effects.append({"type": match.group(1).lower(), "damage_types": types, "evidence": match.group(0)})
     for match in _TEMP_HP_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": "temp_hp", "dice": _dice(match.group(1)) if match.group(1) else None,
                         "formula": _formula(match.group(2)), "evidence": match.group(0)})
     for match in _HEAL_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": "healing", "dice": _dice(match.group(1)), "evidence": match.group(0)})
     for match in _SPEED_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": "speed", "amount": int(match.group(1) or match.group(2)), "evidence": match.group(0)})
     for match in _REDUCE_SPEED_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": "speed", "amount": -int(match.group(1)) if match.group(1) else None, "halved": match.group(1) is None, "evidence": match.group(0)})
     if _NO_REACTIONS_RE.search(line):
         effects.append({"type": "condition", "condition": "reaction_denied", "evidence": _NO_REACTIONS_RE.search(line).group(0)})
     for match in _TELEPORT_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": "movement", "mode": "teleport", "distance_ft": int(match.group(1)) if match.group(1) else None,
                         "within_range": match.group(1) is None, "evidence": match.group(0)})
     if not any(effect["type"] in {"forced_movement", "movement"} for effect in effects):
         for match in _SELF_MOVE_RE.finditer(line):
+            if _negated(line, match.start()):
+                continue
             effects.append({"type": "movement", "mode": "move", "distance_ft": int(match.group(1)),
                             "no_opportunity_attacks": "without provoking" in match.group(0).lower(), "evidence": match.group(0)})
     for match in _ADVANTAGE_RE.finditer(line):
+        if _negated(line, match.start()):
+            continue
         effects.append({"type": match.group(1).lower(), "on": _norm(match.group(2)), "evidence": match.group(0)})
     return effects
 
@@ -430,6 +624,10 @@ def parse_body(body: list[str]) -> tuple[list[dict[str, Any]], list[str], list[s
         lowered = text.lower()
         save = _SAVE_RE.search(text)
         attack = _ATTACK_RE.search(text)
+        if save and _negated(text, save.start()):
+            save = None  # "does not make a saving throw" opens no save (PARSENEG1)
+        if attack and _negated(text, attack.start()):
+            attack = None  # "Quiet Modulation does not make an attack" is no attack delivery (PARSENEG1)
         if save:
             current = {"type": "save", "ability": ABILITIES[save.group(1).lower()], "dc": "technique_save_dc",
                        "on_fail": [], "on_success": [], "evidence": save.group(0)}
@@ -478,9 +676,9 @@ def parse_body(body: list[str]) -> tuple[list[dict[str, Any]], list[str], list[s
     return effects, riders, description
 
 
-def type_mechanic(record_id: str, name: str, text: str, *, kind: str, sphere_id: str | None,
+def type_mechanic(record_id: str, name: str, text: str, *, kind: str, aspect_id: str | None,
                   source: dict[str, Any]) -> dict[str, Any]:
-    header, body = parse_header(text.splitlines())
+    header, body = parse_header(text.splitlines(), prose_economy=kind in ("subpath_feature", "path_feature"))
     effects, riders, description = parse_body(body)
     economy = _economy(header.get("action_type"))
     if economy == "multi_mode":
@@ -494,7 +692,7 @@ def type_mechanic(record_id: str, name: str, text: str, *, kind: str, sphere_id:
         "mechanic_id": record_id,
         "kind": kind,
         "name": name,
-        "sphere_id": sphere_id,
+        "aspect_id": aspect_id,
         "source": source,
         "activation": {"economy": economy, "trigger": header.get("trigger"), "requirement": header.get("requirement"),
                        "source": "printed_action_type" if header_economy else "inferred"},

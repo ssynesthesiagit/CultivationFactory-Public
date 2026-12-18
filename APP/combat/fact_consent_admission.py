@@ -2,7 +2,7 @@
 
 Public contract: declare(session, actor_id, payload) -> receipt_id;
 read(session, source, subject, kind, scope, viewer) -> latest live record or None.
-Consumers publish fact_admission_schema(session, source, subject, kind) -> dict
+The admission schemas (_schemas below) answer (session, source, subject, kind) -> dict
 with value_type ('text', 'flag', 'document'), maximum_seconds and description.
 No schema means rejection. Only the subject's controller may declare their own
 subjective state; this is not a GM impersonation or a mechanical-event API.
@@ -17,9 +17,17 @@ import copy
 import hashlib
 import json
 from .journey import integer, require
-from .ext import query, run_strict
 
 KEY = 'fact_consent_admission'
+
+
+def _schemas(session, source, subject, kind):
+    """Every admission schema that answers this source, subject and kind (None answers dropped)."""
+    from .journey import check_schema as check_schema
+    from .journey import schema as effect_schema
+    return [spec for spec in (native_scene_owner_schema(session, source, subject, kind),
+                              check_schema(session, source, subject, kind),
+                              effect_schema(session, source, subject, kind)) if spec is not None]
 
 
 def canonical(value):
@@ -59,7 +67,7 @@ def _declare(session, actor_id, payload, *, world):
             'Declaration identity must be nonempty text.')
     require(subject in session.state['actors'] and (world or subject == actor_id),
             'Only this creature’s controller may declare its subjective facts or consent.')
-    specs = [s for s in query('fact_admission_schema',session,source,subject,kind) if s is not None]
+    specs = _schemas(session,source,subject,kind)
     require(len(specs) == 1, 'That source does not admit this declaration kind.')
     spec=specs[0]; value=payload['value']
     require(spec.get('authority','subject')==('table_owner' if world else 'subject'),
@@ -68,7 +76,6 @@ def _declare(session, actor_id, payload, *, world):
     require((spec['value_type']=='text' and type(value) is str and bool(value.strip())) or
             (spec['value_type']=='flag' and type(value) is int and value in (0,1)) or
             (spec['value_type']=='document' and isinstance(value,dict)), 'Use the declaration’s required value type.')
-    run_strict('fact_admission_validate', session, source, subject, kind, value)
     expires=payload['expires_at']; now=int(session.clock())
     require(integer(expires,now+1) and expires <= now+spec['maximum_seconds'], 'Choose an expiry within this source’s limit.')
     readers=payload['readers']
@@ -79,7 +86,6 @@ def _declare(session, actor_id, payload, *, world):
     body={**copy.deepcopy(payload),'authority':actor_id,'created_at':now,'sequence':len(history)+1}
     body['receipt_id']=digest(body)
     history.append(body)
-    run_strict('fact_admitted', session, body)
     session.emit('WORLD_FACT_DECLARED' if world else 'FACT_DECLARED',subject,source=source,kind_name=kind,scope=scope,
                  receipt_id=body['receipt_id'],expires_at=expires)
     return body['receipt_id']
@@ -95,7 +101,7 @@ def read(session, source, subject, kind, scope, viewer):
     # revocation on reload.
     latest=max(rows,key=lambda r:int(r['sequence']))
     world=latest.get('authority')=='table_owner'
-    specs=[s for s in query('fact_admission_schema',session,source,subject,kind) if s is not None]
+    specs=_schemas(session,source,subject,kind)
     authority_ok=len(specs)==1 and specs[0].get('authority','subject')==('table_owner' if world else 'subject')
     require(authority_ok and (world or latest.get('authority')==subject) and latest.get('receipt_id')==digest({k:v for k,v in latest.items() if k!='receipt_id'}),
             'The declaration record failed its authority or replay commitment check.')
@@ -121,7 +127,7 @@ def admit_choice(ctx, subject, source, kind, scope, options, *, labels, prompt,
     ``condition_labels`` maps an option value to the plain words its condition
     pill shows; an unmapped source keeps the generic label. It changes text only.
     """
-    from .ext.needle import ask,checkpoint_id
+    from .needle import ask,checkpoint_id
     require(ctx.engine.state.actors.get(subject.entity_id) is subject and ctx.intent is not None,
             'Admission requires a live subject and an accepted native intent.')
     require(all(type(s) is str and s for s in (source,kind,scope,expires_on)), 'Admission requires source, kind, scope and expiry.')
@@ -181,7 +187,7 @@ def combat_records(engine, viewer, *, source=None, kind=None, scope=None):
             allowed=(record['subject'],*record['readers'])
             if record.get('authority')=='table_owner':
                 session=NativeFactSession(engine)
-                specs=query('fact_admission_schema',session,record['source'],record['subject'],record['kind'])
+                specs=_schemas(session,record['source'],record['subject'],record['kind'])
                 require(len(specs)==1 and specs[0].get('authority')=='table_owner','The world declaration has no source authority.')
                 allowed=record['readers'] if not specs[0].get('subject_access',True) else allowed
                 if record['expires_at']<=session.clock():continue
@@ -226,42 +232,6 @@ class NativeFactSession:
         self.emitted.append((kind,subject,data))
 
 
-def prepare_world(engine,payload):
-    session=NativeFactSession(engine)
-    allowed=query('combat_fact_admission_allowed',session,payload.get('source'),payload.get('subject'),payload.get('kind'))
-    require(allowed and all(value is True for value in allowed),'This source does not admit a GM declaration during combat.')
-    declare_world(session,payload)
-    specs=query('fact_admission_schema',session,payload['source'],payload['subject'],payload['kind'])
-    paths=specs[0].get('combat_condition_data_paths',[])
-    require(all(isinstance(path,list) and path and all(type(key) is str for key in path) for path in paths),
-            'Combat annotation schemas declare exact condition-data paths.')
-    def changes(before,after,path=()):
-        if before==after:return []
-        if isinstance(before,dict) and isinstance(after,dict):
-            result=[]
-            for key in set(before)|set(after):
-                if key not in before or key not in after:result.append((*path,key))
-                else:result.extend(changes(before[key],after[key],(*path,key)))
-            return result
-        return [path]
-    for aid,actor in session.state['actors'].items():
-        previous=session.original[aid]
-        require(actor['bundle']==previous['bundle'] and set(actor)==set(previous),
-                'Combat declarations cannot change a build or physiology; record those before combat.')
-        require(set(actor['encounter_snapshot'])=={'conditions','modifiers'} and
-                actor['encounter_snapshot']['modifiers']==previous['encounter_snapshot']['modifiers'] and
-                set(actor['encounter_snapshot']['conditions'])==set(previous['encounter_snapshot']['conditions']),
-                'Combat declarations annotate actual existing sources; they cannot create or delete conditions.')
-        for key,encoded in actor['encounter_snapshot']['conditions'].items():
-            before=json.loads(previous['encounter_snapshot']['conditions'][key]);after=json.loads(encoded)
-            require({k:v for k,v in before.items() if k!='data'}=={k:v for k,v in after.items() if k!='data'},
-                    'A source declaration cannot change identity, ownership, expiry or mechanical conditions.')
-            require(all(any(tuple(path[:len(prefix)])==tuple(prefix) for prefix in paths)
-                        for path in changes(before.get('data',{}),after.get('data',{}))),
-                    'Source facts cannot write penalties, rules, damage or other mechanical condition data.')
-    return session
-
-
 def validate_world_binding(engine,intent,binding):
     from .canonical import canonical_sha256
     require(set(binding)=={'kind','payload'} and binding['kind']==WORLD_KIND and isinstance(binding['payload'],dict),
@@ -273,23 +243,31 @@ def validate_world_binding(engine,intent,binding):
                          intent.destination,intent.placement_destination,intent.movement_path,intent.movement_mode,
                          intent.relation_change,intent.condition_instance_id,intent.penalty_id,intent.source_effect_dc)),
             'Refresh the fight; a GM declaration cannot carry a fighter action or consent.')
-    return prepare_world(engine,binding['payload'])
+    require(False,'This source does not admit a GM declaration during combat.')
 
 
-def execute_world_binding(engine,intent,binding):
-    session=validate_world_binding(engine,intent,binding)
-    record=session.state[KEY][-1]
-    source='system:table.world_fact'
-    with engine._transaction(source,intent.intent_id,intent.actor_id):
-        for aid,actor in session.state['actors'].items():
-            holder=engine.state.actors[aid]
-            for key,encoded in actor['encounter_snapshot']['conditions'].items():
-                if encoded==session.original[aid]['encounter_snapshot']['conditions'][key]:continue
-                engine._update_condition_data(holder,holder.conditions[key],json.loads(encoded)['data'],source)
-        subject=engine.state.actors[record['subject']]
-        engine._apply_condition(subject,CONDITION,source,'table_owner',expires_on='UNTIL_REMOVED',
-            data={'record':canonical(record),'world_fact':1,'label':'A private source declaration was recorded'})
-        require(any(c.condition_id==CONDITION and json.loads(c.data['record']).get('receipt_id')==record['receipt_id']
-                    for c in subject.conditions.values()),'The source declaration could not be durably recorded.')
-        engine._append_event('PASSIVE_TRIGGERED',source,target_ids=(subject.entity_id,),
-            payload={'receipt_id':record['receipt_id'],'log':'The table owner recorded source facts. No action, time or resource was spent.'})
+
+
+
+
+def admission_command(session, actor_id, kind, payload):
+    if kind != 'declare_fact':
+        return None
+    declare(session,actor_id,payload)
+    return True
+
+
+def private_declarations(engine,actor):
+    return [c.instance_id for c in actor.conditions.values() if c.condition_id == CONDITION]
+
+
+def native_scene_owner_schema(session,source,subject,kind):
+    """Second production consumer: the native table-owner scene boundary.
+
+    This is system authority over this persisted scene, never a creature's
+    ability grant or private consent. Merely declaring this fact cannot end the
+    scene; JourneyStore.end_scene owns that mechanical operation.
+    """
+    if source!='system:journey.scene' or kind!='scene_end' or subject not in session.state['actors']:return None
+    return {'value_type':'text','maximum_seconds':1,'authority':'table_owner',
+        'description':'The native table owner records why this meaningful scene ended.'}

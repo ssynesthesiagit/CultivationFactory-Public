@@ -13,12 +13,12 @@ Three levels, in the engine's own words (combat/status_text.py), so the table ne
 
 Resolution order (spec §4.1), exactly as written:
 
-    1. sources()      every contributing source: map lights, ambient regions, carried lights, area lights, plug-ins
+    1. sources()      every contributing source: map lights, ambient regions, carried lights, area lights, printed
+                      abilities' lasting lights
     2. field()        for each source, Bright inside bright_ft and Dim inside dim_ft of its origin, marked only
                       through sight-clear rays (combat/sight_lines.py clear) -- light does not pass a wall
     3. field()        the maximum per cell; the ambient level is the floor, an ambient region paints over it
-    4. seen_level()   an area that is heavily obscured or magically dark caps the square at Dark, unless a printed
-                      area rule (the darkness_lifted hook) says this viewer still sees through it
+    4. seen_level()   an area that is heavily obscured or magically dark caps the square at Dark
     5. seen_level()   then Darkvision raises Dark to Dim and Dim to Bright within its own reach
     6.                non-visual senses never change a level; they let the viewer act anyway (combat/senses.py)
     7.                each caller turns the level into its consequence: Bright nothing, Dim Lightly Obscured, Dark
@@ -52,8 +52,8 @@ Public surface (spec §4):
     summary(engine, viewer)                the compact 2-bit per-viewer payload of spec §7.1
     level_name(level), radii(row)          small shared conversions for callers and the editor
 
-The one hook this slice adds is "light_sources" (documented in combat/ext/__init__.py): a plug-in may return further
-LightSource rows, and returning None adds nothing, which is the default-inert answer every saved fight already has.
+Printed abilities' lasting lights come from combat/ext/printed_light.printed_light_sources, called directly: it returns
+further LightSource rows, or None when no creature holds such a state.
 """
 
 from __future__ import annotations
@@ -238,14 +238,15 @@ def declared(engine: Any, *, include_projected_zones: bool = True) -> bool:
 
 def sources(engine: Any) -> tuple[LightSource, ...]:
     """Every contributing source (spec §4.1 step 1), in one stable order: ambient regions, map lights, carried
-    lights, area lights, then whatever a plug-in adds through the "light_sources" hook."""
+    lights, area lights, then the lights of printed abilities' lasting states."""
     from .read_queries import shared_query
 
     return shared_query(engine, ("lighting.sources",), lambda: tuple(_sources(engine)))
 
 
 def _sources(engine: Any, *, include_projected_zones: bool = True) -> list[LightSource]:
-    from . import ext, zones
+    from . import zones
+    from .light_sources import printed_light_sources
 
     out: list[LightSource] = []
     tabletop = _tabletop(engine)
@@ -297,11 +298,11 @@ def _sources(engine: Any, *, include_projected_zones: bool = True) -> list[Light
         if zone.affected_cells and (bright > 0 or dim > 0):
             out.append(LightSource(f"zone:{zone.zone_id}", str(profile.get("name") or "Area light"), cells, bright,
                                    dim, _color(light.get("color")), light.get("magical") is True))
-    if ext.has("light_sources"):
-        for reply in ext.run("light_sources", engine):
-            for source in (reply if isinstance(reply, (tuple, list, set)) else (reply,)):
-                if isinstance(source, LightSource):
-                    out.append(source)
+    reply = printed_light_sources(engine)
+    if reply is not None:
+        for source in (reply if isinstance(reply, (tuple, list, set)) else (reply,)):
+            if isinstance(source, LightSource):
+                out.append(source)
     return out
 
 
@@ -627,15 +628,9 @@ def _viewer_key(viewer: Any) -> Any:
 
 
 def _seen_level(engine: Any, viewer: Any, point: Any, subject: Any = None) -> int:
-    from . import ext
-
-    if not declared(engine) and not ext.has("light_level"):
+    if not declared(engine):
         return BRIGHT
     level = base(engine, point.x, point.y)
-    adjusted = [value for value in ext.run("light_level", engine, point, level)
-                if type(value) is int and value in LEVELS.values()]
-    if adjusted:
-        level = min(level, *adjusted)
     if level > DARK and _area_dark(engine, viewer, point, subject=subject):
         level = DARK  # step 4: darkness beats light, whatever the torch says (§2.7)
     if level < BRIGHT and viewer is not None:
@@ -872,3 +867,72 @@ def summary(engine: Any, viewer: Any) -> dict[str, Any]:
             "ambient": {"time_of_day": row["time_of_day"], "level": row["level"]},
             "own": own_light(engine, viewer),
             "cells": base64.b64encode(_pack(_view_bytes(engine, viewer))).decode("ascii"), "level_at": {}}
+
+
+# ---- folded from combat/ext/lighting.py (ENGINEIN3B) ----
+def darkness_maker(engine: Any, actor: Any, action: Any) -> dict[str, bool] | None:
+    """Whether an owned ability makes Darkness (spec §9, §11 S4): its own typed data says the area it makes is darkness.
+
+    The field is the area's typed ``visual.darkness`` -- the same field combat/zones.py ``_heavy`` reads on a zone's
+    trigger_profile to treat an area as darkness (zones.py:1297), set at compile time by
+    combat/factory_compiler.py ``_zone_visual`` (factory_compiler.py:3940). The answer is a pure read of the action's
+    parameters (the compiled ``typed.zone_spec.visual``); the scan covers the whole tree, so a nested area spec is
+    still classified by its own field. No typed field, no answer: None.
+    """
+    stack = [getattr(action, "parameters", None)]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, dict):
+            visual = item.get("visual")
+            if isinstance(visual, dict) and visual.get("darkness"):
+                return {"creates_darkness": True}
+            stack.extend(item.values())
+        elif isinstance(item, (list, tuple)):
+            stack.extend(item)
+    return None
+
+
+def _check_uses_sight(engine: Any, actor: Any) -> bool:
+    """Explicitly nonvisual check provenance is not changed by dim light; unmarked checks use ordinary sight."""
+    from .check_context import current
+
+    senses = current(engine, actor).get("senses")
+    return not isinstance(senses, (list, tuple, set)) or not senses or "sight" in senses
+
+
+def _dim_perception_answer(engine: Any, actor: Any, skill: Any) -> str | None:
+    """The one Dim Light rule for a sight Perception check (spec §2.6, §5.3 row 8), shared by both check hooks."""
+    if str(skill or "") != "Perception" or not _check_uses_sight(engine, actor):
+        return None
+
+    return "DISADVANTAGE" if perception_mode(engine, actor) == "DISADVANTAGE" else None
+
+
+def dim_sight_check(engine: Any, actor: Any, ability: str, skill: Any, against: Any, hazards: Any) -> str | None:
+    """A Wisdom (Perception) check made from Dim Light is at Disadvantage (spec §2.6, §5.3 row 8).
+
+    The caller has already named this check's hazards, and this answer joins them as one more printed contribution, so
+    the ordinary combination and cancellation apply unchanged. Any other skill, Bright Light, and every map with no
+    light data answer None.
+    """
+    return _dim_perception_answer(engine, actor, skill)
+
+
+def dim_perception_check(engine: Any, actor: Any, ability: str, skill: Any, against: Any) -> str | None:
+    """The same Dim Light rule for an ordinary sight Perception check that names no hazard (spec §2.6, §5.3 row 8).
+
+    ability_check_hazard_mode runs only for a check that names hazards, so Analyze's Wisdom (Perception) roll, which
+    supplies the target and no hazards, is answered here. check_modes unions the answers, so a check that gets both
+    still resolves to one Disadvantage.
+    """
+    return _dim_perception_answer(engine, actor, skill)
+
+
+def dim_search(engine: Any, actor: Any) -> str | None:
+    """The same rule for the Search and Sweep actions (spec §5.3 row 9: stealth.search_modes).
+
+    check_modes runs the hazard hook only for a check that names hazards, and an ordinary Search names none, so this
+    is the documented seam that can answer for one without editing check_mode or check_modes.
+    """
+
+    return "DISADVANTAGE" if perception_mode(engine, actor) == "DISADVANTAGE" else None

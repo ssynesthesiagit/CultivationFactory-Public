@@ -14,9 +14,9 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import sheet
 IDS = ['actor:factory.h56_owner', 'actor:factory.h56_ally', 'actor:factory.h56_attacker', 'actor:factory.h56_other']
 KIT = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.dao'}, {'item_id': 'tianxia.mortal.weapon.gong_jian'}, {'item_id': 'tianxia.mortal.weapon.bi_shou'}]}}
-CASES = {'chain': (['TAL_FLOWING_RIVER_FLOWING_RESPONSE', 'TAL_LIGHTNING_GATHER_CHARGE'], ['TAL_LIGHTNING_CHARGED_COUNTERMEASURE', 'TAL_LIGHTNING_GATHER_CHARGE'], ['TAL_LIGHTNING_CHARGED_COUNTERMEASURE', 'TAL_LIGHTNING_GATHER_CHARGE'], 'Dao'), 'chain_opportunity': (['TAL_LIGHTNING_GATHER_CHARGE'], [], ['TAL_LIGHTNING_CHARGED_COUNTERMEASURE', 'TAL_LIGHTNING_GATHER_CHARGE'], 'move'), 'chain_player': (['TAL_LIGHTNING_CHARGED_COUNTERMEASURE', 'TAL_LIGHTNING_GATHER_CHARGE'], [], [], 'Dao'), 'arrow': (['TAL_BARRAGE_INTERCEPTING_SHOT', 'TAL_BARRAGE_ARROW_CATCHING_REVERSAL'], [], [], 'Gong Jian')}
-CASES['blood_opportunity'] = (['tianxia.talent.blood.bloodletting_strike'], [], [], 'move')
-CASES['chain_player'] = (['TAL_LIGHTNING_CHARGED_COUNTERMEASURE', 'TAL_LIGHTNING_GATHER_CHARGE'], [], ['TAL_LIGHTNING_GATHER_CHARGE'], 'Dao')
+CASES = {'chain': (['TAL_FLOWING_RIVER_FLOWING_RESPONSE', 'TAL_LIGHTNING_GATHER_CHARGE'], ['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], ['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], 'Dao'), 'chain_opportunity': (['TAL_LIGHTNING_GATHER_CHARGE'], [], ['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], 'move'), 'chain_player': (['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], [], [], 'Dao'), 'arrow': (['tianxia.talent.barrage.intercepting_shot_guard', 'tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal'], [], [], 'Gong Jian')}
+CASES['blood_opportunity'] = (['tianxia.talent.blood.bloodletting_strike_thread_augment'], [], [], 'move')
+CASES['chain_player'] = (['tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure', 'TAL_LIGHTNING_GATHER_CHARGE'], [], ['TAL_LIGHTNING_GATHER_CHARGE'], 'Dao')
 
 def run(tmp_path, kind, auto=False, use=True, seednum=0):
     label = f'F-{kind}-{int(auto)}-{int(use)}-{seednum}'
@@ -71,6 +71,7 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
             svc.controller = TriggerController()
             result['driver'] = 'scripted legal-action controller; production reaction controller'
         charged = set()
+        blood_hit_turns = None
         for step in range(20 if kind == 'chain_player' else 90):
             state = table.state(mid)
             if state['presentation'].get('terminal'):
@@ -84,6 +85,8 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
             chosen = None
             source = 'end'
             result.setdefault('mechanics_states', []).append({'step': step, 'after': seq, 'actors': before['actors']})
+            if blood_hit_turns is not None and before['actors'][IDS[2]]['turns_started'] > blood_hit_turns:
+                break  # Attacker's next turn has started (its start-of-turn burn ticked); stop before it acts again
             if menu.get('manual'):
                 actions = menu.get('actions', [])
                 charge_key = (aid, engine.state.actors[aid].turns_started)
@@ -124,12 +127,12 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                 accept = use or (kind == 'blood_opportunity' and p['reaction'] == 'Opportunity Attack')
                 answer = {**p['context'], 'selection': 'USE' if accept else 'DECLINE'}
                 choice = p.get('choice')
-                if kind == 'blood_opportunity' and p['reaction'] == 'Bloodletting Strike' and not use:
+                if kind == 'blood_opportunity' and p['reaction'] == 'Bloodletting Strike' and not use and choice and any(o['id'] == 'skip' for o in choice['options']):
                     # Mandatory choice transport: "Not now" is the printed decline option.
-                    assert any(o['id'] == 'skip' for o in choice['options'])
+                    # A generic reaction prompt has no choice packet: its DECLINE selection is the decline.
                     answer['selection'] = 'USE'
                     answer['option_ids'] = ['skip']
-                elif choice and (accept or not choice.get('allow_decline')):
+                elif choice and accept:
                     answer['selection'] = 'USE'
                     opts = choice['options']
                     answer['option_ids'] = [o['id'] for o in opts if o['id'] != 'skip'][:max(1, int(choice.get('minimum', 1)))]
@@ -137,8 +140,8 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                 answers.append(answer)
             else:
                 raise AssertionError('24 prompts without commit')
-            if kind == 'blood_opportunity' and any(p['reaction'] == 'Opportunity Attack' and p['reactor'] == 'Owner' for p in result['prompts']):
-                break  # inspect/reload the committed hit before next-turn bleeding expires
+            if kind == 'blood_opportunity' and blood_hit_turns is None and any(p['reaction'] == 'Opportunity Attack' and p['reactor'] == 'Owner' for p in result['prompts']):
+                blood_hit_turns = before['actors'][IDS[2]]['turns_started']  # keep playing to Attacker's next turn so the burn ticks
         loaded = CombatService(APP, scratch)._load_session(mid)
         result['reload_equal'] = loaded.engine.state.model_dump(mode='json') == svc._load_session(mid).engine.state.model_dump(mode='json')
         result['verification'] = loaded.verify()

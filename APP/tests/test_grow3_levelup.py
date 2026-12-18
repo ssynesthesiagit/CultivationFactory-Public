@@ -21,26 +21,31 @@ PID = "0badc0de-0000-4000-8000-000000000003"
 BODY = "tianxia.path.body_refining"
 QI = "tianxia.path.qi_cultivation"
 SCORES = {"STR": 12, "DEX": 14, "CON": 16, "INT": 16, "WIS": 12, "CHA": 8}
-SPHERE = "tianxia.sphere.water"
+ASPECT = "tianxia.aspect.water"
 TALENTS = [{"canonical_talent_id": f"synthetic.talent.{i}", "display_name": f"Practice {i}",
-            "owning_canonical_sphere_id": SPHERE, "minimum_cl": 1,
+            "owning_canonical_aspect_id": ASPECT, "minimum_cl": 1,
             "typed_constraints": [{"kind": "minimum_cl", "value": 1}]} for i in range(6)]
 
 
 def baseline(path):
     auth = published_path_records()[path]["compatibility"]["factory"]["stage2_authority"]
+    # The recorded key ability: Body Refining picks Strength, Dexterity or Constitution, Qi
+    # Cultivation Intelligence or Charisma, Spirit Awakening is Wisdom (03_paths_and_multipathing.md:7-9);
+    # this baseline records CON / INT.
+    key = {BODY: "CON", "tianxia.path.qi_cultivation": "INT", "tianxia.path.spirit_awakening": "WIS"}[path]
     context = {"cl": 1, "pb": 2, "ability_scores": SCORES,
-               "ability_modifiers": {a: ta.ability_modifier(v) for a, v in SCORES.items()}}
+               "ability_modifiers": {a: ta.ability_modifier(v) for a, v in SCORES.items()},
+               "path_key_abilities": {path: key}}
     resource = auth["resources"][0]
     maximum = evaluate_formula(resource["base_formula"]["root"], context).value
     name = "Stamina" if path == BODY else "Qi"
     hp = evaluate_formula(auth["hp_level1_formula"]["root"], context).value
     return {"identity": {"name": "Synthetic cultivator", "cultivation_level": 1, "proficiency_bonus": 2,
-                        "key_ability": auth["key_ability"], "path_ids": [path],
+                        "key_ability": key, "path_ids": [path],
                         "paths": [{"path_id": path, "effective_cl": 1}]},
             "path_and_subpath": {"path_record_ids": [path],
                 "path_feature_record_ids": auth["progression_by_cl"]["1"]["feature_record_ids"]},
-            "spheres_and_talents": {"sphere_record_ids": [SPHERE], "learned_talent_record_ids": []},
+            "aspects_and_talents": {"aspect_record_ids": [ASPECT], "learned_talent_record_ids": []},
             "ability_scores_and_statistics": {
                 "abilities": [{"ability": a, "score": v, "modifier": ta.ability_modifier(v)} for a, v in SCORES.items()],
                 "hit_points": {"maximum": hp, "build_state_current": hp - 2,
@@ -64,7 +69,7 @@ def service(root, path=QI):
             z.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(baseline(path)))
     result = TabletopService(CombatService(ROOT, root), root)
     result._talents_cache = deepcopy(TALENTS)
-    result._spheres_cache = {SPHERE: "Water"}
+    result._aspects_cache = {ASPECT: "Water"}
     return result
 
 
@@ -115,7 +120,7 @@ def test_levels_one_two_three_reload_combat_and_exact_undo(tmp_path, path):
     three = three_service.combat._factory_owner_sheet(PID)
     assert three["identity"]["cultivation_level"] == 3
     assert three["identity"]["paths"][0]["effective_cl"] == 3
-    assert len(three["spheres_and_talents"]["learned_talent_record_ids"]) == 2
+    assert len(three["aspects_and_talents"]["learned_talent_record_ids"]) == 2
     stored = three_service.buttons.get(PID)["advancement"]
     assert [r["cl"] for r in stored["levels"]] == [2, 3]
     assert all(r["source"] == "level" for r in stored["talents"])
@@ -205,7 +210,7 @@ def test_http_level_contract_reload_and_undo(tmp_path, monkeypatch):
     s = service(tmp_path)
     app = create_app(Settings.from_env(ROOT, tmp_path))
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: deepcopy(TALENTS))
-    monkeypatch.setattr(TabletopService, "_sphere_names", lambda self: {SPHERE: "Water"})
+    monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {ASPECT: "Water"})
     monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
         "owner_character_sheet": baseline(QI), "display_owner_character_sheet": baseline(QI),
         "sections": {"abilities_statistics": {"data": baseline(QI)["ability_scores_and_statistics"]}}})

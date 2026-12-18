@@ -10,13 +10,11 @@ from tests.h1_support import ROOT, sheet
 
 PID, QID = '0badc0de-1900-4000-8000-000000000001', '0badc0de-1900-4000-8000-000000000002'
 A, B = FACTORY_ACTOR_PREFIX + PID, FACTORY_ACTOR_PREFIX + QID
-HEART = 'tianxia.talent.beauty.softened_heart'
-MERIT = 'resource:sect_stewardship.merit_dice'
-MERIT_SIZE = 'resource:sect_stewardship.merit_die_size'
+HEART = 'tianxia.talent.beauty.social_perception_craft#softened_heart'
 QI = 'resource:core.qi'
 
 
-def game(tmp_path, monkeypatch, *, talents=(), spheres=(), automatic=False, wisdom=None, sect_choice='CHA', both_owners=False):
+def game(tmp_path, monkeypatch, *, talents=(), aspects=(), automatic=False, wisdom=None, both_owners=False):
     base = sheet([], cl=5, name='Mediator')
     base['identity'].update(proficiency_bonus=3, path_ids=['tianxia.path.qi_cultivation'])
     if wisdom is not None:
@@ -32,8 +30,8 @@ def game(tmp_path, monkeypatch, *, talents=(), spheres=(), automatic=False, wisd
             archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(base))
     table = TabletopService(service, tmp_path)
     table.canonical_catalog = CanonicalCatalogAuthorityService(ROOT)
-    for sphere in spheres:
-        table.add_advancement(PID, 'sphere', sphere, gm=True)
+    for aspect in aspects:
+        table.add_advancement(PID, 'aspect', aspect, gm=True)
     for talent in talents:
         table.add_advancement(PID, 'talent', talent, gm=True)
         if both_owners:
@@ -61,8 +59,6 @@ def game(tmp_path, monkeypatch, *, talents=(), spheres=(), automatic=False, wisd
         fresh = cold()
         return fresh.journey_admit(jid, fresh.journey_state(jid)['revision'], aid, kind, payload, gm=True,
                                    reason='Scenario owner: the table called for this check.')
-    if spheres and sect_choice:
-        act('sect_key_choice', {'ability': sect_choice})
     return cold, jid, act, admit
 
 
@@ -137,18 +133,6 @@ def test_an_automatic_seat_adds_only_to_a_failure_it_can_see_and_can_still_fix(t
     assert cold().journeys.replay(jid)['status'] == 'PASS'
 
 
-def test_a_merit_die_is_a_pool_die_added_once_per_roll(tmp_path, monkeypatch):
-    cold, jid, act, admit = game(tmp_path, monkeypatch, spheres=['tianxia.sphere.sect_stewardship'])
-    task(admit, 'petition', tags=('sect_check',), ability='CHA')
-    held = cold().journeys.load(jid).state['actors'][A]['resources'][MERIT]
-    pending = act('roll_check', {'task': 'petition'})['actors'][A]['pending_roll']
-    assert [o['id'] for o in pending['offers']] == ['merit_die'] and pending['offers'][0]['sides'] == 4
-    act('roll_decide', {'offer': 'merit_die'})
-    assert cold().journeys.load(jid).state['actors'][A]['resources'][MERIT] == held - 1
-    assert len(events(cold, jid, 'ROLL_BONUS_ADDED')) == 1 and 'pending_roll' not in cold().journeys.load(jid).state['actors'][A]
-    assert cold().journeys.replay(jid)['status'] == 'PASS'
-
-
 def test_a_check_task_needs_a_feature_that_adds_and_is_typed(tmp_path, monkeypatch):
     cold, jid, act, admit = game(tmp_path, monkeypatch, talents=[HEART])
     with pytest.raises(ValueError, match='typed check'):
@@ -199,22 +183,6 @@ def test_a_check_with_a_known_dc_stays_open_to_the_table(tmp_path, monkeypatch):
     other = cold().journey_state(jid, B)
     assert other['actors'][A]['check_tasks']['open']['dc'] == 12
     assert 'CHECK_RESOLVED' in [e['kind'] for e in other['events']]
-
-
-def test_a_merit_die_keeps_its_printed_size_however_the_pool_is_stored(tmp_path, monkeypatch):
-    # The Merit Die is a d4 that grows to a d10 at most, whatever the stored pool says.
-    cold, jid, act, admit = game(tmp_path, monkeypatch, spheres=['tianxia.sphere.sect_stewardship'])
-    store = cold().journeys.root / 'State.json'
-    for stored, expected in ((0, 4), (99, 10)):
-        registry = json.loads(store.read_text())
-        registry['sessions'][jid]['actors'][A]['resources'][MERIT_SIZE] = stored
-        store.write_text(json.dumps(registry))
-        name = f'petition{stored}'
-        task(admit, name, tags=('sect_check',), ability='CHA')
-        pending = act('roll_check', {'task': name})['actors'][A]['pending_roll']
-        assert [o['id'] for o in pending['offers']] == ['merit_die']
-        assert pending['offers'][0]['sides'] == expected
-        act('roll_decide', {'offer': ''})
 
 
 def test_the_scenario_owner_can_close_an_open_roll(tmp_path, monkeypatch):

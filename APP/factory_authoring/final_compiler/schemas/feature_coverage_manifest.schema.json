@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "feature_coverage_manifest.schema.json",
+  "title": "HF05ZVK-R1F feature coverage manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "path_feature_coverage",
+    "subpath_feature_coverage",
+    "insight_coverage",
+    "companion_coverage"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "HF05ZVK-R1F.FeatureCoverageEnforcement.P2D.v1"
+    },
+    "path_feature_coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "subpath_feature_coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "insight_coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/single"
+      }
+    },
+    "companion_coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "item_coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "item_execution_coverage.schema.json#/$defs/itemCoverage"
+      }
+    }
+  },
+  "$defs": {
+    "group": {
+      "type": "object",
+      "required": [
+        "owner_id",
+        "effective_cl",
+        "expected_feature_ids",
+        "ledger_feature_ids",
+        "coverage_ids",
+        "status"
+      ],
+      "properties": {
+        "owner_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "effective_cl": {
+          "$ref": "common_defs.schema.json#/$defs/cl"
+        },
+        "expected_feature_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          }
+        },
+        "ledger_feature_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          }
+        },
+        "coverage_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          }
+        },
+        "status": {
+          "const": "complete"
+        }
+      },
+      "additionalProperties": true
+    },
+    "single": {
+      "type": "object",
+      "required": [
+        "source_rule_id",
+        "coverage_id",
+        "status"
+      ],
+      "properties": {
+        "source_rule_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "coverage_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "status": {
+          "const": "complete"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -23,7 +23,7 @@ from character_creation.creative_controller import (
     build_background_ability_menu,
     build_ordinary_talent_menu,
     build_background_choice_menu,
-    build_background_sphere_choice_menu,
+    build_background_aspect_choice_menu,
     build_background_talent_choice_menu,
     build_origin_insight_choice_menu,
     build_origin_skill_menu,
@@ -47,7 +47,7 @@ from character_creation.creative_controller.linear_menus import (
     _expected_count,
     _pair_rows,
     build_insight_priorities_menu,
-    build_sphere_free_talent_pair_menu,
+    build_aspect_free_talent_pair_menu,
 )
 from character_creation.creative_controller.linear_walk import _step_descriptors
 
@@ -136,7 +136,7 @@ def _envelope() -> dict:
         "method_choice": [{"id": "method.breath", "name": "Breath"}],
         "foundation_choice": [{"id": "foundation.quiet", "name": "Quiet"}],
         "background_choice": [{"id": "background.wanderer", "name": "Wanderer"}],
-        "background_sphere_choice": [{"id": "sphere.unfurl", "name": "Unfurl"}],
+        "background_aspect_choice": [{"id": "aspect.unfurl", "name": "Unfurl"}],
         "background_talent_choice": [{"id": "talent.listen", "name": "Listen"}],
     }
 
@@ -153,8 +153,8 @@ def _envelope() -> dict:
         "compatibility_envelope": {"compatible_method_ids": ["method.breath"]},
         "background_package_linkage": {
             "background.wanderer": {
-                "spheres": [{"id": "sphere.unfurl", "name": "Unfurl"}],
-                "sphere.unfurl": {
+                "aspects": [{"id": "aspect.unfurl", "name": "Unfurl"}],
+                "aspect.unfurl": {
                     "talents": [{"id": "talent.listen", "name": "Listen"}],
                 },
             }
@@ -177,7 +177,7 @@ def test_l4_frozen_ordinary_count_maps_typed_rows_into_assembled_response() -> N
             "allowed_channels": ["level-choice"],
             "allowed_kinds": ["level_talent_acquisition"],
             "minimum_cl": index,
-            "sphere_id": "sphere.fire",
+            "aspect_id": "aspect.fire",
         }
         for index, choice_id in enumerate(rows, start=1)
     }
@@ -191,9 +191,9 @@ def test_l4_frozen_ordinary_count_maps_typed_rows_into_assembled_response() -> N
             },
         },
     }
-    # Level talents come only from known Spheres: the CL1 free pair opens
-    # sphere.fire before any ordinary talent from it can be offered.
-    state = CommittedState.empty().with_pair("sphere.fire", "talent.fire.free")
+    # Level talents come only from known Aspects: the CL1 free pair opens
+    # aspect.fire before any ordinary talent from it can be offered.
+    state = CommittedState.empty().with_pair("aspect.fire", "talent.fire.free")
     descriptors = _step_descriptors(request, envelope, state)
     assert ("ordinary_talent:1", "ordinary_talent", "ordinary_talent:1") in descriptors
 
@@ -216,9 +216,9 @@ def test_l4_frozen_ordinary_count_maps_typed_rows_into_assembled_response() -> N
 
 def test_l4_typed_grant_aliases_expose_bootstrap_pair_capacity_and_rows() -> None:
     pair = {
-        "sphere_id": "sphere.fire",
+        "aspect_id": "aspect.fire",
         "talent_id": "talent.fire.free",
-        "sphere_name": "Fire",
+        "aspect_name": "Fire",
         "talent_name": "First Flame",
     }
 
@@ -227,8 +227,8 @@ def test_l4_typed_grant_aliases_expose_bootstrap_pair_capacity_and_rows() -> Non
             "field": "character_sheet.canonical_grant_plan",
             "value": {
                 "grant_accounting": {
-                    "free_sphere_talent_grant_count": count,
-                    "free_sphere_talent_grants": rows,
+                    "free_aspect_talent_grant_count": count,
+                    "free_aspect_talent_grants": rows,
                 },
             },
         }
@@ -248,7 +248,7 @@ def test_l4_typed_grant_aliases_expose_bootstrap_pair_capacity_and_rows() -> Non
         },
     }
     envelope = {"ordinary_talent_count": 1}
-    assert _expected_count(placeholder_request, envelope, "sphere_free_talent_pairs") == 1
+    assert _expected_count(placeholder_request, envelope, "aspect_free_talent_pairs") == 1
 
     row_request = {
         **placeholder_request,
@@ -261,9 +261,9 @@ def test_l4_typed_grant_aliases_expose_bootstrap_pair_capacity_and_rows() -> Non
         },
     }
     assert _pair_rows(row_request, envelope) == [pair]
-    menu = build_sphere_free_talent_pair_menu(row_request, envelope)
+    menu = build_aspect_free_talent_pair_menu(row_request, envelope)
     assert menu is not None
-    assert menu.options[0].choice_ids == ("sphere.fire", "talent.fire.free")
+    assert menu.options[0].choice_ids == ("aspect.fire", "talent.fire.free")
 
 
 def test_l4_production_point_buy_lock_maps_provider_presets_into_s3_menus() -> None:
@@ -650,7 +650,7 @@ def test_l4_progression_routes_are_limited_to_selected_paths() -> None:
 
 
 def test_l4_slot_menus_mirror_frozen_prerequisites_and_incompatibilities() -> None:
-    # Production Insight priority rows carry typed Path/Sphere prerequisites
+    # Production Insight priority rows carry typed Path/Aspect prerequisites
     # and the delegated validator checks every selected priority against the
     # full selected set.  The menu must therefore only offer rows whose
     # frozen prerequisites the committed walk already satisfies, and must
@@ -664,7 +664,7 @@ def test_l4_slot_menus_mirror_frozen_prerequisites_and_incompatibilities() -> No
                 {"choice_id": "path.qi", "name": "Qi"},
                 {"choice_id": "path.body", "name": "Body"},
             ],
-            "sphere_priorities": [{"choice_id": "sphere.alchemy", "name": "Alchemy"}],
+            "aspect_priorities": [{"choice_id": "aspect.alchemy", "name": "Alchemy"}],
             "insight_priorities": [
                 {
                     "choice_id": "insight.needs_body",
@@ -674,7 +674,7 @@ def test_l4_slot_menus_mirror_frozen_prerequisites_and_incompatibilities() -> No
                 {
                     "choice_id": "insight.needs_alchemy",
                     "name": "Needs Alchemy",
-                    "prerequisites": [{"kind": "sphere", "operator": "requires", "target_id": "sphere.alchemy"}],
+                    "prerequisites": [{"kind": "aspect", "operator": "requires", "target_id": "aspect.alchemy"}],
                 },
                 {
                     "choice_id": "insight.one_of",
@@ -709,7 +709,7 @@ def test_l4_slot_menus_mirror_frozen_prerequisites_and_incompatibilities() -> No
     state = (
         CommittedState.empty()
         .with_slot("path_choice", ["path.qi"])
-        .with_slot("sphere_priorities", ["sphere.alchemy"])
+        .with_slot("aspect_priorities", ["aspect.alchemy"])
     )
     menu = build_insight_priorities_menu(request, envelope, state, step_id="insight_priorities:1")
     assert menu is not None
@@ -829,17 +829,17 @@ def test_l4_priorities_prompts_frame_coherent_character_choice() -> None:
         assert len(suffix) <= MAX_SUFFIX_LENGTH
         assert len(prompt) <= MAX_PREFIX_LENGTH + MAX_SUFFIX_LENGTH
 
-    sphere_menu = StepMenu(
-        step_id="sphere_priorities",
-        step_kind="sphere_priorities",
+    aspect_menu = StepMenu(
+        step_id="aspect_priorities",
+        step_kind="aspect_priorities",
         ordinal=1,
-        title="Sphere priorities",
+        title="Aspect priorities",
         min_choices=1,
         max_choices=1,
-        options=(StepOption("dcc.opt." + "s" * 24, ("sphere.fire",), "Sphere bundle", "bundle"),),
-        page_id="sphere_priorities:page:1",
+        options=(StepOption("dcc.opt." + "s" * 24, ("aspect.fire",), "Aspect bundle", "bundle"),),
+        page_id="aspect_priorities:page:1",
     )
-    assert coherence not in build_step_prompt(request, envelope, state, sphere_menu)
+    assert coherence not in build_step_prompt(request, envelope, state, aspect_menu)
 
 
 def test_l4_production_asi_projection_commits_one_typed_resolution() -> None:
@@ -1008,7 +1008,7 @@ def test_l4_dual_kind_asi_insight_milestone_commits_exactly_one_resolution() -> 
 def test_l4_production_typed_background_linkage_keeps_required_slots_visible() -> None:
     slots = {
         "background_choice": [{"choice_id": "background.production", "name": "Production Background"}],
-        "background_sphere_choice": [{"choice_id": "sphere.production", "name": "Production Sphere"}],
+        "background_aspect_choice": [{"choice_id": "aspect.production", "name": "Production Aspect"}],
         "background_talent_choice": [{"choice_id": "talent.production", "name": "Production Talent"}],
         "origin_insight_choice": [{"choice_id": "insight.production", "name": "Production Insight"}],
     }
@@ -1031,10 +1031,10 @@ def test_l4_production_typed_background_linkage_keeps_required_slots_visible() -
                 "background_package_linkage": {
                     "background.production": [
                         {
-                            "background_sphere_choice_id": "sphere.production",
+                            "background_aspect_choice_id": "aspect.production",
                             "background_talent_choice_id": "talent.production",
                             "package_index": 1,
-                            "sphere_record_id": "sphere.record.production",
+                            "aspect_record_id": "aspect.record.production",
                             "talent_record_id": "talent.record.production",
                         }
                     ]
@@ -1054,9 +1054,9 @@ def test_l4_production_typed_background_linkage_keeps_required_slots_visible() -
     assert background is not None and background.options[0].choice_ids == ("background.production",)
     state = commit_option(background, background.options[0].option_id, state)
 
-    sphere = build_background_sphere_choice_menu(request, envelope, state)
-    assert sphere is not None and sphere.options[0].choice_ids == ("sphere.production",)
-    state = commit_option(sphere, sphere.options[0].option_id, state)
+    aspect = build_background_aspect_choice_menu(request, envelope, state)
+    assert aspect is not None and aspect.options[0].choice_ids == ("aspect.production",)
+    state = commit_option(aspect, aspect.options[0].option_id, state)
 
     talent = build_background_talent_choice_menu(request, envelope, state)
     assert talent is not None and talent.options[0].choice_ids == ("talent.production",)
@@ -1209,7 +1209,7 @@ def test_l4_assembly_has_exact_preferred_shape_and_ordinary_mirror() -> None:
         "owner_descriptive_fields",
     }
     assert set(response["acquisition_intent"]) == {
-        "sphere_free_talent_pairs",
+        "aspect_free_talent_pairs",
         "ordinary_talent_ids",
         "insight_occurrences",
     }
@@ -1764,7 +1764,7 @@ def _bounded_exception_summary(exc: Exception) -> dict:
 
 _BACKGROUND_SELECTION_SLOTS = (
     "background_choice",
-    "background_sphere_choice",
+    "background_aspect_choice",
     "background_talent_choice",
     "origin_insight_choice",
 )
@@ -1858,13 +1858,13 @@ def _bounded_locked_id_missing_counts(result: dict, db, project_id: str) -> dict
             return [item for item in value if isinstance(item, str)]
         return []
 
-    pairs = acquisition.get("sphere_free_talent_pairs")
+    pairs = acquisition.get("aspect_free_talent_pairs")
     pairs = pairs if isinstance(pairs, list) else []
     categories = {
-        "pair sphere": [
-            row.get("sphere_id")
+        "pair aspect": [
+            row.get("aspect_id")
             for row in pairs
-            if isinstance(row, dict) and isinstance(row.get("sphere_id"), str)
+            if isinstance(row, dict) and isinstance(row.get("aspect_id"), str)
         ],
         "pair talent": [
             row.get("talent_id")
@@ -1902,7 +1902,7 @@ def _bounded_locked_id_missing_counts(result: dict, db, project_id: str) -> dict
             "method_choice",
             "foundation_choice",
             "background_choice",
-            "background_sphere_choice",
+            "background_aspect_choice",
             "background_talent_choice",
             "origin_insight_choice",
         )
@@ -2112,25 +2112,25 @@ def test_l4_background_and_origin_cannot_be_skipped_when_the_proficiency_contrac
     assert origin is not None
     assert [option.choice_ids for option in origin.options] == [("origin.suspicion",)]
 
-    # Background Sphere and Background Talent are mandatory for the same
+    # Background Aspect and Background Talent are mandatory for the same
     # validator, even when the sealed limits call them optional.
     from character_creation.creative_controller.linear_menus import (
-        build_background_sphere_choice_menu,
+        build_background_aspect_choice_menu,
         build_background_talent_choice_menu,
     )
-    envelope["selection_limits_by_slot"]["background_sphere_choice"] = {"allow_none": True, "final_max": 1, "final_min": 0}
+    envelope["selection_limits_by_slot"]["background_aspect_choice"] = {"allow_none": True, "final_max": 1, "final_min": 0}
     envelope["selection_limits_by_slot"]["background_talent_choice"] = {"allow_none": True, "final_max": 1, "final_min": 0}
-    envelope["choices_by_slot"]["background_sphere_choice"] = [{"choice_id": "bgs.scoundrel", "name": "Scoundrel"}]
+    envelope["choices_by_slot"]["background_aspect_choice"] = [{"choice_id": "bgs.scoundrel", "name": "Scoundrel"}]
     envelope["choices_by_slot"]["background_talent_choice"] = [{"choice_id": "bgt.tools", "name": "Hidden Tool Cache"}]
     envelope["background_package_linkage"] = {
         "bg.orphan": {
-            "spheres": [{"id": "bgs.scoundrel", "name": "Scoundrel"}],
+            "aspects": [{"id": "bgs.scoundrel", "name": "Scoundrel"}],
             "bgs.scoundrel": {"talents": [{"id": "bgt.tools", "name": "Hidden Tool Cache"}]},
         }
     }
-    sphere = build_background_sphere_choice_menu(request, envelope, with_background)
-    assert sphere is not None and all(option.kind != "none" for option in sphere.options)
-    talent = build_background_talent_choice_menu(request, envelope, with_background.with_slot("background_sphere_choice", ["bgs.scoundrel"]))
+    aspect = build_background_aspect_choice_menu(request, envelope, with_background)
+    assert aspect is not None and all(option.kind != "none" for option in aspect.options)
+    talent = build_background_talent_choice_menu(request, envelope, with_background.with_slot("background_aspect_choice", ["bgs.scoundrel"]))
     assert talent is not None and all(option.kind != "none" for option in talent.options)
 
     # A slot the validator does not demand keeps its sealed optional stop.
@@ -2154,12 +2154,12 @@ def test_l4_empty_owner_lock_rows_never_lock_a_slot_even_with_owner_locked_paths
             "background_choice": [{"choice_id": "bg.orphan", "name": "Abandoned Orphan"}],
         },
         "owner_locks": {
-            "by_slot": {"path_choice": ["path.body"], "background_choice": [], "sphere_priorities": [], "method_choice": []},
+            "by_slot": {"path_choice": ["path.body"], "background_choice": [], "aspect_priorities": [], "method_choice": []},
             "zero_owner_path_locks_are_legal": False,
         },
     }
     assert is_owner_locked(request, envelope, "path_choice") is True
-    for slot in ("background_choice", "sphere_priorities", "method_choice", "origin_insight_choice"):
+    for slot in ("background_choice", "aspect_priorities", "method_choice", "origin_insight_choice"):
         assert is_owner_locked(request, envelope, slot) is False, slot
     state = CommittedState.empty().with_slot("path_choice", ["path.body"])
     menu = build_background_choice_menu(request, envelope, state)
@@ -2203,70 +2203,70 @@ def test_l4_every_selected_path_must_advance_before_the_target_cl() -> None:
     assert {option.choice_ids for option in second.options} == {("path.body",), ("path.spirit",)}
 
 
-def test_l4_level_talents_come_only_from_known_spheres() -> None:
-    # Rulebook: a level talent is chosen from a Sphere you already know.  At
-    # creation the known Spheres are the CL1 free Sphere from the committed
-    # pair and the Background Sphere, which the validator resolves to its
-    # canonical Sphere by display name.  The typed candidate path used to
-    # offer every talent in the skeleton regardless of Sphere.
-    from character_creation.creative_controller.linear_menus import _known_sphere_ids
+def test_l4_level_talents_come_only_from_known_aspects() -> None:
+    # Rulebook: a level talent is chosen from an Aspect you already know.  At
+    # creation the known Aspects are the CL1 free Aspect from the committed
+    # pair and the Background Aspect, which the validator resolves to its
+    # canonical Aspect by display name.  The typed candidate path used to
+    # offer every talent in the skeleton regardless of Aspect.
+    from character_creation.creative_controller.linear_menus import _known_aspect_ids
 
     rows = {
-        "talent.alchemy.one": "sphere.alchemy",
-        "talent.alchemy.two": "sphere.alchemy",
-        "talent.scoundrel.trick": "sphere.scoundrel",
-        "talent.ash.burn": "sphere.ash",
+        "talent.alchemy.one": "aspect.alchemy",
+        "talent.alchemy.two": "aspect.alchemy",
+        "talent.scoundrel.trick": "aspect.scoundrel",
+        "talent.ash.burn": "aspect.ash",
     }
     envelope = {
         "ordinary_talent_count": 3,
         "choices_by_slot": {
             "advancement_skeleton": {tid: {"choice_id": tid, "name": tid} for tid in rows},
-            "sphere_priorities": [
-                {"choice_id": "sphere.alchemy", "name": "Alchemy"},
-                {"choice_id": "sphere.scoundrel", "name": "Scoundrel"},
-                {"choice_id": "sphere.ash", "name": "Ash"},
+            "aspect_priorities": [
+                {"choice_id": "aspect.alchemy", "name": "Alchemy"},
+                {"choice_id": "aspect.scoundrel", "name": "Scoundrel"},
+                {"choice_id": "aspect.ash", "name": "Ash"},
             ],
-            "background_sphere_choice": {"bgs.scoundrel": {"choice_id": "bgs.scoundrel", "name": "Scoundrel"}},
+            "background_aspect_choice": {"bgs.scoundrel": {"choice_id": "bgs.scoundrel", "name": "Scoundrel"}},
         },
         "allowed_choice_ids_by_slot": {"advancement_skeleton": list(rows)},
         "typed_choice_authority_by_slot": {
             "advancement_skeleton": {
                 "stage2_authority_by_choice": {
-                    tid: {"authority_complete": True, "allowed_channels": ["level-choice"], "allowed_kinds": ["level_talent_acquisition"], "minimum_cl": 1, "sphere_id": sid}
+                    tid: {"authority_complete": True, "allowed_channels": ["level-choice"], "allowed_kinds": ["level_talent_acquisition"], "minimum_cl": 1, "aspect_id": sid}
                     for tid, sid in rows.items()
                 },
             },
         },
     }
     request = {"request_sha256": "a" * 64}
-    paired = CommittedState.empty().with_pair("sphere.alchemy", "talent.alchemy.free")
-    assert _known_sphere_ids(request, envelope, paired) == {"sphere.alchemy"}
+    paired = CommittedState.empty().with_pair("aspect.alchemy", "talent.alchemy.free")
+    assert _known_aspect_ids(request, envelope, paired) == {"aspect.alchemy"}
     menu = build_ordinary_talent_menu(request, envelope, paired, cl=1)
     assert menu is not None
     assert {o.choice_ids[0] for o in menu.options} == {"talent.alchemy.one", "talent.alchemy.two"}
 
-    # The Background Sphere becomes known only through its sealed package:
-    # the selected Background's package linkage names the Background Sphere
-    # choice and its canonical Sphere, and the Background Sphere row carries
+    # The Background Aspect becomes known only through its sealed package:
+    # the selected Background's package linkage names the Background Aspect
+    # choice and its canonical Aspect, and the Background Aspect row carries
     # the same canonical relation.  Display names never resolve identity.
-    envelope["choices_by_slot"]["background_sphere_choice"]["bgs.scoundrel"]["canonical_sphere_id"] = "sphere.scoundrel"
+    envelope["choices_by_slot"]["background_aspect_choice"]["bgs.scoundrel"]["canonical_aspect_id"] = "aspect.scoundrel"
     envelope["choices_by_slot"]["background_choice"] = {"bg.orphan": {"choice_id": "bg.orphan", "name": "Abandoned Orphan"}}
     envelope["typed_choice_authority_by_slot"]["background_choice"] = {
         "background_package_linkage": {
             "bg.orphan": [
                 {
-                    "background_sphere_choice_id": "bgs.scoundrel",
-                    "canonical_sphere_id": "sphere.scoundrel",
+                    "background_aspect_choice_id": "bgs.scoundrel",
+                    "canonical_aspect_id": "aspect.scoundrel",
                     "background_talent_choice_id": "bgt.scoundrel.trick",
                     "talent_record_id": "talent.scoundrel.trick",
                 }
             ]
         }
     }
-    unlinked = paired.with_slot("background_sphere_choice", ["bgs.scoundrel"])
-    assert _known_sphere_ids(request, envelope, unlinked) == {"sphere.alchemy"}
+    unlinked = paired.with_slot("background_aspect_choice", ["bgs.scoundrel"])
+    assert _known_aspect_ids(request, envelope, unlinked) == {"aspect.alchemy"}
     with_background = unlinked.with_slot("background_choice", ["bg.orphan"])
-    assert _known_sphere_ids(request, envelope, with_background) == {"sphere.alchemy", "sphere.scoundrel"}
+    assert _known_aspect_ids(request, envelope, with_background) == {"aspect.alchemy", "aspect.scoundrel"}
     menu = build_ordinary_talent_menu(request, envelope, with_background, cl=1)
     assert {o.choice_ids[0] for o in menu.options} == {"talent.alchemy.one", "talent.alchemy.two", "talent.scoundrel.trick"}
     assert not any(o.choice_ids[0] == "talent.ash.burn" for o in menu.options)
@@ -2274,7 +2274,7 @@ def test_l4_level_talents_come_only_from_known_spheres() -> None:
 
 def test_l4_insight_occurrences_respect_typed_prerequisites_against_acquisitions() -> None:
     # An Insight occurrence is an acquisition: the validator checks its typed
-    # prerequisites against the final Paths, Spheres and Talents (not against
+    # prerequisites against the final Paths, Aspects and Talents (not against
     # planning priorities).  A milestone menu must not offer an Insight whose
     # Path prerequisite the committed build cannot meet.
     from character_creation.creative_controller.linear_menus import build_insight_occurrence_menu
@@ -2283,9 +2283,9 @@ def test_l4_insight_occurrences_respect_typed_prerequisites_against_acquisitions
     envelope = _two_milestone_insight_envelope(None)
     envelope["choices_by_slot"]["insight_priorities"] = [
         {"choice_id": "insight.tools", "name": "Tools", "prerequisites": [{"kind": "path", "operator": "requires", "target_id": "path.body"}]},
-        {"choice_id": "insight.other", "name": "Other", "prerequisites": [{"kind": "sphere", "operator": "requires", "target_id": "sphere.alchemy"}]},
+        {"choice_id": "insight.other", "name": "Other", "prerequisites": [{"kind": "aspect", "operator": "requires", "target_id": "aspect.alchemy"}]},
     ]
-    qi_only = CommittedState.empty().with_slot("path_choice", ["path.qi"]).with_pair("sphere.alchemy", "talent.alchemy.free")
+    qi_only = CommittedState.empty().with_slot("path_choice", ["path.qi"]).with_pair("aspect.alchemy", "talent.alchemy.free")
     menu = build_insight_occurrence_menu(request, envelope, qi_only, milestone_id="milestone.cl8")
     assert menu is not None
     assert {option.choice_ids for option in menu.options} == {("insight.other",)}
@@ -2414,7 +2414,7 @@ def test_l4_no_foundation_is_offered_below_cl_5() -> None:
 def test_l4_ordinary_talents_respect_typed_prerequisites() -> None:
     # Talent requirements are typed prerequisites on the skeleton rows and the
     # validator checks them against the acquisitions (not planning picks).
-    rows = {"talent.a.first": "sphere.a", "talent.a.chain": "sphere.a"}
+    rows = {"talent.a.first": "aspect.a", "talent.a.chain": "aspect.a"}
     envelope = {
         "ordinary_talent_count": 2,
         "choices_by_slot": {
@@ -2422,20 +2422,20 @@ def test_l4_ordinary_talents_respect_typed_prerequisites() -> None:
                 "talent.a.first": {"choice_id": "talent.a.first", "name": "First"},
                 "talent.a.chain": {"choice_id": "talent.a.chain", "name": "Chain", "prerequisites": [{"kind": "talent", "operator": "requires", "target_id": "talent.a.first"}]},
             },
-            "sphere_priorities": [{"choice_id": "sphere.a", "name": "A"}],
+            "aspect_priorities": [{"choice_id": "aspect.a", "name": "A"}],
         },
         "allowed_choice_ids_by_slot": {"advancement_skeleton": list(rows)},
         "typed_choice_authority_by_slot": {
             "advancement_skeleton": {
                 "stage2_authority_by_choice": {
-                    tid: {"authority_complete": True, "allowed_channels": ["level-choice"], "allowed_kinds": ["level_talent_acquisition"], "minimum_cl": 1, "sphere_id": sid}
+                    tid: {"authority_complete": True, "allowed_channels": ["level-choice"], "allowed_kinds": ["level_talent_acquisition"], "minimum_cl": 1, "aspect_id": sid}
                     for tid, sid in rows.items()
                 },
             },
         },
     }
     request = {"request_sha256": "a" * 64}
-    state = CommittedState.empty().with_pair("sphere.a", "talent.a.free")
+    state = CommittedState.empty().with_pair("aspect.a", "talent.a.free")
     first = build_ordinary_talent_menu(request, envelope, state, cl=1)
     assert {o.choice_ids[0] for o in first.options} == {"talent.a.first"}
     state = commit_option(first, first.options[0].option_id, state)
@@ -2476,12 +2476,12 @@ def test_l4_identity_step_proposes_a_concept_and_foundation_is_required_from_cl_
 
 def _priority_envelope() -> tuple[dict, dict]:
     talents = {
-        "TAL_DEATH_BONE_WARD": ("sphere.death", 1),
-        "TAL_DEATH_DEATH_MASK": ("sphere.death", 1),
-        "TAL_DEATH_CORPSE_SERVANT": ("sphere.death", 5),
-        "TAL_DEATH_CORPSE_SERVANT_STAT_BLOCK": ("sphere.death", 5),
-        "TAL_DAEMON_CLAW": ("sphere.daemonic", 1),
-        "TAL_ALCHEMY_ANTIDOTE": ("sphere.alchemy", 1),
+        "tianxia.talent.death.bone_ward_last_breath_witness": ("aspect.death", 1),
+        "tianxia.talent.death.orthodox_rites_utility": ("aspect.death", 1),
+        "tianxia.talent.death.corpse_servant_corpse_command": ("aspect.death", 5),
+        "TAL_DEATH_CORPSE_SERVANT_STAT_BLOCK": ("aspect.death", 5),
+        "TAL_DAEMON_CLAW": ("aspect.daemonic", 1),
+        "TAL_ALCHEMY_ANTIDOTE": ("aspect.alchemy", 1),
     }
     rows = {tid: {"choice_id": tid, "name": tid.replace("TAL_", "").replace("_", " ").title(), "acquisition_channels": ["level-choice"]} for tid in talents}
     rows["TAL_DEATH_CORPSE_SERVANT_STAT_BLOCK"]["name"] = "Corpse Servant Stat Block"
@@ -2490,8 +2490,8 @@ def _priority_envelope() -> tuple[dict, dict]:
         "stage1_prompt": {"envelope": {"user_locks": [
             {"field": "character_sheet.generation_route", "value": "ai_bootstrap"},
             {"field": "character_sheet.planning_preferences", "value": {
-                "sphere_priority_ids": ["sphere.daemonic", "sphere.death", "sphere.alchemy"],
-                "talent_priority_ids": ["TAL_DEATH_CORPSE_SERVANT", "TAL_DEATH_DEATH_MASK", "TAL_DEATH_UNPUBLISHED"],
+                "aspect_priority_ids": ["aspect.daemonic", "aspect.death", "aspect.alchemy"],
+                "talent_priority_ids": ["tianxia.talent.death.corpse_servant_corpse_command", "tianxia.talent.death.orthodox_rites_utility", "TAL_DEATH_UNPUBLISHED"],
             }},
         ]}},
     }
@@ -2499,16 +2499,16 @@ def _priority_envelope() -> tuple[dict, dict]:
         "frozen_owner_target_cl": {"value": 10},
         "ordinary_talent_count": 10,
         "response_contract": {
-            "expected_acquisition_counts": {"sphere_free_talent_pairs": 1, "ordinary_talent_ids": 10},
-            "presented_legal_first_cycle_pairs": [{"sphere_id": "sphere.alchemy", "talent_id": "TAL_ALCHEMY_ANTIDOTE", "sphere_name": "Alchemy", "talent_name": "Antidote"}],
+            "expected_acquisition_counts": {"aspect_free_talent_pairs": 1, "ordinary_talent_ids": 10},
+            "presented_legal_first_cycle_pairs": [{"aspect_id": "aspect.alchemy", "talent_id": "TAL_ALCHEMY_ANTIDOTE", "aspect_name": "Alchemy", "talent_name": "Antidote"}],
         },
         "choices_by_slot": {
-            "sphere_priorities": {sid: {"choice_id": sid, "name": sid.split(".")[-1].title(), "acquisition_channels": ["sphere-acquisition"]} for sid in ("sphere.death", "sphere.daemonic", "sphere.alchemy")},
+            "aspect_priorities": {sid: {"choice_id": sid, "name": sid.split(".")[-1].title(), "acquisition_channels": ["aspect-acquisition"]} for sid in ("aspect.death", "aspect.daemonic", "aspect.alchemy")},
             "advancement_skeleton": rows,
         },
-        "allowed_choice_ids_by_slot": {"sphere_priorities": ["sphere.death", "sphere.daemonic", "sphere.alchemy"], "advancement_skeleton": list(rows)},
+        "allowed_choice_ids_by_slot": {"aspect_priorities": ["aspect.death", "aspect.daemonic", "aspect.alchemy"], "advancement_skeleton": list(rows)},
         "typed_choice_authority_by_slot": {"advancement_skeleton": {"stage2_authority_by_choice": {
-            tid: {"authority_complete": True, "allowed_channels": ["ai-bootstrap-free-cl1-talent", "level-choice"], "allowed_kinds": ["ai_bootstrap_talent_acquisition", "level_talent_acquisition"], "minimum_cl": cl, "sphere_id": sid}
+            tid: {"authority_complete": True, "allowed_channels": ["ai-bootstrap-free-cl1-talent", "level-choice"], "allowed_kinds": ["ai_bootstrap_talent_acquisition", "level_talent_acquisition"], "minimum_cl": cl, "aspect_id": sid}
             for tid, (sid, cl) in talents.items()
         }}},
         "owner_locks": {"by_slot": {}, "zero_owner_path_locks_are_legal": True},
@@ -2516,38 +2516,38 @@ def _priority_envelope() -> tuple[dict, dict]:
     return request, envelope
 
 
-def test_l4_owner_priorities_drive_the_free_pair_level_talents_and_sphere_list() -> None:
+def test_l4_owner_priorities_drive_the_free_pair_level_talents_and_aspect_list() -> None:
     # Owner decision 10: wizard priorities are binding.  The server presented
     # only an Alchemy sample pair; the walk builds the full legal set, takes
-    # the priority Sphere owning the most priority Talents (Death, not the
+    # the priority Aspect owning the most priority Talents (Death, not the
     # first-listed Daemonic), prefers priority Talents inside it, forces a
-    # legal priority Talent at every level-talent step, leads the Sphere
-    # priorities list with the owner's Spheres, and never offers a stat block.
+    # legal priority Talent at every level-talent step, leads the Aspect
+    # priorities list with the owner's Aspects, and never offers a stat block.
     from character_creation.creative_controller.linear_menus import (
         _legal_free_pairs,
-        build_sphere_free_talent_pair_menu,
-        build_sphere_priorities_menu,
+        build_aspect_free_talent_pair_menu,
+        build_aspect_priorities_menu,
     )
 
     request, envelope = _priority_envelope()
     legal = _legal_free_pairs(request, envelope)
-    assert {(p["sphere_id"], p["talent_id"]) for p in legal} == {
-        ("sphere.death", "TAL_DEATH_BONE_WARD"), ("sphere.death", "TAL_DEATH_DEATH_MASK"),
-        ("sphere.daemonic", "TAL_DAEMON_CLAW"), ("sphere.alchemy", "TAL_ALCHEMY_ANTIDOTE"),
+    assert {(p["aspect_id"], p["talent_id"]) for p in legal} == {
+        ("aspect.death", "tianxia.talent.death.bone_ward_last_breath_witness"), ("aspect.death", "tianxia.talent.death.orthodox_rites_utility"),
+        ("aspect.daemonic", "TAL_DAEMON_CLAW"), ("aspect.alchemy", "TAL_ALCHEMY_ANTIDOTE"),
     }
     state = CommittedState.empty().with_slot("path_choice", ["path.qi"])
-    pair_menu = build_sphere_free_talent_pair_menu(request, envelope, state, pair_index=1)
-    assert [o.choice_ids for o in pair_menu.options] == [("sphere.death", "TAL_DEATH_DEATH_MASK")]
+    pair_menu = build_aspect_free_talent_pair_menu(request, envelope, state, pair_index=1)
+    assert [o.choice_ids for o in pair_menu.options] == [("aspect.death", "tianxia.talent.death.orthodox_rites_utility")]
     state = commit_option(pair_menu, pair_menu.options[0].option_id, state)
 
     descriptors = [step_id for step_id, _k, _s in _step_descriptors(request, envelope, state)]
-    assert "ordinary_talent:1" in descriptors and "sphere_route" not in descriptors
+    assert "ordinary_talent:1" in descriptors and "aspect_route" not in descriptors
 
     cl1 = build_ordinary_talent_menu(request, envelope, state, cl=1)
-    assert {o.choice_ids[0] for o in cl1.options} == {"TAL_DEATH_BONE_WARD"}
+    assert {o.choice_ids[0] for o in cl1.options} == {"tianxia.talent.death.bone_ward_last_breath_witness"}
     state = commit_option(cl1, cl1.options[0].option_id, state)
     cl5 = build_ordinary_talent_menu(request, envelope, state, cl=5)
-    assert [o.choice_ids[0] for o in cl5.options] == ["TAL_DEATH_CORPSE_SERVANT"]
+    assert [o.choice_ids[0] for o in cl5.options] == ["tianxia.talent.death.corpse_servant_corpse_command"]
     state = commit_option(cl5, cl5.options[0].option_id, state)
     cl6 = build_ordinary_talent_menu(request, envelope, state, cl=6)
     assert cl6 is None or all(o.choice_ids[0] != "TAL_DEATH_CORPSE_SERVANT_STAT_BLOCK" for o in cl6.options)
@@ -2559,9 +2559,9 @@ def test_l4_owner_priorities_drive_the_free_pair_level_talents_and_sphere_list()
         if menu is None:
             break
         state = commit_option(menu, menu.options[0].option_id, state)
-    priorities = build_sphere_priorities_menu(request, envelope, state)
+    priorities = build_aspect_priorities_menu(request, envelope, state)
     assert priorities is not None
-    assert priorities.options[0].choice_ids[:3] == ("sphere.daemonic", "sphere.death", "sphere.alchemy")
+    assert priorities.options[0].choice_ids[:3] == ("aspect.daemonic", "aspect.death", "aspect.alchemy")
 
 
 def _fresh_project_from_owner_locks(projects, golden_project_id: str) -> str:
@@ -2711,7 +2711,7 @@ def test_l4_opt_in_li_wei_public_dcc_start_uses_real_apply_and_validates_plan() 
         required_slots = sorted(
             slot_id
             for slot_id in provider_contract.get("required_selection_slots") or []
-            if slot_id in {"sphere_priorities", "insight_priorities", "item_priorities"}
+            if slot_id in {"aspect_priorities", "insight_priorities", "item_priorities"}
         )
         validated = validate_delegated_choice_plan(
             result,
@@ -2899,16 +2899,16 @@ def test_l4_assembly_omits_bounded_fields_the_sealed_contract_never_advertised()
     assert set(legacy["bounded_choices"]) == {"ability_scores", "foundation_initial_stage"}
 
 
-def test_l4_locked_background_talent_restricts_sphere_menu_to_its_sealed_package() -> None:
+def test_l4_locked_background_talent_restricts_aspect_menu_to_its_sealed_package() -> None:
     # A Background Talent owner lock names one exact sealed package: the walk
-    # must not offer another package's sphere, which the response validator
+    # must not offer another package's aspect, which the response validator
     # would reject as CG1_DELEGATED_BACKGROUND_PACKAGE_MISMATCH.
     slots = {
         "background_choice": [{"choice_id": "background.scout", "name": "Border Scout"}],
-        "background_sphere_choice": [
-            {"choice_id": "sphere.athletics", "name": "Athletics"},
-            {"choice_id": "sphere.sniper", "name": "Sniper"},
-            {"choice_id": "sphere.trap", "name": "Trap"},
+        "background_aspect_choice": [
+            {"choice_id": "aspect.athletics", "name": "Athletics"},
+            {"choice_id": "aspect.sniper", "name": "Sniper"},
+            {"choice_id": "aspect.trap", "name": "Trap"},
         ],
         "background_talent_choice": [{"choice_id": "talent.sniper", "name": "Still-Scope Posture"}],
     }
@@ -2920,7 +2920,7 @@ def test_l4_locked_background_talent_restricts_sphere_menu_to_its_sealed_package
         "owner_locks": {
             "by_slot": {
                 "background_choice": ["background.scout"],
-                "background_sphere_choice": [],
+                "background_aspect_choice": [],
                 "background_talent_choice": ["talent.sniper"],
             },
             "zero_owner_path_locks_are_legal": True,
@@ -2929,9 +2929,9 @@ def test_l4_locked_background_talent_restricts_sphere_menu_to_its_sealed_package
             "background_choice": {
                 "background_package_linkage": {
                     "background.scout": [
-                        {"background_sphere_choice_id": "sphere.athletics", "background_talent_choice_id": "talent.athletics", "package_index": 0},
-                        {"background_sphere_choice_id": "sphere.trap", "background_talent_choice_id": "talent.trap", "package_index": 1},
-                        {"background_sphere_choice_id": "sphere.sniper", "background_talent_choice_id": "talent.sniper", "package_index": 2},
+                        {"background_aspect_choice_id": "aspect.athletics", "background_talent_choice_id": "talent.athletics", "package_index": 0},
+                        {"background_aspect_choice_id": "aspect.trap", "background_talent_choice_id": "talent.trap", "package_index": 1},
+                        {"background_aspect_choice_id": "aspect.sniper", "background_talent_choice_id": "talent.sniper", "package_index": 2},
                     ]
                 }
             }
@@ -2940,12 +2940,12 @@ def test_l4_locked_background_talent_restricts_sphere_menu_to_its_sealed_package
     }
     request = {"request_sha256": "a" * 64, "concept": "A patient cultivator"}
     state = CommittedState.empty().with_slot("background_choice", ["background.scout"])
-    menu = build_background_sphere_choice_menu(request, envelope, state)
+    menu = build_background_aspect_choice_menu(request, envelope, state)
     assert menu is not None
-    assert [option.choice_ids for option in menu.options] == [("sphere.sniper",)]
+    assert [option.choice_ids for option in menu.options] == [("aspect.sniper",)]
 
     unlocked = json.loads(json.dumps(envelope))
     unlocked["owner_locks"]["by_slot"]["background_talent_choice"] = []
-    every = build_background_sphere_choice_menu(request, unlocked, state)
+    every = build_background_aspect_choice_menu(request, unlocked, state)
     assert every is not None
-    assert [option.choice_ids for option in every.options] == [("sphere.athletics",), ("sphere.sniper",), ("sphere.trap",)]
+    assert [option.choice_ids for option in every.options] == [("aspect.athletics",), ("aspect.sniper",), ("aspect.trap",)]

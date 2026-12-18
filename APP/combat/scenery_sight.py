@@ -47,8 +47,7 @@ def terrain_blocks_sight(row):
         row['type'] == 'SIMPLE_COVER' or DEFAULTS['terrain_ft'].get(row.get('look'),0) >= 5)
 
 
-# Painted scenery blocks sight through one invisible centre plus per square (owner 2026-10-23: "plus symbols
-# should be default for most objects so you can see what the object is and it still blocks the sight"): the art
+# Painted scenery blocks sight through one invisible centre plus per square: the art
 # stays readable and the cross hides what is behind it. Only looks that really fill their square keep full-square
 # sight -- a low wall is a wall run seen from above, a palisade is a wall of upright logs, and a crag or cliff edge
 # is a solid rock face that is the square. Both the map editor and a fight read this one list.

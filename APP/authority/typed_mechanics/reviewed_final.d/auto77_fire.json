@@ -1,0 +1,236 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinal.v1",
+ "note": "Fire aspect (AUTO77, 2026-10-05): the printed lines that were GM riders, retyped against what the table now runs. Rows: combat/rules/feature_blocks.d/auto77_fire.json; plug-ins combat/ext/fire_aspect.py and combat/ext/base_augments.py. A printed limitation the table enforces by its own construction is not the GM's to apply, so it leaves `riders` (the GM's reminder list).",
+ "mechanics": {
+  "tianxia.talent.fire.furnace_heart_overheat_talent": {
+   "text_sha256": "b0a5721df5a012e25d829a6c037ab5903e445dec263eadd0626b56a0887e76ac",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [
+      "fire"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176",
+     "origin": "model_v2",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Burn"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "one_minute",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "FIRE_TAL_INCINERATING_LANCE": {
+   "text_sha256": "2a4aa521a3e8c65ba505132115055fa75525308afca829b9baf427dba6721d31",
+   "effects": [
+    {
+     "type": "activation_resistance_choice",
+     "damage_types": [
+      "fire"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:164"
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "fire"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:164",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         10,
+         14,
+         8,
+         8
+        ],
+        [
+         15,
+         20,
+         10,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "burning",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:164",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:164",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "120-foot line, 5 feet wide"
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:164",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": true,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "b4ac66e5af71e2cb901c49036d4b09921551a95d2f9dc055aa034198a113ef17": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 120,
+    "source": "text",
+    "width_ft": 5
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

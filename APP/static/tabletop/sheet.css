@@ -743,15 +743,15 @@ button.stat:hover .roll-hint, button.stat:focus-visible .roll-hint { opacity: .9
 .lib-ul { margin: 0 0 8px; padding-left: 1.2em; }
 .lib-ul li { margin: 2px 0; }
 .lib-text code { font-size: calc(12.5px * var(--cf-text-scale, 1)); padding: 0 4px; border-radius: 4px; background: var(--chip-bg); border: 1px solid var(--edge-soft); }
-.lib-card mark, .lib-sphere mark { background: color-mix(in srgb, var(--accent) 45%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
-.lib-sphere-about { margin-bottom: 8px; }
+.lib-card mark, .lib-aspect mark { background: color-mix(in srgb, var(--accent) 45%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+.lib-aspect-about { margin-bottom: 8px; }
 
 /* Reactions order (owner 2026-09-26): ranked rows with move buttons and a use toggle. */
 .reaction-row.is-off { opacity: 0.55; }
 .reaction-tools { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .reaction-tools .btn { min-width: 2em; padding: 2px 6px; }
 
-/* Grow tab (owner 2026-09-27): learning Spheres and talents, forging techniques */
+/* Grow tab (owner 2026-09-27): learning talents, forging techniques */
 .grow-list { display: grid; gap: 4px; margin-top: 6px; max-height: 340px; overflow: auto; }
 .grow-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; font-size: calc(12.5px * var(--cf-text-scale, 1)); padding: 3px 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 18%, transparent); }
 .grow-row .badge { margin-left: 6px; }

@@ -138,7 +138,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
     preferredTargets: () => [],
     $: selector => selector === "#ttViewerPicker" ? viewerPickerDialog
       : {replaceChildren() {}, remove() {}, classList:{contains:()=>false}},
-    document: {body: {classList: {remove() {}}}}, clearTimeout() {}, squareFogDebug: () => false,
+    document: {body: {classList: {add() {}, remove() {}}}}, clearTimeout() {}, squareFogDebug: () => false,
     mapFromState: () => ({width: 8, height: 8, walls: [], background: {}, cells: {blocked: [], sight: []}, floors: []}),
     board: {setMap() {}, setRoofView() {}, setTokens() {}, setZones() {}, setHighlights() {}, setMovementExplanation() {}, setFog() {}}, wallSightCells: () => [], opacityGrid: () => [],
     loadConditionInfo() {}, tabletopUrl: id => `?match=${id}`,

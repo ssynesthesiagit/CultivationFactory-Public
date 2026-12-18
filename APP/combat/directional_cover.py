@@ -1,7 +1,6 @@
 """Exact square-edge crossings for opt-in facing-dependent attack cover."""
 from fractions import Fraction
 
-from . import ext
 from .gate2_runtime_models import Position
 
 
@@ -82,8 +81,6 @@ def _terrain_cover(engine, a, b, ranged):
 
 
 def cover_bonus(engine, attacker, target, *, ranged, base=0, attack=None, tactical=False, ray_paths=None):
-    if not ext.has("directional_cover") and not ext.has("effect_cover"):
-        return base
     bonuses = []
     answered = False
     for a, b, ray in (sight_rays(engine, attacker, target, tactical=tactical) if ray_paths is None else ray_paths):
@@ -117,8 +114,6 @@ def tactical_cover(engine, attacker, target, position, attacks=None):
     target is a copy; actors, scopes and saved state are never modified.
     """
     base = engine.grid.cover_bonus(attacker.position, position)
-    if not ext.has('directional_cover'):
-        return base
     from .attack_provenance import ranged_attacks
     threats = ranged_attacks(engine, attacker) if attacks is None else attacks
     projected = target.model_copy(update={'position': position})

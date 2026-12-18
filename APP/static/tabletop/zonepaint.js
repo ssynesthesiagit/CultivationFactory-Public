@@ -1,5 +1,4 @@
-// Zone materials (owner 2026-09-27): "procedural modifications to the floor depending on the
-// effect".  Each material paints its own look over exactly a zone's squares: a per-pixel base
+// Zone materials. Each material paints its own look over exactly a zone's squares: a per-pixel base
 // (noise), vector detail (flames, cinders, bones, runes) and, for the lively ones, a few extra
 // layers the stylesheet animates with transforms and opacity only (cheap: the GPU moves them,
 // nothing is repainted per frame).
@@ -557,14 +556,13 @@ M.vines = {
   },
 };
 
-// A bamboo grove seen from above (owner 2026-09-29: "its not got any bamboo look about it"; rebuilt 2026-10-08: "culms
-// seen from above as ringed green discs with leaf sprays, not starbursts"). Each stand is a tight cluster of upright
+// A bamboo grove seen from above: culms as ringed green discs with leaf sprays, not starbursts. Each stand is a tight cluster of upright
 // culms -- green discs with a lit north-west rim, a pale node face and a dark hollow, each throwing a short south-east
 // shadow -- under and around fans of long narrow leaves on short twigs. A darker understory of leaves sits beneath;
 // lighter sprays reach outward on top, leaving the culm tops visible at the heart, so it reads as a thicket.
 M.bamboo = {
   // Only the canopy's shade on the ground under it, mostly see-through, so the floor of the map shows between the culms
-  // and a big stand has no box of its own colour around it (owner 2026-09-29: "there is a green box around it").
+  // and a big stand has no box of its own colour around it.
   base: ({noise, fine}) => (x, y) => {
     const n = noise(x * 0.7, y * 0.7), f = fine(x * 7, y * 7, 3);
     return [18 + f * 10 + n * 8, 20 + f * 10 + n * 8, 10 + f * 6, 55 + n * 35];

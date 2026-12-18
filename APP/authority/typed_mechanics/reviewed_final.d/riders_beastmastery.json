@@ -1,0 +1,35 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#distant_tamer": {
+   "text_sha256": "ceced521e9d7e81f82083fcaa9e6d5c894627eccfbad318b3225d22718b2655c",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Beast Tamer"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "add_range_ft": 90
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Beast Tamer",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -10,7 +10,7 @@
 -- The bytes were already stored elsewhere: 45,682 of those rows are
 -- byte-identical to the catalog_records row carrying the same record_hash,
 -- and within catalog_records a record_hash maps to exactly one data_json.
--- Only one row (a non-sphere METHOD-081 authority record, 4 KB) has no
+-- Only one row (a non-aspect METHOD-081 authority record, 4 KB) has no
 -- catalogue row at all.
 --
 -- So the base table now stores a record_hash reference, content that has no

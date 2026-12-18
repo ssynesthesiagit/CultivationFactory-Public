@@ -183,7 +183,7 @@ BEATS = "resource:named.gravebeat"
 
 
 def heal(engine, subject_id, amount=20):
-    from combat.ext import spirit_traditions as st
+    from combat import prefight as st
 
     subject = engine.state.actors[subject_id]
     ctx = st.context(engine, subject, st.feature_action(engine, subject, "test:healing"), [subject], {"pb": 3, "save_dc": 10, "cl": 5})

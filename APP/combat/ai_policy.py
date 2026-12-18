@@ -9,7 +9,7 @@ import zipfile
 
 def enrich_policy(policy, sheet, package):
     """Return an enriched copy; missing/malformed optional JSON is neutral."""
-    from . import ext
+    from .target_knowledge import policy_goal
     guidance = dict(sheet)
     try:
         with zipfile.ZipFile(package) as archive:
@@ -20,8 +20,5 @@ def enrich_policy(policy, sheet, package):
     except (OSError, ValueError, KeyError, zipfile.BadZipFile):
         pass
     result = dict(policy)
-    for additions in ext.run_strict('ai_policy_enrichment', dict(policy), guidance):
-        if not isinstance(additions, dict):
-            raise ValueError('ai_policy_enrichment must return a dict or None')
-        result.update(additions)
+    result.update(policy_goal(dict(policy), guidance) or {})
     return result

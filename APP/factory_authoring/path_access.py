@@ -1,8 +1,6 @@
-"""Which Paths may learn which Aspects, and Body Refining's external projection (owner 2026-09-27: "body refining isnt
-modifying access to Aspects and the whole 'using qi outside of the body' isnt being enforced. The ai chose lava spit and
-other ranged qi techniques").
+"""Which Paths may learn which Aspects, and Body Refining's external projection.
 
-authority/Tianxia_Sphere_Path_Access_R1.json holds each Aspect's printed Primary / Secondary / Rare Path lines. A Path
+authority/Tianxia_Aspect_Path_Access_R1.json holds each Aspect's printed Primary / Secondary / Rare Path lines. A Path
 not listed cannot learn the Aspect (Ash lists Qi Cultivation and Spirit Awakening only). A "through ..." route (Magma:
 "Body Refining through Volcanic Body scripture") is allowed for now and reported, pending the owner's ruling on routes.
 
@@ -20,20 +18,20 @@ from pathlib import Path
 from typing import Any, Iterable
 
 APP = Path(__file__).resolve().parents[1]
-ACCESS = APP / "authority" / "Tianxia_Sphere_Path_Access_R1.json"
+ACCESS = APP / "authority" / "Tianxia_Aspect_Path_Access_R1.json"
 TYPED = APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 BODY = "tianxia.path.body_refining"
 
 
 @lru_cache(maxsize=2)
 def _access(mtime: float) -> dict[str, Any]:
-    return json.loads(ACCESS.read_text(encoding="utf-8"))["spheres"]
+    return json.loads(ACCESS.read_text(encoding="utf-8"))["aspects"]
 
 
 @lru_cache(maxsize=2)
 def _mechanics(mtime: float) -> dict[str, dict[str, Any]]:
     rows = json.loads(TYPED.read_text(encoding="utf-8"))["mechanics"]
-    return {key: {"sphere_id": row.get("sphere_id"), "economy": (row.get("activation") or {}).get("economy"),
+    return {key: {"aspect_id": row.get("aspect_id"), "economy": (row.get("activation") or {}).get("economy"),
                   "range": row.get("range"), "area": row.get("area"), "weapon": bool(row.get("weapon_delivery")),
                   "name": row.get("name")} for key, row in rows.items()}
 
@@ -46,8 +44,8 @@ def mechanic(talent_id: str) -> dict[str, Any] | None:
     return _mechanics(TYPED.stat().st_mtime).get(talent_id)
 
 
-def can_learn(sphere_id: str, paths: Iterable[str], owned_ids: Iterable[str] = ()) -> bool:
-    entry = access().get(sphere_id)
+def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = ()) -> bool:
+    entry = access().get(aspect_id)
     paths = set(paths)
     if entry is None or not paths:
         return True  # an unknown Aspect, or no Path chosen yet: nothing to check
@@ -69,19 +67,19 @@ def _projects(row: dict[str, Any]) -> bool:
     return ranged or bool(area.get("size_ft")) and not area.get("centered_on_self") and isinstance(feet, (int, float)) and feet > 5
 
 
-def blocked(choice_id: str, paths: Iterable[str], sphere_of_route: dict[str, str] | None = None,
+def blocked(choice_id: str, paths: Iterable[str], aspect_of_route: dict[str, str] | None = None,
             owned_ids: Iterable[str] = ()) -> str | None:
     """Why this choice is not for a character of these Paths, or None."""
     paths = set(paths)
     if not paths:
         return None
-    sphere_id = (sphere_of_route or {}).get(choice_id) or (choice_id if choice_id in access() else None)
-    row = None if sphere_id else mechanic(choice_id)
+    aspect_id = (aspect_of_route or {}).get(choice_id) or (choice_id if choice_id in access() else None)
+    row = None if aspect_id else mechanic(choice_id)
     if row is not None:
-        sphere_id = row.get("sphere_id")
-    if sphere_id and not can_learn(sphere_id, paths, owned_ids):
-        return f"{access()[sphere_id]['name']} is not an Aspect your Path can learn"
-    entry = access().get(sphere_id or "") or {}
+        aspect_id = row.get("aspect_id")
+    if aspect_id and not can_learn(aspect_id, paths, owned_ids):
+        return f"{access()[aspect_id]['name']} is not an Aspect your Path can learn"
+    entry = access().get(aspect_id or "") or {}
     if row is not None and paths == {BODY} and entry.get("power", True) and BODY not in entry.get("primary", [BODY]) and _projects(row):
         return f"{row.get('name')} projects Qi beyond the body (Body Refining needs a printed exception)"
     return None

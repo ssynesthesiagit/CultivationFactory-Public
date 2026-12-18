@@ -41,7 +41,6 @@ from .gate2_runtime_models import (
     ZoneState,
 )
 from .models import StrictModel
-from .ext.grid_radius_cache import cells_in_radius
 
 RUNTIME_ADAPTER_ID = "TianxiaFoundry.CharacterCombatRuntimeAdapter.C3A-R"
 RUNTIME_ADAPTER_VERSION = "1.0.0"
@@ -67,7 +66,6 @@ class RuntimeMechanicSupport(StrictModel):
     runtime_catalog_entry: str
     executing_handler: str
     reducer_event_types: tuple[str, ...]
-    dry_run_test: str
     status: Literal[
         "RUNTIME_EXECUTABLE",
         "RUNTIME_EXECUTABLE_AFTER_BOUNDED_EXTENSION",
@@ -363,15 +361,10 @@ class CharacterCombatRuntimeAdapter:
                     runtime_catalog_entry=catalog,
                     executing_handler=handler,
                     reducer_event_types=tuple(sorted(set(self._event_types_for(mechanic.stable_id)))),
-                    dry_run_test=f"tests/test_c3ar_runtime_executability.py::test_runtime_support_matrix_all_30[{mechanic.stable_id}]",
                     status="RUNTIME_EXECUTABLE_AFTER_BOUNDED_EXTENSION",
                 )
             )
         return tuple(sorted(rows, key=lambda row: row.stable_id))
-
-    @staticmethod
-    def _test_name(stable_id: str) -> str:
-        return "test_runtime_" + stable_id.replace(":", "_").replace(".", "_")
 
     @staticmethod
     def _event_types_for(stable_id: str) -> tuple[str, ...]:
@@ -387,9 +380,8 @@ class CharacterCombatRuntimeAdapter:
 
     @staticmethod
     def _qi_armor_numbers(locked: Any | None) -> dict[str, int]:
-        """Qi Armor's cost and AC bonus from its typed record (owner 2026-09-30: the owner's printed-text edit, +3 -> +5,
-        authority/typed_mechanics/owner_text_edits.json; combat/typed_numbers.py), else from the sealed package's own lock
-        row. A saved fight keeps the numbers its stored bundle recorded."""
+        """Qi Armor's cost and AC bonus from its typed record (combat/typed_numbers.py), else from the sealed
+        package's own lock row. A saved fight keeps the numbers its stored bundle recorded."""
         from .typed_numbers import ac_bonus, authority_mechanics, cost
 
         record = authority_mechanics().get(locked.source.record_id if locked is not None else QI_ARMOR_RECORD_ID)
@@ -545,6 +537,15 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         self.typed_passive_rows: dict[str, list[dict[str, Any]]] = {}
         self.typed_reaction_rows: dict[str, list[dict[str, Any]]] = {}
         self.typed_bundle_documents: tuple[dict[str, Any], ...] = ()
+        # Gate2Engine.__init__ sets this typed transient state (gate2_engine.py);
+        # this engine skips that constructor, and inherited save/attack code
+        # reads _typed_roll_outcome directly. Portable actors are not Factory
+        # typed actors and have no summons, so the Gate2 empty defaults fit.
+        self.typed_actor_ids: set[str] = set()
+        self._typed_roll_outcome: dict[str, str] = {}
+        self._typed_negated: set[tuple[str, str]] = set()
+        self.summon_records: dict[str, dict[str, Any]] = {}
+        self._summon_skip = False
         templates = {bundle.actor_template.entity_id: bundle.actor_template}
         for row in additional_actors:
             if row.entity_id in templates:
@@ -876,7 +877,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         return modifier_id
 
     def _ignite_object(self, object_id: str, source_id: str, actor_id: str) -> None:
-        from .ext.objects import ignite
+        from .objects import ignite
         ignite(self, object_id, source_id, actor_id)
 
     def _create_runtime_zone(
@@ -958,10 +959,14 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         )
 
     def _no_opportunity_movement(self, actor: ActorState, destination: Position, source_id: str, intent: ActionIntent) -> None:
-        from .ext.portable_steps import commit
         actor.turn_flags["c3ar:no_opportunity_packet"] = self._transaction_id
         try:
-            commit(self, actor, destination, source_id, intent)
+            # A separate 15-foot grant spent through native steps and recorded hazards.
+            found = route(self, actor, destination)
+            if found is None:
+                raise ValueError('Combustive Step destination is not reachable within 15 feet')
+            path, _ = found
+            self.grant_movement(actor, path, source_id, feet=15, intent=intent, provokes=False, mode='walk')
         finally:
             actor.turn_flags.pop("c3ar:no_opportunity_packet", None)
 
@@ -1035,7 +1040,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         overheat: bool = False, declaration_cover: int | None = None,
     ) -> bool:
         """Own portable declaration scratch for direct and opportunity attacks."""
-        from .ext.attack_defenses import declaration_resolution
+        from .attack_provenance import declaration_resolution
 
         with declaration_resolution(self):
             return CharacterCombatRuntimeEngine._resolve_character_attack_in_scope(self, actor, target, source_id=source_id, attack_bonus=attack_bonus,
@@ -1070,9 +1075,6 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
                 range_ft=(declared_action.range_ft or declared_action.reach_ft or 5) if declared_action else 5)
 
         resolved_roll_id = ""
-        from .attack_declaration import intercepted
-        if intercepted(self, actor, target, source_id, intent, spec={}):
-            return False
         hit_snapshots = {}
         attack_context = None
 
@@ -1125,7 +1127,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         original_modes = {mode} | set(chosen_modes)
         mode_receipts = []
         self._attack_mode(actor, target, contributions=original_modes, ranged=ranged, reasons=mode_receipts)
-        from .ext.ability_source import combine_modes
+        from .source_expressions import combine_modes
         checkpoint_modes = {row.get('mode') for row in checkpoint_results
                             if isinstance(row, dict) and row.get('mode') in {'ADVANTAGE', 'DISADVANTAGE'}}
         mode = combine_modes(original_modes | checkpoint_modes)
@@ -1172,7 +1174,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
             payload={**roll.model_dump(mode="json"), "target_ac": effective_ac, "provisional_hit": hit,
                      **({"chosen_attack_modes": sorted(chosen_modes)} if chosen_modes else {})},
         )
-        from .ext.attack_defenses import bind_declared_roll
+        from .attack_provenance import bind_declared_roll
 
         bind_declared_roll(self, actor.entity_id, source_id, 1, (target.entity_id,), roll.roll_id)
         from .typed_reactions import on_attack_rolled
@@ -1232,10 +1234,9 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         if not hit:
             return settled(False)
         from .damage_context import AttackDamage
-        from .attack_notifications import capture
         attack_context = AttackDamage(source_id, actor.entity_id, target.entity_id, 1,
             roll.roll_id, natural, roll.total, natural == 20)
-        hit_snapshots = capture(self, actor, target, attack_context, intent)
+        hit_snapshots = {}
         total = fixed_damage or 0
         if damage is not None and fixed_damage is None:
             damage_roll = self.roller.roll(
@@ -1263,14 +1264,10 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
                 target_ids=(target.entity_id,),
                 payload={"added_damage": 3, "source": source_id},
             )
-        from .ext import transform
-        damage_context = {"attack": True, "qi_powered": qi_powered}
-        total = transform("character_damage_amount", total, self, actor, target, source_id, intent, damage_context)
         from .damage_context import AttackDamage
         attack_context = AttackDamage(source_id, actor.entity_id, target.entity_id, 1,
             roll.roll_id, natural, roll.total, natural == 20)
-        damage_receipt = {}
-        hp_damage = self._commit_damage(
+        self._commit_damage(
             target,
             total,
             damage_type,
@@ -1279,11 +1276,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
             intent,
             reaction_depth=0,
             attack_context=attack_context,
-            receipt=damage_receipt,
         )
-        damage_context["damage_dealt"] = int(damage_receipt.get("damage_dealt") or 0)
-        from .ext import run_checkpoint
-        run_checkpoint("character_damage_committed", self, target, actor, damage_type, hp_damage, source_id, damage_context)
         if overheat:
             self._ignore_resistance_sources.add("augment:fire.overheat_ignite")
             before = actor.current_hp
@@ -1442,7 +1435,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         request: RuntimeActionRequest, intent: ActionIntent,
     ) -> None:
         """Bound predeclared attack benefits while dispatching any portable action."""
-        from .ext.attack_defenses import declaration_resolution
+        from .attack_provenance import declaration_resolution
 
         with declaration_resolution(self):
             self._dispatch_action_in_scope(action, actor, target, request, intent)
@@ -1473,7 +1466,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
             if actor.resources.get("resource:core.martial_focus", 0) == 0:
                 self._gain_resource(actor, "resource:core.martial_focus", 1, "passive:scoundrel.martial_focus_rules")
         elif kind == "C3AR_DODGE":
-            self._apply_condition(actor, "condition:core.dodging", action.source_definition_id, actor.entity_id, expires_on="START_OF_SELF_NEXT_TURN")
+            self._apply_condition(actor, "condition:core.dodge", action.source_definition_id, actor.entity_id, expires_on="START_OF_SELF_NEXT_TURN")
         elif kind == "C3AR_UNARMED_STRIKE":
             assert target is not None
             self._resolve_character_attack(actor, target, source_id=action.source_definition_id, attack_bonus=2, damage=None, damage_type="BLUDGEONING", intent=intent, fixed_damage=2, ranged=False)
@@ -1602,8 +1595,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
             self._claim_once_per_turn(target, f"fire_terrain:{zone_id}")
             save = self._roll_save(target, "DEX", int(zone.trigger_profile.get("dc", 14)), zone.source_definition_id,
                                    checkpoint_context={"actor_id": owner.entity_id,
-                                                       "area_cells": [p.model_dump(mode="json") for p in zone.affected_cells]},
-                                   target_check=lambda: self._in_zone(target, zone))
+                                                       "area_cells": [p.model_dump(mode="json") for p in zone.affected_cells]})
             if save is None:
                 return True
             if save.total < int(zone.trigger_profile.get("dc", 14)):
@@ -1638,21 +1630,14 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         if "passive:qi.technique_potency" in actor.passive_ids:
             base_damage += 3
             self._append_event("PASSIVE_TRIGGERED", "passive:qi.technique_potency", actor_id=actor.entity_id, payload={"added_damage": 3, "source": action.source_definition_id})
-        from .ext import transform, run_checkpoint
-        damage_context = {"attack": False, "qi_powered": True}
         for target in sorted(targets, key=lambda row: row.entity_id):
             save = self._roll_save(target, "DEX", 14, action.source_definition_id,
-                                   checkpoint_context={"actor_id": actor.entity_id, "area_cells": sorted(affected_cells)},
-                                   target_check=lambda: affected(target))
+                                   checkpoint_context={"actor_id": actor.entity_id, "area_cells": sorted(affected_cells)})
             if save is None:
                 continue
             amount = base_damage if save.total < 14 else base_damage // 2
-            amount = transform("character_damage_amount", amount, self, actor, target, action.source_definition_id, intent, damage_context)
-            damage_receipt = {}
-            hp_damage = self._commit_damage(target, amount, "FIRE", action.source_definition_id, actor.entity_id, intent,
-                                            reaction_depth=0, receipt=damage_receipt)
-            damage_context["damage_dealt"] = int(damage_receipt.get("damage_dealt") or 0)
-            run_checkpoint("character_damage_committed", self, target, actor, "FIRE", hp_damage, action.source_definition_id, damage_context)
+            self._commit_damage(target, amount, "FIRE", action.source_definition_id, actor.entity_id, intent,
+                                reaction_depth=0)
             if target.active:
                 if save.total < 14:
                     self._apply_burn(actor, target, action.source_definition_id, 3)
@@ -1748,4 +1733,39 @@ def dummy_actor_template(
         action_ids=(),
         reaction_ids=reaction_ids,
         damage_resistances=("FIRE",) if fire_resistance else (),
+    )
+
+
+def cells_in_radius(grid: SquareGrid, center: Position, radius_cells: int) -> tuple[Position, ...]:
+    """Return the grid's exact row-major radius cells without replacing methods."""
+    return grid.cells_in_radius(center, radius_cells)
+
+
+def route(engine, actor, destination, feet=15):
+    """Observed ground route, priced as movement rather than a radius or teleport.
+
+    Shared by the portable candidate hook and CharacterCombatRuntimeEngine. Hidden
+    occupants are handled at native contact, without disclosing them in the menu.
+    """
+    if destination is None or not actor.active:
+        return None
+    if destination == actor.position:
+        return (actor.position,), 0  # "up to" permits staying for the attack rider
+    if destination.z != actor.position.z or actor.position.z or engine._effective_speed(actor) <= 0:
+        return None
+    from .creature_passage import geometry
+    from .voluntary_movement import edge_predicate
+    from .posture import walking_extra
+    from .movement_costs import surcharge, walk_edge_surcharge
+    occupied, end_blocked, difficult, _ = geometry(engine, actor, observed=True)
+    return engine.grid.shortest_path(
+        actor.position, destination,
+        occupied_cells=occupied, end_blocked_cells=end_blocked,
+        difficult_cells=engine._hostile_difficult_cells(actor) | difficult,
+        max_cost_ft=feet // engine._drag_multiplier(actor),
+        footprint=engine._footprint(actor),
+        extra_step_multiplier=walking_extra(engine, actor),
+        extra_step_cost_ft=surcharge(engine, actor),
+        edge_surcharge=walk_edge_surcharge(engine, actor),
+        edge_allowed=edge_predicate(engine, actor),
     )

@@ -119,8 +119,8 @@ def goal_from_sheet(sheet):
     This pure helper is also available to EMBEDMENU's sheet goal reader. It
     does not infer mechanical authority from guidance or call an LLM.
     """
-    from factory_authoring.sphere_dao import character_dao, sheet_sphere_talents
-    dao = character_dao(sheet_sphere_talents(sheet)) or {}
+    from factory_authoring.aspect_dao import character_dao, sheet_aspect_talents
+    dao = character_dao(sheet_aspect_talents(sheet)) or {}
     surface = ((sheet.get('surfaces') or {}).get('dao_i_ching') or {}).get('data') or {}
     guidance = (sheet.get('dao_iching') or sheet.get('dao_i_ching') or
                 (sheet.get('stats') or {}).get('dao_i_ching') or surface)
@@ -141,7 +141,7 @@ def goal_from_sheet(sheet):
                         'reality_principle', 'change_rule', 'tactical_expression',
                         'roleplay_expression', 'strengths', 'risks'):
                 add(value.get(key))
-    add(dao.get('primary_sphere'))
+    add(dao.get('primary_aspect'))
     add(dao.get('dao_verbs'))
     for layer in dao.get('layers', ()):
         add(layer)

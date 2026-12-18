@@ -2,14 +2,12 @@
 import pytest
 
 from combat.typed_executor import bears_mark
-from tests.auto_worker1_support import LEFT, RIGHT, ALLY, fight, act, action_sender, reload, settle, turn, resolve
+from tests.auto_worker1_support import LEFT, RIGHT, ALLY, fight, act, action_sender, reload, settle, turn
 
 TRAIN = 'TAL_IRON_FIST_IRON_FIST_TRAINING'
-SWEEP = 'TAL_IRON_FIST_SWEEPING_KICK'
-FLOW = 'TAL_IRON_FIST_FLOWING_COMBINATION'
-ADEPT = 'insight.flowing-combination-adept'
+SWEEP = 'tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#sweeping_kick'
 WAR = 'TAL_IRON_FIST_THOUSAND_HAND_WAR_BODY'
-PALM = 'TAL_IRON_FIST_PALM_THAT_MOVES_THE_EMPTY_BELL'
+PALM = 'tianxia.talent.iron_fist.sovereign_empty_hand_techniques#palm_that_moves_the_empty_bell'
 FOCUS = 'resource:core.martial_focus'
 OPEN = {'type': 'mark', 'mark': 'Opened', 'duration': {'kind': 'one_minute'}, 'applies_to': 'target'}
 BURDEN = 'condition:typed.standing_burden'
@@ -31,31 +29,17 @@ def pick(prompt):
     return ids[:max(1, prompt['choice'].get('minimum', 1))]
 
 
-@pytest.mark.parametrize('opened', [False, True])
-@pytest.mark.parametrize('ai', [False, True])
-def test_sweeping_kick_damages_and_charges_actual_standing_only_if_preopened(tmp_path, opened, ai):
-    c, t, m = fight(tmp_path, [TRAIN, SWEEP], left_score=50,
-                    prepare=[OPEN] if opened else [])
-    if opened:
-        settle(lambda a: act(t, m, 'Prepare', a, target_id=RIGHT), pick)
-    e = reload(c, m)
-    amount = next(a.parameters['typed']['numbers']['key_mod'] for a in e.action_catalog.values()
-                  if a.display_name == 'Shove: Prone')
-    _, prompts = settle(action_sender(c, t, m, 'Shove: Prone', ai=ai, target_id=RIGHT), pick)
-    e = reload(c, m)
-    target = e.state.actors[RIGHT]
-    assert target.current_hp == 1000 - max(1, amount)
-    assert any(x.condition_id.endswith('.prone') for x in target.conditions.values())
-    assert any(x.condition_id == BURDEN for x in target.conditions.values()) == opened
-    assert not any(v.event_type == 'GM_RIDER' and 'Sweeping Kick' in str(v.payload) for v in e.events)
-    if ai:
-        c.set_controller_mode(m, actor_id=LEFT, controller_mode='MANUAL')
-    turn(t, m, RIGHT)
-    e = reload(c, m)
-    stood = next(v for v in reversed(e.events) if v.event_type == 'STOOD_UP' and v.actor_id == RIGHT)
-    assert stood.payload['cost_ft'] == (25 if opened else 15)
-    turn(t, m, LEFT)
-    assert not any(x.condition_id == BURDEN for x in reload(c, m).state.actors[RIGHT].conditions.values())
+# Gone with STRIPALL (reference/addons/combat/ext/iron_fist_riders.py):
+# - test_sweeping_kick_damages_and_charges_actual_standing_only_if_preopened
+#   (the iron_sweeping_kick effect: bonus damage plus the standing_burden
+#   charge only on a pre-Opened target -- its damage/minimum/modifier
+#   companions below went with it for the same reason)
+# The two remaining Sweeping-Kick tests assert live Shove behaviour only
+# (other options and a successful save stay untouched) and stay.
+# test_falling_leaf_secondary_targets_use_printed_origin_and_ai_enemy_side
+# stays: main repointed it at choice:needle.beauty_targets, the live
+# extra_targets typed seam for tianxia.talent.iron_fist.falling_leaf_sweep_form_prereq_sweeping_kick, not the
+# stripped add-on.
 
 
 @pytest.mark.parametrize('kind', ['Grapple', 'Shove: Push 5 ft'])
@@ -77,37 +61,6 @@ def test_sweeping_kick_successful_save_does_nothing(tmp_path):
     target = reload(c, m).state.actors[RIGHT]
     assert target.current_hp == 1000
     assert not any(x.condition_id in (BURDEN, 'condition:typed.prone') for x in target.conditions.values())
-
-
-@pytest.mark.parametrize('owned', [False, True])
-@pytest.mark.parametrize('opened', [False, True])
-@pytest.mark.parametrize('failed', [False, True])
-def test_flowing_adept_dc_step_and_focus_are_bound_to_its_free_attempt(tmp_path, owned, opened, failed):
-    attack = {'type': 'attack', 'attack_kind': 'unarmed', 'count': 1,
-              'on_hit': [{'type': 'damage', 'flat': 1, 'damage_types': ['bludgeoning']}]}
-    c, t, m = fight(tmp_path, [TRAIN, FLOW, *([ADEPT] if owned else [])], left_score=50,
-                    right_score=14 if failed else 100, prepare=[*([OPEN] if opened else []), attack],
-                    prepare_attack_bonus=100, prepare_costs=[(FOCUS, 1)])
-    original = reload(c, m)
-    base_dc = next(a.parameters['typed']['numbers']['save_dc'] for a in original.action_catalog.values()
-                   if a.display_name == 'Shove: Prone')
-    _, prompts = settle(lambda a: act(t, m, 'Prepare', a, target_id=RIGHT), pick)
-    e = reload(c, m)
-    save = next(v for v in e.events if v.event_type == 'SAVE_ROLLED'
-                and v.source_definition_id == 'passive:TAL_IRON_FIST_FLOWING_COMBINATION')
-    assert save.payload['dc'] == base_dc + int(owned)
-    steps = [p for p in prompts if p['context']['reaction_source_id'] == 'choice:needle.iron_fist_step']
-    assert bool(steps) == (owned and failed)
-    assert e.state.actors[LEFT].position.y == (7 if owned and failed else 6)
-    assert e.state.actors[LEFT].resources[FOCUS] == int(owned and opened)
-    # The persistent action catalog must keep its original save DC.
-    assert next(a.parameters['typed']['numbers']['save_dc'] for a in e.action_catalog.values()
-                if a.display_name == 'Shove: Prone') == base_dc
-    before = len(e.events)
-    settle(lambda a: act(t, m, 'Unarmed Strike (Iron Fist)', a, target_id=RIGHT), pick)
-    e = reload(c, m)
-    assert not any(v.event_type == 'SAVE_ROLLED' and v.source_definition_id == save.source_definition_id
-                   for v in e.events[before:])
 
 
 @pytest.mark.parametrize('failed', [False, True])
@@ -158,7 +111,7 @@ def test_thousand_hand_selects_recipients_and_ai_only_harms_enemies(tmp_path, ai
 
 @pytest.mark.parametrize('ai', [False, True])
 def test_falling_leaf_secondary_targets_use_printed_origin_and_ai_enemy_side(tmp_path, ai):
-    leaf = 'TAL_IRON_FIST_FALLING_LEAF_SWEEP'
+    leaf = 'tianxia.talent.iron_fist.falling_leaf_sweep_form_prereq_sweeping_kick'
     witness = 'actor:factory.auto111-witness'
     c, t, m = fight(tmp_path, [TRAIN, leaf], left_score=50, prepare=[OPEN] if ai else [], ally=[],
                     extra_witness=True, witness_team='team:opponents',
@@ -168,7 +121,7 @@ def test_falling_leaf_secondary_targets_use_printed_origin_and_ai_enemy_side(tmp
     if ai:
         settle(lambda a: act(t, m, 'Prepare', a, target_id=RIGHT), pick)
     def sweep_pick(p):
-        if p['context']['reaction_source_id'] == 'choice:needle.iron_fist.Falling Leaf Sweep targets':
+        if p['context']['reaction_source_id'] == 'choice:needle.beauty_targets':
             return [witness]
         return pick(p)
     settle(action_sender(c, t, m, 'Shove: Prone', ai=ai, target_id=RIGHT), sweep_pick)
@@ -178,31 +131,6 @@ def test_falling_leaf_secondary_targets_use_printed_origin_and_ai_enemy_side(tmp
         assert not any(x.condition_id.endswith('.prone') for x in e.state.actors[friend].conditions.values())
     saves = [v for v in e.events if v.event_type == 'SAVE_ROLLED' and v.actor_id == witness]
     assert len(saves) == 1
-
-
-def test_sweeping_kick_printed_minimum_one_damage(tmp_path):
-    def numbers(bundle):
-        if bundle['actor_template']['entity_id'] != LEFT:
-            return
-        for action in bundle['action_catalog']:
-            if action['display_name'] == 'Shove: Prone':
-                action['parameters']['typed']['numbers'].update(key_mod=-3, save_dc=100)
-            if '.natural.' in action['source_definition_id']:
-                action['parameters']['typed']['weapon']['damage']['modifier'] = -3
-    c, t, m = fight(tmp_path, [TRAIN, SWEEP], bundle_edit=numbers)
-    settle(lambda a: act(t, m, 'Shove: Prone', a, target_id=RIGHT), pick)
-    assert reload(c, m).state.actors[RIGHT].current_hp == 999
-
-
-def test_sweeping_kick_uses_iron_fist_modifier_when_cultivation_key_differs(tmp_path):
-    def scores(doc, aid):
-        if aid == LEFT:
-            for row in doc['ability_scores_and_statistics']['abilities']:
-                score = {'STR': 30, 'DEX': 12, 'CON': 50}.get(row['ability'], 14)
-                row.update(score=score, modifier=(score - 10) // 2)
-    c, t, m = fight(tmp_path, [TRAIN, SWEEP], sheet_edit=scores, right_score=1)
-    settle(lambda a: act(t, m, 'Shove: Prone', a, target_id=RIGHT), pick)
-    assert reload(c, m).state.actors[RIGHT].current_hp == 990  # STR +10, not the CON key's +20
 
 
 @pytest.mark.parametrize('move', [False, True])
@@ -276,51 +204,6 @@ def test_thousand_hand_player_can_explicitly_choose_an_ally(tmp_path, mode, fail
     assert e.state.actors[LEFT].current_hp == 1000
     assert e.state.actors[LEFT].resources[FOCUS] == 0
     assert len([v for v in e.events if v.event_type == 'SAVE_ROLLED']) == 1
-
-
-@pytest.mark.parametrize('automatic_mover', [False, True])
-@pytest.mark.parametrize('failed', [False, True])
-def test_flowing_adept_off_turn_owner_answers_after_opportunity_attack(tmp_path, automatic_mover, failed):
-    c, t, m = fight(tmp_path, [TRAIN, FLOW, ADEPT], left_score=50,
-                    right_score=14 if failed else 100, left_kit={'items': []},
-                    prepare=[OPEN], prepare_costs=[(FOCUS, 1)], left_attack_bonus=100)
-    settle(lambda a: act(t, m, 'Prepare', a, target_id=RIGHT), pick)
-    turn(t, m, RIGHT)
-    original = reload(c, m)
-    base_dc = next(a.parameters['typed']['numbers']['save_dc'] for a in original.action_catalog.values()
-                   if a.display_name == 'Shove: Prone')
-    state = t.state(m)
-    move = next(o for o in state['menu']['moves'] if o['destination'] == {'x': 5, 'y': 6})
-    if automatic_mover:
-        from combat.gate4_adapters import ManualControllerAdapter
-        real = c.controller
-        class Controller:
-            def choose_primary_action(self, context):
-                return ManualControllerAdapter(lambda _: (move['candidate_id'], ())).choose_primary_action(context)
-            def __getattr__(self, name):
-                return getattr(real, name)
-        c.controller = Controller()
-        c.set_controller_mode(m, actor_id=RIGHT, controller_mode='LOCAL_AUTO')
-        send = lambda a: t.auto_step(m, t.state(m)['last_sequence'], a)
-    else:
-        send = lambda a: t.act(m, move['candidate_id'], state['menu']['decision_id'],
-                              state['menu']['state_version'], state['last_sequence'], a)
-    _, prompts = resolve(send, {'choice:needle.flowing_combination': ['Shove: Prone'],
-                                'choice:needle.iron_fist_step': ['cell:3,7']})
-    e = reload(c, m)
-    assert e.state.current_actor_id == RIGHT
-    assert any(v.event_type == 'ATTACK_ROLLED' and v.actor_id == LEFT
-               and 'opportunity' in v.source_definition_id for v in e.events)
-    choice = next(p for p in prompts if p['context']['reaction_source_id'] == 'choice:needle.flowing_combination')
-    assert 'Grapple' in str(choice) and 'Prone' in str(choice)
-    save = next(v for v in e.events if v.event_type == 'SAVE_ROLLED'
-                and v.source_definition_id == 'passive:TAL_IRON_FIST_FLOWING_COMBINATION')
-    assert save.payload['dc'] == base_dc + 1
-    assert e.state.actors[LEFT].resources[FOCUS] == 1
-    steps = [p for p in prompts if p['context']['reaction_source_id'] == 'choice:needle.iron_fist_step']
-    assert bool(steps) == failed
-    assert e.state.actors[LEFT].position.y == (7 if failed else 6)
-
 
 
 def test_thousand_hand_automatic_uses_only_currently_perceived_recipients(tmp_path):

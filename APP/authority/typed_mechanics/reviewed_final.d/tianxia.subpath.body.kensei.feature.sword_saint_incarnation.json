@@ -1,0 +1,175 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.kensei.feature.sword_saint_incarnation": {
+   "text_sha256": "4385d033b596f5c50aa3fc159395d25660f315d9eaf19db0fe3483821825d3b0",
+   "options": null,
+   "use_limit": "once_per_scene",
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 7
+     }
+    ]
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
+     "label": "Sword Saint Incarnation",
+     "name": "sword_saint_incarnation",
+     "type": "state"
+    },
+    {
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
+     "flat": 2,
+     "type": "ac_bonus"
+    },
+    {
+     "applies_to": "target",
+     "damage_types": [
+      "force",
+      "slashing"
+     ],
+     "deferred": true,
+     "dice": {
+      "count": 3,
+      "sides": 8
+     },
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
+     "flat": 0,
+     "formula": "none",
+     "on": "unarmed strike or melee weapon attack",
+     "on_hit_bonus": {
+      "attach_to_attack": true,
+      "bound": false,
+      "clause": " with an unarmed strike or melee weapon attack",
+      "limit": "once_per_turn",
+      "named": false,
+      "trigger": "hit"
+     },
+     "type": "extra_damage"
+    },
+    {
+     "attacks": "melee",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
+     "feet": 5,
+     "kind": "reach_bonus",
+     "label": "Sword Saint Incarnation",
+     "state": "sword_saint_incarnation",
+     "type": "path_passive"
+    },
+    {
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
+     "follows_owner": true,
+     "size_ft": 10,
+     "triggers": [
+      {
+       "effects": [
+        {
+         "ability": "dex",
+         "applies_to": "enemies_in_area",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1045",
+         "on_fail": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "force",
+            "slashing"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "type": "damage"
+          },
+          {
+           "count": 1,
+           "family": "sword_saint",
+           "name": "Sword Saint Incarnation",
+           "options": [
+            {
+             "effects": [
+              {
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "type": "reaction_denied"
+              }
+             ],
+             "label": "No Reactions"
+            },
+            {
+             "effects": [
+              {
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "flat": -10,
+               "type": "speed"
+              }
+             ],
+             "label": "Speed -10"
+            }
+           ],
+           "prompt": "Sword Saint Incarnation: {target} failed its save; choose one.",
+           "type": "path_results"
+          }
+         ],
+         "on_success": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "force",
+            "slashing"
+           ],
+           "type": "half_damage"
+          },
+          {
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "flat": -5,
+           "type": "speed"
+          }
+         ],
+         "type": "save"
+        }
+       ],
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile"
+      }
+     ],
+     "type": "zone"
+    }
+   ],
+   "modifier": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 10,
+    "centered_on_self": true
+   },
+   "range": {
+    "kind": "self",
+    "feet": null
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

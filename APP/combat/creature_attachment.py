@@ -5,7 +5,6 @@ Native collision against all other creatures remains unchanged. Carried position
 changes retain integer offsets and publish normal movement receipts. Moving out
 of the carrier's volume ends the attachment; removing the carrier ends it too.
 """
-from . import ext
 
 CONDITION = 'condition:typed.creature_attachment'
 
@@ -60,14 +59,12 @@ def bind(engine, actor, other, source):
               'label': f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.'})
 
 
-@ext.hook('shared_occupancy')
 def shared(engine, left, right):
     for actor, other in ((left, right), (right, left)):
         if carrier(engine, actor) is other:
             return {'rider_id': actor.entity_id, 'mount_id': other.entity_id, 'contained': True}
 
 
-@ext.hook('support_surface')
 def carrier_support(engine, actor, position):
     host = carrier(engine, actor)
     if host and set(engine._actor_volume(actor, position)) <= set(engine._actor_volume(host)):
@@ -103,12 +100,10 @@ def reconcile(engine, moved):
             zones.on_moved(engine, actor, before, at, forced=True)
 
 
-@ext.hook('movement_landed')
 def moved_step(engine, actor, previous, destination, intent, forced):
     reconcile(engine, actor)
 
 
-@ext.hook('event', nested=True)
 def committed_position(engine, kind, kwargs):
     if kind not in ('MOVEMENT_COMMITTED', 'ENTITY_DEFEATED', 'SUMMON_DISMISSED'):
         return

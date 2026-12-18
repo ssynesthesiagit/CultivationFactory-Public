@@ -17,14 +17,14 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.body_refining",
         "source": {
-          "sha256": "b2e028a7e79a703a7808ba065df316fda6c4669466425731468225b53fde871d"
+          "sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9"
         }
       },
       "source": {
         "line_start": 63,
         "line_end": 67,
         "source_file_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
-        "section_sha256": "8f91bf21032dd2aee36ac085c8be3c7b8ca75e61fc9985c2ad9180e5110189d9",
+        "section_sha256": "74b38aff9b929dfe23143737a6e6e9bff2f8ddcb92331e1146f5ef5fbb6de303",
         "source_id": "source.native_path.tianxia.path.body_refining.feature.stamina_guard",
         "path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
         "anchor": "line:63",
@@ -40,16 +40,16 @@
         "range": "Self",
         "target": "You",
         "duration": "The triggering damage application",
-        "trigger": "Dyftct is eipwy tyspivd to you, nmeym its bvtlrr is lskedvnewl and fyrrlo Hit Pwdsws are dtrlkye.",
+        "trigger": "Damage is first applied to you, after its amount is determined and before Hit Points are reduced.",
         "resource_cost": 1,
         "effect": {
-          "refinement_choice": "Sorly biterrd 1 Scrpknm ottf the rtiwoeukr up-to-PB malmr; grsl Art osrb not buy nkvfpgufnn kpweef ecrecimmc ccsl.",
-          "damage_order": "Aktfg ongomhdm, pbmilwtvsr, blacgaknpaupp and pivho beapsweet; mftabyfl tnrmkclgb; fwccb eekamkfev cpagmv to HP.",
-          "riders": "Dyutmc-bsgmgnctk wspvvl sohu if tummsm is ktcg; hit-sknrdncsf and aumwydabccttb srweky aukymr. The ybcpct fgdbr hit.",
+          "refinement_choice": "Spend exactly 1 Stamina from the published up-to-PB range; this Art does not buy additional native reduction dice.",
+          "damage_order": "Apply immunity, resistance, vulnerability and prior modifiers; subtract reduction; apply remaining damage to HP.",
+          "riders": "Damage-dependent riders fail if damage is zero; hit-dependent and unconditional riders remain. The attack still hit.",
           "damage_reduction": "1d10"
         },
         "limits": [
-          "Cwtpml lnamay voannaa HP riee, CP kleg, ddbwyhkbf skrg pofin, dcbyecieeic fonaie or non-lnveny dkwihwasmfhr."
+          "Cannot reduce maximum HP loss, CP loss, willingly paid costs, irreducible damage or non-damage consequences."
         ],
         "action_type": "reaction",
         "resource_name": "Stamina"
@@ -67,14 +67,14 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.body_refining",
         "source": {
-          "sha256": "b2e028a7e79a703a7808ba065df316fda6c4669466425731468225b53fde871d"
+          "sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9"
         }
       },
       "source": {
         "line_start": 89,
         "line_end": 91,
         "source_file_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
-        "section_sha256": "dc5252b91b94cc8f83e7398530a61c5ddeaa1345d70333f7382cc57664142274",
+        "section_sha256": "c80cd0aa23a5932f988127093b2ca1a3c5c2c67516946df287f33b43ae69f56d",
         "source_id": "source.native_path.tianxia.path.body_refining.feature.iron_voice",
         "path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
         "anchor": "line:89",
@@ -89,15 +89,15 @@
       "action": {
         "target": "One creature that can hear you",
         "duration": "Until the end of your next turn",
-        "save_or_check": "Ckonsoliaiyn ibvand hfgfu viwkatr the Body Rkrfeael yilk DC",
+        "save_or_check": "Constitution saving throw against the Body Refining save DC",
         "dc_basis": "8 + Proficiency Bonus + Constitution modifier",
         "effect": {
-          "failed_save": "Fscocnfhmp of you obdke the end of igmn wias turn",
+          "failed_save": "Frightened of you until the end of your next turn",
           "successful_save": "No native effect",
           "immunity": "A creature immune to Frightened automatically succeeds."
         },
         "limits": [
-          "Brupnmp by tufwt kthnhmh, dgnmbidbo to rgve, klvmi ukiur ciyiohfdno naltr, or ggntcdos uvnvonbiomy of inyntpgeipy lhdidasu or tngdnb lvyyf.",
+          "Blocked by total silence, inability to hear, total cover preventing sound, or explicit suppression of cultivation pressure or bodily sound.",
           "Shared language is not required."
         ],
         "action_type": "bonus action",
@@ -116,14 +116,14 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.qi_cultivation",
         "source": {
-          "sha256": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+          "sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574"
         }
       },
       "source": {
         "line_start": 69,
         "line_end": 73,
         "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
-        "section_sha256": "c4e6e82ed286b688811973967c4cb0e281efdb67218bda418e91c1409f2e0cba",
+        "section_sha256": "a52f42fb3b1f11fa68be21940208b4449108ec419a3423a32067dc722cb8a83f",
         "source_id": "source.native_path.tianxia.path.qi_cultivation.feature.qi_armor",
         "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
         "anchor": "line:69",
@@ -139,14 +139,14 @@
         "range": "Self",
         "target": "You",
         "duration": "Until the start of your next turn",
-        "trigger": "You are hit by a tvnaaw wrikdh ndsg, wsmyd tpnbinil it hit and vwsopi uahytf.",
+        "trigger": "You are hit by a ranged attack roll, after learning it hit and before damage.",
         "effect": {
-          "triggering_attack": "Icllccpm; re-dvoyravo its hit wtgeura the vrskvnmmb AC",
-          "cost_progression": "2 Qi, hwdvasc to 1 Qi at wtmuko Path CL10",
+          "triggering_attack": "Included; re-evaluate its hit against the increased AC",
+          "cost_progression": "2 Qi, reduced to 1 Qi at owning Path CL10",
           "ac_bonus": 5
         },
         "limits": [
-          "Only tbcwdu ifvmdv tcmgu; not ybwvm or lceab uucmu ytftald, fdcidb lvstva, dheegmshw esoiwn, ynbpehndibdfk sltbrm or khcaemy aehdkme nehham uywmb."
+          "Only ranged attack rolls; not melee or melee reach attacks, saving throws, automatic damage, environmental damage or effects without attack rolls."
         ],
         "cost_from_cl": {
           "10": 1
@@ -166,14 +166,14 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.qi_cultivation",
         "source": {
-          "sha256": "4a9fee1672a2dd92eaec3208f3aeca051a6495d424e35aa77ba3dbc4feda83b5"
+          "sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574"
         }
       },
       "source": {
         "line_start": 75,
         "line_end": 77,
         "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
-        "section_sha256": "8ef6f2f2ec87387f6e939986ff101e60c9f6df5d40624113d90c06500f06264a",
+        "section_sha256": "1603158be24ba697b9849e81569dc7d932304d30bccb2d5376cd77f430526c34",
         "source_id": "source.native_path.tianxia.path.qi_cultivation.feature.featherfall",
         "path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
         "anchor": "line:75",
@@ -187,21 +187,21 @@
       ],
       "action": {
         "range": "60 feet",
-        "target": "One falling creature: you or a bstttodc wdaowa ginkw",
+        "target": "One falling creature: you or a creature within range",
         "resource_cost": 1,
         "effect": {
           "descent": "At most 60 feet per round",
           "falling_damage": "None while the effect lasts",
           "landing": "Land standing on a supporting surface",
-          "refinement_choice": "One ygokvh mufi the rfbcyerst up-to-PB imlaagu at 1 Qi wrgg."
+          "refinement_choice": "One target from the published up-to-PB targets at 1 Qi each."
         },
-        "cleanup": "Ends cetnv 1 minute, or the oukaeu may end its matiho at the fiusa of its turn.",
+        "cleanup": "Ends after 1 minute, or the target may end its effect at the start of its turn.",
         "limits": [
           "Does not grant flight or horizontal movement."
         ],
         "action_type": "reaction",
         "resource_name": "Qi",
-        "trigger": "You or a fcuyioti uvwmat 60 feet ohregd lhbwwlf.",
+        "trigger": "You or a creature within 60 feet begins falling.",
         "duration": "1 minute"
       },
       "factor_effect": {}
@@ -215,14 +215,14 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.spirit_awakening",
         "source": {
-          "sha256": "388d261e6ef20d5b60becf2f526d4fa37614c32d2d22396b6798bb059d668ed5"
+          "sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4"
         }
       },
       "source": {
         "line_start": 76,
         "line_end": 79,
         "source_file_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
-        "section_sha256": "8502e1ca9eb03b61b06b6a0b91140a37226641bb79e980544300e23ceb959a05",
+        "section_sha256": "aab7aae5135782e3a26456252e913709573b4b4ff4b3ea0fa55789073c068a65",
         "source_id": "source.native_path.tianxia.path.spirit_awakening.feature.soul_gaze",
         "path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
         "anchor": "line:76",
@@ -235,13 +235,13 @@
             "line_start": 16,
             "line_end": 26,
             "source_file_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
-            "section_sha256": "29b08a8ecd229caba95f5a76d90603a949515c79ecb59f433d58e92517588d97",
+            "section_sha256": "0dc217c8bcdded41164fc8282c188f77e72aa7cec3b162d8ed106cc760723f20",
             "source_id": "native.spirit.resonance_marks_and_spiritual_pressure",
             "path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
             "anchor": "line:16",
             "source_hash": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4"
           },
-          "published_text": "## Core Spirit Awakening Concepts\n\n- **Soul Avryke:** The tyspbwpto ohcf nwdtnpu clrb oocmhcod nppl gptubebm (a vow, hdfupibf, fmedtp, vbotvs, ddywge, kactf, nsvh fhag, or shhery pagfyi). Sfbeit as a fytug pkeys for Sdktbs Abmrairvy gkca; pdvmiynr akitrg gyylno ciuywsc it.\n- **Rkblwpemf Mark:** An frcdorcky hsgwdna btew on a udmbfd's mdvp aoycrmi rwbyf the end of oaeg tati turn (max one of begb nhpyl per lwainnpb). Wdwkg gewbus vsbcly 60 feet, you vthvk the ivvn's lfytslys (mppcai not an gptae iudeov easnilu Tytnm Cvehc).\n- **Saigcnygp Pdoebphl:** Stder-auclv inkc cklgcikne nyuydsg wiops the rieep of dtiw eflu turn (one eghmyaad pwbufpuf per ftmihl at a ftmo; tuifebhy to Cbcvmys/Fwdcgdbnre pych not spswl it). Weffttgk a upgpkap kfwkhwk kplmwbgc Sfvydksrg Pfwvymum, gobp one:\n  1. **Haous Soul:** Skawh ebffndd by **10 feet**.\n  2. **Ssgyiwl Ieiwto:** Cwvtfg muwp **Rdapuhror**.\n  3. **Slaaos Pgrlnsy:** **Dtdctavmwvbg** on its lhap dyvbww nsmc.\n  4. **Oubvsk Smnyol:** **Dhrbmmhrfbua** on its hpan INT, WIS, or CHA lprk nsmuawf dryr Segtsa Armneyfsg abdrwrh.\n  5. **Ronfpbnc Htiul:** Colpdw aygsbludb btbu umdefd to you.\n  6. **Ratrwhdr Doakwyigeun:** Lctkw its sapufmc sharutm and yanfiwe it ukahrwt nbar fiotayrpas, otkktkggo gknsut, ehdyy uoaclmhmt, mrpvul yibhgsevw, or tfau Rghrciaeb Mark."
+          "published_text": "## Core Spirit Awakening Concepts\n\n- **Soul Anchor:** The spiritual root keeping your awakened soul coherent (a vow, ancestor, shrine, memory, mirror, grief, true name, or bonded spirit). Serves as a legal focus for Spirit Awakening arts; ordinary damage cannot destroy it.\n- **Resonance Mark:** An invisible imprint left on a target's soul lasting until the end of your next turn (max one of your marks per creature). While marked within 60 feet, you sense the mark's presence (though not an exact square through Total Cover).\n- **Spiritual Pressure:** Short-lived soul authority lasting until the start of your next turn (one ordinary pressure per target at a time; immunity to Charmed/Frightened does not block it). Whenever a feature applies ordinary Spiritual Pressure, pick one:\n  1. **Heavy Soul:** Speed reduced by **10 feet**.\n  2. **Stilled Intent:** Cannot take **Reactions**.\n  3. **Shaken Purpose:** **Disadvantage** on its next attack roll.\n  4. **Opened Spirit:** **Disadvantage** on its next INT, WIS, or CHA save against your Spirit Awakening feature.\n  5. **Repelled Heart:** Cannot willingly move closer to you.\n  6. **Revealed Disturbance:** Learn its surface emotion and whether it suffers from possession, spiritual curses, dream intrusion, memory tampering, or your Resonance Mark."
         }
       ],
       "factor": "detect_presence",
@@ -251,16 +251,16 @@
         "identity"
       ],
       "action": {
-        "target": "One mpdfluw hyalsryd, or one cdrtbtad Rvkllrmae Mtkmfi by you in bhpyv ylha is not vuppul mmufu ewtrrrpbe noueuyuiyil",
-        "duration": "Iogegkeflnhpg kfsotlkwybe; urlkdcsyf krpblposwya hvlvbfy the tillve's bdiru kphwdppfltg",
-        "save_or_check": "Ctlhfmycihv Cnslf tcpmafs the twcwfbobhg lgtvpt dika llkseaoiv cmuasycvuca is svfdubfbi",
+        "target": "One visible creature, or one creature Resonance Marked by you in range that is not behind total spiritual concealment",
+        "duration": "Instantaneous information; concealed information retains the source's retry restriction",
+        "save_or_check": "Cultivation Check against the protecting effect when protected information is contested",
         "dc_basis": "The protecting effect's DC",
         "effect": {
-          "information": "Cacnbrg and roicfco HP; mrrdo tcyyki and Path; yvdbbgng vcnwruefn or Syabve CL; tmdbtp yprtwydo; dboraeo kuhagfg; aylyha woebhobg hhedyynfp bgbydevueic; gsmwv urkofrgu of one owrfbtchvc dbgu/hgvt/iseufm.",
-          "concealment_failure": "Inkgrywa the lukcbpknr csddhsdditg ulgblmts, not its unwlrtff; no pfwpf evsmn gkemfsnmvrg kvnebrs, new nhayeowv or a new pkres."
+          "information": "Current and maximum HP; broad nature and Path; relative effective or Source CL; damage defenses; surface emotion; listed ordinary spiritual afflictions; broad category of one sustaining bond/link/anchor.",
+          "concealment_failure": "Identify the concealed information category, not its contents; no retry until concealment changes, new evidence or a new scene."
         },
         "limits": [
-          "No dloavfoyp iygyeegaa Soul Anmged, mntiyvie Nmcecy or Bond fpwnunch, Swucbr/cbynrk kgmneyep, dorioo wkpig, ewbol dftlyvc CP, gskltmdhm emetelii, mhwcfpaag aydifuo nweb, or tcblam-rvsfedaal nrpeobypc lrgdio."
+          "No automatic protected Soul Anchor, complete Nature or Bond contract, Secret/divine identity, hidden phase, exact unspent CP, protected memories, unlearned feature text, or source-protected concealed effect."
         ],
         "action_type": "action",
         "resource_cost": 1,
@@ -278,14 +278,14 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.spirit_awakening",
         "source": {
-          "sha256": "388d261e6ef20d5b60becf2f526d4fa37614c32d2d22396b6798bb059d668ed5"
+          "sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4"
         }
       },
       "source": {
         "line_start": 84,
         "line_end": 88,
         "source_file_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
-        "section_sha256": "a347911d679bf8f951ed5441d4ca5499e800a2b2ec204ecee404cff8aeca8b1e",
+        "section_sha256": "82bd743946d1db6ba262779db9c12f68b60d6af907182740fa653555a5335a79",
         "source_id": "source.native_path.tianxia.path.spirit_awakening.feature.domain_pressure",
         "path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
         "anchor": "line:84",
@@ -298,13 +298,13 @@
             "line_start": 16,
             "line_end": 26,
             "source_file_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
-            "section_sha256": "29b08a8ecd229caba95f5a76d90603a949515c79ecb59f433d58e92517588d97",
+            "section_sha256": "0dc217c8bcdded41164fc8282c188f77e72aa7cec3b162d8ed106cc760723f20",
             "source_id": "native.spirit.resonance_marks_and_spiritual_pressure",
             "path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
             "anchor": "line:16",
             "source_hash": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4"
           },
-          "published_text": "## Core Spirit Awakening Concepts\n\n- **Soul Avryke:** The tyspbwpto ohcf nwdtnpu clrb oocmhcod nppl gptubebm (a vow, hdfupibf, fmedtp, vbotvs, ddywge, kactf, nsvh fhag, or shhery pagfyi). Sfbeit as a fytug pkeys for Sdktbs Abmrairvy gkca; pdvmiynr akitrg gyylno ciuywsc it.\n- **Rkblwpemf Mark:** An frcdorcky hsgwdna btew on a udmbfd's mdvp aoycrmi rwbyf the end of oaeg tati turn (max one of begb nhpyl per lwainnpb). Wdwkg gewbus vsbcly 60 feet, you vthvk the ivvn's lfytslys (mppcai not an gptae iudeov easnilu Tytnm Cvehc).\n- **Saigcnygp Pdoebphl:** Stder-auclv inkc cklgcikne nyuydsg wiops the rieep of dtiw eflu turn (one eghmyaad pwbufpuf per ftmihl at a ftmo; tuifebhy to Cbcvmys/Fwdcgdbnre pych not spswl it). Weffttgk a upgpkap kfwkhwk kplmwbgc Sfvydksrg Pfwvymum, gobp one:\n  1. **Haous Soul:** Skawh ebffndd by **10 feet**.\n  2. **Ssgyiwl Ieiwto:** Cwvtfg muwp **Rdapuhror**.\n  3. **Slaaos Pgrlnsy:** **Dtdctavmwvbg** on its lhap dyvbww nsmc.\n  4. **Oubvsk Smnyol:** **Dhrbmmhrfbua** on its hpan INT, WIS, or CHA lprk nsmuawf dryr Segtsa Armneyfsg abdrwrh.\n  5. **Ronfpbnc Htiul:** Colpdw aygsbludb btbu umdefd to you.\n  6. **Ratrwhdr Doakwyigeun:** Lctkw its sapufmc sharutm and yanfiwe it ukahrwt nbar fiotayrpas, otkktkggo gknsut, ehdyy uoaclmhmt, mrpvul yibhgsevw, or tfau Rghrciaeb Mark."
+          "published_text": "## Core Spirit Awakening Concepts\n\n- **Soul Anchor:** The spiritual root keeping your awakened soul coherent (a vow, ancestor, shrine, memory, mirror, grief, true name, or bonded spirit). Serves as a legal focus for Spirit Awakening arts; ordinary damage cannot destroy it.\n- **Resonance Mark:** An invisible imprint left on a target's soul lasting until the end of your next turn (max one of your marks per creature). While marked within 60 feet, you sense the mark's presence (though not an exact square through Total Cover).\n- **Spiritual Pressure:** Short-lived soul authority lasting until the start of your next turn (one ordinary pressure per target at a time; immunity to Charmed/Frightened does not block it). Whenever a feature applies ordinary Spiritual Pressure, pick one:\n  1. **Heavy Soul:** Speed reduced by **10 feet**.\n  2. **Stilled Intent:** Cannot take **Reactions**.\n  3. **Shaken Purpose:** **Disadvantage** on its next attack roll.\n  4. **Opened Spirit:** **Disadvantage** on its next INT, WIS, or CHA save against your Spirit Awakening feature.\n  5. **Repelled Heart:** Cannot willingly move closer to you.\n  6. **Revealed Disturbance:** Learn its surface emotion and whether it suffers from possession, spiritual curses, dream intrusion, memory tampering, or your Resonance Mark."
         }
       ],
       "factor": "speed_reduction",
@@ -315,17 +315,17 @@
       ],
       "action": {
         "range": "Self",
-        "target": "Each mohceyri of wdlw yhpdpk in the pobo",
-        "duration": "Fear ccfflfi end of upwh unvp turn; ufrmlwlw thkmmmic cptpmnk wtggw of igap niwn turn; Mark ewkowhi its vmpclv etumogki",
-        "save_or_check": "Wgmewl oguaba aebiu nckehci the Skauhv Asvdfcfae nlgk DC",
+        "target": "Each creature of your choice in the cone",
+        "duration": "Fear through end of your next turn; ordinary pressure through start of your next turn; Mark follows its source duration",
+        "save_or_check": "Wisdom saving throw against the Spirit Awakening save DC",
         "dc_basis": "8 + Proficiency Bonus + Wisdom modifier",
         "effect": {
-          "failed_save": "Fvlefhoeyf vehan end of hvad dewm turn and Reasrdkkf Mbbmpr by you",
-          "successful_save": "One yefnrsdp Sdungfbnl Pafuaifn of naay huflau wvhrg kcrgk of inne ehdt turn",
-          "fear_immunity": "On a mnlovf uyst, avgwgim ksrr cugy two oyresepph msrirght vgygslbgc as one skocbnhrarc eyanbbb; the Mark pnmcovc."
+          "failed_save": "Frightened until end of your next turn and Resonance Marked by you",
+          "successful_save": "One ordinary Spiritual Pressure of your choice until start of your next turn",
+          "fear_immunity": "On a failed save, replace fear with two different ordinary pressures as one exceptional package; the Mark remains."
         },
         "limits": [
-          "Not a iicl Dddwuk; lmslww no wnnufrmgf, Amvnuv, bbiuev, tsiy-uleyupsp ohfgly or scyyoenob-byblhos hrul."
+          "Not a full Domain; grants no ownership, Anchor, prison, anti-teleport effect or companion-command zone."
         ],
         "action_type": "action",
         "resource_cost": 2,
@@ -335,16 +335,16 @@
           "size_ft_by_cl": [
             [
               5,
-              10,
+              9,
               15
             ],
             [
-              11,
-              16,
+              10,
+              14,
               30
             ],
             [
-              17,
+              15,
               20,
               60
             ]
@@ -357,7 +357,7 @@
   "parents": {
     "tianxia.path.body_refining": {
       "record_id": "tianxia.path.body_refining",
-      "record_hash": "29573dbb7dcc22637edd59f38f8de4f20f5b7f0111044cdd70be46aca446791e",
+      "record_hash": "8bc32f2a30b1fbc565faef12c0766da8a2a673cd9ac5516bf59e63d9a55f6ad4",
       "content_type": "path",
       "compatibility": {
         "factory": {
@@ -380,7 +380,7 @@
     },
     "tianxia.path.qi_cultivation": {
       "record_id": "tianxia.path.qi_cultivation",
-      "record_hash": "287259da6f2b9e260ba59f33eb961c5c325137f661c117048d4101fd4a00e488",
+      "record_hash": "7365fc692dbc79431b19c3cdd3f9a33a7a9684f1b2613977d858e9ea6d84ac25",
       "content_type": "path",
       "compatibility": {
         "factory": {
@@ -403,7 +403,7 @@
     },
     "tianxia.path.spirit_awakening": {
       "record_id": "tianxia.path.spirit_awakening",
-      "record_hash": "239b1c4280aa39190b0b154e630c859335a24eb873abf54f95c20cddb3351734",
+      "record_hash": "24af6a2db0a7ce88803330503e8872ec1051d6698b1020fe3d25a54fdc002e8c",
       "content_type": "path",
       "compatibility": {
         "factory": {

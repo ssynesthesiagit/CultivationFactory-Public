@@ -92,11 +92,6 @@ def initiative_ability(row: dict[str, Any]) -> str:
     return row.get("ability") or "DEX"
 
 
-def key_ability(identity: dict[str, Any]) -> str:
-    """Read the ability that supplies the compiler's key modifier."""
-    return str(identity.get("key_ability") or "INT").upper()[:3]
-
-
 def armor_class_basis(value: Any) -> tuple[int, int]:
     """Read (base calculation, folded standing bonuses) from published AC.
 

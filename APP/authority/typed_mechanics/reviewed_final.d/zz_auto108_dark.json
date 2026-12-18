@@ -1,0 +1,211 @@
+{
+ "mechanics": {
+  "tianxia.talent.dark.blindfold_conc_1_min_wisdom_save": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dark.blindfold_conc_1_min_wisdom_save",
+   "kind": "talent",
+   "name": "Blindfold",
+   "aspect_id": "tianxia.aspect.dark",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 68,
+    "end_line": 68,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "text_sha256": "00ade05d689c2fd8e237e5b10364af7ca18f9074c3caecdd3ed2cf46434f5f96"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "target": {
+    "text": "One creature you can see"
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "blinded",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:68",
+       "origin": "model_v2",
+       "repeat_save": {
+        "ability": "WIS",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "00ade05d689c2fd8e237e5b10364af7ca18f9074c3caecdd3ed2cf46434f5f96",
+   "automation_coverage": "FULL"
+  },
+  "TAL_DARK_HIDE_IN_DARKNESS": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DARK_HIDE_IN_DARKNESS",
+   "kind": "talent",
+   "name": "Hide in Darkness",
+   "aspect_id": "tianxia.aspect.dark",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 72,
+    "end_line": 72,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "text_sha256": "5b82ac84c2983d378ce373d515c01ef2f665b1cc8eaf79686f21fddfb529804c"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Hide action"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "the target remains inside your Darkness",
+    "effects": []
+   },
+   "text_sha256": "5b82ac84c2983d378ce373d515c01ef2f665b1cc8eaf79686f21fddfb529804c",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dark.feed_on_darkness_conc_10_min": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.dark.feed_on_darkness_conc_10_min",
+   "kind": "talent",
+   "name": "Feed on Darkness",
+   "aspect_id": "tianxia.aspect.dark",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 71,
+    "end_line": 71,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "text_sha256": "578905c19b79bf097559b4ee2fae406c89772c7574817f97e8d90ecabfac978a"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "At the start of each of the target's turns while it remains inside your Darkness",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "duration": {
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_round",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:71",
+     "origin": "model_v2"
+    }
+   ],
+   "coverage": "FULL",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "578905c19b79bf097559b4ee2fae406c89772c7574817f97e8d90ecabfac978a",
+   "automation_coverage": "FULL"
+  },
+  "TAL_DARK_CONTESTING_LIGHT": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_DARK_CONTESTING_LIGHT",
+   "kind": "base_ability",
+   "name": "Contesting Light",
+   "aspect_id": "tianxia.aspect.dark",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 21,
+    "end_line": 21,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "If a Light-aspect effect is created inside your Darkness",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e"
+  }
+ }
+}

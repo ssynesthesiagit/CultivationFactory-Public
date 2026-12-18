@@ -8,8 +8,8 @@ import pytest
 
 from app.api import create_app
 from app.core import Database, FoundryError, Settings, canonical_json, utcnow
-from non_sphere_authority import NonSphereAuthorityService
-from non_sphere_authority.service import COMPACT_TO_CANONICAL
+from non_aspect_authority import NonAspectAuthorityService
+from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from tests.ns1r_evidence_helpers import (
     access_evidence,
     ap_award,
@@ -42,13 +42,14 @@ def insert_project(db: Database, project_id: str, target_cl: int = 10) -> None:
 
 
 
-@pytest.fixture()
-def authority(tmp_path: Path) -> tuple[NonSphereAuthorityService, Database]:
-    settings = Settings.from_env(ROOT, tmp_path / "data")
+@pytest.fixture(scope="module")
+def authority(tmp_path_factory) -> tuple[NonAspectAuthorityService, Database]:
+    """Install the sealed test pack once per module; every test writes only its own project ids."""
+    settings = Settings.from_env(ROOT, tmp_path_factory.mktemp("ns1rr1") / "data")
     settings.ensure_dirs()
     db = Database(settings)
     db.migrate()
-    service = NonSphereAuthorityService(db)
+    service = NonAspectAuthorityService(db)
     install_authority_test_pack(db, service)
     return service, db
 
@@ -115,12 +116,12 @@ def test_subpath_cl_and_access_invalidation(authority):
     assert row["invalidations"][-1]["cause"]["code"] == "SUBPATH_EXACT_ACCESS_NO_LONGER_PRESENT"
 
 
-def complete_background_routes(service: NonSphereAuthorityService, background_id: str) -> dict[str, str]:
+def complete_background_routes(service: NonAspectAuthorityService, background_id: str) -> dict[str, str]:
     authority = service.background_route_authority[background_id]
     route = authority["route_options"][0]
     return {
         "background_route_record_id": route["background_route_record_id"],
-        "background_sphere_choice_id": route["background_sphere_choice_id"],
+        "background_aspect_choice_id": route["background_aspect_choice_id"],
         "background_talent_choice_id": route["background_talent_choice_id"],
         "origin_insight_choice_id": authority["origin_insight_options"][0]["origin_insight_choice_id"],
         "ability_grant_mode_id": authority["ability_grant_modes"][0]["ability_grant_mode_id"],
@@ -152,7 +153,7 @@ def test_background_routes_exact_and_unresolved_fail_closed(authority):
         assert any(item["code"] == "BACKGROUND_SOURCE_FIELD_UNRESOLVED" for item in state["readiness"]["blockers"])
 
 
-def compatibility_samples(service: NonSphereAuthorityService) -> dict[str, dict]:
+def compatibility_samples(service: NonAspectAuthorityService) -> dict[str, dict]:
     samples: dict[str, dict] = {}
     for method in service.methods.values():
         active = [COMPACT_TO_CANONICAL[row["path_id"]] for row in method["explicit_ap_grants"] if row["grants_attainment_points"]]
@@ -271,7 +272,7 @@ def test_api_documentation_fastapi_and_ui_registry_are_identical(tmp_path: Path)
     app = create_app(settings)
     implemented = {
         (method, route.path)
-        for route in app.routes if getattr(route, "path", "").startswith("/api/non-sphere/")
+        for route in app.routes if getattr(route, "path", "").startswith("/api/non-aspect/")
         for method in getattr(route, "methods", set()) if method not in {"HEAD", "OPTIONS"}
     }
     js = (ROOT / "static/app.js").read_text()
@@ -279,8 +280,8 @@ def test_api_documentation_fastapi_and_ui_registry_are_identical(tmp_path: Path)
     assert block
     ui = set(re.findall(r'\{method: "([A-Z]+)", path: "([^"]+)"\}', block.group(1)))
     assert implemented == ui
-    assert ("POST", "/api/non-sphere/projects/{project_id}/access-sources") in implemented
-    assert all(path != "/api/non-sphere/projects/{project_id}/access" for _, path in implemented)
+    assert ("POST", "/api/non-aspect/projects/{project_id}/access-sources") in implemented
+    assert all(path != "/api/non-aspect/projects/{project_id}/access" for _, path in implemented)
     # The NS1R checkpoint contract is part of the accepted-source archive, not
     # the sanitized repository (80560ac0); compare with it where it is present.
     contract_path = ROOT / "CHECKPOINTS/NS1R_COMPLETE/NS1R_API_Service_Contract.json"

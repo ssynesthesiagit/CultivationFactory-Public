@@ -1,0 +1,112 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "ATKRET1 (attack_modifier census lane 1): Palace Lens Array and Frozen Trajectory Seal had no reviewed_final row (NOTFOUND in reviewed/rules); their unchecked model rows are retyped here to the general roll_modifier record, effects only, so the rest of each printed record keeps its parser/model typing. Row 2 (Mixed Defense) and row 8 (Shield Companion) stay parked in the lane report: neither fits the existing record fields.",
+ "mechanics": {
+  "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#palace_lens_array": {
+   "text_sha256": "8378762ad10cd0319f12aed497fc5970e7b52d0eb8e4c5859d981fd8ccc88fba",
+   "effects": [
+    {
+     "type": "roll_modifier",
+     "applies_to": "enemies_in_area",
+     "roll": "attack",
+     "amount": -2,
+     "consume": "held",
+     "once_per_turn": "palace_lens_array",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107"
+    },
+    {
+     "type": "roll_modifier",
+     "applies_to": "attacker",
+     "roll": "attack",
+     "amount": -2,
+     "consume": "held",
+     "once_per_turn": "palace_lens_array",
+     "duration": "one_round",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107"
+    },
+    {
+     "type": "mark",
+     "mark": "Faultline Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_removed"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107",
+     "origin": "structure"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "projected Glass Panes"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you arrange panes as lenses"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#frozen_trajectory_seal": {
+   "text_sha256": "2bb033f477bc59249204f16f2179bffa58b9bdb9779150b9a3713d1b2f993c05",
+   "effects": [
+    {
+     "type": "roll_modifier",
+     "applies_to": "attacker",
+     "roll": "attack",
+     "amount": "-1d10",
+     "consume": "next",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:119"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A ranged attack, line effect, thrown object, or visible projectile passes through or within 5 feet of one of your Lattice Spaces",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "amount": 4,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

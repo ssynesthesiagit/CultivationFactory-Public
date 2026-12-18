@@ -1,7 +1,7 @@
 """Campaign gains use one durable record, never the sealed package.
 
 Synthetic installed characters and shipped public authority only. Native Art
-sources require BundledContent/Tianxia_Factory_HF05ZVK_R1H_Phase2I_HF2.zip
+sources require the shipped canonical catalog
 (the existing canonical catalog dependency, provisioned by the public export).
 The optional sealed Art authoring pack is replaced by synthetic authority below.
 No model servers, private fixtures, repository history, or browser process.
@@ -78,7 +78,7 @@ def sheet(cl=15, path="qi_cultivation"):
             "armor_class": {"base_value": 15}, "hit_points": {"maximum": 100},
             "speed": {"walking_ft": 30}, "technique_save_dc": 8 + pb + 4, "technique_attack_bonus": pb + 4,
             "primary_resource": {"name": resource, "maximum": 30, "build_state_current": 30}},
-        "spheres_and_talents": {}, "selected_record_sections": {},
+        "aspects_and_talents": {}, "selected_record_sections": {},
     }
 
 
@@ -117,9 +117,9 @@ def test_insight_round_trip_cold_service_sheet_combat_and_seal(tmp_path):
     assert saved["insights"] and not saved["abilities"]
     cold = service(tmp_path)
     overlaid = cold.combat._factory_owner_sheet(PID)
-    assert INSIGHT in overlaid["spheres_and_talents"]["cultivation_insight_record_ids"]
+    assert INSIGHT in overlaid["aspects_and_talents"]["cultivation_insight_record_ids"]
     assert ta.current_scores(overlaid) == original_scores  # non-level source, never the printed level-selection +1
-    assert not overlaid["spheres_and_talents"]["cultivation_insight_occurrences"][0]["ability_change_applied"]
+    assert not overlaid["aspects_and_talents"]["cultivation_insight_occurrences"][0]["ability_change_applied"]
     assert cold.combat._factory_owner_sheet(OTHER) == before
     bundle = compile_character(overlaid, actor_id="actor:campaign")
     assert INSIGHT in [row["id"] for row in bundle["diagnostics"]["insights"]]
@@ -253,17 +253,24 @@ def test_secondary_path_uses_real_sheet_attainment_and_its_own_key_ability():
     assert not any(row["id"] == ART["source_record_id"] for row in growth.art_menu(base)["sources"])
 
 
-def test_insight_choice_reaches_existing_resource_plugin_and_refuses_unowned_pool(tmp_path):
+# Gone with STRIPALL (reference/addons/combat/ext/insights_four.py owned the
+# compile_resource_definitions hook that sized recorded pools +2 x PB): the
+# compiled Qi maximum 40 check. The kept checks below pin the live acquisition
+# plumbing in table_growth.insight_choice: a sole owned pool is recorded, an
+# unowned pool is refused, and a multi-pool sheet needs an explicit choice.
+def test_insight_choice_records_owned_pool_and_refuses_unowned_pool(tmp_path):
     install(tmp_path)
     s = service(tmp_path)
     key = "insight.legacy-enhanced-meridians"
     s.add_insight(PID, key, note="Training the meridians")
     applied = service(tmp_path).combat._factory_owner_sheet(PID)
-    occurrence = applied["spheres_and_talents"]["cultivation_insight_occurrences"][0]
+    occurrence = applied["aspects_and_talents"]["cultivation_insight_occurrences"][0]
     assert occurrence["parameters"] == {"resource_pool": "qi"}
+    # Live negative: the compiled maximum stays at the base 30; the choice
+    # alone invents or resizes no pool (see the STRIPALL note above).
     bundle = compile_character(applied, actor_id="actor:campaign")
     pool = next(row for row in bundle["actor_template"]["resources"] if row["resource_id"] == "resource:core.qi")
-    assert pool["maximum"] == 40  # base 30 + 2 × PB 5, by the existing plug-in
+    assert pool["maximum"] == 30
     with pytest.raises(TabletopError, match="active Path resource"):
         s.add_insight(PID, key, note="Another lesson", choice="Stamina", gm=True)
     multi = sheet()
@@ -278,7 +285,7 @@ def test_nonrepeatable_and_story_prerequisites_fail_closed():
               "raw_source_record": {"minimum_cl": 1, "repeatable": "No"}}
     original = sheet()
     assert growth.insight_status(record, original)["legal"]
-    original["spheres_and_talents"]["cultivation_insight_record_ids"] = [record["canonical_insight_id"]]
+    original["aspects_and_talents"]["cultivation_insight_record_ids"] = [record["canonical_insight_id"]]
     assert not growth.insight_status(record, original)["legal"]
     record["prerequisites"] = [{"kind": "narrative_condition", "value": "a willing bonded companion"}]
     status = growth.insight_status(record, sheet())
@@ -305,7 +312,7 @@ def test_overlay_key_changes_and_preserves_every_growth_channel():
     restored = ta.normalized(json.loads(json.dumps(doc)))
     assert restored == doc
     projected = ta.apply(sheet(), restored)
-    assert INSIGHT in projected["spheres_and_talents"]["cultivation_insight_record_ids"]
+    assert INSIGHT in projected["aspects_and_talents"]["cultivation_insight_record_ids"]
     assert sheet()["selected_record_sections"] == {}
 
 
@@ -334,7 +341,7 @@ def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):
         owner = client.get(f"/api/characters/{PID}/sheet")
         assert owner.status_code == 200, owner.text
         for key in ("owner_character_sheet", "display_owner_character_sheet"):
-            assert INSIGHT in owner.json()[key]["spheres_and_talents"]["cultivation_insight_record_ids"]
+            assert INSIGHT in owner.json()[key]["aspects_and_talents"]["cultivation_insight_record_ids"]
             assert owner.json()[key]["immortal_arts"][0]["name"] == ART["name"]
         assert client.post(prefix + "/immortal-art", headers=headers, json={
             "design": {**ART, "known_sources": []}}).status_code == 422

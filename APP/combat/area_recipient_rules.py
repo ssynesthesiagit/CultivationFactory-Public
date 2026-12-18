@@ -22,26 +22,26 @@ OVERRIDES = APP / "combat/rules/area_recipient_overrides.json"
 def martial_catalogue():
     """Return Aspect metadata, aliases and unambiguously martial feature ids."""
     catalogue = json.loads((APP / "catalog_authority/cat3/generated/catalog_authority.v1.json").read_text())
-    spheres, aliases = {}, {}
+    aspects, aliases = {}, {}
     path_access = access()
-    for row in catalogue["spheres"]:
-        sid = row["canonical_sphere_id"]
-        sphere_type = path_access[sid]["type"]
+    for row in catalogue["aspects"]:
+        sid = row["canonical_aspect_id"]
+        aspect_type = path_access[sid]["type"]
         # Power Aspect with Martial Expressions (Sound) is still a power
         # Aspect; explicit Martial / Hybrid Martial type declarations qualify.
-        martial = bool(re.match(r"(?:Hybrid\s+)?Martial\b", sphere_type, re.I))
-        spheres[sid] = {"name": row["display_name"], "sphere_type": sphere_type, "martial": martial}
+        martial = bool(re.match(r"(?:Hybrid\s+)?Martial\b", aspect_type, re.I))
+        aspects[sid] = {"name": row["display_name"], "aspect_type": aspect_type, "martial": martial}
         for name in [row["display_name"], *row.get("aliases", [])]:
             aliases[name.casefold()] = sid
-            aliases["tianxia.sphere." + re.sub(r"[^a-z0-9]+", "_", name.casefold()).strip("_")] = sid
+            aliases["tianxia.aspect." + re.sub(r"[^a-z0-9]+", "_", name.casefold()).strip("_")] = sid
     features, uncertain = set(), {}
     # Legacy forged bundles omit Aspect but retain their primary talent id.
     # Resolve that id through catalogue membership, never through its name.
     for row in catalogue["talents"]:
-        if spheres.get(row["owning_canonical_sphere_id"], {}).get("martial"):
+        if aspects.get(row["owning_canonical_aspect_id"], {}).get("martial"):
             features.add(row["canonical_talent_id"])
     for row in catalogue["automatic_base_abilities"]:
-        if spheres.get(row["mapped_canonical_sphere_id"], {}).get("martial"):
+        if aspects.get(row["mapped_canonical_aspect_id"], {}).get("martial"):
             features.update(value for key in ("candidate_record_id", "runtime_component_id")
                             if (value := row.get(key)))
     for row in catalogue["automatic_base_ability_aliases"]:
@@ -49,29 +49,29 @@ def martial_catalogue():
             features.add(row["legacy_id"])
     for row in progression_index(APP).values():
         identity = row["identity"]
-        linked = identity.get("sphere_synergies", identity.get("sphere_lean", []))
+        linked = identity.get("aspect_synergies", identity.get("aspect_lean", []))
         # PATHS_AND_SUBPATHS: "Body Refining Subpaths (42 Martial Schools)".
         martial = row["owning_path_id"] == "tianxia.path.body_refining" or (
             bool(linked) and all(
-                spheres.get(aliases.get(s.casefold()), {}).get("martial") for s in linked))
+                aspects.get(aliases.get(s.casefold()), {}).get("martial") for s in linked))
         for feature in row["feature_progression"]:
             fid = feature["canonical_id"]
             if martial:
                 features.add(fid)
             else:
                 uncertain[fid] = linked
-    return spheres, aliases, frozenset(features), uncertain
+    return aspects, aliases, frozenset(features), uncertain
 
 
 def is_martial(typed):
     """Resolve typed Aspect/primary Forge Aspect, or the indexed source feature."""
-    spheres, aliases, features, _ = martial_catalogue()
-    sid = typed.get("sphere", typed.get("sphere_id"))
+    aspects, aliases, features, _ = martial_catalogue()
+    sid = typed.get("aspect", typed.get("aspect_id"))
     sid = aliases.get(str(sid).casefold(), sid)
     source = ability_source(typed)
     # Derived actions inherit the classification of their indexed parent.
     parent = source.partition("#")[0] if isinstance(source, str) else source
-    return bool(spheres.get(sid, {}).get("martial") or
+    return bool(aspects.get(sid, {}).get("martial") or
                 parent in features or typed.get("forged_from") in features)
 
 

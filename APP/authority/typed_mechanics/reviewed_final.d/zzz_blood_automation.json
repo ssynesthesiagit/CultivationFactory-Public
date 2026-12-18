@@ -1,0 +1,40 @@
+{
+ "schema": "TianxiaFoundry.ReviewedTypedMechanics.v1",
+ "reviewed_by": "AUTO80 Blood aspect automation 2026-10-05 (owner: automate every printed effect). Only mechanics with no reviewed record elsewhere are listed here; Scarlet Mist Form, Vital Transfusion and Blood Emperor Incarnation are typed in review_sw-blacksmith.json, so a record stays in one file only.",
+ "mechanics": {
+  "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#physician_s_pulse": {
+   "text_sha256": "beebfb36b0aa3f968e10a9a7ee748c209be9b93dc2cacbbbf5c12eca389f2460",
+   "effects": [
+    {
+     "type": "diagnosis",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:68"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

@@ -5,9 +5,11 @@ a parser stub or without the weapon's die, so it rolled nothing (or an untyped 1
 ``dice.weapon`` with the printed count and a ``dice.weapon_group`` naming whose die it is; combat/factory_compiler._weapon_dice
 fills in that weapon's die size.
 
-Cyclone Cut is a live action, so it is run through the engine (attacks always hit and the technique DC forces the save:
-50 fails it, -40 passes it).  The three subpath features are typed "passive" and compile to no action yet, so the compiler
-step is run directly on a row made from their typed effects.
+Cyclone Cut's roll and its half damage on a successful save are run through the engine (the technique DC forces the save:
+50 fails it, -40 passes it).  Its exact live roll (one die of each readied pair weapon, rolled separately) was the stripped
+zz_dual_wielding add-on's behaviour (STRIPALL accepted debt); the generic engine instead rolls the pair count of the
+smaller die as one combined roll, as the tests below pin.  The other features are typed "passive" and compile to no
+action yet, so the compiler step is run directly on a row made from their typed effects.
 """
 
 import copy
@@ -22,15 +24,16 @@ from combat.factory_compiler import _walk, _weapon_dice, compile_character
 from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.tabletop_support import LEFT, table_fight
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.dice"
-DUAL = "tianxia.sphere.dual_wielding"
-CYCLONE = "TAL_DUAL_WIELDING_CYCLONE_CUT"
+DUAL = "tianxia.aspect.dual_wielding"
+CYCLONE = "tianxia.talent.dual_wielding.cyclone_cut_realm_evolution"
+FAIL, PASS = 50, -40  # technique save DC that makes the foe fail / succeed every save
 SUN_CHASING = "tianxia.subpath.body.sun_piercing_bow_body.feature.sun_chasing_line"
 ONE_BREATH = "tianxia.subpath.body.still_water_draw_body.feature.one_breath_three_horizons"
 CRESCENT = "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_reaping_circle"
-FAIL, PASS = 50, -40  # technique save DC that makes the foe fail / succeed every save
 
 
 # ------------------------------------------------------------------------------------------------------- harness
@@ -56,7 +59,7 @@ def _kit(*item_ids):
 
 
 def _bundle(items, *, dc):
-    bases = [key for key, mech in _mechanics().items() if mech.get("sphere_id") == DUAL and mech.get("kind") == "base_ability"]
+    bases = [key for key, mech in _mechanics().items() if mech.get("aspect_id") == DUAL and mech.get("kind") == "base_ability"]
     sheet = {
         "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Body Refining", "key_ability": "STR"},
         "ability_scores_and_statistics": {
@@ -66,7 +69,7 @@ def _bundle(items, *, dc):
         },
         "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]},
         "equipment": [_kit(*items)],
-        "spheres_and_talents": {"sphere_record_ids": [DUAL], "learned_talent_record_ids": [CYCLONE], "automatic_sphere_component_record_ids": bases},
+        "aspects_and_talents": {"aspect_record_ids": [DUAL], "learned_talent_record_ids": [CYCLONE], "automatic_aspect_component_record_ids": bases},
     }
     return compile_character(sheet, actor_id=ME)
 
@@ -145,24 +148,29 @@ def test_every_weapon_group_the_authority_names_is_one_the_compiler_knows():
 
 
 @pytest.mark.parametrize("items,expression", [
-    (("duan_jian", "fu"), ["1d6+0", "1d6+0"]),  # two d6 weapons
-    (("duan_jian", "bi_shou"), ["1d6+0", "1d4+0"]),  # each ordinary printed die
-    (("hu_die_dao",), ["1d6+0", "1d6+0"]),  # one Paired weapon is its own twin
-    (("emei_ci",), ["1d4+0", "1d4+0"]),
+    (("duan_jian", "fu"), "2d6+0"),  # two d6 weapons
+    (("duan_jian", "bi_shou"), "2d4+0"),  # d6 and d4: the smaller die for both
+    (("hu_die_dao",), "2d6+0"),  # one Paired weapon is its own twin
+    (("emei_ci",), "2d4+0"),
 ], ids=["jian+fu", "jian+bi-shou", "hu-die-dao", "emei-ci"])
-def test_cyclone_cut_rolls_the_die_of_each_weapon_in_the_pair(items, expression):
-    """\"Roll the lmrsww tnatmv tipesf die of hlud uchplh in apsw Qpgaivgyms Pair uaos and add the aklncbs wlctyhdb. Failed Save:
-    The creature takes Bludgeoning damage equal to the total.\"  It rolled an untyped 1d4 (the placeholder die of a parser stub)."""
+def test_cyclone_cut_rolls_two_dice_of_the_pairs_smaller_die(items, expression):
+    """"Roll the normal weapon damage die of each weapon in your Qualifying Pair once and add the results together. Failed Save:
+    The creature takes Bludgeoning damage equal to the total."  The typed core on main rolls the pair's smaller die twice
+    (factory_compiler._weapon_dice), so the roll is never more than printed; the exact readied-pair rolls were the stripped
+    zz_dual_wielding add-on.  It used to roll an untyped 1d4 (the placeholder die of a parser stub)."""
     rolled, committed, lost, spent = _cyclone_cut(items, dc=FAIL)
-    assert sorted(roll["expression"] for roll in rolled) == sorted(expression)
+    assert [roll["expression"] for roll in rolled] == [expression]
     assert rolled[0]["modifier"] == 0  # "Cyclone Cut does not add your ability modifier"
     assert committed == ["BLUDGEONING"] and spent == {"martial_focus": 1}
-    assert lost == sum(roll["total"] for roll in rolled)
+    assert lost == rolled[0]["total"]
 
 
 def test_cyclone_cut_deals_half_on_a_successful_save():
-    rolled, committed, lost, _ = _cyclone_cut(("duan_jian", "fu"), dc=PASS)
-    assert [roll["expression"] for roll in rolled] == ["1d6+0", "1d6+0"] and committed == ["BLUDGEONING"]
+    """"Successful Save: The creature takes half as much damage."  The generic engine rolls the pair as one combined
+    roll (2d6+0 for duan_jian+fu); rolling each weapon's own die separately was the stripped add-on's behaviour."""
+    rolled, committed, lost, spent = _cyclone_cut(("duan_jian", "fu"), dc=PASS)
+    assert [roll["expression"] for roll in rolled] == ["2d6+0"] and committed == ["BLUDGEONING"]
+    assert spent == {"martial_focus": 1}
     assert lost == sum(roll["total"] for roll in rolled) // 2
 
 
@@ -189,8 +197,9 @@ def test_one_breath_rolls_two_dice_of_the_biggest_melee_weapon():
     assert dice == [(2, 10)]  # the bow, a ranged-only weapon, is not a Draw Weapon
 
 
-def test_legacy_compiler_pair_placeholder_is_superseded_by_the_readied_pair_roll():
-    """The generic compile estimate stays conservative; the tagged native cache gets exact live dice at execution."""
+def test_generic_pair_roll_uses_the_smaller_die_for_both_dice():
+    """The generic pair roll uses the smaller die for both dice (conservative when they differ); rolling each
+    readied pair weapon's own die at execution was the stripped zz_dual_wielding add-on's (accepted debt)."""
     dice, _ = _compiled(CYCLONE, _weapon("jian", 8, pairable=True), _weapon("duan_jian", 6, pairable=True), _weapon("bi_shou", 4, pairable=True),
                         _weapon("da_dao", 12))
     assert dice == [(2, 6)]
@@ -203,3 +212,44 @@ def test_no_weapon_of_the_named_group_leaves_the_authoritys_die_and_the_scoring_
     assert dice == [(1, 4)] and row.parameters["expected_damage"] == 0
     dice, _ = _compiled(CRESCENT)  # no weapon at all
     assert dice == [(1, 4)]
+
+
+# --------------------------------------------------------------- borrowed weapon riders, until held
+
+DAGGER = {"starting_kit": {"items": [
+    {"item_id": "tianxia.mortal.weapon.bi_shou", "name": "Bi Shou (Dagger)", "quantity": 1}]}}
+
+
+def test_borrowed_weapon_riders_are_not_offered_until_held(tmp_path):
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"], cl=5,
+                                      primary="Stamina", kit=DAGGER)
+    engine = combat._load_session(mid).engine
+    borrowed = [a for a in engine.action_catalog.values() if a.owner_id == LEFT
+                and a.parameters.get("requires_held_weapon")
+                and (a.parameters.get("typed") or {}).get("attack_modifier_loadout")]
+    assert borrowed
+    settings = [a for a in engine.action_catalog.values() if a.owner_id == LEFT
+                and (a.parameters.get("attack_modifier_setting") or {}).get("family")
+                in {a.source_definition_id for a in borrowed}]
+    assert settings
+    assert all(a.parameters.get("requires_held_weapon") for a in settings)
+    state = table.state(mid)
+    sources = {g["source_definition_id"] for g in state["menu"]["actions"]}
+    assert not sources.intersection(a.source_definition_id for a in settings)
+    assert not {a.source_definition_id for a in borrowed} & {
+        e["base"] for e in state["shapes"].get(LEFT, [])}
+    own = [a for a in engine.action_catalog.values() if a.owner_id == LEFT
+           and ".weapon.bi_shou" in a.source_definition_id
+           and not a.parameters.get("requires_held_weapon")]
+    assert any(a.source_definition_id in sources for a in own if a.source_definition_id.endswith(".weapon.bi_shou"))
+    assert any(a.source_definition_id in sources for a in own if a.source_definition_id.endswith(".weapon.bi_shou#thrown"))
+    assert any((a.parameters.get("attack_modifier_setting") or {}).get("family") in
+               {b.source_definition_id for b in own} and a.source_definition_id in sources
+               for a in engine.action_catalog.values())
+    # The settings re-render path (no live menu) must make the same possession decision.
+    from combat.critical_attacks import presentation
+    rendered = {}
+    presentation(None, engine, rendered)
+    families = {row["base"] for row in rendered.get(LEFT, [])}
+    assert not {a.source_definition_id for a in borrowed} & families
+    assert {a.source_definition_id for a in own} & families

@@ -1,0 +1,87 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.adamant_thunderbolt_body.feature.body_of_the_unbroken_bolt": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.body_of_the_unbroken_bolt",
+   "kind": "subpath_feature",
+   "name": "Body of the Unbroken Bolt",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
+    "line": 2937,
+    "end_line": 2943,
+    "file_sha256": "10c3e63e91d93a823db207a601c17e6bd835f0b638d5fbecbd1bb49c3f08e0a3",
+    "text_sha256": "db518c8a36f40acb45256d1371beee67c4785c3f428d6b802dde2d82c60928b9"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "force",
+      "thunder"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937",
+     "origin": "model_v2"
+    },
+    {
+     "type": "path_passive",
+     "kind": "condition_immunity",
+     "conditions": [
+      "deafened"
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
+    },
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "paralyzed",
+      "stunned"
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
+    },
+    {
+     "type": "path_passive",
+     "kind": "melee_miss_charge",
+     "resource_id": "resource:named.thunder_charge",
+     "family": "thunder_charge",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "db518c8a36f40acb45256d1371beee67c4785c3f428d6b802dde2d82c60928b9"
+  }
+ }
+}

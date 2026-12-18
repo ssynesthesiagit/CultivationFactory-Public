@@ -1,5 +1,4 @@
-"""What the table's fighter picker shows on a character card (owner 2026-10-04: "listed by recency ... larger and more
-visual, with searches, maybe the tokens to select").
+"""What the table's fighter picker shows on a character card.
 
 Used by CombatService.factory_characters (combat/gate5_service.py), which adds these read-only fields to each row of
 GET /api/combat/factory-characters; static/tabletop/fighter-picker.js reads them.  Nothing here changes a fight.
@@ -17,16 +16,16 @@ TYPED_AUTHORITY = Path(__file__).resolve().parents[1] / "authority" / "Tianxia_T
 
 
 @lru_cache(maxsize=1)
-def _sphere_names() -> dict[str, str]:
+def _aspect_names() -> dict[str, str]:
     try:
-        return dict(json.loads(TYPED_AUTHORITY.read_bytes()).get("sphere_names") or {})
+        return dict(json.loads(TYPED_AUTHORITY.read_bytes()).get("aspect_names") or {})
     except (OSError, ValueError):
         return {}
 
 
-def sphere_name(sphere_id: str) -> str:
-    """'tianxia.sphere.fire' -> 'Fire' (the rules' own name when it has one)."""
-    return _sphere_names().get(sphere_id) or str(sphere_id).rsplit(".", 1)[-1].replace("_", " ").title()
+def aspect_name(aspect_id: str) -> str:
+    """'tianxia.aspect.fire' -> 'Fire' (the rules' own name when it has one)."""
+    return _aspect_names().get(aspect_id) or str(aspect_id).rsplit(".", 1)[-1].replace("_", " ").title()
 
 
 def card_fields(sheet: dict[str, Any]) -> dict[str, Any]:
@@ -40,10 +39,10 @@ def card_fields(sheet: dict[str, Any]) -> dict[str, Any]:
         name = ((primary.get("display_name") or primary.get("name")) if isinstance(primary, dict) else None) or (sheet.get("identity") or {}).get("path")
         paths = [name] if name else []
     subpath = block.get("subpath") or {}
-    spheres = (sheet.get("spheres_and_talents") or {}).get("sphere_record_ids") or []
+    aspects = (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or []
     return {**path_display(sheet), "paths": paths, "path": paths[0] if paths else None,
             "subpath": (subpath.get("name") if isinstance(subpath, dict) else None) or None,
-            "spheres": [sphere_name(sphere) for sphere in spheres]}
+            "aspects": [aspect_name(aspect) for aspect in aspects]}
 
 
 def edited_at(*paths: Path) -> str | None:

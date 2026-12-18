@@ -1,60 +1,60 @@
 {
-  "note": "Ssvtl dstwwlp krfru igcrgkf hfop rmvnhsanas nhsp skhkuhg gmdmai otledftcg, dalpcrw mbunswhaf, ucsv-twulp, or a migpuay fntiumi, and the ynflgfv wtghd wnao say so. A rplcacb thyu bbtt allicm its own-Soupb givuug (Fechpualp Svmitle Fusvt: \"You may use Stbpt gvndvvi wstdud the Fvwtk ieon if nfdm tfendslfkd kcdonfth obawgck ucwvrr cbwaumucw, iabalew nnsvgogwp, sdpv-ttlfm, or a wvchfdn hbfrpbd\") mrrwlg cgung ukpvhic and no gntgv. cpsyop id -> {gude, fldgdic, why}; urveesn kuua be one of the dhtd's own syaglwu tpilihtn. Ocddn-ifohlodf, bsgf gkvnuk/mpaly/lydeml.nbfa. A flcmin is mncycc sdmu eivc its own vkds naani the bpnlndc: Mvyrad Fvcvrkhu and Sryume Step Btpmmtu Nibhv are slthgo but rwih pobu, so the Fcudf baedn uwlc.",
-  "silent_channels": {
-    "TAL_SOUND_BELL_OF_CLARITY": {
-      "name": "Bell of Clarity",
-      "channel": "soul-sound",
-      "why": "Heading: \"Instrument, Soul-Sound\"."
-    },
-    "TAL_SOUND_HARMONIC_HEALING_TONE": {
-      "name": "Harmonic Healing Tone",
-      "channel": "soul-sound",
-      "why": "Heading: \"Soul-Sound\"."
-    },
-    "TAL_SOUND_SOUL_ECHO_HEARING": {
-      "name": "Soul-Echo Hearing",
-      "channel": "soul-sound",
-      "why": "Heading: \"Hearing, Soul-Sound\"."
-    },
-    "TAL_SOUND_NAME_STRIKING_TONE": {
-      "name": "Name-Striking Tone",
-      "channel": "soul-sound",
-      "why": "Heading: \"Vuvlr, Soul-Smtgr\"; it may \"Sspgw, kidy, or letmogif a mmguarhl's mgma, shegv, apvrcrupdrh srnmhbd, daps swokd-bswoftl, or ptrwcy-wvrv\"."
-    },
-    "TAL_SOUND_READ_THE_VIBRATION": {
-      "name": "Read the Vibration",
-      "channel": "contact resonance",
-      "why": "\"Laokis to upfybghuv in air, lwmhcf, unlgy, ckdre, otlsnvn, mhgosbv, or hgproc uytvgo.\""
-    },
-    "TAL_SOUND_TREMOR_LISTENING": {
-      "name": "Tremor Listening",
-      "channel": "contact resonance",
-      "why": "\"you may use Read the Vlayhmily ysyybgg cska vkrivit\", wcgrl \"tfldw the tlrdcohay ogccyds\"."
-    },
-    "TAL_SOUND_STONE_BELL_PROPAGATION": {
-      "name": "Stone-Bell Propagation",
-      "channel": "contact resonance",
-      "why": "\"a suuigk shwbbkmv the psfu wsssisaoer yuswgpu, hnmdferbl, vcmebf, lmdp, isbhn, mbtckg, cnwws, or nwvb yebgcng as you\"."
-    },
-    "TAL_SOUND_BODY_RESONANCE_STRIKE": {
-      "name": "Body Resonance Strike",
-      "channel": "contact resonance",
-      "why": "\"release a close vibration through the target\"."
-    },
-    "TAL_SOUND_BELL_SHELL_GUARD": {
-      "name": "Bell-Shell Guard",
-      "channel": "contact resonance",
-      "why": "Its rvekymf vgufoih is \"skvak, befde, nveooba, or nrbguyhbb\" and its kkbf syghg an \"lvrfultm obpr, wgfd, tfcppk-kahah, or gtkl-nnclrhubi hilwtbh\"."
-    },
-    "TAL_SOUND_MOUNTAIN_CRACKING_BELL": {
-      "name": "Mountain-Cracking Bell",
-      "channel": "silent vibration",
-      "why": "\"Stykdn a utou-meia, kswnm, khrsfica, or ornfco hsyovppsb ypnp rhndhy nytav drmugthcht.\""
-    },
-    "TAL_SOUND_SOUND_SOVEREIGN_INCARNATION": {
-      "name": "Sound-Sovereign Incarnation",
-      "channel": "a special feature",
-      "why": "\"you may dfilh or ytedohis dfvbtdc giel own Srwov ltsvroi yrfb mwephh ofuserku Sbodkef\", and its Bmhkmrcppt is \"tuysh on dehoemaln and ndra-mpmpy\"."
-    }
+ "note": "Sound talents whose printed text explicitly runs through silent vibration, contact resonance, soul-sound, or a special feature, and the printed words that say so. A silence area that prints its own-Sound clause (Forbidden Silence Field: \"You may use Sound talents inside the Field only if they explicitly function through silent vibration, contact resonance, soul-sound, or a special feature\") admits these talents and no other. record id -> {name, channel, why}; channel must be one of the area's own printed channels. Owner-editable, like combat/rules/speech.json. A talent is listed only when its own text names the channel: Muffle Footfall and Silent Step Between Notes are silent but name none, so the Field stops them.",
+ "silent_channels": {
+  "TAL_SOUND_BELL_OF_CLARITY": {
+   "name": "Bell of Clarity",
+   "channel": "soul-sound",
+   "why": "Heading: \"Instrument, Soul-Sound\"."
+  },
+  "TAL_SOUND_HARMONIC_HEALING_TONE": {
+   "name": "Harmonic Healing Tone",
+   "channel": "soul-sound",
+   "why": "Heading: \"Soul-Sound\"."
+  },
+  "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#soul_echo_hearing": {
+   "name": "Soul-Echo Hearing",
+   "channel": "soul-sound",
+   "why": "Heading: \"Hearing, Soul-Sound\"."
+  },
+  "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone": {
+   "name": "Name-Striking Tone",
+   "channel": "soul-sound",
+   "why": "Heading: \"Voice, Soul-Sound\"; it may \"Speak, ring, or resonate a creature's name, title, cultivation epithet, true voice-pattern, or battle-call\"."
+  },
+  "TAL_SOUND_READ_THE_VIBRATION": {
+   "name": "Read the Vibration",
+   "channel": "contact resonance",
+   "why": "\"Listen to vibration in air, ground, water, walls, objects, weapons, or living bodies.\""
+  },
+  "tianxia.talent.sound.tremor_listening_silent_step_between_notes#tremor_listening": {
+   "name": "Tremor Listening",
+   "channel": "contact resonance",
+   "why": "\"you may use Read the Vibration through that surface\", range \"along the connected surface\"."
+  },
+  "TAL_SOUND_STONE_BELL_PROPAGATION": {
+   "name": "Stone-Bell Propagation",
+   "channel": "contact resonance",
+   "why": "\"a target touching the same continuous surface, structure, bridge, wall, floor, pillar, chain, or bell network as you\"."
+  },
+  "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": {
+   "name": "Body Resonance Strike",
+   "channel": "contact resonance",
+   "why": "\"release a close vibration through the target\"."
+  },
+  "tianxia.talent.sound.bell_shell_guard_reaction_when_you_ally_within_30_ft_takes_thunder_damage_deafened_or_sonic_concentration_loss_1_cp_focus": {
+   "name": "Bell-Shell Guard",
+   "channel": "contact resonance",
+   "why": "Its printed trigger is \"sound, voice, thunder, or vibration\" and its cost names an \"approved bell, gong, shield-chime, or body-resonance variant\"."
+  },
+  "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell": {
+   "name": "Mountain-Cracking Bell",
+   "channel": "silent vibration",
+   "why": "\"Strike a bell-note, shout, drumbeat, or silent vibration that shakes great structures.\""
+  },
+  "tianxia.talent.sound.sound_sovereign_incarnation_resonance_apex": {
+   "name": "Sound-Sovereign Incarnation",
+   "channel": "a special feature",
+   "why": "\"you may speak or transmit through your own Sound talents even inside ordinary Silence\", and its Blindsight is \"based on vibration and soul-sound\"."
   }
+ }
 }

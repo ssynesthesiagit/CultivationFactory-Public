@@ -1,0 +1,121 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "RW171: Iron Oath Skin Refined expressions' 'requires selecting' riders removed; every other field is carried unchanged from the generated record.",
+ "mechanics": {
+  "foundation.iron_oath_skin_v0_2B.iron_interposition": {
+   "text_sha256": "051f28709b5c952aef354893e57f2a5aebb0c07dabe3663f7b5a5fc5f7cfd60d",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Iron Oath Guard"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "If the protected subject is the ally named by your declared oath",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2325",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When you spend Guarding Iron on Iron Oath Guard for an adjacent ally.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "text:requires selecting iron interposition as a refined expression.",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self"
+   },
+   "after": null,
+   "min_cp_cost": null
+  },
+  "foundation.iron_oath_skin_v0_2B.scar_ledger_defense": {
+   "text_sha256": "a853be84a4866ebd228874eaf043174c86e530339066745a570fbcf79b9077e7",
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Stand-Fast Witness"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "If the roll succeeds",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "attack_modifier",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2327",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When you spend Guarding Iron on Stand-Fast Witness against fear, charm, domination, forced movement, disarm, or bypass pressure.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "text:requires selecting scar-ledger defense as a refined expression.",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "Self"
+   },
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

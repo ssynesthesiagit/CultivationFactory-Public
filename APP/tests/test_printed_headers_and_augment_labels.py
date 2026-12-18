@@ -22,8 +22,11 @@ the actor, the source, the targets and the state version (combat/gate2_engine.py
 import re
 from pathlib import Path
 
+import pytest
+
 from combat.display_text import FREE_COST_LINE, FREE_COST_VALUE, augment_toggle_label, printed_headers
 from combat.factory_compiler import compile_character
+from combat.flight import profile
 from combat.gate2_runtime_content import AN
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
@@ -31,10 +34,11 @@ from combat.status_text import printed_excerpt, printed_rules
 from combat import tabletop
 from combat.tabletop_service import TabletopService
 from tests.test_zones import SHEET
+from tests.worker2_support import OWNER, ALLY, candidate, fixture, reload, settle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.nightshade"
-DARK_SPHERE = "tianxia.sphere.dark"
+DARK_ASPECT = "tianxia.aspect.dark"
 #: A seed whose initiative puts the player up first, so the menu really is the player's.
 MENU_SEED = "MMX66"
 
@@ -45,7 +49,7 @@ _RUN_TOGETHER = re.compile(r"[A-Za-z0-9](?:Concentration|Tags|Duration|Area|Rang
 
 
 def _sheet(*talents: str) -> dict:
-    return {**SHEET, "spheres_and_talents": {"sphere_record_ids": [DARK_SPHERE], "learned_talent_record_ids": list(talents)}}
+    return {**SHEET, "aspects_and_talents": {"aspect_record_ids": [DARK_ASPECT], "learned_talent_record_ids": list(talents)}}
 
 
 def _menu(tmp_path, *talents: str, tag: str = "text") -> dict:
@@ -108,9 +112,12 @@ def test_a_free_ability_never_promises_that_it_costs_no_action():
     assert not offenders, f"a free ability still promises a free action: {offenders[:5]}"
 
     # The three the review named still say what they cost to use, right next to the cost line.
-    for record, timing in (("TAL_ILLUSION_MINOR_ILLUSION", "Action Type: Action"),
-                           ("TAL_DARK_SHADOW_STASH", "Action Type: Bonus Action"),
-                           ("DARK_BASE_DARKNESS", "Action Type: Action")):
+    # printed_excerpt is the player-facing projection (Clarity5): it relabels the
+    # printed "Action Type:" header to "Action:", unlike printed_headers below,
+    # which keeps the owner's label exactly as printed.
+    for record, timing in (("TAL_ILLUSION_MINOR_ILLUSION", "Action: Action"),
+                           ("tianxia.talent.dark.darkness_augments_utility", "Action: Bonus Action"),
+                           ("DARK_BASE_DARKNESS", "Action: Action")):
         text = printed_excerpt(record)
         assert timing in text, f"{record} lost its timing requirement: {text[:160]!r}"
         assert "Cost: no resource cost" in text, f"{record} lost its readable cost: {text[:160]!r}"
@@ -120,9 +127,9 @@ def test_a_free_ability_never_promises_that_it_costs_no_action():
 def test_a_cost_that_explains_itself_keeps_the_owners_own_words():
     """"None, or 1 CP for extended use" is a real printed cost: the missing word becomes English, the rest is the
     owner's own sentence and is not lost.  The conditional form says "no resource cost" too, so it cannot promise
-    a free Bonus Action either."""
+    a free Bonus Action either.  In the excerpt the player projection spells the owner's "CP" out in full."""
     text = printed_excerpt("TAL_SOUND_CARRY_VOICE")
-    assert "Cost: no resource cost, or 1 CP for extended use" in text
+    assert "Cost: no resource cost, or 1 cultivation points (your Path resource) for extended use" in text
     assert "no action" not in text.casefold()
 
 
@@ -166,13 +173,18 @@ def test_the_fight_menu_description_says_what_a_free_ability_costs(tmp_path):
     """The hover text on a fight button, exactly as a player's browser receives it: a real service, a real compiled
     fight, the real ``menu`` answer.  Literal expected text, not the helper's constant, so unwiring the cleanup
     from either display path fails here instead of passing on a helper call."""
-    menu = _menu(tmp_path, "DARK_BASE_DARKNESS", "TAL_DARK_OBFUSCATION")
+    menu = _menu(tmp_path, "DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility")
     rows = {group["label"]: str(group.get("description") or "") for group in menu["actions"]}
-    for label, cost in (("Darkness", "no resource cost"), ("Darkness + Obfuscation", "1 Qi")):
+    # The menu description is player-card text (Clarity5), not the printed header
+    # block: it relabels "Action Type:" to "Action:" and the shared cleaner
+    # renders a missing cost as "no cost" (decision_text documents both that
+    # phrase and "no resource cost" as owner-facing).  The printed_headers path
+    # below still pins the owner's labels and "Cost: no resource cost" verbatim.
+    for label, cost in (("Darkness", "no cost"), ("Darkness + Obfuscation", "1 Qi")):
         assert label in rows, f"the menu has no {label} row: {sorted(rows)}"
         description = rows[label]
         assert f"Cost: {cost}" in description, f"{label} still misprices itself: {description[:200]!r}"
-        assert "Action Type: Action" in description, f"{label} lost its action requirement: {description[:200]!r}"
+        assert "Action: Action" in description, f"{label} lost its action requirement: {description[:200]!r}"
         assert "no action or resource" not in description.casefold(), description[:200]
         assert "Cost: None" not in description, description[:200]
 
@@ -181,7 +193,7 @@ def test_the_augment_toggle_tooltip_reads_as_two_lines(tmp_path):
     """The augment buttons are the one place a real fight row is described by tabletop._compiled_description
     (combat/tabletop.py), the wiring the sweep tests above never touch.  That path is checked here, through the
     service, so removing the cleanup call from it fails the build."""
-    menu = _menu(tmp_path, "DARK_BASE_DARKNESS", "TAL_DARK_OBFUSCATION")
+    menu = _menu(tmp_path, "DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility")
     toggles = {group["label"]: str(group.get("description") or "") for group in menu["actions"]
                if group["label"].startswith("Augment Darkness")}
     assert toggles, f"the menu has no augment buttons: {[g['label'] for g in menu['actions']]}"
@@ -189,7 +201,10 @@ def test_the_augment_toggle_tooltip_reads_as_two_lines(tmp_path):
         # Obfuscation costs 1 CP when used; selecting its setting is free.
         assert "Choosing this option takes no action and costs nothing" in description, description
         if label.endswith("Obfuscation"):
-            assert "Augment - 1 cultivation points (your Path resource)" in description, description
+            # The reviewed player card states the augment's price as its Cost
+            # fact, spelled out in plain words, instead of the printed
+            # "Augment - 1 CP:" prefix the pre-card tooltip carried.
+            assert "Cost: 1 cultivation points (your Path resource)" in description, description
         assert "NoneConcentration" not in description, f"{label} runs two header lines together: {description[:200]!r}"
         assert "no action or resource" not in description.casefold(), description[:200]
 
@@ -221,7 +236,7 @@ def test_a_joined_header_record_reaches_the_tooltip_as_two_lines():
 def test_the_clear_augment_button_is_labelled_in_words(tmp_path):
     """The bug as an owner saw it: the button that clears every augment off Darkness read "Augment Darkness:
     none", beside the real choices.  It now says what pressing it does."""
-    labels = [group["label"] for group in _menu(tmp_path, "DARK_BASE_DARKNESS", "TAL_DARK_OBFUSCATION")["actions"]]
+    labels = [group["label"] for group in _menu(tmp_path, "DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility")["actions"]]
     clear = [label for label in labels if label.startswith("Augment Darkness") and "no augments" in label]
     assert len(clear) == 1, f"no clear-augment button for Darkness: {labels}"
     assert not [label for label in labels if label.endswith(": none")], f"a button still reads ': none': {labels}"
@@ -231,11 +246,11 @@ def test_the_clear_augment_button_is_labelled_in_words(tmp_path):
 def test_both_supported_darkness_augments_get_a_clear_augment_button(tmp_path):
     """Both augment talents a Darkness character can learn get the clear button, named from the ability.
 
-    Coverage is honestly Darkness-only: of the spheres a character sheet can be built on, Darkness is the only
+    Coverage is honestly Darkness-only: of the aspects a character sheet can be built on, Darkness is the only
     one whose printed "Augment" lines compile into an augment loadout (checked against Fire, Ash, Flowers, Dreams
     and Life here before this claim was narrowed, in MMX69r).  The naming rule itself is general and is checked
     per ability in the compiler-level test below."""
-    for talent in ("TAL_DARK_OBFUSCATION", "TAL_DARK_GREATER_DARKNESS"):
+    for talent in ("tianxia.talent.dark.darkness_augments_utility", "tianxia.talent.dark.darkness_augments_utility#greater_darkness"):
         # A different character is a different immutable bundle, so each gets its own userdata directory.
         labels = [group["label"] for group in _menu(tmp_path / talent, "DARK_BASE_DARKNESS", talent, tag=talent)["actions"]]
         assert augment_toggle_label("Darkness", None) in labels, f"Darkness has no clear-augment button for {talent}: {labels}"
@@ -245,7 +260,7 @@ def test_the_clear_button_is_named_from_the_ability_whatever_it_is():
     """The rule is general, at the place it is built: the compiler takes the ability's own printed name, so any
     ability with an augment loadout gets a clear button named for it, and a real choice keeps its printed name.
     Checked here over the compiler's own rows so the claim does not rest on Darkness being the only family."""
-    catalog = compile_character(_sheet("DARK_BASE_DARKNESS", "TAL_DARK_OBFUSCATION"),
+    catalog = compile_character(_sheet("DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility"),
                                 actor_id=ME, reaction_plan={"ask": False})["action_catalog"]
     clear = [row["source_definition_id"] for row in catalog if row.get("display_name") == augment_toggle_label("Darkness", None)]
     assert clear == ["action:typed.1a4cfe2e3d.DARK_BASE_DARKNESS.toggle.none"], catalog
@@ -256,7 +271,7 @@ def test_the_clear_button_is_named_from_the_ability_whatever_it_is():
 
 def test_the_real_augment_choices_are_not_renamed(tmp_path):
     """Only the clear button's wording changed; the choices a player picks are still labelled as printed."""
-    labels = [group["label"] for group in _menu(tmp_path, "DARK_BASE_DARKNESS", "TAL_DARK_OBFUSCATION")["actions"]]
+    labels = [group["label"] for group in _menu(tmp_path, "DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility")["actions"]]
     assert "Augment Darkness: Obfuscation" in labels, labels
 
 
@@ -267,7 +282,7 @@ def test_renaming_the_clear_augment_button_does_not_move_candidate_identity():
     under a different label yields the very same id, so renaming a button cannot lock a player out of a saved
     fight.  The clear toggle also keeps the source id its identity has always been built from."""
     engine = Gate4ControllerEngine(ROOT, match_seed="MMX69", typed_bundles=(compile_character(
-        _sheet("DARK_BASE_DARKNESS", "TAL_DARK_OBFUSCATION"), actor_id=ME),),
+        _sheet("DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility"), actor_id=ME),),
         roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
                       "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 10, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
@@ -281,3 +296,40 @@ def test_renaming_the_clear_augment_button_does_not_move_candidate_identity():
                                    target_ids=real.target_ids, metadata=(real.metadata or None) or None)
     assert relabelled.candidate_id == real.candidate_id, "the button's label is part of its identity"
     assert relabelled.source_definition_id == real.source_definition_id
+
+
+# ------------------------------------------------------------------------------------- printed Fly Speed and Hover through a real table cast and cold reload
+# Moved from tests/test_printed_fly_speed_service.py (SDMERGE24): the engine-level cast
+# (test_printed_fly_speed_typed.py) drives a single self-flight candidate straight through
+# the engine. These rows print a delivery the engine cannot cast as one self candidate: an
+# area whose flight reads "allies" (Festival, Garden of Infinite Blossoms), and a storm that
+# also reads a saving throw and needs a saber-family weapon (Saber Tempest Sovereign). They
+# are cast through the real CombatService and TabletopService and checked after a cold reload
+# of the saved fight. Primordial Dust is the plain self-flight subpath feature cast the same
+# way. Wind Walk (an out-of-combat ritual) and Calamity Tempering (a passive charge rider)
+# are checked on the typed record instead.
+def _team_flight(engine, fly, hover):
+    """Any combatant on the caster's team holding the printed flight."""
+    for actor in engine.state.actors.values():
+        if actor.team_id != engine.state.actors[OWNER].team_id:
+            continue
+        if profile(engine, actor).speed_ft == fly and profile(engine, actor).hover is hover:
+            return actor
+    return None
+
+
+@pytest.mark.parametrize("key,cl,name,fly,hover,kit", [
+    # (typed key, cl, cast name, printed Fly Speed, printed Hover, weapon kit)
+    ("tianxia.subpath.qi.dust_cultivator.feature.primordial_dust", 18, "Primordial Dust", 40, True, None),
+    ("tianxia.subpath.qi.kite_cultivator.feature.festival_of_the_heavenly_sky", 18, "Festival of the Heavenly Sky", 30, True, None),
+    ("tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed", 15, "Garden of Infinite Blossoms", 30, False, None),
+], ids=["Primordial Dust", "Festival of the Heavenly Sky", "Garden of Infinite Blossoms"])
+def test_printed_fly_speed_survives_a_table_cast_and_reload(tmp_path, key, cl, name, fly, hover, kit):
+    combat, table, mid = fixture(tmp_path, [key], cl=cl, owner_speed=30, owner_kit=kit)
+    settle(table, mid, candidate(combat, mid, name).candidate_id)
+    engine = reload(tmp_path, mid)
+    assert engine._effective_speed(engine.state.actors[OWNER]) == 30
+    # A self grant lands on the caster; an "allies" grant lands on a teammate.
+    if _team_flight(engine, fly, hover) is None:
+        holder = "owner" if profile(engine, engine.state.actors[OWNER]).speed_ft == fly else "ally"
+        raise AssertionError(f"no {holder} holds Fly Speed {fly} / Hover {hover} after casting {name}")

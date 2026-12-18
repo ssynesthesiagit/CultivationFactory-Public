@@ -1,0 +1,38 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.unmaking.core_unraveling_execution#unmake_the_answer": {
+   "text_sha256": "4a36b2045a7319dff2952ba7474f5958a4e45c79a78e21610179e4e2d55ca28f",
+   "min_cl": 10,
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "foe creates a Barrier, shield, summon, or defensive buff",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
+  }
+ }
+}

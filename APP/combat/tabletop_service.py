@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError
+import path_keys
 
 from .commit_diagnostics import latest_commit_divergence
 from . import ground_text
@@ -52,8 +53,7 @@ def _typed_mechanics_catalog(path: str, mtime_ns: int) -> dict[str, Any]:
     return json.loads(Path(path).read_bytes())["mechanics"]
 
 
-# One request at a time per fight in this server (owner 2026-09-30: "Another local process currently owns this match
-# directory" when the table's poll, a state read and an AI step landed together): the fight's writer lock is taken
+# One request at a time per fight in this server (the "Another local process currently owns this match directory" error when the table's poll, a state read and an AI step landed together): the fight's writer lock is taken
 # non-blocking, so concurrent requests of the same server must queue here instead of racing for it.
 _MATCH_LOCKS: dict[str, threading.RLock] = {}
 _MATCH_LOCKS_GUARD = threading.Lock()
@@ -102,14 +102,14 @@ def _raise_if_busy(exc: Exception) -> None:
 
 
 @contextlib.contextmanager
-def _table_action_lock(match_dir: Path, match_id: str, wait_s: float | None = None, *, create_parent: bool = True):
+def _table_action_lock(match_dir: Path, match_id: str, wait_s: float | None = None):
     """Hold the cross-process table-action lock, queueing while another window holds it.
 
     ``LocalMatchWriterLock`` takes its lock non-blocking and raises when it cannot, so a near-simultaneous second
     request used to fail outright. Retry until ``wait_s`` (:data:`TABLE_BUSY_WAIT_S`) is spent, then let the
     refusal through so the caller can turn it into a 409. Reuse the portable storage lock implementation on a
     separate table-only lock file, so the combat transaction remains responsible for its own writer lock.
-    Existing-fight callers can disallow creating the directory and handle FileNotFoundError.
+    A missing match folder raises FileNotFoundError here; nothing makes one.
     """
     from .gate3_storage import LocalMatchWriterLock
 
@@ -118,8 +118,7 @@ def _table_action_lock(match_dir: Path, match_id: str, wait_s: float | None = No
     while True:
         stack = contextlib.ExitStack()
         try:
-            stack.enter_context(LocalMatchWriterLock(match_dir / ".tabletop_action.lock", match_id,
-                                                     create_parent=create_parent))
+            stack.enter_context(LocalMatchWriterLock(match_dir / ".tabletop_action.lock", match_id))
         except Exception as exc:  # noqa: BLE001 - only the busy lock is retried; everything else propagates
             if not _is_busy(exc) or time.monotonic() >= deadline:
                 raise
@@ -142,15 +141,34 @@ def _one_at_a_time(method):
     def wrapper(self, match_id, *args, **kwargs):
         from .typed_executor import rules_snapshot
         from .tabletop import text_snapshot
-        from .zones import terrain_snapshot
+        from .read_queries import file_snapshot_scope
 
-        with fight_stream.defer_notifications(), _match_lock(match_id), rules_snapshot(), text_snapshot(), terrain_snapshot():
+        with fight_stream.defer_notifications(), _match_lock(match_id), rules_snapshot(), text_snapshot(), file_snapshot_scope():
             try:
                 return method(self, match_id, *args, **kwargs)
             except Exception as exc:  # noqa: BLE001 - only the busy table is translated; everything else is raised
                 _raise_if_busy(exc)
                 raise
     return wrapper
+
+
+@contextlib.contextmanager
+def _existing_fight_lock(lock: contextlib.AbstractContextManager):
+    """Hold a lock inside an existing fight's folder; a deleted fight is a plain not-found answer.
+
+    A lock file inside a deleted fight cannot be opened, because nothing re-creates the folder to take it.
+    """
+    with contextlib.ExitStack() as stack:
+        try:
+            stack.enter_context(lock)
+        except (FileNotFoundError, NotADirectoryError) as exc:
+            raise TabletopError("TABLETOP_MATCH_NOT_FOUND", "That fight does not exist.", 404) from exc
+        yield
+
+
+def _existing_fight_table_lock(match_dir: Path, match_id: str):
+    """The table-action reservation for a fight that must already exist."""
+    return _existing_fight_lock(_table_action_lock(match_dir, match_id))
 
 
 def _pending_writer(method):
@@ -161,7 +179,7 @@ def _pending_writer(method):
     """
     @functools.wraps(method)
     def wrapper(self, match_id, *args, **kwargs):
-        with _table_action_lock(self._match_dir(match_id), match_id):
+        with _existing_fight_table_lock(self._match_dir(match_id), match_id):
             return method(self, match_id, *args, **kwargs)
     return wrapper
 
@@ -327,10 +345,13 @@ class TabletopService:
         return rows
 
     def _schedule_menu(self, match_id, result):
-        """Queue the exact committed boundary; the worker takes no writer lock.
+        """Queue the exact committed boundary for the background menu worker.
 
+        The worker takes the match lock and reuses the warm session FightHost
+        already maintains, so it adds no disk load after a commit.
         One daemon per table, latest request per match, bounded to eight fights.
-        It never simulates turns or shares a mutable engine with a request.
+        It never simulates turns; under the match lock no request shares the
+        engine with it while it builds.
         """
         pending = (result.get('state') or {}).get('menu_pending')
         if not self.prewarm_menus or not pending:
@@ -350,15 +371,25 @@ class TabletopService:
                 # into an HTTP error when a worker cannot be started.
                 self._warm_running = False
 
-    def _prepare_committed_menu(self, match_id, engine):
+    def _manual_turn(self, match_id, session):
+        """True when the fight is running and its current actor is player-controlled."""
+        engine = session.engine
+        actor_id = engine.state.current_actor_id
+        return bool(not engine.state.terminal_result and actor_id and self.combat._mode_for_actor(
+            self.combat._read_metadata(match_id, session), session, actor_id) in MANUAL_MODES)
+
+    def _prepare_committed_menu(self, match_id, session):
         """Start preparation from a saved action, before any response projection.
 
+        Decided from the committed session before any load: a finished fight or
+        an AI actor's turn has no player menu, so nothing is scheduled (the
+        worker would replay the whole fight only to discard it).
         The response may include the client's complete menu_read projection.
         That choice must not suppress preparation or make ordinary reads warm.
         """
-        if not engine.state.terminal_result:
+        if self._manual_turn(match_id, session):
             self._schedule_menu(match_id, {'state': {'menu_pending': {
-                'state_version': engine.state.state_version}}})
+                'state_version': session.engine.state.state_version}}})
 
     def _warm_menus(self):
         import logging
@@ -366,7 +397,7 @@ class TabletopService:
         from .lazy_menu import query
         from .typed_executor import rules_snapshot
         from .tabletop import text_snapshot
-        from .zones import terrain_snapshot
+        from .read_queries import file_snapshot_scope
         while True:
             with self._warm_guard:
                 if not self._warm_requests:
@@ -374,21 +405,23 @@ class TabletopService:
                     return
                 match_id, version = self._warm_requests.popitem(last=False)
             try:
-                with _menu_build_lock(match_id):
+                # FightHost.session is called under the match's table locks:
+                # _match_lock is the lock every foreground table request holds,
+                # so the warm engine is never built on while a request mutates
+                # it. The session is taken before _menu_build_lock, so that
+                # lock is never held across a disk load; only the build itself
+                # runs inside it, as the compact foreground build does.
+                with _match_lock(match_id):
+                    session = self.fights.session(match_id)
                     # Recheck after joining any foreground build. An older
                     # queued request must not evict the newer version's cache.
-                    session = self.combat._load_session(match_id)
-                    engine = session.engine
-                    if engine.state.state_version != version or engine.state.terminal_result:
+                    if session.engine.state.state_version != version or not self._manual_turn(match_id, session):
                         continue
-                    actor_id = engine.state.current_actor_id
-                    if not actor_id or self.combat._mode_for_actor(
-                            self.combat._read_metadata(match_id, session), session, actor_id) not in MANUAL_MODES:
-                        continue
-                    # Full saved-state/input identity, including control modes.
-                    # A later commit cannot consume these derived entries.
-                    with rules_snapshot(), text_snapshot(), terrain_snapshot(), capture(), query():
-                        self.combat.decision(match_id, session=session, table_header=True)
+                    with _menu_build_lock(match_id):
+                        # Full saved-state/input identity, including control modes.
+                        # A later commit cannot consume these derived entries.
+                        with rules_snapshot(), text_snapshot(), file_snapshot_scope(), capture(), query():
+                            self.combat.decision(match_id, session=session, table_header=True)
             except Exception:
                 logging.getLogger(__name__).exception('Background menu preparation failed for %s', match_id)
             else:
@@ -437,14 +470,26 @@ class TabletopService:
 
     def _save_pending_action(self, match_id: str, value: dict[str, Any] | None) -> None:
         path = self._pending_action_path(match_id)
-        if value is None:
-            path.unlink(missing_ok=True)
-            return
-        # The table writer reservation isolates publication. Reuse storage's
-        # portable same-directory atomic replace and file/directory flushes.
-        from .gate3_storage import atomic_write_bytes
+        # Publication and removal both share the fight's lifecycle reservation.
+        from .gate3_storage import Gate3MatchStore, atomic_write_bytes
 
-        atomic_write_bytes(path, json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        with Gate3MatchStore(self.combat.userdata_root, match_id).writer_lock():
+            if value is None:
+                path.unlink(missing_ok=True)
+            else:
+                atomic_write_bytes(path, json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+    def _next_attempt_id(self, match_id: str, session) -> str:
+        """One saved aim's id, deterministic for a saved state and new for each aim.
+
+        The pending action is overwritten by a renewed aim and removed by Cancel,
+        so a count kept only there would repeat after a Cancel. The match's saved
+        integration metadata outlives both, so its attempt counter is the
+        per-match state this id is built from: replaying the same saved state
+        reads the same counter, and every aim increments it once. No clock and no
+        randomness, so the same click gives the same answer byte for byte.
+        """
+        return f"attempt:{self.combat.next_attempt_sequence(match_id, session)}"
 
     def _pending_response(self, match_id, pending, after):
         return {"status": "REACTION_REQUIRED", "reaction": pending["reaction"],
@@ -699,15 +744,14 @@ class TabletopService:
         return self._fight_summary(match_id, session.engine)
 
     def _load_state_session(self, match_id: str):
-        """Retry one read that collided with another process's save; never retry a write."""
-        try:
-            return self.combat._load_session(match_id)
-        except Exception as exc:
-            if (getattr(exc, "status_code", None) != 409
-                    or getattr(getattr(exc, "diagnostic", None), "code", None) != "COMBAT_CONTENT_NOT_READY"):
-                raise
-            time.sleep(0.15)
-            return self.combat._load_session(match_id)
+        """The warm session for a read. Callers hold the match lock (@_one_at_a_time).
+
+        FightHost.session reloads only when the saved inputs or the sealed
+        revision changed, and the load under it already waits out another
+        writer's lock (gate5_service._load_waiting_for_lock) before reporting
+        a 409, so no retry sits here.
+        """
+        return self.fights.session(match_id)
 
     def _remembered_in_match(self, match_id: str, engine: Any, fog: bool, fog_view: str | None,
                              fog_actor_ids: tuple[str, ...], presentation: dict[str, Any],
@@ -812,10 +856,10 @@ class TabletopService:
             # A snapshot read loads the saved checkpoint without replaying history; the menu read keeps the verified session.
             session = (self._load_state_session(match_id) if include_menu
                        else self.combat.read_presentation_session(match_id))
-        if include_menu:
-            return self._project_loaded(match_id, session, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
-                                        include_menu=include_menu, remembered_ids=remembered_ids)
-        # Snapshot-only: share pure geometry answers within this one projection, never across requests.
+        # One read-only presentation pass for the whole projection, menu or not:
+        # presentation, decision, menu ranking and explain_presentation share
+        # its pure answers for this state instead of re-deriving them per phase.
+        # Nothing survives the projection.
         from .read_queries import presentation_pass
         with presentation_pass(session.engine):
             return self._project_loaded(match_id, session, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
@@ -954,7 +998,7 @@ class TabletopService:
             # fight's state, so it is added here for the table to draw and describe like any other area.
             from .zones import _hooked_zones, map_zones
 
-            # ... and auras worked out from where their owners stand (docket 2026-09-28, combat/ext/docket_terrain.py).
+            # ... and auras worked out from where their owners stand (docket 2026-09-28, combat/terrain_materials.py).
             # (A door or pillar that fills its square is a hooked wall zone for the engine only; the table draws it as an object.)
             painted = [zone.model_dump(mode="json") for zone in [*map_zones(engine), *_hooked_zones(engine)]
                        if not (zone.trigger_profile or {}).get("object")]
@@ -1018,8 +1062,7 @@ class TabletopService:
             "map": self._map_section(match_id),
             "terrain_occlusion_policy": engine.grid.occluder_policy if engine is not None else 'cell-v1',
             # What every ground material and named terrain is called and what it does, in plain
-            # words (owner 2026-09-30: "hovering over the types of ground ... should bring up the type
-            # of material and its effects on movement or anything else"; combat/ground_text.py). The
+            # words (combat/ground_text.py). The
             # table reads a square's material out of "map" and looks its name-and-effect up here.
             "ground": ground_text.catalog(),
             "menu": menu,
@@ -1066,7 +1109,7 @@ class TabletopService:
     def _equipment_state(engine: Any, actor: Any) -> dict[str, Any]:
         """Project the fighter's current hand and worn equipment from fight state."""
         from . import carry
-        from .ext.hand_occupancy import occupancy, physical_holds
+        from .carry import occupancy, physical_holds
 
         carrying = carry.carrying_of(engine, actor.entity_id) or {}
         items = {item["key"]: item for item in carrying.get("items") or []}
@@ -1152,17 +1195,7 @@ class TabletopService:
         Providers must return only facts this exact actor is authorized to know.
         No viewer/no provider leaves the public table unchanged.
         """
-        from .private_information import readings
-        result = {}
-        if engine is not None:
-            for aid in dict.fromkeys(actor_ids):
-                actor = engine.state.actors.get(aid)
-                if actor is None:
-                    continue
-                rows = readings(engine, actor)
-                if rows:
-                    result[aid] = rows
-        return result
+        return {}
 
     @staticmethod
     def _objects(engine: Any) -> list[dict[str, Any]]:
@@ -1226,7 +1259,7 @@ class TabletopService:
 
     @staticmethod
     def _round_areas(menu: dict[str, Any] | None, engine: Any, cache: OrderedDict | None = None) -> None:
-        """Where an aimed area lands, in its own shape (owner 2026-09-27: "all the aoes are square"): the engine's preview
+        """Where an aimed area lands, in its own shape: the engine's preview
         is a square block around the aim point; an Aspect is round, a line or cone runs from the user
         (combat/typed_executor.py in_area)."""
         if engine is None or not menu or not menu.get("actions"):
@@ -1285,8 +1318,8 @@ class TabletopService:
         if engine is None:
             return {}
         from . import loadout, zones
-        from . import ext
-        from .ext.setting_choices import is_setting_action
+        from .effect_eligibility import menu_selection
+        from .settings_service import is_setting_action
 
         choices: dict[str, str] = {}
         for group in (menu or {}).get("actions") or []:
@@ -1327,7 +1360,7 @@ class TabletopService:
                     entry["current"] = parameters.get("shape_label")
             elif parameters.get("menu_parent"):
                 entry = entry_for(action.owner_id, parameters["menu_parent"])
-                selector = next(iter(ext.run("button_selection", parameters)), None)
+                selector = menu_selection(parameters)
                 active = TabletopService._condition_selected(actor, selector) if selector else False
                 entry["choices"].append({"label": action.display_name, "active": active, "cost": "",
                                          # A family's real activations remain discoverable when saved
@@ -1368,13 +1401,12 @@ class TabletopService:
                             group["alias_of"] = entry["base"]
         from .option_composition import nest_attack_choices
         nest_attack_choices(menu, engine, out)
-        from .ext.attack_modifiers import presentation as modifier_presentation
+        from .critical_attacks import presentation as modifier_presentation
         modifier_presentation(menu, engine, out)
-        if menu is not None:
+        if menu is not None and menu.get("manual"):
             from .option_composition import manifest, version_manifest
             menu["composition"] = manifest(menu, engine)
-            if menu.get("manual"):
-                menu["augment_versions"] = version_manifest(engine, menu.get("actor_id"))
+            menu["augment_versions"] = version_manifest(engine, menu.get("actor_id"))
         return out
 
     @staticmethod
@@ -1403,14 +1435,13 @@ class TabletopService:
         hashes a candidate, so saved fights, candidate ids and the AI's own choice are untouched.
         """
         from .tabletop import _cost_text, engine_button_description, engine_button_description_for_name, engine_button_layout, untyped_button_text
-        from .ext.setting_choices import is_setting_action
+        from .settings_service import is_setting_action
 
         if engine is not None:
             # Built once, and only if a group turns out to need it: the record ids a "Feature: option" toggle
             # belongs to, which is how a plug-in's button is matched back to its owning ability.
             owned: dict[str, list[dict[str, Any]]] | None = None
             owned_ids: frozenset[str] | None = None
-            actor = engine.state.actors.get((menu or {}).get("actor_id") or "")
             for group in (menu or {}).get("actions") or []:
                 source = group["source_definition_id"]
                 action = engine.action_catalog.get(source)
@@ -1425,8 +1456,8 @@ class TabletopService:
                     group["cost_label"] = _press_cost_label(action, _cost_text)
                     if (action.parameters or {}).get("menu_parent"):
                         group["parent"] = action.parameters["menu_parent"]
-                    from . import ext
-                    if any(reply is True for reply in ext.run("action_destination_choice", engine, action)):
+                    from .paid_relocation import action_destination_choice
+                    if action_destination_choice(engine, action) is True:
                         group["destination_choice"] = True
                     # The same description laid out once by the shared formatter
                     # (combat/hover_text.py), so an ability, a Path or a Foundation
@@ -1461,22 +1492,6 @@ class TabletopService:
                         owned_ids = frozenset(str(key).split(".", 2)[-1] for key in engine.action_catalog)
                     text = (untyped_button_text(row, owned, owned_ids=owned_ids)
                             or engine_button_description_for_name(group.get("label"), source, row.get("parameters")))
-                # General standing-state presentation (combat/ext/__init__.py
-                # "attack_state_rows"): an owned state that changes the
-                # creature's Unarmed Strikes or natural weapons names itself on
-                # the row and states its once-per-turn status. Inert without a
-                # provider, so every other row keeps its exact text.
-                from . import ext
-                for reply in ext.run("attack_state_rows", engine, actor, row):
-                    for state in (reply or ()):
-                        if not isinstance(state, dict):
-                            continue
-                        suffix = str(state.get("label") or "").strip()
-                        if suffix and f"({suffix})" not in group["label"]:
-                            group["label"] = f"{group['label']} ({suffix})"
-                        note = str(state.get("note") or "").strip()
-                        if note and note not in text:
-                            text = f"{text}\n{note}" if text.strip() else note
                 group["description"] = text
                 group["hover"] = engine_button_layout(row, fallback_text=text)
 
@@ -1490,7 +1505,7 @@ class TabletopService:
         if engine is None:
             return {}
         out: dict[str, Any] = {}
-        from . import ext
+        from .effect_eligibility import menu_selection
 
         for action in engine.action_catalog.values():
             actor = engine.state.actors.get(action.owner_id)
@@ -1501,7 +1516,7 @@ class TabletopService:
             entries = shapes.get(action.owner_id) or []
             if parameters.get("attack_modifier_setting"):
                 spec = parameters["attack_modifier_setting"]
-                from .ext.attack_modifiers import chosen
+                from .critical_attacks import chosen
                 selected = chosen(actor, spec["family"], spec["modifier"])
                 active = bool(selected["on"]) if spec["field"] == "on" else selected.get(spec["field"]) == spec["value"]
                 if spec["field"] == "on":
@@ -1517,7 +1532,7 @@ class TabletopService:
             elif action.economy == "NONE" and action.target_kind == "SELF":
                 # Derive selectors from existing effects; old saved bundles need no
                 # new display fields or recompilation to show independent picks.
-                selector = next(iter(ext.run("button_selection", parameters)), None)
+                selector = menu_selection(parameters)
                 active = TabletopService._condition_selected(actor, selector) if selector else any(
                     condition.source_definition_id == action.source_definition_id
                     and condition.source_actor_id == actor.entity_id for condition in actor.conditions.values())
@@ -1534,12 +1549,16 @@ class TabletopService:
             # Every row a compact menu offers is a header: an offer to inspect an
             # action, not an issued choice. Nothing here may enumerate targets or
             # run candidate vetoes (menuspeed7/6): a source-wide refusal comes from
-            # the plug-in's own pure check (combat/ext source_unavailable), and an
-            # action whose requirement the engine can name never becomes a header
-            # at all (the candidate pass refuses it before the header is offered),
+            # the engine's own pure source checks (grip, Martial Focus regain, scene
+            # check, rest left), and an action whose requirement the engine can name
+            # never becomes a header at all (the candidate pass refuses it before the header is offered),
             # and that refusal is already in the frame. A header's own frame answer
             # is a menu projection, not availability, so it is never used here.
-            from . import ext, loadout
+            from . import loadout
+            from .carry import explain_grip_choice
+            from .prepared_actions import regain_header_refused
+            from .ability_checks import scene_check_unavailable
+            from .action_variants import rest_left_source_unavailable
             actor = engine.state.actors.get(menu.get('actor_id')) if engine is not None else None
             frame = getattr(engine, '_cf_availability', None)
             source_reasons = {}
@@ -1557,7 +1576,10 @@ class TabletopService:
                     action = engine.action_catalog.get(source)
                     if action is None:
                         continue
-                    reply = next((text for text in ext.run('source_unavailable', engine, actor, action)
+                    reply = next((text for text in (explain_grip_choice(engine, actor, action),
+                                                    regain_header_refused(engine, actor, action),
+                                                    scene_check_unavailable(engine, actor, action),
+                                                    rest_left_source_unavailable(engine, actor, action))
                                   if isinstance(text, str) and text.strip()), None)
                     if reply:
                         source_reasons[source] = reply
@@ -1577,7 +1599,7 @@ class TabletopService:
                    for condition in actor.conditions.values())
 
 
-    # What a kind of mark means, where the rules define it (owner 2026-09-29: "Resonance doesn't show what it is doing").
+    # What a kind of mark means, where the rules define it.
     MARK_READINGS = {
         "resonance": "A Resonance Mark (Spirit Awakening, Player Path Chapter): an impression on the soul from the one who placed it; "
                      "only one per Awakener at a time, reapplying refreshes it; not a condition, invisible to ordinary sight; that "
@@ -1594,6 +1616,9 @@ class TabletopService:
         "debt_imprint": "A Debt Imprint (Karma): the Karmic ledger of the one who placed it; a creature holds a combined number of that Karmic's "
                         "Imprints up to their Proficiency Bonus. Debt punishes: talents such as Return the Sting, Invoke the Ledger and "
                         "Settle Minor Account spend it, and Burden of Deeds and the Court of Cause and Effect read it. It is never used to bless.",
+        "updraft_gate": "An Updraft Gate mark (Air, Updraft Gate): this creature succeeded on its Strength saving throw "
+                        "against the Updraft, so it was not lifted, but the Updraft's space is Difficult Terrain for it "
+                        "while the mark lasts. Only a creature bearing this mark pays the extra movement there.",
         "grace_imprint": "A Grace Imprint (Karma): the Karmic ledger of the one who placed it, for a selfless act; a creature holds a combined "
                          "number of that Karmic's Imprints up to their Proficiency Bonus. Grace protects: talents such as Grace Repaid, Invoke "
                          "the Ledger and Settle Minor Account spend it, and the Court of Cause and Effect reads it. It is never used to punish.",
@@ -1759,7 +1784,7 @@ class TabletopService:
         """The summon pictures that ship with the program, so a summon has a face on a fresh install.
 
         The owner's own art lives in ``summon_token_root()`` and always wins; this is the fallback
-        pool. Owner 2026-10-03: "Lesser Corpse Servant doesnt have an image for its token" -- 15 of
+        pool. 15 of
         the 30 kinds in ``combat/rules/summons.json`` had no folder of pictures on disk, and the
         earlier ``if not root.is_dir(): return {}`` meant a fresh install gave *no* summon a face.
         """
@@ -1801,9 +1826,8 @@ class TabletopService:
         return None
 
     def _summon_tokens(self, match_id: str, engine: Any = None) -> dict[str, str]:
-        """A token for every summoned creature (owner 2026-09-27: "the token can load a random corpse servent token in its
-        creation, same for all the other summons and companions"): one of its kind's pictures, picked by the creature's id
-        so it keeps the same face all fight. Every kind resolves to a picture (owner 2026-10-03), so a summon is never
+        """A token for every summoned creature: one of its kind's pictures, picked by the creature's id
+        so it keeps the same face all fight. Every kind resolves to a picture, so a summon is never
         left as bare initials."""
         import hashlib
 
@@ -1859,12 +1883,6 @@ class TabletopService:
                     name = str(getattr(action, "display_name", "") or "Weapon").removesuffix(" attack")
                     items.append({"id": f"item:{condition.instance_id}", "x": int(spot["x"]), "y": int(spot["y"]),
                                   "name": f"{name} (dropped by {actor.display_name})", "owner_id": actor.entity_id})
-        try:  # the Eyes, Nodes and Anchors of formation arrays (combat/ext/formations.py table_items)
-            from .ext.formations import table_items
-            items.extend(table_items(engine))
-        except Exception:  # noqa: BLE001 - the fight still shows without them
-            from .table_state_cache import decline
-            decline("items")
         return items
 
     def events(self, match_id: str, after: int, *, engine: Any = None) -> dict[str, Any]:
@@ -2045,7 +2063,16 @@ class TabletopService:
                 or any(not isinstance(o, str) for o in option_ids) or len(set(option_ids)) != len(option_ids)):
             raise TabletopError("TABLETOP_OPTION_INVALID", "Choose unique options from the current action menu.", 422)
         session = self.fights.session(match_id)
-        decision = self.combat.decision(match_id, session=session, table_header=True)
+        # A click validates the one clicked candidate, not the whole menu:
+        # the identity-only header (manual_identity: an ordinary manual
+        # turn answers its identity without enumerating) comes first; only
+        # a setup or pending turn, whose rows are the full context's, reads
+        # the full decision exactly as before. Guard, control-mode,
+        # stale-decision, pending-request, single-row and movement-route
+        # checks then run in the same order with the same error codes.
+        decision = self.combat.decision_header(match_id, session, manual_identity=True)
+        if decision is None:
+            decision = self.combat.decision(match_id, session=session, table_header=True)
         context = decision["context"]
         if self.decision_driver is not None and self.decision_driver.guard_action(match_id, decision, session.engine):
             return {"status": "MODEL_DECIDING", "state": self.state(match_id)}
@@ -2062,31 +2089,42 @@ class TabletopService:
         pending_response = self._check_pending_request(match_id, context, "act", request, reactions, session.engine)
         if pending_response:
             return pending_response
-        candidate = next((row for row in context["legal_candidates"] if row["candidate_id"] == candidate_id), None)
+        # The one clicked row. A warm menu is read from the derived cache;
+        # a cold click regenerates just this candidate (service
+        # _candidate_for_click), which also keeps the legacy native-cell
+        # acceptance for exact destination ids the guarded player menu omits.
+        # A movement-path commit carries its own route-bound candidate: the
+        # quoted route rebuilds that exact candidate below, so the clicked
+        # row is only consulted when the rebuilt route's ID differs (a native
+        # endpoint ID). Regenerating it first enumerated the whole movement
+        # space for every route commit, on top of the preview enumeration.
+        candidate = None
+        route = None
         if movement_path is not None:
             from .movement_routes import explicit_candidate, parse_waypoints
             try:
                 route = explicit_candidate(session.engine, actor_id, parse_waypoints(movement_path), movement_mode)
             except ValueError as exc:
                 raise TabletopError('TABLETOP_ROUTE_INVALID', str(exc), 422) from exc
-            if route.candidate_id != candidate_id:
+        if route is None or route.candidate_id != candidate_id:
+            clicked = self.combat._candidate_for_click(
+                session, candidate_id, decision_id=decision_id,
+                state_version=int(state_version))
+            candidate = clicked.model_dump(mode='json') if clicked is not None else None
+            if route is not None:
                 # Native endpoint IDs omit the path. Accept one only for the
                 # exact path and mode it currently quotes, then use the
                 # route-bound ID throughout preview, commit and replay.
-                native = next((c for c in session.engine.legal_candidates()
-                               if c.candidate_id == candidate_id and c.kind == 'MOVE'), None)
+                native = clicked if (clicked is not None and clicked.kind == 'MOVE') else \
+                    self.combat._native_candidate_for_click(
+                        session.engine, candidate_id, decision_id=decision_id,
+                        state_version=int(state_version))
                 if (native is None or native.canonical_path != route.canonical_path
                         or native.metadata.get('movement_mode', 'walk') != movement_mode):
                     raise TabletopError('TABLETOP_ROUTE_INVALID',
                         'That route does not match the selected move; choose your route again.', 422)
+        if route is not None:
             candidate = route.model_dump(mode='json')
-        if candidate is None:
-            # Exact legacy/clipboard cell IDs are still accepted. Ordinary
-            # menus use the placeholder and the persisted square picker.
-            # Search the full native list: the guarded player menu omits some
-            # legal native ids (e.g. Shape Current on the actor's own square).
-            candidate = next((c.model_dump(mode='json') for c in session.engine.legal_candidates()
-                              if c.candidate_id == candidate_id and c.destination is not None), None)
         if candidate is None:
             raise TabletopError("TABLETOP_STALE", "That choice is no longer legal; the table has refreshed.", 409)
         intent = {key: candidate.get(key) for key in ("candidate_id", "decision_id", "state_version", "actor_id", "target_ids", "destination", "option_ids")}
@@ -2114,7 +2152,7 @@ class TabletopService:
                 # candidate/decision/version binding, so a Cancel captured from the
                 # earlier attempt must not be able to discard this newer one: each
                 # saved aim carries an attempt id the guarded cancel must quote.
-                attempt_id = 'attempt:' + uuid.uuid4().hex
+                attempt_id = self._next_attempt_id(match_id, session)
                 reaction['cancel_action'] = {**{key: request[key] for key in
                                                 ('candidate_id', 'decision_id', 'state_version')},
                                              'pending_id': attempt_id}
@@ -2128,8 +2166,6 @@ class TabletopService:
         self.fights.committed(match_id)
         if _receipt:
             return self._execution_receipt(session, "COMMITTED")
-        if defer_menu:
-            self._prepare_committed_menu(match_id, session.engine)
         # menu_read (the client's own state-read arguments) answers with that complete state, built from the
         # committed engine: a free choice that leaves the menu as it was then needs no second read.
         read = ({"fog": bool(menu_read.get("fog")), "fog_view": menu_read.get("fog_view"),
@@ -2144,6 +2180,12 @@ class TabletopService:
         divergence = self._divergence_diagnostic(match_id)
         if divergence is not None:
             committed["divergence_diagnostic"] = divergence
+        if defer_menu:
+            # Start the background menu warm only after the acknowledgement
+            # above is built: it contributes nothing to that answer, and
+            # running it during the response build contends for the GIL with
+            # the foreground fog/projection work the player waits on.
+            self._prepare_committed_menu(match_id, session)
         return committed
 
     def _prepare_action(self, match_id, intent, after, reactions, *, session, projected_engine=None):
@@ -2168,9 +2210,10 @@ class TabletopService:
         from types import SimpleNamespace
         from .gate2_runtime_models import Position
         from .read_queries import candidate_pass
-        from . import ext, motion
+        from . import motion
+        from .action_legality import vetoed as candidate_vetoed
         from .zones import sync_walls
-        session = self.combat._load_session(match_id)
+        session = self.fights.session(match_id)
         engine = session.engine
         actor = engine.state.actors.get(actor_id)
         metadata = self.combat._read_metadata(match_id, session)
@@ -2188,8 +2231,8 @@ class TabletopService:
                 candidates = engine._movement_candidates(actor, intent=SimpleNamespace(destination=point))
                 chosen = next((c for c in candidates
                                if c.metadata.get('movement_mode', 'walk') == movement_mode
-                               and not ext.any_false('candidate_allowed', engine, actor, c,
-                                                     engine.action_catalog.get(c.source_definition_id))), None)
+                               and not candidate_vetoed(engine, actor, c,
+                                                        engine.action_catalog.get(c.source_definition_id))), None)
             if chosen is None:
                 raise ValueError('That destination is no longer available in this movement mode.')
             from .movement_routes import explicit_candidate
@@ -2203,7 +2246,7 @@ class TabletopService:
     def preview_move_path(self, match_id, decision_id, state_version, actor_id, waypoints, movement_mode='walk'):
         """Read-only route quote, with exact immutable decision/candidate binding."""
         from .movement_routes import explicit_candidate, parse_waypoints
-        session = self.combat._load_session(match_id)
+        session = self.fights.session(match_id)
         decision = self.combat.decision(match_id, session=session)
         context = decision['context']
         if decision['control_mode'] not in MANUAL_MODES:
@@ -2291,15 +2334,18 @@ class TabletopService:
         committed = (self.combat.presentation_session(session)
                      if local and result.get("status") == "COMMITTED"
                      else None)
-        if defer_menu and result.get("status") == "COMMITTED":
-            if committed is None:
-                committed = self._load_state_session(match_id)
-            self._prepare_committed_menu(match_id, committed.engine)
+        if defer_menu and result.get("status") == "COMMITTED" and committed is None:
+            committed = self._load_state_session(match_id)
         feed = self.events(match_id, after, engine=committed.engine if committed is not None else None)
-        return {"status": result.get("status"), "events": feed,
-                "state": self.state(match_id, _session=committed,
-                                    include_menu=not defer_menu, fog=defer_menu),
-                **self._diagnostic_fields(match_id)}
+        answered = {"status": result.get("status"), "events": feed,
+                    "state": self.state(match_id, _session=committed,
+                                        include_menu=not defer_menu, fog=defer_menu),
+                    **self._diagnostic_fields(match_id)}
+        if defer_menu and result.get("status") == "COMMITTED":
+            # As in _act_locked: warm the next menu only after this answer is
+            # built, so background work never contends with it.
+            self._prepare_committed_menu(match_id, committed)
+        return answered
 
     @staticmethod
     def _execution_receipt(session, status):
@@ -2431,7 +2477,7 @@ class TabletopService:
         spec = context.get("extension_choice")
         if spec and not is_prepared:
             # A choice riding the reaction transport (Needle's Exploit, Footwork...): the options by name, not Use/Pass on a
-            # raw id (owner 2026-09-30: "choice:needle.exploit — needle:exploit:861:actor:..." and Use did nothing).
+            # raw id (e.g. choice:needle.exploit, where Use did nothing).
             trigger = dict(context.get("choice_trigger") or {})
             for key in ("source_definition_id", "action_name", "action_actor_id", "affected_id"):
                 if key in context and context[key] not in (None, ""):
@@ -2541,9 +2587,16 @@ class TabletopService:
         root = (Path(self.combat.userdata_root) / "Combat" / "Matches").resolve()
         if root not in match_dir.parents or not match_dir.is_dir():
             raise TabletopError("TABLETOP_MATCH_NOT_FOUND", "That fight does not exist.", 404)
-        shutil.rmtree(match_dir)
-        self._names.pop(match_id, None)
-        journal_feed.forget(match_dir)  # the removed journal must not be read again
+        from .gate3_storage import Gate3MatchStore
+
+        store = Gate3MatchStore(self.combat.userdata_root, match_id)
+        try:
+            with store.writer_lock():
+                shutil.rmtree(match_dir)
+                self._names.pop(match_id, None)
+                journal_feed.forget(match_dir)  # the removed journal must not be read again
+        except FileNotFoundError as exc:
+            raise TabletopError("TABLETOP_MATCH_NOT_FOUND", "That fight does not exist.", 404) from exc
 
     # ------------------------------------------------------------ sheets and buttons
     def _bundle_and_summary(self, project_id: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
@@ -2552,15 +2605,12 @@ class TabletopService:
         from .factory_compiler import compile_character
 
         sheet = self.combat._factory_owner_sheet(project_id)
-        # Portable packages preserve their authored text; reuse the Factory
-        # sheet's view-time owner edits before building the pop-out library.
+        # The fight's numbers come from the typed records
+        # (combat/typed_numbers.py); the pop-out shows the same sheet text.
         from character_sheet.current_rules import overlay_owner_current_rules
-        from factory_authoring.owner_text_edits import apply_edit
 
-        edits_path = Path(__file__).resolve().parents[1] / "authority/typed_mechanics/owner_text_edits.json"
-        edits = (json.loads(edits_path.read_text(encoding="utf-8")).get("records") or {}) if edits_path.is_file() else {}
-        sheet = overlay_owner_current_rules(sheet, edits=edits, apply_owner_edit=apply_edit,
-            authenticated_rules_block=lambda _source, _root: ("", ""), factory_root=lambda: None)
+        sheet = overlay_owner_current_rules(sheet,
+            authenticated_rules_block=lambda _source, _root: ("", ""), factory_root=lambda: self.combat.source_root)
         given = OwnerItemStore(self.combat.userdata_root / "owner_items")
         saved = self.buttons.get(project_id)
         # General sheet compilation cache: every authored input and rules-file
@@ -2571,7 +2621,7 @@ class TabletopService:
         # view cache never stores those values in the integer-only fight log.
         from app.core import sha256_json
         items = given.items(project_id)
-        compile_inputs = {key: saved.get(key) for key in ("powering", "reactions", "granted_spheres", "summons", "left_behind", "attuned")}
+        compile_inputs = {key: saved.get(key) for key in ("powering", "reactions", "granted_aspects", "summons", "left_behind", "attuned")}
         rule_stamps = [(str(path.relative_to(self.combat.source_root)), path.stat().st_mtime_ns, path.stat().st_size)
                        for folder in ("authority/typed_mechanics", "combat/rules")
                        for path in sorted((self.combat.source_root / folder).glob("*.json"))]
@@ -2582,7 +2632,7 @@ class TabletopService:
             return sheet, copy.deepcopy(cached[1]), sheet_summary(sheet, bundle=cached[1])
         bundle = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id, owner_items=items,
                                    powering=saved.get("powering") or {}, reaction_plan=saved.get("reactions") or None,
-                                   granted_spheres=saved.get("granted_spheres") or None, summon_plan=saved.get("summons") or None,
+                                   granted_aspects=saved.get("granted_aspects") or None, summon_plan=saved.get("summons") or None,
                                    left_behind=saved.get("left_behind") or None,
                                    attuned=saved["attuned"] if isinstance(saved.get("attuned"), list) else None)
         cache[project_id] = (cache_key, copy.deepcopy(bundle))
@@ -2682,7 +2732,7 @@ class TabletopService:
             for entry in item.get("entries") or []:
                 present_entry(entry)
         for group in library.get("groups") or []:
-            for item in (group.get("spheres") or []) + (group.get("entries") or []):
+            for item in (group.get("aspects") or []) + (group.get("entries") or []):
                 present_entry(item)
         from .ai_tiers import tier_label
         return {
@@ -2805,12 +2855,12 @@ class TabletopService:
                                     if self.canonical_catalog is not None else [])
         return self._insights_cache
 
-    def _sphere_names(self) -> dict[str, str]:
-        if getattr(self, "_spheres_cache", None) is None:
+    def _aspect_names(self) -> dict[str, str]:
+        if getattr(self, "_aspects_cache", None) is None:
             if self.canonical_catalog is None:
                 raise TabletopError("TABLETOP_CATALOG_UNAVAILABLE", "The rules catalog is not loaded.", 503)
-            self._spheres_cache = {row["canonical_sphere_id"]: row["display_name"] for row in self.canonical_catalog.list_spheres().get("records") or []}
-        return self._spheres_cache
+            self._aspects_cache = {row["canonical_aspect_id"]: row["display_name"] for row in self.canonical_catalog.list_aspects().get("records") or []}
+        return self._aspects_cache
 
     def table_manuals(self, project_id: str) -> list[dict[str, Any]]:
         """The manuals given at the table, as the owner sheet shows a Lineage Manual with its Recorded Arts (owner
@@ -2842,9 +2892,9 @@ class TabletopService:
     def advancement(self, project_id: str, *, primary_method_id: str = "") -> dict[str, Any]:
         """What this character may learn now, what the table has added, and the Forge's menu."""
         from character_creation.constructed_arts.forging_authority import (
-            load_forging_authority, realm_at_least, realm_complexity_limit, realm_for_cl, recommended_maximum_spheres)
+            load_forging_authority, realm_at_least, realm_complexity_limit, realm_for_cl, recommended_maximum_aspects)
 
-        from . import source_learning, table_advance, table_levelup, table_method
+        from . import table_advance, table_levelup, table_method
         from character_creation import feature_choices
         from .factory_compiler import TYPED_AUTHORITY
         from .feature_access import display_name
@@ -2867,7 +2917,7 @@ class TabletopService:
             return {"recovery_error": exc.message, "added": {"acquisitions": acquisitions}}
         have = table_advance.known(sheet)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-        names = self._sphere_names()
+        names = self._aspect_names()
         talents = self._catalog_talents()
         by_id = {row.get("canonical_talent_id"): row for row in talents}
         from . import table_growth
@@ -2875,7 +2925,7 @@ class TabletopService:
                      "text": row["full_description"], **table_growth.insight_status(row, sheet)}
                     for row in self._catalog_insights()]
         scores = table_advance.current_scores(sheet)
-        key_ability = str((sheet.get("identity") or {}).get("key_ability") or "")
+        key_ability = path_keys.sheet_key(sheet)
         base = self.combat._factory_owner_sheet(project_id, apply_table=False)
         history = table_advance.validate_ability_history(base, saved)
         abilities = history["entries"]
@@ -2883,53 +2933,47 @@ class TabletopService:
         from factory_authoring import body_refining_variants
 
         allowed = [int(c) for c in increase_rule.get("allowed_cls", [])]
-        spheres = [{"id": key, "name": value,
+        aspects = [{"id": key, "name": value,
                     "body_refining_variant": body_refining_variants.payload(key, sheet),
-                    **table_advance.sphere_status(key, have)}
-                   for key, value in sorted(names.items(), key=lambda item: item[1]) if key not in have["spheres"]]
-        from .ext import run_strict, transform
-        for sphere in spheres:
-            sphere["learning_choices"] = [choice for result in run_strict(
-                "learning_choices", sheet, sphere["id"], talents) for choice in (result or [])]
+                    **table_advance.aspect_status(key, have)}
+                   for key, value in sorted(names.items(), key=lambda item: item[1]) if key not in have["aspects"]]
         learnable = []
         for record in talents:
-            talent_id, sphere_id = record.get("canonical_talent_id"), record.get("owning_canonical_sphere_id")
-            if not talent_id or (talent_id in have["talents"] and not feature_choices.repeatable(talent_id)) or sphere_id not in have["spheres"] or record.get("background_only") or record.get("automatic_grant"):
+            talent_id, aspect_id = record.get("canonical_talent_id"), record.get("owning_canonical_aspect_id")
+            if not talent_id or (talent_id in have["talents"] and not feature_choices.repeatable(talent_id)) or aspect_id not in have["aspects"] or record.get("background_only") or record.get("automatic_grant"):
                 continue
-            learnable.append({"id": talent_id, "name": record.get("display_name"), "sphere": names.get(sphere_id, sphere_id), "sphere_id": sphere_id,
+            learnable.append({"id": talent_id, "name": record.get("display_name"), "aspect": names.get(aspect_id, aspect_id), "aspect_id": aspect_id,
                               "minimum_cl": record.get("minimum_cl"), "prerequisite": record.get("raw_prerequisite_text"),
                               "summary": str(record.get("short_description") or "")[:240], **table_advance.talent_status(record, have)})
-        for talent in learnable:
-            talent["learning_choices"] = [choice for result in run_strict(
-                "learning_choices", sheet, talent["id"], talents) for choice in (result or [])]
-        for row in [*spheres, *learnable]:
+        for row in [*aspects, *learnable]:
+            row["learning_choices"] = []
             row["feature_choices"] = feature_choices.acquisition_menu(sheet, row["id"])
             reason = feature_choices.unavailable_reason(row["feature_choices"])
             if reason:
                 row.update(legal=False, gm=False, reasons=[*row["reasons"], reason])
-        learnable.sort(key=lambda row: (not row["legal"], row["sphere"], int(row.get("minimum_cl") or 0), row["name"] or ""))
+        learnable.sort(key=lambda row: (not row["legal"], row["aspect"], int(row.get("minimum_cl") or 0), row["name"] or ""))
         mechanics = _typed_mechanics_catalog(str(TYPED_AUTHORITY), TYPED_AUTHORITY.stat().st_mtime_ns)
         authority = load_forging_authority(Path(__file__).resolve().parents[1])
         realm = realm_for_cl(have["cl"])
         forge_rules = __import__("combat.forged", fromlist=["rules"]).rules()
         forged_module = __import__("combat.forged", fromlist=["fit_table"])
         known_source_ids = set(have["talents"])
-        for sphere_id in have["spheres"]:
-            known_source_ids.update(table_advance.base_abilities(sphere_id, mechanics))
+        for aspect_id in have["aspects"]:
+            known_source_ids.update(table_advance.base_abilities(aspect_id, mechanics))
         sources = [{"id": source_id,
                     "name": (by_id.get(source_id) or {}).get("display_name") or mechanics[source_id].get("name") or mechanics[source_id].get("display_name"),
-                    "sphere": names.get(mechanics[source_id].get("sphere_id"), mechanics[source_id].get("sphere_id")),
-                    "sphere_id": mechanics[source_id].get("sphere_id"),
+                    "aspect": names.get(mechanics[source_id].get("aspect_id"), mechanics[source_id].get("aspect_id")),
+                    "aspect_id": mechanics[source_id].get("aspect_id"),
                     "kind": mechanics[source_id].get("kind")}
                    for source_id in sorted(known_source_ids) if source_id in mechanics and mechanics[source_id].get("effects")]
         # Fit is computed once here (Grow load), not per chip click: each Base Form x known talent, judged by the compiler.
         fit = forged_module.fit_table([row["id"] for row in sources], mechanics, forge_rules)
-        key_choices = [{"sphere_id": sphere_id, "sphere": names.get(sphere_id, sphere_id), **choice}
-                       for sphere_id in have["spheres"]
-                       if (choice := body_refining_variants.key_choices(sphere_id, sheet))]
+        key_choices = [{"aspect_id": aspect_id, "aspect": names.get(aspect_id, aspect_id), **choice}
+                       for aspect_id in have["aspects"]
+                       if (choice := body_refining_variants.key_choices(aspect_id, sheet))]
         result = {
             "schema": "TianxiaTableAdvancementOptions.v1", "project_id": project_id, "cl": have["cl"], "realm": realm,
-            "paths": have["paths"], "spheres": spheres, "talents": learnable,
+            "paths": have["paths"], "aspects": aspects, "talents": learnable,
             "body_refining_key_abilities": key_choices,
             "pending_feature_choices": feature_choices.acquisition_menu(sheet),
             "known_feature_choices": feature_choices.known_acquisitions(sheet),
@@ -2937,7 +2981,7 @@ class TabletopService:
                                                     primary_method_id=primary_method_id),
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
-            "source_learning": source_learning.options(sheet, talents),
+            "source_learning": [],
             "insights": insights, "immortal_art": table_growth.art_menu(sheet),
             "ability_panel": {"scores": scores, "key_ability": key_ability, "default_spread": table_advance.default_spread(key_ability),
                               "respec_bonuses": history["bonuses"],
@@ -2953,7 +2997,7 @@ class TabletopService:
                                           for i, row in enumerate(saved["feature_choices"])],
                       "insights": [{**row, "index": i} for i, row in enumerate(saved["insights"])],
                       "immortal_arts": [{**row, "id": row["art"]["art_id"]} for row in saved["immortal_arts"]],
-                      "spheres": [{**row, "name": names.get(row.get("id"), row.get("id"))} for row in saved["spheres"]],
+                      "aspects": [{**row, "name": names.get(row.get("id"), row.get("id"))} for row in saved["aspects"]],
                       "talents": [{**row, "name": (by_id.get(row.get("id")) or {}).get("display_name") or row.get("id")} for row in saved["talents"]],
                       "forged": [{"technique_id": row["technique"].get("technique_id"), "name": row["technique"].get("name"), "gm": bool(row.get("gm")), "source": row.get("source"), "cl": row.get("cl"),
                                   "form": (row["technique"].get("base_form") or {}).get("display_name"), "cp": (row["technique"].get("cp_cost") or {}).get("final"),
@@ -2961,16 +3005,16 @@ class TabletopService:
                                  for row in saved["forged"]]},
             "forge": {"available": have["cl"] >= int(authority["access"]["minimum_cl"]), "minimum_cl": int(authority["access"]["minimum_cl"]),
                       "max_complexity": int(realm_complexity_limit(authority, realm)["maximum_complexity"]) if have["cl"] >= 5 else 0,
-                      "max_spheres": recommended_maximum_spheres(authority, realm) if have["cl"] >= 5 else 0,
+                      "max_aspects": recommended_maximum_aspects(authority, realm) if have["cl"] >= 5 else 0,
                       "known": len(have["forged"]), "limit": have["pb"],
                       "forms": [row for row in authority["base_forms"] if row.get("starting_cp") is not None],
                       "augments": [{**row, "legal": realm_at_least(realm, row["minimum_realm"])} for row in authority["augments"]],
                       "drawbacks": authority["drawbacks"], "sources": sources, "fit": fit,
-                      "sphere_complexity": int(authority["secondary_sphere_effect"]["complexity_per_additional_sphere"]),
+                      "aspect_complexity": int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"]),
                       "choices": {key: forge_rules["augments"][key]["choices"] if isinstance(forge_rules["augments"][key]["choices"], list)
                                   else list(forge_rules["augments"][key]["choices"]) for key in ("minor_hindrance", "major_condition", "severe_hindrance")}},
         }
-        return transform("advancement_options", result, sheet, talents)
+        return result
 
     @serialized_write
     def acquire_feature(self, project_id: str, feature_id: str, source: dict[str, Any]) -> dict[str, Any]:
@@ -3025,32 +3069,16 @@ class TabletopService:
         session.submit_intent(intent, primary_decision_record=None, reaction_provider=None)
         return {'status': 'COMMITTED', 'state_version': session.engine.state.state_version}
 
-    def record_glass_scene(self, match_id: str, bearer_id: str, scene: str, *, expected_state_version: int) -> dict[str, Any]:
-        """GM control for Glass Heart Refraction's printed scene: a major combat or an emotionally decisive scene.
-
-        Plain words in, the owner's table input out: the scene record is built from the bearer's own
-        Refraction and recorded through record_fact, so the same owner-only, witness and version rules apply.
-        """
-        from .ext.glass_heart import scene_document
-        session = self.combat._load_session(match_id)
-        try:
-            document = scene_document(session.engine, bearer_id, scene)
-        except ValueError as exc:
-            raise TabletopError('TABLETOP_FACT_INVALID', str(exc), 422) from exc
-        return self.record_fact(match_id, document, expected_state_version=expected_state_version)
-
-    def learning_preview(self, project_id: str, sphere_id: str, draft: dict[str, str]) -> dict[str, Any]:
+    def learning_preview(self, project_id: str, aspect_id: str, draft: dict[str, str]) -> dict[str, Any]:
         """Re-evaluate later owner choices after an earlier planned free grant.
 
         No sheet, receipt, proficiency or ownership changes until acquisition.
+        No engine rule offers a learning choice, so there is nothing to re-evaluate.
         """
-        from .ext import run_strict
-        sheet = self.combat._factory_owner_sheet(project_id)
-        return {"learning_choices": [choice for result in run_strict(
-            "learning_choices", sheet, sphere_id, self._catalog_talents(), draft) for choice in (result or [])]}
+        return {"learning_choices": []}
 
     @serialized_write
-    def set_variant_key_ability(self, project_id: str, sphere_id: str, ability: str) -> dict[str, Any]:
+    def set_variant_key_ability(self, project_id: str, aspect_id: str, ability: str) -> dict[str, Any]:
         """Choose the printed key-ability alternative for one Body Refining Aspect.
 
         Axes prints "Strength or Constitution", Sniper "Dexterity or
@@ -3061,7 +3089,7 @@ class TabletopService:
         from factory_authoring import body_refining_variants
 
         sheet = self.combat._factory_owner_sheet(project_id)
-        choice = body_refining_variants.key_choices(sphere_id, sheet)
+        choice = body_refining_variants.key_choices(aspect_id, sheet)
         if not choice:
             raise TabletopError("TABLETOP_KEY_CHOICE_NONE", "This Aspect prints only one key ability.", 409)
         wanted = str(ability or "").upper()
@@ -3070,9 +3098,9 @@ class TabletopService:
             raise TabletopError("TABLETOP_KEY_CHOICE", "Choose one of its printed key abilities: " + ", ".join(legal) + ".", 400)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         if wanted:
-            saved["variant_key_abilities"][sphere_id] = wanted
+            saved["variant_key_abilities"][aspect_id] = wanted
         else:
-            saved["variant_key_abilities"].pop(sphere_id, None)
+            saved["variant_key_abilities"].pop(aspect_id, None)
         self.buttons.save_advancement(project_id, saved)
         return self.advancement(project_id)
 
@@ -3090,16 +3118,16 @@ class TabletopService:
 
         An Aspect may carry a source-learning choice; its provider validates it before the row is saved.
         """
-        from . import source_learning, table_advance
+        from . import table_advance
 
         from character_creation import feature_choices as build_choices
         sheet = self.combat._factory_owner_sheet(project_id)
         have = table_advance.known(sheet)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-        if kind != "sphere" and learning is not None:
+        if kind != "aspect" and learning is not None:
             raise TabletopError("TABLETOP_LEARNING_UNKNOWN", "Only an Aspect takes a learning choice.", 400)
         existing = next((row for row in saved.get(f"{kind}s", []) if row.get("id") == record_id), None)
-        if kind == "sphere" and existing is not None and learning is not None:
+        if kind == "aspect" and existing is not None and learning is not None:
             if not existing.get("learning"):
                 raise TabletopError("TABLETOP_LEARNING_CONFLICT",
                                     "This Aspect was recorded without a learning choice, so it cannot take one now.", 409)
@@ -3115,10 +3143,10 @@ class TabletopService:
             table_advance.apply(base, saved)
             self.buttons.save_advancement(project_id, saved)
             return self.advancement(project_id)
-        if kind == "sphere":
-            if record_id not in self._sphere_names():
-                raise TabletopError("TABLETOP_SPHERE_UNKNOWN", "That is not an Aspect in the rules.", 400)
-            status = table_advance.sphere_status(record_id, have)
+        if kind == "aspect":
+            if record_id not in self._aspect_names():
+                raise TabletopError("TABLETOP_ASPECT_UNKNOWN", "That is not an Aspect in the rules.", 400)
+            status = table_advance.aspect_status(record_id, have)
         elif kind == "talent":
             record = next((row for row in self._catalog_talents() if row.get("canonical_talent_id") == record_id), None)
             if record is None:
@@ -3134,26 +3162,18 @@ class TabletopService:
             raise TabletopError("TABLETOP_ADVANCE_SOURCE", "Choose campaign, manual, or jade tablet as the learning source.", 400)
         rows = saved[f"{kind}s"]
         prepared = None
-        if existing is None:
-            prepared = source_learning.prepare(sheet, record_id, learning, self._catalog_talents(), gm=gm) if kind == "sphere" else None
+        if existing is None and kind == "aspect" and learning is not None:
+            raise TabletopError("TABLETOP_LEARNING_UNKNOWN", "This Aspect has no such learning choice.", 400)
         answers = []
         if build_choices.repeatable(record_id) or existing is None:
             if build_choices.pending_for_acquisition(sheet, record_id):
                 raise TabletopError("FEATURE_CHOICE_REQUIRED", "Record the earlier learning choice in Grow before learning another option.", 409)
             answers = build_choices.resolve_acquisition(sheet, record_id, feature_choices or {})
-            from .ext import run_strict
             if learning_choices:
-                offered_keys = {choice["id"] for result in (run_strict(
-                    "learning_choices", sheet, record_id, self._catalog_talents(), learning_choices))
-                    for choice in (result or [])}
-                if not set(learning_choices) <= offered_keys:
-                    raise TabletopError("LEARNING_CHOICES_WRONG_OWNER", "These learning choices do not belong to this acquisition.", 422)
-            receipts = run_strict("learning_receipt", sheet, kind, record_id,
-                                  learning_choices or {}, self._catalog_talents())
+                raise TabletopError("LEARNING_CHOICES_WRONG_OWNER", "These learning choices do not belong to this acquisition.", 422)
             rows.append({"id": record_id, "source": source, "cl": have["cl"], "gm": not status["legal"], **({"reasons": status["reasons"]} if not status["legal"] else {}),
                          "at": table_advance.now(), **({"learning": prepared} if prepared is not None else {}),
-                         **({"feature_choices": answers} if answers else {}),
-                         **({"learning_receipts": [r for r in receipts if r is not None]} if any(r is not None for r in receipts) else {})})
+                         **({"feature_choices": answers} if answers else {})})
             self.buttons.save_advancement(project_id, saved)
         return self.advancement(project_id)
 
@@ -3392,7 +3412,7 @@ class TabletopService:
                 saved["immortal_arts"] = [row for row in saved["immortal_arts"] if row["art"]["art_id"] != record_id]
             self._save_campaign_growth(project_id, saved)
             return self.advancement(project_id)
-        key = {"sphere": "spheres", "talent": "talents", "forged": "forged", "acquisition": "features"}.get(kind)
+        key = {"aspect": "aspects", "talent": "talents", "forged": "forged", "acquisition": "features"}.get(kind)
         if key is None:
             raise TabletopError("TABLETOP_ADVANCE_KIND", "Choose an Aspect, a talent, a feature, a Forged Technique or an ability.", 400)
         if any(row.get("id") == record_id and row.get("source") == "level" for row in saved[key]):
@@ -3631,15 +3651,15 @@ class TabletopService:
         options = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id).get("summon_options") or {}
         return self.buttons.save_summons(project_id, document, options)
 
-    def save_granted_spheres(self, project_id: str, spheres: list[str]) -> dict[str, Any]:
+    def save_granted_aspects(self, project_id: str, aspects: list[str]) -> dict[str, Any]:
         """Aspects granted for combat (owner 2026-09-26); applies to fights started after this is saved."""
         import json as _json
 
         from .factory_compiler import TYPED_AUTHORITY
 
-        known = set((_json.loads(TYPED_AUTHORITY.read_bytes()).get("sphere_names") or {}))
+        known = set((_json.loads(TYPED_AUTHORITY.read_bytes()).get("aspect_names") or {}))
         self._bundle_and_summary(project_id)  # the character must exist
-        return self.buttons.save_granted_spheres(project_id, list(spheres), known)
+        return self.buttons.save_granted_aspects(project_id, list(aspects), known)
 
     def save_powering(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
         """Owner 2026-09-25 (Q19): which Path pool pays each choosable ability; applies to fights
@@ -3696,9 +3716,20 @@ def _combat_preview(mechanic: dict[str, Any] | None) -> dict[str, Any] | None:
     area = mechanic.get("area") or {}
     reach = mechanic.get("range") or {}
     duration = mechanic.get("duration") or {}
+    gm_lines = [str(row) for row in mechanic.get("riders") or [] if str(row).strip()]
+    text_lines = [str(row) for row in mechanic.get("description") or [] if str(row).strip()]
+    if not gm_lines and not text_lines and mechanic.get("coverage") in ("CORE_WITH_RIDERS", "RIDERS_ONLY"):
+        # Stored rider/description prose is gone (OLDDATATEXT3D): the GM
+        # clause and preview text read the mechanic's Bible entry instead.
+        from .status_text import printed_rules
+
+        printed = str(printed_rules().get(str(mechanic.get("mechanic_id") or "")) or "").strip()
+        if printed:
+            gm_lines = [printed]
+            text_lines = [printed]
     return {"form": mechanic.get("base_form"), "economy": (mechanic.get("activation") or {}).get("economy"),
             "range": "self" if reach.get("kind") == "self" else f"{reach.get('feet')} ft" if reach.get("feet") else None,
             "area": f"{area.get('size_ft')}-ft {area.get('shape')}" if area else None,
             "duration": ("Concentration, " if duration.get("concentration") else "") + f"{duration.get('amount') or ''} {duration.get('kind') or 'instant'}".strip(),
-            "effects": says(mechanic.get("effects") or []), "gm": list(mechanic.get("riders") or []),
-            "text": list(mechanic.get("description") or [])}
+            "effects": says(mechanic.get("effects") or []), "gm": gm_lines,
+            "text": text_lines}

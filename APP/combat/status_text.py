@@ -1,7 +1,7 @@
 """Read-only status descriptions shared by table hovers and the pop-out sheet.
 
 Rules come from stored descriptions, typed condition rules and the owner's printed
-ability text. Plug-ins can describe their own state via status_description; this
+ability text. Engine status providers can describe their own state (describe); this
 module never writes engine state, modifies a compiled bundle or resolves effects.
 """
 from __future__ import annotations
@@ -14,9 +14,9 @@ from typing import Any
 
 from .condition_text import all_conditions, mechanics
 from .display_text import printed_headers
-from .player_text import explain_cp, one_paragraph, plain as _plain, source_plain as _source_plain
-from . import ext
+from .display_text import one_paragraph, plain as _plain, source_plain as _source_plain
 from . import hover_text
+from .read_queries import file_snapshot
 
 # What a mark does by itself, in plain words. Named so the layout can recognise
 # that the mark's summary line already says this and must not repeat it.
@@ -91,11 +91,15 @@ def _printed_rules_at(path: str, mtime_ns: int, size: int) -> dict[str, str]:
 def printed_rules() -> dict[str, str]:
     """The owner's printed rules text, re-read whenever the file changes (owner edits while playtesting).
 
-    Keyed by the file's identity (path, mtime, size), the same identity combat/tooltip_digest.py hashes against,
-    so a "Summary pending" card and the full text under it always come from one version. Saved fights are not
-    affected: their stored button descriptions keep the wording they were compiled with; only live hover text
-    resolved from this file follows the edit.
+    Keyed by the file's identity (path, mtime, size), so every reader of the printed text always sees one version.
+    Saved fights are not affected: their stored button descriptions keep the wording they were compiled with; only
+    live hover text resolved from this file follows the edit. Checked once per read_queries.file_snapshot_scope (fight setup, table
+    request); outside one, on every call.
     """
+    return file_snapshot(("printed_rules", RULES_TEXT_PATH), _current_printed_rules)
+
+
+def _current_printed_rules() -> dict[str, str]:
     path = RULES_TEXT_PATH
     try:
         stat = path.stat()
@@ -235,10 +239,8 @@ def duration_text(expiry: str, data: dict[str, Any], typed: dict[str, Any],
     if token in {"START_OF_SOURCE_NEXT_TURN", "START_OF_MARKER_NEXT_TURN"}:
         return f"until the start of {source_name}'s next turn"
     if token in {"START_OF_SELF_NEXT_TURN", "START_OF_TARGET_NEXT_TURN"}:
-        # These two legacy tokens share the sealed source-or-holder sweep.
-        if source_name == holder_name:
-            return f"until the start of {source_name}'s next turn"
-        return f"until the start of {source_name}'s or {holder_name}'s next turn, whichever comes first"
+        # Both names wait for the holder's turn start (gate2_engine._expire_for_checkpoint).
+        return f"until the start of {holder_name}'s next turn"
     if token == "END_OF_MARKER_NEXT_TURN":
         return f"until the end of {source_name}'s next turn"
     if token == "END_OF_HOLDER_NEXT_TURN":
@@ -326,9 +328,27 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
         parts.append(plain(info["reading"]))
     elif info.get("reading") and not reading and not mark:
         parts.insert(1, plain(info["reading"]))
-    # A descriptor failure must not create observational-hook error events.
-    supplied = [] if suppressed else ext.query("status_description", engine, holder, row, data)
-    from .ext.resource_readings import CP_TOKEN, paying_pool, expand_cp
+    supplied = []
+    if not suppressed:
+        from .action_availability import describe_lockout as lockout_status
+        from .movement_steps import held_at_distance_text
+        from .concentration import deadline_description
+        from .effect_cover import layout_status_description
+        from .action_text import _status as escape_status
+        from .typed_executor import exhaustion_description
+        from .typed_executor import _status as healing_status
+        from .typed_executor import suppressed_text
+        from .defense_conversion import ignored_resistance_text
+        from .turn_uses import tracker_status_description
+        from .summons import describe_summon_duration
+        args = (engine, holder, row, data)
+        supplied = [item for item in (
+            layout_status_description(*args), lockout_status(*args), held_at_distance_text(*args),
+            deadline_description(*args), escape_dc_description(*args), escape_status(*args),
+            exhaustion_description(*args), healing_status(*args), suppressed_text(*args),
+            ignored_resistance_text(*args), tracker_status_description(*args), setting_status_description(*args),
+            describe_summon_duration(*args)) if item is not None]
+    from .resource_labels import CP_TOKEN, paying_pool, expand_cp
     # One source owns a status: explicit replacement, otherwise first provider.
     description = next((item for item in supplied if item.get("rules")), supplied[0] if supplied else {})
     display = description.get("player_card")
@@ -463,15 +483,13 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
         # provenance identifiers that let clients reconstruct its secret source.
         result["source_actor_id"] = ""
         result["source_definition_id"] = ""
-    # One CP wording on every surface: the pool-specific expansion above already
-    # ran, so this only catches a bare "CP" in text it could not resolve.
-    return {key: explain_cp(value) if isinstance(value, str) else value for key, value in result.items()}
+    return result
 
 
 def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict[str, str],
                          definitions: dict[str, str], mark_readings: dict[str, str]) -> dict[str, Any]:
     """Enrich copies of projected rows, matching repeated instances in order."""
-    from .ext.life_state import is_deceased
+    from .life_state import is_deceased
 
     table = all_conditions()
     for actor_row in presentation.get("actors") or []:
@@ -532,7 +550,14 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
             parts.append(f"Movement costs {wall['move_cost']} times normal.")
         difficult = profile.get("difficult")
         if difficult:
-            parts.append("Difficult terrain: movement costs twice normal" + (" for its creator's enemies." if difficult == "hostile" else "."))
+            if difficult == "hostile":
+                parts.append("Difficult terrain: movement costs twice normal for its creator's enemies.")
+            elif isinstance(difficult, str) and difficult.startswith("marked:"):
+                # Marked-difficult (Updraft Gate, Air Press): only a creature bearing that
+                # mark pays extra, so the card must not read as difficult for everyone.
+                parts.append(f"Difficult terrain: movement costs twice normal for creatures marked by the {difficult.removeprefix('marked:')}.")
+            else:
+                parts.append("Difficult terrain: movement costs twice normal.")
         from .targeting import policy as targeting_policy
 
         # Projection only: carry this fight's policy for clients missing sight_text.
@@ -579,3 +604,151 @@ def explain_marks_compat(presentation: dict[str, Any], engine: Any, actors: dict
             row["detail"] = (f"{name} mark from {placer}" + (f" ({source})" if source else "")
                              + f", {ends.get(str(row.get('expires_on')), 'while it lasts')}. " + text["rule_text"])
     return presentation
+
+
+# ---- folded from combat/ext/setting_status_text.py (ENGINEIN3B) ----
+def setting_status_description(engine, holder, row, data):
+    from .settings_service import is_setting_action
+    action = engine.action_catalog.get(row.get("source_definition_id"))
+    if holder is None or action is None or action.owner_id != holder.entity_id or not is_setting_action(action):
+        return None
+    from .option_text import setting_display, setting_context
+    display = setting_display(action.model_dump(mode="json"))
+    if not display:
+        return None
+    return {"rules": display["text"], "player_card": display,
+            "handling": setting_context(action.model_dump(mode="json")),
+            "source_ability": action.display_name.partition(":")[0]}
+
+
+# ---- folded from combat/ext/turn_words.py (ENGINEIN3B) ----
+_FILED_UNDER_ACTOR = {"START_OF_SOURCE_NEXT_TURN": "start"}
+_FILED_UNDER_HOLDER = {"END_OF_HOLDER_NEXT_TURN": "end"}
+
+
+def until_words(engine: Any, expires_on: Any, *, actor: Any = None, holder: Any = None) -> str:
+    """"until the start of Mo Ruo's next turn" for one expiry name, or "" when it names no turn.
+
+    ``actor`` is the creature whose turn the ability's wording counts from ("your next turn"), and
+    ``holder`` the creature the condition sits on.  Neither is read from the name except where the
+    name carries an actor id, so a saved name stays readable after a reload.
+    """
+    name = str(expires_on or "")
+    if name == "END_OF_CURRENT_TURN":
+        return "until the end of this turn"
+    if name in _FILED_UNDER_ACTOR:
+        return _words("start", actor)
+    if name in _FILED_UNDER_HOLDER:
+        return _words("end", holder or actor)
+    if name.startswith("END_OF_SOURCE_TURN_AT:"):
+        return _words("end", actor)
+    from . import effect_endings
+
+    parsed = effect_endings.parse(name)
+    if parsed is None:
+        return ""
+    edge, actor_id, _turn = parsed
+    named = (holder if holder is not None and holder.entity_id == actor_id
+             else actor if actor is not None and actor.entity_id == actor_id
+             else (engine.state.actors.get(actor_id) if engine is not None else None))
+    return _words(edge, named)
+
+
+def _words(edge: str, who: Any) -> str:
+    name = str(getattr(who, "display_name", "") or "")
+    return f"until the {'start' if edge == 'start' else 'end'} of {name}'s next turn" if name else ""
+
+# ---- folded from combat/ext/escape_dc_text.py (ENGINLIVE9) ----
+# Owner 2026-10-04, authority/typed_mechanics/rules_text.json
+# WRESTLING_BASE_WRESTLING_SAVE_DC_AND_ESCAPE_DC: "Your default Wrestling Save DC and
+# grapple escape DC are: 8 + Strength modifier + Proficiency Bonus", and the same row allows
+# "a Path synergy, Insight, or other feature may explicitly replace Strength for Wrestling
+# talents or grapples". So this is the ordinary default, not every hold's number: a Talent may
+# set its own DC, and some holds repeat a saving throw instead of asking for a check. Shown
+# where no live hold exists to read a number from.
+DEFAULT_FORMULA = "8 + their Strength modifier + their proficiency bonus"
+
+ESCAPE_CHECK = "Strength (Athletics) or Dexterity (Acrobatics)"
+
+PINNED = "condition:typed.pinned"
+GRAPPLED = "condition:typed.grappled"
+
+ABILITY_NAMES = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution", "INT": "Intelligence",
+                 "WIS": "Wisdom", "CHA": "Charisma"}
+
+
+def ability_name(ability: str) -> str:
+    """The plain ability name for a stored three-letter ability code, or the code's own title."""
+    code = str(ability or "").upper()
+    return ABILITY_NAMES.get(code, code.title())
+
+
+def escape_sentence(data: dict[str, Any], *, subject: str = "it") -> str:
+    """One plain sentence naming *this hold's* escape, its check or save, and the DC stored on it.
+
+    ``data`` is a hold's stored data. Returns "" when the hold states no escape Difficulty
+    Class, so a caller can drop the sentence instead of printing "DC 0".
+    """
+    try:
+        dc = int(data["escape_dc"])
+    except (KeyError, TypeError, ValueError):
+        return ""
+    ability = str(data.get("escape_save") or "").upper()
+    what = f"repeat the {ability_name(ability)} saving throw" if ability else f"make a {ESCAPE_CHECK} check"
+    return (f"To get free, {subject} uses its Action to {what} against DC {dc}, "
+            f"the number this hold sets.")
+
+
+def _holds_of(holder: Any, condition_id: str) -> list[Any]:
+    conditions = getattr(holder, "conditions", None) or {}
+    return [condition for condition in conditions.values()
+            if getattr(condition, "condition_id", "") == condition_id]
+
+
+def held_conditions(holder: Any) -> tuple[list[Any], list[Any]]:
+    """The Pin and grapple instances a held creature currently carries, read-only.
+
+    A holder that is None (a map area, or a pill rendered without an actor) has neither.
+    """
+    return _holds_of(holder, PINNED), _holds_of(holder, GRAPPLED)
+
+
+def escape_set_advice(holder: Any, data: dict[str, Any], *, subject: str = "it") -> str:
+    """Default set advice and the individual-selection exception for grapple/Pin pills.
+
+    Describes the default in ``typed_executor.block_escape_grapple``: the set is every Pin when the creature
+    has any, otherwise every grapple; one roll is compared against the highest DC in that set
+    and a success removes the whole set; a set holding any save-style hold is escaped with
+    that saving throw. An ability may narrow that set; no choice hook is called here.
+    Returns "" whenever none of that applies, so a single ordinary grapple reads as one
+    plain sentence. Callers must limit this advice to the grapple/Pin resolver's conditions.
+    """
+    pins, grapples = held_conditions(holder)
+    escapes = [condition.data for condition in (pins or grapples) if isinstance(getattr(condition, "data", None), dict)]
+    notes: list[str] = []
+    if len(escapes) > 1:
+        notes.append(f"Several creatures are holding {subject}: by default, one roll must reach the highest of those DCs, "
+                     f"and a success frees {subject} from all of them at once")
+    if pins and grapples:
+        notes.append("a Pin is broken first, so this roll ends the Pin and the grapple still needs its own escape")
+    if not data.get("escape_save"):
+        other = next((str(row.get("escape_save") or "").upper() for row in escapes if row.get("escape_save")), "")
+        if other:
+            notes.append(f"one of those holds asks {subject} to repeat the {ability_name(other)} saving throw instead, "
+                         f"so by default the roll is that saving throw rather than a check")
+    if len(escapes) > 1:
+        notes.append("if an ability lets you choose an individual hold, use only the chosen hold's DC and "
+                     "check or saving throw; success ends only that hold")
+    if not notes:
+        return ""
+    return "Note: " + "; ".join(notes) + "."
+
+
+def escape_dc_description(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]) -> dict[str, str] | None:
+    """State the stored escape DC for any hold that records one (Grapple, pin, Burial, bindings)."""
+    data = data or {}
+    sentence = escape_sentence(data)
+    if not sentence:
+        return None
+    advice = escape_set_advice(holder, data) if row.get("condition_id") in {PINNED, GRAPPLED} else ""
+    return {"text": f"{sentence} {advice}".strip() if advice else sentence}

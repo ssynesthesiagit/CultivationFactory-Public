@@ -298,8 +298,7 @@ function prop(kind, open, u) {
 // square beside the wall, with a faint swing arc (class tt-art-arc). Only the look: the rules square, mount and open
 // state come from the map and the fight.
 //
-// A door is also the one map object a player has to spot from straight overhead (owner 2026-10-21: "i cant see any
-// doors"). So the leaf carries the marks that say "door" at a glance, in the wall gap itself: the planked slab, an iron
+// A door is also the one map object a player has to spot from straight overhead. So the leaf carries the marks that say "door" at a glance, in the wall gap itself: the planked slab, an iron
 // hinge edge with knuckles standing proud at the hinged jamb, a brass lever and knob at the latch edge reaching into the
 // room, and a worn threshold line across the gap. Locked and jammed doors get a small padlock or a wedged bar, so the
 // state reads without opening the hover card.

@@ -7,21 +7,20 @@ from character_creation.production_release import CharacterProductionReleaseAdap
 from character_creation.service import CharacterCreationExecutionService
 
 
-def test_stable_production_authority_uses_factory_hash_not_isolated_copy_paths():
+def test_stable_production_authority_ignores_isolated_copy_paths():
     common = {
-        "factory_zip_hash": "4daf167cf634f27efef4dd2f1c8700bb4b7037cc6234c32be1af90aea5916385",
         "factory_version": "HF05ZVK-R1H",
         "health": "READY",
     }
     manual = {
         **common,
-        "copied_factory_zip": r"F:\fixture\manual\vendor\packages\factory.zip",
-        "original_factory_zip": r"F:\source\BundledContent\factory.zip",
+        "factory_root": r"F:\fixture\manual\vendor\factory",
+        "fixture_path": r"F:\fixture\manual\vendor\factory\fixture",
     }
     standard = {
         **common,
-        "copied_factory_zip": r"F:\fixture\standard\vendor\packages\factory.zip",
-        "original_factory_zip": r"G:\clean-source\BundledContent\factory.zip",
+        "factory_root": r"F:\fixture\standard\vendor\factory",
+        "fixture_path": r"F:\fixture\standard\vendor\factory\fixture",
     }
 
     stable_manual = CharacterProductionReleaseAdapter._stable(manual)
@@ -29,17 +28,24 @@ def test_stable_production_authority_uses_factory_hash_not_isolated_copy_paths()
 
     assert stable_manual == stable_standard == common
     assert CharacterProductionReleaseAdapter._stable(
-        {**standard, "factory_zip_hash": "different-authority"}
+        {**standard, "factory_version": "different-authority"}
     ) != stable_manual
+
+    nested_manual = {"authority_readiness": {"factory": manual}}
+    nested_standard = {"authority_readiness": {"factory": standard}}
+    assert CharacterProductionReleaseAdapter._stable(nested_manual) == CharacterProductionReleaseAdapter._stable(nested_standard)
+    assert CharacterProductionReleaseAdapter._stable(
+        {"authority_readiness": {"factory": {**standard, "factory_version": "different-authority"}}}
+    ) != CharacterProductionReleaseAdapter._stable(nested_manual)
 
 
 def test_structure_aware_release_identity_retains_mechanics_but_ignores_consumer_runtime_ids():
     first = {
-        "mechanics": {"path": "tianxia.sphere.air", "selected_id": "talent-a", "id": "mechanic-a"},
+        "mechanics": {"path": "tianxia.aspect.air", "selected_id": "talent-a", "id": "mechanic-a"},
         "consumer": {"package_identity": {"id": "pkg-a"}, "selected_id": "pkg-a", "status": "VERIFIED"},
     }
     second = {
-        "mechanics": {"path": "tianxia.sphere.dark", "selected_id": "talent-a", "id": "mechanic-a"},
+        "mechanics": {"path": "tianxia.aspect.dark", "selected_id": "talent-a", "id": "mechanic-a"},
         "consumer": {"package_identity": {"id": "pkg-b"}, "selected_id": "pkg-b", "status": "VERIFIED"},
     }
     assert CharacterProductionReleaseAdapter._stable(first) != CharacterProductionReleaseAdapter._stable(second)

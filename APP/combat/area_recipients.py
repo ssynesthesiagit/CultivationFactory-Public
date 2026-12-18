@@ -1,6 +1,6 @@
 """Pure area recipient policy shared by compilation, execution and risk previews.
 
-Unscoped harmful martial areas default to enemies; other spheres follow their
+Unscoped harmful martial areas default to enemies; other aspects follow their
 printed wording. Origin cones/lines exclude their user regardless of wording.
 Owner data may override other recipients. Explicit self
 effects (costs, drawbacks and benefits) are not area payloads.
@@ -238,7 +238,7 @@ def printed_recipient_seal(effects, text, area, source_id=None):
 
     The authority builder reads the printed text once and stores this dict on
     the area record as `printed_recipient_seal`. Compilation and execution then
-    read only the seal, so public CI's scrambled rules text cannot change scope.
+    read only the seal, so the printed wording cannot change scope.
     Keys are the content hashes used by `harmful_payload_scopes`.
     Only a mechanic's own area and its options' areas are sealed; a modifier's
     area is never read as sealed scope (its forged variant uses the base seal).
@@ -352,7 +352,7 @@ def harmful_effect_scope(area, effect, *, inherited=None):
 
 
 def scoped_area(area, effects, text="", *, typed=None):
-    """General area policy; typed supplies source/sphere for owner data rulings.
+    """General area policy; typed supplies source/aspect for owner data rulings.
 
     Defaults are inert for benefits and explicit self effects.
     Policy is recomputed for legacy compiled metadata as well as new actions.
@@ -645,7 +645,7 @@ def delayed_area_context(engine, zone, effects, *, who=None):
     if action is None and not profile:
         return {}
     identity = {"source": original.get("source") or profile.get("mechanic_id") or zone.source_definition_id,
-                "sphere": original.get("sphere") or profile.get("sphere_id"),
+                "aspect": original.get("aspect") or profile.get("aspect_id"),
                 "forged_from": original.get("forged_from")}
     area = {**(original.get("area") or {}),
             "size_ft": int(zone.trigger_profile.get("size_ft") or 5),

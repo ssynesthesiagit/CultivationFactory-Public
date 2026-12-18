@@ -1,13 +1,17 @@
 from __future__ import annotations
 
+import io
 import json
 import os
+import zipfile
 from pathlib import Path
 from typing import Any
 
 import pytest
+from fastapi.testclient import TestClient
 
-from app.core import Database, FoundryError, Settings, canonical_json, sha256_file, sha256_json
+from app.api import create_app
+from app.core import Database, FoundryError, Settings, canonical_json, sha256_bytes, sha256_file, sha256_json
 from factory_authoring.composite_controller import CompositeControllerAuthoring
 from factory_authoring.final_character_workflow import (
     FINAL_CHARACTER_COMPONENT_POINTER_SCHEMA,
@@ -22,6 +26,7 @@ from security.integrity import create_test_integrity_service
 from security.local_identity import DeterministicTestPrincipalProvider
 
 
+ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ID = "project.workflow.synthetic"
 CANDIDATE = "a" * 64
 PROJECTION = "projection.workflow.synthetic"
@@ -993,3 +998,148 @@ def test_review_binding_carries_the_constructed_immortal_arts(
     with pytest.raises(FoundryError) as error:
         service.materialize_current_triplet(PROJECT_ID, approved["review_record_id"])
     assert error.value.code == "FINAL_CHARACTER_REVIEW_BINDING_MISMATCH"
+
+
+def test_gm_screen_export_status_export_and_download_end_to_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Drive the real gm-export routes through TestClient.
+
+    Only the upstream character sheet is stubbed; the portable-package
+    audit, the GM export copy and the download FileResponse are the app's.
+    """
+    from character_sheet.service import CharacterSheetService
+
+    def zip_bytes(members: dict[str, bytes]) -> bytes:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name, data in members.items():
+                archive.writestr(name, data)
+        return buffer.getvalue()
+
+    identity = {
+        "event_count": 1,
+        "event_head_hash": "e" * 64,
+        "replay_state_hash": "f" * 64,
+        "content_lock_hash": "c" * 64,
+        "canonical_project_hash": "d" * 64,
+    }
+    embedded_project = zip_bytes(
+        {
+            "manifest.json": canonical_json(
+                {"project_id": PROJECT_ID, "latest_event_hash": identity["event_head_hash"],
+                 "state_hash": identity["replay_state_hash"],
+                 "content_lock_hash": identity["content_lock_hash"],
+                 "canonical_project_hash": identity["canonical_project_hash"],
+                 "event_count": identity["event_count"]}
+            ).encode("utf-8"),
+            "project.json": canonical_json({"revision": 8}).encode("utf-8"),
+        }
+    )
+    members = {
+        "PACKAGE_MANIFEST.json": canonical_json(
+            {"schema_version": "TianxiaFoundry.PortableCharacterPackage.v1",
+             "canonical_project_export": "source/Character_Project.tianxia-project.zip",
+             "canonical_project_export_sha256": sha256_bytes(embedded_project),
+             "project_id": PROJECT_ID, "project_revision": 8, **identity}
+        ).encode("utf-8"),
+        "READINESS.json": canonical_json({"gm_export_available": True}).encode("utf-8"),
+        "Tianxia_GM_Character_Model_v1.json": canonical_json(
+            {"schema_version": "Tianxia_GM_Character_Model_v1",
+             "identity": {"display_name": "Synthetic Candidate"}}
+        ).encode("utf-8"),
+        "Tianxia_GM_Character_View_Model_v2.json": canonical_json({"schema_version": "v2"}).encode("utf-8"),
+        "Character_Master_Ledger.json": canonical_json(
+            {"character": {"name": "Synthetic Candidate"}}
+        ).encode("utf-8"),
+        "source/Character_Project.tianxia-project.zip": embedded_project,
+    }
+    members["SHA256SUMS.txt"] = "".join(
+        f"{sha256_bytes(data)}  {name}\n" for name, data in sorted(members.items())
+    ).encode("utf-8")
+    package_bytes = zip_bytes(members)
+
+    settings = Settings.from_env(ROOT, tmp_path / "data")
+    portable_dir = settings.data_dir / "portable_characters" / PROJECT_ID
+    portable_dir.mkdir(parents=True)
+    verified_package = portable_dir / "verified_GM_Screen.zip"
+    verified_package.write_bytes(package_bytes)
+    (portable_dir / "current.json").write_text(
+        canonical_json(
+            {"status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
+             "package_path": str(verified_package),
+             "package_sha256": sha256_file(verified_package),
+             "native_or_interactive_acceptance": "NOT_RUN", "combat": "NOT_ATTEMPTED"}
+        ),
+        encoding="utf-8",
+    )
+
+    def fake_sheet(_service, project_id, *, compact=False):
+        assert project_id == PROJECT_ID
+        return {
+            "name": "Synthetic Candidate",
+            "build_status": "CHARACTER_SHEET_READY",
+            "gm_export": {"available": True, "blockers": []},
+        }
+
+    monkeypatch.setattr(CharacterSheetService, "sheet", fake_sheet)
+    app = create_app(
+        settings, principal_provider=DeterministicTestPrincipalProvider(),
+    )
+    route_paths = {route.path for route in app.routes}
+    assert {
+        "/api/characters/{project_id}/gm-export/status",
+        "/api/characters/{project_id}/gm-export",
+        "/api/characters/{project_id}/gm-export/download",
+    } <= route_paths
+
+    filename = "covgmexp1_GM_Screen.zip"
+    with TestClient(app) as client:
+        status_response = client.get(f"/api/characters/{PROJECT_ID}/gm-export/status")
+        assert status_response.status_code == 200
+        status = status_response.json()
+        assert status["project_id"] == PROJECT_ID
+        assert status["available"] is True
+        assert status["blockers"] == []
+        assert status["readiness"] == "GM_READY_SOURCE_VERIFIED"
+        assert status["source_consumer_verified"] is True
+        assert status["verified_package"]["sha256"] == sha256_file(verified_package)
+
+        export_response = client.post(
+            f"/api/characters/{PROJECT_ID}/gm-export",
+            headers={"x-foundry-token": app.state.session_token},
+            json={"filename": filename},
+        )
+        assert export_response.status_code == 200
+        exported = export_response.json()
+        assert exported["exported"] is True
+        assert exported["project_id"] == PROJECT_ID
+        assert exported["filename"] == filename
+        assert exported["sha256"] == sha256_file(verified_package)
+        assert exported["bytes"] == len(package_bytes)
+        assert exported["entry_count"] == len(members)
+        assert exported["checksum_count"] == len(members) - 1
+        assert exported["readiness"] == "GM_READY_SOURCE_VERIFIED"
+        assert exported["download_url"] == (
+            f"/api/characters/{PROJECT_ID}/gm-export/download?filename={filename}"
+        )
+        exported_path = (
+            settings.exports_dir / "CharacterBuilder" / "GM_Screen_Characters" / filename
+        )
+        assert exported_path.read_bytes() == package_bytes
+
+        download_response = client.get(exported["download_url"])
+        assert download_response.status_code == 200
+        assert download_response.headers["content-type"].startswith("application/zip")
+        assert filename in download_response.headers["content-disposition"]
+        assert sha256_bytes(download_response.content) == exported["sha256"]
+        with zipfile.ZipFile(io.BytesIO(download_response.content)) as archive:
+            assert set(archive.namelist()) == set(members)
+            manifest = json.loads(archive.read("PACKAGE_MANIFEST.json"))
+            assert manifest["schema_version"] == "TianxiaFoundry.PortableCharacterPackage.v1"
+            assert manifest["project_id"] == PROJECT_ID
+            assert manifest["project_revision"] == 8
+            ledger = json.loads(archive.read("Character_Master_Ledger.json"))
+            assert ledger["character"]["name"] == "Synthetic Candidate"
+            model = json.loads(archive.read("Tianxia_GM_Character_Model_v1.json"))
+            assert model["identity"]["display_name"] == "Synthetic Candidate"

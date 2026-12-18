@@ -100,37 +100,37 @@ def test_heaven_mark_capacity_bonus_applies_only_to_new_capacity_rules():
         resolve_treasure_weapon(target_cl=18, background_id=HEIR, chassis_id=JIAN, material_id=heaven_mark, enchantment_ids=chosen)
 
 
-def test_treasure_weapon_menu_follows_the_weapon_spheres():
-    from factory_authoring.treasure_weapons import sphere_fit_chassis
+def test_treasure_weapon_menu_follows_the_weapon_aspects():
+    from factory_authoring.treasure_weapons import aspect_fit_chassis
 
-    names = lambda known: [row["item_id"].rsplit(".", 1)[1] for row in sphere_fit_chassis(known)]
+    names = lambda known: [row["item_id"].rsplit(".", 1)[1] for row in aspect_fit_chassis(known)]
     # Owner 2026-09-24: a Sabers + Dual Wielding character was given a dagger.
-    assert names({"tianxia.sphere.sabers", "tianxia.sphere.dual_wielding"}) == ["duan_dao", "hu_die_dao", "dao"]
-    assert "bi_shou" not in names({"tianxia.sphere.sabers"})
-    assert all(name != "qiang" for name in names({"tianxia.sphere.dual_wielding"}))
-    assert len(names({"tianxia.sphere.air"})) == 32
+    assert names({"tianxia.aspect.sabers", "tianxia.aspect.dual_wielding"}) == ["duan_dao", "hu_die_dao", "dao"]
+    assert "bi_shou" not in names({"tianxia.aspect.sabers"})
+    assert all(name != "qiang" for name in names({"tianxia.aspect.dual_wielding"}))
+    assert len(names({"tianxia.aspect.air"})) == 32
 
 
-def test_without_a_weapon_sphere_the_path_s_trained_weapons_come_first():
+def test_without_a_weapon_aspect_the_path_s_trained_weapons_come_first():
     """Owner 2026-09-26: 13 finished characters got a treasure weapon they could not use."""
     from factory_authoring.starting_kits import _authorities
-    from factory_authoring.treasure_weapons import sphere_fit_chassis
+    from factory_authoring.treasure_weapons import aspect_fit_chassis
 
     catalog = _authorities()[1]
-    qi = sphere_fit_chassis(set(), path_id="tianxia.path.qi_cultivation")
+    qi = aspect_fit_chassis(set(), path_id="tianxia.path.qi_cultivation")
     assert qi and {catalog[row["item_id"]]["proficiency"] for row in qi} == {"simple"}
-    body = sphere_fit_chassis(set(), path_id="tianxia.path.body_refining")
+    body = aspect_fit_chassis(set(), path_id="tianxia.path.body_refining")
     assert {catalog[row["item_id"]]["proficiency"] for row in body} == {"simple", "martial"}
-    assert [row["item_id"] for row in sphere_fit_chassis({"tianxia.sphere.sabers"}, path_id="tianxia.path.qi_cultivation")] == \
-        [row["item_id"] for row in sphere_fit_chassis({"tianxia.sphere.sabers"})]  # a weapon Sphere still decides
+    assert [row["item_id"] for row in aspect_fit_chassis({"tianxia.aspect.sabers"}, path_id="tianxia.path.qi_cultivation")] == \
+        [row["item_id"] for row in aspect_fit_chassis({"tianxia.aspect.sabers"})]  # a weapon Aspect still decides
 
 
 def test_heavy_weapons_come_last_for_a_character_without_strength_13():
     """Owner 2026-09-26: the picker ignored Heavy -- 2024 Heavy attacks have Disadvantage below Strength (Dexterity) 13."""
-    from factory_authoring.treasure_weapons import _properties, sphere_fit_chassis
+    from factory_authoring.treasure_weapons import _properties, aspect_fit_chassis
 
-    weak = sphere_fit_chassis([], scores={"STR": 10, "DEX": 14})
-    strong = sphere_fit_chassis([], scores={"Strength": 16, "Dexterity": 14})
+    weak = aspect_fit_chassis([], scores={"STR": 10, "DEX": 14})
+    strong = aspect_fit_chassis([], scores={"Strength": 16, "Dexterity": 14})
     heavy = [row["item_id"] for row in weak if "Heavy" in _properties(row) and "Ammunition" not in _properties(row)]
     assert heavy and all(row["item_id"] in heavy for row in weak[-len(heavy):])  # at the end of the weak character's list
-    assert [row["item_id"] for row in strong] == [row["item_id"] for row in sphere_fit_chassis([])]  # 16 Strength: unchanged
+    assert [row["item_id"] for row in strong] == [row["item_id"] for row in aspect_fit_chassis([])]  # 16 Strength: unchanged

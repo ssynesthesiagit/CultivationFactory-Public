@@ -63,7 +63,53 @@ def trait(actor: Any, name: str) -> bool | None:
         if len(values) != 1 or not values <= {"0", "1"}:
             raise ValueError(f"conflicting or invalid physiology trait: {name}")
         return values == {"1"}
-    from .ext.creature_kinds import labels as creature_labels
+    from .creature_types import labels as creature_labels
     defaults = [data["creature_type_defaults"][kind][name] for kind in creature_labels(actor)
                 if name in data["creature_type_defaults"].get(kind, {})]
     return all(defaults) if defaults else data["defaults"].get(name)
+
+
+from typing import Any
+
+from .history_feed import note
+
+
+def eligible(subject: Any, row: dict[str, Any]) -> bool:
+    gate = row.get("requires_physiology")
+    if gate and not any(trait(subject, name) is True for name in gate["any"]):
+        return False
+    forbid = row.get("forbids_physiology")
+    return not (forbid and any(trait(subject, name) is False for name in forbid["any"]))
+
+
+def _gate_note(ctx: Any, row: dict[str, Any], subject: Any) -> None:
+    text = row.get("physiology_note")
+    if not text or subject is None:
+        return
+    from .d20_rewrite import _while_listing
+
+    if _while_listing():
+        return  # save_subjects also feeds area-risk previews: never log while the menu is being built
+    note(ctx.engine, ctx.source, ctx.actor, str(text).replace("{name}", subject.display_name), (subject,))
+
+
+def physiology_subject_allowed(ctx: Any, row: dict[str, Any], subject: Any) -> bool | None:
+    if eligible(subject, row):
+        return None
+    _gate_note(ctx, row, subject)
+    return False
+
+
+def physiology_zone_recipient_allowed(engine: Any, zone: Any, actor: Any, spec: dict[str, Any]) -> bool | None:
+    return None if eligible(actor, spec) else False
+
+
+def physiology_candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    rows = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
+    subjects = [engine.state.actors[t] for t in (getattr(candidate, "target_ids", ()) or ()) if t in engine.state.actors]
+    # Area creation must remain available: its packet filters each entrant later.
+    if subjects and rows and all((row.get("requires_physiology") or row.get("forbids_physiology"))
+                                 and row.get("applies_to", "target") == "target"
+                                 and all(not eligible(subject, row) for subject in subjects) for row in rows):
+        return False
+    return None

@@ -1,0 +1,175 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_YANG_OVERBRIGHT_TRAIL": {
+   "text_sha256": "a3a484ce38fa97a43b22f70012d124615bef9d9fada01f24fea5e36aec057c19",
+   "effects": [],
+   "modifier": null,
+   "options": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You spend an Overkindled Mark with Overexpose or Overcommit Step"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#seal_breaking_warmth": {
+   "text_sha256": "2a90747df0b9a358fa2b62ad2b292cddb720dd451df14bafdab4759d743b9b31",
+   "effects": [],
+   "modifier": null,
+   "options": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You spend a Kindled Mark with Complete Resolve or Complete Step"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_YANG_SURPLUS_STEP": {
+   "text_sha256": "ad56c461cea415c05d7dc075ac36563b91be8ddef5a8a193ce6a065e3389de10",
+   "effects": [],
+   "modifier": null,
+   "options": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You spend a Kindled Mark with Complete Step"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_YANG_KINDLED_RESPONSES#complete_step": {
+   "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
+   "effects": [],
+   "modifier": null,
+   "options": [],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "split",
+    "trigger": "When the marked subject begins movement during its turn"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "free": true
+  },
+  "YANG_BASE_RISING_THREAD#rising_thread": {
+   "text_sha256": "c6d7ce471de71d3c7bd5708d0b9cfab12d32586c92639667a5d759a7095588a7",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31",
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31"
+      },
+      {
+       "type": "mark",
+       "mark": "Overkindled Mark",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:31",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "on_miss": [],
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": null,
+   "options": [],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "split",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

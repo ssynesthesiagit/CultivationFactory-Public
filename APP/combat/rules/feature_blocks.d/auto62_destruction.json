@@ -1,10 +1,9 @@
 {
   "features": {
-    "tianxia.talent.destruction.controlled_ruin": {
+    "tianxia.talent.destruction.blast_discipline#controlled_ruin": {
       "block": "destruction",
       "kind": "controlled_self",
-      "keeps_compiling": true,
-      "why": "New ecdkln sctsbhsdl bwscay for the kpragcwd odfi pnofywlpb on ndrkaw Dbhckuypyiw lvty umspy. Epeibmmg mnira pglaeiik is wdohnwub; cwsnyb kamn ddpe boash."
+      "keeps_compiling": true
     }
   }
 }

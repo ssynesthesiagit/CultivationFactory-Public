@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
+import {unsealShapes} from '../static/tabletop/unseal-shapes.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 import {readdirSync, readFileSync} from 'node:fs';
 
@@ -23,7 +24,7 @@ test('table and editor map projections pass authored geometry to the real board'
   // Execute only the production map projections, without booting either UI.
   const table = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
   const projection = table.slice(table.indexOf('function mapFromState(state) {'), table.indexOf('\nfunction groveCells(state)'));
-  const mapFromState = new Function('centerlineTerrain', 'groveCells', `${projection}; return mapFromState;`)(() => [], () => new Set());
+  const mapFromState = new Function('centerlineTerrain', 'groveCells', 'unsealShapes', `${projection}; return mapFromState;`)(() => [], () => new Set(), unsealShapes);
   const tableMap = mapFromState({map: {objects: rows}, presentation: {battlefield: {width_squares: 20, height_squares: 20}}});
   assert.deepEqual(tableMap.objects, rows);
   const editor = readFileSync(new URL('../static/tabletop/mapeditor.js', import.meta.url), 'utf8');

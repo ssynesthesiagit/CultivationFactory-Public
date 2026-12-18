@@ -1,0 +1,52 @@
+{
+ "mechanics": {
+  "tianxia.talent.sniper.core_precision_arts#hundred_breath_wait": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "If you spend at least one full round observing a target without attacking it",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Snipe Shot"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "44176d3ca399a23cf75d8ea434e4b579a4926f8e06dd8be033f5a81d8877a235",
+   "automation_coverage": "FULL"
+  },
+  "TAL_SNIPER_STILL_SCOPE_POSTURE": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": "If you begin your turn Prone or behind cover and do not move before making a Snipe Shot",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Snipe Shot"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "fb961922f5eb10114010806afc335d652bb91a747d476602b8756cb675a1c764",
+   "automation_coverage": "FULL"
+  }
+ }
+}

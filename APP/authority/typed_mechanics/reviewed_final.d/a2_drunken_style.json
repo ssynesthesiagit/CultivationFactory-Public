@@ -1,0 +1,99 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway": {
+   "text_sha256": "eec36854d88a3deacc7b49624edb9ea5e415dd849507485c8844826f27ce500e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Swaying Guard",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "you use Swaying Guard"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum": {
+   "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "watcher": "self",
+     "mark": "Off-Rhythm",
+     "effects": [
+      {
+       "type": "rider_step",
+       "distance_ft": 5,
+       "no_oa_from_target": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Unarmed Strike",
+     "melee weapon attack"
+    ],
+    "scope": "attack_or_aspect_technique",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ]
+    }
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit an Off-Rhythm creature with an Unarmed Strike or melee weapon attack"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE": {
+   "text_sha256": "8608a7a38ce348911fbe37cf94d7f7dd14b1c8693f1ece48c79116fafd37ac4e",
+   "modifier": null,
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Broken-Rhythm Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Broken-Rhythm Strike with an Unarmed Strike, improvised melee weapon, or melee weapon without the Heavy property"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "executable_action.schema.json",
+  "title": "Executable Action",
+  "type": "object",
+  "required": [
+    "action_id",
+    "name",
+    "bucket",
+    "action_type",
+    "timing",
+    "cost",
+    "range",
+    "target",
+    "roll_save_check",
+    "effect",
+    "failure",
+    "duration",
+    "limit",
+    "counterplay",
+    "source_packet_ids",
+    "resource_costs",
+    "resource_gains",
+    "resource_requirements"
+  ],
+  "properties": {
+    "action_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "bucket": {
+      "enum": [
+        "action",
+        "bonus_action",
+        "reaction",
+        "passive",
+        "procedure"
+      ]
+    },
+    "action_type": {
+      "enum": [
+        "action",
+        "bonus_action",
+        "reaction",
+        "passive",
+        "procedure"
+      ]
+    },
+    "timing": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "cost": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "range": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "target": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "roll_save_check": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "effect": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "failure": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "duration": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "limit": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "counterplay": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "source_aspects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_talents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_packet_ids": {
+      "$ref": "common_defs.schema.json#/$defs/packetRefs"
+    },
+    "creates_states": {
+      "type": "array",
+      "items": {
+        "$ref": "common_defs.schema.json#/$defs/id"
+      }
+    },
+    "consumes_states": {
+      "type": "array",
+      "items": {
+        "$ref": "common_defs.schema.json#/$defs/id"
+      }
+    },
+    "basic_system_action": {
+      "type": "boolean"
+    },
+    "resource_costs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "resource_id",
+          "amount",
+          "timing",
+          "condition"
+        ],
+        "properties": {
+          "resource_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timing": {
+            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+          },
+          "condition": {
+            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+          },
+          "maximum_amount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional maximum for a variable resource spend. Must be at least amount."
+          },
+          "selection_required": {
+            "type": "boolean",
+            "description": "Required true when maximum_amount exceeds amount."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "resource_gains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "resource_id",
+          "amount",
+          "trigger",
+          "cap_behavior"
+        ],
+        "properties": {
+          "resource_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "trigger": {
+            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+          },
+          "cap_behavior": {
+            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "resource_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "resource_id",
+          "minimum",
+          "condition"
+        ],
+        "properties": {
+          "resource_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "minimum": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "condition": {
+            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "recorded_art_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "forged_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    }
+  },
+  "additionalProperties": true
+}

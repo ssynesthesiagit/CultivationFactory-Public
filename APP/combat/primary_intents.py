@@ -7,7 +7,7 @@ Trigger and rider handlers resolve their effects independently of this gate.
 """
 
 from .gate2_runtime_models import EconomyKind
-from .ext.setting_choices import is_setting_action
+from .settings_service import is_setting_action
 
 
 def allows_primary(action):

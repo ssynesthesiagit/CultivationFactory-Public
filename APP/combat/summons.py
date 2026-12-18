@@ -1,4 +1,4 @@
-"""Summoned creatures and companions (owner 2026-09-27: "might as well do the summons too, ill want to test it anyway").
+"""Summoned creatures and companions.
 
 Which ability brings which creature, and every creature's numbers, are in the owner-editable
 ``combat/rules/summons.json``.  A summoner's compiled bundle (combat/factory_compiler.py) carries its creatures: each is
@@ -64,7 +64,10 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
     hp = max(1, _value(creature["hp"], names) + sum(_value(row.get("hp") or 0, names) for row in extra))
     tag = f"{short}.summon.{entity_id.rsplit('.summon.', 1)[-1]}"
     actions: list[ActionDefinition] = []
-    for index, attack in enumerate(creature.get("attacks") or []):
+    # An improvement may add attacks the base creature lacks ("Animated Shadow: the lurk can
+    # make 1 weapon attack"); base attacks keep their slots, improvement attacks follow.
+    attack_rows = list(creature.get("attacks") or []) + [row for extra_row in extra for row in extra_row.get("attacks") or []]
+    for index, attack in enumerate(attack_rows):
         dice = attack["dice"]
         if dice == "companion":  # the Bonded Companion chassis: 1d8 / 2d8 / 3d8 / 4d8 by CL 1-4 / 5-10 / 11-16 / 17-20
             dice = next(value for level, value in sorted(((int(k), v) for k, v in table.items()), reverse=True) if cl >= level)
@@ -78,9 +81,6 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                 extra_count, extra_sides = _dice(row["extra_damage"]["dice"])
                 on_hit.append({"type": "damage", "dice": {"count": extra_count, "sides": extra_sides},
                                "damage_types": [row["extra_damage"]["damage_type"].lower()], "evidence": row.get("evidence", "")})
-        if attack.get("rider"):
-            # A form's own ability on a hit (combat/ext/painting_forms.py: the Tiger's Pouncing Stroke, the Serpent's Coiling Stroke).
-            on_hit.append({"type": "form_rider", "form": attack["rider"]})
         # Explicit creature-owned hit effects; never infer mechanics from names.
         on_hit.extend(json.loads(json.dumps(attack.get("on_hit_effects") or [])))
         save = attack.get("on_hit_save")
@@ -96,6 +96,10 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                  "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": source_id}
         expected = count * (sides + 1) // 2 + bonus
         parameters: dict[str, Any] = {"typed": typed, "expected_damage": expected}
+        if attack.get("requires_command"):
+            # An improvement attack its owner must command this round (Animated Shadow: the lurk's strike
+            # is made "on your Bonus Action"): combat/action_legality withholds it until the command lands.
+            parameters["summon_requires_command"] = str(attack["requires_command"])
         variants = [(f"action:typed.{tag}.attack{index}", attack["name"], parameters)]
         if attack.get("bloodied_dice"):
             # "Below half HP, this damage becomes 2d8 + your key ability modifier" (Painted Formation)
@@ -134,8 +138,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             parameters={"typed": {"effects": [{"type": "condition", "condition": "guarding", "applies_to": "self",
                                                "expires_on": "START_OF_SELF_NEXT_TURN"}],
                                   "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]}, "weapon": None, "duration": {"kind": "instant"},
-                                  "riders": [], "source": "TAL_DEATH_DEATHLESS_GUARD"}, "expected_damage": 0}))
-        reactions.append({"block": "generic", "feature_id": "TAL_DEATH_DEATHLESS_GUARD", "name": "Deathless Guard", "kind": "ally_damaged",
+                                  "riders": [], "source": "tianxia.talent.death.deathless_guard_corpse_command"}, "expected_damage": 0}))
+        reactions.append({"block": "generic", "feature_id": "tianxia.talent.death.deathless_guard_corpse_command", "name": "Deathless Guard", "kind": "ally_damaged",
                           "costs": [], "range_ft": int(guard.get("range_ft") or 5), "requires_condition": "condition:typed.guarding",
                           "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]},
                           "effects": [{"type": "damage_modifier", "dice": {"count": guard_count, "sides": guard_sides},
@@ -156,7 +160,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         opportunity = ActionDefinition(source_definition_id=f"action:typed.{tag}.opportunity_attack", display_name="Opportunity Attack",
                                        owner_id=entity_id, economy=EconomyKind.REACTION, resolution_kind="TYPED",
                                        target_kind="HOSTILE_ENTITY", range_ft=first.range_ft,
-                                       parameters={key: value for key, value in json.loads(first.model_dump_json())["parameters"].items() if key != "hp_band"})
+                                       parameters={key: value for key, value in json.loads(first.model_dump_json())["parameters"].items()
+                                                   if key not in ("hp_band", "summon_requires_command")})
         catalog.append(opportunity)
         reactions.append({"feature_id": "opportunity_attack", "name": "Opportunity Attack", "block": "opportunity", "resource_id": "",
                           "action_id": opportunity.source_definition_id, "reach_ft": int(first.range_ft or 5)})
@@ -168,8 +173,11 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                          "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
     resist = [str(kind).upper() for kind in creature.get("resist_damage") or []]
     if resist:
+        # A creature block may print its resistances as nonmagical-only ("resist_mundane_only");
+        # absent keeps the resistance against every source, as before.
         passives.append({"feature_id": f"summon.{group}.resistance", "name": f"{creature['name']} resistances", "block": "defense",
-                         "kind": "resistance", "damage_types": resist, "amount": 0, "mundane_only": False, "attacks_only": False,
+                         "kind": "resistance", "damage_types": resist, "amount": 0,
+                         "mundane_only": bool(creature.get("resist_mundane_only")), "attacks_only": False,
                          "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
     vulnerable = [str(kind).upper() for kind in creature.get("vulnerable_damage") or []]
     if vulnerable:
@@ -184,17 +192,34 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         # These printed bonuses come from the summoner, not the form's default ability scores.
         selected = ABILITIES if creature["saves_from_owner"] is True else tuple(str(a).upper() for a in creature["saves_from_owner"])
         saves.update({ability: int((owner_saves or {}).get(ability, 0)) for ability in selected if ability in ABILITIES})
+    # A creature's own movement modes ride its data row (``fly_speed_ft``/``climb_speed_ft``/
+    # ``swim_speed_ft``/``burrow_speed_ft``/``hover``, combat/rules/summons.json), the same fields
+    # ActorTemplate carries for any fighter; absent rows keep the defaults (walk Speed only, Medium).
+    # Template size is scoped to a row that names ``size_category`` explicitly (the Large Tortoise):
+    # rows that only carry the older ``size`` record field (Paper Dragon, mountable beasts) keep the
+    # Medium template default they had on main, so their size-gated behaviour does not change here.
     template = ActorTemplate(
         entity_id=entity_id, display_name=creature["name"], team_id="team:factory", primary_combatant=False, owner_id=owner_id,
         creature_types=printed_creature_types(creature),
-        armor_class=ac, maximum_hp=hp, speed_ft=int(creature.get("speed") or 30), initiative_bonus=mods["DEX"],
+        **({"size_category": str(creature["size_category"]).capitalize()} if creature.get("size_category") else {}),
+        armor_class=ac, maximum_hp=hp, speed_ft=int(creature.get("speed") or 30),
+        fly_speed_ft=int(creature.get("fly_speed_ft") or 0), climb_speed_ft=int(creature.get("climb_speed_ft") or 0),
+        swim_speed_ft=int(creature.get("swim_speed_ft") or 0), burrow_speed_ft=int(creature.get("burrow_speed_ft") or 0),
+        hover=bool(creature.get("hover")), initiative_bonus=mods["DEX"],
         dexterity_score=scores["DEX"], proficiency_bonus=pb, saving_throws=saves, resources=(),
         action_ids=tuple(row.source_definition_id for row in actions), reaction_ids=(),
     )
     if reaction_ask:
         reactions = [{**row, "ask": True} if not row.get("free") else row for row in reactions]
+    # An attack row may name the command that unlocks it ("requires_command"); the creature's own
+    # command economy stays the source's, and owner_actions adds the owner's Command button for it.
+    attack_command = next((str(row["requires_command"]) for row in attack_rows if row.get("requires_command")), None)
     return {
         "actor_id": entity_id,
+        # A creature's own senses ride its bundle like a character's (combat/senses.py reads the rows);
+        # its data row lists them as {"sense": ..., "range_ft": ...} entries.
+        **({"senses": {"rows": [{"feature_id": source_id, "sense": str(row["sense"]), "range_ft": int(row["range_ft"]), "when": "always"}
+                                 for row in creature["senses"]]}} if creature.get("senses") else {}),
         "actor_template": template.model_dump(mode="json"),
         "action_catalog": [row.model_dump(mode="json") for row in catalog],
         "typed_reactions": reactions,
@@ -211,10 +236,11 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    **({"command_group": source["command_group"], "command_group_name": source.get("command_group_name") or source["command_group"]}
                       if source.get("command_group") else {}),
                    "command": source.get("command", "bonus_action"), "command_range_ft": int(source.get("command_range_ft") or 60),
+                   **({"attack_command": attack_command} if attack_command else {}),
                    "range_ft": int(source.get("range_ft") or 30), "concentration": bool(source.get("concentration")),
                    # The printed lifetime this source gives its creature, as one word: "ends_with_summoner" means its
                    # end conditions name no length of time and only its summoner can meet them (combat/rules/summons.json
-                   # 'lifetime'; read by combat/ext/summon_lifetime.py). A string, so it travels with ActorState.summon
+                   # 'lifetime'; read by combat/gate2_engine.py). A string, so it travels with ActorState.summon
                    # through commit/reload. Absent = the creature keeps the lifetime its own printed text already gives.
                    **({"lifetime": str(source["lifetime"])} if source.get("lifetime") else {}),
                    **({"duration_rounds": int(source["duration_rounds"])} if source.get("duration_rounds") else {}),
@@ -245,38 +271,6 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     groups: list[tuple[str, str, dict[str, Any], dict[str, Any], int]] = []
     options: dict[str, Any] = {"groups": [], "tamer": False, "beast_limit": max(1, pb),
                                "beasts": [{"key": key, "name": row["name"], "cr": row.get("cr")} for key, row in (table.get("beasts") or {}).items()]}
-    # General seam (owner 2026-10-13): a printed rule may
-    # raise a control pool's limit for particular groups only
-    # (Bone General: "+1 Death Control Limit ... only for
-    # Corpse Servants or Lesser Corpse Servants"). Each
-    # plug-in answer is (extra slots, the groups they fit --
-    # None means every group). The printed limit stays what
-    # any group may use; a group the extra fits also reads
-    # the higher "up to your Death Control Limit" count, so
-    # the extra slot is reachable. Eligible restricted
-    # slots are spent first (see _within_control_limits),
-    # preserving general slots for groups they exclude;
-    # excluded groups never use restricted slots.
-    from . import ext
-    pool_extra: dict[str, tuple[int, set[str] | None, int]] = {}
-    for source_id, source in (table.get("sources") or {}).items():
-        pool = source.get("control")
-        if not pool or pool in pool_extra:
-            continue
-        reserved, reserved_for, open_slots = 0, None, 0
-        for answer in (ext.run("control_limit_extra", pool, tuple(ids)) or []):
-            if not answer:
-                continue
-            extra, allowed = answer
-            extra = max(0, int(extra or 0))
-            if allowed is None:
-                open_slots += extra
-            else:
-                reserved += extra
-                if reserved_for is None:
-                    reserved_for = set()
-                reserved_for.update(str(group) for group in allowed)
-        pool_extra[pool] = (reserved, reserved_for, open_slots)
     for source_id, source in (table.get("sources") or {}).items():
         if source_id in ("tamer", "rider") or (source.get("ability") or source_id) not in owned or not all(need in owned for need in source.get("requires") or []):
             continue
@@ -284,12 +278,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         creature = table["creatures"][source["creature"]]
         if source.get("name"):
             creature = {**creature, "name": source["name"]}
-        reserved, reserved_for, open_slots = pool_extra.get(source.get("control") or "", (0, None, 0))
-        # "You may maintain any number of Corpse Servants up to your Death
-        # Control Limit": the count a reserved group reads includes the
-        # reserved extra, so Bone General's +1 slot is reachable.
-        most = _value(source.get("count", 1), names) + (
-            reserved + open_slots if reserved_for is None or key in reserved_for else open_slots)
+        most = _value(source.get("count", 1), names)
         count = max(0, min(most, int(counts.get(key, most))))
         groups.append((key, source_id, source, creature, count))
         options["groups"].append({"group": key, "name": creature["name"], "count": count, "max": most,
@@ -299,14 +288,14 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             summoning[source_id] = {"group": key, "concentration": bool(source.get("concentration")),
                                     **({"placement_range_ft": int(source["range_ft"])}
                                        if source.get("choose_visible_space") and count == 1 else {})}
-    groups = _within_control_limits(groups, table, names, counts, options, tuple(ids))
+    groups = _within_control_limits(groups, table, names, counts, options)
     if _tamer(ids, mechanics, table.get("tamer_talents") or []):
         chosen = plan["beasts"] if "beasts" in plan else (table.get("tamer_default") or [])
         picks = [pick for pick in chosen if pick in table.get("beasts", {})][:max(1, pb)]
         options.update(tamer=True, picked=picks)
         for index, pick in enumerate(picks):
             groups.append((f"beast{index}.{pick}", "tamer", table["sources"]["tamer"], table["beasts"][pick], 1))
-    # Mounts (combat/ext/mounts.py; owner 2026-09-29): a rider with the Rider Package starts the fight in the saddle of a
+    # Mounts (combat/mounts.py; owner 2026-09-29): a rider with the Rider Package starts the fight in the saddle of a
     # Large beast; the sheet's ``mount`` pick ("" = none) replaces the default.
     options["mounts"] = [{"key": key, "name": row["name"]} for key, row in (table.get("beasts") or {}).items() if row.get("mountable")]
     if "BEASTMASTERY_BASE_RIDER_PACKAGE" in owned and all(need in owned for need in (table["sources"].get("rider") or {}).get("requires") or []):
@@ -329,85 +318,43 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             if count > 1:
                 bundle["actor_template"]["display_name"] = f"{creature['name']} {index + 1}"
             if creature.get("mountable") and (source_id == "rider" or riding):
-                # A Large beast its owner can ride: it is drawn 2x2 (add_to_match) and can carry a rider (combat/ext/mounts.py).
+                # A Large beast its owner can ride: it is drawn 2x2 (add_to_match) and can carry a rider (combat/mounts.py).
                 # 5.5e Mounted Combat: only a trained animal (the Rider Package's steed, or any Tame Creature with Mount
                 # Training) is a Controlled Mount; any other is an Independent Mount that acts on its own turn.
                 bundle["summon"].update(mountable=True, size=str(creature.get("size") or "large"),
                                         trained=bool(source_id == "rider" or trained), starts_mounted=bool(source_id == "rider"))
             if source.get("appearance_traits"):
                 bundle["summon"]["appearance_traits"] = copy.deepcopy(source["appearance_traits"])
-            # Compose pure extensions on the individual bundle before sealing.
-            from . import ext
-            bundle = ext.transform("compile_summon", copy.deepcopy(bundle), {
-                "owned_ids": tuple(ids), "creature_key": source.get("creature") or key, "group": key,
-                "source": copy.deepcopy(source), "plan": copy.deepcopy(plan),
-                "numbers": dict(numbers), "pb": pb, "cl": cl})
-            if not isinstance(bundle, dict) or bundle.get("actor_id") != entity_id:
-                raise ValueError("compile_summon must retain the creature identity")
-            out.append(bundle)
+            out.append(copy.deepcopy(bundle))
     summoning["_options"] = options
     return out, summoning
 
 
 def _within_control_limits(groups: list[tuple[str, str, dict[str, Any], dict[str, Any], int]], table: dict[str, Any],
-                           names: dict[str, int], counts: dict[str, Any], options: dict[str, Any],
-                           owned: tuple[str, ...] = ()) -> list[tuple[str, str, dict[str, Any], dict[str, Any], int]]:
+                           names: dict[str, int], counts: dict[str, Any],
+                           options: dict[str, Any]) -> list[tuple[str, str, dict[str, Any], dict[str, Any], int]]:
     """General seam (rider lane C14, BLOCKED_CENSUS.md row 26): groups whose source names a shared ``control`` pool
     (summons.json "control_limits": {"death": {"limit": "pb"}}) share it -- each creature costs its source's ``load``
     (Death: "Your Death Control Limit equals your Proficiency Bonus ... Corpse Servant: 1 Control Load ... Grave Formation:
     3"; "You cannot willingly exceed your Death Control Limit"). The owner's own counts (the sheet plan) are kept first, in
     the table's order, as far as the pool allows; the other groups then fill what is left, the heaviest asset first (one Grave
     Formation before a fourth Corpse Servant). Groups without ``control`` are untouched, and a pool with a single group gives
-    exactly the counts it gave before.
-
-    A printed rule may add slots to a pool for particular groups only (Bone General: "+1 Death Control Limit, but the
-    extra capacity can be used only for Corpse Servants or Lesser Corpse Servants"). ``ext.run("control_limit_extra",
-    pool, owned)`` answers with ``(extra slots, the groups they fit)`` -- ``None`` as the second item means every group.
-    The printed limit stays what any group may use. Eligible groups spend restricted slots first, preserving
-    unrestricted capacity for later requested groups that cannot use the bonus. Excluded groups never touch it."""
+    exactly the counts it gave before."""
     limits = table.get("control_limits") or {}
-    from . import ext
     pools = {str(source["control"]) for _key, _sid, source, _creature, _count in groups if source.get("control")}
     if not pools:
         return groups
     out = list(groups)
     for pool in sorted(pools):
         left = _value((limits.get(pool) or {}).get("limit", "pb"), names)
-        reserved = 0
-        reserved_for: set[str] | None = None
-        open_slots = 0
-        for answer in (ext.run("control_limit_extra", pool, owned) or []):
-            if not answer:
-                continue
-            extra, allowed = answer
-            extra = max(0, int(extra or 0))
-            if allowed is None:
-                open_slots += extra
-            else:
-                reserved += extra
-                if reserved_for is None:
-                    reserved_for = set()
-                reserved_for.update(str(group) for group in allowed)
         members = [index for index, row in enumerate(out) if row[2].get("control") == pool]
         explicit = [index for index in members if out[index][0] in counts]
         rest = sorted((index for index in members if index not in explicit), key=lambda index: (-int(out[index][2].get("load") or 1), index))
         for index in [*explicit, *rest]:
             key, source_id, source, creature, count = out[index]
             load = max(1, int(source.get("load") or 1))
-            if reserved_for is not None and key not in reserved_for:
-                available = left + open_slots
-            else:
-                available = left + open_slots + reserved
-            fits = min(count, max(0, available) // load)
-            spent = fits * load
-            from_reserved = min(spent, reserved) if reserved_for is None or key in reserved_for else 0
-            reserved -= from_reserved
-            spent -= from_reserved
-            from_base = min(spent, left)
-            left -= from_base
-            remainder = spent - from_base
-            from_open = min(remainder, open_slots)
-            open_slots -= from_open
+            fits = min(count, max(0, left) // load)
+            left -= min(fits * load, left)
             out[index] = (key, source_id, source, creature, fits)
         for row in options["groups"]:
             match = next((entry for entry in out if entry[0] == row["group"] and entry[2].get("control") == pool), None)
@@ -470,6 +417,8 @@ def add_to_match(engine: Any, actors: dict[str, ActorState], order: list[str], t
             creature_types=template.creature_types, size_category=template.size_category,
             owner_id=owner.entity_id, armor_class=template.armor_class, maximum_hp=template.maximum_hp,
             current_hp=template.maximum_hp, position=position, speed_ft=template.speed_ft,
+            fly_speed_ft=template.fly_speed_ft, climb_speed_ft=template.climb_speed_ft,
+            swim_speed_ft=template.swim_speed_ft, burrow_speed_ft=template.burrow_speed_ft, hover=template.hover,
             movement_remaining_ft=template.speed_ft if present else 0, initiative_bonus=template.initiative_bonus,
             dexterity_score=template.dexterity_score, proficiency_bonus=template.proficiency_bonus,
             saving_throws=dict(template.saving_throws), skills=dict(template.skills), resources={}, resource_maximums={},
@@ -480,10 +429,10 @@ def add_to_match(engine: Any, actors: dict[str, ActorState], order: list[str], t
         teams[actor_id] = owner.team_id
         placed.append(actor_id)
         if present and record.get("starts_mounted") and record.get("mountable") and record.get("size") == "large":
-            from .ext import mounts
+            from . import mounts
 
             if owner.position.z == position.z and set(engine._actor_cells(owner)) < set(engine._actor_cells(actors[actor_id])):
-                mounts.start_bond(owner, actors[actor_id])  # the rider starts in the saddle (combat/ext/mounts.py)
+                mounts.start_bond(owner, actors[actor_id])  # the rider starts in the saddle (combat/mounts.py)
     for actor_id in placed:
         owner_id = actors[actor_id].owner_id
         after = max(index for index, row in enumerate(order) if row == owner_id or actors[row].owner_id == owner_id
@@ -562,27 +511,22 @@ def owned_by(engine: Any, owner_id: str, group: str | None = None) -> list[Actor
 def commandable(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     """The group's creatures a command now reaches: on the map, not yet commanded this round, within range.
 
-    A plug-in may narrow that set with the ``command_reachable`` hook
-    (``ext.run("command_reachable", engine, owner, group, creature)``; False keeps the creature out of the
-    command), the one seam a printed "it cannot be commanded" rule uses. Absent an answer the group's own
-    reach decides, so every existing command is unchanged.
+    A creature away from the battlefield, or whose owner is (combat/ext/spatial_absence.command_reachable
+    answers False), is out of the command. Otherwise the group's own reach decides.
     """
-    from . import ext
+    from .typed_executor import command_reachable
 
     reach = [actor for actor in owned_by(engine, owner.entity_id, group)
              if actor.active and actor.summon["status"] == "present" and not actor.summon["commanded"]
              and engine._distance_actor_to_actor(owner, actor) <= int(actor.summon["command_range_ft"])]
-    if not ext.has("command_reachable"):
-        return reach
-    return [actor for actor in reach
-            if False not in ext.run("command_reachable", engine, owner, group, actor)]
+    return [actor for actor in reach if command_reachable(engine, owner, group, actor) is not False]
 
 
 def on_turn_start(engine: Any, actor: ActorState) -> bool:
     """Called as any turn begins; True when this creature's turn passes by itself (not on the map, or uncommanded:
     it takes the Dodge action).  A summoner's turn is when its creatures' commands of the round before lapse."""
-    # Timed departures belong exclusively to ext.summon_lifetime's early
-    # turn_boundary_start hook, before any turn-start gameplay.
+    # Timed departures belong exclusively to gate2_engine's expire_summons,
+    # before any turn-start gameplay.
     for creature in owned_by(engine, actor.entity_id):
         creature.summon["commanded"] = False
     record = actor.summon
@@ -590,17 +534,9 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
         return False
     if not actor.active or record["status"] != "present":
         return True
-    from .ext import run_strict
-    policies = run_strict("summon_turn_policy", engine, actor)
-    if any(not isinstance(policy, dict) or policy != {"skip": True} for policy in policies):
-        raise ValueError("summon_turn_policy must return None or {'skip': True}")
-    if policies:
-        actor.action_available = actor.bonus_action_available = actor.reaction_available = False
-        actor.movement_remaining_ft = 0
-        return True
     actor.bonus_action_available = False  # a commanded creature takes one action from its stat block, no bonus action
     if record.get("mountable"):
-        from .ext import mounts  # a Controlled Mount acts on its rider's turn, so its own passes (5.5e Mounted Combat)
+        from . import mounts  # a Controlled Mount acts on its rider's turn, so its own passes (5.5e Mounted Combat)
 
         if mounts.turn_passes(engine, actor):
             return True
@@ -608,8 +544,7 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
             return False
     if record["command"] == "free" or record["commanded"]:
         return False
-    from .ext import run_strict
-    run_strict("uncommanded_summon_turn", engine, actor)
+    default_companion_movement(engine, actor)
     actor.action_available = False
     actor.movement_remaining_ft = 0
     engine._remove_condition(actor, "condition:core.dodge", COMMAND_SOURCE)
@@ -679,9 +614,10 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
             engine._append_event("SUMMON_BLOCKED", source_id, actor_id=owner.entity_id, target_ids=(creature.entity_id,),
                                  payload={"reason": "no free space in range"})
             continue
-        from . import ext
+        from .zones import appearance
+        from .typed_executor import summon_check
 
-        if False in ext.run("summon_check", engine, owner, creature, spot, was_active, source_id):  # a plug-in's effect stops it (Formations: Spirit-Lock, Mountain-Sealing)
+        if summon_check(engine, owner, creature, spot, was_active, source_id) is False:  # its summoner or it is away from the battlefield
             creature.active = was_active
             engine._append_event("SUMMON_BLOCKED", source_id, actor_id=owner.entity_id, target_ids=(creature.entity_id,),
                                  payload={"reason": "an effect prevents the summoning"})
@@ -716,7 +652,7 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
             record['duration_text'] = f"{amount} {kind[:-1] if amount == 1 else kind}"
         engine._append_event("SUMMON_APPEARED", source_id, actor_id=owner.entity_id, target_ids=(creature.entity_id,),
                              payload={"position": spot.model_dump(mode="json"), "group": group})
-        ext.run_strict("summon_appeared", engine, owner, creature, source_id)
+        appearance(engine, owner, creature, source_id)
         arrived.append(creature.entity_id)
     return arrived
 
@@ -731,7 +667,8 @@ def command(engine: Any, owner: ActorState, group: str, source_id: str) -> list[
 
 def owner_actions(bundle_summons: list[dict[str, Any]], *, owner_id: str, short: str, numbers: dict[str, Any]) -> list[ActionDefinition]:
     """One "Command" Bonus Action per commanded group (tamed beasts need none); the forms of one ability share one, and so do
-    the groups of one ``command_group`` (every Death servant: one command reaches all of them)."""
+    the groups of one ``command_group`` (every Death servant: one command reaches all of them). A creature whose own
+    command is free but whose improvement attack names a Bonus Action command (``attack_command``) gets the button too."""
     out = []
     seen: set[str] = set()
 
@@ -741,7 +678,7 @@ def owner_actions(bundle_summons: list[dict[str, Any]], *, owner_id: str, short:
     for creature in bundle_summons:
         record = creature["summon"]
         key = key_of(record)
-        if record["command"] != "bonus_action" or key in seen:
+        if (record["command"] != "bonus_action" and record.get("attack_command") != "bonus_action") or key in seen:
             continue
         seen.add(key)
         name = record.get("command_group_name") or record.get("family_name") or creature["actor_template"]["display_name"].rstrip(" 0123456789")
@@ -762,3 +699,160 @@ def owner_actions(bundle_summons: list[dict[str, Any]], *, owner_id: str, short:
                                 if other["summon"]["group"] == group)
                             for group in {other["summon"]["group"] for other in members})}))
     return out
+
+
+
+
+from typing import Any
+
+
+DURATION_SOURCE = "system:combat.summon_duration"
+DURATION_CONDITION = "condition:core.summon_duration"
+
+
+def describe_summon_duration(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]) -> dict[str, str] | None:
+    """Explain the internal duration marker in plain language on the table."""
+    if row.get("source_definition_id") != DURATION_SOURCE:
+        return None
+    record = getattr(holder, "summon", None) or {}
+    owner = engine.state.actors.get(record.get("owner") or "")
+    owner_name = getattr(owner, "display_name", None) or "its summoner"
+    group = str(record.get("group") or "")
+    source = {"bone_guard": "Bone Guard Manifestation", "talisman_spirit": "Talisman Spirit"}.get(
+        group.casefold(), group.replace("_", " ").title() or "Summoning")
+    return {"source_ability": source,
+            "rules": f"{source} summons this companion for 1 minute. It vanishes at the start of {owner_name}'s turn when that time ends."}
+
+
+def record_summon_duration(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """Attach configured rounds to an appeared summon through replayable condition events."""
+    if event_type != "SUMMON_APPEARED":
+        return
+    for actor_id in kwargs.get("target_ids") or ():
+        creature = engine.state.actors.get(actor_id)
+        record = getattr(creature, "summon", None) or {}
+        rounds = int(record.get("duration_rounds") or 0)
+        if creature is None or rounds <= 0:
+            continue
+        from . import effect_endings
+
+        engine._apply_condition(creature, DURATION_CONDITION, DURATION_SOURCE, record["owner"],
+                                expires_on=effect_endings.round_token(engine, rounds))
+
+
+def dismiss_expired_summon(engine: Any, holder: Any, row: Any) -> None:
+    """A due duration removes its summoned body; dismissal is recorded in the event journal."""
+    if getattr(row, "source_definition_id", None) != DURATION_SOURCE:
+        return
+    record = getattr(holder, "summon", None) or {}
+    if record.get('expires_on'):
+        return  # The persisted summon clock owns dismissal; this condition is its display marker.
+    if record.get("status") == "present":
+
+        _leave(engine, holder, "dismissed", "DURATION_ENDED")
+
+
+def default_companion_movement(engine: Any, actor: Any) -> None:
+    """Follow a linked owner before Dodge when an uncommanded summon has a follow policy."""
+    record = getattr(actor, "summon", None) or {}
+    policy = record.get("default_movement") or {}
+    owner = engine.state.actors.get(record.get("owner") or "")
+    if (not policy or policy.get("kind") != "follow_owner" or owner is None or not owner.active or not actor.active
+            or record.get("status") != "present" or record.get("commanded") or record.get("command") == "free"
+            or record.get("mountable")):
+        return
+
+    move_toward_owner(engine, actor, owner, int(policy.get("within_ft") or 0))
+
+
+# ---- folded from combat/ext/companion_movement.py (ENGINEIN4B): Movement helper shared by data-driven companion policies in combat/ext/summon_policies.py. ----
+from .gate2_runtime_models import ActionIntent
+
+
+def move_toward_owner(engine: Any, creature: Any, owner: Any, within_ft: int) -> None:
+    """Move as far toward the owner as possible within this turn's legal movement budget."""
+    if within_ft < 0 or engine._distance_actor_to_actor(owner, creature) <= within_ft:
+        return
+    current_distance = engine._distance_actor_to_actor(creature, owner)
+    candidates = engine._movement_candidates(creature)
+    choices = []
+    for candidate in candidates:
+        destination = candidate.destination
+        if destination is None or destination == creature.position:
+            continue
+        distance = engine._distance_actor_to_actor(creature, owner, actor_position=destination)
+        if distance >= current_distance:
+            continue
+        choices.append(((distance > within_ft, distance, candidate.movement_cost_ft, destination.y, destination.x), candidate))
+    if not choices:
+        return
+    candidate = min(choices, key=lambda row: row[0])[1]
+    outer_intent = getattr(engine, "_active_intent", None)
+    intent = ActionIntent(intent_id=f"companion-move:{engine.state.event_sequence}:{creature.entity_id}",
+                          decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+                          state_version=candidate.state_version, actor_id=creature.entity_id,
+                          target_ids=candidate.target_ids, destination=candidate.destination,
+                          # The follow move is part of the owner's end-turn
+                          # transaction. Preserve its answered reaction choices
+                          # so commit/replay resolve exactly like the preview.
+                          reaction_decisions=getattr(outer_intent, "reaction_decisions", ()))
+    previous = (getattr(engine, "_active_intent", None), getattr(engine, "_active_candidate", None),
+                getattr(engine, "_active_action_source_id", None))
+    engine._active_intent, engine._active_candidate = intent, candidate
+    engine._active_action_source_id = candidate.source_definition_id
+    try:
+        engine._resolve_movement(creature, candidate, intent)
+    finally:
+        engine._active_intent, engine._active_candidate, engine._active_action_source_id = previous
+
+
+# ---- folded from combat/ext/summon_lifetime.py (ENGINEIN4B): Expire summons at the native turn boundary using their persisted lifetime data. ----
+from .effect_endings import stored_token_due
+
+#: The one lifetime word combat/rules/summons.json may put in a source, and the reason the creature
+#: leaves with its summoner. An absent or different value is inert: the creature keeps whatever
+#: lifetime its own printed text already gives it.
+ENDS_WITH_SUMMONER = 'ends_with_summoner'
+
+
+def expire_summons(engine, actor, *, checkpoint=None):
+    """No deadline in the saved summon record means no new behavior or event."""
+    for creature in tuple(engine.state.actors.values()):
+        record = creature.summon
+        if (record and creature.active and record.get('status') == 'present'
+                and record.get('expires_on') and stored_token_due(engine, record['expires_on'], creature.turn_flags,
+                    'summon_lifetime', actor=actor if checkpoint else None, checkpoint=checkpoint)):
+            dismiss(engine, creature, 'DURATION_ENDED',
+                    log=f"{creature.display_name}'s {record.get('duration_text', 'duration')} is up; it disappears.")
+
+
+def nominal_summons(engine, actor, checkpoint):
+    expire_summons(engine, actor, checkpoint=checkpoint)
+
+
+def _summoner_out_of_the_fight(engine, record) -> bool:
+    """True when the fighter this creature was printed to obey has been defeated: gone from the
+    fight with no Hit Points left.  Unconscious at 0 Hit Points is not that -- that fighter has not
+    left, so its creatures have not lost their summoner.  A missing or creature owner answers False.
+    This reads the fight, never the rules, so a fight saved before any lifetime policy existed (its
+    summon records carry an ``owner`` but no ``lifetime``) answers False through the policy check in
+    ``dismiss_orphans`` and every old summon stays exactly where it was."""
+    owner = engine.state.actors.get(record.get('owner') or '')
+    if owner is None or owner.summon is not None:
+        return False  # a missing or creature owner is not a defeated summoner
+    return not owner.active and owner.primary_combatant and owner.current_hp <= 0
+
+
+def dismiss_orphans(engine, actor):
+    """A creature whose own printed lifetime says it ends with its summoner leaves the map when that
+    summoner falls.  Every other creature is untouched: a record with no ``lifetime`` (which includes
+    every fight saved before this rule) and a source that never asked for it both do nothing here,
+    so a living summoner, a trained beast, a timed ritual and an old save are all left as they are."""
+    for creature in tuple(engine.state.actors.values()):
+        record = creature.summon
+        if (record and creature.active and record.get('status') == 'present'
+                and record.get('lifetime') == ENDS_WITH_SUMMONER and _summoner_out_of_the_fight(engine, record)):
+            owner = engine.state.actors[record['owner']]
+            dismiss(engine, creature, 'OWNER_DEFEATED',
+                    log=f"{creature.display_name} leaves the map: {owner.display_name}, who called it here, "
+                        f"is out of the fight.")

@@ -25,7 +25,7 @@ def _kit() -> dict:
     from weapon_requirements import owned_weapon_requirements
     return construct_starting_kit(
         background_id=ORPHAN, path_id=QI, path_option="option_a", picks={"path:1": 1}, seed="intent-hash",
-        weapon_requirements=owned_weapon_requirements(spheres=["tianxia.sphere.barrage"]),
+        weapon_requirements=owned_weapon_requirements(aspects=["tianxia.aspect.barrage"]),
     )
 
 

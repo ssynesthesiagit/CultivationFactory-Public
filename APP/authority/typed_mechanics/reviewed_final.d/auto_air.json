@@ -1,0 +1,48 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "Automation lane AUTO18 (2026-10-04): Air aspect abilities the table now resolves. One file per lane; a key must not be reviewed in two files.",
+ "mechanics": {
+  "tianxia.talent.air.feather_fall_breath_sky_step": {
+   "text_sha256": "d048c3f68da43e17145ebf024277a7dd26957a8eeffc56ce84447cc6066d2ecc",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:71",
+     "flat": -30,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "movement"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or a creature within 30 feet falls 10 feet or more",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": true,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

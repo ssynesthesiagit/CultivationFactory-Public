@@ -1,0 +1,204 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.void_touched_cultivator.feature.empty_palm": {
+   "text_sha256": "76794de2a65f77cfffc6b611a85a7a2fc614a0207215072ed15cc53d44a82faa",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [],
+   "options": [
+    {
+     "label": "Unravel Manifestation",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "void"
+         ],
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        },
+        {
+         "type": "mark",
+         "mark": "Void Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        },
+        {
+         "type": "void_touched_empty_palm",
+         "operation": "unravel",
+         "applies_to": "target",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+      }
+     ]
+    },
+    {
+     "label": "Empty the Meridian",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "void"
+         ],
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        },
+        {
+         "type": "mark",
+         "mark": "Void Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        },
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796",
+         "on_fail": [
+          {
+           "type": "void_touched_empty_palm",
+           "operation": "meridian",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "void_touched_empty_palm",
+           "operation": "meridian",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+          }
+         ]
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+      }
+     ]
+    },
+    {
+     "label": "Hollow the Weapon",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "void"
+         ],
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        },
+        {
+         "type": "mark",
+         "mark": "Void Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+        },
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "cha",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796",
+         "on_fail": [
+          {
+           "type": "void_touched_empty_palm",
+           "operation": "hollow",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "void_touched_empty_palm",
+           "operation": "hollow",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+          }
+         ]
+        }
+       ],
+       "on_miss": [],
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "use_limit": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

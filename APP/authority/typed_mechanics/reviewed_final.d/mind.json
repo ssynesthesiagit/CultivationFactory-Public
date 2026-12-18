@@ -1,0 +1,424 @@
+{
+ "mechanics": {
+  "BEAUTY_BASE_CATCH_THE_EYE": {
+   "effects": [
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "applies_to": "target",
+       "condition": "captivated",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+       "type": "condition",
+       "condition_data": {
+        "bar": {
+         "captivated": true,
+         "declare_save": {
+          "remedy": "choose",
+          "ability": "wis",
+          "vs": "others"
+         },
+         "fragile": "source_side"
+        }
+       }
+      },
+      {
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+       "mark": "Beauty Mark",
+       "type": "mark"
+      }
+     ],
+     "on_success": [
+      {
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
+       "mark": "Beauty Mark",
+       "type": "mark"
+      },
+      {
+       "type": "resist_ability",
+       "applies_to": "target",
+       "mode": "advantage",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "name": "Catch the Eye",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29"
+      }
+     ],
+     "type": "save",
+     "advantage_if_immune": "charmed"
+    }
+   ],
+   "text_sha256": "15db3c633210e32dd176cb0b8b31dd2b94c25d8fccb79bb89e749f3a0a762f1e",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "until_end_of_turn"
+   },
+   "target": {
+    "text": "One creature that can perceive you"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SCOUNDREL_RANGED_TRICKERY": {
+   "modifier": {
+    "add_range_ft": 5,
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "While holding Martial Focus",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Dirty Trick"
+    ],
+    "when": "use"
+   },
+   "text_sha256": "1b552d7b350330a5616de2cb5368b283b5247f420eb22b44b872528f1bf69738",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Dirty Trick",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SHADOW_SECOND_SILHOUETTE": {
+   "effects": [],
+   "options": [
+    {
+     "effects": [
+      {
+       "type": "choose_willing",
+       "range_ft": 60,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "effects": [
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:28",
+         "mark": "Shadow Mark",
+         "type": "mark"
+        }
+       ]
+      }
+     ],
+     "label": "Willing Creature"
+    },
+    {
+     "effects": [
+      {
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:28",
+       "on_hit": [
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:28",
+         "mark": "Shadow Mark",
+         "type": "mark"
+        }
+       ],
+       "on_miss": [],
+       "type": "attack"
+      }
+     ],
+     "label": "Unwilling Creature"
+    }
+   ],
+   "text_sha256": "127e29c39a44860cca39304126e9e564ea6a8a8dea4bf197122c2aeae6fe6e59",
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "See text"
+   }
+  },
+  "TAL_SHADOW_SHADOW_STEP": {
+   "effects": [
+    {
+     "applies_to": "self",
+     "distance_ft": "half_speed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:35",
+     "type": "teleport"
+    }
+   ],
+   "text_sha256": "2cd5f606effc42ea6f0cb7e2f14612e193045f7c36361abbd6148f063cf9fe86",
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": null,
+    "kind": "special",
+    "text": "Half your Speed"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.unmaking.third_fourth_ruin_forms#fourth_ruin_form_black_vein_body": {
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "necrotic",
+      "force"
+     ],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "resistance"
+    },
+    {
+     "end_of_turn": [
+      {
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+       "flat": 1,
+       "resource_id": "resource:named.black_vein_strain",
+       "type": "gain_resource"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "weapon",
+        "unarmed"
+       ],
+       "effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        }
+       ],
+       "label": "+3d10 Ruin damage",
+       "melee_only": true,
+       "once_per_turn": true,
+       "surge_effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        }
+       ]
+      }
+     ],
+     "melee_ruin": true,
+     "name": "Fourth Ruin Form",
+     "on_end": [
+      {
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+       "type": "healing_reduction"
+      }
+     ],
+     "rounds": 10,
+     "type": "stance"
+    },
+    {
+     "applies_to": "self",
+     "duration": "one_minute",
+     "name": "Fourth Ruin Form",
+     "received_melee_hit": [
+      {
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+       "formula": "pb",
+       "type": "damage"
+      }
+     ],
+     "type": "rider_damage_state"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:91",
+     "flat": 0,
+     "formula": "none",
+     "on": "saving throws against being Grappled, Restrained, or Paralyzed",
+     "origin": "model_v2",
+     "roll_target": {
+      "abilities": [],
+      "against": [
+       "grappled",
+       "paralyzed",
+       "restrained"
+      ],
+      "kind": "save",
+      "next": false,
+      "preview": {
+       "group": "saving throws against being grappled, restrained, or paralyzed",
+       "kind": "save"
+      }
+     },
+     "type": "advantage"
+    }
+   ],
+   "modifier": null,
+   "text_sha256": "d5563d23839c01115c0cf1f454e8ffd4c2761b70479c0ff510edc41a9cccf0eb",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shadow.long_shadow_step_1_cp": {
+   "text_sha256": "4db8d2d16efb69d0c789328a0722f7e3cb276ae000f132ab2d4d2e9828a51e56",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Shadow Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:55"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Shadow Step",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ },
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1"
+}

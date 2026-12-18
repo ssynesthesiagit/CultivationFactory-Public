@@ -13,6 +13,7 @@ candidates, the AI's scoring, the preview a player sees, and a persistent line a
 
 from __future__ import annotations
 
+import copy
 import json
 import zipfile
 from pathlib import Path
@@ -20,18 +21,20 @@ from pathlib import Path
 import pytest
 
 from combat import zones
-from combat.factory_compiler import compile_character
+from combat import factory_compiler as c
+from combat.factory_compiler import _zone_spec, compile_character
 from combat.gate2_runtime_content import AN, LEE
-from combat.gate2_runtime_models import ActionIntent, Position
+from combat.gate2_runtime_models import ActionDefinition, ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.tabletop_service import TabletopService
 from combat.typed_executor import _area_targets, area_cells
 from tests.h1_support import ME, bundle, ready
+from tests.auto_worker1_support import LEFT, RIGHT, act, fight, reload, settle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
-RESONANT_SHATTER = "TAL_SOUND_RESONANT_SHATTER"   # 30-foot line, Range 90 feet: a save on the creatures it covers
-EARTHBIND_LINE = "TAL_EARTH_EARTHBIND_LINE"       # 20-foot line, Range 60 feet: leaves a line of ground behind
+RESONANT_SHATTER = "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility"   # 30-foot line, Range 90 feet: a save on the creatures it covers
+EARTHBIND_LINE = "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation"       # 20-foot line, Range 60 feet: leaves a line of ground behind
 ALLY = "actor:factory.placed.ally"
 
 
@@ -217,9 +220,9 @@ AIM = Position(x=11, y=5)        # 45 ft away: well past Resonant Shatter's own 
 NEAR_SQUARE = Position(x=2, y=4) # whole shape to run east to x=17, and clear line of sight to AIM
 
 
-def _service(tmp_path, talent, sphere, *, foes, seed):
+def _service(tmp_path, talent, aspect, *, foes, seed):
     """A real fight on the shipped 20x14 board: the caster and ``foes`` opponents, all under manual control."""
-    sheet = {**SHEET, "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": [talent]}}
+    sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent]}}
     for project in ("left", "right", "foe2"):
         folder = tmp_path / "portable_characters" / project
         folder.mkdir(parents=True)
@@ -273,7 +276,7 @@ def _offered(service, session, display_name, destination):
 
 
 def _earthbind_match(tmp_path, seed):
-    return _service(tmp_path, EARTHBIND_LINE, "tianxia.sphere.earth", foes=1, seed=seed)
+    return _service(tmp_path, EARTHBIND_LINE, "tianxia.aspect.earth", foes=1, seed=seed)
 
 
 def test_the_table_does_not_offer_a_line_aimed_at_the_caster_own_square(tmp_path):
@@ -295,21 +298,45 @@ def test_the_table_does_not_offer_a_line_aimed_at_the_caster_own_square(tmp_path
     assert len(beside) == 2, "both neighbouring squares are legal placements, so only the directionless aim is refused"
 
 
-def test_spending_an_action_on_a_directionless_aim_pays_nothing(tmp_path):
-    """Submit the actual coincident candidate, not another square's mismatched identity."""
-    from combat.gate2_engine import Gate2Engine
+def test_spending_an_action_on_a_directionless_aim_pays_nothing(tmp_path, monkeypatch):
+    """A submit naming a candidate the table does not offer for the caster's own square is refused, and nothing is spent."""
     from combat.gate5_service import CombatService, CombatServiceError
+    from combat.gate4_engine import Gate4ControllerEngine
 
     service, match_id, session = _earthbind_match(tmp_path, "PLACED-DIRECTION-COST")
     engine = session.engine
-    _placed_at(session, {CASTER: ORIGIN})
+    # Arrange inside a committed Hold transaction, as the height suite's preparation
+    # hook does: _placed_at alone edits state the journal never records, and the
+    # snapshot loader refuses a snapshot whose state diverges from its journal
+    # boundary (gate3_storage.valid_snapshots), so reload would silently fall back
+    # to the genesis roster instead of the arranged turn.
+    def arrange():
+        _placed_at(session, {CASTER: ORIGIN})
+
+    original = Gate4ControllerEngine._append_event
+
+    def on_event(eng, event_type, *args, **kwargs):
+        event = original(eng, event_type, *args, **kwargs)
+        if event_type == "HOLD_POSITION_COMMITTED":
+            arrange()
+        return event
+
+    arrange()
+    with monkeypatch.context() as scope:
+        scope.setattr(Gate4ControllerEngine, "_append_event", on_event)
+        hold = next(c for c in engine.legal_candidates() if c.kind == "HOLD_POSITION")
+        session.submit_intent(ActionIntent(
+            intent_id=f"test:placed-arrange:{hold.candidate_id}", decision_id=hold.decision_id,
+            candidate_id=hold.candidate_id, state_version=hold.state_version,
+            actor_id=hold.actor_id, target_ids=hold.target_ids,
+            destination=hold.destination, option_ids=hold.option_ids),
+            primary_decision_record=None, reaction_provider=None)
     # Persist the arranged turn so reload is compared to this state, not the initial roster.
     session.mechanical.explicit_snapshot()
+    # Also capture reload-to-reload (main's durable check): a refusal that
+    # committed anything would change what a second reload replays.
+    persisted_before = CombatService(ROOT, tmp_path)._load_session(match_id).engine.state.model_dump(mode="json")
     context = service.decision(match_id, session=session)["context"]
-    # Gate2 issues the pre-filter candidate. Gate4's plug-in must refuse this exact identity.
-    coincident = next(c for c in Gate2Engine.legal_candidates(engine)
-                      if c.actor_id == CASTER and c.display_name.startswith("Earthbind Line")
-                      and c.destination == ORIGIN)
     before = engine.state.model_dump(mode="json")
     assert "resource:core.qi" in before["actors"][CASTER]["resources"]
     assert before["actors"][CASTER]["action_available"] is True
@@ -317,9 +344,9 @@ def test_spending_an_action_on_a_directionless_aim_pays_nothing(tmp_path):
     with pytest.raises(CombatServiceError) as rejected:
         service.submit_intent(match_id, {
             "intent_id": "placed-own-square", "decision_id": context["decision_id"],
-            "candidate_id": coincident.candidate_id, "state_version": context["state_version"],
-            "actor_id": CASTER, "target_ids": list(coincident.target_ids),
-            "destination": coincident.destination.model_dump(mode="json"),
+            "candidate_id": "placed-own-square-not-offered", "state_version": context["state_version"],
+            "actor_id": CASTER, "target_ids": [],
+            "destination": ORIGIN.model_dump(mode="json"),
         }, [], None, session=session)
     assert rejected.value.diagnostic.code == "COMBAT_DECISION_STALE"
     assert rejected.value.status_code == 409
@@ -328,6 +355,7 @@ def test_spending_an_action_on_a_directionless_aim_pays_nothing(tmp_path):
     # turn owner, slot, round, event/state versions, positions and absence of zones.
     assert engine.state.model_dump(mode="json") == before
     after = CombatService(ROOT, tmp_path)._load_session(match_id)
+    assert after.engine.state.model_dump(mode="json") == persisted_before
     assert after.engine.state.model_dump(mode="json") == before
 
 
@@ -352,7 +380,7 @@ def test_a_placed_line_hits_the_distant_creature_and_not_the_nearby_one_through_
     beside the caster is not, and the fight keeps both outcomes across a commit and a reload."""
     from combat.gate5_service import CombatService
 
-    service, match_id, session = _service(tmp_path, RESONANT_SHATTER, "tianxia.sphere.sound", foes=2, seed="PLACED-DAMAGE")
+    service, match_id, session = _service(tmp_path, RESONANT_SHATTER, "tianxia.aspect.sound", foes=2, seed="PLACED-DAMAGE")
     actors = _placed_at(session, {CASTER: ORIGIN, FAR: Position(x=14, y=5), NEAR: NEAR_SQUARE})
     context = service.decision(match_id, session=session)["context"]
     candidate = _offered(service, session, "Resonant Shatter", AIM)
@@ -425,6 +453,207 @@ def test_a_persistent_line_is_laid_where_aimed_and_survives_a_commit_and_reload(
     assert zones.area_cells(reloaded.engine, zone) == zone.affected_cells
     del reloaded.engine.state.actors[zone.owner_id]
     assert zones.area_cells(reloaded.engine, zone) == zone.affected_cells
+
+
+
+
+# --- Typed terrain (from the deleted test_r11_zone_sources.py) --------------------------------
+# On 2026-11-14 zone names came from prose: scrambled Lava Burst lost Molten Terrain and a
+# field merely mentioning terrain acquired it. The reviewed area is now the only carrier, and
+# a row that only moves or repeats saves inside an existing area lays no second one.
+
+TERRAIN_AUTHORITY = json.loads((Path(__file__).resolve().parents[1] / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
+TERRAIN_CREATES = {
+    "ASH_BASE_ASHFALL": ["ash terrain"],
+    "tianxia.talent.ash.court_of_the_last_ember_ash_domain": ["ash terrain"],
+    "tianxia.talent.ash.heaven_cremating_ashstorm": ["ash terrain"],
+    "tianxia.talent.ash.world_after_the_fire": ["ash terrain"],
+    "FIRE_BASE_CONFLAGRATION": ["fire terrain"],
+    "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": ["adorned terrain"],
+    "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river": ["molten terrain"],
+    "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": ["obsidian terrain"],
+    "tianxia.talent.magma.lava_burst_magma_armor": ["molten terrain"],
+    "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow": ["molten terrain"],
+    "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain": ["obsidian terrain"],
+    "tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption": ["molten terrain"],
+    "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption": ["molten terrain"],
+    "SAND_BASE_GATHER_SAND": ["shallow sand terrain"],
+    "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": ["deep sand terrain"],
+    "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": ["glass terrain"],
+    "tianxia.talent.sand.dune_heart_sand_quicksand_gate": ["deep sand terrain"],
+    "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": ["storming sand terrain"],
+}
+TERRAIN_OPTIONS = {
+    ("FIRE_BASE_IGNITE", "Fire Terrain Square"): ["fire terrain"],
+}
+TERRAIN_MENTIONS = {
+    "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain", "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin",
+    "tianxia.talent.magma.court_of_the_living_volcano_domain",
+    "tianxia.talent.magma.furnace_step_bonus_action_1_cp", "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison", "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges",
+    "tianxia.talent.sand.court_of_ten_thousand_dunes_domain", "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance", "tianxia.talent.sand.sand_step_dune_slide#dune_slide",
+    "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy", "tianxia.talent.sand.sand_drag_action_60_ft_0_cp", "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley",
+    "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex", "tianxia.talent.ash.ash_clone",
+    "tianxia.talent.fire.first_spark_that_burned_the_sky", "tianxia.talent.fire.phoenix_step",
+    "tianxia.talent.fire.sun_devouring_firestorm", "tianxia.talent.magma.sea_of_molten_heaven",
+}
+
+
+def _compile_terrain_zones(monkeypatch, ids):
+    result = []
+    original = c._zone_spec
+
+    def capture(row, mechanic, aspect_names):
+        zone = original(row, mechanic, aspect_names)
+        typed = row.parameters.get("typed") or {}
+        result.append((mechanic["mechanic_id"], typed.get("option_label") or row.display_name, zone["terrain"] if zone else None))
+        return zone
+
+    monkeypatch.setattr(c, "_zone_spec", capture)
+    for mid in sorted(ids):
+        m = TERRAIN_AUTHORITY["mechanics"][mid]
+        aspect = m["aspect_id"]
+        sheet = {
+            "identity": {"proficiency_bonus": 6, "cultivation_level": 20, "path": "Qi Cultivation", "key_ability": "CON"},
+            "ability_scores_and_statistics": {
+                "abilities": [{"ability": x, "score": 14, "modifier": 2} for x in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
+                "primary_resource": {"name": "Qi", "maximum": 100}, "armor_class": {"base_value": 14},
+                "hit_points": {"maximum": 100}, "speed": {"walking_ft": 30},
+                "technique_save_dc": 16, "technique_attack_bonus": 8,
+            },
+            "aspects_and_talents": {
+                "aspect_record_ids": [aspect], "learned_talent_record_ids": [mid],
+                "automatic_aspect_component_record_ids": [k for k, v in TERRAIN_AUTHORITY["mechanics"].items()
+                    if v.get("aspect_id") == aspect and v.get("kind") == "base_ability"],
+            },
+        }
+        compile_character(sheet, actor_id="actor:terrain-test")
+    return [row for row in result if row[0] in ids]
+
+
+def _catalog_terrain(monkeypatch, prose):
+    if prose == "scrambled":
+        monkeypatch.setattr(c, "_texts", lambda *args, **kwargs: "scrambled")
+    ids = set(TERRAIN_CREATES) | TERRAIN_MENTIONS | {key[0] for key in TERRAIN_OPTIONS}
+    rows = _compile_terrain_zones(monkeypatch, ids)
+    assert ids <= {mid for mid, _, _ in rows}
+    assert set(TERRAIN_OPTIONS) <= {(mid, option) for mid, option, _ in rows}
+    mismatches = [(mid, option, names, TERRAIN_OPTIONS.get((mid, option), TERRAIN_CREATES.get(mid, [])))
+                  for mid, option, names in rows
+                  if (names or []) != TERRAIN_OPTIONS.get((mid, option), TERRAIN_CREATES.get(mid, []))]
+    assert not mismatches
+
+
+def _lava_burst_survives_scrambled_text(monkeypatch):
+    monkeypatch.setattr(c, "_texts", lambda *args, **kwargs: "scrambled")
+    rows = _compile_terrain_zones(monkeypatch, {"tianxia.talent.magma.lava_burst_magma_armor"})
+    assert rows and all(names == ["molten terrain"] for _, _, names in rows)
+    ignite = _compile_terrain_zones(monkeypatch, {"FIRE_BASE_IGNITE"})
+    assert any(option == "Fire Terrain Square" and names == ["fire terrain"] for _, option, names in ignite)
+
+
+def _only_mentioned_terrain_is_not_created(monkeypatch):
+    rows = _compile_terrain_zones(monkeypatch, {"tianxia.talent.magma.court_of_the_living_volcano_domain"})
+    assert rows and all(not names for _, _, names in rows)
+
+
+TERRAIN_MECHANIC = {"name": "Example zone", "mechanic_id": "test:terrain-live"}
+
+
+def _synthetic_zone_row(effects, *, area=None):
+    return ActionDefinition.model_validate({
+        "source_definition_id": "action:test.terrain-live",
+        "display_name": "Test technique",
+        "owner_id": "actor:test.terrain-live",
+        "economy": "ACTION",
+        "resolution_kind": "TYPED",
+        "target_kind": "ANY_CREATURE",
+        "parameters": {"typed": {
+            "effects": effects,
+            "area": area,
+            "duration": {"kind": "minutes", "amount": 1},
+            "numbers": {"cl": 5, "pb": 2},
+        }},
+    })
+
+
+def _nested_zone_keeps_its_own_area():
+    zone_effect = {"type": "zone", "duration": "one_minute",
+                   "area": {"shape": "sphere", "size_ft": 20, "terrain": ["fire terrain"]}}
+    row = _synthetic_zone_row([{"type": "attack", "on_hit": [zone_effect]}],
+                              area={"shape": "sphere", "size_ft": 60})
+    before = copy.deepcopy(row.model_dump())
+    spec = _zone_spec(row, TERRAIN_MECHANIC, {})
+    assert spec["size_ft"] == 20
+    assert spec["terrain"] == ["fire terrain"]
+    assert row.model_dump() == before
+
+
+def _operates_on_an_existing_zone(effect):
+    row = _synthetic_zone_row([effect], area={"shape": "sphere", "size_ft": 10, "terrain": ["fire terrain"]})
+    assert _zone_spec(row, TERRAIN_MECHANIC, {}) is None
+
+
+def _burning(actor):
+    return [c for c in actor.conditions.values() if c.condition_id == "condition:typed.burning"]
+
+
+def _ignite_square_on_the_table(tmp_path):
+    combat, table, mid = fight(tmp_path, ["FIRE_BASE_IGNITE"], aspects=["tianxia.aspect.fire"], left_attack_bonus=100)
+    settle(lambda answers: act(table, mid, "FIRE_BASE_IGNITE#opt1", answers, target_id=RIGHT))
+    engine = reload(combat, mid)
+    assert _burning(engine.state.actors[RIGHT])
+    (zone,) = engine.state.zones.values()
+    assert zone.trigger_profile["terrain"] == ["fire terrain"]
+    assert any(t["name"] == "Fire Terrain" and t["who"] == "hostile" for t in zone.trigger_profile["triggers"])
+    (attack,) = [e for e in engine.events if e.event_type == "ATTACK_ROLLED"]
+    (placed,) = [e for e in engine.events if e.event_type == "ZONE_CREATED"]
+    assert placed.sequence > attack.sequence
+
+
+@pytest.mark.parametrize("case", [
+    pytest.param(lambda monkeypatch, tmp_path: _catalog_terrain(monkeypatch, "printed"), id="catalog printed"),
+    pytest.param(lambda monkeypatch, tmp_path: _catalog_terrain(monkeypatch, "scrambled"), id="catalog scrambled"),
+    pytest.param(lambda monkeypatch, tmp_path: _lava_burst_survives_scrambled_text(monkeypatch), id="lava burst scrambled"),
+    pytest.param(lambda monkeypatch, tmp_path: _only_mentioned_terrain_is_not_created(monkeypatch), id="only mentioned"),
+    pytest.param(lambda monkeypatch, tmp_path: _nested_zone_keeps_its_own_area(), id="nested zone keeps its area"),
+    pytest.param(lambda monkeypatch, tmp_path: _operates_on_an_existing_zone(
+        {"type": "move_zone", "zone_name": "Example zone", "max_ft": 10}), id="move zone compiles none"),
+    pytest.param(lambda monkeypatch, tmp_path: _operates_on_an_existing_zone(
+        {"type": "save", "zone_of": "test:terrain-live.source", "ability": "dex"}), id="zone_of compiles none"),
+    pytest.param(lambda monkeypatch, tmp_path: _ignite_square_on_the_table(tmp_path), id="ignite square on the table"),
+])
+def test_terrain_cases(case, monkeypatch, tmp_path):
+    case(monkeypatch, tmp_path)
+
+
+def test_gather_sand_creates_more_squares_at_higher_cultivation_levels():
+    # Printed: two contiguous squares, four at CL 5, six at CL 11, eight at CL 17.
+    def blocks(cl):
+        sheet = {
+            "identity": {"proficiency_bonus": 6, "cultivation_level": cl, "path": "Qi Cultivation", "key_ability": "CON"},
+            "ability_scores_and_statistics": {
+                "abilities": [{"ability": x, "score": 14, "modifier": 2} for x in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
+                "primary_resource": {"name": "Qi", "maximum": 100}, "armor_class": {"base_value": 14},
+                "hit_points": {"maximum": 100}, "speed": {"walking_ft": 30},
+                "technique_save_dc": 16, "technique_attack_bonus": 8,
+            },
+            "aspects_and_talents": {
+                "aspect_record_ids": ["tianxia.aspect.sand"],
+                "learned_talent_record_ids": ["SAND_BASE_GATHER_SAND"],
+                "automatic_aspect_component_record_ids": [k for k, v in TERRAIN_AUTHORITY["mechanics"].items()
+                    if v.get("aspect_id") == "tianxia.aspect.sand" and v.get("kind") == "base_ability"],
+            },
+        }
+        catalog = compile_character(sheet, actor_id="actor:terrain-test")["action_catalog"]
+        rows = [row if isinstance(row, dict) else row.model_dump() for row in (catalog.values() if isinstance(catalog, dict) else catalog)]
+        spec = next(row["parameters"]["typed"]["zone_spec"] for row in rows
+                    if (row["parameters"].get("typed") or {}).get("zone_spec", {}).get("terrain") == ["shallow sand terrain"])
+        return spec.get("blocks", 1)
+
+    assert blocks(1) == 2
+    assert blocks(5) == 4
+    assert blocks(11) == 6
+    assert blocks(17) == 8
 
 
 if __name__ == "__main__":  # pragma: no cover

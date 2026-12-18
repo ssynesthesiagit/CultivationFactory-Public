@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "composite_playbook.schema.json",
+  "title": "Composite Playbook",
+  "type": "object",
+  "required": [
+    "composite_id",
+    "name",
+    "execution_role",
+    "when_to_use",
+    "do_not_use_when",
+    "resource_budget",
+    "temporal_feasibility",
+    "fallback",
+    "dao_hook",
+    "i_ching_hook",
+    "sequence"
+  ],
+  "properties": {
+    "composite_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "execution_role": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "when_to_use": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "do_not_use_when": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "resource_budget": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "temporal_feasibility": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "fallback": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "dao_hook": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "i_ching_hook": {
+      "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "category": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "action_id",
+          "round_offset",
+          "economy",
+          "requires_states",
+          "external_preconditions"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          },
+          "round_offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "economy": {
+            "enum": [
+              "action",
+              "bonus_action",
+              "reaction",
+              "passive",
+              "procedure"
+            ]
+          },
+          "requires_states": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common_defs.schema.json#/$defs/id"
+            }
+          },
+          "external_preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "extra_economy_source_packet_ids": {
+            "$ref": "common_defs.schema.json#/$defs/packetRefs"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "conditional_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "condition",
+          "action_id"
+        ],
+        "properties": {
+          "condition": {
+            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
+          },
+          "action_id": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "mechanics": {
+  "tianxia.subpath.qi.abyssal_depths_cultivator.feature.flowing_evasion": {
+   "text_sha256": "53a9d174c815c7e93af18538a75098e95455a7b3d8d9dc7fb577b5b3d41d8b1b",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An attack roll hits you and would deal damage.",
+    "requirement": null,
+    "source": "printed_action_type",
+    "classification": {
+     "kinds": [
+      "hit"
+     ]
+    }
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:12553",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "half_damage"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

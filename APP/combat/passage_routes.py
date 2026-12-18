@@ -10,7 +10,7 @@ from itertools import product
 import heapq
 from types import MappingProxyType
 
-from .creature_passage import geometry, grants, limited_grants, planning_scope
+from .creature_passage import geometry, grants
 from .gate2_runtime_models import Position
 from .read_queries import memo, pure
 
@@ -39,8 +39,6 @@ class Resources:
             if known is None or known.mode != 'DIRECT':
                 continue
             self.occupants[other.entity_id] = other
-            for cost, scope, resource in limited_grants(engine, actor, other):
-                options[resource].append((other.entity_id, cost, None if scope is None else tuple(sorted(scope))))
         groups = defaultdict(list)
         for resource, rows in sorted(options.items()):
             groups[tuple(sorted(rows, key=repr))].append(resource)
@@ -48,9 +46,8 @@ class Resources:
         self.initial = (tuple(len(ids) for _, ids in self.groups), ())
         self.volume = {who: set(engine._actor_volume(other)) for who, other in self.occupants.items()}
         # Independent/unlimited and prospective grants must not spend receipts.
-        with planning_scope(engine, {}):
-            self.unlimited = {who: grants(engine, actor, other, preview=True)
-                              for who, other in self.occupants.items()}
+        self.unlimited = {who: grants(engine, actor, other, preview=True)
+                          for who, other in self.occupants.items()}
         self.work = 0
 
     def overlaps(self, position):
@@ -125,36 +122,32 @@ class Resources:
         yield from allocate(0, counts, current)
 
 
-def extend_cost(engine, actor, resources, states, steps, mode):
+def extend_cost(engine, actor, resources, states, steps, mode, *, limits=None):
     """Advance receipt states {search state: spent feet} through adjacent steps.
 
     Pricing is a left-to-right fold, so a prefix's states can be kept and extended
     by any continuation without re-pricing the prefix. The input mapping is never
     mutated. Raises ValueError when a step leaves no legal receipt state.
     """
+    from itertools import repeat
     from . import flight
-    for previous, destination in steps:
+    for (previous, destination), limit in zip(steps, repeat(None) if limits is None else limits):
         following = {}
         for state, spent in states.items():
             for next_state, assignment in resources.advance(state, previous, destination):
-                with planning_scope(engine, assignment):
-                    # The observed occupancy and grants depend on the receipt
-                    # assignment and fixed mover, not on the edge being priced.
-                    assignment_key = tuple(sorted(assignment.items()))
+                assignment_key = tuple(sorted(assignment.items()))
 
-                    def passage(query):
-                        return memo(engine, ('passage_geometry', resources, query, assignment_key),
-                                    lambda: query(engine, actor, observed=True))
+                def passage(query):
+                    return memo(engine, ('passage_geometry', resources, query, assignment_key),
+                                lambda: query(engine, actor, observed=True))
 
-                    if not flight.step_allowed(engine, actor, previous, destination, mode=mode,
-                                               observed=True, passage=passage):
-                        continue
-                    difficult = engine._hostile_difficult_cells(actor) | passage(geometry)[2]
-                    cost = spent + flight.step_cost(engine, actor, previous, destination, mode, difficult)
-                    if mode == 'climb':
-                        from .roof_movement import step_mode
-                        if cost > flight.remaining(engine, actor, step_mode(engine, actor, previous, destination)):
-                            continue
+                if not flight.step_allowed(engine, actor, previous, destination, mode=mode,
+                                           observed=True, passage=passage):
+                    continue
+                difficult = engine._hostile_difficult_cells(actor) | passage(geometry)[2]
+                cost = spent + flight.step_cost(engine, actor, previous, destination, mode, difficult)
+                if limit is not None and cost > limit:
+                    continue
                 following[next_state] = min(cost, following.get(next_state, cost))
         if not following:
             raise ValueError('Granted movement requires a legal path of adjacent spaces')
@@ -162,14 +155,15 @@ def extend_cost(engine, actor, resources, states, steps, mode):
     return states
 
 
-def path_cost(engine, actor, path, mode):
+def path_cost(engine, actor, path, mode, *, limits=None):
     """Price adjacent steps with one receipt per transit episode, or reject."""
     resources = Resources(engine, actor)
-    return min(extend_cost(engine, actor, resources, {resources.initial: 0}, zip(path, path[1:]), mode).values())
+    return min(extend_cost(engine, actor, resources, {resources.initial: 0},
+                           zip(path, path[1:]), mode, limits=limits).values())
 
 
 @pure
-def reachable(engine, actor, feet, mode='walk', *, path_selector=None):
+def reachable(engine, actor, feet, mode='walk', *, path_selector=None, edge_limit=None):
     """All feasible free endpoints, including detours; no option count cap.
 
     Ordinary movement keeps its existing search and tie selector. This search
@@ -183,7 +177,8 @@ def reachable(engine, actor, feet, mode='walk', *, path_selector=None):
     resources = Resources(engine, actor)
     if not resources.groups:
         return None
-    if not actor.active or engine._effective_speed(actor) <= 0:
+    from .movement_speeds import can_move
+    if not actor.active or not can_move(engine, actor):
         return {}
     restriction = edge_predicate(engine, actor)
     start = actor.position
@@ -223,22 +218,17 @@ def reachable(engine, actor, feet, mode='walk', *, path_selector=None):
             for state, assignment in advances[advance_key]:
                 edge = (previous.x,previous.y,previous.z,destination.x,destination.y,destination.z,tuple(sorted(assignment.items())))
                 if edge not in edge_costs:
-                    with planning_scope(engine, assignment):
-                        if not flight.step_allowed(engine, actor, previous, destination, mode=mode, observed=True):
-                            edge_costs[edge] = None
-                        else:
-                            difficult = engine._hostile_difficult_cells(actor) | geometry(engine, actor, observed=True)[2]
-                            edge_costs[edge] = flight.step_cost(engine, actor, previous, destination, mode, difficult)
+                    if not flight.step_allowed(engine, actor, previous, destination, mode=mode, observed=True):
+                        edge_costs[edge] = None
+                    else:
+                        difficult = engine._hostile_difficult_cells(actor) | geometry(engine, actor, observed=True)[2]
+                        edge_costs[edge] = flight.step_cost(engine, actor, previous, destination, mode, difficult)
                 if edge_costs[edge] is None:
                     continue
                 total = spent + edge_costs[edge]
-                climbed = key[4]
-                if mode == 'climb':
-                    from .roof_movement import step_mode
-                    step = step_mode(engine, actor, previous, destination)
-                    if total > flight.remaining(engine, actor, step):
-                        continue
-                    climbed |= step == 'climb'
+                if edge_limit is not None and total > edge_limit(previous, destination):
+                    continue
+                climbed = key[4] or (mode == 'climb' and flight.edge_mode(engine, actor, previous, destination, mode) == 'climb')
                 heading = (dx, dy, min(2, key[5][2] + 1) if key[5][:2] == (dx, dy) else 1) if mode == 'walk' else (0, 0, 0)
                 next_key = (destination.x, destination.y, destination.z, state, climbed, heading)
                 if total > feet or total > costs.get(next_key, feet+1):

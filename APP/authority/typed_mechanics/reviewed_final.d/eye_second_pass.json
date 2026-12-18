@@ -1,0 +1,52 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.the_hidden_eye.lurker_reaction_expend_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.lurker_reaction_expend_focus",
+   "text_sha256": "495d69a78d08eca59dcfacaa26dae7f706fe217a5a412e26ea9bd505656e0340",
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null
+   },
+   "compiled_by_plugin": true,
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "lurker"
+    }
+   ],
+   "cost": [],
+   "automation_coverage": "FULL",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_THE_HIDDEN_EYE_WIND_READER": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_THE_HIDDEN_EYE_WIND_READER",
+   "text_sha256": "2d89d65e258ded73b8b6172d9d382a6fd9b0d6ecb115204045aedcc035f9d6bc",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "wind_reader"
+    }
+   ],
+   "cost": [],
+   "automation_coverage": "FULL",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

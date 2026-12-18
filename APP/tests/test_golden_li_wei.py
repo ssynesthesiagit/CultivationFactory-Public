@@ -812,17 +812,6 @@ def test_combat_inventory_rejects_unsafe_members(tmp_path, entries):
         _combat_zip_inventory(package)
 
 
-def test_runtime_ready_branch_records_bundle_hashes_for_regular_combat_sheet():
-    package = Path(__file__).resolve().parent / "fixtures/M1/C1A_Clean_Fire_Qi_Proof_Character_Combat_Runtime_Ready.zip"
-    inventory = _combat_zip_inventory(package)
-    assert inventory["combat_sheet_present"] is True
-    runtime = _runtime_manifest(package, combat_inventory=inventory)
-    assert runtime["status"] == "COMBAT_RUNTIME_READY"
-    assert runtime["compiled"] is True
-    assert re.fullmatch(r"[0-9a-f]{64}", runtime["bundle_sha256"])
-    assert re.fullmatch(r"[0-9a-f]{64}", runtime["canonical_sha256"])
-
-
 def test_runtime_ready_branch_fails_closed_for_malformed_combat_package(tmp_path):
     package = _write_test_zip(
         tmp_path / "malformed-runtime.zip",

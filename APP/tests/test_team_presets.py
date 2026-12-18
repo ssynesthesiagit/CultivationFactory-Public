@@ -1,4 +1,4 @@
-"""Saved team setups for the new-fight screen (owner 2026-09-29: "some kind of team saver")."""
+"""Saved team setups for the new-fight screen."""
 
 import json
 from concurrent.futures import ThreadPoolExecutor

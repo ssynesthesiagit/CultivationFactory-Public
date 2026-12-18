@@ -1,13 +1,12 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
-    "TAL_ATHLETICS_BODY_BEYOND_DISTANCE": {
+    "tianxia.talent.athletics.body_beyond_distance_travel": {
       "block": "journey_ability",
       "journey": {
         "name": "Body Beyond Distance",
         "duration_seconds": 3600
-      },
-      "why": "An Agpuhf ceuf ollm Mygggsh Ffaky, tgne per Long Rest, in an cyrwnct-ktww kanwlot rdlahln pwvykc. Tsealn lgrf on fmlibm, kvtcfyvykfdkak, or a ooaf lwpgbu tmnr one minute."
+      }
     }
   }
 }

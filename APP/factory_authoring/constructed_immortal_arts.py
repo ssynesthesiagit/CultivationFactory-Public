@@ -103,7 +103,7 @@ def _check_construction(art: Mapping[str, Any], *, cl_created: int) -> None:
     packages = art.get("source_packages_used")
     if not isinstance(packages, list) or not packages or len(set(packages)) != len(packages):
         raise fail("The Immortal Art has no distinct source package list.")
-    sphere_modifier = min(len(packages) - 1, 3)  # RAW-187 Aspect Count Modifier
+    aspect_modifier = min(len(packages) - 1, 3)  # RAW-187 Aspect Count Modifier
 
     breakdown = art.get("mandate_complexity_breakdown")
     if not isinstance(breakdown, Mapping) or any(
@@ -112,13 +112,13 @@ def _check_construction(art: Mapping[str, Any], *, cl_created: int) -> None:
     ):
         raise fail("The Immortal Art has no complete Mandate Complexity breakdown.")
     complexity = (
-        aspect["mandate_cost"] + factor_cost + bridge_count + sphere_modifier + breakdown["special_scale_cost"]
+        aspect["mandate_cost"] + factor_cost + bridge_count + aspect_modifier + breakdown["special_scale_cost"]
     )
     expected_breakdown = {
         "aspect_cost": aspect["mandate_cost"],
         "factor_cost": factor_cost,
         "bridge_factor_cost": bridge_count,
-        "source_package_modifier": sphere_modifier,
+        "source_package_modifier": aspect_modifier,
         "final": complexity,
     }
     if any(breakdown.get(key) != value for key, value in expected_breakdown.items()) or art.get("mandate_complexity") != complexity:
@@ -136,10 +136,10 @@ def _check_construction(art: Mapping[str, Any], *, cl_created: int) -> None:
     escalation = _FACTOR_ESCALATION.get(factor_count)
     if escalation is not None and art.get("factor_escalation") != escalation:
         raise fail("The Immortal Art Factor Escalation does not follow RAW-188.")
-    spheres_used = art.get("source_spheres_used")
-    if not _int(spheres_used) or spheres_used < 1:
+    aspects_used = art.get("source_aspects_used")
+    if not _int(aspects_used) or aspects_used < 1:
         raise fail("The Immortal Art does not record the Aspects it uses.")
-    dc_floor = 10 + complexity + spheres_used + 1  # one Dao Divinity per Factory-built Art
+    dc_floor = 10 + complexity + aspects_used + 1  # one Dao Divinity per Factory-built Art
     expected_dc = max(dc_floor, dc_floor + art["factor_escalation"] + pressure - stability_credit)
     if art.get("refinement_dc") != expected_dc:
         raise fail("The Immortal Art Refinement DC does not follow RAW-188.", expected=expected_dc)

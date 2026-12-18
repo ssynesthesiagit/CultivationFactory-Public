@@ -3,24 +3,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {mkdir} from 'node:fs/promises';
-import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
-import {join, resolve} from 'node:path';
+import {mkdir, mkdtemp, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {flightStaticHandler} from './flight_ui_static_server.mjs';
+import {launch} from './playwright.mjs';
 
 test('rendered roof badge, keyboard level selection and editor save/reopen', {
   skip: process.env.RUN_ROOF_BROWSER_TESTS !== '1',
-}, async () => {
-  const moduleRoot = process.env.PLAYWRIGHT_MODULES || process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
-  const require = createRequire(moduleRoot ? join(moduleRoot, 'roof-browser-loader.cjs') : import.meta.url);
-  const {chromium} = require('playwright');
-  const out = resolve(fileURLToPath(new URL('../../.work/roof-browser/', import.meta.url)));
+}, async t => {
+  const out = await mkdtemp(join(tmpdir(), 'roof-browser-'));
+  t.after(() => rm(out, {recursive: true, force: true}));
   const server = createServer(flightStaticHandler());
   let browser;
   try {
-    browser = await chromium.launch({headless: true, ...(process.env.ROOF_CHROMIUM_EXECUTABLE
-      ? {executablePath: process.env.ROOF_CHROMIUM_EXECUTABLE} : {}), args: ['--no-sandbox']});
+    browser = await launch({headless: true});
     await mkdir(out, {recursive: true});
     await new Promise((done, reject) => {server.once('error', reject); server.listen(0, '127.0.0.1', done);});
     const base = `http://127.0.0.1:${server.address().port}`;

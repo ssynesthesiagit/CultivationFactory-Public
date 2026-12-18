@@ -1,0 +1,23 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_thread_relay": {
+   "text_sha256": "28da818cf9d79be8f3cc8e31220842f508977949c99ad9ac847db2c17b77efaf",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you Pulse an array"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

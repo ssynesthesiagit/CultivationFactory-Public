@@ -1,6 +1,7 @@
 """Ground-compatible altitude, range, sight and volumetric occupancy."""
 import pytest
 
+from combat.footprints import ActorFootprintDefinition
 from combat.gate2_grid import SquareGrid
 from combat.gate2_runtime_models import Position, RuntimeObjectState
 from combat.space import volume
@@ -67,6 +68,44 @@ def test_same_square_different_altitudes_are_distinct_occupied_volumes():
     target.position = actor.position
     with pytest.raises(ValueError, match="occupied footprint"):
         e._assert_invariants()
+
+
+def _cell_set_distance_reference(engine, actor, cell, anchor=None):
+    """The pre-change computation: minimum over the built occupied cell set."""
+    cells = engine._actor_volume if (anchor or actor.position).z or cell.z else engine._actor_cells
+    return engine.grid.distance_between_cell_sets_ft(cells(actor, anchor), (cell,))
+
+
+@pytest.mark.parametrize("relative_cells", [
+    ((0, 0),),
+    ((0, 0), (1, 0), (0, 1), (1, 1)),
+    ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1)),
+    ((0, 0), (1, 0), (0, 1)),
+    ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1)),
+    ((0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 1)),
+])
+def test_distance_actor_to_cell_matches_occupied_cells_for_every_shape(relative_cells):
+    e = duel([])
+    actor = e.state.actors[ME]
+    e.actor_footprints[ME] = ActorFootprintDefinition(
+        footprint_id="footprint:test.distance.shape",
+        source_definition_id="test:distance.shape",
+        width_cells=1 + max(x for x, _ in relative_cells),
+        height_cells=1 + max(y for _, y in relative_cells),
+        occupied_relative_cells=tuple(Position(x=x, y=y) for x, y in relative_cells))
+    for anchor in (Position(x=2, y=2), Position(x=2, y=2, z=1)):
+        actor.position = anchor
+        for x in range(7):
+            for y in range(7):
+                for z in (0, 1, 4):
+                    target = Position(x=x, y=y, z=z)
+                    assert e._distance_actor_to_cell(actor, target) == \
+                        _cell_set_distance_reference(e, actor, target)
+        elsewhere = anchor.model_copy(update={"x": 0, "y": 0})
+        actor.position = elsewhere
+        target = Position(x=3, y=3)
+        assert e._distance_actor_to_cell(actor, target, actor_position=anchor) == \
+            _cell_set_distance_reference(e, actor, target, anchor)
 
 
 def test_large_creature_height_matches_its_footprint():

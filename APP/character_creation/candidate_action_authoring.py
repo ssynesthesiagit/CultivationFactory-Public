@@ -24,8 +24,8 @@ def complete_candidate_action_workspace(
     """Use the reproduced project's proofs, then copy the validated overlay."""
     from factory_authoring.command4_provider import Command4ProviderAuthoring
     from factory_authoring.service import FactoryAuthoringWorkspaceService
-    from non_sphere_authority.foundation_mechanics import initial_foundation_record_version
-    from non_sphere_authority.method_mechanics import initial_method_record_version
+    from non_aspect_authority.foundation_mechanics import initial_foundation_record_version
+    from non_aspect_authority.method_mechanics import initial_method_record_version
 
     candidate, _lock, _records = service.candidate_gm._project_snapshot(
         scratch_db, run["project_id"], label="candidate",
@@ -90,8 +90,8 @@ def complete_forced_candidate_actions(
     """
     from factory_authoring.command4_provider import COMMAND4_DETERMINISTIC_CHOICE_REQUIRED, Command4ProviderAuthoring
     from factory_authoring.service import FactoryAuthoringWorkspaceService
-    from non_sphere_authority.foundation_mechanics import initial_foundation_record_version
-    from non_sphere_authority.method_mechanics import initial_method_record_version
+    from non_aspect_authority.foundation_mechanics import initial_foundation_record_version
+    from non_aspect_authority.method_mechanics import initial_method_record_version
 
     workspace = factory_authoring.get("workspace_path")
     surface_path = Path(workspace) / "Command_4/Complete_Action_Surface.json" if isinstance(workspace, str) else None

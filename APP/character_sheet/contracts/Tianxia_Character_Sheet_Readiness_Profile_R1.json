@@ -10,13 +10,13 @@
     "gm_screen_candidate_artifacts"
   ],
   "failure_policy": "FAIL_CLOSED_WITHOUT_READY_PROMOTION",
-  "legacy_policy": "Hpkcmdcacw tnvksfce v1 slboepp gyilrs faylh beecwfkgl GM rnbvik goobfbfyalakc; cacbdaekatf ngmfmuedrlk gevrd is nilvf a GM idmlml mfah.",
+  "legacy_policy": "Historical complete v1 ledgers retain their validated GM export compatibility; advancement eligibility alone is never a GM export gate.",
   "profile_id": "tianxia.character_sheet.ready.c2b1",
   "requires": [
     "complete_identity_and_core_statistics",
     "complete_background_origin",
     "complete_path_subpath",
-    "complete_sphere_talent_presentation",
+    "complete_aspect_talent_presentation",
     "complete_cl1_cl5_advancement_history",
     "correct_explicit_none_presentation",
     "section_level_provenance",
@@ -27,7 +27,7 @@
     "no_false_gm_or_combat_readiness"
   ],
   "schema_version": "TianxiaFoundry.CharacterSheetReadinessProfile.v1",
-  "seal_sha256": "35073b4451a390092c35bfa69312fde855ee86d813dcf2dc873d184df888d82c",
+  "seal_sha256": "b01456147fce5757726f76270cb9fd00d5dff766b15fe5eac3e797912329579d",
   "stage": "CHARACTER_SHEET_READY",
   "stage_semantics": {
     "advancement": "ADVANCEMENT_READY",

@@ -34,7 +34,7 @@
     "attempt_id": {"type": "string", "minLength": 1, "maxLength": 240},
     "retry_of_attempt_id": {"type": ["string", "null"]},
     "character_cl": {"type": "integer", "minimum": 1, "maximum": 20},
-    "training_type": {"enum": ["new_sphere", "known_sphere_talent", "recorded_art", "published_other"]},
+    "training_type": {"enum": ["new_aspect", "known_aspect_talent", "recorded_art", "published_other"]},
     "target_record_id": {"type": "string", "minLength": 1, "maxLength": 240},
     "target_record_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "training_source_record_id": {"type": "string", "minLength": 1, "maxLength": 240},

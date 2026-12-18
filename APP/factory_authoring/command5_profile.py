@@ -16,14 +16,19 @@ from typing import Any, Mapping
 
 from jsonschema import Draft202012Validator
 
-from app.core import Database, FoundryError, canonical_json, sha256_file, sha256_json
+from app.core import Database, FoundryError, canonical_json, resolve_stored_data_path, sha256_file, sha256_json, stored_data_path
 from app.runtime import helper_python_executable
-from non_sphere_authority.foundation_mechanics import has_acquired_foundation
-from non_sphere_authority.method_mechanics import has_acquired_method
+from non_aspect_authority.foundation_mechanics import has_acquired_foundation
+from non_aspect_authority.method_mechanics import has_acquired_method
 from character_sheet.service import CharacterSheetService
 from factory_authoring.service import FactoryAuthoringWorkspaceService
 from projector.service import ProjectionService
 from project_store.service import ProjectStore
+
+_FINAL_COMPILER_DIR = Path(__file__).resolve().parent / "final_compiler"
+_GM_VIEW_MODEL_SCHEMA_PATH = _FINAL_COMPILER_DIR / "schemas" / "gm_character_view_model.schema.json"
+_COMPILE_CHARACTER_V2_PATH = _FINAL_COMPILER_DIR / "compile_character_v2.py"
+_SEAL_CHARACTER_ZIP_PATH = _FINAL_COMPILER_DIR / "tools" / "seal_character_zip.py"
 
 BUILD_PROFILE_CONTRACT = "Tianxia_C2B3_Factory_Build_Profiles_R1.json"
 GM_MODEL_PROFILE_SCHEMA = "Tianxia_C2B3_GM_Character_Model_Profile_R1.schema.json"
@@ -60,7 +65,7 @@ _R1F_SEMANTIC_SCHEMA = "HF05ZVK-R1F.SemanticValidationReport.v1"
 _R1F_SIGNATURE_SCHEMA = "HF05ZVK-R1F.SignatureLoadout.v1"
 _R2K_EXPECTED_COUNT_KEYS = (
     "level_rows",
-    "spheres",
+    "aspects",
     "talents",
     "actions",
     "training_sources",
@@ -115,7 +120,7 @@ GM_SCREEN_TAB_CONTRACT = (
     ("leveling-ledger", "Leveling Ledger"),
     ("background-origin", "Background and Origin"),
     ("paths-subpaths", "Paths and Subpaths"),
-    ("spheres-talents", "Aspects and Talents"),
+    ("aspects-talents", "Aspects and Talents"),
     ("insights", "Insights"),
     ("actions", "Actions and Reactions"),
     ("forged-techniques", "Forged Techniques"),
@@ -231,7 +236,7 @@ def _write_json(path: Path, value: Any) -> None:
 def _load_module(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
-        raise FoundryError("PINNED_FACTORY_MODULE_UNAVAILABLE", f"Unable to load pinned Factory module: {path}")
+        raise FoundryError("COMPILE_CHARACTER_V2_UNAVAILABLE", f"Unable to load repository compile_character_v2 module: {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     spec.loader.exec_module(module)
@@ -257,8 +262,8 @@ class CharacterGMCommand5Profile:
 
     """Character/GM branch of the existing Command 5 lifecycle.
 
-    Legacy omission remains routed by ProjectionVerifier through the historical
-    pinned Command 5 path. This class only assembles and audits the explicit
+    Legacy omission remains routed by ProjectionVerifier through the legacy
+    Command 5 path. This class only assembles and audits the explicit
     CHARACTER_GM_MODEL profile; it never performs Command 6 or GM export.
     """
 
@@ -1740,7 +1745,7 @@ class CharacterGMCommand5Profile:
                 # ``artifact``/``artifact_sha256`` and the projector carries
                 # that object onto the master row.  The owner-sheet card maps
                 # the same locator to ``path``/``sha256`` with the canonical
-                # ``foundation:<id>`` anchor (non_sphere_authority.service), so
+                # ``foundation:<id>`` anchor (non_aspect_authority.service), so
                 # read both shapes and compare one identity.
                 path = source.get("path")
                 if path is None:
@@ -1913,8 +1918,8 @@ class CharacterGMCommand5Profile:
                 }
         paths_subpaths = deepcopy(snapshot.get("path_and_subpath") or {})
         insights = {
-            "cultivation_insight_record_ids": deepcopy((snapshot.get("spheres_and_talents") or {}).get("cultivation_insight_record_ids") or []),
-            "cultivation_insight_occurrences": deepcopy((snapshot.get("spheres_and_talents") or {}).get("cultivation_insight_occurrences") or []),
+            "cultivation_insight_record_ids": deepcopy((snapshot.get("aspects_and_talents") or {}).get("cultivation_insight_record_ids") or []),
+            "cultivation_insight_occurrences": deepcopy((snapshot.get("aspects_and_talents") or {}).get("cultivation_insight_occurrences") or []),
         }
         auth = snapshot.get("authority_and_artifact_identity") or {}
         metadata = {
@@ -1956,7 +1961,7 @@ class CharacterGMCommand5Profile:
             "paths_subpaths_insights": {**deepcopy(paths_subpaths), **deepcopy(insights)},
             "paths_subpaths": deepcopy(paths_subpaths),
             "insights": deepcopy(insights),
-            "spheres_talents":deepcopy(snapshot.get("spheres_and_talents")),
+            "aspects_talents":deepcopy(snapshot.get("aspects_and_talents")),
             "actions":actions,
             "recorded_arts":deepcopy(recorded_arts),
             "recorded_arts_none_state":deepcopy(recorded_none_state or {"state":"not_applicable","source_backed":True}),
@@ -1977,11 +1982,11 @@ class CharacterGMCommand5Profile:
              "capability_readiness":{"advancement":"ADVANCEMENT_READY","character_sheet":"CHARACTER_SHEET_READY","gm_tactical_authoring":"COMPLETE","character_gm_command4":CHARACTER_GM_COMMAND4_PASS,"gm_model_candidate":GM_CANDIDATE_READY,"gm_screen_consumer":"NOT_ATTEMPTED","combat":"NOT_ATTEMPTED","combat_execution":"NOT_ATTEMPTED","combat_runtime":"NOT_CLAIMED","combat_sheet":"NOT_CLAIMED","combat_ready_semantics":"NOT_CLAIMED","encounter":"NOT_ATTEMPTED","controller_selection":"NOT_ATTEMPTED","encounter_setup_required":True,"current_resource_requirements":{"current_qi_required":False,"current_martial_focus_required":False},"current_qi_required":False,"current_martial_focus_required":False,"opponent_team_completion_required":True,"battlefield_choice":"NOT_ATTEMPTED","battlefield_owner_choice_committed":False,"token_placement":"NOT_ATTEMPTED","token_placement_committed":False,"initiative":"NOT_ATTEMPTED","initiative_attempted":False},
             "provenance":{"character_sheet":deepcopy(snapshot.get("section_provenance")),"command4_profile_validation_sha256":sha256_json(command4),"workspace_manifest_sha256":workspace_status.get("manifest_sha256"),"selected_record_identity_index":deepcopy(snapshot.get("selected_record_identity_index"))},
         }
-        # The pinned vendor view schema (04_SCHEMAS/gm_character_view_model.schema.json) requires "composites"; composite
+        # The repo GM view model schema requires "composites"; composite
         # playbooks were removed 2026-10-13, so it is always an empty list.
         view = {
             "schema_version":"Tianxia_GM_Character_View_Model_v2","identity":deepcopy(gm_model["identity"]),"core_stats":deepcopy(gm_model["stats"]),
-            "leveling_ledger":deepcopy(gm_model["leveling_ledger"]),"background_origin":deepcopy(gm_model["background_origin"]),"spheres_talents":deepcopy(gm_model["spheres_talents"]),
+            "leveling_ledger":deepcopy(gm_model["leveling_ledger"]),"background_origin":deepcopy(gm_model["background_origin"]),"aspects_talents":deepcopy(gm_model["aspects_talents"]),
             "paths_subpaths":deepcopy(gm_model["paths_subpaths"]),"insights":deepcopy(gm_model["insights"]),
             "actions":deepcopy(actions),"composites":[],"forged_techniques":deepcopy(gm_model["forged_techniques"]),"forged_techniques_none_state":deepcopy(gm_model["forged_techniques_none_state"]),"preserved_forged_expressions":[],"emergency_technique_seeds":[],"martial_manuals":deepcopy(gm_model["recorded_arts"]),"recorded_arts_none_state":deepcopy(gm_model["recorded_arts_none_state"]),"immortal_arts":deepcopy(gm_model["immortal_arts"]),"immortal_arts_none_state":deepcopy(gm_model["immortal_arts_none_state"]),"spirit_companions":deepcopy(gm_model["spirit_companions"]),
             "foundation":deepcopy(gm_model["foundation"]),"method":deepcopy(gm_model["method"]),"dao_i_ching":deepcopy(gm_model["dao_i_ching"]),"equipment_resources_states":deepcopy(gm_model["equipment_resources_states"]),
@@ -1995,7 +2000,7 @@ class CharacterGMCommand5Profile:
             "leveling-ledger": gm_model["leveling_ledger"],
             "background-origin": gm_model["background_origin"],
             "paths-subpaths": gm_model["paths_subpaths"],
-            "spheres-talents": gm_model["spheres_talents"],
+            "aspects-talents": gm_model["aspects_talents"],
             "insights": gm_model["insights"],
             "actions": gm_model["actions"],
             "forged-techniques": gm_model["forged_techniques"],
@@ -2016,10 +2021,10 @@ class CharacterGMCommand5Profile:
 
     @staticmethod
     def _pinned_view_validation_payload(view: dict[str, Any], schema: dict[str, Any]) -> dict[str, Any]:
-        """Adapt the retired empty playbook slot for the immutable R1H schema.
+        """Adapt the retired empty playbook slot for the GM view schema.
 
-        Current exports deliberately omit composite playbooks. The bundled
-        legacy schema still requires their array, so validate a copy with an
+        Current exports deliberately omit composite playbooks. The repo
+        schema still requires their array, so validate a copy with an
         empty slot. Never create playbooks, mutate the export, or relax any
         other required field. An explicitly supplied value is still validated.
         """
@@ -2031,12 +2036,12 @@ class CharacterGMCommand5Profile:
     def _validate_models(self, gm_model: dict[str, Any], view: dict[str, Any], tabs: dict[str, Any]) -> dict[str, Any]:
         model_schema, model_schema_sha = self._model_schema()
         model_errors = sorted(error.message for error in Draft202012Validator(model_schema).iter_errors(gm_model))
-        pinned_schema_path = self.factory_root / "04_SCHEMAS" / "gm_character_view_model.schema.json"
-        pinned_schema = json.loads(pinned_schema_path.read_text(encoding="utf-8"))
-        view_errors = sorted(error.message for error in Draft202012Validator(pinned_schema).iter_errors(self._pinned_view_validation_payload(view, pinned_schema)))
+        schema_path = _GM_VIEW_MODEL_SCHEMA_PATH
+        view_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        view_errors = sorted(error.message for error in Draft202012Validator(view_schema).iter_errors(self._pinned_view_validation_payload(view, view_schema)))
         diagnostics: list[dict[str, Any]] = []
         for message in model_errors: diagnostics.append({"code":"GM_MODEL_PROFILE_SCHEMA_ERROR","message":message})
-        for message in view_errors: diagnostics.append({"code":"GM_VIEW_MODEL_PINNED_SCHEMA_ERROR","message":message})
+        for message in view_errors: diagnostics.append({"code":"GM_VIEW_MODEL_SCHEMA_ERROR","message":message})
         serialized = canonical_json({"gm_model":gm_model,"view":view,"tabs":tabs})
         for token in ("[object Object]","TBD","TODO","placeholder"):
             if token.casefold() in serialized.casefold(): diagnostics.append({"code":"GM_CANDIDATE_FORBIDDEN_PLACEHOLDER","token":token})
@@ -2050,7 +2055,7 @@ class CharacterGMCommand5Profile:
             diagnostics.append({"code":"GM_CANDIDATE_TAB_CONTRACT_INVALID","expected":expected_tabs,"actual":actual_tabs})
         if diagnostics:
             raise FoundryError("CHARACTER_GM_COMMAND5_AUDIT_FAILED", "The Character/GM model candidate failed schema or deep-audit validation.", details={"diagnostics":diagnostics})
-        return {"schema_version":"TianxiaFoundry.CharacterGMCommand5DeepAudit.v1","valid":True,"status":"PASS_CHARACTER_GM_COMMAND_5_AUDIT","gm_model_profile_schema_sha256":model_schema_sha,"pinned_view_model_schema_sha256":sha256_file(pinned_schema_path),"tab_count":len(tabs.get("rows") or []),"action_display_count":len(action_ids),"array_preservation":True,"placeholder_leakage":False,"false_combat_claim":False,"consumer_verification":"NOT_ATTEMPTED"}
+        return {"schema_version":"TianxiaFoundry.CharacterGMCommand5DeepAudit.v1","valid":True,"status":"PASS_CHARACTER_GM_COMMAND_5_AUDIT","gm_model_profile_schema_sha256":model_schema_sha,"view_model_schema_sha256":sha256_file(schema_path),"tab_count":len(tabs.get("rows") or []),"action_display_count":len(action_ids),"array_preservation":True,"placeholder_leakage":False,"false_combat_claim":False,"consumer_verification":"NOT_ATTEMPTED"}
 
     @staticmethod
     def _feature_coverage_projection(master: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -2187,10 +2192,10 @@ class CharacterGMCommand5Profile:
         levels = gm_model.get("leveling_ledger")
         if not isinstance(levels, list):
             levels = advancement.get("levels") if isinstance(advancement, Mapping) else []
-        spheres = master.get("spheres")
+        aspects = master.get("aspects")
         talents = master.get("talents")
-        if not isinstance(spheres, list):
-            spheres = []
+        if not isinstance(aspects, list):
+            aspects = []
         if not isinstance(talents, list):
             talents = []
         ers = display_ers if isinstance(display_ers, Mapping) else gm_model.get("equipment_resources_states")
@@ -2198,7 +2203,7 @@ class CharacterGMCommand5Profile:
         states = ers.get("states") if isinstance(ers, Mapping) else []
         return {
             "level_rows": count_list(levels),
-            "spheres": count_list(spheres),
+            "aspects": count_list(aspects),
             "talents": count_list(talents),
             "actions": count_list(action_surface.get("actions")),
             "training_sources": count_list(gm_model.get("training_sources")),
@@ -2320,7 +2325,7 @@ class CharacterGMCommand5Profile:
             "Tianxia_Owner_Character_Sheet_v1.json":snapshot,
             "Leveling_Ledger.json":{"schema_version":"TianxiaFoundry.CharacterGMLevelingLedger.v1","levels":deepcopy(gm_model["leveling_ledger"])},
             "Background_Origin_Ledger.json":{"schema_version":"TianxiaFoundry.CharacterGMBackgroundOrigin.v1","background_origin":deepcopy(gm_model["background_origin"])},
-            "Selected_Spheres.json":{"schema_version":"TianxiaFoundry.CharacterGMSelectedSpheres.v1","spheres":deepcopy((snapshot.get("selected_record_sections") or {}).get("spheres") or [])},
+            "Selected_Aspects.json":{"schema_version":"TianxiaFoundry.CharacterGMSelectedAspects.v1","aspects":deepcopy((snapshot.get("selected_record_sections") or {}).get("aspects") or [])},
             "Talent_Source_Ledger.json":{"schema_version":"TianxiaFoundry.CharacterGMTalentSources.v1","background_talents":deepcopy((snapshot.get("selected_record_sections") or {}).get("background_talent") or []),"learned_talents":deepcopy((snapshot.get("selected_record_sections") or {}).get("talents") or [])},
             "Complete_Action_Surface.json":deepcopy(action_surface),
             "Manual_Lineage_Record.json":{"schema_version":"TianxiaFoundry.CharacterGMTrainingSources.v1","training_sources":deepcopy(gm_model["training_sources"])},
@@ -2519,14 +2524,12 @@ class CharacterGMCommand5Profile:
             profile_contract_sha=profile_contract_sha,
             command4=command4,
         )
-        compiler = _load_module(self.factory_root / "05_COMPILER" / "compile_character.py", "tianxia_pinned_compile_character_c2b3")
+        compiler = _load_module(_COMPILE_CHARACTER_V2_PATH, "tianxia_compile_character_v2_command5")
         compiler.write_build(build, surfaces)
         candidate = output_root / "candidate.zip"
-        seal_tool = self.factory_root / "07_TOOLS" / "seal_character_zip.py"
-        # The copied Factory root can exceed the legacy Windows MAX_PATH limit.
-        # The sealer receives absolute inputs and does not require that long path
-        # as its process working directory, so launch it from the stable source
-        # root while retaining the exact pinned tool and build identities.
+        seal_tool = _SEAL_CHARACTER_ZIP_PATH
+        # The sealer receives absolute inputs, so launch it from the stable
+        # application root rather than a potentially long workspace path.
         completed = subprocess.run(
             [
                 str(helper_python_executable()),
@@ -2548,7 +2551,7 @@ class CharacterGMCommand5Profile:
         if completed.returncode != 0 or not candidate.is_file():
             raise FoundryError(
                 "CHARACTER_GM_COMMAND5_SEAL_FAILED",
-                "The pinned deterministic candidate sealer failed.",
+                "The deterministic candidate sealer failed.",
                 details={"exit_code": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr},
             )
         self._canonicalize_candidate_zip(candidate)
@@ -2601,7 +2604,15 @@ class CharacterGMCommand5Profile:
             "deep_audit_path": str(durable_build / "C2B3_Character_GM_Deep_Audit.json"),
             "build_manifest_path": str(durable_build / "PACKAGE_MANIFEST.json"),
         }
-        _write_json(candidate_root / "current.json", pointer)
+        stored_pointer = {
+            **pointer,
+            **{
+                key: stored_data_path(pointer[key], self.db.settings.data_dir)
+                for key in ("workspace", "build", "candidate_zip", "gm_model_path", "gm_view_model_path", "deep_audit_path", "build_manifest_path")
+                if key in pointer
+            },
+        }
+        _write_json(candidate_root / "current.json", stored_pointer)
         with self.db.transaction() as conn:
             projection_id = report["projection_id"]
             conn.execute(
@@ -2697,6 +2708,15 @@ class CharacterGMCommand5Profile:
         if not path.is_file():
             return {"project_id":project_id,"status":"NOT_ATTEMPTED","build_profile":None,"gm_export_available":False,"command6_status":"NOT_RUN"}
         payload = json.loads(path.read_text(encoding="utf-8"))
+        data_dir = self.db.settings.data_dir
+        payload = {
+            **payload,
+            **{
+                key: str(resolve_stored_data_path(payload[key], data_dir))
+                for key in ("workspace", "build", "candidate_zip", "gm_model_path", "gm_view_model_path", "deep_audit_path", "build_manifest_path")
+                if isinstance(payload.get(key), str) and payload[key]
+            },
+        }
         candidate = Path(str(payload.get("candidate_zip") or ""))
         model = Path(str(payload.get("gm_model_path") or ""))
         stale = not candidate.is_file() or sha256_file(candidate) != payload.get("candidate_sha256") or not model.is_file() or sha256_file(model) != payload.get("gm_model_sha256")

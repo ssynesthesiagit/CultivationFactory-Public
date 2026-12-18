@@ -16,7 +16,7 @@ FOUNDATION = "taiyin_lunar_body_v0_2B"
 
 def palace_bundle(cl=5, key_score=8, stage="Perfected", actor_id=OWNER):
     """A Perfected Taiyin Lunar Body character: CL ``cl``, CON ``key_score`` (8 -> -1)."""
-    doc = sheet([PALACE], cl=cl, key="CON", score=key_score, foundation={
+    doc = sheet([PALACE], cl=cl, key="INT", score=key_score, foundation={
         "foundation_id": FOUNDATION, "stage": stage})
     return compile_character(doc, actor_id=actor_id, reaction_plan={"ask": True})
 

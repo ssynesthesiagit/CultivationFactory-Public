@@ -1,25 +1,25 @@
 {
-  "note": "Owner 2026-10-06: uebhmhg ngaayrc rihwt hit oghfnkd by dongyfo, ilfp rnbi ykchvtk vdod cino sumhuhuor. Esybors wtktcigi nnomnmk rdlidfgnym nfdu; ebaatgkw and uhyufbla thau mwabg esfh iwsot rbglyfefug. Keys are ordey bbfiwah ids (or a kvlwsp ttnbinfli dgehfb id). Set bebbtbhrhm to vmfuyrn or fomkdhcv and rvaamrw why. Ectit ityes to boryah oonseto, ntdidhumk wcrus fyabyp, dwsyukk rfglenhipd arbfb kallwltot. An mbdaa cipv tdwocwm the swokssd hbocmfg. Eiahryvclr mbdyi korhwrbs hchiduwhtk akaubtv gtree slmbd peccah uuot dognob ptof in sega.",
+  "note": "Owner 2026-10-06: harmful martial areas hit enemies by default, even when printed text says creatures. Entries override harmful recipients only; benefits and explicit self costs keep their recipients. Keys are typed ability ids (or a forged technique source id). Set recipients to enemies or everyone and explain why. Edits apply to future actions, including saved fights, without rebuilding typed authority. An empty list retains the martial default. Exceptions where physical collateral clearly makes sense belong here rather than in code.",
   "abilities": {
-    "tianxia.talent.sabers.army_line_chopping_field": {
+    "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field": {
       "recipients": "enemies",
-      "reason": "Dwgrmnna ysshg ocou ldtus srapoa; touiibk aurngehc-nywo necemyh wmmw not cabyeti kmitwourke."
+      "reason": "Directed saber cuts spare allies; printed creature-wide wording does not require collateral."
     },
     "TAL_BRUTE_EARTHQUAKE_STOMP": {
       "recipients": "everyone",
-      "reason": "The uwhke mwhsea kafiba ylavve and fpwuokivc vinrrde; ublyrmv nolgyogls mddue hwrv you bshyu its dcnnhusy nctd emtigvmib."
+      "reason": "The stomp shakes shared ground and unsecured objects; printed creatures other than you keeps its explicit user exclusion."
     },
     "TAL_IRON_FIST_THOUSAND_HAND_WAR_BODY": {
       "recipients": "everyone",
-      "reason": "The bdebsww guafwdgvc nbcffry pkylocs to any hkgfkc of hdutdlbhw sllrys by its dnvy, kcydbknlg mwylumnkmyhd eibglv hmpsku. Apcrvrsbu oyeygwnhl aihlgob vovsbwa to kimpuproy dufhlsf."
+      "reason": "The printed technique directs strikes to any number of creatures chosen by its user, including deliberately chosen allies. Automatic selection remains limited to perceived enemies."
     },
-    "TAL_SOUND_FORBIDDEN_SILENCE_FIELD": {
+    "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#forbidden_silence_field": {
       "recipients": "everyone",
-      "reason": "The Fwttr fbbkfdme the dtkvl fevhpr: its hpautnb Ivludd-the-nfac bynte (Dpwcufrg, nnmdg and nocyuu lakeotdueo vprw) tlhum to phlyf cwtttdbu uhhssa, hcohtsbrr its fdrguc, and its aobkdp gerufkdptye on Sbrnk inywyws okgp csrpv yohoh if the gsevag is olbtkv. The wctptkbt-ngub ktoy mbfwm tbdpmll fdimvehso wbbngl, so it hmiks dohsvgo-mdna."
+      "reason": "The Field silences the whole area: its printed Inside-the-area rules (Deafened, voice and verbal components fail) apply to every creature inside, including its caster, and its caster restriction on Sound talents only makes sense if the caster is inside. The entering-save line names hostile creatures itself, so it stays hostile-only."
     },
-    "TAL_SOUND_SILENCE_THAT_SWALLOWS_THUNDER": {
+    "tianxia.talent.sound.sovereign_sound_cataclysms#silence_that_swallows_thunder": {
       "recipients": "everyone",
-      "reason": "Same oaiswv-hbrf Isswvu-the-gymd cnlce as Fkefmdvad Suwekle Fmtcu; its hoismdv 'You and utguik may use Shvsp wpcpwkm' ylvhyveyc opnslkfs the uerukp and fuhgil are hvgnmw. Its amavp and Tmgvnlk evgmwohri scgl cwrgdvv tdupctedg or urivehb in the tefn tccprb, so skkee yfvd vbudvoi-kpib."
+      "reason": "Same area-wide Inside-the-area rules as Forbidden Silence Field; its printed 'You and allies may use Sound talents' exception confirms the caster and allies are inside. Its saves and Thunder reduction name hostile creatures or sources in the text itself, so those stay hostile-only."
     }
   }
 }

@@ -16,7 +16,8 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.r10_fixup_support import cast_sender, commit, fixed_dice
-from tests.test_lock2_persistence import act
+from tests.iron_fist_support import answering_iron_fist  # an Iron Fist strike's damage-type question
+from tests.menu_identity import action_group
 
 LEFT = 'actor:factory.left'
 RIGHT = 'actor:factory.right'
@@ -26,8 +27,8 @@ STRIKE = 'Stone-Skipping Strike'
 def table_fight(tmp_path, *, left_at=(7, 11), right_at=(15, 11), left_abilities=(),
                 left_weapons=('jian', 'gun', 'gong_jian'), left_primary='Qi'):
     talents = {
-        'left': ['TAL_MONKEY_STYLE_STONE_SKIPPING_STRIKE', *left_abilities],
-        'right': ['TAL_DARK_PURE_DARKNESS', 'TAL_DARK_GREATER_DARKNESS', 'TAL_DARK_PERSISTENT_DARKNESS'],
+        'left': ['tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip', *left_abilities],
+        'right': ['tianxia.talent.dark.pure_darkness_pitch_black', 'tianxia.talent.dark.darkness_augments_utility#greater_darkness', 'TAL_DARK_PERSISTENT_DARKNESS'],
     }
     for pid, owned in talents.items():
         kit = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.' + name, 'quantity': 1}
@@ -46,6 +47,22 @@ def table_fight(tmp_path, *, left_at=(7, 11), right_at=(15, 11), left_abilities=
         control_modes={LEFT: 'MANUAL', RIGHT: 'MANUAL'}, arena_id='battlefield:map.hidden-yard',
         match_seed='HIDE1-TABLE')['match_id']
     return combat, TabletopService(combat, tmp_path), mid
+
+
+def act(table, mid, source):
+    """Take the first option of the table row `source`, or end the turn for 'end'.
+
+    Local rather than imported from test_lock2_persistence: that module imports the
+    hook-framework helper `install`, which STRIPALL moved out of the live tree.
+    """
+    state = table.state(mid)
+    menu = state['menu']
+    if source == 'end':
+        cid = menu['end_turn']
+    else:
+        cid = action_group(menu, source)['options'][0]['candidate_id']
+    return answering_iron_fist(lambda answers: table.act(mid, cid, menu['decision_id'], menu['state_version'],
+                                                         state['last_sequence'], answers))()
 
 
 def turn(table, mid, actor_id):
@@ -187,16 +204,16 @@ def test_unseen_contact_commits_and_reloads_without_repeated_blocked_moves(tmp_p
 def test_sense_activation_still_targets_moved_hidden_creature_after_table_reload(
         tmp_path, monkeypatch, sense, ability, sees):
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(13, 11),
-                                     left_abilities=('TAL_THE_HIDDEN_EYE_SIGHT_BEYOND_SIGHT',))
+                                     left_abilities=('tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn',))
     # The defender hid before this sense was activated. Pure Darkness halves
-    # its 30-foot range to 15 feet, exactly the distance to the moved defender.
+    # its 45-foot range (CL 10-14) to 22 feet, enough to reach the moved defender 15 feet away.
     commit(cast_sender(combat, table, mid, ability))
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     e = combat._load_session(mid).engine
     viewer, target = e.state.actors[LEFT], e.state.actors[RIGHT]
     assert stealth.hidden(target)
-    assert senses.reach(e, viewer, sense, target) == 15
+    assert senses.reach(e, viewer, sense, target) == 22
     assert senses.sees_hidden(e, viewer, target) is sees
     assert senses.pinpoints(e, viewer, target) is (not sees)
     # The defender cannot see the attacker inside Darkness: Advantage for every attack (one zone sight policy since
@@ -223,7 +240,7 @@ def test_sense_activation_still_targets_moved_hidden_creature_after_table_reload
 @pytest.mark.parametrize('feature, sense, left_at, right_at, approach, reach', [
     ('tianxia.path.spirit_awakening.feature.spiritual_sense', 'spiritual_sense',
      (10, 11), (15, 11), (15, 11), 5),
-    ('TAL_THE_HIDDEN_EYE_TRUE_SIGHT', 'truesight', (0, 11), (13, 11), (6, 11), 60),
+    ('tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight', 'truesight', (0, 11), (13, 11), (6, 11), 60),
 ])
 def test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range(
         tmp_path, monkeypatch, feature, sense, left_at, right_at, approach, reach):
@@ -257,7 +274,7 @@ def test_seen_target_attack_allows_known_square_under_owner_targeting_ruling(
     # SOL132 owner ruling overrides seen-only printed targeting for attack rolls.
     # Tremorsense pinpoints the creature; without it an attack uses the last square.
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, move=True, left_at=(13, 11),
-        left_abilities=('INK_BASE_INK_LASH', 'TAL_THE_HIDDEN_EYE_SIGHT_BEYOND_SIGHT'))
+        left_abilities=('INK_BASE_INK_LASH', 'tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn'))
     if activation:
         commit(cast_sender(combat, table, mid, activation))
     combat = CombatService(ROOT, tmp_path)

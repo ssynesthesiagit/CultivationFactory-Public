@@ -3,7 +3,6 @@
 Activation (economy, resources, readiness, available weapons) is deliberately a
 separate question. Pair and other ability-specific restrictions live in plug-ins.
 """
-from . import ext
 from .relations import relation, ALLY, ENEMY
 from .read_queries import pure
 
@@ -20,12 +19,6 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     def reject(code, reason):
         deny(action.source_definition_id, code, reason, stage=1)
         return False
-    for reply in ext.run_strict('target_eligibility', engine, actor, target, action):
-        if type(reply) is not bool:
-            raise ValueError('target_eligibility must return None or a boolean')
-        if not reply:
-            plugin_denial('target_unavailability', engine, actor, action, target)
-            return False
     from .targeting import reason as targeting_reason
     denial = targeting_reason(engine, actor, target, action)
     if denial:
@@ -68,7 +61,9 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
         from .speech import can_hear_from
         if not can_hear_from(engine, actor, target, action.source_definition_id):
             return reject('TARGET_HEARING', 'This action requires a target that can hear it.')
-    for reply in ext.run_strict('recipient_allowed', engine, actor, target, action):
+    from .typed_executor import recipients as absence_recipients
+    reply = absence_recipients(engine, actor, target, action)
+    if reply is not None:
         if type(reply) is not bool:
             raise ValueError('recipient_allowed must return None or a boolean')
         if not reply:

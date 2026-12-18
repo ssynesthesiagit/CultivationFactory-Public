@@ -260,7 +260,7 @@ def simulate(context, shortlist, candidates, budget):
                 elif enemy_id is not None:
                     break
                 turn_policy = policy if current == context.active_actor_id else reply_policy
-                projected = build_decision_context(engine, turn_policy, for_ai=True)
+                projected = build_decision_context(engine, turn_policy, for_ai=True, placement_previews=False)
                 choice = controller.choose_primary_action(projected)
                 engine.execute_intent(choice.intent)
                 if current == enemy_id and (engine.state.current_actor_id != enemy_id

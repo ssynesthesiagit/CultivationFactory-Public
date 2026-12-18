@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_json, utcnow
+from proficiency_bonus import proficiency_bonus
 from contracts.canonical import ZERO_HASH, canonical_event_hash, canonical_project_document, canonical_project_hash
 from contracts.registry import SchemaRegistry
 from project_store.service import ProjectStore
@@ -24,7 +25,7 @@ RECON_VERSION = "TianxiaFoundry.Stage2ReconciliationReport.v1"
 
 SELECTION_KINDS = {
     "background_acquisition": "background",
-    "background_sphere_acquisition": "sphere",
+    "background_aspect_acquisition": "aspect",
     "background_talent_acquisition": "talent",
     "origin_insight_acquisition": "cultivation_insight",
     "path_acquisition": "path",
@@ -32,7 +33,7 @@ SELECTION_KINDS = {
     "method_acquisition": "cultivation_method",
     "foundation_acquisition": "foundation",
     "foundation_expression": "foundation_expression",
-    "sphere_acquisition": "sphere",
+    "aspect_acquisition": "aspect",
     "talent_acquisition": "talent",
     "manual_acquisition": "recorded_art",
     "forged_technique_acquisition": "forged_technique",
@@ -42,10 +43,6 @@ SELECTION_KINDS = {
 
 def _ability_modifier(score: int) -> int:
     return (int(score) - 10) // 2
-
-
-def _pb(cl: int) -> int:
-    return min(6, 2 + (int(cl) - 1) // 4)
 
 
 def _copy_state(state: dict[str, Any]) -> dict[str, Any]:
@@ -63,21 +60,21 @@ def _initial_mechanical_state(project_id: str) -> dict[str, Any]:
         "hp_total": 0,
         "resources": {},
         "background": None,
-        "background_sphere": None,
+        "background_aspect": None,
         "background_talent": None,
         "origin_insight": None,
         "paths": [],
         "subpaths": [],
         "method": {"state": "none", "reason_code": "not_acquired", "reason": "No Method acquisition event exists."},
         "foundation": {"state": "none", "reason_code": "not_acquired", "reason": "No Foundation acquisition event exists."},
-        "known_spheres": [],
+        "known_aspects": [],
         "known_talents": [],
         "manuals": [],
         "forged_techniques": [],
         "equipment": [],
         "free_level_talents": {},
         "trained_choices": {},
-        "new_sphere_bonus": {},
+        "new_aspect_bonus": {},
         "event_ids": [],
         "record_event_ids": {},
     }
@@ -248,9 +245,9 @@ class Stage2AdvancementService:
             state["hp_total"] = outputs["hp_total"]
             state["resources"] = deepcopy(outputs["resources_after"])
         elif kind == "background_acquisition": state["background"] = rid
-        elif kind == "background_sphere_acquisition":
-            state["background_sphere"] = rid
-            if rid not in state["known_spheres"]: state["known_spheres"].append(rid)
+        elif kind == "background_aspect_acquisition":
+            state["background_aspect"] = rid
+            if rid not in state["known_aspects"]: state["known_aspects"].append(rid)
         elif kind == "background_talent_acquisition":
             state["background_talent"] = rid
             if rid not in state["known_talents"]: state["known_talents"].append(rid)
@@ -269,15 +266,15 @@ class Stage2AdvancementService:
         elif kind == "foundation_stage":
             base=state["foundation"] if isinstance(state["foundation"],dict) else {}
             state["foundation"]={**base,"stage":details["stage"],"status":"active","event_id":eid}
-        elif kind == "sphere_acquisition":
-            if rid not in state["known_spheres"]: state["known_spheres"].append(rid)
-            if event["legal_channel"] == "new-sphere-acquisition": state["new_sphere_bonus"].setdefault(str(adv["target_cl"]),{"sphere_event_id":eid,"talent_event_id":None})
+        elif kind == "aspect_acquisition":
+            if rid not in state["known_aspects"]: state["known_aspects"].append(rid)
+            if event["legal_channel"] == "new-aspect-acquisition": state["new_aspect_bonus"].setdefault(str(adv["target_cl"]),{"aspect_event_id":eid,"talent_event_id":None})
         elif kind == "talent_acquisition":
             if rid not in state["known_talents"]: state["known_talents"].append(rid)
             clkey=str(adv["target_cl"])
             if event["legal_channel"] == "free-level-talent": state["free_level_talents"].setdefault(clkey,[]).append(rid)
             if event["legal_channel"] == "trained-choice": state["trained_choices"].setdefault(clkey,[]).append(rid)
-            if event["legal_channel"] == "new-sphere-bonus-talent": state["new_sphere_bonus"].setdefault(clkey,{"sphere_event_id":None,"talent_event_id":None})["talent_event_id"]=eid
+            if event["legal_channel"] == "new-aspect-bonus-talent": state["new_aspect_bonus"].setdefault(clkey,{"aspect_event_id":None,"talent_event_id":None})["talent_event_id"]=eid
         elif kind == "manual_acquisition":
             if rid not in state["manuals"]: state["manuals"].append(rid)
         elif kind == "forged_technique_acquisition":
@@ -287,7 +284,7 @@ class Stage2AdvancementService:
         elif kind == "typed_none":
             target=details["target"]
             state[target]=deepcopy(adv["none_state"])
-        state["known_spheres"].sort(); state["known_talents"].sort(); state["manuals"].sort(); state["forged_techniques"].sort(); state["equipment"].sort()
+        state["known_aspects"].sort(); state["known_talents"].sort(); state["manuals"].sort(); state["forged_techniques"].sort(); state["equipment"].sort()
         return state
 
     def _level_row(self, state: dict[str, Any], cl: int, event_list: list[dict[str, Any]], cumulative_events: list[dict[str, Any]]) -> dict[str, Any]:
@@ -324,20 +321,20 @@ class Stage2AdvancementService:
                 "total": int(total),
             }
 
-        new_sphere_events = [e for e in by_kind.get("sphere_acquisition", []) if e["legal_channel"] == "new-sphere-acquisition"]
-        bonus_events = [e for e in by_kind.get("talent_acquisition", []) if e["legal_channel"] == "new-sphere-bonus-talent"]
-        if new_sphere_events or bonus_events:
-            new_sphere = {
+        new_aspect_events = [e for e in by_kind.get("aspect_acquisition", []) if e["legal_channel"] == "new-aspect-acquisition"]
+        bonus_events = [e for e in by_kind.get("talent_acquisition", []) if e["legal_channel"] == "new-aspect-bonus-talent"]
+        if new_aspect_events or bonus_events:
+            new_aspect = {
                 "state": "acquired",
-                "sphere_record_ids": [e["subject"]["record_id"] for e in new_sphere_events],
+                "aspect_record_ids": [e["subject"]["record_id"] for e in new_aspect_events],
                 "bonus_talent_record_ids": [e["subject"]["record_id"] for e in bonus_events],
-                "sphere_event_ids": [e["event_id"] for e in new_sphere_events],
+                "aspect_event_ids": [e["event_id"] for e in new_aspect_events],
                 "bonus_talent_event_ids": [e["event_id"] for e in bonus_events],
             }
         else:
-            new_sphere = {
+            new_aspect = {
                 "state": "none",
-                "reason_code": "no_new_sphere_acquisition_at_cl",
+                "reason_code": "no_new_aspect_acquisition_at_cl",
                 "reason": f"No new-Aspect acquisition event exists at CL {cl}.",
                 "source_backed": True,
             }
@@ -360,7 +357,7 @@ class Stage2AdvancementService:
             "ability_score_effects": ability_effects,
             "ability_scores_after_level": deepcopy(state["ability_scores"]),
             "background": deepcopy(state["background"] if state["background"] is not None else _none("not_acquired_by_cl", "No Background acquisition event exists at or before this CL.")),
-            "background_sphere": deepcopy(state["background_sphere"] if state["background_sphere"] is not None else _none("not_acquired_by_cl", "No Background Aspect acquisition event exists at or before this CL.")),
+            "background_aspect": deepcopy(state["background_aspect"] if state["background_aspect"] is not None else _none("not_acquired_by_cl", "No Background Aspect acquisition event exists at or before this CL.")),
             "background_talent": deepcopy(state["background_talent"] if state["background_talent"] is not None else _none("not_acquired_by_cl", "No Background Talent acquisition event exists at or before this CL.")),
             "origin_insight": deepcopy(state["origin_insight"] if state["origin_insight"] is not None else _none("not_acquired_by_cl", "No Origin Insight acquisition event exists at or before this CL.")),
             "path_acquisitions": path_acquisitions,
@@ -371,8 +368,8 @@ class Stage2AdvancementService:
             "foundation": deepcopy(state["foundation"]),
             "free_level_talents": {"capacity": free_capacity, "used": len(free_ids), "record_ids": free_ids},
             "trained_choices": {"capacity": trained_capacity, "used": len(trained_ids), "record_ids": trained_ids},
-            "new_sphere_acquisition": new_sphere,
-            "known_spheres_after_level": list(state["known_spheres"]),
+            "new_aspect_acquisition": new_aspect,
+            "known_aspects_after_level": list(state["known_aspects"]),
             "known_talents_after_level": list(state["known_talents"]),
             "manual_acquisitions": manual_acquisitions,
             "manuals_after_level": list(state["manuals"]),
@@ -420,7 +417,7 @@ class Stage2AdvancementService:
                 return composite(events, "stage2.ability-score-replay.v1", {"cl": row["cl"]})
             scalar_kinds = {
                 "background": ["background_acquisition"],
-                "background_sphere": ["background_sphere_acquisition"],
+                "background_aspect": ["background_aspect_acquisition"],
                 "background_talent": ["background_talent_acquisition"],
                 "origin_insight": ["origin_insight_acquisition"],
                 "method": ["method_activation", "method_acquisition"],
@@ -438,16 +435,16 @@ class Stage2AdvancementService:
                 "manual_acquisitions": "manual_acquisition",
                 "forged_technique_acquisitions": "forged_technique_acquisition",
                 "equipment_acquisitions": "equipment_acquisition",
-                "new_sphere_acquisition": "sphere_acquisition",
+                "new_aspect_acquisition": "aspect_acquisition",
             }
             if top in event_kind_fields:
                 events = current_by_kind.get(event_kind_fields[top], [])
-                if top == "new_sphere_acquisition":
-                    events = events + [e for e in current_by_kind.get("talent_acquisition", []) if e["legal_channel"] == "new-sphere-bonus-talent"]
+                if top == "new_aspect_acquisition":
+                    events = events + [e for e in current_by_kind.get("talent_acquisition", []) if e["legal_channel"] == "new-aspect-bonus-talent"]
                 return composite(events, f"stage2.ledger.{top}.v1", {"cl": row["cl"]})
             cumulative_fields = {
                 "paths_after_level": "paths",
-                "known_spheres_after_level": "known_spheres",
+                "known_aspects_after_level": "known_aspects",
                 "known_talents_after_level": "known_talents",
                 "manuals_after_level": "manuals",
                 "forged_techniques_after_level": "forged_techniques",
@@ -525,14 +522,14 @@ class Stage2AdvancementService:
         candidates: list[tuple[str, str]] = []
         scalar = {
             "/background": state.get("background"),
-            "/background_sphere": state.get("background_sphere"),
+            "/background_aspect": state.get("background_aspect"),
             "/background_talent": state.get("background_talent"),
             "/origin_insight": state.get("origin_insight"),
         }
         for pointer, record_id in scalar.items():
             if isinstance(record_id, str):
                 candidates.append((pointer, record_id))
-        for field in ("paths", "known_spheres", "known_talents", "manuals", "forged_techniques", "equipment"):
+        for field in ("paths", "known_aspects", "known_talents", "manuals", "forged_techniques", "equipment"):
             for index, record_id in enumerate(state.get(field, []) if isinstance(state.get(field), list) else []):
                 candidates.append((f"/{field}/{index}", record_id))
         if isinstance(state.get("subpaths"), list):
@@ -639,7 +636,7 @@ class Stage2AdvancementService:
                             if not isinstance(res_id,str) or not isinstance(amount,int): blockers.append(_block("RESOURCE_FORMULA_AUTHORITY_INCOMPLETE",pointer,"A Path resource rule is incomplete.",rule=rr)); continue
                             res_gains[res_id]=amount; res_after[res_id]=int(res_after.get(res_id,0))+amount
                         outputs={
-                            "pb":_pb(cl),
+                            "pb":proficiency_bonus(cl),
                             "hp_gain":gain,
                             "hp_total":state["hp_total"]+gain,
                             "hp_formula":{"rule_id":hp.get("rule_id"),"base":base,"ability":ability,"modifier":mod,"minimum":1},
@@ -683,17 +680,17 @@ class Stage2AdvancementService:
                 used=len(state["trained_choices"].get(str(cl),[])); cost=int(auth.get("trained_choice_cost",1))
                 if not isinstance(cap,int): blockers.append(_block("TRAINED_CHOICE_AUTHORITY_MISSING",pointer,"The active Path does not publish trained-choice capacity."))
                 elif used+cost>cap: blockers.append(_block("TRAINED_CHOICE_CAPACITY_EXCEEDED",pointer,"Trained-choice capacity is exceeded.",capacity=cap,used=used,cost=cost))
-            if channel == "new-sphere-bonus-talent":
-                bonus=state["new_sphere_bonus"].get(str(cl))
-                required_sphere=auth.get("sphere_id")
-                if not bonus or not bonus.get("sphere_event_id") or bonus.get("talent_event_id"):
-                    blockers.append(_block("ILLEGAL_NEW_SPHERE_BONUS",pointer,"A bonus talent requires one unmatched new-Aspect acquisition at the same CL."))
-                if required_sphere and required_sphere not in state["known_spheres"]:
-                    blockers.append(_block("NEW_SPHERE_BONUS_SPHERE_MISMATCH",pointer,"The bonus talent does not belong to the newly acquired Aspect.",required_sphere_id=required_sphere))
+            if channel == "new-aspect-bonus-talent":
+                bonus=state["new_aspect_bonus"].get(str(cl))
+                required_aspect=auth.get("aspect_id")
+                if not bonus or not bonus.get("aspect_event_id") or bonus.get("talent_event_id"):
+                    blockers.append(_block("ILLEGAL_NEW_ASPECT_BONUS",pointer,"A bonus talent requires one unmatched new-Aspect acquisition at the same CL."))
+                if required_aspect and required_aspect not in state["known_aspects"]:
+                    blockers.append(_block("NEW_ASPECT_BONUS_ASPECT_MISMATCH",pointer,"The bonus talent does not belong to the newly acquired Aspect.",required_aspect_id=required_aspect))
             outputs={"talent_id":rid,"channel":channel}
         elif kind == "manual_acquisition":
             fixed=auth.get("fixed_expression")
-            required_keys={"sphere_id","technique_name","reproduced_record_id","dc","timing","cost","range","target","resolution","effect","failure","duration","limits","counterplay"}
+            required_keys={"aspect_id","technique_name","reproduced_record_id","dc","timing","cost","range","target","resolution","effect","failure","duration","limits","counterplay"}
             if not isinstance(fixed,dict) or not required_keys.issubset(fixed): blockers.append(_block("MANUAL_FIXED_EXPRESSION_AUTHORITY_MISSING",pointer,"Recorded Art acquisition requires a complete published fixed-expression source.",required=sorted(required_keys)))
             outputs={"manual_id":rid,"fixed_expression":deepcopy(fixed)}
         elif kind == "forged_technique_acquisition":
@@ -764,9 +761,9 @@ class Stage2AdvancementService:
             compiled.append(event); generic_prefix.append(event); previous=event["event_hash"]; state=next_state
         # Required exact CL sequence and target.
         if state["current_cl"] != int(row["target_cl"]): blockers.append(_block("TARGET_CL_NOT_REACHED","/target_cl","The proposed event set does not deterministically reach the requested target CL.",target_cl=row["target_cl"],replayed_cl=state["current_cl"]))
-        # New-Sphere bonus pairs must close at each CL.
-        for clkey,pair in state["new_sphere_bonus"].items():
-            if pair.get("sphere_event_id") and not pair.get("talent_event_id"): blockers.append(_block("NEW_SPHERE_BONUS_MISSING",f"/level/{clkey}","A new-Aspect acquisition requires its causal bonus-talent event at the same CL."))
+        # New bonus pairs must close at each CL.
+        for clkey,pair in state["new_aspect_bonus"].items():
+            if pair.get("aspect_event_id") and not pair.get("talent_event_id"): blockers.append(_block("NEW_ASPECT_BONUS_MISSING",f"/level/{clkey}","A new-Aspect acquisition requires its causal bonus-talent event at the same CL."))
         report={"schema_version":BLOCKER_VERSION,"project_id":row["project_id"],"project_revision":project_row["revision"],"blocked":bool(blockers),"blockers":blockers}
         self.registry.validate(report)
         return {"valid":not blockers,"blocker_report":report,"compiled_events":compiled,"mechanical_state":state,"mechanical_state_hash":sha256_json(state),"validated_at":utcnow()}
@@ -1006,11 +1003,11 @@ class Stage2AdvancementService:
                 f"{resource_id}: +{data['gain']} → {data['total']}"
                 for resource_id, data in sorted(row["resource_changes"].items())
             ) or "None (typed empty collection)"
-            new_sphere = row["new_sphere_acquisition"]
-            if new_sphere.get("state") == "acquired":
-                new_sphere_text = f"{', '.join(new_sphere['sphere_record_ids'])} + bonus {', '.join(new_sphere['bonus_talent_record_ids'])}"
+            new_aspect = row["new_aspect_acquisition"]
+            if new_aspect.get("state") == "acquired":
+                new_aspect_text = f"{', '.join(new_aspect['aspect_record_ids'])} + bonus {', '.join(new_aspect['bonus_talent_record_ids'])}"
             else:
-                new_sphere_text = f"None — {new_sphere['reason_code']}"
+                new_aspect_text = f"None — {new_aspect['reason_code']}"
             lines += [
                 f"## CL {row['cl']}",
                 f"- PB: **+{row['pb']}**",
@@ -1018,7 +1015,7 @@ class Stage2AdvancementService:
                 f"- Resources: {resources}",
                 f"- Ability scores after level: `{canonical_json(row['ability_scores_after_level'])}`",
                 f"- Background: `{canonical_json(row['background'])}`",
-                f"- Background Aspect: `{canonical_json(row['background_sphere'])}`",
+                f"- Background Aspect: `{canonical_json(row['background_aspect'])}`",
                 f"- Background Talent: `{canonical_json(row['background_talent'])}`",
                 f"- Origin Insight: `{canonical_json(row['origin_insight'])}`",
                 f"- Paths after level: {', '.join(row['paths_after_level'])}",
@@ -1027,8 +1024,8 @@ class Stage2AdvancementService:
                 f"- Foundation: `{canonical_json(row['foundation'])}`",
                 f"- Free level talents: {row['free_level_talents']['used']}/{row['free_level_talents']['capacity']} — {', '.join(row['free_level_talents']['record_ids']) or 'None (typed empty collection)'}",
                 f"- Trained choices: {row['trained_choices']['used']}/{row['trained_choices']['capacity']} — {', '.join(row['trained_choices']['record_ids']) or 'None (typed empty collection)'}",
-                f"- New Aspect acquisition: {new_sphere_text}",
-                f"- Known Aspects after level: {', '.join(row['known_spheres_after_level'])}",
+                f"- New Aspect acquisition: {new_aspect_text}",
+                f"- Known Aspects after level: {', '.join(row['known_aspects_after_level'])}",
                 f"- Known talents after level: {', '.join(row['known_talents_after_level'])}",
                 f"- Manual acquisitions: {', '.join(row['manual_acquisitions']) or 'None (typed empty collection)'}",
                 f"- Forged Technique acquisitions: {', '.join(row['forged_technique_acquisitions']) or 'None (typed empty collection)'}",

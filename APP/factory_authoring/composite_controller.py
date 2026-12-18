@@ -21,7 +21,7 @@ from typing import Any, Mapping
 
 from jsonschema import Draft202012Validator, ValidationError
 
-from app.core import FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json
+from app.core import FoundryError, canonical_json, resolve_stored_data_path, sha256_bytes, sha256_file, sha256_json
 from factory_authoring.theme_contract import build_gm_themes_schema, validate_gm_themes
 
 
@@ -204,7 +204,7 @@ def _theme_source_projection(theme_records: Any) -> tuple[list[dict[str, Any]], 
             projection["section"] = deepcopy(section)
         for key in (
             "display_name", "one_line_description", "subsection", "acquisition_route",
-            "parent_sphere_id", "acquisition_cl",
+            "parent_aspect_id", "acquisition_cl",
         ):
             value = record.get(key)
             if value not in (None, "", [], {}):
@@ -645,7 +645,7 @@ def _read_candidate_pointer(workspace_service: Any, project_id: str) -> tuple[st
     candidate_path_value = pointer.get("candidate_zip")
     if not _is_hash(candidate_sha) or not isinstance(candidate_path_value, str) or not candidate_path_value:
         raise _error("COMPOSITE_CONTROLLER_CANDIDATE_POINTER_INVALID", "The current candidate pointer has no valid candidate hash/path.")
-    candidate_path = Path(candidate_path_value)
+    candidate_path = resolve_stored_data_path(candidate_path_value, Path(data_dir))
     if candidate_path.is_symlink() or not candidate_path.is_file():
         raise _error("COMPOSITE_CONTROLLER_CANDIDATE_NOT_READY", "The current Command 5 candidate is unavailable.")
     try:
@@ -658,7 +658,15 @@ def _read_candidate_pointer(workspace_service: Any, project_id: str) -> tuple[st
             "The current Command 5 candidate hash is stale.",
             details={"expected": candidate_sha, "actual": actual},
         )
-    return actual, pointer.get("projection_id"), dict(pointer)
+    resolved_pointer = {
+        **pointer,
+        **{
+            key: str(resolve_stored_data_path(pointer[key], Path(data_dir)))
+            for key in ("workspace", "workspace_path", "build", "candidate_zip", "gm_model_path", "gm_view_model_path", "deep_audit_path", "build_manifest_path")
+            if isinstance(pointer.get(key), str) and pointer[key]
+        },
+    }
+    return actual, pointer.get("projection_id"), resolved_pointer
 
 
 def _candidate_hash_from_manifest(manifest: Mapping[str, Any]) -> str | None:

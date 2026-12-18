@@ -8,7 +8,7 @@ from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_models import LocalControllerPolicy
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from factory_authoring.sphere_dao import character_dao, controller_policy
+from factory_authoring.aspect_dao import character_dao, controller_policy
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
 
 
@@ -101,12 +101,12 @@ def test_two_dao_combinations_choose_different_positions_in_same_situation(tmp_p
     actor.action_available = actor.bonus_action_available = False
     context = context_for(combat, session)
     picks = []
-    for spheres in ({"tianxia.sphere.air": 42, "tianxia.sphere.berserker": 12},
-                    {"tianxia.sphere.dark": 8, "tianxia.sphere.scoundrel": 5}):
-        dao = character_dao(spheres)
+    for aspects in ({"tianxia.aspect.air": 42, "tianxia.aspect.berserker": 12},
+                    {"tianxia.aspect.dark": 8, "tianxia.aspect.scoundrel": 5}):
+        dao = character_dao(aspects)
         policy = LocalControllerPolicy.model_validate(controller_policy(dao, OWNER))
         choice, candidate = selected(context.model_copy(update={"policy": policy}))
-        assert "Dao: " + dao["primary_sphere"] in choice.record.explanation
+        assert "Dao: " + dao["primary_aspect"] in choice.record.explanation
         picks.append((candidate.kind, candidate.destination))
     assert picks[0] != picks[1]
 
@@ -147,7 +147,7 @@ def test_repeated_self_buff_loses_to_followup_and_resource_budget_is_soft(tmp_pa
 
 def test_unusable_stowed_ranged_weapon_does_not_set_planned_range(tmp_path):
     from combat.ai_tactics import TurnPlan
-    from combat.ext.hand_occupancy import weapon_allowed
+    from combat.carry import weapon_allowed
     combat, _, session = fight(tmp_path, melee=True, extra_items=("tianxia.mortal.weapon.nu_gong",))
     engine = session.engine
     actor = engine.state.actors[OWNER]
@@ -157,7 +157,7 @@ def test_unusable_stowed_ranged_weapon_does_not_set_planned_range(tmp_path):
               if action.source_definition_id.endswith(".weapon.nu_gong") and not action.source_definition_id.endswith(".pickup")]
     assert ranged, "the fixture must grant the crossbow attack"
     # Stow the physical crossbow through the same actor-state mutation as Stow.
-    from combat.ext.equipment_hands import set_weapon_readiness
+    from combat.carry import set_weapon_readiness
     for weapon in ranged:
         set_weapon_readiness(engine, actor, weapon, False, source="test:stow", source_actor_id=OWNER)
     # Precondition: native legality cannot use the stowed crossbow this turn.
@@ -191,7 +191,8 @@ def test_action_and_bonus_strikes_sharing_resources_are_scored_jointly(tmp_path)
     combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at={"x": 10, "y": 5})
     context = context_for(combat, session)
     strike = next(c for c in context.legal_candidates if c.kind == "ACTION"
-                  and context.tactics["actions"].get(c.source_definition_id, {}).get("damage"))
+                  and context.tactics["actions"].get(c.source_definition_id, {}).get("damage")
+                  and len(context.tactics["actions"][c.source_definition_id].get("costs") or ()) == 1)
     info = context.tactics["actions"][strike.source_definition_id]
     (resource, cost), = info["costs"]
     owner = next(a for a in context.actors if a.entity_id == OWNER)
@@ -380,6 +381,35 @@ def test_disengage_counts_as_a_guard_and_yields_to_an_offered_strike(tmp_path):
     assert max(s.total for s in strikes) > guard.total, "an offered strike must outrank Disengage"
     choice, chosen = selected(context)
     assert chosen.source_definition_id != "system:combat.disengage"
+
+
+def test_dash_does_not_outrank_an_offered_strike(tmp_path):
+    """Dash spends the Action, so its policy priority must not beat the offered strike.
+
+    Dash is neither a guard nor a defence in its tactics info, so only the
+    not-a-strike strip in TurnPlan.score removes its character_policy
+    component; the receipt is rebuilt on the offered Dodge candidate with
+    Dash's own source id, as the rival-strike row above rebuilds its receipt.
+    """
+    from combat.ai_tactics import TurnPlan
+    combat, _, session = fight(tmp_path, melee=True, foe_at={"x": 4, "y": 6})
+    context = context_for(combat, session)
+    plan = TurnPlan(context)
+    assert plan.has_strike and not plan.allies
+    controller = LocalDeterministicController()
+    dodge = next(c for c in context.legal_candidates if c.source_definition_id == "system:combat.dodge")
+    dash = dodge.model_copy(update={"candidate_id": dodge.candidate_id + ":dash",
+                                    "source_definition_id": "system:combat.dash"})
+    legacy = controller._score_candidate(context, dash, dash.option_ids)
+    assert "character_policy" in {c.component for c in legacy.components}, (
+        "precondition: legacy scoring gives Dash a policy component to strip")
+    scored = plan.score(dash, legacy)
+    assert "character_policy" not in {c.component for c in scored.components}, (
+        "Dash must not outrank an offered strike")
+    strikes = [plan.score(c, controller._score_candidate(context, c, c.option_ids))
+               for c in context.legal_candidates if c.kind == "ACTION"
+               and plan.actions.get(c.source_definition_id, {}).get("damage") and c.target_ids]
+    assert strikes and max(s.total for s in strikes) > scored.total
 
 
 def test_non_tricky_profile_returns_the_legacy_scores_unchanged(tmp_path):

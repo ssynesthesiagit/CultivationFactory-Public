@@ -57,7 +57,7 @@ def _prompt() -> dict:
                 {"slot_id": "path_choice", "min_selections": 1, "max_selections": 3, "allow_none": False, "choices": [_choice(path_id) for path_id in paths]},
                 {"slot_id": "method_choice", "min_selections": 0, "max_selections": 1, "allow_none": True, "choices": list(methods.values())},
                 {"slot_id": "foundation_choice", "min_selections": 0, "max_selections": 1, "allow_none": True, "choices": list(foundations.values())},
-                {"slot_id": "sphere_priorities", "min_selections": 0, "max_selections": 1, "allow_none": True, "choices": [_choice("SPHERE-FIRE"), _choice("SPHERE-LOCKED")],},
+                {"slot_id": "aspect_priorities", "min_selections": 0, "max_selections": 1, "allow_none": True, "choices": [_choice("ASPECT-FIRE"), _choice("ASPECT-LOCKED")],},
             ],
             "path_method_authority": {
                 "all_path_ids": paths,
@@ -78,7 +78,7 @@ def _run(project: dict, envelope: dict) -> dict:
     }
 
 
-def _plan(*, paths: list[str] | None = None, method: str | None = "METHOD-ALL", foundation: str | None = None, sphere: list[str] | None = None) -> dict:
+def _plan(*, paths: list[str] | None = None, method: str | None = "METHOD-ALL", foundation: str | None = None, aspect: list[str] | None = None) -> dict:
     by_slot = {}
     if paths is not None:
         by_slot["path_choice"] = list(paths)
@@ -86,8 +86,8 @@ def _plan(*, paths: list[str] | None = None, method: str | None = "METHOD-ALL", 
         by_slot["method_choice"] = [method]
     if foundation is not None:
         by_slot["foundation_choice"] = [foundation]
-    if sphere is not None:
-        by_slot["sphere_priorities"] = list(sphere)
+    if aspect is not None:
+        by_slot["aspect_priorities"] = list(aspect)
     return {
         "schema": "TianxiaFoundry.CharacterCreationPlan.v2",
         "target_cl": 1,
@@ -127,7 +127,7 @@ def test_zero_owner_locks_offer_all_paths_and_ai_method_grants_are_authoritative
     assert envelope["owner_locks"]["zero_owner_path_locks_are_legal"] is True
     assert envelope["offered_choice_ids_by_slot"]["path_choice"] == list(CANONICAL_PATH_IDS)
     assert envelope["allowed_choice_ids_by_slot"]["path_choice"] == list(CANONICAL_PATH_IDS)
-    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", sphere=["SPHERE-FIRE"])
+    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", aspect=["ASPECT-FIRE"])
     final = validate_delegated_choice_plan(run, project, plan, response_sha256="RESPONSE-4")
     assert final is not None
     assert final["target_cl"] == 1
@@ -135,7 +135,7 @@ def test_zero_owner_locks_offer_all_paths_and_ai_method_grants_are_authoritative
     resolution = final["resolution"]
     assert resolution["actual_advancing_path_ids"] == list(CANONICAL_PATH_IDS)
     assert resolution["actual_advancing_path_ids"] == resolution["method_granted_path_ids"]
-    assert resolution["selected_choices_by_slot"]["sphere_priorities"] == ["SPHERE-FIRE"]
+    assert resolution["selected_choices_by_slot"]["aspect_priorities"] == ["ASPECT-FIRE"]
     assert all(row["provenance"] == "AI" for row in resolution["provenance"] if row["slot_id"] == "path_choice")
     assert resolution["descriptive_fields"] == {"name": "Delegated Fixture Name", "concept": None}
     assert final_plan_sha256(final) == final["final_plan_sha256"]
@@ -167,7 +167,7 @@ def test_server_derived_final_grant_lock_is_excluded_from_owner_lock_binding():
     assert envelope["owner_locks"]["lock_sha256"] != sha256_json(project["user_locks"])
 
     run = _run(project, envelope)
-    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", sphere=["SPHERE-FIRE"])
+    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", aspect=["ASPECT-FIRE"])
     validated = validate_delegated_choice_plan(
         run,
         project,
@@ -184,7 +184,7 @@ def test_genuine_owner_lock_change_still_invalidates_frozen_envelope():
         "value": "changed after request freeze",
         "source": "owner",
     })
-    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", sphere=["SPHERE-FIRE"])
+    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", aspect=["ASPECT-FIRE"])
     with pytest.raises(FoundryError) as exc:
         validate_delegated_choice_plan(
             run,
@@ -197,10 +197,10 @@ def test_genuine_owner_lock_change_still_invalidates_frozen_envelope():
 
 def test_provider_required_planning_slots_control_only_planning_owner_provenance():
     project, envelope, _run_unused = _authority()
-    assert "sphere_priorities" in envelope["unresolved_owner_decisions"]
-    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", sphere=None)
+    assert "aspect_priorities" in envelope["unresolved_owner_decisions"]
+    plan = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", aspect=None)
 
-    def unresolved_sphere(required_slots_marker):
+    def unresolved_aspect(required_slots_marker):
         case_envelope = deepcopy(envelope)
         final = validate_delegated_choice_plan(
             _run(project, case_envelope),
@@ -211,12 +211,12 @@ def test_provider_required_planning_slots_control_only_planning_owner_provenance
         )
         return [
             row for row in final["resolution"]["provenance"]
-            if row.get("slot_id") == "sphere_priorities" and row.get("status") == "unresolved"
+            if row.get("slot_id") == "aspect_priorities" and row.get("status") == "unresolved"
         ]
 
-    assert unresolved_sphere(None)  # Absent marker preserves legacy behavior.
-    assert unresolved_sphere(["sphere_priorities"])
-    assert unresolved_sphere([]) == []
+    assert unresolved_aspect(None)  # Absent marker preserves legacy behavior.
+    assert unresolved_aspect(["aspect_priorities"])
+    assert unresolved_aspect([]) == []
 
 
 def test_blank_delegated_name_and_concept_can_be_ai_proposed_for_owner_review():
@@ -270,10 +270,10 @@ def test_all_owner_path_lock_counts_are_explicit_and_final_no_path_is_rejected(c
 
 def test_method_granted_extras_are_disclosed_and_ai_can_select_unspecified_legal_choices():
     project, envelope, run = _authority([CANONICAL_PATH_IDS[0]])
-    final = validate_delegated_choice_plan(run, project, _plan(paths=[CANONICAL_PATH_IDS[0]], method="METHOD-ALL", sphere=["SPHERE-FIRE"]), response_sha256="RESPONSE-4")
+    final = validate_delegated_choice_plan(run, project, _plan(paths=[CANONICAL_PATH_IDS[0]], method="METHOD-ALL", aspect=["ASPECT-FIRE"]), response_sha256="RESPONSE-4")
     assert final["resolution"]["extra_method_granted_path_ids"] == list(CANONICAL_PATH_IDS[1:])
     assert {row["choice_id"] for row in final["resolution"]["provenance"] if row["provenance"] == "automatic"} == set(CANONICAL_PATH_IDS[1:])
-    assert any(row["choice_id"] == "SPHERE-FIRE" and row["provenance"] == "AI" for row in final["resolution"]["provenance"])
+    assert any(row["choice_id"] == "ASPECT-FIRE" and row["provenance"] == "AI" for row in final["resolution"]["provenance"])
     assert final["resolution"]["planner_prose_authority"] is False
 
 
@@ -282,12 +282,12 @@ def test_out_of_envelope_duplicate_count_conflict_and_method_incompatibility_fai
     _raises("CG1_DELEGATED_CHOICE_OUT_OF_ENVELOPE", _plan(paths=["PATH-NOT-OFFERED"], method="METHOD-ALL"), project, envelope)
     out_of_envelope_stage2 = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL")
     out_of_envelope_stage2["stage2_proposal"]["choices"] = [{
-        "kind": "ai_bootstrap_sphere_acquisition",
-        "record_id": "SPHERE-NOT-OFFERED",
+        "kind": "ai_bootstrap_aspect_acquisition",
+        "record_id": "ASPECT-NOT-OFFERED",
     }]
     _raises("CG1_DELEGATED_CHOICE_OUT_OF_ENVELOPE", out_of_envelope_stage2, project, envelope)
     _raises("CG1_DELEGATED_DUPLICATE_CHOICE", _plan(paths=[CANONICAL_PATH_IDS[0], CANONICAL_PATH_IDS[0]], method="METHOD-ALL"), project, envelope)
-    _raises("CG1_DELEGATED_CHOICE_COUNT_INVALID", _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", sphere=["SPHERE-FIRE", "SPHERE-LOCKED"]), project, envelope)
+    _raises("CG1_DELEGATED_CHOICE_COUNT_INVALID", _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", aspect=["ASPECT-FIRE", "ASPECT-LOCKED"]), project, envelope)
     too_many_methods = _plan(paths=list(CANONICAL_PATH_IDS), method=None)
     too_many_methods["delegated_choice_selections"]["by_slot"]["method_choice"] = ["METHOD-ALL", "METHOD-BODY"]
     _raises("CG1_DELEGATED_CHOICE_COUNT_INVALID", too_many_methods, project, envelope)
@@ -298,10 +298,10 @@ def test_method_foundation_prerequisite_and_conflicting_authority_fail_closed():
     project, envelope, run = _authority()
     _raises("CG1_METHOD_FOUNDATION_INCOMPATIBLE", _plan(paths=[CANONICAL_PATH_IDS[0]], method="METHOD-ALL", foundation="FOUNDATION-BODY"), project, envelope)
     prereq_envelope = deepcopy(envelope)
-    prereq_envelope["choices_by_slot"]["sphere_priorities"]["SPHERE-LOCKED"]["prerequisites"] = [{"operator": "requires", "target_id": "SPHERE-MISSING"}]
+    prereq_envelope["choices_by_slot"]["aspect_priorities"]["ASPECT-LOCKED"]["prerequisites"] = [{"operator": "requires", "target_id": "ASPECT-MISSING"}]
     prereq_envelope["envelope_sha256"] = __import__("app.core", fromlist=["sha256_json"]).sha256_json({k: v for k, v in prereq_envelope.items() if k != "envelope_sha256"})
     prereq_run = _run(project, prereq_envelope)
-    _raises("CG1_DELEGATED_PREREQUISITE_UNMET", _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", sphere=["SPHERE-LOCKED"]), project, prereq_envelope)
+    _raises("CG1_DELEGATED_PREREQUISITE_UNMET", _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL", aspect=["ASPECT-LOCKED"]), project, prereq_envelope)
     conflict = _plan(paths=list(CANONICAL_PATH_IDS), method="METHOD-ALL")
     conflict["stage2_proposal"]["catalog_priority_order"] = {"path_ids": [CANONICAL_PATH_IDS[0]]}
     _raises("CG1_DELEGATED_AUTHORITY_CONFLICT", conflict, project, envelope)
@@ -371,17 +371,17 @@ def _reconciliation_envelope(*slot_values: dict[str, list[str]]) -> dict:
 
 def test_background_route_consequence_is_not_reconciled_as_delegated_conflict():
     background_id = "tianxia.background.abandoned_orphan"
-    background_sphere_id = "tianxia.background_sphere.scoundrel"
-    route_sphere_id = "tianxia.sphere.scoundrel"
+    background_aspect_id = "tianxia.background_aspect.scoundrel"
+    route_aspect_id = "tianxia.aspect.scoundrel"
     envelope = _reconciliation_envelope(
         {"background_choice": [background_id]},
-        {"background_sphere_choice": [background_sphere_id]},
+        {"background_aspect_choice": [background_aspect_id]},
     )
     plan = {
         "canonical_selection_intent": {
             "selected_by_slot": {
                 "background_choice": [background_id],
-                "background_sphere_choice": [background_sphere_id],
+                "background_aspect_choice": [background_aspect_id],
             },
             "sources_by_slot": {},
             "planning_preferences_by_slot": {},
@@ -389,19 +389,19 @@ def test_background_route_consequence_is_not_reconciled_as_delegated_conflict():
         "stage2_proposal": {
             "choices": [
                 {"kind": "background_acquisition", "record_id": background_id},
-                {"kind": "background_sphere_acquisition", "record_id": background_sphere_id},
+                {"kind": "background_aspect_acquisition", "record_id": background_aspect_id},
                 # This is a server-derived route consequence, not a second
-                # delegated Background Sphere choice.
-                {"kind": "background_sphere_acquisition", "record_id": route_sphere_id},
+                # delegated Background Aspect choice.
+                {"kind": "background_aspect_acquisition", "record_id": route_aspect_id},
             ],
         },
     }
 
     resolved, _ = _resolved_slot_values(envelope, plan)
 
-    assert resolved["background_sphere_choice"] == [background_sphere_id]
+    assert resolved["background_aspect_choice"] == [background_aspect_id]
     ledger = catalog_stage2_selections(plan)
-    assert ledger["background_sphere_ids"] == [background_sphere_id, route_sphere_id]
+    assert ledger["background_aspect_ids"] == [background_aspect_id, route_aspect_id]
 
 
 @pytest.mark.parametrize("slot,acquisition,lifecycle,bucket", [
@@ -472,8 +472,8 @@ def test_non_route_stage2_mismatch_still_fails_closed():
 def test_historical_selection_intent_normalizes_explicit_acquisition_list():
     project, envelope, run = _authority([CANONICAL_PATH_IDS[0]])
     pair = {
-        "kind": "__free_sphere_talent_pair__",
-        "sphere_id": "SPHERE-FIRE",
+        "kind": "__free_aspect_talent_pair__",
+        "aspect_id": "ASPECT-FIRE",
         "record_id": "TALENT-FLAME",
     }
     plan = {
@@ -498,14 +498,60 @@ def test_historical_selection_intent_normalizes_explicit_acquisition_list():
     )
     document = intent.as_dict()
     assert document["acquisition_intent"] == {
-        "sphere_free_talent_pairs": [{
-            "sphere_id": "SPHERE-FIRE",
+        "aspect_free_talent_pairs": [{
+            "aspect_id": "ASPECT-FIRE",
             "talent_id": "TALENT-FLAME",
         }],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
-    assert "sphere_priorities" not in document["selected_by_slot"]
+    assert "aspect_priorities" not in document["selected_by_slot"]
+
+
+def test_historical_selection_intent_emits_empty_trained_choices_under_contract():
+    # MAINREDMUSE113: a historical plan with no creation-training rows must
+    # still carry the trained_choices array both contract validators require
+    # when the sealed envelope carries a creation_training_contract. Without
+    # the key the W5 production-endpoint run stops at
+    # CG1_CREATION_TRAINING_CHOICES_REQUIRED. Presence is the historical
+    # conversion's only contract check; shape validation lives in the
+    # preferred-response path and the validators.
+    project, envelope, run = _authority([CANONICAL_PATH_IDS[0]])
+    envelope = deepcopy(envelope)
+    envelope["creation_training_contract"] = {
+        "schema": "TianxiaFoundry.CreationTrainingContract.v1",
+    }
+    pair = {
+        "kind": "__free_aspect_talent_pair__",
+        "aspect_id": "ASPECT-FIRE",
+        "record_id": "TALENT-FLAME",
+    }
+    plan = {
+        "schema": "TianxiaFoundry.CharacterCreationPlan.v2",
+        "request_sha256": run["request"]["request_sha256"],
+        "selection_intent": {
+            "by_slot": {
+                "path_choice": [CANONICAL_PATH_IDS[0]],
+                "method_choice": ["METHOD-ALL"],
+            },
+        },
+        "acquisition_intent": [pair],
+        "owner_descriptive_fields": {"identity": {"name": "Intent Test"}, "concept": "Bounded"},
+        "bounded_choices": {"ability_scores": {"STR": 8, "DEX": 15, "CON": 12, "INT": 10, "WIS": 10, "CHA": 10}},
+    }
+    intent = normalize_selection_intent(
+        plan,
+        request_sha256=run["request"]["request_sha256"],
+        delegated_envelope=envelope,
+        project=project,
+        target_cl=1,
+    )
+    acquisition = intent.as_dict()["acquisition_intent"]
+    assert acquisition["trained_choices"] == []
+    assert acquisition["aspect_free_talent_pairs"] == [{
+        "aspect_id": "ASPECT-FIRE",
+        "talent_id": "TALENT-FLAME",
+    }]
 
 
 def test_stale_or_tampered_envelope_and_owner_lock_changes_are_rejected():

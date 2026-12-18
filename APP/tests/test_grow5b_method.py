@@ -5,10 +5,10 @@ import pytest
 
 from app.core import FoundryError
 from combat import table_advance as ta, table_levelup as lu, table_method as tm
-from non_sphere_authority.method_mechanics import compile_method_mechanics
+from non_aspect_authority.method_mechanics import compile_method_mechanics
 from stage2.formulas import evaluate_formula
 from tests.grow5_support import (
-    BODY, QI, PID, ROOT, TALENTS, SPHERE, baseline, install, service, choices, _reach, _add_payload,
+    BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, choices, _reach, _add_payload,
 )
 
 
@@ -76,7 +76,7 @@ def test_preview_commit_cold_reload_keeps_attainment_choices_and_consequences(tm
     assert after["identity"]["path_ids"] == before["identity"]["path_ids"]
     assert after["identity"]["paths"] == before["identity"]["paths"]
     assert after["path_and_subpath"] == before["path_and_subpath"]
-    assert after["spheres_and_talents"] == before["spheres_and_talents"]
+    assert after["aspects_and_talents"] == before["aspects_and_talents"]
     for key in ("foundation", "scars", "hidden_injuries", "deviations", "failure_gated_lessons"):
         assert after[key] == before[key]
     assert {r["record_id"]: r["state"] for r in after["known_methods"]} == {
@@ -107,7 +107,8 @@ def test_separate_path_pools_and_dormant_paths_remain_separate(tmp_path):
     qi = baseline(QI)["ability_scores_and_statistics"]["primary_resource"]["definitions"][0]
     sheet["ability_scores_and_statistics"]["primary_resource"]["definitions"].append(qi)
     sheet["identity"]["path_ids"].append(QI)
-    sheet["identity"]["paths"] += [{"path_id": QI, "effective_cl": 1},
+    # The held Qi Path records its key (03_paths_and_multipathing.md:7-9: Intelligence or Charisma).
+    sheet["identity"]["paths"] += [{"path_id": QI, "effective_cl": 1, "key_ability": "INT"},
                                   {"path_id": "tianxia.path.spirit_awakening", "effective_cl": 0}]
     install(tmp_path, sheet)
     s = service(tmp_path, BODY)
@@ -124,7 +125,7 @@ def test_separate_path_pools_and_dormant_paths_remain_separate(tmp_path):
 
 
 def test_historical_path_without_future_ap_route_is_not_an_incompatibility(tmp_path):
-    from non_sphere_authority.foundation_mechanics import verified_foundation_records
+    from non_aspect_authority.foundation_mechanics import verified_foundation_records
     # Sacred Body supports Body; switching to a Qi-only Method cannot erase
     # Body attainment or turn lack of future Body AP into a new incompatibility.
     fid = "ancient_desolate_sacred_body_v0_2C"
@@ -229,7 +230,8 @@ def test_future_access_uses_new_primary_even_with_stale_creation_authority(tmp_p
         s.level_up(PID, bad, primary_method_id="METHOD-002")
     # At CL2 no Subpath is due yet. Use the actual add template instead of
     # the CL3+ helper, which assumes a mandatory Subpath group exists.
-    good = {**choices(view, 0), "add_path_id": QI, "add_access": "primary_method", "add_source_id": "METHOD-003"}
+    good = {**choices(view, 0), "add_path_id": QI, "add_access": "primary_method", "add_source_id": "METHOD-003",
+            "add_key_ability": "INT"}
     good["feature_choices"].update({b["feature_id"]: b["options"][0]["id"]
                                     for b in view["level_up"]["add_templates"][QI]["feature_choices"]})
     s.level_up(PID, good, primary_method_id="METHOD-002")
@@ -270,7 +272,7 @@ def test_http_preview_commit_sheet_reload_and_undo(tmp_path, monkeypatch):
     start(tmp_path)
     app = create_app(Settings.from_env(ROOT, tmp_path))
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: deepcopy(TALENTS))
-    monkeypatch.setattr(TabletopService, "_sphere_names", lambda self: {SPHERE: "Water"})
+    monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {ASPECT: "Water"})
     monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
         "owner_character_sheet": method_sheet(), "display_owner_character_sheet": method_sheet(),
         "sections": {"abilities_statistics": {"data": method_sheet()["ability_scores_and_statistics"]}}})

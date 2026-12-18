@@ -12,17 +12,17 @@ from stage1.service import Stage1ClipboardService
 QI_PATH = "tianxia.path.qi_cultivation"
 CINDER_HEART = "tianxia.subpath.qi.cinder_heart_cultivator"
 ABANDONED_ORPHAN = "tianxia.background.abandoned_orphan"
-SCOUNDREL = "tianxia.background_sphere.scoundrel"
+SCOUNDREL = "tianxia.background_aspect.scoundrel"
 HIDDEN_TOOL_CACHE = "tianxia.background_talent.scoundrel.hidden_tool_cache"
 # The current Factory catalog publishes the canonical record ID directly.
 HIDDEN_TOOL_CACHE_STAGE2 = HIDDEN_TOOL_CACHE
 STREET_HARDENED = "tianxia.origin_insight.street_hardened"
-FIRE = "tianxia.sphere.fire"
+FIRE = "tianxia.aspect.fire"
 ADVANCEMENT_TALENTS = (
     "FIRE_TAL_FLAME_LASH",
     "FIRE_TAL_BURNING_WEAPON",
     "TAL_SCOUNDREL_CLEANED_OUT",
-    "TAL_SCOUNDREL_DOUBLE_DIP",
+    "tianxia.talent.scoundrel.double_dip_expend_focus",
     "TAL_SCOUNDREL_FANCY_FOOTWORK",
     "FIRE_TAL_FIREBALL_ART",
 )
@@ -36,7 +36,7 @@ SELECTIONS = {
     "background_choice": [ABANDONED_ORPHAN],
     "background_talent_choice": [HIDDEN_TOOL_CACHE],
     "origin_insight_choice": [STREET_HARDENED],
-    "sphere_priorities": [FIRE],
+    "aspect_priorities": [FIRE],
     # Only the current creator-selectable subset is locked as blueprint intent.
     # The remaining accepted Fire progression is resolved by Stage 2 authority.
     "advancement_skeleton": [ADVANCEMENT_TALENTS[0], ADVANCEMENT_TALENTS[1], ADVANCEMENT_TALENTS[5]],
@@ -76,13 +76,13 @@ def create_fresh_project(db: Database, *, project_id: str | None = None) -> dict
         creation_mode="detailed",
         ability_scores=deepcopy(STARTING_SCORES),
         selections=deepcopy(SELECTIONS),
-        canonical_sphere_ids=[FIRE],
-        sphere_free_talent_grants={FIRE: ADVANCEMENT_TALENTS[0]},
+        canonical_aspect_ids=[FIRE],
+        aspect_free_talent_grants={FIRE: ADVANCEMENT_TALENTS[0]},
         ordinary_talent_ids=[ADVANCEMENT_TALENTS[1], ADVANCEMENT_TALENTS[5]],
         background_route_ids={
             "background_route_record_id": "tianxia.background_talent.scoundrel.hidden_tool_cache",
             "background_talent_choice_id": HIDDEN_TOOL_CACHE,
-            "background_sphere_choice_id": SCOUNDREL,
+            "background_aspect_choice_id": SCOUNDREL,
             "origin_insight_choice_id": STREET_HARDENED,
         },
         generation_route="ai_bootstrap",
@@ -163,11 +163,11 @@ def stage2_choices() -> list[dict[str, Any]]:
     return [
         _choice("starting_state", 0, "tianxia.source.canon.authority.manifest.p2a.json", "source-document", {"ability_scores": deepcopy(STARTING_SCORES)}),
         _choice("background_acquisition", 1, ABANDONED_ORPHAN, "background-selection", {"ability": "DEX", "amount": 2}),
-        _choice("background_sphere_acquisition", 1, SCOUNDREL, "background-grant"),
+        _choice("background_aspect_acquisition", 1, SCOUNDREL, "background-grant"),
         _choice("background_talent_acquisition", 1, HIDDEN_TOOL_CACHE_STAGE2, "background-grant"),
         _choice("origin_insight_acquisition", 1, STREET_HARDENED, "origin-selection"),
-        _choice("path_acquisition", 1, QI_PATH, "path-selection"),
-        _choice("ai_bootstrap_sphere_acquisition", 1, FIRE, "ai-bootstrap-free-cl1-sphere"),
+        _choice("path_acquisition", 1, QI_PATH, "path-selection", {"key_ability": "INT"}),
+        _choice("ai_bootstrap_aspect_acquisition", 1, FIRE, "ai-bootstrap-free-cl1-aspect"),
         _choice("ai_bootstrap_talent_acquisition", 1, ADVANCEMENT_TALENTS[0], "ai-bootstrap-free-cl1-talent"),
         _choice("level_advance", 1, "tianxia.path.qi_cultivation.feature.cultivated_response", "level-advance"),
         _choice("level_talent_acquisition", 1, ADVANCEMENT_TALENTS[1], "level-choice"),

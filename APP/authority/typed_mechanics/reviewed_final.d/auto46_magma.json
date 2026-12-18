@@ -1,0 +1,120 @@
+{
+ "mechanics": {
+  "tianxia.talent.magma.volcano_sovereign_incarnation_sovereign_form": {
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "terrain_immunity",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "condition_data": {
+      "label": "Volcano-Sovereign Incarnation: ignore your Molten and Obsidian Terrain",
+      "rule": {
+       "terrain_immunity": {
+        "names": [
+         "molten terrain",
+         "obsidian terrain"
+        ],
+        "owner": "source",
+        "parts": [
+         "difficult",
+         "move_through",
+         "damage"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:99",
+     "origin": "model_v2"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "fire"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:99",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "cold",
+      "poison"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:99",
+     "origin": "model_v2"
+    },
+    {
+     "type": "mark",
+     "mark": "Volcano-Sovereign Incarnation",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "0cd2056fce66c2809a9c265182946b02af7518c1f8b5943b4a1a79a685c495ca"
+  }
+ }
+}

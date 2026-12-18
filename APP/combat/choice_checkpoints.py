@@ -1,11 +1,11 @@
 """Default-inert transport for opt-in choices, including choices costing no Reaction."""
 from __future__ import annotations
 
-from . import ext
+from .control_flow import ControllerPause
 from .gate4_models import ExtensionChoice
 
 
-class ChoicePause(ext.ControllerPause):
+class ChoicePause(ControllerPause):
     """A provider needs a player answer; unwind preview/transaction, never treat
     this control flow as malformed reaction data or commit a partial effect.
     Shared by service previews and generic reaction exception handlers.
@@ -35,12 +35,25 @@ def validate(decision, spec: ExtensionChoice):
 
 
 def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=None, *, spec_override=None):
-    """Return (handled, decision); no registered provider/spec leaves legacy transport intact."""
-    if spec_override is None and not ext.has("choice_options"):
-        return False, None
+    """Return (handled, decision); no answering provider/spec leaves legacy transport intact."""
     trigger = context or {}
-    specs = ([spec_override] if spec_override is not None else
-             ext.run_strict("choice_options", engine, intent, checkpoint, reactor_id, reaction_id, trigger))
+    if spec_override is not None:
+        specs = [spec_override]
+    else:
+        from .turn_uses import funding_options
+        from .life_state import _options as life_options
+        from .typed_executor import parent_options
+        from .needle import _options as needle_options
+        from .effect_kinds import options as paid_options
+        from .placement_menu import choice_options as placement_options
+        from .save_adjustments import bell_choices
+        from .alternative_payments import options as spend_options
+        from .targeting import willing_options
+        args = (engine, intent, checkpoint, reactor_id, reaction_id, trigger)
+        specs = [spec for spec in (
+            funding_options(*args), life_options(*args), parent_options(*args), needle_options(*args),
+            paid_options(*args), placement_options(*args), bell_choices(*args), spend_options(*args),
+            typed_options(*args), willing_options(*args)) if spec is not None]
     if not specs:
         return False, None
     if len(specs) != 1:
@@ -87,3 +100,40 @@ def roll_modes(base, results):
     modes = {base} - {"NORMAL", None}
     modes.update(r.get("mode") for r in results if isinstance(r, dict) and r.get("mode") in {"ADVANTAGE", "DISADVANTAGE"})
     return next(iter(modes)) if len(modes) == 1 else "NORMAL"
+
+
+# ---- folded from combat/ext/effect_choices.py (ENGINEIN4B): zone-trigger choice owners. ----
+from typing import Any
+
+
+
+def zone_choice_owners(engine: Any) -> tuple[str, ...]:
+    """Potential owners of explicit, persisted zone-trigger choices.
+
+    No ability IDs or prose inference. The service filters this result by each
+    actor's recorded control mode before probing an AI action for player input.
+    """
+    owners = set()
+    for zone in engine.state.zones.values():
+        if not zone.active:
+            continue
+        for trigger in (zone.trigger_profile or {}).get("triggers") or []:
+            if not isinstance(trigger, dict):
+                continue
+            owner = trigger.get("choice_owner")
+            if owner == "source" and zone.owner_id in engine.state.actors:
+                owners.add(zone.owner_id)
+            elif owner == "recipient":
+                owners.update(engine.state.actors)
+    return tuple(sorted(owners))
+
+
+# ---- folded from combat/ext/typed_choice.py ----
+CHOICE = "choice:typed."
+
+
+def typed_options(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str,
+                  context: dict[str, Any]) -> dict[str, Any] | None:
+    """Every typed reaction choice (id "choice:typed.*"), through the shared Needle transport's own spec."""
+    from .needle import option_spec
+    return option_spec(choice_id, context, CHOICE)

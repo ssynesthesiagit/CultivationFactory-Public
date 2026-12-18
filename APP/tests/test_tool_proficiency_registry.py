@@ -16,8 +16,8 @@ import shutil
 from pathlib import Path
 
 from app.core import sha256_json
-from bible_sections import STORE_PATH, anchored_section
-from catalog.service import BACKGROUND_PACK_ID, BACKGROUND_PACK_VERSION, CatalogService, CoreCatalogImporter, _markdown_heading_sections
+from bible_sections import STORE_PATH, anchored_section, section_store
+from catalog.service import BACKGROUND_PACK_ID, CatalogService, CoreCatalogImporter
 from character_creation.starting_proficiency_authority import (
     TOOL_REGISTRY_PATH,
     _origin_entry,
@@ -28,8 +28,8 @@ from character_creation.starting_proficiency_authority import (
 )
 from projector.v3_bridge import _project_starting_proficiency_skills
 
-AUTHORITY_ROOT = Path(__file__).parents[1] / "non_sphere_authority" / "authority"
-BACKGROUND_SOURCE = AUTHORITY_ROOT / "Tianxia_PHB_Backgrounds_v2_BOOK_CLEAN_ORIGIN_RECONCILED_v0_6.md"
+AUTHORITY_ROOT = Path(__file__).parents[1] / "non_aspect_authority" / "authority"
+BACKGROUND_SOURCE = AUTHORITY_ROOT.parents[1] / "authority/bible/01_cultivators_handbook/13_backgrounds.md"
 PATH_ID = "tianxia.path.qi_cultivation"
 ORPHAN = "tianxia.background.abandoned_orphan"
 HERMIT = "tianxia.background.forest_hermit"
@@ -51,7 +51,7 @@ def _origin_row(origin_id: str, name: str, text: str) -> dict:
         "name": name,
         "summary": text,
         "source_evidence": [{
-            "source_path": "09_RULES/Source_Text/Tianxia_PHB_Origin_Insights_v0_4_READABILITY_SELF_CONTAINED.md",
+            "source_path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",
             "source_hash": "b" * 64,
             "source_anchor": f"heading:{origin_id.rsplit('.', 1)[-1]}",
         }],
@@ -82,13 +82,13 @@ def _build(background_id: str, origin_id: str, origin_name: str, origin_text: st
         },
         campaign_language_source_text=source_text,
         campaign_language_source={
-            "path": "09_RULES/Source_Text/Tianxia_PHB_Backgrounds_v2_BOOK_CLEAN_ORIGIN_RECONCILED_v0_6.md",
+            "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
             "source_hash": hashlib.sha256(source_text.encode()).hexdigest(),
         },
     )
 
 
-def _validate(contract: dict, background_id: str, origin_id: str, origin_value: str, language: str | None = "Classical") -> dict:
+def _validate(contract: dict, background_id: str, origin_id: str, origin_value: str, language: str | None = None) -> dict:
     bounded = {
         "path_skill_choices_by_path_id": {PATH_ID: ["Arcana", "Medicine"]},
         "origin_skill_choices_by_origin_id": {origin_id: [origin_value]},
@@ -121,71 +121,17 @@ def test_registry_is_sealed_and_every_binding_is_printed_in_the_bundled_sources(
         "smith's tools", "tinker's tools", "weaver's tools", "woodcarver's tools",
     }
     pinned_citations = 0
-    sections_by_path: dict[str, dict[str, str]] = {}
     for row in tools:
         assert row["printed_in"], row["tool_id"]
         for evidence in row["printed_in"]:
-            if evidence["source_path"].startswith("authority/bible/"):
-                section = anchored_section(evidence["source_path"], evidence["source_anchor"], STORE_PATH)
-                assert section and section["source_file_sha256"] == evidence["source_hash"]
-                assert _tool_key(row["display_name"]) in _tool_key(section["text"]), (row["tool_id"], evidence)
-                pinned_citations += 1
-                continue
-            assert evidence["source_path"] == f"09_RULES/Source_Text/{BACKGROUND_SOURCE.name}"
-            path = BACKGROUND_SOURCE
-            assert hashlib.sha256(path.read_bytes()).hexdigest() == evidence["source_hash"], (row["tool_id"], evidence)
-            sections = sections_by_path.setdefault(
-                evidence["source_path"], _markdown_heading_sections(path.read_text(encoding="utf-8"))
-            )
-            assert _tool_key(row["display_name"]) in _tool_key(sections[evidence["source_anchor"]]), (row["tool_id"], evidence)
+            assert evidence["source_path"].startswith("authority/bible/"), (row["tool_id"], evidence)
+            section = anchored_section(evidence["source_path"], evidence["source_anchor"], STORE_PATH)
+            assert section and section["source_file_sha256"] == evidence["source_hash"]
+            assert _tool_key(row["display_name"]) in _tool_key(section["text"]), (row["tool_id"], evidence)
+            pinned_citations += 1
 
-    assert pinned_citations == 59
+    assert pinned_citations == 66
     assert sum(len(row["printed_in"]) for row in tools) == 66
-
-
-def test_catalog_installs_one_tool_proficiency_record_per_registry_tool(tmp_path, fresh_db) -> None:
-    root = tmp_path / "factory"
-    books = root / "09_RULES/Source_Text"
-    books.mkdir(parents=True)
-    (root / "FACTORY_MANIFEST.json").write_text("{}")
-    shutil.copyfile(BACKGROUND_SOURCE, books / BACKGROUND_SOURCE.name)
-    # The held Background parser joins its Origin options by numbered heading.
-    # Their public names suffice to exercise the normal supplement install.
-    origins = json.loads((AUTHORITY_ROOT.parents[1] / "combat/rules/origin_insight_sources.json").read_bytes())
-    origin_file = books / "Tianxia_PHB_Origin_Insights_v0_4_READABILITY_SELF_CONTAINED.md"
-    origin_file.write_text("\n".join(
-        f"## {number}. {row['name']}\n**Benefit.** A synthetic benefit."
-        for number, row in enumerate(origins.values(), 1)
-    ), encoding="utf-8")
-    importer = CoreCatalogImporter(root)
-    CatalogService(fresh_db)._rebuild_background_supplement(importer, root, importer._background_records({}))
-    registry = tool_proficiency_registry()
-    with fresh_db.connection() as conn:
-        rows = [
-            dict(row) for row in conn.execute(
-                "SELECT record_id, display_name, source_path, source_hash, source_anchor, data_json "
-                "FROM catalog_records WHERE content_type='tool_proficiency' AND pack_id=? AND pack_version=?",
-                (BACKGROUND_PACK_ID, BACKGROUND_PACK_VERSION),
-            )
-        ]
-    by_id = {row["record_id"]: row for row in rows}
-    assert set(by_id) == {row["tool_id"] for row in registry["tools"]}
-    for tool in registry["tools"]:
-        record = by_id[tool["tool_id"]]
-        first = tool["printed_in"][0]
-        assert record["display_name"] == tool["display_name"]
-        assert (record["source_path"], record["source_hash"], record["source_anchor"]) == (
-            first["source_path"], first["source_hash"], first["source_anchor"],
-        )
-        raw = json.loads(record["data_json"])["compatibility"]["factory"]["raw_projection"]["raw_record"]
-        assert raw["registry_id"] == registry["registry_id"]
-        # Registry-wide identity stays out of the record so trade and
-        # language additions never rebind unchanged tool records.
-        assert "registry_sha256" not in raw
-        assert raw["artisan"] is tool["artisan"]
-    assert by_id["tianxia.tool_proficiency.thieves_tools"]["source_anchor"] == "line:14"
-    assert by_id["tianxia.tool_proficiency.forgery_kit"]["source_anchor"] == "line:86"
-    assert by_id["tianxia.tool_proficiency.jeweler_s_tools"]["source_anchor"] == "line:203"
 
 
 def test_tool_bearing_origin_entry_carries_option_typing_and_the_registry_binding() -> None:
@@ -363,18 +309,13 @@ def test_trade_and_language_picks_become_typed_proficiencies() -> None:
     result = _validate(contract, ORPHAN, FAMILY_NAME, "regional ritual language")
     assert result["blockers"] == []
     assert result["normalized_mechanics"]["origin"]["selected_language"] == "regional ritual language"
-    assert result["normalized_mechanics"]["proficiencies"]["languages"] == ["Classical", "regional ritual language"]
+    assert result["normalized_mechanics"]["proficiencies"]["languages"] == ["regional ritual language"]
     projected = _project_starting_proficiency_skills(
         result["normalized_mechanics"], path_ids=[PATH_ID], background_id=ORPHAN, origin_id=FAMILY_NAME,
         final_mods={"STR": 0, "DEX": 2, "CON": 1, "INT": 4, "WIS": 3, "CHA": 5}, final_pb=2,
     )
     assert projected["origin_language"] == "regional ritual language"
-    assert projected["language_proficiencies"] == ["Classical", "regional ritual language"]
-    # A language the Background already granted becomes expertise, as printed.
-    duplicate = _validate(contract, ORPHAN, FAMILY_NAME, "ancestral liturgical language", language="ancestral liturgical language")
-    assert duplicate["blockers"] == []
-    assert duplicate["normalized_mechanics"]["origin"]["result"] == "expertise"
-    assert duplicate["normalized_mechanics"]["proficiencies"]["language_expertise"] == ["ancestral liturgical language"]
+    assert projected["language_proficiencies"] == ["regional ritual language"]
 
 
 def test_projector_projects_a_tool_pick_as_a_tool_not_a_skill() -> None:
@@ -415,3 +356,16 @@ def test_validated_background_duplicate_tool_projects_through_the_projector() ->
     assert result["origin_result"] == "expertise"
     assert result["tool_proficiencies"] == ["the herbalism kit"]
     assert result["tool_expertise"] == ["herbalism kit"]
+
+
+def test_c1a_pack_sources_are_pinned_bible_sections() -> None:
+    # Moved here (PRIVZIP2BRB1) when main deleted test_v3_projection_authority_pins.py.
+    app = Path(__file__).parents[1]
+    pack = json.loads((app / "catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json").read_text(encoding="utf-8"))
+    store = section_store(STORE_PATH)
+    for record_id, entry in pack["records"].items():
+        source = entry["source"]
+        assert source["path"].startswith("authority/bible/"), (record_id, source["path"])
+        start = source["anchor"].removeprefix("line:")
+        row = store[source["path"]][start]
+        assert row["source_file_sha256"] == source["source_hash"], record_id

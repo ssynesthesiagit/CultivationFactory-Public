@@ -174,7 +174,7 @@ class QuickBuildQueue:
             created = self._create_project(
                 working_name="", concept=item.get("concept") or "", source_reference=None, target_cl=batch["target_cl"],
                 power_band=batch["power_band"], creation_mode="quick", generation_route="ai_bootstrap",
-                ability_scores={}, selections={}, sphere_priority_ids=[], talent_priority_ids=[],
+                ability_scores={}, selections={}, aspect_priority_ids=[], talent_priority_ids=[],
                 method_planning_mode="AUTO", method_preference_id=None, method_route_choice=None, method_learning_note=None,
                 autogen_seed=item.get("seed"),
             )

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 from combat.gate2_grid import SquareGrid
 from combat.gate2_runtime_models import Position
-from combat.ext import subject_repositioning as sr
+from combat import granted_movement as sr
 
 
 def _engine(terrain_regions):

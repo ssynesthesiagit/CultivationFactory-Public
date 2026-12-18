@@ -1,4 +1,4 @@
-"""The Iron Fist sphere (owner 2026-09-28, "automate every aspect"): the Iron Fist Die, talents that change the Unarmed
+"""The Iron Fist aspect (owner 2026-09-28, "automate every aspect"): the Iron Fist Die, talents that change the Unarmed
 Strike, Openings and Open the Gate; and a Meld that grants its own action (Step Through Darkness)."""
 
 from pathlib import Path
@@ -12,11 +12,11 @@ from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.fist"
-IRON_FIST = ["TAL_IRON_FIST_IRON_FIST_TRAINING", "TAL_IRON_FIST_BREAKING_KNUCKLE"]
+IRON_FIST = ["TAL_IRON_FIST_IRON_FIST_TRAINING", "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike"]
 
 
-def _bundle(talents, sphere="tianxia.sphere.iron_fist"):
-    return compile_character({**SHEET, "equipment": [], "spheres_and_talents": {"sphere_record_ids": [sphere], "learned_talent_record_ids": talents}},
+def _bundle(talents, aspect="tianxia.aspect.iron_fist"):
+    return compile_character({**SHEET, "equipment": [], "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": talents}},
                              actor_id=ME)
 
 
@@ -60,7 +60,7 @@ def test_a_damaging_unarmed_strike_opens_the_target_and_opens_the_gate_once_a_tu
 
 
 def test_step_through_darkness_is_a_bonus_action_teleport_from_darkness_into_darkness():
-    bundle = _bundle(["DARK_BASE_DARKNESS", "TAL_DARK_STEP_THROUGH_DARKNESS"], sphere="tianxia.sphere.dark")
+    bundle = _bundle(["DARK_BASE_DARKNESS", "TAL_DARK_STEP_THROUGH_DARKNESS"], aspect="tianxia.aspect.dark")
     step = next(row for row in bundle["action_catalog"] if row["display_name"] == "Step Through Darkness")
     assert step["economy"] == "BONUS_ACTION" and step["parameters"]["typed"]["teleport_where"] == "darkness"
     engine = _engine(bundle, foe_at=(14, 6))

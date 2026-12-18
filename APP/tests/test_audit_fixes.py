@@ -1,4 +1,4 @@
-"""Fixes for Astra's audit of the 2026-09-26 combat work (owner: "I'll have astra do an audit of the whole thing").
+"""Fixes for Astra's audit of the 2026-09-26 combat work.
 
 1. The compiler read reactions with the phrase classifier alone, while the reaction report
    (reaction_triggers.distribution) counts the normalized-trigger rewrites and "you or an ally": 10 reactions
@@ -21,7 +21,7 @@ from factory_authoring.typed_structure import removals_as_removals
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR = "actor:factory.audit_fixes"
 SHEET = {
-    "identity": {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
+    "identity": {"key_ability": "INT", "proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation"},
     "ability_scores_and_statistics": {
         "abilities": [{"ability": a, "score": 14, "modifier": 2} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
         "primary_resource": {"name": "Qi", "maximum": 20}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
@@ -31,21 +31,48 @@ SHEET = {
 
 
 def _sheet(ids):
-    return {**SHEET, "spheres_and_talents": {"learned_talent_record_ids": list(ids)}}
+    return {**SHEET, "aspects_and_talents": {"learned_talent_record_ids": list(ids)}}
 
 
 def test_the_compiler_reads_reactions_as_the_report_counts_them():
     authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
     qi_mirror = "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror"  # runnable only through the rewrites
-    bell = "TAL_METAL_BELL_METAL_COUNTER"  # "you or an ally"
+    bell = "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter"  # "you or an ally"
     bundle = compile_character(_sheet([qi_mirror, bell]), actor_id=ACTOR, typed_authority=authority)
     rows = {row["feature_id"]: row for row in bundle["typed_reactions"]}
     assert qi_mirror in rows and rows[qi_mirror]["kind"] == "attacked"
     assert rows[bell]["kind"] == "ally_hit" and rows[bell]["includes_self"]
 
 
+def test_qi_mirror_carries_its_triggering_ac_into_every_response():
+    """ENGPUSH339: Qi Mirror prints +2 AC against the triggering attack, then a chosen Reflection
+    response. The reaction compiler presets and retains one option's effects, so the shared AC bonus
+    must ride inside every option (the Haft Guard shape) typed duration="triggering_attack" (the
+    attack-only form), or the feature pays 2 Qi and a Reaction for no defense. Slip's step prints no
+    Opportunity Attacks, carried by the general no_opportunity_attacks movement flag."""
+    authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
+    qi_mirror = "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror"
+    bundle = compile_character(_sheet([qi_mirror]), actor_id=ACTOR, typed_authority=authority)
+    rows = [row for row in bundle["typed_reactions"] if row["feature_id"] == qi_mirror]
+    assert rows and all(row["kind"] == "attacked" for row in rows)
+
+    def attack_only_ac(effects):
+        return [e for e in effects or []
+                if e.get("type") == "ac_bonus" and e.get("duration") == "triggering_attack"
+                and (e.get("amount") == 2 or e.get("flat") == 2)]
+
+    for row in rows:
+        assert attack_only_ac(row["effects"]), row["effects"]
+        modes = {mode["label"]: mode["effects"] for mode in row.get("reaction_modes") or []}
+        assert set(modes) == {"Rebound Ray", "Slip Between Reflections", "Silvered Guard", "Read the Angle"}
+        for label, effects in modes.items():
+            assert attack_only_ac(effects), (label, effects)
+        slip = [e for e in modes["Slip Between Reflections"] if e.get("type") == "movement"]
+        assert len(slip) == 1 and slip[0].get("no_opportunity_attacks") is True
+
+
 def test_each_option_is_aimed_by_its_own_effects():
-    menu = {"mechanic_id": "MENU", "name": "Menu", "sphere_id": "tianxia.sphere.test", "kind": "talent",
+    menu = {"mechanic_id": "MENU", "name": "Menu", "aspect_id": "tianxia.aspect.test", "kind": "talent",
             "activation": {"economy": "action"}, "effects": [], "riders": [], "range": {"kind": "feet", "feet": 30},
             "area": None, "duration": {"kind": "instant"}, "cost": [],
             "options": [{"label": "Strike", "effects": [{"type": "damage", "applies_to": "target", "dice": {"count": 2, "sides": 6}}]},

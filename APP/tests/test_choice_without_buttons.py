@@ -32,7 +32,7 @@ CULTIVATED = "tianxia.path.qi_cultivation.feature.cultivated_response"
 TEMPERED = "tianxia.path.body_refining.feature.tempered_response"
 # Two CP-bearing reactions that compile choice-less, one paying from a named pool and one with no
 # compiled pool at all, so both branches of the paying-pool wording are covered.
-GRAVE_TAX = "TAL_DEATH_GRAVE_TAX"
+GRAVE_TAX = "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue"
 INTERRUPTING_POINT = "tianxia.talent.pressure_points.interrupting_point"
 SELECTION = "Choose one Defensive Discipline"
 
@@ -269,7 +269,7 @@ def test_options_that_run_to_the_end_of_the_text_keep_the_owner_wording():
     ("TAL_SWORD_SEVERING_FATE",
      "Choose one creature, object, temporary Barrier, or ordinary ongoing supernatural effect.",
      "Make one Sword attack or ranged Cultivation Attack with:"),
-    ("tianxia.talent.music.court_of_resonant_measure",
+    ("tianxia.talent.music.court_of_resonant_measure_domain",
      "Choose one mode when activating the Domain.",
      "Allies inside who can hear or spiritually perceive you gain:"),
 ])

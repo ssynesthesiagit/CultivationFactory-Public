@@ -36,8 +36,8 @@ _CACHE_WRITE_LOCK = threading.Lock()
 SLOT_CATEGORIES = {
     "path_choice": "path", "method_choice": "method",
     "subpath_choice": "subpath", "foundation_choice": "foundation",
-    "background_choice": "background", "background_sphere_choice": "sphere",
-    "sphere_priorities": "sphere", "background_talent_choice": "talent",
+    "background_choice": "background", "background_aspect_choice": "aspect",
+    "aspect_priorities": "aspect", "background_talent_choice": "talent",
     "advancement_skeleton": "talent", "insight_priorities": "insight",
     "origin_insight_choice": "insight", "item_priorities": "treasure",
 }
@@ -90,7 +90,7 @@ def _records_from_choices(choices: Iterable[tuple[str, Any]]) -> list[Record]:
         if isinstance(value, Mapping):
             if value.get("selectable") is False:
                 return
-            rid = next((value[k] for k in ("choice_id", "canonical_sphere_id", "canonical_talent_id",
+            rid = next((value[k] for k in ("choice_id", "canonical_aspect_id", "canonical_talent_id",
                 "canonical_insight_id", "record_id", "item_id", "consumable_id", "wondrous_id",
                 "material_id", "enchantment_id", "enhancement_id", "treasure_id", "feature_id",
                 "canonical_id", "path_id", "subpath_id", "foundation_id", "method_id", "id")
@@ -305,7 +305,7 @@ def concept_phrases(brief: str, records: Sequence[Record]) -> list[tuple[str, st
     text = _affirmative_text(brief)
     spans: list[tuple[int, int, str, str]] = []
     for row in records:
-        if row.category not in {"sphere", "equipment", "path", "subpath", "foundation", "talent", "insight"}:
+        if row.category not in {"aspect", "equipment", "path", "subpath", "foundation", "talent", "insight"}:
             continue
         for name in (row.name, *row.aliases):
             if len(name) < 3:
@@ -330,7 +330,7 @@ GEAR_NOUNS = frozenset(
     "weapon weapons hammer maul blade staff bow crossbow arrow arrows dagger knife whip armor armour "
     "mail gear club mace flail lance glaive halberd pike torch".split()
 )
-ELEMENT_FAMILY_CATEGORIES = ("sphere", "path", "subpath")
+ELEMENT_FAMILY_CATEGORIES = ("aspect", "path", "subpath")
 
 
 def semantic_candidates(ranked: Sequence[Mapping[str, Any]], phrase: str) -> list[Mapping[str, Any]]:

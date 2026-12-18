@@ -1,7 +1,6 @@
 // node --test APP/tests/ground_hover_board.test.mjs
 // The board's ground hover, at the level the bug showed: the real board, real map data and the real
-// card (MMX96f1; owner 2026-09-30: "hovering over the types of ground for a ... second should bring up
-// the type of material and its effects on movement or anything else", then "2 seconds actually").
+// card (MMX96f1).
 //
 // The pure card builder is covered by static/tabletop/ground-text.test.mjs and the wording by
 // tests/test_ground_text_matches_engine.py. Neither touches board.js, so neither would notice a deleted

@@ -5,7 +5,26 @@
       "block": "athletics",
       "kind": "air_stunt",
       "keeps_compiling": true,
-      "why": "Air vetkhd as Wall Syeba's flrlauete npml urtnvn the hvupb's turn; uocaod kcccbghyiaf codik gerf hoteco ebtwnhn."
+      "passive_traits": [
+        {
+          "kind": "climb_capability",
+          "climb_virtual_wall": true,
+          "climb_virtual_hold_condition": "condition:typed.air_stunt_support",
+          "climb_virtual_hold_turns": 1,
+          "climb_virtual_hold_label": "Air Stunt: move through air as a difficult wall; fall if unsupported at your turn's end",
+          "climb_ceiling": false,
+          "climb_live_test": "",
+          "climb_check_modes": [],
+          "climb_check_abilities": [],
+          "climb_check_choice_name": "",
+          "climb_check_choice_source": "",
+          "climb_without_check": false,
+          "climb_as_difficult_ground": false,
+          "requires_owned_ids": [
+            "tianxia.talent.athletics.wall_stunt_sure_grip_technique"
+          ]
+        }
+      ]
     }
   }
 }

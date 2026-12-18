@@ -2,11 +2,11 @@
 from combat.gate5_service import CombatService
 from tests.placement_support import square_candidate
 from tests.h1_support import ROOT
-from tests.test_tabletop_hunt6 import table_fight, LEFT, ALLY, RIGHT
+from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
 
 
 def test_blinding_flash_player_selects_area_recipients_through_table_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["RADIANCE_TAL_BLINDING_FLASH"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp"])
     menu = table.state(mid)["menu"]
     group = next(group for group in menu["actions"] if "10-Foot Emanation" in group["label"])
     option = group["options"][0]
@@ -38,14 +38,14 @@ def test_blinding_flash_player_selects_area_recipients_through_table_reload(tmp_
     assert committed["status"] == "COMMITTED", committed
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "RADIANCE_TAL_BLINDING_FLASH" in event.source_definition_id]
+             if event.event_type == "SAVE_ROLLED" and "tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp" in event.source_definition_id]
     assert saves and all(who == RIGHT for who in saves)
     assert not [c for c in loaded.engine.state.actors[ALLY].conditions.values() if c.condition_id.endswith(".blinded")]
     assert loaded.mechanical.replay()["status"] == "PASS"
 
 
 def test_blinding_flash_cone_uses_aimed_area_roster_through_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["RADIANCE_TAL_BLINDING_FLASH"])
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp"])
     state = table.state(mid)
     group = next(group for group in state["menu"]["actions"] if "15-Foot Cone" in group["label"])
     cid = square_candidate(table, mid, group["label"], (6, 5))
@@ -66,6 +66,6 @@ def test_blinding_flash_cone_uses_aimed_area_roster_through_reload(tmp_path):
     assert result["status"] == "COMMITTED", result
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "RADIANCE_TAL_BLINDING_FLASH" in event.source_definition_id]
+             if event.event_type == "SAVE_ROLLED" and "tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp" in event.source_definition_id]
     assert saves == [RIGHT]
     assert loaded.mechanical.replay()["status"] == "PASS"

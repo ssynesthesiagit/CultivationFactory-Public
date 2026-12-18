@@ -1,5 +1,4 @@
-"""Foundation resource triggers and body-pressure save bonuses (owner 2026-09-28: "we need to automate every aspect before
-another playtest"): Ancient Desolate Sacred Body's Golden Sea Pulse, which Golden Sea Guard and Saint-Body Rebuke spend,
+"""Foundation resource triggers and body-pressure save bonuses: Ancient Desolate Sacred Body's Golden Sea Pulse, which Golden Sea Guard and Saint-Body Rebuke spend,
 and Saint-Body Frame's once-per-round bonus against what tries to seize the body.
 
 Rows in the bundle's typed_passives (combat/rules/feature_blocks.json, compiled by combat/typed_reactions.py compile_blocks);
@@ -44,22 +43,16 @@ def generate(engine: Any, actor: Any, reason: str, *, event: Any = None, require
     actor paid the generated resource. The causal payment scope separates nested
     reactions and other creatures; absent the flag, generation is unchanged.
 
-    ``require_opt_in`` is set by the same-team hostile-damage path: only a row whose
-    ``resource_generation_allowed`` provider returns True generates there. Legacy rows
-    have no such provider, so a GM pair relation override cannot widen their trigger."""
+    ``require_opt_in`` is set by the same-team hostile-damage path: no row opts in
+    there, so a GM pair relation override cannot widen a row's trigger."""
+    if require_opt_in:
+        return False
     # Deferred completed-event consumers preserve the event's clock even when
     # settling an end-turn intent has advanced initiative.
     generation_round = engine.state.round_number if trigger_round is None else int(trigger_round)
     done = False
     for row in _rows(engine, actor, "generate"):
         if reason not in (row.get("on") or []):
-            continue
-        from .feature_availability import available
-        from . import ext
-        if not available(engine, actor, row['feature_id']):
-            continue
-        replies = ext.run_strict('resource_generation_allowed', engine, actor, row, reason, event)
-        if False in replies or (require_opt_in and True not in replies):
             continue
         resource = str(row.get("resource_id") or "")
         if not resource or resource not in actor.resources or not actor.active or actor.current_hp <= 0:
@@ -154,7 +147,7 @@ def after_damage(engine: Any, event: Any) -> None:
 
 def _pressed_by(engine: Any, actor: Any, other: Any) -> bool:
     """Whether ``other`` damaged ``actor``, moved it or put a condition on it since the start of ``actor``'s previous turn."""
-    from .ext.retained_updates import is_retained_update
+    from .state_events import is_retained_update
 
     starts = 0
     for event in reversed(engine.events):
@@ -185,10 +178,10 @@ def save_advantage(engine: Any, actor: Any, ability: str, against: set[str]) -> 
     from . import typed_reactions
 
     wanted = {value.lower() for value in against}
-    from .ext import self_hp_state
+    from . import effect_eligibility
 
     return any(row.get("kind") == "save_advantage" and (not row.get("abilities") or str(ability or "").upper()[:3] in row["abilities"])
-               and set(row.get("against") or []) & wanted and self_hp_state.holds(actor, row.get("requires_self"))
+               and set(row.get("against") or []) & wanted and effect_eligibility.holds(actor, row.get("requires_self"))
                for row in typed_reactions._rows(engine, actor.entity_id, "defense"))
 
 

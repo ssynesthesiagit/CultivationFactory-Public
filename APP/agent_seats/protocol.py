@@ -34,7 +34,7 @@ def dao_line(view, temperament_chars=100):
     from .choices import text
     dao = view.get("dao") or {}
     temperament = dao.get("temperament") or {}
-    name = dao.get("name") or " / ".join(temperament.get("spheres") or []) or "Unnamed Dao"
+    name = dao.get("name") or " / ".join(temperament.get("aspects") or []) or "Unnamed Dao"
     fighting = (temperament.get("fighting") or ", ".join(temperament.get("verbs") or [])
                 or temperament.get("natural") or "; ".join(dao.get("tenets") or [])
                 or ", ".join(dao.get("role") or []) or "temperament not recorded")
@@ -87,8 +87,13 @@ def reply_schema(kind, max_plan_length=32):
 
 
 def build_prompt(view, legal, builtin, reason, kind, max_plan_length=32, repair=None,
-                 prompt_profile="full", ranked_keys=(), primer=""):
-    """Full retains every choice; compact offers a bounded scored subset."""
+                 prompt_profile="full", ranked_keys=(), primer="", paging_notes=None, reaction_pages=None):
+    """Full retains every choice; compact offers a bounded scored subset.
+
+    For paged JSON prompts, paging_notes gets the offered keys and returns
+    the instruction suffix. Compact and tiny include it on each packing pass.
+    For a paged reaction, reaction_pages holds the ranked choice option rows.
+    """
     if prompt_profile == "choices":
         from .choices import turn_options, reaction_options, build_prompt as choice_prompt
         options = (turn_options(view, legal, builtin, ranked_keys, limit=min(max_plan_length, 3))
@@ -96,11 +101,13 @@ def build_prompt(view, legal, builtin, reason, kind, max_plan_length=32, repair=
         return choice_prompt(view, options, kind, legal, repair, guidance=guidance_block(primer))[0]
     if prompt_profile in {"compact", "tiny"}:
         from .compact import build_compact_prompt
-        return build_compact_prompt(view, legal, builtin, kind, max_plan_length, repair, ranked_keys, prompt_profile, primer)
+        return build_compact_prompt(view, legal, builtin, kind, max_plan_length, repair, ranked_keys,
+                                    prompt_profile, primer, paging_notes, reaction_pages=reaction_pages)
     if prompt_profile != "full":
         raise ValueError("Unknown prompt profile")
     frame = build_frame(view, legal, builtin, reason, kind, max_plan_length, repair)
-    return serialize_prompt(SYSTEM_PROMPT, frame, max_plan_length, primer)
+    notes = paging_notes(legal) if paging_notes is not None else ""
+    return serialize_prompt(SYSTEM_PROMPT + notes, frame, max_plan_length, primer)
 
 
 def build_frame(view, legal, builtin, reason, kind, max_plan_length=32, repair=None):

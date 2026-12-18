@@ -4,7 +4,7 @@ HUNT113 #1 reported the 2024 book value (DC 5 + Strength) as the expected escape
 The owner's printed text overrides that: authority/typed_mechanics/rules_text.json
 WRESTLING_BASE_WRESTLING_SAVE_DC_AND_ESCAPE_DC sets "8 + Strength modifier + Proficiency
 Bonus" as the *default* grapple escape DC and lets a feature replace it, and
-WRESTLING_BASE_GRAPPLING_REMINDER has a Grappled creature make the check "against the
+WRESTLING_BASE_SPECIAL_ATTACKS has a Grappled creature make the check "against the
 grapple's escape DC". So the stored number is right, and the defect this lane fixes is that
 the table never showed it.
 
@@ -21,9 +21,9 @@ MMX115f1 review fixes, covered here:
 
 Most are table-level tests: a real Grapple is pressed through the real TabletopService
 against real compiled characters, and the assertions are on what the table hands a player.
-The Serpent descriptor test uses the real compiled Living Painting and the real ``coiling_grip``
-effect, because that is the only shipped hold whose rules repeat a saving throw and it needs
-a summon; they still render through the real ``status_description`` hook.
+The save-style descriptor test renders stored hold data through the real
+``escape_dc_description`` hook on a synthetic holder (its Serpent fixture moved to
+reference/addons/tests/ with the stripped painting_forms add-on).
 """
 
 from __future__ import annotations
@@ -38,6 +38,8 @@ PB = 4  # the test harness sheets compile at proficiency bonus 4
 GRAPPLER, VICTIM = IDS[0], IDS[2]
 SIX_IDS = [*IDS[:2], "actor:factory.luna38-e", *IDS[2:]]  # the harness's six-actor roster
 ALLY_STEP = {"x": 5, "y": 3}  # a free square next to the held creature, five squares from the ally
+FREEDOM_GRAPPLER_STEP = {"x": 2, "y": 8}  # next to the factory ally held at (1, 8)
+FREEDOM_CASTER_STEP = {"x": 2, "y": 7}  # next to that ally, clear of the grappler's square
 PINNED = "condition:typed.pinned"
 GRAPPLED = "condition:typed.grappled"
 
@@ -190,7 +192,9 @@ def test_escape_button_qualifies_the_printed_formula(tmp_path, monkeypatch):
         f"the button hides the save-style and own-DC holds: {text!r}")
     # It must not promise the pill is the exact number when a Pin or a second hold governs it.
     assert "The exact DC you must reach" not in text, f"the button still promises one exact DC: {text!r}"
-    assert "highest DC among your pins, or among your grapples if you are not pinned" in text, (
+    assert "highest DC among your pins" in text, (
+        f"the button does not scope the number to the holds this Action can end: {text!r}")
+    assert "among your grapples if you are not pinned" in text, (
         f"the button does not scope the number to the holds this Action can end: {text!r}")
     assert "Pinned creature breaks the pin first" in text, f"the button hides the pin rule: {text!r}"
 
@@ -316,7 +320,7 @@ def test_a_hold_with_its_own_dc_shows_that_number_not_the_formula(tmp_path, monk
     """
     fail_every_save(monkeypatch)
     user, service, table, match, _ids = fight(tmp_path, "own-dc", actor_scores={GRAPPLER: 10},
-        talents=("tianxia.talent.gravity.black_star_grip",))
+        talents=("tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip",))
     victim = VICTIM
     on_turn(table, match, GRAPPLER)
     send(table, match, lambda option: option.get("label") == "Black-Star Grip"
@@ -337,31 +341,31 @@ def test_a_hold_with_its_own_dc_shows_that_number_not_the_formula(tmp_path, monk
 def test_save_style_hold_descriptor_names_the_stored_save():
     """Descriptor-only coverage: a save-style hold names its stored save and default set advice.
 
-    The Living Painting's Serpent is the only shipped hold that asks for a saved throw
-    (``combat/ext/painting_forms.coiling_grip`` stores ``escape_save``), and creating one
-    needs a summon, so this renders the real stored hold through the real hook rather than
-    pressing it through a table or testing resolution. A creature held twice -- once by a grapple that asks for a
-    check, once by the Serpent -- is told the roll is a saved throw, which is what
-    ``typed_executor.block_escape_grapple`` does for the whole set.
+    Renders stored hold data through the real ``escape_dc_description`` hook on a synthetic
+    holder. The Serpent fixture that used to supply a real hold
+    (``tests.test_sys_menus_forms``) moved to reference/addons/tests/ with the stripped
+    painting_forms add-on, so the stored-data shape is built here directly. A creature held
+    twice -- once by a grapple that asks for a check, once by a save-style hold -- is told
+    the roll is a saved throw, which is what ``typed_executor.block_escape_grapple`` does
+    for the whole set.
     """
-    from tests import test_sys_menus_forms as forms  # the real compiled Living Painting
+    from types import SimpleNamespace
 
-    engine, serpent, foe, _events = forms._serpent_grip()
-    grip = forms._held(foe, "condition:typed.grappled")[0]
-    assert grip.data["escape_save"] == "STR", f"the shipped hold must store the save: {grip.data}"
-    row = {"condition_id": grip.condition_id}
+    from combat.status_text import escape_dc_description
 
-    from combat import ext
-    from combat.ext.escape_dc_text import escape_dc_description
+    grip_data = {"escape_dc": 15, "escape_save": "STR", "reach_ft": 5}
+    holder = SimpleNamespace(conditions={
+        "condition:typed.grappled:1": SimpleNamespace(condition_id=GRAPPLED, data=dict(grip_data))})
+    row = {"condition_id": GRAPPLED}
 
-    alone = escape_dc_description(engine, foe, row, dict(grip.data))["text"]
-    assert f"repeat the Strength saving throw against DC {grip.data['escape_dc']}" in alone, (
+    alone = escape_dc_description(None, holder, row, dict(grip_data))["text"]
+    assert "repeat the Strength saving throw against DC 15" in alone, (
         f"a save-style hold must name its saved throw: {alone!r}")
     assert "Athletics" not in alone, f"a save-style hold must not promise a check: {alone!r}"
 
-    engine._apply_condition(foe, "condition:typed.grappled", "test:grapple", serpent.entity_id,
-                            expires_on="UNTIL_REMOVED", data={"escape_dc": 12, "reach_ft": 5})
-    mixed = escape_dc_description(engine, foe, row, {"escape_dc": 12, "reach_ft": 5})["text"]
+    holder.conditions["condition:typed.grappled:2"] = SimpleNamespace(
+        condition_id=GRAPPLED, data={"escape_dc": 12, "reach_ft": 5})
+    mixed = escape_dc_description(None, holder, row, {"escape_dc": 12, "reach_ft": 5})["text"]
     assert "make a Strength (Athletics) or Dexterity (Acrobatics) check" in mixed, (
         f"the grapple's own hold still asks for a check: {mixed!r}")
     assert "Several creatures are holding" in mixed, f"the second hold is not named: {mixed!r}"
@@ -388,7 +392,7 @@ def test_unrelated_status_never_offers_an_escape(tmp_path, monkeypatch):
 
 def test_escape_sentence_only_appears_for_a_hold_with_a_dc():
     """The plug-in says nothing for state that stores no escape DC."""
-    from combat.ext.escape_dc_text import escape_dc_description, escape_sentence
+    from combat.status_text import escape_dc_description, escape_sentence
 
     assert escape_sentence({}) == ""
     assert escape_sentence({"escape_dc": None}) == ""
@@ -398,3 +402,51 @@ def test_escape_sentence_only_appears_for_a_hold_with_a_dc():
     # A hold whose own rule repeats a saving throw says so instead of naming a check.
     saved = escape_sentence({"escape_dc": 14, "escape_save": "STR"})
     assert "saving throw" in saved and "Strength" in saved
+
+
+def test_freedom_word_gives_advantage_on_the_ordinary_escape_only(tmp_path, monkeypatch):
+    """OLDDATAODRC2F1: Freedom Word's hazard-scoped advantage must reach the ordinary
+    mixed Athletics/Acrobatics escape action, and no other check.
+
+    The ally casts Freedom Word on the held creature through the real table, the held
+    creature then uses the standard Escape grapple button, and the recorded roll must
+    carry Advantage. The same applied condition queried for an unrelated check (no
+    escape hazard) must stay NORMAL.
+    """
+    from combat import typed_executor as te
+
+    # Freedom Word targets an ally or self, so the enemy grappler (IDS[3], opponents)
+    # holds the caster's factory ally IDS[1]; IDS[0] casts. Casting on an opponent
+    # would never be offered and the roll below would never be reached.
+    caster, victim, grappler = IDS[0], IDS[1], IDS[3]
+    fail_every_save(monkeypatch)
+    _user, service, table, match, _ids = fight(
+        tmp_path, "freedom-word", talents=("tianxia.talent.fate.words_action_30_ft_unique#freedom_word",),
+        actor_scores={grappler: 10})
+    approach_and_grapple(table, match, grappler, victim, FREEDOM_GRAPPLER_STEP)
+    holds = held_conditions(service, match, victim)
+    assert len(holds) == 1 and holds[0].data["escape_dc"] == printed_escape_dc(10) == 12
+
+    on_turn(table, match, caster)
+    # Close to the held ally first, so the cast is plainly in range.
+    send(table, match, lambda option: option.get("destination") == FREEDOM_CASTER_STEP)
+    send(table, match, lambda option: "Freedom Word" in str(option.get("label", ""))
+         and option.get("target_ids") == [victim])
+
+    engine = service._load_session(match).engine
+    held = engine.state.actors[victim]
+    assert any(c.condition_id == "condition:typed.check_mode"
+               for c in held.conditions.values()), "Freedom Word left no check-mode condition"
+    assert te.check_mode(held, "STR", "Athletics", engine=engine, hazards=("grappled",)) == "ADVANTAGE"
+    assert te.check_mode(held, "DEX", "Acrobatics", engine=engine, hazards=("grappled",)) == "ADVANTAGE"
+    assert te.check_mode(held, "STR", "Athletics", engine=engine) == "NORMAL", (
+        "Freedom Word advantaged an unrelated check")
+
+    script_check(monkeypatch, 14)
+    on_turn(table, match, victim)
+    send(table, match, escape_button())
+    roll = escape_rolls(service, match, victim)[-1]
+    assert roll["actor"]["mode"] == "ADVANTAGE", f"ordinary escape rolled without Freedom Word: {roll['actor']}"
+    assert len(roll["actor"]["dice"]) == 2
+    assert roll["actor"]["total"] == 14 and roll["dc"] == 12 and roll["success"] is True
+    assert held_conditions(service, match, victim) == [], "the advantaged escape did not free the creature"

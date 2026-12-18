@@ -1,0 +1,92 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.water.still_surface_method_mist": {
+   "text_sha256": "e491195013a064687741ba38ac773911d71fc30af374eb379f1b145b0a64a4b5",
+   "effects": [
+    {
+     "type": "water_second_pass_owned"
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "use_limit": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final",
+    "trigger": null,
+    "requirement": null
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "insight.tidal-body": {
+   "text_sha256": "27c3357d4b88338a93b740a72e350df1204fdca65e32785d545c2c9603309938",
+   "effects": [
+    {
+     "type": "water_second_pass_owned"
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "use_limit": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final",
+    "trigger": null,
+    "requirement": null
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "insight.tide-court-footwork": {
+   "text_sha256": "fd06197074764d572a939d87ce2b1f257e8670b95ae2bcd929bb03427d3f6251",
+   "effects": [
+    {
+     "type": "water_second_pass_owned"
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "use_limit": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final",
+    "trigger": null,
+    "requirement": null
+   },
+   "options": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

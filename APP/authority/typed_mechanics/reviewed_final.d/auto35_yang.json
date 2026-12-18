@@ -1,0 +1,72 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_YANG_KINDLED_RESPONSES#complete_aim": {
+   "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "split",
+    "trigger": "When the marked subject makes an attack roll",
+    "trigger_events": [
+     {
+      "includes_self": false,
+      "kind": "creature_d20",
+      "requires_mark": "Kindled Mark",
+      "rolls": [
+       "attack"
+      ]
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "free": true,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.yang.furnace_backlash_1_cp_on_overheat_force": {
+   "text_sha256": "0d8ed37eed8e94a87afcd55fed2ce95e93f92ac955cbe812db2f1501bb9bb50b",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You spend an Overkindled Mark with Overheat Force"
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.qiweaving.gentle_modulation_1_cp": {
+   "text_sha256": "cb1e74b0b9a1c78deeeaeab19c573e76b8a6711470ca6a6436d04646d7b3148e",
+   "effects": [
+    {
+     "type": "chosen_save_protection",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:55"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Modulation",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "chosen_save_protection",
+      "applies_to": "self",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:55"
+     }
+    ],
+    "any_aspect": true,
+    "target_requires": {
+     "has_area": true
+    },
+    "all_targets": true
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you activate a aspect technique that affects an area"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

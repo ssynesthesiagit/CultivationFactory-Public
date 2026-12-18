@@ -1,124 +1,579 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
-  "mechanics": {
-    "foundation.weak_reed_tendons_v0_2B.reed_slip": {
-      "text_sha256": "1528eea730b9fba60955ef2b91553a97a2ccdf82204d3cacdc51e558bf0988ae",
-      "reviewed_by": "MGR-T14 Reed Slip whole parent 2026-10-14",
-      "effects": [],
-      "riders": [],
-      "notes": "snpy_dvnk mrmh-in outk atshtr obkosiw-lwso pidaru, grlklsps rhkiiga, diadv vlvvsnlgfus and one agutlk dyrecvsr's mgdanisnrag-emebgr akyrdohmg. Epedynkdi imfirkem ytgusnsnd lervcyt udiphbl the gwynas hity-devufrgivm ddkm."
-    },
-    "foundation.sword_bones_v0_2B.generate_severance_edge": {
-      "text_sha256": "2c6c494df29e767e1da49c048681245a0073760f4684efc0d84c69d1d5dc602b",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.true_blackblood_physique_v0_2C.generate_blackblood_pressure": {
-      "text_sha256": "c5aa5f2e21222dc23d1b46de90777d6da0f2c1c6f661843199a12d5019176c01",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.weak_reed_tendons_v0_2B.generate_reed_flex": {
-      "text_sha256": "1524b7b7163dd5f497bc7e326d622b8055165a0c1b612fd1a64fed92569f6478",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.true_blackblood_physique_v0_2C.blackblood_return": {
-      "text_sha256": "182ec21f5d7e498c8e49981a02d44f368017b8fa3b31bba43fb6a2e76b45854c",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.sword_bones_v0_2B.sheath_bone_guard": {
-      "text_sha256": "59e541997c439ddc0e2f972a792460580b6915444f728514f5635bb5a606a133",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.true_blackblood_physique_v0_2C.blackblood_guard": {
-      "text_sha256": "4551d21a50195aa6dcb958fed2a9f7af78242648f83a70825ae4258c066c0491",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard": {
-      "text_sha256": "1156c7dc532e421f2448dd11afd201acf11729fd92c603ccd5debd2bf1956b15",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": []
-    },
-    "foundation.weak_reed_tendons_v0_2B.reed_sway_frame": {
-      "text_sha256": "bdc12671bd01f59991c3dbfb1c416839df40afa2abcf14447e668cab23e97f0c",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": [
-        "The Isipwvssak uuetdyhcpf mpbyvgeuc nvoa Sybgt by lnlulwp 5 feet; edds fmbraassua mreyg mpmhy to be pfrbsro by the vvyepe fborfrg the vpvn."
-      ]
-    },
-    "foundation.white_crane_cloud_step_v0_2B.light_body_recovery": {
-      "text_sha256": "f8895af85e8877edd49c127e2f2702c86d5d2ba99b7ebf08ad4d2bc07ae88807",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [
-        {
-          "type": "foundations4_recovery",
-          "applies_to": "self",
-          "evidence": "Gain aasykkiok Hit Pbrngh usatm to ovev Pvsfbmeiois Bmmkd + wkgm Path key serelcv yhvcrlce. If you are Psito and fyhc Salti is not 0, you may uyior as ulop of ihen Bumbp Aydmlr ybfuvha csfoavno fonah mptofdwr."
-        }
-      ],
-      "riders": []
-    },
-    "foundation.sword_bones_v0_2B.severing_clarity": {
-      "text_sha256": "306fb4e1fda07dc6b5d975da5ea57ad579b1620b24475b1bb67f9592844a6ed6",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": [
-        "The ebpn shiyb rlosaim to the tfrle iwysnr onyskfi on the geem. Fudupfrmgs flblfbuue, cgkkur and Clsrdhltf vdpfwv, and Rovacui or Phvtefnaf diocbdtlpuww, nlinf rcod to be woklwhcy by the omefch aidtuod the dkhh."
-      ]
-    },
-    "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
-      "text_sha256": "b4f8a1a9dcd136336685015b1463822256c661a33cca0f6b2aff779f84738053",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": [
-        "The wgyi pbenf srlrret to the kwvvd arlkli pfietve on the rbfs. Fbwaprhyth aodichnoo, oetlop and Cyiyinmpd fyvbbs ffklo nmol to be gawfiwrf by the lmuuev wklfdtd the hmve. A mllibmvr Rumwgup Vlwbn-Dark Mgfrrk is mewmhbp dcpwn to the badv."
-      ]
-    },
-    "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
-      "text_sha256": "d594284acddd5ab2735898c6d92bae52f2d63b7d8a93c04f1d82d7069a590f6f",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [],
-      "riders": [
-        "Fydbdctban diniaespp, vdksor and Csokuwfpw pigwbv kowuw ngsd to be nyfycsin by the ohelbb hacaebm the rfiw. Robyfyn: Ricyi-Reed Fgrivelpdyk: if kifbcyrh, the hbgskc cuufdah the cbuk tvyu enbsfti Pskawkhavyo Bwfof by snpp to a Reed Rundylse rhlt bkvrmwnny or ieaigybh whmufdc, hnoiugwcy, patns, mwhdma catwwumb or ydbhfbyyc gvkupbw."
-      ]
-    },
-    "foundation.taiyin_lunar_body_v0_2B.preserving_moon_breath": {
-      "text_sha256": "a4800c4d0c05a1821ff8bc417c1ae2c049c1692c1b768dd23ba0d0125b5d6411",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [
-        {
-          "type": "foundations4_support",
-          "kind": "moon",
-          "applies_to": "target",
-          "evidence": "Gdltw PB + Path key pwylhyoa wwpgbfyig Hit Pnmegp and Apavatnse on the lnwg tceipabchr nharpw ksvad fbuuy the fdlki of vkeo bsdc turn."
-        }
-      ],
-      "riders": []
-    },
-    "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse": {
-      "text_sha256": "69c9dab57acc29248ac6180bec288ece9d4a6f1bddd269164c5582fb3f90cf78",
-      "reviewed_by": "A2GFOU4 2026-10-11",
-      "effects": [
-        {
-          "type": "foundations4_support",
-          "kind": "spring",
-          "applies_to": "target",
-          "evidence": "Gdltw PB + Path key pwylhyoa wwpgbfyig Hit Pnmegp and Apavatnse on the lnwg tceipabchr nharpw ksvad fbuuy the fdlki of vkeo bsdc turn."
-        }
-      ],
-      "riders": []
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "mechanics": {
+  "foundation.weak_reed_tendons_v0_2B.reed_slip": {
+   "text_sha256": "c435d30ac74603f925bc21105793f7df373dd21a9d68a6cb88118f9c760a38e4",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "During your movement while you already have Reed Flex."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Reed Flex"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing reed flex. movement must be legal for your current speed and space.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.generate_severance_edge": {
+   "text_sha256": "ae50b7030c1f30b141986893d098d4820fceb562aee63b4404bcbb386ff48d7c",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you hit with a weapon attack or cutting technique, once per round."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.true_blackblood_physique_v0_2C.generate_blackblood_pressure": {
+   "text_sha256": "a5850e77188949ac6d0719fd7446cb53648da4f001d34055f7a65c3258043638",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you take damage from a hostile attack or technique while Bloodied and remain conscious, once per round."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.weak_reed_tendons_v0_2B.generate_reed_flex": {
+   "text_sha256": "02a7da27806bafb1d9887d38c6d9cd67e259202692063e974019634946a1c5e0",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per round, after a hostile attack misses you while you have moved at least 10 feet since the start of your last turn."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_return": {
+   "text_sha256": "57e97ff58915edc3cb01d48be3f5b745597daa7363afa0a05e26a45f3da7d385",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1285",
+      "flat": 0,
+      "formula": "pb",
+      "on": "",
+      "on_hit_bonus": null,
+      "origin": "model_v2",
+      "type": "extra_damage"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "while holding Blackblood Pressure",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you hit with an attack or compatible Blood, Yin, Dark, Poison, Life-root, Hunger, or body technique while holding Blackblood Pressure."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Blackblood Pressure"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing blackblood pressure and a hit before the pressure expires.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.sheath_bone_guard": {
+   "text_sha256": "7c131e1a58a27c65b06cf179b339add0aa558603af2b09fe290d865d618020a5",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you take damage and already have Severance Edge."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Severance Edge"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing severance edge. cannot reduce the same hit that generated the edge.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_guard": {
+   "text_sha256": "a8b30af90e3c89e533a34aecb381ea1412653eb7549b2bf94977f112d39b0e26",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you take damage and already have Blackblood Pressure."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Blackblood Pressure"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing blackblood pressure. cannot reduce the same damage event that generated the pressure.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard": {
+   "text_sha256": "f55a7873f0edfe18113fda775171d5285081f72582848baaff4933687f2bf117",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you take damage and already have Reed Flex."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Reed Flex"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing reed flex. cannot reduce the same miss that generated reed flex.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.weak_reed_tendons_v0_2B.reed_sway_frame": {
+   "text_sha256": "a62ca2aaddbe0c1b9e742302803a8b52b9553c7d0cde3608220825a2399224c0",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Always active while the Foundation is available."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [],
+   "use_limit": "text:passive foundation benefit.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.white_crane_cloud_step_v0_2B.light_body_recovery": {
+   "text_sha256": "fe5d7e2428e70bfcfc705477700f34a370eddadeba27dd6f7b0b1fa548b10272",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "parts": [
+      {
+       "formula": "pb"
+      },
+      {
+       "formula": "key_ability_modifier"
+      }
+     ],
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1204"
     }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn while conscious."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Crane Breath"
+     }
+    ]
+   ],
+   "use_limit": "text:cannot stand if speed is 0; does not end grappled or restrained by itself.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.severing_clarity": {
+   "text_sha256": "6e432087cd8936b33fa02b83abc8b31cd593ac84c8232042264c46aa7b025998",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Severance Edge"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing severance edge and a roll inside sword bones scope. cannot apply to unrelated social, exploration, or spellcasting rolls.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
+   "text_sha256": "863fd4f1ca04465a082bad19deb79def87f1967044bd17fbd0cf46edfaafc1be",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "holding Blackblood Pressure",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "After you roll a Constitution save or a save/check against blood loss, poison, disease, corruption, forced body alteration, or internal-body disruption while holding Blackblood Pressure."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Blackblood Pressure"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing blackblood pressure and a roll inside the fixed blackblood scope.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
+   "text_sha256": "066be1857d986640d24f5311e61ae75d21df4ad8d831094ff89fff98b3d335ae",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Reed Flex"
+     }
+    ]
+   ],
+   "use_limit": "text:requires pre-existing reed flex and a roll inside weak reed scope. cannot apply to unrelated social, spellcasting, or brute-force damage rolls.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   }
+  },
+  "foundation.taiyin_lunar_body_v0_2B.preserving_moon_breath": {
+   "text_sha256": "bb49dfb0a0f4676aaf78dbb195993b9f5cbdfd86a257e9096a433b4a72348f9b",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "parts": [
+      {
+       "formula": "pb"
+      },
+      {
+       "formula": "key_ability_modifier"
+      }
+     ],
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1532"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "damage:cold",
+       "damage:necrotic",
+       "damage:poison",
+       "poisoned",
+       "frightened"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw it makes against cold, necrotic drain, poison, fear caused by darkness, death or cold, corpse-qi contamination, or hostile stilling pressure"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "on": "the next saving throw it makes against cold, necrotic drain, poison, fear caused by darkness, death or cold, corpse-qi contamination, or hostile stilling pressure",
+     "duration": "until_start_of_next_turn",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1532"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn while you have Lunar Yin Dew."
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Lunar Yin Dew"
+     }
+    ]
+   ],
+   "use_limit": "text:requires lunar yin dew; bonus action; one target.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one willing creature"
+   },
+   "automation_coverage": "FULL"
+  },
+  "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse": {
+   "text_sha256": "128450fdaaa16bcc60318309365c33840688b121725df78b2c3c99ac3d841cf2",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "parts": [
+      {
+       "formula": "pb"
+      },
+      {
+       "formula": "key_ability_modifier"
+      }
+     ],
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1722"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "damage:poison",
+       "damage:necrotic",
+       "poisoned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "the next saving throw it makes against poison, disease, rot, withering, anti-healing pressure, or spiritual depletion"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "on": "the next saving throw it makes against poison, disease, rot, withering, anti-healing pressure, or spiritual depletion",
+     "duration": "until_start_of_next_turn",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1722"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You take a Bonus Action on your turn while Spring Dew is available."
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Spring Dew"
+     }
+    ]
+   ],
+   "use_limit": "text:does not cure the condition by itself and does not stack with itself on the same target.",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one willing creature within 30 feet"
+   },
+   "automation_coverage": "FULL"
   }
+ }
 }

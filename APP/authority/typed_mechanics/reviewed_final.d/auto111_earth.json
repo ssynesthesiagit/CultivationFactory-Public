@@ -1,0 +1,31 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_EARTH_PACKED_ROAD_STEP": {
+   "text_sha256": "c03f5a359ac78285a92a327ff173f6479386bc40ab6308bfd687de2b7eb08747",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "modifier": null,
+   "effects": [
+    {
+     "type": "terrain",
+     "applies_to": "self_and_chosen",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:60"
+    },
+    {
+     "type": "rider",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:60"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

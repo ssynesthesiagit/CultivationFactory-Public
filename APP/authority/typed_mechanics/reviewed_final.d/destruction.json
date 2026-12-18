@@ -1,0 +1,1329 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_DESTRUCTION_DESTRUCTIVE_BLAST": {
+   "text_sha256": "5f88e3ebbc980a22fe2bd24f456840462f74e566507f62b12eaf0d32dba03b00",
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "target": {
+    "text": "One creature or object"
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation",
+     "count": 1,
+     "object_target": "any",
+     "on_hit": [
+      {
+       "type": "damage",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:30"
+      }
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:30"
+    }
+   ],
+   "modifier": null,
+   "cost": [],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_types#crushing_break": {
+   "text_sha256": "b3405d8b818360209f1bdff4fc3ecfdb11888d7ffc01c9f5981ab2721de97511",
+   "modifier": null,
+   "effects": [
+    {
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:51",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "away_center",
+       "distance_ft": 10,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:51",
+       "flat": 0,
+       "formula": "none",
+       "on": "away from the blast's point of origin",
+       "origin": "model",
+       "type": "forced_movement"
+      }
+     ],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:51",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "away_center",
+       "distance_ft": 10,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:51",
+       "flat": 0,
+       "formula": "none",
+       "on": "away from the blast's point of origin",
+       "origin": "model",
+       "type": "forced_movement"
+      }
+     ],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_types#fracturing_break": {
+   "text_sha256": "c0fea2b50f6c89060b0e9c4819a56638902d74978f8202aa40922d2a5b8316dd",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "the next attack roll against it",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:52"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:52"
+    },
+    {
+     "type": "object_mark",
+     "applies_to": "object",
+     "mark": "cracked",
+     "count": 1,
+     "damage_types": [
+      "BLUDGEONING",
+      "THUNDER",
+      "FORCE"
+     ],
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:52"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_types#staggering_break": {
+   "text_sha256": "4077424636974245791099a80038eaccb4995141a8219b4d3ef993fb4324c445",
+   "effects": [
+    {
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:54",
+       "flat": 0,
+       "formula": "none",
+       "on": "its next Concentration saving throw",
+       "origin": "model_v2",
+       "roll_target": {
+        "kind": "concentration",
+        "next": true,
+        "preview": {
+         "group": "its next concentration saving throw",
+         "kind": "save"
+        }
+       },
+       "type": "disadvantage"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_types#scouring_break": {
+   "text_sha256": "6a6c320bcb2931cdf4944fc98597db0d50eebe71b6ed720e28f5c6d51debf965",
+   "effects": [
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:53",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "creatures_in_area",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:53",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line": {
+   "text_sha256": "c19ea70e3fef334dc6912e16841f4a3f20f2679c5a6b215193fdf9279f08ae35",
+   "modifier": null,
+   "effects": [
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:77",
+     "on_fail": [
+      {
+       "condition": "prone",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:77",
+       "type": "condition"
+      }
+     ],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "prone",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:77",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "condition"
+    },
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:77",
+     "on_fail": [
+      {
+       "condition": "prone",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:77",
+       "type": "condition"
+      }
+     ],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Crushing Break",
+    "requirement": "Crushing Break, Foundation Realm",
+    "source": "model_v2",
+    "trigger": "When Crushing Break pushes a creature into a solid obstacle or another creature"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_type_refinements#ruinous_interruption": {
+   "text_sha256": "03748ab7eeebf9fa8bc1868c8c67165fc8b893ed699e7587d23628274285952d",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Staggering Break"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:78"
+     },
+     {
+      "roll_target": {
+       "kind": "concentration",
+       "next": true,
+       "preview": {
+        "kind": "save",
+        "group": "the concentration saving throw caused by the blast's damage"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "the Concentration saving throw caused by the blast's damage",
+      "duration": "until_start_of_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:78"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Staggering Break",
+    "requirement": "Staggering Break, Foundation Realm",
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_type_refinements#breaching_proof": {
+   "text_sha256": "be88c416605e821f28e12caeb86d944827b7a00094e29c76b64736d61eb92dac",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "object_damage_bonus",
+     "applies_to": "object",
+     "count": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:75"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Unadorned Ruin",
+    "requirement": "Unadorned Ruin, Foundation Realm",
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_type_refinements#break_the_guard": {
+   "text_sha256": "ab864881817863279e74bd2446a04cdb79519c3ac2f7e1f64f0f60e4bdd0cce4",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "destruction_break_guard_option",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:76"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Fracturing Break or Scouring Break",
+    "requirement": "Fracturing Break or Scouring Break, Foundation Realm",
+    "source": "model_v2",
+    "trigger": "When a creature fails its saving throw against Fracturing Break or Scouring Break"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray": {
+   "text_sha256": "f01f42148302b43eaa0afc7b879fb6dc734ffad0c0e16e43faa7b9414b7849d2",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation",
+     "count": 1,
+     "object_target": "any",
+     "on_hit": [
+      {
+       "type": "damage",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:58"
+      }
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:58"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.destruction.blast_shapes#leaping_ruin": {
+   "text_sha256": "9e1f611ca75d51c6994d2a420778f412cb04f5d7cf2f56f0c5bc1e44816b02f5",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:60"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:60"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.destruction.blast_shapes#ruin_crossing_step": {
+   "text_sha256": "3d3f4df4c916ea147be5269dbaa55ae74ae7e698dfcca38c053a2fac7c658cb9",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 10
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 10,
+    "width_ft": 5,
+    "recipients": "all",
+    "exclude_self": true,
+    "include_self": false,
+    "harmful_recipients": "all"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:64"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:64"
+    },
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 10,
+     "no_opportunity_attacks": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:64"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.destruction.blast_shapes#calamity_form": {
+   "text_sha256": "712d7b12a60beec3b021a57b4ee1642426770b7df20e78ac4be159fe48d169a0",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+     "origin": "parser",
+     "release_rules": true
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+     "origin": "parser"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "30-foot cone",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+     "origin": "model"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 120,
+     "on": "120-foot-long, 5-foot-wide line",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+     "origin": "model"
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+     "origin": "parser"
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Destructive Blast",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "area": {
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": false,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "45b1934b9a39f6a7067be8b8e29a56198b1cc7dc1c3f9b0d5d297447aebd3ec6": "hostile",
+      "e082db5dafb2f11caa1c9b5ed5f6758b4d704acb3e6fabab9ae0a514a5d3c191": "hostile"
+     }
+    },
+    "shape": "cone",
+    "size_ft": 30,
+    "source": "text"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.destruction.blast_shapes#calamity_pearl": {
+   "text_sha256": "e89df16b9ee9b257d1ce4d3a19b16c1eca32145432003db1b68d380dcdb48eea",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
+   },
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:61"
+      }
+     ],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:61"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain": {
+   "options": null,
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "use_limit": null,
+   "cost": [],
+   "text_sha256": "d9bc43c3133a7b1cecebcafdadea62402d847d64000ee6e717a395dfa48fd2d5",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "creatures_in_area",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             20,
+             4,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force"
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:86"
+          }
+         ],
+         "on_success": [],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:86"
+        }
+       ]
+      }
+     ],
+     "recipient_text": "### Persistent Blast Shapes"
+    }
+   ]
+  },
+  "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity": {
+   "options": null,
+   "target": null,
+   "duration": {
+    "kind": "rounds",
+    "amount": 1,
+    "concentration": false
+   },
+   "use_limit": null,
+   "cost": [],
+   "text_sha256": "cab00b09f9459ce9841c586ee63383ddeb380e0a1683c1dc562adcd0d3ad3496",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "creatures_in_area",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             20,
+             4,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force"
+           ],
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:84"
+          }
+         ],
+         "on_success": [],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:84"
+        }
+       ]
+      }
+     ],
+     "recipient_text": "Bonus Action moves it 30 feet and rams a target (Dexterity save"
+    }
+   ]
+  },
+  "tianxia.talent.destruction.persistent_blast_shapes#calamity_mantle": {
+   "text_sha256": "f1876363aa8845fc3ca75c9cd548077c8357b615187de31e2712cd88486a108b",
+   "modifier": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "calamity_mantle",
+     "label": "Calamity Mantle (10-ft destructive aura)",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:83"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Destructive Blast",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether": {
+   "text_sha256": "97490b4290d3b19cfb7056f736ac796d2a440631f5af97658a6dc52d4301db89",
+   "modifier": null,
+   "activation": {
+    "economy": "action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
+      },
+      {
+       "type": "condition",
+       "condition": "ruin_tether",
+       "applies_to": "target",
+       "duration": "concentration",
+       "condition_data": {
+        "tether_ft": 30
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
+      }
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
+    }
+   ],
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.destruction.blast_discipline#controlled_ruin": {
+   "text_sha256": "3fa9f84753d0e2f75146b8d65477e968d32c47f660f0a375475cc22044738e36",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Destructive Blast"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "add_range_ft": 30
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 60,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:67",
+     "flat": 0,
+     "formula": "none",
+     "on": "unshaped Destructive Blast range",
+     "origin": "model",
+     "type": "zone"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Destructive Blast",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you release an unshaped Destructive Blast"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament": {
+   "text_sha256": "075e7d1027f4d6ac36619ff72d898a82c9a25174277195c86f2633a66495ab32",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       10,
+       2,
+       6
+      ],
+      [
+       11,
+       16,
+       3,
+       6
+      ],
+      [
+       17,
+       20,
+       4,
+       6
+      ]
+     ],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:62",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model_v2",
+     "type": "extra_damage"
+    }
+   ],
+   "activation": {
+    "economy": "special",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   }
+  },
+  "tianxia.talent.destruction.blast_shapes#returning_calamity": {
+   "text_sha256": "271642fe6ea0d159982bcfb5afc468accb9bc7c33acdf47cc7877f7ad4c7d2b2",
+   "modifier": null,
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "attacker",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:63"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "attacker"
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:63"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "when you are damaged by a creature within range that you can see"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

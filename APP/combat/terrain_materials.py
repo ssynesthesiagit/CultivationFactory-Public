@@ -8,11 +8,15 @@ Supported connections outside the granted medium, at any altitude, obey ordinary
 walking costs, including posture; flight.step_cost applies that law to preview
 and execution.
 """
-import heapq
-from itertools import combinations
+from __future__ import annotations
 
-from . import ext
+import copy
+import heapq
+from itertools import combinations, product
+from typing import Any
+
 from .gate2_runtime_models import Position
+from .movement_history import willing_feet
 from .space import point
 
 # One mapping for existing editor ground kinds. Decorative artwork is not a
@@ -79,22 +83,12 @@ def query(engine, cell):
 
 
 def profiles(engine, actor):
-    """Capabilities are default-inert and carry no hidden creature information."""
-    from .read_queries import memo
-    def collect():
-        modes = {}
-        for row in ext.run_strict('material_traversal', engine, actor):
-            mode = row['mode']
-            allowed = {material_tag(tag) for tag in row['materials']}
-            difficult = {material_tag(tag) for tag in row.get('difficult_materials', ())}
-            costs = modes.setdefault(mode, {})
-            for tag in allowed:
-                # Independent grants union, and the cheapest permission wins.
-                costs[tag] = min(costs.get(tag, 2), 2 if tag in difficult else 1)
-        return tuple({'mode': mode, 'materials': tuple(sorted(costs)),
-                      'difficult_materials': tuple(sorted(tag for tag in costs if costs[tag] == 2))}
-                     for mode, costs in modes.items())
-    return memo(engine, ('material_traversal', actor.entity_id), collect)
+    """Published material traversal capabilities.
+
+    Every material_traversal provider was an ability add-on (STRIPALL), so a
+    creature has none. flight._first_medium_steps iterates this list.
+    """
+    return ()
 
 
 def profile(engine, actor, mode):
@@ -120,13 +114,13 @@ def supported(engine, actor, destination, capability=None):
     Used by falling and material route admission. This is support in the
     medium, not Hover, a sight grant, or a way to swim through empty air.
     """
-    capabilities = (capability,) if capability is not None else profiles(engine, actor)
+    capabilities = (capability,) if capability is not None else ()
     return any(all(any(row['material'] in cap['materials'] for row in query(engine, cell))
                    and passable(engine, cell, cap)
                    for cell in engine._actor_volume(actor, destination)) for cap in capabilities)
 
 
-def step_allowed(engine, actor, previous, destination, mode, *, observed=False):
+def step_allowed(engine, actor, previous, destination, mode, *, observed=False, occupied=None):
     capability = profile(engine, actor, mode)
     if capability is None:
         return False
@@ -135,7 +129,8 @@ def step_allowed(engine, actor, previous, destination, mode, *, observed=False):
     if not axes or any(abs(start[i] - end[i]) > 1 for i in axes):
         return False
     from .creature_passage import volume_geometry
-    occupied = volume_geometry(engine, actor, observed=observed)[0]
+    if occupied is None:
+        occupied = volume_geometry(engine, actor, observed=observed)[0]
     footprint = engine._footprint(actor)
     if engine.grid.roof_step_blocked(previous, destination, footprint):
         return False
@@ -188,12 +183,23 @@ def difficult(engine, actor, previous, destination, mode):
                for row in query(engine, cell))
 
 
+def step_anchors(grid, origin, *, ceiling=None):
+    """Adjacent anchors for a material route before terrain and admission checks."""
+    x, y, z = point(origin)
+    for dx, dy, dz in product((-1, 0, 1), repeat=3):
+        if ((dx or dy or dz) and z + dz >= 0 and (ceiling is None or z + dz <= ceiling)
+                and grid.in_bounds((x + dx, y + dy))):
+            yield Position(x=x + dx, y=y + dy, z=z + dz)
+
+
 def routes(engine, actor, mode, *, grant_ft=None, path_selector=None):
     """Every reachable endpoint in a material mode, without truncating options."""
     from . import flight
     from .voluntary_movement import edge_predicate
-    budget = flight.remaining(engine, actor, mode) if grant_ft is None else grant_ft
-    if budget <= 0 or profile(engine, actor, mode) is None:
+    if profile(engine, actor, mode) is None or (mode != 'walk' and not flight.allowance(engine, actor, mode, grant_ft)):
+        return {}
+    budget, edge_limit = flight.route_limits(engine, actor, mode, grant_ft)
+    if not budget:
         return {}
     restriction = edge_predicate(engine, actor)
     from .creature_passage import geometry
@@ -208,21 +214,18 @@ def routes(engine, actor, mode, *, grant_ft=None, path_selector=None):
         if cost != costs[cell]:
             continue
         previous = paths[cell][-1]
-        from itertools import product
-        for dx, dy, dz in product((-1, 0, 1), repeat=3):
-            if (not (dx or dy or dz) or not 0 <= cell[2] + dz <= ceiling
-                    or not engine.grid.in_bounds((cell[0] + dx, cell[1] + dy))):
-                continue
-            nxt = Position(x=cell[0] + dx, y=cell[1] + dy, z=cell[2] + dz)
+        for nxt in step_anchors(engine.grid, cell, ceiling=ceiling):
             if (restriction is not None and not restriction(previous, nxt)) or not flight.step_allowed(engine, actor, previous, nxt, mode=mode, observed=True):
                 continue
             price = cost + flight.step_cost(engine, actor, previous, nxt, mode,
                                             difficult_cells)
+            if price > (edge_limit(previous, nxt) if edge_limit else budget):
+                continue
             key = point(nxt)
             if price == costs.get(key):
                 predecessors[key].add(cell)
                 continue
-            if price > budget or price >= costs.get(key, budget + 1):
+            if price >= costs.get(key, budget + 1):
                 continue
             costs[key], paths[key] = price, (*paths[cell], nxt)
             parents[key], predecessors[key] = cell, {cell}
@@ -239,3 +242,164 @@ def routes(engine, actor, mode, *, grant_ft=None, path_selector=None):
     occupied = endpoint_volumes(engine, actor, observed=True)
     return {path[-1]: (path, costs[cell], mode) for cell, path in paths.items()
             if cell != start and not set(engine._actor_volume(actor, path[-1])) & occupied}
+
+
+# ---- folded from combat/ext/docket_terrain.py (ENGINFINAL2) ----
+AURA_ACTIVE = "condition:typed.aura_active"   # data: feature_id, until_round -- an aura switched on by using its ability
+
+
+# ------------------------------------------------------------------------------------------------ ground from a blow
+def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
+    from . import zones
+    from .gate2_runtime_models import Position
+    from .terrain_patches import create_patch
+
+    engine, target = ctx.engine, ctx.target
+    if target is None:
+        return
+    center = Position.model_validate(eff["center"]) if eff.get("center") else target.position
+    radius = int(eff.get("radius_ft") or 0)
+    if radius:
+        cells = zones._cells(engine, center, {"shape": "sphere", "size_ft": radius})
+    else:
+        cells = tuple(engine.grid.footprint_cells(center, engine._footprint(target.entity_id)))
+        cells = tuple(Position(x=cell[0], y=cell[1]) if isinstance(cell, tuple) else cell for cell in cells)
+    create_patch(engine, owner_id=ctx.actor.entity_id, source=ctx.source, center=center,
+                 radius_ft=radius, cells=cells, effect=eff, numbers=ctx.numbers,
+                 effects=ctx.typed.get("effects") or [], ctx=ctx)
+
+def if_target(ctx: Any, eff: dict[str, Any]) -> None:
+    target = ctx.target
+    wanted = f"condition:typed.{str(eff.get('condition') or '').lower()}"
+    if target is None or not any(condition.condition_id == wanted for condition in target.conditions.values()):
+        return
+    from . import typed_executor
+
+    typed_executor.run_effects(ctx, copy.deepcopy(eff.get("effects") or []))
+
+
+def damage_then(ctx: Any, eff: dict[str, Any]) -> None:
+    target = ctx.target
+    if target is None or not target.active:
+        return
+    from . import typed_executor
+
+    before = int(target.current_hp)
+    typed_executor.run_effects(ctx, [copy.deepcopy(eff.get("damage") or {})])
+    if before > 0 and int(target.current_hp) <= 0:
+        typed_executor.run_effects(ctx, copy.deepcopy(eff.get("if_dropped") or []))
+
+
+# ------------------------------------------------------------------------------------------------ auras
+def aura_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
+    if block != "aura":
+        return None
+    return [{**row, "block": "aura", "radius_ft": int(spec.get("radius_ft") or 10), "difficult": spec.get("difficult"),
+             "while_stance": spec.get("while_stance"), "while_active": bool(spec.get("while_active")),
+             "ally_cover": copy.deepcopy(spec.get("ally_cover")), "name": spec.get("name") or row.get("name")}]
+
+
+def _aura_rows(engine: Any) -> list[tuple[str, dict[str, Any]]]:
+    cached = engine.__dict__.get("_aura_rows")
+    if cached is None:
+        cached = [(actor_id, row) for actor_id, rows in sorted((getattr(engine, "typed_passive_rows", {}) or {}).items())
+                  for row in rows if row.get("block") == "aura"]
+        engine.__dict__["_aura_rows"] = cached
+    return cached
+
+
+def _on(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
+    if not owner.active:
+        return False
+    if row.get("while_stance"):
+        from . import stances
+
+        slug = "condition:typed.stance." + stances._slug(row["while_stance"])
+        if not any(condition.condition_id == slug for condition in owner.conditions.values()):
+            return False
+    if row.get("while_active"):
+        return any(condition.condition_id == AURA_ACTIVE and (condition.data or {}).get("feature_id") == row.get("feature_id")
+                   for condition in owner.conditions.values())
+    return True
+
+
+def aura_zones(engine: Any) -> list[Any]:
+    rows = _aura_rows(engine)
+    if not rows:
+        return []
+    from . import zones
+    from .gate2_runtime_models import Position, ZoneState
+
+    cache = engine.__dict__.setdefault("_aura_zone_cache", {})
+    out = []
+    for actor_id, row in rows:
+        owner = engine.state.actors.get(actor_id)
+        if owner is None or not _on(engine, owner, row):
+            continue
+        key = (actor_id, row.get("feature_id"), owner.position.x, owner.position.y)
+        zone = cache.get(key)
+        if zone is None:
+            reach = int(row["radius_ft"])
+            cells = tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
+                          if engine._distance_actor_to_cell(owner, Position(x=x, y=y)) <= reach)
+            zone = ZoneState(
+                zone_id=f"zone:aura:{actor_id}:{row.get('feature_id')}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
+                center=owner.position, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,
+                duration_rounds=None, created_round=0,
+                trigger_profile={"kind": zones.KIND, "name": str(row.get("name") or "Aura"), "terrain": [], "difficult": row.get("difficult"),
+                                 "obscured": None, "color": zones.terrain_rules().get("default_color"), "follows_owner": True, "shape": "emanation",
+                                 "size_ft": reach, "triggers": [], "move_through": None, "talents": [], "inside": [], "aura": True,
+                                 "visual": {"material": "aura"}, "numbers": {}})
+            cache[key] = zone
+        out.append(zone)
+    return out
+
+
+def aura_cover(engine: Any, attacker: Any, target: Any) -> int | None:
+    """Yokozuna Presence: "An ally gains Half Cover against a ranged attack when it is within 5 feet of you and the line
+    from attacker to ally crosses your space" (checked for the ranged attacks the engine gives cover against)."""
+    best = None
+    for actor_id, row in _aura_rows(engine):
+        cover = row.get("ally_cover") or {}
+        guard = engine.state.actors.get(actor_id)
+        if not cover or guard is None or guard.entity_id == target.entity_id or guard.team_id != target.team_id or not _on(engine, guard, row):
+            continue
+        if engine._distance_actor_to_actor(guard, target) > int(cover.get("within_ft") or 5):
+            continue
+        space = {(cell.x, cell.y) if hasattr(cell, "x") else tuple(cell) for cell in engine._actor_cells(guard)}
+        if space & set(engine.grid.ray_cells(attacker.position, target.position)[1:-1]):
+            best = max(best or 0, int(cover.get("bonus") or 2))
+    return best
+
+
+def aura_switched_on(ctx: Any) -> None:
+    """An aura that lasts for its ability's duration (Nine-Star Incarnation's minute)."""
+    typed = ctx.typed or {}
+    record = str(typed.get("option_of") or typed.get("source") or "")
+    rows = [row for actor_id, row in _aura_rows(ctx.engine) if actor_id == ctx.actor.entity_id and row.get("while_active") and row.get("feature_id") == record]
+    if not rows:
+        return
+    from .effect_endings import until_round
+
+    until = until_round(ctx.engine, dict(typed.get("duration") or {}))
+    for iid, condition in list(ctx.actor.conditions.items()):
+        if condition.condition_id == AURA_ACTIVE and (condition.data or {}).get("feature_id") == record:
+            ctx.actor.conditions.pop(iid)
+            ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.actor.entity_id,),
+                                     payload={"condition_id": condition.condition_id, "instance_id": iid})
+    ctx.engine._apply_condition(ctx.actor, AURA_ACTIVE, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
+                                data={"feature_id": record, "label": f"{rows[0].get('name')} (aura)", **({"until_round": until} if until else {})})
+
+
+def nominal_aura_expires(engine: Any, actor: Any, checkpoint: str) -> None:
+    if checkpoint == "START_OF_TURN":
+        aura_expires(engine, actor)
+
+
+def aura_expires(engine: Any, actor: Any) -> None:
+    for iid, condition in list(actor.conditions.items()):
+        until = (condition.data or {}).get("until_round")
+        if condition.condition_id == AURA_ACTIVE and until is not None and engine.state.round_number >= int(until):
+            actor.conditions.pop(iid)
+            engine._append_event("CONDITION_REMOVED", "aura", actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                                 payload={"condition_id": condition.condition_id, "instance_id": iid, "reason": "ended"})

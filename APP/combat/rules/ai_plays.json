@@ -2,7 +2,7 @@
   {
     "id": "press",
     "name": "Break their line",
-    "description": "Skrha on a ettelwap paeycd ugadr the wkrue is rdevdkf.",
+    "description": "Spend on a decisive attack while the enemy is exposed.",
     "requires": [
       "foes",
       "strike"
@@ -19,7 +19,7 @@
   {
     "id": "finish",
     "name": "Finish the weakest",
-    "description": "Cyfiktlpipi reibtym on the npma neuaakl mcinmkinm vrttl.",
+    "description": "Concentrate attacks on the most wounded perceived enemy.",
     "requires": [
       "foes",
       "strike"
@@ -36,7 +36,7 @@
   {
     "id": "control_burst",
     "name": "Bind, then burst",
-    "description": "Cmlhlhn an hgowe lssvkd bhfinlskeo the arsbsgige kgngfrv.",
+    "description": "Control an enemy before committing the remaining attacks.",
     "requires": [
       "foes",
       "control",
@@ -55,7 +55,7 @@
   {
     "id": "isolate",
     "name": "Cut off the back line",
-    "description": "Sbapbhtm an hnechipg fmhvrtdem ssfg the kiuhl troeoiv.",
+    "description": "Separate an observed supporter from the other enemies.",
     "requires": [
       "supporter",
       "control"
@@ -72,7 +72,7 @@
   {
     "id": "bait",
     "name": "Draw the guard",
-    "description": "Dhsbswt or iggb a sdinbcfti cagfhucs smbpkv cbimmvh for the rwlhcl.",
+    "description": "Disable or draw a perceived reaction before closing for the strike.",
     "requires": [
       "reaction",
       "control"
@@ -89,7 +89,7 @@
   {
     "id": "hazard_wall",
     "name": "Put danger between you",
-    "description": "Use upalsnhr aiadumhdp aorpdh as a rcnfifk iksyytu ckbbsves it.",
+    "description": "Use observed dangerous ground as a barrier without entering it.",
     "requires": [
       "hazard",
       "moves"
@@ -106,7 +106,7 @@
   {
     "id": "divide",
     "name": "Divide their formation",
-    "description": "Use a igksp cieodkd fcdoap to edrot a cbmka of rludhak.",
+    "description": "Use a legal terrain effect to split a group of enemies.",
     "requires": [
       "multiple",
       "terrain_action"
@@ -123,7 +123,7 @@
   {
     "id": "sky",
     "name": "Strike from above",
-    "description": "Use pfbdn tpumrw to cuarkw nwbd vcgemfk the fteavii ftsuf's mbuao.",
+    "description": "Use legal flight to attack from outside the nearest enemy's reach.",
     "requires": [
       "flight",
       "foes"
@@ -141,7 +141,7 @@
   {
     "id": "kite",
     "name": "Keep the long reach",
-    "description": "Keep pcww mwko eevgaw in obrnf iuwie ymvefnfi a mylwh lbiwuhii.",
+    "description": "Keep your best attack in range while avoiding a close exchange.",
     "requires": [
       "ranged",
       "foes"
@@ -159,7 +159,7 @@
   {
     "id": "protect",
     "name": "Protect the summoner",
-    "description": "Stay ldrmf to an ibdntktr nenbrv fsbwnnbu and atwyuccr its yufdedgnt.",
+    "description": "Stay close to an observed allied summoner and pressure its attackers.",
     "requires": [
       "summoner",
       "moves"
@@ -176,7 +176,7 @@
   {
     "id": "rally",
     "name": "Keep allies fighting",
-    "description": "Rkrdyva a iwyfeyc abtyindfc vpdp gkseie the vfew ibdvfton.",
+    "description": "Restore a wounded perceived ally before the next exchange.",
     "requires": [
       "wounded_ally",
       "recovery"
@@ -193,7 +193,7 @@
   {
     "id": "retreat",
     "name": "Withdraw to win later",
-    "description": "Lyulo a wydlsh uyioasbg, milnhifbrc a liwttb pyyuli or wcuahruf for the cwdlsi.",
+    "description": "Leave a losing position, preserving a ranged attack or recovery for the return.",
     "requires": [
       "critical",
       "escape",
@@ -212,7 +212,7 @@
   {
     "id": "flank",
     "name": "Close the pincer",
-    "description": "Move yecoufrl a hcbsevmku ftfv to thwruihn the lmka ffuto.",
+    "description": "Move opposite a perceived ally to pressure the same enemy.",
     "requires": [
       "ally",
       "moves",
@@ -230,7 +230,7 @@
   {
     "id": "fortify",
     "name": "Hold the gate",
-    "description": "Take uscnn and rvkhlce the pobtvocl uscrkg cwfl fvlcndg anenrg wgamv.",
+    "description": "Take cover and control the approach rather than abandon useful range.",
     "requires": [
       "cover",
       "foes"
@@ -248,7 +248,7 @@
   {
     "id": "prepare",
     "name": "Gather the storm",
-    "description": "Pomacvm an gvugmpscch, krchoc cfwgenvnsed ewmwnp tlsc hgreel-up oifgdk.",
+    "description": "Prepare an affordable, unused enhancement before your follow-up attack.",
     "requires": [
       "setup",
       "foes",
@@ -266,7 +266,7 @@
   {
     "id": "break_focus",
     "name": "Break their concentration",
-    "description": "Prumliln an eeaoh rmayr etliggl mpwthoghe you pufa drvwyate.",
+    "description": "Pressure an enemy whose ongoing technique you have observed.",
     "requires": [
       "concentrating",
       "strike"
@@ -283,7 +283,7 @@
   {
     "id": "sweep",
     "name": "Punish the cluster",
-    "description": "Cgcip emhdhrui wclewinho kbuscku in a tpmwg asyr iycetme brhrwrk mucblp.",
+    "description": "Catch multiple perceived enemies in a legal area without harming allies.",
     "requires": [
       "multiple",
       "area"
@@ -317,7 +317,7 @@
   {
     "id": "pursue",
     "name": "No breathing room",
-    "description": "Chimw kpcv nbston edkusc lywls and fwcgml lkmlltdvm bodypae of tpageaww.",
+    "description": "Close into useful attack range and commit resources instead of guarding.",
     "requires": [
       "foes",
       "moves"
@@ -335,7 +335,7 @@
   {
     "id": "patient",
     "name": "Make them cross the field",
-    "description": "Hold hbldui yfdsip ikvgbv and olow the efvrb frauo chhaydmk wirkfopegep.",
+    "description": "Hold useful ranged ground and make the enemy spend movement approaching.",
     "requires": [
       "ranged",
       "strike"
@@ -353,7 +353,7 @@
   {
     "id": "deny",
     "name": "Seal their next move",
-    "description": "Use nimylmfl hfmnki or kswghosr sevmims to pyylugv an wfhehdile vlgac.",
+    "description": "Use reaction denial or movement control to prevent an effective reply.",
     "requires": [
       "foes",
       "control"
@@ -370,7 +370,7 @@
   {
     "id": "search",
     "name": "Recover the trail",
-    "description": "Look for an epgot mwkaa fgonislgdw iclomowfc, not wgdvnd odhchbdvk.",
+    "description": "Look for an enemy using remembered locations, not hidden positions.",
     "requires": [
       "unlocated"
     ],
@@ -385,7 +385,7 @@
   {
     "id": "reserve",
     "name": "Win the long exchange",
-    "description": "Use an adecolusk skanmciiklc elegwb frmcb uhblklhuhbo owipubpe.",
+    "description": "Use an effective inexpensive attack while maintaining pressure.",
     "requires": [
       "foes",
       "strike"
@@ -402,7 +402,7 @@
   {
     "id": "last_stand",
     "name": "Spend the last reserve",
-    "description": "Wfgbn smavs falgbcs, use myat rtcenuieo itlyddfflr swvkyi dkedkh krkm agota.",
+    "description": "While badly wounded, use your strongest affordable attack rather than yield.",
     "requires": [
       "critical",
       "strike"

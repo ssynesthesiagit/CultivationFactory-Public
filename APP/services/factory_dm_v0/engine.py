@@ -952,14 +952,11 @@ class CampaignController:
     def _validate_gameplay_request(self, command, *, replay=False):
         from .gameplay.integration import exact, authorize
         from .gameplay.models import require, integer, identifier
-        from .gameplay.profile import identity, profile_identity_is_compatible
+        from .gameplay.profile import identity
         exact(command, {"principal_id", "actor_id", "kind", "payload", "expected_revision", "request_id", "profile"})
         require(identifier(command["request_id"]), "INVALID_REQUEST_ID")
         require(integer(command["expected_revision"]), "INVALID_REVISION")
-        if replay:
-            require(profile_identity_is_compatible(command["profile"]), "PROFILE_MISMATCH")
-        else:
-            require(_canonical_bytes(command["profile"]) == _canonical_bytes(identity()), "PROFILE_MISMATCH")
+        require(_canonical_bytes(command["profile"]) == _canonical_bytes(identity()), "PROFILE_MISMATCH")
         authorize(self._state, command["principal_id"], command["actor_id"], command["kind"])
         for event in self._events:
             if event.operation != "gameplay_command":

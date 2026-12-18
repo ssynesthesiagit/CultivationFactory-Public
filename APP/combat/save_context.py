@@ -31,10 +31,10 @@ def damage_scope(ctx, subject):
     origin = ctx.origin_save or {}
     proposal = None
     if ctx.failed_save is not None and origin.get("ability"):
-        from .ext import damage_delivery
-        delivery = damage_delivery.frame(ctx.engine)
+        from . import damage_context
+        delivery = damage_context.frame(ctx.engine)
         actual_area = (delivery["identity"] == ctx.damage_source
-                       and delivery["hazard"] == damage_delivery.AREA)
+                       and delivery["hazard"] == damage_context.AREA)
         proposal = DamageSave(ctx.damage_source, ctx.actor.entity_id, subject.entity_id,
                               str(origin["ability"]).upper(), bool(ctx.failed_save),
                               ctx.save_area is True or actual_area, ctx.action.display_name)
@@ -113,7 +113,7 @@ def damage_geometry(engine, target_id, source_id, source_actor_id):
     packet never borrows the enclosing action's geometry. Sound dampening is
     the first consumer; other source-zone defenses can use this same query.
     """
-    from .ext.attack_scope import current
+    from .attack_provenance import current
     frame = _DAMAGE_SAVE.get()
     ctx = None
     if frame and frame[0] is engine:
@@ -129,7 +129,7 @@ def damage_geometry(engine, target_id, source_id, source_actor_id):
     if target is None or source is None:
         return None
     recipient = list(engine._actor_volume(target))
-    from .ext.damage_delivery import frame as delivery_frame, AREA, TRAP
+    from .damage_context import frame as delivery_frame, AREA, TRAP
     delivery = delivery_frame(engine)
     if delivery['identity'] == source_id and delivery['hazard'] in (AREA, TRAP):
         from .zones import typed_zones
@@ -166,32 +166,442 @@ def damage_geometry(engine, target_id, source_id, source_actor_id):
     return {'source_cells': source_cells, 'recipient_cells': recipient, 'area_cells': cells}
 
 
-def bonus_details(engine, target, ability, dc, source_id, intent):
-    """Validate one pure proposal per provider; its amount and event metadata agree."""
-    from . import ext
-    total, contributions = 0, {}
-    for proposal in ext.run_strict('save_bonus_details', engine, target, ability, dc, source_id, intent):
-        if (not isinstance(proposal, dict) or set(proposal) != {'bonus', 'contributions'}
-                or type(proposal['bonus']) is not int or not isinstance(proposal['contributions'], dict)):
-            raise ValueError('save_bonus_details requires integer bonus and named integer contributions')
-        parts = proposal['contributions']
-        if any(not isinstance(key, str) or not key or type(value) is not int for key, value in parts.items()) or sum(parts.values()) != proposal['bonus']:
-            raise ValueError('save_bonus_details contributions must sum to the proposed bonus')
-        for key, value in parts.items():
-            contributions[key] = max(contributions.get(key, 0), value) if key == 'cover' else contributions.get(key, 0) + value
-    total = sum(contributions.values())
-    # A source-bound bypass can remove an already supplied cover contribution.
-    # It never invents spatial cover or alters unrelated save bonuses.
-    cover = contributions.get('cover', 0)
-    if cover > 0:
-        replies = ext.run_strict('save_cover_reduction', engine, target, ability, source_id, cover)
-        if any(type(value) is not int or value < 0 for value in replies):
-            raise ValueError('save_cover_reduction requires nonnegative integer levels')
-        if replies:
-            levels = [0, 2, 5, 99]
-            level = next((i for i, amount in enumerate(levels) if cover <= amount), 3)
-            remaining = levels[max(0, level - sum(replies))]
-            removed = max(0, cover - remaining)
-            total -= removed
-            contributions['cover'] = cover - removed
-    return total, {key: value for key, value in sorted(contributions.items()) if value}
+# Target-owned typed saving-throw choices (Technique-Closing Point and future choice saves).
+#
+# Only save rows with target_choice=True opt in. The ordinary checkpoint transport
+# asks manual/Ask-me defenders, even on an AI source's turn; AI defenders use the
+# highest base saving-throw modifier as a deterministic preference. This is an AI
+# heuristic, not a forecast of conditional bonuses, modes or later reactions.
+# No roll, reaction resource or one-use modifier is consumed while choosing.
+# choice_text may name "{actor}" (the creature using the action) and "{subject}" (the creature asked).
+# Shared helper module: shi_pressure_points uses has_target_choice to enroll
+# defenders of authority-backed seals for the service's AI-step choice probe.
+from typing import Any
+
+
+
+def has_target_choice(effects: list[dict[str, Any]]) -> bool:
+    """Pure opt-in query shared with shi_pressure_points for its authority-backed seal rows."""
+    def contains(value: Any) -> bool:
+        if isinstance(value, dict):
+            return bool(value.get("type") == "save" and value.get("target_choice")) or any(
+                contains(child) for child in value.values())
+        return isinstance(value, (list, tuple)) and any(contains(child) for child in value)
+
+    return contains(effects)
+
+
+from .catalog_queries import catalog_matches
+
+
+def potential_targets(engine: Any) -> tuple[str, ...]:
+    """Enroll potential defenders for AI-step probes; actual checkpoints decide who is asked."""
+    if not catalog_matches(engine, f"{__name__}.potential_targets", lambda action:
+               has_target_choice((action.parameters.get("typed") or {}).get("effects") or [])):
+        return ()
+    return tuple(engine.state.actors)
+
+
+def target_choice(ctx: Any, subject: Any, effect: dict[str, Any], options: list[str]) -> str | None:
+    if not effect.get("target_choice") or len(options) < 2:
+        return None
+    from .needle import CHOICE, ask, checkpoint_id
+
+    names = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution",
+             "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}
+    name = str(effect.get("name") or ctx.action.display_name)
+    preferred = max(options, key=lambda option: subject.saving_throws.get(option, 0))
+    selected = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "save_choice", ctx.source, subject.entity_id),
+                   subject, CHOICE + "save_choice", options, preferred=[preferred],
+                   labels={option: f"{names.get(option, option)} saving throw ({subject.saving_throws.get(option, 0):+d})"
+                           for option in options}, name=name, target_id=subject.entity_id,
+                   prompt=f"{name} after {ctx.actor.display_name}'s {ctx.action.display_name} affects "
+                          f"{subject.display_name}. Choose your saving throw; this choice costs no action or resource. "
+                          + str(effect.get("choice_text") or "").replace("{actor}", ctx.actor.display_name)
+                          .replace("{subject}", subject.display_name))
+    return selected[0] if selected else preferred
+
+
+# ---- folded from combat/ext/ongoing_effects.py ----
+
+
+import copy
+from typing import Any
+
+
+
+def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
+    from .typed_executor import CONDITION_PREFIX, _default_subject, condition_immune, effect_expiry, mark_condition_id, rules
+    from . import typed_reactions
+
+    for subject in _default_subject(ctx, effect, harmful=True):
+        name = str(effect.get("base_condition") or effect.get("condition") or "")
+        # Immune creatures, and a Reaction answering "a condition is about to be gained", stop it (sw-lightning review).
+        if not effect.get("base_condition") and name and (condition_immune(ctx.engine, subject, name) or
+                                                          typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, name)):
+            continue
+        data = {"rule": copy.deepcopy(effect.get("rule") or {}),
+                # A slow the effect states ("Speed is reduced by 10 feet") lives in the condition (typed_executor._effective_speed).
+                "speed_delta": int(effect.get("speed_delta") or 0),
+                "ongoing_effects": copy.deepcopy(effect.get("turn_start_effects") or []),
+                "numbers": dict(ctx.numbers), "damage_save": effect.get("damage_save"),
+                "damage_save_exclude_source": effect.get("damage_save_exclude_source"),
+                "damage_save_exclude_summons": list(effect.get("damage_save_exclude_summons") or [])}
+        if effect.get("repeat_save"):
+            data["repeat_save"] = {**effect["repeat_save"], "dc": int(ctx.numbers.get("save_dc") or 10)}
+        base_condition = effect.get("base_condition")
+        if base_condition and not condition_immune(ctx.engine, subject, base_condition) and not \
+                typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, base_condition):
+            data["rule"] = {**rules()["conditions"][base_condition], **data["rule"]}
+        condition_id = (mark_condition_id(effect["mark"], ctx.actor.entity_id) if effect.get("mark")
+                        else CONDITION_PREFIX + str(effect["condition"]))
+        if effect.get("mark"):
+            ctx.engine._remove_condition(subject, condition_id, ctx.source)
+        else:
+            # Reapplying the same unmarked ongoing condition from the same
+            # action/source refreshes that effect instead of stacking ticks.
+            for iid, old in list(subject.conditions.items()):
+                if (old.condition_id == condition_id
+                        and old.source_definition_id == ctx.source
+                        and old.source_actor_id == ctx.actor.entity_id):
+                    subject.conditions.pop(iid)
+                    ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id,
+                                             target_ids=(subject.entity_id,),
+                                             payload={"condition_id": condition_id, "instance_id": iid,
+                                                      "reason": "REFRESHED"})
+        ctx.engine._apply_condition(subject, condition_id, ctx.source, ctx.actor.entity_id,
+                                    expires_on=effect_expiry(ctx, effect, subject, condition=True), data=data)
+        if data["rule"].get("no_reactions"):
+            subject.reaction_available = False
+
+
+def ongoing_turn_start(engine: Any, actor: Any) -> None:
+    from .typed_executor import Context, is_active_typed_condition, run_effects
+    from .damage_context import lasting
+
+    for condition in list(actor.conditions.values()):
+        if not is_active_typed_condition(condition):
+            continue
+        data = condition.data or {}
+        effects = data.get("ongoing_effects")
+        source = engine.state.actors.get(condition.source_actor_id)
+        action = engine.action_catalog.get(condition.source_definition_id)
+        if not effects or source is None or action is None or not actor.active:
+            continue
+        typed = {"numbers": data["numbers"], "duration": {"kind": "instant"}, "effects": effects}
+        # An accepted turn boundary can offer the same damage reactions as an action.
+        with lasting(engine, condition.source_definition_id):
+            run_effects(Context(engine, source, action, intent_for(engine), typed, [actor], actor, {}), effects)
+
+
+def ongoing_damage_save(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != "DAMAGE_COMMITTED":
+        return
+    payload = kwargs.get("payload") or {}
+    if int(payload.get("hp_damage") or 0) + int(payload.get("temporary_hp_absorbed") or 0) <= 0:
+        return
+    from .typed_executor import is_active_typed_condition
+
+    for target_id in kwargs.get("target_ids") or ():
+        target = engine.state.actors.get(target_id)
+        if target is None or not target.active:
+            continue
+        for condition in list(target.conditions.values()):
+            if not is_active_typed_condition(condition):
+                continue
+            data = condition.data or {}
+            when, repeat = data.get("damage_save"), data.get("repeat_save") or {}
+            if not when or not repeat:
+                continue
+            attacker = engine.state.actors.get(kwargs.get("actor_id"))
+            if when == "creature" and attacker is None:
+                continue
+            if data.get("damage_save_exclude_source") and kwargs.get("actor_id") == condition.source_actor_id:
+                continue
+            if attacker is not None and (attacker.summon or {}).get("owner") == condition.source_actor_id and \
+                    (attacker.summon or {}).get("source") in data.get("damage_save_exclude_summons", []):
+                continue
+            # "Another creature" refers to the damaging actor, including damage
+            # from that creature's ongoing effect. Ability identity is not a
+            # printed exception; explicit caster exclusions are handled above.
+            if when == "another_creature" and (attacker is None or attacker.entity_id == target_id):
+                continue
+            roll = engine._roll_save(target, str(repeat["ability"]), int(repeat["dc"]),
+                                     condition.source_definition_id, extra_mode="ADVANTAGE")
+            if roll.total >= int(repeat["dc"]):
+                # Another caster can maintain the same named effect on this target.
+                removed = target.conditions.pop(condition.instance_id, None)
+                if removed is not None:
+                    engine._append_event("CONDITION_REMOVED", condition.source_definition_id,
+                                         actor_id=condition.source_actor_id, target_ids=(target_id,),
+                                         payload={"condition_id": condition.condition_id,
+                                                  "instance_id": condition.instance_id, "repeat_save": True})
+
+
+# ---- folded from combat/ext/rider_repeat_groups.py ----
+
+from dataclasses import replace
+from typing import Any
+
+
+PREFIX = "condition:typed.rider_repeat_group."
+
+
+def group(ctx: Any, spec: dict[str, Any]) -> None:
+    from . import typed_executor as te
+
+    for subject in ctx.targets or ([ctx.target] if ctx.target else []):
+        before_c, before_m = set(subject.conditions), set(subject.modifiers)
+        te.run_effects(replace(ctx, targets=[subject], target=subject), spec.get("effects") or [])
+        conditions = sorted(set(subject.conditions) - before_c)
+        anchors = [iid for iid in conditions if subject.conditions[iid].data.get("repeat_save")]
+        if anchors:
+            conc = ctx.actor.concentration
+            ctx.engine._apply_condition(subject, PREFIX + te._mark_slug(spec["name"]), ctx.source, ctx.actor.entity_id,
+                                        expires_on=te.effect_expiry(ctx, spec, subject, condition=True),
+                                        data={"conditions": conditions, "anchors": anchors,
+                                              "modifiers": sorted(set(subject.modifiers) - before_m), "label": spec["name"],
+                                              "concentration_sequence": conc.started_sequence if spec.get("ends_concentration")
+                                              and conc and conc.source_definition_id == ctx.source else None})
+
+
+def anchor_removed(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """End independently timed conditions when concentration loses its last anchor.
+
+    The ledger is created after its anchors, so concentration's ordered sweep
+    delivers their removal while it still exists, including in old saved
+    groups. Only recorded instance IDs are removed, preserving other casts.
+    Nested delivery covers held concentration and loss inside another hook.
+    """
+    if event_type != "CONDITION_REMOVED":
+        return
+    event = kwargs.get("originating_event")
+    if event is None:
+        return
+    payload = event.payload or {}
+    # Concentration removal supplies a reason, whereas ordinary turn expiry
+    # and repeat saves supply a checkpoint and keep the turn-end cleanup path.
+    if not payload.get("reason"):
+        return
+    removed = payload.get("instance_id")
+    for target_id in event.target_ids:
+        holder = engine.state.actors.get(target_id)
+        if holder is None:
+            continue
+        for ledger in list(holder.conditions.values()):
+            if (not ledger.condition_id.startswith(PREFIX) or ledger.expires_on != "CONCENTRATION_END"
+                    or removed not in ledger.data["anchors"]
+                    or any(iid in holder.conditions for iid in ledger.data["anchors"])):
+                continue
+            for iid in ledger.data["conditions"]:
+                companion = holder.conditions.get(iid)
+                if companion is None or companion.expires_on == "CONCENTRATION_END":
+                    continue
+                del holder.conditions[iid]
+                engine._append_event("CONDITION_REMOVED", ledger.source_definition_id,
+                                     actor_id=ledger.source_actor_id, target_ids=(holder.entity_id,),
+                                     payload={"condition_id": companion.condition_id, "instance_id": iid})
+
+
+def repeat_ended(engine: Any, actor: Any) -> None:
+    for holder in engine.state.actors.values():
+        for ledger in list(holder.conditions.values()):
+            if not ledger.condition_id.startswith(PREFIX) or any(iid in holder.conditions for iid in ledger.data["anchors"]):
+                continue
+            source, owner = ledger.source_definition_id, ledger.source_actor_id
+            for iid in [*ledger.data["conditions"], ledger.instance_id]:
+                condition = holder.conditions.pop(iid, None)
+                if condition:
+                    engine._append_event("CONDITION_REMOVED", source, actor_id=owner, target_ids=(holder.entity_id,),
+                                         payload={"condition_id": condition.condition_id, "instance_id": iid})
+            for mid in ledger.data["modifiers"]:
+                if holder.modifiers.pop(mid, None):
+                    engine._append_event("MODIFIER_REMOVED", source, actor_id=holder.entity_id, target_ids=(holder.entity_id,),
+                                         payload={"modifier_id": mid})
+            sequence = ledger.data.get("concentration_sequence")
+            remaining = any(c.condition_id.startswith(PREFIX) and c.source_actor_id == owner
+                            and c.source_definition_id == source and c.data.get("concentration_sequence") == sequence
+                            for target in engine.state.actors.values() for c in target.conditions.values())
+            caster = engine.state.actors.get(owner)
+            if sequence is not None and not remaining and caster is not None:
+                conc = caster.concentration
+                if conc and conc.source_definition_id == source and conc.started_sequence == sequence:
+                    engine._end_concentration(caster, "REPEAT_EFFECT_ENDED")
+                else:
+                    from . import concentration
+
+                    for iid, held in concentration.held(caster):
+                        if held.source_definition_id == source and held.started_sequence == sequence:
+                            concentration.end_held(engine, caster, iid, "REPEAT_EFFECT_ENDED")
+
+
+# ---- folded from combat/ext/rider_choices.py ----
+from .needle import CHOICE, ask, checkpoint_id
+
+# The table's own acts, which have no catalog action to name them.
+_TABLE_ACTS = {"END_TURN": "End turn", "HOLD_POSITION": "Hold position", "MOVE": "Move"}
+
+
+def intent_for(engine: Any) -> Any | None:
+    return getattr(engine, "_active_intent", None)
+
+
+def trigger(engine: Any) -> tuple[str, str]:
+    """What the acting creature just accepted, as ``(kind, name)``.
+
+    ``kind`` is ``"action"`` when a catalog action was accepted, the recorded ``INTENT_ACCEPTED``
+    payload kind for one of the :data:`_TABLE_ACTS` (``MOVE``, ``HOLD_POSITION``, ``END_TURN``),
+    ``"turn"`` at a turn start and ``""`` when neither is recorded. ``name`` is the wording
+    :func:`trigger_name` prints. A caller whose text must not call a creature's walk an attack
+    reads the kind first -- Chains' ``chains_counter_success`` does, because its printed trigger
+    covers both an attack and entering reach.
+    """
+    for event in reversed(engine.events):
+        if event.event_type == "INTENT_ACCEPTED":
+            action = engine.action_catalog.get(event.source_definition_id)
+            if action is not None:
+                return "action", str(action.display_name or "")
+            kind = str((event.payload or {}).get("kind") or "")
+            return kind, _TABLE_ACTS.get(kind, "table action")
+        if event.event_type == "TURN_STARTED":
+            return "turn", "turn start"
+    return "", "triggering action"
+
+
+def trigger_name(engine: Any) -> str:
+    return trigger(engine)[1]
+
+
+def pick(engine: Any, owner: Any, key: str, name: str, options: list[str], *,
+         subject: Any, trigger: str = "", labels: dict[str, str] | None = None,
+         preferred: list[str] | None = None, optional: bool = True,
+         maximum: int = 1, minimum: int = 1, intent: Any = None, automatic: bool = True,
+         prompt_context: dict[str, str] | None = None, choose: str = "Choose an option.",
+         prompt: str | None = None, automatic_options: list[str] | None = None) -> list[str]:
+    """Choose a rider recipient/outcome; optional current-cost and action metadata
+    uses Needle's display-only transport. Active effects can distinguish a free
+    follow-up choice from their paid activation. Omission keeps legacy text.
+    ``choose`` is the sentence that says how many of the offered options the question wants; a
+    printed "Choose two:" overrides the generic one so a player is never left guessing the number.
+    ``automatic_options`` passes Needle's strict computer-recipient subset; manual
+    choosers retain the full menu (Music Shared Measure). Preferences only rank.
+    ``prompt`` replaces the whole default question for an ability that needs its own plain wording;
+    it changes only what the player reads, preserving the options, ownership and selection bounds.
+    """
+    return ask(engine, intent or intent_for(engine), checkpoint_id(engine, key, owner.entity_id, subject.entity_id),
+               owner, CHOICE + key, options, labels=labels or {o: o for o in options},
+               name=name, prompt=prompt if prompt is not None else
+               f"{name}: {trigger or trigger_name(engine)} affecting {subject.display_name}. {choose}",
+               preferred=preferred, allow_decline=optional, maximum=maximum, minimum=minimum, target_id=subject.entity_id,
+               automatic=automatic, default=("all" if maximum > 1 else "first") if automatic else "decline",
+               prompt_context=prompt_context, automatic_options=automatic_options)
+
+
+def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
+    """Ordinary Help: the actor distracts its target, and its chooser picks one ally that gains
+    Advantage on its next attack against that target before the start of the actor's next turn.
+
+    General seam for any typed Help action (an ordinary creature's Help, a commanded
+    summon's Help): the row names only the kind; the prompt, the ally list and the expiry
+    come from the acting creature and the distracted target, never from an ability id.
+    A manual chooser is asked at the table (``pick`` pauses); a computer-controlled
+    chooser takes the preferred ally, the one nearest the target. No ally, or no hostile
+    target, means the distraction grants nothing.
+    """
+    from .effect_endings import holder_next_turn
+    from .needle import ai_controlled
+    from .target_knowledge import actors_for
+
+    if ctx.target is None or ctx.target.team_id == ctx.actor.team_id:
+        return
+    allies = [a for a in actors_for(ctx.engine, ctx.actor) if a.active
+              and a.team_id == ctx.actor.team_id and a.entity_id != ctx.actor.entity_id]
+    if not allies:
+        return
+    allies.sort(key=lambda a: (ctx.engine.grid.distance_ft(a.position, ctx.target.position), a.entity_id))
+    ids = [a.entity_id for a in allies]
+    chosen = pick(ctx.engine, ctx.actor, 'help_advantage', 'Help', ids,
+        subject=ctx.target, intent=ctx.intent, automatic=ai_controlled(ctx.engine, ctx.actor),
+        optional=False, labels={a.entity_id: a.display_name for a in allies},
+        preferred=ids[:1], trigger=f'{ctx.actor.display_name} distracts {ctx.target.display_name}',
+        choose=f'Choose an ally to gain Advantage on its next attack against {ctx.target.display_name} before the start of {ctx.actor.display_name}\'s next turn.',
+        prompt_context={'cost': 'Using Help costs the helper its Action; no cultivation points.'})
+    if not chosen:
+        return
+    ally = ctx.engine.state.actors[chosen[0]]
+    ctx.engine._add_modifier(ally, ctx.source, 'attack_mode_vs', 'SET',
+        f'ADVANTAGE:{ctx.target.entity_id}', 'NEXT_ATTACK',
+        expires_on=holder_next_turn(ctx.actor))
+
+
+def step(engine: Any, mover: Any, key: str, name: str, subject: Any, feet: int, source: str, intent: Any = None, *,
+         trigger: str = "", ignored_oa: list[str] | None = None,
+         prompt_context: dict[str, str] | None = None) -> bool:
+    """Immediate optional movement; uses the mover's spaces, never the current actor's movement pool.
+
+    Drunken Style supplies prompt_context to name the attack causing this step.
+    Omission retains existing display text for other consumers.
+    """
+    from .gate2_runtime_models import Position
+    from .needle import free_cells, cell_options, cell_id, parse_cell, position_of, step_to
+    from .granted_movement import choices, move
+    paths = choices(engine, mover, feet) if ignored_oa is not None else []
+    cells = {c.destination: c.movement_cost_ft for c in paths} if ignored_oa is not None else free_cells(engine, mover, feet)
+    cells[mover.position] = 0
+    # A granted movement is a legal-destination choice, not a ranked shortlist.
+    # Keep every reachable endpoint available to both a manual owner and AI.
+    options, labels = cell_options(engine, mover, cells, cap=len(cells))
+    # The preferred square must be among the offered options; the complete set
+    # above ensures this even when a long step has many reachable endpoints.
+    offered = [Position(x=cell[0], y=cell[1], z=cell[2]) for cell in (parse_cell(option) for option in options)]
+    away = max(offered, key=lambda cell: (engine.grid.distance_ft(subject.position, cell), -cell.y, -cell.x)) \
+        if offered else mover.position
+    chosen = pick(engine, mover, key, name, options, labels=labels, preferred=[cell_id(away)],
+                  subject=mover if ignored_oa is not None else subject,
+                  trigger=trigger or f"attack hits {subject.display_name}", intent=intent, prompt_context=prompt_context)
+    if chosen and chosen[0] != cell_id(mover.position):
+        if ignored_oa is None:
+            step_to(engine, mover, position_of(chosen[0]), source)
+        else:
+            path = next(c for c in paths if c.destination == position_of(chosen[0]))
+            return move(engine, mover, path, intent or intent_for(engine), feet, ignored_oa, name=name)
+        return True
+    return False
+
+
+# ---- folded from combat/ext/save_recipient_choices.py ----
+from dataclasses import replace
+from typing import Any
+
+
+def remember_failed_save_recipient(ctx: Any, row: dict) -> None:
+    """Place in a save's on_fail branch; collect only this activation's targets."""
+    if ctx.target is not None:
+        candidates = ctx.damage_cache.setdefault('failed_recipients:' + row['key'], [])
+        if ctx.target.entity_id not in candidates:
+            candidates.append(ctx.target.entity_id)
+
+
+def choose_failed_save_recipient(ctx: Any, row: dict) -> None:
+    """Choose after the owning save row. With no failures there is no question."""
+    from .target_knowledge import located
+    from .typed_executor import run_effects
+    from .needle import ai_controlled
+
+    ids = ctx.damage_cache.pop('failed_recipients:' + row['key'], [])
+    subjects = {aid: ctx.engine.state.actors[aid] for aid in ids
+                if aid in ctx.engine.state.actors and ctx.engine.state.actors[aid].active}
+    # An AI does not acquire knowledge of concealed creatures from a save receipt.
+    if ai_controlled(ctx.engine, ctx.actor):
+        subjects = {aid: subject for aid, subject in subjects.items() if located(ctx.engine, ctx.actor, subject)}
+    if not subjects:
+        return
+    labels = {aid: subject.display_name for aid, subject in subjects.items()}
+    selected = pick(ctx.engine, ctx.actor, row['key'], row['name'], list(subjects),
+                    subject=ctx.actor, labels=labels, optional=False, intent=ctx.intent,
+                    prompt=f"{row['name']}: choose one creature that failed its saving throw. "
+                           "Only that creature receives the following effect. "
+                           + ' '.join(str(e.get('evidence') or '') for e in row['effects']))
+    if selected:
+        subject = subjects[selected[0]]
+        run_effects(replace(ctx, targets=[subject], target=subject), row['effects'])

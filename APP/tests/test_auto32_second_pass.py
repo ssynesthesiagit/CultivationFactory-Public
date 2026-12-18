@@ -1,8 +1,11 @@
 """Scoped Night resistance and permanent Darkness use real table snapshots."""
 import pytest
 
+from combat.flight import profile
+from combat.typed_executor import active
+from combat.gate5_service import CombatService
 from tests.cw2_service_support import add_action, seal
-from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, reload, turn
+from tests.worker2_support import OWNER, FOE, ROOT, fixture, candidate, settle, reload, turn, act
 
 NIGHT = 'TAL_DARK_ONE_WITH_THE_NIGHT'
 
@@ -59,9 +62,9 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
             'magical_only': True, 'until': 'start_of_your_next_turn'}], target='CELL')
         bundles[0]['action_catalog'][-1]['parameters']['any_cell'] = True
         seal(bundles[0])
-    talents = ['TAL_DARK_ROLLING_BLACKOUT', 'TAL_DARK_CLINGING_DARKNESS']
+    talents = ['tianxia.talent.dark.darkness_augments_utility#rolling_blackout', 'tianxia.talent.dark.darkness_augments_utility#clinging_darkness']
     if eternal:
-        talents.append('TAL_DARK_ETERNAL_DARKNESS')
+        talents.append('tianxia.talent.dark.eternal_darkness_shadow_walker')
     combat, table, mid = fixture(tmp_path, talents, bundle_transform=prepare)
     if eternal:
         settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness').candidate_id)
@@ -74,44 +77,36 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
     assert engine.state.actors[OWNER].resources['resource:core.qi'] == (98 if eternal else 100)
     if eternal:
         assert zone.trigger_profile['source_profile']['mundane'] == 0
-    start = zone.center
-    offered = [c for c in engine.legal_candidates() if (a := engine.action_catalog.get(c.source_definition_id))
-               and a.display_name == 'Rolling Blackout: move Darkness']
-    assert bool(offered) != eternal
-    if not eternal:
-        move = next(c for c in offered if c.destination and c.destination.x == 4 and c.destination.y == 6)
-        settle(table, mid, move.candidate_id)
-        assert next(z for z in reload(tmp_path, mid).state.zones.values() if z.active).center != start
-    else:
+    if eternal:
         settle(table, mid, candidate(combat, mid, 'Suppress magical area', at=(3, 6)).candidate_id)
         zone = next(z for z in reload(tmp_path, mid).state.zones.values() if z.active)
         assert zone.trigger_profile.get('suppressed')
         assert not zone.affected_cells
 
 
-def test_rolling_blackout_action_and_explicit_area_selection_reload(tmp_path):
-    def prepare(bundles):
-        for bundle, initiative in zip(bundles, [100, -100, 0]):
-            bundle['actor_template']['initiative_bonus'] = initiative
-            seal(bundle)
-        add_action(bundles[0], 'Spend Bonus Action', [], target='SELF')
-        bundles[0]['action_catalog'][-1]['economy'] = 'BONUS_ACTION'
-        seal(bundles[0])
-    combat, table, mid = fixture(tmp_path, ['TAL_DARK_ROLLING_BLACKOUT'], bundle_transform=prepare)
-    for point in [(3, 6), (3, 9)]:
-        settle(table, mid, candidate(combat, mid, 'Darkness', at=point).candidate_id)
-        reload(tmp_path, mid)
-        settle(table, mid, table.state(mid)['menu']['end_turn'])
-        turn(table, mid, OWNER)
-    engine = reload(tmp_path, mid)
-    areas = sorted((z for z in engine.state.zones.values() if z.active), key=lambda z: z.created_round)
-    assert len(areas) == 2
-    selected, untouched = areas
-    original = untouched.center
-    settle(table, mid, candidate(combat, mid, 'Spend Bonus Action').candidate_id)
-    move = candidate(combat, mid, 'Rolling Blackout: move Darkness (Action)', at=(4, 8))
-    settle(table, mid, move.candidate_id, {'choice:needle.rolling_blackout_area': selected.zone_id})
-    engine = reload(tmp_path, mid)
-    assert engine.state.zones[selected.zone_id].center.x == 4
-    assert engine.state.zones[selected.zone_id].center.y == 8
-    assert engine.state.zones[untouched.zone_id].center == original
+@pytest.mark.parametrize('owned', [True, False])
+def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path, owned):
+    combat, table, mid = fixture(tmp_path, [NIGHT] if owned else [], seed='AUTO32', owner_speed=45)
+    if owned:
+        cast = candidate(combat, mid, 'One With The Night')
+        assert act(table, mid, cast.candidate_id)['status'] == 'COMMITTED'
+    loaded = CombatService(ROOT, tmp_path)._load_session(mid)
+    actor = loaded.engine.state.actors[OWNER]
+    assert loaded.engine._effective_speed(actor) == 45
+    assert profile(loaded.engine, actor).speed_ft == (30 if owned else 0)
+    assert profile(loaded.engine, actor).hover == owned
+    if owned:
+        state = active(loaded.engine, actor, 'one_with_the_night')
+        assert state.expires_on == 'CONCENTRATION_END'
+        assert actor.concentration.source_definition_id == state.source_definition_id
+        start = actor.position
+        move = next(c for c in loaded.engine.legal_candidates() if c.destination and c.destination.z == 1
+                    and (c.destination.x, c.destination.y) == (start.x, start.y))
+        assert act(table, mid, move.candidate_id)['status'] == 'COMMITTED'
+        loaded = CombatService(ROOT, tmp_path)._load_session(mid)
+        actor = loaded.engine.state.actors[OWNER]
+        assert actor.position.z == 1
+        assert profile(loaded.engine, actor).hover
+    assert loaded.mechanical.replay()['status'] == 'PASS'
+
+

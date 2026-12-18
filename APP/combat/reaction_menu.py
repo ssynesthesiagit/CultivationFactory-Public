@@ -20,7 +20,7 @@ def attack_identity(engine):
     A source or attacker alone is insufficient: Extra Attack and nested attacks
     need separate cards even when they use the same weapon against one target.
     """
-    from .ext.attack_scope import current
+    from .attack_provenance import current
     frame = current(engine)
     if frame is not None and frame["roll_id"]:
         return frame["actor_id"], frame["target_id"], frame["source"], frame["roll_id"]

@@ -12,12 +12,12 @@ DESIGNS = {
     "air.downburst.ignore_resistance": {
         "minimum_cl": 10,
         "cue": "Unbroken Downburst: Action, 4 CP; grounded area control; ignores Resistance",
-        "concept": {"generator_version": 3, "name": "Unbroken Downburst", "intent": "Ground flying threats with the published Downburst effect and Ignore Resistance.", "primary_talent_id": "TAL_AIR_DOWNBURST_SEAL", "base_form": "burst", "secondary_talent_ids": [], "augment_ids": ["ignore_resistance"], "drawback_ids": []},
+        "concept": {"generator_version": 3, "name": "Unbroken Downburst", "intent": "Ground flying threats with the published Downburst effect and Ignore Resistance.", "primary_talent_id": "tianxia.talent.air.downburst_seal_storm", "base_form": "burst", "secondary_talent_ids": [], "augment_ids": ["ignore_resistance"], "drawback_ids": []},
     },
     "air.gale.ignore_resistance": {
         "minimum_cl": 15,
         "cue": "Unbroken Gale: Action, 4 CP; long-line damage and displacement; ignores Resistance",
-        "concept": {"generator_version": 3, "name": "Unbroken Gale", "intent": "Open a retreat corridor with the published Heaven-Splitting Gale effect and Ignore Resistance.", "primary_talent_id": "TAL_AIR_HEAVEN_SPLITTING_GALE", "base_form": "line", "secondary_talent_ids": [], "augment_ids": ["ignore_resistance"], "drawback_ids": []},
+        "concept": {"generator_version": 3, "name": "Unbroken Gale", "intent": "Open a retreat corridor with the published Heaven-Splitting Gale effect and Ignore Resistance.", "primary_talent_id": "tianxia.talent.air.heaven_splitting_gale_cutting_storm", "base_form": "line", "secondary_talent_ids": [], "augment_ids": ["ignore_resistance"], "drawback_ids": []},
     },
 }
 

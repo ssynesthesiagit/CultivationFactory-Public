@@ -122,7 +122,7 @@ const visible = (node) => node && !node.hidden && (!node.parentElement || visibl
   assert.equal(preview.children.length, 0);
   assert.equal(byId("grow-forge-choices").querySelector("[data-forge-choice]"), choice);
   assert.equal(choice.value, "blinded");
-  const arrow = secondary("TAL_AIR_ARROW_TURNING_BREATH");
+  const arrow = secondary("tianxia.talent.air.arrow_turning_breath_guard");
   assert.ok(!visible(arrow.parentElement), "dropped Ward payload must be hidden");
   assert.match(byId("grow-forge-hidden").textContent, /effects? hidden/);
   unchanged();
@@ -133,9 +133,9 @@ const visible = (node) => node && !node.hidden && (!node.parentElement || visibl
   assert.equal(preview.children.length, 0);
   const poison = secondary("POISON_BASE_DELIVER_THE_DOSE");
   const disease = secondary("DISEASE_BASE_SOW_THE_FEVER_SEED");
-  assert.ok(!visible(disease.parentElement), "Primary Sphere must be excluded from Secondaries");
-  assert.ok(!visible(poison.parentElement), "unsupported Poison consequence must be hidden");
-  assert.match(poison.parentElement.title, /Constitution save/);
+  assert.ok(!visible(disease.parentElement), "Primary Aspect must be excluded from Secondaries");
+  assert.ok(!visible(poison.parentElement), "target Poison effect must be hidden in a Ward");
+  assert.match(poison.parentElement.title, /Ward/);
   assert.equal(poison.parentElement.dataset.tip, poison.parentElement.title);
   assert.match(text(poison.parentElement), /\(base ability\)/);
   assert.match(text(primary), /Sow the Fever Seed \(base ability\)/);
@@ -163,7 +163,7 @@ const visible = (node) => node && !node.hidden && (!node.parentElement || visibl
   // Time the ordinary (non-GM) path, including limit arithmetic, actual change
   // handlers and mounted DOM updates over >=60 chips, not just arithmetic.
   gmOn = false;
-  state.secondary_talent_ids = ["TAL_AIR_ARROW_TURNING_BREATH"];
+  state.secondary_talent_ids = ["tianxia.talent.air.arrow_turning_breath_guard"];
   form.value = "strike";
   G.onChange({ target: form });
   assert.ok(fixture.sources.length >= 60);

@@ -1,0 +1,65 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "NEXT4: Wax-Tempered Body's Yielding Wax saving-throw Advantage.",
+ "mechanics": {
+  "insight.wax-tempered-body": {
+   "text_sha256": "a280e557cc063b595727eaf04c99de327d14d2102113369812eb313b135ec2b6",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "reviewed_final",
+    "trigger_events": [
+     {
+      "conditions": [
+       "grappled",
+       "restrained",
+       "prone"
+      ],
+      "includes_self": true,
+      "kind": "creature_d20",
+      "rolls": [
+       "save"
+      ],
+      "self_only": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "requires_resource": null,
+     "requires_zone_los": null,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "includes_self": false,
+     "reactor_hears": false,
+     "once": null
+    }
+   },
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "the saving throw",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3824",
+     "origin": "reviewed"
+    }
+   ],
+   "free": true,
+   "prerequisite": "Body Refining or a recorded Wax inheritance, manual, teacher, transformation, or other legal access source"
+  }
+ }
+}

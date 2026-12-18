@@ -14,7 +14,7 @@ test('every object face has a top-down drawing or an intentional glyph fallback'
   assert.equal(objectArt('future_kind'), null);
 });
 
-// Owner 2026-10-08: "half of them arent even in a form that represents the label". Every kind except the door,
+// Every kind except the door,
 // gate and window (another lane's) is a real top-down drawing: no glyph or emoji face, turned by its rotation.
 const DRAWN = ['barricade', 'wall_section', 'pillar', 'statue', 'ice_block', 'crate', 'barrel', 'chest', 'cart', 'banner', 'rope', 'vine', 'bell', 'custom'];
 const EMOJI = /\p{Extended_Pictographic}/u;

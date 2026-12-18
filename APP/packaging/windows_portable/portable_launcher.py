@@ -31,8 +31,6 @@ from app.core import Settings, canonical_json, sha256_file, sha256_json
 from app.runtime import PRIVATE_PYTHON_ENV
 from product_bootstrap import ProductBootstrapService
 
-FACTORY_NAME = "Tianxia_Factory_HF05ZVK_R1H_Phase2I_HF2.zip"
-FACTORY_SHA256 = "4daf167cf634f27efef4dd2f1c8700bb4b7037cc6234c32be1af90aea5916385"
 FOUNDATION_NAME = "Tianxia_Foundation_FactoryApp_Handoff_v1_0.zip"
 FOUNDATION_SHA256 = "df80217c64c0808190c85531095e5e78aa96ff6808be369915f36fbb4189771c"
 APP_LABEL = "Tianxia Factory"
@@ -249,7 +247,6 @@ class PortablePaths:
             logs_dir=data / "Logs",
             backups_dir=data / "Backups",
             security_dir=data / "security",
-            factory_zip=self.bundled_content / FACTORY_NAME,
             fixture_path=None,
         )
 
@@ -308,9 +305,7 @@ def ensure_owner_layout(paths: PortablePaths) -> Settings:
 
 
 def stage_bundled_content(paths: PortablePaths, settings: Settings) -> dict[str, Any]:
-    factory = paths.bundled_content / FACTORY_NAME
     foundation = paths.bundled_content / FOUNDATION_NAME
-    verify_exact(factory, FACTORY_SHA256, "Bundled Factory input")
     verify_exact(foundation, FOUNDATION_SHA256, "Bundled Foundation handoff")
     target = settings.inbox_dir / FOUNDATION_NAME
     if target.exists():
@@ -321,7 +316,7 @@ def stage_bundled_content(paths: PortablePaths, settings: Settings) -> dict[str,
             )
     else:
         target.write_bytes(foundation.read_bytes())
-    return {"factory": str(factory), "foundation_inbox": str(target)}
+    return {"foundation_inbox": str(target)}
 
 
 def bootstrap(paths: PortablePaths, settings: Settings) -> dict[str, Any]:

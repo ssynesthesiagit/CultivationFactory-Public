@@ -88,6 +88,24 @@ def place(table, mid, state, candidate, *, centre_on=None, pick=None, other=None
     raise AssertionError("too many placement prompts")
 
 
+def ai_square_choice(context, matches, xy):
+    """Select an issued AI action and submit the model seat's explicit square aim.
+
+    The same scripted controller may also score native rows for the human
+    table, where the concrete destination is already part of the candidate.
+    """
+    from combat.gate2_runtime_models import Position
+    from combat.gate4_adapters import ManualControllerAdapter
+
+    position = Position(x=xy[0], y=xy[1])
+    candidate = next(c for c in context.legal_candidates if matches(c)
+                     and (c.metadata.get("placement_picker") or c.destination == position))
+    choice = ManualControllerAdapter(lambda _: (candidate.candidate_id, ())).choose_primary_action(context)
+    if not candidate.metadata.get("placement_picker"):
+        return choice
+    return choice.model_copy(update={"intent": choice.intent.model_copy(update={"placement_destination": position})})
+
+
 def square_candidate(table, mid, label, xy, *, contains=False):
     """The exact candidate id for the table row `label` aimed at ground square `xy`.
 

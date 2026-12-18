@@ -1,10 +1,10 @@
-"""Senses in a fight (owner 2026-09-28 docket: "Darkvision, Blindsight, Tremorsense, Scent, AND the Aspects' own unique
+"""Senses in a fight: Darkvision, Blindsight, Tremorsense, Scent, and the Aspects' own unique
 senses ... so plain Darkness (Darkvision sees through) differs from Pure Darkness (Darkvision 5 ft, other senses halved);
-hiding/Search/attack modes should read them").
+hiding/Search/attack modes should read them.
 
 A fighter's senses come from its compiled bundle (``bundle["senses"]``, written by combat/factory_compiler.py from the
-records it owns and combat/rules/senses.json) and from abilities it is using now (a Sense condition, combat/ext/
-docket_senses.py). What each sense does here:
+records it owns and combat/rules/senses.json) and from abilities it is using now (a Sense condition, granted below
+in this module). What each sense does here:
 
   Darkvision        sees through the Way of Darkness's plain Darkness within its range ("A creature with Darkvision can
                     see through this Darkness"); inside Pure Darkness only within 5 feet.
@@ -21,7 +21,7 @@ through a wall that blocks sight (Total Cover): line of sight is still the grid'
 The Way of Darkness's Melds (Darkvision, Dark Slaughter, Clearsight, Hide in Darkness, Step Through Darkness): several at once
 (owner 2026-09-29 struck the printed "only one Meld talent granted by the same cultivator"). Melds are cast before a fight
 (combat/prefight.py) or in it: "Meld: <talent>" (an Action; Concentration unless Persistent Meld's
-2 CP are paid too; combat/ext/docket_senses.py). A fight made before pre-fight buffs starts with the first the character
+2 CP are paid too; the timed sense grants below). A fight made before pre-fight buffs starts with the first the character
 knows (combat/rules/senses.json melds). ``meld_active`` answers for every Meld.
 """
 
@@ -152,6 +152,11 @@ def _bundle(engine: Any, actor_id: str) -> dict[str, Any]:
     cache = engine.__dict__.setdefault("_sense_bundles", {})
     if actor_id not in cache:
         bundle = next((row for row in getattr(engine, "typed_bundle_documents", ()) or () if row.get("actor_id") == actor_id), None)
+        if bundle is None:
+            # A summoned creature's own bundle rides its summoner's ("summons" rows, combat/summons.py):
+            # its senses are read the same way, so a creature with Darkvision in its data row sees by it.
+            bundle = next((row for doc in getattr(engine, "typed_bundle_documents", ()) or ()
+                           for row in doc.get("summons") or () if row.get("actor_id") == actor_id), None)
         cache[actor_id] = (bundle or {}).get("senses") or {}
     return cache[actor_id]
 
@@ -220,18 +225,7 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
             rows.append({"feature_id": str(typed_source.get("option_of") or typed_source.get("source") or source),
                          "sense": data.get("sense"), "range_ft": int(data.get("range_ft") or 0), "when": "active",
                          **({"against_conditions": list(data["against_conditions"])} if data.get("against_conditions") else {})})
-    from . import ext
-
-    for provider in ext.subscribers("sense_rows"):
-        replacement = provider(engine, actor, rows)
-        if replacement is not None:
-            rows = replacement
     for row in rows:
-        answers = ext.run_strict('sense_grant_allowed', engine, actor, row, seen)
-        if any(answer is not None and type(answer) is not bool for answer in answers):
-            raise ValueError('sense_grant_allowed must return bool or None')
-        if False in answers:
-            continue
         if unrestricted_only and row.get("against_conditions"):
             continue
         when = row.get("when") or "always"
@@ -253,13 +247,7 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
         feet = plain.get(sense, 0)
         for granted, extra in adds.get(sense, []):
             feet = feet + extra if feet else granted  # "If the target already possesses Darkvision, increase its range by 30 feet instead"
-        out[sense] = {"range_ft": feet, **({"against_conditions": against[sense]} if sense in against else {})}
-    from . import ext
-
-    for sense, row in out.items():
-        row["range_ft"] = max(0, int(row["range_ft"]) + sum(ext.run("sense_range", engine, actor, sense)))
-        divisors = [int(n) for n in ext.run_strict("sense_range_divisor", engine, actor, sense) if n is not None]
-        row["range_ft"] //= max([1, *divisors])
+        out[sense] = {"range_ft": max(0, feet), **({"against_conditions": against[sense]} if sense in against else {})}
     return out
 
 
@@ -282,7 +270,7 @@ def _pure_around(engine: Any, *creatures: Any) -> list[Any]:
 def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
           unrestricted_only: bool = False) -> int:
     """How far this sense of the viewer reaches toward ``seen``: Pure Darkness around either of them cuts Darkvision to
-    5 feet and halves the others; Clearsight lets its owner's Darkvision through its own Pure Darkness."""
+    5 feet and halves the others."""
     if sense == "spiritual_sense" and getattr(seen, "perception_cell", False):
         return 0  # Spiritual Sense perceives creatures, not empty terrain.
     row = of(engine, viewer, unrestricted_only=unrestricted_only, seen=seen).get(sense)
@@ -291,19 +279,10 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
     if row.get("against_conditions") and not any(condition.condition_id in row["against_conditions"] for condition in seen.conditions.values()):
         return 0
     feet = int(row["range_ft"])
-    # A creature-qualified range never enters the general sight projection.
-    if not unrestricted_only:
-        from . import ext
-        for minimum in ext.run("sense_target_range", engine, viewer, sense, seen):
-            if isinstance(minimum, int) and not isinstance(minimum, bool):
-                feet = max(feet, minimum)
     pure = [zone] if zone is not None and _pure(zone) else ([] if zone is not None else _pure_around(engine, viewer, seen))
     if pure:
-        from . import zones
-
         if sense == "darkvision":
-            if not all(zones.clear_sighted(engine, row_, viewer) for row_ in pure):
-                feet = min(feet, int((rules().get("pure") or {}).get("darkvision_ft") or 5))
+            feet = min(feet, int((rules().get("pure") or {}).get("darkvision_ft") or 5))
         else:
             feet //= 2
     return feet
@@ -400,6 +379,23 @@ def _footprint_query_key(engine: Any, actor: Any) -> tuple[Any, ...]:
     return tuple(sorted((int(x), int(y)) for x, y in cells))
 
 
+def _cells_key(cells: Any) -> tuple:
+    """Hashable form of a footprint or volume cell set, for read-query keys.
+
+    A footprint cell (x, y) and the same square as a Position (x, y, 0) are the
+    same ray endpoint (combat/space.point), so both normalize to (x, y, 0);
+    volume cells keep their real z.
+    """
+    rows = []
+    for cell in cells or ():
+        if hasattr(cell, "x"):
+            rows.append((int(cell.x), int(cell.y), int(cell.z)))
+        else:
+            values = tuple(int(v) for v in cell)
+            rows.append(values if len(values) == 3 else (values[0], values[1], 0))
+    return tuple(sorted(set(rows)))
+
+
 @pure
 def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = False,
               sight_only: bool = False) -> bool:
@@ -421,8 +417,15 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     squares, condition ids and the scoped sight action (a plug-in sight route
     can be action-specific). Outside a pass every call computes afresh.
     """
-    from .read_queries import invariant_query
+    from .read_queries import enumeration_cache, invariant_query
 
+    if enumeration_cache(engine) is None:
+        # No candidate pass to share into: the key below would be built and thrown away
+        # (invariant_query computes afresh without a cache), and building it json-dumps
+        # both creatures' condition data on every call. Presentation reads (fog
+        # perception) ask thousands of times per read.
+        return _perceives(engine, viewer, seen,
+                          locate_concealed=locate_concealed, sight_only=sight_only)
     frame = getattr(engine, '_shot_geometry', None)
     # A scoped plug-in sight route is a creature-to-creature projectile
     # exception. Synthetic cell probes ("can this square be seen?") have no
@@ -510,7 +513,10 @@ def _sees_into_dark(engine: Any, viewer: Any, seen: Any, available: dict[str, di
     """Whether a sense that sees through darkness or obscurement -- Blindsight, Truesight, Spiritual Sense -- reaches
     this square. Such a sense does not change the light level; it lets the creature act anyway (spec §2.8)."""
     for sense in available:
-        if not (set((_kinds().get(sense) or {}).get("through") or ()) & {"darkness", "obscured"}):
+        through = set((_kinds().get(sense) or {}).get("through") or ())
+        if "darkness_ordinary" in through:
+            return True  # ordinary (unlit) darkness only, with no printed range: pierces() never matches this token
+        if not (through & {"darkness", "obscured"}):
             continue
         if _within(engine, viewer, seen, reach(engine, viewer, sense, seen)):
             return True
@@ -556,26 +562,24 @@ def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
     elevated = viewer.position.z or seen.position.z or engine.grid.finite_heights
     cells = engine._actor_volume if elevated else engine._actor_cells
     target = (seen.position,) if getattr(seen, "perception_cell", False) else cells(seen)
-    return engine.grid.line_of_sight_between_cell_sets(
-        cells(viewer), target, obscured_cells=engine._obscured_cells())
+    viewer_cells = cells(viewer)
+    obscured = engine._obscured_cells()
+    # One ray serves every sight question between the same two cell sets in a pass:
+    # _perceives casts it, then the lighting check, the ordinary-sight re-ask and the
+    # nonvisual-sense re-ask cast it again (over half the raycasts in a table read
+    # were repeats). The grid call is pure for fixed cell sets and obscured cells
+    # inside a pass, so shared_query can hand the one answer to all of them.
+    from .read_queries import shared_query
+    key = ('senses.physical_sight', _cells_key(viewer_cells), _cells_key(target),
+           frozenset(obscured or ()))
+    return shared_query(engine, key, lambda: engine.grid.line_of_sight_between_cell_sets(
+        viewer_cells, target, obscured_cells=obscured))
 
 
 def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
-    """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``; a creature a Sensing Eye array's owner
-    has located with its Pulse is pinpointed by that owner (Formations: "you know its location, even if it is Invisible or Hidden")."""
+    """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``."""
     if not engine._on_battlefield(viewer) or not engine._on_battlefield(seen):
         return False
-    if any(condition.condition_id == "condition:typed.formation_located" for condition in seen.conditions.values()):
-        from .ext import formations
-
-        if formations.located(engine, viewer, seen):
-            return True
-    from . import ext
-    replies = ext.run_strict('pinpoint_target', engine, viewer, seen)
-    if any(type(reply) is not bool for reply in replies):
-        raise ValueError('pinpoint_target requires a boolean or None')
-    if True in replies:
-        return True
     kinds = [sense for sense in of(engine, viewer) if (_kinds().get(sense) or {}).get("pinpoints")]
     return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
 
@@ -766,19 +770,21 @@ def perceives_without_sight(engine: Any, viewer: Any, seen: Any) -> bool:
 
 
 def plugin_condition_masks(engine: Any, attacker: Any, target: Any, *, sight_only: bool = False) -> dict[str, set[str]]:
-    """Shared plug-in masks for perception and attack-mode condition queries.
+    """Shared rule masks for perception and attack-mode condition queries.
 
     Innate sense masks are derived separately, because they query perception.
-    Legacy hook answers are visual by default. A hook may return
-    ``{"conditions": {entity_id: {condition_ids}}, "visual": False}`` when a
-    nonvisual sense lets its owner ignore concealment. Sight-only presentation
+    The masks come from exposure (combat/stealth.masked) and visible residue
+    (combat/ext/field_rules.visible_residue), in that order. Answers are visual by
+    default; an answer may be ``{"conditions": {entity_id: {condition_ids}}, "visual": False}``
+    when a nonvisual sense lets its owner ignore concealment. Sight-only presentation
     skips those masks; combat queries retain them. Empty answers are inert and
     never change stored conditions.
     """
-    from . import ext
+    from .stealth import masked
+    from .zones import visible_residue
 
     out: dict[str, set[str]] = {}
-    for extra in ext.run("masked_conditions", engine, attacker, target):
+    for extra in (masked(engine, attacker, target), visible_residue(engine, attacker, target)):
         if not isinstance(extra, dict):
             continue
         visual = extra.get("visual", True)
@@ -820,3 +826,73 @@ def finds(engine: Any, searcher: Any, hidden_one: Any) -> bool:
 def summary(engine: Any, actor: Any) -> list[str]:
     """"Darkvision 60 ft", ... -- for the sheet and the fight log."""
     return [f"{sense.replace('_', ' ').title()} {row['range_ft']} ft" for sense, row in of(engine, actor).items()]
+
+
+# ------------------------------------------------------------------------------------------------ senses for a while
+def _grant(ctx: Any, sense: str, feet: int, *, duration: dict[str, Any], against: list[str] | None = None,
+           requires_condition: str | None = None, requires_condition_data: dict[str, Any] | None = None) -> None:
+    from .effect_endings import until_round
+
+    if feet <= 0:
+        return
+    engine, actor = ctx.engine, ctx.actor
+    for iid, condition in list(actor.conditions.items()):  # using it again renews it
+        if condition.condition_id == SENSE and (condition.data or {}).get("source") == ctx.source and (condition.data or {}).get("sense") == sense:
+            actor.conditions.pop(iid)
+            engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                                 payload={"condition_id": condition.condition_id, "instance_id": iid})
+    concentration = bool(duration.get("concentration"))
+    until = None if concentration else until_round(engine, duration)
+    label = f"{sense.replace('_', ' ').title()} {feet} ft"
+    engine._apply_condition(actor, SENSE, ctx.source, actor.entity_id, expires_on="UNTIL_REMOVED",
+                            data={"sense": sense, "range_ft": feet, "source": ctx.source, "label": label, "concentration": concentration,
+                                  **({"until_round": until} if until is not None else {}),
+                                  **({"against_conditions": list(against)} if against else {}),
+                                  **({"requires_condition": requires_condition} if requires_condition else {}),
+                                  **({"requires_condition_data": dict(requires_condition_data)} if requires_condition_data else {})})
+
+
+def sense_while_active(ctx: Any) -> None:
+    """An ability whose text gives a sense for its duration (combat/rules/senses.json grants with when "active")."""
+    typed = ctx.typed or {}
+    record = str(typed.get("option_of") or typed.get("source") or "")
+    grant = (rules().get("grants") or {}).get(record)
+    if not grant or grant.get("when") != "active" or not ctx.actor.active:
+        return
+    duration = dict(grant.get("duration") or typed.get("duration") or {})
+    cl = int((ctx.numbers or {}).get("cl") or 1)
+    for row in grant.get("senses") or []:
+        _grant(ctx, str(row["sense"]), _range(row, cl), duration=duration, against=row.get("against_conditions"))
+
+
+def gain_sense(ctx: Any, eff: dict[str, Any]) -> None:
+    """A typed sense for the ability's duration; requires_condition binds it to live owner state."""
+    if eff.get("expend") == "martial_focus":
+        if ctx.actor.resources.get(MARTIAL_FOCUS, 0) < 1:
+            ctx.rider("No Martial Focus to expend.")
+            return
+        ctx.engine._spend_resource(ctx.actor, MARTIAL_FOCUS, 1, ctx.source)
+    feet = _range(eff, int((ctx.numbers or {}).get("cl") or 1))
+    _grant(ctx, str(eff.get("sense") or ""), feet, duration=dict((ctx.typed or {}).get("duration") or {}),
+           requires_condition=str(eff["requires_condition"]) if eff.get("requires_condition") else None,
+           requires_condition_data=eff.get("requires_condition_data"))
+
+
+def nominal_senses_end(engine: Any, actor: Any, checkpoint: str) -> None:
+    if checkpoint == "START_OF_TURN":
+        senses_end(engine, actor)
+
+
+def senses_end(engine: Any, actor: Any) -> None:
+    """A sense held for a while ends when its time is up (checked at the start of its holder's turn) or with the
+    Concentration that held it."""
+    for iid, condition in list(actor.conditions.items()):
+        if condition.condition_id != SENSE:
+            continue
+        data = condition.data or {}
+        over = data.get("until_round") is not None and engine.state.round_number >= int(data["until_round"])
+        dropped = data.get("concentration") and not concentrating_on(actor, data.get("source"))  # current or held
+        if over or dropped:
+            actor.conditions.pop(iid)
+            engine._append_event("CONDITION_REMOVED", str(data.get("source") or "senses"), actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                                 payload={"condition_id": condition.condition_id, "instance_id": iid, "reason": "ended"})

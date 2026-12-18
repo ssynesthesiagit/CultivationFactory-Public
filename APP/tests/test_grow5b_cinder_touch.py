@@ -1,14 +1,14 @@
 """Cinder Touch through the real compiled character and fight engine.
 
-Printed text (LocalSources/03_paths/Qi/Tianxia_Qi_Cultivation_Subpath_Compendium_R19.md, CL3):
+Printed text (authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md, CL3 Cinder Touch):
 
     Gain Resistance to Fire damage.
-    Once per turn, ykyp one of uled Qi-wplvicw anvmowddel avply chvcye, one bdcignwg ubnvdrt by
-    the igeifveicg cdwcl ulsplmhead Fire pkptas ndwdl to nygh Pybhlehrsnf Bhutf.
+    Once per turn, when one of your Qi-powered techniques deals damage, one creature damaged by
+    the activation takes additional Fire damage equal to your Proficiency Bonus.
 
 Both clauses are mandatory: the printed record offers no choice to decline the extra damage, so a
-compiled character applies it automatically. The control case for the branch review's \"declined
-trigger\" is therefore a character that does not own Cinder Touch: the same Qi-powered hit must gain
+compiled character applies it automatically. The control case for the branch review's "declined
+trigger" is therefore a character that does not own Cinder Touch: the same Qi-powered hit must gain
 no extra Fire damage and no Fire Resistance.
 """
 from __future__ import annotations

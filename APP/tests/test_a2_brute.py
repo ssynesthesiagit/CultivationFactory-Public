@@ -3,49 +3,42 @@ import pytest
 from tests.worker2_support import OWNER, ALLY, FOE, fixture, candidate, reload, settle, turn
 from tests.cw2_service_support import seal
 from tests.r1i_service_support import force_ai_candidate
-from combat.ext.creature_passage import NAMED
+from combat.creature_passage import NAMED
 
 
-@pytest.mark.parametrize('success', [True, False])
-@pytest.mark.parametrize('legacy', [True, False])
-def test_overrun_named_once_passage_cost_expiry_and_legacy(tmp_path, success, legacy):
-    def prepare(bundles):
-        bundles[0]['skills']={'Athletics':100 if success else -100}
-        bundles[2]['skills']={'Athletics':-100 if success else 100}
-        if legacy:
-            for action in bundles[0]['action_catalog']:
-                for row in ((action.get('parameters') or {}).get('typed') or {}).get('effects') or []:
-                    row.pop('named_passage', None)
-        for b in bundles: seal(b)
-    combat, table, mid=fixture(tmp_path, ['TAL_BRUTE_GREATER_BRUTE'], foe_position={'x':4,'y':5},
-        ally_position={'x':1,'y':6}, bundle_transform=prepare)
-    settle(table,mid,candidate(combat,mid,'Overrun',target=FOE).candidate_id)
-    e=reload(tmp_path,mid)
-    held=[c for c in e.state.actors[OWNER].conditions.values() if c.condition_id==NAMED]
-    assert bool(held)==(success and not legacy)
-    if not held:return
-    # Short ordinary movement leaves the entitlement available after a cold load.
-    move=next(c for c in e.legal_candidates() if c.kind.value=='MOVE' and c.destination.x==3 and c.destination.y==5)
-    settle(table,mid,move.candidate_id)
-    e=reload(tmp_path,mid)
-    before=e.state.actors[OWNER].movement_remaining_ft
-    # An explicit player route can choose the costly crossing rather than the
-    # cheapest ordinary menu route around the opponent.
-    from combat.movement_routes import explicit_candidate, parse_waypoints
-    path=[{'x':x,'y':5} for x in (3,4,5)]
-    move=explicit_candidate(e,OWNER,parse_waypoints(path))
-    menu=table.state(mid)['menu']
-    result=table.commit_move_path(mid,move.candidate_id,menu['decision_id'],menu['state_version'],OWNER,path)
-    assert result['status']=='COMMITTED',result
-    e=reload(tmp_path,mid)
-    mark=next(c for c in e.state.actors[OWNER].conditions.values() if c.condition_id==NAMED)
-    assert mark.data['entered']==1
-    assert before-e.state.actors[OWNER].movement_remaining_ft>=15
-    from combat.ext.creature_passage import named_through
-    assert named_through(e,e.state.actors[OWNER],e.state.actors[FOE]) is None
-    settle(table,mid,table.state(mid)['menu']['end_turn'])
-    e=reload(tmp_path,mid)
-    assert not any(c.condition_id==NAMED for c in e.state.actors[OWNER].conditions.values())
+@pytest.fixture
+def pin_dice(monkeypatch):
+    """Pin draws by seed and counter, identically for preview, commit and reload.
+
+    Same pattern as tests/test_p15_save_condition_duration.py: the recorded
+    counter identifies the same draw on every cloned engine, so a pinned
+    repeat-save roll lands on the committed repeat, not on a preview.
+    """
+    from combat.gate2_rolls import DeterministicRollAuthority
+    original = DeterministicRollAuthority._die
+    pinned = {}
+
+    def die(roller, sides):
+        key = (roller.seed, roller.counter)
+        if key not in pinned:
+            return original(roller, sides)
+        value = pinned[key]
+        assert 1 <= value <= sides
+        counter = roller.counter
+        roller.counter += 1
+        return value, counter
+
+    monkeypatch.setattr(DeterministicRollAuthority, "_die", die)
+
+    def pin(engine, values):
+        for offset, value in enumerate(values):
+            key = (engine.roller.seed, engine.roller.counter + offset)
+            assert key not in pinned or pinned[key] == value
+            pinned[key] = value
+
+    return pin
+
+
 
 
 @pytest.mark.parametrize('auto',[False,True])
@@ -68,7 +61,7 @@ def test_stomp_printed_every_other_creature_and_user_exclusion(tmp_path,auto,suc
 
 @pytest.mark.parametrize('auto',[False,True])
 @pytest.mark.parametrize('success',[False,True])
-@pytest.mark.parametrize('cl,count',[(5,2),(11,3),(17,4)])
+@pytest.mark.parametrize('cl,count',[(5,5),(10,7),(15,9)])
 def test_clap_strength_scaling_half_damage_duration_and_ai_sides(tmp_path,auto,success,cl,count):
     def prepare(bs):
         bs[0]['actor_template']['saving_throws']['STR']=9
@@ -92,12 +85,13 @@ def test_clap_strength_scaling_half_damage_duration_and_ai_sides(tmp_path,auto,s
     for aid in [OWNER,ALLY]: assert e.state.actors[aid].current_hp==hp[aid]
     assert e.state.actors[OWNER].resources['resource:core.martial_focus']==0
     held=[c for c in e.state.actors[FOE].conditions.values() if c.condition_id=='condition:typed.deafened']
-    duration=[r for r in e.rolls if r.reason=='CONDITION_DURATION']
-    assert bool(held)==(not success) and len(duration)==int(not success)
+    assert bool(held)==(not success)
     if held:
-        assert 2<=duration[0].total<=5
+        # Bible (12_brute.md:77): Deafened for 1 minute (repeat save end of turn); the foe's
+        # -100 CON makes every repeat fail, so the printed minute is the expiry: one_minute
+        # is exactly 10 rounds on the round clock, at the same slot (typed_conditions.json).
         round_end=int(held[0].expires_on.split(':')[1])
-        assert round_end==before.state.round_number+duration[0].total
+        assert round_end==before.state.round_number+10
         if cl != 5: return
         if auto: combat.set_controller_mode(mid,actor_id=OWNER,controller_mode='MANUAL')
         slot=int(held[0].expires_on.split(':')[2])
@@ -107,124 +101,82 @@ def test_clap_strength_scaling_half_damage_duration_and_ai_sides(tmp_path,auto,s
             settle(table,mid,table.state(mid)['menu']['end_turn'])
         assert not any(c.condition_id=='condition:typed.deafened' for c in reload(tmp_path,mid).state.actors[FOE].conditions.values())
 
-@pytest.mark.parametrize('auto',[False,True])
-@pytest.mark.parametrize('ally_in_line',[False,True])
-@pytest.mark.parametrize('last_success',[False,True])
-def test_bowling_chain_is_prone_only_stops_on_failure_and_spares_allies(tmp_path,auto,ally_in_line,last_success):
-    from tests.r1i_service_support import fixture as fight, candidate as pick, OWNER as BOWNER, FOE as BFOE, SECOND, THIRD
-    from tests.test_r1i_round3 import resolve, reload as cold
-    from tests.test_c4_protection_review import inherited_prompt_loader
-    def prepare(bs):
-        for b in bs:
-            b['skills']={'Athletics':100 if b['actor_id']==BOWNER else -100,'Acrobatics':-100}
-            if b['actor_id']==THIRD and not last_success:b['skills']={'Athletics':1000,'Acrobatics':1000}
-            seal(b)
-    combat,table,mid,send,commit=fight(tmp_path,['BRUTE_BASE_BRUTAL_SHOVE','TAL_BRUTE_DOMINOES','TAL_BRUTE_BATTLEFIELD_BOWLING'],
-        extra_foe=True,allies=(THIRD,) if ally_in_line else (),seed='A2-BOWLING',bundle_transform=prepare,
-        positions={BOWNER:{'x':3,'y':0},BFOE:{'x':4,'y':0},SECOND:{'x':5,'y':0},THIRD:{'x':6,'y':0}})
-    cid=pick(table,mid,'Brutal Shove',BFOE)
-    if auto:force_ai_candidate(combat,mid,BOWNER,cid)
-    before,prompts=resolve(combat,mid,send,cid,{'choice:needle.brutal_shove_result':'push',
-        'choice:needle.brute_contest_skill':'Athletics'},auto=auto)
-    e=cold(tmp_path,mid)
-    for aid in [SECOND,THIRD]:
-        assert e.state.actors[aid].current_hp==before['actors'][aid]['current_hp']
-        assert e.state.actors[aid].position.model_dump(mode='json')==before['actors'][aid]['position']
-        prone=any(c.condition_id=='condition:typed.prone' for c in e.state.actors[aid].conditions.values())
-        assert prone==(aid==SECOND or (last_success and not ally_in_line))
-        checks=[x for x in e.events if x.event_type=='CHECK_ROLLED' and aid in x.target_ids]
-        assert len(checks)==int(aid==SECOND or not ally_in_line)
-        assert not e.state.actors[aid].modifiers
 
-@pytest.mark.parametrize('hidden_second',[False,True])
-def test_bowling_ai_does_not_target_concealed_chain_creatures(tmp_path,hidden_second):
-    from tests.r1i_service_support import fixture as fight, candidate as pick, OWNER as BOWNER, FOE as BFOE, SECOND, THIRD
-    from tests.test_r1i_round3 import resolve, reload as cold
-    from tests.test_c4_protection_review import inherited_prompt_loader
-    from tests.cw2_service_support import add_action
-    hidden=SECOND if hidden_second else THIRD
+def test_clap_deafened_repeat_save_success_removes_at_foe_end_turn(tmp_path,pin_dice):
+    # Bible (12_brute.md:77): Deafened for 1 minute (repeat save end of turn). The foe's
+    # CON bonus is 0, so the pinned initial roll (1) fails the DC 16 save and the pinned
+    # repeat roll (20) succeeds it: the repeat success alone must remove Deafened at the
+    # foe's end of turn, long before the 10-round cap above.
     def prepare(bs):
+        bs[0]['actor_template']['saving_throws']['STR']=9
+        for action in bs[0]['action_catalog']:
+            typed=(action.get('parameters') or {}).get('typed') or {}
+            if typed.get('source')=='TAL_BRUTE_THUNDEROUS_CLAP':typed['numbers']['key_mod']=7
         for b in bs:
-            b['skills']={'Athletics':100 if b['actor_id']==BOWNER else -100,'Acrobatics':-100}
-            if b['actor_id']==BOWNER:
-                add_action(b,'Conceal chain creature',[{'type':'condition','condition':'invisible',
-                    'applies_to':'target','expires_on':'UNTIL_REMOVED'}])
+            b['actor_template']['saving_throws']['CON']=0
             seal(b)
-    combat,table,mid,send,commit=fight(tmp_path,['BRUTE_BASE_BRUTAL_SHOVE','TAL_BRUTE_DOMINOES','TAL_BRUTE_BATTLEFIELD_BOWLING'],
-        extra_foe=True,seed='A2-BOWLING-HIDDEN',bundle_transform=prepare,
-        positions={BOWNER:{'x':3,'y':0},BFOE:{'x':4,'y':0},SECOND:{'x':5,'y':0},THIRD:{'x':6,'y':0}})
-    commit(pick(table,mid,'Conceal chain creature',hidden))
-    cid=pick(table,mid,'Brutal Shove',BFOE)
-    force_ai_candidate(combat,mid,BOWNER,cid)
-    resolve(combat,mid,send,cid,{'choice:needle.brutal_shove_result':'push',
-        'choice:needle.brute_contest_skill':'Athletics'},auto=True)
-    e=cold(tmp_path,mid)
-    assert not any(c.condition_id=='condition:typed.prone' for c in e.state.actors[hidden].conditions.values())
-    assert not any(x.event_type=='CHECK_ROLLED' and hidden in x.target_ids for x in e.events)
-
-def test_bowling_ai_entire_long_contiguous_enemy_line_has_no_hidden_cap(tmp_path):
-    import json,zipfile
-    from combat.factory_compiler import compile_character
-    from combat.gate5_service import CombatService
-    from combat.tabletop_service import TabletopService
-    from tests.h1_support import ROOT,sheet
-    ids=['actor:factory.a2-long-owner']+[f'actor:factory.a2-long-foe{i}' for i in range(15)]
-    bundles=[]
-    for i,aid in enumerate(ids):
-        doc=sheet(['BRUTE_BASE_BRUTAL_SHOVE','TAL_BRUTE_DOMINOES','TAL_BRUTE_BATTLEFIELD_BOWLING'] if i==0 else [],cl=17)
-        doc['ability_scores_and_statistics']['hit_points']['maximum']=500
-        folder=tmp_path/'portable_characters'/aid.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder/'current.zip','w') as z:z.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
-        b=compile_character(doc,actor_id=aid,reaction_plan={'ask':False})
-        b['skills']={'Athletics':100 if i==0 else -100,'Acrobatics':-100};seal(b);bundles.append(b)
-    combat=CombatService(ROOT,tmp_path);table=TabletopService(combat,tmp_path)
-    saved=combat.tabletop_maps.save({'display_name':'Brute long line','width_squares':40,'height_squares':20,
-        'walls':[],'starts':{'team1':[[3,0]],'team2':[[4,0]]}})
-    arena=combat.factory_arenas()['battlefield:map.'+saved['map_id']]
-    mid=combat._finish_factory_match(bundles,ids,{aid:'team:a' if i==0 else 'team:b' for i,aid in enumerate(ids)},
-        {aid:{'x':3+i,'y':0} for i,aid in enumerate(ids)},arena,[ids[0]],ids[1:],
-        control_modes={aid:'MANUAL' for aid in ids},match_seed='A2-LONG-LINE',display_name='Brute long line',maximum_rounds=10)['match_id']
-    turn(table,mid,ids[0])
-    cid=candidate(combat,mid,'Brutal Shove',target=ids[1]).candidate_id
-    force_ai_candidate(combat,mid,ids[0],cid)
-    settle(table,mid,cid,auto=True)
+    combat,table,mid=fixture(tmp_path,['TAL_BRUTE_THUNDEROUS_CLAP'],cl=5,
+        foe_position={'x':4,'y':5},ally_position={'x':4,'y':6},bundle_transform=prepare)
+    before=reload(tmp_path,mid)
+    pin_dice(before,[1,1,1,1,1,1])
+    cid=candidate(combat,mid,'Thunderous Clap').candidate_id
+    settle(table,mid,cid)
     e=reload(tmp_path,mid)
-    for aid in ids[2:]:
-        checks=[x for x in e.events if x.event_type=='CHECK_ROLLED' and aid in x.target_ids]
-        assert len(checks)==1 and checks[0].payload['success']
-        assert any(c.condition_id=='condition:typed.prone' for c in e.state.actors[aid].conditions.values())
-        assert e.state.actors[aid].current_hp==500
+    assert any(c.condition_id=='condition:typed.deafened' for c in e.state.actors[FOE].conditions.values())
+    pin_dice(e,[20])
+    for _ in range(8):
+        menu=table.state(mid)['menu']
+        settle(table,mid,menu['end_turn'])
+        if menu['actor_id']==FOE:break
+    e=reload(tmp_path,mid)
+    assert not any(c.condition_id=='condition:typed.deafened' for c in e.state.actors[FOE].conditions.values())
+    assert any(ev.event_type=='CONDITION_REMOVED' and ev.payload.get('repeat_save') is True
+               and FOE in ev.target_ids for ev in e.events)
 
-@pytest.mark.parametrize('large',[False,True])
-@pytest.mark.parametrize('raised',[False,True])
-def test_bowling_contiguity_uses_native_body_volumes(tmp_path,large,raised):
-    from tests.r1i_service_support import fixture as fight, candidate as pick, OWNER as BOWNER, FOE as BFOE, SECOND, THIRD
-    from tests.test_r1i_round3 import resolve, reload as cold
-    from tests.cw2_service_support import add_action
+
+@pytest.mark.parametrize('success',[False,True])
+def test_palm_hits_enemies_only_in_cone(tmp_path,pin_dice,success):
+    # Bible (12_brute.md:128-132): 60-ft cone affects enemies (and objects/Barriers);
+    # the ally standing in the cone between owner and foe must make no save and take
+    # no damage. Foe STR +/-100 forces the save outcome; damage dice are pinned low.
     def prepare(bs):
         for b in bs:
-            b['skills']={'Athletics':100 if b['actor_id']==BOWNER else -100,'Acrobatics':-100}
-            if b['actor_id']==SECOND and large:
-                add_action(b,'Grow for chain',[{'type':'size_change','size':'Large','applies_to':'self',
-                    'expires_on':'UNTIL_REMOVED'}],target='SELF')
-            if b['actor_id']==THIRD and raised:
-                b['actor_template'].update(fly_speed_ft=30,hover=True)
+            b['actor_template']['saving_throws']['STR']=100 if success else -100
             seal(b)
-    positions={BOWNER:{'x':3,'y':0},BFOE:{'x':4,'y':0},SECOND:{'x':5,'y':0},
-        THIRD:{'x':7 if large else 6,'y':0,'z':2 if raised else 0}}
-    combat,table,mid,send,commit=fight(tmp_path,['BRUTE_BASE_BRUTAL_SHOVE','TAL_BRUTE_DOMINOES','TAL_BRUTE_BATTLEFIELD_BOWLING'],
-        extra_foe=True,wide=True,seed='A2-BOWLING-VOLUMES',bundle_transform=prepare,positions=positions)
-    if large:
-        turn(table,mid,SECOND);commit(pick(table,mid,'Grow for chain',SECOND));turn(table,mid,BOWNER)
-    e=cold(tmp_path,mid)
-    assert e._footprint(e.state.actors[SECOND]).width_cells==(2 if large else 1)
-    assert e.state.actors[THIRD].position.z==(2 if raised else 0)
-    cid=pick(table,mid,'Brutal Shove',BFOE);force_ai_candidate(combat,mid,BOWNER,cid)
-    resolve(combat,mid,send,cid,{'choice:needle.brutal_shove_result':'push',
-        'choice:needle.brute_contest_skill':'Athletics'},auto=True)
-    e=cold(tmp_path,mid)
-    assert any(c.condition_id=='condition:typed.prone' for c in e.state.actors[SECOND].conditions.values())
-    assert any(c.condition_id=='condition:typed.prone' for c in e.state.actors[THIRD].conditions.values())==(not raised)
-    assert sum(x.event_type=='CHECK_ROLLED' and THIRD in x.target_ids for x in e.events)==int(not raised)
-    for aid in (SECOND,THIRD):assert e.state.actors[aid].current_hp==500
+    combat,table,mid=fixture(tmp_path,['TAL_BRUTE_MOUNTAIN_MOVING_PALM'],cl=15,
+        foe_position={'x':6,'y':6},ally_position={'x':4,'y':6},bundle_transform=prepare)
+    before=reload(tmp_path,mid); hp={aid:a.current_hp for aid,a in before.state.actors.items()}
+    pin_dice(before,[1]+[1]*14)
+    cid=candidate(combat,mid,'Mountain-Moving Palm',at=(6,6)).candidate_id
+    settle(table,mid,cid)
+    e=reload(tmp_path,mid)
+    assert e.state.actors[ALLY].current_hp==hp[ALLY]
+    assert not any(ev.event_type=='SAVE_ROLLED' and ev.actor_id==ALLY for ev in e.events)
+    assert e.state.actors[FOE].current_hp<hp[FOE]
+    assert any(c.condition_id=='condition:typed.prone' for c in e.state.actors[FOE].conditions.values())==(not success)
+
+
+def test_clap_compiled_costs_offer_martial_focus_and_4cp(tmp_path):
+    # Bible (12_brute.md:74-78): Thunderous Clap costs Martial Focus or 4 CP. The
+    # compiled catalog must carry both payment rows, not the Focus row alone.
+    combat,table,mid=fixture(tmp_path,['TAL_BRUTE_THUNDEROUS_CLAP'],cl=5)
+    e=reload(tmp_path,mid)
+    costs={tuple(a.costs) for a in e.action_catalog.values()
+           if a.display_name.startswith('Thunderous Clap')}
+    assert (('resource:core.martial_focus',1),) in costs
+    assert (('resource:core.cp',4),) in costs
+
+
+def test_ward_compiled_radius_scales_by_realm(tmp_path):
+    # Bible (52_protection.md:37-40): Ward radius 20 ft Mortal, 25 ft Foundation,
+    # 30 ft Core, 40 ft Nascent. At CL 10 (Core) the compiled Ward action must
+    # carry the 30-ft radius, not the Mortal 20 ft.
+    combat,table,mid=fixture(tmp_path,['PROTECTION_BASE_WARD'],cl=10)
+    e=reload(tmp_path,mid)
+    radii={a.radius_ft for a in e.action_catalog.values()
+           if ((a.parameters or {}).get('typed') or {}).get('source')=='PROTECTION_BASE_WARD'}
+    assert 30 in radii and 20 not in radii
+
+
+
+

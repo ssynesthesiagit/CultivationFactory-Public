@@ -16,7 +16,8 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-from app.core import FoundryError, canonical_json, sha256_bytes, sha256_json
+from app.core import FoundryError, canonical_json, sha256_json
+import path_keys
 
 IMMORTAL_ART_SCHEMA = "TianxiaFoundry.ImmortalArt.v1"
 IMMORTAL_ART_REQUEST_SCHEMA = "TianxiaFoundry.ImmortalArtRequest.v1"
@@ -71,13 +72,8 @@ _RESOURCE_BY_PATH = {
     "qi_cultivation": "Qi",
     "spirit_awakening": "Resonance",
 }
-_ABILITY_BY_PATH = {
-    "body_refining": frozenset({"CON"}),
-    "qi_cultivation": frozenset({"INT", "CHA"}),
-    "spirit_awakening": frozenset({"WIS"}),
-}
 _PLACEHOLDERS = (
-    "as primary sphere prints",
+    "as primary aspect prints",
     "as source prints",
     "define later",
     "not recorded",
@@ -89,7 +85,7 @@ _PLACEHOLDERS = (
 _PASSIVE_ACTIONS = frozenset({"passive", "always on", "narrative", "downtime"})
 _SOURCE_CONTENT_TYPES = frozenset(
     {
-        "sphere_effect",
+        "aspect_effect",
         "talent",
         "path_feature",
         "subpath_feature",
@@ -273,9 +269,11 @@ def _authority_error(message: str, **details: Any) -> FoundryError:
 def load_immortal_art_authority(root_dir: Path) -> dict[str, Any]:
     """Load the shipped authority and verify its internal source commitments.
 
-    Runtime loading intentionally does not read ``LocalSources``.  The build
-    tool verifies that private/source-controlled tree; the application trusts
-    only the sealed copy and its embedded exact source text/hash commitments.
+    Runtime loading intentionally does not read any external source tree.
+    The sealed copy carries the construction numbers; each Aspect chassis
+    and the opening rules must resolve to a section of the pinned Bible,
+    and their in-memory source bindings are rewritten to that Bible
+    provenance.
     """
     path = immortal_art_authority_path(root_dir)
     if not path.is_file():
@@ -291,11 +289,22 @@ def load_immortal_art_authority(root_dir: Path) -> dict[str, Any]:
         raise _authority_error("The authority failed its canonical seal.", path=str(path))
     if value.get("pack_id") != IMMORTAL_ART_PACK_ID or value.get("authority_classification") != "AUTHENTICATED_CANONICAL_SOURCE":
         raise _authority_error("The authority pack identity or classification is invalid.", path=str(path))
+    from .sources import bible_provenance, dao_aspect_section, immortal_construction_section
+
     opening = value.get("opening_rules")
-    if not isinstance(opening, Mapping) or not isinstance(opening.get("source_text"), str):
+    if not isinstance(opening, Mapping) or not isinstance(opening.get("source"), Mapping):
         raise _authority_error("The authority has no exact opening rules source.")
-    if sha256_bytes(opening["source_text"].encode("utf-8")) != opening.get("source_text_sha256"):
-        raise _authority_error("The embedded opening rules failed their source hash.")
+    try:
+        opening_section = immortal_construction_section()
+    except (KeyError, ValueError) as exc:
+        raise _authority_error("The opening rules have no pinned Bible section.") from exc
+    opening_source_id = opening["source"].get("source_id")
+    opening["source"] = bible_provenance(
+        opening_section, opening_source_id if isinstance(opening_source_id, str) else None
+    )
+    # The sealed file still carries the pre-Bible text; never propagate it.
+    opening.pop("source_text", None)
+    opening.pop("source_text_sha256", None)
     aspects = value.get("aspects")
     if not isinstance(aspects, list) or len(aspects) != 17:
         raise _authority_error("The authority must contain all seventeen active Aspects.")
@@ -304,16 +313,19 @@ def load_immortal_art_authority(root_dir: Path) -> dict[str, Any]:
     }:
         raise _authority_error("The authority Aspect set is incomplete or contains inactive Chaos.")
     for row in aspects:
-        if not isinstance(row, Mapping) or not isinstance(row.get("source_text"), str) or not isinstance(row.get("source"), Mapping):
+        if not isinstance(row, Mapping) or not isinstance(row.get("display_name"), str) or not isinstance(row.get("source"), Mapping):
             raise _authority_error("An Aspect chassis is incomplete.")
-        actual = sha256_bytes(row["source_text"].encode("utf-8"))
-        if actual != row.get("source_text_sha256") or actual != row["source"].get("source_hash"):
-            raise _authority_error("An Aspect chassis source commitment is inconsistent.", aspect=row.get("display_name"))
+        try:
+            section = dao_aspect_section(row["display_name"])
+        except (KeyError, ValueError) as exc:
+            raise _authority_error("An Aspect chassis has no pinned Bible section.", aspect=row.get("display_name")) from exc
+        source_id = row["source"].get("source_id")
+        row["source"] = bible_provenance(section, source_id if isinstance(source_id, str) else None)
+        row.pop("source_text", None)
+        row.pop("source_text_sha256", None)
     shared = value.get("shared_rules")
     if not isinstance(shared, Mapping) or not isinstance(shared.get("realm_thresholds"), list) or not isinstance(shared.get("activation_cp"), Mapping):
         raise _authority_error("The authority lacks required numeric construction tables.")
-    if value.get("manifest_sources_verified") is not True or value.get("sidecars_verified") is not True:
-        raise _authority_error("The authority was not built from verified source sidecars.")
     return value
 
 
@@ -572,12 +584,12 @@ def _normalize_source(row: Mapping[str, Any], index: int, *, path_kind: str, tar
         raise _error("IMMORTAL_ART_SOURCE_ACQUISITION_TIMING_INVALID", "A source is not acquired by the construction CL.", source_record_id=record_id, acquired_at_cl=acquired_at, target_cl=target_cl)
     action = _action_surface(row, field, path_kind=path_kind)
     tags = sorted(set(_list_text(_first(row, "source_tags", "tags", default=action["source_tags"]), f"{field}.source_tags", maximum=160) + action["source_tags"]))
-    sphere_id = _first(row, "sphere_id", "owning_sphere_id")
-    if sphere_id is not None:
-        sphere_id = _id(sphere_id, f"{field}.sphere_id")
-    sphere_name = _first(row, "sphere_name", "owning_sphere_name")
-    if sphere_name is not None:
-        sphere_name = _text(sphere_name, f"{field}.sphere_name", maximum=300)
+    aspect_id = _first(row, "aspect_id", "owning_aspect_id")
+    if aspect_id is not None:
+        aspect_id = _id(aspect_id, f"{field}.aspect_id")
+    aspect_name = _first(row, "aspect_name", "owning_aspect_name")
+    if aspect_name is not None:
+        aspect_name = _text(aspect_name, f"{field}.aspect_name", maximum=300)
     owning_path_id = _first(row, "owning_path_id", "path_id")
     if owning_path_id is not None:
         owning_path_id = _id(owning_path_id, f"{field}.owning_path_id")
@@ -649,8 +661,8 @@ def _normalize_source(row: Mapping[str, Any], index: int, *, path_kind: str, tar
         "display_name": display_name,
         "content_type": content_type,
         "source": source,
-        "sphere_id": sphere_id,
-        "sphere_name": sphere_name,
+        "aspect_id": aspect_id,
+        "aspect_name": aspect_name,
         "owning_path_id": owning_path_id,
         "source_package_id": source_package_id,
         "source_tags": tags,
@@ -697,7 +709,7 @@ def normalize_immortal_art_request(request: Mapping[str, Any]) -> dict[str, Any]
     path_kind = _path_kind(path_id, request.get("path_kind"))
     path_name = _text(_first(request, "path_name", default=path_id), "path_name", maximum=300)
     key_ability = request.get("key_ability")
-    if key_ability not in _ABILITY_CODES or key_ability not in _ABILITY_BY_PATH[path_kind]:
+    if key_ability not in _ABILITY_CODES or key_ability not in path_keys.key_options(f"tianxia.path.{path_kind}"):
         raise _invalid("The powering Path key ability does not match independent Path authority.", field="key_ability", value=key_ability, path_kind=path_kind)
     modifier = _first(request, "key_ability_modifier", "path_ability_modifier", "ability_modifier")
     if modifier is None and isinstance(request.get("ability_modifiers"), Mapping):
@@ -711,19 +723,19 @@ def normalize_immortal_art_request(request: Mapping[str, Any]) -> dict[str, Any]
     path_realm = _REALM_ALIASES.get(path_realm_input, path_realm_input)
     if path_realm not in _REALMS:
         raise _invalid("The Path Realm is not a published Immortal Art Realm band.", field="path_realm", value=path_realm_input)
-    known_spheres_in = _first(request, "known_spheres", "spheres", default=[])
-    if not isinstance(known_spheres_in, list):
-        raise _invalid("Known Aspects must be a list.", field="known_spheres")
-    spheres: dict[str, dict[str, Any]] = {}
-    for index, row in enumerate(known_spheres_in):
+    known_aspects_in = _first(request, "known_aspects", "aspects", default=[])
+    if not isinstance(known_aspects_in, list):
+        raise _invalid("Known Aspects must be a list.", field="known_aspects")
+    aspects: dict[str, dict[str, Any]] = {}
+    for index, row in enumerate(known_aspects_in):
         if not isinstance(row, Mapping):
-            raise _invalid("A known Aspect row must be an object.", field=f"known_spheres[{index}]")
-        sphere_id = _id(_first(row, "sphere_id", "record_id"), f"known_spheres[{index}].sphere_id")
-        if sphere_id in spheres:
-            raise _invalid("Known Aspects must be unique.", field=f"known_spheres[{index}].sphere_id")
-        spheres[sphere_id] = {
-            "sphere_id": sphere_id,
-            "display_name": _text(_first(row, "display_name", "name", default=sphere_id), f"known_spheres[{index}].display_name", maximum=300),
+            raise _invalid("A known Aspect row must be an object.", field=f"known_aspects[{index}]")
+        aspect_id = _id(_first(row, "aspect_id", "record_id"), f"known_aspects[{index}].aspect_id")
+        if aspect_id in aspects:
+            raise _invalid("Known Aspects must be unique.", field=f"known_aspects[{index}].aspect_id")
+        aspects[aspect_id] = {
+            "aspect_id": aspect_id,
+            "display_name": _text(_first(row, "display_name", "name", default=aspect_id), f"known_aspects[{index}].display_name", maximum=300),
         }
     sources_in = _first(request, "known_sources", "source_records", "known_talents", default=[])
     if not isinstance(sources_in, list) or not sources_in:
@@ -769,7 +781,7 @@ def normalize_immortal_art_request(request: Mapping[str, Any]) -> dict[str, Any]
         "owning_path_cl": owning_path_cl,
         "path_realm": path_realm,
         "path_realm_input": path_realm_input,
-        "known_spheres": [spheres[key] for key in sorted(spheres)],
+        "known_aspects": [aspects[key] for key in sorted(aspects)],
         "known_sources": sources,
         "source_packages": source_packages,
         "source_record_id": selected,
@@ -1225,11 +1237,11 @@ def _factor_application(aspect: Mapping[str, Any], factors: Sequence[Mapping[str
                 },
             })
             return base
-    # A learned Sphere/manual/etc. source may use one of the explicit
+    # A learned manual/etc. source may use one of the explicit
     # complete fallback Factors authenticated by its source adapter.  The
     # source action remains the entire effect surface and the sealed Factor
     # chassis supplies the bounded upgrade semantics.
-    if source["content_type"] not in {"talent", "sphere_effect", "manual_technique", "recorded_art", "forged_technique", "insight"}:
+    if source["content_type"] not in {"talent", "aspect_effect", "manual_technique", "recorded_art", "forged_technique", "insight"}:
         raise _error("IMMORTAL_ART_FACTOR_ADAPTER_UNSUPPORTED", "This Factor adapter is reserved for complete learned source actions.", factor_id=factor_id)
     base.update({
         "mode": "complete_learned_source_factor",
@@ -1260,7 +1272,7 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
             "mandate_cost": int(row["mandate_cost"]),
             "cp_cost": int(row["cp_cost"]),
             "mechanical_chassis": row.get("mechanical_chassis"),
-            "source": {"source_id": aspect["source"]["source_id"], "path": aspect["source"]["path"], "anchor": f"line:{row.get('source_line')}", "source_hash": aspect["source"]["source_hash"]},
+            "source": {"source_id": aspect["source"]["source_id"], "path": aspect["source"]["path"], "anchor": aspect["source"].get("anchor", f"line:{row.get('source_line')}"), "source_hash": aspect["source"]["source_hash"]},
         })
     correspondences = [_correspondence(authority, aspect, source, factor_id) for factor_id in factor_ids]
     bridge_count = sum(int(row["bridge_factor_count"]) for row in correspondences)
@@ -1276,7 +1288,7 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
         burden_cp_credit += int(row["cp_credit"])
     # ``known_sources`` is a candidate pool.  Only the selected source is
     # consumed by this Art; unused candidates must not inflate MC, DC, or the
-    # sphere/source-package count.
+    # aspect/source-package count.
     source_packages = [source["source_package_id"]]
     source_package_count = len(source_packages)
     if source_package_count < 1:
@@ -1302,9 +1314,9 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
     bridge_cost = bridge_count
     mc = aspect_cost + factor_cost + bridge_cost + source_modifier + special_scale
     pressure = 2 * max(0, mc - threshold)
-    sphere_count = 1
     aspect_count = 1
-    dc_floor = 10 + mc + sphere_count + aspect_count
+    aspect_count = 1
+    dc_floor = 10 + mc + aspect_count + aspect_count
     dc = max(dc_floor, dc_floor + escalation + pressure - stability_credit)
     resource_name = _RESOURCE_BY_PATH[normalized["path_kind"]]
     source_cost = int(source["action_surface"]["resource_cost"])
@@ -1323,7 +1335,7 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
         "source_record_id": source["record_id"],
         "source_record_hash": source["record_hash"],
         "source_packages_used": source_packages,
-        "source_spheres_used": sphere_count,
+        "source_aspects_used": aspect_count,
         "source_binding": deepcopy(source["source"]),
         "aspect_id": aspect["aspect_id"],
         "factor_ids": list(factor_ids),
@@ -1359,8 +1371,8 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
         # re-authenticates this exact row against construction.request rather
         # than accepting a display-only subset that could omit ownership or
         # Factor adapter commitments.
-        "sphere_id": source["sphere_id"],
-        "sphere_name": source["sphere_name"],
+        "aspect_id": source["aspect_id"],
+        "aspect_name": source["aspect_name"],
         "owning_path_id": source["owning_path_id"],
         "source_package_id": source["source_package_id"],
         "source_tags": list(source["source_tags"]),
@@ -1387,7 +1399,7 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
         {"step": 7, "name": "realm_threshold", "payload": {"path_realm": realm, "threshold": threshold, "source": deepcopy(dict(threshold_row))}},
         {"step": 8, "name": "heaven_pressure", "payload": {"formula": "2 * max(0, mandate_complexity - mandate_threshold)", "final": pressure}},
         {"step": 9, "name": "factor_escalation", "payload": {"factor_count": factor_count, "final": escalation, "gm_review_required": escalation_review}},
-        {"step": 10, "name": "refinement_dc", "payload": {"formula": "max(10 + MC + source_spheres + aspects, minimum + escalation + pressure - stability_credit)", "minimum": dc_floor, "path_ability": normalized["key_ability"], "path_ability_modifier": normalized["key_ability_modifier"], "final": dc}},
+        {"step": 10, "name": "refinement_dc", "payload": {"formula": "max(10 + MC + source_aspects + aspects, minimum + escalation + pressure - stability_credit)", "minimum": dc_floor, "path_ability": normalized["key_ability"], "path_ability_modifier": normalized["key_ability_modifier"], "final": dc}},
         {"step": 11, "name": "activation_cp", "payload": {"formula": "max(1, base_source_cp + aspect_cp + factor_cp + bridge_cp - burden_cp_credit)", "base_source_cp": source_cost, "base_source_resource": resource_name, "aspect_cp": aspect_cp, "factor_cp": factor_cp, "bridge_cp": bridge_count, "burden_cp_credit": burden_cp_credit, "final": cp_final}},
         {"step": 12, "name": "action_surface", "payload": deepcopy(action)},
     ]
@@ -1409,7 +1421,7 @@ def _construct_from_normalized(authority: Mapping[str, Any], normalized: Mapping
         "source_record_hash": source["record_hash"],
         "source": source_step,
         "source_packages_used": source_packages,
-        "source_spheres_used": sphere_count,
+        "source_aspects_used": aspect_count,
         "dao_aspect": {"aspect_id": aspect["aspect_id"], "display_name": aspect["display_name"], "mandate_cost": aspect_cost, "cp_modifier": aspect_cp, "source": deepcopy(aspect["source"])},
         "factors": factors,
         "burdens": burden_rows,

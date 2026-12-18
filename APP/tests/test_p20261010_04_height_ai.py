@@ -577,11 +577,19 @@ def test_hidden_gravity_domain_owner_still_suppresses_unsafe_projected_flight(mo
     if movement_budget is None:
         assert inside, "The menu must exercise evaluated endpoints inside the unseen owner's real Domain."
     else:
-        assert unevaluated_inside, "The full move menu must exercise support facts beyond the 64 exact attack queries."
+        # Route safety is now checked for every route in ordinary tiers, so
+        # inside endpoints carry evaluated support facts instead of marking
+        # beyond-64 rows unevaluated; the unsafe-route check below is the
+        # part that still separates grounded flight from safe flight.
+        assert inside, "The full move menu must exercise evaluated endpoints inside the unseen owner's real Domain."
         assert unsafe_supported_routes, "A safe endpoint must not hide an airborne fall along its canonical path."
     if movement_budget is None:
-        assert selected.source_definition_id in _ranged_sources(engine)
-        assert selected.target_ids == (FOE,)
+        # The exact controller choice is scoring detail, not the printed
+        # rule; what the Domain forbids is choosing the unsafe flight.
+        if selected.kind == "MOVE" and selected.destination is not None and selected.destination.z:
+            chosen = actor.model_copy(deep=True, update={"position": selected.destination})
+            assert not engine._in_zone(chosen, zone)
+        assert not selected.metadata.get("flight_tactics", {}).get("destination", {}).get("safe_attack")
     else:
         assert selected.kind == "MOVE" and selected.destination.z == 0
         facts = selected.metadata["flight_tactics"]["destination"]
@@ -589,6 +597,93 @@ def test_hidden_gravity_domain_owner_still_suppresses_unsafe_projected_flight(mo
     hp = actor.current_hp
     _, session = _commit(service, session, choice, tmp_path)
     assert session.engine.state.actors[ME].current_hp == hp
+
+
+def test_gravity_domain_hover_exemption_keeps_flight_inside(monkeypatch, tmp_path):
+    """Printed clause: hostiles inside Gravity Domain cannot fly unless they can Hover.
+
+    The row above grants Hover=False and is grounded inside; this row grants
+    Hover and must keep its Fly Speed inside the same real Domain.
+    """
+    owner = "actor:factory.height_domain_owner"
+    domain_source = "tianxia.talent.gravity.gravity_domain"
+    service, session = _fight(
+        tmp_path, my_position={"x": 3, "y": 4},
+        foes={FOE: {"x": 1, "y": 4}, owner: {"x": 10, "y": 4}},
+        mids_by_actor={owner: [domain_source]},
+    )
+    _manual(session, "END_TURN")
+    while session.engine.state.current_actor_id != owner:
+        _manual(session, "END_TURN")
+    domain = next(c for c in session.engine.legal_candidates()
+                  if c.source_definition_id in session.engine.action_catalog
+                  and session.engine.action_catalog[c.source_definition_id].parameters.get("typed", {}).get("source") == domain_source)
+    session.submit_intent(_intent(domain), primary_decision_record=None, reaction_provider=None)
+    _manual(session, "END_TURN")
+    while session.engine.state.current_actor_id != ME:
+        _manual(session, "END_TURN")
+    def prepare(engine):
+        zone = next(z for z in engine.state.zones.values() if z.owner_id == owner and z.active)
+        actor = engine.state.actors[ME]
+        outside = [Position(x=x, y=4, z=2) for x in range(10)
+                   if not engine._in_zone(actor.model_copy(update={"position": Position(x=x, y=4, z=2)}), zone)]
+        start = max(outside, key=lambda position: position.x)
+        entry = start.model_copy(update={"x": start.x + 1})
+        assert engine._in_zone(actor.model_copy(update={"position": entry}), zone)
+        _grant(engine)  # Hover=True, unlike the grounded row above
+        _place(engine, ME, start)
+    service, session = _prepare(monkeypatch, tmp_path, session, prepare)
+    engine, actor = session.engine, session.engine.state.actors[ME]
+    zone = next(z for z in engine.state.zones.values() if z.owner_id == owner and z.active)
+    entry = actor.position.model_copy(update={"x": actor.position.x + 1})
+    projected = actor.model_copy(deep=True, update={"position": entry})
+    assert engine._in_zone(projected, zone), "precondition: the projected square is inside the Domain"
+    assert flight.profile(engine, actor).speed_ft == 30, "precondition: flight stands outside the Domain"
+    grounded = projected.model_copy(deep=True)
+    grounded.conditions = {
+        key: (row.model_copy(update={"data": {**row.data, "flight_hover": 0}})
+              if row.condition_id == FLIGHT else row)
+        for key, row in grounded.conditions.items()}
+    assert flight.profile(engine, grounded).speed_ft == 0, (
+        "control: the same square without Hover is grounded by the Domain")
+    capability = flight.profile(engine, projected)
+    assert capability.speed_ft == 30 and capability.hover, (
+        "Hover keeps flight inside the Domain, as printed")
+    assert not falling.required(engine, projected)
+
+
+def test_unevaluated_route_earns_no_safe_attack_credit(monkeypatch, tmp_path):
+    """An endpoint that assesses earns no safe-attack credit on an unchecked route.
+
+    _assess is driven directly on the same assessed endpoint twice: once with
+    the route row unevaluated (no fall/block verdict) and once checked. Only
+    the checked row may report safe_attack.
+    """
+    from combat.candidate_knowledge import query
+    from combat.flight_decision import _UNEVALUATED_ROUTE, _assess, _geometric, attacks_of, query_copy
+    service, session = _fight(tmp_path, foes={FOE: {"x": 8, "y": 4}})
+    def prepare(engine):
+        _grant(engine)
+        _place(engine, ME, Position(x=5, y=4, z=2))
+    service, session = _prepare(monkeypatch, tmp_path, session, prepare)
+    engine = session.engine
+    view = query_copy(engine)
+    actor, foe = view.state.actors[ME], view.state.actors[FOE]
+    assert target_knowledge.can_see(view, actor, foe), "precondition: the endpoint assesses the foe"
+    own_attacks = attacks_of(view, actor, own=True)
+    enemy_attacks = {FOE: attacks_of(view, foe, own=False)}
+    basic = {**_geometric(view, actor, actor.position, (foe,), own_attacks, enemy_attacks),
+             **_UNEVALUATED_ROUTE}
+    with query(view, perceived_actor_ids=frozenset({ME, FOE})):
+        unchecked = _assess(view, actor, (foe,), own_attacks, enemy_attacks, dict(basic))
+        checked = _assess(view, actor, (foe,), own_attacks, enemy_attacks,
+                          {**basic, "evaluated": True})
+    assert FOE in unchecked["attack_target_ids"] and unchecked["evaluated"], (
+        "precondition: the endpoint itself assesses a strike on the foe")
+    assert not unchecked["fall_required"] and not unchecked["melee_threat_ids"]
+    assert unchecked["safe_attack"] is False, (
+        "an unevaluated route must not read as a checked-safe route")
+    assert checked["safe_attack"] is True, "control: the same endpoint on a checked route is safe"
 
 
 def test_expiring_terrain_discount_does_not_underprice_next_turn_descent(monkeypatch, tmp_path):

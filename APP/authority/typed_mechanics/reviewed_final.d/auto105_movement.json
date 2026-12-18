@@ -1,0 +1,116 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.puppetry.control_grapple_swarms#threaded_step_formation": {
+   "text_sha256": "9a76dac5f12cd946529d60cfa4901c4791f1b0c44528a3c794bcbbc3100302eb",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "ally",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 5,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:82",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "movement"
+    },
+    {
+     "ability": "none",
+     "applies_to": "ally",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:82",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "reaction_denied"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you move your active puppet vessel"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.puppetry.sleeve_pulling_rebuke_tension_reaction": {
+   "text_sha256": "87f76413a37f76a056ca1e0af90b039917de4a7df1d1c2ddeea8efd1fd37eddc",
+   "effects": [
+    {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:61",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "reaction_denied"
+      }
+     ],
+     "on_success": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:61",
+       "flat": 0,
+       "formula": "none",
+       "on": "the attack roll",
+       "origin": "model_v2",
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "group": "attack",
+         "kind": "attack"
+        }
+       },
+       "type": "disadvantage"
+      }
+     ],
+     "origin": "model_v2",
+     "type": "save"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature with your Tension Mark makes an Opportunity Attack."
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

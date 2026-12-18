@@ -3,9 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from combat.ext.activation_requirements import (
-    compile_state_requirement, generic_row_below_printed_gate,
-)
+from combat.technique_interception import compile_state_requirement, generic_row_below_printed_gate
 
 
 @pytest.mark.parametrize("condition,falling,allowed", [

@@ -161,6 +161,8 @@ class ModifierInstance(RuntimeModel):
     # Native save provenance for consumers that repeat/suppress a sourced penalty.
     # Absent on ordinary modifiers, preserving their serialized representation.
     origin_save: dict[str, int | str] | None = Field(default=None, exclude_if=lambda value: value is None)
+    movement_mode: Literal['walk', 'fly', 'climb', 'swim', 'burrow'] | None = Field(
+        default=None, exclude_if=lambda value: value is None)
     expires_on: str | None = None
     expires_actor_id: str | None = None
     expires_turn_count: int | None = Field(default=None, ge=0)

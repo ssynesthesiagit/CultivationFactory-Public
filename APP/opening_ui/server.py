@@ -78,13 +78,12 @@ def _atomic_json(path: Path, value: Mapping[str, Any]) -> None:
 class CampaignService:
     """One serialized controller and one fixed scratch campaign."""
 
-    def __init__(self, *, data_root: Path, package_path: Path, producer_root: Path, allow_local_tests: bool = False):
+    def __init__(self, *, data_root: Path, package_path: Path, allow_local_tests: bool = False):
         self.data_root = data_root.resolve()
         self.revisions_root = self.data_root / "revisions"
         self.latest_path = self.data_root / "latest.json"
         self.requests_path = self.data_root / "requests.json"
         self.package_path = package_path.resolve()
-        self.producer_root = producer_root.resolve()
         self.allow_local_tests = bool(allow_local_tests)
         self.csrf_token = secrets.token_urlsafe(32)
         self.controller: CampaignController | None = None
@@ -166,9 +165,7 @@ class CampaignService:
         if self.latest_path.exists():
             raise UiError("CAMPAIGN_POINTER_INVALID", status=500)
         try:
-            admission = admission_from_trusted_portable_package(
-                str(self.package_path), producer_root=str(self.producer_root)
-            )
+            admission = admission_from_trusted_portable_package(str(self.package_path))
             actor_id = admission["character_id"]
             controller = CampaignController.new()
             controller.create_campaign(
@@ -617,7 +614,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Loopback Factory opening UI")
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--package", required=True, type=Path)
-    parser.add_argument("--producer-root", required=True, type=Path)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", required=True, type=int)
     parser.add_argument("--allow-local-tests", action="store_true")
@@ -631,7 +627,6 @@ def main(argv: list[str] | None = None) -> int:
     if not 1024 <= args.port <= 65535:
         raise SystemExit("port must be in the unprivileged range")
     service = CampaignService(data_root=args.data_root, package_path=args.package,
-                              producer_root=args.producer_root,
                               allow_local_tests=args.allow_local_tests)
     OpeningHandler.service = service
     server = HTTPServer((args.host, args.port), OpeningHandler)

@@ -1,0 +1,99 @@
+{
+ "schema": "TianxiaFoundry.ReviewedMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.music.sovereign_compositions#soul_sundering_note": {
+   "text_sha256": "5e720088b94d16c15dea484e6119b3c16bd0cbabcca7bf11b2b236be55eccb6d",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "disadvantage_if_kind": [
+      "spirit",
+      "ghost",
+      "possession entity",
+      "incorporeal"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "sides": 10
+       },
+       "damage_types": [
+        "psychic",
+        "thunder"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "stunned",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "sides": 10
+       },
+       "damage_types": [
+        "psychic",
+        "thunder"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:112",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -8,9 +8,8 @@ from types import SimpleNamespace
 import pytest
 
 from combat.canonical import canonical_sha256
-from combat.ext import creature_kinds
-from tests.r1i_service_support import fixture, candidate, force_ai_candidate, OWNER, FOE, SECOND
-from tests.test_r1i_round3 import reload
+from combat import creature_types
+from tests.r1i_service_support import fixture, candidate, force_ai_candidate, reload, OWNER, FOE, SECOND
 
 MEND = "LIFE_BASE_MEND_THE_PULSE"
 ESOTERIC = "tianxia.talent.life.esoteric_vitality"
@@ -105,8 +104,8 @@ def test_candidate_filter_retains_mixed_and_rejects_all_excluded(tmp_path):
     params = copy.deepcopy(action.parameters)
     params["typed"]["effects"] = params["typed"]["effects"][1:]
     action = SimpleNamespace(parameters=params)
-    assert creature_kinds.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE]), action) is False
-    assert creature_kinds.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE, SECOND]), action) is None
+    assert creature_types.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE]), action) is False
+    assert creature_types.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE, SECOND]), action) is None
 
 
 @pytest.mark.parametrize("auto", [False, True])

@@ -2,23 +2,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {mkdir} from 'node:fs/promises';
-import {createRequire} from 'node:module';
+import {mkdir, mkdtemp, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {flightStaticHandler} from './flight_ui_static_server.mjs';
+import {launch} from './playwright.mjs';
 
 test('aura height: flying over roof, beside roof, placed ground area and taller roof screenshots', {
   skip: process.env.RUN_AURALAYER1_BROWSER_TESTS !== '1',
-}, async () => {
-  const moduleRoot = process.env.PLAYWRIGHT_MODULES || process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
-  const require = createRequire(moduleRoot ? join(moduleRoot, 'aura-browser-loader.cjs') : import.meta.url);
-  const {chromium} = require('playwright');
-  const out = resolve(process.env.AURALAYER1_SCREENSHOTS || '/var/tmp/auto-audit/fix/AURALAYER1-browser');
+}, async t => {
+  const out = process.env.AURALAYER1_SCREENSHOTS
+    ? resolve(process.env.AURALAYER1_SCREENSHOTS) : await mkdtemp(join(tmpdir(), 'area-elevation-'));
+  if (!process.env.AURALAYER1_SCREENSHOTS) t.after(() => rm(out, {recursive: true, force: true}));
   const server = createServer(flightStaticHandler());
   let browser;
   try {
     await new Promise((done, reject) => {server.once('error', reject); server.listen(0, '127.0.0.1', done);});
-    browser = await chromium.launch({headless: true, executablePath: '/usr/bin/chromium', args: ['--no-sandbox']});
+    browser = await launch({headless: true});
     await mkdir(out, {recursive: true});
     const page = await browser.newPage({viewport: {width: 1000, height: 820}}), errors = [];
     page.on('pageerror', error => errors.push(String(error)));

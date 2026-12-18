@@ -1,4 +1,7 @@
-"""Quote published source blocks from the installed pack, bound by hash.
+"""Quote published source blocks bound by hash, and resolve pinned Bible sections.
+
+Bible sections come from ``non_aspect_authority.subpath_excerpts.bible_section``
+(rel_path + line range + file SHA against the Bible PIN).
 
 A locked talent record carries only a source anchor (``line:N:column:M``)
 into a pack source file and that file's SHA-256.  The constructors quote the
@@ -15,7 +18,9 @@ import re
 from pathlib import Path
 from typing import Any, Mapping
 
+from app.core import resolve_stored_data_path
 from bible_sections import STORE_PATH, section_store
+from non_aspect_authority.subpath_excerpts import BibleSection, bible_section
 
 _ANCHOR_RE = re.compile(r"^line:(\d+)(?::column:(\d+))?$")
 _HEADING_RE = re.compile(r"^(#{1,6})\s")
@@ -32,7 +37,10 @@ def installed_factory_root(vendor_dir: Path) -> Path | None:
         root = json.loads(config.read_text(encoding="utf-8")).get("factory_root")
     except (OSError, ValueError):
         return None
-    return Path(root) if isinstance(root, str) and root else None
+    if not isinstance(root, str) or not root:
+        return None
+    # ``vendor_dir`` is the settings vendor dir, i.e. ``<data_dir>/vendor``.
+    return resolve_stored_data_path(root, Path(vendor_dir).parent)
 
 
 @functools.lru_cache(maxsize=32)
@@ -145,13 +153,13 @@ def published_section(factory_root: Path | None, source: Mapping[str, Any]) -> s
     """
     if not isinstance(source, Mapping):
         return ""
+    if source.get("source_kind") == "bible_section":
+        # Owner progressions live outside the sealed Factory; their rules
+        # text is the pinned Bible passage resolved by the owner loader.
+        from non_aspect_authority.owner_subpaths import published_owner_section
+        return published_owner_section(Path(__file__).resolve().parents[2], source)
     if str(source.get("factory_source_path") or source.get("path", "")).startswith("authority/bible/"):
         return _compiled_quotation(source, exact=True)
-    if source.get("source_kind") == "owner_subpath_json_text":
-        # Optional first-party progressions live outside the sealed Factory.
-        # Their decoded JSON text has its own exact locator and commitments.
-        from non_sphere_authority.owner_subpaths import published_owner_section
-        return published_owner_section(Path(__file__).resolve().parents[2], source)
     if factory_root is None:
         return ""
     path_value = source.get("factory_source_path") or source.get("path")
@@ -196,4 +204,49 @@ def published_section(factory_root: Path | None, source: Mapping[str, Any]) -> s
     return ""
 
 
-__all__ = ["installed_factory_root", "published_block", "published_section"]
+COMMON_DAO_ASPECTS_BOOK = "07_immortal_arts_and_mythic/02_common_dao_aspects.md"
+RESTRICTED_DAO_ASPECTS_BOOK = "07_immortal_arts_and_mythic/03_restricted_dao_aspects.md"
+IMMORTAL_CONSTRUCTION_BOOK = "07_immortal_arts_and_mythic/01_immortal_art_construction.md"
+IMMORTAL_CONSTRUCTION_HEADING = "Immortal Art Construction — Nascent Soul & Beyond (CL 15+)"
+_RESTRICTED_ASPECTS = frozenset({"Fate", "Time", "Soul", "Heaven"})
+
+
+def bible_provenance(section: BibleSection, source_id: str | None = None) -> dict[str, Any]:
+    """Provenance for one pinned Bible section: rel_path, line range, PIN file SHA."""
+    provenance: dict[str, Any] = {
+        "path": "authority/bible/" + section.rel_path,
+        "rel_path": section.rel_path,
+        "anchor": f"line:{section.line_start}",
+        "line_start": section.line_start,
+        "line_end": section.line_end,
+        "file_sha256": section.file_sha256,
+        "source_hash": section.file_sha256,
+        "section_sha256": section.section_sha256,
+    }
+    if isinstance(source_id, str) and source_id:
+        provenance["source_id"] = source_id
+    return provenance
+
+
+def dao_aspect_section(display_name: str, heading: str | None = None) -> BibleSection:
+    """Resolve one Dao Divinity section from the pinned Bible, or a subsection inside it."""
+    book = RESTRICTED_DAO_ASPECTS_BOOK if display_name in _RESTRICTED_ASPECTS else COMMON_DAO_ASPECTS_BOOK
+    section = bible_section(book, f"Dao Divinity: {display_name}")
+    if heading is None:
+        return section
+    return bible_section(book, heading, within=section)
+
+
+def immortal_construction_section() -> BibleSection:
+    """Resolve the pinned Bible Immortal Art construction document."""
+    return bible_section(IMMORTAL_CONSTRUCTION_BOOK, IMMORTAL_CONSTRUCTION_HEADING)
+
+
+__all__ = [
+    "bible_provenance",
+    "dao_aspect_section",
+    "immortal_construction_section",
+    "installed_factory_root",
+    "published_block",
+    "published_section",
+]

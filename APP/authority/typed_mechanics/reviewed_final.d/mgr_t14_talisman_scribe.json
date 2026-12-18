@@ -1,0 +1,69 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "MGR-T14-ling-base-talisman-scribe-1 (2026-10-15). TALISMANS_BASE_TALISMAN_SCRIBE, reviewed against its own printed rules_text (SHA256 cef68fd6dcae1892b61cc3c9240ef05a9c6cce4773c42eeff51a4e3e904985bc). This review types only the one clause the engine already knows how to deliver; the other printed clauses stay prose and are listed as residuals in the lane report. The one typed field is `modifier`, the ordinary public modifier channel (combat/factory_compiler.py apply_modifiers -> _resolve_targets, named scope), which is how the sibling talent Seal Breaker's Eye delivers its printed Advantage onto Read the Script. combat/ext/talismans.py `_printed_check_modes` reads that row off the target action's own typed effects and combat/ext/talisman_scribe.py gates it on the printed knowledge boundary.",
+ "mechanics": {
+  "TALISMANS_BASE_TALISMAN_SCRIBE": {
+   "text_sha256": "2993a44bd91c64e98a245de35ac35587cc02fdc41f9afb9838ccf76557a530ac",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "mgr_t14_talisman_scribe",
+    "targets": [
+     "Read the Script"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "advantage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "checks to identify a talisman formula you personally know",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:34",
+      "origin": "mgr_t14_talisman_scribe"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:34",
+     "flat": 0,
+     "formula": "none",
+     "on": "checks to identify a talisman formula you personally know",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

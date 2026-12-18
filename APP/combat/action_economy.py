@@ -7,7 +7,7 @@ LABELS = {"ACTION": "Action", "BONUS_ACTION": "Bonus action", "REACTION": "React
           "FREE": "Free", "MOVE": "Movement", "NONE": "No action"}
 GROUPS = {"ACTION": "actions", "BONUS_ACTION": "bonus", "REACTION": "reactions",
           "FREE": "free", "MOVE": "movement", "NONE": "no_action"}
-# The slot words every surface prints for a spent economy (owner 2026-10-15: "what spent my action?").
+# The slot words every surface prints for a spent economy.
 # Only a use that spends a turn slot gets a confirmation line; NONE/FREE/MOVE spend none.
 # Mirrored in APP/static/tabletop/action-economy.js (ECONOMY_SPEND); the audit parity regression guards the pair.
 SPEND = {"ACTION": "Action", "BONUS_ACTION": "Bonus Action", "REACTION": "Reaction"}

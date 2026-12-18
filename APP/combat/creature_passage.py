@@ -1,35 +1,15 @@
 """Pure voluntary movement geometry, shared by native movement and rider pathfinders.
 
 Passage alone never grants an occupied destination, passage through walls,
-or knowledge of unseen creatures. An explicit pass_through_stop reply can
-admit a shared endpoint; its provider owns transactional entry checks and a
-validated shared_space relationship. Otherwise stopped transit returns to
-the last free cell.
+or knowledge of unseen creatures. Stopped transit returns to the last free cell.
 
-A passage grant is one cost plus the exact occupied voxels it covers
-------------------------------------------------------------------
-Every provider states its own grant: a cost ('free'/'difficult') and the voxels
-it covers, or None to cover the whole footprint. Legacy ``pass_through`` replies
-are whole-footprint grants; a provider that must not grant more than part of a
-footprint answers ``pass_through_grant`` with one ``(cost, scope)`` pair instead.
-Pairing the cost with its own scope is what lets independent abilities compose:
-a restricted grant can no longer narrow another ability's unrestricted one.
-Several grants union their volumes, an unrestricted grant covers the whole
-footprint outright, and a voxel several grants cover keeps the cheapest cost.
+A passage grant is one cost plus the occupied voxels it covers
+--------------------------------------------------------------
+Each grant is a cost ('free'/'difficult') and the voxels it covers, or None to
+cover the whole footprint. Several grants union their volumes, an unrestricted
+grant covers the whole footprint outright, and a voxel several grants cover
+keeps the cheapest cost.
 """
-from . import ext
-from contextlib import contextmanager
-
-
-@contextmanager
-def planning_scope(engine, assignment):
-    """Call-local query state; never a receipt, execution grant or saved state."""
-    old = getattr(engine, '_passage_planning_assignment', None)
-    engine._passage_planning_assignment = assignment
-    try:
-        yield
-    finally:
-        engine._passage_planning_assignment = old
 
 
 def _cost(value):
@@ -38,64 +18,21 @@ def _cost(value):
     return value
 
 
-def _cells(scope):
-    if scope is None:
-        return None
-    if not isinstance(scope, (set, frozenset, tuple, list)):
-        raise ValueError('A passage scope must be None or integer 3D cells')
-    out = set()
-    for cell in scope:
-        if (not isinstance(cell, (tuple, list)) or len(cell) != 3
-                or any(type(value) is not int for value in cell)):
-            raise ValueError('A passage scope must be integer x/y/z triples')
-        out.add(tuple(cell))
-    return out
-
-
-def limited_grants(engine, mover, occupant):
-    """Validate each provider's independent one-creature receipts."""
-    out = []
-    for replies in ext.run_strict('pass_through_limited_grant', engine, mover, occupant):
-        for cost, scope, resource in replies:
-            if not isinstance(resource, str) or not resource:
-                raise ValueError('Limited passage requires a nonempty resource id')
-            out.append((_cost(cost), _cells(scope), resource))
-    return out
-
-
 def grants(engine, mover, occupant, *, preview=False):
-    """Every provider's passage grant for one occupant, as (cost, scope) pairs.
+    """Every passage grant for one occupant, as (cost, scope) pairs.
 
-    A None scope means the whole occupied footprint. Hook order is preserved but
-    carries no meaning: grants union rather than compete.
+    A None scope means the whole occupied footprint. Order carries no meaning:
+    grants union rather than compete. ``preview`` no longer adds grants.
     """
-    permits=ext.run_strict('pass_through_allowed',engine,mover,occupant)
-    if any(type(reply) is not bool for reply in permits):
-        raise ValueError('pass_through_allowed must return bool or None')
-    if False in permits:
-        return []
+    from .motion import passage
+    from .movement_routes import route_permission
     out = []
     from .movement_passage import passable
     if passable(engine, mover, occupant):
         out.append(('difficult', None))
-    for reply in ext.run('movement_pass_through', engine, mover, occupant):
-        if reply is not True:
-            raise ValueError('movement_pass_through must return True or None')
-        out.append(('difficult', None))
-    for reply in ext.run('pass_through', engine, mover, occupant):
-        out.append((_cost(reply), None))
-    for reply in ext.run('pass_through_grant', engine, mover, occupant):
-        if not isinstance(reply, (tuple, list)) or len(reply) != 2:
-            raise ValueError('pass_through_grant must return a (cost, scope) pair')
-        out.append((_cost(reply[0]), _cells(reply[1])))
-    assignment = getattr(engine, '_passage_planning_assignment', None)
-    for cost, scope, resource in limited_grants(engine, mover, occupant):
-        permitted = assignment.get(resource) if assignment is not None else None
-        if (assignment is None or permitted == occupant.entity_id
-                or isinstance(permitted, tuple) and occupant.entity_id in permitted):
-            out.append((_cost(cost), _cells(scope)))
-    if preview:
-        for reply in ext.run_strict('pass_through_preview', engine, mover, occupant):
+    for reply in (named_through(engine, mover, occupant), through(engine, mover, occupant),
+                  passage(engine, mover, occupant), route_permission(engine, mover, occupant)):
+        if reply is not None:
             out.append((_cost(reply), None))
     return out
 
@@ -146,10 +83,6 @@ def geometry(engine, mover, *, observed=False):
     terrain costs. Unseen contacts stay blocked until actually observed.
     """
     occupied = engine._occupied_cells_except(mover.entity_id, observed=observed)
-    from .movement_passage import passable_occupants
-    if not (ext.has('pass_through') or ext.has('pass_through_grant') or ext.has('movement_pass_through')) \
-            and not passable_occupants(engine, mover):
-        return occupied, set(), set(), {}
     from .target_knowledge import actors_for, knowledge
     from .motion import ignores_difficult
     actors = actors_for(engine, mover) if observed else engine.state.actors.values()
@@ -173,8 +106,7 @@ def geometry(engine, mover, *, observed=False):
         record[other.entity_id] = 'free' if 'free' in costs.values() else 'difficult'
     end_blocked = set()
     for who in record:
-        if not any(reply is True for reply in ext.run_strict('pass_through_stop', engine, mover, engine.state.actors[who])):
-            end_blocked |= set(engine._actor_cells(engine.state.actors[who])) & allowed
+        end_blocked |= set(engine._actor_cells(engine.state.actors[who])) & allowed
     return (occupied - allowed) | blocked, end_blocked, difficult, record
 
 
@@ -200,30 +132,13 @@ def volume_geometry(engine, mover, *, observed=False):
 
 
 def endpoint_volumes(engine, mover, *, observed=False):
-    """Native 3D endpoint collisions, with explicit scoped stop permissions.
+    """Native 3D endpoint collisions.
 
     Flight, roof walking, climbing and jumping use this query. Transit grants
-    alone never remove endpoint collisions; an independent occupant without a
-    stop grant keeps its collision even when another grant covers that voxel.
-    Terrain and hidden/remembered contacts retain their ordinary authority.
+    never remove endpoint collisions. Terrain and hidden/remembered contacts
+    retain their ordinary authority.
     """
-    occupied = engine._occupied_volumes_except(mover.entity_id, observed=observed)
-    record = geometry(engine, mover, observed=observed)[3]
-    if not record:
-        return occupied
-    from .target_knowledge import actors_for
-    actors = actors_for(engine, mover) if observed else engine.state.actors.values()
-    allowed, protected = set(), set()
-    for other in actors:
-        if not other.active or other.entity_id == mover.entity_id or engine._shared_occupancy_pair(mover.entity_id, other.entity_id):
-            continue
-        cells = set(engine._actor_volume(other))
-        covered = set()
-        if other.entity_id in record and any(reply is True for reply in ext.run_strict('pass_through_stop', engine, mover, other)):
-            covered = set(_covered(engine, mover, other, cells, keys=_volume))
-        allowed |= covered
-        protected |= (cells - covered) & occupied
-    return (occupied - allowed) | protected
+    return engine._occupied_volumes_except(mover.entity_id, observed=observed)
 
 
 def finish(engine, mover, traversed, intent, *, mode='walk'):
@@ -238,9 +153,6 @@ def finish(engine, mover, traversed, intent, *, mode='walk'):
     # transit can end a rider/mount sharing grant: the surviving mount then
     # occupies every traversed cell, but the dead rider needs no free endpoint.
     if not mover.active:
-        return
-    from .opening_passage import legal_transit_position
-    if legal_transit_position(engine, mover):
         return
     from .terrain_materials import placement_legal
     if placement_legal(engine, mover, mover.position, mode):
@@ -260,19 +172,11 @@ def finish(engine, mover, traversed, intent, *, mode='walk'):
 def entered(engine, mover, previous, intent):
     """Transactional passage notices for the step just taken.
 
-    ``pass_through_entered`` keeps its original first-entry contract: it runs
-    once, when a mover's volume begins overlapping a creature it may pass
-    through. A player is asked a crossing question exactly once per crossing.
-
-    ``pass_through_entered_cells`` is the general scoped-entry notification: it
-    runs with the exact occupied voxels this step newly entered inside that
-    creature, narrowed to the volumes the current grants actually cover. A
-    consumer that bills per entry or per region reads what was entered instead
-    of re-deriving geometry, and several providers can each answer for their own
-    region of one crossing.
+    The first-entry notices run once, when a mover's volume begins overlapping
+    a creature it may pass through.
     """
-    if not (ext.has('pass_through_entered') or ext.has('pass_through_entered_cells')):
-        return
+    from .motion import crossed_hostile
+    from .movement_routes import consume_crossing
     before, after = set(engine._actor_volume(mover, previous)), set(engine._actor_volume(mover))
     for other in sorted(engine.state.actors.values(), key=lambda a: a.entity_id):
         if not other.active or other.entity_id == mover.entity_id:
@@ -281,11 +185,116 @@ def entered(engine, mover, previous, intent):
         if not grants(engine, mover, other):
             continue
         if cells & after and not cells & before:
-            if ext.has('pass_through_entered'):
-                ext.run_strict('pass_through_entered', engine, mover, other, intent)
-        if not ext.has('pass_through_entered_cells'):
+            named_entered(engine, mover, other, intent)
+            remember_crossing(engine, mover, other, intent)
+            crossed_hostile(engine, mover, other, intent)
+            consume_crossing(engine, mover, other, intent)
+
+
+MARK = 'condition:typed.creature_passage'
+NAMED = 'condition:typed.named_creature_passage'
+
+
+def grant_named(ctx, target):
+    """Grant one difficult-terrain crossing of this creature this turn."""
+    from .roll_modifiers import remove_instance
+    for c in list(ctx.actor.conditions.values()):
+        if c.condition_id == NAMED and c.data.get('target_id') == target.entity_id:
+            remove_instance(ctx.engine, ctx.actor, c.instance_id, ctx.source)
+    ctx.engine._apply_condition(ctx.actor, NAMED, ctx.source, ctx.actor.entity_id,
+        expires_on='END_OF_CURRENT_TURN', data={'target_id': target.entity_id, 'entered': 0,
+            'label': f'Cross {target.display_name} once this turn; its space costs double movement. Stop in a free space.'})
+
+
+def named_permission(engine, mover, occupant):
+    c = next((c for c in mover.conditions.values() if c.condition_id == NAMED
+              and c.data.get('target_id') == occupant.entity_id), None)
+    if c is not None and (not c.data.get('entered') or
+            set(engine._actor_volume(mover)) & set(engine._actor_volume(occupant))):
+        return c
+    return None
+
+
+def named_through(engine, mover, occupant):
+    return 'difficult' if named_permission(engine, mover, occupant) is not None else None
+
+
+def named_entered(engine, mover, occupant, intent):
+    c = named_permission(engine, mover, occupant)
+    if c is None or c.data.get('entered'):
+        return
+    c.data['entered'] = 1
+    engine._append_event('CONDITION_APPLIED', c.source_definition_id, actor_id=mover.entity_id,
+        target_ids=(mover.entity_id,), payload={'condition_id': NAMED, 'instance_id': c.instance_id,
+            'source_actor_id': c.source_actor_id, 'expires_on': c.expires_on, 'data': dict(c.data)})
+
+
+def start(ctx, row):
+    """Stamp the mover with this turn's passage grant.
+
+    A row may name ``requires_mark``: the grant (and the Opportunity Attack
+    denial remember_crossing records from it) then covers only occupants the
+    mover has marked with that mark -- Thread Through the Crowd's "creatures
+    connected to your Thread Lines", where the connection is the Thread Line
+    mark. Rows without the key keep the whole-footprint grant they have today.
+    """
+    from .typed_executor import effect_expiry
+    requires = str(row.get('requires_mark') or '')
+    label = ('Pass through creatures bearing your ' + requires + ' and stop in a free square. Passing through a creature costs twice the movement unless you ignore difficult terrain.'
+             if requires else
+             'Pass through creatures and stop in a free square. Passing through a creature costs twice the movement unless you ignore difficult terrain.')
+    data = {'label': label, 'mode': 'difficult', 'no_oa': row.get('no_oa', 'crossed')}
+    if requires:
+        data['requires_mark'] = requires
+    ctx.engine._apply_condition(ctx.actor, MARK, ctx.source, ctx.actor.entity_id,
+        expires_on=effect_expiry(ctx, row, ctx.actor, condition=True), data=data)
+
+
+def _scope_met(mover, occupant, data):
+    """Whether this grant's occupant scope covers ``occupant``.
+
+    A grant stamped with ``requires_mark`` covers only occupants bearing the
+    mover's mark of that name; every reader of the grant (through,
+    remember_crossing, protection) applies the same scope, so a crossing made
+    for another reason never feeds a scoped grant's Opportunity Attack denial.
+    """
+    requires = (data or {}).get('requires_mark')
+    if not requires:
+        return True
+    from .typed_executor import bears_mark
+    return bears_mark(occupant, mover.entity_id, str(requires))
+
+
+def through(engine, mover, occupant):
+    for c in mover.conditions.values():
+        if c.condition_id != MARK:
             continue
-        entered_cells = cells & (after - before) & set(
-            _covered(engine, mover, other, cells, keys=_volume))
-        if entered_cells:
-            ext.run_strict('pass_through_entered_cells', engine, mover, other, frozenset(entered_cells), intent)
+        if not _scope_met(mover, occupant, c.data):
+            continue
+        return (c.data or {}).get('mode')
+    return None
+
+
+def protection(engine, reactor, mover):
+    for condition in mover.conditions.values():
+        if condition.condition_id != MARK:
+            continue
+        if not _scope_met(mover, reactor, condition.data):
+            continue
+        if condition.data['no_oa'] == 'all' or reactor.entity_id in condition.data.get('crossed', []):
+            return False
+    return None
+
+
+def remember_crossing(engine, mover, occupant, intent):
+    for instance_id, condition in mover.conditions.items():
+        if condition.condition_id != MARK or condition.data['no_oa'] != 'crossed':
+            continue
+        if not _scope_met(mover, occupant, condition.data):
+            continue
+        crossed = sorted(set(condition.data.get('crossed', [])) | {occupant.entity_id})
+        condition.data['crossed'] = crossed
+        engine._append_event('CONDITION_APPLIED', condition.source_definition_id, actor_id=mover.entity_id,
+            target_ids=(mover.entity_id,), payload={'condition_id': MARK, 'instance_id': instance_id,
+                'expires_on': condition.expires_on, 'crossed': crossed,
+                'log': f'{mover.display_name} passes through {occupant.display_name}; that creature cannot make an Opportunity Attack against {mover.display_name} for this passage.'})

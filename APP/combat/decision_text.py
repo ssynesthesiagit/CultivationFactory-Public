@@ -1,16 +1,16 @@
 """Read-only decision text shared by the tabletop's reaction, choice and Ready surfaces.
 
 Printed rules supply effects, targets, duration and limits. Compiled rows supply
-the paying pool and current costs. Plugins may explain their own choices through
-``ext.decision_text``; this module never interprets an ability id as a rule.
+the paying pool and current costs. Engine choice providers explain their own
+choices (build_decision_text); this module never interprets an ability id as a rule.
 """
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Any
 
 from .resource_costs import parts as cost_parts
-from .player_text import explain_cp
 
 
 def plain(text: Any) -> str:
@@ -83,7 +83,7 @@ _COST_SECOND_FIGURE = re.compile(r"\d[\d,.]*\s*[A-Za-z]")
 #: ("0 CP if drawing from an existing Sand Source; 1 CP if creating sand where no Sand Source exists").
 _COST_CLAUSE_END = re.compile(r"(?<!\d)[.]|\n")
 #: The words for a cost that is genuinely nothing. "no resource cost" is the owner-facing wording (display_text);
-#: "no cost" is what player_text.plain prints for a missing cost. Both are fixed phrases, so they are replaced as
+#: "no cost" is what display_text.plain prints for a missing cost. Both are fixed phrases, so they are replaced as
 #: a whole phrase and never as the prose that happens to follow.
 _FREE_COST_WORDS = ("no resource cost", "no cost", "None")
 #: A generic name for the Path resource, which the printed rules use for whatever pool the character
@@ -128,7 +128,7 @@ def cost_as_charged(text: str, costs: Any) -> str:
     """State a printed cost as the cost the fight really charges, in the pool's own name.
 
     Both halves of hunt 90's cost finding sit on one button. A composed augment -- the base ability
-    with any number of augments on one use (owner 2026-09-27: "Yes, any number") -- is charged its
+    with any number of augments on one use -- is charged its
     augments on top of the base ability, but its button showed the BASE ability's printed rules, so
     "Ye Yi spent 2 Resonance for Lightning-God Body + True Lightning-God Mantle" sat under a button
     reading "Cost: 1 CP", and a Darkness that really costs nothing to use read "Cost: no resource
@@ -156,7 +156,7 @@ def cost_as_charged(text: str, costs: Any) -> str:
     amount, pool = charge
 
     # A printed "no resource cost" / "None" is a fixed phrase, so the prose that may follow it
-    # ("no resource cost Create a sphere of Darkness") is left alone and only a printed cost that
+    # ("no resource cost Create a aspect of Darkness") is left alone and only a printed cost that
     # says more than the charged figure stops the correction.  The header is matched through the
     # owner's markdown bold ("**Cost:** 2 CP") and is written back with that markup as it was.
     header = r"(?P<key>\bCost[*_`\s]*:)(?P<gap>[*_`\s]*)"
@@ -725,11 +725,15 @@ def _choice_summary(prompt: dict, cost: str) -> str:
 
 def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, definitions: dict, rules: dict) -> dict:
     """Enrich an existing response without changing its answer contract or mechanics."""
-    from . import ext
-
     metadata = {}
     if engine is not None:
-        for result in ext.run("decision_text", engine, context, rules):
+        from .d20_rewrite import decision_text as rewrite_text
+        from .typed_reactions import payment_text
+        from .typed_reactions import mode_text
+        from .alternative_payments import description as spend_text
+        for result in (describe(engine, context, rules), rewrite_text(engine, context, rules),
+                       payment_text(engine, context, rules), mode_text(engine, context, rules),
+                       spend_text(engine, context, rules)):
             if isinstance(result, dict):
                 metadata.update(result)
     trigger = context.get("choice_trigger") or {}
@@ -773,18 +777,14 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     cost = metadata.get("display_cost") or metadata.get("cost") or costs
     if not cost:
         cost = next((re.sub(r"^Cost:\s*", "", line) for line in plain(text).splitlines() if line.startswith("Cost:")), "none")
-    # Explain CP at this decision in the pool actually paying it, including in the owner wording.
+    # The pool actually paying, for the saved-option label below. Printed wording keeps CP.
     pool = next((resource_name(str(resource)) for resource, _amount in (cost_parts(c) for c in row.get("costs") or []) if resource and resource_name(str(resource)) not in ("use", "Martial Focus")), "")
     if action:
         pool = next((resource_name(r) for r, _ in action.costs if resource_name(r) not in ("use", "Martial Focus")), pool)
     if metadata.get("paying_pool"):
         pool = resource_name(metadata["paying_pool"])
     unresolved_cost = bool(re.search(r"\bCP\b", str(cost)) and not pool)
-    cost = explain_cp(cost, pool)
-    # CP is explained in the pool actually paying it, in the summary and in the owner wording alike.
-    def with_pool(body: str) -> str:
-        return explain_cp(body, pool)
-    printed = with_pool(plain(text))
+    printed = plain(text)
     limits = "\n".join(line for line in printed.splitlines() if re.search(r"Use Limit:|once|only one|cannot|no more than|per round|per turn", line, re.I))
     riders = row.get("riders") or []
     effects = row.get("effects") or []
@@ -823,7 +823,7 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
         return [line for line in body.splitlines() if line and not re.match(
             r"^(?:(?:Action Type|Timing Detail|Trigger|Cost|Range|Target|Area|Duration|Use Limit|Limit|Prerequisite):|"
             r"(?:Reaction|Action|Bonus Action|No Action)$|Choose one of the following:)", line, re.I)]
-    effect_lines = effect_text(printed if offers_options else with_pool(plain(_build_time_selection(text))))
+    effect_lines = effect_text(printed if offers_options else plain(_build_time_selection(text)))
     if not effect_lines and not offers_options:
         # The options ran to the end of the text, so there is no procedure to fall back to and
         # lifting the selection would leave the player a summary of nothing.  The owner's wording is
@@ -846,14 +846,10 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     else:
         described_trigger = supplied_trigger or actual_trigger
     result = {**prompt, "reaction": metadata.get("name") or metadata.get("display_name") or prompt["reaction"],
-              "trigger": with_pool(described_trigger),
+              "trigger": described_trigger,
               "summary": metadata.get("summary") or metadata.get("display_summary") or summary or "No printed rule summary is available for this decision.",
               "cost": str(cost), "limits": metadata.get("limits") or limits,
               "rules": printed, "table_note": note}
-    # Plug-in choices keep their original moment rather than replacing it with
-    # the trigger. Apply the same resource vocabulary on both public surfaces.
-    if "moment" in result:
-        result["moment"] = with_pool(result["moment"])
     # Reaction transport also carries free triggers and choices within an action.
     # The compiled economy (or Ready's explicit current cost) identifies a real Reaction.
     uses_reaction = bool(row and not row.get("free") and row.get("reaction", True)
@@ -867,13 +863,43 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
         descriptions = metadata.get("option_descriptions") or {}
         options = []
         for option in prompt["choice"]["options"]:
-            # Display copies use the same resource wording as the moment and
-            # rules; the engine's option ids and stored labels stay untouched.
-            label = with_pool(option["label"])
+            label = option["label"]
             description = descriptions.get(option["id"]) or next((line for line in printed.splitlines()
                 if re.match(r"^" + re.escape(label.split(" (")[0]) + r"\s*:", line, re.I)), "")
-            description = with_pool(description)
             options.append({**option, "label": label,
                             "description": description if description != label else ""})
         result["choice"] = {**prompt["choice"], "options": options}
     return result
+
+
+@lru_cache(maxsize=2)
+def _titles(items):
+    names = []
+    for record, text in items:
+        heading = str(text).splitlines()[0] if text else ""
+        heading = re.sub(r"^#+\s*", "", heading).replace("**", "")
+        heading = re.sub(r"^CL\s*\d+\s*[-—–]\s*", "", heading)
+        name = re.split(r"\s+[-—–]\s+", heading)[0].strip()
+        if len(name) >= 5:
+            names.append((name.casefold(), record))
+    return tuple(names)
+
+
+def named_record(prompt, rules):
+    prompt = str(prompt).casefold()
+    matches = [(len(name), record) for name, record in _titles(tuple(rules.items()))
+               if prompt.startswith(name) and (len(prompt) == len(name) or
+               not (prompt[len(name)].isalnum() or prompt[len(name)] == "_"))]
+    if not matches:
+        return None
+    longest = max(n for n, _ in matches)
+    records = {record for n, record in matches if n == longest}
+    return next(iter(records)) if len(records) == 1 else None
+
+
+def describe(engine, context, printed_rules):
+    trigger = context.get("choice_trigger") or {}
+    if trigger.get("feature_id") or not str(context.get("reaction_source_id") or "").startswith("choice:"):
+        return None
+    record = named_record(trigger.get("prompt") or "", printed_rules)
+    return {"feature_id": record} if record else None

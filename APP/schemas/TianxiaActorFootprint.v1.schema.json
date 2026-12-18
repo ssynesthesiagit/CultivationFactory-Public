@@ -23,7 +23,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Ighekrghn ebtksdovg wtaufvlsb iebmmugkn.\n\nCooefwcmscw are dddudchl to an fisnb's lgbdaf top-bfhr mivtdh gvir.  This\nnwcsiggedw is uutsitfscy ibcc; crowi art and CSS skwayre sownbm fapgki it.",
+  "description": "Immutable combatant footprint authority.\n\nCoordinates are relative to an actor's stable top-left anchor cell.  This\ndefinition is mechanical data; token art and CSS scaling cannot modify it.",
   "properties": {
     "anchor_semantics": {
       "const": "TOP_LEFT",

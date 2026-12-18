@@ -1,14 +1,14 @@
 """Yellow-Spring's triggered soul must be serializable in a saved table fight."""
-from combat.ext import life_state
+from combat import life_state
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
-from tests.test_lock2_persistence import act
-from tests.test_tabletop_hunt6 import ALLY, LEFT, RIGHT, HOLD, table_fight, on_hold
+from tests.lock2_support import act
+from tests.tabletop_support import ALLY, LEFT, RIGHT, HOLD, table_fight, on_hold
 
 
 def test_yellow_spring_soul_commits_and_reloads_through_table(monkeypatch, tmp_path):
-    seal_source = "tianxia.talent.life.yellow_spring_refusal_seal"
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.life.one_breath_resuscitation"],
+    seal_source = "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#yellow_spring_refusal_seal"
+    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation"],
                                     ally_talents=["TAL_BERSERKER_DEATHLESS"])
     def sealed_death(engine):
         target = engine.state.actors[ALLY]

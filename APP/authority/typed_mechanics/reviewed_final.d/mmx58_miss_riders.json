@@ -1,0 +1,102 @@
+{
+ "mechanics": {
+  "tianxia.talent.alchemy.cauldron_guard_cauldron": {
+   "text_sha256": "44b2ccc9e9eb806587cecd1e9b68def043faa58632e42df8d591c348a2674384",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:75",
+     "origin": "model_v2"
+    },
+    {
+     "type": "rider_step",
+     "no_oa_from_target": true,
+     "label": "Cauldron Guard",
+     "trigger": "the triggering attack misses you",
+     "applies_to": "self",
+     "flat": 5,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:75",
+     "origin": "model",
+     "only_if_miss": true
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": "none",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a creature you can see hits you with an attack while you are adjacent to your cauldron or using Body as Cauldron"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee": {
+   "text_sha256": "654cec1a17da995705b29f398f423d3fcd29e84a367b3f9c0ffcba34a7b68d10",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:52",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:52",
+     "origin": "model",
+     "only_if_miss": true
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you are hit by a melee attack while wielding a proficient legal weapon"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

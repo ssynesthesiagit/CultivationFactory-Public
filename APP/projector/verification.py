@@ -16,6 +16,14 @@ from app.core import Database, FoundryError, canonical_json, sha256_file, utcnow
 from app.runtime import helper_python_executable
 from projector.service import ProjectionService
 
+_FINAL_COMPILER_TOOLS_DIR = (
+    Path(__file__).resolve().parents[1]
+    / "factory_authoring"
+    / "final_compiler"
+    / "tools"
+)
+_APP_ROOT = Path(__file__).resolve().parents[1]
+
 
 def _windows_browser() -> Path | None:
     if os.name != "nt":
@@ -196,7 +204,7 @@ class ProjectionVerifier:
     ) -> dict[str, Any]:
         # Profile omission intentionally preserves the exact historical default.
         # The explicit Character/GM branch reuses this existing Command 5 entry
-        # point and never weakens the pinned full-execution path below.
+        # point and never weakens the legacy full-execution path below.
         if build_profile is not None:
             from factory_authoring.command5_profile import (
                 CHARACTER_GM_PROFILE,
@@ -227,8 +235,8 @@ class ProjectionVerifier:
         command2 = workspace / "Command_2"
         command2.mkdir(exist_ok=True)
         shutil.copy2(generated / "Rules_Selection_Packets.json", command2 / "Rules_Selection_Packets.json")
-        tool = self.factory_root / "07_TOOLS" / "run_command5.py"
-        result = _run([str(helper_python_executable()), str(tool), "--factory-root", str(self.factory_root), "--workspace", str(workspace), "--candidate", str(candidate)], cwd=self.factory_root, timeout=600)
+        tool = _FINAL_COMPILER_TOOLS_DIR / "run_command5.py"
+        result = _run([str(helper_python_executable()), str(tool), "--workspace", str(workspace), "--candidate", str(candidate)], cwd=_APP_ROOT, timeout=600)
         if candidate.is_file():
             candidate_zip = candidate
         else:
@@ -273,7 +281,7 @@ class ProjectionVerifier:
                     diagnostics.append({"code": "BUNDLED_GM_SCREEN_REQUIRED"})
                 if diagnostics:
                     raise FoundryError("COMMAND6_CHARACTER_GM_PREFLIGHT_FAILED", "The Character/GM Command 6 preflight failed.", details=diagnostics)
-                output_zip = (output_dir if output_dir.suffix.lower() == ".zip" else output_dir / "C1A_Clean_Fire_Qi_Proof_Character.zip").resolve()
+                output_zip = (output_dir if output_dir.suffix.lower() == ".zip" else output_dir / "portable_character.zip").resolve()
                 output_zip.parent.mkdir(parents=True, exist_ok=True)
                 project_export_path = output_zip.parent / f"{project_id}.tianxia-project.zip"
                 raw_project_export = self.db.settings.exports_dir / (project_export_path.stem + ".raw.zip")
@@ -347,10 +355,10 @@ class ProjectionVerifier:
             raise FoundryError("COMMAND5_REQUIRED", "Command 6 requires a successful Command 5 candidate.")
         candidate_path = Path(candidate_zip).resolve()
         expected_candidate_sha256 = command5_report.get("candidate_sha256")
-        tool = self.factory_root / "07_TOOLS" / "run_command6.py"
+        tool = _FINAL_COMPILER_TOOLS_DIR / "run_command6.py"
         output_zip = (output_dir if output_dir.suffix.lower() == ".zip" else output_dir / "released.zip").resolve()
         output_zip.parent.mkdir(parents=True, exist_ok=True)
-        command = [str(helper_python_executable()), str(tool), "--factory-root", str(self.factory_root), "--workspace", str(workspace), "--candidate", str(candidate_path), "--output", str(output_zip)]
+        command = [str(helper_python_executable()), str(tool), "--workspace", str(workspace), "--candidate", str(candidate_path), "--output", str(output_zip)]
         if self.gm_screen_root:
             command += ["--gm-screen", str(self.gm_screen_root)]
 
@@ -386,11 +394,11 @@ class ProjectionVerifier:
             # A previous run must never be accepted as evidence for this run.
             if output_zip.exists():
                 output_zip.unlink()
-            result = _run(command, cwd=self.factory_root, timeout=600)
+            result = _run(command, cwd=_APP_ROOT, timeout=600)
         else:
             result = {
                 "command": command,
-                "cwd": str(self.factory_root),
+                "cwd": str(_APP_ROOT),
                 "exit_code": None,
                 "duration_seconds": 0.0,
                 "stdout": "",

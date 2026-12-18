@@ -24,6 +24,7 @@ called from combat/ext/concentration_copies.py); copies aimed at different creat
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -318,7 +319,6 @@ def is_recipient_effect(row: Any) -> bool:
     rosters remain while sibling bearers use the activation. Shared by recipient
     removal and load accounting; hidden alone does not mean bookkeeping.
     """
-    from .ext.concentration_duration import DEADLINE
 
     data = getattr(row, "data", {}) or {}
     return (getattr(row, "condition_id", "") not in (HELD, DEADLINE)
@@ -339,7 +339,6 @@ def end_recipient(engine: Any, caster: Any, source: str, bearer: Any, reason: st
     their ordinary concentration cleanup runs when the copy ends. No saved
     fields or ability identifiers are introduced by this helper.
     """
-    from .ext.concentration_duration import DEADLINE, remove as remove_deadline
 
     starts = copies(caster, source) if caster is not None else []
     detached = [(iid, row) for iid, row in (caster.conditions.items() if caster is not None else ())
@@ -389,7 +388,7 @@ def end_recipient(engine: Any, caster: Any, source: str, bearer: Any, reason: st
         # timers explicitly, and release detached tracking after its last bearer.
         for iid, row in list(caster.conditions.items()):
             if row.condition_id == DEADLINE and row.data.get("started_sequence") == ending:
-                remove_deadline(engine, caster, iid)
+                remove(engine, caster, iid)
         for record_id, record in detached:
             if int(record.data["started"]) == ending:
                 for holder_id, iid in record.data["kept"].get("conditions", []):
@@ -416,44 +415,27 @@ MODE = "condition:typed.concentration_mode"
 def support_sources(engine: Any, actor: Any) -> list[dict[str, str]]:
     """Freeze actual helpful save providers before one-use conditions are consumed.
 
-    Native Concentration mode conditions store their creator and source. Other
-    numeric or rescue providers may supply the same public receipt shape through
-    concentration_save_sources. Nothing is inferred from a source name/sphere.
+    Native Concentration mode conditions store their creator and source.
+    Nothing is inferred from a source name/aspect.
     Consumers include final Concentration settlement and Foundation support.
     """
-    from . import ext
     from .typed_executor import condition_rules, is_active_typed_condition
 
-    sources = [dict(actor_id=c.source_actor_id, source_id=c.source_definition_id)
-               for c in actor.conditions.values()
-               if is_active_typed_condition(c)
-               and ((c.data or {}).get('rule') or {}).get('concentration_mode') == 'ADVANTAGE'
-               and c.source_actor_id and c.source_definition_id]
-    if (any('CON' in (rule.get('no_save_advantage') or []) for rule in condition_rules(actor))
-            or any('ADVANTAGE' in (removed or ()) for removed in
-                   ext.run('concentration_mode_removed', engine, actor))):
-        sources = []
-    # Suppression above removes only Advantage receipts. Independent numeric
-    # providers still help the ordinary save and retain their own attribution.
-    for replies in ext.run_strict('concentration_save_sources', engine, actor):
-        if not isinstance(replies, list):
-            raise ValueError('concentration_save_sources requires a list of attributed sources')
-        for reply in replies:
-            if not isinstance(reply, dict) or set(reply) != {'actor_id', 'source_id'} or any(
-                    not isinstance(v, str) or not v for v in reply.values()):
-                raise ValueError('concentration support requires actor_id and source_id')
-            if reply not in sources:
-                sources.append(dict(reply))
-    return sources
+    if any('CON' in (rule.get('no_save_advantage') or []) for rule in condition_rules(actor)):
+        return []
+    return [dict(actor_id=c.source_actor_id, source_id=c.source_definition_id)
+            for c in actor.conditions.values()
+            if is_active_typed_condition(c)
+            and ((c.data or {}).get('rule') or {}).get('concentration_mode') == 'ADVANTAGE'
+            and c.source_actor_id and c.source_definition_id]
 
 
 def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, reasons=None,
                        owed_sequence: int | None = None, damage_packet=None) -> tuple[set[str], int]:
     """Collect unsimplified Concentration save contributions, consuming 'next' rows.
 
-    Apply concentration_mode_removed before returning; the native save caller
-    passes this set through roll_context.save_modes to cancel opposing modes
-    only after ordinary conditions, checkpoints and save_mode hooks contribute.
+    The native save caller passes this set through roll_context.save_modes to
+    cancel opposing modes only after ordinary conditions and checkpoints contribute.
     No contributions returns an empty set and preserves ordinary save behavior.
     Mode-only compatibility callers disable resolve_bonus: matching next-mode
     rows are still consumed, but no numeric support is selected or spent.
@@ -464,17 +446,6 @@ def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, r
     affected. None keeps the historical behaviour for callers with no such clock.
     """
     modes, used, sources = set(), [], []
-
-    # Extensions may bind a mode directly to the damage packet that caused this
-    # save. This avoids installing a late "next save" condition that could
-    # affect a different action. Returned modes are transient for this save.
-    from . import ext, pending_damage
-    packet = damage_packet if damage_packet is not None else pending_damage.current(engine)
-    for reply in ext.run_strict("concentration_save_modes", engine, actor, packet):
-        if not isinstance(reply, (list, tuple, set)) or any(
-                mode not in ("ADVANTAGE", "DISADVANTAGE") for mode in reply):
-            raise ValueError("concentration_save_modes requires a collection of save modes")
-        modes.update(reply)
 
     def after_the_save(condition: Any, rule: dict[str, Any]) -> bool:
         if owed_sequence is None or not rule.get("next"):
@@ -528,13 +499,6 @@ def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, r
         modes.add(mode)
         if reasons is not None:
             describe(condition, mode)
-    # "Cannot benefit from Advantage on Concentration saving throws" (rider lane C14 seam, combat/ext/__init__.py
-    # concentration_mode_removed; Meridian Stillness Field): the named modes do not count. No answer = the modes as before.
-    from . import ext
-
-    if ext.has("concentration_mode_removed"):
-        for removed in ext.run("concentration_mode_removed", engine, actor):
-            modes -= {str(mode) for mode in removed or ()}
     bonus = 0
     if resolve_bonus and 'ADVANTAGE' in modes and not any('CON' in (rule.get('no_save_advantage') or []) for rule in condition_rules(actor)):
         from .support_values import resolve_save_bonus
@@ -578,6 +542,117 @@ def end_all_copies(engine: Any, actor: Any, reason: str) -> None:
     for started_sequence in starts:
         end_copy(engine, actor, started_sequence, reason)
     if actor.concentration is not None or held(actor):
-        from .ext import CheckpointError
+        from .control_flow import CheckpointError
 
         raise CheckpointError("Concentration restarted while its owner was leaving or being replaced; the action was cancelled.")
+
+
+
+
+
+
+
+def one_of_a_kind(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type not in ("MODIFIER_APPLIED", "CONDITION_APPLIED"):
+        return
+
+    supersede(engine, engine.events[-1])
+
+
+
+
+DEADLINE = "condition:typed.concentration_deadline"
+
+
+def deadline_history(event: dict[str, Any], events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Hide this plug-in's timer, including legacy and transient journal rows.
+
+    This is a presentation adapter only: it never changes stored events or the
+    reducer's transient reconstruction. Real Concentration effects stay visible.
+    """
+    if event.get("event_type") in {"CONDITION_APPLIED", "CONDITION_REMOVED"} and (
+            event.get("payload") or {}).get("condition_id") == DEADLINE:
+        return {"history_hidden": True}
+    return None
+
+
+def deadline_description(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]) -> dict[str, str] | None:
+    if row.get("condition_id") != DEADLINE:
+        return None
+    return {"text": "Tracks the maximum duration of this copy of a Concentration technique. When due, that copy and its dependent effects end.",
+            "handling": "The table ends this copy automatically at its deadline or when its Concentration ends."}
+
+
+def remove(engine, actor, iid):
+    row = actor.conditions.get(iid)
+    if row is not None:
+        engine._remove_condition_instance(actor, iid, row.source_definition_id, actor_id=actor.entity_id,
+            payload={"condition_id": row.condition_id, "instance_id": iid}, expected=row)
+
+
+def limit_duration(ctx: Any, effect_row: dict[str, Any]) -> None:
+    """Shared application path for the explicit effect and the new-bundle hook."""
+    from .typed_executor import duration_expiry
+
+    current = ctx.actor.concentration
+    if current is None or current.source_definition_id != ctx.source:
+        return
+    if any(row.condition_id == DEADLINE and row.data.get("started_sequence") == current.started_sequence
+           for row in ctx.actor.conditions.values()):
+        return
+    deadline = duration_expiry(ctx.engine, ctx.typed.get("duration") or {})
+    if not deadline or deadline == "UNTIL_REMOVED":
+        return
+    ctx.engine._apply_condition(ctx.actor, DEADLINE, ctx.source, ctx.actor.entity_id,
+                                expires_on=deadline, data={"started_sequence": int(current.started_sequence),
+                                "hidden": True, "journey_transient": 1})
+
+
+def timed_copy(ctx: Any) -> None:
+    """New contracts enforce each copy's rounds/minutes through the shared slot clock."""
+    duration = ctx.typed.get("duration") or {}
+    if not duration.get("concentration") or duration.get("kind") not in {"rounds", "minutes"}:
+        return
+    bundle = next((row for row in getattr(ctx.engine, "typed_bundle_documents", ()) or ()
+                   if row.get("actor_id") == ctx.actor.entity_id), None)
+    if "capacity" in (bundle or {}).get("concentration_rules", {}):
+        limit_duration(ctx, {})
+
+
+def concentration_ended(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != "CONCENTRATION_ENDED":
+        return
+    actor = engine.state.actors.get(kwargs.get("actor_id"))
+    if actor is None:
+        return
+    started = (kwargs.get("payload") or {}).get("started_sequence")
+    for iid, row in list(actor.conditions.items()):
+        if row.condition_id == DEADLINE and row.data.get("started_sequence") == started:
+            remove(engine, actor, iid)
+
+
+def expire(engine: Any, owner: Any, row: Any) -> None:
+    if getattr(row, "condition_id", None) != DEADLINE:
+        return
+    started = row.data.get("started_sequence")
+    if started is not None:
+        # The shared ending dispatcher delivers the normal subscribers for
+        # current and held copies, including when a turn hook reaches this timer.
+        end_copy(engine, owner, int(started), "DURATION_ENDED")
+
+
+def end_modifiers_on_ended(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != "CONCENTRATION_ENDED":
+        return
+    event = kwargs.get("originating_event")
+    source = kwargs.get("source_definition_id") or getattr(event, "source_definition_id", "")
+    payload = kwargs.get("payload") or {}
+    if payload.get("zone_persists") or not source:
+        return
+    actor = engine.state.actors.get(kwargs.get("actor_id") or getattr(event, "actor_id", None))
+    if actor is None:
+        return
+    started = payload.get("started_sequence")
+    end_modifiers(engine, actor, str(source), str(payload.get("reason") or "CONCENTRATION_ENDED"),
+                                int(started) if started is not None else None)
+

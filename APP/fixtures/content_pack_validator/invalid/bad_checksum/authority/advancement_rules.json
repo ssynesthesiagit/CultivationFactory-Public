@@ -15,7 +15,7 @@
       },
       "typed_authority": {
         "prerequisite_record_ids": [
-          "tianxia.sphere.fire.fixture"
+          "tianxia.aspect.fire.fixture"
         ],
         "selection_type": "talent"
       }

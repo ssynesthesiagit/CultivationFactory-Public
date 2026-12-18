@@ -1,0 +1,107 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "A2GLASS (Glass aspect automation second pass, 2026-10-10): the three printed Faultline Mark reactions now resolve at the table (combat/ext/glass_faults.py). A rider names only the part that is still the GM's. Break the Proud Weapon and Flaw Within the Golden Technique are owned by review_sw-force.json and riders_c14.json respectively; their riders were extended there instead of duplicating the record here (GLASSR6).",
+ "mechanics": {
+  "tianxia.talent.glass.living_pane_sutra_spell_line_crack": {
+   "text_sha256": "e26e37de145a4a078b951a4c86b8c75892c21defe41eb5b06234b5a36373096c",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "blinded"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against being blinded"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against being Blinded",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102",
+     "origin": "model_v2"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    },
+    "trigger": "When your body is a tempered Glass Surface"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "target": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "notes": [
+    "Merged from sub-bullet rows (one key per pin card)."
+   ]
+  }
+ }
+}

@@ -12,6 +12,8 @@ state. Forced displacement never uses this query, and neither does a teleport --
 require sight.
 """
 
+from typing import Any
+
 
 def _blocking_conditions():
     """Condition name -> whether its rule also needs that source in sight."""
@@ -87,22 +89,165 @@ def edge_predicate(engine, actor):
     geometrically legal edges; commit still rechecks current fear and sight.
     """
     sources = fear_sources(engine, actor)
-    from . import ext
-    if not sources and not ext.has('movement_edge_allowed'):
+    if not sources:
         return None
-    return lambda previous, destination: (blocking_source(engine, actor, previous, destination, sources=sources) is None
-        and edge_allowed(engine, actor, previous, destination))
-
-
-def edge_allowed(engine, actor, previous, destination):
-    """Pure source-owned physical boundaries; false vetoes, absence is inert."""
-    from . import ext
-    replies=ext.run_strict('movement_edge_allowed',engine,actor,previous,destination)
-    if any(type(value) is not bool for value in replies):
-        raise ValueError('movement_edge_allowed must return bool or None')
-    return False not in replies
+    return lambda previous, destination: blocking_source(engine, actor, previous, destination, sources=sources) is None
 
 
 def destination_allowed(engine, actor, destination, *, observed=None):
     """Compatibility query for old grant callers; full paths use path_allowed."""
     return blocking_source(engine, actor, actor.position, destination) is None
+
+# --- Folded from combat.ext.approach_restriction (ENGINEIN2D).
+# The approach restriction's one deliberate gap: a voluntary teleport closer.
+# "cannot willingly move closer to you" restricts the holder's own choices, so a
+# teleport the holder chooses that lands it closer is a voluntary approach. This
+# closes the gap through the engine's existing teleport_check seam, only for the
+# rules that need no sight; Frightened's step rule is untouched. Forced
+# displacement is not a teleport and never reaches here.
+
+def approach_restriction(engine: Any, actor: Any, start: Any, destination: Any) -> bool | None:
+    """A voluntary teleport that would land the holder next to a source of an unconditional
+    no_approach condition fails, and says so in plain words. Nothing else changes."""
+    from .zones import note
+
+    sources = unconditional_sources(engine, actor)
+    if not sources:
+        return None
+    for source in sources:
+        before = engine._distance_actor_to_actor(actor, source, actor_position=start)
+        after = engine._distance_actor_to_actor(actor, source, actor_position=destination)
+        if after < before:
+            note(engine, "condition:typed.no_approach", actor,
+                 f"Kept at Distance: {actor.display_name} cannot teleport closer to {source.display_name}.")
+            return False
+    return None
+
+
+# --- Folded from combat.ext.move_limits (ENGINEIN2D).
+# A creature that "cannot willingly move closer to" someone, or has Disadvantage
+# on attacks against someone, plus tethers (a condition tying a creature to an
+# anchor with a maximum length).
+#
+#   movement_bar  {"applies_to": "target", "avoid": "source" | "ally", "duration": ...}
+#   attack_bar    {"applies_to": "target", "avoid": "ally", "duration": ...}
+#
+# avoid names the creature to keep away from: "source" is the ability's user,
+# "ally" is chosen through the owner's bounded choice. movement_bar puts
+# condition:typed.no_approach on the creature and gate rejects a Move path whose
+# next step moves nearer. A typed movement and a forced push or pull are not
+# "willingly move" and are untouched. attack_bar gives the next attack against
+# that creature Disadvantage. Tethers: data {"tether_ft": n} (anchored at the
+# applying creature while it is active), or register_tether(condition_id, reader)
+# for a plug-in's own saved shape; tether/tether_to read every shape.
+
+CONDITION = "condition:typed.no_approach"
+_TETHER_READERS: dict[str, Any] = {}
+
+
+def register_tether(condition_id: str, reader: Any) -> None:
+    """A plug-in's reader for its own tether-shaped conditions."""
+    _TETHER_READERS[condition_id] = reader
+
+
+def tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, int] | None:
+    """The anchor square and the length a condition ties its creature with, or None."""
+    reader = _TETHER_READERS.get(condition.condition_id)
+    return reader(engine, condition, holder) if reader is not None else plain_tether(engine, condition)
+
+
+def plain_tether(engine: Any, condition: Any) -> tuple[Any, int] | None:
+    """The generic shape every unregistered tether shares: an integer tether_ft from the active
+    creature that applied the condition."""
+    length = (condition.data or {}).get("tether_ft")
+    if type(length) is not int or length <= 0:
+        return None
+    anchor = engine.state.actors.get(condition.source_actor_id or "")
+    return (anchor.position, length) if anchor is not None and anchor.active else None
+
+
+def tether_to(engine: Any, holder: Any, held: Any) -> int | None:
+    """The length in feet of a tether holder controls that holds held, or None. Pure: reads state only."""
+    if holder is None or held is None or not (holder.active and held.active):
+        return None
+    best: int | None = None
+    for condition in held.conditions.values():
+        if condition.source_actor_id != holder.entity_id:
+            continue
+        tied = tether(engine, condition, held)
+        if tied is None or tied[0] != holder.position:
+            continue
+        feet = int(tied[1])
+        best = feet if best is None else max(best, feet)
+    return best
+
+
+def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
+    """Ask the caster which eligible ally this effect protects; decline is inert."""
+    if row.get("avoid") != "ally":
+        return ctx.actor
+    engine = ctx.engine
+    from . import stealth
+    from . import needle
+
+    allies = sorted((other for other in engine.state.actors.values()
+                     if other.active and other.team_id == ctx.actor.team_id
+                     and other.entity_id not in (ctx.actor.entity_id, subject.entity_id)
+                     and stealth.sees(engine, subject, other)),
+                    key=lambda other: (engine._distance_actor_to_actor(subject, other), other.entity_id))
+    ids = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, 'RED_LINE_ALLY', ctx.source, subject.entity_id),
+        ctx.actor, 'choice:needle.red_line_ally', [a.entity_id for a in allies],
+        labels={a.entity_id: a.display_name for a in allies},
+        prompt=f"Headsman's Red Line: {ctx.action.display_name} — choose an ally protected from {subject.display_name}",
+        name="Headsman's Red Line", target_id=subject.entity_id, maximum=1, allow_decline=True)
+    return engine.state.actors[ids[0]] if ids else None
+
+
+def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import _default_subject, effect_expiry
+
+    for subject in _default_subject(ctx, row, harmful=True):
+        if not subject.active:
+            continue
+        avoided = chosen(ctx, subject, row)
+        if avoided is None:
+            continue
+        ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id,
+                                    expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
+                                    data={"avoid": avoided.entity_id, "label": f"Cannot willingly move closer to {avoided.display_name}"})
+
+
+def attack_bar(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import _default_subject, _use_vex, effect_expiry
+
+    for subject in _default_subject(ctx, row, harmful=True):
+        if not subject.active:
+            continue
+        avoided = chosen(ctx, subject, row)
+        if avoided is None:
+            continue
+        ctx.engine._add_modifier(subject, ctx.source, "attack_mode_vs", "SET", f"DISADVANTAGE:{avoided.entity_id}", "NEXT_ATTACK",
+                                 expires_on=effect_expiry(ctx, row, subject) or "START_OF_SOURCE_NEXT_TURN")
+
+
+def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if getattr(candidate.kind, "value", candidate.kind) != "MOVE" or candidate.destination is None:
+        return None
+    for held in actor.conditions.values():
+        tied = (tether(engine, held, actor) if (held.condition_id in _TETHER_READERS or "tether_ft" in (held.data or {}))
+                else None)
+        if tied is not None and engine.grid.distance_ft(candidate.destination, tied[0]) > tied[1]:
+            return False  # beyond the tether's length
+    for held in actor.conditions.values():
+        if held.condition_id != CONDITION:
+            continue
+        avoided = engine.state.actors.get(str((held.data or {}).get("avoid") or ""))
+        if avoided is None or not avoided.active:
+            continue
+        previous = engine.grid.distance_ft(actor.position, avoided.position)
+        for step in (*candidate.canonical_path, candidate.destination):
+            distance = engine.grid.distance_ft(step, avoided.position)
+            if distance < previous:
+                return False
+            previous = distance
+    return None

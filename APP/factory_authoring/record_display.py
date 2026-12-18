@@ -9,7 +9,7 @@ from pathlib import Path
 import json
 import re
 
-from .player_rules import (card_default_text, display_prose, project_player_card,
+from .player_rules import (build_player_text, card_default_text, display_prose, project_player_card,
                            render_player_card)
 
 DATA = Path(__file__).resolve().parents[1] / "authority/typed_mechanics"
@@ -18,32 +18,37 @@ SECTIONS = DATA / "record_sections.json"
 
 @lru_cache(maxsize=1)
 def _catalogue(stamp):
-    rules, players, edits = (json.loads((DATA / name).read_text(encoding="utf-8")) for name in
-                             ("rules_text.json", "player_text.json", "owner_text_edits.json"))
+    rules = json.loads((DATA / "rules_text.json").read_text(encoding="utf-8"))
     names = {}
     for key, text in rules.items():
         title = re.sub(r"^#+\s*|\*\*", "", text.splitlines()[0] if text else "")
         title = re.sub(r"^CL\s*\d+\s*[-—–]\s*", "", title)
         names.setdefault(_words(title), []).append(key)
-    return rules, players, edits, names, json.loads(SECTIONS.read_text(encoding="utf-8"))
+    return rules, names, json.loads(SECTIONS.read_text(encoding="utf-8"))
 
 
 def _words(text):
     return " ".join(re.findall(r"[a-z0-9]+", text.casefold()))
 
 
-def rule_section(text, name):
-    """Select one uniquely named heading including upgrades, never its siblings."""
+def _rule_section(text, name):
+    """Return a uniquely named section, or None for an absent or ambiguous heading."""
     headings = [(m.start(), len(m[1]), _words(m[2])) for m in
                 re.finditer(r"(?m)^(#{1,6})\s+(.+)$", text)]
     wanted = _words(name)
     matches = [(start, depth) for start, depth, title in headings
                if wanted and (title == wanted or title.startswith(wanted + " "))]
     if len(matches) != 1:
-        return text
+        return None
     start, depth = matches[0]
     end = next((pos for pos, level, _ in headings if pos > start and level <= depth), len(text))
     return text[start:end].strip()
+
+
+def rule_section(text, name):
+    """Select one uniquely named heading including upgrades, never its siblings."""
+    section = _rule_section(text, name)
+    return text if section is None else section
 
 
 def _inline_option(text: str, option: str) -> str:
@@ -94,12 +99,12 @@ def _selected_evidence(text, evidence):
 
 def display_version():
     """Shared asset identity for record_display and combat.condition_text caches."""
-    paths = [DATA / n for n in ("rules_text.json", "player_text.json", "owner_text_edits.json")] + [SECTIONS]
+    paths = [DATA / "rules_text.json", SECTIONS]
     return tuple((str(path), (stat := path.stat()).st_mtime_ns, stat.st_size) for path in paths)
 
 
-def record_display(record, section="", *, fallback=""):
-    """One display source: valid reviewed card, else clarified text; Rules collapsed.
+def record_display(record, section="", *, fallback="", feature_section=""):
+    """One display source: clarified text from the printed record; Rules collapsed.
 
     A selected named subsection retains only its own reviewed choice bullets
     (including nested upgrades). No new wording or mechanical values are inferred.
@@ -108,7 +113,7 @@ def record_display(record, section="", *, fallback=""):
     if not record and not fallback:
         return None
     stamp = display_version()
-    display = _record_display(stamp, str(record or ""), str(section or ""))
+    display = _record_display(stamp, str(record or ""), str(section or ""), str(feature_section or ""))
     if display or not fallback:
         return display
     clarified = display_prose(fallback)
@@ -118,22 +123,21 @@ def record_display(record, section="", *, fallback=""):
 
 
 @lru_cache(maxsize=8192)
-def _record_display(stamp, record, section):
-    rules, players, edits, names, sections = _catalogue(stamp)
+def _record_display(stamp, record, section, feature_section):
+    rules, names, sections = _catalogue(stamp)
     if record not in rules:
         matches = names.get(_words(record), []) if record else []
         if len(matches) != 1:
             return None
         record = matches[0]
     printed = rules[record]
-    clarified = players["records"].get(record) or display_prose(printed)
-    edit = edits["records"].get(record) or {}
+    # The card is projected from the printed (Bible) text on every read; no
+    # stored clarified copy is kept.
     try:
-        card = project_player_card(clarified, printed, edit)
+        clarified = build_player_text({record: printed})["records"][record]
     except ValueError:
-        # Authoring stays strict; an invalid overview is absent for display,
-        # never a reason to make the combat menu unavailable.
-        card = project_player_card(clarified, printed)
+        clarified = display_prose(printed)
+    card = project_player_card(clarified, printed)
     # A section name is a printed heading, not an internal effect/condition id.
     section, _, evidence = section.partition(" — ")
     section = section.strip()
@@ -141,7 +145,13 @@ def _record_display(stamp, record, section):
     # Unnamed choices use explicit label -> printed-clause provenance, never
     # word-overlap guesses. The same clause identifies its reviewed Choices bullet.
     evidence = sections.get(record, {}).get(section, evidence)
-    scoped = rule_section(printed, section) if section else printed
+    scoped = _rule_section(printed, section) if section else None
+    if scoped is None and feature_section:
+        feature_scoped = _rule_section(printed, feature_section)
+        if feature_scoped is not None and feature_scoped != printed:
+            section, scoped = feature_section, feature_scoped
+    if scoped is None:
+        scoped = printed
     if scoped != printed:
         headings = [_words(m) for m in re.findall(r"(?m)^#+\s+(.+)$", scoped)]
         chosen = [item for items in card["groups"].values() for item in items

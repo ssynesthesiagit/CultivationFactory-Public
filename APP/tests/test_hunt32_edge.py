@@ -12,7 +12,7 @@ OWNER, FOE = "actor:factory.h32-owner", "actor:factory.h32-foe"
 
 def match(tmp_path, mids, *, cl=20, primary="Qi", mode="MANUAL", allies=False, ally_mode="MANUAL", ally_mids=None, map_terrain=None, owner_resources=None, setup_actions=(), extra_foes=(), ally_attack_bonus=None, foe_mids=None, positions=None, foe_setup_actions=(), ally_setup_actions=(), battlefield=None, arena_edit=None):
     """Synthetic saved table; no live characters, dice replacement or GUI."""
-    doc = sheet(mids, cl=cl, primary=primary, key="WIS", score=18, dc=40)
+    doc = sheet(mids, cl=cl, primary=primary, key="INT", score=18, dc=40)
     doc["ability_scores_and_statistics"]["technique_attack_bonus"] = 100
     doc["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 0 if mids == [EDGE] else 30
     docs = [doc, sheet(foe_mids or [], cl=20)]

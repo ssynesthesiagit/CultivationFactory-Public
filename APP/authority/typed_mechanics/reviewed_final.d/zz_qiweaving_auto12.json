@@ -1,0 +1,608 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp",
+   "kind": "talent",
+   "name": "Throttle Current",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 52,
+    "end_line": 52,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you apply this Bond talent to a bonded creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "spend_resource",
+       "applies_to": "target",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:52",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.qiweaving.core_unweaving_control#circuit_lock": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.core_unweaving_control#circuit_lock",
+   "kind": "talent",
+   "name": "Circuit Lock",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 99,
+    "end_line": 99,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "fa8211d5808f82d1b99e4cd61bc601a104dd335ee32c459b3369f65889970b11"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you apply Throttle Current",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Throttle Current"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:99",
+     "origin": "parser"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:99",
+     "origin": "parser"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Throttle Current"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:99",
+      "origin": "model_v2",
+      "on_fail": [],
+      "on_success": []
+     }
+    ]
+   },
+   "text_sha256": "fa8211d5808f82d1b99e4cd61bc601a104dd335ee32c459b3369f65889970b11",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.qiweaving.core_unweaving_control#shared_reservoir": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.core_unweaving_control#shared_reservoir",
+   "kind": "talent",
+   "name": "Shared Reservoir",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 98,
+    "end_line": 98,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "79ce120b7c670b4e61c1945add64f16c2a32cbc1317d538d61fac3162ff7e179"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Qi Bond"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "When you maintain Qi Bond on a willing creature",
+    "effects": []
+   },
+   "text_sha256": "79ce120b7c670b4e61c1945add64f16c2a32cbc1317d538d61fac3162ff7e179",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn",
+   "kind": "talent",
+   "name": "Vicious Unweave",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 46,
+    "end_line": 46,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "5934463f7170350c279b98ad891638929656aeb1f66d707a7735eec14cc371bf"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you successfully end or counter an Active Qi Pattern with Unweave Pattern",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Unweave Pattern"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "cl",
+     "damage_types": [
+      "force"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:46",
+     "origin": "model"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Unweave Pattern"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "once_per_turn",
+    "group": "Unweaving",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:46",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "text_sha256": "5934463f7170350c279b98ad891638929656aeb1f66d707a7735eec14cc371bf",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.qiweaving.dazing_unweave_1_cp_on_successful_counter": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.dazing_unweave_1_cp_on_successful_counter",
+   "kind": "talent",
+   "name": "Dazing Unweave",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 44,
+    "end_line": 44,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "c9a631b325d82259df4193674c1d3cb9b8e493adb201c2a770699b51d6d2333f"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you successfully counter a technique with Unweave Pattern",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Unweave Pattern"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "attack rolls made as part of magical or cultivation techniques",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against its magical or cultivation techniques",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
+     "origin": "model_v2"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Unweave Pattern"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "int",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
+      "origin": "model_v2",
+      "on_fail": [],
+      "on_success": []
+     }
+    ]
+   },
+   "text_sha256": "c9a631b325d82259df4193674c1d3cb9b8e493adb201c2a770699b51d6d2333f"
+  },
+  "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter",
+   "kind": "talent",
+   "name": "False Completion",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 45,
+    "end_line": 45,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "ff930b41f347578c1372f5177243d8a10a025c4b4beb8972a1c524991ae839a2"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you successfully counter a technique with Unweave Pattern",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Unweave Pattern"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "+1 CP"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "int",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:45",
+     "origin": "parser"
+    },
+    {
+     "type": "save",
+     "ability": "int",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:45",
+     "origin": "parser"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Unweave Pattern"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "int",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:45",
+      "origin": "model_v2",
+      "on_fail": [],
+      "on_success": []
+     }
+    ]
+   },
+   "text_sha256": "ff930b41f347578c1372f5177243d8a10a025c4b4beb8972a1c524991ae839a2"
+  },
+  "tianxia.talent.qiweaving.sovereign_weave_arts#world_circuit_severance": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.qiweaving.sovereign_weave_arts#world_circuit_severance",
+   "kind": "talent",
+   "name": "World-Circuit Severance",
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 118,
+    "end_line": 118,
+    "file_sha256": "71c36f22f0cdd9d8b2c28ce93433f5fc87b2b2133c9635f418da516df7b1045d",
+    "text_sha256": "f46c9f8b374d550ad60b5296df618c571471555a0e8e12b9f0096077cd728eb6"
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Qiweaving Check",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:118",
+     "origin": "model_v2"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "f46c9f8b374d550ad60b5296df618c571471555a0e8e12b9f0096077cd728eb6",
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 """Compile native selected Subpath progressions, never guess from Aspect ownership.
 
-Both the connected sheet's parent-bound selections and NonSphereAuthority's
+Both the connected sheet's parent-bound selections and NonAspectAuthority's
 acquired Path rows use this adapter. Source progression is read only at compile
 time; combat and reload use the resulting immutable bundle. Explicit historical
 feature-only sheets retain their existing ownership contract.
@@ -12,17 +12,17 @@ from pathlib import Path
 
 def progression_index(app):
     app = Path(app)
-    files = [app / 'non_sphere_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json',
-             *sorted((app / 'non_sphere_authority/authority/owner_subpaths.d').glob('*.json'))]
+    files = [app / 'non_aspect_authority/authority/subpath_tradition_index_bible.json',
+             *sorted((app / 'non_aspect_authority/authority/owner_subpaths.d').glob('*.json'))]
     stamps = tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in files)
     return _progression_index(str(app), stamps)
 
 
 @lru_cache(maxsize=4)
 def _progression_index(app, stamps):
-    from non_sphere_authority.owner_subpaths import load_owner_subpaths
+    from non_aspect_authority.owner_subpaths import load_owner_subpaths
     app = Path(app)
-    rows = json.loads((app / 'non_sphere_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json').read_text())['entries']
+    rows = json.loads((app / 'non_aspect_authority/authority/subpath_tradition_index_bible.json').read_text())['entries']
     additions, _ = load_owner_subpaths(app, [row['canonical_id'] for row in rows])
     return {row['canonical_id']: row for row in [*rows, *additions]}
 

@@ -1,0 +1,521 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "RETRIBUTION_BASE_COUNTERSTRIKE": {
+   "effects": [
+    {
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "deferred": true,
+     "on_hit": [
+      {
+       "applies_to": "target",
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:21",
+       "flat": 0,
+       "formula": "pb",
+       "on": "",
+       "on_hit_bonus": null,
+       "origin": "model_v2",
+       "type": "extra_damage"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2",
+     "type": "attack"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:21",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "auto_h2",
+     "type": "ready_counterstrike"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "f8d125387d6fb1ed600ed71b3a14f57a8d550557b87dda2b211935da8e6df3d1",
+   "coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.retribution.core_retribution_arts#reflexive_preparation": {
+   "text_sha256": "199dc9bf02ef6f5c7391c50d2b3c3225d717144ca5e8cb26cc21e5d52b795aaa",
+   "effects": [
+    {
+     "type": "ready_counterstrike",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:82",
+     "origin": "auto_h2"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "effects": [],
+    "group": "Focus",
+    "limit": "none",
+    "martial_focus": true,
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Counterstrike"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#raging_bull": {
+   "text_sha256": "e679b1cb17a563daab05f8832dfe5d1eed1707f961c3c3d0e95d69360e9e7e22",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Counterstrike"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Counter",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:43",
+      "origin": "auto_h2"
+     }
+    ]
+   },
+   "coverage": "CORE_WITH_RIDERS",
+   "activation": {
+    "economy": "passive",
+    "modifies": "Counterstrike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When your chosen trigger begins"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
+   "text_sha256": "767d9c943428dbc8f46f84af35ee014baa9225a7b6007c6967828988fda2c738",
+   "effects": [
+    {
+     "type": "meat_shield",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_ended",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:47",
+     "origin": "auto_h2"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until ended"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.retribution.intercepting_strike_guard": {
+   "text_sha256": "2806f1e311193a189b895a9192a697f023b14e63433f02df87eb9a8dba7bf6c2",
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "contest": "attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:50",
+     "origin": "reviewed",
+     "type": "negate_attack"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "Guard",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Counterstrike"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "When the trigger begins",
+    "trigger_events": [
+     {
+      "includes_self": true,
+      "kind": "ally_attacked",
+      "range_ft": 5
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sniper.intercepting_shot_reaction_via_ready": {
+   "text_sha256": "492198945ed0e08d8d1c080b0014bb7bea74778cf26be4690a3ec02ab2f74763",
+   "effects": [
+    {
+     "type": "negate_attack",
+     "contest": "attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:52",
+     "origin": "reviewed"
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "When the triggering attack is made",
+    "trigger_events": [
+     {
+      "includes_self": true,
+      "kind": "ally_attacked",
+      "ranged_only": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.scoundrel.reliances_reversals#misdirected_attack": {
+   "text_sha256": "dfe57669de08e0659b4139170694f22a5d9c2799a93e8e04b1fdfcf73b37bb65",
+   "effects": [
+    {
+     "contest": "check",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:76",
+     "origin": "reviewed",
+     "type": "negate_attack"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "A creature makes an Opportunity Attack against you for your movement",
+    "trigger_events": [
+     {
+      "kind": "attacked",
+      "opportunity_only": true
+     }
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.body.jujutsu.feature.harmonious_body": {
+   "text_sha256": "510e405aa891edf07ea237f45e012052dab2745e39b2ee10fd3b2d7438b305e1",
+   "effects": [
+    {
+     "ability": "str",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_success": [
+      {
+       "ability": "con",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 2,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "on": "",
+       "type": "damage_modifier"
+      }
+     ],
+     "type": "save"
+    }
+   ],
+   "options": [
+    {
+     "effects": [
+      {
+       "ability": "str",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 10,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "forced_movement"
+        }
+       ],
+       "on_success": [
+        {
+         "ability": "con",
+         "applies_to": "self",
+         "condition": "none",
+         "damage_types": [],
+         "dice": {
+          "bonus": null,
+          "bonus_formula": null,
+          "count": 2,
+          "count_formula": null,
+          "sides": 8
+         },
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "on": "",
+         "type": "damage_modifier"
+        }
+       ],
+       "type": "save"
+      }
+     ],
+     "label": "Move Attacker"
+    },
+    {
+     "effects": [
+      {
+       "ability": "str",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "prone",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "origin": "model_options",
+         "type": "condition"
+        }
+       ],
+       "on_success": [
+        {
+         "ability": "con",
+         "applies_to": "self",
+         "condition": "none",
+         "damage_types": [],
+         "dice": {
+          "bonus": null,
+          "bonus_formula": null,
+          "count": 2,
+          "count_formula": null,
+          "sides": 8
+         },
+         "distance_ft": 0,
+         "duration": "instant",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:543",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "on": "",
+         "type": "damage_modifier"
+        }
+       ],
+       "type": "save"
+      }
+     ],
+     "label": "Knock Prone"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "A creature within your reach targets you with a melee attack."
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

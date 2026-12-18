@@ -16,7 +16,7 @@ HISTORY_RECORD_LIMIT = 128
 
 def control_without_vetoes(control):
     """Movement safety's public failure markers record attempts, not progress."""
-    from .ext.movement_safety import FLAG
+    from .movement_budget import FLAG
     return {**control, 'actors': {aid: {**row, 'turn_flags': {
         key: value for key, value in row['turn_flags'].items()
         if not key.startswith(FLAG + ':')}} for aid, row in control['actors'].items()}}

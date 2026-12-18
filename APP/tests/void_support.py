@@ -1,11 +1,11 @@
-"""Table-driving helpers shared by the Void Sphere test suites.
+"""Table-driving helpers shared by the Void Aspect test suites.
 
 Used by test_auto91_void and test_auto133_void. Extracted from the Stars,
 Metal and Destruction suites without changing their behavior; the internal
 prompt resolver is renamed. Keep this module helper-only so borrowing a table
 driver does not import unrelated runnable tests and ability dependencies.
 """
-from combat.gate4_adapters import ManualControllerAdapter
+from tests.placement_support import ai_square_choice, square_candidate
 from tests.auto_worker1_support import act, reload
 
 
@@ -40,8 +40,7 @@ def cell_send(table, mid, label, xy):
     def send(answers):
         state = table.state(mid)
         menu = state['menu']
-        cid = next(o['candidate_id'] for g in menu['actions'] if g['label'] == label for o in g['options']
-            if o.get('destination') == {'x': xy[0], 'y': xy[1]})
+        cid = square_candidate(table, mid, label, xy)
         return table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], answers)
     return send
 
@@ -51,12 +50,11 @@ def cell_sender(c, t, m, label, xy, ai):
     if not ai:
         return cell_send(t, m, label, xy)
     menu = t.state(m)['menu']
-    cid = next(o['candidate_id'] for g in menu['actions'] if g['label'] == label for o in g['options']
-               if o.get('destination') == dict(x=xy[0], y=xy[1]))
+    source = next(g['source_definition_id'] for g in menu['actions'] if g['label'] == label)
     real = c.controller
     class Controller:
         def choose_primary_action(self, context):
-            return ManualControllerAdapter(lambda _: (cid, ())).choose_primary_action(context)
+            return ai_square_choice(context, lambda row: row.source_definition_id == source, xy)
         def __getattr__(self, name):
             return getattr(real, name)
     c.controller = Controller()

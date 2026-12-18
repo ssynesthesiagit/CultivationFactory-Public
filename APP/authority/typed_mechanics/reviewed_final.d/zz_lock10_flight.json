@@ -1,0 +1,100 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.air.wind_borne_body_sky_step_sky_step": {
+   "text_sha256": "c61fa2b985742137c594495f873c331856764709d859c29f3a08e87c9ab74b74",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Wind-Borne Body (authority/bible/02_aspects_of_the_dao/01_air.md:105).",
+    "Not typed in this row: Step Vector (authority/bible/02_aspects_of_the_dao/01_air.md:106)."
+   ]
+  },
+  "tianxia.path.qi_cultivation.feature.featherfall": {
+   "text_sha256": "f2968fd1a979374aa6c44a2a84e20c3ba1880e2aed04f738765957127cb75c38",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "You or a creature within 60 feet begins falling.",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": true,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Qi per target"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "Up to your Proficiency Bonus in creatures"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut": {
+   "text_sha256": "f291ca213f99f9a8c989fd8a055bf5d7907b1f21d1f5483bf166818a604c41e7",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Counterstrike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Counter",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "launching_uppercut",
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:63"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "After your Counterstrike damages a creature no more than one size larger than you"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

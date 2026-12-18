@@ -32,10 +32,3 @@ def apply(roll, result):
                                   'total': roll.total + sum(values) - sum(roll.dice) + result.bonus})
 
 
-def settle(point, *args, roll):
-    """Strict ordered dispatch: each provider receives the preceding effective roll."""
-    from . import ext
-
-    for provider in ext.subscribers(point):
-        roll = apply(roll, provider(*args, roll))
-    return roll

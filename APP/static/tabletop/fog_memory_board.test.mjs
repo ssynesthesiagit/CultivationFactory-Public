@@ -218,7 +218,24 @@ function pixelCanvas() {
       if (!source?.pixels) return;
       const [sx, sy, sw, sh, dx, dy, dw, dh] = rest.length >= 8 ? rest
         : [0, 0, source.width, source.height, rest[0] || 0, rest[1] || 0, source.width, source.height];
-      const src = source.pixels, srcW = source.width, dstW = canvas.width;
+      const srcW = source.width, dstW = canvas.width;
+      let src = source.pixels;
+      if (this.filter.startsWith('blur(')) {
+        // A filtered drawImage is blurred (premultiplied) before compositing, as RasterContext.drawImage does and
+        // the browser does; without this the floor-blend mask's one blurred drawImage painted a hard edge here.
+        const sigma = Number.parseFloat(this.filter.slice(5));
+        const planes = [0, 1, 2, 3].map(c => {
+          const plane = new Float32Array(srcW * source.height);
+          for (let i = 0; i < plane.length; i++) plane[i] = c === 3 ? source.pixels[i * 4 + 3] / 255 : source.pixels[i * 4 + c] * source.pixels[i * 4 + 3] / 255;
+          return gaussianBlur(plane, srcW, source.height, sigma);
+        });
+        src = new Uint8ClampedArray(srcW * source.height * 4);
+        for (let i = 0; i < planes[3].length; i++) {
+          const a = planes[3][i];
+          src[i * 4 + 3] = a * 255;
+          for (let c = 0; c < 3; c++) src[i * 4 + c] = a > 0 ? planes[c][i] / a : 0;
+        }
+      }
       for (let yy = 0; yy < canvas.height; yy += 1) {
         const sy2 = Math.floor(sy + ((yy + 0.5 - dy) * sh) / dh);
         for (let xx = 0; xx < dstW; xx += 1) {

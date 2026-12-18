@@ -24,9 +24,11 @@ from app.core import (
     FoundryError,
     canonical_json,
     resolve_inside,
+    resolve_stored_data_path,
     sha256_bytes,
     sha256_file,
     sha256_json,
+    stored_data_path,
     utcnow,
 )
 from catalog.service import (
@@ -63,7 +65,7 @@ KNOWN_CONTENT_TYPES = {
     "subpath_feature",
     "tradition",
     "tradition_feature",
-    "sphere",
+    "aspect",
     "talent",
     "foundation",
     "foundation_family",
@@ -452,7 +454,7 @@ class ContentPackManager:
                 "The successor migration map path is invalid.",
                 details={"migration": migration},
             ) from exc
-        root = Path(successor["installed_path"] or "").resolve()
+        root = resolve_stored_data_path(successor["installed_path"] or "", self.db.settings.data_dir).resolve()
         migration_path = (root / PurePosixPath(migration_rel)).resolve()
         if root not in migration_path.parents or not migration_path.is_file():
             raise FoundryError(
@@ -804,11 +806,11 @@ class ContentPackManager:
         talent_kinds = {
             "background_talent_acquisition", "sect_trial_talent_acquisition",
             "ai_bootstrap_talent_acquisition", "level_talent_acquisition", "talent_training_attempt",
-            "new_sphere_bonus_talent_acquisition",
+            "new_aspect_bonus_talent_acquisition",
         }
         if ctype == "talent" and talent_kinds.intersection(allowed):
-            if not isinstance(stage2.get("sphere_id"), str) or not stage2.get("sphere_id"):
-                issues.append({"code": "STAGE2_TALENT_SPHERE_ID_REQUIRED", "path": "/compatibility/factory/stage2_authority/sphere_id"})
+            if not isinstance(stage2.get("aspect_id"), str) or not stage2.get("aspect_id"):
+                issues.append({"code": "STAGE2_TALENT_ASPECT_ID_REQUIRED", "path": "/compatibility/factory/stage2_authority/aspect_id"})
 
         if ctype == "background" and "background_acquisition" in allowed:
             packages = stage2.get("background_packages")
@@ -816,11 +818,11 @@ class ContentPackManager:
                 issues.append({"code": "STAGE2_BACKGROUND_PACKAGES_REQUIRED", "path": "/compatibility/factory/stage2_authority/background_packages"})
             else:
                 for index, package in enumerate(packages):
-                    if not isinstance(package, dict) or not isinstance(package.get("sphere_record_id"), str) or not isinstance(package.get("talent_record_id"), str):
+                    if not isinstance(package, dict) or not isinstance(package.get("aspect_record_id"), str) or not isinstance(package.get("talent_record_id"), str):
                         issues.append({"code": "STAGE2_BACKGROUND_PACKAGE_INVALID", "path": f"/compatibility/factory/stage2_authority/background_packages/{index}"})
 
         if ctype == "path" and "path_acquisition" in allowed:
-            for key in ("key_ability", "hp_level1_formula", "hp_later_formula", "resources", "required_milestones"):
+            for key in ("hp_level1_formula", "hp_later_formula", "resources", "required_milestones"):
                 if stage2.get(key) in (None, "", []):
                     issues.append({"code": "STAGE2_PATH_AUTHORITY_INCOMPLETE", "path": f"/compatibility/factory/stage2_authority/{key}", "missing": key})
 
@@ -829,7 +831,7 @@ class ContentPackManager:
             if not isinstance(source_access, dict):
                 issues.append({"code": "STAGE2_TRAINING_SOURCE_AUTHORITY_INVALID", "path": "/compatibility/factory/stage2_authority/training_source_access"})
             else:
-                if source_access.get("mode") not in {"requires_access_event", "intrinsic_known_sphere_practice"}:
+                if source_access.get("mode") not in {"requires_access_event", "intrinsic_known_aspect_practice"}:
                     issues.append({"code": "STAGE2_TRAINING_SOURCE_MODE_UNSUPPORTED", "path": "/compatibility/factory/stage2_authority/training_source_access/mode"})
                 if not isinstance(source_access.get("training_types"), list) or not source_access.get("training_types"):
                     issues.append({"code": "STAGE2_TRAINING_SOURCE_TYPES_REQUIRED", "path": "/compatibility/factory/stage2_authority/training_source_access/training_types"})
@@ -853,10 +855,10 @@ class ContentPackManager:
         if ctype == "recorded_art":
             art = stage2.get("recorded_art")
             required = {
-                "parent_manual_record_id", "technique_name", "associated_sphere_record_ids",
+                "parent_manual_record_id", "technique_name", "associated_aspect_record_ids",
                 "expression_kind", "reproduced_component_record_ids", "execution_derivation",
                 "learning_dc", "study_time", "allowed_study_abilities", "requirements",
-                "fixed_expression_only", "grants_sphere", "grants_talent",
+                "fixed_expression_only", "grants_aspect", "grants_talent",
                 "grants_modification_permission",
             }
             if not isinstance(art, dict):
@@ -865,7 +867,7 @@ class ContentPackManager:
                 missing = sorted(required - set(art))
                 if missing:
                     issues.append({"code": "STAGE2_RECORDED_ART_AUTHORITY_INCOMPLETE", "path": "/compatibility/factory/stage2_authority/recorded_art", "missing": missing})
-                if art.get("fixed_expression_only") is not True or any(art.get(key) is not False for key in ("grants_sphere", "grants_talent", "grants_modification_permission")):
+                if art.get("fixed_expression_only") is not True or any(art.get(key) is not False for key in ("grants_aspect", "grants_talent", "grants_modification_permission")):
                     issues.append({"code": "STAGE2_RECORDED_ART_FIXED_EXPRESSION_REQUIRED", "path": "/compatibility/factory/stage2_authority/recorded_art"})
                 if art.get("expression_kind") not in RECORDED_ART_EXPRESSION_KINDS:
                     issues.append({"code": "STAGE2_RECORDED_ART_EXPRESSION_KIND_UNSUPPORTED", "path": "/compatibility/factory/stage2_authority/recorded_art/expression_kind"})
@@ -896,12 +898,12 @@ class ContentPackManager:
             if not isinstance(stage2, dict) or not stage2.get("authority_complete"):
                 continue
             referenced: list[tuple[str, str, str | frozenset[str] | None]] = []
-            if isinstance(stage2.get("sphere_id"), str):
-                referenced.append(("talent_sphere", stage2["sphere_id"], "sphere"))
+            if isinstance(stage2.get("aspect_id"), str):
+                referenced.append(("talent_aspect", stage2["aspect_id"], "aspect"))
             for package in stage2.get("background_packages", []) if isinstance(stage2.get("background_packages"), list) else []:
                 if isinstance(package, dict):
                     referenced.extend([
-                        ("background_sphere", package.get("sphere_record_id"), "sphere"),
+                        ("background_aspect", package.get("aspect_record_id"), "aspect"),
                         ("background_talent", package.get("talent_record_id"), "talent"),
                     ])
             access = stage2.get("training_source_access") if isinstance(stage2.get("training_source_access"), dict) else {}
@@ -913,8 +915,8 @@ class ContentPackManager:
             art = stage2.get("recorded_art") if isinstance(stage2.get("recorded_art"), dict) else {}
             if art:
                 referenced.append(("parent_manual", art.get("parent_manual_record_id"), MANUAL_CONTENT_TYPES))
-                for sphere in art.get("associated_sphere_record_ids", []) if isinstance(art.get("associated_sphere_record_ids"), list) else []:
-                    referenced.append(("associated_sphere", sphere, "sphere"))
+                for aspect in art.get("associated_aspect_record_ids", []) if isinstance(art.get("associated_aspect_record_ids"), list) else []:
+                    referenced.append(("associated_aspect", aspect, "aspect"))
                 for component in art.get("reproduced_component_record_ids", []) if isinstance(art.get("reproduced_component_record_ids"), list) else []:
                     referenced.append(("reproduced_component", component, None))
                 derivation = art.get("execution_derivation") if isinstance(art.get("execution_derivation"), dict) else {}
@@ -960,12 +962,12 @@ class ContentPackManager:
                 component_ids = art.get("reproduced_component_record_ids", [])
                 if derivation.get("source_record_id") not in component_ids:
                     issues.append({"code": "STAGE2_RECORDED_ART_EXECUTION_SOURCE_NOT_COMPONENT", "record_id": rid})
-                associated = set(art.get("associated_sphere_record_ids", []))
+                associated = set(art.get("associated_aspect_record_ids", []))
                 for component_id in component_ids:
                     component = record_map.get(component_id)
-                    component_sphere = component.get("compatibility", {}).get("factory", {}).get("stage2_authority", {}).get("sphere_id") if component else None
-                    if component_sphere and component_sphere not in associated:
-                        issues.append({"code": "STAGE2_RECORDED_ART_COMPONENT_SPHERE_OMITTED", "record_id": rid, "component_record_id": component_id, "component_sphere_id": component_sphere})
+                    component_aspect = component.get("compatibility", {}).get("factory", {}).get("stage2_authority", {}).get("aspect_id") if component else None
+                    if component_aspect and component_aspect not in associated:
+                        issues.append({"code": "STAGE2_RECORDED_ART_COMPONENT_ASPECT_OMITTED", "record_id": rid, "component_record_id": component_id, "component_aspect_id": component_aspect})
         return issues
 
     @staticmethod
@@ -1611,7 +1613,7 @@ class ContentPackManager:
                         )
                     conn.execute(
                         "INSERT INTO content_packs(pack_id,version,pack_hash,lifecycle_state,authority,installed_path,manifest_json,installed_at) VALUES(?,?,?,?,?,?,?,?)",
-                        (pack_id, version, pack_hash, lifecycle_state, authority, str(target), canonical_json(manifest), installed_at),
+                        (pack_id, version, pack_hash, lifecycle_state, authority, stored_data_path(target, self.db.settings.data_dir), canonical_json(manifest), installed_at),
                     )
                     conn.execute(
                         """INSERT INTO content_pack_install_receipts(
@@ -1656,13 +1658,13 @@ class ContentPackManager:
                         conn.execute(
                             """INSERT INTO content_pack_record_membership(
                                pack_hash,pack_id,pack_version,record_set_hash,payload_files_hash,install_receipt_hash,
-                               record_id,record_hash,record_path,semantic_hash,record_json,created_at)
-                               VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                               record_id,record_hash,record_path,semantic_hash,created_at)
+                               VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                             (
                                 pack_hash, pack_id, version, payload_identity["record_set_hash"],
                                 payload_identity["payload_files_hash"], receipt["receipt_hash"], rid,
                                 record["record_hash"], record_path, identity["semantic_sha256"],
-                                canonical_json(record), installed_at,
+                                installed_at,
                             ),
                         )
                     install_actor = (
@@ -1707,8 +1709,8 @@ class ContentPackManager:
                         row = conn.execute(
                             """INSERT INTO catalog_records(record_id,content_type,display_name,pack_id,pack_version,authority,publication_state,
                             source_path,source_anchor,source_hash,record_hash,minimum_cl,realm,selected_authority,data_json,unresolved_notes_json,
-                            raw_projection_json,canonical_schema_version,contract_status)
-                            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                            canonical_schema_version,contract_status)
+                            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                             (
                                 rid,
                                 record["content_type"],
@@ -1726,7 +1728,6 @@ class ContentPackManager:
                                 record_selected_authority,
                                 canonical_json(record),
                                 canonical_json(unresolved),
-                                None,
                                 record["schema_version"],
                                 "valid",
                             ),
@@ -2069,7 +2070,7 @@ class ContentPackManager:
             ).fetchone()
             if dependent:
                 raise FoundryError("PACK_IN_USE", "A locked project depends on this Content Pack version.", details={"project_id": dependent[0]})
-            installed_path = Path(row["installed_path"]) if row["installed_path"] else None
+            installed_path = resolve_stored_data_path(row["installed_path"], self.db.settings.data_dir) if row["installed_path"] else None
             uninstalled_at = utcnow()
             self._append_lifecycle_audit_event(
                 conn, pack_id=pack_id, version=version, pack_hash=row["pack_hash"],
@@ -2096,8 +2097,13 @@ class ContentPackManager:
             conn.execute(
                 """INSERT INTO uninstalled_content_pack_record_membership(
                    pack_hash,record_id,record_hash,record_json,receipt_hash,uninstalled_at)
-                   SELECT pack_hash,record_id,record_hash,record_json,install_receipt_hash,?
-                   FROM content_pack_record_membership WHERE pack_hash=?""",
+                   SELECT m.pack_hash,m.record_id,m.record_hash,
+                          (SELECT c.data_json FROM catalog_records c
+                            WHERE c.record_hash=m.record_hash AND c.pack_id=m.pack_id
+                              AND c.pack_version=m.pack_version AND c.record_id=m.record_id
+                            ORDER BY c.selected_authority DESC,c.row_id LIMIT 1),
+                          m.install_receipt_hash,?
+                   FROM content_pack_record_membership m WHERE m.pack_hash=?""",
                 (uninstalled_at, row["pack_hash"]),
             )
             conn.execute("DELETE FROM content_pack_record_membership WHERE pack_hash=?", (row["pack_hash"],))

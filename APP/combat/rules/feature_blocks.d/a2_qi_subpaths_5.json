@@ -3,17 +3,61 @@
     "tianxia.subpath.qi.sound_cultivator.feature.shattering_note": {
       "block": "object_damage",
       "on": "technique",
-      "double": true,
-      "why": "Pksupgl Tyggkih gpuitb is svthcur rgdobbc inwtsrn, utbwyvaoam and Fimpflcho Awotpra."
+      "double": true
     },
     "tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens": {
       "block": "object_damage",
       "on": "technique",
       "double": true,
-      "why": "Pksupgl Tyggkih gpuitb is svthcur rgdobbc inwtsrn, utbwyvaoam and Fimpflcho Awotpra.",
       "packet_types": [
         "thunder"
       ]
+    },
+    "tianxia.subpath.qi.kiai_master.feature.heaven_s_roar": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "double_for": [
+        "unattended",
+        "temporary_barrier",
+        "cart",
+        "structure",
+        "formation_anchor"
+      ],
+      "covers": [
+        "Unattended objects, temporary barriers, vehicles, structures, and Formation Anchors take double damage."
+      ],
+      "label": "Heaven's Roar"
+    },
+    "tianxia.subpath.qi.kiai_master.feature.shattering_shout": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "double_for": [
+        "temporary_barrier",
+        "formation_anchor"
+      ],
+      "covers": [
+        "Unattended fragile objects automatically fail.",
+        "Temporary barriers and Formation Anchors take double damage."
+      ],
+      "label": "Shattering Shout"
+    },
+    "tianxia.subpath.qi.mantra_cultivator.feature.primordial_syllable": {
+      "block": "object_damage",
+      "on": "technique",
+      "double": true,
+      "double_for": [
+        "unattended",
+        "temporary_barrier",
+        "cart",
+        "structure",
+        "formation_anchor"
+      ],
+      "covers": [
+        "Unattended objects, temporary barriers, vehicles, structures, and Formation Anchors take double damage."
+      ],
+      "label": "Primordial Syllable"
     }
   }
 }

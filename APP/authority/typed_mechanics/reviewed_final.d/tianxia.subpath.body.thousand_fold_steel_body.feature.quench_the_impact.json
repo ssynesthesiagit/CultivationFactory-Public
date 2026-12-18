@@ -1,0 +1,39 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.thousand_fold_steel_body.feature.quench_the_impact": {
+   "text_sha256": "0690a9d4094fd1e6687834f5337d4ed5ba32ee74b21053e8056c4f2e4046ae51",
+   "options": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "steel",
+     "role": "quench",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2818"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "modifier": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

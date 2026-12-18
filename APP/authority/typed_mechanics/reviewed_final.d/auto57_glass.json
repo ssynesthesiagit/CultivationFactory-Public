@@ -1,0 +1,124 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "AUTO57 (Glass aspect, 2026-10-05): the printed lines the Glass panes, the mark-spending talents and the Glass Domain now resolve at the table. Each line that still needs the GM is left in riders, and a rider names only the part that is still the GM's.",
+ "mechanics": {
+  "TAL_GLASS_CLEAN_BREAK": {
+   "text_sha256": "4562a7df4692c2c0aa540add3b73be4f5142b78b2d75c063e392ad16b959a9dd",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you reduce a Glass Surface, fragile object, mirror, window, crystal, or mundane glass item to 0 HP"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#refraction_of_the_obvious_blow": {
+   "text_sha256": "a880546b6b0bc452da74cd8a811b87b5b17c7845631ffce43397235e263f421d",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "Response",
+    "limit": "once_per_round",
+    "optional": false,
+    "precondition": "CL 7+",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Refraction Response"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Refraction Response",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a marked creature misses you with an attack roll"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer": {
+   "text_sha256": "6b1315c52e6e76ace43deea05cf195d46f41af763882ebe7a6df5f69840ca23d",
+   "effects": [],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Faultline Mark"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you spend a Faultline Mark"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction": {
+   "text_sha256": "8378762ad10cd0319f12aed497fc5970e7b52d0eb8e4c5859d981fd8ccc88fba",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you spend a Faultline Mark"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.glass.projected_panes_mobility_study#projected_panes": {
+   "text_sha256": "b745f8dc4c28dc26760cd787e68ed2ad729774b3284579f582838b9fb771ba87",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you float an unanchored pane within 10 feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

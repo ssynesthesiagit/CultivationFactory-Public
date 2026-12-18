@@ -1,0 +1,3603 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.spirit_companions.shared_senses_action_1_mile_conc_1_min_at_foundation_no_self_blinding_at_core": {
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "blinded",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:59",
+     "origin": "model",
+     "max_cl": 10
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "deafened",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:59",
+     "origin": "model",
+     "max_cl": 10
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "1dccfdc99e5d40cf1844eea7245d1361a15def4fd48b212e5284d363457b660b"
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#hosted_battle_form": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Nature"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "one type of check tied to the spirit's nature"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "one type of check tied to the spirit's Nature",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:75",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "d6ff01a9b2c112bc970b1a2abbf5d0307b289408e146c9d668ec51e135cf2af7"
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#guardian_spirit_posture": {
+   "effects": [
+    {
+     "type": "disadvantage",
+     "applies_to": "ally",
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "kind": "attack",
+       "group": "the first attack against the protected creature"
+      }
+     },
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
+    }
+   ],
+   "options": [
+    {
+     "label": "the first attack against them has Disadvantage",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "ally",
+       "roll_target": {
+        "kind": "incoming_attack",
+        "preview": {
+         "kind": "attack",
+         "group": "the first attack against the protected creature"
+        }
+       },
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
+      }
+     ]
+    },
+    {
+     "label": "+Proficiency Bonus to their AC against the first attack",
+     "effects": [
+      {
+       "type": "spirit_guard",
+       "mode": "ac",
+       "applies_to": "ally",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "the first attack against the protected creature",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74",
+       "nature_bonus": {
+        "temp_hp": "pb",
+        "natures": [
+         "Guardian",
+         "Ancestor",
+         "Shield",
+         "Mountain",
+         "Shrine",
+         "Beast"
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "When your bonded spirit is within 10 feet of you or a protected ally",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 130,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "588ad79000e1c115357d52f52d02b70b0fe277b88c39b491d879665af2fcecda",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.spirit_recall_bonus_action_60_ft_120_ft_foundation_300_ft_core": {
+   "effects": [
+    {
+     "type": "spirit_recall",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 60,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:61"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "8c89cbcb1b91c1eef381b3a8976f8b154fecf065ba22c3f1dce8c1b2c8e2bb20"
+  },
+  "STARS_BASE_STARBOLT": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "object_target": "any",
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "radiant",
+        "force",
+        "cold"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:34",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:34"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature or object you can target"
+   },
+   "text_sha256": "9af51857463539506a6e37ebdd7f6656fc5813a0dafcdfdcbb133bfc46183157",
+   "after": null,
+   "min_cp_cost": null
+  },
+  "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": {
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Stellar Mark",
+     "effects": [
+      {
+       "type": "target_cover_ignored",
+       "applies_to": "target",
+       "by_aspect": "tianxia.aspect.stars",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:71"
+      }
+     ]
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "radiant",
+        "force",
+        "cold"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:71",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         5,
+         8
+        ],
+        [
+         11,
+         16,
+         7,
+         8
+        ],
+        [
+         17,
+         20,
+         9,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5
+        }
+       ]
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 150
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "ab35a8638ef5fb641a368313582b891b8d036ad011ec0bbf40cd96798764bfd9",
+   "min_cl": 5,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.stars.core_stellar_arts#falling_star": {
+   "effects": [
+    {
+     "type": "save",
+     "recipient_text": "Call down one concentrated stellar impact. Creatures in the area make Dexterity saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "radiant",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:94",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         16,
+         6,
+         8
+        ],
+        [
+         17,
+         20,
+         8,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:94",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:94",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2",
+     "all_creatures": true
+    },
+    {
+     "type": "stars_impact_terrain"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 180
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": false,
+    "recipients": "all",
+    "harmful_recipients": "all",
+    "exclude_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "bd1a5924699aff00d72c9e1b0e166635eb2c05e9b973a88b9e985a9653beb507",
+   "min_cl": 10
+  },
+  "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower": {
+   "effects": [
+    {
+     "type": "save",
+     "recipient_text": "Call down a concentrated shower of falling stars. Creatures in the area make Dexterity saving throws.",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "radiant",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:76",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         5,
+         6
+        ],
+        [
+         11,
+         16,
+         7,
+         6
+        ],
+        [
+         17,
+         20,
+         9,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:76",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:76",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2",
+     "all_creatures": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false,
+    "recipients": "all",
+    "harmful_recipients": "all",
+    "exclude_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "ab35a8638ef5fb641a368313582b891b8d036ad011ec0bbf40cd96798764bfd9",
+   "min_cl": 5
+  },
+  "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp": {
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "cold"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:60",
+     "origin": "model_v2"
+    },
+    {
+     "type": "roll_modifier",
+     "applies_to": "target",
+     "roll": "damage",
+     "amount": "pb",
+     "consume": "held",
+     "once_per_turn": "stars_cold_mantle",
+     "damage_types": [
+      "radiant",
+      "force",
+      "cold"
+     ],
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:60"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "9e5a0dc5e9a92c1ae45ec7d1fb977e54db699c7eaa41a41fd6b124d2981d4f77",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.stars.constellation_guard": {
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "radiant",
+      "force"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against being lost, teleported involuntarily, displaced between planes, or moved by a spatial effect",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
+     "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "constellation_guard",
+     "label": "Constellation Guard (seven stars)",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "4033485487d325ae025fdbc5f49b5f65266adb9118eabe635d1a8443ba591532"
+  },
+  "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "star_name_seal",
+       "applies_to": "target",
+       "rule": {
+        "no_teleport": true
+       },
+       "turn_start_effects": [],
+       "duration": "concentration",
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:117"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "cannot_teleport",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:117"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 9
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": {
+    "text": "One creature bearing your Stellar Mark",
+    "requires_mark": "Stellar Mark"
+   },
+   "text_sha256": "7e1a5f248c24e9b2c80538957a07bdf8d14cee3ed1fd4c6a4742c340d7ca5b22"
+  },
+  "tianxia.talent.stars.constellation_that_names": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "named_constellation",
+       "applies_to": "target",
+       "rule": {
+        "no_teleport": true
+       },
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "duration": "concentration",
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       },
+       "mark": "Stellar Mark"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "cannot_teleport",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15
+     }
+    ]
+   ],
+   "use_limit": "text:once per week",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "d26f5432eacc68590fe5ae22ed7b2e024255c28a4e719fea55cd3561ccb4114f",
+   "min_cl": 17
+  },
+  "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "guiding_star",
+     "label": "Guiding Star",
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:56"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "605ba64e1abff7cfc0eae2a3aefc865d95d7aeb0bd6334a8e31fc56b0945dac9"
+  },
+  "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "on": "spotting Star Anchors and celestial anomalies",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:58",
+     "origin": "parser"
+    },
+    {
+     "type": "gain_sense",
+     "sense": "darkvision",
+     "range_ft": 60,
+     "duration": "one_hour",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:58"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "31009410d92eca6209a91717e99381c72b2911c739340b5cdd8959eb8dacdb1a"
+  },
+  "tianxia.talent.stars.seven_star_step": {
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77",
+     "origin": "model_v2",
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "state",
+     "name": "seven_star_step",
+     "label": "Seven-Star Step",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "3b735a5d6e3a571cd4844756fcbdfdba1f5d7f013eb367ec68cea51085be6501"
+  },
+  "tianxia.talent.stars.stable_stellar_mark": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "stable_stellar_mark",
+       "applies_to": "target",
+       "rule": {},
+       "turn_start_effects": [],
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       },
+       "mark": "Stellar Mark"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "18cc9c32d5f5604a0a99faaae3273987682cfcc08d6894e3378984a1d8b3d2cd"
+  },
+  "tianxia.talent.stars.star_shadow": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "76b59716c23c7b119972f379e86eb72d4bce98e98ff553d360f56164c5b4cdc4",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "2a7eda9010f279115dadc254b5c89eae1349cbad0a5c3551179aae33a440682b"
+  },
+  "tianxia.talent.sword.core_sword_souls_crescents#core_sword_souls": {
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "1ec6dcd4f658c3d9f5e123e7b12cee7bfc602421befe0fdc695602cb2aba37a8"
+  },
+  "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation": {
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "radiant",
+      "force",
+      "cold",
+      "psychic"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "one_minute",
+     "follows_owner": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "Sovereign Constellation. When an enemy starts its turn within 20 feet of you, it makes a Charisma saving throw.",
+         "applies_to": "enemies_in_area",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "stars_sovereign_pulse",
+           "count": 1,
+           "label": "Sovereign Constellation: choose one effect",
+           "options": [
+            {
+             "id": "damage",
+             "label": "It takes 4d8 Radiant, Force or Cold damage",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 4,
+                "sides": 8
+               },
+               "damage_types": [
+                "radiant",
+                "force",
+                "cold"
+               ]
+              }
+             ]
+            },
+            {
+             "id": "mark",
+             "label": "Apply your Stellar Mark until the start of its next turn",
+             "effects": [
+              {
+               "type": "ongoing",
+               "mark": "Stellar Mark",
+               "condition": "mark",
+               "applies_to": "target",
+               "rule": {},
+               "duration": "instant",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "reactions",
+             "label": "It cannot take Reactions until the start of its next turn",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "pull",
+             "label": "Pull it 10 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 10,
+               "direction": "toward"
+              }
+             ]
+            },
+            {
+             "id": "stop",
+             "label": "Its Speed becomes 0 until the start of its next turn",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "becomes": 0,
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "ongoing",
+           "mark": "Stellar Mark",
+           "condition": "mark",
+           "applies_to": "target",
+           "rule": {},
+           "duration": "instant",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "star_sovereign_incarnation",
+     "label": "Star-Sovereign Incarnation",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "73fb6accae0ab372b57aacb675c3ae1c3784a7a5768f3ebc586520d7cf3e1484"
+  },
+  "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp": {
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "dice": {
+      "count": 1,
+      "count_formula": null,
+      "sides": 8,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:54",
+     "origin": "model_v2",
+     "dice_by_cl": [
+      [
+       1,
+       10,
+       1,
+       8
+      ],
+      [
+       11,
+       16,
+       2,
+       8
+      ],
+      [
+       17,
+       20,
+       3,
+       8
+      ]
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an ally within 30 feet takes damage",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "4438fb1a4598e758b9ccc5df47a9711d4a3f60d5747bc9b2bac619412a1d0501",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass": {
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Wisdom (Perception) checks",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth) checks",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
+     "origin": "model_v2"
+    },
+    {
+     "type": "ac_bonus",
+     "amount": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
+     "origin": "parser"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks"
+      }
+     },
+     "type": "advantage",
+     "on": "Wisdom (Perception) checks",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
+     "origin": "parser"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "stars_compass_pulse",
+           "count": 1,
+           "label": "Compass Pulse: choose one effect",
+           "options": [
+            {
+             "id": "damage",
+             "label": "It takes 2d8 Radiant, Force or Cold damage",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 2,
+                "sides": 8
+               },
+               "damage_types": [
+                "radiant",
+                "force",
+                "cold"
+               ]
+              }
+             ]
+            },
+            {
+             "id": "mark",
+             "label": "Apply your Stellar Mark until the start of its next turn",
+             "effects": [
+              {
+               "type": "ongoing",
+               "mark": "Stellar Mark",
+               "condition": "mark",
+               "applies_to": "target",
+               "rule": {},
+               "duration": "instant",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "reactions",
+             "label": "It cannot take Reactions until the start of its next turn",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "id": "pull",
+             "label": "Pull it 10 feet toward you",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 10,
+               "direction": "toward"
+              }
+             ]
+            },
+            {
+             "id": "slow",
+             "label": "Its Speed is 10 feet lower until the start of its next turn",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "ongoing",
+           "mark": "Stellar Mark",
+           "condition": "mark",
+           "applies_to": "target",
+           "rule": {},
+           "duration": "instant",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "stars_domain",
+     "label": "Stars Domain",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "cb63a8873167d82abc92d2fb767d043a89385e2325754e041ca157b6b80684aa"
+  },
+  "tianxia.talent.stars.sovereign_celestial_arts#world_beneath_the_constellations": {
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Wisdom (Perception) checks",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Stealth"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "dexterity (stealth) checks"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "enemies_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity (Stealth) checks",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
+     "origin": "model_v2"
+    },
+    {
+     "type": "ac_bonus",
+     "amount": 2,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
+     "origin": "parser"
+    },
+    {
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Perception"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "wisdom (perception) checks"
+      }
+     },
+     "type": "advantage",
+     "on": "Wisdom (Perception) checks",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
+     "origin": "parser"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Charisma saving throw.",
+         "applies_to": "enemies_in_area",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "radiant",
+            "force",
+            "cold"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
+           "origin": "model_v2"
+          },
+          {
+           "type": "ongoing",
+           "mark": "Stellar Mark",
+           "condition": "mark",
+           "applies_to": "target",
+           "rule": {},
+           "duration": "instant",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ],
+     "difficult": "hostile"
+    },
+    {
+     "type": "state",
+     "name": "world_beneath_the_constellations",
+     "label": "World Beneath the Constellations",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "a7eb1c62952aaf0720b23660bdabbe7fb960f562572c9b70f7690aea31692618"
+  },
+  "tianxia.talent.sword.sovereign_sword_arts#myriad_sword_procession": {
+   "effects": [
+    {
+     "applies_to": "creatures_in_area",
+     "difficult": false,
+     "duration": "concentration",
+     "triggers": [
+      {
+       "effects": [
+        {
+         "ability": "dex",
+         "applies_to": "enemies_in_area",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "ability": "none",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "dice": {
+            "bonus": null,
+            "bonus_formula": null,
+            "count": 6,
+            "count_formula": null,
+            "sides": 8
+           },
+           "distance_ft": 0,
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:108",
+           "flat": 0,
+           "formula": "none",
+           "on": "",
+           "origin": "model_v2",
+           "type": "damage"
+          }
+         ],
+         "on_success": [
+          {
+           "ability": "none",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [],
+           "distance_ft": 0,
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:108",
+           "flat": 0,
+           "formula": "none",
+           "on": "",
+           "origin": "model_v2",
+           "type": "half_damage"
+          }
+         ],
+         "origin": "model_v2",
+         "recipient_text": "Enemies: When one enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+         "type": "save"
+        }
+       ],
+       "on": [
+        "enter",
+        "start"
+       ],
+       "per_round": false,
+       "who": "hostile"
+      }
+     ],
+     "type": "zone"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "a4449d7447667e8eecfcc45725f43e1e058de81481d9b20f03218c928ea93c29"
+  },
+  "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation": {
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "frightened"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against frightened"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against Frightened",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84",
+     "origin": "model_v2"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84",
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "When an enemy enters for the first time on a turn or starts its turn inside, it makes a Wisdom saving throw.",
+         "applies_to": "enemies_in_area",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [],
+         "on_success": [
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Sword Intent",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           },
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:84",
+           "origin": "auto54_sword"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ],
+     "recipient_text": "enemies starting turn inside make a Wis save or gain **Sword Intent**, take **`2d8` Slashing/Force**, and suffer `-10 ft` Speed or no Reactions"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "091093cdf338544533b702c2a3b71af45a6fab83e92bcf2bf230e1421a9b3a6a"
+  },
+  "SWORD_BASE_SWORD_BEYOND_HAND": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:36",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         10
+        ],
+        [
+         5,
+         9,
+         2,
+         10
+        ],
+        [
+         10,
+         14,
+         3,
+         10
+        ],
+        [
+         15,
+         20,
+         4,
+         10
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "f170b9aaf27151df852bfc5d4f65713fc23b086efe0838abcc815142d776ca8c",
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "SWORD_BASE_SWORD_IN_HAND": {
+   "effects": [
+    {
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "bonus": null,
+        "bonus_formula": null,
+        "count": 1,
+        "count_formula": null,
+        "sides": 8
+       },
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:32",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_hit_bonus": null,
+       "origin": "model_v2",
+       "type": "extra_damage"
+      },
+      {
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "mark": "Sword Intent",
+       "type": "mark"
+      }
+     ],
+     "on_miss": [],
+     "origin": "model_v2",
+     "type": "attack"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "weapon_delivery": {
+    "kind": "melee",
+    "family": "sword",
+    "special_attack": true
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "Sword reach",
+    "weapon_delivery": {
+     "kind": "melee",
+     "family": "sword",
+     "special_attack": true
+    }
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "8e8462d1af6f493377d246930604710bbcfa882077af9f8f30c4869bc6d0ebb6",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sword.core_sword_souls_crescents#sword_prison": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "sword_prison",
+       "applies_to": "target",
+       "rule": {
+        "speed_zero": true,
+        "no_reactions": true
+       },
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ]
+        }
+       ],
+       "duration": "concentration",
+       "repeat_save": {
+        "ability": "DEX",
+        "when": "end"
+       },
+       "damage_save": "creature",
+       "damage_save_exclude_source": true,
+       "damage_save_exclude_summons": [
+        "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp",
+        "tianxia.talent.sword.core_sword_souls_crescents#core_sword_souls",
+        "tianxia.talent.sword.severing_flying_formations_sword_step"
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:91",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "DEX"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "the repeated dexterity saving throw"
+      },
+      "inside": {
+       "saves": [
+        "DEX"
+       ]
+      }
+     },
+     "type": "advantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the repeated Dexterity saving throw",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:91",
+     "origin": "model",
+     "deferred": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "dda116489c6df7854178b54f1065e1be3106cb5035a6b691b1dac432d094502c"
+  },
+  "tianxia.talent.sword.sword_qi_infusion_sword_qi_bonus_action_conc_1_min_1_cp": {
+   "effects": [
+    {
+     "effects": [
+      {
+       "applies_to": "target",
+       "deferred": true,
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:56",
+       "mark": "Sword Intent",
+       "type": "mark"
+      },
+      {
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "deferred": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         1,
+         6
+        ],
+        [
+         11,
+         16,
+         2,
+         6
+        ],
+        [
+         17,
+         20,
+         3,
+         6
+        ]
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:56",
+       "on_hit_bonus": {
+        "attach_to_attack": true,
+        "bound": false,
+        "clause": " with a weapon",
+        "limit": "once_per_turn",
+        "named": false,
+        "trigger": "hit"
+       },
+       "type": "extra_damage"
+      }
+     ],
+     "type": "chosen_weapon",
+     "weapon_words": [
+      "sword",
+      "jian",
+      "dao"
+     ]
+    },
+    {
+     "type": "limit_concentration_duration"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "text_sha256": "f230fb99148dce31bd53fdb07e65a94ca85253e3f6d01e78d7d222a3afac5363"
+  },
+  "tianxia.talent.sword.sword_sovereign_incarnation_sovereign_form": {
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "slashing",
+      "force",
+      "psychic"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:97",
+     "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "sword_sovereign_incarnation",
+     "duration": "one_minute",
+     "label": "Sword-Sovereign Incarnation",
+     "origin": "auto54_sword"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Sword Intent Strike",
+     "Sword Qi Wave"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": []
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 15,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "c2ff8b86c795c6947c695d17450a642c025088ea922e69d9c216a469561c1a27"
+  },
+  "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
+   "effects": [
+    {
+     "type": "temp_hp",
+     "dice": null,
+     "formula": null,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
+     "origin": "parser"
+    },
+    {
+     "roll_target": {
+      "kind": "concentration",
+      "next": true,
+      "preview": {
+       "kind": "save",
+       "group": "its next concentration saving throw"
+      }
+     },
+     "type": "disadvantage",
+     "on": "its next Concentration saving throw",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
+     "origin": "parser"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "cost": [
+     [
+      {
+       "amount": 2,
+       "amount_formula": null,
+       "resource": "cp"
+      }
+     ],
+     [
+      {
+       "amount": 2,
+       "amount_formula": null,
+       "resource": "stamina"
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
+      "refresh_scope": "applier",
+      "type": "healing_reduction"
+     },
+     {
+      "applies_to": "target",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:72",
+      "type": "deny_temp_hp"
+     }
+    ],
+    "extra_cp": 2,
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "You deal Sword damage to a creature",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "text_sha256": "50eecaea888441730646dca4709b1d5c6ef08dd0793f38cf91e0be1932c35f3d"
+  },
+  "tianxia.talent.sword.sovereign_sword_arts#fatal_strike": {
+   "text_sha256": "8485451187855f45d18ec4ed446403ead484abebc3292083e0c2fa4f569fc7a1",
+   "effects": [
+    {
+     "effects": [
+      {
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
+       "on_hit_bonus": null,
+       "type": "extra_damage"
+      },
+      {
+       "ability": "con",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
+         "type": "healing_reduction"
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "name": "Fatal Strike",
+         "type": "suppress_regeneration"
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "type": "reaction_denied"
+        }
+       ],
+       "on_success": [
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:109",
+         "type": "healing_reduction"
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "type": "reaction_denied"
+        }
+       ],
+       "type": "save"
+      }
+     ],
+     "type": "sword_fatal_strike"
+    }
+   ],
+   "modifier": null,
+   "min_cl": 15,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You hit a Bloodied creature bearing your Sword Intent with a Sword attack"
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent": {
+   "text_sha256": "fa249a57bc0d49ea97a457241c3cf661b9a7736a1f4c7c31769c27dc02295533",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:90",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         10,
+         16,
+         8,
+         8
+        ],
+        [
+         17,
+         20,
+         10,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Sword Intent",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:90",
+       "origin": "auto54_sword"
+      },
+      {
+       "type": "remember_failed_save_recipient",
+       "key": "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:90",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "choose_failed_save_recipient",
+     "key": "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent",
+     "name": "Heaven-Cutting Crescent",
+     "effects": [
+      {
+       "type": "target_resistance_ignored",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing"
+       ],
+       "by_aspect": "tianxia.aspect.sword",
+       "attacker_scope": "chooser",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:90"
+      }
+     ]
+    }
+   ],
+   "min_cl": 10,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "area": {
+    "centered_on_self": false,
+    "printed_recipient_seal": {
+     "chosen": false,
+     "cues": {
+      "allies": false,
+      "choice": false,
+      "enemy": false,
+      "in_area": true,
+      "self": false
+     },
+     "inclusive": false,
+     "other_creatures": false,
+     "payload_scopes": {
+      "9354b03a2a42629cb8fde1b907b148805a46b73da38a08b6ea334b473be8b958": "hostile"
+     }
+    },
+    "shape": "line",
+    "size_ft": 120
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent": {
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 4,
+        "count_formula": null,
+        "sides": 6,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:76",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         7,
+         10,
+         4,
+         6
+        ],
+        [
+         11,
+         16,
+         6,
+         6
+        ],
+        [
+         17,
+         20,
+         8,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Sword Intent",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:76",
+       "origin": "auto54_sword"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:76",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "text_sha256": "d64fb8aeb0d52676fdb9254c668dad6ee4b788e3b84de6a5505e90392d600c79",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sword.severing_flying_formations_sword_step#sword_qi_step": {
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:74",
+     "flat": 0,
+     "formula": "none",
+     "no_oa": true,
+     "on": "",
+     "origin": "model_v2",
+     "type": "general_rider_step",
+     "visible_destination": true
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:74",
+     "flat": 0,
+     "formula": "none",
+     "on": "your next Sword attack against it",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "text_sha256": "8056551eae833d0507d7e033ce080fcca732a868e5f25217a6b76486f4e08e33"
+  },
+  "tianxia.talent.sword.edge_against_edge_hand_1_round": {
+   "activation": {
+    "economy": "passive",
+    "trigger": "While wielding a Sword, when a creature bearing your Sword Intent makes a melee attack against you",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "use_limit": "once_per_round",
+   "range": null,
+   "area": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:55",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:55",
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "text_sha256": "168ac8944f3e66c3660b9eeb73f71b8d74967f577ad0408ea9e216d926a8eea8",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sword.sword_guard_hand_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_reach_1_cp_stamina_or_focus": {
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or one adjacent ally takes damage from a creature within your Sword reach",
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:52",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "text_sha256": "57e84600926e94e8235a7c11628d09ffd1a920b34362869c92cda5636907425b"
+  },
+  "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_intent_manifestation": {
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 7,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 7,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "effects": [
+    {
+     "type": "menu",
+     "id": "sword_manifestation",
+     "name": "Sword Intent Manifestation",
+     "count": 1,
+     "label": "Choose one manifestation",
+     "cast_only": true,
+     "origin": "auto54_sword",
+     "options": [
+      "River of Edges",
+      "Forest of Swords",
+      "Silent Killing Line"
+     ],
+     "default": [
+      "River of Edges"
+     ],
+     "gm": {
+      "River of Edges": "River of Edges: the movement save after moving more than 10 feet is not resolved by the table."
+     }
+    },
+    {
+     "type": "state",
+     "name": "sword_manifestation_river_of_edges",
+     "menu": "sword_manifestation",
+     "option": "River of Edges",
+     "origin": "auto54_sword",
+     "label": "Sword Intent Manifestation: River of Edges",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85"
+    },
+    {
+     "type": "state",
+     "name": "sword_manifestation_forest_of_swords",
+     "menu": "sword_manifestation",
+     "option": "Forest of Swords",
+     "origin": "auto54_sword",
+     "label": "Sword Intent Manifestation: Forest of Swords",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85"
+    },
+    {
+     "type": "state",
+     "name": "sword_manifestation_silent_killing_line",
+     "menu": "sword_manifestation",
+     "option": "Silent Killing Line",
+     "origin": "auto54_sword",
+     "label": "Sword Intent Manifestation: Silent Killing Line",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "origin": "auto54_sword",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85",
+     "menu_parts": [
+      {
+       "menu": "sword_manifestation",
+       "option": "River of Edges",
+       "difficult": "hostile"
+      },
+      {
+       "menu": "sword_manifestation",
+       "option": "Forest of Swords"
+      },
+      {
+       "menu": "sword_manifestation",
+       "option": "Silent Killing Line"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "options": null,
+   "text_sha256": "6e8656ef1b4644cf6cadbd5b856187bda11eb2993a43b46630e62e30205efcb2"
+  },
+  "tianxia.talent.sword.severing_flying_formations_sword_step#iron_sword_body": {
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "saving throws against forced Disarm",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
+     "origin": "model_v2"
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_attack",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "roll_target": null,
+      "type": "attack_modifier",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
+      "origin": "model_v2"
+     },
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "options": null,
+   "text_sha256": "98877890cb1af8b700466a9ca50a148079842d1025e4fb372dcda8faea9c10ab"
+  }
+ }
+}

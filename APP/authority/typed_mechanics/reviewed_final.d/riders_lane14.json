@@ -1,0 +1,1175 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_THE_HIDDEN_EYE_FAR_SIGHT_ANALYSIS": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_THE_HIDDEN_EYE_FAR_SIGHT_ANALYSIS",
+   "kind": "talent",
+   "name": "Far-Sight Analysis",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 70,
+    "end_line": 70,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "5c9651f979c75d0a21671454b4849a1214458d810ff79b2bd50ef1ef964f7f21"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "far_sight_analysis",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:70"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "5c9651f979c75d0a21671454b4849a1214458d810ff79b2bd50ef1ef964f7f21",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis",
+   "kind": "talent",
+   "name": "Persistent Analysis",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 59,
+    "end_line": 59,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "a79af3008944fa3ded094741341f85fa876667abaeca448a890fb1c8238e91e7"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "persistent_analysis",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:59"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "a79af3008944fa3ded094741341f85fa876667abaeca448a890fb1c8238e91e7",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker",
+   "kind": "talent",
+   "name": "Greater Stalker",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 113,
+    "end_line": 113,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "e5f71b6e2f853078d6f56e74e4ac1b5abd4b13f09e3d1a74aa4c4783888894aa"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "greater_stalker",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:113"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "e5f71b6e2f853078d6f56e74e4ac1b5abd4b13f09e3d1a74aa4c4783888894aa",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis",
+   "kind": "talent",
+   "name": "Assault Analysis",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 52,
+    "end_line": 52,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "08a9b04c96fa5b41572bdf9dc253a7edd2cda5f3b05abf2bbf33a6ed6c317e00"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "assault_analysis",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:52"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "08a9b04c96fa5b41572bdf9dc253a7edd2cda5f3b05abf2bbf33a6ed6c317e00",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#sabotage_mobility": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#sabotage_mobility",
+   "kind": "talent",
+   "name": "Sabotage Mobility",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 61,
+    "end_line": 61,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "sabotage_mobility",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:61"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis",
+   "kind": "talent",
+   "name": "Prognosis",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 60,
+    "end_line": 60,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "42d9adca130b19aba153a82b7b394636e779fa705bcddadd592760a4aaa81166"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "prognosis",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:60"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "42d9adca130b19aba153a82b7b394636e779fa705bcddadd592760a4aaa81166",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft",
+   "kind": "talent",
+   "name": "Shifty Poisoner",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 90,
+    "end_line": 90,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "a842ae3eb273af5fcff469f419ab6048c9b876e0af44092c0b436e0ae0a6ce65"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "shifty_poisoner",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:90"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "a842ae3eb273af5fcff469f419ab6048c9b876e0af44092c0b436e0ae0a6ce65",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions",
+   "kind": "talent",
+   "name": "Discern Illusions",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 106,
+    "end_line": 106,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "d73df8b8e7c12ef4a40e78b825c5efc76426b783ba8cd5a566690fe10a7e3244"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "discern_illusions",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:106"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "d73df8b8e7c12ef4a40e78b825c5efc76426b783ba8cd5a566690fe10a7e3244"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent",
+   "kind": "talent",
+   "name": "Worthy Opponent",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 63,
+    "end_line": 63,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "09bbebb033a3baa3471c11750296888936a6e607dc4be072238223614fbdaa56"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "worthy_opponent",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:63"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "09bbebb033a3baa3471c11750296888936a6e607dc4be072238223614fbdaa56"
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#folklorist": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#folklorist",
+   "kind": "talent",
+   "name": "Folklorist",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 44,
+    "end_line": 44,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "b462b72aeef1673d1ebd4103348d7965e437c9686c4de77b662be331731406f9"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Analyze"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "folklorist"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "b462b72aeef1673d1ebd4103348d7965e437c9686c4de77b662be331731406f9",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_engineering": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_engineering",
+   "kind": "talent",
+   "name": "Social Engineering",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 46,
+    "end_line": 46,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "social_engineering"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff"
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#biological_insight": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#biological_insight",
+   "kind": "talent",
+   "name": "Biological Insight",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 42,
+    "end_line": 42,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "161304b9346ba85b8984808205daa3082b457b9498a87edc6feb481ae204ef35"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "biological_insight"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "161304b9346ba85b8984808205daa3082b457b9498a87edc6feb481ae204ef35",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells",
+   "kind": "talent",
+   "name": "Discern Tells",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 53,
+    "end_line": 53,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "222a5b68d53e85f80036e51a964eaa51cc74ca845f2e913a01cef8770bba1dbf"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "discern_tells"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "222a5b68d53e85f80036e51a964eaa51cc74ca845f2e913a01cef8770bba1dbf",
+   "modifier": null
+  },
+  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#detect_surface_thoughts": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#detect_surface_thoughts",
+   "kind": "talent",
+   "name": "Detect Surface Thoughts",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 103,
+    "end_line": 103,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "08d355955e6e906b442925b4879d9ee78d252c81d97750fd4762070deab1e23a"
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "target": {
+    "text": "One creature Analyzed by you"
+   },
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_surface_thoughts",
+     "harmful": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:103"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "08d355955e6e906b442925b4879d9ee78d252c81d97750fd4762070deab1e23a",
+   "modifier": null
+  },
+  "tianxia.talent.the_hidden_eye.unblinking_phantom_omniscience_sovereign_hidden_eye_incarnation": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.unblinking_phantom_omniscience_sovereign_hidden_eye_incarnation",
+   "kind": "talent",
+   "name": "Unblinking Phantom Omniscience *(Sovereign Hidden Eye Incarnation — Grounded Master)*",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 143,
+    "end_line": 149,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_domain"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7",
+   "modifier": null
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus",
+   "kind": "talent",
+   "name": "Adroit Focus",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 51,
+    "end_line": 51,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "51021fc79afdcf367221eb6b49457bd84646e7767beb25e357ee8c017bc551c8"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": "When a creature Analyzed by you is reduced to 0 Hit Points",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "adroit_reaction"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "51021fc79afdcf367221eb6b49457bd84646e7767beb25e357ee8c017bc551c8",
+   "modifier": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_THE_HIDDEN_EYE_DEADLY_STRIKE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_THE_HIDDEN_EYE_DEADLY_STRIKE",
+   "kind": "talent",
+   "name": "Deadly Strike",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 84,
+    "end_line": 84,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "c07484aa33af0edbc8d7477ebebf6c95bce57ea71e167872c4199a218c9e1bf8"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:84",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model_v2",
+     "type": "extra_damage"
+    },
+    {
+     "kind": "deadly_timing",
+     "type": "eye_rider_rule"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "c07484aa33af0edbc8d7477ebebf6c95bce57ea71e167872c4199a218c9e1bf8",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#vanish_between_heartbeats": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#vanish_between_heartbeats",
+   "kind": "talent",
+   "name": "Vanish Between Heartbeats",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 135,
+    "end_line": 135,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "5b2ac402ca6a81a386abe8a5af935b11f80b2603d1bd4c497fc87ba82848fb2d"
+   },
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature misses you with an attack roll.",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_vanish"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "5b2ac402ca6a81a386abe8a5af935b11f80b2603d1bd4c497fc87ba82848fb2d"
+  },
+  "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER",
+   "kind": "talent",
+   "name": "Uncanny Stalker",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 92,
+    "end_line": 92,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "27bf398d2cb16c7112a065135cf5046841be7ecf1386547412e57a75988e8c3b"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "uncanny_stalker"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "27bf398d2cb16c7112a065135cf5046841be7ecf1386547412e57a75988e8c3b"
+  },
+  "TAL_THE_HIDDEN_EYE_FAST_STEALTH": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_THE_HIDDEN_EYE_FAST_STEALTH",
+   "kind": "talent",
+   "name": "Fast Stealth",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 86,
+    "end_line": 86,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "c6767cd56ccf5f3de9948c89ec41b53d3b0385c035bf7f2b1be44734a0ce598d"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Hide"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "fast_stealth"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "c6767cd56ccf5f3de9948c89ec41b53d3b0385c035bf7f2b1be44734a0ce598d",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.keen_observation_sudden_acuity": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.keen_observation_sudden_acuity",
+   "kind": "talent",
+   "name": "Sudden Acuity",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 71,
+    "end_line": 71,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "sudden_acuity"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab",
+   "modifier": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics",
+   "kind": "talent",
+   "name": "Modify Characteristics",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 132,
+    "end_line": 132,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "modify_characteristics",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:132"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1",
+   "modifier": null
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis",
+   "kind": "talent",
+   "name": "Thorough Analysis",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 62,
+    "end_line": 62,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "94b1e935c98edf5114a1c0f4bac58559041b8b9f1a79ba26ce1c97b0968c3b73"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "thorough_analysis",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:62"
+    }
+   ],
+   "coverage": "RIDERS_ONLY",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "94b1e935c98edf5114a1c0f4bac58559041b8b9f1a79ba26ce1c97b0968c3b73",
+   "modifier": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#thousand_lantern_sweep": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#thousand_lantern_sweep",
+   "kind": "talent",
+   "name": "Thousand-Lantern Sweep",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 134,
+    "end_line": 134,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "809831f989da867cdaa8d5d6443d15e25903f4599836e908e6c9f05e52bf3c00"
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 120,
+    "centered_on_self": true
+   },
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_lantern_search",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:134"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "809831f989da867cdaa8d5d6443d15e25903f4599836e908e6c9f05e52bf3c00"
+  },
+  "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour",
+   "kind": "talent",
+   "name": "Cooperative Perception",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 66,
+    "end_line": 66,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "text_sha256": "bcaaabe980345fdbe105d23034d00ed03fe447380629012f9172b4525884551b"
+   },
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "eye_rider_rule",
+     "kind": "cooperative_perception",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:66"
+    }
+   ],
+   "coverage": "CORE_WITH_RIDERS",
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "reviewed_final",
+   "structure_source": "model_v2",
+   "text_sha256": "bcaaabe980345fdbe105d23034d00ed03fe447380629012f9172b4525884551b"
+  }
+ }
+}

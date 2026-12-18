@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError, canonical_json, sha256_file, sha256_json
+import path_keys
 from canonical_catalog.service import _realm_for_cl
-from catalog_authority.sphere_identity import aspect_display_label
+from catalog_authority.aspect_identity import aspect_display_label
 from character_creation.choice_snapshot import valid_choice_snapshot
 from character_creation.starting_proficiency_authority import (
     _tool_key,
@@ -16,15 +17,16 @@ from character_creation.starting_proficiency_authority import (
     validate_starting_proficiency_choices,
 )
 from contracts.canonical import canonical_event_hash, canonical_record_hash
-from sphere_component_authority import normalize_sphere_automatic_components
+from aspect_component_authority import normalize_aspect_automatic_components
 from creation_training_authority import (
     CREATION_TRAINING_KINDS,
     CREATION_TRAINING_BONUS_KIND,
-    CREATION_TRAINING_SPHERE_KIND,
+    CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
     canonical_trained_choice,
     validate_trained_choice_shape,
 )
+from non_aspect_authority.subpath_excerpts import resolve_bible
 from projector.path_feature_statistics import load_path_feature_statistic_formulas, resolve_armor_class, statistic_formulas_path
 from stage2.formulas import FormulaError, evaluate_formula
 from recorded_art_authority import RECORDED_ART_CONSTRUCTION_KIND
@@ -74,7 +76,7 @@ _TRAINING_SOURCE_ACCESS_CALCULATION_SCHEMA = (
 )
 _TRAINING_SOURCE_CONTENT_TYPE_MAP = {
     "source_document": "other",
-    "sphere": "other",
+    "aspect": "other",
     "tradition": "sect_lineage",
     "item": "item_source",
     "companion": "spirit_relation",
@@ -83,8 +85,8 @@ _TRAINING_SOURCE_CONTENT_TYPE_MAP = {
     "manual_expression": "manual",
 }
 _TRAINING_SOURCE_TARGET_CONTENT_TYPES = {
-    "new_sphere": "sphere",
-    "known_sphere_talent": "talent",
+    "new_aspect": "aspect",
+    "known_aspect_talent": "talent",
     "recorded_art": "recorded_art",
 }
 
@@ -442,8 +444,8 @@ def _dynamic_display_section(record: dict[str, Any], packets: list[dict[str, Any
         return "background_origin", "Background" if content_type == "background" else "Origin Insight"
     if content_type in {"path", "subpath"}:
         return "path_subpath", content_type.replace("_", " ").title()
-    if content_type == "sphere":
-        return "spheres", "Sphere"
+    if content_type == "aspect":
+        return "aspects", "Aspect"
     if content_type == "manual":
         return "manuals", "Manual"
     if content_type == "recorded_art":
@@ -476,12 +478,12 @@ def _component_display_source(component: dict[str, Any], parent_source: dict[str
         raise FoundryError(
             "CHARACTER_SHEET_DESCRIPTION_UNPROVEN",
             "An Aspect automatic component lacks exact source identity.",
-            details={"parent_sphere_id": parent_record_id, "component_id": component.get("component_id"), "source": source},
+            details={"parent_aspect_id": parent_record_id, "component_id": component.get("component_id"), "source": source},
         )
     return {"path": path, "anchor": anchor, "source_hash": source_hash}
 
 
-def _sphere_record_with_event_authority(record: dict[str, Any], event: dict[str, Any]) -> dict[str, Any]:
+def _aspect_record_with_event_authority(record: dict[str, Any], event: dict[str, Any]) -> dict[str, Any]:
     """Bind the immutable compiled Aspect packet to the locked display record.
 
     Some project-lock adapters retain the CAT3 packet only in the event's
@@ -695,7 +697,7 @@ def _earned_event_metadata(event: dict[str, Any], packet_id: str) -> dict[str, A
 def _authenticated_path_feature_payload(record: dict[str, Any]) -> dict[str, Any] | None:
     """Resolve the authenticated Path-index feature payload from one record.
 
-    ``NonSphereAuthorityService.project_locked_path_feature_catalog_record``
+    ``NonAspectAuthorityService.project_locked_path_feature_catalog_record``
     places the complete feature leaf under the raw projection's
     ``path_feature`` key before canonical normalization.  Older catalog
     projections instead used ``raw_projection.raw_record``.  Both locations
@@ -864,16 +866,13 @@ def _record_feature_source(record: dict[str, Any]) -> dict[str, Any]:
             details={"record_id": record.get("record_id"), "source": source},
         )
     _short, full = _display(record)
-    raw_record = _authenticated_path_feature_payload(record)
     # A few older locked cards carry only a display name in display_projection.
-    # Prefer the authenticated effective rules text whenever it is present; the
-    # original source text can be longer while describing superseded rules.
-    effective_text = raw_record.get("effective_rules_text") if isinstance(raw_record, dict) else None
-    source_text = raw_record.get("source_rules_text") if isinstance(raw_record, dict) else None
-    if isinstance(effective_text, str) and effective_text.strip():
-        full = effective_text
-    elif isinstance(source_text, str) and len(source_text.strip()) > len(full.strip() if isinstance(full, str) else ""):
-        full = source_text
+    # The complete printed text comes from the pinned Bible entry for this
+    # record, never from a stored copy on the locked payload.
+    record_id = record.get("record_id")
+    resolved = resolve_bible(record_id, "") if isinstance(record_id, str) else None
+    if resolved and resolved[0].strip():
+        full = resolved[0]
     if not isinstance(full, str) or not full.strip():
         raise FoundryError(
             "PROJECTION_EARNED_FEATURE_SOURCE_INVALID",
@@ -918,7 +917,7 @@ def _progression_feature_source(
     if not isinstance(text, str) or not text:
         raise FoundryError(
             "PROJECTION_EARNED_FEATURE_SOURCE_INVALID",
-            "A selected Subpath progression feature could not be resolved from the installed authenticated source.",
+            "A selected Subpath progression feature could not be resolved from the Bible authenticated source.",
             details={"feature_id": feature_id, "source": source},
         )
     source_binding = deepcopy(source)
@@ -1026,9 +1025,9 @@ def _build_earned_feature_occurrences(
 ) -> list[dict[str, Any]]:
     """Derive earned Path/Subpath feature displays from sealed causal history."""
 
-    # Existing direct reducer fixtures predate the installed Factory source
+    # Existing direct reducer fixtures predate the Bible source
     # context.  They retain their historical shape; production ProjectionService
-    # always supplies the configured installed root and takes this strict path.
+    # always supplies the app root and takes this strict path.
     if factory_root is None:
         return []
 
@@ -1556,10 +1555,10 @@ def _dynamic_display_contract(
             },
             "display_only_not_execution_authority": executable,
         }
-        if content_type == "sphere":
-            sphere_packet = normalize_sphere_automatic_components(record)
-            rule["automatic_component_authority"] = sphere_packet
-            for component in sphere_packet["components"]:
+        if content_type == "aspect":
+            aspect_packet = normalize_aspect_automatic_components(record)
+            rule["automatic_component_authority"] = aspect_packet
+            for component in aspect_packet["components"]:
                 component_id = component["component_id"]
                 if component_id in automatic_component_ids:
                     raise FoundryError(
@@ -1574,11 +1573,11 @@ def _dynamic_display_contract(
                     "record_id": component_id,
                     "record_hash": component["component_hash"],
                     "display_name": component.get("display_name") or component_id,
-                    "section": "sphere_automatic_components",
+                    "section": "aspect_automatic_components",
                     "subsection": f"{record.get('display_name') or record_id} Automatic Components",
                     "one_line_description": component_text.splitlines()[0].strip(),
                     "full_description": component_text,
-                    "full_description_source": "locked_sphere_automatic_component_authority",
+                    "full_description_source": "locked_aspect_automatic_component_authority",
                     "source": component_source,
                     "acquisition_source": {
                         "target_cl": binding_packet.get("target_cl"),
@@ -1594,7 +1593,7 @@ def _dynamic_display_contract(
                         "ai_policy": "NOT_APPLICABLE",
                     },
                     "display_only_not_execution_authority": False,
-                    "parent_sphere_id": record_id,
+                    "parent_aspect_id": record_id,
                     "component_hash": component["component_hash"],
                     "automatic_component_flags": {
                         key: component[key]
@@ -1608,9 +1607,9 @@ def _dynamic_display_contract(
                     },
                     "owner_ruling": deepcopy(component.get("owner_ruling") or {}),
                     "automatic_component_authority": {
-                        "schema_version": sphere_packet["schema_version"],
-                        "parent_sphere_id": record_id,
-                        "package_hash": sphere_packet["package_hash"],
+                        "schema_version": aspect_packet["schema_version"],
+                        "parent_aspect_id": record_id,
+                        "package_hash": aspect_packet["package_hash"],
                         "component_ids": [component_id],
                     },
                 }
@@ -1744,7 +1743,7 @@ def _validate_binding(
     factory = record.get("compatibility", {}).get("factory", {})
     raw_projection = factory.get("raw_projection") or {}
     source_path = str(record.get("source", {}).get("path", ""))
-    from non_sphere_authority.foundation_mechanics import (
+    from non_aspect_authority.foundation_mechanics import (
         FOUNDATION_MECHANICS_PACK_VERSION, verified_initial_foundation_record_source,
     )
     initial_foundation_source = None
@@ -1762,13 +1761,12 @@ def _validate_binding(
     foundation_authority_identity = (
         record.get("content_type") == "foundation"
         and (
-            source_path.startswith("non_sphere_authority/authority/")
-            or source_path.startswith("09_RULES/Foundation_Runtime/")
+            source_path.startswith("non_aspect_authority/authority/")
             or source_path == "Foundation_Trait_Reference_v0_6.json"
         )
     )
-    non_sphere_authority = (
-        binding.get("pack_id") == "tianxia.non_sphere.authority"
+    non_aspect_authority = (
+        binding.get("pack_id") == "tianxia.non_aspect.authority"
         and (record.get("selected_authority") is True or raw_projection.get("selected_authority") is True)
         and record.get("publication", {}).get("status") == "published"
         and (
@@ -1776,7 +1774,7 @@ def _validate_binding(
             or foundation_authority_identity
         )
         and (
-            source_path.startswith("non_sphere_authority/authority/")
+            source_path.startswith("non_aspect_authority/authority/")
             or (
                 record.get("record_id", "").startswith(("ancient_", "FOUNDATION_"))
                 and source_path == "Foundation_Trait_Reference_v0_6.json"
@@ -1784,7 +1782,7 @@ def _validate_binding(
             or foundation_authority_identity
             or (
                 record.get("record_id", "").startswith(("tianxia.subpath.", "tianxia.tradition."))
-                and source_path.startswith("09_RULES/Source_Text/Paths/")
+                and source_path.startswith("authority/bible/03_paths_and_subpaths/")
             )
         )
         and (factory.get("stage2_authority", {}).get("authority_complete") is True)
@@ -1797,7 +1795,7 @@ def _validate_binding(
     )
     if (
         (binding.get("pack_id"), binding.get("pack_version"), binding.get("pack_hash")) not in allowed
-        and not non_sphere_authority
+        and not non_aspect_authority
         and initial_foundation_source is None
         and custom_source is None
         and constructed_art is None
@@ -2086,8 +2084,7 @@ def _forged_technique_projection_rows(
                     "A Forged Technique acquisition proof lacks its causal Powering Path, ability state or level event.",
                     details={"event_id": event["event_id"], "record_id": record.get("record_id")},
                 )
-            path_authority = ((path_record.get("compatibility") or {}).get("factory") or {}).get("stage2_authority") or {}
-            key_ability = path_authority.get("key_ability")
+            key_ability = path_keys.event_key(path_event)
             ability_outputs = ((ability_event.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}
             level_outputs = ((level_event.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}
             ability_modifiers = ability_outputs.get("ability_modifiers")
@@ -2151,8 +2148,8 @@ def _forged_technique_projection_rows(
             "realm": technique["realm"],
             "cl_created": int(event["advancement"]["target_cl"]),
             "base_form": deepcopy(technique["base_form"]),
-            "primary_sphere_effect": deepcopy(technique["primary_sphere_effect"]),
-            "secondary_sphere_effects": deepcopy(technique.get("secondary_sphere_effects") or []),
+            "primary_aspect_effect": deepcopy(technique["primary_aspect_effect"]),
+            "secondary_aspect_effects": deepcopy(technique.get("secondary_aspect_effects") or []),
             "augments": deepcopy(technique.get("augments") or []),
             "drawbacks": deepcopy(technique.get("drawbacks") or []),
             "backlash": deepcopy(technique.get("backlash")),
@@ -2160,7 +2157,7 @@ def _forged_technique_projection_rows(
             "action_type": technique["action_type"],
             "cp_cost": deepcopy(technique["cp_cost"]),
             "complexity": deepcopy(technique["complexity"]),
-            "spheres_used": technique["spheres_used"],
+            "aspects_used": technique["aspects_used"],
             "technique_forging_dc": technique["technique_forging_dc"],
             "research_days": technique["research_days"],
             "material_cost_gp": technique["material_cost_gp"],
@@ -2250,8 +2247,8 @@ def _ordinary_recorded_art_projection_row(
         fail("An ordinary Recorded Art is not listed by its locked Manual parent.", record_id=record_id, parent_manual_record_id=parent_id)
 
     component_ids = art.get("reproduced_component_record_ids")
-    sphere_ids = art.get("associated_sphere_record_ids")
-    if not isinstance(component_ids, list) or not component_ids or not isinstance(sphere_ids, list) or not sphere_ids:
+    aspect_ids = art.get("associated_aspect_record_ids")
+    if not isinstance(component_ids, list) or not component_ids or not isinstance(aspect_ids, list) or not aspect_ids:
         fail("An ordinary Recorded Art has incomplete component or Aspect authority.", record_id=record_id)
     components: list[dict[str, Any]] = []
     for component_id in component_ids:
@@ -2259,12 +2256,12 @@ def _ordinary_recorded_art_projection_row(
         if not isinstance(component, dict):
             fail("An ordinary Recorded Art component is absent from the locked record projection.", record_id=record_id, component_record_id=component_id)
         components.append(component)
-    spheres: list[dict[str, Any]] = []
-    for sphere_id in sphere_ids:
-        sphere = locked_records.get(sphere_id)
-        if not isinstance(sphere, dict) or sphere.get("content_type") != "sphere":
-            fail("An ordinary Recorded Art Aspect reference is not a locked Aspect record.", record_id=record_id, sphere_record_id=sphere_id)
-        spheres.append(sphere)
+    aspects: list[dict[str, Any]] = []
+    for aspect_id in aspect_ids:
+        aspect = locked_records.get(aspect_id)
+        if not isinstance(aspect, dict) or aspect.get("content_type") != "aspect":
+            fail("An ordinary Recorded Art Aspect reference is not a locked Aspect record.", record_id=record_id, aspect_record_id=aspect_id)
+        aspects.append(aspect)
 
     derivation = art.get("execution_derivation") if isinstance(art.get("execution_derivation"), dict) else {}
     source_record_id = derivation.get("source_record_id")
@@ -2314,13 +2311,13 @@ def _ordinary_recorded_art_projection_row(
         "lineage_source": parent_manual.get("lineage_source"),
         "technique_name": art.get("technique_name"),
         "dm_facing_line": (
-            f"{' and '.join(aspect_display_label(' '.join(str(sphere.get('display_name')).replace('—', '-').replace('–', '-').split())) for sphere in spheres)}"
+            f"{' and '.join(aspect_display_label(' '.join(str(aspect.get('display_name')).replace('—', '-').replace('–', '-').split())) for aspect in aspects)}"
             f" — {' '.join(str(art.get('technique_name')).replace('—', '-').replace('–', '-').split())}"
             f" — {', '.join(' '.join(str(component.get('display_name')).replace('—', '-').replace('–', '-').split()) for component in components)}"
             f" — {learning_suffix}"
         ),
-        "associated_sphere_record_ids": list(sphere_ids),
-        "associated_sphere_names": [sphere.get("display_name") for sphere in spheres],
+        "associated_aspect_record_ids": list(aspect_ids),
+        "associated_aspect_names": [aspect.get("display_name") for aspect in aspects],
         "reproduced_component_record_ids": list(component_ids),
         "reproduced_component_names": [component.get("display_name") for component in components],
         "expression_kind": art.get("expression_kind"),
@@ -2384,8 +2381,8 @@ def _ordinary_recorded_art_projection_row(
         "training_source_access_event_id": training_source_access_event_id,
         "lineage_source": deepcopy(parent_manual.get("lineage_source")),
         "dm_facing_line": output_art["dm_facing_line"],
-        "associated_sphere_record_ids": deepcopy(output_art["associated_sphere_record_ids"]),
-        "associated_sphere_names": deepcopy(output_art["associated_sphere_names"]),
+        "associated_aspect_record_ids": deepcopy(output_art["associated_aspect_record_ids"]),
+        "associated_aspect_names": deepcopy(output_art["associated_aspect_names"]),
         "reproduced_component_record_ids": deepcopy(output_art["reproduced_component_record_ids"]),
         "reproduced_component_names": deepcopy(output_art["reproduced_component_names"]),
         "expression_kind": output_art["expression_kind"],
@@ -2422,11 +2419,11 @@ def _immortal_art_projection_rows(
 
     The complete Art is already sealed in the constructed child record.  The
     bridge still checks the event output, parent Subpath progression, and
-    installed source bytes so a valid self-hash cannot relabel an unattained
+    Bible source bytes so a valid self-hash cannot relabel an unattained
     feature or replace its printed action.
     """
     from character_creation.constructed_arts.immortal_art import immortal_art_progression_child_hash
-    from character_creation.constructed_arts.sources import installed_factory_root, published_section
+    from character_creation.constructed_arts.sources import published_section
     from character_creation.service import _IMMORTAL_FEATURE_SOURCE_ADAPTERS, _authenticated_immortal_feature_action
     from character_creation.constructed_arts.native_immortal_sources import (
         NATIVE_COMMITMENT_KIND, native_feature_hash, native_source_row,
@@ -2586,7 +2583,7 @@ def _immortal_art_projection_rows(
         except FoundryError as exc:
             raise FoundryError(
                 "PROJECTION_IMMORTAL_ART_SOURCE_DEPENDENCY_UNAVAILABLE",
-                "A required Immortal Art source dependency is missing or hash-drifted in the installed pack.",
+                "A required Immortal Art source dependency is missing or hash-drifted in the Bible source.",
                 details={"event_id": event_id, "source_record_id": source_id, "cause": exc.code},
             ) from exc
         if source.get("action_surface") != expected_action:
@@ -2931,8 +2928,8 @@ def _recorded_art_projection_rows(
             "training_source_access_event_id": source_access_event_id,
             "lineage_source": deepcopy(parent_art.get("lineage_source") or {}),
             "dm_facing_line": output_art.get("dm_facing_line"),
-            "associated_sphere_record_ids": deepcopy(art.get("associated_sphere_record_ids") or []),
-            "associated_sphere_names": deepcopy(output_art.get("associated_sphere_names") or []),
+            "associated_aspect_record_ids": deepcopy(art.get("associated_aspect_record_ids") or []),
+            "associated_aspect_names": deepcopy(output_art.get("associated_aspect_names") or []),
             "reproduced_component_record_ids": deepcopy(art.get("reproduced_component_record_ids") or []),
             "reproduced_component_names": deepcopy(output_art.get("reproduced_component_names") or []),
             "expression_kind": art.get("expression_kind"),
@@ -3049,7 +3046,7 @@ def _training_source_projection_rows(
     return rows, row_index_by_event
 
 
-def _validate_non_sphere_method_access_event(
+def _validate_non_aspect_method_access_event(
     event: dict[str, Any],
     record: dict[str, Any],
     project: dict[str, Any],
@@ -3076,7 +3073,7 @@ def _validate_non_sphere_method_access_event(
             or (record.get("content_binding") or {}).get("pack_version") != locked_row.get("pack_version")
         ):
             raise FoundryError(
-                "PROJECTION_NON_SPHERE_AUTHORITY_INVALID",
+                "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
                 "A non-Aspect Method access target no longer matches its immutable project-locked row.",
                 details={"event_id": event.get("event_id"), "method_id": record.get("record_id")},
             )
@@ -3088,7 +3085,7 @@ def _validate_non_sphere_method_access_event(
     proof_bindings = [row for row in bindings if row.get("role") == "project_lock_proof"]
     invalid = (
         event.get("legal_channel") != "authenticated_project_authority_service"
-        or subject.get("content_type") != "non_sphere_authority"
+        or subject.get("content_type") != "non_aspect_authority"
         or subject.get("record_id") != details.get("method_id")
         or details.get("authority_type") != "method_access"
         or details.get("creation_authority") != "AUTHENTICATED_PROJECT_AUTHORITY_SERVICE"
@@ -3098,12 +3095,12 @@ def _validate_non_sphere_method_access_event(
         or record.get("publication", {}).get("status") != "published"
         or len(target_bindings) != 1
         or len(proof_bindings) != 1
-        or calculation.get("rule_id") != "non_sphere_authority_commit"
+        or calculation.get("rule_id") != "non_aspect_authority_commit"
         or (calculation.get("trace") or {}).get("authenticated") is not True
     )
     if invalid:
         raise FoundryError(
-            "PROJECTION_NON_SPHERE_AUTHORITY_INVALID",
+            "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
             "A non-Aspect Method access event failed its server-authority boundary.",
             details={"event_id": event.get("event_id"), "kind": event.get("advancement", {}).get("kind")},
         )
@@ -3158,7 +3155,7 @@ def _validate_non_sphere_method_access_event(
     }
     expected_operation_hash = sha256_json({
         "project_id": project["project_id"],
-        "kind": "non_sphere_method_access",
+        "kind": "non_aspect_method_access",
         "details": target_details,
         "amount_awarded": None,
         "idempotency_key": event.get("idempotency_key"),
@@ -3181,13 +3178,13 @@ def _validate_non_sphere_method_access_event(
         or details.get("operation_hash") != expected_operation_hash
     ):
         raise FoundryError(
-            "PROJECTION_NON_SPHERE_AUTHORITY_INVALID",
+            "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
             "A non-Aspect Method access event has an invalid immutable target or operation binding.",
             details={"event_id": event.get("event_id"), "method_id": details.get("method_id")},
         )
 
 
-def _validate_non_sphere_method_acquisition_event(
+def _validate_non_aspect_method_acquisition_event(
     event: dict[str, Any],
     record: dict[str, Any],
 ) -> None:
@@ -3212,13 +3209,13 @@ def _validate_non_sphere_method_acquisition_event(
     )
     if invalid:
         raise FoundryError(
-            "PROJECTION_NON_SPHERE_AUTHORITY_INVALID",
+            "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
             "An initial non-Aspect Method acquisition event failed its authenticated authority boundary.",
             details={"event_id": event.get("event_id"), "method_id": record.get("record_id")},
         )
 
 
-def _validate_non_sphere_foundation_acquisition_event(
+def _validate_non_aspect_foundation_acquisition_event(
     event: dict[str, Any],
     record: dict[str, Any],
 ) -> None:
@@ -3243,7 +3240,7 @@ def _validate_non_sphere_foundation_acquisition_event(
     invalid = not all(checks.values())
     if invalid:
         raise FoundryError(
-            "PROJECTION_NON_SPHERE_AUTHORITY_INVALID",
+            "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
             "A named Foundation acquisition event failed its authenticated authority boundary.",
             details={
                 "event_id": event.get("event_id"),
@@ -3256,7 +3253,7 @@ def _validate_non_sphere_foundation_acquisition_event(
         )
 
 
-def _non_sphere_event_provenance(
+def _non_aspect_event_provenance(
     event: dict[str, Any],
     record: dict[str, Any],
     contract: dict[str, Any],
@@ -3264,7 +3261,7 @@ def _non_sphere_event_provenance(
 ) -> dict[str, Any]:
     destinations = [destination] if isinstance(destination, str) else list(destination)
     return {
-        "provenance_unit": "canonical_non_sphere_authority_event",
+        "provenance_unit": "canonical_non_aspect_authority_event",
         "event_id": event["event_id"],
         "event_hash": event["event_hash"],
         "event_sequence": event["sequence"],
@@ -3280,7 +3277,7 @@ def _non_sphere_event_provenance(
         "stage2_normalization_authority": deepcopy(contract["stage2_authority_pack"]),
         "exact_source_map": deepcopy(contract["exact_source_map"]),
         "destination_pointers": sorted(destinations),
-        "transformation_kind": "NON_SPHERE_AUTHORITY_AUDIT_ONLY",
+        "transformation_kind": "NON_ASPECT_AUTHORITY_AUDIT_ONLY",
         "authority_complete": True,
         "mechanical_projection": False,
     }
@@ -3740,10 +3737,10 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             raise FoundryError("PROJECTION_V3_KIND_UNSUPPORTED", "The v3 projection contract does not support this advancement kind.", details={"kind": kind, "event_id": event["event_id"]})
         if kind in non_projecting_kinds:
             if kind == "method_acquisition":
-                _validate_non_sphere_method_acquisition_event(event, record)
+                _validate_non_aspect_method_acquisition_event(event, record)
             elif kind == "foundation_acquisition":
-                _validate_non_sphere_foundation_acquisition_event(event, record)
-            elif kind != "non_sphere_method_access":
+                _validate_non_aspect_foundation_acquisition_event(event, record)
+            elif kind != "non_aspect_method_access":
                 raise FoundryError("PROJECTION_V3_KIND_UNSUPPORTED", "The v3 projection contract declares an unsupported non-projecting event kind.", details={"kind": kind, "event_id": event["event_id"]})
             else:
                 # The authority service bound the exact ``project_locked_records``
@@ -3752,11 +3749,11 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 bound = (locked_target_rows or {}).get(record_id)
                 if not isinstance(bound, dict) or not isinstance(bound.get("record"), dict) or not isinstance(bound.get("row"), dict):
                     raise FoundryError(
-                        "PROJECTION_NON_SPHERE_AUTHORITY_INVALID",
+                        "PROJECTION_NON_ASPECT_AUTHORITY_INVALID",
                         "A non-Aspect Method access event names a target that is not an immutable project-locked row.",
                         details={"event_id": event.get("event_id"), "method_id": record_id},
                     )
-                _validate_non_sphere_method_access_event(event, bound["record"], project, locked_row=bound["row"])
+                _validate_non_aspect_method_access_event(event, bound["record"], project, locked_row=bound["row"])
         else:
             stage2 = (record.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
             if record_id not in supported_records and stage2.get("authority_complete") is not True:
@@ -4020,7 +4017,8 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         if background_scores[ability] != starting_scores[ability]
     }
     final_pb = level_events[-1]["advancement"]["calculation"]["outputs"]["pb"]
-    formula_context = {"ability_scores": final_scores, "ability_modifiers": final_mods, "cl": target_cl, "pb": final_pb}
+    formula_context = {"ability_scores": final_scores, "ability_modifiers": final_mods, "cl": target_cl, "pb": final_pb,
+                       "path_key_abilities": {event["subject"]["record_id"]: path_keys.event_key(event) for event in path_events}}
     rules_by_id = {rule["rule_id"]: rule for rule in baseline["rules"]}
     try:
         ac_result = evaluate_formula(rules_by_id["tianxia.core.unarmored_ac.owner_r1"]["formula"]["root"], formula_context)
@@ -4161,68 +4159,68 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         for granted_id in values
     })
 
-    spheres = []
-    sphere_packets: dict[str, dict[str, Any]] = {}
+    aspects = []
+    aspect_packets: dict[str, dict[str, Any]] = {}
     for kind, acquisition_type in (
-        ("background_sphere_acquisition", "background_sphere"),
-        ("ai_bootstrap_sphere_acquisition", "level_1_sphere"),
-        ("sphere_training_attempt", "sphere_training"),
-        (CREATION_TRAINING_SPHERE_KIND, "creation_training"),
+        ("background_aspect_acquisition", "background_aspect"),
+        ("ai_bootstrap_aspect_acquisition", "level_1_aspect"),
+        ("aspect_training_attempt", "aspect_training"),
+        (CREATION_TRAINING_ASPECT_KIND, "creation_training"),
     ):
         for event in by_kind.get(kind) or []:
-            if kind == "sphere_training_attempt" and ((event.get("advancement") or {}).get("training_transaction") or {}).get("result") != "success":
+            if kind == "aspect_training_attempt" and ((event.get("advancement") or {}).get("training_transaction") or {}).get("result") != "success":
                 continue
-            record = _sphere_record_with_event_authority(event_records[event["event_id"]], event)
-            sphere_packet = normalize_sphere_automatic_components(record, acquisition_event=event)
-            sphere_id = event["subject"]["record_id"]
-            sphere_packets[sphere_id] = sphere_packet
-            spheres.append({
-                "sphere_id": sphere_id,
+            record = _aspect_record_with_event_authority(event_records[event["event_id"]], event)
+            aspect_packet = normalize_aspect_automatic_components(record, acquisition_event=event)
+            aspect_id = event["subject"]["record_id"]
+            aspect_packets[aspect_id] = aspect_packet
+            aspects.append({
+                "aspect_id": aspect_id,
                 "name": event["subject"]["display_name"],
                 "gained_at_cl": event["advancement"]["target_cl"],
                 "acquisition_type": acquisition_type,
                 "source_packet_ids": [packet_by_event[event["event_id"]]],
                 "allocation_id": f"allocation.{event['event_id']}",
-                "automatic_component_authority": deepcopy(sphere_packet),
-                "automatic_component_ids": deepcopy(sphere_packet["component_ids"]),
-                "automatic_base_abilities": deepcopy(sphere_packet["components"]),
+                "automatic_component_authority": deepcopy(aspect_packet),
+                "automatic_component_ids": deepcopy(aspect_packet["component_ids"]),
+                "automatic_base_abilities": deepcopy(aspect_packet["components"]),
             })
-    spheres.sort(key=lambda x: (x["gained_at_cl"], x["sphere_id"]))
-    automatic_sphere_component_receipts = [
+    aspects.sort(key=lambda x: (x["gained_at_cl"], x["aspect_id"]))
+    automatic_aspect_component_receipts = [
         {
             "schema_version": packet["schema_version"],
-            "parent_sphere_id": packet["parent_sphere_id"],
+            "parent_aspect_id": packet["parent_aspect_id"],
             "parent_record_hash": packet.get("parent_record_hash"),
             "package_hash": packet["package_hash"],
             "component_ids": deepcopy(packet["component_ids"]),
             "components": deepcopy(packet["components"]),
             "acquisition": deepcopy(packet.get("acquisition") or {}),
         }
-        for packet in sorted(sphere_packets.values(), key=lambda row: row["parent_sphere_id"])
+        for packet in sorted(aspect_packets.values(), key=lambda row: row["parent_aspect_id"])
     ]
-    automatic_sphere_components = []
+    automatic_aspect_components = []
     component_by_id: dict[str, dict[str, Any]] = {}
-    for receipt in automatic_sphere_component_receipts:
+    for receipt in automatic_aspect_component_receipts:
         for component in receipt["components"]:
             prior = component_by_id.get(component["component_id"])
             if prior is not None and prior["component_hash"] != component["component_hash"]:
                 raise FoundryError(
-                    "SPHERE_AUTOMATIC_COMPONENT_CONFLICT",
+                    "ASPECT_AUTOMATIC_COMPONENT_CONFLICT",
                     "The projection encountered conflicting bytes for one automatic Aspect component ID.",
                     details={"component_id": component["component_id"]},
                 )
             if prior is None:
                 component_by_id[component["component_id"]] = deepcopy(component)
-    automatic_sphere_components = [component_by_id[key] for key in sorted(component_by_id)]
-    sphere_names = {
-        sphere["sphere_id"]: sphere["name"]
-        for sphere in spheres
+    automatic_aspect_components = [component_by_id[key] for key in sorted(component_by_id)]
+    aspect_names = {
+        aspect["aspect_id"]: aspect["name"]
+        for aspect in aspects
     }
     talents = []
     for kind, acquisition_type in (
         ("background_talent_acquisition", "background_talent"),
-        ("ai_bootstrap_talent_acquisition", "new_sphere_bonus"),
-        ("new_sphere_bonus_talent_acquisition", "new_sphere_bonus"),
+        ("ai_bootstrap_talent_acquisition", "new_aspect_bonus"),
+        ("new_aspect_bonus_talent_acquisition", "new_aspect_bonus"),
         ("level_talent_acquisition", "free_level"),
         (CREATION_TRAINING_TALENT_KIND, "creation_training"),
     ):
@@ -4230,12 +4228,12 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             rid = event["subject"]["record_id"]
             record = event_records[event["event_id"]]
             stage2 = record["compatibility"]["factory"]["stage2_authority"]
-            sphere_id = stage2.get("sphere_id")
-            sphere_name = sphere_names.get(sphere_id, str(sphere_id or "Unbound"))
+            aspect_id = stage2.get("aspect_id")
+            aspect_name = aspect_names.get(aspect_id, str(aspect_id or "Unbound"))
             talents.append({
                 "talent_id": rid,
                 "name": event["subject"]["display_name"].title() if event["subject"]["display_name"].isupper() else event["subject"]["display_name"],
-                "sphere": sphere_name,
+                "aspect": aspect_name,
                 "gained_at_cl": event["advancement"]["target_cl"],
                 "acquisition_type": acquisition_type,
                 "mechanical_summary": _display(record)[0],
@@ -4352,7 +4350,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         talent_by_cl.setdefault(t["gained_at_cl"], []).append(t["talent_id"])
 
     trained_choices_by_cl: dict[int, list[dict[str, Any]]] = {}
-    for event in by_kind.get(CREATION_TRAINING_SPHERE_KIND, []) + by_kind.get(CREATION_TRAINING_TALENT_KIND, []):
+    for event in by_kind.get(CREATION_TRAINING_ASPECT_KIND, []) + by_kind.get(CREATION_TRAINING_TALENT_KIND, []):
         creation = ((event.get("advancement") or {}).get("calculation") or {}).get("outputs", {}).get("creation_training")
         if not isinstance(creation, dict):
             raise FoundryError(
@@ -4649,7 +4647,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 if field in outputs:
                     last_level_out[field] = deepcopy(outputs[field])
     primary_resource = last_level_out["resources_after"][primary_resource_id(last_level_out.get("resources_after") or {})]
-    key_ability = ((event_records[path_event["event_id"]].get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}).get("key_ability", "INT")
+    key_ability = path_keys.event_key(path_event)
     attack_bonus = final_mods[key_ability] + final_pb
     save_dc = 8 + final_mods[key_ability] + final_pb
     if generic_project:
@@ -4706,12 +4704,11 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     path_event_indexes = {}
     for index, event in enumerate(path_events):
         path_event_indexes[event["event_id"]] = index
-        record_stage2 = ((event_records[event["event_id"]].get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {})
         path_selection_rows.append({
             "path_id": event["subject"]["record_id"],
             "display_name": event["subject"]["display_name"],
             "effective_cl": target_cl,
-            "key_ability": record_stage2.get("key_ability") or (key_ability if event["event_id"] == path_event["event_id"] else None),
+            "key_ability": path_keys.event_key(event),
             "selected_skills": (
                 deepcopy(path_skills_by_path_id.get(event["subject"]["record_id"], []))
                 if generic_project
@@ -4768,11 +4765,11 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     ]
     display_locked_records = deepcopy(locked_records)
     for event in events:
-        if "sphere" not in str((event.get("advancement") or {}).get("kind") or ""):
+        if "aspect" not in str((event.get("advancement") or {}).get("kind") or ""):
             continue
         record_id = (event.get("subject") or {}).get("record_id")
         if record_id in display_locked_records:
-            display_locked_records[record_id] = _sphere_record_with_event_authority(
+            display_locked_records[record_id] = _aspect_record_with_event_authority(
                 display_locked_records[record_id], event
             )
     dynamic_display_contract = (
@@ -4874,7 +4871,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                     if not required_lock_values["character.choices.language"]
                     else [{"language_id": language["languages"][0]["language_id"], "display_name": language["languages"][0]["display_name"]}]
                 ),
-                "background_sphere": next((event["subject"]["display_name"] for event in by_kind.get("background_sphere_acquisition") or []), None),
+                "background_aspect": next((event["subject"]["display_name"] for event in by_kind.get("background_aspect_acquisition") or []), None),
                 "background_talent": next((event["subject"]["display_name"] for event in by_kind.get("background_talent_acquisition") or []), None),
                 "summary": _display(background_record)[0],
                 "source_packet_ids": [packet_by_event[background["event_id"]]],
@@ -4906,9 +4903,9 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             }
             for event in subpath_events
         ],
-        "spheres": spheres,
-        "automatic_sphere_component_receipts": automatic_sphere_component_receipts,
-        "automatic_sphere_components": automatic_sphere_components,
+        "aspects": aspects,
+        "automatic_aspect_component_receipts": automatic_aspect_component_receipts,
+        "automatic_aspect_components": automatic_aspect_components,
         "talents": talents,
         "insights": insights,
         "cultivation_insight_occurrences": deepcopy(insights),
@@ -5027,16 +5024,16 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 destinations.append("/ledger/method")
             elif kind == "foundation_acquisition":
                 destinations.append("/ledger/foundation")
-            semantic[f"event:{event['sequence']:03d}:{event['event_id']}"] = _non_sphere_event_provenance(event, record, contract, destinations)
+            semantic[f"event:{event['sequence']:03d}:{event['event_id']}"] = _non_aspect_event_provenance(event, record, contract, destinations)
             continue
         destinations = [f"/ledger/advancement/events/{event['sequence']}", f"/rules_selection_packets/packets/{event['sequence'] - 1}"]
         if kind == "starting_state": destinations += ["/ledger/core_stats/ability_generation"]
         elif kind == "background_acquisition": destinations += ["/ledger/background_origin/background", "/ledger/core_stats/ability_scores", "/ledger/core_stats/ability_modifiers"]
         elif kind == "origin_insight_acquisition": destinations += ["/ledger/background_origin/origin_insight"]
         elif kind == "path_acquisition": destinations += [f"/ledger/path_selections/{path_event_indexes.get(event['event_id'], 0)}"]
-        elif kind in {"background_sphere_acquisition", "ai_bootstrap_sphere_acquisition", CREATION_TRAINING_SPHERE_KIND}: destinations += ["/ledger/spheres"]
-        elif kind == "sphere_training_attempt": destinations += ["/ledger/spheres"]
-        elif kind in {"background_talent_acquisition", "ai_bootstrap_talent_acquisition", "new_sphere_bonus_talent_acquisition", "level_talent_acquisition", CREATION_TRAINING_TALENT_KIND}: destinations += ["/ledger/talents"]
+        elif kind in {"background_aspect_acquisition", "ai_bootstrap_aspect_acquisition", CREATION_TRAINING_ASPECT_KIND}: destinations += ["/ledger/aspects"]
+        elif kind == "aspect_training_attempt": destinations += ["/ledger/aspects"]
+        elif kind in {"background_talent_acquisition", "ai_bootstrap_talent_acquisition", "new_aspect_bonus_talent_acquisition", "level_talent_acquisition", CREATION_TRAINING_TALENT_KIND}: destinations += ["/ledger/talents"]
         if kind in CREATION_TRAINING_KINDS:
             destinations.append(f"/ledger/advancement/levels/{event['advancement']['target_cl'] - 1}/trained_choices")
         elif kind == "cultivation_insight_acquisition": destinations += ["/ledger/insights", "/ledger/cultivation_insight_occurrences"]

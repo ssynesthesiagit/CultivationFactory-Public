@@ -1,5 +1,4 @@
-// The hover card's plain-words line for a door (owner 2026-10-21: "Door — closed. Within 5 ft: open it as a free
-// object interaction or an Action"). The state a newcomer needs (closed/open, locked, stuck), what it costs to change,
+// The hover card's plain-words line for a door. The state a newcomer needs (closed/open, locked, stuck), what it costs to change,
 // and the door's AC/HP all read in one sentence; no internal ids or code names.
 export function doorDetail(object) {
   const locked = Boolean(object?.door_locked), jammed = Boolean(object?.door_jammed);

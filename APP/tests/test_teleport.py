@@ -1,5 +1,4 @@
-"""Teleports aimed at a square (owner 2026-09-28: "empty step and ive noticed this with others, that the only options are
-on tokens and when i click them nothing happens"). combat/factory_compiler.py _target_kind, combat/gate4_engine.py
+"""Teleports aimed at a square. combat/factory_compiler.py _target_kind, combat/gate4_engine.py
 _action_candidates, combat/typed_executor.py _teleport."""
 
 from pathlib import Path
@@ -15,7 +14,7 @@ ME = "actor:factory.stepper"
 
 
 def _engine():
-    sheet = {**SHEET, "spheres_and_talents": {"sphere_record_ids": ["tianxia.sphere.void"], "learned_talent_record_ids": ["TAL_VOID_EMPTY_STEP"]}}
+    sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.void"], "learned_talent_record_ids": ["TAL_VOID_EMPTY_STEP"]}}
     bundle = compile_character(sheet, actor_id=ME)
     engine = Gate4ControllerEngine(ROOT, match_seed="TELEPORT", typed_bundles=(bundle,),
                                    roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},

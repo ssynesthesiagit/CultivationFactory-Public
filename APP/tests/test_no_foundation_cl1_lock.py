@@ -14,7 +14,7 @@ from app.foundation_cl_gate import (
     refuse_early_foundation_locks,
 )
 
-# The published acquisition CL (non_sphere_authority.foundation_mechanics
+# The published acquisition CL (non_aspect_authority.foundation_mechanics
 # INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]); the integration test
 # pins the policy to this value.
 ACQUISITION_CL = 5

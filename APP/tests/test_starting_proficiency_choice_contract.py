@@ -21,8 +21,8 @@ from character_creation.starting_proficiency_authority import (
 
 
 APP_ROOT = Path(__file__).resolve().parents[1]
-AUTHORITY_ROOT = APP_ROOT / "non_sphere_authority" / "authority"
-BACKGROUND_SOURCE_NAME = "Tianxia_PHB_Backgrounds_v2_BOOK_CLEAN_ORIGIN_RECONCILED_v0_6.md"
+AUTHORITY_ROOT = APP_ROOT / "non_aspect_authority" / "authority"
+BACKGROUND_SOURCE_NAME = "13_backgrounds.md"
 
 
 def _public_authority() -> tuple[dict, dict, str, dict]:
@@ -38,14 +38,14 @@ def _public_authority() -> tuple[dict, dict, str, dict]:
         (AUTHORITY_ROOT / "Background_Core_Authority_v1.json").read_text(encoding="utf-8")
     )["backgrounds"]
     backgrounds = {row["background_id"]: row for row in background_rows}
-    source_path = AUTHORITY_ROOT / BACKGROUND_SOURCE_NAME
+    source_path = APP_ROOT / "authority/bible/01_cultivators_handbook/13_backgrounds.md"
     source_text = source_path.read_text(encoding="utf-8")
     return (
         path_profiles,
         backgrounds,
         source_text,
         {
-            "path": "09_RULES/Source_Text/" + BACKGROUND_SOURCE_NAME,
+            "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
             "source_hash": hashlib.sha256(source_text.encode("utf-8")).hexdigest(),
         },
     )
@@ -109,7 +109,6 @@ def _starting_preflight_case() -> tuple[dict, dict, dict]:
     }
     bounded = {
         "path_skill_choices_by_path_id": {PATH_ID: ["Arcana", "Medicine"]},
-        "background_language_choices_by_background_id": {BACKGROUND_ID: ["Classical"]},
         "origin_skill_choices_by_origin_id": {ORIGIN_ID: ["Deception"]},
     }
     return contract, selected, bounded
@@ -149,7 +148,7 @@ def _starting_preflight_run_plan(contract: dict, selected: dict, bounded: dict) 
             },
         },
         "acquisition_intent": {
-            "sphere_free_talent_pairs": [],
+            "aspect_free_talent_pairs": [],
             "ordinary_talent_ids": [],
         },
         "bounded_choices": deepcopy(bounded),
@@ -163,10 +162,10 @@ def _stub_preflight_provider_payload(monkeypatch):
     def fake_provider_payload(*args, **kwargs):
         calls.append((args, kwargs))
         return {
-            "sphere_route_modules": [],
+            "aspect_route_modules": [],
             "response_contract": {
                 "expected_acquisition_counts": {
-                    "sphere_free_talent_pairs": 0,
+                    "aspect_free_talent_pairs": 0,
                     "ordinary_talent_ids": 0,
                 },
                 "presented_legal_first_cycle_pairs": [],
@@ -192,7 +191,6 @@ def test_contract_and_provider_schema_are_exact_and_fixed_grants_are_not_respons
     assert required == [
         "path_skill_choices_by_path_id",
         "origin_skill_choices_by_origin_id",
-        "background_language_choices_by_background_id",
     ]
 
     path_schema = properties["path_skill_choices_by_path_id"]
@@ -208,12 +206,6 @@ def test_contract_and_provider_schema_are_exact_and_fixed_grants_are_not_respons
     assert origin_value_schema["minItems"] == origin_value_schema["maxItems"] == 1
     assert origin_value_schema["items"]["enum"] == ["Deception", "Insight"]
 
-    background_value_schema = properties["background_language_choices_by_background_id"]["properties"][BACKGROUND_ID]
-    assert background_value_schema["minItems"] == background_value_schema["maxItems"] == 1
-    assert background_value_schema["items"]["enum"] == [
-        "Classical", "Trade Pidgin", "gang cant", "military signs",
-        "ancestral liturgical language", "regional ritual language",
-    ]
     assert all("fixed_skill_names" not in value for value in properties.values())
 
     template = _provider_response_template(
@@ -258,7 +250,7 @@ def test_request_integration_seals_contract_and_hash_binds_it_without_provider(m
         "path_progression_choices": [],
         "envelope_sha256": "c" * 64,
     }
-    monkeypatch.setattr(creation_service, "NonSphereAuthorityService", lambda _db: Authority())
+    monkeypatch.setattr(creation_service, "NonAspectAuthorityService", lambda _db: Authority())
     monkeypatch.setattr(creation_service, "build_compiler_selection_authority", lambda *args, **kwargs: {})
     monkeypatch.setattr(creation_service, "build_delegated_choice_envelope", lambda *args, **kwargs: deepcopy(delegated))
     monkeypatch.setattr(creation_service, "_bind_path_feature_ability_change_rules", lambda *args, **kwargs: None)
@@ -283,6 +275,7 @@ def test_request_integration_seals_contract_and_hash_binds_it_without_provider(m
     bounded = request["bounded_choice_contract"]
     sealed = bounded["starting_proficiency_choice_contract"]
     assert sealed["schema"] == CONTRACT_SCHEMA
+    advertised = creation_service._starting_proficiency_schema_properties(sealed)[1]
     assert set(sealed["fields"]) == {
         "path_skill_choices_by_path_id",
         "origin_skill_choices_by_origin_id",
@@ -290,10 +283,10 @@ def test_request_integration_seals_contract_and_hash_binds_it_without_provider(m
     }
     assert {
         field: bounded["fields"][field]["contract_sha256"]
-        for field in sealed["fields"]
+        for field in advertised
     } == {
         field: sealed["contract_sha256"]
-        for field in sealed["fields"]
+        for field in advertised
     }
 
     original_hash = request["request_sha256"]
@@ -314,7 +307,7 @@ def test_request_integration_seals_contract_and_hash_binds_it_without_provider(m
     assert contract_ref == {
         "schema": CONTRACT_SCHEMA,
         "contract_sha256": sealed["contract_sha256"],
-        "advertised_fields": sorted(sealed["fields"]),
+        "advertised_fields": sorted(advertised),
     }
     assert any(
         "starting-proficiency map" in instruction
@@ -334,7 +327,7 @@ def test_complete_request_package_emits_closed_starting_maps():
             "contract_sha256": contract["contract_sha256"],
             "selection_map": field,
         }
-        for field in contract["fields"]
+        for field in creation_service._starting_proficiency_schema_properties(contract)[1]
     }
     request = {
         "schema": "TianxiaFoundry.CharacterCreationPlanRequest.v3",
@@ -536,7 +529,8 @@ def test_materialize_starting_proficiency_lock_is_exact_and_server_owned():
     }
     assert value["schema"] == receipt["schema"]
     assert value["contract"] == contract
-    assert value["response_maps"] == bounded
+    assert {key: maps for key, maps in value["response_maps"].items() if maps} == bounded
+    assert all(not maps for key, maps in value["response_maps"].items() if key not in bounded)
     assert value["selected_by_slot"] == selected
     assert value["validated"]["valid"] is True
     assert value["validated"]["contract_sha256"] == contract["contract_sha256"]

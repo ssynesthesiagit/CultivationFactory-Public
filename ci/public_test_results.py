@@ -73,11 +73,14 @@ def junit_seconds(path, selected, single=None):
     return {file: round(total, 3) for file, total in seconds.items()}
 
 
-def file_results(selected, tests, exit_code, seconds=None, narrowed=()):
-    """No attributed cases means NOT_RUN, even after a successful process exit.
+def file_results(selected, tests, exit_code, seconds=None, narrowed=(), collected=None):
+    """Per-file status from the shard's test rows and the collection records the guard logged.
 
-    Intentionally empty files cannot satisfy this gate; use an explicit skipped
-    testcase when a selected file has no runnable cases in this environment.
+    A selected file with no attributed cases is NOT_RUN, even after a successful process exit, unless
+    public_test_guard recorded its collection: a clean collection with 0 items is EMPTY (pytest collected
+    nothing from the file: a real result, not a lost one), and a failed collection is ERROR. A file with no
+    collection record was never reached, so it stays NOT_RUN.
+    collected: {file: {'outcome': 'passed'|'failed'|'skipped', 'count': items, 'error': text}}.
     seconds: {file: JUnit seconds}; a file without a JUnit report (not run, or its process was stopped) records
     None, unknown: never 0, which would make the slowest unfinished files look free to the shard packing.
     whole: the seconds are the file's cost, the only rows the per-file seconds are built from: it was asked whole (not
@@ -85,12 +88,22 @@ def file_results(selected, tests, exit_code, seconds=None, narrowed=()):
     FILESECS20261109 (Ino 2026-11-09): id-narrowed and errored runs priced 94 slow files 20x+ too cheap.
     """
     seconds = seconds or {}
+    collected = collected or {}
     rows = []
     for file in selected:
         statuses = {t['status'] for t in tests if t['file'] == file}
-        status = next((s for s in ('ERROR', 'FAIL', 'PASS', 'SKIP') if s in statuses),
-                      'NOT_RUN')
+        status = next((s for s in ('ERROR', 'FAIL', 'PASS', 'SKIP') if s in statuses), '')
+        record = collected.get(file) or {}
+        if not status:
+            if record.get('outcome') == 'failed':
+                status = 'ERROR'
+            elif record.get('outcome') == 'passed' and not record.get('count'):
+                status = 'EMPTY'
+            else:
+                status = 'NOT_RUN'
         error = next((t['error'] for t in tests if t['file'] == file and t['error']), '')
+        if not error and record.get('outcome') == 'failed':
+            error = record.get('error') or ''
         rows.append({'file': file, 'status': status, 'error': error,
                      'seconds': round(seconds[file], 3) if file in seconds else None,
                      'whole': file in seconds and file not in narrowed and status in ('PASS', 'FAIL', 'SKIP')})

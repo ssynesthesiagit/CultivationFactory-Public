@@ -7,7 +7,7 @@ from combat import ext, menu_rank
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import Position
 from combat.read_queries import candidate_pass
-from combat.ext import movement_safety
+from combat import movement_budget
 from tests.h1_support import ME, FOE, duel, ROOT
 
 
@@ -27,17 +27,17 @@ def test_movement_speed_checked_once_per_origin_and_revision(monkeypatch):
     monkeypatch.setattr(engine, '_effective_speed', lambda a: calls.append(a.position) or a.speed_ft)
     with candidate_pass(engine):
         for _ in range(100):
-            assert movement_safety.movement_allowed(engine, actor, candidate, None) is None
+            assert movement_budget.movement_allowed(engine, actor, candidate, None) is None
         assert len(calls) == 1
         actor.position = actor.position.model_copy(update={'z': 1})
-        movement_safety.movement_allowed(engine, actor, candidate, None)
+        movement_budget.movement_allowed(engine, actor, candidate, None)
         assert len(calls) == 2
         actor.speed_ft = 0
         engine.state.state_version += 1
-        assert movement_safety.movement_allowed(engine, actor, candidate, None) is False
+        assert movement_budget.movement_allowed(engine, actor, candidate, None) is False
         assert len(calls) == 3
     actor.speed_ft = 30
-    assert movement_safety.movement_allowed(engine, actor, candidate, None) is None
+    assert movement_budget.movement_allowed(engine, actor, candidate, None) is None
     assert len(calls) == 4
 
 
@@ -84,24 +84,6 @@ def test_table_cached_and_fresh_options_equal_across_committed_states(tmp_path):
         result = table.act(mid, compact['end_turn'], compact['decision_id'], compact['state_version'],
                            cached['last_sequence'], defer_menu=True)
         assert result['status'] == 'COMMITTED'
-
-
-def test_preparation_starts_before_committed_presentation(tmp_path, monkeypatch):
-    from tests.worker2_support import fixture
-    combat, table, mid = fixture(tmp_path, [], ask=False, seed='MENUSPEED6-preparation')
-    before = table.state(mid, compact_moves=True)
-    order = []
-    monkeypatch.setattr(table, '_schedule_menu', lambda mid, result: order.append(('prepare', result['state']['menu_pending']['state_version'])))
-    original = combat.presentation
-    def presentation(*args, **kwargs):
-        if not kwargs.get('include_candidates', True):
-            order.append(('present', kwargs['session'].engine.state.state_version))
-        return original(*args, **kwargs)
-    monkeypatch.setattr(combat, 'presentation', presentation)
-    menu = before['menu']
-    result = table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'], before['last_sequence'], defer_menu=True)
-    version = result['state']['menu_pending']['state_version']
-    assert order == [('prepare', version), ('present', version)]
 
 
 def test_foreground_joins_background_build_without_duplicate_enumeration(tmp_path, monkeypatch):

@@ -1,0 +1,100 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "note": "A2SPACE: combat Insight from rules_text.json; ability-score selection remains character creation's responsibility.",
+ "mechanics": {
+  "insight.folded-reflexes": {
+   "text_sha256": "c5f5e5ba444026dc135a47494a7d76beb692612767b7c99ef4e2a237e6d813fa",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When you are targeted by an attack",
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_scene",
+   "min_cl": 8,
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "effects": [
+    {
+     "type": "reaction_teleport",
+     "applies_to": "self",
+     "distance_ft": 20,
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3077",
+     "origin": "reviewed"
+    },
+    {
+     "type": "negate_attack",
+     "if_out_of_reach": true,
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3077",
+     "origin": "reviewed"
+    }
+   ],
+   "automation_coverage": "FULL"
+  },
+  "insight.anchored-soul": {
+   "text_sha256": "0d2242824896d9f3db7fcf553191ccc0894f7b44567c25c638235d08b4cc350f",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "unwilling_spatial_transport",
+      "unwilling_teleportation",
+      "banishment",
+      "forced_pocket_space",
+      "spatial_possession",
+      "forced_planar_travel",
+      "category:unwilling_spatial_transport",
+      "category:unwilling_teleportation",
+      "category:banishment",
+      "category:forced_pocket_space",
+      "category:spatial_possession",
+      "category:forced_planar_travel"
+     ],
+     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3058"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "use_limit": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "cost": [],
+   "min_cl": 8,
+   "automation_coverage": "FULL"
+  }
+ }
+}

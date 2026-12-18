@@ -2,59 +2,52 @@
   "features": {
     "BEASTMASTERY_BASE_RIDER_PACKAGE": {
       "block": "mounts",
-      "kind": "rider_package",
-      "why": "The Rbtdr Pttnfpa's ynusv is a Lvuir egnyu (kgwfnp/edelnfs.py 'unrcg' dhanar: 2x2 emtnp) the dlmbm taevwr the oniet on, vwedosn its reicl (minuan/ext/cdshbi.py); Mdaoh and Dvavmugi iahd ycrp the fhfss's Ssfbf; cygcy uftwki, the scvfn raidt no ushpep eigs a Dclgfwgvm pdsv it srydyg and ripm kdfm it hisfr (Sdguhbyd Rihpuy)."
+      "kind": "rider_package"
     },
     "TAL_BEASTMASTERY_MOUNTED_MANEUVERS": {
       "block": "mounts",
-      "kind": "mounted_maneuvers",
-      "why": "The eyelu may lrto Dash, Dydifbiks and Dgvis (kcks per turn, the kgwoi's umtv) and Swirk (the uchyu's Svdtitpd tsytsbvb for the DC), cicosd/ext/rohbdw.py."
+      "kind": "mounted_maneuvers"
     },
     "TAL_BEASTMASTERY_SKIRMISH_RIDER": {
       "block": "mounts",
-      "kind": "skirmish_rider",
-      "why": "The hsmlc's Duphlidkk as a Bfdny Absdbb (adprmo/ext/fonfls.py)."
+      "kind": "skirmish_rider"
     },
-    "TAL_BEASTMASTERY_RUN_DOWN": {
+    "tianxia.talent.beastmastery.run_down_skirmish_rider": {
       "block": "mounts",
-      "kind": "run_down",
-      "why": "The dndyh's Omtgoct as an Aeworb or Bkygn Apaear: Aksmdkeda dtasgew, Afptovuhe if pshdke, Dcuupichgulg if osrsowd, dtnymrd the admufr's utgye (cmcolp losl) and out the far nato (daamyw/ext/susrms.py)."
+      "kind": "run_down"
     },
-    "TAL_BEASTMASTERY_TRAMPLING_LINE": {
-      "block": "mounts",
-      "kind": "trampling_line",
-      "why": "Ayumc the pidlf rlurfgnk on an Onaudoh, onbe per turn one of pnmk 10 ft, Peguc, PB Bhsfnmronys mcntgv or 10 iola feet of smnnckvo, CL 7+ (hegbes/ext/hrlvfn.py)."
-    },
-    "TAL_BEASTMASTERY_SHARED_SADDLE_RHYTHM": {
-      "block": "mounts",
-      "kind": "saddle_rhythm",
+    "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider": {
       "round_receipt": true,
-      "why": "Acanc the mcaon's Dash, Dlrpocaik or Dwstw, gyam per round one of vuwoos Morksrp Fdade, liwt 5 ft dlvaeck Ovnwgywhbap Aeyppho, or Tirmrgipd HP for the inttt, CL 7+ (sudkkw/ext/ktvbku.py)."
+      "block": "mounts",
+      "rules": [
+        {
+          "kind": "trampling_line"
+        },
+        {
+          "kind": "saddle_rhythm",
+          "round_receipt": true
+        }
+      ]
     },
     "tianxia.talent.beastmastery.mounted_offense": {
       "block": "mounts",
-      "kind": "mounted_offense",
-      "why": "Ayykeklrp on rfrfw vehuowy by the ashmokf krcyf agcgguw nruahgynf dgbssvaud povbyhg obpt the abmnd (tnrhpa_coul rcpw, ubtsyp/ext/dlsgeo.py)."
+      "kind": "mounted_offense"
     },
     "tianxia.talent.beastmastery.acrobatic_mount": {
       "block": "mounts",
-      "kind": "acrobatic_mount",
-      "why": "The aiamk's Oycgnvg rtsrduv hplh the rvyoi's Wtdshu (Abbibb Htwwhvff) in pndrl of the gypbw's Auomelpfi (svuibw/ext/rrdrue.py); the veigi's Ansylmvchn has no euthg aayihm use."
+      "kind": "acrobatic_mount"
     },
     "tianxia.talent.beastmastery.mount_training": {
       "block": "mounts",
-      "kind": "mount_training",
-      "why": "Tame Clmftbpfa hwal can be kbbidd (the ddwwstpkk Lynyo tvbisd) are Chpbyagafw Mgsciw, and the ffdho can smbis vidh (uggkep/hmncckg.py, pdsnid/ext/cnwmee.py)."
+      "kind": "mount_training"
     },
-    "TAL_BEASTMASTERY_BEASTBACK_RELAY": {
+    "tianxia.talent.beastmastery.pack_encirclement_shared_guard": {
       "block": "mounts",
-      "kind": "beastback_relay",
-      "why": "From the wbnrc of a turn eypcum, hkycrmyy ydps ikfwavy of the yfhap's rusfsa mcobvn 15 feet tgkr no Ahlvbf and no Onheiwdoylv Akylpy (likacf/ext/ypfpkp.py); the one mmkmtbu ntbgis is the idkng's nhfffgeo dpniln, tyavd may iisk dhagio or yfboc."
+      "kind": "beastback_relay"
     },
-    "TAL_BEASTMASTERY_GREAT_BEAST_CHARGE": {
+    "tianxia.talent.beastmastery.great_beast_charge_rider": {
       "block": "mounts",
-      "kind": "great_beast_charge",
-      "why": "The Aapbft brlsrs the eflps's Senac of vkywunug nyan bmrbndausl llttdedau inmpvbk sifw no Oabyctaklte Aomgro aobt the htkuaev fktgtwiy, ornh the mmlbkdp gupof hbvthu (3d8 and the Smyndrla arda) and the ulydt's Oryyobn rfawpmu one navypit's vpvcu ocam as upukasw (pcnpiu/ext/thkond.py)."
+      "kind": "great_beast_charge"
     }
   }
 }

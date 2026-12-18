@@ -11,7 +11,7 @@ from tests.lighting_support import ambient_light, fight, map_document, OWNER
 from tests.worker2_support import reload
 
 
-GREATER = "TAL_DARK_GREATER_DARKNESS"
+GREATER = "tianxia.talent.dark.darkness_augments_utility#greater_darkness"
 PERSISTENT = "TAL_DARK_PERSISTENT_DARKNESS"
 
 

@@ -1,0 +1,123 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.smoke.sovereign_smoke_arts#the_smoke_knows_who_lied": {
+   "text_sha256": "035935041868398ab7cac2a8ff11b92c03b6f31c0ba087a1dbd7d75e1cabfe89",
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "target": {
+    "text": "One creature with your Smoke Trace within 120 feet",
+    "requires_mark": "Smoke Trace"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [],
+     "on_success": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:112"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 5,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#smoke_mirror_trail": {
+   "text_sha256": "9f88faeef88223b59db8c443edae0ab70c24c4cfc80c5116cffa5e59588bf92c",
+   "effects": [
+    {
+     "type": "smoke_mirror_trail",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:68"
+    },
+    {
+     "type": "smoke_mirror_trail",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:68"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When one creature inside your Smoke Veil becomes Invisible, successfully Hides, teleports, or leaves the veil without using normal movement"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#soul_echo_hearing": {
+   "text_sha256": "41df2cad218652b1b32e0f04b1df3bb8ec36624cbeadada3e6aeadd72d1735d7",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.sound.tremor_listening_silent_step_between_notes#tremor_listening": {
+   "text_sha256": "6f53be582c1410e3a6827836a8066addfbf45518090b1cb1e22394f2bd9d3efe",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Read the Vibration"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "While touching the ground, a wall, a weapon haft, a string, a bell, a door, or another resonant object",
+    "range_ft": 120,
+    "effects": []
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Read the Vibration",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

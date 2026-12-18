@@ -66,7 +66,6 @@ def compile_once_stage1_first(
             logs_dir=data / "logs",
             backups_dir=data / "backups",
             security_dir=data / "security",
-            factory_zip=source_settings.factory_zip,
             fixture_path=source_settings.fixture_path,
         )
         phase_started = _service.time.perf_counter()

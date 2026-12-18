@@ -1,7 +1,7 @@
 """Pure harm contract for recipient policy, Forge delivery, reactions and area risk.
 
 True means harmful, False means beneficial/nonharmful, None means unclassified.
-Plug-ins declare their leaf semantics with ext.effect(..., harmful=True/False).
+Engine effect kinds declare their leaf semantics in combat/effect_kinds.py (HARMFUL).
 Unknown leaves retain the caller's conservative fallback; classification never
 chooses recipients. Containers use the same child traversal, including zones.
 """
@@ -40,7 +40,8 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
     supply is bounded by what the rules fix about it (PB/CL nonnegative, unbounded above)
     or left open when its sign is the creature's own, so a penalty an offset can push across
     zero stays harmful and a benefit whose sign no input can cross does not. Attack modifiers
-    are hostile when positive, AC/save/speed modifiers when negative. Native
+    on another creature are hostile when positive; on your own or an ally's roll they are
+    hostile when negative, like AC/save/speed modifiers. Native
     speed halving and set rows are hostile. ignore_self excludes activation
     costs at any depth for area membership.
     """
@@ -48,8 +49,8 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
     if ((ignore_self and row.get('applies_to') == 'self') or row.get('stance') == 'helpful' or
             (kind == 'mark' and row.get('once_per_creature'))):
         return False
-    from . import ext
-    declared = ext.effect_harm(kind)
+    from .effect_kinds import HARMFUL
+    declared = HARMFUL.get(kind)
     nested = list(children(row))
     if row.get('harmful') is not None:
         own = bool(row['harmful'])
@@ -101,7 +102,15 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
             # unknown formula) was not supplied and the rules fix no sign for it, so only the
             # conservative reading is available. An attack_modifier harms when it can *rise* above
             # zero; AC/save/speed harm when it can *fall* below it.
-            own = (high is None or high > 0) if kind == 'attack_modifier' else (low is None or low < 0)
+            # An attack_modifier on your own or an ally's roll is a boon to its
+            # recipients: positive helps them, so only a negative magnitude harms
+            # (mirror of save_modifier). Unscoped/targeted positives stay hostile.
+            if kind == 'attack_modifier' and row.get('applies_to') in ('self', 'ally', 'allies'):
+                own = low is None or low < 0
+            elif kind == 'attack_modifier':
+                own = high is None or high > 0
+            else:
+                own = low is None or low < 0
     elif kind == 'next_damage_taken_bonus':
         own = True
     elif kind in {'healing', 'temp_hp', 'gain_resource', 'remove_condition',

@@ -1,0 +1,28 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.electric-fist-adept": {
+   "text_sha256": "d6474a99ebc6b9ccff5371b8ebe62714c30d28e93d723c8b7abe4564e7304ec9",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "automation_coverage": "FULL",
+   "cost": [],
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   }
+  }
+ }
+}

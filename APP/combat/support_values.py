@@ -2,8 +2,8 @@
 
 Native HP grants, typed reaction reductions and Water Shield use this public
 interface. Producers supply the actual provider, beneficiary and method, before
-their ordinary caps. Policy remains in plug-ins; absent providers return the
-original signed value. A settled value is transactional, never a preview fact.
+their ordinary caps. No engine support provider remains (STRIPALL), so every
+value keeps its original signed amount.
 """
 from dataclasses import dataclass
 from functools import lru_cache
@@ -30,22 +30,6 @@ class SupportRollSource:
     actor_id: str
     source_id: str
     purpose: str
-
-
-def roll_sources(engine, subject, context):
-    """Read scoped grants without consuming, prompting or inventing purpose."""
-    from . import ext
-    sources = []
-    for reply in ext.run_strict('support_roll_sources', engine, subject, context):
-        if not isinstance(reply, (list, tuple)) or any(
-                not isinstance(row, SupportRollSource) or not row.actor_id
-                or not row.source_id or row.purpose not in {
-                    'concentration', 'rhythm', 'backlash', 'drain', 'fear',
-                    'curse_pressure', 'spiritual_exhaustion', 'stabilization'}
-                for row in reply):
-            raise ValueError('Support roll sources require native provider, method and purpose')
-        sources.extend(reply)
-    return list(dict.fromkeys(sources))
 
 
 @lru_cache(maxsize=1)
@@ -87,64 +71,21 @@ def source_snapshot(method):
     row = method_catalog().get(method)
     if row is None:
         return None
-    return {key: row.get(key) for key in ('name', 'sphere_id', 'foundation_id', 'source')}
+    return {key: row.get(key) for key in ('name', 'aspect_id', 'foundation_id', 'source')}
 
 
 def resolve_save_bonus(engine, actor, beneficiary, source_id, purpose, value=0):
     """Select one source-owned contribution to the actual recipient save."""
-    selected = value + offered_bonus(engine, actor, beneficiary, source_id, purpose, value, consume=True)
-    settled(engine, actor, beneficiary, source_id, purpose, value, selected, selected)
-    return selected
-
-
-def offered_bonus(engine, actor, beneficiary, source_id, kind, value, *, consume, value_id=''):
-    """Strict scalar additions. A signed base is never clamped before selection."""
-    from . import ext
     if type(value) is not int:
         raise ValueError('Support values must be integers')
-    proposal = SupportValue(actor.entity_id, beneficiary.entity_id, str(source_id), kind, value, str(value_id))
-    replies = ext.run_checkpoint('support_value_bonus', engine, proposal, consume=consume)
-    if any(type(reply) is not int or reply < 0 for reply in replies):
-        raise ext.CheckpointError('Support value bonuses must be nonnegative integers')
-    return sum(replies)
-
-
-def settled(engine, actor, beneficiary, source_id, kind, original, selected, result, *, value_id=''):
-    """Publish final native consumption after ordinary caps, within its transaction."""
-    if any(type(value) is not int for value in (original, selected, result)):
-        raise ValueError('Support value results must be integers')
-    from . import ext
-    proposal = SupportValue(actor.entity_id, beneficiary.entity_id, str(source_id), kind, original, str(value_id))
-    ext.run_strict('support_value_resolved', engine, proposal, selected, result)
+    return value
 
 
 def resolve_reduction(engine, actor, beneficiary, source_id, value, pending, *, value_id=''):
     """Resolve one rolled/flat reduction and its actual capped damage prevention."""
-    selected = value + offered_bonus(engine, actor, beneficiary, source_id,
-                                     'damage_reduction', value, consume=True, value_id=value_id)
-    result = min(pending, max(0, selected))
-    settled(engine, actor, beneficiary, source_id, 'damage_reduction', value, selected, result, value_id=value_id)
-    return max(0, selected)
-
-
-def reduction_terms(engine, actor, beneficiary, source_id, portions):
-    """Pure opt-in folding of one reduction's signed printed arithmetic.
-
-    The generic reaction producer supplies already drawn terms. A provider
-    can request signed arithmetic before the final floor without changing
-    unowned reactions. Equal damage-type filters identify one native scalar.
-    """
-    from . import ext
-    replies = ext.run_strict('support_value_sign', engine,
-        SupportValue(actor.entity_id, beneficiary.entity_id, source_id, 'damage_reduction', 0))
-    if any(type(reply) is not bool for reply in replies):
-        raise ValueError('Support value sign policy must be boolean')
-    if not any(replies):
-        return None
-    groups = {}
-    for value, types in portions:
-        groups[types] = groups.get(types, 0) + value
-    return [(value, types) for types, value in groups.items()]
+    if type(value) is not int:
+        raise ValueError('Support values must be integers')
+    return max(0, value)
 
 
 def committed_reduction(engine, actor, beneficiary, source_id, pending, reduced, portions, damage_type):
@@ -190,24 +131,13 @@ def condition_purpose(condition):
 
 
 def condition_purpose_from(engine, actor, beneficiary, source_id, condition):
-    """Resolve represented or table-attested consequence of one selected harm.
+    """Resolve the represented consequence of one selected harm.
 
-    The native end_effect check is the production caller. Optional subscribers
-    can ask for an unknown scene fact through the normal controller; returning
-    None preserves unknown facts. The represented condition and accepted source
-    are passed intact, rather than assigning a category by ability name.
+    The native end_effect check is the production caller. No engine provider
+    asks the table for an unknown scene fact (STRIPALL), so an unrepresented
+    consequence stays unknown (None).
     """
-    known = condition_purpose(condition)
-    if known is not None:
-        return known
-    from . import ext
-    answers = ext.run_checkpoint('support_condition_purpose', engine, actor,
-                                 beneficiary, source_id, condition)
-    kinds = {'concentration', 'rhythm', 'backlash', 'drain', 'fear',
-             'curse_pressure', 'spiritual_exhaustion', 'stabilization'}
-    if len(answers) > 1 or any(answer not in kinds for answer in answers):
-        raise ext.CheckpointError('One support condition provider may name an actual consequence')
-    return answers[0] if answers else None
+    return condition_purpose(condition)
 
 
 def healing_offer(engine, beneficiary, source_id, actor_id, value):
@@ -222,4 +152,4 @@ def healing_offer(engine, beneficiary, source_id, actor_id, value):
     if (actor is None or beneficiary.current_hp >= beneficiary.maximum_hp
             or healing_denied(beneficiary)):
         return value
-    return value + offered_bonus(engine, actor, beneficiary, source_id, 'healing', value, consume=True)
+    return value

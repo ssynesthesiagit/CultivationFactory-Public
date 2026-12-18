@@ -1,0 +1,114 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.warleader.layered_orders_tactical_mastery#command_the_gap": {
+   "text_sha256": "30c63620bc0fdf40e5e83963252896b1aa9c721aa9a7c8fca193a05bee263abc",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "warleader_second_pass",
+     "feature": "tianxia.talent.warleader.layered_orders_tactical_mastery#command_the_gap"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "insight.standard-bearer-adept": {
+   "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "automation_coverage": "FULL",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   }
+  },
+  "insight.voice-that-carries": {
+   "text_sha256": "8c75f0dde79715b3473521235a981270ce2cd8e237785b4b64b113fcf377bb21",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [
+    {
+     "type": "warleader_second_pass",
+     "feature": "insight.voice-that-carries"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   }
+  },
+  "insight.iron-captain": {
+   "text_sha256": "23fe5517f2371072325669546535004e6ae3fc6b67ddb92e0c8444b349c75e94",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "automation_coverage": "FULL",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   }
+  }
+ }
+}

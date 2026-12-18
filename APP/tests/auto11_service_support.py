@@ -11,7 +11,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from combat.ext import scoundrel_riders
+from combat import needle
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
@@ -21,7 +21,7 @@ THIEF = FACTORY_ACTOR_PREFIX + "auto11-thief"
 VICTIM = FACTORY_ACTOR_PREFIX + "auto11-victim"
 ALLY = FACTORY_ACTOR_PREFIX + "auto11-ally"
 RIVAL = FACTORY_ACTOR_PREFIX + "auto11-rival"
-FOCUS = scoundrel_riders.FOCUS
+FOCUS = needle.FOCUS
 SWORD = {"items": [{"item_id": "tianxia.mortal.weapon.qiang", "name": "Qiang (Spear)", "quantity": 1}]}
 PACK = {"items": [{"item_id": "tianxia.mortal.gear.explorer_s_pack", "name": "Explorer's Pack", "quantity": 1}]}
 ARMOR = {"items": [{"item_id": "tianxia.mortal.armor.lacquered_lamellar", "name": "Lacquered Lamellar", "quantity": 1}]}
@@ -31,7 +31,7 @@ ARMORED = {"items": [*SWORD["items"], *ARMOR["items"]]}
 
 
 def _doc(talents, *, kit, name, ac=14):
-    doc = sheet(talents, cl=12, dc=16, key="DEX")
+    doc = sheet(talents, cl=12, dc=16, key="INT")
     doc["identity"]["display_name"] = name
     doc["equipment"] = [{"starting_kit": kit}]
     doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 60

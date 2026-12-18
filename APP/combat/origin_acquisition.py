@@ -29,7 +29,7 @@ def source_records():
 
 @lru_cache(maxsize=1)
 def background_options():
-    authority = json.loads((APP / "non_sphere_authority/authority/Background_Core_Authority_v1.json").read_text())
+    authority = json.loads((APP / "non_aspect_authority/authority/Background_Core_Authority_v1.json").read_text())
     return {row["background_id"]: frozenset(map(origin_id, row["origin_insight"]["suggested_options"]))
             for row in authority["backgrounds"]}
 

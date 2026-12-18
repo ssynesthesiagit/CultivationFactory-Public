@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from .canonical import canonical_bytes, canonical_sha256, sha256_file
+from .canonical import canonical_bytes, canonical_sha256, sha256_bytes, sha256_file
 from .diagnostics import RecoveryDisposition, error
 from .gate2_engine import Gate2Engine
 from .gate2_runtime_models import ActionIntent, CombatEvent, MatchState, RollRecord
@@ -322,15 +322,32 @@ def _typed_record_payload(record: dict[str, Any], model_type: type) -> dict[str,
     return {name: record[name] for name in model_type.model_fields}
 
 
-def _fsync_directory(path: Path) -> None:
+def _truncate_trailing_record(path: Path, **match: Any) -> bool:
+    """Drop the file's last line when it matches every ``match`` field.
+
+    Only never-accepted transactions use this: their PREPARE was flushed
+    but never fsynced or accepted, so removing it restores the pre-attempt
+    journal. The file is untouched (returns False) when the tail is anything
+    else, so a caller can fall back to closing the transaction normally.
+    """
     try:
-        fd = os.open(path, os.O_RDONLY)
-    except OSError:
-        return
+        raw = path.read_bytes()
+    except FileNotFoundError:
+        return False
+    if not raw.endswith(b"\n"):
+        return False
+    cut = raw.rfind(b"\n", 0, len(raw) - 1)
     try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+        record = json.loads(raw[cut + 1:-1])
+    except Exception:
+        return False
+    if not isinstance(record, dict) or any(record.get(key) != value for key, value in match.items()):
+        return False
+    with path.open("r+b") as handle:
+        handle.truncate(cut + 1)
+        handle.flush()
+        os.fsync(handle.fileno())
+    return True
 
 
 def atomic_write_bytes(
@@ -348,8 +365,11 @@ def atomic_write_bytes(
         os.fsync(handle.fileno())
     if failure_injector is not None and failure_stage is not None:
         failure_injector(failure_stage, {"path": str(path), "temporary_path": str(temp)})
+    # One fsync (the file content above) is the durability boundary: the
+    # directory entry after replace is not fsynced, because every file written
+    # here is either rebuildable from the fsynced journal COMMIT or, at match
+    # creation, not yet a committed transaction.
     os.replace(temp, path)
-    _fsync_directory(path.parent)
 
 
 def immutable_write(path: Path, payload: bytes) -> None:
@@ -367,18 +387,16 @@ def immutable_write(path: Path, payload: bytes) -> None:
 
 
 class LocalMatchWriterLock:
-    def __init__(self, path: Path, match_id: str, *, create_parent: bool = True):
+    def __init__(self, path: Path, match_id: str, *, diagnostic_dir: Path | None = None):
         self.path = path
         self.match_id = match_id
-        self.create_parent = create_parent
+        self.diagnostic_dir = diagnostic_dir
         self._handle = None
         self.stale_metadata: dict[str, Any] | None = None
 
     def __enter__(self):
-        # Existing-match callers can let open() detect deletion atomically,
-        # without making a new match directory just to report that it is gone.
-        if self.create_parent:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
+        # Nothing here makes a folder. A missing parent (a deleted fight) raises
+        # FileNotFoundError from open(), so a lock can never re-create a match.
         self._handle = self.path.open("a+b")
         try:
             if os.name == "nt":  # pragma: no cover - native Windows not available here
@@ -420,16 +438,18 @@ class LocalMatchWriterLock:
                     "recommended_action": "No action is required; the operating-system lock was free and stale metadata was replaced.",
                     "details": {"stale_metadata": self.stale_metadata},
                 }
-                diagnostic_path = self.path.parent / "Diagnostics" / "StaleWriterLockRecovered.json"
-                atomic_write_bytes(diagnostic_path, canonical_bytes(diagnostic) + b"\n")
+                if self.diagnostic_dir is not None and self.diagnostic_dir.parent.is_dir():
+                    diagnostic_path = self.diagnostic_dir / "StaleWriterLockRecovered.json"
+                    atomic_write_bytes(diagnostic_path, canonical_bytes(diagnostic) + b"\n")
             self._handle.seek(0)
             self._handle.truncate()
             self._handle.write(
                 canonical_bytes({"match_id": self.match_id, "pid": os.getpid(), "opened_at": _utc_display()})
                 + b"\n"
             )
+            # No fsync: this metadata only diagnoses a stale lock file; the OS
+            # flock above is the exclusion authority.
             self._handle.flush()
-            os.fsync(self._handle.fileno())
         except BaseException:
             # __exit__ is not called when __enter__ fails. Drop the acquired OS
             # lock even if the caller retains this context or its traceback.
@@ -450,7 +470,6 @@ class LocalMatchWriterLock:
             self._handle.seek(0)
             self._handle.truncate()
             self._handle.flush()
-            os.fsync(self._handle.fileno())
             if os.name == "nt":  # pragma: no cover
                 import msvcrt
 
@@ -467,11 +486,11 @@ class LocalMatchWriterLock:
 
 class Gate3MatchStore:
     def __init__(self, userdata_root: Path, match_id: str):
-        self.userdata_root = Path(userdata_root).resolve()
-        self.matches_root = (self.userdata_root / "Combat" / "Matches").resolve()
-        self.match_id = validate_match_id(match_id)
-        self.match_dir, self.storage_layout = resolve_match_directory(self.matches_root, self.match_id)
-        if self.match_dir.parent.resolve() != self.matches_root:
+        userdata_root = Path(userdata_root).resolve()
+        matches_root = (userdata_root / "Combat" / "Matches").resolve()
+        match_id = validate_match_id(match_id)
+        match_dir, storage_layout = resolve_match_directory(matches_root, match_id)
+        if match_dir.parent.resolve() != matches_root:
             raise _gate3_error(
                 "MATCH_STORAGE_PATH_REJECTED",
                 "The resolved match path escaped the configured UserData match root.",
@@ -480,7 +499,41 @@ class Gate3MatchStore:
                 match_id=match_id,
                 recommended_action="Use a valid confined logical match ID.",
             )
-        self.lock_path = self.match_dir / ".writer.lock"
+        self._set_paths(userdata_root, matches_root, match_dir, match_id, storage_layout)
+
+    @classmethod
+    def from_match_dir(cls, match_dir: Path, match_id: str) -> Gate3MatchStore:
+        """A store view for a caller that already resolved the fight folder.
+
+        The table and its seat runner hold the folder, not the combat
+        service's UserData root, so they take the same writer lock without
+        reaching through the combat service. The lock file sits beside the
+        Matches collection (the folder's parent), exactly as the
+        UserData-root constructor puts it, so both views reserve one inode.
+        This view never resolves or makes a folder: a missing match folder
+        still raises FileNotFoundError from ``writer_lock``.
+        """
+        match_dir = Path(match_dir)
+        store = cls.__new__(cls)
+        store._set_paths(
+            match_dir.parent.parent.parent,
+            match_dir.parent,
+            match_dir,
+            validate_match_id(match_id),
+            "ENCODED",
+        )
+        return store
+
+    def _set_paths(self, userdata_root: Path, matches_root: Path, match_dir: Path,
+                   match_id: str, storage_layout: str) -> None:
+        self.userdata_root = Path(userdata_root)
+        self.matches_root = Path(matches_root)
+        self.match_id = match_id
+        self.match_dir = Path(match_dir)
+        self.storage_layout = storage_layout
+        # Keep the lock inode outside the fight and out of saved-fight listings.
+        lock_root = self.matches_root.with_name(f"{self.matches_root.name}.writer-locks")
+        self.lock_path = lock_root / f"{encode_match_directory_name(self.match_id)}.lock"
         self.match_lock_path = self.match_dir / "MatchLock.json"
         self.genesis_path = self.match_dir / "GenesisState.json"
         self.journal_path = self.match_dir / "Journal.ndjson"
@@ -500,8 +553,38 @@ class Gate3MatchStore:
         if not self.journal_path.exists():
             self.journal_path.touch(exist_ok=False)
 
-    def writer_lock(self) -> LocalMatchWriterLock:
-        return LocalMatchWriterLock(self.lock_path, self.match_id)
+    def layout_complete(self) -> bool:
+        """True when ensure_layout would create nothing (read-only check)."""
+        return (self.journal_path.exists()
+                and all(path.is_dir() for path in (self.snapshots_dir, self.diagnostics_dir, self.exports_dir)))
+
+    @contextmanager
+    def writer_lock(self, *, create: bool = False):
+        """Reserve this fight for one writer; the lock inode lives outside the match.
+
+        Keeping the lock beside the match collection keeps the same inode reserved
+        across a deletion, so a fight cannot be removed while a writer owns it, and
+        the lock file never shows up in a saved-fight listing. Callers default to an
+        existing fight, where a missing match directory raises FileNotFoundError
+        before anything is written; create=True reserves a fight about to be created.
+        """
+        self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with LocalMatchWriterLock(self.lock_path, self.match_id, diagnostic_dir=self.diagnostics_dir):
+            if not create and not self.match_dir.is_dir():
+                raise FileNotFoundError(self.match_dir)
+            yield
+
+    def writer_lock_owned_or_stale(self) -> bool:
+        """True when the writer lock file carries owner metadata (read-only check).
+
+        A clean release empties the file, so bytes mean either a writer holds the
+        lock now or one stopped without releasing it. Either way a load must take
+        the lock: to wait for the writer, or to diagnose and replace the stale owner.
+        """
+        try:
+            return self.lock_path.stat().st_size > 0
+        except FileNotFoundError:
+            return False
 
     def write_diagnostic(self, document: dict[str, Any], name: str | None = None) -> Path:
         self.diagnostics_dir.mkdir(parents=True, exist_ok=True)
@@ -512,14 +595,15 @@ class Gate3MatchStore:
         atomic_write_bytes(path, canonical_bytes(document) + b"\n")
         return path
 
-    def append_record(self, document: dict[str, Any]) -> dict[str, Any]:
+    def append_record(self, document: dict[str, Any], *, sync: bool = True) -> dict[str, Any]:
         self.journal_path.parent.mkdir(parents=True, exist_ok=True)
         completed = dict(document)
         completed["record_sha256"] = _record_hash(completed)
         with self.journal_path.open("ab") as handle:
             handle.write(canonical_bytes(completed) + b"\n")
             handle.flush()
-            os.fsync(handle.fileno())
+            if sync:
+                os.fsync(handle.fileno())
         return completed
 
     def read_journal(self) -> tuple[list[dict[str, Any]], bytes]:
@@ -706,11 +790,13 @@ class Gate3MatchStore:
             snapshot_sha256=ZERO_HASH,
         ).model_dump(mode="json", by_alias=True)
         base["snapshot_sha256"] = _snapshot_hash(base)
-        snapshot = Gate3Snapshot.model_validate(base)
+        # Dumped once: re-validating this just-built dict could only fail on our
+        # own bug. valid_snapshots re-validates the file on load against the
+        # journal boundary, which guards a partial or stale snapshot write.
         path = self.snapshots_dir / f"Snapshot_{journal_record_sequence:08d}.json"
         atomic_write_bytes(
             path,
-            canonical_bytes(snapshot.model_dump(mode="json", by_alias=True)) + b"\n",
+            canonical_bytes(base) + b"\n",
             failure_injector=failure_injector,
             failure_stage="during_snapshot_temporary_write",
         )
@@ -807,6 +893,7 @@ class _Gate3LoadPlan:
         journal_appends: list[dict[str, Any]],
         rebuild_manifest: bool,
         controller_appends: list[dict[str, Any]],
+        create_layout: bool,
     ):
         self.lock = lock
         self.engine = engine
@@ -818,9 +905,19 @@ class _Gate3LoadPlan:
         self.journal_appends = journal_appends
         self.rebuild_manifest = rebuild_manifest
         self.controller_appends = controller_appends
+        self.create_layout = create_layout
+
+    @property
+    def writes(self) -> bool:
+        """True when ``_apply_load_plan`` has anything to write."""
+        return bool(self.create_layout or self.truncate_trailing or self.journal_appends or self.rebuild_manifest
+                    or self.controller_appends or self.diagnostics)
 
 
 class Gate3Persistence:
+    # The persistence layer that owns a match selects its engine for both genesis and resume.
+    engine_type = Gate2Engine
+
     def __init__(self, source_root: Path, userdata_root: Path):
         self.source_root = Path(source_root).resolve()
         self.userdata_root = Path(userdata_root).resolve()
@@ -884,15 +981,16 @@ class Gate3Persistence:
                 raise ValueError("C3D_SOURCE_PACKAGE_REQUIRED")
             if sha256_file(Path(source_package)) != authority.package_sha256:
                 raise ValueError("C3D_SOURCE_PACKAGE_IDENTITY_CHANGED")
-        engine = Gate2Engine(
+        engine = self.engine_type(
             self.source_root, match_seed=match_seed, maximum_rounds=maximum_rounds,
             genesis_setup=genesis_setup, roster_setup=roster_setup,
             runtime_authority=authority.model_dump(mode="json", by_alias=True) if authority else None,
             typed_bundles=tuple(typed_bundles), battlefield=battlefield,
         )
         store = Gate3MatchStore(self.userdata_root, engine.state.match_id)
-        store.ensure_layout()
-        with store.writer_lock():
+        store.match_dir.mkdir(parents=True, exist_ok=True)  # the create path makes its folder before locking
+        with store.writer_lock(create=True):
+            store.ensure_layout()
             if typed_bundles:
                 immutable_write(store.match_dir / TYPED_BUNDLES_FILE, canonical_bytes(list(typed_bundles)) + b"\n")
             if battlefield:
@@ -901,39 +999,36 @@ class Gate3Persistence:
             if authority is not None:
                 authority_path = store.match_dir / RUNTIME_AUTHORITY_FILE
                 package_path = store.match_dir / SOURCE_PACKAGE_FILE
-                immutable_write(
-                    authority_path,
-                    canonical_bytes(authority.model_dump(mode="json", by_alias=True)) + b"\n",
-                )
-                immutable_write(package_path, Path(source_package).read_bytes())
+                authority_payload = canonical_bytes(authority.model_dump(mode="json", by_alias=True)) + b"\n"
+                package_payload = Path(source_package).read_bytes()
+                immutable_write(authority_path, authority_payload)
+                immutable_write(package_path, package_payload)
                 runtime_rows = (
                     Gate3ContentIdentity(
                         identity_id="match:portable-runtime-authority",
                         relative_path=RUNTIME_AUTHORITY_FILE,
-                        sha256=sha256_file(authority_path),
+                        sha256=sha256_bytes(authority_payload),
                         authority_scope="MATCH",
                     ),
                     Gate3ContentIdentity(
                         identity_id="match:source-character-package",
                         relative_path=SOURCE_PACKAGE_FILE,
-                        sha256=sha256_file(package_path),
+                        sha256=sha256_bytes(package_payload),
                         authority_scope="MATCH",
                     ),
                 )
             genesis_state_hash = canonical_state_sha256(engine.state)
+            initial_events = tuple(event.model_dump(mode="json") for event in engine.events)
+            initial_rolls = tuple(roll.model_dump(mode="json") for roll in engine.rolls)
             genesis = Gate3Genesis(
                 match_id=engine.state.match_id,
                 state=engine.state,
-                initial_events=tuple(event.model_dump(mode="json") for event in engine.events),
-                initial_rolls=tuple(roll.model_dump(mode="json") for roll in engine.rolls),
+                initial_events=initial_events,
+                initial_rolls=initial_rolls,
                 commanded_cui_this_turn=bool(engine._commanded_cui_this_turn),
                 canonical_state_sha256=genesis_state_hash,
-                initial_event_log_sha256=canonical_sha256(
-                    [event.model_dump(mode="json") for event in engine.events]
-                ),
-                initial_roll_log_sha256=canonical_sha256(
-                    [roll.model_dump(mode="json") for roll in engine.rolls]
-                ),
+                initial_event_log_sha256=canonical_sha256(list(initial_events)),
+                initial_roll_log_sha256=canonical_sha256(list(initial_rolls)),
             )
             # Only immutable data stored with this fight is checksummed here.
             # Engine files and controller policies may evolve independently.
@@ -945,28 +1040,30 @@ class Gate3Persistence:
                 for name in (TYPED_BUNDLES_FILE, ARENA_FILE)
                 if (store.match_dir / name).is_file()
             )
-            lock_doc = Gate3MatchLock(
+            genesis_doc = genesis.model_dump(mode="json", by_alias=True)
+            lock_obj = Gate3MatchLock(
                 match_id=engine.state.match_id,
                 match_seed=match_seed,
                 initial_roll_counter=engine.state.roll_counter,
                 actor_ids=tuple(sorted(engine.state.actors)),
                 genesis_state_sha256=genesis_state_hash,
-                genesis_payload_sha256=canonical_sha256(
-                    genesis.model_dump(mode="json", by_alias=True)
-                ),
+                genesis_payload_sha256=canonical_sha256(genesis_doc),
                 content_identities=identities,
                 created_at_display=_utc_display(),
                 deterministic_payload_sha256=ZERO_HASH,
-            ).model_dump(mode="json", by_alias=True)
+            )
+            lock_doc = lock_obj.model_dump(mode="json", by_alias=True)
             lock_doc["deterministic_payload_sha256"] = _match_lock_deterministic_hash(lock_doc)
-            match_lock = Gate3MatchLock.model_validate(lock_doc)
+            match_lock = lock_obj.model_copy(
+                update={"deterministic_payload_sha256": lock_doc["deterministic_payload_sha256"]}, deep=True
+            )
             immutable_write(
                 store.match_lock_path,
-                canonical_bytes(match_lock.model_dump(mode="json", by_alias=True)) + b"\n",
+                canonical_bytes(lock_doc) + b"\n",
             )
             immutable_write(
                 store.genesis_path,
-                canonical_bytes(genesis.model_dump(mode="json", by_alias=True)) + b"\n",
+                canonical_bytes(genesis_doc) + b"\n",
             )
             if store.journal_path.stat().st_size != 0:
                 raise _gate3_error(
@@ -1046,7 +1143,7 @@ class Gate3Persistence:
                 read_saved_model(runtime_path, PortableRuntimeAuthority)
         return lock, genesis
 
-    def _validate_saved_journal(self, store: Gate3MatchStore) -> None:
+    def _validate_saved_journal(self, store: Gate3MatchStore) -> tuple[list[dict[str, Any]], bytes]:
         """Reject an unsupported saved journal before recovery can rewrite bytes.
 
         read_journal validates each record envelope and typed schema but not the
@@ -1054,9 +1151,12 @@ class Gate3Persistence:
         save this version cannot reduce must stay byte-identical, so every
         complete COMMIT is checked here -- supported event types, valid rolls
         and transaction consistency -- with no writes, before scan_journal may
-        repair a trailing fragment or recovery may append a record.
+        repair a trailing fragment or recovery may append a record. Returns the
+        validated records with the trailing fragment, so the load plan reuses
+        them instead of reading and validating the whole journal a second time
+        in the same load.
         """
-        records, _trailing = store.read_journal()
+        records, trailing = store.read_journal()
         self._validate_record_transactions(records)
         for record in self._commit_records(records):
             for raw in record.get("events", ()):
@@ -1071,6 +1171,7 @@ class Gate3Persistence:
                     RollRecord.model_validate(raw)
                 except Exception as exc:
                     raise UnsupportedSavedFight(f"A saved roll is not supported: {exc}") from exc
+        return records, trailing
 
     # ------------------------------------------------------------------
     # Replay and load
@@ -1233,30 +1334,21 @@ class Gate3Persistence:
         rolls: list[dict[str, Any]],
         *,
         commanded_cui_this_turn: bool,
+        parsed_inputs=None,
     ) -> Gate2Engine:
-        runtime_path = Gate3MatchStore(self.userdata_root, state.match_id).match_dir / RUNTIME_AUTHORITY_FILE
-        runtime_authority = json.loads(runtime_path.read_text(encoding="utf-8")) if runtime_path.is_file() else None
-        engine = Gate2Engine(
-            self.source_root,
-            match_seed=state.match_seed,
-            maximum_rounds=state.maximum_rounds,
-            runtime_authority=runtime_authority,
-            typed_bundles=load_typed_bundles(Gate3MatchStore(self.userdata_root, state.match_id).match_dir),
-            battlefield=load_arena(Gate3MatchStore(self.userdata_root, state.match_id).match_dir),
+        if parsed_inputs is None:
+            directory = Gate3MatchStore(self.userdata_root, state.match_id).match_dir
+            runtime_path = directory / RUNTIME_AUTHORITY_FILE
+            parsed_inputs = {
+                "runtime_authority": json.loads(runtime_path.read_text(encoding="utf-8")) if runtime_path.is_file() else None,
+                "typed_bundles": load_typed_bundles(directory),
+                "battlefield": load_arena(directory),
+            }
+        return self.engine_type.from_boundary(
+            self.source_root, state, [CombatEvent.model_validate(event) for event in events],
+            [RollRecord.model_validate(roll) for roll in rolls],
+            commanded_cui_this_turn=commanded_cui_this_turn, take_state=True, **parsed_inputs,
         )
-        # Both Gate 3 callers pass a detached state that replay already owns.
-        engine.state = state
-        engine.events = [CombatEvent.model_validate(event) for event in events]
-        from .terrain_occlusion import saved_policy
-        engine.grid.bind_occluder_policy(saved_policy(engine.events))
-        engine.rolls = [RollRecord.model_validate(roll) for roll in rolls]
-        engine.roller.counter = state.roll_counter
-        engine._transaction_id = None
-        engine._transaction_result_version = state.state_version
-        engine._active_intent_id = "system:resume"
-        engine._active_intent = None
-        engine._commanded_cui_this_turn = commanded_cui_this_turn
-        return engine
 
     def load_match(
         self,
@@ -1269,21 +1361,35 @@ class Gate3Persistence:
         # Reject unsupported files before creating writer metadata, repairing a
         # journal tail, or rebuilding a manifest. Decide support/validity from
         # the complete saved records first, so a rejected save is never changed.
-        self._load_lock_genesis(store)
-        self._validate_saved_journal(store)
-        with store.writer_lock():
-            lock, genesis = self._load_lock_genesis(store)
-            # Phase 1: complete the load in memory -- validation, recovery and
-            # replay -- writing nothing.  Phase 2 then applies the repairs only
-            # after that whole load has succeeded, so a save this version cannot
-            # load keeps its exact bytes.
-            plan = self._plan_load(
-                store, lock, genesis, match_id, recover=recover, rebuild_manifest=rebuild_manifest
-            )
-            self._apply_load_plan(store, plan)
-            return PersistentMatchSession(
-                self, store, plan.lock, plan.engine, diagnostics=plan.diagnostics, records=plan.records
-            )
+        lock, genesis = self._load_lock_genesis(store)
+        preread = self._validate_saved_journal(store)
+        # Phase 1: complete the load in memory -- validation and replay --
+        # writing nothing, so a clean load takes no writer lock. (Holding that
+        # exclusive lock through the replay refused every commit landing
+        # meanwhile: PLAYQ10B, TABLETOP_BUSY.) The unlocked plan never plans
+        # journal recovery: a tail a writer is still appending looks torn or
+        # prepared, so only a plan made under the lock may repair it. A session
+        # that goes stale later is refused by command_boundary's tail check.
+        plan = None
+        if not store.writer_lock_owned_or_stale():
+            # Reuse the just-validated records for this unlocked plan; the
+            # locked replan below re-reads the journal under the writer lock.
+            plan = self._plan_load(store, lock, genesis, match_id, recover=recover,
+                                   rebuild_manifest=rebuild_manifest, defer_recovery=True,
+                                   preread=preread)
+        if plan is None or plan.writes:
+            # Phase 2, only when there is something to write: plan again under
+            # the lock and apply that plan, after the whole load has succeeded,
+            # so a save this version cannot load keeps its exact bytes.
+            with store.writer_lock():
+                lock, genesis = self._load_lock_genesis(store)
+                plan = self._plan_load(
+                    store, lock, genesis, match_id, recover=recover, rebuild_manifest=rebuild_manifest
+                )
+                self._apply_load_plan(store, plan)
+        return PersistentMatchSession(
+            self, store, plan.lock, plan.engine, diagnostics=plan.diagnostics, records=plan.records
+        )
 
     def _plan_load(
         self,
@@ -1294,15 +1400,24 @@ class Gate3Persistence:
         *,
         recover: bool,
         rebuild_manifest: bool,
-    ) -> _Gate3LoadPlan:
+        defer_recovery: bool = False,
+        preread: tuple[list[dict[str, Any]], bytes] | None = None,
+    ) -> _Gate3LoadPlan | None:
         """Complete a saved-fight load in memory, writing nothing.
 
-        Reads the journal, validates every complete record (envelope, typed
-        schema, transaction order), performs any mechanical recovery and replays
-        the committed history -- all read-only.  A save this version cannot load
-        raises here, before ``_apply_load_plan`` may repair or rebuild a file.
+        Reads the journal (or reuses ``preread``, the records the caller just
+        validated in this same load), validates every complete record
+        (envelope, typed schema, transaction order), performs any mechanical
+        recovery and replays the committed history -- all read-only.  A save
+        this version cannot load raises here, before ``_apply_load_plan`` may
+        repair or rebuild a file.  With ``defer_recovery`` (a plan made
+        without the writer lock) a journal needing recovery returns None at
+        once: a writer may still be appending that tail, so recovery (or
+        refusing it) is decided only under the lock.
         """
-        records, trailing = store.read_journal()
+        records, trailing = preread if preread is not None else store.read_journal()
+        if defer_recovery and self._journal_needs_recovery(records, trailing):
+            return None
         diagnostics: list[dict[str, Any]] = []
         if trailing and not recover:
             raise _gate3_error(
@@ -1351,9 +1466,20 @@ class Gate3Persistence:
         valid_snapshots, snapshot_diags = store.valid_snapshots(records, genesis=genesis)
         diagnostics.extend(snapshot_diags)
         commits = self._commit_records(records)
-        # Full loads prove every committed event from genesis. Reuse that exact
-        # result instead of discarding it and reducing a checkpoint suffix again.
-        state = self._replay_from(genesis.state, commits)
+        if valid_snapshots:
+            # A validated checkpoint binds its state to the journal boundary
+            # receipt, so replay only the commits after it (each still
+            # hash-checked in _replay_from), as snapshot_read.load already
+            # does for presentation reads. Replaying every commit from
+            # genesis instead re-canonicalizes and re-hashes the whole state
+            # after every commit on every load, so each read slows as the
+            # fight grows.
+            snapshot = valid_snapshots[0]
+            later = [row for row in commits
+                     if row['record_sequence'] > snapshot.journal_record_sequence]
+            state = self._replay_from(snapshot.state, later)
+        else:
+            state = self._replay_from(genesis.state, commits)
         commanded = genesis.commanded_cui_this_turn
         for record in commits:
             events = record["events"]
@@ -1428,6 +1554,7 @@ class Gate3Persistence:
             journal_appends=journal_appends,
             rebuild_manifest=rebuild_manifest and manifest_needs_rebuild,
             controller_appends=controller_appends,
+            create_layout=not store.layout_complete(),
         )
 
     def _apply_load_plan(self, store: Gate3MatchStore, plan: _Gate3LoadPlan) -> None:
@@ -1457,10 +1584,14 @@ class Gate3Persistence:
 
     def needs_recovery(self, match_id: str) -> bool:
         """Read-only twin of the journal repairs planned by _plan_load."""
-        store = Gate3MatchStore(self.userdata_root, match_id)
-        records, trailing = store.read_journal()
+        records, trailing = Gate3MatchStore(self.userdata_root, match_id).read_journal()
+        return self._journal_needs_recovery(records, trailing)
+
+    @classmethod
+    def _journal_needs_recovery(cls, records: list[dict[str, Any]], trailing: bytes) -> bool:
+        """A torn tail, a trailing PREPARE or an unfinalized terminal COMMIT."""
         return bool(trailing or (records and records[-1]["record_type"] == "PREPARE")
-                    or self._terminal_commit_needs_finalization(records))
+                    or cls._terminal_commit_needs_finalization(records))
 
     @staticmethod
     def _terminal_commit_needs_finalization(records: list[dict[str, Any]]) -> bool:
@@ -1820,7 +1951,7 @@ class Gate3Persistence:
         if candidate_binding.get('kind') == AMBIENT_KIND:
             validate_ambient_binding(engine, intent, candidate_binding)
             return
-        from .ext.setting_choices import BATCH_KINDS, validate_batch
+        from .settings_service import BATCH_KINDS, validate_batch
         if candidate_binding.get("kind") in BATCH_KINDS:
             validate_batch(engine, intent, candidate_binding)
             return
@@ -1848,7 +1979,7 @@ class Gate3Persistence:
         # This is the existing persistent intent checkpoint. It also contains
         # END_TURN's separate mechanical transactions. A response refusal must
         # leave only its diagnostic, not an earlier accepted-intent receipt.
-        from .ext import ControllerPause
+        from .control_flow import ControllerPause
 
         state_before = engine.state.model_copy(deep=True)
         events_before, rolls_before = list(engine.events), list(engine.rolls)
@@ -1883,15 +2014,15 @@ class Gate3Persistence:
 
     @staticmethod
     def _dispatch_recorded_intent(engine, intent, binding):
-        from .fact_consent_admission import WORLD_KIND, execute_world_binding
+        from .fact_consent_admission import WORLD_KIND, validate_world_binding
         if binding.get('kind') == WORLD_KIND:
-            execute_world_binding(engine, intent, binding)
+            validate_world_binding(engine, intent, binding)
             return
         from .match_ambient import AMBIENT_KIND, execute_ambient_binding
         if binding.get('kind') == AMBIENT_KIND:
             execute_ambient_binding(engine, intent, binding)
             return
-        from .ext.setting_choices import BATCH_KINDS, execute_batch
+        from .settings_service import BATCH_KINDS, execute_batch
         if binding.get("kind") in BATCH_KINDS:
             execute_batch(engine, intent, binding)
         else:
@@ -1964,7 +2095,7 @@ class PersistentMatchSession:
         settings_binding: dict[str, Any] | None = None,
         on_commit: Callable[[Gate3CommitPayload], None] | None = None,
     ) -> None:
-        from .ext import ControllerPause
+        from .control_flow import ControllerPause
 
         if self.engine.state.terminal_result is not None:
             raise _gate3_error(
@@ -2017,13 +2148,16 @@ class PersistentMatchSession:
                 event_sequence_before=self.engine.state.event_sequence,
                 roll_counter_start=self.engine.state.roll_counter,
             )
+            # PREPARE is flushed but not fsynced: the COMMIT append below is the
+            # one fsynced durability boundary, and it also flushes PREPARE. A
+            # power loss in between loses only the uncommitted transaction.
             prepare_record = self.store.append_record({
                 "schema": JOURNAL_SCHEMA,
                 "record_type": "PREPARE",
                 "record_sequence": len(records) + 1,
                 "previous_record_sha256": previous_hash,
                 **prepare_payload.model_dump(mode="json"),
-            })
+            }, sync=False)
             if failure_injector:
                 failure_injector("after_prepare_flush", {"record": prepare_record})
             event_start = len(self.engine.events)
@@ -2043,6 +2177,23 @@ class PersistentMatchSession:
                     # paused live session cannot accept a new intent before
                     # recovery, and does not outrun the durable pre-state.
                     self._records = records + [prepare_record]
+                    raise
+                # The recorded dispatch already rolled the engine back to
+                # the pre-attempt state, so this attempt was never accepted
+                # and its PREPARE (flushed, never fsynced) must leave no
+                # journal trace: closing it with an ABORT would burn its
+                # deterministic transaction id, which the corrected retry
+                # recomputes exactly, so the retry's PREPARE would be
+                # rejected as a duplicate on every later load. Drop the
+                # PREPARE instead, like the pause case above; a crash
+                # takes no exception path and still leaves the recoverable
+                # PREPARE. If the tail is not this attempt's PREPARE, fall
+                # back to closing the transaction with an ABORT.
+                if _truncate_trailing_record(
+                        self.store.journal_path,
+                        transaction_id=transaction_id, record_type="PREPARE",
+                        record_sequence=prepare_record["record_sequence"]):
+                    self._records = records
                     raise
                 abort_payload = {
                     "transaction_id": transaction_id,
@@ -2126,17 +2277,7 @@ class PersistentMatchSession:
                 or any(event["event_type"] == "ROUND_STARTED" for event in enriched_events)
                 or self.engine.state.terminal_result is not None
             )
-            manifest = self.persistence._build_manifest(
-                self.store,
-                self.match_lock,
-                self.engine.state,
-                records=records,
-                latest_snapshot=None,
-                diagnostics=[],
-            )
-            self.persistence._write_manifest(
-                self.store, manifest, failure_injector=failure_injector
-            )
+            latest_snapshot: str | None = None
             if should_snapshot:
                 snapshot_anchor = records[-1]
                 snapshot_path = self.store.write_snapshot(
@@ -2146,8 +2287,18 @@ class PersistentMatchSession:
                     last_record_sha256=snapshot_anchor["record_sha256"],
                     failure_injector=failure_injector,
                 )
-                manifest = manifest.model_copy(update={"latest_valid_snapshot": str(snapshot_path.relative_to(self.store.match_dir))})
-                self.persistence._write_manifest(self.store, manifest)
+                latest_snapshot = str(snapshot_path.relative_to(self.store.match_dir))
+            manifest = self.persistence._build_manifest(
+                self.store,
+                self.match_lock,
+                self.engine.state,
+                records=records,
+                latest_snapshot=latest_snapshot,
+                diagnostics=[],
+            )
+            self.persistence._write_manifest(
+                self.store, manifest, failure_injector=failure_injector
+            )
             if refused is not None:
                 # The refusal receipt is now durable. Surface the failed action
                 # only after publication; callers must not report it resolved.
@@ -2234,7 +2385,6 @@ class PersistentMatchSession:
             }
 
     def export(self) -> dict[str, str]:
-        self.store.exports_dir.mkdir(parents=True, exist_ok=True)
         replay = self.replay()
         docs = {
             "Gate3_Current_State.json": replay["state"],
@@ -2243,8 +2393,10 @@ class PersistentMatchSession:
             "Gate3_Replay_Result.json": replay,
         }
         hashes = {}
-        for name, doc in docs.items():
-            path = self.store.exports_dir / name
-            atomic_write_bytes(path, canonical_bytes(doc) + b"\n")
-            hashes[name] = sha256_file(path)
+        with self.store.writer_lock():
+            self.store.exports_dir.mkdir(exist_ok=True)
+            for name, doc in docs.items():
+                path = self.store.exports_dir / name
+                atomic_write_bytes(path, canonical_bytes(doc) + b"\n")
+                hashes[name] = sha256_file(path)
         return hashes

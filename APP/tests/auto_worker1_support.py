@@ -4,7 +4,7 @@ No retained owner data or mutation of a running/sealed engine is used. A small
 test action supplies prerequisites; the ability under test comes from authority.
 
 Shared table helpers (`resolve`, `cell_send`, `ascend`, `triple_fight`, `OTHER`)
-live here because several sphere regression files need the same three: answering a
+live here because several aspect regression files need the same three: answering a
 run of questions through the real table, picking a named destination cell, making
 one flight move, and a three-creature duel with a named third actor.
 """
@@ -31,9 +31,9 @@ def dim_arena(arena):
 
 def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
           prepare_target="HOSTILE_ENTITY", cause_target="HOSTILE_ENTITY", cl=15, left_kit=None, positions=None,
-          left_score=14, right_score=14, spheres=(), maximum_rounds=10, prepare_source=None, prepare_sphere=None,
+          left_score=14, right_score=14, aspects=(), maximum_rounds=10, prepare_source=None, prepare_aspect=None,
           left_attack_bonus=8, cause_name='Cause', left_save_dc=100, prepare_costs=(), prepare_attack_bonus=None,
-          prepare_zone_spec=None, bundle_edit=None, right_spheres=(), left_resource="Qi", arena_edit=None,
+          prepare_zone_spec=None, bundle_edit=None, right_aspects=(), left_resource="Qi", arena_edit=None,
           right_kit=None, right_team="team:opponents", extra_witness=False, witness_position=None,
           witness_team="team:opponents", witness_talents=(), map_terrain=None, ally=None,
           cause_save_dc=100, left_pb=4, right_pb=None, reaction_options=None, extra_actions=(), sheet_edit=None,
@@ -49,11 +49,11 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
             kit = KIT
         doc = sheet(list(owned), cl=cl, dc=left_save_dc if aid == LEFT else 100, kit={"starting_kit": kit},
                     score=left_score if aid == LEFT else right_score)
-        doc.setdefault("spheres_and_talents", {})
+        doc.setdefault("aspects_and_talents", {})
         pb = left_pb if aid == LEFT else right_pb
         doc["identity"]["proficiency_bonus"] = pb
-        doc["spheres_and_talents"]["sphere_record_ids"] = list(spheres if aid == LEFT else right_spheres)
-        doc["spheres_and_talents"]["automatic_sphere_component_record_ids"] = []
+        doc["aspects_and_talents"]["aspect_record_ids"] = list(aspects if aid == LEFT else right_aspects)
+        doc["aspects_and_talents"]["automatic_aspect_component_record_ids"] = []
         stats = doc["ability_scores_and_statistics"]
         if aid == LEFT:
             stats["technique_attack_bonus"] = left_attack_bonus
@@ -84,7 +84,7 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
                 # use the same explicit free-action contract as real builders.
                 "parameters": {"free_primary": True, "typed": {"effects": fixture_effects,
                     **({"source": prepare_source} if aid == LEFT and prepare_source else {}),
-                    **({"sphere": prepare_sphere} if aid == LEFT and prepare_sphere else {}),
+                    **({"aspect": prepare_aspect} if aid == LEFT and prepare_aspect else {}),
                     **({"zone_spec": prepare_zone_spec} if aid == LEFT and prepare_zone_spec is not None else {}),
                     **({"zone_spec": cause_zone_spec} if aid != LEFT and cause_zone_spec is not None else {}),
                     "numbers": {"cl": cl, "pb": pb, "key_mod": 3, "save_dc": left_save_dc if aid == LEFT else cause_save_dc,
@@ -94,12 +94,12 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
             })
         for extra_label, extra_params in (extra_actions if aid == LEFT else ()):
             # Synthetic actions for shared-seam checks; flags live at the same
-            # parameter level as actual actions from the owning sphere.
+            # parameter level as actual actions from the owning aspect.
             extra_id = "action:test.worker1.extra." + extra_label.replace(" ", "_")
             extra = dict(extra_params)
             extra_effects = deepcopy(list(extra.pop("effects", [])))
             seal_on_hit({"effects": extra_effects})
-            extra_sphere = extra.pop("sphere", None)
+            extra_aspect = extra.pop("aspect", None)
             extra_area = extra.pop("area", None)
             bundle["actor_template"]["action_ids"].append(extra_id)
             bundle["action_catalog"].append({
@@ -107,7 +107,7 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
                 "economy": extra.pop("economy", "NONE"), "resolution_kind": "TYPED",
                 "target_kind": extra.pop("target_kind", "SELF"), "range_ft": 60, "costs": [],
                 "parameters": {"free_primary": True, **extra, "typed": {"effects": extra_effects,
-                    **({"sphere": extra_sphere} if extra_sphere else {}),
+                    **({"aspect": extra_aspect} if extra_aspect else {}),
                     **({"area": extra_area} if extra_area else {}),
                     "numbers": {"cl": cl, "pb": pb, "key_mod": 3, "save_dc": left_save_dc},
                     "duration": {"kind": "instant"}, "riders": []}},
@@ -262,7 +262,7 @@ def ascend(combat, table, mid, actor_id):
     return table.act(mid, candidate.candidate_id, menu["decision_id"], menu["state_version"], state["last_sequence"], [])
 
 
-def triple_fight(tmp_path, talents=(), *, spheres=(), third_ally=False, left_score=14,
+def triple_fight(tmp_path, talents=(), *, aspects=(), third_ally=False, left_score=14,
                  bundle_edit=None, cause_stun=False, display_name="Worker 1 three-creature regression",
                  positions=None, left_kit=None, arena_edit=None):
     """``fight`` plus a third sheet at ``OTHER``; optional kit/positions keep authored scenarios."""
@@ -271,8 +271,8 @@ def triple_fight(tmp_path, talents=(), *, spheres=(), third_ally=False, left_sco
         kit = left_kit if aid == LEFT and left_kit is not None else KIT
         doc = sheet(list(owned), cl=15, dc=100, kit={"starting_kit": kit},
                     score=left_score if aid == LEFT else 14)
-        doc.setdefault("spheres_and_talents", {})["sphere_record_ids"] = list(spheres)
-        doc["spheres_and_talents"]["automatic_sphere_component_record_ids"] = []
+        doc.setdefault("aspects_and_talents", {})["aspect_record_ids"] = list(aspects)
+        doc["aspects_and_talents"]["automatic_aspect_component_record_ids"] = []
         stats = doc["ability_scores_and_statistics"]
         stats["technique_attack_bonus"] = 100
         stats["primary_resource"]["maximum"] = 100

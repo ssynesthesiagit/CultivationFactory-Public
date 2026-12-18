@@ -8,6 +8,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+import path_keys
 import combat.factory_compiler as factory_compiler
 from combat import typed_executor
 from combat.factory_compiler import compile_character
@@ -51,23 +52,54 @@ def mechanics():
     return _load_mechanics(str(factory_compiler.TYPED_AUTHORITY))
 
 
-def sheet(mids, *, cl=10, dc=16, primary="Qi", key="CON", score=14, foundation=None, kit=None, name=None):
-    """A character owning exactly ``mids`` (talents, sphere base abilities, path/subpath/tradition features, foundation features)."""
+def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=14, foundation=None, kit=None, name=None):
+    """A character owning exactly ``mids`` (talents, aspect base abilities, path/subpath/tradition features, foundation features)."""
     mids = [mids] if isinstance(mids, str) else list(mids)
     mods = mechanics()
-    spheres, talents, features, found = [], [], [], None
+    aspects, talents, features, found = [], [], [], None
     for mid in mids:
         mech = mods[mid]
-        if mech.get("sphere_id"):
-            if mech["sphere_id"] not in spheres:
-                spheres.append(mech["sphere_id"])
+        if mech.get("aspect_id"):
+            if mech["aspect_id"] not in aspects:
+                aspects.append(mech["aspect_id"])
             talents.append(mid)
         elif mech["kind"] in ("path_feature", "subpath_feature"):
             features.append(mid)
         elif mech["kind"] == "foundation_feature":
             found = foundation or {"foundation_id": mech["foundation_id"], "stage": mech.get("stage") or "Perfected"}
     modifier = (score - 10) // 2
-    identity = {"proficiency_bonus": 4, "cultivation_level": cl, "path": "Qi Cultivation", "key_ability": key}
+    # The two keys are two recorded picks, never one: identity.key_ability is this sheet's
+    # primary Path (Qi Cultivation: Intelligence or Charisma, 05_qi_cultivation.md:7) and a
+    # granted feature's Path row records that Path's own pick (Body Refining: Strength,
+    # Dexterity or Constitution, 04_body_refining.md:7-9). Both are checked where they are
+    # written, as path_keys.checked does for the creator and Stage 2; the fixture's recorded Body pick is CON.
+    identity = {"proficiency_bonus": 4, "cultivation_level": cl, "path": "Qi Cultivation",
+                "key_ability": path_keys.checked("tianxia.path.qi_cultivation", key)}
+    # A granted Path feature belongs to the Path that grants it (03_paths_and_multipathing.md,
+    # Independent Multi-Path Cultivation: "Each Path grants its own Path features ... at its own
+    # attained levels"), so a sheet owning one records that Path and its key the way the creator's
+    # projector writes a Path row (path_id + key_ability; body_refining_support does the same for
+    # Body Refining). Qi Cultivation is already this sheet's named primary Path, so only the other
+    # owning Paths need a row. Without the row, recorded_keys() omits the Path and a formula
+    # naming it (Unarmored Defense's Body Refining key, 04_body_refining.md:54) fails for want of
+    # that key when the sheet compiles.
+    granted_paths = []
+    for feature_id in features:
+        mech = mods[feature_id]
+        owner = mech.get("path_id")
+        if owner is None:
+            segment = (mech.get("subpath_id") or "").split(".")[2:3]
+            owner = {"body": "tianxia.path.body_refining", "qi": "tianxia.path.qi_cultivation",
+                     "spirit": "tianxia.path.spirit_awakening"}.get(segment[0]) if segment else None
+        if not owner or owner == "tianxia.path.qi_cultivation" or not path_keys.is_path(owner):
+            continue
+        if any(row["path_id"] == owner for row in granted_paths):
+            continue
+        # Body Refining's pick is body_key; a one-option Path (Spirit Awakening) resolves itself.
+        row_key = path_keys.checked(owner, body_key if owner == path_keys.BODY_REFINING else None)
+        granted_paths.append({"path_id": owner, "display_name": path_keys.path_name(owner), "key_ability": row_key})
+    if granted_paths:
+        identity["paths"] = granted_paths
     # A sheet may name its creature. Without one the compiler falls back to a single
     # shared placeholder for every actor, which makes a prompt's creature names
     # indistinguishable: a test asserting "the striker is named" passes even when the
@@ -82,9 +114,9 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="CON", score=14, foundation=N
             "speed": {"walking_ft": 30}, "technique_save_dc": dc, "technique_attack_bonus": 8,
         },
     }
-    if spheres:
-        bases = [k for k, m in mods.items() if m.get("sphere_id") in spheres and m.get("kind") == "base_ability"]
-        out["spheres_and_talents"] = {"sphere_record_ids": spheres, "learned_talent_record_ids": talents, "automatic_sphere_component_record_ids": bases}
+    if aspects:
+        bases = [k for k, m in mods.items() if m.get("aspect_id") in aspects and m.get("kind") == "base_ability"]
+        out["aspects_and_talents"] = {"aspect_record_ids": aspects, "learned_talent_record_ids": talents, "automatic_aspect_component_record_ids": bases}
     if kit:
         out["equipment"] = [kit]
     if features:
@@ -125,7 +157,7 @@ def ready(engine):
 
 def give(engine, actor_id, **pools):
     """Set resource pools by the cost names the rules use (focus, stamina, rebirth_ember ...)."""
-    from combat.ext.d20_rewrite import pool_id
+    from combat.d20_rewrite import pool_id
 
     actor = engine.state.actors[actor_id]
     for name, amount in pools.items():
@@ -135,7 +167,7 @@ def give(engine, actor_id, **pools):
 
 
 def amount(engine, actor_id, name):
-    from combat.ext.d20_rewrite import pool_id
+    from combat.d20_rewrite import pool_id
 
     actor = engine.state.actors[actor_id]
     return actor.resources.get(pool_id(actor, name) or f"resource:named.{name}", 0)

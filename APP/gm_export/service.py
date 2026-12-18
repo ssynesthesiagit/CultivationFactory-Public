@@ -11,9 +11,9 @@ from typing import Any
 
 from app.core import Database, FoundryError, sha256_file
 from character_sheet.service import CharacterSheetService
+from factory_authoring.command5_profile import CHARACTER_GM_PROFILE, CharacterGMCommand5Profile
 from projector.verification import ProjectionVerifier
 from portable_character.service import PortableCharacterPackageService
-from vendor_adapter.service import FactoryAdapter
 
 from app.authorities import GM_SCREEN_FILENAME, GM_SCREEN_SHA256
 
@@ -78,7 +78,6 @@ def _audit_zip(path: Path) -> dict[str, Any]:
 class GMCharacterExportService:
     def __init__(self, db: Database):
         self.db = db
-        self.vendor = FactoryAdapter(db)
         self.sheets = CharacterSheetService(db)
         self.portable = PortableCharacterPackageService(db)
 
@@ -115,7 +114,6 @@ class GMCharacterExportService:
 
     def status(self, project_id: str) -> dict[str, Any]:
         sheet = self.sheets.sheet(project_id, compact=True)
-        vendor = self.vendor.status()
         verified = self.portable.verified_status(project_id)
         if verified and verified.get("status") == "GM_SCREEN_SOURCE_CONSUMER_VERIFIED":
             return {
@@ -124,13 +122,10 @@ class GMCharacterExportService:
                 "native_or_interactive_acceptance": verified.get("native_or_interactive_acceptance", "NOT_RUN"),
                 "combat": verified.get("combat", "NOT_ATTEMPTED"),
                 "verified_package": {"path": verified.get("package_path"), "sha256": verified.get("package_sha256")},
-                "factory": {"configured": vendor.get("configured", False), "health": vendor.get("health")},
                 "gm_screen": {"filename": GM_SCREEN_FILENAME, "sha256": GM_SCREEN_SHA256, "bundled": self.bundled_gm_zip.is_file()},
                 "sheet_build_status": sheet["build_status"],
             }
         blockers = list(sheet["gm_export"]["blockers"])
-        if not vendor.get("configured") or vendor.get("health") != "READY":
-            blockers.append("The pinned Factory producer is not configured and ready.")
         if not self.bundled_gm_zip.is_file() or sha256_file(self.bundled_gm_zip) != GM_SCREEN_SHA256:
             blockers.append("The bundled GM Screen authority is unavailable.")
         if verified and verified.get("status") == "STALE":
@@ -138,7 +133,6 @@ class GMCharacterExportService:
         return {
             "project_id": project_id, "available": not blockers, "label": "Export Character ZIP for GM Screen",
             "blockers": blockers, "source_consumer_verified": False,
-            "factory": {"configured": vendor.get("configured", False), "health": vendor.get("health")},
             "gm_screen": {"filename": GM_SCREEN_FILENAME, "sha256": GM_SCREEN_SHA256, "bundled": self.bundled_gm_zip.is_file()},
             "sheet_build_status": sheet["build_status"],
         }
@@ -147,7 +141,6 @@ class GMCharacterExportService:
         status = self.status(project_id)
         if not status["available"]:
             raise FoundryError("GM_CHARACTER_EXPORT_NOT_READY", "This character is not ready for GM Screen export.", details=status, status_code=409)
-        vendor = self.vendor.status()
         sheet = self.sheets.sheet(project_id)
         output_name = filename or f"{_safe_stem(sheet['name'])}_{_safe_stem(project_id)}_GM_Screen.zip"
         if Path(output_name).name != output_name or not output_name.lower().endswith(".zip"):
@@ -171,14 +164,17 @@ class GMCharacterExportService:
                 "command5_rerun": False, "command6_rerun": False,
                 "owner_message": "Character ZIP ready. Drag this same ZIP into either the Factory or the bundled GM Screen.",
             }
-        # Historical completed packages retain their existing legacy route.
+        # Unverified packages take the same profile Command 5/6 route as
+        # production release; the zip fixture and pinned tools are gone.
         run_root = self.db.settings.logs_dir / "gm_exports" / project_id / target.stem
-        verifier = ProjectionVerifier(self.db, factory_root=Path(vendor["factory_root"]), gm_screen_root=self._gm_screen_root())
-        command5 = verifier.command5(project_id, source_fixture=Path(vendor["fixture_path"]), output_root=run_root / "command5")
-        if command5.get("status") != "COMMAND_5_GM_SCREEN_CANDIDATE_READY":
+        app_root = self.db.settings.root_dir
+        profile_service = CharacterGMCommand5Profile(self.db, factory_root=app_root)
+        command5 = profile_service.command5(project_id, output_root=run_root / "command5")
+        if command5.get("status") != "GM_MODEL_CANDIDATE_READY":
             raise FoundryError("GM_CHARACTER_COMMAND5_FAILED", "The Factory could not produce a GM Screen candidate.", details=command5, status_code=409)
-        command6 = verifier.command6(project_id, command5_report=command5, workspace=Path(command5["workspace"]), output_dir=target)
-        if command6.get("status") != "SIMULATED_CONSUMER_PASS_REAL_GMSCREEN_ACCEPTANCE_REQUIRED":
+        verifier = ProjectionVerifier(self.db, factory_root=app_root, gm_screen_root=self._gm_screen_root())
+        command6 = verifier.command6(project_id, command5_report=command5, workspace=Path(command5["workspace"]), output_dir=target, build_profile=CHARACTER_GM_PROFILE)
+        if command6.get("status") != "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS":
             target.unlink(missing_ok=True)
             raise FoundryError("GM_CHARACTER_IMPORT_VALIDATION_FAILED", "The generated character ZIP did not pass the bundled GM Screen importer proof.", details=command6, status_code=409)
         audit = _audit_zip(target)

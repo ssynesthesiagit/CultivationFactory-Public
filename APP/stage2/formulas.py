@@ -50,6 +50,15 @@ def evaluate_formula(formula: dict[str, Any], context: dict[str, Any], *, max_de
             return value, {"op": op, "value": value}
         if op in {"ability_score", "ability_modifier"}:
             ability = node.get("ability")
+            path = {}
+            if ability == "path_key":
+                # A Path's key ability: the character's recorded pick for node.path_id
+                # (context.path_key_abilities, built from the Path acquisition).
+                path_id = node.get("path_id")
+                keys = context.get("path_key_abilities")
+                if not isinstance(keys, dict) or path_id not in keys:
+                    raise FormulaError(f"missing path_key_abilities.{path_id}")
+                ability, path = keys[path_id], {"path_id": path_id}
             if ability not in {"STR", "DEX", "CON", "INT", "WIS", "CHA"}:
                 raise FormulaError(f"invalid ability: {ability}")
             table_name = "ability_scores" if op == "ability_score" else "ability_modifiers"
@@ -57,7 +66,7 @@ def evaluate_formula(formula: dict[str, Any], context: dict[str, Any], *, max_de
             if not isinstance(table, dict) or ability not in table:
                 raise FormulaError(f"missing {table_name}.{ability}")
             value = _number(table[ability], f"{table_name}.{ability}")
-            return value, {"op": op, "ability": ability, "value": value}
+            return value, {"op": op, "ability": ability, **path, "value": value}
         if op == "selected_path_base":
             key = node.get("key")
             table = context.get("selected_path_base")

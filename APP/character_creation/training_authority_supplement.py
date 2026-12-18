@@ -53,7 +53,7 @@ CONSTRUCTED_SOURCE_TEMPLATE: dict[str, Any] = {
     "source_provenance": "<row.source_provenance, copied exactly>",
     "rule_ids": ["Q06", "RAW-079"],
     "observed_play": False,
-    "raw_081_when_new_sphere": "append \"RAW-081\" to rule_ids only when choice_type is new_sphere",
+    "raw_081_when_new_aspect": "append \"RAW-081\" to rule_ids only when choice_type is new_aspect",
 }
 CONSTRUCTED_OUTCOME_TEMPLATE: dict[str, Any] = {
     "schema": CREATION_TRAINING_OUTCOME_SCHEMA,
@@ -140,7 +140,7 @@ def build_supplement(
                 "record_id": "<row record_id>",
                 "source": "constructed_source resolved for this row (see constructed_source_template)",
                 "outcome": "<constructed_outcome_template, verbatim>",
-                "bonus_talent_id": "<required when choice_type is new_sphere: one Talent from the same Aspect>",
+                "bonus_talent_id": "<required when choice_type is new_aspect: one Talent from the same Aspect>",
             },
             "constructed_source_template": CONSTRUCTED_SOURCE_TEMPLATE,
             "constructed_outcome_template": CONSTRUCTED_OUTCOME_TEMPLATE,

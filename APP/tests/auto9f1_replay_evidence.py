@@ -50,30 +50,30 @@ import sys
 from pathlib import Path
 
 from combat.gate3_storage import Gate3MatchStore, Gate3Persistence
-from tests.hunt36_support import LEFT, RIGHT, act, fight, reload, send
+from tests.hunt36_support import LEFT, RIGHT, act, fight, reload, send, turn
 
 #: This checkout's APP directory, so a capture is read back with the same code that wrote it.
 APP_ROOT = Path(__file__).resolve().parents[1]
 
 #: The talent that owns the substitution, named once: it is both an ability the capture's Alchemist is
 #: given and the source the saved preparation condition is applied from.
-SEVEN_FLAVOR = "tianxia.talent.alchemy.seven_flavor_furnace"
+SEVEN_FLAVOR = "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#seven_flavor_furnace"
 #: The one printed ability whose own rules text carries the Dash clause ("If the target is standing on a
 #: solid surface, it also cannot take the Dash action"), and the condition the tip settles it as. The
 #: clause is only settled by a save that failed against *this* ability, so the evidence keeps each failed
 #: save and each application of the clause together instead of reducing them to a fight-wide creature set.
-BINDING_DREGS = "TAL_ALCHEMY_BINDING_DREGS"
+BINDING_DREGS = "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace"
 DASH_CLAUSE = "condition:typed.no_dash"
 #: The Alchemist this lane automated, so the capture exercises the printed effects that changed:
 #: Seven-Flavor Furnace's prepared types, the Court's extra damage, World Within the Furnace's
 #: chosen type, and Binding Dregs' solid-surface clause.
 ALCHEMIST = [
     SEVEN_FLAVOR,
-    "TAL_ALCHEMY_POISON_PILL",
-    "TAL_ALCHEMY_FURNACE_VENT",
-    "TAL_ALCHEMY_BINDING_DREGS",
-    "tianxia.talent.alchemy.world_within_the_furnace",
-    "tianxia.talent.alchemy.court_of_the_three_legged_cauldron",
+    "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+    "tianxia.talent.alchemy.furnace_vent_volatile",
+    "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
+    "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace",
+    "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain",
 ]
 #: Hands the Alchemist the Reagent Stock the printed potion costs need; a synthetic data-only action,
 #: never a patched engine call.
@@ -163,8 +163,16 @@ def capture(path: Path, scenario: str, steps: int = 6) -> dict:
     settings = dict(SCENARIOS[scenario])
     seed = settings.pop("seed")
     pilot = settings.pop("pilot")
+    # The alchemy scenario exists to exercise Binding Dregs' failed-save Dash clause, so the foe's
+    # Strength save is built to fail: at -30 even a natural 20 totals below the technique DC.
+    # Leaving the outcome to the seeded stream meant any engine change that consumed rolls
+    # differently could quietly turn the cast into a passed save and a capture that never settles
+    # the clause. The other saves keep the sheet's own +2.
+    overrides = ({RIGHT: {"saving_throws": {"STR": -30, "DEX": 2, "CON": 2, "INT": 2, "WIS": 2, "CHA": 2}}}
+                 if pilot else None)
     combat, table, mid = fight(path, owned=settings["owned"], primary=settings["primary"],
-                               effects=settings.get("effects"), seed=seed, foe_hp=settings["foe_hp"], foe_ac=12)
+                               effects=settings.get("effects"), seed=seed, foe_hp=settings["foe_hp"], foe_ac=12,
+                               actor_template_overrides=overrides)
     if settings.get("effects"):
         act(combat, table, mid, "Test setup")
         act(combat, table, mid, "end")
@@ -177,6 +185,23 @@ def capture(path: Path, scenario: str, steps: int = 6) -> dict:
             if act_when_offered(combat, table, mid, label, at=at):
                 played.append(label)
                 reload(combat, mid)
+        # Binding Dregs must not only be cast: its clause has to settle on the failed save and come
+        # off at the start of the caster's next turn inside this capture. If the pilot never got it
+        # offered (or got it offered somewhere the save could not be the one that settled it), cast
+        # it again and walk past the caster's next turn start, a bounded three times.
+        for _ in range(3):
+            life = settled_clauses(commits(match), DASH_CLAUSE, BINDING_DREGS)
+            if life["settled"] and life["removed"] or active_turn(table, mid) is None:
+                break
+            if act_when_offered(combat, table, mid, "Binding Dregs"):
+                reload(combat, mid)
+            if active_turn(table, mid) is None:
+                break
+            turn(combat, table, mid, RIGHT)
+            if active_turn(table, mid) is None:
+                break
+            turn(combat, table, mid, LEFT)
+            reload(combat, mid)
     ai_turns = 0
     if active_turn(table, mid) is not None:
         for actor in (LEFT, RIGHT):

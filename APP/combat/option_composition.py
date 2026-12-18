@@ -8,7 +8,7 @@ settings policy and native engine target legality.
 import re
 
 from .canonical import canonical_sha256
-from .ext.setting_choices import COMPOSITION_KIND, composition_spec, execute_batch
+from .settings_service import COMPOSITION_KIND, composition_spec, execute_batch
 from .gate2_runtime_models import ActionIntent
 from .settings_service import normalize, match_batch
 from .tabletop import TabletopError

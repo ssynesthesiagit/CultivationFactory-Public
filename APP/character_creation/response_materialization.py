@@ -29,16 +29,23 @@ from creation_training_authority import (
     validate_creation_training_contract,
     validate_trained_choice_shape,
 )
+import path_keys
 
 
 SCHEMA = "TianxiaFoundry.DelegatedSelectionIntent.v1"
 RESPONSE_SCHEMA = "TianxiaFoundry.DelegatedSelectionIntentResponse.v1"
+PREFERRED_ACQUISITION_KEYS = frozenset({
+    "aspect_free_talent_pairs",
+    "ordinary_talent_ids",
+    "insight_occurrences",
+})
+OPTIONAL_PREFERRED_ACQUISITION_KEYS = frozenset({"manual_collection", "starting_kit"})
 
 PATH_SLOT = "path_choice"
 METHOD_SLOT = "method_choice"
 FOUNDATION_SLOT = "foundation_choice"
 PLANNING_SLOTS = frozenset(
-    {"sphere_priorities", "advancement_skeleton", "insight_priorities", "item_priorities"}
+    {"aspect_priorities", "advancement_skeleton", "insight_priorities", "item_priorities"}
 )
 
 _SLOT_ALIASES = {
@@ -51,9 +58,9 @@ _SLOT_ALIASES = {
     "foundation_choice_id": FOUNDATION_SLOT,
     "subpath_id": "subpath_choice",
     "subpath_choice_id": "subpath_choice",
-    "sphere_ids": "sphere_priorities",
-    "sphere_choice_ids": "sphere_priorities",
-    "sphere_priority_ids": "sphere_priorities",
+    "aspect_ids": "aspect_priorities",
+    "aspect_choice_ids": "aspect_priorities",
+    "aspect_priority_ids": "aspect_priorities",
     "insight_ids": "insight_priorities",
     "insight_choice_ids": "insight_priorities",
     "insight_priority_ids": "insight_priorities",
@@ -72,7 +79,7 @@ _KNOWN_SLOTS = frozenset(
         FOUNDATION_SLOT,
         "subpath_choice",
         "background_choice",
-        "background_sphere_choice",
+        "background_aspect_choice",
         "background_talent_choice",
         "origin_insight_choice",
         *PLANNING_SLOTS,
@@ -87,7 +94,7 @@ _HISTORICAL_SLOT_KINDS = {
     "foundation_expression": FOUNDATION_SLOT,
     "foundation_stage": FOUNDATION_SLOT,
     "background_acquisition": "background_choice",
-    "background_sphere_acquisition": "background_sphere_choice",
+    "background_aspect_acquisition": "background_aspect_choice",
     "background_talent_acquisition": "background_talent_choice",
     "origin_insight_acquisition": "origin_insight_choice",
     "origin_insight_selection": "origin_insight_choice",
@@ -95,39 +102,51 @@ _HISTORICAL_SLOT_KINDS = {
     "tradition_acquisition": "subpath_choice",
     "item_acquisition": "item_priorities",
     "equipment_acquisition": "item_priorities",
-    "sect_trial_sphere_acquisition": "sphere_priorities",
-    "ai_bootstrap_sphere_acquisition": "sphere_priorities",
-    "sphere_acquisition": "sphere_priorities",
+    "sect_trial_aspect_acquisition": "aspect_priorities",
+    "ai_bootstrap_aspect_acquisition": "aspect_priorities",
+    "aspect_acquisition": "aspect_priorities",
     "sect_trial_talent_acquisition": "advancement_skeleton",
     "ai_bootstrap_talent_acquisition": "advancement_skeleton",
     "level_talent_acquisition": "advancement_skeleton",
-    "new_sphere_bonus_talent_acquisition": "advancement_skeleton",
+    "new_aspect_bonus_talent_acquisition": "advancement_skeleton",
     "talent_acquisition": "advancement_skeleton",
     "cultivation_insight_acquisition": "insight_priorities",
     "insight_acquisition": "insight_priorities",
-    "creation_training_sphere_acquisition": "advancement_skeleton",
+    "creation_training_aspect_acquisition": "advancement_skeleton",
     "creation_training_talent_acquisition": "advancement_skeleton",
 }
 
-_SPHERE_KINDS = frozenset(
-    {"sect_trial_sphere_acquisition", "ai_bootstrap_sphere_acquisition", "sphere_acquisition"}
+_ASPECT_KINDS = frozenset(
+    {"sect_trial_aspect_acquisition", "ai_bootstrap_aspect_acquisition", "aspect_acquisition"}
 )
 _FREE_TALENT_KINDS = frozenset(
     {
         "sect_trial_talent_acquisition",
         "ai_bootstrap_talent_acquisition",
-        "new_sphere_bonus_talent_acquisition",
+        "new_aspect_bonus_talent_acquisition",
     }
 )
 _ORDINARY_TALENT_KINDS = frozenset({"level_talent_acquisition", "talent_acquisition"})
 _INSIGHT_KINDS = frozenset({"cultivation_insight_acquisition", "insight_acquisition"})
 
 
+def preferred_acquisition_keys(
+    *, creation_training_active: bool, explicit_forging_active: bool,
+) -> tuple[frozenset[str], frozenset[str]]:
+    """Return the required and optional preferred acquisition keys for this run."""
+    required = PREFERRED_ACQUISITION_KEYS
+    if creation_training_active:
+        required = required | {"trained_choices"}
+    if explicit_forging_active:
+        required = required | {"forged_technique_concepts"}
+    return required, OPTIONAL_PREFERRED_ACQUISITION_KEYS
+
+
 def empty_acquisition_intent() -> dict[str, Any]:
     """Return the only preferred acquisition shape."""
 
     return {
-        "sphere_free_talent_pairs": [],
+        "aspect_free_talent_pairs": [],
         "ordinary_talent_ids": [],
         "insight_occurrences": [],
     }
@@ -344,7 +363,11 @@ def _historical_semantics(rows: list[dict[str, Any]], *, envelope: Mapping[str, 
     """Project established full rows into the preferred semantic buckets."""
 
     result = empty_acquisition_intent()
-    pending_spheres: list[str] = []
+    if envelope.get("creation_training_contract") is not None:
+        # No creation-training rows means no trained choices. Emit the empty
+        # array the sealed contract requires instead of omitting the key.
+        result["trained_choices"] = []
+    pending_aspects: list[str] = []
 
     for index, row in enumerate(rows):
         kind = _canonical_kind(row.get("kind"))
@@ -357,33 +380,33 @@ def _historical_semantics(rows: list[dict[str, Any]], *, envelope: Mapping[str, 
                 canonical_trained_choice({
                     "cl": row.get("effective_cl"),
                     "slot": parameters.get("slot", len(result.get("trained_choices") or []) + 1),
-                    "choice_type": "new_sphere" if kind == "creation_training_sphere_acquisition" else "known_sphere_talent",
+                    "choice_type": "new_aspect" if kind == "creation_training_aspect_acquisition" else "known_aspect_talent",
                     "record_id": record_id,
                     "source": parameters.get("source"),
                     "outcome": parameters.get("outcome"),
-                    **({"bonus_talent_id": parameters.get("bonus_talent_id")} if kind == "creation_training_sphere_acquisition" else {}),
+                    **({"bonus_talent_id": parameters.get("bonus_talent_id")} if kind == "creation_training_aspect_acquisition" else {}),
                 })
             )
             continue
-        if kind == "__free_sphere_talent_pair__":
-            sphere_id = row.get("sphere_id") or parameters.get("sphere_id")
-            if not isinstance(sphere_id, str):
-                sphere_id = pending_spheres.pop(0) if pending_spheres else None
-            result["sphere_free_talent_pairs"].append(
-                {"sphere_id": sphere_id, "talent_id": record_id}
+        if kind == "__free_aspect_talent_pair__":
+            aspect_id = row.get("aspect_id") or parameters.get("aspect_id")
+            if not isinstance(aspect_id, str):
+                aspect_id = pending_aspects.pop(0) if pending_aspects else None
+            result["aspect_free_talent_pairs"].append(
+                {"aspect_id": aspect_id, "talent_id": record_id}
             )
             continue
-        if kind in _SPHERE_KINDS:
-            pending_spheres.append(record_id)
+        if kind in _ASPECT_KINDS:
+            pending_aspects.append(record_id)
             continue
         if kind in _FREE_TALENT_KINDS:
-            sphere_id = row.get("sphere_id") or parameters.get("sphere_id")
-            if not isinstance(sphere_id, str) and pending_spheres:
-                sphere_id = pending_spheres.pop(0)
-            elif isinstance(sphere_id, str) and sphere_id in pending_spheres:
-                pending_spheres.remove(sphere_id)
-            result["sphere_free_talent_pairs"].append(
-                {"sphere_id": sphere_id, "talent_id": record_id}
+            aspect_id = row.get("aspect_id") or parameters.get("aspect_id")
+            if not isinstance(aspect_id, str) and pending_aspects:
+                aspect_id = pending_aspects.pop(0)
+            elif isinstance(aspect_id, str) and aspect_id in pending_aspects:
+                pending_aspects.remove(aspect_id)
+            result["aspect_free_talent_pairs"].append(
+                {"aspect_id": aspect_id, "talent_id": record_id}
             )
             continue
         if kind in _ORDINARY_TALENT_KINDS:
@@ -435,7 +458,7 @@ def _semantic_from_legacy_acquisition_rows(rows: list[dict[str, Any]], *, envelo
     normalized_rows: list[dict[str, Any]] = []
     for row in rows:
         kind = _canonical_kind(row.get("kind"))
-        if kind not in _HISTORICAL_SLOT_KINDS and kind != "__free_sphere_talent_pair__":
+        if kind not in _HISTORICAL_SLOT_KINDS and kind != "__free_aspect_talent_pair__":
             raise FoundryError(
                 "CG1_HISTORICAL_RESPONSE_UNSUPPORTED",
                 "The historical acquisition row kind is not a supported compatibility form.",
@@ -578,12 +601,12 @@ def canonical_semantic_acquisition(value: Mapping[str, Any] | None) -> dict[str,
 
     value = value if isinstance(value, Mapping) else {}
     pairs: list[dict[str, Any]] = []
-    for pair in value.get("sphere_free_talent_pairs") or []:
+    for pair in value.get("aspect_free_talent_pairs") or []:
         if not isinstance(pair, Mapping):
             continue
         pairs.append(
             {
-                "sphere_id": pair.get("sphere_id"),
+                "aspect_id": pair.get("aspect_id"),
                 "talent_id": pair.get("talent_id"),
             }
         )
@@ -600,7 +623,7 @@ def canonical_semantic_acquisition(value: Mapping[str, Any] | None) -> dict[str,
             item["parameters"] = deepcopy(occurrence.get("parameters") or {})
         insights.append(item)
     result = {
-        "sphere_free_talent_pairs": pairs,
+        "aspect_free_talent_pairs": pairs,
         "ordinary_talent_ids": ordinary,
         "insight_occurrences": insights,
     }
@@ -736,12 +759,10 @@ def _preferred_acquisition(
             "Preferred acquisition_intent must be one semantic object, not a list of backend rows.",
             status_code=422,
         )
-    expected = {"sphere_free_talent_pairs", "ordinary_talent_ids", "insight_occurrences"}
-    optional = {"manual_collection", "starting_kit"}
-    if creation_training_active:
-        expected.add("trained_choices")
-    if explicit_forging_active:
-        expected.add("forged_technique_concepts")
+    expected, optional = preferred_acquisition_keys(
+        creation_training_active=creation_training_active,
+        explicit_forging_active=explicit_forging_active,
+    )
     unexpected = sorted(set(raw) - expected - optional)
     missing = sorted(expected - set(raw))
     if unexpected or missing:
@@ -752,27 +773,27 @@ def _preferred_acquisition(
             status_code=422,
         )
     pairs: list[dict[str, Any]] = []
-    if not isinstance(raw["sphere_free_talent_pairs"], list):
-        raise FoundryError("CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID", "sphere_free_talent_pairs must be an array.", status_code=422)
-    seen_spheres: set[str] = set()
+    if not isinstance(raw["aspect_free_talent_pairs"], list):
+        raise FoundryError("CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID", "aspect_free_talent_pairs must be an array.", status_code=422)
+    seen_aspects: set[str] = set()
     seen_talents: set[str] = set()
-    for index, pair in enumerate(raw["sphere_free_talent_pairs"]):
-        if not isinstance(pair, Mapping) or set(pair) != {"sphere_id", "talent_id"}:
+    for index, pair in enumerate(raw["aspect_free_talent_pairs"]):
+        if not isinstance(pair, Mapping) or set(pair) != {"aspect_id", "talent_id"}:
             raise FoundryError(
                 "CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID",
-                "Each Aspect free-Talent acquisition must be exactly {sphere_id, talent_id}; planner event metadata is forbidden.",
+                "Each Aspect free-Talent acquisition must be exactly {aspect_id, talent_id}; planner event metadata is forbidden.",
                 details={"index": index},
                 status_code=422,
             )
-        sphere_id = pair.get("sphere_id")
+        aspect_id = pair.get("aspect_id")
         talent_id = pair.get("talent_id")
-        if not isinstance(sphere_id, str) or not sphere_id or not isinstance(talent_id, str) or not talent_id:
+        if not isinstance(aspect_id, str) or not aspect_id or not isinstance(talent_id, str) or not talent_id:
             raise FoundryError("CG1_PREFERRED_RESPONSE_ACQUISITION_INVALID", "Aspect/free-Talent IDs must be non-empty strings.", details={"index": index}, status_code=422)
-        if sphere_id in seen_spheres or talent_id in seen_talents:
-            raise FoundryError("CG1_DELEGATED_DUPLICATE_CHOICE", "Aspect/free-Talent acquisitions must be unique.", details={"index": index, "sphere_id": sphere_id, "talent_id": talent_id}, status_code=409)
-        seen_spheres.add(sphere_id)
+        if aspect_id in seen_aspects or talent_id in seen_talents:
+            raise FoundryError("CG1_DELEGATED_DUPLICATE_CHOICE", "Aspect/free-Talent acquisitions must be unique.", details={"index": index, "aspect_id": aspect_id, "talent_id": talent_id}, status_code=409)
+        seen_aspects.add(aspect_id)
         seen_talents.add(talent_id)
-        pairs.append({"sphere_id": sphere_id, "talent_id": talent_id})
+        pairs.append({"aspect_id": aspect_id, "talent_id": talent_id})
 
     ordinary = _strict_string_list(raw["ordinary_talent_ids"], field="acquisition_intent.ordinary_talent_ids")
     if not isinstance(raw["insight_occurrences"], list):
@@ -808,7 +829,7 @@ def _preferred_acquisition(
             item["parameters"] = deepcopy(dict(occurrence["parameters"]))
         insights.append(item)
     result = {
-        "sphere_free_talent_pairs": pairs,
+        "aspect_free_talent_pairs": pairs,
         "ordinary_talent_ids": ordinary,
         "insight_occurrences": insights,
     }
@@ -957,6 +978,7 @@ def normalize_selection_intent(
             for kind in {
                 "starting_state",
                 "background_acquisition",
+                "path_acquisition",
                 "ability_score_change",
                 "level_advance",
                 "item_acquisition",
@@ -975,6 +997,15 @@ def normalize_selection_intent(
                 bounded["background_ability"] = background_parameters["ability"]
             if "background_ability_amount" not in bounded and type(background_parameters.get("amount")) is int:
                 bounded["background_ability_amount"] = background_parameters["amount"]
+        existing_key_picks = bounded.get(path_keys.CHOICE_FIELD)
+        key_picks = dict(existing_key_picks) if isinstance(existing_key_picks, Mapping) else {}
+        for path_row in historical_by_kind["path_acquisition"]:
+            path_id = path_row.get("record_id")
+            key_ability = (path_row.get("parameters") or {}).get("key_ability")
+            if isinstance(path_id, str) and isinstance(key_ability, str):
+                key_picks.setdefault(path_id, key_ability)
+        if key_picks:
+            bounded[path_keys.CHOICE_FIELD] = key_picks
 
         milestone_changes = dict(bounded.get("ability_score_changes_by_milestone_id") or {})
         progression_by_cl = dict(bounded.get("path_progression_by_cl") or {})

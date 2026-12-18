@@ -8,7 +8,7 @@ from tests.ai_tiers_native_support import OWNER, fight
 
 
 def test_tricky_table_turn_survives_the_plain_nested_setting(tmp_path):
-    combat, mid, _ = fight(tmp_path, ["tianxia.talent.sabers.battlefield_beheading_line"])
+    combat, mid, _ = fight(tmp_path, ["tianxia.talent.sabers.sovereign_saber_arts#battlefield_beheading_line"])
     combat.set_controller_mode(mid, actor_id=OWNER, controller_mode="LOCAL_AUTO", ai_tier="TRICKY")
     context = combat.ai_decision_context(combat._load_session(mid))
     assert context.tactics["tier"] == "TRICKY"

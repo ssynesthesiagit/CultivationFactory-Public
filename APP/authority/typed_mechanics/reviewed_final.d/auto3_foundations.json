@@ -1,0 +1,469 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.d",
+ "note": "AUTO3. Defensive Discipline choice has engine and table-service regression coverage. Other tests in test_auto3_foundations.py inspect compilation; Body Tempering's mundane-only resistance scope additionally has a real-bundle execution check there (ENGPUSH16). Unproved behavior riders are retained. Iron Fist, Iron Voice and Meridian Regulation are already reviewed elsewhere and are not reviewed again here.",
+ "mechanics": {
+  "tianxia.path.body_refining.feature.extra_attack": {
+   "text_sha256": "bf9d36eb2b2f60faacf83874833c9159cf198c032ecad7dd0575670c9524de1b",
+   "effects": [
+    {
+     "attack_kind": "weapon",
+     "count": 2,
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:72",
+     "on_hit": [],
+     "origin": "parser",
+     "type": "attack"
+    },
+    {
+     "attack_kind": "weapon",
+     "count": 2,
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:72",
+     "on_hit": [],
+     "origin": "parser",
+     "type": "attack"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "extra_attacks": 1,
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_attack",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you take the Attack action"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.body_refining.feature.body_tempering": {
+   "text_sha256": "1d32a8c99d507d77ff6ce76ed461d88ab6d465989187c0d584a8bb91bce480f4",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:75",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "resistance"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "special",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:75",
+     "flat": 0,
+     "formula": "none",
+     "on": "saving throws against extreme heat, extreme cold, high altitude, forced marches, starvation, dehydration, and suffocation",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.body_refining.feature.stamina_guard": {
+   "text_sha256": "30e35783255b059fadeaa697a5dba82e87570fb3748b79a2ec2403630f94d607",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Damage is first applied to you.",
+    "requirement": null,
+    "source": "printed_trigger"
+   },
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_max_formula": "pb",
+      "per_unit": {
+       "count": 1,
+       "sides": 10
+      }
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:63",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model_v2",
+     "type": "spend_resource"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 10
+     },
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:63",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "damage_modifier"
+    }
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.nascent_soul": {
+   "text_sha256": "08a1d7604293f78d0686f963d97b8a2625c13deb257feaa10884d3f077332323",
+   "effects": [
+    {
+     "ability": "con",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:105",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "on_fail": [],
+     "on_success": [],
+     "origin": "model_v2",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:105",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model",
+     "type": "gain_resource"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_turn",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Remote Technique Origin"
+    ],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You fail a Constitution saving throw to maintain a Qi-powered feature."
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.qi_cultivation.feature.qi_technique_potency": {
+   "text_sha256": "76c144ce62c6925dba550a74ea58eb184df5d3ebdc798e3c97b50e3a43b4628d",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:56",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "on": "",
+     "on_hit_bonus": null,
+     "origin": "model",
+     "type": "extra_damage"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:56",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "on": "",
+      "origin": "model_v2",
+      "type": "damage_modifier"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_aspect_technique",
+    "source": "model_v2",
+    "targets": [],
+    "when": "use"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a Qi-powered feature deals damage"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.path.body_refining.feature.tempered_response": {
+   "text_sha256": "040e0707cbf0b32cec014a1efb379540c28b29c486e91bc39f494cf30271d16c",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:47",
+     "flat": 1,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "spend_resource"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "failed_save"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you fail a saving throw using your chosen ability"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.path.qi_cultivation.feature.cultivated_response": {
+   "text_sha256": "6ef0d5a93d8a26844eafa9ddcd9fe152cd15d37329569f43a532999c18258289",
+   "effects": [],
+   "options": [
+    {
+     "effects": [
+      {
+       "ability": "dex",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:45",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Reflexive Circulation"
+    },
+    {
+     "effects": [
+      {
+       "ability": "int",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:45",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Calculated Circulation"
+    },
+    {
+     "effects": [
+      {
+       "ability": "cha",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "special",
+       "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:45",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Imperious Circulation"
+    }
+   ],
+   "modifier": {
+    "effects": [],
+    "group": "",
+    "limit": "once_per_round",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "any_save",
+    "source": "model_v2",
+    "targets": [],
+    "when": "failed_save"
+   },
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "You fail the selected saving throw."
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.path.qi_cultivation.feature.qi_armor": {
+   "text_sha256": "f523a4cf694523e2e22ed56be8f5c0ccca4b76713ea28dd0431f51ddb4994b69",
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You are hit by a ranged attack roll.",
+    "requirement": null,
+    "source": "printed_trigger"
+   },
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:69",
+     "flat": 5,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "ac_bonus"
+    }
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

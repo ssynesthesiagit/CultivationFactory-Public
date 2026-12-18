@@ -10,8 +10,8 @@ import copy
 from typing import Any
 
 from app.core import FoundryError
-from non_sphere_authority.method_mechanics import compile_method_mechanics
-from non_sphere_authority.service import COMPACT_TO_CANONICAL
+from non_aspect_authority.method_mechanics import compile_method_mechanics
+from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from stage2.formulas import evaluate_formula
 from . import table_advance as ta
 

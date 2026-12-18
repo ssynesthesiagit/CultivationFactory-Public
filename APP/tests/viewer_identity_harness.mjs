@@ -15,13 +15,13 @@ import {createFogMemoryStore} from '../static/tabletop/fog_memory_store.js';
 import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from '../static/tabletop/fog-altitude.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 import {decisionChanged} from '../static/tabletop/pending-decision.js';
-import {setGlassSceneVisibility} from '../static/tabletop/glass-scene.js';
 import {retainMenuInspection} from '../static/tabletop/assisted-menu.js';
 import {combineLightPayloads} from '../static/tabletop/light_layer.js';
 import {createViewerStore, resolveViewerIdentity, isPrimaryFighter, mintViewId, isValidViewId}
   from '../static/tabletop/viewer-identity.js';
 import {compactStatePath} from '../static/tabletop/movement-grid.js';
 import {tabletopBindings} from './tabletop_bindings.mjs';
+import {unsealShapes} from '../static/tabletop/unseal-shapes.js';
 import {installDOM} from './objects_dom_stub.mjs';
 import {renderBindings} from './render_bindings.mjs';
 
@@ -97,13 +97,15 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
   };
   const noop = () => {};
   let client;
-  const bindings = {...tabletopBindings, board, document, window, history, location, URL, URLSearchParams, heightFeet, flightText,
+  // unsealShapes is named explicitly (as in sol217/sol219): mapFromState calls it, so the extracted
+  // production functions must not depend on the dynamic import scan alone to receive it.
+  const bindings = {...tabletopBindings, unsealShapes, board, document, window, history, location, URL, URLSearchParams, heightFeet, flightText,
     viewerStore, viewId, resolveViewerIdentity, isPrimaryFighter, mintViewId, isValidViewId,
     createViewerStore, DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers,
     modelOwner, isModelSeat, serverDriving, initials, treeCells, centerlineTerrain, opacityGrid, perceivedCells, perceivedObjects,
     tokenHiddenByFog, tokenSensePresentation, wallCells, wallSightCells, blockerSegments, visibilityPolygons,
     altitudeVisibilityPolygons, altitudeFogKey, viewerEye,
-    tableObjectTokens, decisionChanged, setGlassSceneVisibility, retainMenuInspection, combineLightPayloads, compactStatePath,
+    tableObjectTokens, decisionChanged, retainMenuInspection, combineLightPayloads, compactStatePath,
     TEAM_HEX:{0:'#fff',1:'#000',2:'#aaa'}, enc:encodeURIComponent,
     $: selector => document.querySelector(selector),
     escapeHtml: value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])),

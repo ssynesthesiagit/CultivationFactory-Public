@@ -36,7 +36,7 @@ def test_valid_fixture_contains_requested_record_classes(fixture_root: Path, opt
     result = validate_content_pack(fixture_root / "valid" / "minimal_pack", options)
     matrix = result.artifacts.capability_matrix
     ids = {row["record_id"] for row in matrix["records"]}
-    assert "tianxia.sphere.fire.fixture" in ids
+    assert "tianxia.aspect.fire.fixture" in ids
     assert "tianxia.talent.fire.flame_lash.fixture" in ids
     graph_nodes = {row["node_id"] for row in result.artifacts.dependency_graph["nodes"]}
     assert "pack:tianxia.core.primitives" in graph_nodes

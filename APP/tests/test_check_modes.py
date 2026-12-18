@@ -1,4 +1,4 @@
-"""Advantage and Disadvantage on ability checks (owner 2026-09-28: "make sure all the talents ... is applied"): a typed
+"""Advantage and Disadvantage on ability checks: a typed
 "on ... checks" effect is a condition carrying the check mode, and the table's checks read it."""
 
 from factory_authoring.roll_targets import _check_keys

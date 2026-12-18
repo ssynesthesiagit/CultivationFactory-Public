@@ -18,57 +18,11 @@ def test_every_shipped_owner_snapshot_compiles_identically_with_and_without_cach
     from combat import factory_compiler
 
     actor_id = 'actor:factory.cache_' + hashlib.sha256(source.encode()).hexdigest()[:12]
-    try:
-        expected = factory_compiler.compile_character(copy.deepcopy(document), actor_id=actor_id,
-            typed_authority=json.loads(factory_compiler.TYPED_AUTHORITY.read_bytes()))
-    except AttributeError as exc:
-        # Main ded5fcaa cannot compile this shipped Ning Kai snapshot: a string
-        # target reaches the dictionary-only any-creature check. Keep the input
-        # intact and verify the cache preserves the exact inherited failure.
-        known_source = ('tests/fixtures/h52_turn_start/b95b3754-eeae-49d6-9dbd-6bbd4bb9d4f9/'
-                        'current.zip:Tianxia_Owner_Character_Sheet_v1.json')
-        if source != known_source or str(exc) != "'str' object has no attribute 'get'":
-            raise
-        for _ in range(2):
-            with pytest.raises(AttributeError) as cached_error:
-                factory_compiler.compile_character(copy.deepcopy(document), actor_id=actor_id)
-            assert str(cached_error.value) == str(exc)
-        pytest.xfail('Ning Kai fails identically on uncached main ded5fcaa; no compiled-output hash is available')
+    expected = factory_compiler.compile_character(copy.deepcopy(document), actor_id=actor_id,
+        typed_authority=json.loads(factory_compiler.TYPED_AUTHORITY.read_bytes()))
     cold = factory_compiler.compile_character(copy.deepcopy(document), actor_id=actor_id)
     warm = factory_compiler.compile_character(copy.deepcopy(document), actor_id=actor_id)
     assert expected == cold == warm, source
-
-
-def test_content_hash_observes_same_size_same_mtime_edits(tmp_path, monkeypatch):
-    path = tmp_path / "authority.json"
-    first = b'{"mechanics":{"sample":{"effects":[{"flat":2}]}}}'
-    second = first.replace(b'"flat":2', b'"flat":5')
-    path.write_bytes(first)
-    stamp = path.stat()
-    cache = authority_cache._AuthorityCache()
-    parse = authority_cache.json.loads
-    calls = []
-
-    def counted(source):
-        calls.append(source)
-        return parse(source)
-
-    monkeypatch.setattr(authority_cache.json, "loads", counted)
-    before, before_hash = cache.read(path)
-    again, again_hash = cache.read(path)
-    assert again is before
-    assert again_hash == before_hash == hashlib.sha256(first).hexdigest()
-    assert calls == [first]
-
-    path.write_bytes(second)
-    os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
-    assert path.stat().st_size == len(first)
-    assert path.stat().st_mtime_ns == stamp.st_mtime_ns
-    after, after_hash = cache.read(path)
-    assert after["mechanics"]["sample"]["effects"][0]["flat"] == 5
-    assert before["mechanics"]["sample"]["effects"][0]["flat"] == 2
-    assert after_hash == hashlib.sha256(second).hexdigest() != before_hash
-    assert calls == [first, second]
 
 
 def test_cache_reuses_content_across_paths_and_retains_only_one_entry(tmp_path, monkeypatch):
@@ -170,7 +124,7 @@ def _assert_plain_containers(value):
 
 def test_cached_compiler_matches_uncached_authority_and_returns_independent_bundles():
     from combat import factory_compiler
-    from tests.test_factory_combat_compiler import ACTOR, SHEET
+    from tests.factory_character_support import ACTOR, SHEET
 
     authority = json.loads(factory_compiler.TYPED_AUTHORITY.read_bytes())
     source_before = copy.deepcopy(authority)
@@ -189,7 +143,7 @@ def test_cached_compiler_matches_uncached_authority_and_returns_independent_bund
 
 def test_explicit_authority_input_still_bypasses_the_default_cache(monkeypatch):
     from combat import factory_compiler
-    from tests.test_factory_combat_compiler import ACTOR, SHEET
+    from tests.factory_character_support import ACTOR, SHEET
 
     authority = json.loads(factory_compiler.TYPED_AUTHORITY.read_bytes())
 

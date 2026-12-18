@@ -1,0 +1,1354 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field": {
+   "text_sha256": "0f90f558b458ffd4dae94af11795e8a298d6d4d7e56868b5ac4ed9a26824c988",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "who": "hostile",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "count_formula": null,
+            "sides": 6,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "force"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:70",
+           "origin": "model_v2",
+           "dice_by_cl": [
+            [
+             1,
+             10,
+             3,
+             6
+            ],
+            [
+             11,
+             16,
+             5,
+             6
+            ],
+            [
+             17,
+             20,
+             7,
+             6
+            ]
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "prone",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:70",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:70",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 4
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well": {
+   "text_sha256": "0f90f558b458ffd4dae94af11795e8a298d6d4d7e56868b5ac4ed9a26824c988",
+   "effects": [
+    {
+     "type": "rider_choose_area_recipients"
+    },
+    {
+     "ability": "str",
+     "applies_to": "creatures_in_area",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "toward_center",
+       "distance_ft": 20,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:71",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "forced_movement"
+      }
+     ],
+     "on_success": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "toward_center",
+       "distance_ft": 5,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:71",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_v2",
+       "type": "forced_movement"
+      }
+     ],
+     "origin": "model_v2",
+     "recipient_text": "Creatures of your choice inside the area make Strength saving throws.",
+     "type": "save"
+    },
+    {
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:71",
+     "type": "gravity_center_prone"
+    },
+    {
+     "ability": "none",
+     "applies_to": "creatures_in_area",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 20,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:71",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 3
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip": {
+   "text_sha256": "e3574521091f1a80187259c00c5dd215f9430e746434617f3dcbdc111077f0b9",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "grappled",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:97",
+       "origin": "model_v2",
+       "condition_data": {
+        "reach_ft": 100000
+       }
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "damage_types": [
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "concentration",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:97",
+       "origin": "model_v2",
+       "deferred": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:97",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#event_horizon_prison": {
+   "text_sha256": "8ed34074c6f9c82dfecd837dcde8658bfce1bbb8c87349ea322dd2932e4c769d",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "who": "any",
+       "on": [
+        "start"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "creatures_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "count_formula": null,
+            "sides": 10,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "force"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:119",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:119",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 12
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "tianxia.talent.gravity.field_arts#falling_line": {
+   "text_sha256": "dee96f791c405def5161291c3b84e98f1ccd835bf9dfe4ef22a113de52c98d41",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "force"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:60",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "rider_menu",
+       "id": "gravity_falling_line",
+       "count": 1,
+       "label": "Pull it 10 feet along the line: which way?",
+       "options": [
+        {
+         "id": "away",
+         "label": "Along the line, away from you",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "id": "toward",
+         "label": "Along the line, toward you",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "direction": "toward"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:60",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 30,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:60",
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 30,
+    "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:60",
+    "source": "text"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#gravitic_armor": {
+   "text_sha256": "c278d6dd00bd92b00177903a58c196685d76b014ea570f24a01bf33c7ace30d8",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:102",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:102",
+     "origin": "model_v2"
+    },
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "being Grappled, knocked Prone, or moved against your will",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:102",
+     "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "gravitic_armor",
+     "label": "Gravitic Armor",
+     "duration": "concentration",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:102"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 5
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.gravity.heaven_s_weight": {
+   "text_sha256": "6f491079f35be0a520f214253321ff99816e98b54e8436a1108696a41ffa6a2a",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "restrained",
+       "base_condition": "restrained",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "rule": {
+        "no_teleport": true,
+        "save_mode": {
+         "STR": "DISADVANTAGE",
+         "DEX": "DISADVANTAGE"
+        }
+       },
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
+        }
+       ],
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
+      },
+      {
+       "type": "gravity_no_flight",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "label": "Heaven's Weight: its Fly Speed is 0 while the weight holds, so a creature that cannot Hover falls.",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
+       "origin": "reviewed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "gravity_no_flight",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "label": "Heaven's Weight: its Fly Speed is 0 until the start of its next turn.",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
+       "origin": "reviewed"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127",
+       "origin": "model_v2"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:127"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 15
+     }
+    ]
+   ],
+   "use_limit": "text:once per week.",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.gravity.weight_arts#orbiting_guard": {
+   "text_sha256": "9d3cf0eeb18a643c80dfbeb9f1e9512030f4806c6c5bae44918381c36bd6995a",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 1,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:57",
+     "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "orbiting_guard",
+     "label": "Orbiting Guard",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:57"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#world_crushing_pressure": {
+   "text_sha256": "4ab9eec02c843b9d2cae32e279268547a146842e1cd8f7dcf1bb82275c06eaef",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "who": "hostile",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "recipient_text": "Choose creatures to exclude. When another creature enters the area for the first time on a turn or starts its turn inside, it makes a Strength saving throw.",
+         "applies_to": "creatures_in_area",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "force"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118",
+           "origin": "model_v2"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "prone",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118",
+           "origin": "model_v2"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "restrained",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118",
+           "origin": "model_v2"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118",
+           "origin": "model_v2"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "duration": "until_start_of_next_turn",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:118"
+          }
+         ],
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 30,
+    "centered_on_self": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 12
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null
+  },
+  "GUARDIAN_BASE_CHALLENGE_PRACTICE": {
+   "text_sha256": "52cdcb7c96ace06f16245e8a7d57207d9b72f814fa9605ae7d3d02bc1948e954",
+   "effects": [
+    {
+     "type": "save",
+     "unless_kind": {
+      "kinds": [
+       "mindless"
+      ]
+     },
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "guardian_challenge",
+       "applies_to": "target",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:32"
+      }
+     ],
+     "on_success": [],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature that can perceive your challenge"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "range": null,
+   "area": null,
+   "target": null,
+   "options": null,
+   "modifier": null,
+   "text_sha256": "24ed8356b3328936fd0bd0434329cefec6b6f9d23eb4dc20a3521a6483351f7f",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 4,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
+     "origin": "model_v2"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110"
+    },
+    {
+     "type": "state",
+     "name": "adamant_guardian_incarnation",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "prone"
+     ],
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
+     "origin": "reviewed"
+    },
+    {
+     "type": "guardian_adamant",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
+     "origin": "reviewed"
+    }
+   ]
+  },
+  "tianxia.talent.guardian.fortress_breaker_s_denial_i_will_hear": {
+   "text_sha256": "4b02b7487f348be136a1929dc56fdd65456d0f571fad45b585c800c9f47ee7a2",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103",
+       "origin": "model_v2"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "remaining_movement",
+       "applies_to": "target",
+       "flat": -10,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:103"
+      }
+     ],
+     "origin": "model_v2"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "One hostile creature within 30 feet moves, teleports, or is forcibly moved",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#heaven_defying_bulwark": {
+   "text_sha256": "3c4f34e464922e813fe1aa0461ed7d4a76c644898217508edf88554f48cd4722",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "creatures_in_area",
+     "dice": {
+      "count": 6,
+      "count_formula": null,
+      "sides": 10,
+      "bonus": null,
+      "bonus_formula": null
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:119",
+     "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "creatures_in_area",
+     "flat": 5,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:119",
+     "origin": "model_v2",
+     "only_if_zero": true,
+     "no_opportunity_attacks": true
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or allies within 30 feet would take damage from one effect",
+    "requirement": null,
+    "source": "printed_action_type",
+    "classification": {
+     "kinds": [
+      "ally_damaged"
+     ],
+     "includes_self": true,
+     "range_ft": 30
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.guardian.shield_companion_reaction": {
+   "text_sha256": "3182add381685463437663a7aba28871623bc56ed4e91107a0ee6ee48fec6529",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "flat": 5,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:48",
+     "origin": "model_v2",
+     "deferred": true
+    },
+    {
+     "roll_target": {
+      "kind": "save"
+     },
+     "type": "attack_modifier",
+     "applies_to": "ally",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity saving throw result",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:48",
+     "origin": "model"
+    }
+   ],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [],
+    "scope": "any_save",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Rescue",
+    "precondition": "",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "save"
+      },
+      "type": "attack_modifier",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "the saving throw result",
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:48",
+      "origin": "model_v2"
+     }
+    ]
+   },
+   "activation": {
+    "economy": "reaction",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  }
+ }
+}

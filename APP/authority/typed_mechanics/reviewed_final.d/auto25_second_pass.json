@@ -1,0 +1,346 @@
+{
+ "mechanics": {
+  "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK": {
+   "text_sha256": "cc90073de509eae65c5cf00d6d614b09c8d7d101efb05f10d91e1fbe2bfee94b",
+   "effects": [],
+   "modifier": null,
+   "cost": [],
+   "activation": {
+    "economy": "passive"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution": {
+   "text_sha256": "66f758b92797f870a999da10fa83c854ce424a3af0f76507975b133ad416aeed",
+   "effects": [],
+   "modifier": null,
+   "cost": [],
+   "activation": {
+    "economy": "passive"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 5
+  },
+  "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery": {
+   "text_sha256": "b3cabcbbcde3713d7fd93ca4090a68e973bc7148498b85ccda549ecd1f265eeb",
+   "effects": [],
+   "modifier": null,
+   "cost": [],
+   "activation": {
+    "economy": "passive"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR": {
+   "text_sha256": "e9c7686ad5fdde5cb9a1b679596aebb4ce735e5b4ed5939090a4dfacb404ea29",
+   "effects": [
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+     "on_fail": [
+      {
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+       "type": "condition"
+      }
+     ],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    },
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "until_start_of_next_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model",
+     "type": "reaction_denied"
+    },
+    {
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+     "on_fail": [
+      {
+       "condition": "reaction_denied",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+       "type": "condition"
+      }
+     ],
+     "on_success": [],
+     "origin": "parser",
+     "type": "save"
+    }
+   ],
+   "modifier": {
+    "effects": [
+     {
+      "ability": "wis",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "until_start_of_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:56",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_v2",
+        "type": "reaction_denied"
+       }
+      ],
+      "on_success": [],
+      "origin": "model_v2",
+      "type": "save"
+     }
+    ],
+    "group": "Rhythm",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Broken-Rhythm Strike"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Broken-Rhythm Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit a creature with Broken-Rhythm Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.drunken_style.crooked_orbit_step_palm_of_the_missing_beat_stumble_through_blades": {
+   "text_sha256": "e9b72c28a96e8d23c9b436b68b141a4f33e8fe79d086c8c7a2a8d2b4d186956d",
+   "effects": [],
+   "modifier": {
+    "effects": [
+     {
+      "at": "hit",
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          10,
+          20,
+          3,
+          8
+         ]
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:84",
+        "flat": 0,
+        "formula": "none",
+        "inherit_damage_type": true,
+        "on_hit_bonus": null,
+        "origin": "reviewed",
+        "type": "extra_damage"
+       },
+       {
+        "ability": "wis",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:84",
+        "on_fail": [
+         {
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:84",
+          "origin": "reviewed",
+          "type": "reaction_denied"
+         }
+        ],
+        "on_success": [],
+        "origin": "reviewed",
+        "type": "save"
+       }
+      ],
+      "mark": "Off-Rhythm",
+      "type": "if_marked"
+     }
+    ],
+    "group": "Rhythm",
+    "limit": "none",
+    "optional": false,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "reviewed",
+    "targets": [
+     "Broken-Rhythm Strike"
+    ],
+    "when": "hit"
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Broken-Rhythm Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit an Off-Rhythm creature with Broken-Rhythm Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 5,
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Stumble Through Blades (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:85)."
+   ]
+  },
+  "TAL_DRUNKEN_STYLE_SLIPPING_PALM": {
+   "text_sha256": "8fc8a372b73341bc3f73baeb3566b89d769b1e765b8f22ecf2ad5a13b4d08de5",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Broken-Rhythm Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "Rhythm",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "at": "hit",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "menu",
+          "id": "drunken_slipping_palm_choice",
+          "name": "Slipping Palm",
+          "label": "Choose the Slipping Palm outcome",
+          "count": 1,
+          "options": [
+           "Push the target 5 feet away",
+           "Knock the target Prone",
+           "Move yourself 5 feet freely"
+          ],
+          "default": [
+           "Push the target 5 feet away"
+          ],
+          "cast_only": true,
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:54",
+          "origin": "reviewed"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away",
+          "menu": "drunken_slipping_palm_choice",
+          "option": "Push the target 5 feet away",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:54",
+          "origin": "reviewed"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "menu": "drunken_slipping_palm_choice",
+          "option": "Knock the target Prone",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:54",
+          "origin": "reviewed"
+         },
+         {
+          "type": "general_rider_step",
+          "distance_ft": 5,
+          "no_oa_from_target": true,
+          "menu": "drunken_slipping_palm_choice",
+          "option": "Move yourself 5 feet freely",
+          "label": "Slipping Palm",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:54",
+          "origin": "reviewed"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "general_rider_step",
+          "distance_ft": 5,
+          "no_oa_from_target": true,
+          "label": "Slipping Palm",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:54",
+          "origin": "reviewed"
+         }
+        ],
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:54",
+        "origin": "reviewed"
+       }
+      ]
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": "Broken-Rhythm Strike",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you hit an Off-Rhythm creature with Broken-Rhythm Strike"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

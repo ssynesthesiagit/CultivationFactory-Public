@@ -1,0 +1,1632 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "BRUTE_BASE_BRUTE_MANEUVERS": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "BRUTE_BASE_BRUTE_MANEUVERS",
+   "kind": "base_ability",
+   "name": "Brute Maneuvers",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 33,
+    "end_line": 37,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "eb8bdc990f6e1652d3e2009e9e0e6193d160148a12c365108633dd8a9c96caac"
+   },
+   "activation": {
+    "economy": "special",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Brutal Shove"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "eb8bdc990f6e1652d3e2009e9e0e6193d160148a12c365108633dd8a9c96caac"
+  },
+  "GUARDIAN_BASE_PATROL_PRACTICE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "GUARDIAN_BASE_PATROL_PRACTICE",
+   "kind": "base_ability",
+   "name": "Patrol Practice",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 36,
+    "end_line": 41,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "926484b0dc58d8196a1a9112696f6f3143f5c36f6bc1d3ff5b0b5e93aa93240d"
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": {
+    "shape": "special",
+    "size_ft": null,
+    "text": "Aura of `melee reach + 10 ft`"
+   },
+   "target": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "guardian_patrol",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:36"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "926484b0dc58d8196a1a9112696f6f3143f5c36f6bc1d3ff5b0b5e93aa93240d"
+  },
+  "tianxia.talent.brute.brutal_manhandle_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.brute.brutal_manhandle_focus",
+   "kind": "talent",
+   "name": "Brutal Manhandle",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 53,
+    "end_line": 53,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "ae4f50a7ef6c7ac10e25c1c002500e831011769583ae83bd214d3933735d0eca"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When applying one Manhandle talent",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Manhandle"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "ae4f50a7ef6c7ac10e25c1c002500e831011769583ae83bd214d3933735d0eca",
+   "automation_coverage": "FULL"
+  },
+  "TAL_BRUTE_GREATER_BRUTE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_BRUTE_GREATER_BRUTE",
+   "kind": "talent",
+   "name": "Greater Brute",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 61,
+    "end_line": 61,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "68c572028e4245184f8a1e99ca9e08e6d8e2a117d98898cc390029beb4e2c870"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "general_skill_expertise",
+     "skill": "Athletics",
+     "ability": "STR",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:61"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "68c572028e4245184f8a1e99ca9e08e6d8e2a117d98898cc390029beb4e2c870",
+   "automation_coverage": "FULL"
+  },
+  "TAL_BRUTE_HUMILIATE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_BRUTE_HUMILIATE",
+   "kind": "talent",
+   "name": "Humiliate",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 44,
+    "end_line": 44,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "468b8b4d3dff808918a9db87ea863b447959fa03834fb5d289d494db963544b0"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Brutal Shove"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Manhandle",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "applies_to": "target",
+      "on_success": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:44",
+      "on_fail": [
+       {
+        "type": "speed",
+        "becomes": 0,
+        "applies_to": "target",
+        "duration": "target_next_turn",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:44"
+       }
+      ]
+     }
+    ]
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "468b8b4d3dff808918a9db87ea863b447959fa03834fb5d289d494db963544b0",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#mighty_hurl": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance",
+   "kind": "talent",
+   "name": "Mighty Hurl",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 87,
+    "end_line": 87,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "fd92c800cfe0ad20cc322d638abe716872368a49b2c47379de08d6d0b1025cf8"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When using Throw",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Throw"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "10c27a349632ae2e7c505407bfa755a72093dadf6e668d59dd417391f6f7a025"
+  },
+  "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#rooted_stance": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance",
+   "kind": "talent",
+   "name": "Rooted Stance",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 89,
+    "end_line": 89,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "665031cfbb17cfd9f15846d18ada872b6745daf1d79d1054b3eb8b87305f1bad"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "10c27a349632ae2e7c505407bfa755a72093dadf6e668d59dd417391f6f7a025",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.brute.throw_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.brute.throw_focus",
+   "kind": "talent",
+   "name": "Throw",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 48,
+    "end_line": 48,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "db368cdc1afa8925997d7b56e6839d65ec83d1d6f60d67e542d6b0e55fc1cedc"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Brutal Shove"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Manhandle",
+    "precondition": "",
+    "martial_focus": true,
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "direction": "away",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:48"
+     },
+     {
+      "type": "save",
+      "ability": "dex",
+      "applies_to": "target",
+      "on_success": [],
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:48",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:48"
+       }
+      ]
+     }
+    ]
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "db368cdc1afa8925997d7b56e6839d65ec83d1d6f60d67e542d6b0e55fc1cedc",
+   "automation_coverage": "FULL"
+  },
+  "TAL_GUARDIAN_BODYGUARD": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_GUARDIAN_BODYGUARD",
+   "kind": "talent",
+   "name": "Bodyguard",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 66,
+    "end_line": 66,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "a23d406cb18ec641fb26761b39bbaf3c4f927a92f317d97a6f4fa4fbe937c9d4"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Interpose"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "a23d406cb18ec641fb26761b39bbaf3c4f927a92f317d97a6f4fa4fbe937c9d4",
+   "automation_coverage": "FULL"
+  },
+  "TAL_GUARDIAN_COLD_IRON_CALL": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_GUARDIAN_COLD_IRON_CALL",
+   "kind": "talent",
+   "name": "Cold Iron Call",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 68,
+    "end_line": 68,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "ebf9772ede800c694c8c23b063875cfd83630ea3eb52983758ef65b2bde77065"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you would be affected by a supernatural effect that does not merely deal damage",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "ebf9772ede800c694c8c23b063875cfd83630ea3eb52983758ef65b2bde77065"
+  },
+  "tianxia.talent.guardian.complex_patrol_focus": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.complex_patrol_focus",
+   "kind": "talent",
+   "name": "Complex Patrol",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 83,
+    "end_line": 83,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "8d4d69adbfa5d4bb92b9aaf9570d0e21643923dffa1d9db2c2f49d4edb3b59e1"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When establishing Patrol",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Patrol"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "8d4d69adbfa5d4bb92b9aaf9570d0e21643923dffa1d9db2c2f49d4edb3b59e1",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.guardian.court_of_the_unbroken_gate_martial_domain": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.court_of_the_unbroken_gate_martial_domain",
+   "kind": "talent",
+   "name": "Court of the Unbroken Gate",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 89,
+    "end_line": 94,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "952d4f2f2bcb7531c48e5ef16858f3d0632d3e11d39d7fa4e3c4339973907df8"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "self",
+     "difficult": false,
+     "obscured": false,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "court_of_the_unbroken_gate",
+     "duration": "one_minute",
+     "ends_if_incapacitated": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "952d4f2f2bcb7531c48e5ef16858f3d0632d3e11d39d7fa4e3c4339973907df8"
+  },
+  "tianxia.talent.guardian.deep_reservoir_up_to_2": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.deep_reservoir_up_to_2",
+   "kind": "talent",
+   "name": "Deep Reservoir",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 47,
+    "end_line": 47,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "55534cbeeec666077c5f1fc98ebc594d5c7a6512426702826e57522ca0c72091"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "55534cbeeec666077c5f1fc98ebc594d5c7a6512426702826e57522ca0c72091"
+  },
+  "TAL_GUARDIAN_DURABLE": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_GUARDIAN_DURABLE",
+   "kind": "talent",
+   "name": "Durable",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 67,
+    "end_line": 67,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "cded015331bb0443005af130e87cbb94577729937c3268eb96c8eb11ca51325a"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you fail a saving throw against one of the following",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "cded015331bb0443005af130e87cbb94577729937c3268eb96c8eb11ca51325a"
+  },
+  "tianxia.talent.guardian.guardian_s_focus_focus_1_round": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.guardian_s_focus_focus_1_round",
+   "kind": "talent",
+   "name": "Guardian’s Focus",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 49,
+    "end_line": 49,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "912222f112a709b30547565fbc8413cd1a2a40a8331caf1d753e9a6535e135c4"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When one of the following occurs",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "912222f112a709b30547565fbc8413cd1a2a40a8331caf1d753e9a6535e135c4"
+  },
+  "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#punishment_returned": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned",
+   "kind": "talent",
+   "name": "Punishment Returned",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 99,
+    "end_line": 99,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "005f7444c5441d615abde6e081f28964d5bb65374d626a14665d7bc37102215b"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "You hit one creature with a melee weapon attack, unarmed strike, or natural weapon attack while your Held Harm Pool contains damage",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "54d921294abe52eda0936613082dd6ba398f370b27cfa2d47e3355dfd782c46d"
+  },
+  "tianxia.talent.guardian.singularity_patrol_cl_7": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.singularity_patrol_cl_7",
+   "kind": "talent",
+   "name": "Singularity Patrol",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 82,
+    "end_line": 82,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a hostile creature starts its turn inside your Patrol Zone",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Patrol Zone"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a"
+  },
+  "TAL_GUARDIAN_STAND_STILL": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_GUARDIAN_STAND_STILL",
+   "kind": "talent",
+   "name": "Stand Still",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 80,
+    "end_line": 80,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "6689f0c4c7254c8bd6e60187e7d9826934359ca8552c729c5a35e30b418b92df"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you hit a hostile creature with a Patrol attack",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Patrol attack"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "6689f0c4c7254c8bd6e60187e7d9826934359ca8552c729c5a35e30b418b92df",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.guardian.steel_hedge_zone": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.steel_hedge_zone",
+   "kind": "talent",
+   "name": "Steel Hedge",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 58,
+    "end_line": 58,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "73129ca5c477de98d1a32bacc9b27709a8e0025cfcf907aa51b704c668b6b7b0"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "73129ca5c477de98d1a32bacc9b27709a8e0025cfcf907aa51b704c668b6b7b0",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+   "kind": "talent",
+   "name": "Bark-Back Guard",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 53,
+    "end_line": 53,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you create a Living Claim on your body, armor, held shield, or held wooden object",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+   "kind": "talent",
+   "name": "Cultivated Overgrowth",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 69,
+    "end_line": 69,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "8007bbf6a555f775f76a58f7a0d49c8406eb3f329f668367e79d5a3bd832da2d"
+   },
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "square",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "enemies_in_area",
+     "difficult": "hostile",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:69",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Growth Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:69"
+        }
+       ]
+      }
+     ],
+     "profile": {
+      "clear_square_action": 1
+     }
+    },
+    {
+     "type": "select_zone_terrain_enemies",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:69"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "8007bbf6a555f775f76a58f7a0d49c8406eb3f329f668367e79d5a3bd832da2d",
+   "automation_coverage": "FULL"
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_VERDANT_GROWTH_FEED_THE_ROOT",
+   "kind": "base_ability",
+   "name": "Feed the Root",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 37,
+    "end_line": 37,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "6da112dfc549021a510eed29b8648a8e3e25154549c721c6bf7e9c62c8184eca"
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You place a Growth Mark on a creature, object, or space touching one of your Living Claims",
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "6da112dfc549021a510eed29b8648a8e3e25154549c721c6bf7e9c62c8184eca",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.core_botanical_mastery#forest_remembers_the_path": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.core_botanical_mastery#forest_remembers_the_path",
+   "kind": "talent",
+   "name": "Forest Remembers the Path",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 93,
+    "end_line": 93,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "e013f93f073dab9b802bac905cc2af67410ca92df4f1b43c92013053dcd94d4b"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a creature with one of your Growth Marks teleports, flies, jumps, or moves through a space within 60 feet",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "e013f93f073dab9b802bac905cc2af67410ca92df4f1b43c92013053dcd94d4b",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#hungry_root_drinks_the_spill": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#hungry_root_drinks_the_spill",
+   "kind": "talent",
+   "name": "Hungry Root Drinks the Spill",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 74,
+    "end_line": 74,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "2e2277f1851b197b5f817cd14a492b603d682bae68d0609b88461dd0c98e5672"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a creature within 60 feet regains HP while touching one of your Living Claims",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "2e2277f1851b197b5f817cd14a492b603d682bae68d0609b88461dd0c98e5672",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.medicinal_sprout_bloom": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.medicinal_sprout_bloom",
+   "kind": "talent",
+   "name": "Medicinal Sprout",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 56,
+    "end_line": 56,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "9f13e78225efb13779cc0694d03eba9e1c4bb9679691b534598969aa8637fb3c"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Shelter on an ally",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shelter"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "9f13e78225efb13779cc0694d03eba9e1c4bb9679691b534598969aa8637fb3c"
+  },
+  "tianxia.talent.verdant_growth.reed_screen_canopy": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.reed_screen_canopy",
+   "kind": "talent",
+   "name": "Reed Screen",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 57,
+    "end_line": 57,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "6ed0a12cfd86dbff8fc14397548ec9495638575c424d64ffbcba17b2030f8c7a"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Shelter to make a space Lightly Obscured",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shelter"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "6ed0a12cfd86dbff8fc14397548ec9495638575c424d64ffbcba17b2030f8c7a"
+  },
+  "tianxia.talent.verdant_growth.seed_pouch_method_graft": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.seed_pouch_method_graft",
+   "kind": "talent",
+   "name": "Seed Pouch Method",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 58,
+    "end_line": 58,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "4f163496a2605540b854d176172a446d54c3833dee7a457195625caa0dc4fba2"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "4f163496a2605540b854d176172a446d54c3833dee7a457195625caa0dc4fba2",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#shelter_grove_posture": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#shelter_grove_posture",
+   "kind": "talent",
+   "name": "Shelter-Grove Posture",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 73,
+    "end_line": 73,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "68a4f1323b6f572f073878c439723e007e15986dc73cfd6679c164d811233a02"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use Shelter on an ally",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shelter"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "68a4f1323b6f572f073878c439723e007e15986dc73cfd6679c164d811233a02",
+   "automation_coverage": "FULL"
+  },
+  "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+   "kind": "base_ability",
+   "name": "Sow Living Claim",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 36,
+    "end_line": 36,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "08cba0519dfc536773dbde47fe9863ea7dc0f5b03d7e25598da7a825a82eee30"
+   },
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "header_economy": true,
+   "cost": [],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "placed": true
+   },
+   "target": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "target",
+     "distance_ft": 5,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:36",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "08cba0519dfc536773dbde47fe9863ea7dc0f5b03d7e25598da7a825a82eee30"
+  },
+  "tianxia.talent.verdant_growth.staff_becomes_branch_graft": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.staff_becomes_branch_graft",
+   "kind": "talent",
+   "name": "Staff Becomes Branch",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 59,
+    "end_line": 59,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "7335f617713e8064139aa6290d2a9e850693eddb136f601a6c503253333305cb"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per turn when you hit with a weapon made mostly of wood",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "7335f617713e8064139aa6290d2a9e850693eddb136f601a6c503253333305cb"
+  },
+  "tianxia.talent.verdant_growth.thorned_warning_thorn": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.thorned_warning_thorn",
+   "kind": "talent",
+   "name": "Thorned Warning",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 55,
+    "end_line": 55,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "74a0af08749df86505b01246294c18308fbfef8f6207b538b77278e9b6f119f4"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a creature damages or destroys one of your Living Claims",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Thorn"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "74a0af08749df86505b01246294c18308fbfef8f6207b538b77278e9b6f119f4",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.core_botanical_mastery#thorn_crown_reversal": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.core_botanical_mastery#thorn_crown_reversal",
+   "kind": "talent",
+   "name": "Thorn Crown Reversal",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 91,
+    "end_line": 91,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "b8a58ee25b10808208adb9201226c9c558179f4bbf12560e785f18a9ef675b78"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a marked enemy deals damage to one of your allies within 60 feet and either the enemy or ally is touching one of your Living Claims",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "b8a58ee25b10808208adb9201226c9c558179f4bbf12560e785f18a9ef675b78",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense",
+   "kind": "talent",
+   "name": "Willow-Bend Defense",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 75,
+    "end_line": 75,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "dc0544750b2439caa63cc7db09c23e5786b462f4cb72e1581c80f50c2fe7badf"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you are pushed, pulled, knocked Prone, or moved against your will while touching a Living Medium",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "dc0544750b2439caa63cc7db09c23e5786b462f4cb72e1581c80f50c2fe7badf",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.brute.alternative_maneuvers": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.brute.alternative_maneuvers",
+   "kind": "talent",
+   "name": "Alternative Maneuvers",
+   "aspect_id": "tianxia.aspect.brute",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 58,
+    "end_line": 58,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c",
+    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Shove Aside, Overrun"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.guardian.assist_the_line_zone": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.assist_the_line_zone",
+   "kind": "talent",
+   "name": "Assist the Line",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 56,
+    "end_line": 56,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "dcba589e9482709635893357261aec834a15ee42312f6a7935b6bd8f1e661709"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "dcba589e9482709635893357261aec834a15ee42312f6a7935b6bd8f1e661709",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.guardian.clear_path_zone": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.guardian.clear_path_zone",
+   "kind": "talent",
+   "name": "Clear Path",
+   "aspect_id": "tianxia.aspect.guardian",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 57,
+    "end_line": 57,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc",
+    "text_sha256": "c98b1bd7fd535440295fae709246339811a7a08f9d8d6043e7d4a2a4c68529f2"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Patrol Zone"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "c98b1bd7fd535440295fae709246339811a7a08f9d8d6043e7d4a2a4c68529f2",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.core_botanical_mastery#branching_answer_scripture": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.core_botanical_mastery#branching_answer_scripture",
+   "kind": "talent",
+   "name": "Branching Answer Scripture",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 94,
+    "end_line": 94,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "f288cde82c96e888ba303365ecd77ea429da7ee833059e8ede1009633acae967"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When you use a Verdant Response",
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": "Verdant Response"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "f288cde82c96e888ba303365ecd77ea429da7ee833059e8ede1009633acae967",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#rooted_lineage_scripture": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#rooted_lineage_scripture",
+   "kind": "talent",
+   "name": "Rooted Lineage Scripture",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 68,
+    "end_line": 68,
+    "file_sha256": "4b9d93ee018eb2b093819b7767e5d48fc441185bc2f615156d9cb6599d5e9121",
+    "text_sha256": "14777bc6946cd5c1d969b9ff2dd3c36aefc86bcce73792461fc12ae1f5681548"
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": "When a marked enemy starts its turn in contact with one of your Living Claims",
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "header_economy": false,
+   "cost": [],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "text_sha256": "14777bc6946cd5c1d969b9ff2dd3c36aefc86bcce73792461fc12ae1f5681548"
+  }
+ }
+}

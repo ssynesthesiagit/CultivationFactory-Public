@@ -1,0 +1,268 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.empty_bowl_domain": {
+   "text_sha256": "04bcc7416a6e36d523f3b442706073af1543b7186fd17ad61368758a448f5fb1",
+   "area": {
+    "shape": "emanation",
+    "size_ft": null,
+    "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
+    "source": "text",
+    "centered_on_self": true
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "ally",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
+     "flat": 0,
+     "formula": "none",
+     "on": "saving throws against hunger, deprivation, fear of scarcity, despair created by need, famine aura, devouring, and spiritual consumption",
+     "origin": "model_v2",
+     "roll_target": null,
+     "type": "advantage"
+    },
+    {
+     "ability": "none",
+     "applies_to": "ally",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
+     "flat": 0,
+     "formula": "pb",
+     "on": "",
+     "origin": "model_v2",
+     "type": "temp_hp"
+    },
+    {
+     "ability": "none",
+     "applies_to": "allies",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:530",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Empty Bowl Mark + 2 CP"
+     }
+    ]
+   ],
+   "use_limit": "text:perfected only; once per combat or major scene; requires 1 empty bowl mark and 2 cp.",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "30-foot Emanation centered on you"
+   }
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.dream_mirror_domain": {
+   "text_sha256": "0c2776260e5ece085be8f5164bb66b263c6f1753ec811f0b30e843fdb2a2eb28",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2106",
+    "source": "text",
+    "centered_on_self": true
+   },
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 30,
+     "duration": "one_minute",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2106",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "origin": "model_v2",
+     "type": "zone"
+    },
+    {
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2106",
+     "mark": "Mirror Trace",
+     "origin": "structure",
+     "type": "spend_mark"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "On your turn while holding Mirror Trace."
+   },
+   "range": {
+    "feet": 0,
+    "kind": "self"
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Mirror Trace + 2 Path resource"
+     }
+    ]
+   ],
+   "use_limit": "once_per_round",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "target": {
+    "text": "Self, 30-foot Emanation"
+   }
+  },
+  "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_sovereign": {
+   "text_sha256": "a7b2b7975a61b04eef650d1e4f7733e780d754454ddb8ae3d5dd4300c7162ff6",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
+    "source": "text",
+    "centered_on_self": true
+   },
+   "effects": [],
+   "options": [
+    {
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "origin": "model_options",
+       "type": "spend_resource"
+      }
+     ],
+     "label": "Gain Resistance"
+    },
+    {
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "origin": "model_options",
+       "type": "spend_resource"
+      },
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 15,
+       "duration": "special",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "origin": "model_options",
+       "type": "movement"
+      }
+     ],
+     "label": "Move 15 Feet"
+    },
+    {
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "self",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
+       "flat": 1,
+       "formula": "none",
+       "on": "",
+       "origin": "model_options",
+       "type": "spend_resource"
+      },
+      {
+       "ability": "wis",
+       "applies_to": "attacker",
+       "condition": "none",
+       "damage_types": [],
+       "distance_ft": 0,
+       "duration": "instant",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20907",
+       "flat": 0,
+       "formula": "none",
+       "on": "",
+       "on_fail": [],
+       "on_success": [],
+       "origin": "model_options",
+       "type": "save"
+      }
+     ],
+     "label": "Dream Image"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 10,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   }
+  }
+ }
+}

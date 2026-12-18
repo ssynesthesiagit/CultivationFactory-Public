@@ -37,7 +37,7 @@ def owner_turn(table, mid):
         assert result["status"] == "COMMITTED", result
     raise AssertionError("owner turn not reached")
 
-PRIMARY = "TAL_SPEAR_SPEAR_LIGHT_SEED"
+PRIMARY = "tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft_wide_2_resource"
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -45,13 +45,13 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize("expanded", [False, True])
 @pytest.mark.parametrize("primary,name,cl", [
     (PRIMARY, "Spear-Light Seed", 10),
-    ("TAL_AIR_HEAVEN_SPLITTING_GALE", "Heaven-Splitting Gale", 17),
+    ("tianxia.talent.air.heaven_splitting_gale_cutting_storm", "Heaven-Splitting Gale", 17),
 ], ids=["spear", "gale"])
 def test_forged_area_hover_after_table_commit_and_reload(tmp_path, form, size, expanded, primary, name, cl):
     document = sheet([primary], cl=cl, dc=15)
     document["forged_techniques"] = [{
         "technique_id": "test.zonehover", "name": "Spear-Lightning Zone",
-        "base_form": {"form_id": form}, "primary_sphere_effect": {"talent_id": primary},
+        "base_form": {"form_id": form}, "primary_aspect_effect": {"talent_id": primary},
         "cp_cost": {"final": 1},
         "augments": [{"augment_id": "expanded_area"}] if expanded else [],
     }]

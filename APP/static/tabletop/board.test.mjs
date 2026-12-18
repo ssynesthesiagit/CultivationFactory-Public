@@ -1,7 +1,6 @@
 // node APP/static/tabletop/board.test.mjs
 //
-// A move is drawn once, along the path the fight committed to (owner 2026-10-03: "When it loads the move action it
-// moves forward then jumps back before loading then finally moving super fast to the location"). These tests play a
+// A move is drawn once, along the path the fight committed to. These tests play a
 // move on the real board module and record every square the token is put on, so no browser is needed.
 import test from 'node:test';
 import assert from 'node:assert/strict';

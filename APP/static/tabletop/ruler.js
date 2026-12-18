@@ -1,5 +1,4 @@
-// Map ruler (owner feedback desk FD-17): "we should have a ruler tool when you right click on a
-// square and drag it to another square it has a line to it and says the length".
+// Map ruler (feedback desk FD-17).
 //
 // It is client-side only: it writes nothing to the fight, spends no action and works while anyone
 // is taking their turn, the AI included.

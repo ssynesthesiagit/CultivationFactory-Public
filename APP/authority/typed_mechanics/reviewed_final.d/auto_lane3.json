@@ -1,0 +1,166 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "TAL_SOUND_BELL_OF_CLARITY": {
+   "text_sha256": "7ba41f35552b40ac505a7a9aae7fa7006233833d5d989dd7e52a8eddba766888",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "options": null,
+   "effects": [
+    {
+     "type": "repeat_save",
+     "applies_to": "target",
+     "conditions": [
+      "charmed",
+      "frightened",
+      "deafened"
+     ],
+     "count": "pb",
+     "choose_targets": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:70"
+    }
+   ],
+   "modifier": null
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze": {
+   "text_sha256": "50f90eea524318e04935301e2be077a8faaae296cd17a3cdd5c882f0b47697a4",
+   "effects": [
+    {
+     "type": "analyze_all",
+     "applies_to": "self",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:131"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.music.echoing_step_bonus_action_1_cp": {
+   "text_sha256": "afff5773be6e3dca257f3654138ee0592444b676b123facd7b86813a5cbdc895",
+   "effects": [
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "ignore_difficult",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "until_end_of_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:50",
+     "origin": "reviewed"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of the current turn"
+   }
+  },
+  "tianxia.subpath.qi.meridian_physician.feature.heaven_returning_nine_needles": {
+   "text_sha256": "c7b46c7b5c195fb86f8a8bc45e29ac6fa8a87288d933626bbccb15ba241a1140",
+   "effects": [
+    {
+     "type": "return_the_living",
+     "applies_to": "target",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:15516"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "cost": [
+    [
+     {
+      "amount": 8,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "use_limit": "text:once per scene",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

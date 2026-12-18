@@ -169,3 +169,112 @@ def sync(engine, source):
             zones.geometry_changed(engine, actor, previous_inside)
     finally:
         engine._syncing_size = False
+
+# --- Folded from combat.ext.effective_size (ENGINEIN2D).
+# Effective size for size comparisons: "count as one size larger". Printed lines
+# change only the size a creature counts as, never its footprint. Native growth
+# owns the footprint; this adds the functional steps only.
+
+def purposes_of(effects):
+    """What a save's failure (or an effect list) would do that size can resist."""
+    from .typed_executor import _walk_rows
+
+    rows = (effects.get("on_fail") or []) if isinstance(effects, dict) and effects.get("type") == "save" else (
+        [effects] if isinstance(effects, dict) else list(effects or []))
+    found = set()
+    for row in _walk_rows(rows):
+        kind = row.get("type")
+        if kind == "forced_movement":
+            found |= {"forced", "shove"}
+        elif kind == "brutal_shove":
+            found |= {"shove", "brutal_shove"}
+        elif kind == "brute_overrun":
+            found.add("overrun")
+        elif kind in ("condition", "ongoing"):
+            name = str(row.get("base_condition") or row.get("condition") or "").lower()
+            if name == "prone":
+                found |= {"prone", "shove"}
+            elif name == "grappled":
+                found.add("grapple")
+    return found
+
+
+def steps(engine, actor, role, purposes):
+    if actor is None:
+        return 0
+    plain, extra = 0, 0
+    from .source_compilation import size_steps
+
+    for answer in (size_steps(engine, actor, role, frozenset(purposes)),
+                   functional_size(engine, actor, role, frozenset(purposes))):
+        if isinstance(answer, dict):
+            plain += max(0, int(answer.get("steps") or 0))
+            extra += max(0, int(answer.get("additional") or 0))
+        elif type(answer) is int:
+            plain += max(0, answer)
+    return max(0, plain) + extra
+
+
+def cells(engine, actor, role, purposes):
+    width = int(engine._footprint(actor).width_cells)
+    return width + steps(engine, actor, role, purposes) if purposes else width
+
+
+def rank(engine, actor, role, purposes):
+    """Current printed size ordinal plus qualified functional steps."""
+    if hasattr(engine, 'actor_footprints') and hasattr(actor, 'size_category'):
+        actual = CATEGORIES.index(current_category(engine, actor))
+    else:
+        actual = min(5, int(engine._footprint(actor).width_cells) + 1)
+    return actual + steps(engine, actor, role, purposes)
+
+
+# --- Folded from combat.ext.size_changes (ENGINEIN2D).
+# Source-owned temporary growth; geometry and event persistence live above.
+
+def grow(ctx, row):
+    from .typed_executor import effect_expiry
+    base = base_category(ctx.engine, ctx.actor)
+    rank_ = CATEGORIES.index(base)
+    if row.get("size"):
+        wanted = row["size"]
+    else:
+        steps_ = row.get("steps", 0)
+        if type(steps_) is not int or steps_ < 0:
+            raise ValueError("Growth requires nonnegative whole size steps.")
+        cap = CATEGORIES.index(row.get("maximum_size", "Gargantuan"))
+        wanted = CATEGORIES[min(cap, rank_ + steps_)]
+    expiry = effect_expiry(ctx, row, ctx.actor, condition=True)
+    if expiry is None:
+        raise ValueError("A size change must have a recognized duration.")
+    apply_growth(ctx.engine, ctx.actor, wanted, ctx.source,
+        source_actor_id=ctx.actor.entity_id, expires_on=expiry,
+        functional_steps=row.get("functional_steps", 0))
+
+
+def functional_size(engine, actor, role, purposes):
+    # The actual transformation is already in _footprint; count only the printed
+    # additional step for Grappling/Shoving/pushing/Overrun, never reach or occupied space.
+    if not purposes.intersection({"grapple", "shove", "forced", "overrun"}):
+        return None
+    extra = max((int(c.data.get("functional_size_steps", 0)) for c in actor.conditions.values()
+                 if c.condition_id == CONDITION), default=0)
+    return {"additional": extra} if extra else None
+
+
+# --- Folded from combat.ext.size_gate (ENGINEIN2D).
+# An effect that depends on how big its subject is next to its source:
+#   {"type": "size_gate", "larger_by": 1, "if_larger": [...], "otherwise": [...]}
+
+def run(ctx, row):
+    from .typed_executor import Context, run_effects
+
+    gap = int(row.get("larger_by") if row.get("larger_by") is not None else 1)
+    subjects = [ctx.target] if ctx.target is not None else list(ctx.targets)
+    for subject in subjects:
+        if subject is None or not subject.active:
+            continue
+        bigger = ctx.engine._footprint(subject).width_cells > ctx.engine._footprint(ctx.actor).width_cells + gap
+        nested = row.get("if_larger") if bigger else row.get("otherwise")
+        if nested:
+            run_effects(Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [subject], subject, ctx.damage_cache), nested)

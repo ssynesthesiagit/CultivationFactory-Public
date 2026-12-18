@@ -1,0 +1,225 @@
+{
+ "schema": "TianxiaFoundry.ReviewFinal.d.v1",
+ "note": "Equipment aspect printed-text review, automation lane AUTO68 (2026-10-05, owner: 'automate everything'). One reviewed row per Equipment mechanic, keyed by the printed text's sha256. AUTO68's rule: a printed line stops being a GM reminder when the engine runs it, or when the printed text itself states it as a limitation of the talent; the printed text always stays available on hover (authority/typed_mechanics/rules_text.json).",
+ "mechanics": {
+  "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance": {
+   "text_sha256": "e02e802aa9dd9e803f5cba2896f758a54a4f5ba23480b41f81ade25e00a9a023",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks made to clean, oil, relace, patch, seal, dry, or safely remove armor you are proficient with",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:49",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": {
+   "text_sha256": "d16d967be1fac241b9cfbd5d2aea5fb5d637ce245029178bf6f13bac39d263c8",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "while wearing no armor and using no Shield",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:45",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates": {
+   "text_sha256": "03719fa1415afb071f1fda6f19f0b2138729ebcd2496ef50e78bdebe41878883",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "a physical search of you made by touch",
+     "duration": "special",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:46",
+     "origin": "reviewed"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null
+  },
+  "tianxia.talent.equipment.proficiencies_mobility#quick_harness": {
+   "text_sha256": "9a071b82bbcffd41e0f54eddcff1b17960a44431aaae7727bdc4be7b25a0c6a7",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor": {
+   "text_sha256": "a35a8658f1668366d1a9c2c06ce6d6da90a7f3a739cbc2639e5f7d32b5d34ab0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness": {
+   "text_sha256": "726076711677c2efd93aa0b5a965af7ea8efbbe27d27856daf7ee55ce1ecf83f",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.proficiencies_mobility#proficiencies": {
+   "text_sha256": "0ae171a42cfe19e9ac2686a6c6342a4a4b67dafaba2fc72caff9e49199a73edc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.equipment.proficiencies_mobility#shield_training": {
+   "text_sha256": "ddc4f45c7908eaf42d904b2b37d2e5190797064a8f323973a7a2de30d562b2bc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

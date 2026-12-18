@@ -1,0 +1,49 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.subpath.body.sumo.feature.rooted_stance": {
+   "text_sha256": "baf49dd7ce558e85176ee156e1e44cad0f74bf0efb34d17a05ccb6d52b0e3465",
+   "effects": [
+    {
+     "type": "stance",
+     "name": "Rooted Stance",
+     "rounds": 100,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:275"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "forced_movement",
+       "grappled",
+       "prone"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against grapples, shoves, forced movement, and being knocked prone"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saving throws against Grapples, Shoves, forced movement, and being knocked Prone",
+     "duration": "special",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:275"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

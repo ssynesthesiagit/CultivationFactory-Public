@@ -44,7 +44,7 @@ def fixture(tmp_path, talents, *, ally_talents=(), cl=15, seed="WORKER2", ask=Tr
     if owner_permission is not None:
         documents[0].setdefault('path_and_subpath', {})['life_seal_reach_permission'] = owner_permission
     if owner_insights:
-        fields = documents[0].setdefault('spheres_and_talents', {})
+        fields = documents[0].setdefault('aspects_and_talents', {})
         fields['cultivation_insight_record_ids'] = list(owner_insights)
         fields['learned_talent_record_ids'] = [mid for mid in fields.get('learned_talent_record_ids', []) if mid not in owner_insights]
     if owner_features:
@@ -120,7 +120,7 @@ def settle(table, mid, cid, picks=None, decline_after=None, *, choices=None, aut
 
     ``auto`` uses the real table AI step instead of submitting a manual intent.
     ``picks`` maps a prompt's reaction_source_id to the option id(s) to take ('first', a list, or an id); a prompt
-    with no entry and no options is declined. Shared by the worker-2 sphere tests (AUTO107 moved these here from
+    with no entry and no options is declined. Shared by the worker-2 aspect tests (AUTO107 moved these here from
     test_auto35_yang.py, whose Yang-only imports do not exist on main)."""
     selected = choices if choices is not None else picks or {}
     answers, prompts, seen = [], [], {}
@@ -195,7 +195,10 @@ settle_turn = prompt_turn
 
 def candidate(combat, mid, name, *, target=None, at=None, remote=None):
     engine = combat._load_session(mid).engine
-    rows = [c for c in engine.legal_candidates()
+    actor = engine.deciding_actor()
+    sources = [source for source in (engine.action_sources(actor) if actor is not None else ())
+               if getattr(engine.action_catalog.get(source), 'display_name', None) == name]
+    rows = [c for c in (engine.action_candidates_for_sources(sources) if sources else engine.legal_candidates())
             if getattr(engine.action_catalog.get(c.source_definition_id), 'display_name', None) == name
             and (target is None or c.target_ids == (target,))
             and (at is None or c.destination and (c.destination.x, c.destination.y) == at)

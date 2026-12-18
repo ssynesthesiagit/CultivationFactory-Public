@@ -5,7 +5,7 @@ requested weapon through ordinary free equipment actions; never release a hold,
 drop a shield, change hand counts, or bypass an eligibility hook.
 """
 from combat.gate2_runtime_models import ActionIntent
-from combat.ext.hand_occupancy import weapon_allowed, weapon_requirement
+from combat.carry import weapon_allowed, weapon_requirement
 
 
 def ready_table_weapon(table, match_id, source):

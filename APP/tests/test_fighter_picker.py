@@ -1,8 +1,6 @@
-"""The fighter picker in Fights > New fight (OPUSUI2, owner 2026-10-04: "I want the character selection with add fighter
-to be better organized, listed by recency would be good, but also better ways to choose; organize the UI to be larger
-and more visual, with searches, maybe the tokens to select").
+"""The fighter picker in Fights > New fight (OPUSUI2): the character selection with add fighter is listed by recency, with better ways to choose, larger and more visual, with searches and the tokens to select.
 
-- the character list carries the read-only card fields (subpath, spheres, edited_at; token_url when a token exists) and
+- the character list carries the read-only card fields (subpath, aspects, edited_at; token_url when a token exists) and
   the saved-fight list carries each fight's dates, which give "played" recency; creating a fight is unchanged;
 - the picker's search, filters, sorting and the add-to-team result (identical to the old dropdown) run under node
   (tests/fighter_picker.test.mjs), with the builder's own node tests;
@@ -23,7 +21,7 @@ import pytest
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop import ButtonStore
 
-from tests.test_factory_combat_compiler import SHEET
+from tests.factory_character_support import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "static"
@@ -47,17 +45,17 @@ def test_character_rows_carry_the_card_fields_and_fights_their_dates(tmp_path):
     service = CombatService(ROOT, tmp_path)
     [row] = service.factory_characters()
     assert row["subpath"] == "Iron Body Disciple"
-    assert row["spheres"] == ["Brute", "Sabers"]  # the rules' names, not record ids
+    assert row["aspects"] == ["Brute", "Sabers"]  # the rules' names, not record ids
     assert row["edited_at"] and row["edited_at"].endswith("Z")
     first = row["edited_at"]
     # A change made at the table (here a rename) counts as an edit, and the cached row follows it.
     ButtonStore(tmp_path / "tabletop_buttons").save_display_name(PID, "Renamed Hero")
     [row] = service.factory_characters()
     assert row["display_name"] == "Renamed Hero" and row["edited_at"] > first
-    # A character without a Subpath or Spheres still lists, with empty card fields.
+    # A character without a Subpath or Aspects still lists, with empty card fields.
     _install(tmp_path, "plain-project", {"identity": {"display_name": "Plain"}})
     plain = next(row for row in service.factory_characters() if row["project_id"] == "plain-project")
-    assert plain["subpath"] is None and plain["spheres"] == []
+    assert plain["subpath"] is None and plain["aspects"] == []
     # Fights keep being created exactly as before, and the saved-fight list now says when each was made.
     view = service.create_factory_match(project_ids=[PID], match_seed="PICKER-RECENCY")
     [listed] = [entry for entry in service.list_matches() if entry["match_id"] == view["match_id"]]
@@ -111,7 +109,7 @@ def test_picker_panel_in_a_real_browser():
     playwright = pytest.importorskip("playwright.sync_api")
     rows = [{"project_id": f"p{index:03d}", "display_name": f"Hero {index}", "cultivation_level": index % 20 + 1,
              "path": "Qi Cultivation" if index % 2 else "Body Cultivation", "subpath": "Storm Caller" if index == 7 else None,
-             "spheres": ["Fire", "Water"] if index % 3 else ["Lightning"], "edited_at": f"2026-09-{index % 28 + 1:02d}T00:00:00Z"}
+             "aspects": ["Fire", "Water"] if index % 3 else ["Lightning"], "edited_at": f"2026-09-{index % 28 + 1:02d}T00:00:00Z"}
             for index in range(120)]
     fights = [{"match_id": "m", "created_at": "2026-10-03T00:00:00Z",
                "participant_control_modes": {"actor:factory.p042": "MANUAL"}}]

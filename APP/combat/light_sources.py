@@ -72,3 +72,171 @@ def light(mechanic: str) -> dict[str, Any] | None:
 def state_rows() -> tuple[dict[str, Any], ...]:
     """The rows whose light rides a lasting condition or modifier on a creature (the ones no zone or summon carries)."""
     return tuple(found for found in _table().values() if found.get("state"))
+
+# --- Folded from combat.ext.printed_light (ENGINEIN2D).
+# Printed ability lights that ride a lasting state on a creature. A row with a
+# state names the condition id (a prefix) or "modifier" that the ability files on
+# the creature it affects: while that state is on an active creature, it sheds
+# the row's printed radii for exactly as long as the state lasts -- the state IS
+# the clock. The light effect covers a trigger that is not a lasting condition.
+
+#: The compiled passive row that records ownership of talents with no action or passive state of their own.
+BLOCK = "printed_light"
+
+
+def _held(actor: Any) -> list[tuple[str, str]]:
+    """Every lasting typed state on the creature as (kind, source id): its conditions and its modifiers."""
+    held: list[tuple[str, str]] = [(str(condition.condition_id), str(condition.source_definition_id))
+                                   for condition in actor.conditions.values()]
+    held.extend(("modifier", str(modifier.source_definition_id)) for modifier in actor.modifiers.values())
+    return held
+
+
+def _names(source: str, mechanic: str) -> bool:
+    """Whether source names mechanic as a whole token (never as the prefix of a longer id)."""
+    start = 0
+    while True:
+        found = source.find(mechanic, start)
+        if found < 0:
+            return False
+        end = found + len(mechanic)
+        before = source[found - 1] if found else ""
+        after = source[end] if end < len(source) else ""
+        if not (before.isalnum() or before == "_") and not (after.isalnum() or after == "_"):
+            return True
+        start = found + 1
+
+
+def _carries(state: str, mechanic: str, held: Iterable[tuple[str, str]]) -> bool:
+    """Whether one of the creature's states is the one this row names, filed by this mechanic."""
+    if state == "modifier":
+        return any(kind == "modifier" and _names(source, mechanic) for kind, source in held)
+    return any(kind.startswith(state) and _names(source, mechanic) for kind, source in held)
+
+
+def owns(engine: Any, actor: Any, feature: str) -> bool:
+    """Whether this fighter compiled a passive row of the named printed-light talent."""
+    return any(row.get("block") == BLOCK and row.get("feature_id") == feature
+               for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, ()))
+
+
+def shed(engine: Any, subject: Any, mechanic: str, source: str, actor_id: str, expires_on: str | None) -> None:
+    """File the curated printed light of mechanic on subject for expires_on.
+
+    Public helper for the light effect and the producers below. The radii and the
+    name always come from combat/rules/light_sources.json. A second light from the
+    same source replaces the first instead of stacking; the stored condition is
+    the engine's own condition:typed.light (saved, expiring, shown on the sheet).
+    """
+    from .lighting import LIGHT
+
+    named = row(mechanic)
+    lit = light(mechanic)
+    if not named or not lit or subject is None or not subject.active:
+        return
+    for instance_id, held in list(subject.conditions.items()):
+        if held.condition_id == LIGHT and held.source_actor_id == actor_id and held.source_definition_id == source:
+            engine._remove_condition_instance(subject, instance_id, source, expected=held)
+    engine._apply_condition(subject, LIGHT, source, actor_id, expires_on=expires_on,
+                            data={"name": named["name"], "source_id": mechanic, "magical": lit["magical"],
+                                  "bright_ft": lit["bright_ft"], "dim_ft": lit["dim_ft"]})
+
+
+def light_effect(ctx: Any, row: dict[str, Any]) -> None:
+    """A typed row that makes its subjects shed the printed light it names.
+
+    light is the mechanic id of the curated row (or omitted, meaning this action's own source). The effect's own
+    duration (or the ability's) is the clock, through the engine's ordinary expiry reader.
+    """
+    from .typed_executor import default_subjects, effect_expiry
+
+    mechanic = str(row.get("light") or ctx.source)
+    for subject in default_subjects(ctx, row, harmful=False):
+        shed(ctx.engine, subject, mechanic, ctx.source, ctx.actor.entity_id,
+             effect_expiry(ctx, row, subject, condition=True))
+
+
+def state_light_actions(info: dict[str, Any]) -> list[Any] | None:
+    """Offer each owned, resource-gated light's free switch to all seats."""
+    from .gate2_runtime_models import ActionDefinition, EconomyKind
+
+    out = []
+    for entry in rows():
+        if not entry.get("toggle_resource") or entry["mechanic"] not in info["owned_ids"]:
+            continue
+        for enabled, verb in ((True, "Emit"), (False, "Suppress")):
+            out.append(ActionDefinition(
+                source_definition_id=f"action:typed.{info['short']}.light.{entry['mechanic']}.{int(enabled)}",
+                display_name=f"{entry['name']}: {verb} light", owner_id=info["actor_id"],
+                economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
+                parameters={"light_toggle": entry["mechanic"], "light_enabled": enabled,
+                            "description": f"{verb} {entry['name']}'s light (no action; once on your turn while you have its required resource).",
+                            "typed": {"effects": [{"type": "printed_light_toggle", "mechanic": entry["mechanic"], "enabled": enabled}],
+                                      "numbers": info["numbers"], "duration": {"kind": "instant"}, "riders": []},
+                            "expected_damage": 0}))
+    return out or None
+
+
+def _light_enabled(actor: Any, mechanic: str) -> bool:
+    return any(c.condition_id == "condition:typed.printed_light_toggle"
+               and (c.data or {}).get("mechanic") == mechanic for c in actor.conditions.values())
+
+
+def state_light_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    params = getattr(action, "parameters", None) or {}
+    mechanic = params.get("light_toggle")
+    if not mechanic:
+        return None
+    entry = row(mechanic) or {}
+    stamp = f"{engine.state.round_number}:{actor.entity_id}"
+    if (engine.state.current_actor_id != actor.entity_id
+            or int(actor.resources.get(entry.get("toggle_resource"), 0) or 0) < 1
+            or actor.turn_flags.get("_round_light_toggle:" + mechanic) == stamp
+            or _light_enabled(actor, mechanic) == bool(params.get("light_enabled"))):
+        return False
+    return None
+
+
+def state_light_toggle(ctx: Any, row: dict[str, Any]) -> None:
+    mechanic = str(row["mechanic"])
+    for iid, held in list(ctx.actor.conditions.items()):
+        if held.condition_id == "condition:typed.printed_light_toggle" and (held.data or {}).get("mechanic") == mechanic:
+            ctx.engine._remove_condition_instance(ctx.actor, iid, ctx.source, expected=held)
+    if row.get("enabled"):
+        ctx.engine._apply_condition(ctx.actor, "condition:typed.printed_light_toggle", mechanic, ctx.actor.entity_id,
+                                    expires_on="UNTIL_REMOVED", data={"mechanic": mechanic, "label": "Light emitting"})
+    ctx.actor.turn_flags["_round_light_toggle:" + mechanic] = f"{ctx.engine.state.round_number}:{ctx.actor.entity_id}"
+
+
+def printed_light_sources(engine: Any) -> Any:
+    """The light of every printed ability whose lasting state the creature currently holds."""
+    from .lighting import LightSource
+
+    state_entries = state_rows()
+    toggles = [entry for entry in rows() if entry.get('toggle_resource')]
+    if not state_entries and not toggles:
+        return None
+    out: list[LightSource] = []
+    for actor in list(engine.state.actors.values()):
+        if not actor.active:
+            continue
+        held = _held(actor)
+        if not held:
+            continue
+        cells = frozenset(engine._actor_cells(actor))
+        if not cells:
+            continue
+        for entry in state_entries:
+            if not _carries(str(entry["state"]), str(entry["mechanic"]), held):
+                continue
+            out.append(LightSource(f"printed:{entry['mechanic']}:{actor.entity_id}", str(entry["name"]), cells,
+                                   int(entry["bright_ft"]), int(entry["dim_ft"]), None, bool(entry.get("magical")),
+                                   following=actor.entity_id))
+        for entry in toggles:
+            if (int(actor.resources.get(entry["toggle_resource"], 0) or 0) < 1
+                    or not _light_enabled(actor, entry["mechanic"])):
+                continue
+            out.append(LightSource(f"printed:{entry['mechanic']}:{actor.entity_id}", str(entry["name"]), cells,
+                                   int(entry["bright_ft"]), int(entry["dim_ft"]), None, bool(entry.get("magical")),
+                                   following=actor.entity_id))
+    return out or None

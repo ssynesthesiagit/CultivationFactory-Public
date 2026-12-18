@@ -35,7 +35,7 @@ exist:
 * A Shield grants +2 AC to a trained wielder, whichever slot it was stored in.
   The compile_shield_bonus hook seals permission in both the sheet and compiler.
   Whether a fighter still *has* theirs mid-fight is not a compile-time fact:
-  ``combat/ext/shield_possession.py`` takes the +2 away through the ``ac`` hook
+  ``combat/armour.py`` shield_ac_take_back takes the +2 away through the ``ac`` hook
   when the fight's own state says the shield is no longer in their hands.
 * Dexterity is capped by whatever the armour's printed formula caps it at.
 * An armour's Strength requirement is a Speed requirement, not an AC one: below
@@ -119,7 +119,7 @@ def wearing(base_ac: int, kit: dict[str, Any], mods: dict[str, int]) -> dict[str
     unarmored calculation already chosen for this character; the armour's own AC
     is computed here with the same printed formula and Dexterity cap the fight
     uses.  When the unarmored number is higher, the character carries the armour
-    instead (``owner 2026-10-02``: "a real player wouldn't wear worse armor"), and
+    instead, and
     the character is unarmored for every other rule that asks.
 
     Every reader asks this one question -- ``worn_armor_category``,
@@ -225,8 +225,8 @@ def shield_item_key(engine: Any, actor: Any) -> str | None:
 
     The compiler marks the shield row of the character's item list (``carrying.items[].shield``).  A fight saved
     before that marker existed has none, so this returns None and the fighter's AC is left exactly as it was.
-    ``equipped_item_key`` lets equipment plug-ins select among multiple owned
-    objects without changing AC, possession or individual talent consumers.
+    With two or more owned shields, shield_training.active_shield selects the wielded one without changing AC,
+    possession or individual talent consumers.
     """
     from . import carry
 
@@ -240,22 +240,8 @@ def shield_item_key(engine: Any, actor: Any) -> str | None:
         original = carry.carried_identity(engine, actor.entity_id)
         default = next((str(item["key"]) for item in (original or {}).get("items") or []
                         if isinstance(item, dict) and item.get("shield") and item.get("key")), None)
-    from . import ext
-    return ext.transform("equipped_item_key", default, engine, actor, "shield", items)
-
-
-def equipment_use_allowed(engine, actor, kind):
-    """Pure equipment permission for the one reader that exists: a shield bonus.
-
-    False vetoes earning that shield's bonus; the item is never transferred, destroyed or dropped, and no
-    provider leaves legacy possession unchanged. The kind is a parameter so a later ability's weapon reader
-    reuses this same checkpoint rather than adding a second permission query.
-    """
-    from . import ext
-    replies=ext.run_checkpoint('equipment_use_allowed',engine,actor,kind)
-    if any(type(reply) is not bool for reply in replies):
-        raise ext.CheckpointError('equipment_use_allowed must return bool or None')
-    return False not in replies
+    selected = active_shield(default, engine, actor, "shield", items)
+    return default if selected is None else selected
 
 
 def shield_bonus_earning(engine: Any, actor: Any) -> int:
@@ -270,7 +256,7 @@ def shield_bonus_earning(engine: Any, actor: Any) -> int:
     denies it -- subtracts from this, so no two of them can take the same +2 twice.
     """
     compiled = compiled_shield_bonus(engine, actor)
-    if not compiled or actor is None or not equipment_use_allowed(engine,actor,'shield'):
+    if not compiled or actor is None:
         return 0
     from . import carry
 
@@ -284,23 +270,76 @@ def shield_bonus_earning(engine: Any, actor: Any) -> int:
     return compiled
 
 
-def shield_in_hand(engine: Any, actor: Any) -> bool:
-    """Whether this fighter has an unbroken shield in hand right now (dropped, taken and broken shields do not count).
-
-    Read from the fight's own state, like shield_bonus_earning, not from the compiled carrying list, which is never
-    updated in a fight. A fighter with no item list, or a shield the compiler did not mark, has none.
-    """
-    key = shield_item_key(engine, actor) if actor is not None else None
-    if key is None or any(c.condition_id == BROKEN_SHIELD for c in actor.conditions.values()):
-        return False
-    from . import carry
-
-    return not carry.lost_to_another_hand(actor, key)
-
-
 def shield_bonus_lost(engine: Any, actor: Any) -> int:
     """The part of the compiled Shield Bonus the fighter is not earning (0 while they still have their shield)."""
     return max(0, compiled_shield_bonus(engine, actor) - shield_bonus_earning(engine, actor))
+
+
+ORBITING_CONDITION = "condition:typed.orbiting_shield_disc"
+
+
+def shield_in_hand(engine: Any, actor: Any) -> bool:
+    """Whether the fighter has an unbroken Shield in hand. A recorded possession wins; an unmarked saved bundle keeps its old permission."""
+    from . import carry
+
+    if actor is None or any(c.condition_id == BROKEN_SHIELD for c in actor.conditions.values()):
+        return False
+    key = shield_item_key(engine, actor)
+    if key is not None:
+        return not carry.lost_to_another_hand(actor, key)
+    # Old saved inventories can lack a marker while retaining a compiled Shield bonus.
+    # Unknown inventories and that positive legacy evidence keep permission.
+    carrying = carry.carrying_of(engine, actor.entity_id)
+    return carrying is None or compiled_shield_bonus(engine, actor) > 0
+
+
+def orbiting(engine: Any, actor: Any) -> bool:
+    """Whether the released Shield still exists and orbits its owner."""
+    if actor is None or not any(c.condition_id == ORBITING_CONDITION for c in actor.conditions.values()):
+        return False
+    from .item_uses import is_destroyed
+
+    key = shield_item_key(engine, actor)
+    return key is None or not is_destroyed(actor, key=key)
+
+
+def wielding_a_shield(engine: Any, actor: Any) -> bool:
+    """Whether actor counts as wielding a Shield for a talent that references one."""
+    if actor is None or not actor.active:
+        return False
+    if shield_in_hand(engine, actor):
+        return True
+    if not orbiting(engine, actor):
+        return False
+    if any(c.condition_id == BROKEN_SHIELD for c in actor.conditions.values()):
+        return False
+    key = shield_item_key(engine, actor)
+    if key is None:
+        return True
+    taken = any((c.data or {}).get("item_key") == key and (c.data or {}).get("held_by")
+                and (c.data or {}).get("held_by") != actor.entity_id
+                for c in actor.conditions.values())
+    return not taken
+
+
+def shield_bonus_held(engine: Any, actor: Any) -> int:
+    """The Shield Bonus this fighter is earning right now. An orbiting, usable Shield keeps its compiled bonus."""
+    if actor is None:
+        return 0
+    if shield_in_hand(engine, actor):
+        return shield_bonus_earning(engine, actor)
+    if orbiting(engine, actor) and wielding_a_shield(engine, actor):
+        return compiled_shield_bonus(engine, actor)
+    return 0
+
+
+def shield_ac_take_back(engine: Any, target: Any) -> int | None:
+    """The part of the Shield's +2 AC to take back when the fighter no longer has the Shield (dropped, taken, or broken)."""
+    if shield_item_key(engine, target) is None:
+        return None  # legacy broken shields remain owned by shield_riders
+    if orbiting(engine, target) and wielding_a_shield(engine, target):
+        return None  # an explicitly orbiting, usable Shield retains its compiled bonus
+    return -shield_bonus_lost(engine, target) or None
 
 
 # The original unarmored calculation, preferred on ties when legacy sheets
@@ -332,14 +371,17 @@ def legacy_ac_match(sheet: dict[str, Any], ac: Any, mods: dict[str, int],
     difference into bonuses from the matched calculation.
     """
     from stage2.formulas import evaluate_formula
-    from .sheet_fields import armor_class_basis
+    from .sheet_fields import armor_class_basis, published_total
 
     base, delta = armor_class_basis(ac)
     baseline_context = {"ability_modifiers": {"DEX": int(mods.get("DEX", 0))}}
     if base == evaluate_formula(UNARMORED_AC_RULE["formula"]["root"], baseline_context).value:
         matched = UNARMORED_AC_RULE
     else:
-        context = {"ability_modifiers": mods, "pb": int((sheet.get("identity") or {}).get("proficiency_bonus") or 2)}
+        import path_keys
+
+        context = {"ability_modifiers": mods, "pb": published_total((sheet.get("identity") or {}).get("proficiency_bonus"), default=2),
+                   "path_key_abilities": path_keys.recorded_keys(sheet)}
         matched = next((r for r in rules if r["kind"] == "base_ac_calculation"
                         and int(evaluate_formula(r["formula"]["root"], context).value) == base), None)
     chosen = (matched or {}).get("feature_id")
@@ -577,9 +619,11 @@ def sheet_facts(sheet: dict[str, Any], kit: dict[str, Any]) -> dict[str, Any]:
 
     mods = ability_modifiers(sheet)
     always_on, choice_ac = sheet_ac_bonuses(sheet, kit, mods, [])
-    from . import ext
-    shield_bonus = ext.transform('compile_shield_bonus', shield_ac_bonus(kit),
+    shield_bonus = shield_ac_bonus(kit)
+    trained = training_bonus(shield_bonus,
         {'owner_sheet': sheet, 'owned_ids': None, 'kit': kit, 'owner_items': []})
+    if trained is not None:
+        shield_bonus = trained
     if type(shield_bonus) is not int or shield_bonus < 0:
         raise ValueError('compile_shield_bonus requires a nonnegative integer')
     value = armor_class(base_ac, kit, mods, always_on=always_on, choice_ac=choice_ac,
@@ -655,3 +699,232 @@ __all__ = [
     "wears_body_armor",
     "worn_armor_category",
 ]
+
+# --- Folded from combat.ext.shield_training (ENGINEIN2D).
+# Shield Training's permission and Utilize actions, using ordinary item
+# locations. One equipped Shield occupies one free hand and adds its compiled
+# bonus; doffing keeps it carried, so it can be donned again.
+
+TRAINING = 'SHIELD_BASE_SHIELD_TRAINING'
+ASPECT = 'tianxia.aspect.shield'
+#: The mundane proficiency grant printed elsewhere in the same book -- "Shield Training ... You gain shield
+#: proficiency". A wielder who owns it has Shield training by the same printed sentence.
+PROFICIENCY = 'tianxia.talent.equipment.proficiencies_mobility#shield_training'
+LOCATION = 'condition:typed.shield_equipped'
+
+
+def trained(info):
+    sheet = info['owner_sheet']
+    block = sheet.get('aspects_and_talents') or {}
+    ids = set(info.get('owned_ids') or ())
+    ids.update(block.get('automatic_aspect_component_record_ids') or ())
+    ids.update(block.get('learned_talent_record_ids') or ())
+    if TRAINING in ids or PROFICIENCY in ids or ASPECT in ids or ASPECT in (block.get('aspect_record_ids') or ()):
+        return True
+    # Other printed proficiency grants are explicit sheet facts, never inferred
+    # from carrying a Shield or from a creature's display name.
+    proficiency = sheet.get('proficiencies') or {}
+    return any(str(value).strip().lower() in {'shield', 'shields'}
+               for value in (proficiency.get('armor') or [])) if isinstance(proficiency, dict) else False
+
+
+def training_bonus(bonus, info):
+    return bonus if trained(info) else 0
+
+
+def utilize_actions(bundle, info):
+    """Publish after inventory keys exist; the earlier compile_actions context has no carrying data."""
+    import hashlib
+    from .gate2_runtime_models import ActionDefinition, EconomyKind
+    items = [item for item in (bundle.get('carrying') or {}).get('items', []) if item.get('shield')]
+    if not items:
+        return None
+    short = hashlib.sha256(info['actor_id'].encode('utf-8')).hexdigest()[:10]
+    actions = [ActionDefinition(source_definition_id=f"action:typed.{short}.shield.{mode}" +
+                             (f'.{index}' if len(items) > 1 else ''),
+        display_name=f'{"Don" if mode == "don" else "Doff"} ' +
+                     (f"{item['name']} {index + 1}" if len(items) > 1 else 'Shield') + ' (Utilize Action)',
+        owner_id=info['actor_id'], economy=EconomyKind.ACTION, resolution_kind='TYPED', target_kind='SELF',
+        parameters={'expected_damage': 0, 'ai_state_transition': True, 'typed': {
+            'source': TRAINING, 'numbers': info['numbers'], 'duration': {'kind': 'instant'},
+            'riders': [], 'effects': [{'type': 'shield_equip', 'mode': mode, 'item_key': item['key']}]}})
+        for index, item in enumerate(items) for mode in ('don', 'doff')]
+    template = bundle['actor_template']
+    owned = set(template['action_ids'])
+    ordinary = [row for row in bundle['action_catalog'] if row['source_definition_id'] in owned]
+    reactions = [row for row in bundle['action_catalog'] if row['source_definition_id'] not in owned]
+    ordinary.extend(action.model_dump(mode='json') for action in actions)
+    ordinary.sort(key=lambda row: row['source_definition_id'])
+    return {**bundle, 'action_catalog': [*ordinary, *reactions],
+            'actor_template': {**template, 'action_ids': [row['source_definition_id'] for row in ordinary]}}
+
+
+def active_shield(default, engine, actor, category, items):
+    """Shared identity for AC and Shield talents; carrying a spare is not wielding it."""
+    if category != 'shield' or actor is None or len(items) < 2:
+        return None
+    from . import carry
+    return next((str(item['key']) for item in items
+                 if carry.holds(engine, actor, item['key'])
+                 and not carry.lost_to_another_hand(actor, item['key'])), default)
+
+
+def carry_spare_shields(engine):
+    """One default wielded Shield; spare owned Shields remain carried, with their weight intact."""
+    from . import carry
+    for actor in engine.state.actors.values():
+        items = [item for item in (carry.carrying_of(engine, actor.entity_id) or {}).get('items', [])
+                 if item.get('shield')]
+        for item in items[1:]:
+            # Explicit scene locations already say whether an item is carried or wielded.
+            if (carry.owned_item_location(actor, item['key']) is None
+                    and not carry.lost_to_another_hand(actor, item['key'])):
+                engine._apply_condition(actor, LOCATION, TRAINING, actor.entity_id, expires_on='UNTIL_REMOVED',
+                    data={'item_key': item['key'], 'held_by': actor.entity_id,
+                          'object_location': 'carried', 'label': 'Spare Shield carried (no Shield Bonus)'})
+
+
+def recovered_shield_is_carried(ctx):
+    """Ordinary pickup restores carrying, not a free Utilize Action.
+
+    Printed Shield talents recover through their own effects, so their explicit
+    faster-equip permissions do not enter this ordinary pickup path.
+    """
+    from . import carry
+    items = [item for item in (carry.carrying_of(ctx.engine, ctx.actor.entity_id) or {}).get('items', [])
+             if item.get('shield')]
+    keys = {item['key'] for item in items}
+    for row in ctx.typed.get('effects') or []:
+        key = row.get('item')
+        if row.get('type') != 'pickup_item' or key not in keys or not carry.holds(ctx.engine, ctx.actor, key):
+            continue
+        carry.clear_owned_item_location(ctx.engine, ctx.actor, key, ctx.source)
+        ctx.engine._apply_condition(ctx.actor, LOCATION, ctx.source, ctx.actor.entity_id,
+            expires_on='UNTIL_REMOVED', data={'item_key': key, 'held_by': ctx.actor.entity_id,
+                'object_location': 'carried', 'label': 'Recovered Shield carried (use an Action to don it)'})
+
+
+def equipment_mode(action):
+    if action is None:
+        return None
+    effects = (action.parameters.get('typed') or {}).get('effects') or []
+    return next((row['mode'] for row in effects if row.get('type') == 'shield_equip'), None)
+
+
+def equip_allowed(engine, actor, candidate, action):
+    mode = equipment_mode(action)
+    if mode is None:
+        return None
+    from . import carry
+    from .carry import free_hands
+    row = next(row for row in action.parameters['typed']['effects'] if row.get('type') == 'shield_equip')
+    key = row.get('item_key') or shield_item_key(engine, actor)
+    if key is None or not carry.holds(engine, actor, key) or orbiting(engine, actor):
+        return False
+    equipped = not carry.lost_to_another_hand(actor, key)
+    active = shield_item_key(engine, actor)
+    another_wielded = active != key and active is not None and not carry.lost_to_another_hand(actor, active)
+    return equipped if mode == 'doff' else not equipped and not another_wielded and bool(free_hands(engine, actor))
+
+
+def equip(ctx, row):
+    from . import carry
+    from .carry import free_hands
+    engine, actor = ctx.engine, ctx.actor
+    if equip_allowed(engine, actor, None, ctx.action) is not True:
+        return
+    key = row.get('item_key') or shield_item_key(engine, actor)
+    location = 'carried' if row['mode'] == 'doff' else 'hand:' + free_hands(engine, actor)[0]
+    carry.clear_owned_item_location(engine, actor, key, ctx.source)
+    engine._apply_condition(actor, LOCATION, ctx.source, actor.entity_id, expires_on='UNTIL_REMOVED',
+        data={'item_key': key, 'held_by': actor.entity_id, 'object_location': location,
+              'label': 'Shield equipped' if row['mode'] == 'don' else 'Shield carried (no Shield Bonus)'})
+
+
+# ---- folded from combat/ext/guard_broken.py ----
+from typing import Any
+
+
+CONDITION = "condition:typed.guard_broken"
+CURRENT = "_guard_attack"
+
+
+def break_guard(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import _default_subject, effect_expiry
+
+    parts = " and ".join(name for name, on in (("Shield AC", row.get("shield", True)), ("cover", row.get("cover"))) if on)
+    for subject in _default_subject(ctx, row, harmful=True):
+        if subject.active:
+            profile = dict(row)
+            beneficiary = ctx.engine.state.actors.get(str(profile.get("beneficiary_id") or ""))
+            ctx.engine._apply_condition(
+                subject, CONDITION, ctx.source, ctx.actor.entity_id,
+                expires_on=profile.get("expires_on") or effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
+                data={"shield": bool(profile.get("shield", True)), "cover": bool(profile.get("cover")), "next": bool(profile.get("next")),
+                      "axe": bool(profile.get("axe")), "by": profile.get("by") or "source",
+                      **({"beneficiary_id": beneficiary.entity_id} if beneficiary else {}),
+                      "label": profile.get("label") or f"Loses {parts} against {'the next ' if profile.get('next') else ''}{'axe ' if profile.get('axe') else ''}attack"
+                               f"{'s' if not profile.get('next') else ''}{' by ' + ctx.actor.display_name if (profile.get('by') or 'source') == 'source' else ''}"})
+
+
+def _applies(held: Any, attack: dict[str, Any]) -> bool:
+    data = held.data or {}
+    if held.condition_id != CONDITION:
+        return False
+    if data.get("beneficiary_id"):
+        return data["beneficiary_id"] == attack["attacker"] and not (data.get("axe") and not attack["axe"])
+    if (data.get("by") or "source") == "source" and held.source_actor_id != attack["attacker"]:
+        return False
+    return not (data.get("axe") and not attack["axe"])
+
+
+def note_attack(engine: Any, attacker: Any, defender: Any, intent: Any, context: dict[str, Any]) -> None:
+    from .typed_executor import Context
+    from .weapon_delivery import weapon_has_family
+
+    action = engine.action_catalog.get(str(context.get("source_id") or ""))
+    typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {}
+    engine.__dict__[CURRENT] = {"attacker": attacker.entity_id, "target": defender.entity_id, "ranged": typed.get("range_ft") is not None,
+                                "axe": action is not None and any(c.condition_id == CONDITION and (c.data or {}).get('axe')
+                                    for c in defender.conditions.values()) and weapon_has_family(
+                                        Context(engine, attacker, action, intent, typed, [defender]), 'axe')}
+    return None
+
+
+def guard_broken_armor_class(engine: Any, target: Any) -> int | None:
+    attack = engine.__dict__.get(CURRENT)
+    if not attack or attack["target"] != target.entity_id:
+        return None
+
+    total = 0
+    lost_shield = lost_cover = False
+    for held in target.conditions.values():
+        if not _applies(held, attack):
+            continue
+        if (held.data or {}).get("shield") and not lost_shield:
+            lost_shield = True
+            # Only the Shield Bonus the fighter is still earning: a shield already dropped or broken has been taken
+            # off by combat/py shield_ac_take_back, and taking it twice would be a second -2.
+            total -= shield_bonus_earning(engine, target)
+        if (held.data or {}).get("cover") and attack["ranged"] and not lost_cover:
+            lost_cover = True
+            attacker = engine.state.actors.get(attack["attacker"])
+            if attacker is not None:
+                total -= int(engine._cover_bonus_actor_to_actor(attacker, target) or 0)
+    return total or None
+
+
+def spend(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type != "ATTACK_ROLLED":
+        return
+    attack = engine.__dict__.pop(CURRENT, None)
+    target = engine.state.actors.get(attack["target"]) if attack else None
+    if target is None:
+        return
+    for instance_id, held in list(target.conditions.items()):
+        if held.condition_id == CONDITION and (held.data or {}).get("next") and _applies(held, attack):
+            # Only that instance: another creature's "next attack" break on the same target is a different one, and _remove_condition
+            # takes every instance of the condition id.
+            del target.conditions[instance_id]
+            engine._append_event("CONDITION_REMOVED", "system:guard_broken.consumed", actor_id=held.source_actor_id,
+                                 target_ids=(target.entity_id,), payload={"condition_id": CONDITION, "instance_id": instance_id})

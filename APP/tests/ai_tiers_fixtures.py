@@ -9,8 +9,8 @@ history, model client, compiler, or filesystem data is read here.
 def sheet(mids, *, mechanics, cl=10, name, kit=None):
     """Build the equal-stat sheet used by the native AI duels."""
     mids = list(mids)
-    spheres = list(dict.fromkeys(mechanics[mid]["sphere_id"] for mid in mids
-                                 if mechanics[mid].get("sphere_id")))
+    aspects = list(dict.fromkeys(mechanics[mid]["aspect_id"] for mid in mids
+                                 if mechanics[mid].get("aspect_id")))
     out = {
         "identity": {"proficiency_bonus": 4, "cultivation_level": cl,
                      "path": "Qi Cultivation", "key_ability": "CON", "name": name},
@@ -23,13 +23,13 @@ def sheet(mids, *, mechanics, cl=10, name, kit=None):
             "technique_attack_bonus": 8,
         },
     }
-    if spheres:
-        out["spheres_and_talents"] = {
-            "sphere_record_ids": spheres,
-            "learned_talent_record_ids": [mid for mid in mids if mechanics[mid].get("sphere_id")],
-            "automatic_sphere_component_record_ids": [
+    if aspects:
+        out["aspects_and_talents"] = {
+            "aspect_record_ids": aspects,
+            "learned_talent_record_ids": [mid for mid in mids if mechanics[mid].get("aspect_id")],
+            "automatic_aspect_component_record_ids": [
                 mid for mid, row in mechanics.items()
-                if row.get("sphere_id") in spheres and row.get("kind") == "base_ability"],
+                if row.get("aspect_id") in aspects and row.get("kind") == "base_ability"],
         }
     if kit:
         out["equipment"] = [kit]

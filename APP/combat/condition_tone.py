@@ -1,5 +1,4 @@
 """Which colour a condition pill gets on the table, the character panel and the sheet
-(owner 2026-09-30: "debuffs shouldnt be green. green is for buffs not debuffs").
 
 A pill is coloured by what the condition does TO THE CREATURE THAT CARRIES IT, not by which ability
 happened to put it there, so a player can read the table at a glance: red works against the bearer,
@@ -12,7 +11,7 @@ from a list of condition names handed around in code:
                    owner-editable file the engine re-reads on change). A rule that takes something away
                    is red; a rule that hands something over is green. ``effect_kind: "harmful"`` is how
                    an ability says "this costs my bearer something" when it has no engine-wide mechanic
-                   to declare (combat/ext/end_effect.py reads the same vocabulary);
+                   to declare (combat/effect_endings.py reads the same vocabulary);
                    ``pill_tone: "beneficial"`` / ``"harmful"`` preserves presentation-only effects whose mechanics
                    live elsewhere. It does not change removal eligibility or add combat mechanics;
   3. who applied it  a condition an enemy put on a creature works against that creature (red); one the
@@ -35,7 +34,7 @@ NEUTRAL = "neutral"        # grey: a note for play, not a change to the creature
 
 # The three kinds of rule field, because "Advantage" means opposite things depending on who rolls.
 # Being set is itself the loss: no actions, Speed 0, no Reactions, halved healing and so on.
-# combat/ext/end_effect.py keeps its own list of the same names.
+# combat/effect_endings.py keeps its own list of the same names.
 _SELF_LOSS = ("speed_zero", "no_actions", "no_reactions", "no_dash", "no_teleport", "no_cp_regain",
               "no_cp_reactions", "cant_hear", "no_save_advantage", "no_disengage", "healing_halved")
 # Modes on the bearer's own rolls: Disadvantage (or an automatic failure) costs it, Advantage helps it.
@@ -91,7 +90,7 @@ def _modes(rule: dict[str, Any], key: str) -> frozenset[str]:
 
     - a **scoped** field -- ``save_against`` / ``check_against`` carry their mode under a ``mode``
       member, next to the ``against`` / ``abilities`` lists of what it applies to and a ``next`` flag
-      (combat/typed_executor.py builds these; combat/ext/save_against.py reads the mode back). Only
+      (combat/typed_executor.py builds these; combat/save_adjustments.py reads the mode back). Only
       the ``mode`` member is a roll mode, so the lists beside it are ignored;
     - a **mode map** -- ``check_mode: {"CON": "DISADVANTAGE", "DCX": "ADVANTAGE"}`` names one mode
       per ability, so a map whose entries disagree still says both. Every mode it names is returned:

@@ -21,10 +21,10 @@ def fight(tmp_path, *, seed=0, cl=17, pb=4, offturn=False, mantle=False):
     for index, pid in enumerate(IDS):
         mids = ([CTE, VOICE, FIST, GUARD] if offturn else [CTE, VOICE, FIST]) if index == 0 else ([FIST] if offturn else [])
         if mantle:
-            mids = ["TAL_MAGMA_FURNACE_MANTLE"] if index == 0 else []
+            mids = ["tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle"] if index == 0 else []
         doc = sheet(mids, primary="Qi" if mantle else "Stamina", cl=cl,
                     score=(18 if index == 0 else 30) if offturn else 14)
-        doc["identity"].update(display_name=["Tester", "Ally", "Target", "Other"][index], path="Body Refining")
+        doc["identity"].update(display_name=["Tester", "Ally", "Target", "Other"][index], path="Body Refining", key_ability="CON")
         if index == 0:
             doc["identity"]["proficiency_bonus"] = pb
         path = tmp_path / "portable_characters" / pid

@@ -25,7 +25,8 @@ export {CONDITIONS, GM_RESOLVES};
 // The area reader's answer for one condition effect: the plain reading, never the internal key.
 export function conditionText(row) {
   const key = String(row?.condition ?? "").split(".").pop();
-  return CONDITIONS[key] || GM_RESOLVES;
+  const reading = CONDITIONS[key];
+  return Array.isArray(reading) ? reading.join(" ") : reading || GM_RESOLVES;
 }
 
 // A reading that is about to be continued ("... on a failure") gives up its closing full stop.

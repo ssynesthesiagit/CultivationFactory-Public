@@ -1,4 +1,4 @@
-"""SOL196 phase 6 (owner 2026-10-08: "build different walls ... Ancient China and cultivation"): a wall's `look` is only
+"""SOL196 phase 6: a wall's `look` is only
 how it is drawn. The same map with and without looks gives identical squares, sight, movement and fight results,
 through the editor's store, a table fight, a committed action and a cold reload; the look reaches the table."""
 import re
@@ -15,14 +15,16 @@ LOOKS = list(WALL_LOOKS)
 
 
 def _walls(looks=True):
+    # Editor-authored walls always carry an explicit height (the editor stamps it at creation), so the
+    # only difference between the looked and plain maps below is the look.
     walls = []
     for i, look in enumerate(LOOKS):
         y = 1 + i
         style = {"look": look} if looks else {}
-        walls.append({"shape": "line", "points": [[2, y], [9, y]], "filled": False,
+        walls.append({"shape": "line", "points": [[2, y], [9, y]], "filled": False, "height_ft": 10,
                       "blocks": "sight" if look in ("timber_lattice", "formation_barrier") else "sight_and_movement", **style})
-    walls.append({"shape": "rect", "points": [[11, 2], [13, 4]], "filled": True, "blocks": "sight_and_movement", **({"look": "red_palace"} if looks else {})})
-    walls.append({"shape": "circle", "points": [[12, 8], [13, 8]], "filled": False, "blocks": "sight_and_movement", **({"look": "jade_marble"} if looks else {})})
+    walls.append({"shape": "rect", "points": [[11, 2], [13, 4]], "filled": True, "height_ft": 10, "blocks": "sight_and_movement", **({"look": "red_palace"} if looks else {})})
+    walls.append({"shape": "circle", "points": [[12, 8], [13, 8]], "filled": False, "height_ft": 10, "blocks": "sight_and_movement", **({"look": "jade_marble"} if looks else {})})
     return walls
 
 

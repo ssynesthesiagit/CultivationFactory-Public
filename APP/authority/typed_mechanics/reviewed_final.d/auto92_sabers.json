@@ -1,0 +1,22 @@
+{
+ "mechanics": {
+  "tianxia.talent.sabers.secret_saber_manuals_gm_approval": {
+   "text_sha256": "d5094f88792867caa7bf75c7efa2add34716b32ad83d87e1fc4b91e4350b66f2",
+   "effects": [],
+   "modifier": null,
+   "options": null,
+   "cost": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

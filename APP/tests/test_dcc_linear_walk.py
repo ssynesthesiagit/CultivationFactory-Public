@@ -14,7 +14,7 @@ from character_creation.creative_controller import (
     StepOption,
     build_background_ability_menu,
     build_background_choice_menu,
-    build_background_sphere_choice_menu,
+    build_background_aspect_choice_menu,
     build_background_talent_choice_menu,
     build_foundation_choice_menu,
     build_identity_menu,
@@ -48,7 +48,7 @@ def _fixture() -> tuple[dict, dict]:
         "method_choice": [{"id": "method.breath", "name": "Breath"}],
         "foundation_choice": [{"id": "foundation.quiet", "name": "Quiet Foundation"}],
         "background_choice": [{"id": "background.wanderer", "name": "Wanderer"}],
-        "background_sphere_choice": [{"id": "sphere.unfurl", "name": "Unfurl"}],
+        "background_aspect_choice": [{"id": "aspect.unfurl", "name": "Unfurl"}],
         "background_talent_choice": [{"id": "talent.listen", "name": "Listen"}],
         "origin_insight_choice": [{"id": "insight.first-light", "name": "First Light"}],
         "item_priorities": [{"id": "item.sash", "name": "Sash"}],
@@ -66,8 +66,8 @@ def _fixture() -> tuple[dict, dict]:
         "compatibility_envelope": {"compatible_method_ids": ["method.breath"]},
         "background_package_linkage": {
             "background.wanderer": {
-                "spheres": [{"id": "sphere.unfurl", "name": "Unfurl"}],
-                "sphere.unfurl": {"talents": [{"id": "talent.listen", "name": "Listen"}]},
+                "aspects": [{"id": "aspect.unfurl", "name": "Unfurl"}],
+                "aspect.unfurl": {"talents": [{"id": "talent.listen", "name": "Listen"}]},
             }
         },
     }
@@ -97,9 +97,9 @@ def test_l1_builders_are_authority_subsets_and_deterministic() -> None:
         assert menu is not None
         assert _ids(menu) <= allowed
     state = state.with_slot("background_choice", ["background.wanderer"])
-    sphere = build_background_sphere_choice_menu(request, envelope, state)
-    assert sphere is not None and _ids(sphere) == {"sphere.unfurl"}
-    state = state.with_slot("background_sphere_choice", ["sphere.unfurl"])
+    aspect = build_background_aspect_choice_menu(request, envelope, state)
+    assert aspect is not None and _ids(aspect) == {"aspect.unfurl"}
+    state = state.with_slot("background_aspect_choice", ["aspect.unfurl"])
     talent = build_background_talent_choice_menu(request, envelope, state)
     assert talent is not None and _ids(talent) == {"talent.listen"}
     for menu, allowed in (

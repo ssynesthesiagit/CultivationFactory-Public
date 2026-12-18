@@ -35,7 +35,6 @@
       <button id="ttDiceToggle" type="button" class="tt-tool is-on" aria-pressed="true" title="3D dice on or off">🎲 Dice</button>
       <button id="ttNames" type="button" class="tt-tool" title="Always show names over tokens">Names</button>
       <button id="ttRoofs" type="button" class="tt-tool" aria-pressed="true" hidden disabled title="Game Master view: show translucent tiled roofs, or hide them to see inside. Player views hide only roofs entered by their own creatures.">GM roofs</button>
-      <button id="ttGlassScene" type="button" class="tt-tool" hidden disabled title="Game Master: declare the scene for a Glass Heart Refraction (a Perfected Bonus Action, 2 CP, once per long rest). The creature can use Refraction only after you declare a major combat or an emotionally decisive scene, and each declaration is spent on that use.">Refraction scene</button>
       <button id="ttRulesOverlay" type="button" class="tt-tool" aria-pressed="false" title="Show zone rules with frames, movement marks and names (Shift+R)">Show rules on map</button>
       <div class="tt-zoom" role="group" aria-label="Zoom">
         <button id="ttZoomOut" type="button" class="tt-tool" aria-label="Zoom out">−</button>
@@ -131,17 +130,6 @@
       <button id="ttViewerGM" type="button" class="tt-tool">Open Game Master view</button>
     </div>
     <p class="tt-sub">Game Master view shows the whole map and every creature.</p>
-  </dialog>
-
-  <dialog id="ttGlassSceneDialog" class="tt-dialog" aria-labelledby="ttGlassSceneTitle">
-    <form method="dialog" class="tt-dialog-close"><button class="tt-tool" aria-label="Close">✕</button></form>
-    <h2 id="ttGlassSceneTitle">Declare a Refraction scene</h2>
-    <p class="tt-muted">Refraction (a Perfected Bonus Action, 2 CP) needs a scene first. Pick the creature that will use it and the scene it is in. The declaration is used up when that creature uses Refraction.</p>
-    <form id="ttGlassSceneForm" class="tt-glass-scene-form">
-      <label>Creature <select id="ttGlassSceneBearer" required></select></label>
-      <label>Scene <select id="ttGlassSceneChoice" required></select></label>
-      <div class="tt-seat-actions"><button class="tt-tool tt-primary" type="submit">Declare scene</button></div>
-    </form>
   </dialog>
 
   <dialog id="ttSeat" class="tt-dialog tt-seat" aria-labelledby="ttSeatTitle">

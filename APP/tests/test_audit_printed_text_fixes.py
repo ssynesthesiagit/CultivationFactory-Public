@@ -42,7 +42,6 @@ from pathlib import Path
 
 import pytest
 
-from character_creation.constructed_arts.forging_authority import realm_for_cl
 from combat.factory_compiler import RESOURCE_IDS, compile_character
 from factory_authoring.typed_mechanics import dice_for_cl
 from tests.h1_support import FOE, ME, duel, give, ready, script, sheet, use
@@ -64,7 +63,7 @@ YINYANG = f"{QI}.yin_yang_cultivator.feature"
 COMPILES_TO_AN_ACTION = {
     f"{VENOM}.myriad_venom_sovereign",
     f"{VENOM}.venomous_incarnation",
-    "tianxia.talent.ink.world_as_canvas",
+    "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas",
     f"{SWORDS}.sword_array_field",
 }
 
@@ -78,20 +77,12 @@ NOT_COMPILED_TO_AN_ACTION = {
                                    "conditional the compiler cannot reduce to a number, so the stored text "
                                    "is correct but no targeting changes",
     f"{YINYANG}.balanced_flow": "compiled as a modifier with 'nothing typed to add'",
-    "tianxia.talent.alchemy.heaven_defying_pill": "out of scope for a bare character sheet; the refinement "
+    "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": "out of scope for a bare character sheet; the refinement "
                                                   "CP is cost text, shown and not enforced",
-    "tianxia.talent.alchemy.resurrection_pill": "same as Heaven-Defying Pill",
-    "tianxia.talent.destruction.ruin_tempered_armament": "skipped as a passive, so there is no attack the "
+    "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#resurrection_pill": "same as Heaven-Defying Pill",
+    "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament": "skipped as a passive, so there is no attack the "
                                                          "printed bonus damage would be added to; the CL "
                                                          "table is stored and asserted as data",
-}
-
-# Rows the audit flagged that the data already gets right.  Listed so they are
-# not mistaken for a deferred row, and so the realm-vs-CL question stays closed.
-FALSE_POSITIVE_ROWS = {
-    "tianxia.talent.disease.contaminated_wound": "the printed Realm stages and the engine's CL tiers are the "
-                                                 "same axis (a realm IS a function of CL); the dice are rolled by "
-                                                 "the disease plug-in since 084e11e86, see the parametrized case below",
 }
 
 # AUDIT3 rows this lane deliberately does not hold to the printed text, because
@@ -267,10 +258,14 @@ def test_printed_qi_cost_is_charged_on_the_compiled_action():
 @pytest.mark.parametrize(
     "record_id, qi",
     [
-        (f"{TEA}.grandmaster_infusion", 0),   # free passive; its named Actions cost 5 Qi
-        (f"{STORM}.lightning_reflexes", 0),   # free passive; Flash Between Heartbeats costs 2 Qi
-        (f"{YINYANG}.balanced_flow", 0),      # free passive; Restorative Palm costs 2 Qi
-        (f"{GREATBOW}.celestial_firing_platform", 3),  # "**Cost:** 3 Qi"
+        # The passive parent itself is free; the stored cost is its named sub-action's
+        # printed cost, typed on the parent record since STRIPALL took the add-ons that
+        # priced those sub-actions (PATHQI1A).  Same shape as Celestial Firing Platform,
+        # whose Counter-Battery Shot cost is stored on its parent record below.
+        (f"{TEA}.grandmaster_infusion", 5),   # Reverse the Decoction / Nine-Temperature Service: "**Cost:** 5 Qi"
+        (f"{STORM}.lightning_reflexes", 2),   # Flash Between Heartbeats: "**Cost:** 2 Qi"
+        (f"{YINYANG}.balanced_flow", 2),      # Restorative Palm: "**Cost:** 2 Qi"
+        (f"{GREATBOW}.celestial_firing_platform", 3),  # Counter-Battery Shot: "**Cost:** 3 Qi"
     ],
 )
 def test_printed_qi_cost_is_stored_for_rows_the_compiler_does_not_activate(record_id: str, qi: int):
@@ -278,14 +273,17 @@ def test_printed_qi_cost_is_stored_for_rows_the_compiler_does_not_activate(recor
 
     These are listed in NOT_COMPILED_TO_AN_ACTION with the reason; this test
     holds the stored value to the print and deliberately does NOT claim the
-    engine charges it.
+    engine charges it.  Compared as (resource, amount) pairs: a flat amount is
+    the claim here, and whether the builder wrote ``amount_formula: None``
+    alongside it is not (the compiled-action row above pins that shape).
     """
     assert record_id in NOT_COMPILED_TO_AN_ACTION, (
         f"{record_id} now compiles to an action, so its cost must be asserted on that action "
         f"instead (test_printed_qi_cost_is_charged_on_the_compiled_action)."
     )
-    expected = [[{"resource": "qi", "amount": qi, "amount_formula": None}]] if qi else []
-    assert _record(record_id)["cost"] == expected
+    stored = [[(part.get("resource"), part.get("amount")) for part in alternative]
+              for alternative in _record(record_id)["cost"]]
+    assert stored == [[("qi", qi)]]
 
 
 # ------------------------------------------------------- the header fields the model pass dropped
@@ -305,13 +303,13 @@ def test_venomous_incarnation_is_aimed_at_the_printed_thirty_feet():
     assert _compiled(f"{VENOM}.venomous_incarnation")["range_ft"] == 30
 
 
-def test_world_as_canvas_area_is_the_printed_sixty_foot_sphere():
+def test_world_as_canvas_area_is_the_printed_sixty_foot_aspect():
     """"Area: 60-foot-radius sphere." -- not the 20-foot Binding zone, which is its own effect.
 
     The compiled action's radius is what the table measures the area with, and
     the Binding Script zone keeps its own printed 20 feet.
     """
-    action = _compiled("tianxia.talent.ink.world_as_canvas")
+    action = _compiled("tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas")
     assert action["radius_ft"] == 60
     area = _typed(action)["area"]
     assert area["shape"] == "sphere" and area["size_ft"] == 60
@@ -337,7 +335,7 @@ def test_grandmaster_infusion_keeps_its_printed_conditional_range_as_text():
 
 def test_ruin_tempered_armament_bonus_damage_grows_with_cl():
     """"CL 1-4: +1d6 ... CL 5-10: +2d6, CL 11-16: +3d6, CL 17+: +4d6 damage"."""
-    effect = _record("tianxia.talent.destruction.ruin_tempered_armament")["effects"][0]
+    effect = _record("tianxia.talent.destruction.blast_shapes#ruin_tempered_armament")["effects"][0]
     assert [(low, high, count) for low, high, count, _sides in effect["dice_by_cl"]] == [
         (1, 4, 1), (5, 10, 2), (11, 16, 3), (17, 20, 4)]
     assert all(sides == 6 for *_row, sides in effect["dice_by_cl"])
@@ -363,7 +361,7 @@ def test_sword_array_field_damage_becomes_four_d8_at_cl17():
 
 @pytest.mark.parametrize(
     "record_id, cp",
-    [("tianxia.talent.alchemy.heaven_defying_pill", 20), ("tianxia.talent.alchemy.resurrection_pill", 25)],
+    [("tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying", 20), ("tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#resurrection_pill", 25)],
 )
 def test_pill_cost_keeps_the_printed_refinement_cp(record_id: str, cp: int):
     """"Refinement Cost: N CP paid across the refinement" -- the number must not be dropped.
@@ -374,46 +372,6 @@ def test_pill_cost_keeps_the_printed_refinement_cp(record_id: str, cp: int):
     parts = _record(record_id)["cost"][0]
     assert all(part["resource"] == "text" for part in parts)
     assert f"{cp} CP" in " ".join(str(part.get("text", "")) for part in parts)
-
-
-# ------------------------------------------------------- the row the audit called a Realm table
-
-
-@pytest.mark.parametrize("cl, realm, count", [
-    (4, "Mortal", 1), (9, "Foundation", 1), (10, "Core Formation", 2), (14, "Core Formation", 2),
-    (15, "Nascent Soul", 3), (20, "Immortal", 3),
-])
-def test_contaminated_wound_scaling_follows_the_printed_realm_stages(cl: int, realm: str, count: int):
-    """increases to 2d6 at Core Formation and 3d6 at Nascent Soul" -- the table is keyed on CL, which is
-    the axis the realm comes from, so the two readings cannot disagree.
-
-    Since 084e11e86 the record carries no effects: Contaminated Wound is its printed trigger ("You damage a creature
-    with Sow the Fever Seed or a weapon attack"), resolved by combat/ext/disease.py. So the dice are read where the
-    engine rolls them: Sow the Fever Seed damages the foe, the owner uses Contaminated Wound, and its extra damage roll
-    is counted.
-    """
-    from combat.gate2_runtime_models import ReactionDecision
-
-    assert realm_for_cl(cl) == realm
-    record_id = "tianxia.talent.disease.contaminated_wound"
-    engine = duel([record_id], cl=cl, primary="Qi", seed="AUDIT3-WOUND")
-    give(engine, ME, qi=10)
-    ready(engine)
-
-    def provider(request):
-        use = request["reaction_source_id"] == "choice:needle.contaminated_wound"
-        return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
-                                reaction_source_id=request["reaction_source_id"], selection="USE" if use else "DECLINE",
-                                option_ids=("WOUND",) if use else ()), None
-
-    engine.set_reaction_provider(provider)
-    from tests.h1_support import FOE
-    engine.state.actors[FOE].armor_class = -50  # Sow the Fever Seed's attack hits (no critical), so the foe is damaged
-    events = use(engine, next(c.display_name for c in engine.legal_candidates()
-                              if c.actor_id == ME and c.display_name.startswith("Sow the Fever Seed")))
-    wound = [e.payload for e in events if e.event_type == "DAMAGE_ROLLED"
-             and record_id in (e.source_definition_id, (e.payload or {}).get("display_source_id"))]
-    assert [r["expression"] for r in wound] == [f"{count}d6+0"], [(e.event_type, e.source_definition_id) for e in events]
 
 
 # ------------------------------------------------------- the rows this lane deliberately defers
@@ -531,14 +489,13 @@ def test_deferred_row_is_left_at_the_record_the_model_pass_wrote(record_id: str)
         )
 
 
-# The four classification lists.  They are the *claims* under test, so the scanner
+# The three classification lists.  They are the *claims* under test, so the scanner
 # below must never read them: a list that named its own rows could keep a
 # classification alive after the test that justified it had been deleted.
 CLASSIFICATION_LISTS = (
     "COMPILES_TO_AN_ACTION",
     "NOT_COMPILED_TO_AN_ACTION",
     "DEFERRED_NEEDS_ENGINE_SUPPORT",
-    "FALSE_POSITIVE_ROWS",
 )
 
 # The subpath prefixes the f-strings above are written against (``f"{VENOM}.some_talent"``).
@@ -553,7 +510,7 @@ def _record_ids_in(nodes) -> set[str]:
     """Authority record ids written as string literals, whole or as an f-string tail.
 
     Both spellings this file uses are resolved: the whole id
-    (``"tianxia.talent.ink.world_as_canvas"``) and the tail of a prefixed
+    (``"tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"``) and the tail of a prefixed
     f-string (``f"{VENOM}.myriad_venom_sovereign"``), which is joined onto each
     prefix the file defines.  Anything that is not a known record is dropped.
     """
@@ -577,7 +534,7 @@ def _rows_the_live_tests_name(tree: ast.Module) -> set[str]:
 
     Only the bodies of live test functions are read, plus any module-level table
     that a test still uses as its data (``DEFERRED_BASELINE`` is the deferral
-    test's data, not a classification).  The four classification lists are skipped
+    test's data, not a classification).  The three classification lists are skipped
     entirely, so a row that nothing asserts on any more is no longer counted as
     named, and ``test_the_classification_check_would_notice_a_deleted_regression``
     proves it by deleting a regression from this tree in memory.
@@ -647,7 +604,7 @@ def test_every_row_this_file_claims_is_classified():
     The lists are compared against the rows the file's live regression tests
     actually name, in both directions, so a case added without a classification
     fails and a classification left behind by a deleted case fails too.  The
-    second direction only holds because the scan skips the four lists
+    second direction only holds because the scan skips the three lists
     themselves; ``test_the_classification_check_would_notice_a_deleted_regression``
     is the negative control that keeps that honest.  This is what caught
     Ruin-Tempered Armament, which was asserted as data while sitting in neither
@@ -657,7 +614,6 @@ def test_every_row_this_file_claims_is_classified():
         "COMPILES_TO_AN_ACTION": set(COMPILES_TO_AN_ACTION),
         "NOT_COMPILED_TO_AN_ACTION": set(NOT_COMPILED_TO_AN_ACTION),
         "DEFERRED_NEEDS_ENGINE_SUPPORT": set(DEFERRED_NEEDS_ENGINE_SUPPORT),
-        "FALSE_POSITIVE_ROWS": set(FALSE_POSITIVE_ROWS),
     }
     for name, rows in classified.items():
         assert rows, f"{name} should stay listed"
@@ -667,8 +623,8 @@ def test_every_row_this_file_claims_is_classified():
         if rows & classified[right]
     }
     assert not overlap, f"a row is classified more than once: {overlap}"
-    reasons = {**NOT_COMPILED_TO_AN_ACTION, **DEFERRED_NEEDS_ENGINE_SUPPORT, **FALSE_POSITIVE_ROWS}
-    for name in ("NOT_COMPILED_TO_AN_ACTION", "DEFERRED_NEEDS_ENGINE_SUPPORT", "FALSE_POSITIVE_ROWS"):
+    reasons = {**NOT_COMPILED_TO_AN_ACTION, **DEFERRED_NEEDS_ENGINE_SUPPORT}
+    for name in ("NOT_COMPILED_TO_AN_ACTION", "DEFERRED_NEEDS_ENGINE_SUPPORT"):
         assert all(reasons[row].strip() for row in classified[name]), \
             f"every row in {name} needs a reason"
 
@@ -676,8 +632,8 @@ def test_every_row_this_file_claims_is_classified():
     unclassified = named - set().union(*classified.values())
     assert not unclassified, (
         f"these rows are asserted on in this file but classified nowhere: {sorted(unclassified)}. "
-        f"Add each to COMPILES_TO_AN_ACTION, NOT_COMPILED_TO_AN_ACTION, DEFERRED_NEEDS_ENGINE_SUPPORT "
-        f"or FALSE_POSITIVE_ROWS."
+        f"Add each to COMPILES_TO_AN_ACTION, NOT_COMPILED_TO_AN_ACTION or "
+        f"DEFERRED_NEEDS_ENGINE_SUPPORT."
     )
     unmentioned = set().union(*classified.values()) - named
     assert not unmentioned, (
@@ -713,7 +669,7 @@ def test_the_classification_check_would_notice_a_deleted_regression():
     named_before = _rows_the_live_tests_name(tree)
     named_after = _rows_the_live_tests_name(trimmed)
     classified = set().union(COMPILES_TO_AN_ACTION, NOT_COMPILED_TO_AN_ACTION,
-                             DEFERRED_NEEDS_ENGINE_SUPPORT, FALSE_POSITIVE_ROWS)
+                             DEFERRED_NEEDS_ENGINE_SUPPORT)
     lost = named_before - named_after
     orphaned = classified - named_after
 

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item_execution_coverage.schema.json",
+  "title": "HF05ZVK-R1F Item Book R1 instance execution coverage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "character_id",
+    "catalog_version",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "HF05ZVK-R1F.ItemExecutionCoverage.P2E.v1"
+    },
+    "character_id": {
+      "$ref": "common_defs.schema.json#/$defs/id"
+    },
+    "catalog_version": {
+      "const": "tianxia.item_catalog.final_audit_r1"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/itemCoverage"
+      }
+    }
+  },
+  "$defs": {
+    "mechanicMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_mechanic_id",
+        "mechanic_kind",
+        "mode",
+        "runtime_target_ids",
+        "status"
+      ],
+      "properties": {
+        "catalog_mechanic_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "mechanic_kind": {
+          "enum": [
+            "passive_property",
+            "action",
+            "bonus_action",
+            "reaction",
+            "procedure",
+            "triggered_effect",
+            "object_interaction",
+            "charge_pool",
+            "derived_modifier"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "action",
+            "modifier",
+            "state",
+            "resource",
+            "procedure",
+            "passive_statistic",
+            "permission_or_record_only"
+          ]
+        },
+        "runtime_target_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          }
+        },
+        "status": {
+          "const": "complete"
+        }
+      }
+    },
+    "itemCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance_id",
+        "item_id",
+        "active",
+        "allocation_id",
+        "gained_at_cl",
+        "source_packet_ids",
+        "coverage_id",
+        "expected_catalog_mechanic_ids",
+        "mechanic_mappings",
+        "source_cl_export_id",
+        "status"
+      ],
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "item_id": {
+          "type": "string",
+          "pattern": "^tianxia\\.item\\.[a-z0-9_.]+$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "coverage_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "expected_catalog_mechanic_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common_defs.schema.json#/$defs/id"
+          }
+        },
+        "mechanic_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mechanicMapping"
+          }
+        },
+        "source_cl_export_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        },
+        "status": {
+          "const": "complete"
+        },
+        "gained_at_cl": {
+          "$ref": "common_defs.schema.json#/$defs/cl"
+        },
+        "source_packet_ids": {
+          "$ref": "common_defs.schema.json#/$defs/packetRefs"
+        },
+        "allocation_id": {
+          "$ref": "common_defs.schema.json#/$defs/id"
+        }
+      }
+    }
+  }
+}

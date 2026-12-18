@@ -1,14 +1,11 @@
-"""Transactional pre-payment declarations shared by native and typed actions.
+"""The activation frame shared by native and typed actions.
 
-Replies are recorded against the accepted candidate. Cloned action/target data
-and damage/forced-movement limits live only for this activation, never in catalogs.
+The frame lives only for this activation, never in catalogs. No engine
+pre-payment admission or declaration provider remains (STRIPALL), so it carries
+the accepted action unchanged and no damage/forced-movement limits.
 """
 from contextlib import contextmanager, nullcontext
 from copy import deepcopy
-from . import ext
-
-FIELDS = {'source_id', 'label', 'cancel', 'spend_activation', 'range_delta_ft',
-          'area_delta_ft', 'forced_cap_ft', 'movement_cap_ft', 'retarget_id', 'retarget_kind', 'damage_roll_reduction'}
 
 
 class InterceptionError(ValueError):
@@ -31,127 +28,6 @@ def named_ability(action):
     return any(source in authority_mechanics() for source in sources if source)
 
 
-def _integer(reply, key, *, minimum=None, maximum=None):
-    if key not in reply:
-        return
-    value = reply[key]
-    if type(value) is not int or (minimum is not None and value < minimum) or (maximum is not None and value > maximum):
-        raise ValueError(f'invalid interception {key}')
-
-
-def admission(engine, user, action, candidate, intent, phase):
-    """Source-owned permission checks before counters and on the final recipient.
-
-    No subscriber or no opinion preserves the exact historical path. Replies
-    cannot redirect or rewrite an action; only the declaration seam does that.
-    Every prompt/receipt remains inside the caller's rollback transaction.
-    """
-    records, cancel, spend = [], False, False
-    for reply in ext.run_strict('activation_admission', engine, user, action, candidate, intent, phase):
-        if (not isinstance(reply, dict) or set(reply) - {'source_id', 'label', 'cancel', 'spend_activation'}
-                or not all(isinstance(reply.get(k), str) and reply[k] for k in ('source_id', 'label'))
-                or any(type(reply[k]) is not bool for k in ('cancel', 'spend_activation') if k in reply)):
-            raise ValueError('activation_admission requires a source, label and optional boolean cancellation flags')
-        records.append(deepcopy(reply))
-        if reply.get('cancel'):
-            cancel = True
-            spend = spend or reply.get('spend_activation', False)
-    if records:
-        engine._append_event('PASSIVE_TRIGGERED', action.source_definition_id, actor_id=user.entity_id,
-            target_ids=candidate.target_ids, payload={'candidate_id': candidate.candidate_id,
-                'admission_phase': phase, 'admissions': records,
-                'log': action.display_name + ': ' + '; '.join(reply['label'] for reply in records)})
-    return cancel, {'spend_activation': spend} if cancel else {}
-
-
-def prepare(engine, user, action, candidate, intent):
-    action = ext.transform("activation_prepare", action, engine, user, candidate, intent)
-    denied, admission_changes = admission(engine, user, action, candidate, intent, 'before_interception')
-    if denied:
-        return action, candidate, True, admission_changes
-    replies = ext.run_strict('technique_declared', engine, user, action, candidate, intent)
-    if not replies:
-        denied, admission_changes = admission(engine, user, action, candidate, intent, 'after_interception')
-        return action, candidate, denied, admission_changes
-    changes, record, cancel = {}, [], False
-    for reply in replies:
-        if not isinstance(reply, dict) or set(reply) - FIELDS:
-            raise ValueError('technique_declared must return a supported reply or None')
-        if not all(isinstance(reply.get(k), str) and reply[k] for k in ('source_id', 'label')):
-            raise ValueError('an interception needs a source and readable label')
-        for key in ('cancel', 'spend_activation'):
-            if key in reply and type(reply[key]) is not bool:
-                raise ValueError('interception flags must be booleans')
-        for key in ('range_delta_ft', 'area_delta_ft'):
-            _integer(reply, key, maximum=0)
-        for key in ('forced_cap_ft', 'movement_cap_ft', 'damage_roll_reduction'):
-            _integer(reply, key, minimum=0)
-        if 'retarget_kind' in reply and (reply.get('retarget_id') is None or reply['retarget_kind'] not in {'HOSTILE_ENTITY_OR_SELF', 'ANY_CREATURE'}):
-            raise ValueError('invalid interception retarget_kind')
-        if reply.get('retarget_id') is not None:
-            if candidate.kind.value == 'REACTION':
-                raise ValueError('reaction interceptions cannot redirect precomputed protection effects')
-            target = engine.state.actors.get(reply['retarget_id'])
-            area = (action.parameters.get('typed') or {}).get('area') or {}
-            if target is None or not target.active or len(candidate.target_ids) != 1 or candidate.destination is not None or area.get('size_ft'):
-                raise ValueError('only a single-creature effect can be redirected')
-            from .recipients import allowed
-            kind = reply.get('retarget_kind', 'HOSTILE_ENTITY_OR_SELF')
-            if kind not in {'HOSTILE_ENTITY_OR_SELF', 'ANY_CREATURE'}:
-                raise ValueError('invalid interception retarget_kind')
-            # Side-neutral redirection changes only the recipient domain. Keep
-            # the originating action's harmful classification so Charm and
-            # other harmful-action protections still apply at final validation.
-            check_action = redirected_action(action, kind)
-            if not allowed(engine, user, target, check_action):
-                raise ValueError('the redirected target is not legal')
-            candidate = candidate.model_copy(update={'target_ids': (target.entity_id,)})
-        if reply.get('cancel'):
-            cancel = True
-            changes['spend_activation'] = changes.get('spend_activation', False) or reply.get('spend_activation', False)
-        for key in ('range_delta_ft', 'area_delta_ft', 'damage_roll_reduction'):
-            changes[key] = changes.get(key, 0) + reply.get(key, 0)
-        for key in ('forced_cap_ft', 'movement_cap_ft'):
-            if key in reply:
-                changes[key] = min(changes.get(key, reply[key]), reply[key])
-        record.append(deepcopy(reply))
-    typed = deepcopy(action.parameters.get('typed') or {})
-    # Retargeting is an activation-local recipient decision. Preserve that
-    # explicit creature for effect rows such as applies_to=ally, whose normal
-    # fallback may otherwise select a nearby roster unrelated to the redirect.
-    redirected = next((reply.get('retarget_id') for reply in reversed(record)
-                       if reply.get('retarget_id') is not None), None)
-    if redirected is not None:
-        typed['_activation_redirect_recipient_id'] = redirected
-    updates = {}
-    if changes.get('range_delta_ft'):
-        for field in ('range_ft', 'reach_ft'):
-            value = getattr(action, field)
-            if value is not None:
-                updates[field] = max(5, value + changes['range_delta_ft'])
-        for field in ('range_ft', 'long_range_ft', 'reaction_range_ft'):
-            if type(typed.get(field)) is int:
-                typed[field] = max(5, typed[field] + changes['range_delta_ft'])
-    if changes.get('area_delta_ft'):
-        if action.radius_ft is not None:
-            updates['radius_ft'] = max(5, action.radius_ft + changes['area_delta_ft'])
-        for area in (typed.get('area'), typed.get('zone_spec')):
-            if isinstance(area, dict) and type(area.get('size_ft')) is int:
-                area['size_ft'] = max(5, area['size_ft'] + changes['area_delta_ft'])
-    if typed:
-        updates['parameters'] = {**action.parameters, 'typed': typed}
-    action = action.model_copy(deep=True, update=updates)
-    if not cancel:
-        denied, admission_changes = admission(engine, user, action, candidate, intent, 'after_interception')
-        if denied:
-            cancel = True
-            changes['spend_activation'] = changes.get('spend_activation', False) or admission_changes.get('spend_activation', False)
-    engine._append_event('PASSIVE_TRIGGERED', action.source_definition_id, actor_id=user.entity_id,
-        target_ids=candidate.target_ids, payload={'candidate_id': candidate.candidate_id, 'interceptions': record,
-        'log': f"{action.display_name}: " + '; '.join(reply['label'] for reply in record)})
-    return action, candidate, cancel, changes
-
-
 @contextmanager
 def activation(engine, user, action, candidate, intent, *, caller_pays=False, relocation_continuation=False,
                settle_on_exit=True, response=None):
@@ -170,20 +46,13 @@ def activation(engine, user, action, candidate, intent, *, caller_pays=False, re
                       if response else nullcontext())
     with response_scope, ownership:
         old = getattr(engine, '_interception_frame', None)
-        try:
-            action, candidate, cancel, changes = prepare(engine, user, action, candidate, intent)
-        except ext.CheckpointError:
-            raise
-        except Exception as exc:
-            raise InterceptionError(str(exc)) from exc
+        # No engine admission or declaration provider remains (STRIPALL): the
+        # activation is never canceled, rewritten or limited before payment.
         engine._interception_frame = {'actor_id': user.entity_id, 'source_id': action.source_definition_id,
-                                     'action': action, **changes}
+                                     'action': action}
         try:
-            if cancel and changes.get('spend_activation') and not caller_pays:
-                engine._consume_economy(user, action)
-                engine._spend_costs(user, action.costs, action.source_definition_id)
-            yield action, candidate, cancel
-            if not cancel and settle_on_exit:
+            yield action, candidate, False
+            if settle_on_exit:
                 from .paid_relocation import settle_activation
                 settle_activation(engine, action.source_definition_id, intent)
         finally:
@@ -206,7 +75,14 @@ def native_reaction(engine, actor, target, row, *, settle_on_exit=True):
     from .typed_reactions import generic_reaction_context
     from .gate2_runtime_models import CandidateKind
     from .paid_relocation import technique_completed
-    if ext.any_false('row_allowed', engine, actor, row):
+    from .typed_reactions import allowed as economy_allowed
+    from .turn_uses import reaction_allowed
+    from .typed_executor import reactions as present_to_react
+    # Every row permission answers (none short-circuits); any False refuses the row.
+    replies = (generic_row_below_printed_gate(engine, actor, row), reaction_alignment(engine, actor, row),
+               economy_allowed(engine, actor, row), reaction_allowed(engine, actor, row),
+               present_to_react(engine, actor, row))
+    if any(reply is False for reply in replies):
         yield None
         return
     intent = getattr(engine, '_active_intent', None)
@@ -214,8 +90,11 @@ def native_reaction(engine, actor, target, row, *, settle_on_exit=True):
     candidate = engine._candidate(CandidateKind.REACTION, actor, row['feature_id'],
         ctx.action.display_name, target_ids=(target.entity_id,) if target is not None else ())
     with activation(engine, actor, ctx.action, candidate, intent,
-                    settle_on_exit=settle_on_exit) as (declared, _, canceled):
-        if canceled or ext.any_false('row_allowed', engine, actor, row):
+                    settle_on_exit=settle_on_exit) as (declared, _, _):
+        replies = (generic_row_below_printed_gate(engine, actor, row), reaction_alignment(engine, actor, row),
+                   economy_allowed(engine, actor, row), reaction_allowed(engine, actor, row),
+                   present_to_react(engine, actor, row))
+        if any(reply is False for reply in replies):
             yield None
             return
         ctx.action = declared
@@ -264,3 +143,284 @@ def movement_committed(engine, actor_id, source, recipient_id, distance):
 def forced_distance(engine, actor_id, source, distance, recipient_id=None):
     limited = min(distance, frame(engine, actor_id, source).get('forced_cap_ft', distance))
     return movement_distance(engine, actor_id, source, recipient_id or actor_id, limited)
+
+
+
+
+def alignment_admitted(engine, actor, typed):
+    # No native restriction, no extra source lookup or eligibility work on the
+    # hot menu/AI path. Only this explicit producer writes the canonical row.
+    if not any(c.condition_id == "condition:typed.cultivation_limit" for c in actor.conditions.values()):
+        return None
+    from .cultivation_access import alignment_available
+    from .technique_alignment import eligible
+    from .typed_numbers import authority_mechanics
+    source = authority_mechanics().get(typed.get("source") or typed.get("feature_id")) or {}
+    profile = {"aspect": source.get("aspect_id"), "tags": source.get("tags") or [],
+               "elemental_alignments": source.get("elemental_alignments") or [], **typed}
+    options = eligible(profile)
+    if options and not any(alignment_available(engine, actor, element) for element in options):
+        return False
+    return None
+
+
+def candidate_alignment(engine, actor, candidate, action):
+    return alignment_admitted(engine, actor, (getattr(action, "parameters", None) or {}).get("typed") or {})
+
+
+def reaction_alignment(engine, actor, row):
+    return alignment_admitted(engine, actor, row)
+
+
+def apply_limit(ctx, row):
+    from .typed_executor import effect_subjects, effect_expiry
+    from .technique_alignment import ELEMENTS
+    rule = {}
+    if "cl_cap" in row:
+        if type(row["cl_cap"]) is not int or not 0 <= row["cl_cap"] <= 20:
+            raise ValueError("An effective cultivation level must be an integer from 0 to 20")
+        rule["cultivation_cl_cap"] = row["cl_cap"]
+    if "element" in row:
+        if row["element"] not in ELEMENTS:
+            raise ValueError("An elemental suppression needs a printed element")
+        rule["suppressed_element"] = row["element"]
+    if not rule or not row.get("duration") and not row.get("expires_on"):
+        raise ValueError("A cultivation restriction needs an explicit limit and duration")
+    label = (f"Cultivation limited to level {row['cl_cap']}" if "cl_cap" in row
+             else f"{row['element'].title()} techniques suppressed")
+    for target in effect_subjects(ctx, row, harmful=True):
+        ctx.engine._apply_condition(target, "condition:typed.cultivation_limit", ctx.source, ctx.actor.entity_id,
+            expires_on=effect_expiry(ctx, row, target, condition=True),
+            data={"rule": rule, "source_cl": int(ctx.numbers.get("cl") or 0), "label": label})
+
+
+# Pre-spend dependencies for owned actions and generic reactions.
+#
+# Compiled typed metadata may supply requires_compiled_actions: exact
+# action IDs that must exist in this actor's action_ids and the action catalogue.
+# It may also supply min_cl: a printed "Prerequisite: CL N+" construction gate,
+# read against the actor's own compiled Cultivation Level (typed numbers.cl,
+# baked when the character was compiled).
+# Reaction activation.requires_any_state lists alternative condition names (matched by
+# condition_requirements) or "falling" (the native falling.required predicate).
+# compile_reaction carries the list into the row; row_allowed checks it before
+# consent, rolls or payment. Missing metadata is inert.
+#
+# Candidate regeneration and reaction admission check before any payment. A generic
+# reaction row carries the same gate on row_allowed, the path _can_trigger consults for
+# every generic row, so a plug-in that admits its own row without _subject_ok reads it too
+# (Thousand-Grain Grip answering the escape check). This is not a substitute implementation
+# for a missing action (for example Tumble). Absent metadata leaves older fights and
+# unrelated characters unchanged.
+def min_cl_ready(actor, row, *, engine=None):
+    """"Prerequisite: CL N+" on its own: False below the printed gate, else None (no opinion)."""
+    min_cl = row.get('min_cl')
+    if min_cl is None:
+        return None
+    cl = int((row.get('numbers') or {}).get('cl') or 1)
+    if engine is not None:
+        from .cultivation_access import effective_cl
+        cl = effective_cl(engine, actor, cl)
+    if cl < int(min_cl):
+        return False  # this character is below the printed gate.
+    return None
+
+
+def dependencies_ready(engine, actor, row):
+    """Pure readiness shared by primary and reaction admission."""
+    below_gate = min_cl_ready(actor, row, engine=engine)
+    if below_gate is False:
+        return below_gate
+    required = row.get('requires_compiled_actions')
+    if required is None:
+        return None
+    owned = set(engine.actor_templates[actor.entity_id].action_ids)
+    if not isinstance(required, list) or not required or any(
+            not isinstance(source, str) or source not in owned or source not in engine.action_catalog
+            for source in required):
+        return False
+    return None
+
+
+def candidate_ready(engine, actor, candidate, action):
+    return dependencies_ready(engine, actor, (getattr(action, 'parameters', None) or {}).get('typed') or {})
+
+
+def reaction_ready(engine, actor, subject, row):
+    return dependencies_ready(engine, actor, row)
+
+
+def compile_state_requirement(row, info):
+    states = ((info.get('mechanic') or {}).get('activation') or {}).get('requires_any_state')
+    return {**row, 'requires_any_state': list(states)} if states is not None else None
+
+
+def state_requirement_ready(engine, actor, row):
+    """A typed OR of the actor's conditions and native falling state; absent is inert."""
+    states = row.get('requires_any_state')
+    if states is None:
+        return None
+    from .condition_requirements import condition_present
+    from .falling import required
+
+    return None if any(required(engine, actor) if state == 'falling' else condition_present(actor, state)
+                       for state in states) else False
+
+
+def generic_row_below_printed_gate(engine, actor, row):
+    """The printed CL gate on a generic reaction row, on the admission path every generic row takes.
+
+    ``_can_trigger`` consults row_allowed for every generic row (combat/typed_reactions.py), so a
+    plug-in that admits its own row through _can_trigger instead of _subject_ok still reads the
+    gate: Thousand-Grain Grip, which offers the burier's compiled "moved" row on its Action
+    escape check (combat/ext/sand_burial.py _offer_grip). Absent min_cl, inert.
+    """
+    if min_cl_ready(actor, row, engine=engine) is False:
+        return False
+    return state_requirement_ready(engine, actor, row)
+
+
+# Opt-in cancel/roll modes bound to the exact pending typed activation.
+#
+# Cancellation uses the executor's existing paid-counter protocol. Roll policies
+# are evented conditions keyed by the triggering intent and action; unrelated
+# attacks, reaction saves, and subsequent uses never borrow them. Completion
+# removes the exact instance; an interrupted activation's fallback current-turn
+# expiry is native. Historical rows without this effect remain inert.
+from typing import Any
+
+CONDITION = 'condition:typed.pending_technique_modes'
+
+
+def apply(ctx: Any, row: dict) -> None:
+    engine = ctx.engine
+    pending = getattr(engine, '_typed_pending_technique', None) or {}
+    target = ctx.target
+    intent = getattr(engine, '_active_intent', None)
+    source = getattr(engine, '_active_action_source_id', None)
+    if target is None or pending.get('actor') != target.entity_id or intent is None or not source:
+        if target is not None and row.get('otherwise'):  # nothing pending: no d20 Test to hinder
+            from .typed_executor import run_effects
+            run_effects(ctx, [dict(r) for r in row['otherwise']])
+        return
+    if row.get('cancel'):
+        if row.get('refund'):  # "abandon ... before paying its cost": what was paid comes back
+            # The table spent the effective costs, not the listed ones, so each
+            # listed cost goes back through the one bounded refund
+            # (combat/technique_costs.refund): a discounted payment returns only
+            # what was paid, a substituted payment returns only its named pool's
+            # part, and the receipt stops a second refund paying twice.
+            from .technique_costs import refund as bounded_refund
+            action = pending['context'].action
+            for resource, amount in action.costs:
+                bounded_refund(engine, target, action.source_definition_id, action.costs,
+                               resource, int(amount), ctx.source)
+        engine._typed_countered = True
+        return
+    engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id,
+        expires_on='END_OF_CURRENT_TURN', data={'intent_id': intent.intent_id,
+            'source': source, 'attack_mode': row.get('attack_mode'), 'save_mode': row.get('save_mode'),
+            'after': row.get('after'), 'otherwise': row.get('otherwise'), 'numbers': dict(ctx.numbers),
+            'label': f'{ctx.action.display_name}: this technique has Disadvantage on attacks; its targets have Advantage on saves'})
+
+
+def policies(ctx: Any):
+    return [c for c in ctx.actor.conditions.values() if c.condition_id == CONDITION
+            and c.data.get('intent_id') == getattr(ctx.intent, 'intent_id', None)
+            and c.data.get('source') == ctx.source]
+
+
+def attack_mode(ctx: Any, target: Any) -> str | None:
+    for c in policies(ctx):
+        if c.data.get('attack_mode'):
+            c.data['used'] = True  # the technique did roll an attack
+            return c.data['attack_mode']
+    return None
+
+
+def save_mode(ctx: Any, subject: Any, ability: str, named: Any) -> dict | None:
+    modes = [c.data['save_mode'] for c in policies(ctx) if c.data.get('save_mode')]
+    return {'modes': modes} if modes else None
+
+
+def finished(ctx: Any) -> None:
+    from .condition_requirements import remove_instance
+    from .typed_executor import run_effects
+    from .typed_reactions import generic_reaction_context
+    for c in policies(ctx):
+        # "resolve it normally, then ..." runs the after rows; a technique that never rolled
+        # its d20 Test also runs the otherwise rows (no Reactions).
+        after = list(c.data.get('after') or []) + ([] if c.data.get('used') else list(c.data.get('otherwise') or []))
+        if not after:
+            remove_instance(ctx.engine, ctx.actor, c.instance_id, ctx.source)
+            continue
+        # Mirror effect_kinds.finish, the proven deferred-row runner: the policy instance
+        # comes off first, inside the same response-consequence scope, and the rows run in
+        # a generic reaction context (reacting creature acts, technique's user is the
+        # affected target, technique's intent rides along) only while that creature stands.
+        owner = ctx.engine.state.actors.get(c.source_actor_id)
+        with ctx.engine._response_consequence(owner, c.source_definition_id, "after_technique"):
+            remove_instance(ctx.engine, ctx.actor, c.instance_id, ctx.source)
+            if owner is None or not owner.active:
+                continue
+            inner = generic_reaction_context(ctx.engine, owner, ctx.actor,
+                {"feature_id": c.source_definition_id, "effects": after,
+                 "numbers": c.data.get('numbers') or {}}, ctx.intent)
+            run_effects(inner, [dict(row) for row in after])
+
+
+def voice_trigger(engine: Any, reactor: Any, other: Any, row: dict) -> bool | None:
+    """Opt-in voice predicates narrow the classifier's broad technique route."""
+    def needs(value):
+        if isinstance(value, dict):
+            return (value.get('type') == 'pending_technique_result' and value.get('requires_voice')) or any(needs(v) for v in value.values())
+        return any(needs(v) for v in value) if isinstance(value, list) else False
+    if not needs(row.get('effects') or []):
+        return None
+    from . import speech, senses
+    from .typed_executor import cant_hear
+    pending = getattr(engine, '_typed_pending_technique', None) or {}
+    action = engine.action_catalog.get(getattr(engine, '_active_action_source_id', ''))
+    typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
+    if other is None or pending.get('actor') != other.entity_id or not (speech.needs_voice(action) or typed.get('requires_hearing')):
+        return False
+    # This response answers a perceived vocal declaration, never an unheard
+    # hidden action. Native sight/pinpointing or an unobstructed audible voice
+    # supplies that perception; no hidden tactical roster is consulted.
+    seen = senses.perceives(engine, reactor, other, locate_concealed=True)
+    heard = not cant_hear(reactor) and not speech.silenced(other) and engine._line_of_sight_actor_to_actor(reactor, other)
+    return None if seen or heard else False
+
+
+def owns_result(row: dict) -> bool:
+    def visit(value):
+        if isinstance(value, dict):
+            return value.get('type') == 'pending_technique_result' or any(visit(v) for v in value.values())
+        return any(visit(v) for v in value) if isinstance(value, list) else False
+    return visit(row.get('effects') or [])
+
+
+def consent(engine: Any, row: dict, reactor: Any, checkpoint: str) -> bool | None:
+    if not owns_result(row):
+        return None
+    from .needle import ask, checkpoint_id
+    from .choice_presentation import action_context
+    from .alternative_payments import quote
+    pending = getattr(engine, '_typed_pending_technique', None) or {}
+    caster = engine.state.actors.get(pending.get('actor', ''))
+    source = getattr(engine, '_active_action_source_id', '')
+    action = engine.action_catalog.get(source)
+    if caster is None or action is None:
+        return False
+    chosen = ask(engine, getattr(engine, '_active_intent', None),
+        checkpoint_id(engine, 'pending_technique_consent', reactor.entity_id, source), reactor,
+        'choice:needle.pending_technique_consent', ['answer'], labels={'answer': 'Spend Reaction and ' + quote(row.get('costs') or [])},
+        allow_decline=True, automatic=False, default='decline', name=row.get('name', 'Technique response'),
+        feature_id=row['feature_id'], target_id=caster.entity_id,
+        prompt_context=action_context(engine, caster, source, caster),
+        prompt=f"{row.get('name', 'Technique response')}: {caster.display_name} uses {action.display_name}. Spend your Reaction and {quote(row.get('costs') or [])}? A failed Constitution save stops that technique with its cost spent; a success gives its attacks Disadvantage and its targets Advantage on saves. Decline to let it resolve normally.")
+    return 'answer' in chosen
+
+
+def choosers(engine: Any) -> tuple[str, ...]:
+    return tuple(aid for aid, rows in engine.typed_reaction_rows.items() if any(owns_result(row) for row in rows))

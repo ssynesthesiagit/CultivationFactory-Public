@@ -1,23 +1,28 @@
 {
-  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
-  "mechanics": {
-    "insight.double-current-method": {
-      "text_sha256": "4b83e50679c15408851c302fd86df5b11da12cb8d28f4039607e99d0bf6b15c9",
-      "reviewed_by": "Codex MMX-MGR-T14 2026-10-15",
-      "activation": {"economy": "passive", "source": "reviewed_final"},
-      "effects": [],
-      "riders": [],
-      "options": null,
-      "modifier": null,
-      "range": null,
-      "area": null,
-      "cost": [],
-      "use_limit": null,
-      "duration": {"kind": "instant", "amount": null, "concentration": false},
-      "target": null,
-      "after": null,
-      "min_cp_cost": null,
-      "automation_coverage": "FULL"
-    }
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "insight.double-current-method": {
+   "text_sha256": "41807064f8627b057fadf9fad6624de6ff09876451509197755419813d16e035",
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
+   "effects": [],
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   }
+ }
 }

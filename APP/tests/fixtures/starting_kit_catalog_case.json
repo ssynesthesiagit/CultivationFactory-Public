@@ -44,26 +44,26 @@
   "canonical_selection_intent": {
     "acquisition_intent": {
       "ordinary_talent_ids": [
-        "TAL_DAEMONIC_CULTIVATION_BLACK_CLAW_MANIFESTATION",
+        "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark",
         "TAL_SCOUNDREL_RANGED_TRICKERY",
-        "TAL_DAEMONIC_CULTIVATION_BORROW_THE_MONSTER_S_SHAPE",
-        "TAL_DAEMONIC_CULTIVATION_DREAD_APPETITE",
-        "TAL_DAEMONIC_CULTIVATION_DEMON_SHADOW_STEP",
-        "TAL_DAEMONIC_CULTIVATION_DEMON_COURT_RETAINER",
-        "TAL_SCOUNDREL_IMPOSSIBLE_FASTENING",
-        "TAL_SCOUNDREL_QUICK_THIEVERY",
-        "TAL_SCOUNDREL_STEAL_FOOTING",
+        "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile",
+        "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark",
+        "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant",
+        "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer",
+        "tianxia.talent.scoundrel.reliances_reversals#impossible_fastening",
+        "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery",
+        "tianxia.talent.scoundrel.reliances_reversals",
         "tianxia.talent.daemonic_cultivation.devour_the_scripture_fragment",
-        "TAL_DAEMONIC_CULTIVATION_THOUSAND_MOUTH_DEVOURING_ART",
-        "TAL_SCOUNDREL_EVERYTHING_IN_THE_WRONG_PLACE",
-        "TAL_SCOUNDREL_STEAL_EQUIPMENT",
-        "TAL_THREAD_MERIDIAN_SNARE",
-        "TAL_DAEMONIC_CULTIVATION_HELL_OPENS_BENEATH_THE_SECT_GATE"
+        "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger",
+        "tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place",
+        "tianxia.talent.scoundrel.core_conceptual_robberies#steal_equipment",
+        "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare",
+        "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"
       ],
-      "sphere_free_talent_pairs": [
+      "aspect_free_talent_pairs": [
         {
-          "sphere_id": "tianxia.sphere.daemonic_cultivation",
-          "talent_id": "TAL_DAEMONIC_CULTIVATION_HUNGER_REFINING_BREATH"
+          "aspect_id": "tianxia.aspect.daemonic_cultivation",
+          "talent_id": "tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger"
         }
       ],
       "starting_kit": {
@@ -105,185 +105,185 @@
       },
       "trained_choices": [
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_PARASITE_MERIDIAN_NEEDLE"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.parasite_meridian_needle_parasite"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_DEMON_MARK"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_BLOODLESS_DEVOURING"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_CUT_AND_RUN"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_DISTRACTING_TRICKERY"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_CLEANED_OUT"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_FANCY_FOOTWORK"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_DEMON_SKIN_REINFORCEMENT"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.demon_skin_reinforcement_mutant_seed"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "tianxia.talent.scoundrel.grifter_s_hands"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_BOB_AND_WEAVE"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_FOCUSING_THIEVERY"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.focusing_thievery_bonus_action"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_FILTHY_DISTRACTION"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_CONSUME_FEAR_REFINE_COMMAND"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_SECOND_FURNACE_DEMON_HEART"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.second_furnace_demon_heart_seed"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_HEAVEN_SPITING_RECOVERY"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.heaven_spiting_recovery_hunger"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_EMPTY_SLEEVE_HAND"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_THOUSAND_HUNGER_ADAPTATION"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_DEMONIC_TECHNIQUE_THEFT"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_MASTER_THIEF"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.master_thief_expend_focus"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_CHARM"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.reliances_reversals"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_COUNTER_THEFT"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.reliances_reversals#reliances"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "tianxia.talent.daemonic_cultivation.black_merit_smile"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_TWIST_THE_KNIFE"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_SKILL"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.reliances_reversals"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_MISDIRECTED_ATTACK"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.reliances_reversals#misdirected_attack"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_PROFANE_BREAKTHROUGH_PRESSURE"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_DOUBLE_DIP"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.double_dip_expend_focus"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_DEMON_BONE_REGENERATION"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.devour_the_scripture_fragment_demon_bone_regeneration"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_CORRUPT_THE_RIGHTEOUS_LAW"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_INNER_DEMON_INCARNATION"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.inner_demon_incarnation_seed_mutant"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_MOMENTUM"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.core_conceptual_robberies#steal_momentum"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_IDENTITY"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.reliances_reversals#steal_identity"
         },
         {
-          "choice_type": "known_sphere_talent",
+          "choice_type": "known_aspect_talent",
           "record_id": "TAL_SCOUNDREL_SWITCHEROO"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "tianxia.talent.daemonic_cultivation.demon_sovereign_aura"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_COURT_OF_TEN_THOUSAND_EMPTY_SLEEVES"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.court_of_ten_thousand_empty_sleeves_domain"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_DAEMONIC_CULTIVATION_BLACK_SUN_OVER_THE_DANTIAN"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_TALENT"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_VOICE"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.reliances_reversals#steal_voice"
         },
         {
-          "bonus_talent_id": "TAL_THREAD_STITCH_THE_FALLING_BODY",
-          "choice_type": "new_sphere",
-          "record_id": "tianxia.sphere.thread"
+          "bonus_talent_id": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#stitch_the_falling_body",
+          "choice_type": "new_aspect",
+          "record_id": "tianxia.aspect.thread"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_THREAD_BINDING_SLEEVE_METHOD"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#binding_sleeve_method"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STEAL_HEART"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.core_conceptual_robberies"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_THREAD_THREAD_THROUGH_THE_CROWD"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#thread_through_the_crowd"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_SCOUNDREL_STRIP_THE_BATTLEFIELD_BARE"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.scoundrel.sovereign_heists#strip_the_battlefield_bare"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_THREAD_REELING_SILK_BODY"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body"
         },
         {
-          "choice_type": "known_sphere_talent",
-          "record_id": "TAL_THREAD_BORROW_THE_ALLY_S_ARM"
+          "choice_type": "known_aspect_talent",
+          "record_id": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#borrow_the_ally_s_arm"
         }
       ]
     },
@@ -292,8 +292,8 @@
       "background_choice": [
         "tianxia.background.abandoned_orphan"
       ],
-      "background_sphere_choice": [
-        "tianxia.background_sphere.scoundrel"
+      "background_aspect_choice": [
+        "tianxia.background_aspect.scoundrel"
       ],
       "background_talent_choice": [
         "tianxia.background_talent.scoundrel.hidden_tool_cache"
@@ -328,11 +328,11 @@
           "background_package_linkage": {
             "tianxia.background.abandoned_orphan": [
               {
-                "background_sphere_choice_id": "tianxia.background_sphere.scoundrel",
+                "background_aspect_choice_id": "tianxia.background_aspect.scoundrel",
                 "background_talent_choice_id": "tianxia.background_talent.scoundrel.hidden_tool_cache",
-                "canonical_sphere_id": "tianxia.sphere.scoundrel",
+                "canonical_aspect_id": "tianxia.aspect.scoundrel",
                 "package_index": 0,
-                "sphere_record_id": "tianxia.sphere.scoundrel",
+                "aspect_record_id": "tianxia.aspect.scoundrel",
                 "talent_record_id": "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE"
               }
             ]

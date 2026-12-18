@@ -1,0 +1,31 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "IMBUEMENT_BASE_READ_THE_VESSEL": {
+   "text_sha256": "89275d716f74fe2db3f4ab5a99f70634f2893a17de0e4982b0733698f80c33fc",
+   "target": {
+    "text": "One creature, object, weapon, armor, tool, construct, or special vessel",
+    "any_side": true
+   },
+   "automation_coverage": "RIDERS_ONLY",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "range": {
+    "feet": 30,
+    "kind": "feet"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

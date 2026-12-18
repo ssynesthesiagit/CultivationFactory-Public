@@ -146,6 +146,7 @@ def hit(start, end, row, *, near_endpoint=False):
     dz = 5*(end.z-start.z)
     lower, upper, clip_den = 0, 1, 1
     occupied_start = False
+    end_behind = start_behind = False
     if near_endpoint:
         # Only clip the part of the ray inside an occupied endpoint's cell.
         # Other cells in the same connected source still intervene.
@@ -161,6 +162,29 @@ def hit(start, end, row, *, near_endpoint=False):
             upper = clip_den - scale if occupied_end else clip_den
             if lower >= upper:
                 return False
+            # An intersection exactly on an endpoint cell's entry/exit face is
+            # that cell's exposed near face only when no other cell of this
+            # source lies across the face along the ray. Across-face source
+            # cells (a thick wall's centre line on the seam between its front
+            # and behind cells) mean the endpoint is behind an intervening
+            # cell, so the face segment itself blocks (MAINREDMUSE47).
+            # The across-face cell is looked up along the ray's dominant axis
+            # (both axes on an exactly diagonal ray), which is an
+            # approximation for a diagonal ray against an L-shaped wall.
+            if delta[0] or delta[1]:
+                axes = (0, 1) if abs(delta[0]) == abs(delta[1]) else (
+                    (0,) if abs(delta[0]) > abs(delta[1]) else (1,))
+                cells = row['cells']
+                for axis in axes:
+                    step = 1 if delta[axis] > 0 else -1
+                    if occupied_end:
+                        before = [end.x, end.y]
+                        before[axis] -= step
+                        end_behind = end_behind or tuple(before) in cells
+                    if occupied_start:
+                        after = [start.x, start.y]
+                        after[axis] += step
+                        start_behind = start_behind or tuple(after) in cells
     for a, b in row['segments']:
         axis = 0 if a[0] == b[0] else 1
         other = 1-axis
@@ -175,7 +199,8 @@ def hit(start, end, row, *, near_endpoint=False):
             at = num * clip_den
             lo, hi = lower * den, upper * den
             if not lo <= at <= hi or (near_endpoint and
-                    (at == hi or (occupied_start and at == lo))):
+                    ((at == hi and not end_behind) or
+                     (occupied_start and at == lo and not start_behind))):
                 continue
             coord = origin[other]*den + delta[other]*num
             height = altitude*den + dz*num
@@ -190,7 +215,8 @@ def hit(start, end, row, *, near_endpoint=False):
                 ends = sorted((Fraction(low-origin[other], delta[other]), Fraction(high-origin[other], delta[other])))
                 lo, hi = max(lo, ends[0]), min(hi, ends[1])
             if lo > hi or (lo == hi and near_endpoint and
-                    (hi == clip_end or (occupied_start and lo == clip_start))):
+                    ((hi == clip_end and not end_behind) or
+                     (occupied_start and lo == clip_start and not start_behind))):
                 continue
             if collinear_span_hit(origin[other]+delta[other]*lo, delta[other]*(hi-lo), low, high,
                                   altitude+dz*lo, dz*(hi-lo), bottom, top):

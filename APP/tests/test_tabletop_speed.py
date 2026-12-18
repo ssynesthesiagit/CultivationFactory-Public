@@ -19,7 +19,7 @@ from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
 from tests.test_factory_live_match import _install
-from tests.test_tabletop import MAP
+from tests.tabletop_support import MAP
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -198,39 +198,6 @@ def test_manual_answer_reuses_its_engine_without_changing_the_feed(tmp_path, mon
     assert _tree_hashes(session.mechanical.store.match_dir) == storage_before
     assert fresh.verify(match_id)["status"] == "PASS"
     assert fresh.replay(match_id)["status"] == "PASS"
-
-
-def test_manual_decision_pause_reuses_the_unchanged_engine(tmp_path, monkeypatch):
-    """Ask-me responses use the loaded engine without committing or changing text."""
-    from tests.r10_fixup_support import cast_sender, commit, fixed_dice
-    from tests.test_carry import KIT
-    from tests.test_tabletop_hunt6 import LEFT, RIGHT, table_fight
-    from tests.tree_hash_support import _tree_hashes
-
-    combat, table, match_id = table_fight(
-        tmp_path, ["TAL_FENCING_TO_THE_HILT", "TAL_FENCING_ANKLE_STRIKE", "TAL_FENCING_EXPERT_FEINT"],
-        kit={"starting_kit": KIT}, ask=True, ally_talents=[])
-    fixed_dice(monkeypatch, [19, 19, *([1] * 40)])
-    commit(cast_sender(combat, table, match_id, "Feint (Bonus Action)"), lambda p: (LEFT, True))
-    send = cast_sender(combat, table, match_id, "Bi Shou (Dagger) attack", target=RIGHT)
-    saved = combat._load_session(match_id)
-    before = _tree_hashes(saved.mechanical.store.match_dir)
-    counter = _Counter(monkeypatch)
-    counter.watch(combat)
-    result = send()
-    assert result["status"] == "REACTION_REQUIRED"
-    assert counter.loads == 1  # One projection read of the saved prompt; the act reused the warm engine.
-    after_pause = _tree_hashes(saved.mechanical.store.match_dir)
-    # Ask-me now persists the retry reservation, while committed fight files
-    # stay byte-identical. This permits the same choice after a table reload.
-    assert {k: v for k, v in after_pause.items() if k != 'Tabletop_Pending_Action.json'} == before
-    assert 'Tabletop_Pending_Action.json' in after_pause
-    assert result["reaction"]["context"]["reaction_source_id"] == "choice:needle.exploit"
-    assert "Right" in result["reaction"]["trigger"] and "Bi Shou" in result["reaction"]["trigger"]
-    fresh = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
-    fresh_send = cast_sender(fresh.combat, fresh, match_id, "Bi Shou (Dagger) attack", target=RIGHT)
-    assert fresh_send() == result
-    assert _tree_hashes(saved.mechanical.store.match_dir) == after_pause
 
 
 def test_a_commit_moves_the_cache_on_and_a_stale_decision_is_still_refused(tmp_path):

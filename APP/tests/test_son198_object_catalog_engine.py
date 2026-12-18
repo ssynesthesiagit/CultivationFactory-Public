@@ -32,7 +32,7 @@ import pytest
 from combat import object_rules
 from combat.gate2_runtime_models import ActionIntent, CandidateKind, Position
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
-from tests.test_factory_combat_compiler import SHEET
+from tests.factory_character_support import SHEET
 from tests.test_sysv2_objects import force_d20
 
 ROOT = Path(__file__).resolve().parents[1]

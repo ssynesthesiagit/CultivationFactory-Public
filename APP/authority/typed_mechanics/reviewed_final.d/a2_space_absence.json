@@ -1,0 +1,123 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.space.core_dimensional_arts#fold_prison": {
+   "text_sha256": "65605f4566f1a6a977390a17cacff3c471bc780e489e2d024aaf0660c11d38ca",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "recipient_text": "Choose one creature you can see within 60 feet.",
+     "on_fail": [
+      {
+       "type": "spatial_absence",
+       "applies_to": "target",
+       "incapacitated": true,
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       },
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "label": "Fold Prison: Incapacitated and absent from the battlefield, with total cover from outside until the end of its next turn or concentration ends.",
+       "end_concentration_on_return": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "spatial_absence",
+       "applies_to": "target",
+       "incapacitated": true,
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "end_concentration_on_return": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.sovereign_dimensional_arts#sovereign_dimensional_arts": {
+   "text_sha256": "a2f9a6d33a26e5f4974a46b56ad0fa8af8a7538038c430262d9e739997f61e68",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "recipient_text": "Choose one creature you can see within 60 feet.",
+     "on_fail": [
+      {
+       "type": "spatial_absence",
+       "applies_to": "target",
+       "duration": "minutes",
+       "amount": 1,
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       },
+       "end_concentration_on_return": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "spatial_absence",
+       "applies_to": "target",
+       "incapacitated": false,
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "end_concentration_on_return": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 60,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": 1,
+    "concentration": true,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -9,6 +9,8 @@ record hash still authenticates the stored bytes, including historical prose.
 """
 from __future__ import annotations
 
+import hashlib
+import re
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -125,14 +127,14 @@ def forged_technique_record_text(technique: Mapping[str, Any]) -> str:
     lines = [
         f"{technique['name']} (Forged Technique, {technique['realm']}, CL {technique['cl_created']})",
         f"Base Form: {technique['base_form']['display_name']} ({technique['base_form']['use']})",
-        f"Primary Aspect Effect: {technique['primary_sphere_effect']['talent_name']} ({technique['primary_sphere_effect']['sphere_name']})",
+        f"Primary Aspect Effect: {technique['primary_aspect_effect']['talent_name']} ({technique['primary_aspect_effect']['aspect_name']})",
     ]
-    if technique.get("secondary_sphere_effects"):
-        lines.append("Secondary Aspect Effects: " + "; ".join(f"{row['talent_name']} ({row['sphere_name']})" for row in technique["secondary_sphere_effects"]))
+    if technique.get("secondary_aspect_effects"):
+        lines.append("Secondary Aspect Effects: " + "; ".join(f"{row['talent_name']} ({row['aspect_name']})" for row in technique["secondary_aspect_effects"]))
     lines.append("Augments: " + (", ".join(row["display_name"] for row in technique.get("augments") or []) or "none"))
     lines.append("Drawbacks: " + (", ".join(row["display_name"] for row in technique.get("drawbacks") or []) or "none"))
     lines.append(f"Activation: {technique['action_type']}; CP cost {cp['final']} (base {cp['base_form']} + augments {cp['augments']} - drawbacks {cp['drawback_reduction']})")
-    lines.append(f"Complexity {complexity['final']} of {complexity['realm_maximum']}; Aspects used {technique['spheres_used']}; Technique-Forging DC {technique['technique_forging_dc']}")
+    lines.append(f"Complexity {complexity['final']} of {complexity['realm_maximum']}; Aspects used {technique['aspects_used']}; Technique-Forging DC {technique['technique_forging_dc']}")
     lines.append(f"Research {technique['research_days']} days; materials {technique['material_cost_gp']} gp")
     lines.append(f"Target/range/area: {technique['target_range_area']}")
     lines.append(f"Attack/save/check: {technique['attack_save_check']}")
@@ -157,7 +159,7 @@ def build_forged_technique_record(technique: Mapping[str, Any]) -> dict[str, Any
     technique_id = technique["technique_id"]
     pack_hash = _pack_hash(technique_id)
     rule_id = f"{technique_id}.forged-technique-creation.v1"
-    effects = [technique["primary_sphere_effect"], *technique.get("secondary_sphere_effects", [])]
+    effects = [technique["primary_aspect_effect"], *technique.get("secondary_aspect_effects", [])]
     text = forged_technique_record_text(technique)
     stage2_authority = {
         "authority_complete": True,
@@ -172,10 +174,10 @@ def build_forged_technique_record(technique: Mapping[str, Any]) -> dict[str, Any
             "cl_created": technique["cl_created"],
             "complexity": technique["complexity"]["final"],
             "cp_cost": technique["cp_cost"]["final"],
-            "spheres_used": technique["spheres_used"],
+            "aspects_used": technique["aspects_used"],
             "technique_forging_dc": technique["technique_forging_dc"],
             "required_talent_record_ids": sorted(row["talent_id"] for row in effects),
-            "required_sphere_record_ids": list(technique.get("sphere_ids_used") or []),
+            "required_aspect_record_ids": list(technique.get("aspect_ids_used") or []),
             "counts_against_known_limit": True,
         },
     }
@@ -410,7 +412,7 @@ def build_immortal_art_record(art: Mapping[str, Any]) -> dict[str, Any]:
             "source_record_hash": art.get("source_record_hash"),
             "source_binding": deepcopy(dict(source_binding)),
             "source_package_ids": list(art.get("source_packages_used") or []),
-            "source_spheres_used": art.get("source_spheres_used"),
+            "source_aspects_used": art.get("source_aspects_used"),
             "mandate_complexity": art.get("mandate_complexity"),
             "mandate_threshold": art.get("mandate_threshold"),
             "heaven_pressure": art.get("heaven_pressure"),
@@ -844,7 +846,7 @@ def validate_forged_technique_record(record: Mapping[str, Any], *, root_dir: Pat
     except FoundryError as exc:
         raise invalid("The embedded technique cannot rebuild its record.", cause=exc.code) from exc
     _validate_record_derivation(record, expected, invalid)
-    effects = [technique["primary_sphere_effect"], *technique.get("secondary_sphere_effects", [])]
+    effects = [technique["primary_aspect_effect"], *technique.get("secondary_aspect_effects", [])]
     try:
         compile_forged_technique(
             authority,
@@ -859,6 +861,62 @@ def validate_forged_technique_record(record: Mapping[str, Any], *, root_dir: Pat
     return deepcopy(dict(technique))
 
 
+_ANCHOR_LINE_RE = re.compile(r"^line:(\d+)(?::column:\d+)?$")
+
+
+def published_source_text(factory_root: Path | None, source: Mapping[str, Any]) -> str:
+    """Quote one locked source block from the Bible section store or the pinned Bible.
+
+    The compiled store covers registered sections; a Bible record whose section
+    is not registered yet resolves directly from the PIN-verified Bible book at
+    its anchor line, hash-checked against the record. Nothing unverifiable is
+    quoted: an empty return means no Bible text backs this record.
+    """
+    from .sources import published_block
+
+    text = published_block(factory_root, source)
+    if text:
+        return text
+    if not isinstance(source, Mapping):
+        return ""
+    path = str(source.get("factory_source_path") or source.get("path") or "")
+    if not path.startswith("authority/bible/"):
+        return ""
+    line = source.get("line_start")
+    if type(line) is not int:
+        match = _ANCHOR_LINE_RE.match(str(source.get("anchor", "")))
+        if not match:
+            return ""
+        line = int(match.group(1))
+    expected_hash = source.get("source_file_sha256") or source.get("source_hash")
+    book_file = Path(__file__).resolve().parents[2] / path
+    try:
+        data = book_file.read_bytes()
+    except OSError:
+        return ""
+    if expected_hash and hashlib.sha256(data).hexdigest() != expected_hash:
+        return ""
+    lines = data.decode("utf-8", errors="replace").splitlines()
+    start = line - 1
+    if start < 0 or start >= len(lines):
+        return ""
+    heading = re.match(r"^(#{1,6})\s", lines[start])
+    level = len(heading.group(1)) if heading else 6
+    end = min(start + 80, len(lines))
+    for index in range(start + 1, end):
+        next_heading = re.match(r"^(#{1,6})\s", lines[index])
+        if next_heading and len(next_heading.group(1)) <= level:
+            end = index
+            break
+    try:
+        from non_aspect_authority.subpath_excerpts import bible_line_span
+
+        bible_line_span(path.removeprefix("authority/bible/"), line, end)
+    except (KeyError, ValueError):
+        return ""
+    return "\n".join(lines[start:end]).strip()[:4000]
+
+
 def validate_lineage_manual_record(
     record: Mapping[str, Any],
     *,
@@ -866,7 +924,7 @@ def validate_lineage_manual_record(
     factory_root: Path | None = None,
 ) -> dict[str, Any]:
     """Re-derive a Manual or Recorded Art and compare the complete bundle."""
-    del root_dir  # Forging authority is separate; lineage source files use factory_root.
+    del root_dir  # Forging authority is separate; lineage sources quote the Bible.
     def invalid(message: str, **details: Any) -> FoundryError:
         return FoundryError(
             "CONSTRUCTED_ART_RECORD_INVALID",
@@ -875,12 +933,12 @@ def validate_lineage_manual_record(
         )
     if factory_root is None:
         raise invalid(
-            "Lineage Manual validation requires an explicit installed Factory source root."
+            "Lineage Manual validation requires an explicit Bible source root."
         )
     try:
         factory_root = Path(factory_root).resolve()
     except (TypeError, ValueError) as exc:
-        raise invalid("The installed Factory source root is invalid.") from exc
+        raise invalid("The Bible source root is invalid.") from exc
     contract = constructed_art_contract(record)
     if contract is None or contract.get("schema") != CONSTRUCTED_ART_SCHEMA or contract.get("kind") not in {"manual", "recorded_art"}:
         raise invalid("The record does not carry a constructed Manual or Recorded Art contract.")
@@ -902,13 +960,11 @@ def validate_lineage_manual_record(
             raise invalid("The Manual identity is not bound to its normalized construction request.")
         if construction.get("seed") != normalized.get("seed"):
             raise invalid("The Manual construction seed does not match its normalized request.")
-        from .sources import published_block
-
         for rebuilt_art in rebuilt_bundle.get("recorded_arts") or []:
             derivation = rebuilt_art.get("execution_derivation") if isinstance(rebuilt_art, Mapping) else None
             source = rebuilt_art.get("source") if isinstance(rebuilt_art, Mapping) else None
             quoted = derivation.get("source_block") if isinstance(derivation, Mapping) else None
-            verified = published_block(factory_root, source)
+            verified = published_source_text(factory_root, source)
             if (
                 not isinstance(quoted, str)
                 or not verified
@@ -916,7 +972,7 @@ def validate_lineage_manual_record(
                 or derivation.get("source_block_sha256") != sha256_bytes(verified.encode("utf-8"))
             ):
                 raise invalid(
-                    "Every Recorded Art quote must equal the hash-verified installed published source block.",
+                    "Every Recorded Art quote must equal the hash-verified published Bible source block.",
                     child_record_id=rebuilt_art.get("record_id") if isinstance(rebuilt_art, Mapping) else None,
                     source_record_id=derivation.get("source_record_id") if isinstance(derivation, Mapping) else None,
                 )
@@ -947,7 +1003,7 @@ def validate_immortal_art_record(
     root_dir: Path,
     factory_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Re-derive a locked Immortal Art and verify its installed source block."""
+    """Re-derive a locked Immortal Art and verify its Bible source block."""
     def invalid(message: str, **details: Any) -> FoundryError:
         return FoundryError(
             "CONSTRUCTED_ART_RECORD_INVALID",
@@ -1011,11 +1067,11 @@ def validate_immortal_art_record(
             published = published_section(factory_root, exact_source)
             expected_text = source.get("published_text") if isinstance(source, Mapping) else None
             if not isinstance(exact_source, Mapping) or not isinstance(expected_text, str) or not published or published != expected_text:
-                raise invalid("The Immortal Art source block is not the exact hash-verified installed published section.")
+                raise invalid("The Immortal Art source block is not the exact hash-verified published Bible section.")
         except FoundryError:
             raise
         except Exception as exc:  # pragma: no cover - defensive source I/O boundary
-            raise invalid("The Immortal Art installed source block could not be verified.", cause=type(exc).__name__) from exc
+            raise invalid("The Immortal Art Bible source block could not be verified.", cause=type(exc).__name__) from exc
     try:
         expected = build_immortal_art_record(art)
     except FoundryError as exc:

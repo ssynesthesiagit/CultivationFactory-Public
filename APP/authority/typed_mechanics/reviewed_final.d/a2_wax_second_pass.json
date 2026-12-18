@@ -1,0 +1,64 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "tianxia.talent.wax.melting_rebuke_wick_talent": {
+   "text_sha256": "fab3233801a7cd9113481c1bcb8aa956de5af62c8323be5197d9d80ffd854e32",
+   "effects": [
+    {
+     "type": "spirit_tradition",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:82"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "A creature within 5 feet of one of your Wax forms damages it with a melee attack or starts to tear away one of your Wax Seals",
+    "trigger_events": [],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": null,
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents": {
+   "text_sha256": "1be6f965e24526a3795dc43bdf454e3d02dd772fd33188c889ad9d61ed67e424",
+   "effects": [
+    {
+     "type": "spirit_tradition",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:106"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When a sealed creature moves"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "notes": [
+    "Not typed in this row: Quiet Seal (authority/bible/02_aspects_of_the_dao/80_wax.md:105)."
+   ]
+  }
+ }
+}

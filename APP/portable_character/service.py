@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json, utcnow
+from app.core import Database, FoundryError, canonical_json, resolve_stored_data_path, sha256_bytes, sha256_file, sha256_json, stored_data_path, utcnow
 from app.validation_cache import ValidationResultCache, file_content_key
 from project_store.service import ProjectStore
 from contracts.canonical import canonical_project_hash
@@ -174,8 +174,8 @@ def _package_combat_readiness(
     }
 
 
-def _project_non_sphere_state(project_doc: dict[str, Any], non_sphere_doc: dict[str, Any] | None) -> dict[str, Any] | None:
-    for value in (non_sphere_doc, project_doc.get("non_sphere_authority"), project_doc.get("non_sphere_state"), project_doc):
+def _project_non_aspect_state(project_doc: dict[str, Any], non_aspect_doc: dict[str, Any] | None) -> dict[str, Any] | None:
+    for value in (non_aspect_doc, project_doc.get("non_aspect_authority"), project_doc.get("non_aspect_state"), project_doc):
         found = _first_mapping_with_key(value, "primary_method_id")
         if found is not None and isinstance(found.get("paths"), list):
             return found
@@ -227,10 +227,10 @@ def _project_foundation_authority(state: dict[str, Any]) -> tuple[str, str | Non
     return None
 
 
-def _project_model_overlay(model: dict[str, Any], project_doc: dict[str, Any], non_sphere_doc: dict[str, Any] | None, *, candidate_sha256: str) -> dict[str, Any]:
+def _project_model_overlay(model: dict[str, Any], project_doc: dict[str, Any], non_aspect_doc: dict[str, Any] | None, *, candidate_sha256: str) -> dict[str, Any]:
     """Overlay only current project-owned surfaces onto completed candidate mechanics."""
     out = copy.deepcopy(model)
-    state = _project_non_sphere_state(project_doc, non_sphere_doc)
+    state = _project_non_aspect_state(project_doc, non_aspect_doc)
     project_name = _authoritative_display_name(project_doc)
     project_concept = _authoritative_concept(project_doc)
     candidate_name = str((out.get("identity") or {}).get("display_name") or "").strip()
@@ -305,7 +305,7 @@ def _project_model_overlay(model: dict[str, Any], project_doc: dict[str, Any], n
             "path_id": path_id, "name": name, "attainment_level": attainment,
             "advancement_state": "advancing" if eligible else "dormant",
             "primary": bool(row.get("primary") or row.get("is_primary")), "key_ability": ability,
-            "ap_authorization": {"state": "present" if eligible else "not_applicable", "reason": "Authorized by current ProjectExport Method state." if eligible else "Not authorized by the current Primary Method.", "source_path": "non-sphere-authority.json"},
+            "ap_authorization": {"state": "present" if eligible else "not_applicable", "reason": "Authorized by current ProjectExport Method state." if eligible else "Not authorized by the current Primary Method.", "source_path": "non-aspect-authority.json"},
         })
     if not any(r["primary"] for r in projected_paths):
         active_rows = [r for r in projected_paths if r["path_id"] in active_ids]
@@ -339,16 +339,16 @@ def _project_model_overlay(model: dict[str, Any], project_doc: dict[str, Any], n
                     candidate_row["active"] = True
             cultivation["paths"] = merged_paths
     if method_id:
-        cultivation["primary_method"] = {"state": "present", "source_path": "non-sphere-authority.json", "value": {"stable_id": str(method_id), "name": str(method_id)}}
+        cultivation["primary_method"] = {"state": "present", "source_path": "non-aspect-authority.json", "value": {"stable_id": str(method_id), "name": str(method_id)}}
         methods = [r for r in out.get("methods") or [] if isinstance(r, dict) and r.get("stable_id") != method_id]
         methods.insert(0, {"stable_id": str(method_id), "name": str(method_id), "short_description": "Current Primary Method", "full_description": "Selected in the current ProjectExport authority state.", "source": source, "acquisition_route": "project_authority", "state": "present", "details": {}})
         out["methods"] = methods
     foundation_authority = _project_foundation_authority(state)
     if foundation_authority and foundation_authority[0] == "present":
         foundation_id = foundation_authority[1]
-        cultivation["foundation"] = {"state": "present", "source_path": "non-sphere-authority.json", "value": {"stable_id": foundation_id, "name": foundation_id, "readiness": state.get("foundation_readiness")}}
+        cultivation["foundation"] = {"state": "present", "source_path": "non-aspect-authority.json", "value": {"stable_id": foundation_id, "name": foundation_id, "readiness": state.get("foundation_readiness")}}
     elif foundation_authority and foundation_authority[0] == "explicit_none":
-        cultivation["foundation"] = {"state": "explicit_none", "reason": "No Foundation is selected in the current project.", "source_path": "non-sphere-authority.json"}
+        cultivation["foundation"] = {"state": "explicit_none", "reason": "No Foundation is selected in the current project.", "source_path": "non-aspect-authority.json"}
     resources = []
     candidate_resources = {str(r.get("path_id") or r.get("stable_id") or r.get("name")): r for r in cultivation.get("resources") or [] if isinstance(r, dict)}
     for path_id, row in rows_by_id.items():
@@ -361,7 +361,7 @@ def _project_model_overlay(model: dict[str, Any], project_doc: dict[str, Any], n
         cultivation["resources"] = resources
     readiness_value = state.get("readiness") or state.get("readiness_status") or state.get("status")
     ready = readiness_value == "READY" or (isinstance(readiness_value, dict) and readiness_value.get("status") == "READY")
-    out["readiness"] = {"gm_ready": bool(ready), "contract_valid": True, "combat_runtime_separate": True, "diagnostics": [] if ready else [{"severity":"warning","code":"GM2_PROJECT_NOT_READY","message":"The current project authority state is not READY.","source_path":"non-sphere-authority.json"}]}
+    out["readiness"] = {"gm_ready": bool(ready), "contract_valid": True, "combat_runtime_separate": True, "diagnostics": [] if ready else [{"severity":"warning","code":"GM2_PROJECT_NOT_READY","message":"The current project authority state is not READY.","source_path":"non-aspect-authority.json"}]}
     return out
 
 
@@ -689,9 +689,9 @@ class PortableCharacterPackageService:
         with zipfile.ZipFile(project_export) as zf:
             project_manifest = json.loads(zf.read("manifest.json")); project_doc = json.loads(zf.read("project.json"))
             try:
-                non_sphere_doc = json.loads(zf.read("non-sphere-authority.json"))
+                non_aspect_doc = json.loads(zf.read("non-aspect-authority.json"))
             except KeyError:
-                non_sphere_doc = None
+                non_aspect_doc = None
         candidate_project_id = candidate_manifest.get("project_id")
         export_project_id = project_manifest.get("project_id")
         if candidate_project_id and export_project_id and candidate_project_id != export_project_id:
@@ -717,7 +717,7 @@ class PortableCharacterPackageService:
             gm2_model = original_model
         else:
             raise FoundryError("GM2_UNSUPPORTED_PROFILE", "The Factory candidate does not match a supported GM model profile.", details={"profile": profile})
-        gm2_model = _project_model_overlay(gm2_model, project_doc, non_sphere_doc, candidate_sha256=sha256_file(candidate_zip))
+        gm2_model = _project_model_overlay(gm2_model, project_doc, non_aspect_doc, candidate_sha256=sha256_file(candidate_zip))
         source_snapshot_hash = (original_model.get("metadata") or {}).get("typed_choice_snapshot_sha256")
         gm2_model.setdefault("metadata", {}).update({
             "producer": "Tianxia Factory NS1R-P1 GM2-P1R2",
@@ -1071,7 +1071,7 @@ class PortableCharacterPackageService:
         if not product_readiness["portable_import"]["ready"]:
             raise FoundryError(
                 "PORTABLE_CHARACTER_PRODUCT_NOT_READY",
-                "Portable Character import is blocked until the authenticated producer, Factory adapter, and core catalog are ready.",
+                "Portable Character import is blocked until the core catalog is ready.",
                 details=product_readiness["blocking_reasons"],
                 status_code=503,
             )
@@ -1153,12 +1153,8 @@ class PortableCharacterPackageService:
                     **combat_fields,
                 }
             raise FoundryError("PORTABLE_CHARACTER_PROJECT_ID_CONFLICT", "A different character already uses this project ID.", details={"existing": current_identity, "incoming": expected}, status_code=409)
-        from vendor_adapter.service import FactoryAdapter
         from projector.service import ProjectionService
         from character_sheet.service import CharacterSheetService
-        vendor = FactoryAdapter(self.db).status()
-        if not vendor.get("configured") or vendor.get("health") != "READY" or not vendor.get("factory_root"):
-            raise FoundryError("PORTABLE_CHARACTER_FACTORY_NOT_READY", "A clean Factory must have the authenticated producer configured before character import.")
         with zipfile.ZipFile(package) as zf, tempfile.TemporaryDirectory(prefix="tianxia-portable-import-") as tmp:
             nested = Path(tmp) / "Character_Project.tianxia-project.zip"
             nested.write_bytes(zf.read(PROJECT_MEMBER))
@@ -1189,7 +1185,7 @@ class PortableCharacterPackageService:
                     details={"project_id": project_id},
                     status_code=409,
                 )
-        projection_service = ProjectionService(self.db, factory_root=Path(vendor["factory_root"]))
+        projection_service = ProjectionService(self.db, factory_root=self.db.settings.root_dir)
         if authority_handoff is None:
             projection = projection_service.build(
                 project_id,
@@ -1226,7 +1222,7 @@ class PortableCharacterPackageService:
         pointer = {
             "schema_version": "TianxiaFoundry.PortableCharacterVerificationPointer.v1",
             "project_id": project_id, "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-            "package_path": str(installed.resolve()), "package_sha256": audit["sha256"],
+            "package_path": stored_data_path(installed.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "canonical_project_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
             "command6_status": "COMMAND_6_CHARACTER_GM_SOURCE_CONSUMER_PASS",
             "consumer_status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED", "factory_import_status": "IMPORTED",
@@ -1276,7 +1272,7 @@ class PortableCharacterPackageService:
         pointer = {
             "schema_version": "TianxiaFoundry.PortableCharacterVerificationPointer.v1",
             "project_id": project_id, "status": "GM_SCREEN_SOURCE_CONSUMER_VERIFIED",
-            "package_path": str(target.resolve()), "package_sha256": audit["sha256"],
+            "package_path": stored_data_path(target.resolve(), self.db.settings.data_dir), "package_sha256": audit["sha256"],
             "manifest_identity": {key: manifest.get(key) for key in ("project_revision", "event_head_hash", "replay_state_hash", "content_lock_hash", "source_command5_candidate_sha256", "typed_choice_snapshot_sha256")},
             "command6_status": command6_report.get("status"), "consumer_status": consumer_report.get("status"),
             "factory_import_status": factory_import_report.get("status"),
@@ -1285,7 +1281,7 @@ class PortableCharacterPackageService:
             "verified_at": utcnow(),
         }
         (root / "current.json").write_text(canonical_json(pointer), encoding="utf-8")
-        return pointer
+        return {**pointer, "package_path": str(target.resolve())}
 
     def verified_status(self, project_id: str) -> dict[str, Any] | None:
         if not self.db:
@@ -1294,7 +1290,8 @@ class PortableCharacterPackageService:
         if not pointer.is_file():
             return None
         data = json.loads(pointer.read_text(encoding="utf-8"))
-        package = Path(data.get("package_path") or "")
+        package = resolve_stored_data_path(str(data.get("package_path") or ""), self.db.settings.data_dir)
+        data = {**data, "package_path": str(package)}
         if not package.is_file() or sha256_file(package) != data.get("package_sha256"):
             return {**data, "status": "STALE", "reason": "VERIFIED_PACKAGE_MISSING_OR_HASH_MISMATCH"}
         try:

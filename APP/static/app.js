@@ -5,7 +5,7 @@ const selectedPackLocks = new Set();
 let characterBuilderOptions = null;
 let creationMode = "quick";
 const sheetSelectedChoices = new Map();
-let activeSheetSphereId = null;
+let activeSheetAspectId = null;
 let guidedProjectId = null;
 let guidedBriefEdit = null;
 let guidedNameRoll = 0;
@@ -54,10 +54,10 @@ let manualLineageResolver = {
 let manualLineageResolverRequestSerial = 0;
 const INSIGHT_BROWSER_PAGE_SIZE = 24;
 const insightOpenCardIds = new Set();
-const SPHERE_BROWSER_PAGE_SIZE = 36;
+const ASPECT_BROWSER_PAGE_SIZE = 36;
 const TALENT_BROWSER_PAGE_SIZE = 48;
 const PLANNING_FREEZE_MESSAGE = "Edit brief to change any choice and start a new build. This build stays in your history.";
-const sphereTalentLogic = globalThis.TianxiaSphereTalentLogic;
+const aspectTalentLogic = globalThis.TianxiaAspectTalentLogic;
 const TianxiaSheetViewModel = globalThis.TianxiaSheetViewModel;
 const pretty = value => JSON.stringify(value, null, 2);
 
@@ -250,7 +250,7 @@ async function itemsRenderForm() {
       const save = itemsEl("button", {type: "button", className: "primary-action", textContent: "Save to your items"});
       save.addEventListener("click", async () => {
         try {
-          const entry = {kind: draft.kind, grade: grade.value, sphere_influences: []};
+          const entry = {kind: draft.kind, grade: grade.value, aspect_influences: []};
           for (const [key, input] of Object.entries(fields)) entry[key] = key === "attunement_slots" ? Number(input.value || 0) : input.value;
           const result = await api("/api/items/custom", {method: "POST", body: JSON.stringify({items: [entry], source: "owner"})});
           itemsCustom = result.items;
@@ -554,7 +554,7 @@ document.getElementById("quickBuildForm")?.addEventListener("submit", async even
 // names one of them keeps the owner on step 4 and opens that section instead.
 const OWNER_REVIEW_SECTION_FOR_STEP = {
   5: "ownerCompiledInsights",
-  6: "ownerCompiledSpheres",
+  6: "ownerCompiledAspects",
   7: "ownerSheetPreviewSection",
   8: "ownerExportSection",
 };
@@ -637,21 +637,21 @@ function prepareProductionOwnerShell() {
   const cultivationHost = document.getElementById("ownerCultivationHost");
   const pathHost = document.getElementById("ownerPathCards");
   const insightHost = document.getElementById("ownerInsightHost");
-  const sphereHost = document.getElementById("ownerSphereHost");
-  if (!panel || !detailHost || !cultivationHost || !pathHost || !insightHost || !sphereHost) return;
+  const aspectHost = document.getElementById("ownerAspectHost");
+  if (!panel || !detailHost || !cultivationHost || !pathHost || !insightHost || !aspectHost) return;
   const ability = panel.querySelector(".ability-section");
   const cultivation = panel.querySelector('[aria-labelledby="cultivationHeading"]');
   const growth = panel.querySelector('[aria-labelledby="growthHeading"]');
   const pathChoices = panel.querySelector("#sheetPaths");
   const insightCollection = panel.querySelector("#sheetInsightAdd")?.closest(".choice-collection");
-  const sphereCollection = panel.querySelector(".sphere-talent-collection");
+  const aspectCollection = panel.querySelector(".aspect-talent-collection");
   const itemCollection = panel.querySelector("#sheetItemAdd")?.closest(".choice-collection");
   if (cultivation) cultivationHost.appendChild(cultivation);
   if (ability) detailHost.appendChild(ability);
   if (pathChoices) pathHost.appendChild(pathChoices);
   if (insightCollection) insightHost.appendChild(insightCollection);
-  if (sphereCollection) sphereHost.appendChild(sphereCollection);
-  if (itemCollection) sphereHost.appendChild(itemCollection);
+  if (aspectCollection) aspectHost.appendChild(aspectCollection);
+  if (itemCollection) aspectHost.appendChild(itemCollection);
   if (growth && !growth.querySelector(".choice-collection")) growth.remove();
   panel.hidden = true;
   panel.classList.add("production-state-store");
@@ -939,7 +939,7 @@ function ownerDiagnosticMessage(diagnostic, fallback = "The requested action cou
   }
   if (Array.isArray(details.choice_ids) && details.slot_id) {
     const proposedChoices = details.choice_ids.map(id => choiceFor(details.slot_id, id)?.name || choiceFor(details.slot_id, id)?.canonical_name || id).join(", ");
-    const slotLabel = details.slot_id === "sphere_priorities" ? "Aspect selections" : friendlyLabel(details.slot_id);
+    const slotLabel = details.slot_id === "aspect_priorities" ? "Aspect selections" : friendlyLabel(details.slot_id);
     const reasons = details.reasons && typeof details.reasons === "object"
       ? Object.entries(details.reasons).map(([id, reason]) => `${choiceFor(details.slot_id, id)?.name || id}: ${reason === "origin_proficiency_grammar_unresolved" ? "its tool, kit, language or trade proficiency option is not typed yet; choose an Origin whose options are all skills" : friendlyLabel(String(reason))}`)
       : [];
@@ -1130,7 +1130,7 @@ function manualLineageSelectedTrainingTypes() {
   return [...select.selectedOptions].map(option => option.value).filter(Boolean);
 }
 
-function renderManualLineageTargetOptions(trainingType = manualLineageSelectedTrainingTypes()[0] || "new_sphere") {
+function renderManualLineageTargetOptions(trainingType = manualLineageSelectedTrainingTypes()[0] || "new_aspect") {
   const select = document.getElementById("guidedManualLineageTargetOptions");
   if (!select) return;
   clearNode(select);
@@ -1172,7 +1172,7 @@ function manualLineageEnvelopeFromForm() {
 async function loadManualLineageTargets() {
   if (!manualLineageResolver.active || !manualLineageResolver.projectId) return;
   const types = manualLineageSelectedTrainingTypes();
-  const type = types[0] || "new_sphere";
+  const type = types[0] || "new_aspect";
   const queryNode = document.getElementById("guidedManualLineageTargetQuery");
   const rawQuery = queryNode?.value || "";
   const query = rawQuery.trim();
@@ -1369,7 +1369,7 @@ function ownerCardSummary(row, fallback = "Not projected yet") {
   if (typeof row === "string") return row;
   if (!row || typeof row !== "object") return fallback;
   const name = ownerText(row.name || row.subpath || row.display_name, fallback);
-  const context = row.sphere || row.path || row.owning_path_name || "";
+  const context = row.aspect || row.path || row.owning_path_name || "";
   const cl = row.cl !== undefined && row.cl !== null ? `CL ${row.cl}` : "";
   const state = row.state || row.mode || "";
   return [name, context, cl, state ? friendlyLabel(state) : ""].filter(Boolean).join(" · ");
@@ -1379,9 +1379,9 @@ function appendCompiledRecord(host, row, {kind = "record", showDescription = tru
   const card = document.createElement("article");
   card.className = `compiled-record-card compiled-record-${kind}`;
   const heading = document.createElement("strong");
-  heading.textContent = ownerText(row?.name || row?.display_name || row?.canonical_name || row?.title || row?.label || row?.insight || row?.talent_name || row?.sphere_name || row?.choice_id, "Unnamed source-backed value");
+  heading.textContent = ownerText(row?.name || row?.display_name || row?.canonical_name || row?.title || row?.label || row?.insight || row?.talent_name || row?.aspect_name || row?.choice_id, "Unnamed source-backed value");
   card.appendChild(heading);
-  const meta = [row?.sphere, row?.cl !== undefined && row?.cl !== null ? `CL ${row.cl}` : "", row?.category || row?.timing, row?.acquisition ? friendlyLabel(row.acquisition) : ""].filter(Boolean);
+  const meta = [row?.aspect, row?.cl !== undefined && row?.cl !== null ? `CL ${row.cl}` : "", row?.category || row?.timing, row?.acquisition ? friendlyLabel(row.acquisition) : ""].filter(Boolean);
   if (meta.length) {
     const line = document.createElement("span");
     line.className = "compiled-record-meta";
@@ -1437,16 +1437,16 @@ function proposalAcquisitionSummary(proposal = {}) {
   const acquisitions = proposal.acquisitions || {};
   const counted = (rows, label) => `${rows.length} ${label}${rows.length === 1 ? "" : "s"}`;
   return [
-    counted(proposal.background_sphere || [], "Background Aspect"),
+    counted(proposal.background_aspect || [], "Background Aspect"),
     counted(proposal.background_talent || [], "Background Talent"),
-    counted(acquisitions.sphere_free_talent_pairs || [], "starting free pair"),
+    counted(acquisitions.aspect_free_talent_pairs || [], "starting free pair"),
     counted(acquisitions.level_talents || acquisitions.ordinary_talents || [], "free level Talent"),
     Array.isArray(acquisitions.trained_choices) ? counted(acquisitions.trained_choices, "trained choice") : "Training details unavailable",
-    Array.isArray(acquisitions.new_sphere_bonus_talents) ? counted(acquisitions.new_sphere_bonus_talents, "new-Aspect bonus Talent") : "New-Aspect bonus details unavailable",
+    Array.isArray(acquisitions.new_aspect_bonus_talents) ? counted(acquisitions.new_aspect_bonus_talents, "new-Aspect bonus Talent") : "New-Aspect bonus details unavailable",
   ].join(" · ");
 }
 
-function renderProposalSphereInventory(host, inventory) {
+function renderProposalAspectInventory(host, inventory) {
   const holdings = Array.isArray(inventory.holdings) ? inventory.holdings : [];
   const requestedMissing = Array.isArray(inventory.requested_not_acquired) ? inventory.requested_not_acquired : [];
   const unassigned = Array.isArray(inventory.unassigned_talents) ? inventory.unassigned_talents : [];
@@ -1455,12 +1455,12 @@ function renderProposalSphereInventory(host, inventory) {
   const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
   const group = (label, open) => {
     const details = document.createElement("details");
-    details.className = "compiled-disclosure-card compiled-sphere-group compiled-sphere-inventory";
+    details.className = "compiled-disclosure-card compiled-aspect-group compiled-aspect-inventory";
     details.open = Boolean(open);
     const summary = document.createElement("summary"); summary.textContent = label; details.appendChild(summary);
     return details;
   };
-  const inventoryGroup = group(`Aspect inventory · ${plural(holdings.length, "Aspect")} · ${plural(Number(counts.talents) || 0, "Talent")}${counts.validated_spheres ? ` · ${counts.validated_spheres} validated` : ""}`, true);
+  const inventoryGroup = group(`Aspect inventory · ${plural(holdings.length, "Aspect")} · ${plural(Number(counts.talents) || 0, "Talent")}${counts.validated_aspects ? ` · ${counts.validated_aspects} validated` : ""}`, true);
   const note = document.createElement("p"); note.className = "compiled-planning-note";
   note.textContent = "Every Aspect this response would hold, with how and when it is acquired and the Talents that depend on it. Rows stay proposed until the compiled result confirms them; requested priorities that never arrived are listed separately.";
   inventoryGroup.appendChild(note);
@@ -1497,7 +1497,7 @@ function renderProposalSphereInventory(host, inventory) {
   if (unassigned.length) {
     const orphan = group(`Talents without a held Aspect · ${unassigned.length}`, true);
     const grid = document.createElement("div"); grid.className = "compiled-record-grid";
-    unassigned.forEach(row => appendCompiledRecord(grid, {name: row.name, sphere: row.sphere || "owning Aspect unknown", cl: row.cl, acquisition: row.source}, {kind: "proposal", showDescription: false}));
+    unassigned.forEach(row => appendCompiledRecord(grid, {name: row.name, aspect: row.aspect || "owning Aspect unknown", cl: row.cl, acquisition: row.source}, {kind: "proposal", showDescription: false}));
     orphan.appendChild(grid); host.appendChild(orphan);
   }
   if (missing.length) {
@@ -1514,26 +1514,26 @@ function renderCompiledOwnerStages(run = guidedRun) {
   const proposal = owner.proposal && typeof owner.proposal === "object" ? owner.proposal : null;
   const hasSheet = Boolean(sheet && typeof sheet === "object" && Object.keys(sheet).length);
   const hasProposal = Boolean(proposal?.available);
-  for (const id of ["ownerCompiledInsightsLabel", "ownerCompiledSpheresLabel"]) {
+  for (const id of ["ownerCompiledInsightsLabel", "ownerCompiledAspectsLabel"]) {
     const label = document.getElementById(id);
     if (label) label.textContent = hasSheet ? "Compiled result" : hasProposal ? "Proposed acquisitions" : "Awaiting response";
   }
   const insightHeading = document.getElementById("ownerCompiledInsightsHeading");
   if (insightHeading) insightHeading.textContent = hasSheet ? "Insights earned by the character" : hasProposal ? "Proposed Insights and progression" : "Insights and progression";
-  const sphereHeading = document.getElementById("ownerCompiledSpheresHeading");
-  if (sphereHeading) sphereHeading.textContent = hasSheet ? "Acquired Aspects and associated abilities" : hasProposal ? "Proposed Aspects and Talents" : "Aspects, Talents, and abilities";
+  const aspectHeading = document.getElementById("ownerCompiledAspectsHeading");
+  if (aspectHeading) aspectHeading.textContent = hasSheet ? "Acquired Aspects and associated abilities" : hasProposal ? "Proposed Aspects and Talents" : "Aspects, Talents, and abilities";
   const frozen = !planningIsEditable();
   const insightsPanel = document.getElementById("ownerCompiledInsights");
   const insightBody = document.getElementById("ownerCompiledInsightsBody");
   const insightIntro = document.getElementById("ownerCompiledInsightsIntro");
   const insightSummary = document.getElementById("ownerCompiledInsightSummary");
-  const spheresPanel = document.getElementById("ownerCompiledSpheres");
-  const sphereBody = document.getElementById("ownerCompiledSpheresBody");
-  const sphereIntro = document.getElementById("ownerCompiledSpheresIntro");
-  const sphereSummary = document.getElementById("ownerCompiledSphereSummary");
-  if (!insightsPanel || !insightBody || !spheresPanel || !sphereBody) return;
+  const aspectsPanel = document.getElementById("ownerCompiledAspects");
+  const aspectBody = document.getElementById("ownerCompiledAspectsBody");
+  const aspectIntro = document.getElementById("ownerCompiledAspectsIntro");
+  const aspectsummary = document.getElementById("ownerCompiledaspectsummary");
+  if (!insightsPanel || !insightBody || !aspectsPanel || !aspectBody) return;
   insightsPanel.hidden = false;
-  spheresPanel.hidden = false;
+  aspectsPanel.hidden = false;
   const editBrief = document.getElementById("ownerInsightsEditBrief");
   if (editBrief) {
     const editAvailability = run?.action_availability?.edit_brief_create_new_request;
@@ -1543,10 +1543,10 @@ function renderCompiledOwnerStages(run = guidedRun) {
     editBrief.onclick = canEdit ? openGuidedBriefEditor : null;
   }
   clearNode(insightBody);
-  clearNode(sphereBody);
+  clearNode(aspectBody);
   const insights = Array.isArray(sheet?.insights) ? sheet.insights : [];
   const progression = Array.isArray(sheet?.progression) ? sheet.progression : [];
-  const spheres = Array.isArray(sheet?.spheres) ? sheet.spheres : [];
+  const aspects = Array.isArray(sheet?.aspects) ? sheet.aspects : [];
   const talents = Array.isArray(sheet?.talents) ? sheet.talents : [];
   const automatic = Array.isArray(sheet?.automatic_components) ? sheet.automatic_components : [];
   const equipment = Array.isArray(sheet?.equipment) ? sheet.equipment : [];
@@ -1554,15 +1554,15 @@ function renderCompiledOwnerStages(run = guidedRun) {
   if (!hasSheet) {
     if (hasProposal) {
       if (insightIntro) insightIntro.textContent = "AI proposal received. These are planning and acquisition intents, not yet compiled or canonical; the Factory will replace them with the source-backed result after a bound clean build.";
-      if (sphereIntro) sphereIntro.textContent = "Review the proposed acquisitions by source. Background grants follow their activation rules. Training, free level Talents and new-Aspect bonuses are shown separately. Nothing is granted until compilation succeeds; priorities remain preferences.";
+      if (aspectIntro) aspectIntro.textContent = "Review the proposed acquisitions by source. Background grants follow their activation rules. Training, free level Talents and new-Aspect bonuses are shown separately. Nothing is granted until compilation succeeds; priorities remain preferences.";
       const proposedInsights = Array.isArray(proposal.insights) ? proposal.insights : [];
       const proposedProgression = Array.isArray(proposal.progression) ? proposal.progression : [];
-      const pairRows = proposal.acquisitions?.sphere_free_talent_pairs || [];
+      const pairRows = proposal.acquisitions?.aspect_free_talent_pairs || [];
       const ordinaryRows = proposal.acquisitions?.level_talents || (proposal.acquisitions?.ordinary_talents || []).map((name, index) => ({name, cl: index + 1}));
       const trainingRows = proposal.acquisitions?.trained_choices || [];
-      const bonusRows = proposal.acquisitions?.new_sphere_bonus_talents || [];
+      const bonusRows = proposal.acquisitions?.new_aspect_bonus_talents || [];
       if (insightSummary) insightSummary.textContent = `${proposedInsights.length} Insight priorities · ${proposedProgression.length} progression choices`;
-      if (sphereSummary) sphereSummary.textContent = proposalAcquisitionSummary(proposal);
+      if (aspectsummary) aspectsummary.textContent = proposalAcquisitionSummary(proposal);
       if (proposedProgression.length) {
         const overview = document.createElement("div"); overview.className = "compiled-progression-overview";
         const heading = document.createElement("h4"); heading.textContent = "Milestone choice per level"; overview.appendChild(heading);
@@ -1589,55 +1589,55 @@ function renderCompiledOwnerStages(run = guidedRun) {
         proposedInsights.forEach(row => appendCompiledRecord(grid, ownerInsightDisplayRecord(row), {kind: "insight", showDescription: true}));
         insightBody.appendChild(grid);
       } else appendCompiledEmpty(insightBody, "No Insight priorities were supplied in the parsed proposal.");
-      const inventory = proposal.sphere_inventory && typeof proposal.sphere_inventory === "object" ? proposal.sphere_inventory : null;
-      if (inventory) renderProposalSphereInventory(sphereBody, inventory);
+      const inventory = proposal.aspect_inventory && typeof proposal.aspect_inventory === "object" ? proposal.aspect_inventory : null;
+      if (inventory) renderProposalAspectInventory(aspectBody, inventory);
       const proposedGroups = [
         ["Background", proposal.background || [], true],
-        ["Background Aspect", (proposal.background_sphere || []).map(row => ({...row, acquisition: "Background selection · No training slot"})), true],
+        ["Background Aspect", (proposal.background_aspect || []).map(row => ({...row, acquisition: "Background selection · No training slot"})), true],
         ["Background Talent", (proposal.background_talent || []).map(row => ({...row, acquisition: "Background selection · Free"})), true],
-        ["Starting free Aspect/Talent grants", pairRows.map(row => ({name: `${row.sphere || "Aspect"} · ${row.talent || "Talent"}`, acquisition: "Starting grant · Free"})), true],
+        ["Starting free Aspect/Talent grants", pairRows.map(row => ({name: `${row.aspect || "Aspect"} · ${row.talent || "Talent"}`, acquisition: "Starting grant · Free"})), true],
         ["Free level Talents", ordinaryRows.map(row => ({...row, acquisition: "Level talent · Free"}))],
         ["Trained choices", trainingRows.map(row => ({
           ...row,
-          category: `Slot ${row.slot ?? "?"} · ${row.choice_type === "new_sphere" ? "New Aspect" : "Talent"} · ${Number.isInteger(row.outcome?.slot_cost) ? `${row.outcome.slot_cost} training ${row.outcome.slot_cost === 1 ? "choice" : "choices"}` : "Training cost missing"}`,
+          category: `Slot ${row.slot ?? "?"} · ${row.choice_type === "new_aspect" ? "New Aspect" : "Talent"} · ${Number.isInteger(row.outcome?.slot_cost) ? `${row.outcome.slot_cost} training ${row.outcome.slot_cost === 1 ? "choice" : "choices"}` : "Training cost missing"}`,
           acquisition: row.source?.route === "recorded_self_training" ? "Self-training" : row.source?.route === "published_legal_teaching_route" ? "Published teaching route" : "Training source pending",
         }))],
         ["Free talents from new Aspects", bonusRows.map(row => ({...row, acquisition: "Bonus for learning this Aspect · Free"}))],
-        ["Aspect priorities", proposal.spheres || []],
+        ["Aspect priorities", proposal.aspects || []],
         ["Talent priorities", proposal.talents || []],
       ];
       for (const [label, rows, initiallyOpen] of proposedGroups) {
         if (!rows.length) continue;
-        const details = document.createElement("details"); details.className = "compiled-disclosure-card compiled-sphere-group";
+        const details = document.createElement("details"); details.className = "compiled-disclosure-card compiled-aspect-group";
         details.open = Boolean(initiallyOpen);
         const summary = document.createElement("summary"); summary.textContent = `${label} · ${rows.length}`; details.appendChild(summary);
         const grid = document.createElement("div"); grid.className = "compiled-record-grid";
         rows.forEach(row => appendCompiledRecord(grid, row, {kind: "proposal", showDescription: false}));
-        details.appendChild(grid); sphereBody.appendChild(details);
+        details.appendChild(grid); aspectBody.appendChild(details);
       }
-      if (!sphereBody.childElementCount) appendCompiledEmpty(sphereBody, "No Aspect or Talent intent was supplied in the parsed proposal.");
+      if (!aspectBody.childElementCount) appendCompiledEmpty(aspectBody, "No Aspect or Talent intent was supplied in the parsed proposal.");
       return;
     }
     if (insightIntro) insightIntro.textContent = frozen
       ? "This request is frozen. Load a matching response from the AI route to populate the review surface; planning priorities are closed for this request."
       : "No compiled response is available yet. Continue from the AI route, then return here to review the actual character Insights and CL progression.";
-    if (sphereIntro) sphereIntro.textContent = frozen
+    if (aspectIntro) aspectIntro.textContent = frozen
       ? "This request is frozen. Load a matching response from the AI route to populate the source-backed result."
       : "No compiled response is available yet. This screen will replace the planning catalogue with compact, source-backed Aspect groups after import.";
     if (insightSummary) insightSummary.textContent = "Awaiting response";
-    if (sphereSummary) sphereSummary.textContent = "Awaiting response";
+    if (aspectsummary) aspectsummary.textContent = "Awaiting response";
     appendCompiledEmpty(insightBody, frozen
       ? "No response has been loaded yet. Return to the AI route to load one; no Insight planning control is available after request freeze."
       : "The compiled Insights view will be populated after a valid response is accepted. The ordinary planning catalogue remains above for pre-request planning.");
-    appendCompiledEmpty(sphereBody, frozen
+    appendCompiledEmpty(aspectBody, frozen
       ? "No response has been loaded yet. Return to the AI route to load one; no acquisition is being implied."
       : "The compiled Aspect view will be populated after a valid response is accepted. No acquisition is being implied yet.");
     return;
   }
   if (insightIntro) insightIntro.textContent = "These are the source-backed Insights in the compiled candidate. Open a CL group for descriptions and ability changes.";
-  if (sphereIntro) sphereIntro.textContent = "Each group keeps the Aspect, its associated Talents, and automatic abilities together. Details open on demand.";
+  if (aspectIntro) aspectIntro.textContent = "Each group keeps the Aspect, its associated Talents, and automatic abilities together. Details open on demand.";
   if (insightSummary) insightSummary.textContent = `${insights.length} Insight${insights.length === 1 ? "" : "s"} · ${progression.length} CL group${progression.length === 1 ? "" : "s"}`;
-  if (sphereSummary) sphereSummary.textContent = `${spheres.length} Aspect${spheres.length === 1 ? "" : "s"} · ${totalTalentCount} Talent${totalTalentCount === 1 ? "" : "s"}`;
+  if (aspectsummary) aspectsummary.textContent = `${aspects.length} Aspect${aspects.length === 1 ? "" : "s"} · ${totalTalentCount} Talent${totalTalentCount === 1 ? "" : "s"}`;
 
   if (progression.length) {
     const overview = document.createElement("div");
@@ -1653,7 +1653,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
       const title = document.createElement("strong");
       title.textContent = `CL ${row.cl}`;
       const counts = [
-        [row.spheres, "Aspect"],
+        [row.aspects, "Aspect"],
         [row.talents, "Talent"],
         [row.insights, "Insight"],
         [row.automatic_components, "automatic ability"],
@@ -1707,50 +1707,50 @@ function renderCompiledOwnerStages(run = guidedRun) {
     }
   }
 
-  if (!spheres.length && !talents.length && !automatic.length) {
-    appendCompiledEmpty(sphereBody, "No acquired Aspects, Talents, or automatic abilities are projected in this compiled candidate.");
+  if (!aspects.length && !talents.length && !automatic.length) {
+    appendCompiledEmpty(aspectBody, "No acquired Aspects, Talents, or automatic abilities are projected in this compiled candidate.");
   } else {
     const groups = new Map();
     function addToGroup(key, name, row, bucket) {
       if (!groups.has(key)) groups.set(key, {name, acquired: [], talents: [], components: []});
       groups.get(key)[bucket].push(row);
     }
-    for (const row of spheres) {
-      addToGroup(row.canonical_sphere_id || row, ownerText(row.name, "Unnamed Aspect"), row, "acquired");
+    for (const row of aspects) {
+      addToGroup(row.canonical_aspect_id || row, ownerText(row.name, "Unnamed Aspect"), row, "acquired");
     }
     for (const [rows, bucket, fallback] of [
       [talents, "talents", "Other compiled Talents"],
       [automatic, "components", "Automatic abilities without a named Aspect"],
     ]) {
       for (const row of rows) {
-        const id = row.canonical_sphere_id;
-        addToGroup(id || bucket, ownerText(sheet.sphere_group_names?.[id], fallback), row, bucket);
+        const id = row.canonical_aspect_id;
+        addToGroup(id || bucket, ownerText(sheet.aspect_group_names?.[id], fallback), row, bucket);
       }
     }
     for (const group of groups.values()) {
       const details = document.createElement("details");
-      details.className = "compiled-disclosure-card compiled-sphere-group";
+      details.className = "compiled-disclosure-card compiled-aspect-group";
       const summary = document.createElement("summary");
-      const sphereName = document.createElement("strong");
-      sphereName.textContent = group.name;
-      const {acquired, talents: sphereRows, components: componentRows} = group;
+      const aspectName = document.createElement("strong");
+      aspectName.textContent = group.name;
+      const {acquired, talents: aspectRows, components: componentRows} = group;
       const cl = acquired[0]?.cl;
       const meta = document.createElement("span");
       meta.className = "compiled-record-meta";
-      meta.textContent = [cl != null ? `CL ${cl}` : "", `${sphereRows.length} Talent${sphereRows.length === 1 ? "" : "s"}`, `${componentRows.length} automatic ${componentRows.length === 1 ? "ability" : "abilities"}`].filter(Boolean).join(" · ");
-      summary.append(sphereName, meta);
+      meta.textContent = [cl != null ? `CL ${cl}` : "", `${aspectRows.length} Talent${aspectRows.length === 1 ? "" : "s"}`, `${componentRows.length} automatic ${componentRows.length === 1 ? "ability" : "abilities"}`].filter(Boolean).join(" · ");
+      summary.append(aspectName, meta);
       details.appendChild(summary);
       const grid = document.createElement("div");
       grid.className = "compiled-record-grid";
-      acquired.forEach(row => appendCompiledRecord(grid, row, {kind: "sphere"}));
-      for (const [rows, kind] of [[componentRows, "ability"], [sphereRows, "talent"]]) {
+      acquired.forEach(row => appendCompiledRecord(grid, row, {kind: "aspect"}));
+      for (const [rows, kind] of [[componentRows, "ability"], [aspectRows, "talent"]]) {
         for (const row of rows) {
-          appendCompiledRecord(grid, row.canonical_sphere_id ? {...row, sphere: group.name} : row, {kind});
+          appendCompiledRecord(grid, row.canonical_aspect_id ? {...row, aspect: group.name} : row, {kind});
         }
       }
       if (!grid.childElementCount) appendCompiledEmpty(grid, "No associated source-backed records are listed for this group.");
       details.appendChild(grid);
-      sphereBody.appendChild(details);
+      aspectBody.appendChild(details);
     }
   }
   if (equipment.length) {
@@ -1763,7 +1763,7 @@ function renderCompiledOwnerStages(run = guidedRun) {
     grid.className = "compiled-record-grid";
     equipment.forEach(row => appendCompiledRecord(grid, row, {kind: "equipment"}));
     equipmentDetails.appendChild(grid);
-    sphereBody.appendChild(equipmentDetails);
+    aspectBody.appendChild(equipmentDetails);
   }
 }
 
@@ -2174,11 +2174,11 @@ function restoreFrozenPlanningValues() {
 function renderOwnerLockSummary() {
   const pathCount = selectedSet("path_choice").size;
   const insightCount = selectedSet("insight_priorities").size;
-  const sphereCount = selectedSet("sphere_priorities").size;
+  const aspectCount = selectedSet("aspect_priorities").size;
   const values = {
     ownerDetailPathSummary: `${pathCount} of 3 locked`,
     ownerDetailInsightSummary: `${insightCount} priorit${insightCount === 1 ? "y" : "ies"}`,
-    ownerDetailSphereSummary: `${sphereCount} priorit${sphereCount === 1 ? "y" : "ies"}`,
+    ownerDetailaspectsummary: `${aspectCount} priorit${aspectCount === 1 ? "y" : "ies"}`,
     ownerDetailFreezeSummary: planningIsEditable() ? "Choices can be edited" : "Frozen in server request",
   };
   for (const [id, text] of Object.entries(values)) {
@@ -2193,7 +2193,7 @@ function renderPlanningFreeze() {
   const frozen = !planningIsEditable();
   const controls = [
     ...document.querySelectorAll(
-      "#ownerDetailHost [data-ability], #ownerCultivationHost [data-sheet-slot], #ownerCultivationHost [data-ability], #ownerCultivationHost input[name='sheetMethodMode'], #ownerCultivationHost #sheetMethodRouteChoice, #ownerCultivationHost #sheetMethodLearningNote, #ownerInsightHost [data-multi-slot], #ownerSphereHost [data-multi-slot], #sheetPaths input, #sheetBackground, #sheetBackgroundSphere, #sheetBackgroundTalent, #sheetOriginInsight, #sheetFoundation, #sheetSubpath, #sheetMethod, #sheetMethodRouteChoice, #sheetMethodLearningNote, [data-acquisition-choice], #sheetFeaturePicks select, [data-add-slot]"
+      "#ownerDetailHost [data-ability], #ownerCultivationHost [data-sheet-slot], #ownerCultivationHost [data-ability], #ownerCultivationHost input[name='sheetMethodMode'], #ownerCultivationHost #sheetMethodRouteChoice, #ownerCultivationHost #sheetMethodLearningNote, #ownerInsightHost [data-multi-slot], #ownerAspectHost [data-multi-slot], #sheetPaths input, #sheetBackground, #sheetBackgroundAspect, #sheetBackgroundTalent, #sheetOriginInsight, #sheetFoundation, #sheetSubpath, #sheetMethod, #sheetMethodRouteChoice, #sheetMethodLearningNote, [data-acquisition-choice], #sheetFeaturePicks select, [data-add-slot]"
     ),
   ];
   controls.forEach(node => managePlanningDisabled(node, frozen));
@@ -2320,7 +2320,7 @@ function populateSheetSelect(select, category, promptText = "Auto — let the Fa
     return;
   }
   select.disabled = false;
-   const safeChoices = sphereTalentLogic.uniqueChoices(choicesOverride || category.choices);
+   const safeChoices = aspectTalentLogic.uniqueChoices(choicesOverride || category.choices);
    const appendChoice = choice => {
      const option = document.createElement("option");
     option.value = choice.choice_id;
@@ -2746,7 +2746,7 @@ function clearMethodAccessInputs() {
 const INSIGHT_GROUP_LABELS = {
   general_cultivation_insights: "General",
   path_insights: "Path",
-  sphere_insights: "Aspect",
+  aspect_insights: "Aspect",
   technique_forging_insights: "Technique-Forging",
   metatechnique_insights: "Metatechnique",
   companion_insights: "Companion",
@@ -2774,16 +2774,16 @@ function insightPathGroup(choice) {
   return hierarchy.length > 1 ? hierarchy[hierarchy.length - 1] : choice?.insight_authority?.insight_group?.leaf_label || "";
 }
 
-function insightSphereFacetIds(choice) {
-  const direct = choice?.insight_facets?.length ? choice.insight_facets : choice?.insight_authority?.owning_canonical_sphere_ids || [];
+function insightAspectFacetIds(choice) {
+  const direct = choice?.insight_facets?.length ? choice.insight_facets : choice?.insight_authority?.owning_canonical_aspect_ids || [];
   const nested = choice?.insight_authority?.insight_group?.facet_ids || [];
-  return Array.from(new Set([...direct, ...nested].map(value => String(value).replace(/^sphere:/, "")).filter(Boolean)));
+  return Array.from(new Set([...direct, ...nested].map(value => String(value).replace(/^aspect:/, "")).filter(Boolean)));
 }
 
 function insightChoiceMatches(choice, filters) {
   if (filters.group && insightGroupId(choice) !== filters.group) return false;
   if (filters.path && insightPathGroup(choice) !== filters.path) return false;
-  if (filters.sphere && !insightSphereFacetIds(choice).includes(filters.sphere)) return false;
+  if (filters.aspect && !insightAspectFacetIds(choice).includes(filters.aspect)) return false;
   if (filters.query && !`${choice.name} ${choice.description || ""}`.toLowerCase().includes(filters.query)) return false;
   return true;
 }
@@ -2796,9 +2796,9 @@ function insightDisabledReason(choice) {
 
 function insightBrowseSubgroup(choice, group) {
   if (group === "path_insights") return insightPathGroup(choice) || "Path group pending source classification";
-  if (group === "sphere_insights") {
-    const sphereMap = new Map((categoryFor("sphere_priorities")?.choices || []).map(row => [row.choice_id, row.name || row.canonical_name]));
-    const names = insightSphereFacetIds(choice).map(id => sphereMap.get(id) || id).filter(Boolean).sort((left, right) => left.localeCompare(right));
+  if (group === "aspect_insights") {
+    const aspectMap = new Map((categoryFor("aspect_priorities")?.choices || []).map(row => [row.choice_id, row.name || row.canonical_name]));
+    const names = insightAspectFacetIds(choice).map(id => aspectMap.get(id) || id).filter(Boolean).sort((left, right) => left.localeCompare(right));
     return names[0] || "Aspect group pending source classification";
   }
   return "";
@@ -2905,13 +2905,13 @@ function renderInsightBrowser(preserveVisible = false) {
   const all = ordinaryInsightChoices();
   const groupFilter = document.getElementById("sheetInsightAuthorityFilter")?.value || "";
   const pathWrap = document.getElementById("sheetInsightHierarchyFilterWrap");
-  const sphereWrap = document.getElementById("sheetInsightSphereFilterWrap");
+  const aspectWrap = document.getElementById("sheetInsightAspectFilterWrap");
   const pathFilter = document.getElementById("sheetInsightHierarchyFilter")?.value || "";
-  const sphereFilter = document.getElementById("sheetInsightSphereFilter")?.value || "";
+  const aspectFilter = document.getElementById("sheetInsightAspectFilter")?.value || "";
   const query = String(document.getElementById("sheetInsightSearch")?.value || "").trim().toLowerCase();
-  const filters = {group: groupFilter, path: groupFilter === "path_insights" ? pathFilter : "", sphere: groupFilter === "sphere_insights" ? sphereFilter : "", query};
+  const filters = {group: groupFilter, path: groupFilter === "path_insights" ? pathFilter : "", aspect: groupFilter === "aspect_insights" ? aspectFilter : "", query};
   if (pathWrap) pathWrap.hidden = groupFilter !== "path_insights";
-  if (sphereWrap) sphereWrap.hidden = groupFilter !== "sphere_insights";
+  if (aspectWrap) aspectWrap.hidden = groupFilter !== "aspect_insights";
   const pathSelect = document.getElementById("sheetInsightHierarchyFilter");
   if (pathSelect) {
     const prior = pathSelect.value;
@@ -2921,16 +2921,16 @@ function renderInsightBrowser(preserveVisible = false) {
     groups.forEach(value => pathSelect.append(new Option(value, value)));
     pathSelect.value = groups.includes(prior) ? prior : "";
   }
-  const sphereSelect = document.getElementById("sheetInsightSphereFilter");
-  if (sphereSelect) {
-    const prior = sphereSelect.value;
-    const sphereMap = new Map((categoryFor("sphere_priorities")?.choices || []).map(choice => [choice.choice_id, choice.name]));
-    clearNode(sphereSelect);
-    sphereSelect.append(new Option("All Aspect facets", ""));
-    const ids = Array.from(new Set(all.filter(choice => insightGroupId(choice) === "sphere_insights").flatMap(insightSphereFacetIds))).sort((left, right) => (sphereMap.get(left) || left).localeCompare(sphereMap.get(right) || right));
-    ids.forEach(id => sphereSelect.append(new Option(sphereMap.get(id) || id, id)));
-    sphereSelect.value = ids.includes(prior) ? prior : "";
-    filters.sphere = groupFilter === "sphere_insights" ? sphereSelect.value : "";
+  const aspectselect = document.getElementById("sheetInsightAspectFilter");
+  if (aspectselect) {
+    const prior = aspectselect.value;
+    const aspectMap = new Map((categoryFor("aspect_priorities")?.choices || []).map(choice => [choice.choice_id, choice.name]));
+    clearNode(aspectselect);
+    aspectselect.append(new Option("All Aspect facets", ""));
+    const ids = Array.from(new Set(all.filter(choice => insightGroupId(choice) === "aspect_insights").flatMap(insightAspectFacetIds))).sort((left, right) => (aspectMap.get(left) || left).localeCompare(aspectMap.get(right) || right));
+    ids.forEach(id => aspectselect.append(new Option(aspectMap.get(id) || id, id)));
+    aspectselect.value = ids.includes(prior) ? prior : "";
+    filters.aspect = groupFilter === "aspect_insights" ? aspectselect.value : "";
   }
    const choices = all.filter(choice => insightChoiceMatches(choice, filters));
    renderInsightCards(choices, all, preserveVisible === true);
@@ -2973,8 +2973,8 @@ function renderInsightAuthorityDetail() {
   }
   const group = insightGroupLabel(choice);
   const path = insightPathGroup(choice);
-  const sphereMap = new Map((categoryFor("sphere_priorities")?.choices || []).map(row => [row.choice_id, row.name]));
-  const facets = insightSphereFacetIds(choice).map(id => sphereMap.get(id) || id);
+  const aspectMap = new Map((categoryFor("aspect_priorities")?.choices || []).map(row => [row.choice_id, row.name]));
+  const facets = insightAspectFacetIds(choice).map(id => aspectMap.get(id) || id);
   const scope = path ? ` Path group: ${path}.` : facets.length ? ` Aspect facet: ${facets.join(", ")}.` : "";
   host.textContent = `Category: ${group}.${scope} Requirements: ${authority.prerequisites || "None"}. ${authority.preference_only ? "This is a planning preference; it does not grant anything by itself." : ""}`;
 }
@@ -3185,29 +3185,29 @@ function exactBackgroundRoutes(backgroundId) {
   return background?.ns1r_exact_route_authority?.route_options || [];
 }
 
-function refreshBackgroundChoiceLinks({backgroundChanged = false, sphereChanged = false} = {}) {
+function refreshBackgroundChoiceLinks({backgroundChanged = false, aspectChanged = false} = {}) {
   const background = document.getElementById("sheetBackground");
-  const sphere = document.getElementById("sheetBackgroundSphere");
+  const aspect = document.getElementById("sheetBackgroundAspect");
   const talent = document.getElementById("sheetBackgroundTalent");
   const origin = document.getElementById("sheetOriginInsight");
-  if (!background || !sphere || !talent || !origin || !characterBuilderOptions) return;
+  if (!background || !aspect || !talent || !origin || !characterBuilderOptions) return;
    const routes = exactBackgroundRoutes(background.value);
-   const sphereIds = new Set(routes.map(route => route.background_sphere_choice_id));
+   const aspectIds = new Set(routes.map(route => route.background_aspect_choice_id));
    const talentIds = new Set(routes.map(route => route.background_talent_choice_id));
     const backgroundChoice = categoryFor("background_choice")?.choices?.find(choice => choice.choice_id === background.value);
     const insightIds = new Set(backgroundChoice?.related_choice_ids || []);
    if (backgroundChanged) {
-     sphere.value = "";
+     aspect.value = "";
      talent.value = "";
      origin.value = "";
    }
-   const sphereChoices = (categoryFor("background_sphere_choice")?.choices || []).filter(choice => !background.value || sphereIds.has(choice.choice_id));
-   populateSheetSelect(sphere, categoryFor("background_sphere_choice"), undefined, sphereChoices);
-   const selectedSphere = sphere.value;
+   const aspectChoices = (categoryFor("background_aspect_choice")?.choices || []).filter(choice => !background.value || aspectIds.has(choice.choice_id));
+   populateSheetSelect(aspect, categoryFor("background_aspect_choice"), undefined, aspectChoices);
+   const selectedAspect = aspect.value;
    const talentChoices = (categoryFor("background_talent_choice")?.choices || []).filter(choice =>
-     talentIds.has(choice.choice_id) && (!selectedSphere || routes.some(route => route.background_sphere_choice_id === selectedSphere && route.background_talent_choice_id === choice.choice_id))
+     talentIds.has(choice.choice_id) && (!selectedAspect || routes.some(route => route.background_aspect_choice_id === selectedAspect && route.background_talent_choice_id === choice.choice_id))
    );
-   if (sphereChanged) talent.value = "";
+   if (aspectChanged) talent.value = "";
    populateSheetSelect(talent, categoryFor("background_talent_choice"), undefined, talentChoices);
    const originChoices = (categoryFor("origin_insight_choice")?.choices || []).filter(choice => !background.value || insightIds.has(choice.choice_id));
    populateSheetSelect(origin, categoryFor("origin_insight_choice"), undefined, originChoices);
@@ -3222,16 +3222,16 @@ function selectedSet(slotId) {
   return sheetSelectedChoices.get(slotId);
 }
 
-function sphereTalentIndex() {
-  return characterBuilderOptions?.sphere_talent_index || {by_sphere: {}, by_talent: {}, unassigned_talent_ids: [], audit: {}};
+function aspectTalentIndex() {
+  return characterBuilderOptions?.aspect_talent_index || {by_aspect: {}, by_talent: {}, unassigned_talent_ids: [], audit: {}};
 }
 
 function choiceFor(slotId, choiceId) {
   return categoryFor(slotId)?.choices?.find(choice => choice.choice_id === choiceId) || null;
 }
 
-function setSphereTalentNotice(message, isError = false) {
-  const host = document.getElementById("sheetSphereTalentNotice");
+function setAspectTalentNotice(message, isError = false) {
+  const host = document.getElementById("sheetAspectTalentNotice");
   if (!host) return;
   host.textContent = message || "";
   host.classList.toggle("error", isError);
@@ -3241,26 +3241,26 @@ function selectedTalentNames(ids) {
   return ids.map(id => choiceFor("advancement_skeleton", id)?.canonical_name || choiceFor("advancement_skeleton", id)?.name || id);
 }
 
-function removeSheetSphere(sphereId) {
+function removeSheetAspect(aspectId) {
   if (!guardPlanningMutation()) return;
-  const result = sphereTalentLogic.removeSphereSelection(
-    Array.from(selectedSet("sphere_priorities")),
+  const result = aspectTalentLogic.removeaspectselection(
+    Array.from(selectedSet("aspect_priorities")),
     Array.from(selectedSet("advancement_skeleton")),
-    sphereId,
-    sphereTalentIndex()
+    aspectId,
+    aspectTalentIndex()
   );
-  sheetSelectedChoices.set("sphere_priorities", new Set(result.sphere_ids));
+  sheetSelectedChoices.set("aspect_priorities", new Set(result.aspect_ids));
   sheetSelectedChoices.set("advancement_skeleton", new Set(result.talent_ids));
-  if (activeSheetSphereId === sphereId || !result.sphere_ids.includes(activeSheetSphereId)) {
-    activeSheetSphereId = result.sphere_ids[0] || null;
+  if (activeSheetAspectId === aspectId || !result.aspect_ids.includes(activeSheetAspectId)) {
+    activeSheetAspectId = result.aspect_ids[0] || null;
   }
   if (result.removed_talent_ids.length) {
-    setSphereTalentNotice(`Removed ${selectedTalentNames(result.removed_talent_ids).join(", ")} because no remaining selected Aspect supports ${result.removed_talent_ids.length === 1 ? "it" : "them"}.`);
+    setAspectTalentNotice(`Removed ${selectedTalentNames(result.removed_talent_ids).join(", ")} because no remaining selected Aspect supports ${result.removed_talent_ids.length === 1 ? "it" : "them"}.`);
   } else {
-    const sphere = choiceFor("sphere_priorities", sphereId);
-    setSphereTalentNotice(`${sphere?.canonical_name || sphere?.name || "Aspect"} removed. No selected Talent became orphaned.`);
+    const aspect = choiceFor("aspect_priorities", aspectId);
+    setAspectTalentNotice(`${aspect?.canonical_name || aspect?.name || "Aspect"} removed. No selected Talent became orphaned.`);
   }
-  renderSphereTalentWorkspace();
+  renderAspectTalentWorkspace();
 }
 
 function toggleSheetTalent(talentId) {
@@ -3269,17 +3269,17 @@ function toggleSheetTalent(talentId) {
   const category = categoryFor("advancement_skeleton");
   if (values.has(talentId)) {
     values.delete(talentId);
-    setSphereTalentNotice("");
+    setAspectTalentNotice("");
   } else {
     const maximum = categoryMaximum(category);
     if (maximum !== null && values.size >= maximum) {
-      setSphereTalentNotice(`This section can lock up to ${maximum} choices. Remove one or leave the rest on Auto.`, true);
+      setAspectTalentNotice(`This section can lock up to ${maximum} choices. Remove one or leave the rest on Auto.`, true);
       return;
     }
     values.add(talentId);
-    setSphereTalentNotice("");
+    setAspectTalentNotice("");
   }
-  renderSphereTalentWorkspace();
+  renderAspectTalentWorkspace();
   evaluateGuidedReadiness();
 }
 
@@ -3316,7 +3316,7 @@ function recordCard(display) {
   return node;
 }
 
-function appendTalentToggle(host, talent, selected, sphereContext = null) {
+function appendTalentToggle(host, talent, selected, aspectContext = null) {
   const row = document.createElement("article");
   const availability = canonicalTalentAvailability(talent);
   row.className = `talent-option${selected ? " selected" : ""}${availability.selectable ? "" : " locked"}`;
@@ -3327,7 +3327,7 @@ function appendTalentToggle(host, talent, selected, sphereContext = null) {
   const detail = recordCard(talent.player_card);
   const meta = document.createElement("dl"); meta.className = "talent-authority-meta";
   const metaRows = [
-    ["Owning Aspect", talent.owning_canonical_sphere_name || talent.owning_canonical_sphere_id || "Unresolved"],
+    ["Owning Aspect", talent.owning_canonical_aspect_name || talent.owning_canonical_aspect_id || "Unresolved"],
     ["Earliest known CL", Number.isInteger(talent.minimum_cl) ? `CL ${talent.minimum_cl}` : "No exact minimum recorded"],
     ["Prerequisite", talent.raw_prerequisite_prose || talent.unresolved_reason || (talent.typed_constraints || []).map(row => row.kind).join(", ") || "No additional exact prerequisite recorded"],
     ["Creator state", talent.creator_ready ? "Creator-ready for exact acquisition validation" : (talent.creator_selectability_can_be_evaluated_safely ? "Acquisition requires Stage 2 validation" : "Unresolved for acquisition")],
@@ -3350,7 +3350,7 @@ function appendTalentToggle(host, talent, selected, sphereContext = null) {
   priorityButton.textContent = selected ? "Remove Priority" : "Prioritize Talent";
    priorityButton.disabled = !availability.selectable || !planningIsEditable();
   priorityButton.setAttribute("aria-pressed", selected ? "true" : "false");
-  priorityButton.setAttribute("aria-label", `${selected ? "Remove priority" : "Prioritize"} ${talent.canonical_name || talent.name}${sphereContext ? ` for ${sphereContext}` : ""}`);
+  priorityButton.setAttribute("aria-label", `${selected ? "Remove priority" : "Prioritize"} ${talent.canonical_name || talent.name}${aspectContext ? ` for ${aspectContext}` : ""}`);
   priorityButton.title = availability.reason;
    priorityButton.title = planningIsEditable() ? availability.reason : PLANNING_FREEZE_MESSAGE;
    priorityButton.onclick = () => toggleSheetTalent(talent.choice_id);
@@ -3358,68 +3358,68 @@ function appendTalentToggle(host, talent, selected, sphereContext = null) {
    row.append(text, controls); host.appendChild(row);
 }
 
-function sphereBaseAbilities(sphere) {
-  return Array.isArray(sphere?.resolved_automatic_base_abilities)
-    ? sphere.resolved_automatic_base_abilities
-    : Array.isArray(sphere?.automatic_base_abilities) ? sphere.automatic_base_abilities : [];
+function aspectBaseAbilities(aspect) {
+  return Array.isArray(aspect?.resolved_automatic_base_abilities)
+    ? aspect.resolved_automatic_base_abilities
+    : Array.isArray(aspect?.automatic_base_abilities) ? aspect.automatic_base_abilities : [];
 }
 
-function sphereProjectionWarning(sphere, baseAbilities) {
-  const explicit = sphere?.projection_warning || sphere?.projection_error || sphere?.owner_projection_warning;
+function aspectProjectionWarning(aspect, baseAbilities) {
+  const explicit = aspect?.projection_warning || aspect?.projection_error || aspect?.owner_projection_warning;
   if (typeof explicit === "string" && explicit.trim()) return explicit.trim();
   if (!baseAbilities.length) return "Base-ability projection is not available in the installed source for this Aspect.";
   return "";
 }
 
-function acquiredSphereIds() {
-  const rows = guidedRun?.owner_view?.scratch_candidate?.sheet?.spheres || [];
-  return new Set(rows.map(row => row?.canonical_sphere_id).filter(Boolean));
+function acquiredAspectIds() {
+  const rows = guidedRun?.owner_view?.scratch_candidate?.sheet?.aspects || [];
+  return new Set(rows.map(row => row?.canonical_aspect_id).filter(Boolean));
 }
 
-function appendSphereBrowseCard(host, sphere, selected, acquiredIds, index) {
+function appendAspectBrowseCard(host, aspect, selected, acquiredIds, index) {
   const card = document.createElement("article");
-  card.className = `sphere-browse-card${selected ? " selected" : ""}`;
-  card.dataset.sphereId = sphere.choice_id;
-  const heading = document.createElement("div"); heading.className = "sphere-browse-heading";
-  const title = document.createElement("h6"); title.textContent = sphere.canonical_name || sphere.name;
-  const state = document.createElement("span"); state.className = "sphere-state-badge";
-  const displayName = sphere.canonical_name || sphere.name;
-  const acquired = acquiredIds.has(sphere.choice_id);
+  card.className = `aspect-browse-card${selected ? " selected" : ""}`;
+  card.dataset.aspectId = aspect.choice_id;
+  const heading = document.createElement("div"); heading.className = "aspect-browse-heading";
+  const title = document.createElement("h6"); title.textContent = aspect.canonical_name || aspect.name;
+  const state = document.createElement("span"); state.className = "aspect-state-badge";
+  const displayName = aspect.canonical_name || aspect.name;
+  const acquired = acquiredIds.has(aspect.choice_id);
   state.textContent = acquired ? "Acquired" : selected ? "Priority" : "Available";
   heading.append(title, state);
-  const baseAbilities = sphereBaseAbilities(sphere);
+  const baseAbilities = aspectBaseAbilities(aspect);
   const first = baseAbilities[0];
   const abilityName = first?.display_name || first?.name || "Automatic base ability";
 
-  const explanation = document.createElement("details"); explanation.className = "sphere-browse-explanation";
+  const explanation = document.createElement("details"); explanation.className = "aspect-browse-explanation";
   const explanationSummary = document.createElement("summary"); explanationSummary.textContent = "View explanation";
-  const explanationPanel = document.createElement("div"); explanationPanel.className = "sphere-browse-explanation-panel";
-  const abilityHeading = document.createElement("h6"); abilityHeading.className = "sphere-browse-ability-name"; abilityHeading.textContent = abilityName;
-  const rules = recordCard(first?.player_card); rules.className = "sphere-browse-explanation-text";
+  const explanationPanel = document.createElement("div"); explanationPanel.className = "aspect-browse-explanation-panel";
+  const abilityHeading = document.createElement("h6"); abilityHeading.className = "aspect-browse-ability-name"; abilityHeading.textContent = abilityName;
+  const rules = recordCard(first?.player_card); rules.className = "aspect-browse-explanation-text";
   explanationPanel.append(abilityHeading, rules);
   explanation.append(explanationSummary, explanationPanel);
-  const talentCount = sphereTalentLogic.talentIdsForSphere(index, sphere.choice_id).length;
+  const talentCount = aspectTalentLogic.talentIdsForAspect(index, aspect.choice_id).length;
   const meta = document.createElement("small");
   meta.textContent = `${talentCount} child Talent${talentCount === 1 ? "" : "s"} · ${acquired ? "acquired result" : selected ? "planning preference only" : "not selected"}`;
-  const warning = sphereProjectionWarning(sphere, baseAbilities);
+  const warning = aspectProjectionWarning(aspect, baseAbilities);
   let warningNode = null;
   if (warning) {
     warningNode = document.createElement("small"); warningNode.className = "projection-warning"; warningNode.textContent = warning;
   }
-  const action = document.createElement("button"); action.type = "button"; action.className = "sphere-priority-toggle";
+  const action = document.createElement("button"); action.type = "button"; action.className = "aspect-priority-toggle";
   action.dataset.planningMutator = "true";
-  const unavailable = sphere.planning_priority_available === false;
+  const unavailable = aspect.planning_priority_available === false;
   action.disabled = acquired || unavailable || !planningIsEditable();
   action.textContent = acquired ? "Acquired" : selected ? "Remove priority" : "Prioritize Aspect";
   action.title = !planningIsEditable()
     ? PLANNING_FREEZE_MESSAGE
-    : unavailable ? (sphere.unavailable_reason || "This Aspect is not available as a planning priority.")
+    : unavailable ? (aspect.unavailable_reason || "This Aspect is not available as a planning priority.")
       : acquired ? "This Aspect is already present in the validated candidate; planning does not grant it again."
         : "Record this Aspect as a planning priority. It does not acquire the Aspect by itself.";
   action.setAttribute("aria-label", `${action.textContent} ${displayName}`);
   action.onclick = () => {
     if (!guardPlanningMutation()) return;
-    if (selected) removeSheetSphere(sphere.choice_id); else addSheetChoice("sphere_priorities", sphere.choice_id);
+    if (selected) removeSheetAspect(aspect.choice_id); else addSheetChoice("aspect_priorities", aspect.choice_id);
   };
   card.append(heading, meta, action);
   if (warningNode) card.appendChild(warningNode);
@@ -3427,91 +3427,91 @@ function appendSphereBrowseCard(host, sphere, selected, acquiredIds, index) {
   host.appendChild(card);
 }
 
-function renderSphereCatalog(sphereCategory, index, sphereIds) {
-  const host = document.getElementById("sheetSphereCatalog");
-  const countHost = document.getElementById("sheetSphereBrowserCount");
-  if (!host || !sphereCategory) return;
+function renderAspectCatalog(aspectCategory, index, aspectIds) {
+  const host = document.getElementById("sheetAspectCatalog");
+  const countHost = document.getElementById("sheetAspectBrowserCount");
+  if (!host || !aspectCategory) return;
   clearNode(host);
-  const allInstalled = sphereTalentLogic.uniqueChoices(sphereCategory.choices || []).sort((left, right) => (left.canonical_name || left.name || "").localeCompare(right.canonical_name || right.name || ""));
-  const sphereQuery = String(document.getElementById("sheetSphereSearch")?.value || "").trim().toLowerCase();
-  const all = allInstalled.filter(choice => !sphereQuery || `${choice.canonical_name || choice.name || ""} ${choice.short_description || choice.description || ""}`.toLowerCase().includes(sphereQuery));
-  const limit = Number(host.dataset.browserLimit || SPHERE_BROWSER_PAGE_SIZE);
-  const selectedSetValue = new Set(sphereIds);
+  const allInstalled = aspectTalentLogic.uniqueChoices(aspectCategory.choices || []).sort((left, right) => (left.canonical_name || left.name || "").localeCompare(right.canonical_name || right.name || ""));
+  const aspectQuery = String(document.getElementById("sheetaspectsearch")?.value || "").trim().toLowerCase();
+  const all = allInstalled.filter(choice => !aspectQuery || `${choice.canonical_name || choice.name || ""} ${choice.short_description || choice.description || ""}`.toLowerCase().includes(aspectQuery));
+  const limit = Number(host.dataset.browserLimit || ASPECT_BROWSER_PAGE_SIZE);
+  const selectedSetValue = new Set(aspectIds);
   const selectedRows = all.filter(choice => selectedSetValue.has(choice.choice_id));
   const rows = all.slice(0, limit);
   for (const selected of selectedRows) if (!rows.some(row => row.choice_id === selected.choice_id)) rows.push(selected);
-  const acquiredIds = acquiredSphereIds();
-  rows.forEach(sphere => appendSphereBrowseCard(host, sphere, selectedSetValue.has(sphere.choice_id), acquiredIds, index));
+  const acquiredIds = acquiredAspectIds();
+  rows.forEach(aspect => appendAspectBrowseCard(host, aspect, selectedSetValue.has(aspect.choice_id), acquiredIds, index));
   if (limit < all.length) {
     const more = document.createElement("button"); more.type = "button"; more.className = "catalog-more-button";
-    more.textContent = `Show ${Math.min(SPHERE_BROWSER_PAGE_SIZE, all.length - limit)} more Aspects`;
-    more.onclick = () => { host.dataset.browserLimit = String(limit + SPHERE_BROWSER_PAGE_SIZE); renderSphereCatalog(sphereCategory, index, sphereIds); renderPlanningFreeze(); };
+    more.textContent = `Show ${Math.min(ASPECT_BROWSER_PAGE_SIZE, all.length - limit)} more Aspects`;
+    more.onclick = () => { host.dataset.browserLimit = String(limit + ASPECT_BROWSER_PAGE_SIZE); renderAspectCatalog(aspectCategory, index, aspectIds); renderPlanningFreeze(); };
     host.appendChild(more);
   }
-  if (countHost) countHost.textContent = `${allInstalled.length} installed · ${sphereIds.length} planning priorit${sphereIds.length === 1 ? "y" : "ies"} · ${rows.length} shown${sphereQuery ? ` of ${all.length} matching` : ""}`;
+  if (countHost) countHost.textContent = `${allInstalled.length} installed · ${aspectIds.length} planning priorit${aspectIds.length === 1 ? "y" : "ies"} · ${rows.length} shown${aspectQuery ? ` of ${all.length} matching` : ""}`;
 }
 
-function renderSphereTalentWorkspace() {
-  if (!characterBuilderOptions || !sphereTalentLogic) return;
-  const sphereCategory = categoryFor("sphere_priorities");
+function renderAspectTalentWorkspace() {
+  if (!characterBuilderOptions || !aspectTalentLogic) return;
+  const aspectCategory = categoryFor("aspect_priorities");
   const talentCategory = categoryFor("advancement_skeleton");
-  const index = sphereTalentIndex();
-  const sphereIds = Array.from(selectedSet("sphere_priorities"));
+  const index = aspectTalentIndex();
+  const aspectIds = Array.from(selectedSet("aspect_priorities"));
   const talentIds = Array.from(selectedSet("advancement_skeleton"));
    const selectedTalentSet = new Set(talentIds);
-   if (!activeSheetSphereId || !sphereIds.includes(activeSheetSphereId)) activeSheetSphereId = sphereIds[0] || null;
+   if (!activeSheetAspectId || !aspectIds.includes(activeSheetAspectId)) activeSheetAspectId = aspectIds[0] || null;
 
-   renderSphereCatalog(sphereCategory, index, sphereIds);
+   renderAspectCatalog(aspectCategory, index, aspectIds);
 
-  const sphereAdd = document.getElementById("sheetSphereAdd");
-  if (sphereAdd && sphereCategory) {
-    const unselected = sphereTalentLogic.uniqueChoices(sphereCategory.choices).filter(choice => !sphereIds.includes(choice.choice_id));
-    populateSheetSelect(sphereAdd, sphereCategory, "Choose an Aspect priority", unselected);
+  const aspectAdd = document.getElementById("sheetAspectAdd");
+  if (aspectAdd && aspectCategory) {
+    const unselected = aspectTalentLogic.uniqueChoices(aspectCategory.choices).filter(choice => !aspectIds.includes(choice.choice_id));
+    populateSheetSelect(aspectAdd, aspectCategory, "Choose an Aspect priority", unselected);
     const available = unselected.filter(choice => choice.planning_priority_available !== false);
-     sphereAdd.disabled = !planningIsEditable() || (categoryMaximum(sphereCategory) !== null && sphereIds.length >= categoryMaximum(sphereCategory)) || !available.length;
+     aspectAdd.disabled = !planningIsEditable() || (categoryMaximum(aspectCategory) !== null && aspectIds.length >= categoryMaximum(aspectCategory)) || !available.length;
   }
 
-  const sphereHost = document.getElementById("sheetSphereList");
-  if (sphereHost) {
-    clearNode(sphereHost);
-    if (!sphereIds.length) {
+  const aspectHost = document.getElementById("sheetAspectList");
+  if (aspectHost) {
+    clearNode(aspectHost);
+    if (!aspectIds.length) {
       const empty = document.createElement("p");
-      empty.className = "sphere-empty-state";
+      empty.className = "aspect-empty-state";
       empty.textContent = "No Aspect priority selected. Unavailable zero-talent Aspects remain visible in the list with an exact reason but cannot be added.";
-      sphereHost.appendChild(empty);
+      aspectHost.appendChild(empty);
     }
-    const acquiredIds = acquiredSphereIds();
-    for (const sphereId of sphereIds) {
-      const sphere = choiceFor("sphere_priorities", sphereId);
-      if (!sphere) continue;
+    const acquiredIds = acquiredAspectIds();
+    for (const aspectId of aspectIds) {
+      const aspect = choiceFor("aspect_priorities", aspectId);
+      if (!aspect) continue;
       const card = document.createElement("article");
-      card.className = `sphere-card${sphereId === activeSheetSphereId ? " active" : ""}`;
+      card.className = `aspect-card${aspectId === activeSheetAspectId ? " active" : ""}`;
       const activate = document.createElement("button");
       activate.type = "button";
-      activate.className = "sphere-activate";
-      activate.setAttribute("aria-pressed", sphereId === activeSheetSphereId ? "true" : "false");
-      activate.onclick = () => { activeSheetSphereId = sphereId; renderSphereTalentWorkspace(); };
+      activate.className = "aspect-activate";
+      activate.setAttribute("aria-pressed", aspectId === activeSheetAspectId ? "true" : "false");
+      activate.onclick = () => { activeSheetAspectId = aspectId; renderAspectTalentWorkspace(); };
       const name = document.createElement("strong");
-      name.textContent = sphere.canonical_name || sphere.name;
+      name.textContent = aspect.canonical_name || aspect.name;
       const count = document.createElement("small");
-      const sphereTalentIds = sphereTalentLogic.talentIdsForSphere(index, sphereId);
-      const coverage = index.per_sphere_coverage?.[sphereId] || {};
-      count.textContent = coverage.honest_label || `${sphereTalentIds.length} source-authorized Talent${sphereTalentIds.length === 1 ? "" : "s"}`;
+      const aspectTalentIds = aspectTalentLogic.talentIdsForAspect(index, aspectId);
+      const coverage = index.per_aspect_coverage?.[aspectId] || {};
+      count.textContent = coverage.honest_label || `${aspectTalentIds.length} source-authorized Talent${aspectTalentIds.length === 1 ? "" : "s"}`;
       activate.append(name, count);
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "sphere-remove";
+      remove.className = "aspect-remove";
       remove.dataset.planningMutator = "true";
       remove.textContent = "Remove";
-      remove.setAttribute("aria-label", `Remove ${sphere.canonical_name || sphere.name}`);
+      remove.setAttribute("aria-label", `Remove ${aspect.canonical_name || aspect.name}`);
       remove.title = planningIsEditable() ? "Remove this planning priority." : PLANNING_FREEZE_MESSAGE;
-      remove.onclick = () => removeSheetSphere(sphereId);
-      const selectedForSphere = talentIds.filter(talentId => sphereTalentLogic.talentSphereIds(index, talentId).includes(sphereId));
+      remove.onclick = () => removeSheetAspect(aspectId);
+      const selectedForAspect = talentIds.filter(talentId => aspectTalentLogic.talentAspectIds(index, talentId).includes(aspectId));
       const associated = document.createElement("div");
-      associated.className = "sphere-card-talents";
-      const baseAbilities = sphere.resolved_automatic_base_abilities || sphere.automatic_base_abilities || [];
-      const acquired = acquiredIds.has(sphereId);
-      associated.textContent = `${acquired ? "Acquired result" : "Planning priority only"} — ${acquired ? "this card reflects a validated Aspect;" : "it does not acquire an Aspect or consume a grant;"} child Talent priorities: ${selectedForSphere.length ? selectedTalentNames(selectedForSphere).join(", ") : "none"}. Automatic base abilities cost no slot; free and ordinary Talent acquisition remains Factory-derived.`;
+      associated.className = "aspect-card-talents";
+      const baseAbilities = aspect.resolved_automatic_base_abilities || aspect.automatic_base_abilities || [];
+      const acquired = acquiredIds.has(aspectId);
+      associated.textContent = `${acquired ? "Acquired result" : "Planning priority only"} — ${acquired ? "this card reflects a validated Aspect;" : "it does not acquire an Aspect or consume a grant;"} child Talent priorities: ${selectedForAspect.length ? selectedTalentNames(selectedForAspect).join(", ") : "none"}. Automatic base abilities cost no slot; free and ordinary Talent acquisition remains Factory-derived.`;
       const grants = document.createElement("ul"); grants.className = "automatic-base-abilities";
       for (const ability of baseAbilities) {
         const item = document.createElement("li");
@@ -3548,7 +3548,7 @@ function renderSphereTalentWorkspace() {
         item.appendChild(details);
         grants.appendChild(item);
       }
-       const projectionWarning = sphereProjectionWarning(sphere, baseAbilities);
+       const projectionWarning = aspectProjectionWarning(aspect, baseAbilities);
        if (!baseAbilities.length) {
          const item = document.createElement("li"); item.className = "base-ability-none";
          item.textContent = "No player-facing automatic base-ability text is available for this Aspect yet.";
@@ -3558,7 +3558,7 @@ function renderSphereTalentWorkspace() {
        if (warningNode) { warningNode.className = "projection-warning"; warningNode.textContent = projectionWarning; }
       card.append(activate, remove, grants, associated);
       if (warningNode) card.appendChild(warningNode);
-      sphereHost.appendChild(card);
+      aspectHost.appendChild(card);
     }
   }
 
@@ -3567,22 +3567,22 @@ function renderSphereTalentWorkspace() {
   const search = document.getElementById("sheetTalentSearch");
   const optionsHost = document.getElementById("sheetTalentOptions");
   if (optionsHost) clearNode(optionsHost);
-  const activeSphere = activeSheetSphereId ? choiceFor("sphere_priorities", activeSheetSphereId) : null;
-  if (!activeSphere) {
+  const activeAspect = activeSheetAspectId ? choiceFor("aspect_priorities", activeSheetAspectId) : null;
+  if (!activeAspect) {
     if (panelTitle) panelTitle.textContent = "Talents";
     if (message) message.textContent = "Select an Aspect first.";
     if (search) { search.disabled = true; search.value = ""; }
   } else {
-    const activeName = activeSphere.canonical_name || activeSphere.name;
+    const activeName = activeAspect.canonical_name || activeAspect.name;
     if (panelTitle) panelTitle.textContent = `Talents for ${activeName}`;
-    const coverage = index.per_sphere_coverage?.[activeSheetSphereId] || {};
+    const coverage = index.per_aspect_coverage?.[activeSheetAspectId] || {};
     if (message) message.textContent = coverage.selectable_talent_count === 0
       ? (coverage.unavailable_reason || "Not currently creator-ready — no canonical selectable talent authority")
       : "Canonical published Talents are shown as planning priorities. Current CL does not disable a priority; acquisition remains fail-closed in Stage 2.";
     if (search) search.disabled = false;
     const query = String(search?.value || "").trim().toLowerCase();
     const talentMap = new Map((talentCategory?.choices || []).map(choice => [choice.choice_id, choice]));
-    const allRows = sphereTalentLogic.talentIdsForSphere(index, activeSheetSphereId)
+    const allRows = aspectTalentLogic.talentIdsForAspect(index, activeSheetAspectId)
       .map(id => talentMap.get(id))
       .filter(Boolean)
       .filter(talent => !query || `${talent.canonical_name || talent.name} ${talent.description || ""}`.toLowerCase().includes(query));
@@ -3600,14 +3600,14 @@ function renderSphereTalentWorkspace() {
       more.textContent = `Show ${Math.min(TALENT_BROWSER_PAGE_SIZE, allRows.length - limit)} more Talents${query ? " matching this search" : ""}`;
       more.onclick = () => {
         optionsHost.dataset.browserLimit = String(limit + TALENT_BROWSER_PAGE_SIZE);
-        renderSphereTalentWorkspace();
+        renderAspectTalentWorkspace();
       };
       optionsHost.appendChild(more);
     }
     if (optionsHost && !rows.length) {
       const empty = document.createElement("p");
       empty.className = "talent-empty-state";
-      const coverage = index.per_sphere_coverage?.[activeSheetSphereId] || {};
+      const coverage = index.per_aspect_coverage?.[activeSheetAspectId] || {};
       empty.textContent = query
         ? "No source-authorized Talent matches this search."
         : (coverage.selectable_talent_count === 0
@@ -3661,14 +3661,14 @@ function renderSphereTalentWorkspace() {
   const audit = index.audit || {};
   const talentHelp = document.getElementById("sheetTalentHelp");
   if (talentHelp) talentHelp.textContent = `${audit.talent_count || 0} canonical Talents are accounted for exactly once. Priorities consume no grant or slot; restricted content remains unavailable.`;
-  const sphereHelp = document.getElementById("sheetSphereHelp");
-  if (sphereHelp) {
-    const unavailable = (sphereCategory?.choices || []).filter(choice => choice.planning_priority_available === false).length;
-     const maximum = categoryMaximum(sphereCategory);
-     sphereHelp.textContent = `${audit.sphere_count || sphereCategory?.choices?.length || 0} canonical Aspects; ${unavailable} are not creator-ready because they have no legal free-talent authority. ${maximum === null ? "There is no fixed priority cap." : `The installed authority allows up to ${maximum} priorities.`}`;
+  const aspectHelp = document.getElementById("sheetAspectHelp");
+  if (aspectHelp) {
+    const unavailable = (aspectCategory?.choices || []).filter(choice => choice.planning_priority_available === false).length;
+     const maximum = categoryMaximum(aspectCategory);
+     aspectHelp.textContent = `${audit.aspect_count || aspectCategory?.choices?.length || 0} canonical Aspects; ${unavailable} are not creator-ready because they have no legal free-talent authority. ${maximum === null ? "There is no fixed priority cap." : `The installed authority allows up to ${maximum} priorities.`}`;
   }
 
-  const unassignedIds = sphereTalentLogic.uniqueIds(index.unassigned_talent_ids || []);
+  const unassignedIds = aspectTalentLogic.uniqueIds(index.unassigned_talent_ids || []);
   const details = document.getElementById("sheetUnassignedTalentDetails");
   const unassignedCount = document.getElementById("sheetUnassignedTalentCount");
   const unassignedHost = document.getElementById("sheetUnassignedTalentOptions");
@@ -3695,7 +3695,7 @@ function renderSphereTalentWorkspace() {
       more.textContent = `Show ${Math.min(TALENT_BROWSER_PAGE_SIZE, matching.length - limit)} more Talents${query ? " matching this search" : ""}`;
       more.onclick = () => {
         unassignedHost.dataset.browserLimit = String(limit + TALENT_BROWSER_PAGE_SIZE);
-        renderSphereTalentWorkspace();
+        renderAspectTalentWorkspace();
       };
       unassignedHost.appendChild(more);
     }
@@ -3706,8 +3706,8 @@ function renderSphereTalentWorkspace() {
 
 function renderChoiceChips(slotId) {
   if (slotId === "insight_priorities") renderInsightBrowser(true);
-  if (slotId === "sphere_priorities" || slotId === "advancement_skeleton") {
-    renderSphereTalentWorkspace();
+  if (slotId === "aspect_priorities" || slotId === "advancement_skeleton") {
+    renderAspectTalentWorkspace();
     return;
   }
   const host = chipHostFor(slotId);
@@ -3753,13 +3753,13 @@ function addSheetChoice(slotId, requestedChoiceId = null) {
     return;
   }
    const choice = choiceFor(slotId, choiceId);
-  if (slotId === "sphere_priorities" && choice?.planning_priority_available === false) {
+  if (slotId === "aspect_priorities" && choice?.planning_priority_available === false) {
     setGuidedStatus(`${choice.name} cannot be prioritized: ${choice.unavailable_reason || "not creator-ready"}`, true);
     select.focus();
     return;
   }
    values.add(choiceId);
-   if (slotId === "sphere_priorities") activeSheetSphereId = choiceId;
+   if (slotId === "aspect_priorities") activeSheetAspectId = choiceId;
    if (select) select.value = "";
   renderChoiceChips(slotId);
   setGuidedStatus("");
@@ -3844,7 +3844,7 @@ function collectSheetSelections() {
   }
   if (selectedSet("path_choice").size) result.path_choice = selectedPathIds();
   for (const [slotId, values] of sheetSelectedChoices.entries()) {
-    if (["sphere_priorities", "advancement_skeleton"].includes(slotId)) continue;
+    if (["aspect_priorities", "advancement_skeleton"].includes(slotId)) continue;
     if (values.size) result[slotId] = Array.from(values);
   }
   return result;
@@ -3852,7 +3852,7 @@ function collectSheetSelections() {
 
 function resetCharacterSheet() {
   sheetSelectedChoices.clear();
-  activeSheetSphereId = null;
+  activeSheetAspectId = null;
   for (const select of document.querySelectorAll("[data-sheet-slot], [data-multi-slot], [data-ability], [data-acquisition-choice]")) select.value = "";
   for (const host of document.querySelectorAll("[data-chip-host]")) clearNode(host);
   const talentSearch = document.getElementById("sheetTalentSearch");
@@ -3863,19 +3863,19 @@ function resetCharacterSheet() {
   if (learningNote) learningNote.value = "";
   const insightFilter = document.getElementById("sheetInsightAuthorityFilter");
   const insightHierarchyFilter = document.getElementById("sheetInsightHierarchyFilter");
-  const insightSphereFilter = document.getElementById("sheetInsightSphereFilter");
+  const insightAspectFilter = document.getElementById("sheetInsightAspectFilter");
   const insightSearch = document.getElementById("sheetInsightSearch");
   setMethodPlanningMode("AUTO");
   if (insightFilter) insightFilter.value = "";
   if (insightHierarchyFilter) insightHierarchyFilter.value = "";
-  if (insightSphereFilter) insightSphereFilter.value = "";
+  if (insightAspectFilter) insightAspectFilter.value = "";
   if (insightSearch) insightSearch.value = "";
   renderInsightBrowser();
   renderInsightAuthorityDetail();
-  setSphereTalentNotice("");
+  setAspectTalentNotice("");
   if (characterBuilderOptions) {
     renderPathChoices();
-    renderSphereTalentWorkspace();
+    renderAspectTalentWorkspace();
   }
   updatePointBuySummary();
   setCreationMode("quick");
@@ -3902,7 +3902,7 @@ function restoreCharacterSheet(locks) {
     const score = fixedScores[select.dataset.ability];
     select.value = Number.isInteger(score) ? String(score) : "";
   }
-  const locked = sphereTalentLogic.normalizeLockedSelections(locks["character_sheet.locked_choices"] || {});
+  const locked = aspectTalentLogic.normalizeLockedSelections(locks["character_sheet.locked_choices"] || {});
   const planning = locks["character_sheet.planning_preferences"] || {};
   setMethodPlanningMode(locks["character_sheet.method_planning_mode"] || (locked.method_choice?.length ? "EXACT" : planning.method_preference_id ? "PREFERENCE" : "AUTO"));
   for (const select of document.querySelectorAll("[data-sheet-slot]")) {
@@ -3925,17 +3925,17 @@ function restoreCharacterSheet(locks) {
   for (const select of document.querySelectorAll("[data-acquisition-choice]")) {
     select.value = locks["character.choices.acquisition"]?.[select.dataset.acquisitionChoice] || "";
   }
-  sheetSelectedChoices.set("sphere_priorities", new Set(planning.sphere_priority_ids || locked.sphere_priorities || []));
+  sheetSelectedChoices.set("aspect_priorities", new Set(planning.aspect_priority_ids || locked.aspect_priorities || []));
   sheetSelectedChoices.set("advancement_skeleton", new Set(planning.talent_priority_ids || locked.advancement_skeleton || []));
   for (const slotId of ["insight_priorities", "item_priorities"]) {
     sheetSelectedChoices.set(slotId, new Set(locked[slotId] || []));
   }
-  activeSheetSphereId = Array.from(selectedSet("sphere_priorities"))[0] || null;
-  renderSphereTalentWorkspace();
+  activeSheetAspectId = Array.from(selectedSet("aspect_priorities"))[0] || null;
+  renderAspectTalentWorkspace();
   renderChoiceChips("insight_priorities");
   renderChoiceChips("item_priorities");
   for (const [id, slot] of [
-    ["sheetBackgroundSphere", "background_sphere_choice"],
+    ["sheetBackgroundAspect", "background_aspect_choice"],
     ["sheetBackgroundTalent", "background_talent_choice"],
     ["sheetOriginInsight", "origin_insight_choice"],
   ]) {
@@ -3983,7 +3983,7 @@ async function loadCharacterBuilderOptions() {
      document.getElementById("sheetMethodRouteChoice").onchange = () => { if (!guardPlanningMutation()) return; updateMethodLearningNoteRequirement(); evaluateGuidedReadiness(); };
      document.getElementById("sheetMethodLearningNote").oninput = () => { if (planningIsEditable()) evaluateGuidedReadiness(); else guardPlanningMutation(); };
     document.getElementById("guidedLevel").addEventListener("change", () => {
-      renderSphereTalentWorkspace();
+      renderAspectTalentWorkspace();
       syncFoundationAvailability();
       evaluateGuidedReadiness();
     });
@@ -3991,12 +3991,12 @@ async function loadCharacterBuilderOptions() {
      void refreshMethodPathChoices();
     refreshBackgroundChoiceLinks();
      document.getElementById("sheetBackground").onchange = () => { if (!guardPlanningMutation()) return; refreshBackgroundChoiceLinks({backgroundChanged: true}); evaluateGuidedReadiness(); };
-     document.getElementById("sheetBackgroundSphere").onchange = () => { if (!guardPlanningMutation()) return; refreshBackgroundChoiceLinks({sphereChanged: true}); evaluateGuidedReadiness(); };
+     document.getElementById("sheetBackgroundAspect").onchange = () => { if (!guardPlanningMutation()) return; refreshBackgroundChoiceLinks({aspectChanged: true}); evaluateGuidedReadiness(); };
      document.getElementById("sheetBackgroundTalent").onchange = () => { if (planningIsEditable()) evaluateGuidedReadiness(); else guardPlanningMutation(); };
      document.getElementById("sheetOriginInsight").onchange = () => { if (planningIsEditable()) evaluateGuidedReadiness(); else guardPlanningMutation(); };
      document.getElementById("sheetFoundation").onchange = () => { if (planningIsEditable()) evaluateGuidedReadiness(); else guardPlanningMutation(); };
     const helpIds = {
-      sphere_priorities: "sheetSphereHelp",
+      aspect_priorities: "sheetAspectHelp",
       advancement_skeleton: "sheetTalentHelp",
       insight_priorities: "sheetInsightHelp",
       item_priorities: "sheetItemHelp"
@@ -4020,27 +4020,27 @@ async function loadCharacterBuilderOptions() {
     if (insightHelp) insightHelp.textContent = `${insightChoices.length} ordinary Insights are available. Background-Origin Insights remain separate and are not mixed into this browser. Filter Path groups or Aspect facets when useful.`;
     insightFilter.onchange = renderInsightBrowser;
     document.getElementById("sheetInsightHierarchyFilter").onchange = renderInsightBrowser;
-    document.getElementById("sheetInsightSphereFilter").onchange = renderInsightBrowser;
+    document.getElementById("sheetInsightAspectFilter").onchange = renderInsightBrowser;
     document.getElementById("sheetInsightSearch").oninput = renderInsightBrowser;
     document.getElementById("sheetInsightAdd").onchange = renderInsightAuthorityDetail;
     renderInsightBrowser();
-    document.getElementById("sheetTalentSearch").oninput = renderSphereTalentWorkspace;
-    const sphereSearch = document.getElementById("sheetSphereSearch");
-    if (sphereSearch) sphereSearch.oninput = () => { const catalog = document.getElementById("sheetSphereCatalog"); if (catalog) delete catalog.dataset.browserLimit; renderSphereTalentWorkspace(); };
-    document.getElementById("sheetUnassignedTalentSearch").oninput = renderSphereTalentWorkspace;
-    renderSphereTalentWorkspace();
+    document.getElementById("sheetTalentSearch").oninput = renderAspectTalentWorkspace;
+    const aspectsearch = document.getElementById("sheetaspectsearch");
+    if (aspectsearch) aspectsearch.oninput = () => { const catalog = document.getElementById("sheetAspectCatalog"); if (catalog) delete catalog.dataset.browserLimit; renderAspectTalentWorkspace(); };
+    document.getElementById("sheetUnassignedTalentSearch").oninput = renderAspectTalentWorkspace;
+    renderAspectTalentWorkspace();
     const blocked = characterBuilderOptions.categories.filter(category => category.status !== "offered").map(category => category.label);
     const counts = characterBuilderOptions.owner_surface_counts || {};
     const ordinaryInsightCount = insightChoices.filter(choice => choice.insight_authority?.authority_type !== "Background-Origin").length;
     const backgroundOriginCount = (categoryFor("origin_insight_choice")?.choices || []).filter(choice => choice.insight_authority?.authority_type === "Background-Origin").length;
-    const automaticSphereComponentCount = counts.resolved_automatic_base_components ?? counts.automatic_base_components ?? 0;
-     status.textContent = `${counts.canonical_spheres || 0} canonical Aspects, ${counts.canonical_talents || 0} canonical Talents, and ${automaticSphereComponentCount} automatic Aspect components loaded. ${ordinaryInsightCount} ordinary Insights and ${backgroundOriginCount} separate Background-Origin Insights are available. ${counts.zero_talent_spheres || 0} zero-talent Aspects are explicitly unavailable in character creation; ${counts.quarantined_records || 0} quarantined records remain unchanged.${blocked.length ? ` Auto remains required for: ${blocked.join(", ")}.` : ""}`;
+    const automaticAspectComponentCount = counts.resolved_automatic_base_components ?? counts.automatic_base_components ?? 0;
+     status.textContent = `${counts.canonical_aspects || 0} canonical Aspects, ${counts.canonical_talents || 0} canonical Talents, and ${automaticAspectComponentCount} automatic Aspect components loaded. ${ordinaryInsightCount} ordinary Insights and ${backgroundOriginCount} separate Background-Origin Insights are available. ${counts.zero_talent_aspects || 0} zero-talent Aspects are explicitly unavailable in character creation; ${counts.quarantined_records || 0} quarantined records remain unchanged.${blocked.length ? ` Auto remains required for: ${blocked.join(", ")}.` : ""}`;
      const insightCount = document.getElementById("ownerInsightCount");
      if (insightCount) insightCount.textContent = `${ordinaryInsightCount} ordinary · ${backgroundOriginCount} Background-Origin separate`;
-     const sphereCount = document.getElementById("ownerSphereCount");
-     if (sphereCount) sphereCount.textContent = `${counts.canonical_spheres || 0} canonical Aspects · no planning cap`;
+     const aspectCount = document.getElementById("ownerAspectCount");
+     if (aspectCount) aspectCount.textContent = `${counts.canonical_aspects || 0} canonical Aspects · no planning cap`;
      const diagnosticsCatalog = document.getElementById("diagnosticsCatalogState");
-     if (diagnosticsCatalog) diagnosticsCatalog.textContent = `${ordinaryInsightCount} ordinary Insights · ${backgroundOriginCount} Background-Origin · ${counts.canonical_spheres || 0} Aspects · ${counts.canonical_talents || 0} Talents`;
+     if (diagnosticsCatalog) diagnosticsCatalog.textContent = `${ordinaryInsightCount} ordinary Insights · ${backgroundOriginCount} Background-Origin · ${counts.canonical_aspects || 0} Aspects · ${counts.canonical_talents || 0} Talents`;
     updatePointBuySummary();
     evaluateGuidedReadiness();
   } catch (error) {
@@ -4349,7 +4349,7 @@ function renderActiveBuildRecovery(characters = []) {
           ? "The character is ready for a final review."
           : "Continue from where you left off.";
     const touched = String(run.updated_at || run.created_at || "").replace("T", " ").replace(/\.\d+/, "").replace(/(Z|\+00:00)$/, " UTC");
-    // One compact row per draft (owner 2026-09-27: "can we make these boxes much smaller and take up way less space"):
+    // One compact row per draft:
     // name and facts, a short status with the date, the buttons, and the advanced details folded behind "⋯".
     const shortStatus = status === "WAITING_FOR_RESPONSE" ? "Waiting for the AI response"
       : status === "NEEDS_REVIEW" ? "Ready to review"
@@ -4409,12 +4409,12 @@ function guidedCreationForm() {
     creation_mode: creationMode,
     // Complete-character planning is provider-assisted in all three
     // supported modes. Record that route explicitly so the typed planner
-    // may emit one causal initial Sphere/free-Talent pair per acquisition.
+    // may emit one causal initial free-Talent pair per acquisition.
     generation_route: "ai_bootstrap",
     ability_scores: detailed ? collectAbilityScores() : {},
     selections: detailed ? collectSheetSelections() : {},
     acquisition_choices: detailed ? collectAcquisitionChoices() : {},
-    sphere_priority_ids: detailed ? Array.from(selectedSet("sphere_priorities")) : [],
+    aspect_priority_ids: detailed ? Array.from(selectedSet("aspect_priorities")) : [],
     talent_priority_ids: detailed ? Array.from(selectedSet("advancement_skeleton")) : [],
     method_planning_mode: detailed ? methodPlanningMode() : "AUTO",
     method_preference_id: detailed && methodPlanningMode() === "PREFERENCE" ? (document.getElementById("sheetMethod").value || null) : null,
@@ -4470,15 +4470,15 @@ document.getElementById("guidedCreate").addEventListener("submit", async event =
       + (created.character_sheet?.method_planning_mode === "EXACT" ? 1 : 0);
     const planning = created.character_sheet?.planning_preferences || {};
     const grantAccounting = firstCycle.grant_plan?.grant_accounting || {};
-    const acquiredSphereCount = (firstCycle.grant_plan?.acquired_canonical_sphere_ids || []).length;
+    const acquiredAspectCount = (firstCycle.grant_plan?.acquired_canonical_aspect_ids || []).length;
     const ordinaryTalentCount = (grantAccounting.ordinary_talent_ids || []).length;
-    const preferenceCount = (planning.sphere_priority_ids || []).length + (planning.talent_priority_ids || []).length
+    const preferenceCount = (planning.aspect_priority_ids || []).length + (planning.talent_priority_ids || []).length
       + (planning.method_preference_id ? 1 : 0);
     const ownerLabel = name || "AI-proposed character";
      const descriptiveNote = seed
        ? `Seed ${seed} will make every choice, including the name and concept; no AI is used, whichever build button you press.`
        : name || concept ? "Your supplied wording is locked for review." : "Name and Concept are delegated; the AI will propose both for your review.";
-    setGuidedStatus(`${ownerLabel} is temporary and ready. ${descriptiveNote} ${lockedCount} exact ${lockedCount === 1 ? "choice" : "choices"}; ${preferenceCount} planning ${preferenceCount === 1 ? "preference" : "preferences"}; ${acquiredSphereCount} first-cycle ${acquiredSphereCount === 1 ? "Aspect" : "Aspects"} and ${ordinaryTalentCount} ordinary Talent ${ordinaryTalentCount === 1 ? "slot" : "slots"} server-validated and frozen. Choose a complete-character build mode.`);
+    setGuidedStatus(`${ownerLabel} is temporary and ready. ${descriptiveNote} ${lockedCount} exact ${lockedCount === 1 ? "choice" : "choices"}; ${preferenceCount} planning ${preferenceCount === 1 ? "preference" : "preferences"}; ${acquiredAspectCount} first-cycle ${acquiredAspectCount === 1 ? "Aspect" : "Aspects"} and ${ordinaryTalentCount} ordinary Talent ${ordinaryTalentCount === 1 ? "slot" : "slots"} server-validated and frozen. Choose a complete-character build mode.`);
      setGuidedStep(3);
      updateGuidedModeUI();
    } catch (error) {
@@ -4625,12 +4625,12 @@ function evaluateGuidedReadiness() {
       blockers.push({fieldId: "sheetPaths", message: "The selected Method must support every selected Path."});
     }
     const selectedBackground = document.getElementById("sheetBackground")?.value || "";
-    const selectedSphere = document.getElementById("sheetBackgroundSphere")?.value || "";
+    const selectedAspect = document.getElementById("sheetBackgroundAspect")?.value || "";
     const selectedTalent = document.getElementById("sheetBackgroundTalent")?.value || "";
-    if (selectedBackground && (selectedSphere || selectedTalent)) {
+    if (selectedBackground && (selectedAspect || selectedTalent)) {
       const exactRoutes = exactBackgroundRoutes(selectedBackground);
       const exact = exactRoutes.some(route =>
-        (!selectedSphere || route.background_sphere_choice_id === selectedSphere)
+        (!selectedAspect || route.background_aspect_choice_id === selectedAspect)
         && (!selectedTalent || route.background_talent_choice_id === selectedTalent)
       );
       if (!exact) blockers.push({fieldId: "sheetBackgroundTalent", message: "The selected Background Aspect and Talent are not one exact published Background route."});
@@ -4639,15 +4639,15 @@ function evaluateGuidedReadiness() {
     const costs = characterBuilderOptions.point_buy.costs;
     const spent = Object.values(pointBuy).reduce((total, value) => total + (value === null ? 0 : Number(costs[String(value)] || 0)), 0);
     if (spent > characterBuilderOptions.point_buy.budget) blockers.push({fieldId: "abilitySTR", message: `Ability locks use ${spent} points; reduce them to ${characterBuilderOptions.point_buy.budget} or fewer.`});
-    for (const sphereId of selectedSet("sphere_priorities")) {
-      const sphere = choiceFor("sphere_priorities", sphereId);
-      if (!sphere || sphere.planning_priority_available === false) blockers.push({fieldId: "sheetSphereAdd", message: `${sphere?.name || sphereId} cannot be prioritized: ${sphere?.unavailable_reason || "not creator-ready"}`});
+    for (const aspectId of selectedSet("aspect_priorities")) {
+      const aspect = choiceFor("aspect_priorities", aspectId);
+      if (!aspect || aspect.planning_priority_available === false) blockers.push({fieldId: "sheetAspectAdd", message: `${aspect?.name || aspectId} cannot be prioritized: ${aspect?.unavailable_reason || "not creator-ready"}`});
     }
     for (const talentId of selectedSet("advancement_skeleton")) {
       const talent = choiceFor("advancement_skeleton", talentId);
       const state = talent ? canonicalTalentAvailability(talent) : {selectable: false, reason: "not in current canonical authority"};
       if (!state.selectable) blockers.push({fieldId: "sheetTalentOptions", message: `${talent?.canonical_name || talent?.name || talentId} cannot be prioritized: ${state.reason}`});
-      if (talent?.owning_canonical_sphere_id && !selectedSet("sphere_priorities").has(talent.owning_canonical_sphere_id)) blockers.push({fieldId: "sheetSphereAdd", message: `Prioritize ${talent.owning_canonical_sphere_name} before ${talent.canonical_name || talent.name}.`});
+      if (talent?.owning_canonical_aspect_id && !selectedSet("aspect_priorities").has(talent.owning_canonical_aspect_id)) blockers.push({fieldId: "sheetAspectAdd", message: `Prioritize ${talent.owning_canonical_aspect_name} before ${talent.canonical_name || talent.name}.`});
     }
   }
   const valid = blockers.length === 0;
@@ -4695,7 +4695,7 @@ function findNestedObject(root, key, depth = 0) {
 function recordName(value) {
   if (value === null || value === undefined) return "Unspecified";
   if (typeof value === "string") return value;
-  return value.display_name || value.name || value.canonical_name || value.talent_name || value.sphere_name || value.record_id || value.id || pretty(value);
+  return value.display_name || value.name || value.canonical_name || value.talent_name || value.aspect_name || value.record_id || value.id || pretty(value);
 }
 
 function candidateList(value) {
@@ -4964,12 +4964,12 @@ function renderGuidedCandidate(run) {
   appendCandidateLine(host, "Path-owned Subpaths", (owner.subpath_bindings || owner.subpaths || []).map(row => ownerCardSummary(row)).join("; ") || "No Path-owned Subpath is projected yet.");
   appendCandidateLine(host, "Items / Equipment planning", (owner.planning_items || []).map(row => ownerCardSummary(row)).join("; ") || "No Items / Equipment planning proposal is recorded yet.");
   const proposal = owner.proposal || {};
-  const sphereCount = (sheet.spheres || []).length;
+  const aspectCount = (sheet.aspects || []).length;
   const talentCount = (sheet.talents || []).length;
   const insightCount = (sheet.insights || []).length;
   const progressionCount = (sheet.progression || []).length;
-  appendCandidateLine(host, sheet.spheres ? "Compiled result" : "Parsed AI proposal", sheet.spheres
-    ? `${sphereCount} Aspect${sphereCount === 1 ? "" : "s"} · ${talentCount} Talent${talentCount === 1 ? "" : "s"} · ${insightCount} Insight${insightCount === 1 ? "" : "s"} · ${progressionCount} CL progression group${progressionCount === 1 ? "" : "s"}`
+  appendCandidateLine(host, sheet.aspects ? "Compiled result" : "Parsed AI proposal", sheet.aspects
+    ? `${aspectCount} Aspect${aspectCount === 1 ? "" : "s"} · ${talentCount} Talent${talentCount === 1 ? "" : "s"} · ${insightCount} Insight${insightCount === 1 ? "" : "s"} · ${progressionCount} CL progression group${progressionCount === 1 ? "" : "s"}`
     : proposalAcquisitionSummary(proposal));
   const decisionRows = ownerDecisionRows;
   const blockerRows = ownerBlockerRows;
@@ -5251,8 +5251,8 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
      appendOwnerSheetCard(host, "Paths and attainment", savedPaths.length ? savedPaths : path.path ? [String(path.path.name || path.path.display_name || path.path)] : "Path attainment is not available in this saved sheet.");
      appendOwnerSheetCard(host, "Subpaths / Traditions", savedSubpaths.length ? savedSubpaths : "No Subpath or Tradition is recorded.");
     appendOwnerSheetCard(host, "Method and Foundation", sheet.owner_character_sheet?.method?.name || sheet.identity?.path ? `${sheet.owner_character_sheet?.method?.name || "Method recorded in the saved sheet"}. Foundation values are shown only when source-backed.` : "Method and Foundation are pending.");
-    const sphereSurface = sheet.owner_character_sheet?.spheres_and_talents || {};
-    appendOwnerSheetCard(host, "Aspects, Talents, and Insights", [`${(sphereSurface.sphere_record_ids || []).length} acquired Aspects`, `${(sphereSurface.learned_talent_record_ids || []).length} learned Talents`, `${(sphereSurface.cultivation_insight_record_ids || []).length} Insights`, `${(sphereSurface.automatic_sphere_component_record_ids || []).length} automatic Aspect components`]);
+    const aspectsurface = sheet.owner_character_sheet?.aspects_and_talents || {};
+    appendOwnerSheetCard(host, "Aspects, Talents, and Insights", [`${(aspectsurface.aspect_record_ids || []).length} acquired Aspects`, `${(aspectsurface.learned_talent_record_ids || []).length} learned Talents`, `${(aspectsurface.cultivation_insight_record_ids || []).length} Insights`, `${(aspectsurface.automatic_aspect_component_record_ids || []).length} automatic Aspect components`]);
     appendOwnerSheetCard(host, "Resources and actions", sheet.owner_character_sheet?.ability_scores_and_statistics ? "Compiled resources and actions are available in the saved Character Sheet sections." : "Resources and actions are pending.");
     const unresolved = (sheet.workflow?.active_run?.blockers || []).map(row => ownerDiagnosticMessage(row, "Resolve the saved owner decision."));
     appendOwnerSheetCard(host, "Unresolved owner decisions", unresolved.length ? unresolved : "No unresolved owner decisions are reported by the saved sheet.", true);
@@ -5270,7 +5270,7 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
    appendOwnerSheetCard(host, "Method and Foundation", `${ownerText(owner.method?.name, "Method pending Factory validation")}. Foundation: ${ownerText(owner.foundation?.name, "pending")}.`);
    appendOwnerSheetCard(host, "Subpaths / Traditions", ownerCardLines(owner.subpath_bindings || owner.subpaths, "No Subpath or Tradition is projected yet."));
    appendOwnerSheetCard(host, "Planning preferences · non-acquisitive", [
-     ...ownerCardLines(owner.planning_preferences?.sphere_priorities, "No Aspect planning priorities are recorded."),
+     ...ownerCardLines(owner.planning_preferences?.aspect_priorities, "No Aspect planning priorities are recorded."),
      ...ownerCardLines(owner.planning_preferences?.talent_priorities, "No Talent planning priorities are recorded."),
      ...ownerCardLines(owner.planning_preferences?.insight_priorities, "No Insight planning priorities are recorded."),
      ...ownerCardLines(owner.planning_items, "No Items / Equipment planning proposal is recorded."),
@@ -5280,7 +5280,7 @@ function renderOwnerProductionSheet(run = null, finalized = false, sheet = null)
     : ["Pending — the Factory has not compiled validated resource values for this proposal."];
   appendOwnerSheetCard(host, "Resources", resourceLines);
   appendOwnerSheetCard(host, "Aspects, Talents, and abilities", [
-    `${(previewSheet.spheres || []).length} acquired Aspect${(previewSheet.spheres || []).length === 1 ? "" : "s"}`,
+    `${(previewSheet.aspects || []).length} acquired Aspect${(previewSheet.aspects || []).length === 1 ? "" : "s"}`,
     `${(previewSheet.free_talents || []).length} free Talent${(previewSheet.free_talents || []).length === 1 ? "" : "s"}`,
     `${(previewSheet.ordinary_talents || []).length} ordinary Talent${(previewSheet.ordinary_talents || []).length === 1 ? "" : "s"}`,
     `${(previewSheet.automatic_components || []).length} automatic base abil${(previewSheet.automatic_components || []).length === 1 ? "ity" : "ities"}`,
@@ -5678,8 +5678,7 @@ function renderOwnerActionRow(host, run) {
   }
   if (status === "CLEAN_AND_FINALIZED" && hasSubstantiveCommit(run.commit)) {
     appendOwnerActionButton(host, "Open character sheet", {primary: true, onClick: () => void openFinalizedSheetPreview()});
-    // The character's picture and token (owner 2026-09-27: "a full picture in creation ... the token can be created from
-    // the main picture"): Anima Studio paints it until one is liked, or upload one; a circle over the head is the token.
+    // The character's picture and token: Anima Studio paints it until one is liked, or upload one; a circle over the head is the token.
     if (run.project_id) appendOwnerActionButton(host, "Picture and token", {
       title: "Make the character's picture with Anima Studio (retry until you like it) or upload one; a circle over the head becomes the table token",
       onClick: () => import("/static/tabletop/portrait.js")
@@ -7151,7 +7150,6 @@ function catalogRulesText(record) {
   const candidates = [
     record?.full_exact_source_text,
     record?.player_rules_text,
-    record?.rules_text,
     record?.description,
     record?.short_description,
     record?.text,
@@ -7493,7 +7491,7 @@ async function refreshSelectedProject() {
   }
   document.getElementById("stage1ProjectRevision").textContent = `Project ${canonical.name} — revision ${canonical.revision} — catalog ${canonical.content_lock.catalog_build_id}`;
   document.getElementById("projectDetail").textContent = pretty(await api(`/api/projects/${selectedProject}/read-models`));
-  await loadNonSphereAuthorityPanel();
+  await loadNonAspectAuthorityPanel();
   return project;
 }
 
@@ -7639,80 +7637,80 @@ function ownerNextLegalAction(sheet) {
 
 
 const NS1R_API_CONTRACT_ROUTES = Object.freeze([
-  {method: "GET", path: "/api/non-sphere/authority/status"},
-  {method: "GET", path: "/api/non-sphere/paths"},
-  {method: "GET", path: "/api/non-sphere/methods"},
-  {method: "GET", path: "/api/non-sphere/foundations"},
-  {method: "GET", path: "/api/non-sphere/backgrounds"},
-  {method: "GET", path: "/api/non-sphere/subpaths"},
-  {method: "GET", path: "/api/non-sphere/projects/{project_id}/state"},
-  {method: "PUT", path: "/api/non-sphere/projects/{project_id}/state"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/primary-method"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/target-cl"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/access-sources"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/path-attainment"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/advancement"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/resource"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/subpath"},
-  {method: "POST", path: "/api/non-sphere/projects/{project_id}/foundation"},
-  {method: "GET", path: "/api/non-sphere/projects/{project_id}/ap-eligibility"},
-  {method: "GET", path: "/api/non-sphere/projects/{project_id}/evidence"},
-  {method: "POST", path: "/api/non-sphere/compatibility/resolve"},
-  {method: "GET", path: "/api/non-sphere/projects/{project_id}/readiness"},
-  {method: "POST", path: "/api/non-sphere/backgrounds/validate"},
-  {method: "POST", path: "/api/non-sphere/migration/preview"},
+  {method: "GET", path: "/api/non-aspect/authority/status"},
+  {method: "GET", path: "/api/non-aspect/paths"},
+  {method: "GET", path: "/api/non-aspect/methods"},
+  {method: "GET", path: "/api/non-aspect/foundations"},
+  {method: "GET", path: "/api/non-aspect/backgrounds"},
+  {method: "GET", path: "/api/non-aspect/subpaths"},
+  {method: "GET", path: "/api/non-aspect/projects/{project_id}/state"},
+  {method: "PUT", path: "/api/non-aspect/projects/{project_id}/state"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/primary-method"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/target-cl"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/access-sources"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/path-attainment"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/advancement"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/resource"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/subpath"},
+  {method: "POST", path: "/api/non-aspect/projects/{project_id}/foundation"},
+  {method: "GET", path: "/api/non-aspect/projects/{project_id}/ap-eligibility"},
+  {method: "GET", path: "/api/non-aspect/projects/{project_id}/evidence"},
+  {method: "POST", path: "/api/non-aspect/compatibility/resolve"},
+  {method: "GET", path: "/api/non-aspect/projects/{project_id}/readiness"},
+  {method: "POST", path: "/api/non-aspect/backgrounds/validate"},
+  {method: "POST", path: "/api/non-aspect/migration/preview"},
 ]);
 
-let nonSphereCatalogCache = null;
-let nonSpherePanelRequestGeneration = 0;
-let nonSpherePanelContext = null;
+let nonAspectCatalogCache = null;
+let nonAspectPanelRequestGeneration = 0;
+let nonAspectPanelContext = null;
 
-function setNonSphereActionControlsDisabled(disabled) {
+function setNonAspectActionControlsDisabled(disabled) {
   for (const id of [
-    "nonSphereAccessSources", "nonSpherePrimaryMethod", "nonSphereFoundation",
-    "setNonSphereAccessSources", "setNonSpherePrimaryMethod", "setNonSphereFoundation",
+    "nonAspectAccessSources", "nonAspectPrimaryMethod", "nonAspectFoundation",
+    "setNonAspectAccessSources", "setNonAspectPrimaryMethod", "setNonAspectFoundation",
   ]) {
     const node = document.getElementById(id);
     if (node) node.disabled = Boolean(disabled);
   }
 }
 
-function invalidateNonSpherePanelActions() {
-  nonSpherePanelRequestGeneration += 1;
-  nonSpherePanelContext = null;
-  setNonSphereActionControlsDisabled(true);
+function invalidateNonAspectPanelActions() {
+  nonAspectPanelRequestGeneration += 1;
+  nonAspectPanelContext = null;
+  setNonAspectActionControlsDisabled(true);
 }
 
-function currentNonSphereActionContext() {
-  const context = nonSpherePanelContext;
-  if (!context || context.requestGeneration !== nonSpherePanelRequestGeneration || selectedProject !== context.projectId) return null;
+function currentNonAspectActionContext() {
+  const context = nonAspectPanelContext;
+  if (!context || context.requestGeneration !== nonAspectPanelRequestGeneration || selectedProject !== context.projectId) return null;
   return context;
 }
 
-function nonSphereActionIsCurrent(context) {
+function nonAspectActionIsCurrent(context) {
   return Boolean(
     context
-    && context.requestGeneration === nonSpherePanelRequestGeneration
+    && context.requestGeneration === nonAspectPanelRequestGeneration
     && selectedProject === context.projectId
-    && nonSpherePanelContext?.requestGeneration === context.requestGeneration
-    && nonSpherePanelContext?.projectId === context.projectId,
+    && nonAspectPanelContext?.requestGeneration === context.requestGeneration
+    && nonAspectPanelContext?.projectId === context.projectId,
   );
 }
 
-function rejectStaleNonSphereAction() {
-  const technical = document.getElementById("nonSphereTechnical");
+function rejectStaleNonAspectAction() {
+  const technical = document.getElementById("nonAspectTechnical");
   if (technical) technical.textContent = "This Cultivation control is stale for the current character. Refresh the panel before saving.";
   return null;
 }
 
-function nonSphereOption(select, value, label, {disabled = false, selected = false} = {}) {
+function nonAspectOption(select, value, label, {disabled = false, selected = false} = {}) {
   const option = document.createElement("option");
   option.value = value; option.textContent = label; option.disabled = disabled; option.selected = selected;
   select.appendChild(option); return option;
 }
 
-function readNonSphereEvidence() {
-  const field = document.getElementById("nonSphereAccessSources");
+function readNonAspectEvidence() {
+  const field = document.getElementById("nonAspectAccessSources");
   if (!field) return [];
   return Array.from(field.selectedOptions || []).map(option => option.value).filter(Boolean);
 }
@@ -7721,67 +7719,67 @@ function evidenceMatches(record, authorityType, matches = {}) {
   return record.authority_type === authorityType && Object.entries(matches).every(([key, value]) => record.targets?.[key] === value);
 }
 
-async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
-  const statusNode = document.getElementById("nonSphereAuthorityStatus");
-  const technical = document.getElementById("nonSphereTechnical");
+async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
+  const statusNode = document.getElementById("nonAspectAuthorityStatus");
+  const technical = document.getElementById("nonAspectTechnical");
   if (!statusNode || !technical) return;
-  const requestGeneration = ++nonSpherePanelRequestGeneration;
-  nonSpherePanelContext = null;
-  setNonSphereActionControlsDisabled(true);
-  const isCurrent = () => requestGeneration === nonSpherePanelRequestGeneration && selectedProject === projectId;
+  const requestGeneration = ++nonAspectPanelRequestGeneration;
+  nonAspectPanelContext = null;
+  setNonAspectActionControlsDisabled(true);
+  const isCurrent = () => requestGeneration === nonAspectPanelRequestGeneration && selectedProject === projectId;
   try {
-    if (!nonSphereCatalogCache) {
+    if (!nonAspectCatalogCache) {
       const [status, paths, foundations] = await Promise.all([
-        api("/api/non-sphere/authority/status"), api("/api/non-sphere/paths"), api("/api/non-sphere/foundations")
+        api("/api/non-aspect/authority/status"), api("/api/non-aspect/paths"), api("/api/non-aspect/foundations")
       ]);
-      nonSphereCatalogCache = {status, paths, foundations};
+      nonAspectCatalogCache = {status, paths, foundations};
     }
     if (!isCurrent()) return;
-    const {status, paths, foundations} = nonSphereCatalogCache;
+    const {status, paths, foundations} = nonAspectCatalogCache;
     statusNode.textContent = `${friendlyLabel(status.status)} · ${status.method_count} Methods · ${status.orthodox_foundation_count} orthodox Foundations · ${status.operative_pairwise_authority_rows} operative pairwise rows`;
     if (!projectId) {
-      document.getElementById("setNonSpherePrimaryMethod").disabled = true;
-      document.getElementById("setNonSphereFoundation").disabled = true;
-      document.getElementById("nonSpherePathTracks").innerHTML = "<p>Select a character to inspect its persistent Path tracks.</p>";
+      document.getElementById("setNonAspectPrimaryMethod").disabled = true;
+      document.getElementById("setNonAspectFoundation").disabled = true;
+      document.getElementById("nonAspectPathTracks").innerHTML = "<p>Select a character to inspect its persistent Path tracks.</p>";
       technical.textContent = pretty(status);
-      nonSpherePanelContext = Object.freeze({projectId, requestGeneration});
+      nonAspectPanelContext = Object.freeze({projectId, requestGeneration});
       return;
     }
     const [state, methods, readiness, apEligibility, evidenceLedger, ...subpathCatalogs] = await Promise.all([
-      api(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/state`),
-      api(`/api/non-sphere/methods?project_id=${encodeURIComponent(projectId)}`),
-      api(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/readiness`),
-      api(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/ap-eligibility`),
-      api(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/evidence`),
-      ...paths.records.map(row => api(`/api/non-sphere/subpaths?path_id=${encodeURIComponent(row.path_id)}`))
+      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/state`),
+      api(`/api/non-aspect/methods?project_id=${encodeURIComponent(projectId)}`),
+      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/readiness`),
+      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/ap-eligibility`),
+      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/evidence`),
+      ...paths.records.map(row => api(`/api/non-aspect/subpaths?path_id=${encodeURIComponent(row.path_id)}`))
     ]);
     if (!isCurrent()) return;
     const actionContext = Object.freeze({projectId, requestGeneration});
-    nonSpherePanelContext = actionContext;
-    const evidenceSelect = document.getElementById("nonSphereAccessSources"); clearNode(evidenceSelect);
+    nonAspectPanelContext = actionContext;
+    const evidenceSelect = document.getElementById("nonAspectAccessSources"); clearNode(evidenceSelect);
     const selectedEvidence = new Set((state.access_source_records || []).map(row => row.evidence_id));
     for (const record of evidenceLedger.evidence || []) {
       if (record.authority_type === "ap_award") continue;
-      nonSphereOption(evidenceSelect, record.evidence_id, `${friendlyLabel(record.authority_type)} · ${Object.values(record.targets || {}).join(" · ")}`, {selected: selectedEvidence.has(record.evidence_id)});
+      nonAspectOption(evidenceSelect, record.evidence_id, `${friendlyLabel(record.authority_type)} · ${Object.values(record.targets || {}).join(" · ")}`, {selected: selectedEvidence.has(record.evidence_id)});
     }
-    if (!(evidenceLedger.evidence || []).some(record => record.authority_type !== "ap_award")) nonSphereOption(evidenceSelect, "", "No committed access/completion evidence available", {disabled:true});
-    const methodSelect = document.getElementById("nonSpherePrimaryMethod"); clearNode(methodSelect);
-    nonSphereOption(methodSelect, "", "Choose one known or accessible Method", {selected: !state.primary_method_id});
+    if (!(evidenceLedger.evidence || []).some(record => record.authority_type !== "ap_award")) nonAspectOption(evidenceSelect, "", "No committed access/completion evidence available", {disabled:true});
+    const methodSelect = document.getElementById("nonAspectPrimaryMethod"); clearNode(methodSelect);
+    nonAspectOption(methodSelect, "", "Choose one known or accessible Method", {selected: !state.primary_method_id});
     for (const row of methods.records.sort((a,b) => a.method_id.localeCompare(b.method_id))) {
       const d = row.disposition || {};
-      nonSphereOption(methodSelect, row.method_id, `${row.method_id} — ${row.name} — ${friendlyLabel(d.state)}`, {disabled: !d.selectable_as_primary, selected: row.method_id === state.primary_method_id});
+      nonAspectOption(methodSelect, row.method_id, `${row.method_id} — ${row.name} — ${friendlyLabel(d.state)}`, {disabled: !d.selectable_as_primary, selected: row.method_id === state.primary_method_id});
     }
-    document.getElementById("setNonSpherePrimaryMethod").disabled = false;
-    const foundationSelect = document.getElementById("nonSphereFoundation"); clearNode(foundationSelect);
-    nonSphereOption(foundationSelect, "", "No Foundation selected", {selected: !state.foundation_id});
-    for (const row of foundations.orthodox) nonSphereOption(foundationSelect, row.foundation_id, `${row.catalog_number}. ${row.display_name}`, {selected: row.foundation_id === state.foundation_id});
-    document.getElementById("setNonSphereFoundation").disabled = false;
-    document.getElementById("setNonSphereAccessSources").disabled = false;
-    for (const id of ["nonSphereAccessSources", "nonSpherePrimaryMethod", "nonSphereFoundation"]) document.getElementById(id).disabled = false;
+    document.getElementById("setNonAspectPrimaryMethod").disabled = false;
+    const foundationSelect = document.getElementById("nonAspectFoundation"); clearNode(foundationSelect);
+    nonAspectOption(foundationSelect, "", "No Foundation selected", {selected: !state.foundation_id});
+    for (const row of foundations.orthodox) nonAspectOption(foundationSelect, row.foundation_id, `${row.catalog_number}. ${row.display_name}`, {selected: row.foundation_id === state.foundation_id});
+    document.getElementById("setNonAspectFoundation").disabled = false;
+    document.getElementById("setNonAspectAccessSources").disabled = false;
+    for (const id of ["nonAspectAccessSources", "nonAspectPrimaryMethod", "nonAspectFoundation"]) document.getElementById(id).disabled = false;
 
-    const host = document.getElementById("nonSpherePathTracks"); clearNode(host);
+    const host = document.getElementById("nonAspectPathTracks"); clearNode(host);
     state.paths.forEach((path, index) => {
-      const card = document.createElement("section"); card.className = "non-sphere-path-card";
+      const card = document.createElement("section"); card.className = "non-aspect-path-card";
       const title = document.createElement("h4"); title.textContent = path.display_name;
       const statusLine = document.createElement("p"); statusLine.className = "path-status"; statusLine.textContent = `${path.status} · attainment ${path.attainment}/${state.target_cl}`;
       const resource = document.createElement("p"); resource.textContent = `${path.resource.resource_name}: ${path.resource.current ?? "unresolved"} / ${path.resource.maximum ?? "unresolved"}`;
@@ -7794,34 +7792,34 @@ async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
       const maxLabel = document.createElement("label"); maxLabel.textContent = `Maximum ${path.resource.resource_name}`;
       const maximum = document.createElement("input"); maximum.type = "number"; maximum.min = "0"; maximum.value = path.resource.maximum ?? "";
       const setResource = document.createElement("button"); setResource.type = "button"; setResource.textContent = "Save resource";
-      setResource.onclick = () => updateNonSphere(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/resource`, {path_id: path.path_id, current: current.value === "" ? null : Number(current.value), maximum: maximum.value === "" ? null : Number(maximum.value)}, actionContext);
+      setResource.onclick = () => updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/resource`, {path_id: path.path_id, current: current.value === "" ? null : Number(current.value), maximum: maximum.value === "" ? null : Number(maximum.value)}, actionContext);
       currentLabel.appendChild(current); maxLabel.appendChild(maximum); controls.append(currentLabel, maxLabel, setResource);
       const subLabel = document.createElement("label"); subLabel.textContent = "Subpath / Tradition";
       const subSelect = document.createElement("select");
-      nonSphereOption(subSelect, "", path.subpath_or_tradition_id ? "Clear not available from this bounded panel" : "None selected", {selected: !path.subpath_or_tradition_id});
+      nonAspectOption(subSelect, "", path.subpath_or_tradition_id ? "Clear not available from this bounded panel" : "None selected", {selected: !path.subpath_or_tradition_id});
       const subRecords = new Map();
       for (const choice of subpathCatalogs[index].records) {
         subRecords.set(choice.canonical_id, choice);
         const accessCategory = choice.access?.canonical_category || choice.access?.printed_category || "Open";
         const kind = choice.option_type === "tradition" ? "Spirit Tradition" : `${choice.owning_path_name} Subpath`;
-        nonSphereOption(subSelect, choice.canonical_id, `${choice.display_name} — ${kind} — ${accessCategory}`, {selected: choice.canonical_id === path.subpath_or_tradition_id});
+        nonAspectOption(subSelect, choice.canonical_id, `${choice.display_name} — ${kind} — ${accessCategory}`, {selected: choice.canonical_id === path.subpath_or_tradition_id});
       }
       // Printed requirements for the chosen Subpath: owned Aspects and permanent acquisition choices.
-      const subDetail = document.createElement("div"); subDetail.className = "non-sphere-subpath-detail";
-      let sphereInputs = [], choiceInputs = [];
+      const subDetail = document.createElement("div"); subDetail.className = "non-aspect-subpath-detail";
+      let aspectInputs = [], choiceInputs = [];
       const renderSubDetail = () => {
-        clearNode(subDetail); sphereInputs = []; choiceInputs = [];
+        clearNode(subDetail); aspectInputs = []; choiceInputs = [];
         const choice = subRecords.get(subSelect.value);
         if (!choice) return;
-        for (const sphereId of choice.required_spheres || []) {
-          const row = document.createElement("label"); row.className = "non-sphere-sphere-choice";
-          const box = document.createElement("input"); box.type = "checkbox"; box.value = sphereId;
-          box.checked = (path.subpath_acquired_spheres || []).includes(sphereId);
-          sphereInputs.push(box); row.append(box, ` Owned Aspect required: ${friendlyLabel(sphereId.replace(/^tianxia\.sphere\./, ""))}`);
+        for (const aspectId of choice.required_aspects || []) {
+          const row = document.createElement("label"); row.className = "non-aspect-aspect-choice";
+          const box = document.createElement("input"); box.type = "checkbox"; box.value = aspectId;
+          box.checked = (path.subpath_acquired_aspects || []).includes(aspectId);
+          aspectInputs.push(box); row.append(box, ` Owned Aspect required: ${friendlyLabel(aspectId.replace(/^tianxia\.aspect\./, ""))}`);
           subDetail.appendChild(row);
         }
         for (const field of choice.acquisition_fields || []) {
-          const row = document.createElement("label"); row.className = "non-sphere-acquisition-choice";
+          const row = document.createElement("label"); row.className = "non-aspect-acquisition-choice";
           const prompt = document.createElement("small"); prompt.textContent = field.prompt || "";
           const input = acquisitionChoiceControl(field);
           input.dataset.choiceId = field.choice_id;
@@ -7835,18 +7833,18 @@ async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
       const setSubpath = document.createElement("button"); setSubpath.type = "button"; setSubpath.textContent = "Set selection"; setSubpath.disabled = path.attainment < 3;
       setSubpath.onclick = () => {
         if (!subSelect.value) return;
-        const spheres = sphereInputs.filter(box => box.checked).map(box => box.value);
+        const aspects = aspectInputs.filter(box => box.checked).map(box => box.value);
         const acquisitionChoices = {};
         for (const input of choiceInputs) {
           const value = String(input.value || "").trim();
           if (value) acquisitionChoices[input.dataset.choiceId] = value;
         }
-        updateNonSphere(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/subpath`, {path_id: path.path_id, selection_id: subSelect.value, evidence_ids: readNonSphereEvidence(actionContext), spheres, acquisition_choices: acquisitionChoices}, actionContext);
+        updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/subpath`, {path_id: path.path_id, selection_id: subSelect.value, evidence_ids: readNonAspectEvidence(actionContext), aspects, acquisition_choices: acquisitionChoices}, actionContext);
       };
       subLabel.appendChild(subSelect); controls.append(subLabel, subDetail, setSubpath);
       card.append(title, statusLine, resource, methodProfile, controls); host.appendChild(card);
     });
-    const advanceHost = document.getElementById("nonSphereAdvancementControls"); clearNode(advanceHost);
+    const advanceHost = document.getElementById("nonAspectAdvancementControls"); clearNode(advanceHost);
     if (apEligibility.paths) {
       const inputs = {};
       for (const route of apEligibility.paths) {
@@ -7856,10 +7854,10 @@ async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
       }
       const sourceLabel = document.createElement("label"); sourceLabel.textContent = "Committed AP award";
       const source = document.createElement("select");
-      nonSphereOption(source, "", "Select a matching AP award");
+      nonAspectOption(source, "", "Select a matching AP award");
       for (const record of evidenceLedger.evidence || []) {
         if (evidenceMatches(record, "ap_award", {method_id: state.primary_method_id, target_cl: state.target_cl}) && Number(record.remaining_amount || 0) > 0) {
-          nonSphereOption(source, record.evidence_id, `${record.evidence_id} · ${record.remaining_amount}/${record.amount_awarded} AP remaining`);
+          nonAspectOption(source, record.evidence_id, `${record.evidence_id} · ${record.remaining_amount}/${record.amount_awarded} AP remaining`);
         }
       }
       sourceLabel.appendChild(source); advanceHost.appendChild(sourceLabel);
@@ -7867,7 +7865,7 @@ async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
       button.onclick = () => {
         const allocations = Object.fromEntries(Object.entries(inputs).map(([pathId, input]) => [pathId, Number(input.value || 0)]));
         if (!source.value) throw new Error("Select a committed AP-award evidence record.");
-        updateNonSphere(`/api/non-sphere/projects/${encodeURIComponent(projectId)}/advancement`, {
+        updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/advancement`, {
           allocations, evidence_id: source.value, idempotency_key: crypto.randomUUID()
         }, actionContext);
       };
@@ -7876,9 +7874,9 @@ async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
       advanceHost.textContent = apEligibility.blocker?.message || "Choose an acquired Primary Method before allocating AP.";
     }
 
-    const readyNode = document.getElementById("nonSphereReadiness");
+    const readyNode = document.getElementById("nonAspectReadiness");
     const ready = Boolean(readiness.ready);
-    readyNode.className = `non-sphere-readiness ${ready ? "ready" : "blocked"}`;
+    readyNode.className = `non-aspect-readiness ${ready ? "ready" : "blocked"}`;
     readyNode.textContent = ready ? "Non-Aspect authority is ready for this character." : `Blocked: ${(readiness.blockers || []).map(row => ownerDiagnosticMessage(row, "Cultivation selections remain incomplete.")).join(" · ") || "Cultivation selections remain incomplete."}`;
     technical.textContent = pretty({state, readiness, ap_eligibility: apEligibility, authority: status});
   } catch (error) {
@@ -7888,19 +7886,19 @@ async function loadNonSphereAuthorityPanel(projectId = selectedProject) {
   }
 }
 
-async function updateNonSphere(url, body, actionContext = currentNonSphereActionContext()) {
-  if (!nonSphereActionIsCurrent(actionContext)) return rejectStaleNonSphereAction();
-  const technical = document.getElementById("nonSphereTechnical");
+async function updateNonAspect(url, body, actionContext = currentNonAspectActionContext()) {
+  if (!nonAspectActionIsCurrent(actionContext)) return rejectStaleNonAspectAction();
+  const technical = document.getElementById("nonAspectTechnical");
   try {
-    if (!nonSphereActionIsCurrent(actionContext)) return rejectStaleNonSphereAction();
+    if (!nonAspectActionIsCurrent(actionContext)) return rejectStaleNonAspectAction();
     technical.textContent = "Saving canonical cultivation state…";
     const result = await api(url, {method: "POST", body: JSON.stringify(body)});
-    if (!nonSphereActionIsCurrent(actionContext)) return;
+    if (!nonAspectActionIsCurrent(actionContext)) return;
     technical.textContent = pretty(result);
-    await loadNonSphereAuthorityPanel(actionContext.projectId);
+    await loadNonAspectAuthorityPanel(actionContext.projectId);
     if (selectedProject === actionContext.projectId) await openOwnerCharacterSheet(actionContext.projectId, false);
   } catch (error) {
-    if (nonSphereActionIsCurrent(actionContext)) technical.textContent = plainAPIError(error, "Cultivation state was not changed.");
+    if (nonAspectActionIsCurrent(actionContext)) technical.textContent = plainAPIError(error, "Cultivation state was not changed.");
   }
 }
 
@@ -8566,9 +8564,9 @@ function gmCompletePathsContent(documents) {
   return content;
 }
 
-function gmCompleteSpheresContent(documents) {
+function gmCompleteAspectsContent(documents) {
   const content = gmEl("div", "gm-complete-surface-content");
-  const rows = gmCompleteRows(documents, ["spheres", "learned_talents", "background_talents", "automatic_sphere_components", "automatic_components"], {nested: true, objects: false, dedupe: false, identity: "occurrence"});
+  const rows = gmCompleteRows(documents, ["aspects", "learned_talents", "background_talents", "automatic_aspect_components", "automatic_components"], {nested: true, objects: false, dedupe: false, identity: "occurrence"});
   if (rows.length) {
     const cards = gmEl("div", "gm-complete-record-grid");
     for (const row of rows) {
@@ -8796,7 +8794,7 @@ function gmCompleteSurfaceContent(surface, {actionDocuments = [], pathDocuments 
     case "leveling": return gmCompleteLevelingContent(documents);
     case "background": return gmCompleteBackgroundContent(documents);
     case "paths_subpaths": return gmCompletePathsContent(documents);
-    case "spheres_talents": return gmCompleteSpheresContent(documents);
+    case "aspects_talents": return gmCompleteAspectsContent(documents);
     case "insights": return gmCompleteInsightsContent(documents, pathDocuments);
     case "actions": return gmCompleteActionContent(documents);
     case "forged_techniques": return gmCompleteRecordSurfaceContent(documents, ["forged_techniques"], "Forged techniques", {occurrence: true});
@@ -8859,7 +8857,7 @@ const OWNER_SHEET_TAB_SUBTITLES = Object.freeze({
   leveling: "Every level, what it granted, and what changed.",
   background: "Where this cultivator came from and what that granted.",
   paths_subpaths: "The Paths walked, their Subpaths, and every earned feature.",
-  spheres_talents: "Known Aspects with their automatic base abilities, and every learned Talent with its printed rules.",
+  aspects_talents: "Known Aspects with their automatic base abilities, and every learned Talent with its printed rules.",
   insights: "Each cultivation Insight, the milestone it was taken at, and what it raised.",
   actions: "The GM-authored Actions this character can actually take.",
   forged_techniques: "Custom techniques constructed from sealed Core tables.",
@@ -8880,8 +8878,7 @@ const OWNER_SHEET_TAB_SUBTITLES = Object.freeze({
 const OWNER_SHEET_GUIDANCE_TABS = Object.freeze(["diagnostics"]);
 const OWNER_SHEET_GUIDANCE_NOTE = "Display-only guidance; grants no action or bonus. Dao, I Ching, training sources, and advanced-art states are display-only. They grant no action, bonus, resource change, legality, or execution authority.";
 
-// The rail portrait (owner 2026-09-27: "the token on the GX part in the top left and clicking into it to load the
-// token/full size generation screen"): a completed character's circle token, or its initials; clicking it (or dropping
+// The rail portrait: a completed character's circle token, or its initials; clicking it (or dropping
 // a picture on it) opens the Picture and token dialog (static/tabletop/portrait.js).
 function ownerRailPortrait(model, sheet) {
   const portrait = gmEl("div", "owner-rail-portrait", ownerInitials(model.name || "Tianxia"));
@@ -8980,22 +8977,22 @@ function ownerSheetContext(sheet) {
   const stats = snapshot.ability_scores_and_statistics || {};
   const complete = sheet && sheet.complete_character ? sheet.complete_character : null;
   const surfaceData = (id) => (complete && complete.surfaces && complete.surfaces[id] ? complete.surfaces[id].data : null);
-  const sphereData = surfaceData("spheres_talents") || {};
-  const talentLedger = sphereData["Talent_Source_Ledger.json"] || {};
-  const sphereCatalog = sphereData["Selected_Spheres.json"] || {};
+  const aspectData = surfaceData("aspects_talents") || {};
+  const talentLedger = aspectData["Talent_Source_Ledger.json"] || {};
+  const aspectCatalog = aspectData["Selected_Aspects.json"] || {};
   const talentIndex = new Map();
   for (const row of [...(talentLedger.learned_talents || []), ...(talentLedger.background_talents || [])]) {
     if (row && row.record_id) talentIndex.set(String(row.record_id), row);
   }
-  const sphereRows = Array.isArray(sphereCatalog.spheres) ? sphereCatalog.spheres : [];
-  const sphereIndex = new Map();
-  for (const row of sphereRows) {
-    const id = row.sphere_id || row.record_id || row.sphere_record_id;
-    if (id) sphereIndex.set(String(id), row);
+  const aspectRows = Array.isArray(aspectCatalog.aspects) ? aspectCatalog.aspects : [];
+  const aspectIndex = new Map();
+  for (const row of aspectRows) {
+    const id = row.aspect_id || row.record_id || row.aspect_record_id;
+    if (id) aspectIndex.set(String(id), row);
   }
   const nameByRecordId = new Map();
   for (const [id, row] of talentIndex) if (row.display_name) nameByRecordId.set(id, row.display_name);
-  for (const [id, row] of sphereIndex) {
+  for (const [id, row] of aspectIndex) {
     const name = row.display_name || row.name;
     if (name) nameByRecordId.set(id, name);
   }
@@ -9007,12 +9004,12 @@ function ownerSheetContext(sheet) {
   }
   // Server-provided display labels: the sheet's own talent rows carry no
   // Aspect link, so grouping uses this map and falls back to Other talents.
-  const talentSphereNames = sheet && sheet.talent_sphere_names && typeof sheet.talent_sphere_names === "object"
-    ? sheet.talent_sphere_names
+  const talentAspectNames = sheet && sheet.talent_aspect_names && typeof sheet.talent_aspect_names === "object"
+    ? sheet.talent_aspect_names
     : {};
   return {
     sheet, snapshot, identity, stats, complete, surfaceData,
-    talentLedger, sphereCatalog, sphereRows, talentIndex, sphereIndex, selectedSections, talentSphereNames,
+    talentLedger, aspectCatalog, aspectRows, talentIndex, aspectIndex, selectedSections, talentAspectNames,
     nameFor(value) {
       const text = ownerSheetRunnableName(value);
       if (!text) return "";
@@ -9027,14 +9024,14 @@ const OWNER_ACQUISITION_ROUTES = Object.freeze({
   background_acquisition: "Background",
   free_level_talent_acquisition: "Free level talent",
   level_advance: "Level advancement",
-  new_sphere_bonus_talent_acquisition: "New-Aspect bonus",
+  new_aspect_bonus_talent_acquisition: "New-Aspect bonus",
   starting_grant: "Starting grant",
-  creation_training_sphere_acquisition: "Creation training",
+  creation_training_aspect_acquisition: "Creation training",
   creation_training_talent_acquisition: "Creation training",
   level_talent_acquisition: "Level talent",
   ai_bootstrap_talent_acquisition: "Chosen at creation",
-  sphere_training_attempt: "Aspect training",
-  ai_bootstrap_sphere_acquisition: "Chosen at creation",
+  aspect_training_attempt: "Aspect training",
+  ai_bootstrap_aspect_acquisition: "Chosen at creation",
   trained_choice_acquisition: "Trained choice",
   training_source_access: "Training source",
   cultivation_insight_acquisition: "Cultivation Insight",
@@ -9061,7 +9058,7 @@ function ownerAcquisitionLabel(context, value) {
 // Internal ids and hashes are never a human value: a structured value is
 // flattened to its readable parts, and anything that still looks like an id or
 // a hash is dropped rather than printed.
-const OWNER_TECHNICAL_VALUE = /^(?:[0-9a-f]{16,}|(?:tianxia|ns1r)\.|(?:action|art|record|packet|sphere|talent|choice|event|insight|path|method|foundation)[._:][A-Za-z0-9._:\-]+$)/i;
+const OWNER_TECHNICAL_VALUE = /^(?:[0-9a-f]{16,}|(?:tianxia|ns1r)\.|(?:action|art|record|packet|aspect|talent|choice|event|insight|path|method|foundation)[._:][A-Za-z0-9._:\-]+$)/i;
 
 function ownerReadableValue(value, depth = 0) {
   if (value === null || value === undefined || depth > 3) return "";
@@ -9211,19 +9208,19 @@ function ownerSheetRecordCard(row, {title = null, badges = [], summary = null, r
       const technique = ownerSheetRunnableName(art.technique_name) || ownerSheetRunnableName(art.display_name) || "Recorded Art";
       // The art carries Aspect record ids; fall back to the readable tail of the
       // id rather than inventing a display name for it.
-      const sphereNames = Array.isArray(art.associated_sphere_record_ids)
-        ? art.associated_sphere_record_ids
+      const aspectNames = Array.isArray(art.associated_aspect_record_ids)
+        ? art.associated_aspect_record_ids
             .map(id => ownerSheetRunnableName(String(id).split(".").pop().replace(/_/g, " ")))
             .filter(Boolean)
         : [];
       const dcText = ownerLearningDcText(art.learning_dc);
       // An exact_named_talent expression is the printed Talent itself, taught
       // by the book; say so plainly instead of showing the internal kind.
-      const sphereLabel = sphereNames.map(name => name.replace(/\b\w/g, ch => ch.toUpperCase())).join(" / ");
+      const aspectLabel = aspectNames.map(name => name.replace(/\b\w/g, ch => ch.toUpperCase())).join(" / ");
       const kind = String(art.expression_kind || "");
       const teaches = kind === "exact_named_talent"
-        ? `Recorded Art of the ${sphereLabel ? `${sphereLabel} ` : ""}Talent`
-        : [sphereLabel, ownerReadableValue(kind)].filter(Boolean).join(" · ");
+        ? `Recorded Art of the ${aspectLabel ? `${aspectLabel} ` : ""}Talent`
+        : [aspectLabel, ownerReadableValue(kind)].filter(Boolean).join(" · ");
       const bits = [teaches, dcText ? `Learning ${dcText}` : ""]
         .filter(entry => entry && !OWNER_TECHNICAL_VALUE.test(String(entry)));
       const item = gmEl("li", "owner-manual-art");
@@ -9278,8 +9275,8 @@ function ownerSheetCountedGrid(count, noun, cards, {empty = null} = {}) {
 function ownerSheetRoutesFor(context, recordId) {
   const talent = context.talentIndex.get(String(recordId));
   if (talent) return talent.acquisition_route;
-  const sphere = context.sphereIndex.get(String(recordId));
-  return sphere ? sphere.acquisition_route : "";
+  const aspect = context.aspectIndex.get(String(recordId));
+  return aspect ? aspect.acquisition_route : "";
 }
 
 // The locked source block opens with its own printed heading and carries the
@@ -9536,7 +9533,7 @@ function ownerOverviewContent(context) {
   }
 
   // The summary strip: one tile per figure, as in the GM Screen viewer.
-  const sphereSurface = context.snapshot.spheres_and_talents || {};
+  const aspectsurface = context.snapshot.aspects_and_talents || {};
   const effectiveCls = (Array.isArray(context.identity.paths) ? context.identity.paths : [])
     .map(path => path.effective_cl)
     .filter(value => value !== null && value !== undefined);
@@ -9545,7 +9542,7 @@ function ownerOverviewContent(context) {
     ["Suppressed rules", (context.snapshot.explicit_none_systems || []).length],
     ["Items", ownerSheetItemCount(context.snapshot.equipment)],
     ["Active companions", ownerSheetList(context.surfaceData("companions")?.companions).length],
-    ["Selected insights", (sphereSurface.cultivation_insight_record_ids || []).length],
+    ["Selected insights", (aspectsurface.cultivation_insight_record_ids || []).length],
     ["Immortal Arts", Array.isArray(context.snapshot.immortal_arts) ? context.snapshot.immortal_arts.length : 0],
   ]);
   content.appendChild(ownerSheetSection("Summary", summaryTiles));
@@ -9639,8 +9636,8 @@ function ownerLevelingContent(context) {
     const trained = Array.isArray(level.trained_choices) ? level.trained_choices : [];
     if (trained.length) {
       facts.push(`Trained choices: ${trained.map(choice => {
-        const name = context.nameFor(choice.choice_id || choice.record_id || choice.talent_id || choice.sphere_id);
-        const kind = choice.choice_type === "new_sphere" ? "new Aspect" : "Talent";
+        const name = context.nameFor(choice.choice_id || choice.record_id || choice.talent_id || choice.aspect_id);
+        const kind = choice.choice_type === "new_aspect" ? "new Aspect" : "Talent";
         return `${name || kind}${Number.isInteger(choice.slot) ? ` (slot ${choice.slot})` : ""}`;
       }).join(", ")}`);
     }
@@ -9652,7 +9649,7 @@ function ownerLevelingContent(context) {
     for (const id of level.talent_record_ids_gained || []) {
       const recordId = String(id);
       const talent = context.talentIndex.get(recordId) || {};
-      gainedCards.push(ownerRuleLinkItem(context.nameFor(recordId) || "Talent", ownerAcquisitionLabel(context, talent.acquisition_route || ownerSheetRoutesFor(context, recordId)), "spheres_talents", recordId));
+      gainedCards.push(ownerRuleLinkItem(context.nameFor(recordId) || "Talent", ownerAcquisitionLabel(context, talent.acquisition_route || ownerSheetRoutesFor(context, recordId)), "aspects_talents", recordId));
     }
     if (gainedCards.length) {
       row.appendChild(ownerSheetSection("Talents gained", ownerRuleLinkList(gainedCards)));
@@ -9710,8 +9707,8 @@ function ownerBackgroundContent(context) {
 
   const backgroundTalentId = origin.background_talent_record_id || background.background_talent_id;
   const backgroundTalent = backgroundTalentId ? context.talentIndex.get(String(backgroundTalentId)) || {} : {};
-  const sphereCard = gmInfoCard("Background Aspect", [
-    ownerSheetRunnableName(background.background_sphere) || ownerSheetRunnableName(origin.background_sphere_name) || "Not recorded.",
+  const aspectCard = gmInfoCard("Background Aspect", [
+    ownerSheetRunnableName(background.background_aspect) || ownerSheetRunnableName(origin.background_aspect_name) || "Not recorded.",
   ]);
   const talentCard = ownerSheetRecordCard(backgroundTalent, {
     title: ownerSheetRunnableName(background.background_talent) || context.nameFor(backgroundTalentId) || "Background Talent",
@@ -9720,7 +9717,7 @@ function ownerBackgroundContent(context) {
     rules: ownerSheetRulesText(backgroundTalent),
     fallback: "Background Talent",
   });
-  content.appendChild(ownerSheetCardGrid([sphereCard, talentCard]));
+  content.appendChild(ownerSheetCardGrid([aspectCard, talentCard]));
 
   const grantedType = insight.selected_skill ? "Skill"
     : insight.selected_tool ? "Tool"
@@ -9820,7 +9817,7 @@ function ownerPathsContent(context) {
     const list = gmEl("div", "owner-talent-list");
     for (const card of cards) list.appendChild(card);
     content.appendChild(ownerCollapsible(pathName, [`${rows.length} ${rows.length === 1 ? "feature" : "features"}`], [list],
-      {open: true, extraClass: "owner-sphere-group"}));
+      {open: true, extraClass: "owner-aspect-group"}));
   }
   if (!byPath.size) content.appendChild(gmEl("p", "gm-muted owner-sheet-empty", "No earned Path feature was recorded."));
   return content;
@@ -9868,35 +9865,35 @@ function ownerCardBody(card) {
   return card.childElementCount ? card : null;
 }
 
-function ownerSpheresContent(context) {
+function ownerAspectsContent(context) {
   const content = gmEl("div", "gm-complete-surface-content owner-sheet-content");
-  const spheres = Array.isArray(context.sphereRows) ? context.sphereRows : [];
-  const fallbackSphereName = "Sphere"; // The snapshot's Background name can use this value.
-  const sphereNameFor = (recordId) => {
-    const sphere = context.sphereIndex.get(String(recordId)) || {};
-    return ownerSheetRunnableName(sphere.display_name || sphere.name) || context.nameFor(recordId) || fallbackSphereName;
+  const aspects = Array.isArray(context.aspectRows) ? context.aspectRows : [];
+  const fallbackAspectName = "Aspect"; // The snapshot's Background name can use this value.
+  const aspectNameFor = (recordId) => {
+    const aspect = context.aspectIndex.get(String(recordId)) || {};
+    return ownerSheetRunnableName(aspect.display_name || aspect.name) || context.nameFor(recordId) || fallbackAspectName;
   };
   // The snapshot carries the granted Background Aspect; the complete-character
   // surface for background has been reduced to identity fields.
   const backgroundOrigin = context.surfaceData("background")?.background_origin || {};
   const snapshotBackground = context.snapshot.background_and_origin || {};
   const backgroundTalentId = String(snapshotBackground.background_talent_record_id || backgroundOrigin.background_talent_record_id || "");
-  const backgroundSphereName = ownerSheetRunnableName(
-    snapshotBackground.background?.background_sphere
-    || backgroundOrigin.background?.background_sphere
-    || snapshotBackground.background_sphere,
+  const backgroundAspectName = ownerSheetRunnableName(
+    snapshotBackground.background?.background_aspect
+    || backgroundOrigin.background?.background_aspect
+    || snapshotBackground.background_aspect,
   );
-  const sphereNameForTalent = (talent) => {
+  const aspectNameForTalent = (talent) => {
     const recordId = String(talent.record_id || "");
-    const mapped = ownerSheetRunnableName(context.talentSphereNames[recordId]);
+    const mapped = ownerSheetRunnableName(context.talentAspectNames[recordId]);
     if (mapped) return mapped;
-    if (ownerSheetRunnableName(talent.parent_sphere_id)) return sphereNameFor(talent.parent_sphere_id);
+    if (ownerSheetRunnableName(talent.parent_aspect_id)) return aspectNameFor(talent.parent_aspect_id);
     // Last resort: the record id's own Aspect token ("TAL_EARTH_..." or
     // "tianxia.talent.earth....").
     const dotted = /^tianxia\.talent\.([a-z0-9_]+)\./.exec(recordId);
     const hit = dotted
-      ? context.sphereRows.find(row => String(row.record_id || row.sphere_id || "") === `tianxia.sphere.${dotted[1]}`)
-      : (recordId.split("_")[1] ? context.sphereRows.find(row => String(row.record_id || "").toUpperCase().includes(recordId.split("_")[1])) : null);
+      ? context.aspectRows.find(row => String(row.record_id || row.aspect_id || "") === `tianxia.aspect.${dotted[1]}`)
+      : (recordId.split("_")[1] ? context.aspectRows.find(row => String(row.record_id || "").toUpperCase().includes(recordId.split("_")[1])) : null);
     return hit ? ownerSheetRunnableName(hit.display_name || hit.name) : "";
   };
 
@@ -9904,40 +9901,40 @@ function ownerSpheresContent(context) {
   // no Talents still appears, then filled with the Talents.
   const groups = new Map();
   const groupFor = (name) => {
-    if (!groups.has(name)) groups.set(name, {name, sphere: null, talents: []});
+    if (!groups.has(name)) groups.set(name, {name, aspect: null, talents: []});
     return groups.get(name);
   };
-  for (const sphere of spheres) {
-    const name = sphereNameFor(sphere.sphere_id || sphere.record_id || sphere.sphere_record_id);
+  for (const aspect of aspects) {
+    const name = aspectNameFor(aspect.aspect_id || aspect.record_id || aspect.aspect_record_id);
     const group = groupFor(name);
-    if (!group.sphere) group.sphere = sphere;
+    if (!group.aspect) group.aspect = aspect;
   }
   const talents = [...context.talentIndex.values()];
-  for (const talent of talents) groupFor(sphereNameForTalent(talent) || "Other talents").talents.push(talent);
+  for (const talent of talents) groupFor(aspectNameForTalent(talent) || "Other talents").talents.push(talent);
 
   const clOf = (row) => (row && row.acquisition_cl !== undefined && row.acquisition_cl !== null ? Number(row.acquisition_cl) : Infinity);
-  const firstCl = (group) => Math.min(clOf(group.sphere), ...group.talents.map(clOf));
+  const firstCl = (group) => Math.min(clOf(group.aspect), ...group.talents.map(clOf));
   // Background Aspect first, then the order the Aspects were learned, then name.
   const order = [...groups.values()].sort((left, right) => {
     if (left.name === "Other talents" || right.name === "Other talents") return left.name === "Other talents" ? 1 : -1;
-    if (backgroundSphereName && (left.name === backgroundSphereName) !== (right.name === backgroundSphereName)) {
-      return left.name === backgroundSphereName ? -1 : 1;
+    if (backgroundAspectName && (left.name === backgroundAspectName) !== (right.name === backgroundAspectName)) {
+      return left.name === backgroundAspectName ? -1 : 1;
     }
     return (firstCl(left) - firstCl(right)) || left.name.localeCompare(right.name);
   });
 
   content.appendChild(gmEl("p", "owner-sheet-section-subtitle",
-    `${spheres.length} ${spheres.length === 1 ? "Aspect" : "Aspects"} · ${talents.length} ${talents.length === 1 ? "Talent" : "Talents"}. Open an Aspect to see its base abilities and Talents; open a Talent to read its rules.`));
+    `${aspects.length} ${aspects.length === 1 ? "Aspect" : "Aspects"} · ${talents.length} ${talents.length === 1 ? "Talent" : "Talents"}. Open an Aspect to see its base abilities and Talents; open a Talent to read its rules.`));
 
   for (const group of order) {
-    const sphere = group.sphere || {};
-    const automatic = sphere.automatic_component_authority && Array.isArray(sphere.automatic_component_authority.components)
-      ? sphere.automatic_component_authority.components
+    const aspect = group.aspect || {};
+    const automatic = aspect.automatic_component_authority && Array.isArray(aspect.automatic_component_authority.components)
+      ? aspect.automatic_component_authority.components
       : [];
     const body = [];
-    if (group.sphere) {
+    if (group.aspect) {
       if (automatic.length) {
-        const list = gmEl("div", "owner-sphere-automatic");
+        const list = gmEl("div", "owner-aspect-automatic");
         for (const component of automatic) {
           const name = ownerSheetRunnableName(component.display_name)
             || ownerSourceHeading(component.player_rules_text || component.full_description)
@@ -9949,7 +9946,7 @@ function ownerSpheresContent(context) {
           const source = component.player_rules_text || component.full_description;
           const text = ownerSheetRulesText({ full_description: source }) || ownerSheetRunnableName(component.one_line_description);
           list.appendChild(ownerCollapsible(name, ["Base ability"],
-            [text ? gmEl("p", "owner-sheet-rules-text", text) : null], {extraClass: "owner-sphere-component"}));
+            [text ? gmEl("p", "owner-sheet-rules-text", text) : null], {extraClass: "owner-aspect-component"}));
         }
         body.push(list);
       } else {
@@ -9983,15 +9980,15 @@ function ownerSpheresContent(context) {
       body.push(list);
     }
     const talentWord = `${rows.length} ${rows.length === 1 ? "Talent" : "Talents"}`;
-    const title = group.name === fallbackSphereName ? "Aspect" : group.name;
-    content.appendChild(ownerCollapsible(title, group.sphere
+    const title = group.name === fallbackAspectName ? "Aspect" : group.name;
+    content.appendChild(ownerCollapsible(title, group.aspect
       ? [
-          group.name === backgroundSphereName ? "Background Aspect" : ownerAcquisitionLabel(context, sphere.acquisition_route),
-          sphere.acquisition_cl === undefined || sphere.acquisition_cl === null ? null : `CL ${sphere.acquisition_cl}`,
+          group.name === backgroundAspectName ? "Background Aspect" : ownerAcquisitionLabel(context, aspect.acquisition_route),
+          aspect.acquisition_cl === undefined || aspect.acquisition_cl === null ? null : `CL ${aspect.acquisition_cl}`,
           talentWord,
           automatic.length ? `${automatic.length} base ${automatic.length === 1 ? "ability" : "abilities"}` : null,
         ]
-      : [talentWord], body, {extraClass: "owner-sphere-group"}));
+      : [talentWord], body, {extraClass: "owner-aspect-group"}));
   }
   if (!order.length) content.appendChild(gmEl("p", "gm-muted owner-sheet-empty", "No Aspect or Talent is recorded."));
   return content;
@@ -10074,9 +10071,8 @@ function ownerPrintedActionType(text) {
 // Base combat actions are delegated to the 5.5e baseline rather than
 // restated.  Tianxia's own combat bootstrap says: "Use normal 5.5e combat
 // procedures unless a Tianxia Source Rule changes the case", and "This is a
-// compatibility summary, not a reproduction of the 5.5e rulebook"
-// (LocalSources/01_core_rules/Tianxia_Combat_Bootstrap_Rules_Reference_v0_1.md
-// section 3).  So the repertoire names them and cites the baseline; the rules
+// compatibility summary, not a reproduction of the 5.5e rulebook".
+// So the repertoire names them and cites the baseline; the rules
 // text is not copied here, and a Tianxia Source Rule that changes one of them
 // takes precedence.  Buckets follow the bootstrap: action, bonus_action,
 // reaction, passive only.
@@ -10111,7 +10107,7 @@ function ownerBaseActionRows() {
 function ownerActionRepertoire(context) {
   const sources = [
     ["talents", context.selectedSections.talents, "Talent"],
-    ["sphere_automatic_components", context.selectedSections.sphere_automatic_components, "Aspect ability"],
+    ["aspect_automatic_components", context.selectedSections.aspect_automatic_components, "Aspect ability"],
     ["path_features", context.selectedSections.path_features, "Path feature"],
     ["advancement_features", context.selectedSections.advancement_features, "Advancement feature"],
     ["background_talent", context.selectedSections.background_talent, "Background talent"],
@@ -10139,7 +10135,7 @@ function ownerActionRepertoire(context) {
         rules,
         actionType,
         sourceLabel,
-        sphere: ownerSheetRunnableName((context.sphereIndex.get(String(record.parent_sphere_id || "")) || {}).display_name),
+        aspect: ownerSheetRunnableName((context.aspectIndex.get(String(record.parent_aspect_id || "")) || {}).display_name),
         trigger: ownerSheetRunnableName(trigger),
         text,
       });
@@ -10162,8 +10158,8 @@ function ownerActionRepertoire(context) {
 // Where each repertoire source's full rules live, so an action row can point
 // to them instead of repeating them (owner 2026-09-23: rules appear once).
 const OWNER_ACTION_RULE_TABS = Object.freeze({
-  "Talent": "spheres_talents",
-  "Sphere ability": "spheres_talents",
+  "Talent": "aspects_talents",
+  "Aspect ability": "aspects_talents",
   "Path feature": "paths_subpaths",
   "Advancement feature": "paths_subpaths",
   "Background talent": "background",
@@ -10240,7 +10236,7 @@ function ownerActionsContent(context) {
       const tr = gmEl("tr");
       const nameCell = gmEl("td", "owner-action-name");
       nameCell.appendChild(gmEl("strong", null, row.name));
-      const origin = [row.sphere, row.sourceLabel].filter(Boolean).join(" · ");
+      const origin = [row.aspect, row.sourceLabel].filter(Boolean).join(" · ");
       if (origin) nameCell.appendChild(gmEl("span", "owner-action-origin", origin));
       if (row.trigger) nameCell.appendChild(gmEl("span", "owner-action-trigger", `Trigger: ${row.trigger}`));
       tr.appendChild(nameCell);
@@ -10332,8 +10328,8 @@ function ownerImmortalArtParts(art) {
     || "the source technique";
   const kind = String(source.acquisition?.kind || source.content_type || "");
   const pathName = ownerSheetRunnableName(art.path_name);
-  const origin = ownerSheetRunnableName(source.sphere_name)
-    ? `${ownerSheetRunnableName(source.sphere_name)} Aspect talent`
+  const origin = ownerSheetRunnableName(source.aspect_name)
+    ? `${ownerSheetRunnableName(source.aspect_name)} Aspect talent`
     : /path/i.test(kind)
       ? `${pathName ? `${pathName} ` : ""}${/subpath/i.test(kind) ? "Subpath" : "Path"} feature`
       : ownerKeyLabel(kind);
@@ -10725,8 +10721,8 @@ function ownerRecordSurfaceCard(context, row, children = null) {
   const facts = [];
   const artFacts = [];
   if (row.technique_name) artFacts.push(`Technique: ${ownerSheetRunnableName(row.technique_name)}`);
-  if (Array.isArray(row.associated_sphere_record_ids) && row.associated_sphere_record_ids.length) {
-    artFacts.push(`Aspect: ${row.associated_sphere_record_ids
+  if (Array.isArray(row.associated_aspect_record_ids) && row.associated_aspect_record_ids.length) {
+    artFacts.push(`Aspect: ${row.associated_aspect_record_ids
       .map(id => ownerSheetRunnableName(String(id).split(".").pop().replace(/_/g, " "))).filter(Boolean).join(" / ")}`);
   }
   const dcText = ownerLearningDcText(row.learning_dc);
@@ -10775,8 +10771,8 @@ function ownerRecordSurfaceContent(context, {surfaceIds = [], keys = [], title, 
     // Technique, Aspect and learning DC are the facts that make an art usable.
     const artFacts = [];
     if (row && row.technique_name) artFacts.push(`Technique: ${ownerSheetRunnableName(row.technique_name)}`);
-    if (row && Array.isArray(row.associated_sphere_record_ids) && row.associated_sphere_record_ids.length) {
-      artFacts.push(`Aspect: ${row.associated_sphere_record_ids
+    if (row && Array.isArray(row.associated_aspect_record_ids) && row.associated_aspect_record_ids.length) {
+      artFacts.push(`Aspect: ${row.associated_aspect_record_ids
         .map(id => ownerSheetRunnableName(String(id).split(".").pop().replace(/_/g, " "))).filter(Boolean).join(" / ")}`);
     }
     const artDcText = ownerLearningDcText(row && row.learning_dc);
@@ -10883,12 +10879,12 @@ function ownerDaoContent(context) {
     const pct = (value) => `${Math.round(Number(value || 0) * 100)}%`;
     const layers = built.layers;
     const tempered = layers.slice(1, 3).map(layer => layer.name).filter(Boolean);
-    const summary = gmInfoCard(`Primary Dao: ${ownerSheetRunnableName(built.primary_sphere)}${tempered.length ? `, tempered by ${tempered.join(" and ")}` : ""}`, [
+    const summary = gmInfoCard(`Primary Dao: ${ownerSheetRunnableName(built.primary_aspect)}${tempered.length ? `, tempered by ${tempered.join(" and ")}` : ""}`, [
       ownerSheetRunnableName(layers[0].reality_principle),
       Array.isArray(built.dao_verbs) && built.dao_verbs.length ? `Dao verbs: ${built.dao_verbs.join(", ")}.` : null,
       "Each Aspect the character knows adds a layer, weighted by investment (√(talents + 1)); the Dao is the pattern the layers make.",
-      Array.isArray(built.draft_spheres) && built.draft_spheres.length
-        ? `Draft profiles awaiting owner review: ${built.draft_spheres.join(", ")}.` : null,
+      Array.isArray(built.draft_aspects) && built.draft_aspects.length
+        ? `Draft profiles awaiting owner review: ${built.draft_aspects.join(", ")}.` : null,
     ]);
     const list = gmEl("div", "owner-talent-list");
     for (const layer of layers) {
@@ -11063,7 +11059,7 @@ function ownerSurfaceHumanContent(context, surface) {
     case "leveling": return ownerLevelingContent(context);
     case "background": return ownerBackgroundContent(context);
     case "paths_subpaths": return ownerPathsContent(context);
-    case "spheres_talents": return ownerSpheresContent(context);
+    case "aspects_talents": return ownerAspectsContent(context);
     case "insights": return ownerInsightsContent(context);
     case "actions": return ownerActionsContent(context);
     case "forged_techniques": return ownerRecordSurfaceContent(context, {
@@ -11326,8 +11322,8 @@ function gmBuildOverviewPanel(model, sheet) {
     model.pathLabel ? `Path: ${model.pathLabel}${model.subpathLabel ? ` · ${model.subpathLabel}` : ""}` : null,
     model.methodLabel ? `Primary Method: ${model.methodLabel}` : null,
     model.foundationLabel ? `Foundation: ${model.foundationLabel}` : null,
-    model.counts.spheres || model.counts.talents || model.counts.insights || model.counts.automaticComponents
-      ? `${model.counts.spheres} acquired Aspect${model.counts.spheres === 1 ? "" : "s"} · ${model.counts.talents} learned Talent${model.counts.talents === 1 ? "" : "s"}${model.counts.insights ? ` · ${model.counts.insights} Insight${model.counts.insights === 1 ? "" : "s"}` : ""}${model.counts.automaticComponents ? ` · ${model.counts.automaticComponents} automatic component${model.counts.automaticComponents === 1 ? "" : "s"}` : ""}`
+    model.counts.aspects || model.counts.talents || model.counts.insights || model.counts.automaticComponents
+      ? `${model.counts.aspects} acquired Aspect${model.counts.aspects === 1 ? "" : "s"} · ${model.counts.talents} learned Talent${model.counts.talents === 1 ? "" : "s"}${model.counts.insights ? ` · ${model.counts.insights} Insight${model.counts.insights === 1 ? "" : "s"}` : ""}${model.counts.automaticComponents ? ` · ${model.counts.automaticComponents} automatic component${model.counts.automaticComponents === 1 ? "" : "s"}` : ""}`
       : null,
   ];
   panel.appendChild(gmInfoCard("Build summary", summaryLines));
@@ -11422,13 +11418,13 @@ function gmBuildCultivationPanel(model, sheet) {
   if (subpathRows.length) panel.appendChild(gmInfoCard("Subpaths / Traditions", subpathRows));
   if (model.methodLabel) panel.appendChild(gmInfoCard("Primary Method", [model.methodLabel]));
   if (model.foundationLabel) panel.appendChild(gmInfoCard("Foundation", [model.foundationLabel]));
-  const sphereLines = [
-    `${model.counts.spheres} acquired Aspect${model.counts.spheres === 1 ? "" : "s"}`,
+  const aspectLines = [
+    `${model.counts.aspects} acquired Aspect${model.counts.aspects === 1 ? "" : "s"}`,
     `${model.counts.talents} learned Talent${model.counts.talents === 1 ? "" : "s"}`,
     `${model.counts.insights} Cultivation Insight${model.counts.insights === 1 ? "" : "s"}`,
     `${model.counts.automaticComponents} automatic Aspect component${model.counts.automaticComponents === 1 ? "" : "s"}`,
   ];
-  panel.appendChild(gmInfoCard("Aspects, Talents, and Insights", sphereLines));
+  panel.appendChild(gmInfoCard("Aspects, Talents, and Insights", aspectLines));
   if (model.advancementLevels.length) {
     const adv = gmEl("article", "gm-info-card");
     adv.appendChild(gmEl("h5", null, "Advancement history"));
@@ -11514,7 +11510,7 @@ function gmRoleplayFromDaoCard(dao) {
       ? `Built-in combat AI: ${GM_POSTURE_IN_COMBAT[posture.natural.trigram]}; when pressed it ${GM_POSTURE_IN_COMBAT[(stress || posture.natural).trigram]}.` : null,
     "Let the world notice who they keep becoming; do not tell the player what their Dao is.",
   ].filter(Boolean);
-  return gmInfoCard(`Roleplay from the character's Dao (${dao.primary_sphere}${dao.secondary_sphere ? `, ${dao.secondary_sphere}` : ""})`, lines);
+  return gmInfoCard(`Roleplay from the character's Dao (${dao.primary_aspect}${dao.secondary_aspect ? `, ${dao.secondary_aspect}` : ""})`, lines);
 }
 
 function gmBuildAuthoringPanel(model, sheet, {utility = false} = {}) {
@@ -11627,7 +11623,7 @@ function wireGmTabs(nav, container) {
 // Grow and Path acquisition. Only the explicit owner answer is sent to growth.
 function ownerLearningChoices(sheet) {
   const snapshot=sheet.display_owner_character_sheet || sheet.owner_character_sheet || {};
-  const block=snapshot.spheres_and_talents || {}, rows=block.pending_feature_choices || [];
+  const block=snapshot.aspects_and_talents || {}, rows=block.pending_feature_choices || [];
   const known=block.known_feature_choices || [];
   if (!rows.length && !known.length) return null;
   const panel=gmEl("section", "owner-learning-choices");
@@ -11914,7 +11910,7 @@ function renderOwnerSheet(sheet, targetHost = null) {
 }
 
 function setSelectedCharacterWorkspaceVisible(visible) {
-  for (const id of ["nonSphereAuthorityPanel", "ownerWorkflowPanel"]) {
+  for (const id of ["nonAspectAuthorityPanel", "ownerWorkflowPanel"]) {
     const panel = document.getElementById(id);
     if (panel) panel.hidden = !visible;
   }
@@ -12631,9 +12627,9 @@ function wireFinalCharacterReviewControls() {
 
 wireFinalCharacterReviewControls();
 
-async function openOwnerCharacterSheet(projectId, refreshNonSphere = true) {
+async function openOwnerCharacterSheet(projectId, refreshNonAspect = true) {
   const requestGeneration = ++gmSheetRequestGeneration;
-  invalidateNonSpherePanelActions();
+  invalidateNonAspectPanelActions();
   const finalReviewRequestSerial = resetFinalCharacterReviewState(projectId);
   renderOwnerSheetPending();
   try {
@@ -12651,7 +12647,7 @@ async function openOwnerCharacterSheet(projectId, refreshNonSphere = true) {
     setSelectedCharacterWorkspaceVisible(true);
     renderOwnerSheet(sheet);
     void loadFinalCharacterReviewPreview(projectId, finalReviewRequestSerial);
-    if (refreshNonSphere) void loadNonSphereAuthorityPanel(projectId);
+    if (refreshNonAspect) void loadNonAspectAuthorityPanel(projectId);
   } catch (error) {
     if (requestGeneration !== gmSheetRequestGeneration || selectedProject !== projectId) return;
     setSelectedCharacterWorkspaceVisible(false);
@@ -12660,7 +12656,7 @@ async function openOwnerCharacterSheet(projectId, refreshNonSphere = true) {
     const box = gmEl("section", "gm-error");
     box.appendChild(gmEl("strong", null, "The Factory could not open this character's sheet."));
     box.appendChild(gmEl("p", null, plainAPIError(error, "The character sheet could not be loaded.")));
-    box.appendChild(recoveryActionButton("Try again", () => { void openOwnerCharacterSheet(projectId, refreshNonSphere); }, true));
+    box.appendChild(recoveryActionButton("Try again", () => { void openOwnerCharacterSheet(projectId, refreshNonAspect); }, true));
     const technical = document.createElement("details");
     technical.className = "developer-diagnostics";
     const techSummary = document.createElement("summary");
@@ -16810,32 +16806,32 @@ if (ratifyGmAuthoringButton) ratifyGmAuthoringButton.onclick = async () => {
 };
 
 
-const refreshNonSphereButton = document.getElementById("refreshNonSphereAuthority");
-if (refreshNonSphereButton) refreshNonSphereButton.onclick = () => loadNonSphereAuthorityPanel();
-const setNonSphereMethodButton = document.getElementById("setNonSpherePrimaryMethod");
-if (setNonSphereMethodButton) setNonSphereMethodButton.onclick = () => {
-  const actionContext = currentNonSphereActionContext();
-  if (!actionContext) return rejectStaleNonSphereAction();
-  const methodId = document.getElementById("nonSpherePrimaryMethod").value;
-  if (methodId) updateNonSphere(`/api/non-sphere/projects/${encodeURIComponent(actionContext.projectId)}/primary-method`, {method_id: methodId, evidence_ids: readNonSphereEvidence(actionContext)}, actionContext);
+const refreshNonAspectButton = document.getElementById("refreshNonAspectAuthority");
+if (refreshNonAspectButton) refreshNonAspectButton.onclick = () => loadNonAspectAuthorityPanel();
+const setNonAspectMethodButton = document.getElementById("setNonAspectPrimaryMethod");
+if (setNonAspectMethodButton) setNonAspectMethodButton.onclick = () => {
+  const actionContext = currentNonAspectActionContext();
+  if (!actionContext) return rejectStaleNonAspectAction();
+  const methodId = document.getElementById("nonAspectPrimaryMethod").value;
+  if (methodId) updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/primary-method`, {method_id: methodId, evidence_ids: readNonAspectEvidence(actionContext)}, actionContext);
 };
-const setNonSphereAccessSourcesButton = document.getElementById("setNonSphereAccessSources");
-if (setNonSphereAccessSourcesButton) setNonSphereAccessSourcesButton.onclick = () => {
-  const actionContext = currentNonSphereActionContext();
-  if (!actionContext) return rejectStaleNonSphereAction();
+const setNonAspectAccessSourcesButton = document.getElementById("setNonAspectAccessSources");
+if (setNonAspectAccessSourcesButton) setNonAspectAccessSourcesButton.onclick = () => {
+  const actionContext = currentNonAspectActionContext();
+  if (!actionContext) return rejectStaleNonAspectAction();
   try {
-    updateNonSphere(`/api/non-sphere/projects/${encodeURIComponent(actionContext.projectId)}/access-sources`, {evidence_ids: readNonSphereEvidence(actionContext)}, actionContext);
+    updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/access-sources`, {evidence_ids: readNonAspectEvidence(actionContext)}, actionContext);
   } catch (error) {
-    document.getElementById("nonSphereTechnical").textContent = plainAPIError(error, "Committed evidence selection is invalid.");
+    document.getElementById("nonAspectTechnical").textContent = plainAPIError(error, "Committed evidence selection is invalid.");
   }
 };
-const setNonSphereFoundationButton = document.getElementById("setNonSphereFoundation");
-if (setNonSphereFoundationButton) setNonSphereFoundationButton.onclick = () => {
-  const actionContext = currentNonSphereActionContext();
-  if (!actionContext) return rejectStaleNonSphereAction();
-  updateNonSphere(`/api/non-sphere/projects/${encodeURIComponent(actionContext.projectId)}/foundation`, {foundation_id: document.getElementById("nonSphereFoundation").value || null}, actionContext);
+const setNonAspectFoundationButton = document.getElementById("setNonAspectFoundation");
+if (setNonAspectFoundationButton) setNonAspectFoundationButton.onclick = () => {
+  const actionContext = currentNonAspectActionContext();
+  if (!actionContext) return rejectStaleNonAspectAction();
+  updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/foundation`, {foundation_id: document.getElementById("nonAspectFoundation").value || null}, actionContext);
 };
-loadNonSphereAuthorityPanel().catch(() => {});
+loadNonAspectAuthorityPanel().catch(() => {});
 
 // W3-P1 owner staging, Save As, continuation, and read-only demo boundary.
 let ownerStagedArtifact = null;

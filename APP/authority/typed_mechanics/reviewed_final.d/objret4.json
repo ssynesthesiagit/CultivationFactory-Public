@@ -1,0 +1,357 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "FIRE_TAL_BURN_THROUGH": {
+   "text_sha256": "2ece84be1fc739d296ec3fecd53c215e4d8ceca4ec4739ab2256794c4a60c9cb",
+   "effects": [
+    {
+     "type": "object_damage",
+     "attack_roll": true,
+     "dice": {
+      "count": 6,
+      "sides": 10
+     },
+     "dice_by_cl": [
+      [
+       5,
+       9,
+       6,
+       10
+      ],
+      [
+       10,
+       14,
+       8,
+       10
+      ],
+      [
+       15,
+       20,
+       10,
+       10
+      ]
+     ],
+     "damage_types": [
+      "fire"
+     ],
+     "ignore_threshold": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:146",
+     "on_destroy": {
+      "radius_ft": 5,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:146",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [
+           "fire"
+          ],
+          "duration": "instant",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:146"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "burning",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "special",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:146"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.chains.drag_the_mountain_gate": {
+   "text_sha256": "55d0b22b9c3ae23eb5bea7c2b91f575be30f3e6515e6325d61404aeb86beffb7",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "bludgeoning",
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115",
+       "origin": "model_v2"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 30,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115",
+       "origin": "model_v2"
+      },
+      {
+       "type": "half_damage",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 6,
+      "sides": 10
+     },
+     "damage_types": [
+      "bludgeoning",
+      "slashing"
+     ],
+     "multiplier": 2,
+     "needs": [
+      "unattended"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:115"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 90,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 6,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#heaven_dragging_chain": {
+   "text_sha256": "4e0cba56a0741331cfdd9a269f43d8f15f49b887c5138187dab0d55be05090b6",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 10,
+        "count_formula": null,
+        "sides": 10,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "bludgeoning",
+        "slashing"
+       ],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
+       "origin": "model_v2"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 60,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
+       "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
+       "origin": "model_v2"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 15,
+       "on": "",
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144",
+       "origin": "model_v2"
+      },
+      {
+       "type": "half_damage",
+       "origin": "model_v2"
+      }
+     ],
+     "origin": "model_v2"
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 10,
+      "sides": 10
+     },
+     "damage_types": [
+      "bludgeoning",
+      "slashing"
+     ],
+     "multiplier": 2,
+     "needs": [
+      "unattended"
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:144"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 180,
+    "kind": "feet"
+   },
+   "cost": [
+    [
+     {
+      "amount": 12,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

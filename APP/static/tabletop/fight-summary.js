@@ -1,5 +1,4 @@
-// End-of-fight summary (owner 2026-10-06: "a summary of damage and healing and stuff … a list of the fighters and
-// various metrics"). Reads only the recorded summary the service sends with a finished fight (combat/fight_summary.py);
+// End-of-fight summary. Reads only the recorded summary the service sends with a finished fight (combat/fight_summary.py);
 // this file never computes a number itself, it only lays them out.
 
 const esc = text => String(text ?? "").replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));

@@ -1,4 +1,4 @@
-"""Deafened (owner 2026-09-26: "deafened does what in 5.5e? apply it").
+"""Deafened.
 
 2024 Deafened: "You can't hear and automatically fail any ability check that requires hearing." Tianxia's own books
 do not define it. In combat: an ability whose targets must hear the user ("One creature that can hear you": Iron

@@ -7,7 +7,7 @@
   "grants": [
     {
       "owner": "TAL_IRON_FIST_IRON_FIST_TRAINING",
-      "scope": "tianxia.sphere.iron_fist",
+      "scope": "tianxia.aspect.iron_fist",
       "source_prefix": "TAL_IRON_FIST_",
       "attack_kind": "unarmed",
       "abilities": ["STR", "DEX"]

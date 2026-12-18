@@ -21,7 +21,6 @@ its policy simple (combat/typed_reactions.py's module docstring).
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from dataclasses import dataclass, replace
@@ -32,7 +31,9 @@ from .trigger_overlay import from_model as _overlay_from_model, kind_for_event, 
 from .trigger_overlay import lookup as _overlay_lookup, model_row as _overlay_model_row
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "reaction_trigger_phrases.json"
+SUMMONS_PATH = RULES_PATH.parent / "summons.json"
 _CACHE: dict[str, Any] = {}
+_SUMMON_GROUPS_CACHE: dict[str, Any] = {}
 
 # Kinds an engine hook actually runs (combat/typed_reactions.py). ally_hit/ally_attacked/
 # ally_missed/ally_damaged are offered to other active Factory fighters on the target's own
@@ -56,9 +57,14 @@ RUNNABLE_KINDS = frozenset({
     "initiative", "grapple_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8 (owner 2026-09-26): another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
     "moved", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
-    # Riders lane 2 (2026-09-29): a creature gains the Hidden or Invisible condition (combat/ext/exposed.py fires it).
+    # Riders lane 2 (2026-09-29): a creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
     "became_hidden",
     "temp_hp_gained", "cp_restored", "benefit_gained",
+    # EVENTSEAM1 (owner 2026-12-08): a mark is spent. combat/typed_executor.block_spend_mark emits it
+    # after the mark is removed, so an on_event rider can read "when you spend X Mark".
+    "spend_mark",
+    # EVENTSEAM2 (Karpal 2026-12-11): a turn ends, a mark is placed, an effect ends. on_event rows only.
+    "turn_end", "mark_applied", "effect_ended",
 })
 
 _SIGHT_RE = re.compile(r"\b(?:that )?you can (?:see|perceive|hear)\b|\byou are aware of\b|\bthat can (?:see|hear)\b")
@@ -125,11 +131,11 @@ _MARK_NAME_RE = re.compile(r"bearing (?:one of )?your ((?:[A-Z][\w'-]*\s*){1,4})
                            r"(?=\s+(?:hits?|misses?|targets?|makes?|uses?|moves?|deals?|forces?|within|succeeds?|fails?|regains?"
                            r"|dies|drops?|attacks?|casts?|would|ends?|starts?|begins?|enters?|leaves?|takes?)\b|[.,;]|$)")
 _MARKED_CREATURE_RE = re.compile(r"\ba marked creature\b|\bwith (?:a|one of your) marks?\b", re.I)
-# Step 8 (owner 2026-09-26): "a creature with a Fracture Mark", "with your Tension Mark", "a Resonance Marked creature".
+# Step 8: "a creature with a Fracture Mark", "with your Tension Mark", "a Resonance Marked creature".
 _WITH_MARK_RE = re.compile(r"\bwith (?:a|an|your|one of your) ((?:[A-Z][\w'-]*\s+){1,3}(?:Mark|Trace))s?\b")
 _ZONE_LOS_RE = re.compile(r"line of sight passes through your ((?:[A-Z][\w'-]*\s*){1,4})(?=[.,;]|$)")
 _NAMED_MARKED_RE = re.compile(r"\b((?:(?!(?:A|An|The)\s)[A-Z][\w'-]*\s+){1,3})Marked (?:creature|target)\b")
-# Step 15 (owner 2026-09-26): "Your Marked Star hits you" -- the creature bearing your Star Mark.
+# Step 15: "Your Marked Star hits you" -- the creature bearing your Star Mark.
 _YOUR_MARKED_RE = re.compile(r"\b[Yy]our Marked ([A-Z][\w'-]*)\b(?! (?:creature|target)\b)")
 
 
@@ -152,6 +158,46 @@ def _requires_mark(trigger: str) -> str | None:
     if _MARKED_CREATURE_RE.search(trigger or ""):
         return "*"
     return None
+
+
+# Printed bond forms with no summon creature of their own today (Bible, Spirit
+# Intercession: "your bonded spirit, hosted vessel, or spirit shrine"): naming
+# them here keeps the restriction right if such a creature reaches the table.
+_BOND_FORM_GROUPS = {"hosted vessel": "hosted_vessel", "spirit shrine": "spirit_shrine"}
+
+
+def _summon_groups_by_name() -> dict[str, str]:
+    """Summon creature printed name (lowercase) to summon group, from summons.json data."""
+    mtime = SUMMONS_PATH.stat().st_mtime_ns if SUMMONS_PATH.exists() else None
+    if _SUMMON_GROUPS_CACHE.get("mtime") != mtime:
+        names = dict(_BOND_FORM_GROUPS)
+        if mtime is not None:
+            creatures = json.loads(SUMMONS_PATH.read_text(encoding="utf-8")).get("creatures") or {}
+            for group, creature in creatures.items():
+                name = str(creature.get("name") or "").lower()
+                if name:
+                    names[name] = group
+        _SUMMON_GROUPS_CACHE.update(mtime=mtime, data=names)
+    return _SUMMON_GROUPS_CACHE["data"]
+
+
+def _subject_summon_groups(trigger: str) -> frozenset[str]:
+    """Summon groups a trigger names as the protected subject ("your bonded spirit, ...").
+
+    Only a possessive naming ("your <creature>") activates the restriction; every
+    creature name printed in that trigger then counts, so a list after the first
+    possessive ("your bonded spirit, hosted vessel, or spirit shrine") is included.
+    Empty when the trigger names no owned creature: the row then answers any ally,
+    as before. Enforced for ally_* rows in combat/typed_reactions.py.
+    """
+    text = (trigger or "").lower()
+    names = _summon_groups_by_name()
+    present = {group for name, group in names.items() if re.search(rf"\b{re.escape(name)}\b", text)}
+    if not present:
+        return frozenset()
+    if not any(re.search(rf"\byour {re.escape(name)}\b", text) for name, group in names.items() if group in present):
+        return frozenset()
+    return frozenset(present)
 
 
 def rules() -> dict[str, Any]:
@@ -182,13 +228,13 @@ class TriggerMatch:
     # hooks enforce it (only kinds where the triggering creature is a fixed, single other actor).
     requires_mark: str | None = None
     requires_zone_los: str | None = None  # named, reactor-owned zone intersecting source-to-subject sight line
-    # A reading of the trigger (owner 2026-09-26: "i want all the reactions usable ... we can update the phrasing";
-    # authority/typed_mechanics/trigger_readings.jsonl): the limits combat checks for it, beyond the ones above.
+    # A reading of the trigger (authority/typed_mechanics/trigger_readings.jsonl): the limits combat checks for it, beyond the ones above.
     includes_self: bool | None = None       # "you or an ally"; None: the compiler reads the printed phrase
     any_subject: bool = False               # an ally_* kind that answers any creature ("damages a creature other than you")
     allies_only: bool = False               # only allies of the reactor (a willing creature, an ally's technique)
     self_only: bool = False                 # only the reactor (enters YOUR reach)
     mark_on: str = "source"                 # requires_mark is checked on the triggering creature or on the "subject"
+    subject_summon_groups: frozenset[str] = frozenset()  # ally_* only: the protected subject must be the reactor's own summon of one of these groups ("your bonded spirit, ..."); empty = any ally
     opportunity_only: bool = False          # an attacked row only for an opportunity attack
     teleport_only: bool = False
     min_move_ft: int = 0
@@ -255,6 +301,7 @@ def classify_trigger(trigger: str | None) -> TriggerMatch:
                "save_abilities": _save_abilities(core), "damage_types": _damage_types(core), "conditions": _conditions(core),
                "requires_resource": _requires_resource(trigger), "requires_mark": _requires_mark(trigger),
                "requires_zone_los": (re.sub(r"\s+", " ", zone.group(1)).strip() if (zone := _ZONE_LOS_RE.search(trigger)) else None),
+               "subject_summon_groups": _subject_summon_groups(trigger),
                # "A creature within your reach misses you" (Hammer Rebuke, Counter Palm; owner playtest 2026-09-29: they
                # answered attacks from across the map): the triggering creature must be within the reactor's reach.
                "source_within_reach": bool(_SOURCE_IN_REACH.match(core))}
@@ -347,23 +394,24 @@ def _match_from_event(event: dict[str, Any], reading: str) -> TriggerMatch:
     return TriggerMatch(kind=str(event["kind"]), reading=reading, allies_only=bool(event.get("allies")),
                         save_abilities=frozenset(event.get("save_abilities") or ()), damage_types=frozenset(str(kind).upper() for kind in event.get("damage_types") or ()),
                         conditions=frozenset(event.get("conditions") or ()), rolls=frozenset(event.get("rolls") or ()),
-                        economies=frozenset(event.get("economies") or ()), natural=frozenset(event.get("natural") or ()), **fields)
+                        economies=frozenset(event.get("economies") or ()), natural=frozenset(event.get("natural") or ()),
+                        subject_summon_groups=frozenset(event.get("subject_summon_groups") or ()), **fields)
 
 
 #: A reviewed record's own trigger classification: ``activation.classification`` in the typed authority
 #: (reviewed_final.d), ``{"kinds": [...], plus any TriggerMatch limit field}``. The reviewed typing is the source
 #: of truth for what the reaction answers, exactly like the typed ``requires_sight``/``requires_shield`` qualifiers
 #: in combat/factory_compiler.py: a record that types it is not re-classified from its printed sentence, so the
-#: answer cannot change because the sentence was reworded -- or because the public test mirror replaces printed
-#: prose with pseudo-words (tools/public_test_prose.py), which leaves no phrase for the classifier to read.
+#: answer cannot change because the sentence was reworded.
 CLASSIFICATION = "classification"
 _CLASSIFICATION_FIELDS = frozenset({
     "melee_only", "ranged_only", "requires_sight", "range_ft", "save_abilities", "damage_types", "conditions",
     "requires_resource", "requires_mark", "requires_zone_los", "includes_self", "any_subject", "allies_only",
     "self_only", "mark_on", "opportunity_only", "teleport_only", "min_move_ft", "source_within_reach",
     "requires_hearing_technique", "rolls", "outcome", "toward", "needs", "economies", "natural", "action",
-    "source_name", "min_cost", "grappling"})
-_CLASSIFICATION_SETS = frozenset({"save_abilities", "damage_types", "conditions", "rolls", "economies", "natural"})
+    "source_name", "min_cost", "grappling", "subject_summon_groups"})
+_CLASSIFICATION_SETS = frozenset({"save_abilities", "damage_types", "conditions", "rolls", "economies", "natural",
+                                  "subject_summon_groups"})
 
 
 def typed_classifications(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
@@ -425,7 +473,7 @@ def readings_for(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
     if declared is not None:
         return declared
     identity = str(mechanic.get("mechanic_id"))
-    row = _reading_rows().get((identity, hashlib.sha256(trigger.encode("utf-8")).hexdigest()))
+    row = _reading_rows().get((identity, (mechanic.get("source") or {}).get("text_sha256") or ""))
     # Sealed event grammar is mechanics, not display prose. Keep an available
     # legacy reading's descriptive label while executing the sealed events.
     # This path serves Yang completion/Overkindled and other reviewed readings.
@@ -479,12 +527,12 @@ def _classify_mechanic(mechanic: dict[str, Any], trigger: str | None) -> Trigger
         return base  # explicit gain vocabulary wins over stale normalization
     # Owner 2026-09-26 ("make sure the mechanics aren't damaged"): the reactor's own hit or miss
     # ("After you hit ...") is never an attack on the reactor, whatever the phrase classifier matched.
-    reading = _overlay_model_row(mechanic.get("mechanic_id"), trigger)
+    reading = _overlay_model_row(mechanic.get("mechanic_id"), (mechanic.get("source") or {}).get("text_sha256"))
     if reading is not None and _overlay_own_action(reading) and not base.kind.startswith("own_"):
         return replace(base, kind="unsupported")
     # Owner 2026-09-26: the normalized-trigger overlay (tools/normalize_triggers.py), matched to this
     # mechanic's *current* trigger text.
-    row = _overlay_lookup(mechanic.get("mechanic_id"), trigger)
+    row = _overlay_lookup(mechanic.get("mechanic_id"), (mechanic.get("source") or {}).get("text_sha256"))
     if row is None:
         return base
     kind = kind_for_event(row["event"], row.get("subject"))

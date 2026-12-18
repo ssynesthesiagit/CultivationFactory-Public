@@ -7,7 +7,7 @@ detection, but their height contributes on inferred building boundaries,
 matching the editor. Open-air courtyard overrides do. The rasterizer is
 injected to avoid a dependency cycle with tabletop.py.
 """
-from .map_heights import DEFAULTS, roof_height_ft, wall_height_ft
+from .map_heights import DEFAULTS, wall_height_ft
 
 
 def roof_regions(document, rasterizer):
@@ -83,29 +83,24 @@ def roof_regions(document, rasterizer):
     return sorted(buildings, key=lambda r: (r["y"], r["x"]))
 
 
-def roof_cells(document, rasterizer):
+def roof_cells(surfaces):
     """[{x, y, roof_top_height_ft}] in feet above map ground, integers only.
 
+    Read from the map's enabled roof surfaces (combat/roof_geometry.py
+    surfaces_for_map), so a map's roof regions are found once per conversion.
     These are horizontal opaque surfaces, NOT columns from ground to roof.
     Sight crossing the surface cannot see the room beneath it. They impose no
     movement rule here. Rendering transparency and viewer/GM toggles never
     remove surfaces; authored roofs.enabled=False means an open-air building.
     """
-    settings = document.get("roofs", {})
-    if settings.get("enabled") is False:
-        return []
-    covered = {}
-    for region in roof_regions(document, rasterizer):
-        override = next((row for row in settings.get("regions", [])
-                         if (row["x"], row["y"]) in region["footprint"]), {})
-        if override.get("enabled") is False:
-            continue
-        top = roof_height_ft({**settings, **override}, region["wall_height_ft"])
-        for cell in region["footprint"]:
-            covered[cell] = max(top, covered.get(cell, 0))
-    # A skylight is a transparent panel and an open aperture is empty: neither
-    # is an opaque sight surface (combat/roof_geometry.py applies the same rule).
-    see_through = {(o["x"], o["y"]) for o in settings.get("openings", [])
-                   if o.get("kind") == "skylight" or o.get("open") is True}
+    covered, see_through = {}, set()
+    for surface in surfaces:
+        for cell in surface["cells"]:
+            key = cell["x"], cell["y"]
+            covered[key] = max(surface["height_ft"], covered.get(key, 0))
+        # A skylight is a transparent panel and an open aperture is empty:
+        # neither is an opaque sight surface.
+        see_through.update((o["x"], o["y"]) for o in surface.get("openings", [])
+                           if o.get("kind") == "skylight" or o.get("open") is True)
     return [{"x": x, "y": y, "roof_top_height_ft": covered[x, y]}
             for x, y in sorted(covered, key=lambda c: (c[1], c[0])) if (x, y) not in see_through]

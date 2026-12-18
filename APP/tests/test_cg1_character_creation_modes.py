@@ -2,12 +2,16 @@ from __future__ import annotations
 import json
 import hashlib
 import io
+import shutil
 import zipfile
 from pathlib import Path
 import pytest
 from app.core import Database, Settings, canonical_json, FoundryError, sha256_bytes, sha256_json
 from character_creation import CharacterCreationExecutionService
 import character_creation.service as cc_service
+
+# 818 s on Swarmlord (61 passed, 12-16): this file runs nightly only until an Ember lane speeds it up (Karpal R3c).
+pytestmark = pytest.mark.slow
 
 class Projects:
     def __init__(self,db): self.db=db; self.lock_proof_calls=[]
@@ -118,12 +122,63 @@ def _pinned_vendor(factory_environment):
 
 def pinned_content_lock() -> dict:
     from app.core import CORE_PACK_ID, CORE_PACK_VERSION
-    from character_creation.compiler_selection_authority import PINNED_CORE_PACK_HASH
     return {
         "catalog_build_id": "CG1-MODES-TEST",
         "lock_hash": "a" * 64,
-        "packs": [{"pack_id": CORE_PACK_ID, "version": CORE_PACK_VERSION, "content_hash": PINNED_CORE_PACK_HASH}],
+        "packs": [{"pack_id": CORE_PACK_ID, "version": CORE_PACK_VERSION, "content_hash": "a" * 64}],
     }
+
+
+@pytest.fixture(scope="session")
+def core_pack_template(tmp_path_factory, factory_environment):
+    """Build the core catalog once per session for tests to copy."""
+    from catalog.service import CatalogService
+    from tests.r4v_harness import provision_external_test_key
+
+    root = tmp_path_factory.mktemp("cg1 core pack template")
+    db = Database(settings(root))
+    db.migrate()
+    provision_external_test_key(db.settings.data_dir)
+    report = CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = {"pack_id": report["pack_id"], "version": report["pack_version"],
+            "content_hash": report["pack_hash"], "build_id": report["build_id"]}
+    return {"data_dir": db.settings.data_dir, "pack": pack}
+
+
+def _make_with_core_pack(tmp: Path, template: dict):
+    shutil.copytree(template["data_dir"], settings(tmp).data_dir)
+    return make(tmp)
+
+
+def _rebuilt_core_pack(db, template) -> dict:
+    """Declare the installed core pack on project p and return its lock row.
+
+    The core pack installs by content identity (``<declared>+<12 hex>``, see
+    ``CatalogService.rebuild_core``), so the installed version and hash come
+    from the session template's rebuild report.  Sealing ``pinned_content_lock`` (plain version,
+    ``a``*64 hash) raises ``PACK_LOCK_NOT_INSTALLED`` because that pack was
+    never installed, and leaving the stub project's declared content lock
+    pointing at it fails the same way for any reader that verifies the
+    declared lock.  So, like ``ProjectStore.create_project``, declare the
+    exact installed pack in the stub project document (project ``p`` from
+    ``make``) with the canonical lock hash, in addition to the snapshot
+    seals the callers take from the returned row.
+    """
+    pack = template["pack"]
+    declared = [{"pack_id": pack["pack_id"], "version": pack["version"],
+                 "content_hash": pack["content_hash"]}]
+    lock_hash = sha256_json({"catalog_build_id": pack["build_id"], "packs": declared})
+    with db.transaction() as conn:
+        project = json.loads(conn.execute(
+            "SELECT project_json FROM projects WHERE project_id='p'").fetchone()[0])
+        project["content_lock"] = {
+            "catalog_build_id": pack["build_id"],
+            "lock_hash": lock_hash,
+            "packs": declared,
+        }
+        conn.execute("UPDATE projects SET project_json=? WHERE project_id='p'",
+                     (canonical_json(project),))
+    return pack
 
 
 def stub_project_document() -> dict:
@@ -169,7 +224,7 @@ def test_materialize_constructed_arts_skips_authority_lookup_without_relevant_ro
     )
     ordinary_plan = {
         "stage2_proposal": {
-            "choices": [{"kind": "qi", "record_id": "tianxia.sphere.fire"}],
+            "choices": [{"kind": "qi", "record_id": "tianxia.aspect.fire"}],
         },
     }
 
@@ -283,19 +338,17 @@ def test_scratch_compile_binds_the_incoming_response_hash(tmp_path,monkeypatch):
     assert observed['response_sha256']==sha256_bytes(response_text.encode('utf-8'))
 
 
-def _owner_gear_warning_submission(tmp_path, factory_environment):
-    svc, _, db = make(tmp_path / "owner-gear-warning")
+def _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from catalog.service import CatalogService
     from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
     # Constructed kit validation needs genuine immutable pack membership in
     # each scratch database, unlike the ordinary modes-test plan.
+    svc, _, db = _make_with_core_pack(tmp_path / "owner-gear-warning", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = _rebuilt_core_pack(db, core_pack_template)
     store = ProjectStore(db)
-    pack = pinned_content_lock()["packs"][0]
     with db.transaction() as conn:
         seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
         store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
@@ -333,8 +386,8 @@ def _owner_gear_warning_submission(tmp_path, factory_environment):
     return svc, run, submitted, warning
 
 
-def test_real_compile_submission_persists_owner_gear_warning_and_review_quality(tmp_path, factory_environment):
-    svc, run, submitted, warning = _owner_gear_warning_submission(tmp_path, factory_environment)
+def test_real_compile_submission_persists_owner_gear_warning_and_review_quality(tmp_path, factory_environment, core_pack_template):
+    svc, run, submitted, warning = _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template)
     # Owner-gear messages are advice: they stay listed but do not make the candidate NEEDS_REVIEW.
     assert submitted["status"] == "READY_FOR_REVIEW"
     assert submitted["validation"].get("valid"), submitted["validation"]
@@ -349,11 +402,11 @@ def test_real_compile_submission_persists_owner_gear_warning_and_review_quality(
     assert reloaded["warnings"] == submitted["warnings"]
 
 
-def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory_environment, monkeypatch):
+def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory_environment, core_pack_template, monkeypatch):
     from types import SimpleNamespace
     from character_creation import auto_token
 
-    svc, run, submitted, _ = _owner_gear_warning_submission(tmp_path, factory_environment)
+    svc, run, submitted, _ = _owner_gear_warning_submission(tmp_path, factory_environment, core_pack_template)
     quality = dict(submitted["quality"], status="NEEDS_REVIEW")
     with svc.db.transaction() as conn:
         conn.execute("UPDATE character_creation_runs SET status=?, quality_json=? WHERE run_id=?",
@@ -402,19 +455,17 @@ def test_owner_gear_warning_retry_local_build_recompiles_clean(tmp_path, factory
     ("A fighter with no shield but carries a spear", "tianxia.mortal.weapon.qiang",
      {"tianxia.mortal.weapon.duan_qiang", "tianxia.mortal.weapon.qiang"}),
 ])
-def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, concept, purchase, expected):
+def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchase, expected):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from catalog.service import CatalogService
     from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
-    svc, _, db = make(tmp_path / "gear-clauses")
     # Use real immutable catalog membership and production kit construction;
     # Stage 1/2 and artifact collaborators remain the modes-test doubles.
+    svc, _, db = _make_with_core_pack(tmp_path / "gear-clauses", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = _rebuilt_core_pack(db, core_pack_template)
     store = ProjectStore(db)
-    pack = pinned_content_lock()["packs"][0]
     with db.transaction() as conn:
         seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
         store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
@@ -496,22 +547,20 @@ def test_owner_gear_clauses_submit_and_reload(tmp_path, factory_environment, con
     ("A fighter carrying a staff and sickle", ["tianxia.mortal.weapon.gun", "tianxia.mortal.weapon.lian"]),
     ("A fighter carrying a meteor hammer and chain whip", ["tianxia.mortal.weapon.liu_xing_chui", "tianxia.mortal.weapon.jie_bian"]),
 ])
-def test_coordinated_gear_submission_and_reload(tmp_path, factory_environment, concept, purchases):
-    _coordinated_gear_submission_and_reload(tmp_path, factory_environment, concept, purchases)
+def test_coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases):
+    _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases)
 
 
-def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, concept, purchases, *, quantity_advisories=(), dagger_count=None, background="tianxia.background.abandoned_orphan", check_omission=False):
+def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, core_pack_template, concept, purchases, *, quantity_advisories=(), dagger_count=None, background="tianxia.background.abandoned_orphan", check_omission=False):
     """Exercise real sealed gear submission/reload, also with fake embeddings."""
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from catalog.service import CatalogService
     from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
-    svc, _, db = make(tmp_path / "coordinated-gear")
+    svc, _, db = _make_with_core_pack(tmp_path / "coordinated-gear", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = _rebuilt_core_pack(db, core_pack_template)
     store = ProjectStore(db)
-    pack = pinned_content_lock()["packs"][0]
     with db.transaction() as conn:
         seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
         store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
@@ -591,13 +640,13 @@ def _coordinated_gear_submission_and_reload(tmp_path, factory_environment, conce
 
 @pytest.mark.parametrize("dagger_count", [1, 2])
 @pytest.mark.parametrize("phrase", ["a dagger", "two daggers"])
-def test_quantity_advice_submission_and_reload(tmp_path, factory_environment, dagger_count, phrase):
+def test_quantity_advice_submission_and_reload(tmp_path, factory_environment, core_pack_template, dagger_count, phrase):
     advisories = [] if phrase == "a dagger" else [
         "Your concept asks for two daggers; one is required. The quantity isn't enforced automatically, so only the required copy is guaranteed."
     ]
     # The background already grants one dagger; Option B can buy another.
     submitted, reloaded = _coordinated_gear_submission_and_reload(
-        tmp_path, factory_environment, f"A fighter who wields {phrase}",
+        tmp_path, factory_environment, core_pack_template, f"A fighter who wields {phrase}",
         ["tianxia.mortal.weapon.bi_shou"] * (dagger_count - 1),
         quantity_advisories=advisories, dagger_count=dagger_count,
     )
@@ -607,12 +656,12 @@ def test_quantity_advice_submission_and_reload(tmp_path, factory_environment, da
 
 
 @pytest.mark.parametrize("phrase", ["a small knife", "a hunting knife", "two hunting knives", "a pair of small knives"])
-def test_printed_knife_submission_and_reload(tmp_path, factory_environment, phrase):
+def test_printed_knife_submission_and_reload(tmp_path, factory_environment, core_pack_template, phrase):
     advisories = [] if phrase in {"a small knife", "a hunting knife"} else [
         f"Your concept asks for {phrase}; one is required. The quantity isn't enforced automatically, so only the required copy is guaranteed."
     ]
     _coordinated_gear_submission_and_reload(
-        tmp_path, factory_environment, f"A fighter carrying {phrase}", ["tianxia.mortal.weapon.bi_shou"],
+        tmp_path, factory_environment, core_pack_template, f"A fighter carrying {phrase}", ["tianxia.mortal.weapon.bi_shou"],
         quantity_advisories=advisories, dagger_count=1,
         background="tianxia.background.merchant_clan_scion", check_omission=True,
     )
@@ -624,17 +673,15 @@ def test_printed_knife_submission_and_reload(tmp_path, factory_environment, phra
     ("A fighter using a meteor hammer or maul", 100),
     ("A fighter using a meteor hammer or maul", 99),
 ])
-def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_environment, concept, remaining):
+def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_environment, core_pack_template, concept, remaining):
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
-    from catalog.service import CatalogService
     from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
-    svc, _, db = make(tmp_path / "gear-confidence-budget")
+    svc, _, db = _make_with_core_pack(tmp_path / "gear-confidence-budget", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = _rebuilt_core_pack(db, core_pack_template)
     store = ProjectStore(db)
-    pack = pinned_content_lock()["packs"][0]
     title = "Maul master" if remaining is not None else ""
     with db.transaction() as conn:
         seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
@@ -728,9 +775,8 @@ def test_advisory_and_shared_purchase_submission_reload(tmp_path, factory_enviro
      ["tianxia.mortal.weapon.liu_xing_chui"]),
 ])
 def test_named_gear_controller_commit_submission_and_reload(
-    tmp_path, factory_environment, concept, path, option, weapon_cue, purchases,
+    tmp_path, factory_environment, core_pack_template, concept, path, option, weapon_cue, purchases,
 ):
-    from catalog.service import CatalogService
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
     from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
     from character_creation.creative_controller.linear_walk import commit_option
@@ -738,11 +784,10 @@ def test_named_gear_controller_commit_submission_and_reload(
     from project_store.service import ProjectStore
     from tests.r4v_harness import provision_external_test_key
 
-    svc, _, db = make(tmp_path / "controller-gear")
+    svc, _, db = _make_with_core_pack(tmp_path / "controller-gear", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = _rebuilt_core_pack(db, core_pack_template)
     store = ProjectStore(db)
-    pack = pinned_content_lock()["packs"][0]
     with db.transaction() as conn:
         seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
         store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
@@ -836,10 +881,9 @@ def test_named_gear_controller_commit_submission_and_reload(
     ("lucky", "option_a"), ("lucky", "option_b"),
 ])
 def test_guaranteed_gear_budget_assembly_submission_reload(
-    tmp_path, factory_environment, monkeypatch, coin_case, option,
+    tmp_path, factory_environment, core_pack_template, monkeypatch, coin_case, option,
 ):
     from copy import deepcopy
-    from catalog.service import CatalogService
     from character_creation.constructed_arts.records import construct_starting_kit, build_starting_kit_record
     from character_creation.creative_controller.linear_assembly import build_response
     from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
@@ -877,11 +921,10 @@ def test_guaranteed_gear_budget_assembly_submission_reload(
     if coin_case == "pinned":
         assert starting_kits.deterministic_kit_coin_cc(background, path, "option_b") == 1550
 
-    svc, _, db = make(tmp_path / "guaranteed-controller-gear")
+    svc, _, db = _make_with_core_pack(tmp_path / "guaranteed-controller-gear", core_pack_template)
     provision_external_test_key(db.settings.data_dir)
-    CatalogService(db).rebuild_core(factory_environment["root"])
+    pack = _rebuilt_core_pack(db, core_pack_template)
     store = ProjectStore(db)
-    pack = pinned_content_lock()["packs"][0]
     with db.transaction() as conn:
         seal = store.verified_pack_seal(conn, pack["pack_id"], pack["version"], pack["content_hash"])
         store._snapshot_pack_seals(conn, "p", [seal], locked_at="now")
@@ -1095,7 +1138,7 @@ def test_identity_drops_only_known_sheet_transport_paths_and_preserves_mechanics
             },
         },
         "sheet_artifact": {"path": "scratch-e", "sha256": "sheet-artifact-a"},
-        "owner_character_sheet": {"spheres_and_talents": {"paths": [{"path": "qi-path"}]}},
+        "owner_character_sheet": {"aspects_and_talents": {"paths": [{"path": "qi-path"}]}},
     }
     second = json.loads(json.dumps(first))
     second["advanced_details"]["projection_status"]["artifacts"][0]["path"] = "scratch-other"
@@ -1310,7 +1353,7 @@ def test_complete_manual_request_zip_is_deterministic_and_exact(tmp_path, monkey
             assert private_manual_collection['nonce'].encode('utf-8') not in response_schema_bytes
             assert private_manual_collection['seed'].encode('utf-8') not in response_schema_bytes
         preferred_by_slot = response_schema['preferred_response']['properties']['selection_intent']['properties']['by_slot']
-        for slot_id in ('sphere_priorities', 'insight_priorities', 'item_priorities'):
+        for slot_id in ('aspect_priorities', 'insight_priorities', 'item_priorities'):
             if slot_id in preferred_by_slot['properties'] and preferred_by_slot['properties'][slot_id]['items']['enum']:
                 assert slot_id in preferred_by_slot['required']
                 assert preferred_by_slot['properties'][slot_id]['minItems'] >= 1

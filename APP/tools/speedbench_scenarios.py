@@ -25,45 +25,25 @@ SCENARIOS = ('toggle', 'melee', 'area', 'movement', 'ai_step', 'ai_sequence',
 
 @contextmanager
 def counters():
-    from combat import ext, gate3_storage
+    from combat import gate3_storage
     from combat.gate5_service import CombatService
     from combat.gate4_engine import Gate4ControllerEngine
     counts = Counter()
-    # Adopted from Ino's a1prof/count.py: _selected counts dispatches,
-    # invoke counts actual subscriber calls, run_strict estimates its fan-out.
-    dispatches, subscribers = Counter(), Counter()
     hooks = {}
     def wrap(original, key):
         def call(*args, **kwargs):
             counts[key] += 1
             return original(*args, **kwargs)
         return call
-    invoke, selected, strict = ext.invoke, ext._selected, ext.run_strict
-    def dispatch(point, *args, **kwargs):
-        subscribers[point] += 1
-        return invoke(point, *args, **kwargs)
-    def select(point, args):
-        dispatches[point] += 1
-        return selected(point, args)
-    def run_strict(point, *args, **kwargs):
-        dispatches['strict:' + point] += 1
-        subscribers['strict:' + point] += len(ext._HOOKS.get(point, ()))
-        return strict(point, *args, **kwargs)
     with patch.object(CombatService, '_load_session', wrap(CombatService._load_session, 'session_loads')), \
          patch.object(gate3_storage.Gate3Persistence, '_plan_load', wrap(gate3_storage.Gate3Persistence._plan_load, 'loads')), \
-         patch.object(Gate4ControllerEngine, 'legal_candidates', wrap(Gate4ControllerEngine.legal_candidates, 'candidates')), \
-         patch.object(ext, 'invoke', dispatch), \
-         patch.object(ext, '_selected', select), \
-         patch.object(ext, 'run_strict', run_strict):
+         patch.object(Gate4ControllerEngine, 'legal_candidates', wrap(Gate4ControllerEngine.legal_candidates, 'candidates')):
         try:
             yield counts, hooks
         finally:
-            counts['dispatches'] = sum(dispatches.values())
-            counts['subscriber_calls'] = sum(subscribers.values())
-            for point in sorted(dispatches.keys() | subscribers.keys()):
-                d, s = dispatches[point], subscribers[point]
-                hooks[point] = {'dispatches': d, 'subscriber_calls': s,
-                                'subscribers_per_dispatch': s/max(d, 1)}
+            # No hook framework remains to count dispatches through.
+            counts.setdefault('dispatches', 0)
+            counts.setdefault('subscriber_calls', 0)
 
 
 def build(data, *, actors=7, records=300):
@@ -75,8 +55,8 @@ def build(data, *, actors=7, records=300):
         doc['identity']['display_name'] = f'Synthetic {rng.randrange(100000)}'
         doc['ability_scores_and_statistics']['hit_points']['maximum'] = 100000
         doc['ability_scores_and_statistics']['primary_resource']['maximum'] = 100000
-        doc['spheres_and_talents'] = {
-            'sphere_record_ids': ['tianxia.sphere.brute', 'tianxia.sphere.sabers'] + (['tianxia.sphere.ash'] if i == 0 else []),
+        doc['aspects_and_talents'] = {
+            'aspect_record_ids': ['tianxia.aspect.brute', 'tianxia.aspect.sabers'] + (['tianxia.aspect.ash'] if i == 0 else []),
             'learned_talent_record_ids': ['TAL_BERSERKER_BERSERK'] + (['ASH_BASE_ASHFALL'] if i == 0 else [])}
         path = data / 'portable_characters' / pid / 'current.zip'
         path.parent.mkdir(parents=True)
@@ -150,7 +130,10 @@ def operation(data, mid, name, *, table=None):
         if action is None:
             return False
         if name == 'toggle':
-            return action.economy == 'NONE' and 'Adrenaline: Berserk' in c.display_name
+            # 'Adrenaline: Berserk' was a stripped add-on toggle (STRIPALL);
+            # the live free toggle these fighters always offer is weapon
+            # grip (draw/stow), marked by the equipment_grip parameter.
+            return action.economy == 'NONE' and bool((action.parameters or {}).get('equipment_grip'))
         if name == 'area':
             return c.display_name.startswith('Ashfall')
         return 'attack' in c.display_name.lower() and bool(c.target_ids)

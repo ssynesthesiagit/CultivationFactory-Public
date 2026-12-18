@@ -19,6 +19,8 @@ import urllib.request
 import provider_transport
 from provider_transport import urllib_json
 
+from app.core import resolve_stored_data_path
+
 from .protocol import GUIDANCE_LABEL, guidance_block
 
 # Optional owner-written guidance: one plain-text primer per provider row.
@@ -94,9 +96,34 @@ def request_options(value):
     return value
 
 
+def _resolve_command_arg(arg, data_dir):
+    """Resolve one path-like CLI argv element against the current data root.
+
+    Bare names stay bare (PATH lookup). An element after ``--flag=`` is
+    resolved on its own. Absolute values go through the shared stored-path
+    helper, so a registry entry written under a data root at another
+    location still finds its file after the folder moves. A relative value
+    is rewritten only when it exists under the data root: slash-bearing
+    values that are not paths (model ids such as ``openai/gpt-5``) stay
+    byte-identical.
+    """
+    root = Path(data_dir)
+    if arg.startswith("-") and "=" in arg:
+        head, _, tail = arg.partition("=")
+        if tail and (Path(tail).is_absolute() or (root / tail).exists()):
+            return f"{head}={resolve_stored_data_path(tail, data_dir)}"
+        return arg
+    if Path(arg).is_absolute():
+        return str(resolve_stored_data_path(arg, data_dir))
+    if ("/" in arg or "\\" in arg) and (root / arg).exists():
+        return str(resolve_stored_data_path(arg, data_dir))
+    return arg
+
+
 class ProviderRegistry:
-    def __init__(self, path=None):
+    def __init__(self, path=None, data_dir=None):
         self.path = Path(path or os.environ.get("FACTORY_SEAT_PROVIDERS") or Path(__file__).with_name("providers.json"))
+        self.data_dir = Path(data_dir).resolve() if data_dir else None
 
     def load(self):
         # A configured path that does not exist means "no models set up", never a server error.
@@ -140,6 +167,9 @@ class ProviderRegistry:
                 raise ValueError(f"Provider timeout must be greater than zero and at most {cap} seconds.")
             if row["kind"] == "cli":
                 provider_transport.validate_cli_argv(row.get("command"))
+                if self.data_dir is not None:
+                    row = dict(row)
+                    row["command"] = [_resolve_command_arg(arg, self.data_dir) for arg in row["command"]]
             else:
                 url = urllib.parse.urlsplit(row.get("base_url", ""))
                 if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password or url.query or url.fragment:

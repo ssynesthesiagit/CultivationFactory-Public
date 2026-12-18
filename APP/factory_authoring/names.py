@@ -1,9 +1,7 @@
-"""Seeded ancient-Chinese names by Dao type (owner 2026-09-27: "a random name generator with seeds by dao type with
-variations and base it on ancient chinese names ... for character creation and other naming"; the local AI kept
-naming everyone "Lingfeng").
+"""Seeded ancient-Chinese names by Dao type, with variations, for character creation and other naming.
 
 The data -- surnames (single and compound), the given-name characters of each of the eight trigrams the Aspect Dao
-system uses (factory_authoring/sphere_dao.py), themed characters for elements and arts, and Daoist epithets -- is the
+system uses (factory_authoring/aspect_dao.py), themed characters for elements and arts, and Daoist epithets -- is the
 owner-editable authority/names/Tianxia_Name_Generator_R1.json; each character carries its hanzi and meaning. The same
 seed and options always give the same name. A name comes in one of several shapes: "Han Xiao" (classic), "Lin Zhaoyue"
 (double), "Murong Lanxi" (compound surname), "Qingxu Zi" (a Daoist name), "Zhao Yun, courtesy Zilong" (courtesy).
@@ -46,7 +44,7 @@ def dao_key(value: Any) -> str | None:
 
 def themes_for(words: Iterable[str]) -> list[str]:
     """Themed pools for Aspect names ("Ash", "Lightning", "Beastmastery") or motifs."""
-    table = data()["sphere_themes"]
+    table = data()["aspect_themes"]
     out: list[str] = []
     for word in words:
         for part in str(word or "").lower().replace("-", " ").split():

@@ -1,0 +1,190 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "LIFE_BASE_READ_THE_PULSE": {
+   "text_sha256": "1dda2b7ab2386995b9210b022c2fc817b0bfb4bc67a34640b8706f7e8aaad961",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Pulse Seal",
+     "applies_to": "ally",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:28"
+    },
+    {
+     "type": "rider",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:28"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One living creature"
+   }
+  },
+  "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#deep_root_restoration": {
+   "text_sha256": "9caabeb10863ebe52d12a762a3e80afcd6958ef09d47b9e7e87a1074d19e1e56",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Purify the Pulse"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Purification",
+    "precondition": "you use Purify the Pulse",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "blinded",
+       "deafened",
+       "paralyzed",
+       "poisoned"
+      ],
+      "select": "any",
+      "count": "all",
+      "on_success": "end",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:98"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Purify the Pulse",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Purify the Pulse"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  },
+  "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#life_seal_reach": {
+   "text_sha256": "984f444da7e481c1455fe17eae0a3f47092431193c697ad3df3361a1a2c83956",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Mend the Pulse",
+     "Borrowed Breath",
+     "Purify the Pulse"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "a creature bearing your Pulse Seal",
+    "range_ft_by_cl": [
+     [
+      1,
+      9,
+      30
+     ],
+     [
+      10,
+      14,
+      60
+     ],
+     [
+      15,
+      20,
+      120
+     ]
+    ],
+    "target_requires_mark": "Pulse Seal"
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Mend the Pulse, Borrowed Breath, or Purify the Pulse",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Mend the Pulse, Borrowed Breath, or Purify the Pulse"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "min_cl": 5,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.life.restorative_mend": {
+   "text_sha256": "cc9a01103f55b4ff5f938b162ccd9fa88ca3afc0f6a4da633f95c04cecc09166",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Mend the Pulse",
+     "Borrowed Breath"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "blinded",
+       "deafened",
+       "paralyzed",
+       "poisoned"
+      ],
+      "select": "any",
+      "choose_instance": true,
+      "on_success": "end",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:54"
+     }
+    ]
+   },
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "modifies": "Purify the Pulse",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": "When you use Mend the Pulse or Borrowed Breath"
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

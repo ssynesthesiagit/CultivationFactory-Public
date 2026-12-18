@@ -478,20 +478,11 @@ P.grass_trampled = ({noise, fine}) => (x, y) => {
   return [mix(40, 90, path) + (f - 0.5) * 10, mix(g, 72, path), mix(30, 48, path)];
 };
 
-// Mountain alpine grass: short, cool-toned turf broken by lichen-flecked stones (owner feedback: the rocks
-// blended into the grass almost invisibly; they are bigger and higher-contrast now).
-P.grass_alpine = ({noise, fine, seed, widthSquares, heightSquares}) => {
-  const rocks = makeCells(seed + 811, 1.1, widthSquares, heightSquares);
-  return (x, y) => {
-    const {edge, id} = rocks(x, y);
-    const f = fine(x * 15, y * 15, 2);
-    if (id > 0.58) {
-      const t = (118 + id * 50 + (f - 0.5) * 18) * (edge < 0.055 ? 0.7 : 1);
-      return [t * 0.95, t * 0.95, t * 1.02];
-    }
-    const n = noise(x * 0.5, y * 0.5), g = 92 + (n - 0.5) * 24 + (f - 0.5) * 18;
-    return [46, g, 56 + (n - 0.5) * 10];
-  };
+// Mountain alpine grass: short, cool-toned turf. Its big grey slabs are gone (MAPSURVEY1 #38): they read as paving
+// or rocks with no rule. Rocks that matter are cover or difficult terrain placed on the map.
+P.grass_alpine = ({noise, fine}) => (x, y) => {
+  const f = fine(x * 15, y * 15, 2), n = noise(x * 0.5, y * 0.5);
+  return [46, 92 + (n - 0.5) * 24 + (f - 0.5) * 18, 56 + (n - 0.5) * 10];
 };
 
 // ------------------------------------------------------------------------------------------------------ forest

@@ -1,0 +1,47 @@
+{
+ "schema": "TianxiaFoundry.TypedMechanics.ReviewedFinal.v1",
+ "mechanics": {
+  "tianxia.subpath.qi.mason_cultivator.feature.emergency_repairs": {
+   "text_sha256": "42bbd0ab59be4660fe7e6353a6861c1fee0e04736ab518adca88842496bd719e",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_plugin_menu"
+   },
+   "effects": [
+    {
+     "type": "mason_repair_declaration",
+     "declares_only": true,
+     "dice": {
+      "count": 3,
+      "sides": 8
+     },
+     "formula": "key_ability_modifier",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3118",
+     "origin": "reviewed"
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "range": {
+    "feet": 5,
+    "kind": "touch"
+   },
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "qi"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   }
+  }
+ }
+}

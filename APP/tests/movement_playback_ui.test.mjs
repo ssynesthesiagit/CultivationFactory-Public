@@ -88,7 +88,7 @@ function harness() {
     slice('async function withReactions(', '// The Items panel over the action bar'),
     slice('function refuseCoveredView(', '// Act on one candidate that needs no further choice'),
     slice('async function act(', '// An ability the fight runs nothing for'),
-    slice('async function autoStep()', '// Owner 2026-09-25: "for the ai i have to hit step'),
+    slice('async function autoStep()', '// In a fight with a fighter you play, AI turns run by themselves'),
     'return {render, renderTokens, playEvents, refresh, withReactions, resumePendingAction, act, autoStep, setMapPick, mapPickChoice};'].join('\n');
   client = new Function(...Object.keys(bindings), code)(...Object.values(bindings));
   client.renderTokens();

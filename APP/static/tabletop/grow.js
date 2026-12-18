@@ -1,11 +1,10 @@
-// The sheet's Grow tab (owner 2026-09-27): "the character sheets be updated with new Aspects etc so when the player is
-// playing theres a way to interact with the sheets", and "composite techniques ... created and added" (Cultivator's Handbook ch. 18
+// The sheet's Grow tab: new Aspects, and composite techniques created and added (Cultivator's Handbook ch. 18
 // Forged Techniques). Rules-checked, with a GM override; the server decides legality (combat/table_advance.py) and
 // builds each technique (character_creation/constructed_arts/forged_technique.py). Additions apply to new fights.
 
 let deps = null;          // {h, $, fetchJson, toast, reloadSheet, projectId}
 let data = null;          // GET /advancement
-let query = { sphere: "", talent: "", legalOnly: true };
+let query = { aspect: "", talent: "", legalOnly: true };
 let forge = { name: "", base_form: "", primary_talent_id: "", secondary_talent_ids: [], augment_ids: [], drawback_ids: [], choices: {} };
 let preview = null;       // POST /forge result or {error}
 let busy = false;
@@ -57,10 +56,10 @@ function why(row) {
 // when the Aspect is learned, so its Learn button opens this form instead of posting a plain Learn.
 const OTHER_TOOL = "__other__";
 const PATH_OPTION_LABEL = { option_a: "Printed kit (Option A)", option_b: "Coin (Option B)" };
-let learnDraft = null;   // {sphere_id, proficiency, other, reason, bonus_talent_id, equip, path_id, path_option, picks}
+let learnDraft = null;   // {aspect_id, proficiency, other, reason, bonus_talent_id, equip, path_id, path_option, picks}
 
-function trainingSource(sphereId) {
-  return (data?.source_learning || []).find((row) => row.sphere_id === sphereId) || null;
+function trainingSource(aspectId) {
+  return (data?.source_learning || []).find((row) => row.aspect_id === aspectId) || null;
 }
 
 function trainingName(draft) {
@@ -98,7 +97,7 @@ function kitMenusFor(src, d) {
 function trainingBlock() {
   const { h } = deps;
   if (!learnDraft) return null;
-  const src = trainingSource(learnDraft.sphere_id);
+  const src = trainingSource(learnDraft.aspect_id);
   if (!src) { learnDraft = null; return null; }
   const d = learnDraft;
   const name = trainingName(d);
@@ -294,9 +293,9 @@ function render(inPlace = false) {
     return;
   }
   const gmOn = gm();
-  const added = data.added || { spheres: [], talents: [], forged: [] };
+  const added = data.added || { aspects: [], talents: [], forged: [] };
   const addedRows = [
-    ...added.spheres.map((row) => ["sphere", row.id, `${row.name} (Aspect)`, row.gm, row.learning_benefit_labels, false]),
+    ...added.aspects.map((row) => ["aspect", row.id, `${row.name} (Aspect)`, row.gm, row.learning_benefit_labels, false]),
     ...added.talents.map((row) => ["talent", row.id, `${row.name}${row.cl ? ` · cultivation level ${row.cl}` : ""}${row.source ? ` · ${row.source}` : ""}`, row.gm, row.learning_benefit_labels, row.source === "level"]),
     ...(added.acquisitions || []).map((row) => ["acquisition", row.id, `${row.name} · ${row.attainment} · ${row.reference}`, false, [], false]),
     ...(added.feature_choices || []).map((row) => ["feature", String(row.index), `${row.name} (learning choice)`, false, [], false]),
@@ -319,26 +318,26 @@ function render(inPlace = false) {
         : h("button", { type: "button", class: "btn", disabled: busy || null, dataset: { growRemove: kind, id } }, "Remove"))))
       : h("p", { class: "def-note" }, "Nothing yet."));
 
-  const sq = query.sphere.trim().toLowerCase();
-  const spheres = (data.spheres || []).filter((row) => !sq || `${row.name} ${row.body_refining_variant?.label || ""}`.toLowerCase().includes(sq));
-  const sphereBlock = h("details", { class: "def-block def-details", id: "grow-spheres", open: $("grow-spheres")?.open || null },
-    h("summary", null, h("span", { class: "def-label" }, `Learn an Aspect (${(data.spheres || []).filter((r) => r.legal).length} open)`)),
-    h("input", { type: "search", class: "input", id: "grow-sphere-q", placeholder: "Find an Aspect…", value: query.sphere }),
-    h("div", { class: "grow-list" }, ...spheres.map((row) => h("div", { class: "grow-row" },
+  const sq = query.aspect.trim().toLowerCase();
+  const aspects = (data.aspects || []).filter((row) => !sq || `${row.name} ${row.body_refining_variant?.label || ""}`.toLowerCase().includes(sq));
+  const aspectBlock = h("details", { class: "def-block def-details", id: "grow-aspects", open: $("grow-aspects")?.open || null },
+    h("summary", null, h("span", { class: "def-label" }, `Learn an Aspect (${(data.aspects || []).filter((r) => r.legal).length} open)`)),
+    h("input", { type: "search", class: "input", id: "grow-aspect-q", placeholder: "Find an Aspect…", value: query.aspect }),
+    h("div", { class: "grow-list" }, ...aspects.map((row) => h("div", { class: "grow-row" },
       h("span", null, row.body_refining_variant?.label || row.name,
         row.body_refining_variant?.gate_note ? h("span", { class: "def-note" }, ` — ${row.body_refining_variant.gate_note}`) : null,
-        why(row) ? h("span", { class: "def-note grow-why" }, ` — ${why(row)}`) : null), learningFields(row), learnButton("sphere", row)))));
+        why(row) ? h("span", { class: "def-note grow-why" }, ` — ${why(row)}`) : null), learningFields(row), learnButton("aspect", row)))));
 
   const tq = query.talent.trim().toLowerCase();
   const talents = (data.talents || []).filter((row) => (!query.legalOnly || row.legal || (gmOn && row.gm))
-    && (!tq || `${row.name} ${row.sphere}`.toLowerCase().includes(tq)));
+    && (!tq || `${row.name} ${row.aspect}`.toLowerCase().includes(tq)));
   const talentBlock = h("details", { class: "def-block def-details", id: "grow-talents", open: $("grow-talents")?.open ?? true },
     h("summary", null, h("span", { class: "def-label" }, `Learn a talent (${(data.talents || []).filter((r) => r.legal).length} legal now)`)),
     h("div", { class: "powering-row" },
       h("input", { type: "search", class: "input", id: "grow-talent-q", placeholder: "Find a talent or Aspect…", value: query.talent }),
       h("label", null, h("input", { type: "checkbox", id: "grow-legal-only", checked: query.legalOnly || null }), " legal only")),
     h("div", { class: "grow-list" }, ...talents.map((row) => h("div", { class: "grow-row", title: row.summary || "" },
-      h("span", null, h("strong", null, row.name), ` · ${row.sphere}${row.minimum_cl ? ` · CL ${row.minimum_cl}` : ""}`,
+      h("span", null, h("strong", null, row.name), ` · ${row.aspect}${row.minimum_cl ? ` · CL ${row.minimum_cl}` : ""}`,
         why(row) ? h("span", { class: "def-note grow-why" }, ` — ${why(row)}`) : null),
       learningFields(row), learnButton("talent", row)))),
     null);
@@ -346,7 +345,7 @@ function render(inPlace = false) {
   const sourcePicker = h("label", { class: "powering-row" }, "Learning source ",
     h("select", { id: "grow-source", class: "input" }, ...(data.sources || ["campaign", "manual", "jade tablet"]).map((value) =>
       h("option", { value, selected: learningSource === value || null }, value === "campaign" ? "Campaign reward or training" : value === "manual" ? "Martial manual" : "Jade tablet"))));
-  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), immortalArtBlock(), sourcePicker, forgeBlock(), talentBlock, trainingBlock(), sphereBlock];
+  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), immortalArtBlock(), sourcePicker, forgeBlock(), talentBlock, trainingBlock(), aspectBlock];
   if (inPlace) patchGrowNode($("grow-root"), h("div", {id:"grow-root"}, ...children));
   else $("grow-root").replaceChildren(...children);
   refreshForgeInPlace();
@@ -415,7 +414,7 @@ function talentLegal(row, known, cl) {
   if ((known.has(row.id) && !row.repeatable) || row.unresolved || (row.feature_choices || []).some((r) => !r.options.length)) return false;
   const holds = (r) => {
     if (r.kind === "minimum_cl") return cl>=Number(r.value);
-    if (["talent","sphere","owning_sphere","path"].includes(r.kind)) return known.has(r.target_id);
+    if (["talent","aspect","owning_aspect","path"].includes(r.kind)) return known.has(r.target_id);
     if (r.kind === "realm") {
       const realms=["mortal","foundation","core formation","nascent soul","immortal"];
       const mine=cl>=20 ? 4 : cl>=15 ? 3 : cl>=10 ? 2 : cl>=5 ? 1 : 0;
@@ -436,13 +435,15 @@ function talentLegal(row, known, cl) {
 }
 
 // Read-only arithmetic over the server's SafeFormula AST, never expression strings.
-function levelFormula(n, cl, pb, scores) {
+function levelFormula(n, cl, pb, scores, keys = {}) {
+  // "path_key": the character's recorded key ability for n.path_id (the server's path_key_abilities).
+  const ability=n.ability === "path_key" ? keys[n.path_id] : n.ability;
   if (n.op === "constant") return n.value;
   if (n.op === "cl") return cl;
   if (n.op === "pb") return pb;
-  if (n.op === "ability_score") return scores[n.ability];
-  if (n.op === "ability_modifier") return modOf(scores[n.ability]);
-  const f=(x) => levelFormula(x,cl,pb,scores);
+  if (n.op === "ability_score") return scores[ability];
+  if (n.op === "ability_modifier") return modOf(scores[ability]);
+  const f=(x) => levelFormula(x,cl,pb,scores,keys);
   if (n.op === "subtract") return f(n.left)-f(n.right);
   if (n.op === "clamp") return Math.min(n.maximum ?? Infinity,Math.max(n.minimum ?? -Infinity,f(n.value)));
   const values=(n.terms || []).map(f);
@@ -455,7 +456,7 @@ function levelFormula(n, cl, pb, scores) {
 
 function levelStatistics(menu,scores,owned) {
   const stat=JSON.parse(JSON.stringify(menu.statistics || {})), cl=menu.cl, pb=stat.pb;
-  const baseline=menu.scores || scores, f=(root,s) => levelFormula(root,cl,pb,s);
+  const baseline=menu.scores || scores, f=(root,s) => levelFormula(root,cl,pb,s,menu.path_key_abilities || {});
   if (stat.hp && Number.isInteger(scores.CON) && Number.isInteger(baseline.CON)) stat.hp.maximum+=cl*(modOf(scores.CON)-modOf(baseline.CON));
   if (stat.resource) stat.resource.maximum+=(menu.resource_formulas || []).reduce((sum,r) => sum+f(r,scores)-f(r,baseline),0);
   const info=data.level_up || {};
@@ -475,7 +476,7 @@ function draftInsights(menu,known,counts) {
   return (menu.insights || []).map((r) => {
     const grouped=new Set((r.requirements || []).filter((p) => p.kind === "any_of").flatMap((p) => p.value || []));
     const required=(r.requirements || []).every((p) => p.kind === "any_of" ? (p.value || []).some((id) => known.has(id)) :
-      grouped.has(p.target_id) || !["sphere","path","talent","insight","subpath_or_tradition"].includes(p.kind) || known.has(p.target_id));
+      grouped.has(p.target_id) || !["aspect","path","talent","insight","subpath_or_tradition"].includes(p.kind) || known.has(p.target_id));
     const count=(r.known_count || 0)+(counts[r.id] || 0);
     const blockers=(r.reasons || []).filter((v) => !v.startsWith("Needs ") && !v.startsWith("GM confirmation needed:")
       && !v.startsWith("Record the choice required") && !(r.needs_choice && v.includes("Available:")));
@@ -572,7 +573,7 @@ function levelPlan() {
     const statistics=levelStatistics(menu,scores,owned);
     const extra=acquiredFoundation?.row.preview_by_stage?.[acquiredFoundation.stage];
     if (extra) for (const field of ["hp","resource"]) {
-      if (statistics[field]) statistics[field].maximum+=(extra[field] || []).reduce((n,r) => n+levelFormula(r,menu.cl,statistics.pb,scores),0);
+      if (statistics[field]) statistics[field].maximum+=(extra[field] || []).reduce((n,r) => n+levelFormula(r,menu.cl,statistics.pb,scores,menu.path_key_abilities || {}),0);
     }
     result.push({menu,d,foundationOffered,talents,features,build,allocations,insights,insightAbilities,statistics,previous});
     previous=statistics;
@@ -589,14 +590,14 @@ function levelPicker(cl,key,title,rows,selected,multiple=false) {
     h("input",{type:"search",class:"input",id:id+"-q",placeholder:"Search by name or Aspect…",value:filter.q,dataset:{levelFilter:id}}),
     h("label",null,h("input",{type:"checkbox",checked:filter.legal || null,dataset:{levelLegal:id}})," legal only"),
     h("div",{class:"grow-list"},...rows.map((r) => {
-      const legal=r.legal !== false, text=(r.name+" "+(r.sphere || "")).toLowerCase();
+      const legal=r.legal !== false, text=(r.name+" "+(r.aspect || "")).toLowerCase();
       const checked=multiple ? selected.includes(r.id) : selected === r.id;
       return h("label",{id:id+"-"+r.id,class:"grow-row",title:r.summary || (r.reasons || []).join("; "),
         hidden:((!legal && filter.legal && !checked) || !text.includes(filter.q.toLowerCase())) || null,
         dataset:{levelSearch:text,levelIsLegal:legal ? "1" : "0"}},
         h("input",{type:multiple ? "checkbox" : "radio",name:id,value:r.id,checked:checked || null,disabled:(!legal && !checked) || null,
           dataset:{levelPick:key,levelCl:String(cl)}}),
-        r.name,r.sphere ? " · "+r.sphere : "",!legal ? " — "+((r.reasons || []).join("; ") || "Not available") : "");
+        r.name,r.aspect ? " · "+r.aspect : "",!legal ? " — "+((r.reasons || []).join("; ") || "Not available") : "");
     })));
 }
 
@@ -611,6 +612,11 @@ function addPathBlock(info) {
     h("label",null,"Path ",h("select",{id:"level-add-path-id",dataset:{levelAddPath:"path_id"}},
       h("option",{value:""},"Choose a Path to add"),
       ...candidates.map((c) => h("option",{value:c.id,selected:a.path_id === c.id || null},c.name)))),
+    (template?.key_options || []).length > 1
+      ? h("label",null,"Key ability ",h("select",{id:"level-add-key",dataset:{levelAddPath:"key_ability"}},
+          h("option",{value:""},"Choose this Path's permanent key ability"),
+          ...template.key_options.map((o) => h("option",{value:o.id,selected:a.key_ability === o.id || null},o.name))))
+      : null,
     h("label",null,"Access source ",h("select",{id:"level-add-access",dataset:{levelAddPath:"access"}},
       h("option",{value:""},"Choose the access source"),
       ...Object.entries(accessNames).map(([k,v]) => h("option",{value:k,selected:a.access === k || null},v)))),
@@ -810,17 +816,17 @@ function immortalArtBlock() {
         dataset: { growRemove: "immortal_art", id: row.id } }, "Remove"))));
 }
 
-function forgeSphereOf(f, id) {
-  return (f.sources || []).find((row) => row.id === id)?.sphere_id;
+function forgeAspectOf(f, id) {
+  return (f.sources || []).find((row) => row.id === id)?.aspect_id;
 }
 
 // Complexity and Aspect count of the design as it stands (Base Form + one per extra Aspect + Augments).
 function forgeCapacity(f) {
   const form = (f.forms || []).find((row) => row.form_id === forge.base_form);
-  const per = Number(f.sphere_complexity) || 1;
+  const per = Number(f.aspect_complexity) || 1;
   const augment = forge.augment_ids.reduce((sum, id) => sum + (Number((f.augments || []).find((row) => row.augment_id === id)?.complexity) || 0), 0);
   return { complexity: (form ? Number(form.complexity) || 0 : 0) + forge.secondary_talent_ids.length * per + augment,
-           spheres: 1 + forge.secondary_talent_ids.length, per };
+           aspects: 1 + forge.secondary_talent_ids.length, per };
 }
 
 // [fits, reason] from the table built at Grow load; no Base Form or Primary yet means nothing is judged.
@@ -832,9 +838,9 @@ function forgeFit(f, id) {
 // Greying (not hiding) for Complexity and Aspect limits. Swapping within a picked Aspect stays enabled; GM lifts it.
 function secondaryGrey(f, row) {
   if (gm() || forge.secondary_talent_ids.includes(row.id)) return "";
-  if (forge.secondary_talent_ids.some((id) => forgeSphereOf(f, id) === row.sphere_id)) return "";
+  if (forge.secondary_talent_ids.some((id) => forgeAspectOf(f, id) === row.aspect_id)) return "";
   const cap = forgeCapacity(f);
-  if (cap.spheres + 1 > f.max_spheres) return `This Realm allows ${f.max_spheres} Aspects; this would make ${cap.spheres + 1}.`;
+  if (cap.aspects + 1 > f.max_aspects) return `This Realm allows ${f.max_aspects} Aspects; this would make ${cap.aspects + 1}.`;
   if (cap.complexity + cap.per > f.max_complexity) return `This Realm's Complexity maximum is ${f.max_complexity}; this would make ${cap.complexity + cap.per}.`;
   return "";
 }
@@ -848,19 +854,19 @@ function augmentGrey(f, row) {
 
 function forgeStatus(f) {
   const cap = forgeCapacity(f);
-  return `Complexity ${cap.complexity} of ${f.max_complexity} · ${cap.spheres} of ${f.max_spheres} Aspects`;
+  return `Complexity ${cap.complexity} of ${f.max_complexity} · ${cap.aspects} of ${f.max_aspects} Aspects`;
 }
 
 // Secondaries grouped by Aspect (Aspect name, then talent name), so the list reads by Aspect.
 function secondaryGroups(f, rows, chipFor) {
-  const bySphere = new Map();
+  const byAspect = new Map();
   for (const row of rows) {
-    if (!bySphere.has(row.sphere)) bySphere.set(row.sphere, []);
-    bySphere.get(row.sphere).push(row);
+    if (!byAspect.has(row.aspect)) byAspect.set(row.aspect, []);
+    byAspect.get(row.aspect).push(row);
   }
-  return [...bySphere.keys()].sort((a, b) => String(a).localeCompare(String(b))).flatMap((sphere) => [
-    deps.h("div", { class: "def-note grow-sphere-head", dataset: { forgeSphereHead: sphere } }, sphere),
-    deps.h("div", { class: "grow-chips", dataset: { forgeSphere: sphere } }, ...bySphere.get(sphere).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(chipFor)),
+  return [...byAspect.keys()].sort((a, b) => String(a).localeCompare(String(b))).flatMap((aspect) => [
+    deps.h("div", { class: "def-note grow-aspect-head", dataset: { forgeAspectHead: aspect } }, aspect),
+    deps.h("div", { class: "grow-chips", dataset: { forgeAspect: aspect } }, ...byAspect.get(aspect).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(chipFor)),
   ]);
 }
 
@@ -927,14 +933,14 @@ function forgeBlock() {
   }));
   const secondaryChip = (row) => {
     const reason = secondaryGrey(f, row);
-    return h("label", { class: "grow-chip", title: reason || row.sphere,
-                        hidden: !primary || row.sphere_id === primary.sphere_id || !forgeFit(f, row.id)[0] || null },
+    return h("label", { class: "grow-chip", title: reason || row.aspect,
+                        hidden: !primary || row.aspect_id === primary.aspect_id || !forgeFit(f, row.id)[0] || null },
       h("input", { type: "checkbox", dataset: { forgePick: "secondary", id: row.id }, checked: forge.secondary_talent_ids.includes(row.id) || null,
                    disabled: reason ? true : null }),
       ` ${row.name}${row.kind === "base_ability" ? " (base ability)" : ""}`);
   };
   // Hidden: they don't work with this Base Form. Only the GM override shows them, in their own group.
-  const hidden = secondaries.filter((row) => primary && row.sphere_id !== primary.sphere_id && !forgeFit(f, row.id)[0]);
+  const hidden = secondaries.filter((row) => primary && row.aspect_id !== primary.aspect_id && !forgeFit(f, row.id)[0]);
   const hiddenNote = form && hidden.length && !gm()
     ? (hidden.length === 1 ? `1 effect hidden: it doesn't work with a ${form.display_name}.` : `${hidden.length} effects hidden: they don't work with a ${form.display_name}.`)
     : "";
@@ -950,7 +956,7 @@ function forgeBlock() {
       h("button", { type: "button", class: "btn btn-accent", disabled: busy || null, dataset: { forgeSave: "1" } }, "Add to character"))
     : null;
   return h("details", { class: "def-block def-details", id: "grow-forge", open: $("grow-forge")?.open ?? true },
-    h("summary", null, h("span", { class: "def-label" }, `Forge a technique (${f.known} of ${f.limit} known · Complexity up to ${f.max_complexity} · up to ${f.max_spheres} Aspects)`)),
+    h("summary", null, h("span", { class: "def-label" }, `Forge a technique (${f.known} of ${f.limit} known · Complexity up to ${f.max_complexity} · up to ${f.max_aspects} Aspects)`)),
     h("div", { class: "powering-rows" },
       h("div", { class: "powering-row" }, h("span", null, "Name"),
         h("input", { class: "input", id: "forge-name", maxlength: "80", placeholder: "(the Forge names it)", value: forge.name })),
@@ -959,7 +965,7 @@ function forgeBlock() {
           ...(f.forms || []).map((row) => option(row.form_id, `${row.display_name} (Complexity ${row.complexity}, ${row.starting_cp} CP) — ${row.use}`, row.form_id === forge.base_form)))),
       h("div", { class: "powering-row" }, h("span", null, "Primary Aspect Effect"),
         h("select", { class: "input", id: "forge-primary" }, option("", "—", !forge.primary_talent_id),
-          ...(f.sources || []).map((row) => option(row.id, `${row.name}${row.kind === "base_ability" ? " (base ability)" : ""} (${row.sphere})`, row.id === forge.primary_talent_id))))),
+          ...(f.sources || []).map((row) => option(row.id, `${row.name}${row.kind === "base_ability" ? " (base ability)" : ""} (${row.aspect})`, row.id === forge.primary_talent_id))))),
     h("div", { id: "grow-forge-secondaries", hidden: !primary || null },
       h("div", { class: "def-label" }, "Secondary Aspect Effects (+1 Complexity each, one per Aspect)"),
       h("p", { class: "def-note", id: "grow-forge-status" }, forgeStatus(f)),
@@ -988,7 +994,7 @@ function refreshForgeInPlace() {
   const sources = new Map((f.sources || []).map((row) => [row.id, row]));
   const primary = sources.get(forge.primary_talent_id);
   const form = (f.forms || []).find((row) => row.form_id === forge.base_form);
-  const groups = new Map([...root.querySelectorAll("[data-forge-sphere]")].map((el) => [el.dataset.forgeSphere, el]));
+  const groups = new Map([...root.querySelectorAll("[data-forge-aspect]")].map((el) => [el.dataset.forgeAspect, el]));
   const gmChips = deps.$("grow-forge-gm-chips");
   let hiddenCount = 0;
   for (const input of root.querySelectorAll("input[data-forge-pick]")) {
@@ -996,7 +1002,7 @@ function refreshForgeInPlace() {
     const kind = input.dataset.forgePick;
     if (kind === "secondary") {
       const row = sources.get(id);
-      const eligible = Boolean(row && primary && row.sphere_id !== primary.sphere_id);
+      const eligible = Boolean(row && primary && row.aspect_id !== primary.aspect_id);
       const [fits, fitReason] = forgeFit(f, id);
       if (eligible && !fits) hiddenCount++;
       const reason = row ? secondaryGrey(f, row) : "";
@@ -1004,10 +1010,10 @@ function refreshForgeInPlace() {
       input.disabled = Boolean(reason);
       const label = input.parentElement;
       if (label && row) {
-        label.title = !fits ? fitReason : reason || row.sphere;
+        label.title = !fits ? fitReason : reason || row.aspect;
         if (label.dataset) label.dataset.tip = label.title;
         label.hidden = !eligible || (!fits && !gm());
-        const container = !fits && gm() ? gmChips : groups.get(row.sphere);
+        const container = !fits && gm() ? gmChips : groups.get(row.aspect);
         if (container && label.parentElement !== container) container.appendChild(label);
       }
     } else if (kind === "augment") {
@@ -1029,8 +1035,8 @@ function refreshForgeInPlace() {
     choices.replaceChildren(...forgeChoiceRows());
     choices.dataset.choiceKey = choiceKey;
   }
-  for (const head of root.querySelectorAll("[data-forge-sphere-head]")) {
-    const group = groups.get(head.dataset.forgeSphereHead);
+  for (const head of root.querySelectorAll("[data-forge-aspect-head]")) {
+    const group = groups.get(head.dataset.forgeAspectHead);
     const empty = !group || ![...group.children].some((label) => !label.hidden);
     head.hidden = empty;
     if (group) group.hidden = empty;
@@ -1106,7 +1112,7 @@ function onClick(event) {
       const first=levels[0];
       // The recorded Method is the only legal Primary Method source, so fill its id here even if the draft was stale.
       if (a.access === "primary_method") a.source_id=data.level_up?.primary_method?.id || "";
-      Object.assign(first,{add_path_id:a.path_id,add_access:a.access,add_source_id:a.source_id,add_confirmed:Boolean(a.confirmed)});
+      Object.assign(first,{add_path_id:a.path_id,add_access:a.access,add_source_id:a.source_id,add_confirmed:Boolean(a.confirmed),add_key_ability:a.key_ability || ""});
     }
     busy=true; patchLevelPanel();
     void (async () => {
@@ -1142,7 +1148,7 @@ function onClick(event) {
   }
   if (t.closest("[data-grow-learning-save]") && learnDraft) {
     const d = learnDraft;
-    const src = trainingSource(d.sphere_id);
+    const src = trainingSource(d.aspect_id);
     if (!src) return;
     const name = trainingName(d);
     // Post the server's canonical spelling, so a typed "NATURE" or "weaver's tools" is sent as the name the sheet holds.
@@ -1155,7 +1161,7 @@ function onClick(event) {
     if (d.equip) learning.equipment_assignment = { by: d.equip, background_id: src.background_id,
       path_id: d.path_id || (src.path_ids || [])[0] || "", path_option: d.path_option || "option_a",
       picks: Object.fromEntries(kitMenusFor(src, d).map((menu) => [menu.choice_id, d.picks?.[menu.choice_id] ?? menu.fallback_index ?? 0])) };
-    void run("Not learned", () => post("advancement", { kind: "sphere", record_id: d.sphere_id, gm: gm(), source: learningSource, learning }), async (result) => {
+    void run("Not learned", () => post("advancement", { kind: "aspect", record_id: d.aspect_id, gm: gm(), source: learningSource, learning }), async (result) => {
       data = result;
       learnDraft = null;
       await deps.reloadSheet();
@@ -1174,8 +1180,8 @@ function onClick(event) {
     return;
   }
   const add = t.closest("[data-grow-add]");
-  if (add && add.dataset.growAdd === "sphere" && trainingSource(add.dataset.id)) {
-    learnDraft = { sphere_id: add.dataset.id, proficiency: "", other: "", reason: "", bonus_talent_id: "", equip: "", path_id: "", path_option: "option_a", picks: {} };
+  if (add && add.dataset.growAdd === "aspect" && trainingSource(add.dataset.id)) {
+    learnDraft = { aspect_id: add.dataset.id, proficiency: "", other: "", reason: "", bonus_talent_id: "", equip: "", path_id: "", path_option: "option_a", picks: {} };
     render();
     return;
   }
@@ -1272,9 +1278,9 @@ function onChange(event) {
     learning[id] ||= {};
     learning[id][t.dataset.learningChoice] = t.value;
     void run("Could not update learning choices", () => post("learning-preview", {
-      kind: "sphere", record_id: id, learning_choices: learning[id],
+      kind: "aspect", record_id: id, learning_choices: learning[id],
     }), (result) => {
-      const row = [...data.spheres, ...data.talents].find((r) => r.id === id);
+      const row = [...data.aspects, ...data.talents].find((r) => r.id === id);
       if (row) row.learning_choices = result.learning_choices;
       const keys = new Set(result.learning_choices.map((choice) => choice.id));
       learning[id] = Object.fromEntries(Object.entries(learning[id]).filter(([key]) => keys.has(key)));
@@ -1288,6 +1294,8 @@ function onChange(event) {
     levelDraft.addPath[key]=key === "confirmed" ? t.checked : t.value;
     // A Primary Method grant is the recorded Method itself: send its id automatically, never a typed one.
     if (key === "access") levelDraft.addPath.source_id=t.value === "primary_method" ? (data.level_up?.primary_method?.id || "") : "";
+    // A key ability belongs to one Path: picking another Path asks for its key again.
+    if (key === "path_id") levelDraft.addPath.key_ability="";
     patchLevelPanel();return;
   }
   if (t.dataset.levelLegal) {
@@ -1346,8 +1354,8 @@ function onChange(event) {
     forge[key] = t.checked ? [...forge[key].filter((x) => x !== id), id] : forge[key].filter((x) => x !== id);
     if (key === "secondary_talent_ids" && t.checked) {
       // One effect per Aspect: a second pick from the same Aspect replaces the first.
-      const sphere = (data.forge.sources || []).find((row) => row.id === id)?.sphere_id;
-      forge[key] = forge[key].filter((x) => x === id || (data.forge.sources || []).find((row) => row.id === x)?.sphere_id !== sphere);
+      const aspect = (data.forge.sources || []).find((row) => row.id === id)?.aspect_id;
+      forge[key] = forge[key].filter((x) => x === id || (data.forge.sources || []).find((row) => row.id === x)?.aspect_id !== aspect);
     }
     // All Forge edits, including the first edit after Check, preserve the mounted controls.
     preview = null;
@@ -1407,8 +1415,8 @@ function onInput(event) {
   const proofField = { "grow-art-die": "die", "grow-art-hours": "research_hours", "grow-art-gp": "materials_gp" }[t.id];
   if (proofField) { artProof[proofField] = Number(t.value); return; }
   if (t.id === "forge-name") { forge.name = t.value; preview = null; deps.$("grow-forge-preview")?.replaceChildren(); return; }
-  if (t.id === "grow-sphere-q" || t.id === "grow-talent-q") {
-    query[t.id === "grow-sphere-q" ? "sphere" : "talent"] = t.value;
+  if (t.id === "grow-aspect-q" || t.id === "grow-talent-q") {
+    query[t.id === "grow-aspect-q" ? "aspect" : "talent"] = t.value;
     clearTimeout(typing);
     typing = setTimeout(() => {
       const id = t.id, at = t.selectionStart;

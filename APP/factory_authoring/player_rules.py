@@ -1,9 +1,8 @@
-"""Display projections used by the authority builder and combat.player_text.
+"""Display projections used by record_display and the card tools.
 
 Owner prose and reviewed evidence remain verbatim. This module only turns the
 authoring fields into sentences; it never changes typing, hashes or mechanics.
-Explicit display wording lives in owner_text_edits.json's player_text,
-player_replace and player_evidence fields.
+The printed text is the display source.
 """
 from __future__ import annotations
 
@@ -15,8 +14,7 @@ AUTHORING = re.compile(r"(?:\*\*)?\b(Talent Type|Prerequisite|Action Type|Trigge
 RAW_ID = re.compile(r"\b(?:(?:action|condition|passive|resource):typed\.[\w.#-]+|TAL_[A-Z0-9_]+)")
 HEADING = re.compile(r"#{1,6}\s+")
 
-# Card layout runs AFTER checked owner phrase replacements. Keep display_prose's
-# legacy input vocabulary stable: existing player_replace pairs bind to it.
+# Keep display_prose's legacy input vocabulary stable for card layout.
 RESOURCE_DEFINITION = "Cultivation points are your Path's resource: Stamina, Qi or Resonance."
 RESOURCE_GLOSS = re.compile(
     r"^Cultivation points are (?:your Path[’']s resource: Stamina, Qi or Resonance|"
@@ -201,36 +199,28 @@ def _display_labels(text: str, *, legacy_fields: bool) -> str:
     economies = {"action": "an action", "bonus action": "a bonus action", "reaction": "a reaction"}
     text = re.sub(r"(?im)^Use this as\s+(Action|Bonus Action|Reaction)\s*\.?\s*$",
                   lambda m: "Use " + economies[m[1].lower()] + ".", text)
-    text = re.sub(r"\bCP\b", "cultivation points (your Path resource)", text)
     return text.strip()
 
 
-def card_layout_input(printed: str, edit: dict) -> str:
-    """The exact display prose after checked edits and before card layout."""
-    from factory_authoring.owner_text_edits import player_wording
+def card_layout_input(printed: str) -> str:
+    """The exact display prose before card layout.
 
-    override = edit.get("player_text")
-    prose = display_prose(str(override) if override else printed, legacy_fields=True)
-    return player_wording(prose, edit)
+    The printed (Bible) text is the display source (OLDDATAOD10B).
+    """
+    return display_prose(printed, legacy_fields=True)
 
 
-def build_player_text(texts: dict[str, str], edits: dict) -> dict:
+def build_player_text(texts: dict[str, str], edits: dict | None = None) -> dict:
     """Build display text alongside, rather than over, the source authority.
 
-    Overrides match the exact owner text and reviewed rider evidence. They never
-    become effect evidence or parser input. Other records use a lossless field
-    projection; no rule is inferred from a header or an internal identifier.
+    The printed text is projected losslessly. No rule is inferred from a
+    header or an internal identifier. ``edits`` is accepted for existing
+    callers and ignored: no stored wording is applied.
     """
-    records = {key: format_card(card_layout_input(raw, edits.get(key) or {}))
+    del edits
+    records = {key: format_card(card_layout_input(raw))
                for key, raw in texts.items()}
-    evidence = {}
-    for edit in edits.values():
-        for raw, text in (edit.get("player_evidence") or {}).items():
-            text = _display_labels(drop_markup(HEADING.sub("", text)), legacy_fields=True)
-            if raw in evidence and evidence[raw] != text:
-                raise ValueError(f"Conflicting player_evidence wording for {raw!r}")
-            evidence[raw] = text
-    return {"schema": "player_text.v1", "records": records, "evidence": evidence}
+    return {"schema": "player_text.v1", "records": records, "evidence": {}}
 
 
 # CLARITY5 is an explicit card surface. Keep full-text/log callers on their
@@ -298,7 +288,7 @@ def card_sha(text: str) -> str:
 def project_player_card(clarified: str, printed: str, edit: dict | None = None) -> dict:
     """Project a presentation-only card; never infer mechanics or truncate choices.
 
-    player_card in owner_text_edits contains a reviewed summary and optional
+    A caller-supplied ``player_card`` edit contains a reviewed summary and optional
     Effect/Choices/Limits lists. Unreviewed cards use a lossless fallback and
     remain lintable for batch editing. Only the first metadata block becomes
     facts: a nested option's price/range must never become its parent's price.
