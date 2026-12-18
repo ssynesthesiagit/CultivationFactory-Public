@@ -288,7 +288,7 @@ def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reop
         combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [left], [right],
         control_modes={left: "LOCAL_AUTO", right: "LOCAL_AUTO"},
         match_seed="PRO16F2-CONTINUATION", display_name="PRO16f2 continuation",
-        maximum_rounds=3)["match_id"]
+        maximum_rounds=20)["match_id"]
 
     def play(root, steps, *, stop_after_promoted=False):
         session = CombatService(ROOT, root)._load_session(match)
@@ -309,7 +309,7 @@ def test_a_newly_published_hint_drives_a_saved_fight_through_a_commit_and_a_reop
 
     # Cut after the promoted ability's real commit, not after an assumed
     # number of menu choices. An AI that no longer paces can finish this
-    # three-round fixture before choice 16; that would test reopening a
+    # fixture before choice 16; that would test reopening a
     # completed fight, rather than the continuation this test promises.
     session, taken = play(tmp_path, 16, stop_after_promoted=True)
     assert session.engine.state.terminal_result is None, "the continuation cut must be inside the fight"

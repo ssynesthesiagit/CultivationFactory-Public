@@ -6,7 +6,9 @@ import pytest
 
 from app.core import FoundryError
 from combat.gate4_adapters import ManualControllerAdapter
-from tests.test_ns1r_non_aspect_authority import authority as ns1r_authority, insert_project, QI, BODY
+from tests.test_ns1r_non_aspect_authority import (
+    _authority_template_db, authority as ns1r_authority, insert_project, QI, BODY,
+)
 from non_aspect_authority.service import NonAspectAuthorityService
 from tests.ns1r_evidence_helpers import ap_award, commit_authority_event
 from tests.vanishing_native_support import setup, held, is_vanishing, VANISH
@@ -38,11 +40,11 @@ NS1R_INPUTS = (
 
 
 @pytest.fixture
-def authority_without_background(tmp_path, monkeypatch):
+def authority_without_background(tmp_path, monkeypatch, _authority_template_db):
     # This project selects no Background. Public copies scramble the unrelated
     # CAT2 prose join; retain real Path and Subpath authority for this test.
     monkeypatch.setattr(NonAspectAuthorityService, "_build_background_route_authority", lambda self: {})
-    return ns1r_authority.__wrapped__(tmp_path)
+    return ns1r_authority.__wrapped__(tmp_path, _authority_template_db)
 
 
 def test_native_scripture_access_and_cl14_record(authority_without_background):

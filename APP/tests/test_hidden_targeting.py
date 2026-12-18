@@ -86,8 +86,16 @@ def hidden_fight(tmp_path, monkeypatch, *, move=False, right_at=(15, 11), greate
         augments.insert(0, 'Augment Darkness: Greater Darkness')
     for name in augments:
         commit(cast_sender(combat, table, mid, name))
-    name = 'Darkness + Greater Darkness + Persistent Darkness' if greater_darkness else 'Darkness + Persistent Darkness'
-    commit(cast_sender(combat, table, mid, name, at=right_at))
+    labels = ['Persistent Darkness'] + (['Greater Darkness'] if greater_darkness else [])
+    state = table.state(mid)
+    engine = combat._load_session(mid).engine
+    candidates = [c for c in engine.legal_candidates()
+                  if c.destination and (c.destination.x, c.destination.y) == right_at
+                  and all(label in c.display_name for label in labels)]
+    assert candidates, (labels, right_at)
+    candidate = min(candidates, key=lambda c: len(c.display_name))
+    commit(lambda answers=(): table.act(mid, candidate.candidate_id, candidate.decision_id,
+                                        candidate.state_version, state['last_sequence'], list(answers)))
     assert act(table, mid, 'end')['status'] == 'COMMITTED'
     turn(table, mid, RIGHT)
     # Preserve natural 20s, and pass the owner's new pre-attack percentile check.

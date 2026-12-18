@@ -1,6 +1,5 @@
 """Offline choices contract and real table commits; no inference or browsers."""
 from copy import deepcopy
-import hashlib
 import json
 
 import pytest
@@ -425,14 +424,14 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
 @pytest.mark.parametrize("repair", [False, True])
 def test_real_opponent_turn_reaction_commit_reload(tmp_path, monkeypatch, automatic, repair):
     # Public exports scramble the printed trigger. Supply its attack event as a
-    # test-local reading, retaining the actual reaction effects and table path.
+    # test-local reading keyed on the record's source text sha, retaining the
+    # actual reaction effects and table path.
     from combat import factory_compiler, reaction_triggers
     mechanic_id = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
     mechanic = json.loads(factory_compiler.TYPED_AUTHORITY.read_text())["mechanics"][mechanic_id]
-    trigger = mechanic["activation"]["trigger"]
     rows = reaction_triggers.READINGS_PATH.read_text(encoding="utf-8")
     reading = {"mechanic_id": mechanic_id,
-               "text_sha256": hashlib.sha256(trigger.encode("utf-8")).hexdigest(),
+               "text_sha256": mechanic["source"]["text_sha256"],
                "events": [{"kind": "attacked", "melee_only": True, "requires_sight": True}]}
     path = tmp_path / "trigger-readings.jsonl"
     path.write_text(rows + "\n" + json.dumps(reading) + "\n", encoding="utf-8")

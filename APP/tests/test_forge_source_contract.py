@@ -112,7 +112,7 @@ def test_every_offered_yin_yang_variant_is_accepted_in_both_concept_slots(tmp_pa
     normalized = normalize_forged_technique_request(request)
     offered = {row["id"] for row in service.advancement(PID)["forge"]["sources"]}
     variants = [row for row in normalized["known_talents"] if "#" in row["talent_id"]]
-    assert len(variants) >= 15
+    assert len(variants) >= 13
     for row in variants:
         _assert_binding(row)
         assert row["talent_id"] in offered

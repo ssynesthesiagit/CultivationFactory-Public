@@ -67,11 +67,15 @@ def test_automatic_milestones_use_real_catalogue_prerequisites(catalog_environme
         records = [json.loads(row[0]) for row in conn.execute(
             "SELECT data_json FROM catalog_records WHERE selected_authority=1"
         )]
-    choices = {record["record_id"]: {
-                   **Stage1ClipboardService._choice(record),
-                   "stage2_authority": deepcopy(record["compatibility"]["factory"]["stage2_authority"]),
-               }
-               for record in records if record["record_id"] in allowed and record["content_type"] == "cultivation_insight"}
+    choices = {
+        record["record_id"]: {
+            **Stage1ClipboardService._choice(record),
+            "stage2_authority": deepcopy(record["compatibility"]["factory"]["stage2_authority"]),
+        }
+        for record in records
+        if record["record_id"] in allowed and record["content_type"] == "cultivation_insight"
+        and record.get("compatibility", {}).get("factory", {}).get("stage2_authority")
+    }
     request, envelope = fixtures._request(cl), fixtures._envelope(cl)
     envelope["choices_by_slot"]["insight_priorities"] = choices
     state = fixtures._starting_state(cl).with_identity("Test", "Test", "A saber healer who cultivates poison")
