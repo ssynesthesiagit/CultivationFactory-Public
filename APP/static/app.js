@@ -2491,7 +2491,7 @@ async function requestMethodCompatibility(savedMethod = null) {
         populateMethodAccessPlan();
         const plan = savedMethod.plan;
         const savedRoute = methodChoiceFor()?.method_planning?.owner_route_options?.find(
-          option => option.typed_route === plan.route_type || option.description === plan.route_type
+          option => option.typed_route === plan.route_type
         );
         if (savedRoute) document.getElementById("sheetMethodRouteChoice").value = savedRoute.choice_id;
         document.getElementById("sheetMethodLearningNote").value = plan.owner_annotation || "";
@@ -2713,7 +2713,7 @@ function populateMethodAccessPlan() {
   clearNode(route);
   const prompt = document.createElement("option"); prompt.value = ""; prompt.textContent = "Choose one"; route.appendChild(prompt);
   for (const value of plan.owner_route_options || []) {
-    const option = document.createElement("option"); option.value = value.choice_id; option.textContent = value.label; option.title = value.description || ""; route.appendChild(option);
+    const option = document.createElement("option"); option.value = value.choice_id; option.textContent = value.label; route.appendChild(option);
   }
   if (Array.from(route.options).some(option => option.value === prior)) route.value = prior;
   updateMethodLearningNoteRequirement();

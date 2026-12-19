@@ -27,7 +27,7 @@ def test_method_planning_matrix_covers_all_102_with_simple_server_projected_rout
     assert sum(row["method_planning"]["direct_initial_acquisition_available"] for row in records) == 2
     assert all(row["method_planning"]["source_reference"]["method_record_sha256"] for row in records)
     assert all(
-        option["choice_id"].startswith("route-") and option["label"] and option["description"]
+        option["choice_id"].startswith("route-") and option["label"]
         for row in records for option in row["method_planning"]["owner_route_options"]
     )
 

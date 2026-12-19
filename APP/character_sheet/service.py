@@ -456,7 +456,6 @@ def method_printed_entry(method: Mapping[str, Any]) -> dict[str, Any] | None:
     ]
     access = [
         ("Access", tier.replace("_", " ").capitalize() if isinstance(tier, str) else None),
-        ("Suited to", readable.get("access_summary")),
         ("Becoming Primary", acquisition.get("becoming_primary")),
     ]
     switching = row.get("switching_lifecycle") or {}
