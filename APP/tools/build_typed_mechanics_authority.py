@@ -357,7 +357,7 @@ def compile_catalog_sections(sections: dict) -> None:
             sections[source["path"]][str(source["line_start"])]["core_method"] = {
                 "id": method_id, "name": name, "number": method["number"], "source": source,
                 **{field: typed[field] for field in (
-                    "type", "common_users", "compatible_themes", "resource_shape", "resource_shape_key",
+                    "resource_shape", "resource_shape_key",
                     "breakthrough_shape", "breakthrough_shape_key", "foundation_shape", "foundation_shape_key",
                 )},
             }
