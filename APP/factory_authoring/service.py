@@ -1714,7 +1714,7 @@ class FactoryAuthoringWorkspaceService:
             if row.get("classification") != "GM_GUIDANCE_ONLY" or row.get("factory_source_type") != "other":
                 diagnostics.append({"code": "GM_AUTHORING_TRAINING_SOURCE_CLASS_INVALID", "source_id": row.get("source_id")})
             records = [str(value) for value in row.get("record_ids") or []]
-            if not records or not row.get("summary"):
+            if not records:
                 diagnostics.append({"code": "GM_AUTHORING_TRAINING_SOURCE_UNPROVEN", "source_id": row.get("source_id")})
             unknown = sorted(set(records) - selected_ids)
             if unknown:
