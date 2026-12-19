@@ -6641,9 +6641,11 @@ def _augment_traits(key: str, modifier: dict[str, Any]) -> dict[str, bool]:
     """Whether a modifier is an augment (typed with an Augment tag, typed in the Augment group, or priced as a
     Bible augment bullet: "(+2 CP)" in its bullet title), and what it does to the duration ("removes
     Concentration"; "becomes permanent")."""
-    text = _rules_text().get(key) or ""
+    rules = _rules_text()
+    text = rules.get(key) or rules.get(str(key).split("#")[0]) or ""
     tags = _typed_tags().get(key) or _talent_tags(key)
-    if not (any(tag.lower().endswith("augment") for tag in tags) or re.search(r"\(\+\d+\s*CP\b|\+\d+\s*CP\*\*", text)
+    if not (any(tag.lower().endswith("augment") for tag in tags)
+            or re.search(r"\([^()]*?\+\d+\s*CP\b|\+\d+\s*CP\*\*", text)
             or str(modifier.get("group") or "").lower() == "augment"):
         return {}
     coverage = _typed_coverage_limits().get(key, (None, None))[0]
