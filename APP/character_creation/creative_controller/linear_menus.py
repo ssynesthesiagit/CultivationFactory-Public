@@ -6372,7 +6372,7 @@ def build_treasure_wondrous_menu(request, envelope, committed=None, *, step_id="
         return None
     bought = list(context["wondrous"].get("ids") or [])
     candidates = [
-        _Candidate((row["treasure_id"],), f"{row['grade']} {row['item_type']}: {row['name']} ({row['family']}{'; attunement' if row['attunement_slots'] else ''})"[:MAX_CUE_LENGTH])
+        _Candidate((row["treasure_id"],), f"{row['grade']} {row['item_type']}: {row['name']}{' (attunement)' if row['attunement_slots'] else ''}"[:MAX_CUE_LENGTH])
         for row in _best_first(wondrous_options(plan, bought))
     ]
     return _treasure_menu(request, envelope, committed, step_id, "treasure_wondrous", candidates, ordinal=ordinal, page=page,

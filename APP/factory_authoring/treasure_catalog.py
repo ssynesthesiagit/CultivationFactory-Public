@@ -19,7 +19,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Catalog_Authority_R1.json"
-AUTHORITY_SHA256 = "c80ad886877fcc02193bfdc186f9e256b3b0621cef03017b7363e94c042b782c"
+AUTHORITY_SHA256 = "5e89ffa370a4398593281a2aaf002672e88a90c2e08a441072f994c6c903a460"
 CONSUMABLE_SHARE = 0.1
 ATTUNEMENT_SLOTS = 4
 MAX_WONDROUS = 4
@@ -133,7 +133,7 @@ def resolve_treasure_catalog(
         "schema_version": "TianxiaFoundry.ResolvedTreasureCatalogPurchases.v1",
         "plan": plan,
         "wondrous": [
-            {key: row[key] for key in ("treasure_id", "name", "item_type", "grade", "attunement_slots", "family",
+            {key: row[key] for key in ("treasure_id", "name", "item_type", "grade", "attunement_slots",
                                        "value_gt", "text", "body_slot", "ability_enhancement") if key in row}
             for row in wondrous
         ],

@@ -1,4 +1,7 @@
 {
+  "APP/authority/Tianxia_Treasure_Catalog_Authority_R1.json": {
+    ".consumables[].tags[]": "Typed consumable classification tag from a controlled poison-delivery and item-function vocabulary (Injury/Ingested/Contact/Inhaled poison; Restorative/Saturating); curated machine category pinned to the entry's printed Family/Activation and Bible source locator (06_treasury_and_armory/03_consumables_pills_and_talismans.md:190-195), not verbatim Bible prose."
+  },
   "APP/non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
     ".authority_note": "Editorial authority note describing index provenance and precedence; machine/typing note, not player-facing rules prose.",
     ".entries[].access.canonical_category": "Typed access category controlled vocabulary read by character creation and catalog (canonical_category/printed_category); index data, not Bible prose.",

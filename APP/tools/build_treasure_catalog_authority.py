@@ -108,7 +108,7 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
     identity = "treasure_id" if kind == "wondrous" else "consumable_id"
     by_name = {row["name"]: row for row in existing}
     next_number = max((row["number"] for row in existing), default=0) + 1
-    defaults = {"family": "", "construction": ""} if kind == "wondrous" else {"tags": []}
+    defaults = {} if kind == "wondrous" else {"tags": []}
     rows, seen, differences = [], set(), {}
     for name, fields, body, source in _entries(raw):
         if name in seen:
