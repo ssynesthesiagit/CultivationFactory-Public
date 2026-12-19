@@ -2233,7 +2233,6 @@
           "current",
           "max",
           "formula",
-          "recovery",
           "source_grant_ids"
         ],
         "properties": {
@@ -2252,9 +2251,6 @@
             "minimum": 0
           },
           "formula": {
-            "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
-          },
-          "recovery": {
             "$ref": "common_defs.schema.json#/$defs/nonEmptyString"
           },
           "source_grant_ids": {

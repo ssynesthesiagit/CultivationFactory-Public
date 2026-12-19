@@ -19,47 +19,22 @@
         "Dexterity",
         "Constitution"
       ],
-      "selection_timing": "choose at CL1",
-      "modifier_label": "chosen Body Refining key ability modifier"
+      "selection_timing": "choose at CL1"
     },
     "hit_die": "d12",
     "cultivation_points": "Stamina",
-    "primary_roles": "Durable martial combatant, grappler, frontline protector, mobile physical threat",
     "saving_throw_proficiencies": "None",
-    "armor_training": "Light armor, medium armor, shields",
-    "weapon_training": "Simple weapons, martial weapons",
-    "skills": "Choose two: Acrobatics, Athletics, Intimidation, Perception, Survival"
-  },
-  "cultivation_math": {
-    "save_dc": "8 + Proficiency Bonus + chosen Body Refining key ability modifier",
-    "attack_modifier": "Proficiency Bonus + chosen Body Refining key ability modifier",
-    "cultivation_check": "d20 + Proficiency Bonus + chosen Body Refining key ability modifier",
-    "source_section": {
-      "source_heading": "Cultivation Mathematics",
-      "source_line_start": 64,
-      "source_line_end": 74,
-      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
-    }
+    "armor_training": "Light armor, medium armor, shields"
   },
   "resource_rules": {
     "canonical_id": "tianxia.resource.stamina",
     "name": "Stamina",
     "maximum_formula": "Body Refining CL × chosen key ability modifier",
     "minimum_formula": "0",
-    "short_rest": {
-      "amount": "half maximum Stamina, rounded down",
-      "limit": "twice between long rests"
-    },
-    "long_rest": {
-      "amount": "all missing Stamina",
-      "limit": "none beyond completing the rest"
-    },
     "full_cultivation_session": {
-      "amount": "all missing Stamina",
       "duration": "2 uninterrupted hours",
-      "limit": "once per long rest unless an explicit Source Rule states otherwise"
+      "limit": "once per long rest"
     },
-    "zero_consequence": "When current Stamina is reduced from above 0 to exactly 0, gain 1 level of Exhaustion.",
     "source_section": {
       "source_heading": "Stamina",
       "source_line_start": 1,
@@ -68,8 +43,6 @@
   },
   "source_cl_rules": {
     "normal_effective_cl": "Body Refining CL",
-    "default_source_cl": "effective Body Refining CL",
-    "key_rule": "Source CL determines authority and interaction; it does not replace printed attacks, saves, costs, Anchors, or recovery.",
     "source_section": {
       "source_heading": "Effective CL and Source CL",
       "source_line_start": 78,
@@ -78,27 +51,14 @@
     }
   },
   "realm_suppression": {
-    "heading": "Realm Suppression — Body Summary",
-    "suppresses": [
-      "features gained above suppressed CL",
-      "higher-CL scaling where lower versions exist",
-      "states granted solely by unavailable features"
-    ],
     "preserves": [
       "maximum Hit Points",
       "Hit Dice",
       "maximum Stamina",
-      "permanent anatomy",
-      "passive bodily durability unless expressly suppressed",
-      "existing Foundation unless expressly suppressed",
-      "existing injuries and severance"
-    ],
-    "special": [
-      "Transformations, stances, and projected bodily Assets granted solely by unavailable features become suppressed rather than destroyed.",
-      "Suppression does not heal or reconstruct anatomy or Assets."
+      "permanent anatomy"
     ],
     "source_section": {
-      "source_heading": "Realm Suppression — Body Summary",
+      "source_heading": "Realm Suppression",
       "source_line_start": 151,
       "source_line_end": 158,
       "source_path": "authority/bible/01_cultivators_handbook/03_paths_and_multipathing.md"
@@ -107,28 +67,23 @@
   "realm_integration": [
     {
       "realm": "Mortal",
-      "cl_range": "1-4",
-      "expression": "Iron Fist, Stomping Step, Stamina Guard, initial Subpath"
+      "cl_range": "1-4"
     },
     {
       "realm": "Foundation",
-      "cl_range": "5-9",
-      "expression": "Extra Attack, Body Tempering, refined cultivation attacks, reinforced meridians"
+      "cl_range": "5-9"
     },
     {
       "realm": "Core Formation",
-      "cl_range": "10-14",
-      "expression": "Core Tempering Expression, three attacks, Indomitable Body"
+      "cl_range": "10-14"
     },
     {
       "realm": "Nascent Soul",
-      "cl_range": "15-19",
-      "expression": "Blood Pump, perfected circulation, four attacks, Heavenly Fist"
+      "cl_range": "15-19"
     },
     {
       "realm": "Immortal",
-      "cl_range": "20",
-      "expression": "Immortal regeneration, bodily reconstruction, second Core Tempering Expression"
+      "cl_range": "20"
     }
   ],
   "progression": [
@@ -362,7 +317,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 - Tempered Response",
+          "source_heading": "CL 1 — Tempered Response",
           "source_line_start": 47,
           "source_line_end": 51
         }
@@ -406,7 +361,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 - Unarmored Defense",
+          "source_heading": "CL 1 — Unarmored Defense",
           "source_line_start": 53,
           "source_line_end": 54
         }
@@ -428,7 +383,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 - Iron Fist",
+          "source_heading": "CL 1 — Iron Fist",
           "source_line_start": 56,
           "source_line_end": 57
         }
@@ -450,7 +405,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 - Stomping Step",
+          "source_heading": "CL 1 — Stomping Step",
           "source_line_start": 59,
           "source_line_end": 61
         }
@@ -472,7 +427,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL2 - Stamina Guard",
+          "source_heading": "CL 2 — Stamina Guard",
           "source_line_start": 63,
           "source_line_end": 67
         }
@@ -502,7 +457,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL3 - Body Refining Subpath",
+          "source_heading": "CL 3 — Body Refining Subpath",
           "source_line_start": 69,
           "source_line_end": 70
         }
@@ -528,7 +483,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL4, CL8, CL12, CL16, and CL19 - Ability Score Improvement or Cultivation Insight",
+          "source_heading": "Body Refining Progression",
           "source_line_start": 18,
           "source_line_end": 41
         }
@@ -558,7 +513,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL5 - Extra Attack",
+          "source_heading": "CL 5 — Extra Attack",
           "source_line_start": 72,
           "source_line_end": 73
         }
@@ -580,7 +535,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL5 - Body Tempering",
+          "source_heading": "CL 5 — Body Tempering",
           "source_line_start": 75,
           "source_line_end": 79
         }
@@ -602,7 +557,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL5 - Refined Iron Fist",
+          "source_heading": "CL 5 — Refined Iron Fist",
           "source_line_start": 81,
           "source_line_end": 82
         }
@@ -627,7 +582,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL3 - Body Refining Subpath",
+          "source_heading": "CL 3 — Body Refining Subpath",
           "source_line_start": 69,
           "source_line_end": 70
         }
@@ -649,7 +604,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL7 - Meridian Reinforcement",
+          "source_heading": "CL 7 — Meridian Reinforcement",
           "source_line_start": 84,
           "source_line_end": 87
         }
@@ -671,7 +626,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL9 - Iron Voice",
+          "source_heading": "CL 9 — Iron Voice",
           "source_line_start": 89,
           "source_line_end": 91
         }
@@ -693,7 +648,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL10 - Core Tempering Expression",
+          "source_heading": "CL 10 — Core Tempering Expression",
           "source_line_start": 93,
           "source_line_end": 101
         }
@@ -757,12 +712,12 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL11 - Extra Attack Improvement",
+          "source_heading": "CL 5 — Extra Attack",
           "source_line_start": 72,
           "source_line_end": 73
         },
         {
-          "source_heading": "CL17 - Extra Attack Improvement",
+          "source_heading": "CL 5 — Extra Attack",
           "source_line_start": 72,
           "source_line_end": 73
         }
@@ -784,7 +739,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL13 - Indomitable Body",
+          "source_heading": "CL 13 — Indomitable Body",
           "source_line_start": 103,
           "source_line_end": 104
         }
@@ -806,7 +761,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL15 - Blood Pump",
+          "source_heading": "CL 15 — Blood Pump",
           "source_line_start": 106,
           "source_line_end": 108
         }
@@ -828,7 +783,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL17 - Heavenly Fist",
+          "source_heading": "CL 17 — Heavenly Fist & Perfected Core Tempering",
           "source_line_start": 110,
           "source_line_end": 113
         }
@@ -850,7 +805,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL17 - Perfected Core Tempering",
+          "source_heading": "CL 17 — Heavenly Fist & Perfected Core Tempering",
           "source_line_start": 110,
           "source_line_end": 113
         }
@@ -872,7 +827,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL20 - Immortal Body",
+          "source_heading": "CL 20 — Immortal Body",
           "source_line_start": 115,
           "source_line_end": 121
         }
@@ -936,7 +891,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Second Core Tempering Expression",
+          "source_heading": "CL 10 — Core Tempering Expression",
           "source_line_start": 93,
           "source_line_end": 101
         }

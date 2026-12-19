@@ -684,7 +684,7 @@ class CharacterBuilderService:
                 base = deepcopy(existing.get(path_id) or {})
                 base.update({
                     "choice_id": path_id, "name": record["display_name"],
-                    "description": record["path_profile"]["primary_roles"], "content_type": "path",
+                    "content_type": "path",
                     "pack_id": CORE_PACK_ID, "pack_version": core_version,
                     "minimum_cl": 1, "ns1r_authority": record, "canonical_non_aspect_authority": True,
                 })

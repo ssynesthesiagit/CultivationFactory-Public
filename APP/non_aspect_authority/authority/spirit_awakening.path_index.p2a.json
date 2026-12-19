@@ -22,11 +22,9 @@
     },
     "hit_die": "d8",
     "cultivation_points": "Resonance",
-    "primary_roles": "Spiritual perception, soul authority, mental and emotional pressure, exorcism, restoration, control, ritual work, spirit relations, martial conceptual practice, and Domain authority",
     "saving_throw_proficiencies": "None",
     "armor_training": "None",
-    "weapon_training": "Simple weapons",
-    "skills": "Choose two: Deception, Insight, Investigation, Medicine, Perception, Persuasion, Religion"
+    "weapon_training": "Simple weapons"
   },
   "cultivation_math": {
     "save_dc": "8 + Proficiency Bonus + Wisdom modifier",
@@ -45,19 +43,13 @@
     "maximum_formula": "Spirit Awakening CL × Wisdom modifier",
     "minimum_formula": "2 × Spirit Awakening CL",
     "short_rest": {
-      "amount": "Resonance equal to Spirit Awakening CL",
+      "amount": "Resonance equal to Spirit CL",
       "limit": "once per long rest"
     },
-    "long_rest": {
-      "amount": "half maximum Resonance, rounded down",
-      "limit": "none beyond completing the rest"
-    },
     "full_cultivation_session": {
-      "amount": "all missing Resonance",
       "duration": "2 uninterrupted hours",
       "limit": "once per long rest"
     },
-    "zero_consequence": "When current Resonance is reduced from above 0 to exactly 0, gain 1 level of Exhaustion.",
     "source_section": {
       "source_heading": "Resonance",
       "source_line_start": 1,
@@ -67,7 +59,6 @@
   "source_cl_rules": {
     "normal_effective_cl": "Spirit Awakening CL",
     "default_source_cl": "effective Spirit Awakening CL",
-    "key_rule": "Source CL determines spiritual authority; it does not replace printed attacks, saves, checks, Anchors, costs, repeat saves, recovery, or reconstruction.",
     "source_section": {
       "source_heading": "Effective CL and Source CL",
       "source_line_start": 78,
@@ -76,31 +67,17 @@
     }
   },
   "realm_suppression": {
-    "heading": "Realm Suppression — Spirit Awakening Summary",
     "suppresses": [
-      "features gained above suppressed CL",
-      "higher-CL scaling",
-      "Domain Manifestation below effective CL15",
-      "Soul Splitting below effective CL17",
-      "Astral Projection below effective CL7",
-      "higher-CL Soul Vessel expressions"
+      "higher-CL scaling"
     ],
     "preserves": [
       "Hit Points",
       "Hit Dice",
       "maximum Resonance",
-      "Soul Anchor existence",
-      "ordinary memory and identity",
-      "ancestry and relationships",
-      "independent spirit statistics unless directly scaled",
-      "existing Bonds, debts, injuries, possessions, custody, and consequences"
-    ],
-    "special": [
-      "Suppression does not itself exorcise, sever, expel, destroy, free, or transfer a spirit.",
-      "Suppression cannot refund Resonance, erase setup, avoid a Bond crisis, or lower the authority of an existing consequence."
+      "Soul Anchor existence"
     ],
     "source_section": {
-      "source_heading": "Realm Suppression — Spirit Awakening Summary",
+      "source_heading": "Realm Suppression",
       "source_line_start": 151,
       "source_line_end": 158,
       "source_path": "authority/bible/01_cultivators_handbook/03_paths_and_multipathing.md"
@@ -108,24 +85,19 @@
   },
   "realm_integration": [
     {
-      "realm": "Mortal, CL1–4",
-      "expression": "Soul Anchor, mental defense, spiritual perception, Resonance Marks, direct Mind Spike, diagnosis"
+      "realm": "Mortal, CL1–4"
     },
     {
-      "realm": "Foundation, CL5–9",
-      "expression": "Spiritual Pressure, astral projection, stable sympathetic Soul Vessel, first Subpath mastery"
+      "realm": "Foundation, CL5–9"
     },
     {
-      "realm": "Core Formation, CL10–14",
-      "expression": "Hardened soul defense, universal Spiritual Exorcism, advanced tradition authority"
+      "realm": "Core Formation, CL10–14"
     },
     {
-      "realm": "Nascent Soul, CL15–19",
-      "expression": "Personal Domain, cultivated Soul Fragment, remote origins, perfected spiritual perception"
+      "realm": "Nascent Soul, CL15–19"
     },
     {
-      "realm": "Immortal, CL20",
-      "expression": "Sovereign identity, body-independent continuity, self-reconstruction, restoration of reachable souls"
+      "realm": "Immortal, CL20"
     }
   ],
   "progression": [
@@ -335,7 +307,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Soul Anchors",
+          "source_heading": "Core Spirit Awakening Concepts",
           "source_line_start": 16,
           "source_line_end": 26
         }
@@ -357,7 +329,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 — Soulward Response",
+          "source_heading": "CL 1 — Soulward Response",
           "source_line_start": 59,
           "source_line_end": 61
         }
@@ -379,7 +351,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 — Spiritual Sense",
+          "source_heading": "CL 1 — Spiritual Sense",
           "source_line_start": 63,
           "source_line_end": 67
         }
@@ -416,7 +388,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 — Mind Spike",
+          "source_heading": "CL 1 — Mind Spike",
           "source_line_start": 69,
           "source_line_end": 74
         }
@@ -445,7 +417,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL2 — Soul Gaze",
+          "source_heading": "CL 2 — Soul Gaze",
           "source_line_start": 76,
           "source_line_end": 79
         }
@@ -467,7 +439,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Spirit Awakening Subpaths",
+          "source_heading": "CL 3 — Spirit Awakening Tradition",
           "source_line_start": 81,
           "source_line_end": 82
         }
@@ -493,7 +465,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Ability Score Improvement or Cultivation Insight",
+          "source_heading": "Spirit Awakening Progression",
           "source_line_start": 30,
           "source_line_end": 53
         }
@@ -523,7 +495,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL5 — Domain Pressure",
+          "source_heading": "CL 5 — Domain Pressure",
           "source_line_start": 84,
           "source_line_end": 88
         }
@@ -548,7 +520,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Spirit Awakening Subpaths",
+          "source_heading": "CL 3 — Spirit Awakening Tradition",
           "source_line_start": 81,
           "source_line_end": 82
         }
@@ -570,7 +542,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL7 — Astral Projection",
+          "source_heading": "CL 7 — Astral Projection",
           "source_line_start": 90,
           "source_line_end": 95
         }
@@ -613,7 +585,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL9 — Soul Vessel",
+          "source_heading": "CL 9 — Soul Vessel",
           "source_line_start": 97,
           "source_line_end": 103
         }
@@ -677,7 +649,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL11 — Soul Armor",
+          "source_heading": "CL 11 — Soul Armor",
           "source_line_start": 105,
           "source_line_end": 108
         }
@@ -699,7 +671,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL13 — Spiritual Exorcism",
+          "source_heading": "CL 13 — Spiritual Exorcism",
           "source_line_start": 110,
           "source_line_end": 118
         }
@@ -743,7 +715,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL15 — Domain Manifestation",
+          "source_heading": "CL 15 — Domain Manifestation",
           "source_line_start": 120,
           "source_line_end": 126
         }
@@ -807,7 +779,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL17 — Soul Splitting",
+          "source_heading": "CL 17 — Soul Splitting",
           "source_line_start": 128,
           "source_line_end": 136
         }
@@ -857,7 +829,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL20 — Immortal Spirit",
+          "source_heading": "CL 20 — Immortal Spirit",
           "source_line_start": 138,
           "source_line_end": 143
         }
