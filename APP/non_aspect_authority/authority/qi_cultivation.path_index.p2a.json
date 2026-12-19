@@ -466,7 +466,6 @@
           "canonical_id": "tianxia.path.qi_cultivation.feature.meridian_regulation.component.effect_with_repeat_saves"
         },
         {
-          "title": "Effect without Repeat Saves",
           "slug": "effect_without_repeat_saves",
           "heading_level": 3,
           "source_line": 365,
@@ -628,14 +627,12 @@
           "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.manifest_domain_armament"
         },
         {
-          "title": "Binding a Real Weapon or Shield",
           "slug": "binding_a_real_weapon_or_shield",
           "heading_level": 3,
           "source_line": 502,
           "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.binding_a_real_weapon_or_shield"
         },
         {
-          "title": "Call or Release Bound Item",
           "slug": "call_or_release_bound_item",
           "heading_level": 3,
           "source_line": 533,
@@ -649,7 +646,6 @@
           "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.domain_armament_modes"
         },
         {
-          "title": "Assault Mode — Domain Armament Attack",
           "slug": "assault_mode_domain_armament_attack",
           "heading_level": 4,
           "source_line": 558,
@@ -663,14 +659,12 @@
           "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.bound_weapon_attack"
         },
         {
-          "title": "Guard Mode — Projected Shield",
           "slug": "guard_mode_projected_shield",
           "heading_level": 4,
           "source_line": 600,
           "canonical_id": "tianxia.path.qi_cultivation.feature.domain_armament.component.guard_mode_projected_shield"
         },
         {
-          "title": "Guard Mode — Bound Shield",
           "slug": "guard_mode_bound_shield",
           "heading_level": 4,
           "source_line": 624,
@@ -721,7 +715,6 @@
           "canonical_id": "tianxia.path.qi_cultivation.feature.golden_core_form.component.stable_golden_core"
         },
         {
-          "title": "Perfected Stable Golden Core",
           "slug": "perfected_stable_golden_core",
           "heading_level": 4,
           "source_line": 685,
@@ -1019,7 +1012,6 @@
           "canonical_id": "tianxia.path.qi_cultivation.feature.immortal_of_qi.component.remote_origins"
         },
         {
-          "title": "Complete Cultivated Response",
           "slug": "complete_cultivated_response",
           "heading_level": 3,
           "source_line": 967,

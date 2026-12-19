@@ -1,0 +1,27 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.ash_born_remnant_core_v0_2B.refined_last_cinder_refusal": {
+   "text_sha256": "dbdec9873d944c2cff3ea855e4cac89e38d53876589fad6161e6bfa7194fa15a",
+   "activation": {
+    "economy": "no_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "When you spend Remnant Cinder on Last Cinder Guard for yourself and the guarded damage would still reduce you to 0 HP, you may spend 1 CP to drop to 1 HP instead. This is not a second Reaction and cannot be used if you were already at 0 HP before the damage."
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "text:once per combat or major scene",
+   "target": {
+    "text": "Self"
+   }
+  }
+ }
+}

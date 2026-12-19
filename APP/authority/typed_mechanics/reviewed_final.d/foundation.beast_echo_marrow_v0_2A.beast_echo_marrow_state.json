@@ -1,0 +1,23 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.beast_echo_marrow_v0_2A.beast_echo_marrow_state": {
+   "text_sha256": "96d8911d5c26c7f7f9a10862f9943170f33dad936a8afa28e4710c07f9656dd4",
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Spend 1 Pack Echo and 2 CP"
+     }
+    ]
+   ],
+   "use_limit": "text:once per combat or major scene",
+   "duration": {
+    "kind": "one_minute"
+   },
+   "target": {
+    "text": "Yourself and one bonded companion or ally within 60 ft"
+   }
+  }
+ }
+}
