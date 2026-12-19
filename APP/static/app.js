@@ -10889,8 +10889,8 @@ function ownerDaoContent(context) {
     const list = gmEl("div", "owner-talent-list");
     for (const layer of layers) {
       const lines = [
-        ["Reality principle", layer.reality_principle], ["Dao trail", layer.dao_trail], ["Signs in play", layer.trial_signs],
-        ["Shadow", layer.shadow], ["At the table", layer.gm_read], ["Keep distinct from", layer.keep_distinct_from],
+        ["Reality principle", layer.reality_principle], ["Dao trail", layer.dao_trail],
+        ["Shadow", layer.shadow],
         ["Verbs", Array.isArray(layer.dao_verbs) ? layer.dao_verbs.join(", ") : null],
       ].filter(([, value]) => ownerSheetRunnableName(value)).map(([label, value]) => `${label}: ${ownerSheetRunnableName(value)}`);
       list.appendChild(ownerCollapsible(layer.name, [
@@ -10905,14 +10905,14 @@ function ownerDaoContent(context) {
 
     const hexagram = built.hexagram || {};
     const posture = built.posture || {};
-    const trigramLine = (row, role) => row ? `${role}: ${row.symbol || ""} ${row.name} / ${row.image} — ${row.meaning}.` : null;
+    const trigramLine = (row, role) => row ? `${role}: ${row.symbol || ""} ${row.name} / ${row.image}.` : null;
     const shadow = posture.shadow || null;
-    const reading = gmInfoCard(`Hexagram ${hexagram.number} · ${ownerSheetRunnableName(hexagram.name)} ${hexagram.symbol || ""}`, [
+    const reading = gmInfoCard(`Hexagram ${hexagram.number} ${hexagram.symbol || ""}`, [
       trigramLine(posture.natural, "Outer (where the Dao moves naturally)"),
       trigramLine(posture.testing, "Inner (what tests it)"),
-      shadow ? `Shadow: ${shadow.symbol || ""} ${shadow.name}${shadow.line ? ` Line ${shadow.line} — excess` : ""} (${shadow.meaning}).` : null,
+      shadow ? `Shadow: ${shadow.symbol || ""} ${shadow.name}${shadow.line ? ` Line ${shadow.line} — excess` : ""}.` : null,
       built.excess && built.excess.becomes
-        ? `In excess, line ${built.excess.line} changes and the hexagram becomes ${built.excess.becomes.number} · ${ownerSheetRunnableName(built.excess.becomes.name)} ${built.excess.becomes.symbol || ""}.` : null,
+        ? `In excess, line ${built.excess.line} changes and the hexagram becomes ${built.excess.becomes.number} ${built.excess.becomes.symbol || ""}.` : null,
     ]);
     const pressure = built.trigram_pressure || {};
     const pressureLines = [["natural", "Moves naturally through"], ["testing", "Tested by"], ["shadow", "Distorts under"]]
@@ -11503,8 +11503,7 @@ function gmRoleplayFromDaoCard(dao) {
   const trigram = (row) => row ? `${row.name} / ${row.image}` : "";
   const lines = [
     `How they act: ${layers.slice(0, 3).map(layer => `${layer.name} — ${ownerSheetRunnableName(layer.dao_trail)}`).join(" ")}`,
-    `What shows in play: ${layers.slice(0, 2).map(layer => ownerSheetRunnableName(layer.trial_signs)).join(" ")}`,
-    posture.natural ? `Posture: moves naturally through ${trigram(posture.natural)} (${posture.natural.meaning}); pressed, shifts toward ${trigram(stress)}; tested by ${trigram(posture.testing)} (${posture.testing ? posture.testing.meaning : ""}).` : null,
+    posture.natural ? `Posture: moves naturally through ${trigram(posture.natural)}; pressed, shifts toward ${trigram(stress)}; tested by ${trigram(posture.testing)}.` : null,
     `Temptation: ${ownerSheetRunnableName(layers[0].shadow)}${posture.shadow ? ` Distorts under ${trigram(posture.shadow)}${posture.shadow.line ? ` Line ${posture.shadow.line} (excess)` : ""}.` : ""}`,
     posture.natural && GM_POSTURE_IN_COMBAT[posture.natural.trigram]
       ? `Built-in combat AI: ${GM_POSTURE_IN_COMBAT[posture.natural.trigram]}; when pressed it ${GM_POSTURE_IN_COMBAT[(stress || posture.natural).trigram]}.` : null,

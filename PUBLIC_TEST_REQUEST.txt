@@ -1,0 +1,13 @@
+APP/tests/delete1_dom.test.mjs
+APP/tests/gm_sheet_renderer_dom.test.mjs
+APP/tests/multipath_cards.test.mjs
+APP/tests/no_foundation_cl1_dom.test.mjs
+APP/tests/resumecancel1_library.test.mjs
+APP/tests/sheet_armour_cards.test.mjs
+APP/tests/test_agent_seats.py
+APP/tests/test_ai_mastermind.py
+APP/tests/test_ai_tiers_tricky.py
+APP/tests/test_bible_entries.py
+APP/tests/test_public_ci_shard_guard.py
+APP/tests/test_r6_6_7_combat_presentation_architecture.py
+APP/tests/test_reference_not_imported.py
