@@ -19,12 +19,12 @@
       "size": 37349
     },
     "Foundation_Runtime_Authority_v0_4C.json": {
-      "sha256": "104d8bdec60ad9123c899f6e2602bf975fb1d54bee38b5eb7b81a57a1bcad0fb",
-      "size": 592508
+      "sha256": "4e04b8e4e151cb830fe1c85b14fcf83b63aa697d6f5ecfc1f5f1f850089a15d5",
+      "size": 512857
     },
     "Foundation_Trait_Reference_v0_6.json": {
-      "sha256": "560ca4f864eac86393eccd60c263d4b6cd7086dc358476a10dfd4f3ec7f9bafe",
-      "size": 4303328
+      "sha256": "c8332bf49742f58ddf77b1e3dbe454ad0270c8b62af05fb305294e7f5a31fe74",
+      "size": 4210519
     },
     "Tianxia_Compatibility_Result_v0_6.schema.json": {
       "sha256": "70faa29f349a360cb4e010252bf01ca527b78ef670de11fdc6ea08ced191e963",

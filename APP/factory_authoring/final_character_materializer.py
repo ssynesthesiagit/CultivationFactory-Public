@@ -165,7 +165,7 @@ _FINAL_CHARACTER_APP_ROOT = Path(__file__).resolve().parents[1]
 _PACKET_METHOD_SOURCE_PATH = _releases.select_release(key="methods").data["registry_path"]
 _PACKET_METHOD_SOURCE_SHA256 = _releases.select_release(key="methods").data["registry_sha256"]
 _PACKET_FOUNDATION_SOURCE_PATH = "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json"
-_PACKET_FOUNDATION_SOURCE_SHA256 = "104d8bdec60ad9123c899f6e2602bf975fb1d54bee38b5eb7b81a57a1bcad0fb"
+_PACKET_FOUNDATION_SOURCE_SHA256 = "4e04b8e4e151cb830fe1c85b14fcf83b63aa697d6f5ecfc1f5f1f850089a15d5"
 _FOUNDATION_PACKET_ID = "packet.stage2.008.79561d39f58da1d2"
 _USER_DIRECTIVE_SOURCE_PATH = "USER_DIRECTIVE_CURRENT_CONVERSATION"
 _USER_DIRECTIVE_SOURCE_TEXT_MAX_BYTES = 65536
