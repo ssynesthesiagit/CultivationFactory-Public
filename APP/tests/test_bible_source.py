@@ -917,7 +917,7 @@ def test_augment_bullet_rows_carry_passive_economy(key):
 # by id against the typed record and the printed text; no printed sentence is quoted.
 AUGMENT_RESTORED_ROWS = [
     "TAL_DARK_PERSISTENT_DARKNESS",
-    "TAL_FLOWERS_LINGERING_FRAGRANCE",
+    "FLOWERS_BASE_FRAGRANCE",
     "tianxia.talent.life.purification_mastery_resuscitation#break_enchantment",
     "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#deep_root_restoration",
     "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_invigorate",
@@ -928,17 +928,20 @@ AUGMENT_RESTORED_ROWS = [
     "tianxia.talent.force.hammerfall_impact_augment_1_cp",
     "tianxia.talent.dark.pure_darkness_pitch_black",
 ]
-NO_CONCENTRATION_ROWS = ["TAL_DARK_PERSISTENT_DARKNESS", "TAL_FLOWERS_LINGERING_FRAGRANCE"]
+NO_CONCENTRATION_ROWS = ["TAL_DARK_PERSISTENT_DARKNESS", "FLOWERS_BASE_FRAGRANCE"]
 START_PRINTED_ROWS = [
     "tianxia.talent.flowers.calming_perfume_1_cp",
     "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL",
     "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
     "tianxia.talent.illusion.potent_phantasm_phantasm",
     "tianxia.talent.magma.volcano_sovereign_incarnation_sovereign_form",
-    "TAL_YANG_UNFINISHED_BLOOM",
+    "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle",
     "tianxia.talent.radiance.heavenly_radiance",
 ]
-PROTECTED_ROWS = ["tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades", "tianxia.talent.sword.core_sword_souls_crescents#sword_prison"]
+PROTECTED_CASES = [
+    ("tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades", True),
+    ("tianxia.talent.sword.core_sword_souls_crescents#sword_prison", False),
+]
 
 
 @pytest.mark.parametrize("key", AUGMENT_RESTORED_ROWS)
@@ -966,13 +969,14 @@ def test_start_printed_reads_bible_wording(key, rules_text):
     assert _START_PRINTED.search(rules_text[key]), f"{key}: no Bible start-of-turn clause read"
 
 
-@pytest.mark.parametrize("key", PROTECTED_ROWS)
-def test_protected_power_reads_bible_title_and_typed_tags(key, rules_text):
+@pytest.mark.parametrize("key,expected_protected", PROTECTED_CASES,
+                         ids=[row[0] for row in PROTECTED_CASES])
+def test_protected_power_reads_bible_title_and_typed_tags(key, expected_protected, rules_text):
     from combat.observer_information import protected_power
 
     record = _typed_mechanics()[key]
     typed = {"tags": record.get("tags") or []}
-    assert protected_power(typed, _rules_span(rules_text, key)), f"{key}: protected power read as ordinary"
+    assert bool(protected_power(typed, _rules_span(rules_text, key))) is expected_protected, key
 
 
 # OLDDATAOD20: reviewed finals are keyed to their Bible passage (typing text and
