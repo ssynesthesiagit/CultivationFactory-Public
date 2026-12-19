@@ -26,7 +26,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Aspect_Dao_Authority_R1.json"
-AUTHORITY_SHA256 = "e209ea4ca51afa40b6d54231bfa35c942ea7f702092c7d4fdd7d98660496619d"
+AUTHORITY_SHA256 = "38ab1a318fa387f32277cb0884a08d29dd69a40e32abd34783e7dd33bfd131b0"
 SCHEMA = "TianxiaFoundry.CharacterDao.v1"
 
 
@@ -124,7 +124,7 @@ def character_dao(aspect_talents: Mapping[str, int]) -> dict[str, Any] | None:
     trigrams = data["trigrams"]
 
     def trigram_view(key: str) -> dict[str, Any]:
-        return {"trigram": key, **{field: trigrams[key][field] for field in ("name", "image", "symbol", "meaning")}}
+        return {"trigram": key, **{field: trigrams[key][field] for field in ("name", "image", "symbol")}}
 
     def ranked(kind: str) -> list[dict[str, Any]]:
         return [
@@ -147,7 +147,7 @@ def character_dao(aspect_talents: Mapping[str, int]) -> dict[str, Any] | None:
                 "weight": round(row["weight"], 3),
                 "share": round(row["weight"] / total, 3),
                 **{key: row["profile"][key] for key in (
-                    "reality_principle", "dao_trail", "trial_signs", "shadow", "keep_distinct_from", "gm_read", "dao_verbs",
+                    "reality_principle", "dao_trail", "shadow", "dao_verbs",
                 )},
             }
             for row in layers
