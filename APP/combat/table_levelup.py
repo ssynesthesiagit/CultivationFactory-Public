@@ -441,7 +441,6 @@ def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, 
                              "minimum_cl": row["minimum_cl"], "legal": cl >= row["minimum_cl"],
                              "requires_confirmation": bool(row["access"].get("access_source_record_required")
                                                            or row["prerequisites"].get("explicit")),
-                             "access": row["access"]["canonical_category"],
                              "features": [f["display_name"] for f in row["feature_progression"] if due(f)],
                              "feature_rows": [{"id": f["canonical_id"], "name": f["display_name"],
                                  "text": subpath_excerpt(f["canonical_id"]) or ""}

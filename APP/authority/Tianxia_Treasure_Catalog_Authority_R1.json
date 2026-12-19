@@ -1319,9 +1319,7 @@
     "Dreams",
     "Alchemy"
    ],
-   "tags": [
-    "Injury or Ingested Poison"
-   ],
+   "tags": [],
    "text": "A creature exposed to the poison makes a DC 13 Constitution saving throw.\nOn a failed save, it is Poisoned for 1 minute. While Poisoned this way, its Speed is halved. If it fails the save by 5 or more, it is also Unconscious until it takes damage or another creature uses an Action to wake it.\nOn a successful save, its Speed is reduced by 10 feet until the end of its next turn."
   },
   {

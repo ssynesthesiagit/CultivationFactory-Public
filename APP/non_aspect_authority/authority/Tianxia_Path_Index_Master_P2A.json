@@ -15,8 +15,7 @@
           "Dexterity",
           "Constitution"
         ],
-        "selection_timing": "choose at CL1",
-        "modifier_label": "chosen Body Refining key ability modifier"
+        "selection_timing": "choose at CL1"
       },
       "hit_die": "d12",
       "resource_id": "tianxia.resource.stamina",
@@ -39,8 +38,7 @@
           "Intelligence",
           "Charisma"
         ],
-        "selection_timing": "choose at CL1",
-        "modifier_label": "chosen Qi Cultivation key ability modifier"
+        "selection_timing": "choose at CL1"
       },
       "hit_die": "d8",
       "resource_id": "tianxia.resource.qi",

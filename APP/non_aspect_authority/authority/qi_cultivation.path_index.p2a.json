@@ -18,27 +18,13 @@
         "Intelligence",
         "Charisma"
       ],
-      "selection_timing": "choose at CL1",
-      "modifier_label": "chosen Qi Cultivation key ability modifier"
+      "selection_timing": "choose at CL1"
     },
     "hit_die": "d8",
     "cultivation_points": "Qi",
-    "primary_roles": "Martial combatant, hybrid weapon-and-technique cultivator, ranged combatant, controller, healer, artisan, scholar, and supernatural specialist",
     "saving_throw_proficiencies": "None",
     "armor_training": "Light armor",
-    "weapon_training": "Simple weapons",
-    "skills": "Choose two: Arcana, History, Insight, Investigation, Medicine, Nature, Perception, Persuasion, Religion"
-  },
-  "cultivation_math": {
-    "save_dc": "8 + Proficiency Bonus + chosen Qi Cultivation key ability modifier",
-    "attack_modifier": "Proficiency Bonus + chosen Qi Cultivation key ability modifier",
-    "cultivation_check": "d20 + Proficiency Bonus + chosen Qi Cultivation key ability modifier",
-    "source_section": {
-      "source_heading": "Cultivation Math",
-      "source_line_start": 64,
-      "source_line_end": 74,
-      "source_path": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md"
-    }
+    "weapon_training": "Simple weapons"
   },
   "resource_rules": {
     "canonical_id": "tianxia.resource.qi",
@@ -46,19 +32,13 @@
     "maximum_formula": "Qi Cultivation CL × chosen key ability modifier",
     "minimum_formula": "2 × Qi Cultivation CL",
     "short_rest": {
-      "amount": "Qi equal to Qi Cultivation CL",
+      "amount": "Qi equal to Qi CL",
       "limit": "once per long rest"
     },
-    "long_rest": {
-      "amount": "half maximum Qi, rounded down",
-      "limit": "none beyond completing the rest"
-    },
     "full_cultivation_session": {
-      "amount": "all missing Qi",
       "duration": "2 uninterrupted hours",
       "limit": "once per long rest"
     },
-    "zero_consequence": "When current Qi is reduced from above 0 to exactly 0, gain 1 level of Exhaustion.",
     "source_section": {
       "source_heading": "Qi",
       "source_line_start": 1,
@@ -68,7 +48,6 @@
   "source_cl_rules": {
     "normal_effective_cl": "Qi Cultivation CL",
     "default_source_cl": "effective Qi Cultivation CL",
-    "key_rule": "Source CL determines authority and interaction; it does not replace printed attacks, saves, Anchors, costs, or recovery.",
     "source_section": {
       "source_heading": "Effective CL and Source CL",
       "source_line_start": 78,
@@ -77,25 +56,16 @@
     }
   },
   "realm_suppression": {
-    "heading": "Realm Suppression — Qi Summary",
     "suppresses": [
-      "features gained above suppressed CL",
-      "higher-CL scaling",
-      "higher-CL Subpath and Insight access",
-      "Domain Armament and Golden Core expressions unavailable at suppressed CL"
+      "higher-CL scaling"
     ],
     "preserves": [
       "Hit Points",
       "Hit Dice",
-      "maximum Qi",
-      "passive Foundation quality",
-      "existing created consequences unless their Source Rule says otherwise"
-    ],
-    "special": [
-      "Realm Suppression cannot refund costs, erase setup requirements, avoid Variant conversion, or lower the authority of an already-created consequence."
+      "maximum Qi"
     ],
     "source_section": {
-      "source_heading": "Realm Suppression — Qi Summary",
+      "source_heading": "Realm Suppression",
       "source_line_start": 151,
       "source_line_end": 158,
       "source_path": "authority/bible/01_cultivators_handbook/03_paths_and_multipathing.md"
@@ -103,24 +73,19 @@
   },
   "realm_integration": [
     {
-      "realm": "Mortal, CL1–4",
-      "expression": "Qi perception, technique potency, defensive circulation, meridian regulation"
+      "realm": "Mortal, CL1–4"
     },
     {
-      "realm": "Foundation, CL5–9",
-      "expression": "Ranged Qi defense, safe descent, external Domain Armament"
+      "realm": "Foundation, CL5–9"
     },
     {
-      "realm": "Core Formation, CL10–14",
-      "expression": "Golden Core Form, cost efficiency, advanced armament projection, remote origin"
+      "realm": "Core Formation, CL10–14"
     },
     {
-      "realm": "Nascent Soul, CL15–19",
-      "expression": "Autonomous circulation, reinforced Concentration, perfect perception, perfected Golden Core"
+      "realm": "Nascent Soul, CL15–19"
     },
     {
-      "realm": "Immortal, CL20",
-      "expression": "Continuous Qi, twin armaments, permanent gaze, multiple perfected Core forms"
+      "realm": "Immortal, CL20"
     }
   ],
   "progression": [
@@ -342,7 +307,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 — Cultivated Response",
+          "source_heading": "CL 1 — Cultivated Response",
           "source_line_start": 45,
           "source_line_end": 49
         }
@@ -393,7 +358,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 — Qi Sensing",
+          "source_heading": "CL 1 — Qi Sensing",
           "source_line_start": 51,
           "source_line_end": 54
         }
@@ -430,7 +395,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL1 — Qi Technique Potency",
+          "source_heading": "CL 1 — Qi Technique Potency",
           "source_line_start": 56,
           "source_line_end": 57
         }
@@ -452,7 +417,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL2 — Meridian Regulation",
+          "source_heading": "CL 2 — Meridian Regulation",
           "source_line_start": 59,
           "source_line_end": 63
         }
@@ -488,7 +453,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Qi Cultivation Subpaths",
+          "source_heading": "CL 3 — Qi Cultivation Subpaths",
           "source_line_start": 66,
           "source_line_end": 67
         }
@@ -514,7 +479,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Ability Score Improvement or Cultivation Insight",
+          "source_heading": "Qi Cultivation Progression",
           "source_line_start": 16,
           "source_line_end": 39
         }
@@ -544,7 +509,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL5 — Qi Armor",
+          "source_heading": "CL 5 — Qi Armor",
           "source_line_start": 69,
           "source_line_end": 73
         }
@@ -569,7 +534,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Qi Cultivation Subpaths",
+          "source_heading": "CL 3 — Qi Cultivation Subpaths",
           "source_line_start": 66,
           "source_line_end": 67
         }
@@ -591,7 +556,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL7 — Featherfall",
+          "source_heading": "CL 7 — Featherfall",
           "source_line_start": 75,
           "source_line_end": 77
         }
@@ -613,7 +578,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL9 — Domain Armament",
+          "source_heading": "CL 9 — Domain Armament",
           "source_line_start": 79,
           "source_line_end": 87
         }
@@ -701,7 +666,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL10 — Golden Core Form",
+          "source_heading": "CL 10 — Golden Core Form",
           "source_line_start": 89,
           "source_line_end": 96
         }
@@ -765,7 +730,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL11 — Golden Core Efficiency",
+          "source_heading": "CL 11 — Golden Core Efficiency",
           "source_line_start": 98,
           "source_line_end": 99
         }
@@ -787,7 +752,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL13 — Domain Armament Link",
+          "source_heading": "CL 13 — Domain Armament Link",
           "source_line_start": 101,
           "source_line_end": 103
         }
@@ -824,7 +789,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL15 — Nascent Soul",
+          "source_heading": "CL 15 — Nascent Soul",
           "source_line_start": 105,
           "source_line_end": 110
         }
@@ -875,7 +840,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL17 — Nine Heavens Gaze",
+          "source_heading": "CL 17 — Nine Heavens Gaze & Upgrades",
           "source_line_start": 112,
           "source_line_end": 115
         }
@@ -919,7 +884,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Perfected Golden Core",
+          "source_heading": "CL 17 — Nine Heavens Gaze & Upgrades",
           "source_line_start": 112,
           "source_line_end": 115
         }
@@ -941,7 +906,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Domain Armament Damage",
+          "source_heading": "CL 9 — Domain Armament",
           "source_line_start": 79,
           "source_line_end": 87
         }
@@ -963,7 +928,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL20 — Immortal of Qi",
+          "source_heading": "CL 20 — Immortal of Qi",
           "source_line_start": 117,
           "source_line_end": 121
         }
@@ -1048,7 +1013,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Second Golden Core Form",
+          "source_heading": "CL 10 — Golden Core Form",
           "source_line_start": 89,
           "source_line_end": 96
         }

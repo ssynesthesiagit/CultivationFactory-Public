@@ -1,8 +1,7 @@
 """Which Paths may learn which Aspects, and Body Refining's external projection.
 
 authority/Tianxia_Aspect_Path_Access_R1.json holds each Aspect's printed Primary / Secondary / Rare Path lines. A Path
-not listed cannot learn the Aspect (Ash lists Qi Cultivation and Spirit Awakening only). A "through ..." route (Magma:
-"Body Refining through Volcanic Body scripture") is allowed for now and reported, pending the owner's ruling on routes.
+not listed cannot learn the Aspect (Ash lists Qi Cultivation and Spirit Awakening only). Conditional routes map a Path id to true for an un-gated printed route, or to a gate dict carrying any_owned_record_ids (the Venom Body Method/Scripture unlock); can_learn treats every non-dict route as a free route.
 
 The Path rules (Cultivator's Handbook Chapter 3, Path Identity Boundaries): "Body Refining normally acts through the cultivator's own
 body, a natural bodily weapon, an integrated weapon ... Every external projection requires a printed exception." A

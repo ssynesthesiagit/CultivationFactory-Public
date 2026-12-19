@@ -240,25 +240,25 @@ _PACKET_INSIGHT_SOURCE_PATH = "catalog_authority/cat3/generated/catalog_authorit
 _PACKET_INSIGHT_SOURCE_SHA256 = "b84f07d2c2c22b051ea936becb05434bee14727379d321346b22c05cd3cab5ae"
 _PACKET_SUBPATH_MASTER_PATH = "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json"
 _PACKET_PATH_MASTER_PATH = "non_aspect_authority/authority/Tianxia_Path_Index_Master_P2A.json"
-_PACKET_PATH_MASTER_SHA256 = "6e7c80656b8dab9e5f080c4c0757e515facb7cf91f61c041f97989fc3ae5a00f"
+_PACKET_PATH_MASTER_SHA256 = "8982af439e9cc0f7a75412639ec5eb432511303d0d4c13a0f7e4f3916432414e"
 _PACKET_PATH_PROOFS: dict[str, dict[str, str]] = {
     "tianxia.path.body_refining": {
         "index_path": "non_aspect_authority/authority/body_refining.path_index.p2a.json",
-        "index_sha256": "fa1a18376c13101af647e78c70b2facd5ec5292121ca822c207ccb0ff4a8895c",
+        "index_sha256": "ec03c776309d338d6b1b20db4bb8ac2cc2d1c789aac23475517a94f875103d7e",
         "corpus_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
         "corpus_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
         "index_file": "body_refining.path_index.p2a.json",
     },
     "tianxia.path.qi_cultivation": {
         "index_path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
-        "index_sha256": "40ad979afe89abe8a9a5246c4aa538503c81d4001a89362789855c6b1509f25f",
+        "index_sha256": "2b69e3b68eb17691b3889f340b37fafea26c5b8b3debecf3c708fd8ba14bea38",
         "corpus_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
         "corpus_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
         "index_file": "qi_cultivation.path_index.p2a.json",
     },
     "tianxia.path.spirit_awakening": {
         "index_path": "non_aspect_authority/authority/spirit_awakening.path_index.p2a.json",
-        "index_sha256": "8adb687bdf1d13535c45fb84a3873dd20ea0514fafd2b5f0faddf2e69977912e",
+        "index_sha256": "5f043e3881fa02049283c82948a5dd03496370505fec3a1d26b5b7d67c205d2f",
         "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
         "corpus_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
         "index_file": "spirit_awakening.path_index.p2a.json",
@@ -9734,44 +9734,6 @@ def _project_modern_resource_for_compiler(
     ):
         raise invalid("The fixed Path resource formula authority is malformed.")
 
-    expected_recovery_rules = {
-        "short_rest": {
-            "amount": resource_rules.get("short_rest", {}).get("amount"),
-            "limit": resource_rules.get("short_rest", {}).get("limit"),
-        },
-        "long_rest": {
-            "amount": resource_rules.get("long_rest", {}).get("amount"),
-            "limit": resource_rules.get("long_rest", {}).get("limit"),
-        },
-        "full_cultivation_session": {
-            "amount": resource_rules.get("full_cultivation_session", {}).get("amount"),
-            "duration": resource_rules.get("full_cultivation_session", {}).get("duration"),
-            "limit": resource_rules.get("full_cultivation_session", {}).get("limit"),
-        },
-    }
-    actual_recovery_rules = {key: resource_rules.get(key) for key in expected_recovery_rules}
-    if (
-        actual_recovery_rules != expected_recovery_rules
-        or any(
-            not isinstance(value, str) or not value.strip()
-            for row in actual_recovery_rules.values()
-            for value in row.values()
-        )
-    ):
-        raise invalid("The fixed Path recovery authority is malformed or unexpected.")
-    recovery = (
-        "Short Rest: "
-        f"{actual_recovery_rules['short_rest']['amount']} "
-        f"({actual_recovery_rules['short_rest']['limit']}); "
-        "Long Rest: "
-        f"{actual_recovery_rules['long_rest']['amount']} "
-        f"({actual_recovery_rules['long_rest']['limit']}); "
-        "Full Cultivation Session: "
-        f"{actual_recovery_rules['full_cultivation_session']['amount']} "
-        f"({actual_recovery_rules['full_cultivation_session']['duration']}; "
-        f"{actual_recovery_rules['full_cultivation_session']['limit']})"
-    )
-
     method_details_sha256 = sha256_file(method_details_path)
     method_details_projected = method_details.get("projected_method")
     method_id = method_projection.get("method_id")
@@ -10122,10 +10084,9 @@ def _project_modern_resource_for_compiler(
             foundation_units = modifier_units(modifier.get("formula"), label="Foundation")
             foundation_apply_cl = modifier["applies_from_cl"]
 
-    legacy_resource_fields = {"formula", "recovery", "source_grant_ids"}
+    legacy_resource_fields = {"formula", "source_grant_ids"}
     expected_legacy_resource = {
         "formula": maximum_formula,
-        "recovery": recovery,
         "source_grant_ids": [method_id] + ([foundation_id] if foundation_id and foundation_units else []),
     }
     for label, row in (("raw", raw_resource_row), ("copied", current_resource_row)):
@@ -10256,7 +10217,6 @@ def _project_modern_resource_for_compiler(
         "method_name": method_name,
         "path_ids": [row["path_id"] for row in path_rows],
         "formula": expected_legacy_resource["formula"],
-        "recovery": expected_legacy_resource["recovery"],
         "source_grant_ids": deepcopy(expected_legacy_resource["source_grant_ids"]),
         "compiler_resource": deepcopy(projected_resource_row),
         "primary_resource_current": raw_core_stats["primary_resource_current"],
@@ -10291,7 +10251,6 @@ def _project_modern_resource_for_compiler(
         "resource_id": resource_id,
         "resource_name": resource_name,
         "formula": expected_legacy_resource["formula"],
-        "recovery": expected_legacy_resource["recovery"],
         "source_grant_ids": deepcopy(expected_legacy_resource["source_grant_ids"]),
         "compiler_resource": deepcopy(projected_resource_row),
         "primary_resource_current": raw_core_stats["primary_resource_current"],

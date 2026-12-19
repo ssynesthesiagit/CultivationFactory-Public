@@ -213,7 +213,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -229,8 +228,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -392,7 +389,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -408,8 +404,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -552,7 +546,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -568,8 +561,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -711,7 +702,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -727,8 +717,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -865,7 +853,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -887,8 +874,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -1057,7 +1042,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -1070,8 +1054,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -1209,7 +1191,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -1225,8 +1206,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -1374,7 +1353,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -1393,8 +1371,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -1584,7 +1560,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -1603,8 +1578,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -1774,7 +1747,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -1799,8 +1771,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -1971,7 +1941,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -1984,8 +1953,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -2154,7 +2121,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -2176,8 +2142,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -2352,7 +2316,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -2380,8 +2343,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -2562,7 +2523,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -2584,8 +2544,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -2839,7 +2797,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -2897,8 +2854,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -3085,7 +3040,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -3101,8 +3055,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -3297,7 +3249,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -3316,8 +3267,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -3512,7 +3461,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -3531,8 +3479,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -3687,7 +3633,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -3700,8 +3645,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -3893,7 +3836,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -3915,8 +3857,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -4097,7 +4037,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -4116,8 +4055,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -4288,7 +4225,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -4304,8 +4240,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -4477,7 +4411,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -4493,8 +4426,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -4753,7 +4684,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -4775,8 +4705,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -4945,7 +4873,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -4955,8 +4882,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -5164,7 +5089,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -5186,8 +5110,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -5394,7 +5316,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -5422,8 +5343,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -5636,14 +5555,11 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": []
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -5891,7 +5807,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -5919,8 +5834,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -6173,7 +6086,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -6192,8 +6104,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -6396,7 +6306,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -6415,8 +6324,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -6648,7 +6555,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -6664,8 +6570,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -6902,7 +6806,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -6915,8 +6818,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -7086,7 +6987,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -7102,8 +7002,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -7300,7 +7198,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -7313,8 +7210,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -7556,7 +7451,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -7581,8 +7475,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -7747,14 +7639,11 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": []
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -7973,14 +7862,11 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": []
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -8216,7 +8102,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -8232,8 +8117,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -8450,7 +8333,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -8469,8 +8351,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -8717,7 +8597,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -8748,8 +8627,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -8934,7 +8811,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -8950,8 +8826,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -9132,7 +9006,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -9163,8 +9036,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -9417,7 +9288,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -9442,8 +9312,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -9706,7 +9574,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -9737,8 +9604,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -9930,7 +9795,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -9946,8 +9810,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -10123,7 +9985,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -10145,8 +10006,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -10449,7 +10308,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -10465,8 +10323,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -10718,7 +10574,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -10731,8 +10586,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -10963,7 +10816,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -10976,8 +10828,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -11179,7 +11029,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -11201,8 +11050,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -11514,7 +11361,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -11533,8 +11379,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -11812,7 +11656,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -11831,8 +11674,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -12095,7 +11936,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -12114,8 +11954,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -12418,7 +12256,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -12437,8 +12274,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -12731,7 +12566,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -12747,8 +12581,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -13001,7 +12833,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -13065,8 +12896,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -13375,7 +13204,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -13436,8 +13264,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -13660,7 +13486,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -13694,8 +13519,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -13952,7 +13775,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -13983,8 +13805,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -14206,7 +14026,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -14234,8 +14053,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -14556,7 +14373,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -14575,8 +14391,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -14824,7 +14638,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -14837,8 +14650,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -15072,7 +14883,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -15085,8 +14895,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -15364,7 +15172,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -15380,8 +15187,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -15640,7 +15445,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -15671,8 +15475,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -15931,7 +15733,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -15944,8 +15745,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -16209,7 +16008,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -16234,8 +16032,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -16524,7 +16320,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -16552,8 +16347,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -16837,7 +16630,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -16850,8 +16642,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -17121,7 +16911,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -17152,8 +16941,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -17472,7 +17259,6 @@
         "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
       },
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -17500,8 +17286,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -17728,7 +17512,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -17792,8 +17575,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -18036,7 +17817,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -18055,8 +17835,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -18374,7 +18152,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -18405,8 +18182,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -18724,7 +18499,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -18764,8 +18538,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -18978,7 +18750,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -18997,8 +18768,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -19221,7 +18990,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -19246,8 +19014,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -19454,7 +19220,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -19479,8 +19244,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -19714,7 +19477,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Qi Cultivation CL",
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
         "explicit_mentions": [
           {
@@ -19736,8 +19498,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "persistent_states": "suppressed or ended only as printed by Shared Subpath Rules R4",
-        "resources": "variant and subpath resources remain governed by their printed persistence and suppression rules",
         "relationship_and_access_facts": "not erased"
       },
       "source": {
@@ -19867,8 +19627,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 220
@@ -19880,8 +19638,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -19891,8 +19647,7 @@
         "line_start": 11,
         "line_end": 102,
         "section_sha256": "d0be89bd70bc3c3c5da4bc057c93798cc09cc9c95c0dcd96ad16b3834eca3b34"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.iron_shirt",
@@ -20010,8 +19765,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 360
@@ -20023,8 +19776,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20034,8 +19785,7 @@
         "line_start": 104,
         "line_end": 178,
         "section_sha256": "ef774121a939a7db80911307eca1454f67e7b968fb5428d9984ef920ce71d353"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.stone_fist",
@@ -20164,8 +19914,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 455
@@ -20186,8 +19934,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20197,8 +19943,7 @@
         "line_start": 180,
         "line_end": 263,
         "section_sha256": "9b8c8cac58d49d531cca066160c947998f551eac1bb04f35acb5c5d7c31079b0"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.sumo",
@@ -20316,8 +20061,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 627
@@ -20335,8 +20078,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20346,8 +20087,7 @@
         "line_start": 265,
         "line_end": 332,
         "section_sha256": "859dabf415537bba7227665c9e1532adbc4efd1bc599493457d8ad7b97c87474"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.drunken_fist",
@@ -20465,8 +20205,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 800
@@ -20478,8 +20216,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20489,8 +20225,7 @@
         "line_start": 334,
         "line_end": 421,
         "section_sha256": "28cf667608b51e41d8fadfd1c529aca57fc6a3521949ed045959262fbfaf4e4b"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.mantis_style",
@@ -20608,8 +20343,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 901
@@ -20624,8 +20357,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20635,8 +20366,7 @@
         "line_start": 423,
         "line_end": 490,
         "section_sha256": "962ad7e4d0f4b6e0d1719d08a6f4c697bbf6c7f0e5551b36bdd18ddbfcd019d6"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.jujutsu",
@@ -20754,8 +20484,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 1091
@@ -20767,8 +20495,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20778,8 +20504,7 @@
         "line_start": 492,
         "line_end": 579,
         "section_sha256": "2d07834f0d338a88c21ca6fdbaf41272a6715b26dd90aab6693c11bd39d7d4dc"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.bojutsu",
@@ -20903,8 +20628,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 1260
@@ -20916,8 +20639,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -20927,8 +20648,7 @@
         "line_start": 581,
         "line_end": 677,
         "section_sha256": "68bd6145063450096f7d91c5d5575a28c2d65bff2cec4ed0910080692f52aa23"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.karate",
@@ -21046,8 +20766,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 1378
@@ -21068,8 +20786,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -21079,8 +20795,7 @@
         "line_start": 681,
         "line_end": 763,
         "section_sha256": "2c3fda5f71d3fc620b9c49911827696d1c1370d33ec8d7239a1b4cafe7426230"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.yamabushi",
@@ -21204,8 +20919,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 1477
@@ -21220,8 +20933,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -21231,8 +20942,7 @@
         "line_start": 767,
         "line_end": 843,
         "section_sha256": "ce85dabd0ac1915610049f1a92b25ac5a3a7231f9db3ad3e4d862c2f7dab009f"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.bone_monarch",
@@ -21378,8 +21088,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 1622
@@ -21409,8 +21117,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -21420,8 +21126,7 @@
         "line_start": 849,
         "line_end": 968,
         "section_sha256": "e8358773395deef91bfb4f6ab5fd8a00ca3675c66d3bf6468e147a0be4242a04"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.kensei",
@@ -21539,8 +21244,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 1908
@@ -21555,8 +21258,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -21566,8 +21267,7 @@
         "line_start": 972,
         "line_end": 1066,
         "section_sha256": "5117bbb1af33896df860fdb851fd165a9cb342fcacd71586be474fe0117d07d1"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.shinobi",
@@ -21696,8 +21396,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 2016
@@ -21712,8 +21410,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -21723,8 +21419,7 @@
         "line_start": 1070,
         "line_end": 1176,
         "section_sha256": "77316ca6ffe0cb37149f416c7b0c05b87cb09a8302eedf9416b99b669083036d"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.goruden",
@@ -21842,8 +21537,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 2233
@@ -21852,8 +21545,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -21863,8 +21554,7 @@
         "line_start": 1180,
         "line_end": 1270,
         "section_sha256": "9da01c2148a667af215b72051e7db02678f3ce0c6174926472bf3c10d1991b98"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.ryujin",
@@ -21983,8 +21673,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 2411
@@ -21996,8 +21684,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22007,8 +21693,7 @@
         "line_start": 1276,
         "line_end": 1347,
         "section_sha256": "23fcf24679a22f5974ebed70ef3e0bbb5d122c99dc2312919d974bdcbfb48795"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.kukishin",
@@ -22138,8 +21823,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 2538
@@ -22166,8 +21849,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22177,8 +21858,7 @@
         "line_start": 1351,
         "line_end": 1460,
         "section_sha256": "e47c63778aa9d6b42a17cef5881beb79397cc8004d112c5685ac7d40ae9f57d7"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.oni_blood",
@@ -22296,8 +21976,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 2775
@@ -22315,8 +21993,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22326,8 +22002,7 @@
         "line_start": 1464,
         "line_end": 1571,
         "section_sha256": "ed8f9bdd06af1f600b2a54cebad9b79a4c196763ab419ed4b27fddf33f6f666b"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.jigoku",
@@ -22458,8 +22133,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 2857
@@ -22489,8 +22162,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22500,8 +22171,7 @@
         "line_start": 1575,
         "line_end": 1692,
         "section_sha256": "8e98040abd1f57b7fc2628e6821fabd375ea92306cd47adff821805f6590fcbd"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.sky_treading_tendon_school",
@@ -22621,8 +22291,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 3146
@@ -22634,8 +22302,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22645,8 +22311,7 @@
         "line_start": 1696,
         "line_end": 1761,
         "section_sha256": "1ab8c68147b0431f10cef1ea274220e2c7a9f73f99251e303dcaa8c194e5fcb9"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.returning_heaven_momentum_body",
@@ -22765,8 +22430,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 3330
@@ -22778,8 +22441,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22789,8 +22450,7 @@
         "line_start": 1765,
         "line_end": 1861,
         "section_sha256": "5b85fb5acc687cd73f5fd7ef9b9cc13f22f162bbff39ef3e7ce4cb5b25b9fa2f"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.vermilion_gate_guardian_body",
@@ -22908,8 +22568,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 3504
@@ -22921,8 +22579,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -22932,8 +22588,7 @@
         "line_start": 1865,
         "line_end": 1950,
         "section_sha256": "b27097253499c504f50578306e80b2e42de6a87e17368f4f57c08cf70d30196a"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.white_heron_crescent_body",
@@ -23057,14 +22712,10 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": []
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23074,8 +22725,7 @@
         "line_start": 1954,
         "line_end": 2055,
         "section_sha256": "76cf5adbf4b42f3749db191d32fe0c58caabea444abcd3e2299c82723ada681a"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.sun_piercing_bow_body",
@@ -23195,8 +22845,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 3857
@@ -23208,8 +22856,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23219,8 +22865,7 @@
         "line_start": 2061,
         "line_end": 2148,
         "section_sha256": "bad5b4f5ff31144f78114604f727a744aae0868ff33a7e671213d247046af6f9"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.hundred_venom_body",
@@ -23340,8 +22985,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 3951
@@ -23356,8 +22999,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23367,8 +23008,7 @@
         "line_start": 2150,
         "line_end": 2218,
         "section_sha256": "27a574ce961239465ea2559d18fa80816ed67d766690dd9df856c4706f2a4795"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body",
@@ -23488,8 +23128,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 4141
@@ -23501,8 +23139,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23512,8 +23148,7 @@
         "line_start": 2220,
         "line_end": 2280,
         "section_sha256": "7fd676037019dfde161876819f3a7a7b851ac3dea797f9e2057576850622cfd6"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.hundred_beast_scripture",
@@ -23531,7 +23166,6 @@
         "explicit_requirements": []
       },
       "identity": {
-        "primary_identity": "Modular beast aspects, adaptive physical abilities, shifting combat roles",
         "aspect_synergies": [
           "Athletics",
           "Beastmastery",
@@ -23632,8 +23266,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 4304
@@ -23645,8 +23277,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23656,8 +23286,7 @@
         "line_start": 2282,
         "line_end": 2356,
         "section_sha256": "5bd551675b89c4224afd9ae847e6c3fd1de4c80a60bcd2de86506d1a99a7a4fc"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.nine_star_meridian_body",
@@ -23777,8 +23406,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 4347
@@ -23796,8 +23423,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23807,8 +23432,7 @@
         "line_start": 2358,
         "line_end": 2449,
         "section_sha256": "f8e654a02079956698457243887d9a59a162206d808aaf741ef702e35f637637"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.heaven_thunder_drum_body",
@@ -23927,8 +23551,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 4649
@@ -23940,8 +23562,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -23951,8 +23571,7 @@
         "line_start": 2451,
         "line_end": 2532,
         "section_sha256": "35ba334d79484884c648f09b4418d6809101b40f78c5eac4c08be93ea59397eb"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.heaven_binding_chain_body",
@@ -24076,8 +23695,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 4723
@@ -24098,8 +23715,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24109,8 +23724,7 @@
         "line_start": 2534,
         "line_end": 2638,
         "section_sha256": "c3d2522ec41b15e0f7ba62daaed66388afab022e8e22d66c4955687259854fa2"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.five_viscera_immortal_furnace",
@@ -24231,8 +23845,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 4989
@@ -24244,8 +23856,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24255,8 +23865,7 @@
         "line_start": 2640,
         "line_end": 2707,
         "section_sha256": "3892c74e2599e64cab29c84d9bc354b6157df7765dd80327c2b6afad47f74aa1"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.still_water_draw_body",
@@ -24380,8 +23989,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 5147
@@ -24393,8 +24000,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24404,8 +24009,7 @@
         "line_start": 2709,
         "line_end": 2792,
         "section_sha256": "98cc0f86491f662d5023023c9402b270dc53eff6623aef40fb69c0725c5b37d0"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.thousand_fold_steel_body",
@@ -24524,8 +24128,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 5312
@@ -24537,8 +24139,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24548,8 +24148,7 @@
         "line_start": 2794,
         "line_end": 2871,
         "section_sha256": "3370b8b08fca8ad950e71d9912ce1babbcf05d6c35778b72fab01620e1fae88a"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.adamant_thunderbolt_body",
@@ -24668,8 +24267,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 5425
@@ -24690,8 +24287,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24701,8 +24296,7 @@
         "line_start": 2873,
         "line_end": 2964,
         "section_sha256": "3c7fb54380a9ce7af21db19fd0154a3290f2e31aa91ee12c2995afa319019ebf"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.seven_coiled_serpent_spine",
@@ -24821,8 +24415,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 5643
@@ -24834,8 +24426,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24845,8 +24435,7 @@
         "line_start": 2966,
         "line_end": 3035,
         "section_sha256": "3be273a2d268d42f686321bbd3dc291229226bedac9966b37fb76c3ea1edfe4a"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.hundred_hand_battle_mandala",
@@ -24971,14 +24560,10 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": []
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -24988,8 +24573,7 @@
         "line_start": 3037,
         "line_end": 3133,
         "section_sha256": "74ae60d9000d244c2b7f42b62d549aae965449bbae3049d9f56eefd99077368f"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.phoenix_rebirth_body",
@@ -25108,8 +24692,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 5994
@@ -25121,8 +24703,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -25132,8 +24712,7 @@
         "line_start": 3139,
         "line_end": 3205,
         "section_sha256": "a3ed43225e9bfb69d6ad21fa14524098531e871c83c613dca9f7a86dc1a19250"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.heaven_answering_adaptive_body",
@@ -25252,8 +24831,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 6037
@@ -25271,8 +24848,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -25282,8 +24857,7 @@
         "line_start": 3207,
         "line_end": 3284,
         "section_sha256": "eff81cc086f55ce0817b763f7e74fa611cf6aa160d821848f79b115590e69887"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.white_elephant_sovereign_body",
@@ -25413,8 +24987,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 6248
@@ -25432,8 +25004,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -25443,8 +25013,7 @@
         "line_start": 3286,
         "line_end": 3372,
         "section_sha256": "1a14c70313dea382b8b24ece470c87ff5d5a755174e77c2fc0436503d79223ed"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.thousand_eyed_calamity_body",
@@ -25569,8 +25138,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 6399
@@ -25588,8 +25155,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -25599,8 +25164,7 @@
         "line_start": 3374,
         "line_end": 3485,
         "section_sha256": "8223e1f7503bfeb658461d1c8e5b671667961011ed239ec9c9594ae2109c5722"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.heaven_devouring_maw_body",
@@ -25731,8 +25295,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 6584
@@ -25759,8 +25321,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -25770,8 +25330,7 @@
         "line_start": 3487,
         "line_end": 3607,
         "section_sha256": "c14d7306cd3f726e048c03515741b2c6a0e8f331cf077b998c2b1bf970b3a16d"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.black_thorn_demon_body",
@@ -25896,8 +25455,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 6875
@@ -25912,8 +25469,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -25923,8 +25478,7 @@
         "line_start": 3609,
         "line_end": 3712,
         "section_sha256": "b22cb02a6dbff112fdfdfe632c043f5e7e8dcea61a9c8a3354513c200134e6b7"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.subpath.body.ten_thousand_parasite_vessel",
@@ -26061,8 +25615,6 @@
       ],
       "parent_variant_relationship": null,
       "source_cl": {
-        "default": "current effective Body Refining CL",
-        "basis": "feature printed Source CL or current effective Body Refining CL",
         "explicit_mentions": [
           {
             "line": 7018
@@ -26077,8 +25629,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "permanent_anatomy_and_identity": "not erased unless explicit Source Rule says otherwise",
-        "transformations_and_projected_assets": "suppressed rather than destroyed when granted solely by unavailable features",
         "injuries_and_severance": "not healed or erased"
       },
       "source": {
@@ -26088,8 +25638,7 @@
         "line_start": 3714,
         "line_end": 3824,
         "section_sha256": "3fc7c208d383defe61999d60d527da29313e71f7bc3b3275de27afa0e5192c21"
-      },
-      "status": "PASS — Body Refining Publication Organization R8"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.dreamweaver",
@@ -26100,8 +25649,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 1,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted dream lineage, oneiric scripture, dream-court initiation, inherited lucid memory, or tutelage by a qualified dream spirit.",
@@ -26264,7 +25811,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 171
@@ -26291,8 +25837,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Dream Double"
       },
       "soul_splitting_expression": "Dream Double",
@@ -26303,8 +25847,7 @@
         "line_start": 7,
         "line_end": 166,
         "section_sha256": "1512b1d477ca9839097391d1e3d4b4eaea507672c85b53271ee7b626884e50c6"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.sovereign_will",
@@ -26315,8 +25858,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 2,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted imperial soul scripture, throne lineage, divine-mandate inheritance, command sect, state cult, or initiation by a sovereign spirit.",
@@ -26500,7 +26041,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 409
@@ -26515,8 +26055,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Twin Heralds"
       },
       "soul_splitting_expression": "Twin Heralds",
@@ -26527,8 +26065,7 @@
         "line_start": 168,
         "line_end": 350,
         "section_sha256": "3e54868b456c81dfb56ac6d4c01f4c8857db570a820e0b0a1982a34ee6db301b"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.exorcist",
@@ -26539,8 +26076,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 3,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted exorcist lineage, temple office, spirit-court warrant, funerary scripture, demon-hunting sect, inherited true-name register, or apprenticeship under a qualified exorcist.",
@@ -26749,7 +26284,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 526
@@ -26782,8 +26316,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Seal Warden"
       },
       "soul_splitting_expression": "Seal Warden",
@@ -26794,8 +26326,7 @@
         "line_start": 352,
         "line_end": 548,
         "section_sha256": "2958b59fcfb322f44bf1fbc6ad485fd70cb980f1efb65d5b45b92d1a02e3ab38"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.ancestral_channeler",
@@ -26806,8 +26337,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 4,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted clan lineage, ancestor hall initiation, funerary inheritance, reincarnated family memory, bloodline scripture, adopted lineage rite, or acceptance by a council of the dead.",
@@ -26982,7 +26511,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 850
@@ -27000,8 +26528,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Fourth Voice"
       },
       "soul_splitting_expression": "Fourth Voice",
@@ -27012,8 +26538,7 @@
         "line_start": 550,
         "line_end": 760,
         "section_sha256": "cc333ea6de42ab5eaccb7ddc0a8579856d86a579d9cbbba1b67ec7aeb07b8313"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.miko",
@@ -27024,8 +26549,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 5,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted shrine initiation, hereditary or adopted shrine office, covenant with a kami, purification lineage, sacred-dance scripture, or acceptance by a recognized local spirit court.",
@@ -27280,7 +26803,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 1002
@@ -27307,8 +26829,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Procession of Two Worlds"
       },
       "soul_splitting_expression": "Procession of Two Worlds",
@@ -27319,8 +26839,7 @@
         "line_start": 762,
         "line_end": 1008,
         "section_sha256": "f4099d8ffd69e7d58133e02a4d7506f773ca6768c40641f413cbf12b4e265896"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.mudang",
@@ -27331,8 +26850,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 6,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted spirit-service lineage, village gut tradition, hereditary mediumship, masked ritual house, drum lineage, or initiation by a qualified officiant and consenting spirit court.",
@@ -27564,7 +27081,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 1345
@@ -27591,8 +27107,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Drum"
       },
       "soul_splitting_expression": "Second Drum",
@@ -27603,8 +27117,7 @@
         "line_start": 1010,
         "line_end": 1223,
         "section_sha256": "681feb9a5a0be6afe5abf6f25d4568e25ff9f2cf049ad5ab6ec4fba7dd28148b"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.inner_soul_gate_ascetic",
@@ -27615,8 +27128,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 7,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted inner-soul scripture, monastery discipline, breath-and-identity lineage, trauma-transmutation school, or direct instruction by a qualified ascetic.",
@@ -27815,7 +27326,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 1515
@@ -27842,8 +27352,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Gate Mirror"
       },
       "soul_splitting_expression": "Gate Mirror",
@@ -27854,8 +27362,7 @@
         "line_start": 1225,
         "line_end": 1422,
         "section_sha256": "a87001d14e220879909f175dd16375217a613aa45dd322517d2dde6af099e4c1"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.yokai_channeler",
@@ -28066,7 +27573,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 1900
@@ -28081,8 +27587,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Masked Twin"
       },
       "soul_splitting_expression": "Masked Twin",
@@ -28093,8 +27597,7 @@
         "line_start": 1424,
         "line_end": 1648,
         "section_sha256": "da4cd55bd381c2bb56045c652296ecaf7a67a8405053f623fb14a38adfde966f"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.dream_eater",
@@ -28105,8 +27608,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 9,
       "access": {
-        "canonical_category": "Forbidden Tradition",
-        "printed_category": "Forbidden Tradition",
         "tier": "forbidden",
         "access_source_record_required": true,
         "access_description": "Forbidden predatory dream method, nightmare lineage, stolen oneiric scripture, initiation by a dream predator, or survival after consuming a parasitic dream.",
@@ -28314,7 +27815,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 2017
@@ -28341,8 +27841,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Mouth Behind Sleep"
       },
       "soul_splitting_expression": "Mouth Behind Sleep",
@@ -28353,8 +27851,7 @@
         "line_start": 1650,
         "line_end": 1882,
         "section_sha256": "13a52c1d856ebded5c40e6731f878a70e7d19f79b598afad8436b2066551ebf3"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.soul_warden_necromancer",
@@ -28368,8 +27865,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 10,
       "access": {
-        "canonical_category": "Forbidden Tradition",
-        "printed_category": "Forbidden Tradition",
         "tier": "forbidden",
         "access_source_record_required": true,
         "access_description": "Forbidden funerary scripture, battlefield death lineage, prison-of-souls office, grave sect, condemned corpse manual, underworld bureaucracy, or tutelage by a lawful or predatory dead spirit.",
@@ -28588,7 +28083,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 2388
@@ -28615,8 +28109,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Twin Custody"
       },
       "soul_splitting_expression": "Twin Custody",
@@ -28627,8 +28119,7 @@
         "line_start": 1884,
         "line_end": 2143,
         "section_sha256": "f1d7934103d5d0b5357627b5f86c220f93cf95b4228df10ca0397a7cbf8fefad"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.halo_eater",
@@ -28639,8 +28130,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 11,
       "access": {
-        "canonical_category": "Forbidden Tradition",
-        "printed_category": "Forbidden Tradition",
         "tier": "forbidden",
         "access_source_record_required": true,
         "access_description": "Forbidden angelic method, stolen shrine scripture, fallen guardian pact, radiant-predator initiation, or the surviving organ of a devoured blessing.",
@@ -28829,7 +28318,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 2630
@@ -28865,8 +28353,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Hungry Reflection"
       },
       "soul_splitting_expression": "Hungry Reflection",
@@ -28877,8 +28363,7 @@
         "line_start": 2145,
         "line_end": 2334,
         "section_sha256": "0a3b62249da0337986e02fc86c4dee097df94a5853d925199aaae8e5ca123d2b"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.choir_of_the_unopened_eye",
@@ -28889,8 +28374,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 12,
       "access": {
-        "canonical_category": "Forbidden Tradition",
-        "printed_category": "Forbidden Tradition",
         "tier": "forbidden",
         "access_source_record_required": true,
         "access_description": "Forbidden angelic choir, sealed hymnbook, eye-covered idol, witness-cult initiation, or pact with a many-voiced watcher.",
@@ -29079,7 +28562,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 2888
@@ -29100,8 +28582,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Witness"
       },
       "soul_splitting_expression": "Second Witness",
@@ -29112,8 +28592,7 @@
         "line_start": 2336,
         "line_end": 2535,
         "section_sha256": "701d9cddd2ca5b798074722bd11be57ffb7ff1902cf66aba9e25a3a005b640a2"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.mercy_flayer",
@@ -29124,8 +28603,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 13,
       "access": {
-        "canonical_category": "Forbidden Tradition",
-        "printed_category": "Forbidden Tradition",
         "tier": "forbidden",
         "access_source_record_required": true,
         "access_description": "Forbidden healer scripture, failed bodhisattva vow, martyr-spirit pact, battlefield revelation, or apprenticeship under a surgeon of soul-scars.",
@@ -29334,7 +28811,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 3130
@@ -29370,8 +28846,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Burden-Bearing Double"
       },
       "soul_splitting_expression": "Burden-Bearing Double",
@@ -29382,8 +28856,7 @@
         "line_start": 2537,
         "line_end": 2736,
         "section_sha256": "2879c906e2c7ca804a6c81f80c629df24b2f5c547ed5b6bf33240e49e954eea1"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.seraphic_molter",
@@ -29394,8 +28867,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 14,
       "access": {
-        "canonical_category": "Forbidden Tradition",
-        "printed_category": "Forbidden Tradition",
         "tier": "forbidden",
         "access_source_record_required": true,
         "access_description": "Forbidden angelic body-soul scripture, cocoon shrine, radiant parasite, hereditary seraphic contamination, or inheritance from a winged thing that was never human.",
@@ -29624,7 +29095,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 3411
@@ -29648,8 +29118,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Shed-Wing Witness"
       },
       "soul_splitting_expression": "Shed-Wing Witness",
@@ -29660,8 +29128,7 @@
         "line_start": 2738,
         "line_end": 2954,
         "section_sha256": "b6f476d44cb34742d99a02476f941b2bbdfd92add8d0e5ef19b7771c28f54f0f"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.fate_reader",
@@ -29856,7 +29323,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 3745
@@ -29874,8 +29340,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Forked Omen"
       },
       "soul_splitting_expression": "Forked Omen",
@@ -29886,8 +29350,7 @@
         "line_start": 2956,
         "line_end": 3176,
         "section_sha256": "249e6cff2efa489696798a1cd56b9375561c52f45ff6e8ccf43cb8324ce6bc6e"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.candlemaker",
@@ -29898,8 +29361,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 16,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted vigil tradition, deathbed apprenticeship, shrine inheritance, imperial witness office, or pact with a lamp-spirit.",
@@ -30058,7 +29519,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 3905
@@ -30082,8 +29542,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Funeral Ember"
       },
       "soul_splitting_expression": "Funeral Ember",
@@ -30094,8 +29552,7 @@
         "line_start": 3178,
         "line_end": 3368,
         "section_sha256": "f7b002e5c2153b568471609a94cac4f122d3dbcb4eeb40ba0701981be936b20f"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.boundary_walker",
@@ -30106,8 +29563,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 17,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted liminal tradition learned at graves, thresholds, mountain gates, river crossings, city wards, shrine borders, or the edge of a Spirit Domain.",
@@ -30271,7 +29726,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 4142
@@ -30304,8 +29758,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Threshold Shade"
       },
       "soul_splitting_expression": "Threshold Shade",
@@ -30316,8 +29768,7 @@
         "line_start": 3370,
         "line_end": 3537,
         "section_sha256": "e3e71754596704ae0d224990cc2b757895f7b6cfd8f824830cc47ffde2329087"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.knot_weaver",
@@ -30328,8 +29779,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 18,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted thread scripture, marriage-curse lineage, karmic shrine, sympathetic-spirit apprenticeship, or initiation by a keeper of relationships.",
@@ -30492,7 +29941,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 4381
@@ -30513,8 +29961,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Loose-End Double"
       },
       "soul_splitting_expression": "Loose-End Double",
@@ -30525,8 +29971,7 @@
         "line_start": 3539,
         "line_end": 3712,
         "section_sha256": "859eb90f0410b8f85c39ff3d059923f4b839cf17fba073163475d62923ce4695"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.soulstring_dancer",
@@ -30537,8 +29982,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 19,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted scripture, cursed dance school, theater-spirit pact, execution-stage lineage, or inheritance from a soulstring adept.",
@@ -30692,7 +30135,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 4589
@@ -30710,8 +30152,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Dancer"
       },
       "soul_splitting_expression": "Second Dancer",
@@ -30722,8 +30162,7 @@
         "line_start": 3714,
         "line_end": 3861,
         "section_sha256": "9308035aa32c1e71937709f4b2daba0bec80f8f96b9b617ad4f037ad2b022600"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.grief_eater",
@@ -30734,8 +30173,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 20,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted funeral lineage, cursed compassion, battlefield-survivor awakening, mourner-spirit pact, or initiation by a community that entrusts its dead to one vessel.",
@@ -30934,7 +30371,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 4798
@@ -30952,8 +30388,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Mourning Attendant"
       },
       "soul_splitting_expression": "Mourning Attendant",
@@ -30964,8 +30398,7 @@
         "line_start": 3863,
         "line_end": 4038,
         "section_sha256": "e596b1b8ef06592e1ae6880a226a3c2e509d32a2ceb3b40e200c08171015755f"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.mirror_speaker",
@@ -30976,8 +30409,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 21,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted mirror shrine, haunted reflection, moon-water rite, polished-weapon lineage, or inheritance from a reflection spirit.",
@@ -31145,7 +30576,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 5036
@@ -31172,8 +30602,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Reverse Witness"
       },
       "soul_splitting_expression": "Reverse Witness",
@@ -31184,8 +30612,7 @@
         "line_start": 4040,
         "line_end": 4277,
         "section_sha256": "6922683f9c06e58541020d02a96337078ae90401cfe9bba90f0c1be010e9b3ae"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.mushroom_dreamwalker",
@@ -31357,7 +30784,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 5317
@@ -31390,8 +30816,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Hyphal Dreamlet"
       },
       "soul_splitting_expression": "Hyphal Dreamlet",
@@ -31402,8 +30826,7 @@
         "line_start": 4281,
         "line_end": 4493,
         "section_sha256": "47cce6220334ea5c3e5756fcb96a9d1fc7a6a06c44125ba563693da08f0a3093"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.echo_scribe",
@@ -31414,8 +30837,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 23,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted archive tradition, haunted library, memory-ink inheritance, imperial record office, or pact with a record-spirit.",
@@ -31573,7 +30994,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 5753
@@ -31591,8 +31011,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Footnote Witness"
       },
       "soul_splitting_expression": "Footnote Witness",
@@ -31603,8 +31021,7 @@
         "line_start": 4497,
         "line_end": 4683,
         "section_sha256": "f87615bef115e8cac3899bbb57917755dc0239c7aac20325c105f0e4a5abc17f"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.heartbinder",
@@ -31615,8 +31032,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 24,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted vow scripture, lover’s curse lineage, kinship-spirit pact, battlefield brotherhood, devotional cultivation inheritance, or apprenticeship beneath a guardian of chosen bonds.",
@@ -31792,7 +31207,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 5944
@@ -31813,8 +31227,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Heartbeat"
       },
       "soul_splitting_expression": "Second Heartbeat",
@@ -31825,8 +31237,7 @@
         "line_start": 4687,
         "line_end": 4889,
         "section_sha256": "b5fb20fc1be78166669ab0c9322a2e470f378076955020b3eb2482e8fecd6ed1"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.thrum_of_the_grave",
@@ -31837,8 +31248,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 25,
       "access": {
-        "canonical_category": "Restricted Tradition",
-        "printed_category": "Restricted Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted grave-singer tradition, burial-drum inheritance, deathwatch sect, battlefield haunting, under-earth spirit pact, or apprenticeship to a keeper of war graves.",
@@ -31997,7 +31406,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 6210
@@ -32027,8 +31435,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Afterbeat Shade"
       },
       "soul_splitting_expression": "Afterbeat Shade",
@@ -32039,8 +31445,7 @@
         "line_start": 4891,
         "line_end": 5093,
         "section_sha256": "e070524c00c92e16e2a47c1bd2d87180e33c0650d1036d64d0801e16c8ace2b3"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.well_of_hours",
@@ -32263,7 +31668,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 6371
@@ -32283,12 +31687,8 @@
         ]
       },
       "realm_suppression": {
-        "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
-        "soul_splitting_expression": "Yesterday's Witness; Hold This Breath"
+        "features_above_effective_cl": "unavailable"
       },
-      "soul_splitting_expression": "Yesterday's Witness; Hold This Breath",
       "source": {
         "corpus_path": "authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md",
         "factory_source_path": "authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md",
@@ -32296,8 +31696,7 @@
         "line_start": 5097,
         "line_end": 5460,
         "section_sha256": "6700406b1f874fef16963d4ebb746242c6686526a189013df9d5c9ad87c6adfe"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.black_current_walker",
@@ -32310,8 +31709,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 27,
       "access": {
-        "canonical_category": "Restricted Martial Tradition",
-        "printed_category": "Restricted Martial Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted Black Current lineage, river-infiltrator school, moon-canal shrine, drowned-scout inheritance, or teacher who survived the Black Current.",
@@ -32497,7 +31894,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 6982
@@ -32512,8 +31908,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Tributary"
       },
       "soul_splitting_expression": "Tributary",
@@ -32524,15 +31918,12 @@
         "line_start": 5462,
         "line_end": 5639,
         "section_sha256": "7724a86799320cbf678b695abf386cd621663a1c008ac90fd3b3838d65199c0f"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.unwritten_footprint",
       "display_name": "Unwritten Footprint",
-      "aliases": [
-        "Unwritten Footprint Cultivator"
-      ],
+      "aliases": [],
       "option_type": "spirit_tradition",
       "owning_path_id": "tianxia.path.spirit_awakening",
       "owning_path_name": "Spirit Awakening",
@@ -32730,7 +32121,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 7229
@@ -32751,8 +32141,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "False Author"
       },
       "soul_splitting_expression": "False Author",
@@ -32763,8 +32151,7 @@
         "line_start": 5643,
         "line_end": 5843,
         "section_sha256": "05fa69663076d31e4094f5fee92b9135443ae1fa57cd18665cc2b3ae5e326286"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.echo_step_disciple",
@@ -32777,8 +32164,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 29,
       "access": {
-        "canonical_category": "Restricted Martial Tradition",
-        "printed_category": "Restricted Martial Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted dueling lineage, afterimage shrine, execution school, reincarnated sword-memory, or soul-fragment combat manual.",
@@ -32963,7 +32348,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 7470
@@ -32981,8 +32365,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Stance"
       },
       "soul_splitting_expression": "Second Stance",
@@ -32993,8 +32375,7 @@
         "line_start": 5847,
         "line_end": 6032,
         "section_sha256": "0da1ab2afc37b6a538e5e64dd10c8c71d3d0b3fefdc329a3bb91b012159eabaa"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.law_of_near_and_far",
@@ -33196,7 +32577,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 7709
@@ -33220,8 +32600,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Near Twin"
       },
       "soul_splitting_expression": "Near Twin",
@@ -33232,8 +32610,7 @@
         "line_start": 6036,
         "line_end": 6273,
         "section_sha256": "8c4844c74ce54cb4be712f4a56b6a9e25ef93bd87d2369ca72412b7e59b3e674"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.compass_breaking_hand",
@@ -33244,8 +32621,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 31,
       "access": {
-        "canonical_category": "Restricted Martial Tradition",
-        "printed_category": "Restricted Martial Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted spirit-martial school, battlefield pilgrim lineage, geomantic dueling hall, star-compass inheritance, or teacher who has cultivated motion without accepting a fixed north.",
@@ -33450,7 +32825,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 8125
@@ -33471,8 +32845,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Counter-Needle"
       },
       "soul_splitting_expression": "Counter-Needle",
@@ -33483,8 +32855,7 @@
         "line_start": 6277,
         "line_end": 6511,
         "section_sha256": "1e1f594e9c9d3a96f7c2ccb7576da6c08b635f32d5f98cf687c2bff630043324"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.equal_measure_scripture",
@@ -33495,8 +32866,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 32,
       "access": {
-        "canonical_category": "Restricted Martial Tradition",
-        "printed_category": "Restricted Martial Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted adjudicator-monastery, dueling court, debt-temple, spirit constable lineage, battlefield mediator, or teacher who survived an unequal heavenly judgment.",
@@ -33717,7 +33086,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 8261
@@ -33735,8 +33103,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Pan"
       },
       "soul_splitting_expression": "Second Pan",
@@ -33747,8 +33113,7 @@
         "line_start": 6513,
         "line_end": 6751,
         "section_sha256": "57c785a44808b0219816f1a3bfef98475cfb3d655684f0343bbb02bf05b3ecb4"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.plain_truth_fist",
@@ -33759,8 +33124,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 33,
       "access": {
-        "canonical_category": "Restricted Martial Tradition",
-        "printed_category": "Restricted Martial Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted vowless monastery, honest-duel lineage, spirit magistrate school, confession hall, battlefield witness inheritance, or teacher who has cultivated unity between word and deed.",
@@ -33980,7 +33343,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 8815
@@ -33995,8 +33357,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Witness to the Word"
       },
       "soul_splitting_expression": "Witness to the Word",
@@ -34007,8 +33367,7 @@
         "line_start": 6753,
         "line_end": 7046,
         "section_sha256": "cd82becc89016f3930901af015bcfe49865bf271c3e8f3cb79a6f8019e695908"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     },
     {
       "canonical_id": "tianxia.tradition.spirit.last_inch_palm",
@@ -34019,8 +33378,6 @@
       "owning_path_name": "Spirit Awakening",
       "catalog_order": 34,
       "access": {
-        "canonical_category": "Restricted Martial Tradition",
-        "printed_category": "Restricted Martial Tradition",
         "tier": "restricted",
         "access_source_record_required": true,
         "access_description": "Restricted close-contact spirit school, shrine-guardian lineage, exorcist hand tradition, prison-breaker inheritance, or teacher who has cultivated the boundary between touching and not touching.",
@@ -34210,7 +33567,6 @@
       "parent_variant_relationship": null,
       "source_cl": {
         "default": "current effective Spirit Awakening CL",
-        "basis": "feature printed Source CL or current effective Spirit Awakening CL",
         "explicit_mentions": [
           {
             "line": 9165
@@ -34228,8 +33584,6 @@
       },
       "realm_suppression": {
         "features_above_effective_cl": "unavailable",
-        "recorded_relationships_debts_scars_identity_and_personhood": "not erased unless explicit Source Rule says otherwise",
-        "assets_anchors_fields_domains": "suppressed or ended only through printed procedures",
         "soul_splitting_expression": "Second Palm"
       },
       "soul_splitting_expression": "Second Palm",
@@ -34240,8 +33594,7 @@
         "line_start": 7048,
         "line_end": 7282,
         "section_sha256": "4a19d51ef5313cabaada10631eae9759bbb85c42294003d77ebc3ec2418cb04b"
-      },
-      "status": "PASS — Spirit Awakening Publication Organization R7"
+      }
     }
   ],
   "lookup": {

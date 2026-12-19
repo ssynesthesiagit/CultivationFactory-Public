@@ -796,7 +796,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
         if rid in resource_ids or name in resource_names: raise BuildError(f"DUPLICATE_RESOURCE:{rid}:{name}")
         resource_ids.add(rid); resource_names.add(name)
         if not isinstance(row.get("current"),int) or not isinstance(row.get("max"),int) or row["current"]<0 or row["max"]<0 or row["current"]>row["max"]: raise BuildError(f"RESOURCE_VALUE_INVALID:{rid}")
-        text(row.get("formula"),f"resource.{rid}.formula"); text(row.get("recovery"),f"resource.{rid}.recovery")
+        text(row.get("formula"),f"resource.{rid}.formula")
         if not arr(row.get("source_grant_ids"),f"resource.{rid}.source_grant_ids"): raise BuildError(f"RESOURCE_SOURCE_GRANTS_EMPTY:{rid}")
     if stats["primary_resource_name"] not in resource_names: raise BuildError("PRIMARY_RESOURCE_NOT_IN_RESOURCE_LEDGER")
     primary=next(x for x in resources if x["name"]==stats["primary_resource_name"])

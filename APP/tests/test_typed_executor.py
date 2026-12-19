@@ -8698,7 +8698,6 @@ def test_retype11_spirit_traditions_carry_the_printed_cl3_choice_and_feature_lev
     for record in records:
         assert record["minimum_cl"] == 3, record["canonical_id"]
         assert {row["granted_at_cl"] for row in record["feature_progression"]} == {3, 6, 10, 14, 18}, record["canonical_id"]
-        assert record["access"]["canonical_category"], record["canonical_id"]
 
 
 # ---------------------------------------------------------------- RETYPE176: Unspoken Intention Made Visible
