@@ -32552,7 +32552,7 @@
           "path_id": "BODY_REFINING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Baseline",
-          "source_text": "Baseline for Body Refining: ['safe stance', 'breath-body coordination']."
+          "source_text": "Baseline — no modifier; compatible themes: safe stance and breath-body coordination"
         },
         {
           "compatible_source_themes": [
@@ -32564,7 +32564,7 @@
           "path_id": "QI_CULTIVATION",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Baseline",
-          "source_text": "Baseline for Qi Cultivation: ['safe circulation', 'basic qi refinement']."
+          "source_text": "Baseline — no modifier; compatible themes: safe circulation and basic qi refinement"
         }
       ],
       "per_path_resource_profiles": [
@@ -32578,7 +32578,7 @@
           "resource_id": "tianxia.resource.stamina",
           "resource_name": "Stamina",
           "shape_key": "Neutral",
-          "source_text": "Neutral applied independently to Stamina."
+          "source_text": "Neutral — no modifier"
         },
         {
           "applies_independently": true,
@@ -32590,7 +32590,7 @@
           "resource_id": "tianxia.resource.qi",
           "resource_name": "Qi",
           "shape_key": "Neutral",
-          "source_text": "Neutral applied independently to Qi."
+          "source_text": "Neutral — no modifier"
         }
       ],
       "primary_cultivation_form": "HYBRID",
@@ -33135,7 +33135,7 @@
           "path_id": "BODY_REFINING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Stable",
-          "source_text": "Stable for Body Refining: ['forge-body', 'marrow', 'pressure-bearing']."
+          "source_text": "Stable — +PB to compatible forge-body, marrow, or pressure-bearing breakthrough checks"
         },
         {
           "compatible_source_themes": [
@@ -33156,7 +33156,7 @@
           "path_id": "QI_CULTIVATION",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Harsh",
-          "source_text": "Harsh for Qi Cultivation: ['fire', 'metal', 'furnace', 'qi circulation']."
+          "source_text": "Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks"
         }
       ],
       "per_path_resource_profiles": [
@@ -33170,7 +33170,7 @@
           "resource_id": "tianxia.resource.stamina",
           "resource_name": "Stamina",
           "shape_key": "Deep Reservoir",
-          "source_text": "Deep Reservoir applied independently to Stamina."
+          "source_text": "Deep Reservoir — increase max Path resource by PB"
         },
         {
           "applies_independently": true,
@@ -33182,7 +33182,7 @@
           "resource_id": "tianxia.resource.qi",
           "resource_name": "Qi",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Qi."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         }
       ],
       "primary_cultivation_form": "HYBRID",
@@ -33761,7 +33761,7 @@
           "path_id": "BODY_REFINING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Stable",
-          "source_text": "Stable for Body Refining: ['bone', 'oath', 'guardian', 'ancestral duty']."
+          "source_text": "Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks"
         },
         {
           "compatible_source_themes": [
@@ -33781,7 +33781,7 @@
           "path_id": "SPIRIT_AWAKENING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Harsh",
-          "source_text": "Harsh for Spirit Awakening: ['ancestor spirits', 'ghosts', 'memory', 'lantern rites']."
+          "source_text": "Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks"
         }
       ],
       "per_path_resource_profiles": [
@@ -33795,7 +33795,7 @@
           "resource_id": "tianxia.resource.stamina",
           "resource_name": "Stamina",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Stamina."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         },
         {
           "applies_independently": true,
@@ -33807,7 +33807,7 @@
           "resource_id": "tianxia.resource.resonance",
           "resource_name": "Resonance",
           "shape_key": "Deep Reservoir",
-          "source_text": "Deep Reservoir applied independently to Resonance."
+          "source_text": "Deep Reservoir — increase max Path resource by PB"
         }
       ],
       "primary_cultivation_form": "CONTRACTUAL",
@@ -34396,7 +34396,7 @@
           "path_id": "QI_CULTIVATION",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Profoundly Stable",
-          "source_text": "Profoundly Stable for Qi Cultivation: ['clean circulation', 'water', 'glass', 'reflection']."
+          "source_text": "Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks"
         },
         {
           "compatible_source_themes": [
@@ -34414,7 +34414,7 @@
           "path_id": "SPIRIT_AWAKENING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Stable",
-          "source_text": "Stable for Spirit Awakening: ['dream', 'illusion', 'truth', 'self-reflection']."
+          "source_text": "Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks"
         }
       ],
       "per_path_resource_profiles": [
@@ -34428,7 +34428,7 @@
           "resource_id": "tianxia.resource.qi",
           "resource_name": "Qi",
           "shape_key": "Neutral",
-          "source_text": "Neutral applied independently to Qi."
+          "source_text": "Neutral — no modifier"
         },
         {
           "applies_independently": true,
@@ -34440,7 +34440,7 @@
           "resource_id": "tianxia.resource.resonance",
           "resource_name": "Resonance",
           "shape_key": "Neutral",
-          "source_text": "Neutral applied independently to Resonance."
+          "source_text": "Neutral — no modifier"
         }
       ],
       "primary_cultivation_form": "SCRIPTURAL",
@@ -34893,7 +34893,7 @@
           "path_id": "BODY_REFINING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Severe",
-          "source_text": "Severe for Body Refining: ['body integrity', 'burden-bearing']."
+          "source_text": "Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks"
         },
         {
           "compatible_source_themes": [
@@ -34909,7 +34909,7 @@
           "path_id": "QI_CULTIVATION",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Severe",
-          "source_text": "Severe for Qi Cultivation: ['clean circulation', 'three-court alignment']."
+          "source_text": "Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks"
         },
         {
           "compatible_source_themes": [
@@ -34925,7 +34925,7 @@
           "path_id": "SPIRIT_AWAKENING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Severe",
-          "source_text": "Severe for Spirit Awakening: ['soul integrity', 'three-court alignment']."
+          "source_text": "Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks"
         }
       ],
       "per_path_resource_profiles": [
@@ -34939,7 +34939,7 @@
           "resource_id": "tianxia.resource.stamina",
           "resource_name": "Stamina",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Stamina."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         },
         {
           "applies_independently": true,
@@ -34951,7 +34951,7 @@
           "resource_id": "tianxia.resource.qi",
           "resource_name": "Qi",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Qi."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         },
         {
           "applies_independently": true,
@@ -34963,7 +34963,7 @@
           "resource_id": "tianxia.resource.resonance",
           "resource_name": "Resonance",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Resonance."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         }
       ],
       "primary_cultivation_form": "HYBRID",
@@ -35496,7 +35496,7 @@
           "path_id": "QI_CULTIVATION",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Corrective",
-          "source_text": "Corrective for Qi Cultivation: ['damaged meridians', 'wrong-route circulation', 'Foundation repair', 'transition stabilization']."
+          "source_text": "Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization"
         }
       ],
       "per_path_resource_profiles": [
@@ -35510,7 +35510,7 @@
           "resource_id": "tianxia.resource.qi",
           "resource_name": "Qi",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Qi."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         }
       ],
       "primary_cultivation_form": "CORRECTIVE",
@@ -36016,7 +36016,7 @@
           "path_id": "BODY_REFINING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Stable",
-          "source_text": "Stable for Body Refining: ['light body', 'survival', 'guarded travel']."
+          "source_text": "Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks"
         },
         {
           "compatible_source_themes": [
@@ -36030,7 +36030,7 @@
           "path_id": "SPIRIT_AWAKENING",
           "realm_entry_behavior": "Each Path makes and resolves its own breakthrough under the Method rule; an integrated rider never replaces either Path check.",
           "shape_key": "Corrective",
-          "source_text": "Corrective for Spirit Awakening: ['haunting', 'grief', 'night watch', 'spirit contact']."
+          "source_text": "Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact"
         }
       ],
       "per_path_resource_profiles": [
@@ -36044,7 +36044,7 @@
           "resource_id": "tianxia.resource.stamina",
           "resource_name": "Stamina",
           "shape_key": "Neutral",
-          "source_text": "Neutral applied independently to Stamina."
+          "source_text": "Neutral — no modifier"
         },
         {
           "applies_independently": true,
@@ -36056,7 +36056,7 @@
           "resource_id": "tianxia.resource.resonance",
           "resource_name": "Resonance",
           "shape_key": "Narrow Channel",
-          "source_text": "Narrow Channel applied independently to Resonance."
+          "source_text": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks"
         }
       ],
       "primary_cultivation_form": "HYBRID",

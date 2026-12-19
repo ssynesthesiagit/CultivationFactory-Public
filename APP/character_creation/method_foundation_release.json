@@ -32,18 +32,18 @@
       "source_path": "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md",
       "source_member": "Canonical/Methods/Tianxia_Cultivation_Methods_Catalog.md",
       "registry_path": "non_aspect_authority/authority/Tianxia_Methods_Typed_Registry_v0_6.json",
-      "corpus_sha256": "85d9d25429f9c8812cb850b56495e6a243c5ec84461b6d06fe0b6816c95ab52b",
-      "manifest_sha256": "9238bc63432e00f3f547dbc44f81138821932aa4e112f545d91a11dab4588582",
+      "corpus_sha256": "1d19fb56d231d31f6f887af7286a17b3933e5e23abc99e127207185d00593530",
+      "manifest_sha256": "17a5e5990e2b73af152ab2c3ffce23fffb41a9fa8cfcab5f5925a55961183982",
       "active_source_index_sha256": "6162f7a6aa51df76cd63e77e54d987f7f87e12c41d14399a49a9440d637bc2bc",
       "projection": {
-        "method_records_sha256": "b5e4442bdbc5b20c32caadc3d6d8a32ae2086ef16ec88d946725cde99ba50191",
-        "foundation_records_sha256": "bae82e6122c1ba531f30e4ca2ed237446a3f5f19c04e0ce376b04f9afc55e2e7",
+        "method_records_sha256": "815f989fdf8ff0998af67affd99064ae975e58e05c8f6bf3be1ba577516ea0ed",
+        "foundation_records_sha256": "76f927868f4fef4bd2020d35a1d90c090e9b27a00a09182c60daca4eddbedc3c",
         "compiler_backed_method_ids_sha256": "f1fe7b3b5469fbd2c744729291989825eda007082d34f1344a612abbf3c9d7cb",
         "compiler_backed_foundation_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
       "members": {
         "Canonical/Methods/Tianxia_Cultivation_Methods_Catalog.md": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54",
-        "_CANON_AUTHORITY_MANIFEST.json": "9238bc63432e00f3f547dbc44f81138821932aa4e112f545d91a11dab4588582"
+        "_CANON_AUTHORITY_MANIFEST.json": "17a5e5990e2b73af152ab2c3ffce23fffb41a9fa8cfcab5f5925a55961183982"
       },
       "records": {
         "METHOD-001": "0213f9aeae88fb6960145b58d428988c73c6c2cc67a244d1dbfa0ec80019514a",
@@ -126,13 +126,13 @@
         "METHOD-078": "0c543d7ee8082e87807d1a45e349c3eb0718d606e6bf2fb231e2c29d13b668f6",
         "METHOD-079": "c3bb29d93969543250d8b8882bf6047071e20ee044b1d222c30ac48463a1e0b1",
         "METHOD-080": "00d423bcc72cbc57d417787ff38a1ffbe165800c1b489e38f210d679a0ec2c19",
-        "METHOD-081": "bf835c4d8873f09697b5b15e41f2bb4a03f2609a5ce263f6b0d8f9517416d258",
-        "METHOD-082": "c4ee89e49a810a7ce272924341af7a56b49c3c24f4dcb868f58ffc72b8cfe618",
-        "METHOD-083": "30d8eda693ebcb6485345ac8bdb5bf835f458f3274f28ed16ed0408ae038fbc9",
-        "METHOD-084": "6467169901c7ea481fc486b4c27e6a4024ab0ec8b1945cc16d8be485e40d6a12",
-        "METHOD-085": "cc53163ad74e35a9ce6609443afbf8e61951987cb063748e8e72e1f928f97dcc",
-        "METHOD-086": "c91429d4afdb74941bc3727c416c9b788e3e8970782545facfc1a64b648b2a6f",
-        "METHOD-087": "5d20e4a756b4e0423518acb5a15c18bd015a96662ff0a027f2a78edd030be487",
+        "METHOD-081": "451d17fbccf7abecb187218e750ea0bddef42dbc4e1483910052b096719307ca",
+        "METHOD-082": "fb1c7cf26c6f710632432ee53efacea406fa9ca9d2e04dfb97d5454cbfe43d2a",
+        "METHOD-083": "88781ca1637fb08569f55f980914389a0a98bcb7060195893d64a43b9d75fc17",
+        "METHOD-084": "031934a8a07912cdebd8af300c4d0bd85b09c618f034d52a401b8691c9e6d4ea",
+        "METHOD-085": "f9b2688351a283da5cb00628521b6dbae263c13f8865884b09fc4620228de623",
+        "METHOD-086": "4c510aece3f336ad3c9e47dfb2b133f686f6ca951a56c460366eb208cddf6576",
+        "METHOD-087": "40a409899d072c2a1df7684e2e6c02be5640ebd5acc6f0a94be94d19a03aaff5",
         "METHOD-088": "f8fa94c22f4c48d9d9c0854f96c9e30a654c3b3d2277806f1d508c6c3b48c9c9",
         "METHOD-089": "88d170206dda26d8ce583ef90c427de71480ef4f7c9ed6fe68c01c48ed973449",
         "METHOD-090": "b791e7807e2d2d2d6ad9910418cfe8059c230f7e35e2c230588672c629c19ecf",
@@ -149,7 +149,7 @@
         "METHOD-101": "7873f9db74d12b1ef986418e96c1ad18152ed71f44890a3e5898c87ab25109af",
         "METHOD-102": "7db23b0845d72244d8da2ecb5d7c3f8d6adb58955e8df5f4733a60f5b30aef82"
       },
-      "registry_sha256": "5e85e0985621bccf27415337030f223c9ced35ffb6600653344ccda9ec193d1c",
+      "registry_sha256": "03ec720e71888410a09d860fd30d407021e464037891fd13458f92819f5745ed",
       "source_sha256": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54"
     },
     "foundations": {
@@ -158,12 +158,12 @@
       "release_id": "foundations-complete-v04c-r1",
       "source_path": "non_aspect_authority/authority/Tianxia_Foundations_Unified_Transparent_GM_Screen_Catalog_v0_4C.md",
       "registry_path": "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json",
-      "corpus_sha256": "cfcc8bbec4429f62a59e144720eb3dd879cfa46f2ff75f73c40a5d0a8a461f59",
-      "manifest_sha256": "9d7e97084f354571be83e27032cebeaa21eadd03dc317ac2522fc61d20a738f6",
+      "corpus_sha256": "43cbc26b818659cd7e5c59b4f510e34be467a2560226e53783e23cdab36f8b24",
+      "manifest_sha256": "7f4296988778efd129d660af88a0890029617d7a3d95623fb8c0f029714b7a0a",
       "active_source_index_sha256": "e05617a04d99940d0a3b12e1cbe47b9b3047c3dcb6364380b0364cce27ea3ca6",
       "projection": {
-        "method_records_sha256": "505719de84b2f369122ee6b96fbc0f12648ce29a306c092476a6fe13046f6971",
-        "foundation_records_sha256": "65a00e33befd6e9290722a1884c259d19f196372da7fa52f428791afafa1fed7",
+        "method_records_sha256": "07adc38662b1c26c7e3aa1dc38bc5a09a8132346554757e41d371798e1074e72",
+        "foundation_records_sha256": "e619e1660600a6bd83e20bc5211acbac859a8e974ad428ca829cc8a55cb23032",
         "compiler_backed_method_ids_sha256": "f1fe7b3b5469fbd2c744729291989825eda007082d34f1344a612abbf3c9d7cb",
         "compiler_backed_foundation_ids_sha256": "167187d57e2f59f0588048ec1051f3109131d377b77e28b87ee1050c8a787cd5"
       },
@@ -200,7 +200,7 @@
         "Canonical/Foundations/Playable_v0_4C/weak_reed_tendons_v0_2B.md": "e3432a82a1f7741bfad3a873aee09a2210ef5f3db43a3a391ed6c0ba62a8ac08",
         "Canonical/Foundations/Playable_v0_4C/white_crane_cloud_step_v0_2B.md": "ef9d7f3da37ea82fe97cfff7eb645dc2eb6e17ea84d1deaa3bb587e0769b3946",
         "Canonical/Methods/Tianxia_Cultivation_Methods_Catalog.md": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54",
-        "_CANON_AUTHORITY_MANIFEST.json": "9d7e97084f354571be83e27032cebeaa21eadd03dc317ac2522fc61d20a738f6"
+        "_CANON_AUTHORITY_MANIFEST.json": "7f4296988778efd129d660af88a0890029617d7a3d95623fb8c0f029714b7a0a"
       },
       "records": {
         "ancient_desolate_sacred_body_v0_2C": "8c5eae917c7fb61b30856b1dd7872da92155de1e71a07e91fc7eedc49e4b41c7",
