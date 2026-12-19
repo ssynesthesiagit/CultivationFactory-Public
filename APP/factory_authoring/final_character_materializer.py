@@ -5400,8 +5400,7 @@ def _project_method_for_compiler_fixed(
     section = "\n".join(source_lines[heading_index:section_end])
 
     description = fixed_source_text.get("description")
-    compatible_themes = fixed_source_text.get("compatible_themes")
-    if not isinstance(description, str) or not description.strip() or not isinstance(compatible_themes, list):
+    if not isinstance(description, str) or not description.strip():
         raise invalid("The fixed Method typed authority is incomplete.")
     packet_short_description = method_packet.get("short_description")
     if (

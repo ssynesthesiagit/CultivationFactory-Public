@@ -118,16 +118,6 @@
           "anchor": "line:55",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Sect Foundation / Basic Circulation",
-        "common_users": "outer disciples, new initiates, trial survivors, junior attendants",
-        "compatible_themes": [
-          "sect discipline",
-          "basic breathing",
-          "safe circulation",
-          "posture",
-          "scripture literacy",
-          "supervised training"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Baseline — no modifier",
@@ -156,17 +146,6 @@
           "anchor": "line:64",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Circulation / River / Recovery",
-        "common_users": "river sect disciples, healers, boat clans, water-route cultivators, wounded apprentices",
-        "compatible_themes": [
-          "Water",
-          "River",
-          "Flowing River",
-          "Healing",
-          "recovery",
-          "damaged meridians",
-          "gentle Foundation repair"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible water, healing, recovery, or flow-based breakthrough checks",
@@ -195,17 +174,6 @@
           "anchor": "line:73",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Corrective / Water / Healing",
-        "common_users": "healers, wounded disciples, gentle sect physicians, river shrine attendants",
-        "compatible_themes": [
-          "Healing",
-          "Water",
-          "River",
-          "recovery",
-          "hidden injuries",
-          "meridian correction",
-          "clean circulation"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Corrective — +PB to breakthrough checks made to repair deviation, hidden injury, unstable Foundation, or wrong-route circulation issues",
@@ -234,17 +202,6 @@
           "anchor": "line:82",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Formula / Talisman / Calculation",
-        "common_users": "talisman apprentices, formation students, clerks, ritual accountants, scholarly sects",
-        "compatible_themes": [
-          "Talismans",
-          "Formations",
-          "counting",
-          "geometry",
-          "ritual timing",
-          "written qi",
-          "precision"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible talisman, formation, calculation, scripture, or ritual-precision breakthroughs",
@@ -273,18 +230,6 @@
           "anchor": "line:91",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Medicine / Poison / Corrective",
-        "common_users": "herb-gatherers, poison physicians, wandering healers, bitter-root clans, plague survivors",
-        "compatible_themes": [
-          "Healing",
-          "Poison",
-          "Disease",
-          "herbs",
-          "bitterness",
-          "recovery",
-          "toxin correction",
-          "survival"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Corrective — +PB to breakthrough checks made to repair poison, disease, toxin, or medicinal-route injury",
@@ -313,18 +258,6 @@
           "anchor": "line:100",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Earth / Sand / Concealment",
-        "common_users": "desert sects, tomb guardians, scouts, assassins, grave-route cultivators",
-        "compatible_themes": [
-          "Sand",
-          "Earth",
-          "Shadow",
-          "burial",
-          "concealment",
-          "resilience",
-          "tombs",
-          "pressure"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible sand, earth, shadow, burial, or resilience breakthroughs; –PB to incompatible river, open sky, or radiance breakthroughs",
@@ -353,17 +286,6 @@
           "anchor": "line:109",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Wood / Growth / Recovery",
-        "common_users": "herb sect disciples, forest hermits, healers, village shrine students, plant-aspected cultivators",
-        "compatible_themes": [
-          "Verdant Growth",
-          "Healing",
-          "Harvesting and Gathering",
-          "Wood",
-          "roots",
-          "renewal",
-          "patient cultivation"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible wood, healing, growth, root, or recovery breakthroughs",
@@ -392,17 +314,6 @@
           "anchor": "line:118",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Formation / Calculation / Star Pattern",
-        "common_users": "formation students, astrologer clerks, array apprentices, ritual planners, sect engineers",
-        "compatible_themes": [
-          "Formations",
-          "Stars",
-          "Geometry",
-          "Talismans",
-          "calculation",
-          "ritual timing",
-          "spatial order"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible formation, star, geometry, ritual-order, or calculation breakthroughs",
@@ -431,17 +342,6 @@
           "anchor": "line:127",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Healing / Mercy / Soft Pulse",
-        "common_users": "temple healers, wandering physicians, lotus shrine disciples, gentle sect caretakers",
-        "compatible_themes": [
-          "Healing",
-          "Life",
-          "Lotus",
-          "mercy",
-          "pulse reading",
-          "recovery",
-          "gentle correction"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Corrective — +PB to breakthrough checks made to repair healing-route deviation, unstable Foundation, hidden injury, or unstable life-force circulation",
@@ -470,17 +370,6 @@
           "anchor": "line:136",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Wax / Flame / Severance",
-        "common_users": "candle rite disciples, execution shrine students, wax artisans, destruction-aspected ritualists",
-        "compatible_themes": [
-          "Wax",
-          "Fire",
-          "Destruction",
-          "severance",
-          "ritual melting",
-          "vow endings",
-          "controlled consumption"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible wax, flame, destruction, severance, or vow-ending breakthroughs; –PB to incompatible renewal, healing, or gentle-growth breakthroughs",
@@ -509,17 +398,6 @@
           "anchor": "line:145",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Needle / Meridian / Precision",
-        "common_users": "physicians, assassins, acupuncture students, poison healers, hidden-clinic disciples",
-        "compatible_themes": [
-          "Meridians",
-          "Medicine",
-          "Poison",
-          "Precision",
-          "hidden injury",
-          "needle work",
-          "soft correction"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Corrective — +PB to breakthrough checks made to repair meridian injury, hidden injury, poison-route deviation, or precision-circulation failure",
@@ -548,17 +426,6 @@
           "anchor": "line:154",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Gourd / Storage / Containment",
-        "common_users": "wandering cultivators, alchemists, pack carriers, gourd sect disciples, resource-poor apprentices",
-        "compatible_themes": [
-          "Storage",
-          "Gourd",
-          "Alchemy",
-          "containment",
-          "preservation",
-          "careful circulation",
-          "travel"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible storage, containment, alchemy, preservation, or careful-circulation breakthroughs; –PB to incompatible explosive, reckless, or overburning breakthroughs",
@@ -587,18 +454,6 @@
           "anchor": "line:163",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Destruction / Seal / Ruin",
-        "common_users": "siege disciples, forbidden demolition halls, ruin scholars, anti-barrier specialists, harsh military sects",
-        "compatible_themes": [
-          "Destruction",
-          "Unmaking",
-          "Force",
-          "Fire",
-          "Earth",
-          "ruin",
-          "anti-barrier pressure",
-          "broken seals"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible destruction, unmaking, ruin, siege, or anti-barrier breakthroughs; –2 × PB to incompatible healing, preservation, or gentle-growth breakthroughs",
@@ -627,17 +482,6 @@
           "anchor": "line:172",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Qiweaving / Thread / Technique Control",
-        "common_users": "scripture students, technique editors, formation aides, talisman assistants, cautious qi cultivators",
-        "compatible_themes": [
-          "Qiweaving",
-          "Thread",
-          "Talismans",
-          "Formations",
-          "Scripture",
-          "technique shaping",
-          "clean circulation"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible qiweaving, thread, talisman, formation, scripture, or technique-shaping breakthroughs",
@@ -666,19 +510,6 @@
           "anchor": "line:181",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Yin / Snow / Preservation",
-        "common_users": "moon shrine disciples, cold-room students, preservation lineages, quiet assassins, hidden vitality cultivators",
-        "compatible_themes": [
-          "Yin",
-          "Ice",
-          "Moon",
-          "Death",
-          "Shadow",
-          "preservation",
-          "cold marrow",
-          "hidden vitality",
-          "stillness"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Harsh — +PB to compatible yin, ice, moon, preservation, hidden vitality, or stillness breakthroughs; –PB to incompatible yang, fire, thunder, or exuberant life breakthroughs",
@@ -707,19 +538,6 @@
           "anchor": "line:190",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Sect Stewardship / Name / Institution",
-        "common_users": "stewards, clerks, sect administrators, lineage registrars, oath keepers, resource managers",
-        "compatible_themes": [
-          "Sect Stewardship",
-          "Karma",
-          "Fate",
-          "Talismans",
-          "Formations",
-          "oaths",
-          "names",
-          "records",
-          "institutional cultivation"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible sect stewardship, oath, record, name, institution, or lineage-management breakthroughs",
@@ -748,19 +566,6 @@
           "anchor": "line:199",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Disease / Seed / Corruption",
-        "common_users": "plague physicians, exile clinics, corpse-field survivors, poison sect students, forbidden healers",
-        "compatible_themes": [
-          "Disease",
-          "Poison",
-          "Medicine",
-          "Body",
-          "Spirit",
-          "contagion",
-          "corruption",
-          "survival",
-          "impurity study"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible disease, poison, medicine, corruption, survival, or impurity breakthroughs; –PB to incompatible purity, radiance, lotus, or life or purification breakthroughs",
@@ -789,18 +594,6 @@
           "anchor": "line:208",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Flowers / Renewal / Soft Growth",
-        "common_users": "flower shrine disciples, garden sect students, court healers, mourning houses, spring festival lineages",
-        "compatible_themes": [
-          "Flowers",
-          "Beauty",
-          "Life",
-          "Verdant Growth",
-          "Healing",
-          "memory",
-          "seasonal renewal",
-          "gentle growth"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible flower, beauty, life, verdant, healing, or renewal breakthroughs",
@@ -829,18 +622,6 @@
           "anchor": "line:217",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Imbuement / Current / Vessel",
-        "common_users": "artifact students, weapon-channel cultivators, talisman aides, ritual smiths, qi-flow instructors",
-        "compatible_themes": [
-          "Imbuement",
-          "Weapons",
-          "Blacksmith",
-          "Talismans",
-          "Qiweaving",
-          "channels",
-          "vessels",
-          "stored current"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible imbuement, weapon-channel, talisman, blacksmith, qiweaving, or vessel breakthroughs",
@@ -869,18 +650,6 @@
           "anchor": "line:226",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Magma / Core / Earth-Fire",
-        "common_users": "volcano sect disciples, furnace miners, earth-fire hermits, lava shrine students, pressure-tempered body refiners",
-        "compatible_themes": [
-          "Magma",
-          "Fire",
-          "Earth",
-          "Metal",
-          "Furnace",
-          "pressure",
-          "molten core",
-          "volcanic transformation"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible magma, fire, earth, furnace, pressure, or molten-core breakthroughs; –2 × PB to incompatible water, ice, stillness, or spirit breakthroughs",
@@ -909,19 +678,6 @@
           "anchor": "line:235",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Radiance / Dawn / Purification",
-        "common_users": "sun shrine disciples, purification halls, exorcists, royal oath students, radiant sword or spear lines",
-        "compatible_themes": [
-          "Radiance",
-          "Yang",
-          "Fire",
-          "Life",
-          "Protection",
-          "purification",
-          "dawn",
-          "revelation",
-          "courage"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible radiance, purification, dawn, courage, protection, or yang breakthroughs; –PB to incompatible shadow, disease, grave, or hidden path breakthroughs",
@@ -950,18 +706,6 @@
           "anchor": "line:244",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Space / Threshold / Door",
-        "common_users": "threshold sect students, storage heirs, gate scribes, courier cultivators, boundary shrine disciples",
-        "compatible_themes": [
-          "Space",
-          "Void",
-          "Storage",
-          "Formations",
-          "thresholds",
-          "doors",
-          "distance law",
-          "boundary study"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible space, threshold, storage, boundary, or distance-law breakthroughs; –2 × PB to incompatible rooted, oath-fixed, or rooted body breakthroughs",
@@ -990,18 +734,6 @@
           "anchor": "line:253",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Trap / Snare / Preparation",
-        "common_users": "hunters, border scouts, battlefield engineers, undercity survivors, sect wardens, monster trackers",
-        "compatible_themes": [
-          "Trap",
-          "Hunting",
-          "Formations",
-          "Scoundrel",
-          "preparation",
-          "snares",
-          "terrain reading",
-          "delayed pressure"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible trap, hunting, preparation, formation, snare, or terrain-reading breakthroughs",
@@ -1030,18 +762,6 @@
           "anchor": "line:262",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Ice / Still Water / Preservation",
-        "common_users": "cold-room disciples, northern sect students, preservation heirs, patient duelists, winter shrine attendants",
-        "compatible_themes": [
-          "Ice",
-          "Water",
-          "Yin",
-          "Stillness",
-          "preservation",
-          "cold breath",
-          "frozen surface",
-          "patient defense"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible ice, water, yin, preservation, stillness, or cold-breath breakthroughs",
@@ -1070,19 +790,6 @@
           "anchor": "line:271",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Water / Tide / Return",
-        "common_users": "river sect disciples, sailors, rain shrine students, grief cultivators, wave-step martial artists",
-        "compatible_themes": [
-          "Water",
-          "Flowing River",
-          "Weather",
-          "Healing",
-          "Memory",
-          "tide",
-          "return",
-          "wave pressure",
-          "adaptation"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible water, river, tide, rain, healing, or adaptation breakthroughs",
@@ -1111,18 +818,6 @@
           "anchor": "line:280",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Alchemy / Cauldron / Refinement",
-        "common_users": "alchemy apprentices, pill hall students, furnace clerks, field medics, medicinal sect disciples",
-        "compatible_themes": [
-          "Alchemy",
-          "Fire",
-          "Medicine",
-          "Poison",
-          "Healing",
-          "cauldron pressure",
-          "pill refinement",
-          "furnace discipline"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible alchemy, cauldron, medicine, poison, pill, or refinement breakthroughs",
@@ -1151,19 +846,6 @@
           "anchor": "line:289",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Weather / Cloud / Seasonal Breath",
-        "common_users": "rain callers, storm shrine disciples, farmers, sky-watchers, wandering weather students",
-        "compatible_themes": [
-          "Weather",
-          "Water",
-          "Air",
-          "Lightning",
-          "Harvesting and Gathering",
-          "clouds",
-          "rain",
-          "seasonal rhythm",
-          "sky pressure"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible weather, cloud, rain, wind, lightning, or seasonal breakthroughs; –PB to incompatible cave, stillness, cave, or earth breakthroughs",
@@ -1297,17 +979,6 @@
           "anchor": "line:473",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Furnace / Breath",
-        "common_users": "furnace workers, blacksmith disciples, fire-aspected outer disciples, body temperers",
-        "compatible_themes": [
-          "Fire",
-          "Ash",
-          "Blacksmithing",
-          "Metal",
-          "Earth",
-          "body tempering",
-          "furnace Foundations"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible fire, ash, forge, furnace, or body-tempering breakthrough checks; –PB to incompatible water, ice, dream, or spirit, dream, or stillness breakthrough checks",
@@ -1336,17 +1007,6 @@
           "anchor": "line:482",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Stillness / Earth / Body Discipline",
-        "common_users": "mountain sect initiates, guards, hermits, resilience cultivators, earth-aspected disciples",
-        "compatible_themes": [
-          "Earth",
-          "Mountain",
-          "Stone",
-          "stillness",
-          "defense",
-          "rooted body",
-          "pressure bearing"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible earth, mountain, resilience, stillness, or defensive breakthroughs",
@@ -1375,18 +1035,6 @@
           "anchor": "line:491",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Movement / Wind / Lightness",
-        "common_users": "scouts, couriers, wandering disciples, cloud-step lineages, border sect runners",
-        "compatible_themes": [
-          "Air",
-          "Wind",
-          "movement",
-          "scouting",
-          "mobility",
-          "light body",
-          "travel",
-          "evasion"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible wind, air, movement, or light-body breakthroughs; –PB to incompatible rooted, heavy, or sealed-route breakthroughs",
@@ -1415,17 +1063,6 @@
           "anchor": "line:500",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Body Tempering / Metal / Impact",
-        "common_users": "weapon halls, miners, armor disciples, metal sects, body temperers",
-        "compatible_themes": [
-          "Metal",
-          "Iron",
-          "body tempering",
-          "impact",
-          "pain training",
-          "armor",
-          "weapon discipline"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible metal, impact, armor, weapon, or body-tempering breakthroughs; –PB to spirit, dream, or water breakthroughs",
@@ -1454,17 +1091,6 @@
           "anchor": "line:509",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Thunder / Marrow / Body Tempering",
-        "common_users": "war drummers, storm disciples, body temperers, battlefield sects, harsh training halls",
-        "compatible_themes": [
-          "Thunder",
-          "Storm",
-          "Marrow",
-          "body tempering",
-          "rhythm",
-          "pressure",
-          "battlefield advancement"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible thunder, storm, marrow, rhythm, or battlefield breakthroughs; –2 × PB to incompatible stillness, dream, spirit or stillness breakthroughs",
@@ -1493,18 +1119,6 @@
           "anchor": "line:518",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Light Body / Wind / Poise",
-        "common_users": "monastery disciples, crane-style martial artists, couriers, cliff sect students",
-        "compatible_themes": [
-          "Air",
-          "Wind",
-          "crane style",
-          "balance",
-          "poise",
-          "movement",
-          "light body",
-          "falling safety"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible wind, air, poise, balance, or light-body breakthroughs",
@@ -1533,16 +1147,6 @@
           "anchor": "line:527",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Blood / Vessel / Body Pressure",
-        "common_users": "bloodline heirs, battlefield surgeons, demonic-core hunters, scarred body temperers",
-        "compatible_themes": [
-          "Blood",
-          "vitality",
-          "wounds",
-          "body pressure",
-          "lineage inheritance",
-          "dangerous recovery"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible blood, wound, vessel, vitality, or body-pressure breakthroughs; –PB to incompatible stillness, spirit, dream, or stillness breakthroughs",
@@ -1571,18 +1175,6 @@
           "anchor": "line:536",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Body / Bell / Protection",
-        "common_users": "monastery guardians, shield disciples, body refiners, temple protectors, heavy-stance martial artists",
-        "compatible_themes": [
-          "Protection",
-          "Body",
-          "Metal",
-          "Sound",
-          "Bell",
-          "guarding",
-          "marrow tempering",
-          "defensive discipline"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible protection, body, bell, metal, guarding, or marrow breakthroughs",
@@ -1611,22 +1203,11 @@
           "anchor": "line:545",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Storm / Spear / Open Sky",
-        "common_users": "steppe riders, spear halls, storm disciples, sky-banner clans, mounted cultivators",
-        "compatible_themes": [
-          "Storm",
-          "Lightning",
-          "Spear",
-          "Horse-Soul",
-          "riding",
-          "open sky",
-          "warband pressure"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
-        "breakthrough_shape": "Severe — +2 × PB to compatible storm, lightning, spear, rider, or open sky breakthroughs; –2 × PB to incompatible cave, water, stillness, or scripture breakthroughs",
+        "breakthrough_shape": "Severe — +2 × PB to compatible storm, lightning, spear, riding, or open sky breakthroughs; –2 × PB to incompatible cave, water, stillness, or scripture breakthroughs",
         "breakthrough_shape_key": "Severe",
-        "foundation_shape": "Focused — Storm, Lightning, Spear, Rider, Open Sky",
+        "foundation_shape": "Focused — Storm, Lightning, Spear, Riding, Open Sky",
         "foundation_shape_key": "Focused"
       }
     },
@@ -1650,17 +1231,6 @@
           "anchor": "line:554",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Monkey / Motion / Improvisation",
-        "common_users": "wandering martial artists, trickster disciples, forest sect students, polearm fighters, unruly apprentices",
-        "compatible_themes": [
-          "Monkey Style",
-          "movement",
-          "improvisation",
-          "misdirection",
-          "climbing",
-          "laughter",
-          "sudden insight"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible monkey, movement, trickery, improvisation, or sudden-insight breakthroughs; –PB to incompatible rigid-scripture, sealed-stance, or formal-court breakthroughs",
@@ -1689,17 +1259,6 @@
           "anchor": "line:563",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Warleader / Banner / Morale",
-        "common_users": "battlefield commanders, sect captains, banner disciples, warband heirs, military cultivators",
-        "compatible_themes": [
-          "Warleader",
-          "Banner Raid",
-          "morale",
-          "command",
-          "formation fighting",
-          "oath pressure",
-          "battlefield rhythm"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible war, banner, command, morale, or battlefield breakthroughs; –PB to incompatible solitude, hermit, dream, or healing breakthroughs",
@@ -1728,18 +1287,6 @@
           "anchor": "line:572",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Dragon-Wind / Breath / Weather Body",
-        "common_users": "coastal sect disciples, storm hermits, dragon-blood claimants, wind-body cultivators, river-mouth clans",
-        "compatible_themes": [
-          "Air",
-          "Water",
-          "Weather",
-          "Dragon-Wind",
-          "breath",
-          "storms",
-          "speed",
-          "body quality"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible air, water, weather, dragon-wind, breath, or body-quality breakthroughs",
@@ -1768,17 +1315,6 @@
           "anchor": "line:581",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Dual Wielding / Moon / Paired Rhythm",
-        "common_users": "paired-blade students, saber twins, wandering duelists, night patrol disciples, close quarters weapon halls",
-        "compatible_themes": [
-          "Dual Wielding",
-          "Sabers",
-          "Sword",
-          "Weapons",
-          "Moon",
-          "paired rhythm",
-          "alternating pressure"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible dual wielding, saber, sword, paired-weapon, or moon-rhythm breakthroughs",
@@ -1807,19 +1343,6 @@
           "anchor": "line:590",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Weapons / Arsenal / Catalog",
-        "common_users": "arsenal students, wandering weapon collectors, sect quartermasters, battlefield adapters, military academies",
-        "compatible_themes": [
-          "Weapons",
-          "Imbuement",
-          "Blacksmith",
-          "Metal",
-          "Sword",
-          "Spear",
-          "Axes",
-          "Sabers",
-          "flexible arsenal use"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible weapons, arsenal, imbuement, blacksmith, metal, or adaptive-weapon breakthroughs",
@@ -1848,18 +1371,6 @@
           "anchor": "line:599",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Yang / Marrow / Vital Heat",
-        "common_users": "sun shrine disciples, body refiners, vitality heirs, furnace ascetics, martial healers",
-        "compatible_themes": [
-          "Yang",
-          "Radiance",
-          "Fire",
-          "Life",
-          "Blood",
-          "marrow",
-          "vital heat",
-          "body-bound vitality"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible yang, radiance, fire, life, blood, or vital-heat breakthroughs; –PB to incompatible yin, death, cold-preservation, or void breakthroughs",
@@ -1888,19 +1399,6 @@
           "anchor": "line:608",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Metal / Bone / Killing Edge",
-        "common_users": "metal sect disciples, weapon-body cultivators, execution guards, armor halls, White Tiger lineages",
-        "compatible_themes": [
-          "Metal",
-          "Weapons",
-          "Axes",
-          "Sabers",
-          "Sword",
-          "Protection",
-          "bone tempering",
-          "killing edge",
-          "armament qi"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible metal, weapon, edge, armor, bone, or White Tiger breakthroughs; –PB to incompatible soft-water, dream, flower, or gentle-healing breakthroughs",
@@ -1929,18 +1427,6 @@
           "anchor": "line:617",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Daemonic / Marrow / Forbidden Gate",
-        "common_users": "demonic-core cultivators, mutation survivors, forbidden body students, monster-blood heirs, sect exiles",
-        "compatible_themes": [
-          "Daemonic Cultivation",
-          "Blood",
-          "Hunger",
-          "Beastmastery",
-          "Body",
-          "mutation",
-          "forbidden marrow",
-          "corruption pressure"
-        ],
         "resource_shape": "Overdrawn Reservoir — increase max Path resource by 3 × PB; take –2 × PB on incompatible breakthrough checks or correction checks tied to the Method",
         "resource_shape_key": "Overdrawn Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible daemonic, mutation, marrow, hunger, blood, or forbidden body breakthroughs; –2 × PB to orthodox healing, purification, or clean-spirit breakthroughs",
@@ -1969,19 +1455,6 @@
           "anchor": "line:626",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Gravity / Weight / Descent",
-        "common_users": "pressure-hall disciples, mountain sect enforcers, heavy-stance cultivators, prison wardens, stone-body students",
-        "compatible_themes": [
-          "Gravity",
-          "Earth",
-          "Mountain",
-          "Force",
-          "pressure",
-          "weight",
-          "descent",
-          "burden",
-          "anchoring"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible gravity, earth, mountain, burden, pressure, or anchoring breakthroughs; –2 × PB to incompatible wind, light-body, flight, or free-motion breakthroughs",
@@ -2010,18 +1483,6 @@
           "anchor": "line:635",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Guardian / Gate / Vow",
-        "common_users": "gate guards, bodyguards, monastery protectors, oath disciples, escort sect students",
-        "compatible_themes": [
-          "Guardian",
-          "Protection",
-          "Shield",
-          "Warleader",
-          "vows",
-          "gates",
-          "escort duty",
-          "standing between danger and others"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible guardian, protection, shield, vow, escort, or gate breakthroughs",
@@ -2050,18 +1511,6 @@
           "anchor": "line:644",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Scoundrel / Knife / Opportunity",
-        "common_users": "street sect survivors, rogue disciples, caravan fighters, undercity students, trick-duel apprentices",
-        "compatible_themes": [
-          "Scoundrel",
-          "Jester",
-          "Trap",
-          "Poison",
-          "close work",
-          "opportunity",
-          "misdirection",
-          "survival manners"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Failure-Gated — can qualify for printed options requiring betrayal, lost duel, public humiliation, dirty victory, or underworld debt",
@@ -2090,18 +1539,6 @@
           "anchor": "line:653",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Wrestling / Clinch / Body Control",
-        "common_users": "grappling halls, arena students, body refiners, prison guards, monster hunters, rough sect enforcers",
-        "compatible_themes": [
-          "Wrestling",
-          "Brute",
-          "Athletics",
-          "Body",
-          "pressure",
-          "holds",
-          "balance theft",
-          "close control"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible wrestling, brute, athletics, clinch, pressure, or body-control breakthroughs",
@@ -2130,19 +1567,6 @@
           "anchor": "line:662",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Shield / Shell / Guarded Stance",
-        "common_users": "shield halls, turtle shrine disciples, caravan guards, fortress sect students, defensive body refiners",
-        "compatible_themes": [
-          "Shield",
-          "Protection",
-          "Guardian",
-          "Water",
-          "Earth",
-          "shell",
-          "stance",
-          "covered advance",
-          "guard rhythm"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible shield, protection, guardian, shell, stance, or guarded breakthrough checks",
@@ -2171,18 +1595,6 @@
           "anchor": "line:671",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Sniper / Stillness / Killing Line",
-        "common_users": "archer towers, cliff hunters, border scouts, assassination schools, patient battlefield observers",
-        "compatible_themes": [
-          "Sniper",
-          "Barrage",
-          "Air",
-          "Space",
-          "stillness",
-          "aim",
-          "killing line",
-          "distance reading"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Harsh — +PB to compatible sniper, aim, stillness, air, distance, or killing-line breakthroughs; –PB to incompatible frenzy, crowd-rhythm, or wild motion breakthroughs",
@@ -2211,18 +1623,6 @@
           "anchor": "line:680",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Barrage / Volley / Breath Rhythm",
-        "common_users": "skirmishers, dart throwers, archer aides, flying-weapon students, militia disciples",
-        "compatible_themes": [
-          "Barrage",
-          "Weapons",
-          "Sniper",
-          "Air",
-          "Metal",
-          "volley rhythm",
-          "breath timing",
-          "projectile discipline"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible barrage, volley, projectile, breath-timing, or flying-weapon breakthroughs",
@@ -2251,19 +1651,6 @@
           "anchor": "line:689",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Brute / Weight / Body Pressure",
-        "common_users": "labor gangs, strongman disciples, gate guards, quarry sect students, raw-force body refiners",
-        "compatible_themes": [
-          "Brute",
-          "Earth",
-          "Body",
-          "Guardian",
-          "Wrestling",
-          "weight",
-          "collision",
-          "raw strength",
-          "bodily pressure"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible brute, earth, body, collision, weight, or raw-strength breakthroughs; –PB to incompatible dream, illusion, spirit, perception, or precision breakthroughs",
@@ -2292,19 +1679,6 @@
           "anchor": "line:698",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Chains / Binding / Control",
-        "common_users": "jail sect disciples, caravan guards, chain-weapon students, law enforcers, restraint specialists",
-        "compatible_themes": [
-          "Chains",
-          "Weapons",
-          "Metal",
-          "Retribution",
-          "Trap",
-          "binding",
-          "restraint",
-          "capture",
-          "control routes"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Stable — +PB to compatible chains, binding, restraint, capture, metal, or control breakthroughs",
@@ -2333,18 +1707,6 @@
           "anchor": "line:707",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Drunken Style / Imbalance / Loose Body",
-        "common_users": "wandering martial artists, tavern disciples, rebel students, soft-body duelists, trickster fighters",
-        "compatible_themes": [
-          "Drunken Style",
-          "Jester",
-          "Flowing River",
-          "Monkey Style",
-          "Body",
-          "imbalance",
-          "looseness",
-          "deceptive rhythm"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible drunken style, imbalance, loose-body, trickery, or flowing-rhythm breakthroughs; –PB to incompatible stillness, scripture, or guarded-posture breakthroughs",
@@ -2373,19 +1735,6 @@
           "anchor": "line:716",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Force / Palm / Pressure",
-        "common_users": "palm hall disciples, pressure students, barrier breakers, invisible-impact lineages, battlefield controllers",
-        "compatible_themes": [
-          "Force",
-          "Brute",
-          "Protection",
-          "Air",
-          "Space",
-          "pressure",
-          "impact",
-          "invisible palm",
-          "barrier contest"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible force, pressure, impact, palm, barrier, or invisible-control breakthroughs; –PB to incompatible gentle-healing, flower, or dream breakthroughs",
@@ -2414,18 +1763,6 @@
           "anchor": "line:725",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Pressure Points / Bell / Meridian Contact",
-        "common_users": "pressure-point students, physicians, martial healers, temple duelists, soft-control body refiners",
-        "compatible_themes": [
-          "Pressure Points",
-          "Medicine",
-          "Sound",
-          "Body",
-          "Meridians",
-          "contact timing",
-          "bell resonance",
-          "precise disruption"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Corrective — +PB to breakthrough checks made to repair meridian injury, pressure-route deviation, contact-timing failure, or unstable body-control issues",
@@ -2454,18 +1791,6 @@
           "anchor": "line:734",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "The Piercing Needle / Precision / Quiet Line",
-        "common_users": "needle students, assassins, hidden physicians, weak-point duelists, sleeve-weapon cultivators",
-        "compatible_themes": [
-          "The Piercing Needle",
-          "Pressure Points",
-          "Poison",
-          "Medicine",
-          "Shadow",
-          "precision",
-          "weak points",
-          "quiet line"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Harsh — +PB to compatible needle, precision, weak-point, poison, medicine, or shadow breakthroughs; –PB to incompatible brute-force, broad-area, or loud-battlefield breakthroughs",
@@ -2494,19 +1819,6 @@
           "anchor": "line:743",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Blacksmith / Anvil / Forge Discipline",
-        "common_users": "blacksmith disciples, forge hall students, armor makers, weapon refiners, metal-body apprentices",
-        "compatible_themes": [
-          "Blacksmith",
-          "Metal",
-          "Fire",
-          "Earth",
-          "Weapons",
-          "armor",
-          "tempering",
-          "craft discipline",
-          "anvil rhythm"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible blacksmith, metal, forge, armor, weapon, or tempering breakthroughs; –PB to incompatible dream, flower, or spirit breakthroughs",
@@ -2535,18 +1847,6 @@
           "anchor": "line:752",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Berserker / Furnace / Battle Heat",
-        "common_users": "battle-mad disciples, furnace fighters, clan champions, body refiners, trial survivors",
-        "compatible_themes": [
-          "Berserker",
-          "Fire",
-          "Blood",
-          "Body",
-          "Brute",
-          "battle heat",
-          "refusal",
-          "pressure under injury"
-        ],
         "resource_shape": "Overdrawn Reservoir — increase max Path resource by 3 × PB; take –2 × PB on incompatible breakthrough checks or correction checks tied to the Method",
         "resource_shape_key": "Overdrawn Reservoir",
         "breakthrough_shape": "Severe — +2 × PB to compatible berserker, fire, blood, brute, battle-heat, or refusal breakthroughs; –2 × PB to stillness, preservation, quiet-spirit, or mercy breakthroughs",
@@ -2575,18 +1875,6 @@
           "anchor": "line:791",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Stillness / Yin / Reflection",
-        "common_users": "moon shrine disciples, dream-touched cultivators, quiet-room students, illusion or perception lines",
-        "compatible_themes": [
-          "Yin",
-          "Moon",
-          "Dreams",
-          "Illusion",
-          "Stillness",
-          "perception",
-          "reflection",
-          "hidden spirit pressure"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible yin, dream, illusion, reflection, or stillness breakthroughs",
@@ -2615,18 +1903,6 @@
           "anchor": "line:800",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Spirit / Shadow / Lantern",
-        "common_users": "shrine mediums, ghost-path disciples, night watchers, spirit investigators",
-        "compatible_themes": [
-          "Spirit",
-          "Shadow",
-          "Ghosts",
-          "Dreams",
-          "souls",
-          "grave rites",
-          "spirit contact",
-          "night cultivation"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible spirit, shadow, ghost, dream, or night breakthroughs; –PB to incompatible radiance, furnace, or heavy body-tempering breakthroughs",
@@ -2655,17 +1931,6 @@
           "anchor": "line:809",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Beast / Breath / Bonding",
-        "common_users": "beast handlers, mountain hunters, spirit companion students, clan riders, wilderness sect disciples",
-        "compatible_themes": [
-          "Beastmastery",
-          "Spirit Companions",
-          "mounts",
-          "hunting",
-          "animal breath",
-          "instinct",
-          "pact training"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible beast, companion, mount, instinct, or wilderness breakthroughs",
@@ -2694,18 +1959,6 @@
           "anchor": "line:818",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Ink / Perception / Spirit Discipline",
-        "common_users": "painters, calligraphers, illusion students, scholar artists, dream interpreters",
-        "compatible_themes": [
-          "Ink",
-          "Illusion",
-          "Dreams",
-          "Spirit",
-          "perception",
-          "calligraphy",
-          "memory",
-          "image cultivation"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible ink, illusion, dream, perception, memory, or image-based breakthroughs",
@@ -2734,17 +1987,6 @@
           "anchor": "line:827",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Dark / Stillness / Depth",
-        "common_users": "cave sect disciples, night hermits, shadow students, cursed bloodline survivors, underground clans",
-        "compatible_themes": [
-          "Dark",
-          "Shadow",
-          "caves",
-          "silence",
-          "depth",
-          "hidden routes",
-          "pressure below the surface"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible dark, shadow, depth, cave, or hidden route breakthroughs; –PB to incompatible radiance, open sky, or thunder breakthroughs",
@@ -2773,17 +2015,6 @@
           "anchor": "line:836",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Glass / Heart / Clarity",
-        "common_users": "mirror hall disciples, glass artisans, truth-seeking cultivators, perception lineages, court mystics",
-        "compatible_themes": [
-          "Glass",
-          "Illusion",
-          "Perception",
-          "Heart",
-          "clarity",
-          "reflection",
-          "fragile insight"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible glass, reflection, perception, truth, or illusion-breakthrough checks",
@@ -2812,17 +2043,6 @@
           "anchor": "line:845",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Bone / Death / Scripture",
-        "common_users": "mortuary disciples, grave keepers, battlefield survivors, death-domain students, austere monks",
-        "compatible_themes": [
-          "Death",
-          "Bone",
-          "Grave",
-          "scripture",
-          "mortality",
-          "corpse rites",
-          "karmic remains"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Harsh — +PB to compatible death, bone, grave, scripture, or mortality breakthroughs; –PB to incompatible vitality, life, healing, or growth breakthroughs",
@@ -2851,17 +2071,6 @@
           "anchor": "line:854",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Heartfire / Bitterness / Inner Trial",
-        "common_users": "survivors, ascetics, rejected disciples, bitter-root lineages, trial-scarred cultivators",
-        "compatible_themes": [
-          "Heartfire",
-          "bitterness",
-          "survival",
-          "pain memory",
-          "failed breakthroughs",
-          "inner trial",
-          "refusal"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Failure-Gated — can qualify for printed options requiring prior failure, scar, hidden injury, deviation, or unresolved lesson",
@@ -2890,18 +2099,6 @@
           "anchor": "line:863",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Beauty / Mirror / Presence",
-        "common_users": "court disciples, flower house cultivators, spirit performers, social sect students, charm-line heirs",
-        "compatible_themes": [
-          "Beauty",
-          "Illusion",
-          "Flowers",
-          "Spirit",
-          "Heart",
-          "social pressure",
-          "mirrored self",
-          "presence refinement"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible beauty, illusion, flower, presence, or heart-reflection breakthroughs",
@@ -2930,19 +2127,6 @@
           "anchor": "line:872",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Music / Heart / Resonance",
-        "common_users": "musicians, sect chanters, qin students, ritual singers, spirit performers, grief-healers",
-        "compatible_themes": [
-          "Music",
-          "Sound",
-          "Spirit",
-          "Heart",
-          "Dreams",
-          "memory",
-          "mantra",
-          "resonance",
-          "emotional cultivation"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible music, sound, spirit, dream, memory, or heart-resonance breakthroughs",
@@ -2971,19 +2155,6 @@
           "anchor": "line:881",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Retribution / Ledger / Oath",
-        "common_users": "judgment halls, oath keepers, magistrate disciples, revenge survivors, sect law enforcers",
-        "compatible_themes": [
-          "Retribution",
-          "Karma",
-          "Fate",
-          "Law",
-          "oaths",
-          "debt",
-          "punishment",
-          "return",
-          "consequence"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Harsh — +PB to compatible retribution, karma, oath, debt, punishment, or consequence breakthroughs; –PB to incompatible mercy, forgetfulness, or self-erasure breakthroughs",
@@ -3012,18 +2183,6 @@
           "anchor": "line:890",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Stars / Fate / Mandate",
-        "common_users": "astrologer disciples, imperial omen readers, sky shrine students, restricted celestial lineages",
-        "compatible_themes": [
-          "Stars",
-          "Fate",
-          "Karma",
-          "Radiance",
-          "mandate",
-          "omen reading",
-          "celestial order",
-          "reincarnation signs"
-        ],
         "resource_shape": "Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks",
         "resource_shape_key": "Narrow Channel",
         "breakthrough_shape": "Severe — +2 × PB to compatible stars, fate, mandate, omen, or celestial-order breakthroughs; –2 × PB to incompatible void, self-erasure, or anti-destiny breakthroughs",
@@ -3052,19 +2211,6 @@
           "anchor": "line:899",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Fate / Chance / Price",
-        "common_users": "gamblers, omen-touched wanderers, failed heirs, diviners, debt-marked cultivators",
-        "compatible_themes": [
-          "Fate",
-          "Karma",
-          "Jester",
-          "Retribution",
-          "chance",
-          "debt",
-          "omen",
-          "risk",
-          "reversal"
-        ],
         "resource_shape": "Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks",
         "resource_shape_key": "Strained Reservoir",
         "breakthrough_shape": "Failure-Gated — can qualify for printed options requiring prior bad luck, failed omen, karmic debt, lost wager, or reversal lesson",
@@ -3093,18 +2239,6 @@
           "anchor": "line:908",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Void / Hunger / Emptiness",
-        "common_users": "ascetics, hollow-body hermits, forbidden scripture seekers, famine survivors, void-route apprentices",
-        "compatible_themes": [
-          "Void",
-          "Hunger",
-          "Space",
-          "Stillness",
-          "emptiness",
-          "absence",
-          "fasting",
-          "self-erasure"
-        ],
         "resource_shape": "Great Reservoir — increase max Path resource by 2 × PB",
         "resource_shape_key": "Great Reservoir",
         "breakthrough_shape": "Harsh — +PB to compatible void, hunger, emptiness, fasting, space, or absence breakthroughs; –PB to incompatible abundance, growth, beauty, or social-presence breakthroughs",
@@ -3133,18 +2267,6 @@
           "anchor": "line:917",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Jester / Mask / Reversal",
-        "common_users": "trickster disciples, masked performers, rogue spirit students, court fools, rejected omen readers",
-        "compatible_themes": [
-          "Jester",
-          "Illusion",
-          "Fate",
-          "Beauty",
-          "Music",
-          "social reversal",
-          "mask identity",
-          "emotional disruption"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Failure-Gated — can qualify for printed options requiring humiliation, social reversal, broken prophecy, failed performance, or exposed falsehood",
@@ -3173,18 +2295,6 @@
           "anchor": "line:926",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Puppetry / Thread / Sympathy",
-        "common_users": "puppet hall apprentices, soul-doll students, theater sect disciples, sympathetic ritualists, hidden controllers",
-        "compatible_themes": [
-          "Puppetry",
-          "Thread",
-          "Spirit",
-          "Talismans",
-          "control",
-          "sympathy",
-          "dolls",
-          "substitute bodies"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible puppetry, thread, doll, sympathy, soul-vessel, or control breakthroughs",
@@ -3213,19 +2323,6 @@
           "anchor": "line:935",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Smoke / Incense / Veil",
-        "common_users": "incense shrine students, assassins, mourning houses, smoke dancers, dream-priests, wandering exorcists",
-        "compatible_themes": [
-          "Smoke",
-          "Shadow",
-          "Dreams",
-          "Ash",
-          "Poison",
-          "incense",
-          "concealment",
-          "ritual breath",
-          "obscured identity"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Harsh — +PB to compatible smoke, incense, shadow, dream, ash, or obscured-identity breakthroughs; –PB to incompatible radiance, open-sky, or revelation breakthroughs",
@@ -3254,18 +2351,6 @@
           "anchor": "line:944",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Thread / Knot / Binding",
-        "common_users": "silk sect disciples, weavers, fate-line students, binding specialists, robe artisans, quiet controllers",
-        "compatible_themes": [
-          "Thread",
-          "Fate",
-          "Puppetry",
-          "Talismans",
-          "binding",
-          "knots",
-          "connection",
-          "silk routes"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible thread, knot, binding, fate-line, talisman, or connection breakthroughs",
@@ -3294,18 +2379,6 @@
           "anchor": "line:953",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Death / Breath / Mortality",
-        "common_users": "mortuary disciples, battlefield monks, ghost wardens, plague survivors, death-domain apprentices",
-        "compatible_themes": [
-          "Death",
-          "Ghosts",
-          "Spirit",
-          "Bone",
-          "Grave",
-          "last breath",
-          "mortality",
-          "afterimage of life"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Profoundly Stable — +2 × PB to compatible death, grave, ghost, mortality, last-breath, or spirit-transition breakthroughs",
@@ -3334,18 +2407,6 @@
           "anchor": "line:962",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Hidden Eye / Lantern / Secret Sight",
-        "common_users": "investigators, secret watchers, shrine scouts, diviners, hidden-truth disciples",
-        "compatible_themes": [
-          "The Hidden Eye",
-          "Radiance",
-          "Shadow",
-          "Fate",
-          "Spirit",
-          "secrets",
-          "revealed truth",
-          "hidden signs"
-        ],
         "resource_shape": "Neutral — no modifier",
         "resource_shape_key": "Neutral",
         "breakthrough_shape": "Stable — +PB to compatible hidden-eye, revelation, secret-sight, omen, shadow, or spirit-perception breakthroughs",
@@ -3374,18 +2435,6 @@
           "anchor": "line:971",
           "source_hash": "483e50b1519204329ae2f84218aa6f4a02d2b7e1974a5a1d185eb03fe5238d23"
         },
-        "type": "Spirit Companions / Shrine / Bonding",
-        "common_users": "spirit host students, shrine families, beast-spirit attendants, ancestor-touched disciples, companion cultivators",
-        "compatible_themes": [
-          "Spirit Companions",
-          "Beastmastery",
-          "Spirit",
-          "Karma",
-          "Protection",
-          "shrine bonds",
-          "offerings",
-          "shared rhythm"
-        ],
         "resource_shape": "Deep Reservoir — increase max Path resource by PB",
         "resource_shape_key": "Deep Reservoir",
         "breakthrough_shape": "Stable — +PB to compatible spirit companion, shrine, bond, ancestor, beast-spirit, or offering breakthroughs",

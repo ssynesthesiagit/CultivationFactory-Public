@@ -442,7 +442,6 @@ def method_printed_entry(method: Mapping[str, Any]) -> dict[str, Any] | None:
     if not isinstance(row, dict):
         return None
     readable = row.get("owner_readable") or {}
-    source = row.get("source_text") or {}
     acquisition = row.get("acquisition") or {}
 
     def text(value: Any) -> str:
@@ -454,11 +453,9 @@ def method_printed_entry(method: Mapping[str, Any]) -> dict[str, Any] | None:
         ("Resource", readable.get("resource_summary")),
         ("Breakthroughs", readable.get("breakthrough_summary")),
         ("Foundation relationship", readable.get("foundation_summary")),
-        ("Compatible themes", source.get("compatible_themes_text")),
     ]
     access = [
         ("Access", tier.replace("_", " ").capitalize() if isinstance(tier, str) else None),
-        ("Used by", acquisition.get("common_users")),
         ("Suited to", readable.get("access_summary")),
         ("Becoming Primary", acquisition.get("becoming_primary")),
     ]
