@@ -423,7 +423,6 @@
       ],
       "components": [
         {
-          "title": "Martial and Weapon Interface",
           "slug": "martial_and_weapon_interface",
           "heading_level": 2,
           "source_line": 374,
@@ -585,7 +584,6 @@
           "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection.component.body_and_range"
         },
         {
-          "title": "One Creature, Two Positions",
           "slug": "one_creature_two_positions",
           "heading_level": 2,
           "source_line": 464,
@@ -622,7 +620,6 @@
       ],
       "components": [
         {
-          "title": "Create or Replace the Vessel",
           "slug": "create_or_replace_the_vessel",
           "heading_level": 2,
           "source_line": 497,
@@ -781,7 +778,6 @@
           "canonical_id": "tianxia.path.spirit_awakening.feature.domain_manifestation.component.revealed_spirits"
         },
         {
-          "title": "Subpath Domain Expression",
           "slug": "subpath_domain_expression",
           "heading_level": 2,
           "source_line": 715,
@@ -839,7 +835,6 @@
           "canonical_id": "tianxia.path.spirit_awakening.feature.soul_splitting.component.fragment_expression"
         },
         {
-          "title": "Ending, Severance, and Destruction",
           "slug": "ending_severance_and_destruction",
           "heading_level": 2,
           "source_line": 773,
@@ -890,7 +885,6 @@
           "canonical_id": "tianxia.path.spirit_awakening.feature.immortal_spirit.component.continue_without_the_body"
         },
         {
-          "title": "Immortal Restoration Capacity",
           "slug": "immortal_restoration_capacity",
           "heading_level": 2,
           "source_line": 830,

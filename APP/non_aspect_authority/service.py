@@ -1192,7 +1192,6 @@ class NonAspectAuthorityService:
                 "relations",
                 "owning_path_choice_ids",
                 "related_choice_ids",
-                "linked_procedure_modules",
             ):
                 for index, path_id in enumerate(canonical_path_values(container.get(relation_key))):
                     relation_sources[f"{label}.{relation_key}[{index}]"] = path_id

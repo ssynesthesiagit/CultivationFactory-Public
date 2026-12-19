@@ -1137,7 +1137,7 @@ class CoreCatalogImporter:
             rid = raw["canonical_id"]
             option_type = str(raw.get("option_type", "subpath")).lower()
             ctype = "tradition" if "tradition" in option_type else "subpath"
-            deps = [raw.get("owning_path_id")] + _string_list(raw.get("linked_procedure_modules"))
+            deps = [raw.get("owning_path_id")]
             resolved = resolve_bible(rid, "")
             yield _normalize_record(
                 record_id=rid,

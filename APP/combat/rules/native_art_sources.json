@@ -17,7 +17,7 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.body_refining",
         "source": {
-          "sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9"
+          "sha256": "fa1a18376c13101af647e78c70b2facd5ec5292121ca822c207ccb0ff4a8895c"
         }
       },
       "source": {
@@ -67,7 +67,7 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.body_refining",
         "source": {
-          "sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9"
+          "sha256": "fa1a18376c13101af647e78c70b2facd5ec5292121ca822c207ccb0ff4a8895c"
         }
       },
       "source": {
@@ -116,7 +116,7 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.qi_cultivation",
         "source": {
-          "sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574"
+          "sha256": "40ad979afe89abe8a9a5246c4aa538503c81d4001a89362789855c6b1509f25f"
         }
       },
       "source": {
@@ -166,7 +166,7 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.qi_cultivation",
         "source": {
-          "sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574"
+          "sha256": "40ad979afe89abe8a9a5246c4aa538503c81d4001a89362789855c6b1509f25f"
         }
       },
       "source": {
@@ -215,7 +215,7 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.spirit_awakening",
         "source": {
-          "sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4"
+          "sha256": "8adb687bdf1d13535c45fb84a3873dd20ea0514fafd2b5f0faddf2e69977912e"
         }
       },
       "source": {
@@ -278,7 +278,7 @@
       "native_authority": {
         "owner_path_id": "tianxia.path.spirit_awakening",
         "source": {
-          "sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4"
+          "sha256": "8adb687bdf1d13535c45fb84a3873dd20ea0514fafd2b5f0faddf2e69977912e"
         }
       },
       "source": {
@@ -357,7 +357,7 @@
   "parents": {
     "tianxia.path.body_refining": {
       "record_id": "tianxia.path.body_refining",
-      "record_hash": "8bc32f2a30b1fbc565faef12c0766da8a2a673cd9ac5516bf59e63d9a55f6ad4",
+      "record_hash": "bf7b762ea64ebeb7cd573af2d29ec0df42061f1070ccd09e29d71fc8768b1f9d",
       "content_type": "path",
       "compatibility": {
         "factory": {
@@ -380,7 +380,7 @@
     },
     "tianxia.path.qi_cultivation": {
       "record_id": "tianxia.path.qi_cultivation",
-      "record_hash": "7365fc692dbc79431b19c3cdd3f9a33a7a9684f1b2613977d858e9ea6d84ac25",
+      "record_hash": "980e696ae051dbe0fae3b3a00562d763994b8fd84486408b8fa290f0da292033",
       "content_type": "path",
       "compatibility": {
         "factory": {
@@ -403,7 +403,7 @@
     },
     "tianxia.path.spirit_awakening": {
       "record_id": "tianxia.path.spirit_awakening",
-      "record_hash": "24af6a2db0a7ce88803330503e8872ec1051d6698b1020fe3d25a54fdc002e8c",
+      "record_hash": "a944af15d187642838c0057095d0a97d4cf43745fa3320343a3221bd31636307",
       "content_type": "path",
       "compatibility": {
         "factory": {

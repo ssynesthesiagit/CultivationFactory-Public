@@ -1,0 +1,30 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "foundation.ash_born_remnant_core_v0_2B.perfected_true_ash_remnant_sovereignty": {
+   "text_sha256": "0a80b1b7596ac8d1f5413f997fbe1e46797c5aed2c6d4b38fe50af5c51176a1a",
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": "Once per long rest, spend 3 CP as a Bonus Action to manifest a 30-foot Emanation of ash, smoke, dim cinders, ghostly embers, or pale funeral light for 1 minute."
+   },
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "one_minute"
+   },
+   "target": {
+    "text": "Chosen allies within the 30-foot Emanation"
+   }
+  }
+ }
+}

@@ -707,7 +707,6 @@
           "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.golden_bell_circulation"
         },
         {
-          "title": "Perfected Golden Bell - CL17",
           "slug": "perfected_golden_bell",
           "heading_level": 4,
           "source_line": 423,
@@ -721,7 +720,6 @@
           "canonical_id": "tianxia.path.body_refining.feature.core_tempering_expression.component.blood_furnace_circulation"
         },
         {
-          "title": "Perfected Blood Furnace - CL17",
           "slug": "perfected_blood_furnace",
           "heading_level": 4,
           "source_line": 441,
@@ -909,7 +907,6 @@
           "canonical_id": "tianxia.path.body_refining.feature.immortal_body.component.transcended_mortal_needs"
         },
         {
-          "title": "Complete Defensive Tempering",
           "slug": "complete_defensive_tempering",
           "heading_level": 3,
           "source_line": 570,

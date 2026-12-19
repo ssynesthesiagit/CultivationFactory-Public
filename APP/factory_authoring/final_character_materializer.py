@@ -244,21 +244,21 @@ _PACKET_PATH_MASTER_SHA256 = "6e7c80656b8dab9e5f080c4c0757e515facb7cf91f61c041f9
 _PACKET_PATH_PROOFS: dict[str, dict[str, str]] = {
     "tianxia.path.body_refining": {
         "index_path": "non_aspect_authority/authority/body_refining.path_index.p2a.json",
-        "index_sha256": "3ccfcd5d07d5b59efb886778f1ad9cf1fb7cd3d322a3bc493544e40cbe9d9ec9",
+        "index_sha256": "fa1a18376c13101af647e78c70b2facd5ec5292121ca822c207ccb0ff4a8895c",
         "corpus_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
         "corpus_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
         "index_file": "body_refining.path_index.p2a.json",
     },
     "tianxia.path.qi_cultivation": {
         "index_path": "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
-        "index_sha256": "94b9495c677d3777686725bcbae032155c7a18a8391e463f34fc37e3af7f6574",
+        "index_sha256": "40ad979afe89abe8a9a5246c4aa538503c81d4001a89362789855c6b1509f25f",
         "corpus_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
         "corpus_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
         "index_file": "qi_cultivation.path_index.p2a.json",
     },
     "tianxia.path.spirit_awakening": {
         "index_path": "non_aspect_authority/authority/spirit_awakening.path_index.p2a.json",
-        "index_sha256": "9cf4a5769046198444bc6dba78199ebdc8e231e4eb4234e75de74d69d016eab4",
+        "index_sha256": "8adb687bdf1d13535c45fb84a3873dd20ea0514fafd2b5f0faddf2e69977912e",
         "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
         "corpus_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
         "index_file": "spirit_awakening.path_index.p2a.json",
