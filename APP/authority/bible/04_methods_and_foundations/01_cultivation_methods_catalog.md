@@ -299,7 +299,9 @@ The Cloud Herd Weather Method teaches the cultivator to guide changing pressure 
 **Granted Path(s):** Qi Cultivation (min Complete diagnosis milestone before first Qi AP; complete correction milestone before Realm entry.) · **Routing:** Transitional (milestone locked) · **AP Cost:** 1× single-Path advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Per-Path Typed
+  - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization
 - **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.
 
 A fail-closed transitional Method that redirects future advancement into Qi without erasing history.
@@ -1003,7 +1005,11 @@ The Sitting-in-Forgetfulness Clear Emptiness Method trains the awakened spirit t
 **Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Body Refining Resource Shape:** Neutral — no modifier
+  - **Qi Cultivation Resource Shape:** Neutral — no modifier
 - **Breakthrough Shape:** Per-Path Typed
+  - **Body Refining Breakthrough Shape:** Baseline — no modifier; compatible themes: safe stance and breath-body coordination
+  - **Qi Cultivation Breakthrough Shape:** Baseline — no modifier; compatible themes: safe circulation and basic qi refinement
 - **Foundation Shape:** Open — supports basic Body and Qi expressions without focusing either.
 
 A safe but slow primer for parallel Body and Qi advancement.
@@ -1012,7 +1018,11 @@ A safe but slow primer for parallel Body and Qi advancement.
 **Granted Path(s):** Body Refining (min Equal cumulative AP in Body Refining and Qi Cultivation.), Qi Cultivation (min Equal cumulative AP in Body Refining and Qi Cultivation.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB
+  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Per-Path Typed
+  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible forge-body, marrow, or pressure-bearing breakthrough checks
+  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks
 - **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.
 
 An integrated Body + Qi furnace route with unequal resource pressure.
@@ -1021,7 +1031,11 @@ An integrated Body + Qi furnace route with unequal resource pressure.
 **Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
+  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB
 - **Breakthrough Shape:** Per-Path Typed
+  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks
+  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks
 - **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.
 
 An integrated Body + Spirit covenant built on ancestry and embodied duty.
@@ -1030,7 +1044,11 @@ An integrated Body + Spirit covenant built on ancestry and embodied duty.
 **Granted Path(s):** Qi Cultivation (min Paths remain within one attainment step; both must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; both must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 3× dual-orthodox advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Qi Cultivation Resource Shape:** Neutral — no modifier
+  - **Spirit Awakening Resource Shape:** Neutral — no modifier
 - **Breakthrough Shape:** Per-Path Typed
+  - **Qi Cultivation Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks
+  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks
 - **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.
 
 An integrated Qi + Spirit scripture centered on reflection and truthful milestones.
@@ -1039,7 +1057,11 @@ An integrated Qi + Spirit scripture centered on reflection and truthful mileston
 **Granted Path(s):** Body Refining (min At least 1 AP to each Path per Realm.), Spirit Awakening (min At least 1 AP to each Path per Realm.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Body Refining Resource Shape:** Neutral — no modifier
+  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Per-Path Typed
+  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks
+  - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact
 - **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.
 
 A setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.
@@ -1057,7 +1079,13 @@ A setting-rich wandering Body + Spirit parallel route with a narrow Resonance po
 **Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement
 
 - **Resource Shape:** Per-Path Typed
+  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
+  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
+  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Per-Path Typed
+  - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks
+  - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
+  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
 - **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.
 
 A severe triple-orthodox route whose burden is greater than its breadth.

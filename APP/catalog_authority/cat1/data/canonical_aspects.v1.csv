@@ -1,86 +1,86 @@
 canonical_aspect_id,display_name,aliases,exact_published_source_section,record_commitment_sha256
-tianxia.aspect.air,Air,[],Way of Air,424638756c5ca1c2b4583a60359f30928ba154a8b7d2d53d4fd85b7d24919cae
-tianxia.aspect.alchemy,Alchemy,[],Way of Alchemy,2b1de61fc8a309f4b5deded0d8cb235f9a56d3ce49977655e2bb3b87ae6a6e0b
-tianxia.aspect.ash,Ash,[],Way of Ash,9711b9758d0c2ccc3f3e1223df1e47b37997ba21cd9c078133cf1a65968490c1
-tianxia.aspect.athletics,Athletics,[],Way of Athletics,497760bb90a07252bedfaf193a12c48c15ccca6601af9e44ae3f23e7f425f99c
-tianxia.aspect.axes,Axes,"[""Axe""]",Way of the Axe,3642f2cd2b5602298c3863663870a7bee30139e8099646526df37aefb850a2f2
-tianxia.aspect.barrage,Barrage,[],Way of the Barrage,2e951701e4517c87da60ec86d7e43e287998545db50f11a8759fda1c7ecc38a9
-tianxia.aspect.beastmastery,Beastmastery,[],Way of Beastmastery,fae20d3a9e2b1033f9b127c54b06718a141ec2d8eb64e9214ad82062538752e4
-tianxia.aspect.beauty,Beauty,[],Way of Beauty,5fc5df36a293a7a0350accad4a6832561e263b5136cc101d03876ed07e788950
-tianxia.aspect.berserker,Berserker,[],Way of the Berserker,64c01740e269a302cb0b4661b225cda1cb45609c420d061940bd009a8d8fa3ba
-tianxia.aspect.blacksmith,Blacksmith,[],Way of the Blacksmith,4d34fe7d3a6fdb7c8acdf1cc848cc41368db6cce1fc42eb39c3ad569f03e5b7b
-tianxia.aspect.blood,Blood,[],Way of Blood,2178341862d1d56017d24b7151ea11df54383faa47d9338847fd78d977c7316b
-tianxia.aspect.brute,Brute,[],Way of the Brute,e9540a03901f22e923c4b26220b6297357eaa17b658c5a2c91249fecd782943e
-tianxia.aspect.chains,Chains,[],Way of Chains,311920cb76a7256840879b73909e8ba532053d3516ae3c46e5e7499603e772f4
-tianxia.aspect.daemonic_cultivation,Daemonic Cultivation,"[""Daemon""]",Way of the Daemon *(Forbidden Apex Aspect)*,403d1bf48e937b5d9188b2cce21e364b1c997f943831899c4cb475fcab5b0d17
-tianxia.aspect.dark,Dark,"[""Darkness""]",Way of Darkness,45d255b0039ad5997972edd6c966d4502be350cc002d0492ac6e2dfe5c571cc4
-tianxia.aspect.death,Death,[],Way of Death,a5d7a149637176d9e1ff99057e4157349e49f456e8a906e67098bc88e6d893d6
-tianxia.aspect.destruction,Destruction,[],Way of Destruction,e217021dfdff219af5d6601fd8981ca03ed1fdfb13f28bb22332a8e23deac889
-tianxia.aspect.disease,Disease,[],Way of Disease,23def55c1f3adff822e0c8825400099bc64c63525aed51b7cf8d89b675004edc
-tianxia.aspect.dreams,Dreams,[],Way of Dreams,d7de0e1f11b29615149463f3c0c44b50d8eedf25c664934d89c14a36b1864f6d
-tianxia.aspect.drunken_style,Drunken Style,"[""Drunken Master""]",Way of the Drunken Master,2b1032ed3b938a0929ff2d50c37131494082b9932ebb5858b4248709c39b43ae
-tianxia.aspect.dual_wielding,Dual Wielding,"[""Twin Weapons""]",Way of Twin Weapons,42300ca3561eb575dae6b3bffb30ab937417b4ec7acd87df3f754fb4dcf9e686
-tianxia.aspect.earth,Earth,[],Way of Earth,9371738a1f652e92d526137237b81c4f74eb3021800cdc67448345a65df7a16b
-tianxia.aspect.equipment,Equipment,"[""Armaments""]",Way of Armaments,96fef32624770b78420680cb01a4f2456c27e421702c61bfdaf51dccc2d87fc1
-tianxia.aspect.fate,Fate,[],Way of Fate *(Forbidden Apex Aspect)*,3e1b299936746092132045dd481f5ab793f748dfee2646338e1f5862ca721b13
-tianxia.aspect.fire,Fire,[],Way of Fire,481b8002ec94c2f435160a458eb3b6ec4ab4234d551e8485dac4512da3520afe
-tianxia.aspect.flowers,Flowers,[],Way of Flowers,831a51a29d7f3acbb1e53884435a998f3b9f51d709ea31156df268d614092b7d
-tianxia.aspect.flowing_river,Flowing River,[],Way of the Flowing River,2c475d7d92d9eb0cadea5b4eb66d70f9c0325c053bcdd42f70e5f5d8d861f2a5
-tianxia.aspect.force,Force,[],Way of Force,3f61a4294b3209bf02bf479e5225ec8b791e14c9660750def7bbe1aef097f7ab
-tianxia.aspect.formations,Formations,[],Way of Formations,b1a2fe6ba161858dc4be2db0dc2aa40345a87582ff54a5c9af4b44eff441d066
-tianxia.aspect.glass,Glass,[],Way of Glass,de271d154ad6bc517ecc711ac89cf160ea907fdde5f4db7ba42c8aec627bd1a8
-tianxia.aspect.gravity,Gravity,[],Way of Gravity,b6188295342559685755c6e549fcb88c2ecca36c4817c2226fd473eca173f9e0
-tianxia.aspect.guardian,Guardian,[],Way of the Guardian,2814693020dfe2f4a99c3fbefc81130419dd89afcdd6a3bf14a757220c9ac7a7
-tianxia.aspect.harvesting_gathering,Harvesting Gathering,"[""Harvest"",""Harvesting-Gathering""]",Way of the Harvest,0f7f9eb0053440646e589a358216895fe50ed2251844fc7bc6b3dd6c71490eb9
-tianxia.aspect.hunger,Hunger,[],Way of Hunger *(Restricted / Forbidden Apex Aspect)*,4b5f3ae0de9cfc8373818b9148c6d09c65a6f26a89cae8db3c149e1c6d80d8ba
-tianxia.aspect.ice,Ice,[],Way of Ice,fe18a3b0982a25c6b9ee958bf6c261340191fbe755ecfe7c0145a3ceef5f60c1
-tianxia.aspect.illusion,Illusion,[],Way of Illusion,e4936d10fbd433efe3b55d7d5d670d90bb0bd9a01da50b16c43af759723d828e
-tianxia.aspect.imbuement,Imbuement,[],Way of Imbuement,b77ef2314648377a14a65db876e7981eba219e66017e691fecce72d3be7f9ba3
-tianxia.aspect.ink,Ink,[],Way of Ink,3d930632fb048ee241c0b7d5038867cec8b58627351a169605dd3e45cc92d77f
-tianxia.aspect.iron_fist,Iron Fist,[],Way of the Iron Fist,b02533eb36ae8ee3cee97c4966be189e4b271f2ca05aa7e351fcef60d0ed3f5f
-tianxia.aspect.jester,Jester,[],Way of the Jester,607e16eb665ea7ab50557daf71500abf8e1690e009ea60eb815f3056f9125a17
-tianxia.aspect.karma,Karma,[],Way of Karma *(Secret Consequence Aspect)*,ac33610ffa30299ba3bfcdf998b44520ac4f39c0fd04084bd4fb961edbcab9e2
-tianxia.aspect.life,Life,[],Way of Life,adde4f371f47adcfd5a68ff89f7426589a724ed1769416bce939fed68e57e1ad
-tianxia.aspect.lightning,Lightning,[],Way of Lightning,5bd95c7469f69a6471aea702b69f2851980cdf371df2772eddd48d3d88af0259
-tianxia.aspect.magma,Magma,[],Way of Magma,e65da302c083683c02b40302d3aa576d999e598ac587338ecdee1158138e7b29
-tianxia.aspect.metal,Metal,[],Way of Metal,c546e4b898f20440c874b8f1c27c44d5707bd53050d740cbdc2e328ffc3bb8fc
-tianxia.aspect.monkey_style,Monkey Style,"[""Monkey""]",Way of the Monkey,2cf7924fa280af2430adacd4783c19c22ccfc4aafea8d7dc0c8c9195577a03ce
-tianxia.aspect.music,Music,[],Way of Music,f0ab56e5c9152252280bf77c2eac7b30483518a7f3f95ec032ccbbe3987962af
-tianxia.aspect.poison,Poison,[],Way of Poison,09b8261ac5ef1dbbf42349bb8a3905fca9e7681519a43e22f7be68ef4fd67396
-tianxia.aspect.pressure_points,Pressure Points,[],Way of Pressure Points,4d5813fe2f08adb6bb9074c406879349209b77f350c02381875cb61c935e1dbc
-tianxia.aspect.protection,Protection,[],Way of Protection,fe1ffe3c8e5d3cbc6fc9ea31b1ab49acc1f7f64198ba545374fbe96800b03f6f
-tianxia.aspect.puppetry,Puppetry,[],Way of Puppetry,0ccd555722314a4d92b7b432260cbcd2bdd860a271ae7d79217a52911caf7fd4
-tianxia.aspect.qiweaving,Qiweaving,[],Way of Qiweaving,f22a87a5626ab40d3ad570da3a78485918831860dab386e4065fb6e827bd9024
-tianxia.aspect.radiance,Radiance,[],Way of Radiance,8da53699ffbe018e903915437680ea55d19bcc706b58c5a71b21c1b55a283f71
-tianxia.aspect.retribution,Retribution,[],Way of Retribution,b4f4248cbc38d2a6b75e06eaa3dd9228a777ebeffc3344a5e0aec7fc44809366
-tianxia.aspect.sabers,Sabers,"[""Saber""]",Way of the Saber,721902b2aca87916718d6a1ff41483e871041a159d3ae69ee869cec434ebb059
-tianxia.aspect.sand,Sand,[],Way of Sand,f9b4bbbb8b012fed4a61ccbcc6fee6399ef1c151153f6dd100cc0e6eeeec877a
-tianxia.aspect.scoundrel,Scoundrel,[],Way of the Scoundrel,bd085174f90ac846329a67801be1c3e663a44223d60850c583b2681062c807e9
-tianxia.aspect.sect_stewardship,Sect Stewardship,[],Way of Sect Stewardship,c7d6e6df65fc1dcda1416e05a7d764a77091720fc2aec73a7550043e45f94b76
-tianxia.aspect.shadow,Shadow,[],Way of Shadow,3949fcb654db3cde5a982eb3e302e233b423286776f81ecd8b37e8cdb1cc8ab2
-tianxia.aspect.shield,Shield,[],Way of the Shield,ad3464ac78aa39ea19b639b84763c934453984678ea77128d8afbd0746b866b0
-tianxia.aspect.smoke,Smoke,[],Way of Smoke,d3e2c55a3e01886def01485dddce88b2a5cf9f6dfca974f307e443a2a743413a
-tianxia.aspect.sniper,Sniper,[],Way of the Sniper,874a3016a481b8f2b0a4dd7c2b87985b7991f8361c9573ee72829c946abd221a
-tianxia.aspect.sound,Sound,[],Way of Sound,296d9ac53224de120d5e4da1d13274dcd1aef0f9db61f9091539ad8ad191e53a
-tianxia.aspect.source,Source,[],Way of the Source,e8729cd85084452d083431102080cbe47f34d6c858e2aac0ff13db5070654e11
-tianxia.aspect.space,Space,[],Way of Space,937ea9ca0cc17645bbd7867afccfa2f9eac99c7a7f525560cd21e01f9104d26b
-tianxia.aspect.spear,Spear,[],Way of the Spear,e04265b59d63c1c4094f8c8a4f17cdebf02f7200a240cfe7340ff06efcbf1117
-tianxia.aspect.spirit_companions,Spirit Companions,[],Way of Spirit Companions,ff5ee84b1217b5640e6666b998dcc2e810befb306942bfa587486284b1b9ee31
-tianxia.aspect.stars,Stars,[],Way of the Stars,71d85635900c021ef50b1ac0c6e261b99330098fe6f5e9270607783ebdf7540e
-tianxia.aspect.sword,Sword,[],Way of the Sword,b79056881ad390a6c6ac0151cd5b3b86e238eb95d4dac583f03f69ce5b662528
-tianxia.aspect.talismans,Talismans,[],Way of Talismans,8195eeb04ce6cd35f7d513308c15783e25c5e3bb27b7f85a8ab34f53cb14303b
-tianxia.aspect.the_hidden_eye,The Hidden Eye,"[""Hidden Eye"",""Scout""]",Way of the Hidden Eye *(Scout)*,989b750a02ebac5b1ddeaa54bc0cdfc73d52c34cb506f84de7dc104792ae4a3a
-tianxia.aspect.the_piercing_needle,The Piercing Needle,"[""Fencing"",""Piercing Needle""]",Way of the Piercing Needle *(Fencing)*,d2231a6671962e654d6c5ed112b23e4d1c697a57cca849a07d054bc22467f581
-tianxia.aspect.thread,Thread,[],Way of Thread,0ab487c00f27bc9e1f70fe0f2946897f7e6f169c826e851045c201e63fede456
-tianxia.aspect.trap,Trap,"[""Traps""]",Way of Traps,023e0df0c737323d1e2a8e9d56fa986ece3186560e186e73b76f43bbb278d319
-tianxia.aspect.unmaking,Unmaking,[],Way of Unmaking,6f7c83b977e9729fe3921195c28132976d8ecfed0dd813a8882de7374b6b7374
-tianxia.aspect.verdant_growth,Verdant Growth,[],Way of Verdant Growth,ef2c6486ac67ad235bac7a5a8a8bb454268bd444062b8bdc79c14838afbd011b
-tianxia.aspect.void,Void,[],Way of the Void,53cde378fa1e892166f34b99f926bae53ee2eeaa3e0e7d378cd2efe15fd07096
-tianxia.aspect.warleader,Warleader,[],Way of the Warleader,684fe8ade5044bf0e0a5848278a41bde61c44867c58725da9e49f9a595fdb4b6
-tianxia.aspect.water,Water,[],Way of Water,2bb0602711317231177e33f8bbe2e0e4766633ce289246a5e401040f6cd7941a
-tianxia.aspect.wax,Wax,[],Way of Wax,4baff94c9f30e1bc8dba13550f2bc826b6a968e9fdd3da35de7c202b3c1d716a
-tianxia.aspect.weapons,Weapons,[],Way of Weapons,3f30358b218da85553c87045796d929cb86d26adf99ada83ed78bf517ee8a7ab
-tianxia.aspect.weather,Weather,[],Way of Weather,3ee045fa2871a303819d41dec600f53ccafda1d2f05ba812576075cbe4496b7b
-tianxia.aspect.wrestling,Wrestling,[],Way of Wrestling,c3e76fb312dd3ecbcd90448f30b4e0b679386ff8aa9781248c4bc19b2ab875d1
-tianxia.aspect.yang,Yang,[],Way of Yang,e879a5b28c8cf6f4e76a3940d8bb75bce80ad4394b714689f3b6a89f95e19e77
-tianxia.aspect.yin,Yin,[],Way of Yin,e8b10efb0a4a0a32f813a274eaa0f6c20d68d1d60d27c56787b035c8a3294c20
+tianxia.aspect.air,Air,[],Way of Air,1b648e9a298a05fedab07435c62207f4caa48328abc2ac6cf232ef1748407004
+tianxia.aspect.alchemy,Alchemy,[],Way of Alchemy,d4d970b7e736f76f71a8489fefe6528c36f819a98dcd4e226c7d340349706988
+tianxia.aspect.ash,Ash,[],Way of Ash,3f93bf31fcdc36926e29bfff8106819f7452ad85c63341fecec878d628101a6c
+tianxia.aspect.athletics,Athletics,[],Way of Athletics,a807aa2526a0a12242551ec9a892eeeee69d6e6b5d8ae99958d681446fad4530
+tianxia.aspect.axes,Axes,"[""Axe""]",Way of the Axe,71178275a3f866efdcfa18e2840497f57dae5eaf24df962b44ed45fa98d295f0
+tianxia.aspect.barrage,Barrage,[],Way of the Barrage,3e9ab32a65b66f2835ad2f86c6bc83dc084261b39b6e88d8ceb8559524441902
+tianxia.aspect.beastmastery,Beastmastery,[],Way of Beastmastery,36ef6d687c6dce95cff0fd16b11718b15bafcb7c57f4ab45494e8de29ba55872
+tianxia.aspect.beauty,Beauty,[],Way of Beauty,e128684a68f751dc23b3efc840e95691d00b60f995ee3cd095a2424b60a8acc6
+tianxia.aspect.berserker,Berserker,[],Way of the Berserker,deabcb3ee8b88da11822a27e1b38f23ce8f25eeef42c2dcfbe6003addac24ff2
+tianxia.aspect.blacksmith,Blacksmith,[],Way of the Blacksmith,cdca44553e25826a51a6bfe1b608ef294d3e7851c95fd92bca4299e7c5828501
+tianxia.aspect.blood,Blood,[],Way of Blood,3e1c52765df293eb007da7c59210c29447ad4daa5da3419299f3f06a5e708a19
+tianxia.aspect.brute,Brute,[],Way of the Brute,ad728100a7cae73148594294424f881e04fd0649cf8b7d94e7a69daeafa48fe8
+tianxia.aspect.chains,Chains,[],Way of Chains,b9972a2be060cfca0d669404851b67cb8a2ed907d5394d26f131fe75b0bf4c2c
+tianxia.aspect.daemonic_cultivation,Daemonic Cultivation,"[""Daemon""]",Way of the Daemon *(Forbidden Apex Aspect)*,20976fad72da1a3e381cdd76e02076df574b2bf75d1300972261512d8a0e5486
+tianxia.aspect.dark,Dark,"[""Darkness""]",Way of Darkness,a51bd749ee1d46fb62522f9668ad65474d11a30b75e2e34e96bdbfd6f39b4341
+tianxia.aspect.death,Death,[],Way of Death,5018e766f51b445d4bd91f47a509e4ba746360c87467bb98e05c0a8bc4f4159f
+tianxia.aspect.destruction,Destruction,[],Way of Destruction,941dda44905d28e1a3cb107be3bb4b011dec00f0de88a07675bb56f2009b7d48
+tianxia.aspect.disease,Disease,[],Way of Disease,749019fb4af5b3a58527d80b8e308af593eb733148c407d84f6552c54f131589
+tianxia.aspect.dreams,Dreams,[],Way of Dreams,a66751cde1b9934069aba529e0aed14b35ef6f49b898c6b653cd54f88b7854ab
+tianxia.aspect.drunken_style,Drunken Style,"[""Drunken Master""]",Way of the Drunken Master,239bca1537d1941c518516f3b471df675a8a708db5a3685f19b17850b6184a6a
+tianxia.aspect.dual_wielding,Dual Wielding,"[""Twin Weapons""]",Way of Twin Weapons,706472da8aa597b1e9fa9c1d3fcfddcf737149762491827398c15ba8a4a51282
+tianxia.aspect.earth,Earth,[],Way of Earth,d57a1a9337331cac561750ea71ec59d763e1a8c45bc2b4f87c5d607d9eab4c6a
+tianxia.aspect.equipment,Equipment,"[""Armaments""]",Way of Armaments,93a1809f17aec34fee978c7f45fd35e614ef546c2b820c6c741b40543afb8c6d
+tianxia.aspect.fate,Fate,[],Way of Fate *(Forbidden Apex Aspect)*,354f0a72ce5a1dc070ca9a48680f8e6b832873c8c02be69ddbc109122c9917cd
+tianxia.aspect.fire,Fire,[],Way of Fire,b8374f3fc50c6811ec3055e7af4511c62ab402610a89c12e24cc798ef530b245
+tianxia.aspect.flowers,Flowers,[],Way of Flowers,97e71a134e73dc27c1f2660b8b88ee6a11cbc15f2e57fdb14c6a2146629910ae
+tianxia.aspect.flowing_river,Flowing River,[],Way of the Flowing River,5d176cff2d358600f906d8f8dfaf787c743ea1e9c0442d90ed4b58a6b619ccf1
+tianxia.aspect.force,Force,[],Way of Force,cef93b65f04749216db1de3240cbb6363c69f6328be8d27358ea71e021d448dd
+tianxia.aspect.formations,Formations,[],Way of Formations,91f67bc3f1cb3660a063b34c62362ca31d189f97d90364f4faea26dce5199a93
+tianxia.aspect.glass,Glass,[],Way of Glass,b55bd634ddfc5062113108c17e7a1e31bbea6c5b03b18115caf51e24d73f3a3b
+tianxia.aspect.gravity,Gravity,[],Way of Gravity,11a01d07263a905c3c4e28442cfe17447eee7cc9bf91d4019f4e0141f6bdb7b0
+tianxia.aspect.guardian,Guardian,[],Way of the Guardian,e1513ec0f3f71f7b1a4b820c94f953ce433aacea7a0f0fbe74ecc4bd37d49c4e
+tianxia.aspect.harvesting_gathering,Harvesting Gathering,"[""Harvest"",""Harvesting-Gathering""]",Way of the Harvest,d922ec77e6c22023087aaf4664445e98c68319884d29195c1af80c8a8550c9ed
+tianxia.aspect.hunger,Hunger,[],Way of Hunger *(Restricted / Forbidden Apex Aspect)*,f5a17228426565c46f728122662751ca7f86026b9d6999f97b5bdbead4df9903
+tianxia.aspect.ice,Ice,[],Way of Ice,2f7a1bcd3bf920fd86799745f795f3d194fc29145e4d2e2c51aa93e5c33f676c
+tianxia.aspect.illusion,Illusion,[],Way of Illusion,48a1c9376eea981174cf8b0d02b14cfa4d264d9f1a0f4064097cc9572b1a1389
+tianxia.aspect.imbuement,Imbuement,[],Way of Imbuement,ae4de18c2ed30166e3b46ddce2e8eb64e08719350be55988b80e462eb8437654
+tianxia.aspect.ink,Ink,[],Way of Ink,5b4e3671b1a3159a11cb2853008b676138e42ed69b91680b9919de8a6907a2c1
+tianxia.aspect.iron_fist,Iron Fist,[],Way of the Iron Fist,7d466c54753477255b95f34e0fbca63c53af1df72cc8164f169abfaf8de03981
+tianxia.aspect.jester,Jester,[],Way of the Jester,17461f375971f6bb0261367cf14873734c64bd4459329a2e18cd8f69692f8d82
+tianxia.aspect.karma,Karma,[],Way of Karma *(Secret Consequence Aspect)*,71b6ff89f131620b4b2657802d08ae740c6ea167c80f0afd18d0264b02be116c
+tianxia.aspect.life,Life,[],Way of Life,7eb220638b1b5f1f7873e60ec4e72f245bfe5d0c1a30cfb621d3d3c297b174c5
+tianxia.aspect.lightning,Lightning,[],Way of Lightning,5c8c485143bd16965dd7797bfc67cdd05ce78af92200a8a71760798a2f0ba6ad
+tianxia.aspect.magma,Magma,[],Way of Magma,cc6fe9c746c0b825b2dcda544dc4ea00c0422700339b6eb6992d1a259538e946
+tianxia.aspect.metal,Metal,[],Way of Metal,11c0e2899a2125a2cbf3d32e2d259bd856dee914e1f53bbcf8dfca62f87486f3
+tianxia.aspect.monkey_style,Monkey Style,"[""Monkey""]",Way of the Monkey,027b3ed975bad779c66e1c1935c855682486094a96b7cd0beca711ad4da8ab65
+tianxia.aspect.music,Music,[],Way of Music,92ae77c84897b88aa0723630f4f462300423250db7bb899f7d3c7f8121d501dc
+tianxia.aspect.poison,Poison,[],Way of Poison,8e408ee6bb6e269e7c8ce8c097b3e76f3f105f053fe7e16d734f874a916b2755
+tianxia.aspect.pressure_points,Pressure Points,[],Way of Pressure Points,be371eb1ca1828d7da2c6a55e29555c8535515456d36e02a7e5f0843b84b2579
+tianxia.aspect.protection,Protection,[],Way of Protection,1e835f45cfb9e38a06374c8a1ce684c107b67f6749c2a016db27b90dd63d52eb
+tianxia.aspect.puppetry,Puppetry,[],Way of Puppetry,dd245b72cd8f61962f9a4653505907c9c409d8564e27d22cf8fdc4ed3cd5a257
+tianxia.aspect.qiweaving,Qiweaving,[],Way of Qiweaving,88bb1ec0ec884117e16c54bbbb77d6168efb35172a7d72922747738268ccf30f
+tianxia.aspect.radiance,Radiance,[],Way of Radiance,16df3b5eed3624d6adcc8525d4dc7e38c6f4d9158550341f3264d41f177a8060
+tianxia.aspect.retribution,Retribution,[],Way of Retribution,65f75496591b18028039d191755ad5da37b82b0ef6afb6b4d156efc784999030
+tianxia.aspect.sabers,Sabers,"[""Saber""]",Way of the Saber,5cd79bc49170cad40da0dbb378c7702598344c6ad8bb242156190d9fb285c4ad
+tianxia.aspect.sand,Sand,[],Way of Sand,fcd0c005339074c7aad8b564052761c194376c4f8dc23e79b85205a3c6a069e6
+tianxia.aspect.scoundrel,Scoundrel,[],Way of the Scoundrel,1387966cac33e0e21e4abedc0275c3b78b75ef56a4a2b0a060db62c014772cde
+tianxia.aspect.sect_stewardship,Sect Stewardship,[],Way of Sect Stewardship,80231b179e0a5fe801e80b05f7928bd9eed5cad07a516aaa08408b9ea877f7be
+tianxia.aspect.shadow,Shadow,[],Way of Shadow,1e47e6b7ca7568da47dd5b9def1be6e42623cbb657cde555f564c86af85175ce
+tianxia.aspect.shield,Shield,[],Way of the Shield,743eed81859bb957cb4b0099ab9dbf10d84436049db15bb0a92b093c97f38297
+tianxia.aspect.smoke,Smoke,[],Way of Smoke,d5b8f545b46996d2e73341ccf4df8e6372ef5df3f75b7769c19700c1874a7ebc
+tianxia.aspect.sniper,Sniper,[],Way of the Sniper,78474fd61a8573a06344dce329d5fa5c7a9ca9fea2fd0668a5fe472c75ac7904
+tianxia.aspect.sound,Sound,[],Way of Sound,60f197c6e1a740d3066147dc2a91ec4134aeccd2b209e8ee9b8ed0fe0fe1de07
+tianxia.aspect.source,Source,[],Way of the Source,b76ed11527e60ad521bdef904266028db3aa144464156b07026d2957447408bb
+tianxia.aspect.space,Space,[],Way of Space,e5881e7fd7f395564839ba68fa8a49a46e2f196cee696f518a9a307f333dc99b
+tianxia.aspect.spear,Spear,[],Way of the Spear,36eb566d460e3a1ddc1727ec8b79af6ec0be0b9d27fcd3bae3b5e0b864a268e5
+tianxia.aspect.spirit_companions,Spirit Companions,[],Way of Spirit Companions,b7589e25edc076e2538c524f707565f06ac993db027b88228a6927893e9d1c5b
+tianxia.aspect.stars,Stars,[],Way of the Stars,cdd591f1f265ee1f370ec577e16962d2e6d634c0894d3991c123ef277f3faf5d
+tianxia.aspect.sword,Sword,[],Way of the Sword,319c8c8dd9c2c46e9aad02a759aee3b37acd477e642a69f33be9f35648d9f63d
+tianxia.aspect.talismans,Talismans,[],Way of Talismans,bd9799c2b5a951bc07adfbbadb05d3c6ac4968faedcef07dcb1fcc7a8541d5d5
+tianxia.aspect.the_hidden_eye,The Hidden Eye,"[""Hidden Eye"",""Scout""]",Way of the Hidden Eye *(Scout)*,6d9f18184fc54205d7f9a434870723751cae577b5c92234f24ff26e3f596d604
+tianxia.aspect.the_piercing_needle,The Piercing Needle,"[""Fencing"",""Piercing Needle""]",Way of the Piercing Needle *(Fencing)*,aee52f83194fd28424d00c9bdd320b96bbb0b4731a586b40bcfd1848d1843e96
+tianxia.aspect.thread,Thread,[],Way of Thread,a9a57a6d770fec8b0cdb9a2237e15834515e4bb4809849c076f9033d0c84a77d
+tianxia.aspect.trap,Trap,"[""Traps""]",Way of Traps,38746d6b6c2ef6e14281b0a44297ed11641c81630947eec418e9b7daac4248a4
+tianxia.aspect.unmaking,Unmaking,[],Way of Unmaking,692dc13443e39cf5c4433c384d64b5266343c55996708c1d644a4132e22532a4
+tianxia.aspect.verdant_growth,Verdant Growth,[],Way of Verdant Growth,e591f53c05fc9b74c5c0bd58fa254ba44f6b0530ef421e6a16b233f6ee738ab2
+tianxia.aspect.void,Void,[],Way of the Void,c5244d5ab5a21f4bedf227ec5da6696df7f426c0ce9e916a1cde005b3fb99836
+tianxia.aspect.warleader,Warleader,[],Way of the Warleader,56b644a42c5964b1b012558794bbeb453b25bf156cf932addc88a18ba742dd7c
+tianxia.aspect.water,Water,[],Way of Water,3123afc6626a2f543b368cb9f534946cea99319f80c6b3bf03109646ca09645f
+tianxia.aspect.wax,Wax,[],Way of Wax,0566792cb412fe25aee01142625722206489db1024924a044c182bcddf2dae11
+tianxia.aspect.weapons,Weapons,[],Way of Weapons,c9b88780a2459747910efa9fa431e1cf49c02893d18df1d2524d254523c124e0
+tianxia.aspect.weather,Weather,[],Way of Weather,ac85434676e12c08fbf331632d2a684a1ae9af1c5bc25401607bae0987484d52
+tianxia.aspect.wrestling,Wrestling,[],Way of Wrestling,8b18b4e788955d67976bf140f8a6d6c02f24420c40dc44585560ca0feaf3c34d
+tianxia.aspect.yang,Yang,[],Way of Yang,76e84391b27dba67ee86fc7471895054ab2f7467ca441a99334bd316a97126c9
+tianxia.aspect.yin,Yin,[],Way of Yin,490c0c57e28be18ccf7cceef1e42bb0aeab683b358c8a2bf53bbd165148eca3b
