@@ -358,35 +358,19 @@ class NonAspectAuthorityService:
             })
         return {"schema": "Tianxia.NonAspectPathCatalog.v1", "records": records, "count": 3}
 
-    def method_owner_route_options(self, method: dict[str, Any]) -> list[dict[str, str]]:
-        """Project source-backed routes into stable owner-facing provenance types."""
-        acquisition = method.get("acquisition") or {}
-        routes = [str(value or "").strip() for value in acquisition.get("routes") or [] if str(value or "").strip()]
-        if not routes:
-            return []
-        combined = " ".join([str(acquisition.get("access_tier") or ""), *routes]).casefold()
-        definitions = (
-            ("PERSONAL_TEACHER", "Personal teacher", ("teacher", "physician", "mentor", "supervised")),
-            ("INHERITANCE", "Inheritance", ("inheritance", "lineage", "ancestor", "clan")),
-            ("OATH_TRIAL_OR_SERVICE", "Oath, trial, or service", ("oath", "covenant", "trial", "service", "reward")),
-        )
-        options: list[dict[str, str]] = []
-        for route_type, label, keywords in definitions:
-            matching = [route for route in routes if any(keyword in route.casefold() for keyword in keywords)]
-            if not matching and any(keyword in combined for keyword in keywords):
-                matching = list(routes)
-            if matching:
-                options.append({
-                    "choice_id": "route-" + route_type.casefold().replace("_", "-"),
-                    "label": label, "description": matching[0], "typed_route": route_type,
-                    "source_route_sha256": sha256_json(matching), "requires_explanation": False,
-                })
-        options.append({
-            "choice_id": "route-custom", "label": "Custom", "description": routes[0],
-            "typed_route": "CUSTOM_DOCUMENTED_ROUTE", "source_route_sha256": sha256_json(routes),
-            "requires_explanation": True,
-        })
-        return options
+    def method_owner_route_options(self) -> list[dict[str, Any]]:
+        """The four owner-facing learning-route choices; every Method offers the same four."""
+        no_source_routes = sha256_json([])
+        return [
+            {"choice_id": "route-personal-teacher", "label": "Personal teacher", "typed_route": "PERSONAL_TEACHER",
+             "source_route_sha256": no_source_routes, "requires_explanation": False},
+            {"choice_id": "route-inheritance", "label": "Inheritance", "typed_route": "INHERITANCE",
+             "source_route_sha256": no_source_routes, "requires_explanation": False},
+            {"choice_id": "route-oath-trial-or-service", "label": "Oath, trial, or service", "typed_route": "OATH_TRIAL_OR_SERVICE",
+             "source_route_sha256": no_source_routes, "requires_explanation": False},
+            {"choice_id": "route-custom", "label": "Custom", "typed_route": "CUSTOM_DOCUMENTED_ROUTE",
+             "source_route_sha256": no_source_routes, "requires_explanation": True},
+        ]
 
     def resolve_initial_method_access(
         self, method_id: str, *, route_choice: str | None, owner_annotation: str | None
@@ -407,7 +391,7 @@ class NonAspectAuthorityService:
             route_type = "PUBLISHED_OPEN_INITIAL_AUTHORITY"
             route_label = "Open sect training"
         else:
-            options = self.method_owner_route_options(method)
+            options = self.method_owner_route_options()
             selected = next((row for row in options if row["choice_id"] == route_choice), None)
             if selected is None:
                 message = (
@@ -879,7 +863,7 @@ class NonAspectAuthorityService:
             acquisition = deepcopy(method.get("acquisition") or {})
             method_id = method["method_id"]
             exact_access_present = self.has_exact_access_record(access, "method_access", method_id=method_id)
-            route_options = self.method_owner_route_options(method)
+            route_options = self.method_owner_route_options()
             direct_access = bool(initial_legal)
             route_configurable = bool(route_options)
             access_authorized = bool(direct_access or exact_access_present)
@@ -889,7 +873,6 @@ class NonAspectAuthorityService:
                 "method_id": method_id,
                 "display_name": method["name"],
                 "access_tier": acquisition.get("access_tier") or "UNRESOLVED",
-                "access_routes": list(acquisition.get("routes") or []),
                  "owner_route_options": route_options,
                 "access_text": acquisition.get("becoming_primary") or "",
                 "currently_acquired": bool(currently_acquired),
@@ -2102,7 +2085,7 @@ class NonAspectAuthorityService:
             method = self.methods[method_id]
             acquisition = method.get("acquisition") or {}
             open_route = self.method_initial_creation_satisfied(method) and targets["route_type"] == "PUBLISHED_OPEN_INITIAL_AUTHORITY"
-            owner_options = self.method_owner_route_options(method)
+            owner_options = self.method_owner_route_options()
             matched_option = next((row for row in owner_options if row.get("typed_route") == targets["route_type"]), None)
             expected_source_reference = {
                 "registry_schema": self.method_registry.get("schema"),
