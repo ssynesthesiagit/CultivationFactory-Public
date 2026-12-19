@@ -2302,8 +2302,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Fingers",
-   "construction": "Void crystal set in spirit silver",
-   "family": "Spatial Storage",
    "grade": "Spiritual",
    "item_type": "Ring",
    "name": "Cultivator's Storage Ring",
@@ -2325,8 +2323,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Living gourd lined with frost jade",
-   "family": "Preservation Vessel",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Hundred-Herb Preservation Gourd",
@@ -2348,8 +2344,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Cloud silk sewn around a void-crystal clasp",
-   "family": "Spatial Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Folded-Sleeve Satchel",
@@ -2371,8 +2365,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Lacquered clay and spirit-beast bone",
-   "family": "Beast Care",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Beast-Feed Preservation Jar",
@@ -2394,8 +2386,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "White jade, silk dividers, and sealing wax",
-   "family": "Talisman Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Talisman-Flat Jade Case",
@@ -2417,8 +2407,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Scholar jade and folded paperwood",
-   "family": "Document Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Scholar's Thousand-Page Box",
@@ -2440,8 +2428,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit bamboo rods and source-jade beads",
-   "family": "Trade and Appraisal",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Stone Counting Abacus",
@@ -2463,8 +2449,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Moon silver and frost jade",
-   "family": "Medicine Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Cold-Moon Medicine Chest",
@@ -2486,8 +2470,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Ironwood, spirit bronze, and cleaning sigils",
-   "family": "Crafting Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Dustless Workshop Chest",
@@ -2509,8 +2491,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Cloud silk and merchant-house jade",
-   "family": "Trade Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Merchant's Weightless Ledger Pouch",
@@ -2532,8 +2512,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Feet",
-   "construction": "Cloud jade and wind-thread lacing",
-   "family": "Movement",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Cloudstep Jade Anklets",
@@ -2555,8 +2533,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Feet",
-   "construction": "Spirit reeds, river jade, and water silk",
-   "family": "Movement",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "River-Crossing Reed Sandals",
@@ -2578,8 +2554,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Hands",
-   "construction": "Gecko-beast hide and earth-thread stitching",
-   "family": "Climbing",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Cliff-Clinging Gecko Gloves",
@@ -2601,8 +2575,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Storm bamboo and crane feathers",
-   "family": "Travel and Weather",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Wind-Reading Travel Fan",
@@ -2624,8 +2596,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Magnetized spirit iron and home-soil jade",
-   "family": "Navigation",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Homeward Compass Disc",
@@ -2647,8 +2617,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Two matched jade tiles",
-   "family": "Navigation Pair",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Thousand-Li Trail Marker",
@@ -2670,8 +2638,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "Shoulders",
-   "construction": "Waterproof cloud wool and mist jade",
-   "family": "Travel Shelter",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Mist-Sheltering Travel Cloak",
@@ -2693,8 +2659,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit bamboo and gravity jade",
-   "family": "Transport",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Floating Burden Pole",
@@ -2716,8 +2680,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Two matched whisper jades",
-   "family": "Communication Pair",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Paired Whispering Jade",
@@ -2739,8 +2701,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Colored spirit glass and bronze",
-   "family": "Long-Range Signaling",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Sect-Signal Lantern",
@@ -2762,8 +2722,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Court bronze and clear-heart jade",
-   "family": "Testimony and Inquiry",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Truth-Resonance Court Bell",
@@ -2785,8 +2743,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Dream jade and memory ink",
-   "family": "Memory Recording",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Memory-Impression Jade Slip",
@@ -2808,8 +2764,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Clear jade and moon silver",
-   "family": "Inspection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Hidden-Writing Revealing Lens",
@@ -2831,8 +2785,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Funeral bronze and ghost iron",
-   "family": "Spirit Detection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Grave-Quiet Listening Bell",
@@ -2854,8 +2806,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Source jade and magnetized silver",
-   "family": "Geomantic Survey",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Source-Vein Appraisal Needle",
@@ -2877,8 +2827,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Dream silk and moon cotton",
-   "family": "Dream and Rest",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Dream-Recording Pillow",
@@ -2900,8 +2848,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Clear-heart bronze and sun jade",
-   "family": "Mental Defense",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Clear-Mind Bronze Bell",
@@ -2923,8 +2869,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit grass, cloud cotton, and grounding thread",
-   "family": "Meditation",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Still-Breath Cultivation Mat",
@@ -2946,8 +2890,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Sun copper and medicine jade",
-   "family": "Travel Recovery",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Meridian-Warming Hand Furnace",
@@ -2969,8 +2911,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit bronze and incense jade",
-   "family": "Cultivation Support",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Gathering Incense Burner",
@@ -2992,8 +2932,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Twelve medicine-jade beads",
-   "family": "Recovery",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Twelve-Breath Recovery Beads",
@@ -3015,8 +2953,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Black mirror glass and clear-heart silver",
-   "family": "Mental Warning",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Heart-Demon Warning Mirror",
@@ -3038,8 +2974,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "White jade and spirit-grain glaze",
-   "family": "Survival",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Fasting Jade Cup",
@@ -3061,8 +2995,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Moon jade and silver leaf",
-   "family": "Ingredient Collection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Moon-Dew Collection Bowl",
@@ -3084,8 +3016,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Sun copper and three fire-jade feet",
-   "family": "Crafting Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Alchemist's Steady-Flame Tripod",
@@ -3107,8 +3037,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit iron and resonant bronze",
-   "family": "Crafting Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Blacksmith's Temper-Reading Hammer",
@@ -3130,8 +3058,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit thread marked with geometric jade beads",
-   "family": "Survey Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Formation-Line Measuring Cord",
@@ -3153,8 +3079,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Black scholar jade and spirit-water channels",
-   "family": "Crafting Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Talisman Inkstone of Even Flow",
@@ -3176,8 +3100,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit steel and living wood handles",
-   "family": "Harvesting Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Harvester's Clean-Cut Shears",
@@ -3199,8 +3121,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit-beast bone, silver wire, and sealing jade",
-   "family": "Ingredient Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Beast-Core Stabilizing Cage",
@@ -3222,8 +3142,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Cloudwood and a spirit-silver eye",
-   "family": "Crafting Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Thread Weaver's Shuttle",
@@ -3245,8 +3163,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Source jade set into dark wood",
-   "family": "Appraisal Tool",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Source-Stone Sorting Tray",
@@ -3268,8 +3184,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "River pearl and cleansing jade",
-   "family": "Purification",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Clear-Water Purification Pearl",
@@ -3291,8 +3205,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "Face / Brow",
-   "construction": "Cloud silk, charcoal jade, and spirit filters",
-   "family": "Hazard Protection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Smoke-Breath Rescue Mask",
@@ -3314,8 +3226,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "White jade, folded talisman paper, and cloudwood",
-   "family": "Emergency Movement",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "One-Step Escape Talisman Box",
@@ -3337,8 +3247,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Porcelain, hospitality jade, and spirit-silver trim",
-   "family": "Hospitality and Negotiation",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Guest-Right Tea Service",
@@ -3360,8 +3268,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Red spirit thread and a blank jade bead",
-   "family": "Oath Recording",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Oath-Witness Red Cord",
@@ -3383,8 +3289,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Funeral jade and incense bronze",
-   "family": "Spirit Diplomacy",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Calming Offering Bowl",
@@ -3406,8 +3310,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Hollow jade and resonant bronze",
-   "family": "Exploration",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Hidden-Door Knocking Seal",
@@ -3429,8 +3331,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Four jade crickets in a bamboo box",
-   "family": "Camp Security",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Night-Watch Alarm Crickets",
@@ -3452,8 +3352,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Sun copper, warm jade, and spirit glass",
-   "family": "Light and Shelter",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Lantern of Emberless Heat",
@@ -3475,8 +3373,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Blue roof tile, river jade, and cloud ink",
-   "family": "Weather Utility",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Rain-Calling Travel Tile",
@@ -3498,8 +3394,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Eight spirit-bamboo stakes with hush-thread",
-   "family": "Camp Security",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Quiet-Camp Boundary Stakes",
@@ -3521,8 +3415,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Lacquered horn box and spirit-beast musk crystals",
-   "family": "Tracking",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Beast-Scent Trail Powder Box",
@@ -3544,8 +3436,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit bronze and hearth jade",
-   "family": "Hospitality and Recovery",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Shared-Meal Warming Pot",
@@ -3567,8 +3457,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Black bamboo and wind-horse hair",
-   "family": "Concealment and Travel",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Footprint-Erasing Brush",
@@ -3590,8 +3478,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Moon bamboo and pale spirit silk",
-   "family": "Communication",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Moth Message Cage",
@@ -3613,8 +3499,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Spirit reed and moon-silver keys",
-   "family": "Voice and Performance",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Borrowed-Voice Reed Flute",
@@ -3636,8 +3520,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Twelve spirit-iron nails marked with geometric grooves",
-   "family": "Formation Support",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Minor Formation Anchor Nails",
@@ -3659,8 +3541,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Sun jade and engraved bronze",
-   "family": "Timekeeping",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Sun-Dial of Honest Hours",
@@ -3682,8 +3562,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Blue cord, shell beads, and river jade",
-   "family": "Maritime Protection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Salt-Warding Sailor's Knot",
@@ -3705,8 +3583,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Purified silver and medicine jade",
-   "family": "Poison Detection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Poison-Tasting Silver Cicada",
@@ -3728,8 +3604,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Moon silk and silver ink",
-   "family": "Mapping",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Moonlit Map Cloth",
@@ -3751,8 +3625,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Sect jade and identity-thread inscription",
-   "family": "Identity and Authority",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Sect-Rank Recognition Token",
@@ -3774,8 +3646,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit wood, moon silver, and soft beast bristles",
-   "family": "Companion Care",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Companion Grooming Comb",
@@ -3797,8 +3667,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Plain clay glazed with clear spirit lacquer",
-   "family": "Hospitality and Survival",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Empty-Bowl Beggar's Cup",
@@ -3820,8 +3688,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Frost jade stamp and blue sealing wax",
-   "family": "Preservation",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Frost-Locking Food Seal",
@@ -3843,8 +3709,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "A reusable jade incense stick and sandalwood core",
-   "family": "Social Utility",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Incense of Calm Negotiation",
@@ -3866,8 +3730,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Waist",
-   "construction": "Dark jade links and folded-space silk",
-   "family": "Concealed Storage",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Hidden-Pocket Jade Belt",
@@ -3889,8 +3751,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Waxed cloud silk and sealing thread",
-   "family": "Document Protection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Rainproof Scripture Wrap",
@@ -3912,8 +3772,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Purified copper and cleansing jade",
-   "family": "Medicine and Purification",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Wound-Cleansing Copper Basin",
@@ -3935,8 +3793,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Funeral bronze and pale spirit glass",
-   "family": "Funerary Protection",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Lantern of Safe Burial",
@@ -3958,8 +3814,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Resonant cavern stone and silver wire",
-   "family": "Exploration",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Echo-Finding Cavern Pebble",
@@ -3981,8 +3835,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "White wax, scholar jade, and a smokeless wick",
-   "family": "Study and Concentration",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Windless Candle of Study",
@@ -4004,8 +3856,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Endless spirit cord and knot jade",
-   "family": "Repair and Utility",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Ten-Thousand Knot Repair Cord",
@@ -4027,8 +3877,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Peachwood plaque and red sealing cord",
-   "family": "Rest Security",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Sleep-Guarding Door Charm",
@@ -4050,8 +3898,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Spirit bronze and beast-bone clappers",
-   "family": "Beast and Spirit Care",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Spirit-Beast Calming Chime",
@@ -4073,8 +3919,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "River jade and weighted spirit wood",
-   "family": "Travel Survey",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "River-Current Measuring Float",
@@ -4096,8 +3940,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Balanced spirit bronze and source-jade weights",
-   "family": "Trade and Appraisal",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "False-Gold Revealing Scale",
@@ -4119,8 +3961,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Clear bronze and breath jade",
-   "family": "Meditation and Training",
    "grade": "Spiritual",
    "item_type": "Wondrous Item",
    "name": "Breath-Counting Meditation Bell",
@@ -4142,8 +3982,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Mountain-root jade engraved with weight inscriptions",
-   "family": "Suppression and Control",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Mountain-Root Suppression Seal",
@@ -4165,8 +4003,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Five spirit-beast feathers mounted in storm bamboo",
-   "family": "Elemental Utility",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Five-Feather Calamity Fan",
@@ -4190,8 +4026,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Ancient heartwood, soul jade, and force inscriptions",
-   "family": "Spirit and Construct Disruption",
    "grade": "Saint",
    "item_type": "Rod",
    "name": "God-Striking Heartwood Rod",
@@ -4213,8 +4047,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Shoulders",
-   "construction": "Moon silk woven with mirror-sea silver thread",
-   "family": "Reflection and Concealment",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Moon-Mirror Stillwater Mantle",
@@ -4237,8 +4069,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Thunder jade, gold talisman ink, and folded space paper",
-   "family": "Emergency Teleportation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Thunder-Script Escape Talisman",
@@ -4260,8 +4090,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Fingers",
-   "construction": "Nine-fold void crystal set in spirit gold",
-   "family": "Advanced Spatial Storage",
    "grade": "Saint",
    "item_type": "Ring",
    "name": "Nine-Lock Storage Ring",
@@ -4283,8 +4111,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Beast-hide bag lined with verdant space silk",
-   "family": "Creature Residence",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Hundred-Beast Holding Bag",
@@ -4306,8 +4132,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Cloudwood model pavilion and sky jade",
-   "family": "Mobile Shelter",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Cloud Palace Travel Pavilion",
@@ -4329,8 +4153,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "River jade basin and spirit-spring core",
-   "family": "Recovery Installation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Spirit-Spring Bathing Basin",
@@ -4352,8 +4174,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Jade gourd, furnace-gold veins, and medicine seals",
-   "family": "Alchemy and Storage",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Pill-Refining Jade Gourd",
@@ -4375,8 +4195,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Source jade, star iron, and a suspended silver needle",
-   "family": "Geomantic Appraisal",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Source-Heaven Compass",
@@ -4398,8 +4216,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Mirror-sea silver and paired space jade",
-   "family": "Long-Range Communication",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Thousand-Li Communication Mirror",
@@ -4421,8 +4237,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dream crystal, moon bronze, and pale flame",
-   "family": "Dream Travel and Defense",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Dream-Path Lantern",
@@ -4444,8 +4258,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Funeral jade, ancestor bronze, and name-tablet slots",
-   "family": "Ancestor Communion",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Ancestor-Questioning Incense Burner",
@@ -4467,8 +4279,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Rotating jade rings and spirit-bronze sighting arms",
-   "family": "Formation Analysis",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Formation-Breaking Surveyor's Compass",
@@ -4490,8 +4300,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Star silver, night jade, and rotating celestial rings",
-   "family": "Navigation and Omens",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Star-Position Astrolabe",
@@ -4513,8 +4321,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Red-gold balance arms and black-white jade pans",
-   "family": "Karmic Appraisal",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Karma-Weight Measuring Scale",
@@ -4536,8 +4342,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Court jade, red-gold ink channels, and witness bronze",
-   "family": "Oath and Authority",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Oath-Binding Court Seal",
@@ -4559,8 +4363,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Blood jade, mirror silver, and ancestral ink",
-   "family": "Lineage Appraisal",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Bloodline Recognition Mirror",
@@ -4582,8 +4384,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Soul jade case with nine moon-silver needles",
-   "family": "Spiritual Medicine",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Soul-Wound Mending Needle Case",
@@ -4605,8 +4405,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Phoenix feather, sun copper, and renewal jade",
-   "family": "Emergency Rescue",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Phoenix-Feather Rescue Fan",
@@ -4628,8 +4426,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Abyssal pearl, deepsea cold iron, and river jade",
-   "family": "Aquatic Survival",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Deep-Sea Breathing Pearl",
@@ -4651,8 +4447,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Mountain jade, folded-space stone, and black iron",
-   "family": "Cargo and Shelter",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Mountain-Bearing Travel Pagoda",
@@ -4674,8 +4468,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Cloudwood carved around a wind-crystal heart",
-   "family": "Flying Mount",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Cloud-Riding Crane Carving",
@@ -4697,8 +4489,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Two matched cloudwood screens painted with wind paths",
-   "family": "Linked Passage",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Wind-Gate Folding Screen",
@@ -4720,8 +4510,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Black jade, city-map silk, and concealed-path inscriptions",
-   "family": "Settlement Navigation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Hidden-City Map Case",
@@ -4743,8 +4531,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Beast-core bronze, verdant jade, and bloodline seals",
-   "family": "Companion Advancement",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Spirit-Beast Evolution Cauldron",
@@ -4766,8 +4552,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "World-seed wood, river jade, and fertile spirit soil",
-   "family": "Portable Garden",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Verdant Garden Seed Box",
@@ -4789,8 +4573,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Black jade, ghost iron, and preservation seals",
-   "family": "Funerary Preservation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Corpse-Preservation Black Jade Coffin",
@@ -4812,8 +4594,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Funeral bronze, soul jade, and a white flame",
-   "family": "Soul Preservation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Soul-Sheltering Funeral Lamp",
@@ -4835,8 +4615,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Resonant wood, silver cylinders, and memory crystal",
-   "family": "Sound Archive",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Thousand-Voice Music Box",
@@ -4858,8 +4636,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "One hundred linked jade slips and a soul-silver frame",
-   "family": "Memory Archive",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Memory-Sealing Jade Archive",
@@ -4881,8 +4657,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Black-white mirror glass and court jade",
-   "family": "Testimony Appraisal",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Truth-and-Falsehood Dividing Mirror",
@@ -4904,8 +4678,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Medicine jade, purified silver, and black-glass seals",
-   "family": "Poison Treatment and Storage",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Poison-Absorbing Medicine Jar",
@@ -4927,8 +4699,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Five-phase bronze, spirit ceramic, and hearth jade",
-   "family": "Hospitality and Recovery",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Five-Flavor Banquet Cauldron",
@@ -4950,8 +4720,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Medicine jade, river silver, and meridian inscriptions",
-   "family": "Cultivation Recovery",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Clean-Meridian Tea Kettle",
@@ -4973,8 +4741,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Formation silk, spirit-iron pole, and source-jade finial",
-   "family": "Camp Formation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Formation-Linked Camp Banner",
@@ -4996,8 +4762,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Storm iron, grounding jade, and a 30-foot bronze mast",
-   "family": "Sect Infrastructure",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Lightning-Rod Sect Spire",
@@ -5019,8 +4783,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "A matched pair of ghost-iron and white-jade lion statues",
-   "family": "Boundary Guardians",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Ghost-Warding Gate Lions",
@@ -5042,8 +4804,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Face / Brow",
-   "construction": "Moon silver, clear jade, and a central eye crystal",
-   "family": "Perception and Revelation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Illusion-Piercing Third-Eye Circlet",
@@ -5065,8 +4825,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Feet",
-   "construction": "Shadow hide, moon-silver buckles, and void-thread soles",
-   "family": "Stealth and Teleportation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Hidden-Step Shadow Boots",
@@ -5088,8 +4846,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Eight black-iron rings engraved with adjustable weight seals",
-   "family": "Training and Physical Release",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Gravity-Training Iron Rings",
@@ -5111,8 +4867,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dragon-scale jade carved as a ferry coin",
-   "family": "Water Transport",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "River-Dragon Ferry Token",
@@ -5134,8 +4888,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Moon jade basin lined with mirror-sea silver",
-   "family": "Remote Viewing",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Moonwell Reflection Basin",
@@ -5157,8 +4909,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Star-silver case containing twelve returning message arrows",
-   "family": "Long-Range Delivery",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Starfall Message Arrow Case",
@@ -5180,8 +4930,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Soul jade orb containing a verdant miniature sanctuary",
-   "family": "Companion Residence",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Spirit-Companion Residence Orb",
@@ -5203,8 +4951,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Living paper, jade covers, and identity seals",
-   "family": "Administration and Inventory",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Sect Steward's Endless Ledger",
@@ -5226,8 +4972,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Moonwood token carved as a barn",
-   "family": "Agricultural Storage",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Harvest-Moon Storage Barn Token",
@@ -5249,8 +4993,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Nine-chamber spirit furnace, sun copper, and temper jade",
-   "family": "Smithing Installation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Blacksmith's Nine-Heat Furnace",
@@ -5272,8 +5014,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Seven-layer medicine jade and phoenix-ash bronze",
-   "family": "Alchemy Installation",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Alchemist's Seven-Petal Cauldron",
@@ -5295,8 +5035,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Enlightenment wood, living inkstone hair, and moon-silver ferrule",
-   "family": "Writing and Inscription",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Calligrapher's Living-Ink Brush",
@@ -5318,8 +5056,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Rotating jade discs, star-silver pins, and source-stone channels",
-   "family": "Formation Design",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Formation Master's Rotating Array Board",
@@ -5341,8 +5077,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Earthwood drum, source-jade frame, and dragon-hide head",
-   "family": "Regional Survey",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Source-Reader's Earth Pulse Drum",
@@ -5364,8 +5098,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Medicine wood, folded-space drawers, and cleansing copper",
-   "family": "Portable Clinic",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Wandering Healer's Hundred-Medicine Cabinet",
@@ -5387,8 +5119,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Ancestor jade, spirit bronze, and a true-name inscription",
-   "family": "Ancestral Guardian",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Guardian Ancestor Statue",
@@ -5410,8 +5140,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dragon-patterned abyssal gold, mountain jade, and nine seal faces",
-   "family": "Greater Binding",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Nine-Dragon Binding Seal",
@@ -5433,8 +5161,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Sovereign source jade, star iron, and a floating heaven needle",
-   "family": "Grand Geomantic Survey",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Source-Heaven Grand Compass",
@@ -5456,8 +5182,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Li-fire crystal, phoenix-blood metal, and restoration inscriptions",
-   "family": "Treasure Restoration",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Li-Fire Restoring Furnace",
@@ -5479,8 +5203,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Star silver, cloud-void crystal, and celestial beastwood",
-   "family": "Long-Range Transport",
    "grade": "Sovereign",
    "item_type": "Vehicle",
    "name": "Star-Road Crossing Chariot",
@@ -5502,8 +5224,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Cloud palace seed, sovereign sky jade, and formation pillars",
-   "family": "Mobile Estate",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Thousand-Mile Cloud Palace",
@@ -5525,8 +5245,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Reincarnation bronze, soul jade, and karma-red flame",
-   "family": "Soul Preservation",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Soul-Reincarnation Waiting Lamp",
@@ -5548,8 +5266,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dream crystal seed, mirror-sea silver, and moonwood",
-   "family": "Dream Estate",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Dream-Mirror Hall Seed",
@@ -5571,8 +5287,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Five-phase alloy, sovereign furnace jade, and rotating elemental chambers",
-   "family": "Grand Refinement",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Five-Phase Refinement Cauldron",
@@ -5594,8 +5308,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Living landscape silk, mountain-root jade, and river-dragon ink",
-   "family": "Regional Suppression",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Mountain-and-River Suppression Map",
@@ -5617,8 +5329,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Star silver, heaven crystal, and nine rotating sky rings",
-   "family": "Celestial Prediction",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Sky-Watching Imperial Astrolabe",
@@ -5640,8 +5350,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dragon bronze, beast-sovereign bone, and command inscriptions",
-   "family": "Beast Authority",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Ten-Thousand Beast Command Bell",
@@ -5663,8 +5371,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Ancestral jade, court wood, and nine true-name recesses",
-   "family": "Ancestral Council",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Ancestor Court Tablet",
@@ -5686,8 +5392,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Living red paper, black-gold script, and a blood-jade clasp",
-   "family": "Karmic Intervention",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Karma-Reversal Red Ledger",
@@ -5709,8 +5413,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Voidglass pagoda, origin-copper nails, and boundary jade",
-   "family": "Spatial Lockdown",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Void-Nail Boundary Pagoda",
@@ -5732,8 +5434,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Heaven bronze, storm jade, and a suspended cloudwood beam",
-   "family": "Regional Alarm and Defense",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Heaven-Sound Warning Bell",
@@ -5755,8 +5455,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Abyssal pearl, deepsea cold iron, and ocean-dragon jade",
-   "family": "Regional Water Control",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Ocean-Stilling Pearl",
@@ -5778,8 +5476,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Tribulation silk, storm iron, and cloud-jade streamers",
-   "family": "Regional Weather",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Storm-Gathering Banner",
@@ -5801,8 +5497,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Cloud-void crystal, mirror-sea silver, and formation jade",
-   "family": "Settlement Concealment",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "City-Veil Formation Core",
@@ -5824,8 +5518,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Mountain-root jade, sovereign stone, and soul-silver eyes",
-   "family": "Construct Guardians",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Sect-Guardian Stone Lion Pair",
@@ -5847,8 +5539,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Ten thousand linked jade slips and a sovereign memory core",
-   "family": "Knowledge Archive",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Thousand-Script Jade Library",
@@ -5870,8 +5560,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dragon-pulse iron, source jade, and world-root wood",
-   "family": "Geomantic Engineering",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Spirit-Vein Relocation Spade",
@@ -5893,8 +5581,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "World-tree rootwood, living jade, and sovereign spirit soil",
-   "family": "Sacred Cultivation Garden",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "World-Tree Sapling Urn",
@@ -5916,8 +5602,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Phoenix-blood metal, rebirth ash, and sun-gold inscriptions",
-   "family": "Death Prevention and Recovery",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Phoenix-Nest Rebirth Brazier",
@@ -5939,8 +5623,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Blood jade, mirror-sea silver, and ancestral gate inscriptions",
-   "family": "Lineage Gate",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Bloodline-Ancestral Gate Mirror",
@@ -5962,8 +5644,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Tribulation steel, nine-layer formation jade, and stormglass",
-   "family": "Calamity Protection",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Ninefold Tribulation Shelter",
@@ -5985,8 +5665,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Star iron, sovereign furnace jade, and gravity inscriptions",
-   "family": "Ore Refinement",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Starfall Ore Refinement Crucible",
@@ -6008,8 +5686,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Ghost-court jade, black-gold law script, and funeral bronze",
-   "family": "Spirit Adjudication",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Ghost-Court Judgment Seal",
@@ -6031,8 +5707,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Blood jade, star silver, and a void-pointing needle",
-   "family": "Long-Range Tracking",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Thousand-Li Pursuit Compass",
@@ -6054,8 +5728,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Ancient ash, memory jade, and sealed bronze",
-   "family": "Historical Memory",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Forgotten-Age Ash Urn",
@@ -6077,8 +5749,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Heaven silk, karma-red thread, and starwood frame",
-   "family": "Fate Preparation",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Heaven-Thread Fate Loom",
@@ -6100,8 +5770,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Voidfold wood, merchant jade, and city-silk awnings",
-   "family": "Portable Market",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Voidfold Merchant Pavilion",
@@ -6123,8 +5791,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Sun gold, moon silver, and a sovereign star crystal",
-   "family": "Time and Calendar",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Sun-and-Moon Timekeeping Wheel",
@@ -6146,8 +5812,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Dragon-pattern stone, source jade, and sovereign bronze",
-   "family": "Regional Geomancy",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Dragon-Pulse Surveying Pillar",
@@ -6169,8 +5833,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Soul jade, deepsea cold iron, and nine preservation seals",
-   "family": "Soul and Body Preservation",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Nascent Soul Preservation Casket",
@@ -6192,8 +5854,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Imperial-style jade, sovereign gold, and voice-memory crystal",
-   "family": "Authority Transmission",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Emperor's Mandate Relay Seal",
@@ -6215,8 +5875,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Dragon-patterned abyssal gold, mother-weight essence, and furnace jade",
-   "family": "Mass Refinement and Gravity",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Cauldron of Ten Thousand Burdens",
@@ -6238,8 +5896,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "Shoulders",
-   "construction": "Cloud-void silk, heaven-mark violet gold, and mirror mist",
-   "family": "Imperial Concealment and Defense",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Heaven-Veil Imperial Mantle",
@@ -6261,8 +5917,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Heaven bronze, Imperial storm jade, and a spirit-vein clapper",
-   "family": "Sect-Scale Guardian",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Sect-Guardian Heaven Bell",
@@ -6284,8 +5938,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Nine star-stone rings, Imperial silver, and celestial coordinates",
-   "family": "Intercontinental Transit",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Nine-Heavens Star-Road Altar",
@@ -6307,8 +5959,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Five Imperial divine metals and a world-furnace core",
-   "family": "Imperial Refinement",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Five-Emperors World-Refining Furnace",
@@ -6330,8 +5980,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Dragon-vein jade, Imperial mountain stone, and gate gold",
-   "family": "Domain Boundary",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Dragon-Vein Mountain Gate Seal",
@@ -6353,8 +6001,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Phoenix-blood scarlet gold, palace seedwood, and rebirth flame",
-   "family": "Restoration Palace",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Phoenix Rebirth Palace Seed",
@@ -6376,8 +6022,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Sea-sovereign pearl, abyssal gold, and dragon-pressure crystal",
-   "family": "Ocean Dominion",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Ocean-Subduing Sovereign Pearl",
@@ -6399,8 +6043,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "World-beast jade, pavilion seedwood, and soul-safe enclosures",
-   "family": "Creature Sanctuary and Archive",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Ten-Thousand Spirit Bestiary Pavilion",
@@ -6422,8 +6064,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Imperial ancestor jade, court gold, and a hundred true-name tablets",
-   "family": "Ancestral Domain",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Imperial Ancestor Court",
@@ -6445,8 +6085,6 @@
   {
    "attunement_slots": 0,
    "body_slot": "",
-   "construction": "Imperial mirror glass, heaven crystal, and a 300-foot tower",
-   "family": "Regional Observation",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Heaven-Observing Mirror Tower",
@@ -6468,8 +6106,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Karma gold, black-white jade, and judgment inscriptions",
-   "family": "Karmic Judgment",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Karma-Judgment Golden Scale",
@@ -6491,8 +6127,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "World-root wood, Imperial earth gold, and living source jade",
-   "family": "Ecological and Geomantic Transplantation",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "World-Root Transplantation Spade",
@@ -6514,8 +6148,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Origin-void copper, Imperial jade, and a world-sail",
-   "family": "Planar Transport",
    "grade": "Imperial",
    "item_type": "Vehicle",
    "name": "Void-Crossing Jade Ark",
@@ -6537,8 +6169,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Imperial dream crystal, moon gold, and a palace flame",
-   "family": "Dream Domain",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Thousand-Dream Palace Lantern",
@@ -6560,8 +6190,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Heaven-mark violet gold, star jade, and ten thousand command pins",
-   "family": "Formation Network Control",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Celestial Formation Command Board",
@@ -6583,8 +6211,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Nine sun-gold layers, calamity crystal, and phoenix-blood metal",
-   "family": "Imperial Calamity Defense",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Nine-Sun Calamity Shelter",
@@ -6606,8 +6232,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Moon-palace jade, Imperial cold silver, and soul-preservation crystal",
-   "family": "Perfect Preservation",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Moon-Palace Preservation Coffin",
@@ -6629,8 +6253,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Immortal-tear verdant gold, medicine king wood, and one thousand jade drawers",
-   "family": "Grand Medicine Archive and Clinic",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Imperial Medicine King's Cabinet",
@@ -6652,8 +6274,6 @@
   {
    "attunement_slots": 1,
    "body_slot": "",
-   "construction": "Heaven-mark gold, mandate jade, and world-spanning voice crystal",
-   "family": "Imperial Authority Network",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Heaven-Mandate Transmission Seal",
@@ -6679,8 +6299,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Waist",
-   "construction": "",
-   "family": "",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Belt of Giant Might (+2)",
@@ -6706,8 +6324,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Hands",
-   "construction": "",
-   "family": "",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Gloves of Nimble Wind (+2)",
@@ -6733,8 +6349,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Neck",
-   "construction": "",
-   "family": "",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Amulet of Vital Health (+2)",
@@ -6760,8 +6374,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Head",
-   "construction": "",
-   "family": "",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Headband of Clear Intellect (+2)",
@@ -6787,8 +6399,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Face / Brow",
-   "construction": "",
-   "family": "",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Brow-Jade of Serene Wisdom (+2)",
@@ -6814,8 +6424,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Shoulders",
-   "construction": "",
-   "family": "",
    "grade": "Saint",
    "item_type": "Wondrous Item",
    "name": "Cloak of Sovereign Grace (+2)",
@@ -6841,8 +6449,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Waist",
-   "construction": "",
-   "family": "",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Belt of Titan Might (+4)",
@@ -6868,8 +6474,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Hands",
-   "construction": "",
-   "family": "",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Gloves of Gale Reflexes (+4)",
@@ -6895,8 +6499,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Neck",
-   "construction": "",
-   "family": "",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Amulet of Immortal Marrow (+4)",
@@ -6922,8 +6524,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Head",
-   "construction": "",
-   "family": "",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Headband of Sage Insight (+4)",
@@ -6949,8 +6549,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Face / Brow",
-   "construction": "",
-   "family": "",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Brow-Jade of True Dao (+4)",
@@ -6976,8 +6574,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Shoulders",
-   "construction": "",
-   "family": "",
    "grade": "Sovereign",
    "item_type": "Wondrous Item",
    "name": "Cloak of Imperial Presence (+4)",
@@ -7003,8 +6599,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Waist",
-   "construction": "",
-   "family": "",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Belt of Primordial Might (+6)",
@@ -7030,8 +6624,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Hands",
-   "construction": "",
-   "family": "",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Gloves of Heaven-Step Reflexes (+6)",
@@ -7057,8 +6649,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Neck",
-   "construction": "",
-   "family": "",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Amulet of Undying Vitality (+6)",
@@ -7084,8 +6674,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Head",
-   "construction": "",
-   "family": "",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Headband of Celestial Intellect (+6)",
@@ -7111,8 +6699,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Face / Brow",
-   "construction": "",
-   "family": "",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Brow-Jade of Primordial Wisdom (+6)",
@@ -7138,8 +6724,6 @@
    },
    "attunement_slots": 1,
    "body_slot": "Shoulders",
-   "construction": "",
-   "family": "",
    "grade": "Imperial",
    "item_type": "Wondrous Item",
    "name": "Cloak of Heaven's Mandate (+6)",
