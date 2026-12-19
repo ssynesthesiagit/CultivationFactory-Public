@@ -3,6 +3,7 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import re
 
 import pytest
 
@@ -239,3 +240,26 @@ def test_cached_private_proof_cannot_select_a_rehashed_changed_request(monkeypat
         assert stage2._validated_initial_method_version(conn, "project", "METHOD-001") is None
     finally:
         _INITIAL_CREATION_EXECUTION.reset(token)
+
+
+def test_per_path_profiles_print_their_bible_lines(authority):
+    """Each per-Path profile's source_text and shape_key match the pinned Bible catalog's printed Shape line."""
+    catalog = ROOT / "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md"
+    path_ids = {"Body Refining": "BODY_REFINING", "Qi Cultivation": "QI_CULTIVATION", "Spirit Awakening": "SPIRIT_AWAKENING"}
+    printed = {}
+    method_id = None
+    for line in catalog.read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"### (METHOD-\d{3}) ", line)
+        if heading:
+            method_id = heading.group(1)
+        shape = re.match(r"^\s*- \*\*(?:(Body Refining|Qi Cultivation|Spirit Awakening) )?(Resource|Breakthrough) Shape:\*\* (.+)$", line)
+        if method_id and shape and shape.group(3) != "Per-Path Typed":
+            printed[(method_id, shape.group(2), path_ids.get(shape.group(1)))] = shape.group(3)
+    mismatches = []
+    for method in authority.method_registry["methods"]:
+        for kind, key in (("Resource", "per_path_resource_profiles"), ("Breakthrough", "per_path_breakthrough_profiles")):
+            for profile in method.get(key, []):
+                line = printed.get((method["method_id"], kind, profile["path_id"]), printed.get((method["method_id"], kind, None)))
+                if profile["source_text"] != line or profile["shape_key"] != (line or "").split(" — ")[0]:
+                    mismatches.append((method["method_id"], profile["path_id"], kind, profile["source_text"], line))
+    assert not mismatches, mismatches
