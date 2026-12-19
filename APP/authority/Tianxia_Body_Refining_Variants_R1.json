@@ -22,7 +22,6 @@
    "aspect_id": "tianxia.aspect.air",
    "aspect_name": "Air",
    "variant_name": "Bellows Body",
-   "picker_label": "Air — Body Refining: Bellows Body",
    "source_lines": [
     [
      1592,
@@ -133,7 +132,6 @@
    "aspect_id": "tianxia.aspect.alchemy",
    "aspect_name": "Alchemy",
    "variant_name": "Body as Cauldron",
-   "picker_label": "Alchemy — Body Refining: Body as Cauldron",
    "source_lines": [
     [
      3022,
@@ -221,7 +219,6 @@
    "aspect_id": "tianxia.aspect.ash",
    "aspect_name": "Ash",
    "variant_name": "Ashen Body",
-   "picker_label": "Ash — Body Refining: Ashen Body",
    "source_lines": [
     [
      4126,
@@ -334,7 +331,6 @@
    "aspect_id": "tianxia.aspect.athletics",
    "aspect_name": "Athletics",
    "variant_name": "Tempered Motion",
-   "picker_label": "Athletics — Body Refining: Tempered Motion",
    "source_lines": [
     [
      5012,
@@ -397,7 +393,6 @@
    "aspect_id": "tianxia.aspect.axes",
    "aspect_name": "Axes",
    "variant_name": "Bone-Axe Body",
-   "picker_label": "Axes — Body Refining: Bone-Axe Body",
    "source_lines": [
     [
      6091,
@@ -501,7 +496,6 @@
    "aspect_id": "tianxia.aspect.barrage",
    "aspect_name": "Barrage",
    "variant_name": "Iron-Rain Body",
-   "picker_label": "Barrage — Body Refining: Iron-Rain Body",
    "source_lines": [
     [
      7101,
@@ -564,7 +558,6 @@
    "aspect_id": "tianxia.aspect.beastmastery",
    "aspect_name": "Beastmastery",
    "variant_name": "Iron-Saddle Body",
-   "picker_label": "Beastmastery — Body Refining: Iron-Saddle Body",
    "source_lines": [
     [
      8241,
@@ -642,7 +635,6 @@
    "aspect_id": "tianxia.aspect.berserker",
    "aspect_name": "Berserker",
    "variant_name": "Unbreakable Frame",
-   "picker_label": "Berserker — Body Refining: Unbreakable Frame",
    "source_lines": [
     [
      10215,
@@ -747,7 +739,6 @@
    "aspect_id": "tianxia.aspect.blacksmith",
    "aspect_name": "Blacksmith",
    "variant_name": "Furnace Body Hammer Bone",
-   "picker_label": "Blacksmith — Body Refining: Furnace Body Hammer Bone",
    "source_lines": [
     [
      11878,
@@ -855,7 +846,6 @@
    "aspect_id": "tianxia.aspect.blood",
    "aspect_name": "Blood",
    "variant_name": "Iron Blood",
-   "picker_label": "Blood — Body Refining: Iron Blood",
    "source_lines": [
     [
      13196,
@@ -943,7 +933,6 @@
    "aspect_id": "tianxia.aspect.brute",
    "aspect_name": "Brute",
    "variant_name": "Mountain-Rooted Frame",
-   "picker_label": "Brute — Body Refining: Mountain-Rooted Frame",
    "source_lines": [
     [
      14267,
@@ -1022,7 +1011,6 @@
    "aspect_id": "tianxia.aspect.daemonic_cultivation",
    "aspect_name": "Daemonic Cultivation",
    "variant_name": "Demon Body Furnace",
-   "picker_label": "Daemonic Cultivation — Body Refining: Demon Body Furnace",
    "source_lines": [
     [
      17702,
@@ -1131,7 +1119,6 @@
    "aspect_id": "tianxia.aspect.dark",
    "aspect_name": "Dark",
    "variant_name": "Night-Bound Body",
-   "picker_label": "Dark — Body Refining: Night-Bound Body",
    "source_lines": [
     [
      18538,
@@ -1226,7 +1213,6 @@
    "aspect_id": "tianxia.aspect.death",
    "aspect_name": "Death",
    "variant_name": "Corpse-Tempered Body",
-   "picker_label": "Death — Body Refining: Corpse-Tempered Body",
    "source_lines": [
     [
      20126,
@@ -1303,7 +1289,6 @@
    "aspect_id": "tianxia.aspect.disease",
    "aspect_name": "Disease",
    "variant_name": "Plague-Bearing Body",
-   "picker_label": "Disease — Body Refining: Plague-Bearing Body",
    "source_lines": [
     [
      22647,
@@ -1407,7 +1392,6 @@
    "aspect_id": "tianxia.aspect.dreams",
    "aspect_name": "Dreams",
    "variant_name": "Lucid-Dream Body",
-   "picker_label": "Dreams — Body Refining: Lucid-Dream Body",
    "source_lines": [
     [
      23968,
@@ -1504,7 +1488,6 @@
    "aspect_id": "tianxia.aspect.drunken_style",
    "aspect_name": "Drunken Style",
    "variant_name": "Loose Body, Unbroken Root",
-   "picker_label": "Drunken Style — Body Refining: Loose Body, Unbroken Root",
    "source_lines": [
     [
      25017,
@@ -1582,7 +1565,6 @@
    "aspect_id": "tianxia.aspect.dual_wielding",
    "aspect_name": "Dual Wielding",
    "variant_name": "Split-Meridian Coordination",
-   "picker_label": "Dual Wielding — Body Refining: Split-Meridian Coordination",
    "source_lines": [
     [
      25691,
@@ -1642,7 +1624,6 @@
    "aspect_id": "tianxia.aspect.earth",
    "aspect_name": "Earth",
    "variant_name": "Mountain Body Method",
-   "picker_label": "Earth — Body Refining: Mountain Body Method",
    "source_lines": [
     [
      26974,
@@ -1740,7 +1721,6 @@
    "aspect_id": "tianxia.aspect.fate",
    "aspect_name": "Fate",
    "variant_name": "Fortune-Tempered Body",
-   "picker_label": "Fate — Body Refining: Fortune-Tempered Body",
    "source_lines": [
     [
      29346,
@@ -1817,7 +1797,6 @@
    "aspect_id": "tianxia.aspect.fire",
    "aspect_name": "Fire",
    "variant_name": "Furnace Body",
-   "picker_label": "Fire — Body Refining: Furnace Body",
    "source_lines": [
     [
      30423,
@@ -1930,7 +1909,6 @@
    "aspect_id": "tianxia.aspect.flowers",
    "aspect_name": "Flowers",
    "variant_name": "Blooming Body",
-   "picker_label": "Flowers — Body Refining: Blooming Body",
    "source_lines": [
     [
      31416,
@@ -2018,7 +1996,6 @@
    "aspect_id": "tianxia.aspect.flowing_river",
    "aspect_name": "Flowing River",
    "variant_name": "Iron Reed Body",
-   "picker_label": "Flowing River — Body Refining: Iron Reed Body",
    "source_lines": [
     [
      32134,
@@ -2087,7 +2064,6 @@
    "aspect_id": "tianxia.aspect.force",
    "aspect_name": "Force",
    "variant_name": "Force-Tempered Body",
-   "picker_label": "Force — Body Refining: Force-Tempered Body",
    "source_lines": [
     [
      33464,
@@ -2220,7 +2196,6 @@
    "aspect_id": "tianxia.aspect.glass",
    "aspect_name": "Glass",
    "variant_name": "Glass-Bone Body",
-   "picker_label": "Glass — Body Refining: Glass-Bone Body",
    "source_lines": [
     [
      35837,
@@ -2318,7 +2293,6 @@
    "aspect_id": "tianxia.aspect.gravity",
    "aspect_name": "Gravity",
    "variant_name": "Mountain-Bearing Frame",
-   "picker_label": "Gravity — Body Refining: Mountain-Bearing Frame",
    "source_lines": [
     [
      37035,
@@ -2417,7 +2391,6 @@
    "aspect_id": "tianxia.aspect.harvesting_gathering",
    "aspect_name": "Harvesting Gathering",
    "variant_name": "Hard-Hand Gatherer",
-   "picker_label": "Harvesting Gathering — Body Refining: Hard-Hand Gatherer",
    "source_lines": [
     [
      39511,
@@ -2484,7 +2457,6 @@
    "aspect_id": "tianxia.aspect.hunger",
    "aspect_name": "Hunger",
    "variant_name": "Stomach Furnace Body",
-   "picker_label": "Hunger — Body Refining: Stomach Furnace Body",
    "source_lines": [
     [
      41920,
@@ -2598,8 +2570,6 @@
    "aspect_id": "tianxia.aspect.ice",
    "aspect_name": "Ice",
    "variant_name": "Cold-Marrow Body",
-   "picker_label": "Ice — Body Refining: Cold-Marrow Body",
-   "design_status": "designed from the printed description (owner 2026-10-22)",
    "source_lines": [
     [
      115,
@@ -2671,7 +2641,6 @@
    "aspect_id": "tianxia.aspect.imbuement",
    "aspect_name": "Imbuement",
    "variant_name": "Vessel-Body Imbuement",
-   "picker_label": "Imbuement — Body Refining: Vessel-Body Imbuement",
    "source_lines": [
     [
      45354,
@@ -2782,7 +2751,6 @@
    "aspect_id": "tianxia.aspect.ink",
    "aspect_name": "Ink",
    "variant_name": "Inked Body",
-   "picker_label": "Ink — Body Refining: Inked Body",
    "source_lines": [
     [
      46540,
@@ -2903,7 +2871,6 @@
    "aspect_id": "tianxia.aspect.iron_fist",
    "aspect_name": "Iron Fist",
    "variant_name": "Iron Body Scripture",
-   "picker_label": "Iron Fist — Body Refining: Iron Body Scripture",
    "source_lines": [
     [
      47868,
@@ -2990,7 +2957,6 @@
    "aspect_id": "tianxia.aspect.jester",
    "aspect_name": "Jester",
    "variant_name": "Acrobat of the Crooked Step",
-   "picker_label": "Jester — Body Refining: Acrobat of the Crooked Step",
    "source_lines": [
     [
      49056,
@@ -3072,7 +3038,6 @@
    "aspect_id": "tianxia.aspect.karma",
    "aspect_name": "Karma",
    "variant_name": "Karmic Body",
-   "picker_label": "Karma — Body Refining: Karmic Body",
    "source_lines": [
     [
      50582,
@@ -3148,8 +3113,6 @@
    "aspect_id": "tianxia.aspect.life",
    "aspect_name": "Life",
    "variant_name": "Vitality-Refining Body",
-   "picker_label": "Life — Body Refining: Vitality-Refining Body",
-   "design_status": "designed from the printed description (owner 2026-10-22)",
    "source_lines": [
     [
      118,
@@ -3221,7 +3184,6 @@
    "aspect_id": "tianxia.aspect.lightning",
    "aspect_name": "Lightning",
    "variant_name": "Nerve Thunder Body",
-   "picker_label": "Lightning — Body Refining: Nerve Thunder Body",
    "source_lines": [
     [
      53220,
@@ -3328,7 +3290,6 @@
    "aspect_id": "tianxia.aspect.magma",
    "aspect_name": "Magma",
    "variant_name": "Volcanic Body",
-   "picker_label": "Magma — Body Refining: Volcanic Body",
    "source_lines": [
     [
      54968,
@@ -3430,7 +3391,6 @@
    "aspect_id": "tianxia.aspect.metal",
    "aspect_name": "Metal",
    "variant_name": "Iron Marrow Body",
-   "picker_label": "Metal — Body Refining: Iron Marrow Body",
    "source_lines": [
     [
      55350,
@@ -3617,7 +3577,6 @@
    "aspect_id": "tianxia.aspect.monkey_style",
    "aspect_name": "Monkey Style",
    "variant_name": "Iron Ape Frame",
-   "picker_label": "Monkey Style — Body Refining: Iron Ape Frame",
    "source_lines": [
     [
      58117,
@@ -3708,7 +3667,6 @@
    "aspect_id": "tianxia.aspect.music",
    "aspect_name": "Music",
    "variant_name": "Battle Cadence Body",
-   "picker_label": "Music — Body Refining: Battle Cadence Body",
    "source_lines": [
     [
      59605,
@@ -3919,7 +3877,6 @@
    "aspect_id": "tianxia.aspect.poison",
    "aspect_name": "Poison",
    "variant_name": "Venom Body",
-   "picker_label": "Poison — Body Refining: Venom Body",
    "source_lines": [
     [
      61886,
@@ -4005,7 +3962,6 @@
    "aspect_id": "tianxia.aspect.protection",
    "aspect_name": "Protection",
    "variant_name": "Living Bulwark Body",
-   "picker_label": "Protection — Body Refining: Living Bulwark Body",
    "source_lines": [
     [
      64192,
@@ -4100,7 +4056,6 @@
    "aspect_id": "tianxia.aspect.puppetry",
    "aspect_name": "Puppetry",
    "variant_name": "Muscle-Thread Body",
-   "picker_label": "Puppetry — Body Refining: Muscle-Thread Body",
    "source_lines": [
     [
      65339,
@@ -4201,7 +4156,6 @@
    "aspect_id": "tianxia.aspect.radiance",
    "aspect_name": "Radiance",
    "variant_name": "Diamond Light Body",
-   "picker_label": "Radiance — Body Refining: Diamond Light Body",
    "source_lines": [
     [
      68132,
@@ -4296,7 +4250,6 @@
    "aspect_id": "tianxia.aspect.retribution",
    "aspect_name": "Retribution",
    "variant_name": "Rooted Answer Scripture",
-   "picker_label": "Retribution — Body Refining: Rooted Answer Scripture",
    "source_lines": [
     [
      68944,
@@ -4376,8 +4329,7 @@
   "tianxia.brvariant.sabers.shoulder-and-bone-dao": {
    "aspect_id": "tianxia.aspect.sabers",
    "aspect_name": "Sabers",
-   "variant_name": "Shoulder-and-Bone Dao / Heavy Dao Body",
-   "picker_label": "Sabers — Body Refining: Shoulder-and-Bone Dao / Heavy Dao Body",
+   "variant_name": "Heavy Dao Body",
    "source_lines": [
     [
      69276,
@@ -4499,7 +4451,6 @@
    "aspect_id": "tianxia.aspect.sand",
    "aspect_name": "Sand",
    "variant_name": "Desert-Hardened Frame",
-   "picker_label": "Sand — Body Refining: Desert-Hardened Frame",
    "source_lines": [
     [
      71145,
@@ -4588,7 +4539,6 @@
    "aspect_id": "tianxia.aspect.sect_stewardship",
    "aspect_name": "Sect Stewardship",
    "variant_name": "Labor Tempering",
-   "picker_label": "Sect Stewardship — Body Refining: Labor Tempering",
    "source_lines": [
     [
      73845,
@@ -4651,7 +4601,6 @@
    "aspect_id": "tianxia.aspect.shadow",
    "aspect_name": "Shadow",
    "variant_name": "Shadow-Bound Body",
-   "picker_label": "Shadow — Body Refining: Shadow-Bound Body",
    "source_lines": [
     [
      74950,
@@ -4746,7 +4695,6 @@
    "aspect_id": "tianxia.aspect.smoke",
    "aspect_name": "Smoke",
    "variant_name": "Smoke-Lung Body",
-   "picker_label": "Smoke — Body Refining: Smoke-Lung Body",
    "source_lines": [
     [
      77292,
@@ -4810,7 +4758,6 @@
    "aspect_id": "tianxia.aspect.sniper",
    "aspect_name": "Sniper",
    "variant_name": "Bone-Still Archer",
-   "picker_label": "Sniper — Body Refining: Bone-Still Archer",
    "source_lines": [
     [
      78338,
@@ -4908,7 +4855,6 @@
    "aspect_id": "tianxia.aspect.sound",
    "aspect_name": "Sound",
    "variant_name": "Bell-Bone Circulation",
-   "picker_label": "Sound — Body Refining: Bell-Bone Circulation",
    "source_lines": [
     [
      79879,
@@ -4994,7 +4940,6 @@
    "aspect_id": "tianxia.aspect.source",
    "aspect_name": "Source",
    "variant_name": "Stone-Bone Source Body",
-   "picker_label": "Source — Body Refining: Stone-Bone Source Body",
    "source_lines": [
     [
      81080,
@@ -5105,7 +5050,6 @@
    "aspect_id": "tianxia.aspect.space",
    "aspect_name": "Space",
    "variant_name": "Spatial Meridian Body",
-   "picker_label": "Space — Body Refining: Spatial Meridian Body",
    "source_lines": [
     [
      82614,
@@ -5205,7 +5149,6 @@
    "aspect_id": "tianxia.aspect.spear",
    "aspect_name": "Spear",
    "variant_name": "Spear-Body Circulation",
-   "picker_label": "Spear — Body Refining: Spear-Body Circulation",
    "source_lines": [
     [
      83236,
@@ -5257,7 +5200,6 @@
    "aspect_id": "tianxia.aspect.stars",
    "aspect_name": "Stars",
    "variant_name": "Star-Blooded Body",
-   "picker_label": "Stars — Body Refining: Star-Blooded Body",
    "source_lines": [
     [
      87004,
@@ -5381,7 +5323,6 @@
    "aspect_id": "tianxia.aspect.sword",
    "aspect_name": "Sword",
    "variant_name": "Iron Sword Body",
-   "picker_label": "Sword — Body Refining: Iron Sword Body",
    "source_lines": [
     [
      88234,
@@ -5491,7 +5432,6 @@
    "aspect_id": "tianxia.aspect.talismans",
    "aspect_name": "Talismans",
    "variant_name": "Talisman Body Variant",
-   "picker_label": "Talismans — Body Refining: Talisman Body Variant",
    "source_lines": [
     [
      89691,
@@ -5581,7 +5521,6 @@
    "aspect_id": "tianxia.aspect.the_hidden_eye",
    "aspect_name": "The Hidden Eye",
    "variant_name": "Predator’s Still-Blood Discipline",
-   "picker_label": "The Hidden Eye — Body Refining: Predator’s Still-Blood Discipline",
    "source_lines": [
     [
      40658,
@@ -5635,7 +5574,6 @@
    "aspect_id": "tianxia.aspect.the_piercing_needle",
    "aspect_name": "The Piercing Needle",
    "variant_name": "Tendon-Reading Footwork",
-   "picker_label": "The Piercing Needle — Body Refining: Tendon-Reading Footwork",
    "source_lines": [
     [
      60562,
@@ -5686,7 +5624,6 @@
    "aspect_id": "tianxia.aspect.thread",
    "aspect_name": "Thread",
    "variant_name": "Tendon-Silk Body",
-   "picker_label": "Thread — Body Refining: Tendon-Silk Body",
    "source_lines": [
     [
      90907,
@@ -5791,8 +5728,6 @@
    "aspect_id": "tianxia.aspect.unmaking",
    "aspect_name": "Unmaking",
    "variant_name": "Black-Vein Body",
-   "picker_label": "Unmaking — Body Refining: Black-Vein Body",
-   "design_status": "designed from the printed description (owner 2026-10-22)",
    "source_lines": [
     [
      129,
@@ -5864,7 +5799,6 @@
    "aspect_id": "tianxia.aspect.verdant_growth",
    "aspect_name": "Verdant Growth",
    "variant_name": "Bark-Bone Graft",
-   "picker_label": "Verdant Growth — Body Refining: Bark-Bone Graft",
    "source_lines": [
     [
      94144,
@@ -6002,7 +5936,6 @@
    "aspect_id": "tianxia.aspect.void",
    "aspect_name": "Void",
    "variant_name": "Hollow-Meridian Body",
-   "picker_label": "Void — Body Refining: Hollow-Meridian Body",
    "source_lines": [
     [
      95442,
@@ -6060,7 +5993,6 @@
    "aspect_id": "tianxia.aspect.warleader",
    "aspect_name": "Warleader",
    "variant_name": "Frontline Banner Body",
-   "picker_label": "Warleader — Body Refining: Frontline Banner Body",
    "source_lines": [
     [
      96485,
@@ -6121,7 +6053,6 @@
    "aspect_id": "tianxia.aspect.water",
    "aspect_name": "Water",
    "variant_name": "Tidal Body",
-   "picker_label": "Water — Body Refining: Tidal Body",
    "source_lines": [
     [
      97365,
@@ -6204,7 +6135,6 @@
    "aspect_id": "tianxia.aspect.wax",
    "aspect_name": "Wax",
    "variant_name": "Wax-Tempered Body",
-   "picker_label": "Wax — Body Refining: Wax-Tempered Body",
    "source_lines": [
     [
      98228,
@@ -6261,8 +6191,7 @@
   "tianxia.brvariant.weapons.weapon-as-limb": {
    "aspect_id": "tianxia.aspect.weapons",
    "aspect_name": "Weapons",
-   "variant_name": "Weapon as Limb / Grip, Bone, Weight",
-   "picker_label": "Weapons — Body Refining: Weapon as Limb / Grip, Bone, Weight",
+   "variant_name": "Grip, Bone, Weight",
    "source_lines": [
     [
      98684,
@@ -6338,7 +6267,6 @@
    "aspect_id": "tianxia.aspect.weather",
    "aspect_name": "Weather",
    "variant_name": "Weathered Body Method",
-   "picker_label": "Weather — Body Refining: Weathered Body Method",
    "source_lines": [
     [
      100993,
@@ -6422,7 +6350,6 @@
    "aspect_id": "tianxia.aspect.wrestling",
    "aspect_name": "Wrestling",
    "variant_name": "Iron-Clinch Body",
-   "picker_label": "Wrestling — Body Refining: Iron-Clinch Body",
    "source_lines": [
     [
      102057,
@@ -6510,8 +6437,6 @@
    "aspect_id": "tianxia.aspect.yang",
    "aspect_name": "Yang",
    "variant_name": "Inner-Furnace Body",
-   "picker_label": "Yang — Body Refining: Inner-Furnace Body",
-   "design_status": "designed from the printed description (owner 2026-10-22)",
    "source_lines": [
     [
      135,
@@ -6583,8 +6508,6 @@
    "aspect_id": "tianxia.aspect.yin",
    "aspect_name": "Yin",
    "variant_name": "Still-Marrow Body",
-   "picker_label": "Yin — Body Refining: Still-Marrow Body",
-   "design_status": "designed from the printed description (owner 2026-10-22)",
    "source_lines": [
     [
      136,

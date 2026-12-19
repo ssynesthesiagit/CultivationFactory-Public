@@ -74,9 +74,6 @@
       ],
       "foundation_id": "ancient_desolate_sacred_body_v0_2C",
       "foundation_resource": "Golden Sea Pulse 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Legendary",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT",
@@ -809,9 +806,6 @@
       ],
       "foundation_id": "origin_spirit_body_v0_2B",
       "foundation_resource": "Spirit-Source Dew 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Rare",
       "ordinary_operation_tags": [
         "CYCLING",
@@ -1449,9 +1443,6 @@
       ],
       "foundation_id": "red_lotus_ash_returning_v0_2B",
       "foundation_resource": "Funeral Ash 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [],
       "primary_expression": "Qi Cultivation",
@@ -1982,9 +1973,6 @@
       ],
       "foundation_id": "divine_king_body_v0_2B",
       "foundation_resource": "Moon-Sea Radiance 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Rare",
       "ordinary_operation_tags": [
         "VESSEL_EXPANSION"
@@ -2533,9 +2521,6 @@
       ],
       "foundation_id": "jade_furnace_meridian_v0_2B",
       "foundation_resource": "Furnace Heat 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "FILTERING",
@@ -3158,9 +3143,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR",
       "foundation_resource": "Empty Bowl Mark 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "DREAM_ALIGNMENT",
@@ -3845,9 +3827,6 @@
       ],
       "foundation_id": "moon_mirror_still_water_v0_2B",
       "foundation_resource": "Mirror Stillness 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "DREAM_ALIGNMENT",
@@ -4420,9 +4399,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "heaven_tyrant_body_v0_2D",
       "foundation_resource": "Tyrant Form Pulse 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Legendary",
       "ordinary_operation_tags": [
         "PREDATION"
@@ -5025,9 +5001,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "dragon_wind_vessel_v0_2E",
       "foundation_resource": "Dragon-Wind Momentum 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Legendary",
       "ordinary_operation_tags": [
         "MARROW_REFINEMENT"
@@ -5683,9 +5656,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "heaven_devouring_shedding_womb_v0_2B",
       "foundation_resource": "Devoured Origin Spark 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Forbidden",
       "ordinary_operation_tags": [
         "FILTERING",
@@ -6348,9 +6318,6 @@
       ],
       "foundation_id": "nine_bitter_heartfire_v0_2B",
       "foundation_resource": "Bitter Heartfire 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT",
@@ -6916,9 +6883,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "heavenly_body_v0_2F",
       "foundation_resource": "Heavenly Integrity 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Legendary",
       "ordinary_operation_tags": [],
       "primary_expression": "Body Refining or Qi Cultivation",
@@ -7278,9 +7242,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "innate_sacred_body_dao_embryo_v0_2B",
       "foundation_resource": "Origin Bell Tone 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Legendary",
       "ordinary_operation_tags": [
         "FORMATION_ALIGNMENT",
@@ -8009,9 +7970,6 @@
       ],
       "foundation_id": "white_crane_cloud_step_v0_2B",
       "foundation_resource": "Crane Breath 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "RECOVERY"
@@ -8560,9 +8518,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "true_blackblood_physique_v0_2C",
       "foundation_resource": "Blackblood Pressure 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "MERIDIAN_CIRCULATION",
@@ -8998,9 +8953,6 @@
       ],
       "foundation_id": "golden_mandate_seal_v0_2B",
       "foundation_resource": "Edict Seal 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Rare",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT",
@@ -9589,9 +9541,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "sword_bones_v0_2B",
       "foundation_resource": "Severance Edge 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT",
@@ -10120,9 +10069,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "taiyin_lunar_body_v0_2B",
       "foundation_resource": "Lunar Yin Dew 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Rare",
       "ordinary_operation_tags": [
         "MERIDIAN_CIRCULATION",
@@ -10701,9 +10647,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "karma_knot_root_v0_2B",
       "foundation_resource": "Karmic Due 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT"
@@ -11223,9 +11166,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "verdant_returning_spring_v0_2B",
       "foundation_resource": "Spring Dew 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [],
       "primary_expression": "Qi Cultivation",
@@ -11693,9 +11633,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "seven_star_sword_heart_v0_2B",
       "foundation_resource": "Star Intent 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT",
@@ -12147,9 +12084,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "weak_reed_tendons_v0_2B",
       "foundation_resource": "Reed Flex 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Minor",
       "ordinary_operation_tags": [
         "RECOVERY"
@@ -12691,9 +12625,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "furnace_heart_record_v0_2B",
       "foundation_resource": "Furnace Heat 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [],
       "primary_expression": "Body Refining",
@@ -13239,9 +13170,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "dream_mirror_soul_anchor_v0_2B",
       "foundation_resource": "Mirror Trace 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT",
@@ -13759,9 +13687,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "star_sovereign_core_imprint_v0_2B",
       "foundation_resource": "Old Light 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Legendary",
       "ordinary_operation_tags": [
         "DANTIAN_REFINEMENT",
@@ -14363,9 +14288,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "iron_oath_skin_v0_2B",
       "foundation_resource": "Guarding Iron 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "KARMA_ALIGNMENT"
@@ -14920,9 +14842,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "beast_echo_marrow_v0_2A",
       "foundation_resource": "Pack Echo 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "COMPANION_ALIGNMENT",
@@ -15496,9 +15415,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "ash_born_remnant_core_v0_2B",
       "foundation_resource": "Remnant Cinder 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Mythic",
       "ordinary_operation_tags": [
         "DREAM_ALIGNMENT",
@@ -16141,9 +16057,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "mud_lotus_dantian_v0_2A",
       "foundation_resource": "Lotus Dew 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "DANTIAN_REFINEMENT",
@@ -16851,9 +16764,6 @@
       "foundation_challenge_routes": [],
       "foundation_id": "glass_heart_meridian_v0_2A",
       "foundation_resource": "Glass Reflection 0/1",
-      "global_boundaries": [
-        "Only expressions for Paths actually above 0 may activate."
-      ],
       "grade": "Major",
       "ordinary_operation_tags": [
         "DREAM_ALIGNMENT",

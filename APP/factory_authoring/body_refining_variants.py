@@ -15,7 +15,7 @@ APP = Path(__file__).resolve().parents[1]
 AUTHORITY = APP / "authority/Tianxia_Body_Refining_Variants_R1.json"
 # Keep the generated-byte pin in code; runtime/public packages need only JSON.
 # Rebuild the authority and update this pin together after source changes.
-AUTHORITY_SHA256 = "4de0e483d797f28a5a49eb174c1f5157b2c58dee32b39ef9a3e3a2efdb92413b"
+AUTHORITY_SHA256 = "fdfcad79788f35265a2d362ea3ac8b625aa25db07395e3dd1c8acd58f489ae46"
 BODY = "tianxia.path.body_refining"
 
 
@@ -59,9 +59,13 @@ def owned(sheet):
             if (row := selected(sid, sheet, require_owned=True))]
 
 
+def _picker_label(row):
+    return f"{row['aspect_name']} — Body Refining: {row['variant_name']}"
+
+
 def label(aspect_id, sheet):
     row = selected(aspect_id, sheet)
-    return row["picker_label"] if row else None
+    return _picker_label(row) if row else None
 
 
 def gate_note(aspect_id, sheet):
@@ -77,7 +81,7 @@ def gate_note(aspect_id, sheet):
 
 def payload(aspect_id, sheet):
     row = selected(aspect_id, sheet)
-    return {"id": row["id"], "label": row["picker_label"], "gate_note": gate_note(aspect_id, sheet)} if row else None
+    return {"id": row["id"], "label": _picker_label(row), "gate_note": gate_note(aspect_id, sheet)} if row else None
 
 
 def _base_ability(rule, sheet):
