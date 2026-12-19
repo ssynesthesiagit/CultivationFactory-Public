@@ -1167,7 +1167,6 @@
    ],
    "conditional": {
     "tianxia.path.body_refining": {
-     "description": "Body Refining through Venom Body",
      "any_owned_record_ids": [
       "tianxia.talent.poison.venom_body_method",
       "tianxia.scripture.poison.venom_body_scripture"

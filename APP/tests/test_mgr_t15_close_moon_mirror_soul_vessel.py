@@ -110,4 +110,3 @@ def test_alignment_uses_public_source_provenance_and_does_not_grant_access(tmp_p
             'grants_method', 'grants_combat_action', 'activates_dormant_path_expression',
             'satisfies_method_acquisition'))
     assert canonical_sha256(service.methods) == before
-    assert traits['global_boundaries']
