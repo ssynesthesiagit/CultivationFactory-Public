@@ -175,19 +175,21 @@ def test_background_origin_insight_inventory_is_source_backed_and_preference_onl
     for row in insights:
         authority_type = row.get("insight_authority", {}).get("authority_type", "Unresolved")
         counts[authority_type] = counts.get(authority_type, 0) + 1
-    # The planning menu offers 463 Insights: 84e7dfc1 (catalog 2.9.6) hides
-    # Insights whose typed prerequisites name an unverifiable condition,
-    # Tradition, or another hidden Insight (see
-    # test_rec1_p1b_insight_authority_accounting_and_runtime_boundary), and
-    # ff6c7707 (intentional) restored planning access to 27 Subpath-gated
-    # Insights (26 Path + 1 Aspect) without changing acquisition authority.
+    # Exact planning-menu inventory by explicit CAT3 authority type; these
+    # are preference-only planning choices, not acquisition authority. The
+    # menu lists only Insights whose printed prerequisites resolve (84e7dfc1,
+    # catalog 2.9.6): an unverifiable condition, a Tradition, or a
+    # prerequisite on another hidden Insight keeps one off the menu. Totals
+    # follow the Bible-migrated canonical catalog (CAT3-BIBLE-R1 grouping
+    # rebuild); ff6c7707 restored Subpath-gated planning access without
+    # changing how Insights are acquired.
     assert counts == {
         "Companion": 3,
         "General Cultivation": 22,
         "Metatechnique": 7,
         "Narrative / Secret": 6,
-        "Path": 124,
-        "Aspect": 300,
+        "Path": 126,
+        "Aspect": 260,
         "Technique-Forging": 1,
     }
 
