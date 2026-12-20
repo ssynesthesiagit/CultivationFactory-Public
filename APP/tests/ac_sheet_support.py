@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService

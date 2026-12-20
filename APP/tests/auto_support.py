@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE, foe_bundle
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
 
@@ -36,9 +36,9 @@ def _bundle(talents, aspect):
 
 
 def _engine(bundle, foe_at=(4, 6)):
-    engine = Gate4ControllerEngine(ROOT, match_seed="SUPPORT", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="SUPPORT", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -67,7 +67,7 @@ def fight(key, cl=20, dc=50, extras=(), pick=None):
     """``compiled`` in a live engine, tuned for table-text and scoring reads."""
     bundle = copy.deepcopy(compiled(key, cl, dc, tuple(extras), pick))
     engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     me.maximum_hp = me.current_hp = foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50
     me.resources['resource:core.martial_focus'] = 1

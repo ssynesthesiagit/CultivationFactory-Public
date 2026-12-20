@@ -11,10 +11,10 @@ import pytest
 from combat import typed_executor as ex, typed_reactions as rx
 from combat.factory_compiler import compile_character, apply_modifiers
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition, EconomyKind
 from combat.gate3_reducer import Gate3EventReducer, enrich_committed_events, canonical_state_document
 from combat.reaction_triggers import classify_mechanic
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_named_resources import SHEET
 
 APP = Path(__file__).resolve().parents[1]
@@ -28,8 +28,8 @@ def bundle(ids, **kw):
     return compile_character(sheet, actor_id=ACTOR)
 
 def engine_for(b):
-    return Gate2Engine(APP, match_seed='AUDIT-20260926', typed_bundles=(b,),
-                      roster_setup={'primary_actor_ids':[ACTOR,AN], 'team_by_actor':{ACTOR:'team:a',AN:'team:b'}})
+    return Gate2Engine(APP, match_seed='AUDIT-20260926', typed_bundles=(b, foe_bundle()),
+                      roster_setup={'primary_actor_ids':[ACTOR,FOE], 'team_by_actor':{ACTOR:'team:a',FOE:'team:b'}})
 
 def action(e, name):
     return next(a for a in e.action_catalog.values() if a.owner_id == ACTOR and a.display_name == name)
@@ -44,9 +44,9 @@ def test_field_formula_offensive_option_can_target_hostiles():
 
 def test_purify_removes_poison_instead_of_applying_it():
     e = engine_for(bundle(['LIFE_BASE_PURIFY_THE_PULSE']))
-    target = e.state.actors[AN]
+    target = e.state.actors[FOE]
     target.team_id = e.state.actors[ACTOR].team_id
-    e._apply_condition(target, 'condition:typed.poisoned', 'audit:existing_poison', AN, expires_on='UNTIL_REMOVED')
+    e._apply_condition(target, 'condition:typed.poisoned', 'audit:existing_poison', FOE, expires_on='UNTIL_REMOVED')
     a = action(e,'Purify the Pulse: Remove Poisoned')
     ex.run_effects(context(e,a,target),a.parameters['typed']['effects'])
     assert not any(c.condition_id=='condition:typed.poisoned' for c in target.conditions.values()), [c.model_dump() for c in target.conditions.values()]
@@ -65,7 +65,7 @@ def test_compiler_preserves_normalized_reaction_kind(grant_id, key):
 
 def test_yang_overheat_waits_until_the_attack_resolves():
     e = engine_for(bundle(['TAL_YANG_OVERKINDLED_RESPONSES']))
-    actor, foe = e.state.actors[ACTOR], e.state.actors[AN]
+    actor, foe = e.state.actors[ACTOR], e.state.actors[FOE]
     a = next(iter(e.action_catalog.values()))
     ex.block_mark(ex.Context(e,actor,a,None,{},[foe],foe), {'type':'mark','mark':'Overkindled Mark','applies_to':'target'})
     before=foe.current_hp
@@ -74,16 +74,16 @@ def test_yang_overheat_waits_until_the_attack_resolves():
 
 def test_damage_soak_does_not_suppress_free_yin_response():
     e=engine_for(bundle(['TAL_YIN_MARKING_A_CREATURE','TAL_YIN_SPENDING_A_WANING_MARK']))
-    actor, foe=e.state.actors[ACTOR],e.state.actors[AN]
+    actor, foe=e.state.actors[ACTOR],e.state.actors[FOE]
     a=action(e,'Mark the Waning')
     ex.run_effects(context(e,a,foe),a.parameters['typed']['effects'])
     e.typed_reaction_rows[ACTOR].insert(0, {'feature_id':'audit:soak','block':'damage_soak','resource_id':'resource:core.qi','max_spend':1,'die':6,'minimum_damage':1})
-    remaining=rx.on_damage(e,actor,20,0,source_actor_id=AN)
+    remaining=rx.on_damage(e,actor,20,0,source_actor_id=FOE)
     assert remaining>0 and not actor.reaction_available
     assert not ex.bears_mark(foe,ACTOR,'Waning Mark'), 'the free Diminish Force response was suppressed by the paid soak'
 
 def test_auto_does_not_wait_for_a_guard_whose_required_resource_is_missing():
-    e=engine_for(bundle([])); actor=e.state.actors[ACTOR]; foe=e.state.actors[AN]
+    e=engine_for(bundle([])); actor=e.state.actors[ACTOR]; foe=e.state.actors[FOE]
     base={'block':'generic','free':False,'costs':[],'numbers':{'pb':4},'range_ft':None}
     early={**base,'feature_id':'audit:early','kind':'attacked','effects':[{"roll_target": None, 'type':'attack_modifier','applies_to':'attacker','flat':2}]}
     late={**base,'feature_id':'audit:late','kind':'damaged','requires_resource':'resource:named.empty','effects':[{'type':'damage_modifier','applies_to':'self','flat':4}]}
@@ -109,7 +109,7 @@ def test_optional_variant_keeps_later_always_on_modifier():
 
 def test_demon_mark_bonus_applies_to_damage_without_an_attack_roll():
     e=engine_for(bundle(['tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark']))
-    actor,foe=e.state.actors[ACTOR],e.state.actors[AN]
+    actor,foe=e.state.actors[ACTOR],e.state.actors[FOE]
     a=action(e,'Demon Mark')
     # Establish the actual failed-save payload without relying on a favourable die.
     ex.run_effects(context(e,a,foe), a.parameters['typed']['effects'][0]['on_fail'])
@@ -121,7 +121,7 @@ def test_demon_mark_bonus_applies_to_damage_without_an_attack_roll():
 
 def test_existing_guard_and_mark_events_replay_exactly():
     e=engine_for(bundle(['TAL_YANG_OVERKINDLED_RESPONSES']))
-    actor,foe=e.state.actors[ACTOR],e.state.actors[AN]
+    actor,foe=e.state.actors[ACTOR],e.state.actors[FOE]
     before=e.state.model_copy(deep=True); offset=len(e.events)
     a=next(iter(e.action_catalog.values()))
     ex.block_mark(ex.Context(e,actor,a,None,{},[foe],foe),{'type':'mark','mark':'Overkindled Mark','applies_to':'target'})
@@ -141,7 +141,7 @@ def test_mark_the_waning_can_target_an_enemy():
 
 def test_yin_mark_retains_printed_expiry():
     e=engine_for(bundle(['TAL_YIN_MARKING_A_CREATURE']))
-    a=action(e,'Mark the Waning'); foe=e.state.actors[AN]
+    a=action(e,'Mark the Waning'); foe=e.state.actors[FOE]
     ex.run_effects(context(e,a,foe),a.parameters['typed']['effects'])
     mark=next(c for c in foe.conditions.values() if 'waning_mark' in c.condition_id)
     assert mark.expires_on not in (None,'UNTIL_REMOVED'), mark.model_dump()
@@ -172,7 +172,7 @@ def test_ignite_keeps_its_mandatory_hit_damage():
 
 def test_cinder_reduce_healing_does_not_heal_the_enemy():
     e=engine_for(bundle(['ASH_BASE_CINDER_BRAND']))
-    foe=e.state.actors[AN];foe.current_hp-=10
+    foe=e.state.actors[FOE];foe.current_hp-=10
     a=action(e,'Cinder Brand: Reduce Healing')
     rider=a.parameters['typed']['effects'][0]['on_hit'][1]
     before=foe.current_hp
@@ -181,7 +181,7 @@ def test_cinder_reduce_healing_does_not_heal_the_enemy():
 
 def test_demon_mark_watch_observes_an_ally_kill():
     e=engine_for(bundle(['tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark']))
-    actor,foe=e.state.actors[ACTOR],e.state.actors[AN]
+    actor,foe=e.state.actors[ACTOR],e.state.actors[FOE]
     a=action(e,'Demon Mark')
     ex.run_effects(context(e,a,foe),a.parameters['typed']['effects'][0]['on_fail'])
     assert any(m.target_field=='typed_watch' for m in actor.modifiers.values())

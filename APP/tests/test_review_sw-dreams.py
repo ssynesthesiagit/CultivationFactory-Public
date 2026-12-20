@@ -10,7 +10,7 @@ from pathlib import Path
 
 from combat import typed_executor as te
 from combat.factory_compiler import compile_character
-from tests.h1_support import FOE as H1_FOE
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent
 from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
@@ -41,7 +41,7 @@ def _compiled(key, dc=50):
 def _fight(key, dc=50):
     b=copy.deepcopy(_compiled(key,dc))
     e=_engine(b,foe_at=(4,6))
-    me,foe=e.state.actors[ME],e.state.actors[H1_FOE]
+    me,foe=e.state.actors[ME],e.state.actors[FOE]
     foe.maximum_hp=foe.current_hp=2000
     foe.armor_class=-50
     me.resources[FOCUS]=1
@@ -79,7 +79,7 @@ def test_dream_prison_ends_all_restrictions_on_one_repeat_save():
     _cast(e,'Dream Prison')
     assert e._effective_speed(foe)==0 and not foe.reaction_available
     e.end_turn()
-    assert e.state.current_actor_id==H1_FOE
+    assert e.state.current_actor_id==FOE
     foe.saving_throws['WIS']=100
     before=len(_payloads(e,'SAVE_ROLLED'))
     e.end_turn()

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR = "actor:factory.test"
@@ -47,9 +47,9 @@ def _weapons_of(items, paths=("tianxia.path.qi_cultivation",), extra_ids=(), str
 
 
 def _duel(bundle, seed, *, gap=1):
-    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ACTOR, AN], "team_by_actor": {ACTOR: "team:a", AN: "team:b"}})
-    me, foe = engine.state.actors[ACTOR], engine.state.actors[AN]
+    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})
+    me, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
     me.position, foe.position = me.position.model_copy(update={"x": 3, "y": 6}), foe.position.model_copy(update={"x": 3 + gap, "y": 6})
     engine.state.current_actor_id = ACTOR
     return engine, me, foe

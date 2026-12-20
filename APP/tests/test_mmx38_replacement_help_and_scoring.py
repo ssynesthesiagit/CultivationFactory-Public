@@ -68,9 +68,9 @@ def _score(engine, target_hp):
     from combat.gate4_context import build_decision_context
     from combat.gate4_controller import LocalDeterministicController
     from combat.gate4_policy import PolicyLibrary
-    from tests.h1_support import FOE as H1_FOE
+    from tests.generic_reactions_support import FOE
 
-    engine.state.actors[H1_FOE].current_hp = target_hp
+    engine.state.actors[FOE].current_hp = target_hp
     context = build_decision_context(engine, PolicyLibrary(APP).for_actor(ME)[0], for_ai=True)
     controller = LocalDeterministicController()
     out = {}

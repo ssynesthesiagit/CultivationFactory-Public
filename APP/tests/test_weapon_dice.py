@@ -21,9 +21,9 @@ import pytest
 
 import combat.factory_compiler as factory_compiler
 from combat.factory_compiler import _walk, _weapon_dice, compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.tabletop_support import LEFT, table_fight
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,19 +77,19 @@ def _bundle(items, *, dc):
 def _cyclone_cut(items, *, dc):
     """Use Cyclone Cut on an adjacent foe: (the damage rolls, the damage types committed, hit points the foe lost, what the actor spent)."""
     bundle = _bundle(items, dc=dc)
-    engine = Gate4ControllerEngine(ROOT, match_seed="DICE", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="DICE", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     me.action_available, me.bonus_action_available, me.reaction_available = True, True, True
     matches = [c for c in engine.legal_candidates() if c.display_name == "Cyclone Cut"]
     assert matches, f"Cyclone Cut is not a legal action; legal: {sorted(c.display_name for c in engine.legal_candidates())}"
     candidate, hp, before, mark = matches[0], foe.current_hp, dict(me.resources), len(engine.events)
     engine.execute_intent(ActionIntent(intent_id="i-cyclone", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
-                                       state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids or (AN,),
+                                       state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids or (FOE,),
                                        destination=candidate.destination))
     events = engine.events[mark:]
     rolled = [e.payload for e in events if e.event_type == "DAMAGE_ROLLED"]

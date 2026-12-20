@@ -20,13 +20,13 @@ from combat.canonical import canonical_bytes
 from combat.effect_endings import parse_round
 from combat.flight import FLIGHT_CONDITION, grant_flight
 from combat.factory_compiler import compile_character, compiled_skill_sheet
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_models import DecisionContext
 from combat.gate5_service import CombatService
 from combat.typed_executor import Context, resolve_opposed_check
 from factory_authoring.rider_patterns_flight_skills import convert
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_auto_docket import ME, _my_turn, _sheet
 from tools.build_typed_mechanics_authority import build
 from tools.typed_mechanics_helpers import source_texts
@@ -75,9 +75,9 @@ def sheet(talents=(), skills=()):
 def fight(value, *, authority=None):
     engine = Gate4ControllerEngine(
         ROOT, match_seed="GENERAL-FLIGHT-SKILLS",
-        typed_bundles=(compile_character(value, actor_id=ME, typed_authority=authority),),
-        roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                      "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}},
+        typed_bundles=(compile_character(value, actor_id=ME, typed_authority=authority), foe_bundle()),
+        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}},
     )
     _my_turn(engine)
     return engine
@@ -382,11 +382,11 @@ def test_expertise_is_used_by_actual_opposed_checks_and_survives_service_reload(
     value = sheet([source], [{"skill": skill, "bonus": 8, "proficiency_multiplier": 1}])
     engine = fight(value)
     ctx = context(engine, ME)
-    opposed = resolve_opposed_check(ctx, engine.state.actors[AN],
+    opposed = resolve_opposed_check(ctx, engine.state.actors[FOE],
                                     {"kind": "check", "skill": skill, "ability": ability},
                                     {"kind": "check", "ability": ability})
     assert opposed.actor.modifier == 12
-    assert skill_bonus(engine, engine.state.actors[AN], skill, 2) == 2
+    assert skill_bonus(engine, engine.state.actors[FOE], skill, 2) == 2
     service, match_id, session, decision = service_match(tmp_path, value)
     assert skill_bonus(session.engine, session.engine.state.actors[LEFT], skill, 2) == 12
     end = next(c for c in decision.legal_candidates if c.kind == "END_TURN")

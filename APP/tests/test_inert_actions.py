@@ -9,10 +9,10 @@ from pathlib import Path
 
 from combat.factory_compiler import _does_something, compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.gate4_context import build_decision_context
 from combat.gate4_policy import PolicyLibrary
 from combat.on_hit_data import seal_on_hit
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR = "actor:factory.inert_check"
@@ -63,8 +63,8 @@ def test_the_ai_menu_leaves_out_an_inert_ability_and_the_player_menu_keeps_it():
     assert not by_name["Real Bolt"]["parameters"].get("inert")
     assert not any(row["parameters"].get("inert") for row in bundle["action_catalog"] if ".weapon." in row["source_definition_id"])
 
-    engine = Gate2Engine(ROOT, match_seed="INERT-MENU", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ACTOR, AN], "team_by_actor": {ACTOR: "team:a", AN: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="INERT-MENU", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})
     engine.state.current_actor_id = ACTOR
     policy, _ = PolicyLibrary(ROOT).for_actor(ACTOR)
     recall, bolt = by_name["Bare Recall"]["source_definition_id"], by_name["Real Bolt"]["source_definition_id"]

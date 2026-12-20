@@ -507,7 +507,6 @@ def climb_check(engine, actor, previous, destination, intent):
     from .typed_executor import Context, check_modes
     from .gate2_runtime_models import ActionDefinition, EconomyKind
     from .roll_checkpoints import floored
-    from . import ext  # floored: a d20 floor on the check
     from .typed_executor import _exhaustion_check_penalty
     from .roll_checkpoints import rewrite_d20
     source = 'system:combat.climbing'

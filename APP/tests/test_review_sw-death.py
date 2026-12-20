@@ -8,7 +8,7 @@ import pytest
 
 from combat import typed_executor as te, typed_reactions as tr, zones
 from combat.factory_compiler import compile_character
-from tests.h1_support import FOE as H1_FOE
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent
 from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
@@ -38,7 +38,7 @@ def _compiled(key, cl=20, dc=50):
 
 def _fight(key, cl=20, dc=50, foe_at=(4, 6)):
     b = copy.deepcopy(_compiled(key, cl, dc)); e = _engine(b, foe_at=foe_at)
-    me, foe = e.state.actors[ME], e.state.actors[H1_FOE]
+    me, foe = e.state.actors[ME], e.state.actors[FOE]
     me.maximum_hp = me.current_hp = foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50
     me.resources['resource:core.martial_focus'] = 1
@@ -50,7 +50,7 @@ def _cast(e, name, at=None, target=None, contains=''):
         and (at is None or c.destination and (c.destination.x, c.destination.y) == at)
         and (target is None or target in c.target_ids)]
     assert cs, (name, contains, at, target)
-    pos = e.state.actors[H1_FOE].position
+    pos = e.state.actors[FOE].position
     c = min(cs, key=lambda c: (len(c.display_name), 0 if c.destination is None else abs(c.destination.x-pos.x)+abs(c.destination.y-pos.y)))
     e.execute_intent(ActionIntent(intent_id='review', decision_id=c.decision_id, candidate_id=c.candidate_id,
         state_version=c.state_version, actor_id=ME, target_ids=c.target_ids, destination=c.destination))
@@ -64,7 +64,7 @@ def _rolls(e, prefix='DAMAGE:'):
     return [r for r in e.rolls if r.reason.startswith(prefix)]
 
 
-def _target_damage_rolls(e, target_id=H1_FOE):
+def _target_damage_rolls(e, target_id=FOE):
     ids={event.payload['roll_id'] for event in e.events if event.event_type=='DAMAGE_ROLLED' and target_id in event.target_ids}
     return [r for r in e.rolls if r.roll_id in ids]
 
@@ -88,7 +88,7 @@ def test_bone_bastion_does_not_give_an_ally_the_objects_defenses():
 
 def test_bone_ward_does_not_add_the_grave_object_bonus_without_an_object():
     _,e,me,foe=_fight('tianxia.talent.death.bone_ward_last_breath_witness#bone_ward');ally=_ally(e,me)
-    remaining=tr.on_damage(e,ally,100,0,source_actor_id=H1_FOE)
+    remaining=tr.on_damage(e,ally,100,0,source_actor_id=FOE)
     rolls=[r for r in e.rolls if r.expression.startswith('3d8')]
     assert len(rolls)==1 and 100-remaining==rolls[0].total
     assert me.resources['resource:core.qi']==99

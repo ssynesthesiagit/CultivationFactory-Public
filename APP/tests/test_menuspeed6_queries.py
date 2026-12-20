@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from combat import ext, menu_rank
+from combat import menu_rank
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import Position
 from combat.read_queries import candidate_pass

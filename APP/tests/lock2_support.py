@@ -1,11 +1,8 @@
-"""Shared real-table helpers moved out of tests/test_lock2_persistence.py.
+"""Shared real-table helpers for the table tests (``table_match``, ``act``, ``next_own_turn``).
 
-That donor is slated for deletion in the ruthless test cut, but surviving
-tests import ``act``/``table_match`` from it. The bodies below are verbatim
-copies of the donor's helpers (and of ``_install`` from
-tests/test_factory_live_match.py, which ``table_match`` needs), so no
-survivor imports a test module that is going away. The donor's own hook-era
-tests are not moved here.
+The helper-only tests/test_lock2_persistence.py had no test functions and was
+removed; ``_install``/``ROOT`` live here so table tests build their own
+fixtures instead of importing another test module.
 """
 import json
 import zipfile

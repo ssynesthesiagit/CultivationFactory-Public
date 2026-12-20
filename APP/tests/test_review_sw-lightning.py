@@ -9,7 +9,7 @@ import pytest
 
 from combat import typed_executor as te, typed_reactions as tr, zones
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent, ZoneState
 from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
@@ -37,7 +37,7 @@ def _compiled(key, cl=20, dc=50, armed=False, extra=()):
 def _fight(key, cl=20, dc=50, armed=False, foe_at=(4,6), extra=()):
     bundle = copy.deepcopy(_compiled(key,cl,dc,armed,extra))
     engine = _engine(bundle,foe_at=foe_at)
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50
     me.resources['resource:core.martial_focus'] = 1
@@ -48,7 +48,7 @@ def _cast(engine,prefix,contains='',target_id=None):
     candidates = [c for c in engine.legal_candidates() if c.display_name.startswith(prefix) and contains in c.display_name
                   and (target_id is None or target_id in c.target_ids)]
     assert candidates,(prefix,contains)
-    pos = engine.state.actors[AN].position
+    pos = engine.state.actors[FOE].position
     candidate = min(candidates,key=lambda c:(0 if c.destination is None else abs(c.destination.x-pos.x)+abs(c.destination.y-pos.y),len(c.display_name)))
     engine.execute_intent(ActionIntent(intent_id='review',decision_id=candidate.decision_id,
         candidate_id=candidate.candidate_id,state_version=candidate.state_version,actor_id=ME,
@@ -209,7 +209,7 @@ def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,
 
 def test_prison_preserves_restraint_immunity():
     _,engine,me,foe=_fight('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison')
-    engine.typed_reaction_rows[AN]=[{'block':'condition_immunity','conditions':['restrained']}]
+    engine.typed_reaction_rows[FOE]=[{'block':'condition_immunity','conditions':['restrained']}]
     _cast(engine,'Magma Prison');engine.end_turn()
     assert not _conditions(foe,'restrained') and not _damage(engine)
 
@@ -267,7 +267,7 @@ def test_formation_extinguishing_edict_suppresses_the_area_on_a_lightning_check(
     _,engine,me,foe=_fight('tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict')
     assert not [c for c in engine.legal_candidates()
                 if c.display_name.startswith('Formation-Extinguishing Edict')]
-    ward=ZoneState(zone_id='test:ward',source_definition_id='test:ward',owner_id=AN,
+    ward=ZoneState(zone_id='test:ward',source_definition_id='test:ward',owner_id=FOE,
         center=foe.position,radius_cells=0,affected_cells=(foe.position,),
         concentration_link=False,created_round=1,
         trigger_profile={'kind':'TYPED','name':'Test Domain Ward','numbers':{'save_dc':5}})
@@ -286,7 +286,7 @@ def test_magma_armor_resists_fire_without_global_immunity():
     _,engine,me,foe=_fight('tianxia.talent.magma.lava_burst_magma_armor#magma_armor')
     _cast(engine,'Magma Armor')
     assert not any(m.target_field=='damage_immunity' for m in me.modifiers.values())
-    assert tr.defend(engine,me,20,'FIRE','test:fire',AN)==10
+    assert tr.defend(engine,me,20,'FIRE','test:fire',FOE)==10
 
 
 # STRIPALL accepted debt (MAINREDMUSE307): test_electric_fist_success_does_not_slow_or_deny_all_reactions

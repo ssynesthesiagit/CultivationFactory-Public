@@ -6,8 +6,8 @@ from pathlib import Path
 from combat import zones
 from combat.factory_compiler import compile_character
 from combat.gate4_engine import Gate4ControllerEngine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +17,9 @@ OWNER = "actor:factory.waller"
 def _engine(aspect: str, talents: list[str]) -> Gate4ControllerEngine:
     sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": talents}}
     bundle = compile_character(sheet, actor_id=OWNER)
-    return Gate4ControllerEngine(ROOT, match_seed="WALLS", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                     "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    return Gate4ControllerEngine(ROOT, match_seed="WALLS", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                     "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
 
 
 def _raise(engine: Gate4ControllerEngine, name: str, at: tuple[int, int]) -> None:
@@ -42,8 +42,8 @@ def test_a_lava_wall_stands_across_the_line_and_blocks_movement_and_sight():
     assert wall.trigger_profile["visual"]["material"] == "lava" and wall.trigger_profile["wall"]["blocks_movement"]
     assert cells <= engine.grid.blocked
     assert not engine.grid.line_of_sight(Position(x=3, y=6), Position(x=14, y=6))
-    foe = engine.state.actors[AN]
-    engine.state.current_actor_id = AN
+    foe = engine.state.actors[FOE]
+    engine.state.current_actor_id = FOE
     foe.movement_remaining_ft = 30
     assert not any(c.destination.x <= 8 and 2 <= c.destination.y <= 9 for c in engine._movement_candidates(foe)
                    if c.destination is not None and (c.destination.x, c.destination.y) in cells)
@@ -58,7 +58,7 @@ def test_a_wall_of_smoke_hides_can_be_walked_through_gives_disadvantage_through_
     zones.sync_walls(engine)
     cells = {(cell.x, cell.y) for cell in wall.affected_cells}
     assert not cells & engine.grid.blocked and not cells & engine.grid.opaque  # walk through it; attacks are still possible
-    me, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    me, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE" and zones.attack_mode(engine, foe, me) == "DISADVANTAGE"
     wall.trigger_profile["wall"] = {"obscures": "hostile"}  # Monsoon Wall: only its creator's foes can't see through
     assert zones.attack_mode(engine, me, foe) is None and zones.attack_mode(engine, foe, me) == "DISADVANTAGE"

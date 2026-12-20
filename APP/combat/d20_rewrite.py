@@ -608,8 +608,6 @@ def _answer(engine: Any, rule: Rule, holder: Holder, rc: RollCtx) -> tuple[dict[
 
 
 def rewrite(engine: Any, roll: Any, intent: Any) -> dict[str, Any] | None:
-    from . import ext as _ext  # noqa: F401 -- package import order
-
     if roll.natural_result is None:
         return None
     try:

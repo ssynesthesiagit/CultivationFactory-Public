@@ -12,14 +12,15 @@ import pytest
 from combat import factory_compiler, senses, stealth, zones
 from combat.diagnostics import CombatGate1Error
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.lighting_darkness_support import use_printed_rules_file
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.docket"
+FOE2 = "actor:factory.foe2"
 QI = "resource:core.qi"
 FOCUS = "resource:core.martial_focus"
 DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "TAL_DARK_RAPID_MELD", "TAL_DARK_PERSISTENT_MELD"]
@@ -30,11 +31,12 @@ def _sheet(talents: list[str], aspects: list[str] | None = None, **extra) -> dic
 
 
 def _fight(sheet: dict, me_at=(3, 6), foe_at=(10, 6), seed="DOCKET", second_foe=None) -> Gate4ControllerEngine:
-    extra = {LEE: "team:b"} if second_foe else {}
-    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(compile_character(sheet, actor_id=ME),),
-                                   roster_setup={"primary_actor_ids": [ME, AN, *extra], "team_by_actor": {ME: "team:a", AN: "team:b", **extra},
-                                                 "starting_positions": {ME: {"x": me_at[0], "y": me_at[1]}, AN: {"x": foe_at[0], "y": foe_at[1]},
-                                                                        **({LEE: {"x": second_foe[0], "y": second_foe[1]}} if second_foe else {})}})
+    extra = {FOE2: "team:b"} if second_foe else {}
+    foe_bundles = [foe_bundle()] + ([foe_bundle(FOE2)] if second_foe else [])
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(compile_character(sheet, actor_id=ME), *foe_bundles),
+                                   roster_setup={"primary_actor_ids": [ME, FOE, *extra], "team_by_actor": {ME: "team:a", FOE: "team:b", **extra},
+                                                 "starting_positions": {ME: {"x": me_at[0], "y": me_at[1]}, FOE: {"x": foe_at[0], "y": foe_at[1]},
+                                                                        **({FOE2: {"x": second_foe[0], "y": second_foe[1]}} if second_foe else {})}})
     _my_turn(engine)
     return engine
 
@@ -65,7 +67,7 @@ def _move(engine, actor, to):
 # ------------------------------------------------------------------------------------------------ 1. senses
 def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_darkness():
     engine = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert senses.of(engine, me) == {"darkvision": {"range_ft": 60}}
     assert senses.of(engine, foe) == {}
     _do(engine, "Shape Darkness: plain Darkness")
@@ -78,7 +80,7 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
     assert zones.attack_mode(engine, foe, me) == "DISADVANTAGE"
     # The same Darkness made Pure: Darkvision reaches 5 feet inside it.
     engine2 = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
-    me2, foe2 = engine2.state.actors[ME], engine2.state.actors[AN]
+    me2, foe2 = engine2.state.actors[ME], engine2.state.actors[FOE]
     _do(engine2, "Shape Darkness: Pure Darkness")
     _do(engine2, "Darkness", at=(10, 6))
     assert zones.hidden_from(engine2, me2, foe2) is True
@@ -89,7 +91,7 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
 
 def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
     engine = _fight(_sheet([*DARK, "TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_DARKVISION"]))  # Dark Slaughter is the starting Meld
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert senses.meld_of(engine, me) == "TAL_DARK_DARK_SLAUGHTER"
     assert senses.of(engine, me) == {}
     _do(engine, "Darkness", at=(10, 6))
@@ -99,18 +101,18 @@ def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
 def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness_and_ends_next_turn():
     sheet = _sheet(["tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn"], ["tianxia.aspect.the_hidden_eye"])
     engine = _fight(sheet, foe_at=(6, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     names = _names(engine)
     assert {"Sight Beyond Sight: Tremorsense", "Sight Beyond Sight: Blindsight (expend Martial Focus)"} <= names
     assert me.resources[FOCUS] == 1
-    engine._apply_condition(foe, stealth.HIDDEN, "test", AN, expires_on="UNTIL_REMOVED", data={"stealth_total": 30})
+    engine._apply_condition(foe, stealth.HIDDEN, "test", FOE, expires_on="UNTIL_REMOVED", data={"stealth_total": 30})
     assert engine._attack_mode(me, foe) == "DISADVANTAGE"
     _do(engine, "Sight Beyond Sight: Blindsight (expend Martial Focus)")
     assert me.resources[FOCUS] == 0
     assert senses.of(engine, me) == {"blindsight": {"range_ft": 45}}  # CL 10-14 (Core): 45 feet
     assert engine._attack_mode(me, foe) == "NORMAL"  # it sees the hidden creature: no Disadvantage
     assert engine._attack_mode(foe, me) == "NORMAL"  # nor does the hidden one gain Advantage against it
-    assert stealth.search(engine, me, 0, "test") == [AN]  # found with no roll
+    assert stealth.search(engine, me, 0, "test") == [FOE]  # found with no roll
     assert stealth.hidden(foe) is None
     # At the start of its next turn the sense is gone.
     engine.state.round_number += 1
@@ -121,15 +123,15 @@ def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness
 def test_tremorsense_pinpoints_a_hidden_creature_for_a_search_but_is_not_sight():
     sheet = _sheet(["tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn"], ["tianxia.aspect.the_hidden_eye"])
     engine = _fight(sheet, foe_at=(6, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     _do(engine, "Sight Beyond Sight: Tremorsense")
-    engine._apply_condition(foe, stealth.HIDDEN, "test", AN, expires_on="UNTIL_REMOVED", data={"stealth_total": 30})
+    engine._apply_condition(foe, stealth.HIDDEN, "test", FOE, expires_on="UNTIL_REMOVED", data={"stealth_total": 30})
     assert engine._attack_mode(me, foe) == "DISADVANTAGE"  # "does not count as sight"
-    assert stealth.search(engine, me, 0, "test") == [AN]
+    assert stealth.search(engine, me, 0, "test") == [FOE]
     far = _fight(sheet, foe_at=(15, 6))  # 60 feet away: outside even the CL 10-14 45-foot range
     _do(far, "Sight Beyond Sight: Tremorsense")
-    far._apply_condition(far.state.actors[AN], stealth.HIDDEN, "test", AN, expires_on="UNTIL_REMOVED", data={"stealth_total": 99})
-    assert far.state.actors[AN].entity_id not in stealth.search(far, far.state.actors[ME], 0, "test")  # out of range: a roll, and 99 is not met
+    far._apply_condition(far.state.actors[FOE], stealth.HIDDEN, "test", FOE, expires_on="UNTIL_REMOVED", data={"stealth_total": 99})
+    assert far.state.actors[FOE].entity_id not in stealth.search(far, far.state.actors[ME], 0, "test")  # out of range: a roll, and 99 is not met
 
 
 def test_senses_come_from_aspects_path_features_and_martial_focus():
@@ -179,7 +181,7 @@ def test_poison_sense_is_a_passive_information_sense_30_feet_and_60_at_core_form
             {"feature_id": talent, "sense": "poison_sense", "range_ft": feet, "when": "always"}]
     assert senses.rules()["kinds"]["poison_sense"]["sight"] is False
     engine = _fight(_sheet([talent], ["tianxia.aspect.poison"]))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert senses.of(engine, me) == {"poison_sense": {"range_ft": 60}}  # _sheet is CL 10
     assert senses.of(engine, foe) == {}
     assert not senses.pinpoints(engine, me, foe)
@@ -206,7 +208,7 @@ def test_darkness_flows_around_a_corner_but_never_through_a_wall():
     assert (10, 6) in cells and (11, 6) in cells and (12, 6) not in cells and (13, 6) not in cells  # 15 feet, but through the wall
     engine, zone, cells = darkness(gap=7)
     assert (12, 7) in cells and (13, 6) in cells  # through the gap and round the corner, still within 15 feet of the center
-    assert (12, 6) not in cells and not zones._inside(engine, engine.state.actors[AN], zone)
+    assert (12, 6) not in cells and not zones._inside(engine, engine.state.actors[FOE], zone)
 
 
 def test_a_aspect_does_not_reach_a_creature_behind_a_wall():
@@ -214,8 +216,8 @@ def test_a_aspect_does_not_reach_a_creature_behind_a_wall():
 
     engine = _fight(_sheet([*DARK]), foe_at=(12, 6))
     area = {"shape": "sphere", "size_ft": 20}
-    foe = engine.state.actors[AN]
-    assert [row.entity_id for row in _area_targets(engine, engine.state.actors[ME], Position(x=10, y=6), area)] == [AN]
+    foe = engine.state.actors[FOE]
+    assert [row.entity_id for row in _area_targets(engine, engine.state.actors[ME], Position(x=10, y=6), area)] == [FOE]
     _wall(engine, [(11, y) for y in range(0, 20)])
     assert _area_targets(engine, engine.state.actors[ME], Position(x=10, y=6), area) == []
     cells = {(cell.x, cell.y) for cell in area_cells(engine, engine.state.actors[ME].position, Position(x=10, y=6), area)}
@@ -281,7 +283,7 @@ def test_attacking_a_wall_rolls_against_its_ac_and_a_whole_wall_ends_at_zero():
 def test_three_quarters_cover_behind_a_dune_wall_and_half_behind_a_humble_wall():
     engine = _fight(_sheet(["tianxia.talent.sand.glass_burial_mirage_arts#dune_wall", "TAL_EARTH_HUMBLE_WALL"], ["tianxia.aspect.sand", "tianxia.aspect.earth"], **WEAPON),
                     me_at=(3, 6), foe_at=(10, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert engine._cover_bonus_actor_to_actor(me, foe) == 0
     _cast_wall(engine, "Dune Wall", (6, 6))
     assert engine._cover_bonus_actor_to_actor(me, foe) == 5
@@ -325,7 +327,7 @@ def test_the_ai_raises_a_wall_between_itself_and_enemies_when_hurt():
 def _ctx(engine, action_name=None):
     from combat import typed_executor
 
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     action = next(row for row in engine.action_catalog.values() if row.owner_id == ME and (action_name is None or row.display_name == action_name))
     return typed_executor.Context(engine, me, action, None, dict(action.parameters.get("typed") or {}), [foe], foe, {})
 
@@ -339,7 +341,7 @@ def test_hungry_flame_is_an_augment_on_ignite_against_a_kindled_target_and_a_kil
     assert dict(variant.costs).get(QI, 0) == dict(base.costs).get(QI, 0) + 1  # "Cost: +1 CP"
     on_hit = next(e for e in variant.parameters["typed"]["effects"] if e["type"] == "attack")["on_hit"]
     assert any(e["type"] == "if_target" and e["condition"] == "kindled" for e in on_hit)
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     ctx = _ctx(engine, "Ignite: Bonus vs Kindled + Hungry Flame")
     hungry = next(e for e in on_hit if e["type"] == "if_target")
     hp = foe.current_hp
@@ -410,7 +412,7 @@ def test_court_of_the_half_waking_moon_zone_save_branches():
     sheet = _sheet(["tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain"], ["tianxia.aspect.dreams"])
     for bonus, expect_drowsy in ((-100, True), (100, False)):
         engine = _fight(sheet, foe_at=(6, 6), seed="ODRC34-COURT")
-        foe = engine.state.actors[AN]
+        foe = engine.state.actors[FOE]
         candidate = next(c for c in engine.legal_candidates() if "Half-Waking Moon" in c.display_name)
         engine.execute_intent(ActionIntent(intent_id="court", decision_id=candidate.decision_id,
                                            candidate_id=candidate.candidate_id, state_version=candidate.state_version,
@@ -423,7 +425,7 @@ def test_court_of_the_half_waking_moon_zone_save_branches():
         before = len(engine.events)
         zones.on_turn_start(engine, foe)
         committed = [e for e in engine.events[before:]
-                     if e.event_type == "DAMAGE_COMMITTED" and AN in (e.target_ids or ())]
+                     if e.event_type == "DAMAGE_COMMITTED" and FOE in (e.target_ids or ())]
         assert committed and sum(int(e.payload.get("hp_damage") or 0) for e in committed) > 0
         assert any(c.condition_id == "condition:typed.drowsy" for c in foe.conditions.values()) == expect_drowsy
 
