@@ -67,20 +67,20 @@
       "size": 1539
     },
     "body_refining.path_index.p2a.json": {
-      "sha256": "ec03c776309d338d6b1b20db4bb8ac2cc2d1c789aac23475517a94f875103d7e",
-      "size": 27629
+      "sha256": "af38afc3ab683953f401063adac73ce11d6b812313cff21e3c63febf77776578",
+      "size": 27714
     },
     "open_ended_compatibility_resolver.py": {
       "sha256": "c1d421d768adf8ee3b4e22f044ec1520128a19469909476c3a0fad6bcf6a3fac",
       "size": 8864
     },
     "qi_cultivation.path_index.p2a.json": {
-      "sha256": "2b69e3b68eb17691b3889f340b37fafea26c5b8b3debecf3c708fd8ba14bea38",
-      "size": 33093
+      "sha256": "2870c7b907d9e428821900f74cbaba0521066af757eae46c79e4d1f998f21000",
+      "size": 33212
     },
     "spirit_awakening.path_index.p2a.json": {
-      "sha256": "5f043e3881fa02049283c82948a5dd03496370505fec3a1d26b5b7d67c205d2f",
-      "size": 27725
+      "sha256": "f20f02107be59fb4214113491ad4b32d41ae657cd160f7d80debbfd48f646c61",
+      "size": 27830
     }
   },
   "operative_pairwise_authority_rows": 0,

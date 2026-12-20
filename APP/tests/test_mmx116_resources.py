@@ -21,11 +21,11 @@ Real persisted service coverage is in ``tests/test_solfmmx116r2_resources.py``.
 from pathlib import Path
 
 from combat import typed_reactions
-from combat.gate2_runtime_content import AN
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate2_engine import Gate2Engine
 from combat.history_feed import format_history_feed
 from combat.factory_compiler import compile_character
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_pressure import FOUNDATION, ME
 from tests.test_zones import SHEET
 
@@ -36,22 +36,22 @@ GUARD = "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard"
 
 def _engine():
     bundle = compile_character({**SHEET, "foundation": FOUNDATION}, actor_id=ME)
-    engine = Gate4ControllerEngine(ROOT, match_seed="MMX116", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN],
-                                                 "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
-    engine.state.current_slot_index = engine.state.initiative_order.index(AN)
-    engine.state.current_actor_id = AN
+    engine = Gate4ControllerEngine(ROOT, match_seed="MMX116", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE],
+                                                 "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
+    engine.state.current_slot_index = engine.state.initiative_order.index(FOE)
+    engine.state.current_actor_id = FOE
     return engine
 
 
 def _hit(engine, damage=10):
     """One damage packet of a hostile attack, in the engine's own order: the reaction window opens and
     answers first, then the damage is committed (which is when a Foundation trigger generates a Pulse)."""
-    engine._append_event("REACTION_WINDOW_OPENED", "test:hit", actor_id=AN, target_ids=(ME,),
+    engine._append_event("REACTION_WINDOW_OPENED", "test:hit", actor_id=FOE, target_ids=(ME,),
                          payload={"checkpoint": "DAMAGE_APPLICATION", "pending_damage": damage})
-    pending = typed_reactions.on_damage(engine, engine.state.actors[ME], damage, 0, "test:hit", AN)
-    engine._append_event("DAMAGE_COMMITTED", "test:hit", actor_id=AN, target_ids=(ME,),
+    pending = typed_reactions.on_damage(engine, engine.state.actors[ME], damage, 0, "test:hit", FOE)
+    engine._append_event("DAMAGE_COMMITTED", "test:hit", actor_id=FOE, target_ids=(ME,),
                          payload={"hp_damage": max(0, pending), "temporary_hp_absorbed": 0})
     return pending
 
@@ -81,7 +81,7 @@ def test_the_pulse_is_spendable_once_a_later_act_begins():
     _hit(engine)
     assert me.resources[PULSE] == 1
 
-    engine._append_event("INTENT_ACCEPTED", "test:next_act", actor_id=AN, target_ids=(), payload={})
+    engine._append_event("INTENT_ACCEPTED", "test:next_act", actor_id=FOE, target_ids=(), payload={})
     assert typed_reactions._holds(engine, me, PULSE, 1), "a prior event's Pulse is spendable again"
 
     _hit(engine)  # a new attack in a new act

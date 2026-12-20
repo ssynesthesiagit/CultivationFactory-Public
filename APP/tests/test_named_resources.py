@@ -12,9 +12,9 @@ from pathlib import Path
 from combat import typed_executor, typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.typed_executor import Context
 from factory_authoring.typed_structure import resources_as_marks
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ESSENCE = "resource:named.devoured_essence"
@@ -60,8 +60,8 @@ SHEET = {
 
 def _engine():
     bundle = compile_character(SHEET, actor_id=ACTOR, typed_authority=AUTHORITY)
-    engine = Gate2Engine(ROOT, match_seed="NAMED-RESOURCES", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ACTOR, AN], "team_by_actor": {ACTOR: "team:a", AN: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="NAMED-RESOURCES", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})
     return bundle, engine
 
 
@@ -76,7 +76,7 @@ def test_a_characters_named_pool_is_a_combat_resource_and_its_cost_is_paid():
 
 def test_a_generator_fires_on_your_own_hit_once_per_round():
     _bundle, engine = _engine()
-    actor, foe = engine.state.actors[ACTOR], engine.state.actors[AN]
+    actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
     typed_reactions.on_own_event(engine, actor, foe, "own_hit", ranged=False)
     typed_reactions.on_own_event(engine, actor, foe, "own_hit", ranged=False)
     assert actor.resources[ESSENCE] == 1  # once per round
@@ -85,7 +85,7 @@ def test_a_generator_fires_on_your_own_hit_once_per_round():
 
 def test_a_later_gain_fires_when_that_target_drops():
     bundle, engine = _engine()
-    actor, foe = engine.state.actors[ACTOR], engine.state.actors[AN]
+    actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
     action = engine.action_catalog[next(row["source_definition_id"] for row in bundle["action_catalog"] if row["display_name"] == "Demon Mark")]
     typed = action.parameters["typed"]
     typed_executor.run_effects(Context(engine, actor, action, None, typed, [foe], foe), typed["effects"])
@@ -123,8 +123,8 @@ def _yin_yang_engine():
                             "YANG_BASE_FORCE_THE_RISING", "TAL_YANG_KINDLED_RESPONSES", "TAL_YANG_OVERKINDLED_RESPONSES") if key in mechanics]
     sheet = {**SHEET, "aspects_and_talents": {"learned_talent_record_ids": [], "automatic_aspect_component_record_ids": base}}
     bundle = compile_character(sheet, actor_id=ACTOR)
-    engine = Gate2Engine(ROOT, match_seed="YIN-YANG", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ACTOR, AN], "team_by_actor": {ACTOR: "team:a", AN: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="YIN-YANG", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})
     return bundle, engine
 
 
@@ -143,19 +143,19 @@ def test_yin_places_waning_marks_and_spends_one_to_diminish_force():
     bundle, engine = _yin_yang_engine()
     names = {row["display_name"] for row in bundle["action_catalog"]}
     assert {"Mark the Waning", "Withdrawing Thread", "Kindle the Rising", "Rising Thread"} <= names
-    actor, foe = engine.state.actors[ACTOR], engine.state.actors[AN]
+    actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
     _use(engine, bundle, "Mark the Waning", foe)
     assert bears_mark(foe, ACTOR, "Waning Mark")
-    left = typed_reactions.on_damage(engine, actor, 30, 0, source_actor_id=AN)
+    left = typed_reactions.on_damage(engine, actor, 30, 0, source_actor_id=FOE)
     assert left < 30 and not bears_mark(foe, ACTOR, "Waning Mark") and actor.reaction_available
-    assert typed_reactions.on_damage(engine, actor, 30, 0, source_actor_id=AN) == 30  # the mark is spent
+    assert typed_reactions.on_damage(engine, actor, 30, 0, source_actor_id=FOE) == 30  # the mark is spent
 
 
 def test_yang_kindled_mark_completes_your_force_and_overkindled_mark_overheats_an_attacker():
     from combat.typed_executor import bears_mark
 
     bundle, engine = _yin_yang_engine()
-    actor, foe = engine.state.actors[ACTOR], engine.state.actors[AN]
+    actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
     _use(engine, bundle, "Kindle The Rising", actor)
     assert bears_mark(actor, ACTOR, "Kindled Mark")
     hp = foe.current_hp
