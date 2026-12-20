@@ -176,17 +176,17 @@ def test_cancelling_the_teleport_leaves_the_creature_where_it_was(tmp_path):
 # ------------------------------------------------------------------ nothing else changed
 def test_an_ai_creature_is_still_never_asked():
     """The lane is player-facing: an AI teleport keeps its own behaviour, so AI fights replay unchanged."""
-    from combat.gate2_runtime_content import AN
     from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, ReactionDecision
     from combat.gate4_engine import Gate4ControllerEngine
+    from tests.generic_reactions_support import FOE, foe_bundle
 
     owner_sheet = sheet([EMPTY_STEP], cl=17, dc=50)
     owner_sheet["identity"]["display_name"] = OWNER.removeprefix(FACTORY_ACTOR_PREFIX)
     bundle = compile_character(owner_sheet, actor_id=OWNER)
     _unbind(bundle, EMPTY_STEP)
-    engine = Gate4ControllerEngine(ROOT, match_seed="MMX108AI", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                                 "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="MMX108AI", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(OWNER)
     engine.state.current_actor_id = OWNER
     engine._system_start_turn()

@@ -10,6 +10,7 @@ from combat import table_advance
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from combat.tabletop import TabletopError
 from combat.tabletop_service import TabletopService
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,7 +117,6 @@ def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_pat
 def test_a_forged_zone_is_laid_on_the_map_in_a_fight():
     from combat import zones
     from combat.gate2_engine import Gate2Engine
-    from combat.gate2_runtime_content import AN
     from combat.gate2_runtime_models import ActionIntent
 
     owner = "actor:factory.forger"
@@ -124,13 +124,13 @@ def test_a_forged_zone_is_laid_on_the_map_in_a_fight():
                  "base_form": {"form_id": "zone", "display_name": "Zone"}, "cp_cost": {"final": 3}, "limits": [],
                  "primary_aspect_effect": {"talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp"}, "augments": [], "drawbacks": []}
     bundle = compile_character({**BASE, "forged_techniques": [technique]}, actor_id=owner)
-    engine = Gate2Engine(ROOT, match_seed="FORGED", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [owner, AN], "team_by_actor": {owner: "team:a", AN: "team:b"},
-                                       "starting_positions": {owner: {"x": 3, "y": 6}, AN: {"x": 12, "y": 6}}})
+    engine = Gate2Engine(ROOT, match_seed="FORGED", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [owner, FOE], "team_by_actor": {owner: "team:a", FOE: "team:b"},
+                                       "starting_positions": {owner: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(owner)
     engine.state.current_actor_id = owner
     engine._system_start_turn()
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     before = foe.current_hp
     candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith("Magma Court") and c.destination is not None
                      and (c.destination.x, c.destination.y) == (12, 6))

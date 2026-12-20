@@ -13,12 +13,12 @@ from types import SimpleNamespace
 from combat import object_rules
 from combat import objects as objects_ext
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate3_reducer import Gate3EventReducer
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.history_feed import format_history_feed
 from combat.tabletop import battlefield_as_map, normalize_map, to_battlefield
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_carry import KIT
 from tests.test_zones import SHEET
 
@@ -46,9 +46,9 @@ def build(aspect, talents, axe=False, path=(), base=(), cl=None):
 def fight(bundle, objects=YARD, seed="OBJ1", foe=(14, 6)):
     document = normalize_map({"display_name": "Yard", "width_squares": 20, "height_squares": 14, "objects": objects,
                               "starts": {"team1": [[3, 6]], "team2": [list(foe)]}})
-    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle,), battlefield=to_battlefield(document),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe[0], "y": foe[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()), battlefield=to_battlefield(document),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe[0], "y": foe[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -186,7 +186,7 @@ AXE_ATTACK = "Attack an object: Fu (Short Axe)"
 def history(engine):
     """The fight feed the table shows, in its own words."""
     rows = format_history_feed([event.model_dump(mode="json") for event in engine.events], [], pre_state=None,
-                               post_state=engine.state.model_dump(mode="json"), actor_names={ME: "Tabik", AN: "Foe"},
+                               post_state=engine.state.model_dump(mode="json"), actor_names={ME: "Tabik", FOE: "Foe"},
                                definition_names={aid: row.display_name for aid, row in engine.action_catalog.items()})
     return [row["summary"] for row in rows]
 
@@ -309,7 +309,7 @@ def test_unmake_barrier_and_the_lance_attack_an_object_and_ignore_its_threshold_
     for action in ("Unmake Barrier", "Heaven-Emptying Lance"):
         engine = fight(bundle, objects=[{"id": 3, "kind": "wall_section", "x": 8, "y": 3, "threshold": 30, "hp": 999}], foe=(8, 8))
         force_d20(engine, 15, 19)
-        assert candidates(engine, action, AN)  # still aimed at a creature as before
+        assert candidates(engine, action, FOE)  # still aimed at a creature as before
         events = use(engine, action, "object:map.3")
         hit = next(event for event in events if event.event_type == "ATTACK_ROLLED")
         assert hit.payload["target_ac"] == 17 and hit.payload["provisional_hit"]
@@ -359,7 +359,7 @@ def test_one_inch_heavenquake_hits_an_unattended_object_with_its_force_damage():
                    foe=(3, 5))
     force_d20(engine, 13, 19)
     engine.state.actors[ME].resources[FOCUS] = 1
-    assert candidates(engine, "One-Inch Heavenquake", AN)  # still aimed at a creature as before
+    assert candidates(engine, "One-Inch Heavenquake", FOE)  # still aimed at a creature as before
     assert not candidates(engine, "One-Inch Heavenquake (at an object)", "object:map.2")  # unattended objects only
     rolls_before = len(engine.rolls)
     events = use(engine, "One-Inch Heavenquake (at an object)", "object:map.1")
@@ -377,7 +377,7 @@ def test_chain_bolt_lightning_lash_and_needle_flick_hit_objects_and_still_hit_cr
     engine = fight(build("tianxia.aspect.lightning", ["tianxia.talent.lightning.current_beyond_the_skin_chain_bolt"]),
                    objects=[{"id": 1, "kind": "crate", "x": 8, "y": 6, "hp": 999, "threshold": 0}])
     force_d20(engine, 15, 19)
-    assert candidates(engine, "Chain Bolt", AN)
+    assert candidates(engine, "Chain Bolt", FOE)
     rolls_before = len(engine.rolls)
     events = use(engine, object_name(engine, "Chain Bolt", "object:map.1"), "object:map.1")
     assert lost(engine, "object:map.1", events) == damage_dice(engine, rolls_before) > 0
@@ -394,7 +394,7 @@ def test_chain_bolt_lightning_lash_and_needle_flick_hit_objects_and_still_hit_cr
     engine = fight(build("tianxia.aspect.metal", ["TAL_METAL_NEEDLE_FLICK"]),
                    objects=[{"id": 1, "kind": "crate", "x": 8, "y": 6, "hp": 999, "threshold": 0}], foe=(14, 6))
     force_d20(engine, 15, 19)
-    assert [label for label, _c in candidates(engine, None, AN) if label.startswith("Needle Flick")]
+    assert [label for label, _c in candidates(engine, None, FOE) if label.startswith("Needle Flick")]
     rolls_before = len(engine.rolls)
     events = use(engine, object_name(engine, "Needle Flick", "object:map.1"), "object:map.1")
     assert lost(engine, "object:map.1", events) == damage_dice(engine, rolls_before) > 0
@@ -511,7 +511,7 @@ def test_resonant_shatter_can_be_aimed_at_a_door_between_you_and_the_foe_and_add
     taken = lost(engine, "object:map.1", events)
     assert taken > 0 and taken == damage_dice(engine, rolls_before)  # its dice plus one more die of the same size: the door is a structure
     assert not lost(engine, "object:map.2", events)  # the statue stands behind the door: the door stops the line
-    assert engine.state.actors[AN].current_hp == engine.state.actors[AN].maximum_hp
+    assert engine.state.actors[FOE].current_hp == engine.state.actors[FOE].maximum_hp
 
 
 def test_heaven_breaks_the_banner_doubles_map_objects_in_its_area():
@@ -654,7 +654,7 @@ def test_deliver_the_dose_may_be_aimed_at_an_object():
     events = use(engine, "Deliver the Dose (at an object)", "object:map.1")
     assert any(event.event_type == "ATTACK_ROLLED" and event.payload.get("object_id") == "object:map.1" for event in events)
     assert lost(engine, "object:map.1", events) > 0
-    assert engine.state.actors[AN].current_hp == engine.state.actors[AN].maximum_hp
+    assert engine.state.actors[FOE].current_hp == engine.state.actors[FOE].maximum_hp
     # The object path runs only the object_damage row: no creature save is rolled and no
     # Dose Mark (or any condition) lands on the object — asserted, not just commented.
     assert not any(event.event_type == "SAVE_ROLLED" for event in events)
@@ -702,7 +702,7 @@ def test_dust_to_dust_crumbles_and_reduces_placed_objects_and_never_offers_itsel
     crumble, reduce = "Dust to Dust: Crumble Matter", "Dust to Dust: Reduce Structure"
     offered = {c.target_ids for label, c in candidates(engine) if label in (crumble, reduce) and c.target_ids}
     assert ("object:map.1",) in offered and ("object:map.2",) in offered
-    assert not any(ids == (AN,) for ids in offered)  # never a creature
+    assert not any(ids == (FOE,) for ids in offered)  # never a creature
     assert not candidates(engine, crumble, "object:map.5")  # "not an object being worn or carried"
     assert candidates(engine, reduce, "object:map.5")  # Reduce Structure names objects and structures without that limit
     assert candidates(engine, reduce, "object:map.3")  # in sight, so Crumble's absence below is its adamantine bar, not occlusion

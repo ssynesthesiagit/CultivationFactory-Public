@@ -21,10 +21,11 @@ from pathlib import Path
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN, LEE
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 REACTOR = "actor:factory.triggering_ac"
+ALLY = "actor:factory.foe2"
 TEST_ID = "TEST_WARNING_BELL"
 
 SHEET = {
@@ -82,11 +83,11 @@ def _compiled_rows() -> list[dict]:
 def _engine(rows: list[dict]) -> Gate2Engine:
     bundle = compile_character({**SHEET, "aspects_and_talents": {"learned_talent_record_ids": []}},
                                actor_id=REACTOR, typed_authority={"mechanics": {}})
-    engine = Gate2Engine(ROOT, match_seed="TRIGGERING-AC", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [REACTOR, LEE, AN],
-                                       "team_by_actor": {REACTOR: "team:a", LEE: "team:a", AN: "team:b"}})
+    engine = Gate2Engine(ROOT, match_seed="TRIGGERING-AC", typed_bundles=(bundle, foe_bundle(), foe_bundle(ALLY)),
+                         roster_setup={"primary_actor_ids": [REACTOR, ALLY, FOE],
+                                       "team_by_actor": {REACTOR: "team:a", ALLY: "team:a", FOE: "team:b"}})
     engine.typed_reaction_rows[REACTOR] = copy.deepcopy(rows)
-    engine.typed_actor_ids = {*engine.typed_actor_ids, LEE}  # the ally hooks offer to Factory fighters
+    engine.typed_actor_ids = {*engine.typed_actor_ids, ALLY}  # the ally hooks offer to Factory fighters
     return engine
 
 
@@ -128,7 +129,7 @@ def test_attack_only_ac_option_is_not_offered_or_applied_at_initiative():
 def test_attack_only_ac_option_still_grants_ac_against_the_triggering_attack():
     rows = _compiled_rows()
     engine = _engine(rows)
-    reactor, ally, foe = (engine.state.actors[x] for x in (REACTOR, LEE, AN))
+    reactor, ally, foe = (engine.state.actors[x] for x in (REACTOR, ALLY, FOE))
     spec = {"attack_bonus": 0, "range_ft": 5,
             "source_definition_id": "test:foe_strike", "action_name": "Test strike"}
     typed_reactions._offer_ally_attacked(engine, ally, foe, spec, None)

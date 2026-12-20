@@ -4,9 +4,9 @@ _action_candidates, combat/typed_executor.py _teleport."""
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,9 +16,9 @@ ME = "actor:factory.stepper"
 def _engine():
     sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.void"], "learned_talent_record_ids": ["tianxia.talent.void.empty_step_bonus_action_20_ft_1_cp_stamina"]}}
     bundle = compile_character(sheet, actor_id=ME)
-    engine = Gate4ControllerEngine(ROOT, match_seed="TELEPORT", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="TELEPORT", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
