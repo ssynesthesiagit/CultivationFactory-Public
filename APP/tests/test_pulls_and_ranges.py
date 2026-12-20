@@ -35,6 +35,7 @@ from factory_authoring import typed_structure
 from factory_authoring.typed_mechanics import _range, parse_header, type_mechanic
 from tests import test_forced_movement_reactions as pushes
 from tests import test_zones
+from tests.generic_reactions_support import FOE, foe_bundle
 from tools import typed_mechanics_helpers as bible_helper
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,13 +82,13 @@ def _bundle(aspect: str, talents: list[str], *, dc: int = 16, **kwargs) -> dict:
 
 def _engine(bundle: dict, *, foe_at: tuple[int, int]) -> Gate4ControllerEngine:
     """The caster at 3,6 on its own turn (every action ready), the foe at ``foe_at`` with an AC nothing misses."""
-    engine = Gate4ControllerEngine(ROOT, match_seed="PULLS", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="PULLS", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
-    engine.state.actors[AN].armor_class = -50
+    engine.state.actors[FOE].armor_class = -50
     me = engine.state.actors[ME]
     me.action_available, me.bonus_action_available, me.reaction_available = True, True, True
     return engine
@@ -112,7 +113,7 @@ def _kinds(events: list) -> list[str]:
 
 
 def _at(engine: Gate4ControllerEngine) -> tuple[int, int]:
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     return foe.position.x, foe.position.y
 
 
@@ -352,8 +353,8 @@ def test_ember_talisman_is_a_ranged_attack():
     assert next(row for row in bundle["action_catalog"] if row["display_name"] == "Ember Talisman")["range_ft"] == 60
     for guard, hits in (("armor_class_vs_melee", True), ("armor_class_vs_ranged", False)):
         engine = _engine(bundle, foe_at=(11, 6))  # 40 feet away
-        engine.typed_actor_ids = {*engine.typed_actor_ids, AN}  # the engine asks a typed creature's AC guards (typed_reactions.on_attack_hit)
-        foe = engine.state.actors[AN]
+        engine.typed_actor_ids = {*engine.typed_actor_ids, FOE}  # the engine asks a typed creature's AC guards (typed_reactions.on_attack_hit)
+        foe = engine.state.actors[FOE]
         engine._add_modifier(foe, "test:guard", guard, "ADD", 200, "SELF", expires_on="UNTIL_REMOVED")  # a guard against one kind only
         events = _use(engine, "Ember Talisman")
         rolled = next(e for e in events if e.event_type == "ATTACK_ROLLED")
@@ -367,7 +368,7 @@ def test_binding_talisman_reaches_thirty_feet_and_no_farther():
     assert next(row for row in bundle["action_catalog"] if row["display_name"] == "Binding Talisman")["range_ft"] == 30
     near = _engine(bundle, foe_at=(9, 6))  # six squares: 30 feet
     events = _use(near, "Binding Talisman")
-    assert "SAVE_ROLLED" in _kinds(events) and "typed.restrained" in {c.condition_id.removeprefix("condition:") for c in near.state.actors[AN].conditions.values()}
+    assert "SAVE_ROLLED" in _kinds(events) and "typed.restrained" in {c.condition_id.removeprefix("condition:") for c in near.state.actors[FOE].conditions.values()}
     far = _engine(bundle, foe_at=(10, 6))  # 35 feet
     assert "Binding Talisman" not in {c.display_name for c in far.legal_candidates()}
 

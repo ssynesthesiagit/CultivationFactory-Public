@@ -9,7 +9,7 @@ from pathlib import Path
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,9 +72,9 @@ def _engine(*, reactor_talents=None) -> Gate2Engine:
     reactor_bundle = compile_character(REACTOR_SHEET if reactor_talents is None else _sheet(reactor_talents),
                                        actor_id=REACTOR, typed_authority=AUTHORITY)
     ally_bundle = compile_character(ALLY_SHEET, actor_id=ALLY, typed_authority=ALLY_AUTHORITY)
-    return Gate2Engine(ROOT, match_seed="REACTION-HOOKS-ENGINE", typed_bundles=(reactor_bundle, ally_bundle),
-                       roster_setup={"primary_actor_ids": [REACTOR, ALLY, AN],
-                                     "team_by_actor": {REACTOR: "team:a", ALLY: "team:a", AN: "team:b"}})
+    return Gate2Engine(ROOT, match_seed="REACTION-HOOKS-ENGINE", typed_bundles=(reactor_bundle, ally_bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [REACTOR, ALLY, FOE],
+                                     "team_by_actor": {REACTOR: "team:a", ALLY: "team:a", FOE: "team:b"}})
 
 
 # ------------------------------------------------------------------ ally-protect reduces damage
@@ -82,7 +82,7 @@ def test_an_ally_protect_reaction_reduces_damage_to_an_ally():
     engine = _engine()
     target, ally = engine.state.actors[REACTOR], engine.state.actors[ALLY]
     ally.reaction_available = True
-    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 5  # Guard Ally: flat 5 reduction, spent by the bystander not the target
     assert not ally.reaction_available
     assert target.reaction_available  # the target's own Reaction is untouched
@@ -96,7 +96,7 @@ def test_a_drop_to_zero_reaction_keeps_a_fighter_up():
     target = engine.state.actors[REACTOR]
     target.reaction_available = True
     target.current_hp = 10
-    reduced = typed_reactions.on_damage(engine, target, 15, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, target, 15, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 0  # Drop Guard's flat-20 reduction erases the pending 15
     assert target.current_hp - reduced > 0  # the fighter stays up
     assert not target.reaction_available
@@ -105,7 +105,7 @@ def test_a_drop_to_zero_reaction_keeps_a_fighter_up():
 # ------------------------------------------------------------------ technique_targets penalty flips a hit
 def test_a_technique_targets_reaction_penalty_turns_a_hit_into_a_miss():
     engine = _engine()
-    target, actor = engine.state.actors[REACTOR], engine.state.actors[AN]
+    target, actor = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     typed = {"numbers": {"attack_bonus": 10, "save_dc": 15}}
     typed_reactions.on_technique_start(engine, actor, [target], typed)
@@ -121,7 +121,7 @@ def test_a_technique_targets_reaction_penalty_turns_a_hit_into_a_miss():
 # ------------------------------------------------------------------ condition_gained prevents a condition
 def test_a_condition_gained_reaction_prevents_a_condition():
     engine = _engine()
-    target, actor = engine.state.actors[REACTOR], engine.state.actors[AN]
+    target, actor = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     prevented = typed_reactions.offer_condition_gained(engine, target, actor, "frightened")
     assert prevented is True
@@ -135,7 +135,7 @@ def test_a_critical_hit_reaction_waits_for_the_final_critical_result():
     # Isolate Crit Guard: a hit damage-reduction reaction may validly spend the
     # same Reaction earlier, even on a natural 20.
     engine = _engine(reactor_talents=["CRIT_GUARD"])
-    target, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    target, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     new_ac, hit = typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, total=25, natural=20, effective_ac=13)
     assert hit is True and target.temporary_hp == 0 and target.reaction_available
@@ -146,7 +146,7 @@ def test_a_critical_hit_reaction_waits_for_the_final_critical_result():
     assert not target.reaction_available
 
     engine2 = _engine(reactor_talents=["CRIT_GUARD"])
-    target2, attacker2 = engine2.state.actors[REACTOR], engine2.state.actors[AN]
+    target2, attacker2 = engine2.state.actors[REACTOR], engine2.state.actors[FOE]
     target2.reaction_available = True
     typed_reactions.on_attack_hit(engine2, attacker2, target2, {"range_ft": None}, total=15, natural=15, effective_ac=13)
     assert target2.temporary_hp == 0  # not a natural 20: Crit Guard never offered
@@ -155,22 +155,22 @@ def test_a_critical_hit_reaction_waits_for_the_final_critical_result():
 # ------------------------------------------------------------------ a "hit"-kind reduction lands on the next damage
 def test_a_hit_kind_reduction_lands_on_the_following_damage():
     engine = _engine()
-    target, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    target, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     engine.state.actors[ALLY].reaction_available = False  # isolate the hit-kind reduction, not Guard Ally
     new_ac, hit = typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, total=15, natural=15, effective_ac=13)
     assert hit is True  # Hit Reduction Guard cannot turn this hit into a miss, only reduce its damage
     assert not target.reaction_available
-    assert target.turn_flags[f"typed_hit_reduction:{AN}"] == 6
-    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    assert target.turn_flags[f"typed_hit_reduction:{FOE}"] == 6
+    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 4  # 10 - the parked 6
-    assert f"typed_hit_reduction:{AN}" not in target.turn_flags  # consumed, not reused
+    assert f"typed_hit_reduction:{FOE}" not in target.turn_flags  # consumed, not reused
 
 
 # ------------------------------------------------------------------ one reaction per round, across kinds
 def test_one_reaction_per_round_is_respected_across_kinds():
     engine = _engine()
-    target, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    target, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, total=15, natural=15, effective_ac=13)
     assert not target.reaction_available  # Hit Reduction Guard spent the round's only Reaction
@@ -191,7 +191,7 @@ def test_a_malformed_drop_to_zero_row_logs_a_rider_instead_of_crashing():
               "costs": [], "effects": [{"type": "damage_modifier", "applies_to": "self", "flat": "not-a-number"}]}
     engine.typed_reaction_rows[REACTOR] = [bad_row]
     # Must not raise; the malformed row is skipped (a GM rider records it) and the damage resolves normally.
-    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 10
     assert target.reaction_available  # the broken row never actually fired, so nothing was spent
     riders = [e for e in engine.events if e.event_type == "GM_RIDER" and e.source_definition_id == "BAD_DROP"]

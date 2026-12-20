@@ -264,14 +264,14 @@ def test_multi_damage_reads_as_the_creature_that_dealt_the_damage(monkeypatch):
     effect damaged two or more creatures, and ``on_creature_event`` raises it with that creature as
     the actor, so the prompt must not tell the player it was hit."""
     from combat import typed_reactions
-    from combat.gate2_runtime_content import AN, LEE
-    from tests.test_reaction_moments import _engine, _row, REACTOR
+    from tests.generic_reactions_support import FOE
+    from tests.test_reaction_moments import _engine, _row, REACTOR, ALLY as MOMENTS_ALLY
 
     engine = _engine([_row("multi_damage")])
-    damager = engine.state.actors[AN]
-    request = raised_request(monkeypatch, lambda: typed_reactions.after_technique(engine, damager, {LEE, AN}))
+    damager = engine.state.actors[FOE]
+    request = raised_request(monkeypatch, lambda: typed_reactions.after_technique(engine, damager, {MOMENTS_ALLY, FOE}))
     # The damager is the actor; the victims are not named, because the engine does not pass them.
-    assert request["choice_trigger"]["actor_id"] == AN
+    assert request["choice_trigger"]["actor_id"] == FOE
     assert read(engine, request, REACTOR) == \
         f"{damager.display_name} damaged two or more creatures with one effect."
 
@@ -281,13 +281,13 @@ def test_an_ally_grapple_succeeded_names_the_ally_and_what_it_grabbed(monkeypatc
     grappler who succeeded, with the grabbed creature as the target, so the prompt names both and
     never says anyone escaped."""
     from combat import typed_reactions
-    from combat.gate2_runtime_content import AN, LEE
-    from tests.test_reaction_moments import _engine, _row, REACTOR
+    from tests.generic_reactions_support import FOE
+    from tests.test_reaction_moments import _engine, _row, REACTOR, ALLY as MOMENTS_ALLY
 
     engine = _engine([_row("ally_grapple_succeeded")])
-    ally, grabbed = engine.state.actors[LEE], engine.state.actors[AN]
+    ally, grabbed = engine.state.actors[MOMENTS_ALLY], engine.state.actors[FOE]
     request = raised_request(monkeypatch, lambda: typed_reactions.on_grapple_outcome(engine, ally, grabbed, True))
-    assert (request["choice_trigger"]["actor_id"], request["choice_trigger"]["target_id"]) == (LEE, AN)
+    assert (request["choice_trigger"]["actor_id"], request["choice_trigger"]["target_id"]) == (MOMENTS_ALLY, FOE)
     said = read(engine, request, REACTOR)
     assert said == f"{ally.display_name} grabbed {grabbed.display_name}.", said
     assert "escaped" not in said.lower() and "grapple" not in said.lower(), said
@@ -299,22 +299,22 @@ def test_a_failed_grapple_reads_as_not_being_grabbed(monkeypatch):
     The creature that defended is the one not grabbed, and "escaped a grapple" would claim a grapple was
     already on it, which nothing in the event says."""
     from combat import typed_reactions
-    from combat.gate2_runtime_content import AN
+    from tests.generic_reactions_support import FOE
     from tests.test_reaction_moments import _engine, _row, REACTOR
 
     engine = _engine([_row("grapple_failed")])
     reactor = engine.state.actors[REACTOR]
-    grappler = engine.state.actors[AN]
+    grappler = engine.state.actors[FOE]
     requests = raised_requests(monkeypatch, lambda: typed_reactions.on_grapple_outcome(
         engine, grappler, reactor, False))
     assert any(r.get("choice_trigger", {}).get("actor_id") == REACTOR
-               and r.get("choice_trigger", {}).get("target_id") == AN for r in requests)
+               and r.get("choice_trigger", {}).get("target_id") == FOE for r in requests)
     said = read(engine, {"checkpoint": "TYPED:GRAPPLE_FAILED@0"}, REACTOR)
     assert said == f"{reactor.display_name} was not grabbed.", said
     assert "escaped" not in said.lower(), said
     # A prompt that does know who tried the grab names that creature as the one who tried.
     named = read(engine, {"checkpoint": "TYPED:GRAPPLE_FAILED@0", "choice_trigger":
-                          {"actor_id": AN, "affected_id": REACTOR, "action_name": "Grapple"}}, REACTOR)
+                          {"actor_id": FOE, "affected_id": REACTOR, "action_name": "Grapple"}}, REACTOR)
     assert named == f"{reactor.display_name} was not grabbed by {grappler.display_name}'s Grapple.", named
 
 
@@ -322,14 +322,14 @@ def test_a_creature_that_acted_is_named_as_the_subject_of_its_own_moment(monkeyp
     """MMX55r finding 3. ``on_action_completed`` raises ``creature_acted`` with the acting creature
     as the actor, so the sentence names that creature and its ability rather than "an ability"."""
     from combat import typed_reactions
-    from combat.gate2_runtime_content import AN
+    from tests.generic_reactions_support import FOE
     from tests.test_reaction_moments import _engine, _row, REACTOR
 
     engine = _engine([_row("creature_acted", range_ft=60, economies=["ACTION"])])
-    actor = engine.state.actors[AN]
+    actor = engine.state.actors[FOE]
     request = raised_request(monkeypatch,
                              lambda: typed_reactions.on_action_completed(engine, actor, "ACTION", "action:x"))
-    assert request["choice_trigger"]["actor_id"] == AN
+    assert request["choice_trigger"]["actor_id"] == FOE
     assert read(engine, request, REACTOR) == f"{actor.display_name} used an ability."
     # The action the table has already resolved from the log is named when it is known.
     assert read(engine, request, REACTOR, action="Dodge") == f"{actor.display_name} used Dodge."
