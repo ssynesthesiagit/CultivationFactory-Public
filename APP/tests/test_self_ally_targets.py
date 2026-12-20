@@ -15,14 +15,15 @@ import pytest
 from combat import typed_executor as ex
 from combat.factory_compiler import _target_kind, compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
 from factory_authoring.typed_structure import add_marks_from_text, add_spend_mark_from_text
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.selfally"
+FOE2 = "actor:factory.foe2"
 AUTH = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
 
 COAGULATE = ("BLOOD_BASE_COAGULATE", "tianxia.aspect.blood")
@@ -40,9 +41,9 @@ def _bundle(pair, *, cl=10):
 
 def _engine(bundle, foe_at=(9, 6)):
     """The caster at (3, 6) and one foe six squares (30 ft) away, so nothing is within 5 ft."""
-    engine = Gate4ControllerEngine(ROOT, match_seed="SELFALLY", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="SELFALLY", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -143,7 +144,7 @@ def test_stances_are_offered_and_cast_with_no_foe_within_reach():
         bundle = _bundle(pair)
         assert _row(bundle, name)["target_kind"] == "SELF"
         engine, events = _cast(pair, name)
-        foe = engine.state.actors[AN]
+        foe = engine.state.actors[FOE]
         # the buff lands on the caster; the foe was neither knocked prone nor forced to save (Deep Root Stance put Prone on
         # a foe; Demon Emperor Incarnation prints no save on a foe)
         assert not foe.conditions, (name, [c.condition_id for c in foe.conditions.values()])
@@ -196,16 +197,17 @@ def test_an_ally_ability_cast_on_its_user_takes_effect():
 
 def test_the_same_ability_cast_on_an_ally_lands_on_the_ally_only():
     engine = _engine(_bundle(COAGULATE))
-    engine.state.actors[AN].team_id = engine.state.actors[ME].team_id  # the second creature is an ally
-    _thread(engine, AN)
-    (candidate,) = [c for c in _candidates(engine, "Coagulate: Temporary HP") if c.target_ids == (AN,)]
+    engine.state.actors[FOE].team_id = engine.state.actors[ME].team_id  # the second creature is an ally
+    _thread(engine, FOE)
+    (candidate,) = [c for c in _candidates(engine, "Coagulate: Temporary HP") if c.target_ids == (FOE,)]
     _use(engine, candidate)
-    assert engine.state.actors[AN].temporary_hp > 0
+    assert engine.state.actors[FOE].temporary_hp > 0
     assert engine.state.actors[ME].temporary_hp == 0
 
 
 def _synthetic(typed, kind):
-    engine = Gate2Engine(ROOT, match_seed="SELFALLY-SYNTHETIC")
+    engine = Gate2Engine(ROOT, match_seed="SELFALLY-SYNTHETIC", typed_bundles=(foe_bundle(FOE), foe_bundle(FOE2)),
+                         roster_setup={"primary_actor_ids": [FOE, FOE2], "team_by_actor": {FOE: "team:a", FOE2: "team:b"}})
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test", owner_id=actor.entity_id,
                               economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind=kind,

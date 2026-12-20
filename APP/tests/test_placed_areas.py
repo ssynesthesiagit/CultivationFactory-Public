@@ -23,11 +23,11 @@ import pytest
 from combat import zones
 from combat import factory_compiler as c
 from combat.factory_compiler import _zone_spec, compile_character
-from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.tabletop_service import TabletopService
 from combat.typed_executor import _area_targets, area_cells
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.h1_support import ME, bundle, ready
 from tests.auto_worker1_support import LEFT, RIGHT, act, fight, reload, settle
 from tests.test_zones import SHEET
@@ -36,15 +36,16 @@ ROOT = Path(__file__).resolve().parents[1]
 RESONANT_SHATTER = "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility"   # 30-foot line, Range 90 feet: a save on the creatures it covers
 EARTHBIND_LINE = "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation"       # 20-foot line, Range 60 feet: leaves a line of ground behind
 ALLY = "actor:factory.placed.ally"
+FOE2 = "actor:factory.foe2"
 
 
 def _fight(mids, seed):
     """The compiled character owning ``mids``, on their turn, with two hostiles to place at either end of a line."""
-    bundles = [bundle(mids)]
+    bundles = [bundle(mids), foe_bundle(), foe_bundle(FOE2)]
     engine = Gate4ControllerEngine(
         ROOT, match_seed=seed, typed_bundles=tuple(bundles),
-        roster_setup={"primary_actor_ids": [ME, AN, LEE], "team_by_actor": {ME: "team:a", AN: "team:b", LEE: "team:b"},
-                      "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}, LEE: {"x": 5, "y": 6}}})
+        roster_setup={"primary_actor_ids": [ME, FOE, FOE2], "team_by_actor": {ME: "team:a", FOE: "team:b", FOE2: "team:b"},
+                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}, FOE2: {"x": 5, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()

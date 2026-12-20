@@ -12,10 +12,10 @@ from combat import factory_compiler, gate4_engine
 from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
 from combat.fight_setup import SOURCE
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, FightSetupTask
 from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.h1_support import ME, sheet
 
 
@@ -178,8 +178,8 @@ def test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset(tmp_path):
     preset_family = preset_row["parameters"]["attack_modifier_setting"]["family"]
     service = CombatService(ROOT, tmp_path)
     session = service.persistence.create_match(
-        match_seed="OPENING-AFTER-SETUP", typed_bundles=(service._with_prefight(bundle, {owner: [karmic]}),),
-        roster_setup={"primary_actor_ids": [owner, AN], "team_by_actor": {owner: "team:a", AN: "team:b"},
+        match_seed="OPENING-AFTER-SETUP", typed_bundles=(service._with_prefight(bundle, {owner: [karmic]}), foe_bundle()),
+        roster_setup={"primary_actor_ids": [owner, FOE], "team_by_actor": {owner: "team:a", FOE: "team:b"},
                       "starting_positions": {owner: {"x": 3, "y": 6}},
                       "settings_presets_v1": {owner: [preset]}, "participant_control_modes": {owner: "LOCAL_AUTO"}},
         genesis_setup={owner: {"placement": placed, "resources": {qi: starting_qi}}},
@@ -214,9 +214,9 @@ def test_binding_preserves_committed_fight_and_journal(tmp_path):
     door = {"id": 1, "kind": "door", "x": 4, "y": 6, "interaction": "simple_door",
             "door_open": 0, "door_locked": 0, "door_jammed": 0}
     session = service.persistence.create_match(
-        match_seed="BIND-SAVED-FIGHT", typed_bundles=(bundle,), battlefield={**arena, "map_objects": [door]},
-        roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                      "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 8, "y": 6}}},
+        match_seed="BIND-SAVED-FIGHT", typed_bundles=(bundle, foe_bundle()), battlefield={**arena, "map_objects": [door]},
+        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 8, "y": 6}}},
     )
     engine = session.engine
     actor = engine.state.actors[ME]
