@@ -144,8 +144,12 @@ def test_engine_module_that_imports_from_ext_imports(name):
 def _ext_provided_names(combat_dir: Path) -> set[str]:
     """Names ``from .ext import <name>`` can resolve: ext submodules, plus any
     name ext/__init__.py itself binds."""
-    provided = {path.stem for path in (combat_dir / "ext").glob("*.py")}
-    init_tree = ast.parse((combat_dir / "ext" / "__init__.py").read_text(encoding="utf-8"))
+    ext_dir = combat_dir / "ext"
+    init_path = ext_dir / "__init__.py"
+    if not init_path.exists():
+        return set()  # ADDONSOUT1: the empty combat/ext package was deleted; it binds no names.
+    provided = {path.stem for path in ext_dir.glob("*.py")}
+    init_tree = ast.parse(init_path.read_text(encoding="utf-8"))
     for node in init_tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             provided.add(node.name)

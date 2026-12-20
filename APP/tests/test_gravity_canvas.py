@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from combat import typed_executor, zones
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
-from tests.h1_support import FOE as H1_FOE
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.typed_executor import CONDITION_PREFIX
 from tests.auto_support import ME, _engine
@@ -47,7 +47,7 @@ def _row(bundle: dict, prefix: str) -> dict:
 def _cast(engine, prefix: str, near: tuple[int, int] | None = None) -> None:
     """The caster casts ``prefix`` at the square nearest ``near`` (the foe, unless said) -- an area that is placed on the
     map -- or, for one that is centred on the caster, the one way to cast it."""
-    goal = near or (engine.state.actors[H1_FOE].position.x, engine.state.actors[H1_FOE].position.y)
+    goal = near or (engine.state.actors[FOE].position.x, engine.state.actors[FOE].position.y)
     where = lambda c: 0 if c.destination is None else abs(c.destination.x - goal[0]) + abs(c.destination.y - goal[1])  # noqa: E731
     candidate = min((c for c in engine.legal_candidates() if c.display_name.startswith(prefix)), key=where)
     engine.execute_intent(ActionIntent(intent_id="cast", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
@@ -57,7 +57,7 @@ def _cast(engine, prefix: str, near: tuple[int, int] | None = None) -> None:
 
 def _foes_turn(engine) -> None:
     engine.end_turn()  # the caster's turn is over; the foe's begins (its start-of-turn zone triggers run)
-    assert engine.state.current_actor_id == H1_FOE
+    assert engine.state.current_actor_id == FOE
 
 
 def _events(engine, *kinds):
@@ -81,14 +81,14 @@ def _its_next_turn(foe) -> str:
 def _set_speed(engine, goal: int) -> None:
     """One ``speed`` effect with ``becomes`` run through the executor on the foe, by Gravity Domain's own action."""
     action = next(a for a in engine.action_catalog.values() if a.display_name.startswith("Gravity Domain"))
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     ctx = typed_executor.Context(engine, engine.state.actors[ME], action, None, {"numbers": {}, "effects": []}, [foe], foe, {})
     typed_executor.run_effects(ctx, [{"type": "speed", "applies_to": "target", "becomes": goal, "expires_on": "START_OF_SOURCE_NEXT_TURN"}])
 
 
 def test_becomes_sets_the_speed_where_a_flat_amount_adds_to_it():
     _, engine = _gravity()
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     assert foe.speed_ft == 30 and engine._effective_speed(foe) == 30
     _set_speed(engine, 10)
     assert engine._effective_speed(foe) == 10  # "its Speed becomes 10 feet" -- the audit's flat +10 made it 40
@@ -97,7 +97,7 @@ def test_becomes_sets_the_speed_where_a_flat_amount_adds_to_it():
 
 def test_using_the_ability_again_replaces_its_set_and_the_speed_other_effects_give_is_counted():
     _, engine = _gravity()
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     engine._add_modifier(foe, "test:swift", "speed_ft", "ADD", 5, "ALWAYS", expires_on="UNTIL_REMOVED")  # another buff: Speed 35
     _set_speed(engine, 10)
     _set_speed(engine, 10)  # the same ability on its next turn: refreshed, not stacked
@@ -108,7 +108,7 @@ def test_using_the_ability_again_replaces_its_set_and_the_speed_other_effects_gi
 
 def test_a_set_made_while_a_grapple_holds_the_speed_at_zero_is_still_the_set_once_it_lets_go():
     _, engine = _gravity()
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     engine._apply_condition(foe, "condition:core.grappled", "test:grab", ME, expires_on="UNTIL_REMOVED")
     assert engine._effective_speed(foe) == 0
     _set_speed(engine, 10)
@@ -131,7 +131,7 @@ def test_gravity_domains_save_is_a_start_of_turn_trigger_of_its_zone_not_a_cast_
     [save] = trigger["effects"]
     assert save["ability"] == "str" and save["dc"] == "technique_save_dc"
 
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, "Gravity Domain")
     assert not _events(engine, "SAVE_ROLLED", "MODIFIER_APPLIED")  # nothing at the moment of casting
     assert engine._effective_speed(foe) == 30 and not _speed_modifiers(foe)
@@ -139,7 +139,7 @@ def test_gravity_domains_save_is_a_start_of_turn_trigger_of_its_zone_not_a_cast_
 
 def test_the_domain_never_speeds_a_foe_up_and_turn_after_turn_does_not_stack():
     _, engine = _gravity(FAILS)
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, "Gravity Domain")
     for _ in range(3):
         _foes_turn(engine)
@@ -169,7 +169,7 @@ def test_binding_script_is_a_20_foot_zone_that_saves_a_creature_entering_or_star
 
 def test_casting_binding_script_saves_nobody_and_slows_nobody():
     _, engine = _canvas(FAILS)
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, "World as Canvas")
     assert zones.typed_zones(engine) and not _events(engine, "SAVE_ROLLED", "MODIFIER_APPLIED")
     assert engine._effective_speed(foe) == 30 and not foe.conditions  # it was inside the area; nothing happened yet
@@ -177,7 +177,7 @@ def test_casting_binding_script_saves_nobody_and_slows_nobody():
 
 def test_a_creature_that_fails_binding_scripts_save_at_the_start_of_its_turn_is_restrained_and_not_slowed():
     _, engine = _canvas(FAILS)
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, "World as Canvas")
     _foes_turn(engine)
     [save] = _events(engine, "SAVE_ROLLED")
@@ -189,7 +189,7 @@ def test_a_creature_that_fails_binding_scripts_save_at_the_start_of_its_turn_is_
 
 def test_a_creature_entering_the_zone_makes_the_save_once_and_a_creature_outside_it_makes_none():
     _, engine = _canvas(FAILS, foe_at=(19, 12))
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, "World as Canvas", near=(3, 3))  # the far corner of the map: 80 feet from the foe, four squares' radius
     [zone] = zones.typed_zones(engine)
     start = Position(x=foe.position.x, y=foe.position.y)

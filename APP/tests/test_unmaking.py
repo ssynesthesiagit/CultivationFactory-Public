@@ -5,9 +5,9 @@ from pathlib import Path
 
 from combat import typed_executor, unmaking
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.synthetic_character_support import KIT, SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +19,9 @@ def _engine(talents=("TAL_UNMAKING_BLACK_TRACE", "TAL_UNMAKING_RUIN_CHANNEL")):
              "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.unmaking"],
                                      "learned_talent_record_ids": list(talents)}}
     bundle = compile_character(sheet, actor_id=ME)
-    engine = Gate4ControllerEngine(ROOT, match_seed="RUIN", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="RUIN", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -54,7 +54,7 @@ def test_ruin_channel_charge_expires_unspent_and_costs_black_vein_strain():
     hit. What the shipped engine does do is expire it and charge PB Ruin self-damage for the miss.
     """
     engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     _do(engine, "Ruin Channel")
     (charge,) = [c for c in me.conditions.values() if c.condition_id == unmaking.CHANNEL]
     assert charge.expires_on == "START_OF_SOURCE_NEXT_TURN"
@@ -92,7 +92,7 @@ def test_bitter_release_doubles_only_for_its_printed_conditions():
 
     def bonus_against(condition_id):
         engine, _bundle = _engine(("TAL_UNMAKING_BLACK_TRACE", "tianxia.talent.unmaking.bitter_release_overdraw"))
-        me, foe = engine.state.actors[ME], engine.state.actors[AN]
+        me, foe = engine.state.actors[ME], engine.state.actors[FOE]
         engine._apply_condition(me, unmaking.OVERDRAW, "test", ME, expires_on="UNTIL_REMOVED",
                                 data={"label": "Overdraw ready"})
         if condition_id:
@@ -107,7 +107,7 @@ def test_bitter_release_doubles_only_for_its_printed_conditions():
             typed_executor.Context(engine, me, action, None, typed, [foe], foe), foe)
         rolled = next(r for r in engine.rolls if str(r.reason).startswith("OVERDRAW:"))
         committed = next(e for e in engine.events if e.event_type == "DAMAGE_COMMITTED"
-                         and str(e.source_definition_id).endswith(".overdraw") and AN in (e.target_ids or ()))
+                         and str(e.source_definition_id).endswith(".overdraw") and FOE in (e.target_ids or ()))
         return int(committed.payload.get("hp_damage") or 0) - int(rolled.total)
 
     assert bonus_against(None) == 3
@@ -118,7 +118,7 @@ def test_bitter_release_doubles_only_for_its_printed_conditions():
 
 def test_sting_stops_only_reactions_against_its_maker():
     engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     engine._apply_condition(foe, unmaking.NO_REACTIONS_AGAINST, "test", ME, expires_on="START_OF_SOURCE_NEXT_TURN", data={"against": ME})
     assert unmaking.reactions_denied_against(foe, me)
     assert not unmaking.reactions_denied_against(foe, foe)

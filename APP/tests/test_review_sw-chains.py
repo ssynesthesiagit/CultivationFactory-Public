@@ -11,7 +11,7 @@ import pytest
 
 from combat import typed_reactions, zones
 from combat.factory_compiler import compile_character
-from tests.h1_support import FOE as H1_FOE
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent, Position
 from tests.auto_support import ME, _engine
 from tests.test_reaction_effects_r6 import _typed_action, _use
@@ -42,12 +42,12 @@ def _compiled(aspect, talents, dc=FAILS, cl=17):
 def _fight(aspect, *talents, dc=FAILS, cl=17, foe_at=(4, 6)):
     bundle = copy.deepcopy(_compiled(aspect, talents, dc, cl))
     engine = _engine(bundle, foe_at=foe_at)
-    engine.state.actors[H1_FOE].maximum_hp = engine.state.actors[H1_FOE].current_hp = TOUGH
+    engine.state.actors[FOE].maximum_hp = engine.state.actors[FOE].current_hp = TOUGH
     return bundle, engine
 
 
 def _cast(engine, prefix, *contains, cost=None):
-    foe = engine.state.actors[H1_FOE].position
+    foe = engine.state.actors[FOE].position
     candidates = [c for c in engine.legal_candidates()
                   if c.display_name.startswith(prefix) and all(s in c.display_name for s in contains)
                   and (cost is None or cost in engine.action_catalog[c.source_definition_id].costs)]
@@ -69,12 +69,12 @@ def _conditions(actor):
 
 def _foe_turn(engine):
     engine.end_turn()
-    assert engine.state.current_actor_id == H1_FOE
+    assert engine.state.current_actor_id == FOE
 
 
 def test_set_tether_does_not_apply_the_object_pull_to_a_creature():
     _, engine = _fight('chains', 'CHAINS_BASE_SET_THE_TETHER')
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     before = foe.position
     _cast(engine, 'Set the Tether')
     assert foe.position == before
@@ -97,7 +97,7 @@ def test_chain_armor_reduces_forced_movement_in_text_not_by_granting_movement():
 ])
 def test_object_and_oath_riders_do_not_apply_their_effects_to_fighters_at_cast(talent, name):
     _, engine = _fight('chains', talent)
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     _cast(engine, name)
     assert not _events(engine, 'ATTACK_ROLLED', 'DAMAGE_COMMITTED', 'SAVE_ROLLED')
     assert not me.modifiers and not foe.modifiers and not foe.conditions
@@ -110,7 +110,7 @@ def test_object_and_oath_riders_do_not_apply_their_effects_to_fighters_at_cast(t
 ])
 def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
     _, engine = _fight('chains', talent)
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, name)
     assert 'restrained' in _conditions(foe)
     foe.saving_throws['STR'] = 100  # subsequent saves succeed; the initial save already failed
@@ -128,7 +128,7 @@ def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
 ])
 def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_cast(aspect, talent, name, speed, flight):
     _, engine = _fight(aspect, talent)
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     hp, position = me.current_hp, foe.position
     _cast(engine, name)
     assert me.current_hp == hp and foe.current_hp == TOUGH
@@ -157,7 +157,7 @@ def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_
 ])
 def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, name, option):
     _, engine = _fight(aspect, talent, dc=PASSES)
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     resources = {k: v for k, v in me.resources.items() if 'core.qi' not in k and 'uses.' not in k}
     _cast(engine, name, option)
     assert not _events(engine, 'SAVE_ROLLED', 'DAMAGE_COMMITTED', 'MOVEMENT_GRANTED', 'FORCED_MOVEMENT')
@@ -171,7 +171,7 @@ def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, nam
 @pytest.mark.parametrize('dc,condition', [(FAILS, 'restrained'), (PASSES, 'bound')])
 def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, condition):
     _, engine = _fight('chains', CHAIN_WEB, dc=dc)
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, 'Chain Web')
     _foe_turn(engine)
     roll = _events(engine, 'DAMAGE_ROLLED')[-1].payload
@@ -184,7 +184,7 @@ def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, c
 def test_chain_web_also_triggers_on_entry_once_per_turn():
     _, engine = _fight('chains', CHAIN_WEB, foe_at=(12, 6))
     _cast(engine, 'Chain Web')
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     start = Position(x=25, y=6)
     zones.on_moved(engine, foe, start, foe.position)
     assert len(_events(engine, 'SAVE_ROLLED')) == 1
@@ -196,7 +196,7 @@ def test_chain_sovereign_presence_saves_only_when_an_enemy_starts_inside():
     _, engine = _fight('chains', CHAIN_SOVEREIGN, dc=PASSES)
     _cast(engine, 'Chain-Sovereign Incarnation')
     _foe_turn(engine)
-    assert engine._effective_speed(engine.state.actors[H1_FOE]) == 25
+    assert engine._effective_speed(engine.state.actors[FOE]) == 25
     assert len(_events(engine, 'SAVE_ROLLED')) == 1
 
 
@@ -210,7 +210,7 @@ def test_grappling_chain_additional_dice_follow_realm(cl, dice):
 def test_heavenly_anchor_does_not_deny_reactions():
     _, engine = _fight('chains', 'tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor')
     _cast(engine, 'Heavenly Anchor')
-    assert 'reaction_denied' not in _conditions(engine.state.actors[H1_FOE])
+    assert 'reaction_denied' not in _conditions(engine.state.actors[FOE])
 
 
 @pytest.mark.parametrize('dc,distance', [(PASSES, 5), (FAILS, 15)])
@@ -225,13 +225,13 @@ def test_lock_weapon_hand_does_not_add_a_blanket_unsaved_debuff():
     variants = [r['display_name'] for r in bundle['action_catalog'] if 'Lock the Weapon Hand' in r['display_name']]
     _cast(engine, variants[0] if variants else 'Chain Lash')
     assert not variants  # object-specific attacks/checks require adjudication, not an unconditional variant
-    assert not engine.state.actors[H1_FOE].modifiers
+    assert not engine.state.actors[FOE].modifiers
 
 
 @pytest.mark.parametrize('dc,remaining,after', [(FAILS, 25, 0), (PASSES, 25, 15), (PASSES, 3, 0)])
 def test_restraining_hook_changes_only_the_movement_still_available(dc, remaining, after):
     bundle, engine = _fight('chains', RESTRAINING_HOOK, dc=dc)
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     row = next(r for r in bundle['typed_reactions'] if r['feature_id'] == RESTRAINING_HOOK)
     _foe_turn(engine)
     foe.movement_remaining_ft = remaining
@@ -241,7 +241,7 @@ def test_restraining_hook_changes_only_the_movement_still_available(dc, remainin
     moves = [c for c in engine.legal_candidates() if c.display_name.startswith('Move to')]
     assert bool(moves) is bool(after)
     event = _events(engine, 'MOVEMENT_GRANTED')[-1]
-    assert event.actor_id == H1_FOE and event.payload['distance_ft'] == after - remaining
+    assert event.actor_id == FOE and event.payload['distance_ft'] == after - remaining
     engine.end_turn()
     engine.end_turn()
     assert foe.movement_remaining_ft == 30
@@ -250,7 +250,7 @@ def test_restraining_hook_changes_only_the_movement_still_available(dc, remainin
 
 def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step')
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     # The printed teleport must land adjacent to a marked, Frightened, or below-half-HP creature.
     foe.current_hp = foe.maximum_hp // 2 - 1
     before = foe.current_hp
@@ -263,14 +263,14 @@ def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
     attack = _typed_action(engine, ME, [{'type': 'attack', 'attack_kind': 'cultivation_melee',
         'on_hit': [{'type': 'damage', 'flat': 1, 'damage_types': ['bludgeoning']}]}])
     attack.parameters['typed']['numbers']['attack_bonus'] = 100
-    _use(engine, ME, attack, H1_FOE)
+    _use(engine, ME, attack, FOE)
     assert any(e.payload.get('damage_type') in ('NECROTIC', 'PSYCHIC') for e in _events(engine, 'DAMAGE_COMMITTED'))
     assert not any(m.target_field == 'typed_on_hit' for m in me.modifiers.values())
 
 
 def test_dread_appetite_lasts_through_the_caster_next_turn():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite')
-    foe = engine.state.actors[H1_FOE]
+    foe = engine.state.actors[FOE]
     _cast(engine, 'Dread Appetite: Frighten')
     assert 'frightened' in _conditions(foe)
     _foe_turn(engine)
@@ -293,7 +293,7 @@ def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
 
 def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw')
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     # The Maw asks the player which creatures inside are affected. Answer with the
     # tough foe only: nobody answering falls back to the whole area, which includes
     # the caster, and the caster's own fall would pay the printed per-defeat reward.
@@ -323,7 +323,7 @@ def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
 def test_steal_heaven_does_not_apply_both_contested_outcomes_automatically():
     talent = 'tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven'
     bundle, engine = _fight('daemonic_cultivation', talent)
-    me, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     before = dict(me.resources)
     rows = [r for r in bundle['typed_reactions'] if r['feature_id'] == talent]
     for row in rows:

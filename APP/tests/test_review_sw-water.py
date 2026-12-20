@@ -21,7 +21,7 @@ from pathlib import Path
 import combat.factory_compiler as factory_compiler
 from combat import typed_reactions, zones
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from tests.auto_support import ME, _engine
 from tests.test_gravity_canvas import _cast, _events, _foes_turn, _speed_modifiers
@@ -65,7 +65,7 @@ def _fight(aspect: str, talents=(), *, foe_at=(4, 6), cl: int = 10, dc: int = FA
     bundle = _bundle(aspect, talents, cl=cl, dc=dc, equipment=equipment)
     engine = _engine(bundle, foe_at=foe_at)
     if ally:
-        engine.state.actors[AN].team_id = engine.state.actors[ME].team_id
+        engine.state.actors[FOE].team_id = engine.state.actors[ME].team_id
     return bundle, engine
 
 
@@ -117,19 +117,19 @@ def test_tidal_wave_costs_two_more_and_soaks():
     # "you may spend 2 additional CP to create a wave ... On a failed save, a creature takes 4d8 bludgeoning damage, is pushed 20 feet,
     # falls Prone, and becomes Soaked": the wave was free and its Soaked a line of text.
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6))
-    foe, qi = engine.state.actors[AN], _qi(engine)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
     _cast(engine, "Shape Current: Flowing Current + Tidal Wave")
     assert qi - _qi(engine) == 3  # Shape Current's 1 CP and the 2 additional CP
     assert foe.current_hp < foe.maximum_hp and _has(foe, "prone") and _soaked(foe)
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6), dc=PASSES)
     _cast(engine, "Shape Current: Flowing Current + Tidal Wave")
-    assert _soaked(engine.state.actors[AN]) and not _has(engine.state.actors[AN], "prone")  # "On a successful save ... becomes Soaked"
+    assert _soaked(engine.state.actors[FOE]) and not _has(engine.state.actors[FOE], "prone")  # "On a successful save ... becomes Soaked"
 
 
 def test_tidal_wave_breaks_once_not_again_at_the_foes_turn():
     # The wave is the moment it is made; the Current that stays is not a wave that strikes each creature that starts its turn in it.
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#tidal_wave"], foe_at=(9, 6))
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     _cast(engine, "Shape Current: Flowing Current + Tidal Wave")
     after_cast = foe.current_hp
     assert after_cast < foe.maximum_hp
@@ -153,7 +153,7 @@ def test_wave_burst_bursts_when_it_is_made_not_again_at_the_foes_turn():
     # and become Soaked": one burst, made with the Current.
     _, engine = _fight("water", ["tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp"], foe_at=(7, 6), dc=PASSES)
     _cast(engine, "Shape Current: Flowing Current + Wave Burst")
-    assert _soaked(engine.state.actors[AN])
+    assert _soaked(engine.state.actors[FOE])
     since = len(engine.events)
     _foes_turn(engine)
     assert not _kinds(engine, since, "SAVE_ROLLED", "MOVEMENT_COMMITTED")
@@ -173,20 +173,20 @@ def test_whirlpool_prison_slows_only_on_a_success():
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6))
     _cast(engine, "Shape Current: Pressure Basin + Whirlpool Prison")
     _foes_turn(engine)  # the foe starts its turn in the whirlpool and fails
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     assert _has(foe, "restrained")
     assert not _speed_modifiers(foe)  # Whirlpool replaces the ordinary Basin save; its slowdown is success-only.
     _, engine = _fight("water", ["tianxia.talent.water.core_oceanic_arts#whirlpool_prison"], foe_at=(7, 6), dc=PASSES)
     _cast(engine, "Shape Current: Pressure Basin + Whirlpool Prison")
     _foes_turn(engine)
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     assert not _has(foe, "restrained") and [value for value, _ in _speed_modifiers(foe)] == [-10]
 
 
 def test_heaven_falling_tsunami_costs_five_once_per_long_rest_and_soaks():
     # "Cost: 5 CP  Uses: Once per long rest ... 13d10 Bludgeoning and Cold damage ... swept up to 40 feet ... falls Prone"
     _, engine = _fight("water", ["tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"], foe_at=(11, 6), cl=15)
-    foe, qi = engine.state.actors[AN], _qi(engine)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
     start_x = foe.position.x
     _cast(engine, "Heaven-Falling Tsunami")
     assert qi - _qi(engine) == 5
@@ -246,12 +246,12 @@ def test_restorative_waters_heals_more_at_higher_levels():
     # "regains Hit Points equal to 1d8 + your key ability modifier. At CL 11 ... 2d8 ... At CL 17 ... 3d8 ..." (a flat 1d8 before).
     for cl, dice in ((10, "1d8"), (11, "2d8"), (17, "3d8")):
         _, engine = _fight("water", ["tianxia.talent.water.living_current_water_pressure#restorative_waters"], foe_at=(5, 6), cl=cl, ally=True)
-        engine.state.actors[AN].current_hp = 15
+        engine.state.actors[FOE].current_hp = 15
         since = len(engine.events)
-        _do(engine, "Return the Flow: Move an Ally + Restorative Waters", target=AN)
+        _do(engine, "Return the Flow: Move an Ally + Restorative Waters", target=FOE)
         rolls = [payload["expression"] for payload in _rolls(engine, since, "HEALING")]
         assert rolls and rolls[0].startswith(dice), (cl, rolls)
-        assert engine.state.actors[AN].current_hp > 15
+        assert engine.state.actors[FOE].current_hp > 15
 
 
 def test_living_current_grants_no_free_movement():
@@ -272,8 +272,8 @@ def _focused(engine, since: int = 0) -> bool:
 
 def test_wax_cage_reaches_sixty_feet_costs_two_and_needs_concentration():
     _, engine = _fight("wax", ["tianxia.talent.wax.wax_cage_mold_talent"], foe_at=(14, 6))  # 55 feet
-    foe, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Wax Cage", target=AN)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
+    _do(engine, "Wax Cage", target=FOE)
     assert qi - _qi(engine) == 2 and _has(foe, "restrained") and _focused(engine)
     _, engine = _fight("wax", ["tianxia.talent.wax.wax_cage_mold_talent"], foe_at=(16, 6))  # 65 feet: past "Range 60 feet"
     assert not _offered(engine, "Wax Cage")
@@ -281,8 +281,8 @@ def test_wax_cage_reaches_sixty_feet_costs_two_and_needs_concentration():
 
 def test_wax_tomb_reaches_sixty_feet_costs_three_and_needs_concentration():
     _, engine = _fight("wax", ["tianxia.talent.wax.wax_tomb_seal_talent"], foe_at=(14, 6))
-    foe, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Wax Tomb", target=AN)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
+    _do(engine, "Wax Tomb", target=FOE)
     assert qi - _qi(engine) == 3 and _has(foe, "restrained") and _has(foe, "blinded") and _focused(engine)
 
 
@@ -290,14 +290,14 @@ def test_press_seal_reaches_thirty_feet_costs_one_and_slows_only_on_a_failed_sav
     # "Range 30 feet. Cost 1 CP. ... An unwilling creature ... makes a Dexterity saving throw. On a failure, the seal attaches. On a
     # success, the seal fails.  Clinging Seal. The sealed creature's Speed is reduced by 10 feet while the seal remains."
     _, engine = _fight("wax", foe_at=(9, 6))  # 30 feet
-    foe, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Press Seal", target=AN)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
+    _do(engine, "Press Seal", target=FOE)
     assert qi - _qi(engine) == 1 and [value for value, _ in _speed_modifiers(foe)] == [-10]
     _, engine = _fight("wax", foe_at=(10, 6))  # 35 feet
     assert not _offered(engine, "Press Seal")
     _, engine = _fight("wax", foe_at=(9, 6), dc=PASSES)
-    _do(engine, "Press Seal", target=AN)
-    assert not _speed_modifiers(engine.state.actors[AN])
+    _do(engine, "Press Seal", target=FOE)
+    assert not _speed_modifiers(engine.state.actors[FOE])
 
 
 def test_mold_wax_soft_spread_lands_sixty_feet_away_costs_one_and_needs_concentration():
@@ -306,7 +306,7 @@ def test_mold_wax_soft_spread_lands_sixty_feet_away_costs_one_and_needs_concentr
     _cast(engine, "Mold Wax: Soft Spread")
     assert qi - _qi(engine) == 1 and _focused(engine)
     assert not _kinds(engine, 0, "SAVE_ROLLED")  # printed trigger is entry/start, not creation
-    zones.on_turn_start(engine, engine.state.actors[AN])
+    zones.on_turn_start(engine, engine.state.actors[FOE])
     assert _kinds(engine, 0, "SAVE_ROLLED")
 
 
@@ -328,7 +328,7 @@ def test_thousand_faced_wax_sovereign_costs_four():
 def test_sovereign_seal_of_the_chosen_shape_reaches_sixty_feet_costs_four_and_needs_concentration():
     _, engine = _fight("wax", ["tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent"], foe_at=(14, 6))
     qi = _qi(engine)
-    _do(engine, "Sovereign Seal of the Chosen Shape: Shape of Truth", target=AN)
+    _do(engine, "Sovereign Seal of the Chosen Shape: Shape of Truth", target=FOE)
     assert qi - _qi(engine) == 4 and _focused(engine) and _kinds(engine, 0, "SAVE_ROLLED")
 
 
@@ -336,7 +336,7 @@ def test_waxen_city_is_made_within_a_hundred_and_twenty_feet_costs_five_and_give
     # "Cost 5 CP ... a 60-foot radius centered on a point you can see within 120 feet ... alcoves where allies gain temporary hit points
     # ... when they first enter": the alcove is not run again for every hostile creature that walks into the district.
     _, engine = _fight("wax", ["tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold"], foe_at=(19, 12), cl=15)
-    foe, qi = engine.state.actors[AN], _qi(engine)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
     _cast(engine, "Waxen City of One Breath", near=(3, 6))
     assert qi - _qi(engine) == 5 and _focused(engine)
     since, start = len(engine.events), Position(x=foe.position.x, y=foe.position.y)
@@ -348,7 +348,7 @@ def test_waxen_city_is_made_within_a_hundred_and_twenty_feet_costs_five_and_give
 def test_white_wax_edict_costs_five_and_does_not_make_anyone_invisible():
     # "it must succeed on a Charisma saving throw or the attempt fails": becoming invisible is one of the attempts the Edict stops.
     _, engine = _fight("wax", ["tianxia.talent.wax.white_wax_edict_of_stillness_seal_domain"], foe_at=(6, 6), cl=15)
-    foe, qi = engine.state.actors[AN], _qi(engine)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
     _cast(engine, "White Wax Edict of Stillness")
     assert qi - _qi(engine) == 5 and _focused(engine) and not _has(foe, "invisible")
 
@@ -360,16 +360,16 @@ def test_seal_wound_is_a_touch_that_gives_an_ally_one_d_six_plus_proficiency_tem
     # "Action. Touch. Cost 1 CP. ... The target gains temporary hit points equal to 1d6 + your Proficiency Bonus."  A SELF action
     # before: it was free, and nobody else could be its target.
     _, engine = _fight("wax", ["TAL_WAX_SEAL_WOUND"], foe_at=(4, 6), ally=True)
-    ally, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Seal Wound", target=AN)
+    ally, qi = engine.state.actors[FOE], _qi(engine)
+    _do(engine, "Seal Wound", target=FOE)
     assert qi - _qi(engine) == 1 and 5 <= ally.temporary_hp <= 10  # 1d6 + 4
 
 
 def test_waxen_shell_is_a_touch_that_gives_an_ally_proficiency_plus_key_modifier_temporary_hit_points():
     bundle, engine = _fight("wax", ["TAL_WAX_WAXEN_SHELL"], foe_at=(4, 6), ally=True)
     numbers = _row(bundle, "Waxen Shell")["parameters"]["typed"]["numbers"]
-    ally, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Waxen Shell", target=AN)
+    ally, qi = engine.state.actors[FOE], _qi(engine)
+    _do(engine, "Waxen Shell", target=FOE)
     assert qi - _qi(engine) == 1 and ally.temporary_hp == 2 * numbers["pb"] + numbers["key_mod"]
 
 
@@ -403,20 +403,20 @@ def test_adhesive_pool_holds_a_creature_that_fails_its_strength_save():
     # consequence before.
     _, engine = _fight("wax", ["tianxia.talent.wax.adhesive_pool_mold_talent"], foe_at=(5, 6))
     _cast(engine, "Mold Wax: Soft Spread")
-    assert not _speed_modifiers(engine.state.actors[AN])
-    zones.on_turn_start(engine, engine.state.actors[AN])
-    assert [value for value, _ in _speed_modifiers(engine.state.actors[AN])] == [-30]
+    assert not _speed_modifiers(engine.state.actors[FOE])
+    zones.on_turn_start(engine, engine.state.actors[FOE])
+    assert [value for value, _ in _speed_modifiers(engine.state.actors[FOE])] == [-30]
     _, engine = _fight("wax", ["tianxia.talent.wax.adhesive_pool_mold_talent"], foe_at=(5, 6), dc=PASSES)
     _cast(engine, "Mold Wax: Soft Spread")
-    assert not _speed_modifiers(engine.state.actors[AN])
+    assert not _speed_modifiers(engine.state.actors[FOE])
 
 
 def test_molten_snare_burns_a_creature_that_moves_not_the_moment_the_wax_is_made():
     # "you may spend 1 CP ... the creature takes fire damage equal to your Proficiency Bonus whenever it moves willingly or is moved
     # through the wax": damage on movement (a table ruling), not at the failed save.
     _, engine = _fight("wax", ["tianxia.talent.wax.wax_cage_mold_talent", "tianxia.talent.wax.molten_snare_mold_talent"], foe_at=(4, 6))
-    foe, qi = engine.state.actors[AN], _qi(engine)
-    _do(engine, "Wax Cage + Molten Snare", target=AN)
+    foe, qi = engine.state.actors[FOE], _qi(engine)
+    _do(engine, "Wax Cage + Molten Snare", target=FOE)
     assert qi - _qi(engine) == 3 and _has(foe, "restrained") and foe.current_hp == foe.maximum_hp
 
 
@@ -426,23 +426,23 @@ def test_molten_snare_burns_a_creature_that_moves_not_the_moment_the_wax_is_made
 def _retort_fight(*, focus: int):
     """The foe (adjacent) attacks the caster and misses; the caster's Retort would hit the foe."""
     bundle, engine = _fight("weapons", ["tianxia.talent.weapons.core_formation_cl_10#weapon_breaking_retort"], foe_at=(4, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     focus_id = next(resource for resource in me.resources if resource.endswith("martial_focus"))
     me.resources[focus_id] = focus
     engine._add_modifier(me, "test", "armor_class", "ADD", 30, "SELF", expires_on="START_OF_SELF_NEXT_TURN")  # the foe misses
     engine._add_modifier(foe, "test", "armor_class", "ADD", -20, "SELF", expires_on="START_OF_SELF_NEXT_TURN")  # the Retort hits
     attack = [{"type": "attack", "attack_kind": "cultivation_melee", "count": 1, "on_miss": [],
                "on_hit": [{"type": "damage", "dice": {"count": 2, "sides": 6}, "damage_types": ["SLASHING"]}]}]
-    strike = ActionDefinition(source_definition_id="action:typed.test.foe_strike", display_name="Foe strike", owner_id=AN, economy=EconomyKind.ACTION,
+    strike = ActionDefinition(source_definition_id="action:typed.test.foe_strike", display_name="Foe strike", owner_id=FOE, economy=EconomyKind.ACTION,
                               resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5,
                               parameters={"typed": {"effects": attack, "numbers": {"pb": 4, "save_dc": 15, "attack_bonus": 0, "cl": 10},
                                                     "duration": {"kind": "instant"}, "weapon": None, "riders": []}})
     engine.action_catalog[strike.source_definition_id] = strike
     foe.action_ids = (*foe.action_ids, strike.source_definition_id)
-    engine.state.current_actor_id = AN
+    engine.state.current_actor_id = FOE
     candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == strike.source_definition_id and c.target_ids == (ME,))
     engine.execute_intent(ActionIntent(intent_id="strike", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
-                                       state_version=candidate.state_version, actor_id=AN, target_ids=candidate.target_ids))
+                                       state_version=candidate.state_version, actor_id=FOE, target_ids=candidate.target_ids))
     return engine, focus_id
 
 
@@ -451,12 +451,12 @@ def test_weapon_breaking_retort_expends_martial_focus_and_deals_its_damage_on_a_
     # attack ... On a hit, deal normal damage."  The reaction cost nothing and its hit dealt nothing.
     engine, focus_id = _retort_fight(focus=1)
     assert engine.state.actors[ME].resources[focus_id] == 0
-    assert engine.state.actors[AN].current_hp < engine.state.actors[AN].maximum_hp
+    assert engine.state.actors[FOE].current_hp < engine.state.actors[FOE].maximum_hp
 
 
 def test_weapon_breaking_retort_needs_martial_focus_to_expend():
     engine, focus_id = _retort_fight(focus=0)
-    assert engine.state.actors[ME].reaction_available and engine.state.actors[AN].current_hp == engine.state.actors[AN].maximum_hp
+    assert engine.state.actors[ME].reaction_available and engine.state.actors[FOE].current_hp == engine.state.actors[FOE].maximum_hp
 
 
 # ---- the built authority ------------------------------------------------------------------------------------------------------

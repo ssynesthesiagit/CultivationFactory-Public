@@ -16,7 +16,7 @@ import pytest
 
 from combat import typed_executor
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
-from tests.h1_support import FOE as H1_FOE
+from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent
 from combat.on_hit_data import seal_on_hit
 from non_aspect_authority import subpath_excerpts as sx
@@ -168,7 +168,7 @@ def _compiled(aspect: str, talent: str) -> dict:
 def _cast(aspect: str, talent: str, name: str, foe_save_bonus: int | None = None):
     engine = _engine(copy.deepcopy(_compiled(aspect, talent)), foe_at=(4, 6))
     if foe_save_bonus is not None:  # a talent whose DC is not technique_save_dc (Wrestling Save DC: 8 + Strength + Proficiency Bonus)
-        engine.state.actors[H1_FOE].saving_throws.update({ability: foe_save_bonus for ability in ("STR", "DEX", "CON", "INT", "WIS", "CHA")})
+        engine.state.actors[FOE].saving_throws.update({ability: foe_save_bonus for ability in ("STR", "DEX", "CON", "INT", "WIS", "CHA")})
     candidate = next(c for c in engine.legal_candidates() if c.display_name == name)
     engine.execute_intent(ActionIntent(intent_id="cast", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
                                        state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids,
@@ -186,7 +186,7 @@ def _held(foe) -> dict:
 def test_the_hold_heaven_could_not_escape_grapples_until_the_end_of_the_casters_next_turn():
     engine = _cast("tianxia.aspect.wrestling", "TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE", "The Hold Heaven Could Not Escape",
                    foe_save_bonus=-40)
-    caster, foe = engine.state.actors[ME], engine.state.actors[H1_FOE]
+    caster, foe = engine.state.actors[ME], engine.state.actors[FOE]
     goal = f"END_OF_SOURCE_TURN_AT:{caster.turns_started + 1}"
     held = _held(foe)
     assert held["grappled"] == goal and held["restrained"] == goal

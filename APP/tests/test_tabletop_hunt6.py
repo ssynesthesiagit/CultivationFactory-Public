@@ -4,7 +4,6 @@ import zipfile
 
 import pytest
 
-from combat import ext
 from combat import life_state
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
