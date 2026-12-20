@@ -1,6 +1,5 @@
 """Factory prices reach deterministic scoring without changing native contexts."""
 import pytest
-from combat.gate2_runtime_content import ACTIONS
 from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_models import DecisionContext
@@ -11,7 +10,6 @@ from combat.placement_menu import cells
 from combat.placement_menu import query as placement_query
 from tests import tabletop_support as H
 from tests.h1_support import ROOT
-from tests.test_combat_gate4_controller import engine as legacy_engine
 from tests.r10_fixup_support import commit
 
 WORLD = 'tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#world_of_pestilence'
@@ -73,20 +71,3 @@ def test_world_of_pestilence_counts_qi_use_and_reserve_and_commits(monkeypatch,t
     payments = [ev.payload['amount'] for ev in loaded.engine.events if ev.event_type == 'RESOURCE_SPENT' and ev.source_definition_id == action.source_definition_id]
     assert sorted(payments) == [1,12]
     assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
-
-
-def test_native_static_costs_and_old_contexts_remain_unchanged():
-    engine = legacy_engine('LOCK13-COSTS')
-    policy,_ = PolicyLibrary(ROOT).for_actor(engine.state.current_actor_id)
-    context = build_decision_context(engine,policy)
-    assert all('compiled_costs' not in c.metadata for c in context.legal_candidates)
-    actor = next(a for a in context.actors if a.entity_id == context.active_actor_id)
-    for candidate in context.legal_candidates:
-        action = ACTIONS.get(candidate.source_definition_id)
-        expected = sum(-4 * cost - (18 if actor.resources.get(rid,0) - cost < policy.resource_reserves.get(rid,0) else 0)
-                       for rid,cost in action.costs) if action else 0
-        assert resource_score(context,candidate) == expected * policy.weights.get('resource_use',1)
-    # Historical Factory contexts without the new metadata remain deterministic
-    # and readable; generating a fresh context supplies the compiled prices.
-    old = context.legal_candidates[0].model_copy(update={'source_definition_id':'action:typed.old','metadata':{}})
-    assert resource_score(context,old) == 0

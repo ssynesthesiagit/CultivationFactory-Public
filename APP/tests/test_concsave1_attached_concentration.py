@@ -9,19 +9,19 @@ import pytest
 from combat import concentration
 from combat.damage_context import AttackDamage
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_auto_docket import DARK, ME, ROOT, _my_turn, _sheet
 
 
 def _engine():
     sheet = _sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_CLEARSIGHT"])
     sheet = {**sheet, "identity": {**sheet["identity"], "cultivation_level": 5}}
-    engine = Gate4ControllerEngine(ROOT, match_seed="CONCSAVE1", typed_bundles=(compile_character(sheet, actor_id=ME),),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="CONCSAVE1", typed_bundles=(compile_character(sheet, actor_id=ME), foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     _my_turn(engine)
-    return engine, engine.state.actors[ME], engine.state.actors[AN]
+    return engine, engine.state.actors[ME], engine.state.actors[FOE]
 
 
 @pytest.fixture
@@ -41,7 +41,7 @@ def saves(monkeypatch):
 
 
 def _packet(roll_id, source="action:water_lash", amount=None):
-    return AttackDamage(source_id=source, attacker_id=ME, target_id=AN, attack_index=1, roll_id=roll_id,
+    return AttackDamage(source_id=source, attacker_id=ME, target_id=FOE, attack_index=1, roll_id=roll_id,
                         natural_result=15, total=15, critical=False)
 
 

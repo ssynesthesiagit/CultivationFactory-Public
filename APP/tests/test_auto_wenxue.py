@@ -6,11 +6,11 @@ authority/typed_mechanics/reviewed_final.d/wenxue.json."""
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.motion import ignores_difficult
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.typed_executor import bears_mark
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.wenxue_test"
@@ -45,9 +45,9 @@ def _bundle(talents=SABERS_TALENTS, foundation=None, extra_music=()):
 
 
 def _engine(bundle, foe_at=(4, 6)):
-    engine = Gate4ControllerEngine(ROOT, match_seed="WENXUE", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="WENXUE", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -82,7 +82,7 @@ def test_forward_cut_deals_the_dao_s_own_damage_not_a_bare_1d4():
 
 def test_forward_cut_hits_with_the_dao_s_slashing_dice():
     engine = _engine(_bundle())
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     hp_before = foe.current_hp
     hit_event = None
     for attempt in range(8):
@@ -122,7 +122,7 @@ def test_hard_draw_cut_carries_no_victim_side_damage_bonus():
 
 def test_circle_cleaving_saber_marks_its_target_guard_pressured():
     engine = _engine(_bundle())
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     for attempt in range(8):
         _ready(engine)
         _use(engine, "Circle-Cleaving Saber")
@@ -143,7 +143,7 @@ def _clear_mark(foe, name):
 
 def _damage_packets(engine, before):
     return [e for e in engine.events[before:] if e.event_type == "DAMAGE_COMMITTED"
-            and e.actor_id == ME and AN in (e.target_ids or ())]
+            and e.actor_id == ME and FOE in (e.target_ids or ())]
 
 
 def test_beheading_line_extra_damage_reads_pre_damage_state_on_both_save_outcomes():
@@ -163,7 +163,7 @@ def test_beheading_line_extra_damage_reads_pre_damage_state_on_both_save_outcome
     fail_types = [e["type"] for e in save["on_fail"]]
     assert fail_types.index("if_target_state") < fail_types.index("damage")
     engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
 
     def use(maximum, current, dex):
         _ready(engine); _refill(me)
@@ -186,7 +186,7 @@ def test_shield_hacking_rhythm_is_only_offered_when_one_edge_momentum_can_be_pai
     # Bible 57_sabers.md:52: "1 Momentum on hit". At 0 Edge Momentum the variant is not a
     # legal choice at all; at 1 it is offered, and using it on a hit spends that Momentum.
     engine = _engine(_bundle(talents=[*SABERS_TALENTS, "tianxia.talent.sabers.shield_hacking_rhythm_entry_1_momentum_on_hit"]))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert EDGE_MOMENTUM in me.resources
     me.resources[EDGE_MOMENTUM] = 0
     assert not any(" + Shield-Hacking Rhythm" in c.display_name for c in engine.legal_candidates())
@@ -210,7 +210,7 @@ def test_battleline_shove_cut_needs_the_move_and_then_pushes_or_prones():
     # Bible 57_sabers.md:65: on hit after moving 10+ ft, Str save or push 10 ft or Prone
     # (pushed 5 ft even on a successful save). Without the move the same hit forces no save.
     engine = _engine(_bundle(talents=[*SABERS_TALENTS, "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#battleline_shove_cut"]), foe_at=(8, 6))
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
 
     def variant():
         return next(c.display_name for c in engine.legal_candidates() if " + Battleline Shove-Cut" in c.display_name)

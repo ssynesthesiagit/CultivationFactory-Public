@@ -508,8 +508,6 @@ def test_paid_miss_cannot_use_only_resonance(tmp_path):
 # here, the surviving merged-regressions file. Helpers keep the c10 names with a _drunken_
 # prefix to avoid this file's own fight/use helpers.
 
-from combat.gate2_runtime_content import AN
-
 _DRUNKEN_ME = "actor:factory.riders_c10"
 _DRUNKEN_ASPECT = "tianxia.aspect.drunken_style"
 
@@ -523,16 +521,16 @@ def _drunken_fight(ids, *, foe_at=(4, 6)):
         return compile_character(
             sheets.sheet(list(talent_ids), aspect=aspect, items=("tianxia.mortal.weapon.jian",)),
             actor_id=actor_id)
-    bundles = [bundle(ids, actor_id=_DRUNKEN_ME, aspect=_DRUNKEN_ASPECT), bundle([], actor_id=AN)]
+    bundles = [bundle(ids, actor_id=_DRUNKEN_ME, aspect=_DRUNKEN_ASPECT), bundle([], actor_id=FOE)]
     engine = Gate4ControllerEngine(
         ROOT, match_seed="C10", typed_bundles=tuple(bundles),
-        roster_setup={"primary_actor_ids": [_DRUNKEN_ME, AN],
-                      "team_by_actor": {_DRUNKEN_ME: "team:a", AN: "team:b"},
-                      "starting_positions": {_DRUNKEN_ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+        roster_setup={"primary_actor_ids": [_DRUNKEN_ME, FOE],
+                      "team_by_actor": {_DRUNKEN_ME: "team:a", FOE: "team:b"},
+                      "starting_positions": {_DRUNKEN_ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(_DRUNKEN_ME)
     engine.state.current_actor_id = _DRUNKEN_ME
     engine._system_start_turn()
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     foe.maximum_hp = foe.current_hp = 1000
     return engine
 
@@ -571,7 +569,7 @@ def _rig_d20(engine, prefix, natural):
 def _off_rhythm_foe(engine):
     from combat.typed_executor import mark_condition_id
 
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     engine._apply_condition(foe, mark_condition_id("Off-Rhythm", _DRUNKEN_ME), "test:drunken", _DRUNKEN_ME, expires_on="UNTIL_REMOVED")
     foe.armor_class = 1
     return foe
@@ -591,7 +589,7 @@ def _broken_rhythm(engine):
     for action in catalog:
         ready_weapon(engine, action.display_name, _DRUNKEN_ME)
     found = [c for c in engine.legal_candidates()
-             if "Broken-Rhythm" in c.display_name and AN in c.target_ids]
+             if "Broken-Rhythm" in c.display_name and FOE in c.target_ids]
     assert found, sorted({c.display_name for c in engine.legal_candidates()})
     return found[0].display_name
 
@@ -604,8 +602,8 @@ def test_palm_of_the_missing_beat_adds_damage_and_strips_reactions_on_a_failed_w
     foe = _off_rhythm_foe(engine)
     _rig_d20(engine, "ATTACK:", 10)
     _rig_d20(engine, "SAVE:", 1)
-    events = _drunken_use(engine, _broken_rhythm(engine), target=AN)
-    assert any(e.event_type == "SAVE_ROLLED" and e.actor_id == AN for e in events)
+    events = _drunken_use(engine, _broken_rhythm(engine), target=FOE)
+    assert any(e.event_type == "SAVE_ROLLED" and e.actor_id == FOE for e in events)
     assert any("3d8" in str(e.payload.get("expression") or "") for e in events if e.event_type == "DAMAGE_ROLLED")
     assert any(c.condition_id == "condition:typed.reaction_denied" for c in foe.conditions.values())
 
@@ -618,6 +616,6 @@ def test_slipping_palm_pushes_the_target_five_feet_on_a_failed_dexterity_save():
     _rig_d20(engine, "ATTACK:", 10)
     _rig_d20(engine, "SAVE:", 1)
     before = foe.position.x
-    events = _drunken_use(engine, _broken_rhythm(engine), target=AN)
-    assert any(e.event_type == "SAVE_ROLLED" and e.actor_id == AN for e in events)
+    events = _drunken_use(engine, _broken_rhythm(engine), target=FOE)
+    assert any(e.event_type == "SAVE_ROLLED" and e.actor_id == FOE for e in events)
     assert foe.position.x == before + 1

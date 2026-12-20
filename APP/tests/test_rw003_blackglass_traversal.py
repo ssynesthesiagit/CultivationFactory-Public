@@ -17,13 +17,14 @@ from pathlib import Path
 
 from combat import zones
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN, LEE
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.rw003_blackglass"
+FOE2 = "actor:factory.foe2"
 
 
 def _sheet(talents: list[str], aspect: str) -> dict:
@@ -31,14 +32,18 @@ def _sheet(talents: list[str], aspect: str) -> dict:
 
 
 def _fight(sheet: dict, *, foe_at=(7, 6), ally: bool = False) -> Gate4ControllerEngine:
-    teams = {ME: "team:a", AN: "team:b"}
-    actors = [ME, AN]
-    positions = {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}
+    teams = {ME: "team:a", FOE: "team:b"}
+    actors = [ME, FOE]
+    positions = {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}
+    bundles = [compile_character(sheet, actor_id=ME), foe_bundle()]
     if ally:
-        teams[LEE], actors, positions[LEE] = "team:a", [ME, AN, LEE], {"x": 3, "y": 5}
+        teams[FOE2] = "team:a"
+        actors = [ME, FOE, FOE2]
+        positions[FOE2] = {"x": 3, "y": 5}
+        bundles.append(foe_bundle(FOE2))
     engine = Gate4ControllerEngine(
         ROOT, match_seed="RW003-BLACKGLASS",
-        typed_bundles=(compile_character(sheet, actor_id=ME),),
+        typed_bundles=tuple(bundles),
         roster_setup={"primary_actor_ids": actors, "team_by_actor": teams, "starting_positions": positions})
     _turn(engine, ME)
     return engine
@@ -73,13 +78,13 @@ def _blackglass(**kw) -> Gate4ControllerEngine:
 def test_a_hostile_entering_a_panel_takes_pb_slashing_once():
     engine = _blackglass()
     zone = _cast_wall(engine, "Blackglass Rampart", (6, 6))
-    foe, pb = engine.state.actors[AN], int(zone.trigger_profile["numbers"]["pb"])
+    foe, pb = engine.state.actors[FOE], int(zone.trigger_profile["numbers"]["pb"])
     panel = {(cell.x, cell.y) for cell in zone.affected_cells}
     assert panel == {(6, 4), (6, 5), (6, 6), (6, 7)} and (foe.position.x, foe.position.y) not in panel
     # Cover only: the printed panels are climbable, so their squares stay walkable (no blocks_movement).
     assert panel <= set(engine.grid.cover) and not panel & set(engine.grid.blocked)
 
-    _turn(engine, AN)
+    _turn(engine, FOE)
     before, events = foe.current_hp, len(engine.events)
     _move(engine, foe, (6, 6))
 

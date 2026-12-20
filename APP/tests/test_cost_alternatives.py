@@ -17,10 +17,10 @@ import pytest
 
 import combat.factory_compiler as factory_compiler
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
 from factory_authoring.typed_structure import modifier_cost_alternatives, modifier_from_text
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.costs"
@@ -112,16 +112,16 @@ def _costs(bundle):
 
 def _engine(bundle, *, foe_at=(4, 6), foe_large=False, **resources):
     """A turn with the foe next to us, its AC out of reach; ``resources`` overrides what the actor holds (qi=0, martial_focus=1 ...)."""
-    engine = Gate4ControllerEngine(ROOT, match_seed="COSTS", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="COSTS", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
-    engine.state.actors[AN].armor_class = -50
+    engine.state.actors[FOE].armor_class = -50
     if foe_large:
         # Hook the Giant's Knee only applies to a creature larger than its user.
-        engine.actor_footprints[AN] = engine._footprint(AN).model_copy(update={
+        engine.actor_footprints[FOE] = engine._footprint(FOE).model_copy(update={
             "width_cells": 2, "height_cells": 2, "occupied_relative_cells": (
                 Position(x=0, y=0), Position(x=1, y=0), Position(x=0, y=1), Position(x=1, y=1))})
     me = engine.state.actors[ME]
@@ -141,12 +141,12 @@ def _legal(engine):
 
 def _pay(engine, name):
     """Use ``name``; returns (what the actor lost, the resource-spent events, the foe's modifiers)."""
-    me, foe = engine.state.actors[ME], engine.state.actors[AN]
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     matches = [c for c in engine.legal_candidates() if c.display_name == name]
     assert matches, f"{name!r} is not a legal action; legal: {sorted(_legal(engine))}"
     candidate, before, mark = matches[0], dict(me.resources), len(engine.events)
     engine.execute_intent(ActionIntent(intent_id=f"i-{name}", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
-                                       state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids or (AN,),
+                                       state_version=candidate.state_version, actor_id=ME, target_ids=candidate.target_ids or (FOE,),
                                        destination=candidate.destination))
     spent = {key.split(".")[-1]: before[key] - value for key, value in me.resources.items() if before[key] != value}
     events = [e for e in engine.events[mark:] if e.event_type == "RESOURCE_SPENT"]

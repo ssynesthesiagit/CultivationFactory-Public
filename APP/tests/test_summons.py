@@ -11,6 +11,7 @@ from combat.gate2_engine import Gate2Engine
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, CandidateKind, Position
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "actor:factory.summoner"
@@ -202,9 +203,9 @@ def test_a_formation_below_half_uses_its_weaker_assault():
 def test_minute_summon_duration_is_evented_and_expires_on_its_tenth_round():
     bundle = compile_character(_sheet(["tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation"], cl=10),
                                actor_id=OWNER)
-    engine = Gate4ControllerEngine(ROOT, match_seed="SUMMON-DURATION", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                      "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 12, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="SUMMON-DURATION", typed_bundles=(bundle, foe_bundle()),
+        roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                      "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     guard = summons.owned_by(engine, OWNER, "bone_guard")[0]
     owner = engine.state.actors[OWNER]
     summons.summon(engine, owner, "bone_guard", "test:bone_guard")
@@ -223,9 +224,9 @@ def test_minute_summon_duration_is_evented_and_expires_on_its_tenth_round():
 
 def test_talisman_spirit_duration_is_present_before_and_gone_at_expiry_turn_start():
     bundle = compile_character(_sheet(["tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit"], cl=10), actor_id=OWNER)
-    engine = Gate4ControllerEngine(ROOT, match_seed="TALISMAN-SPIRIT-DURATION", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                      "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 12, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="TALISMAN-SPIRIT-DURATION", typed_bundles=(bundle, foe_bundle()),
+        roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                      "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     spirit = summons.owned_by(engine, OWNER, "talisman_spirit")[0]
     owner = engine.state.actors[OWNER]
     expiry_round = engine.state.round_number + 10  # printed one minute = ten rounds
@@ -262,9 +263,9 @@ def test_bone_guard_uses_owner_save_totals_including_recorded_proficiency():
 def test_data_driven_uncommanded_movement_follows_owner_before_dodge():
     bundle = compile_character(_sheet(["tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation"], cl=10),
                                actor_id=OWNER)
-    engine = Gate4ControllerEngine(ROOT, match_seed="SUMMON-FOLLOW", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                      "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 19, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="SUMMON-FOLLOW", typed_bundles=(bundle, foe_bundle()),
+        roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                      "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 19, "y": 6}}})
     owner = engine.state.actors[OWNER]
     guard = summons.owned_by(engine, OWNER, "bone_guard")[0]
     summons.summon(engine, owner, "bone_guard", "test:bone_guard")
@@ -285,10 +286,10 @@ def test_data_driven_uncommanded_movement_follows_owner_before_dodge():
 def test_follow_policy_stays_when_frightened_from_approaching_owner():
     bundle = compile_character(_sheet(["tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation"], cl=10),
                                actor_id=OWNER)
-    engine = Gate4ControllerEngine(ROOT, match_seed="SUMMON-FOLLOW-FRIGHTENED", typed_bundles=(bundle,),
-        roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                      "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 19, "y": 6}}})
-    owner, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    engine = Gate4ControllerEngine(ROOT, match_seed="SUMMON-FOLLOW-FRIGHTENED", typed_bundles=(bundle, foe_bundle()),
+        roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                      "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 19, "y": 6}}})
+    owner, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     guard = summons.owned_by(engine, OWNER, "bone_guard")[0]
     summons.summon(engine, owner, "bone_guard", "test:bone_guard")
     guard.position, owner.position, foe.position = (Position(x=5, y=6), Position(x=15, y=6), Position(x=20, y=6))
