@@ -16,19 +16,19 @@ def retired(actor_id: str) -> bool:
 
 def public_catalog(payload: dict) -> dict:
     """Filter a caller-owned catalog copy; never alter the historical catalog."""
-    payload['projections'] = [row for row in payload['projections'] if not retired(row['runtime_entity_id'])]
+    payload['projections'] = []
     for battlefield in payload['battlefields']:
-        battlefield['starting_positions'] = {key: value for key, value in battlefield['starting_positions'].items() if not retired(key)}
+        battlefield['starting_positions'] = {}
     for index, team in enumerate(payload['teams'], 1):
-        team['participant_ids'] = [aid for aid in team['participant_ids'] if not retired(aid)]
+        team['participant_ids'] = []
         team['display_name'] = f'Side {index}'
     for row in payload['projections']:
         row['team_display_name'] = next(team['display_name'] for team in payload['teams'] if team['team_id'] == row['team_id'])
     for encounter in payload['encounters']:
         encounter['stable_id'] = PRACTICE_ENCOUNTER_ID
-        encounter['display_name'] = 'Practice duel — An Eui and Bai Meizhen'
+        encounter['display_name'] = 'Standard fight'
         for team in encounter['teams']:
-            team['participant_ids'] = [aid for aid in team['participant_ids'] if not retired(aid)]
+            team['participant_ids'] = []
     payload['known_limitations'] = [line for line in payload['known_limitations'] if '2v2' not in line]
     return payload
 

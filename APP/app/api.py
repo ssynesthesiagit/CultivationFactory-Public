@@ -4697,14 +4697,6 @@ def create_app(
         os.replace(temporary, destination)
         return {"saved": True, "artifact_id": body.artifact_id, "artifact_kind": staged["kind"], "path": str(destination), "filename": destination.name, "bytes": destination.stat().st_size, "sha256": sha256_file(destination)}
 
-    @app.get("/api/combat/accepted-demo/preflight")
-    def combat_accepted_demo_preflight() -> dict[str, Any]:
-        catalog = combat.catalog()
-        fighters = [row for row in catalog['projections'] if row.get('primary_combatant') and not row.get('installed_character')]
-        return {"schema": "TianxiaFactory.AcceptedDemoPreflight.v1", "read_only": True, "writes_performed": 0,
-                "expected": {"combatants": len(fighters)}, "inventory_count": len(fighters),
-                "encounter": catalog['encounters'][0], "mismatches": [], "ready": len(fighters) >= 2}
-
     @app.post("/api/character-builder/exports/open-folder")
     def character_builder_open_exports_folder() -> dict[str, Any]:
         folder = (settings.exports_dir / "CharacterBuilder").resolve()
