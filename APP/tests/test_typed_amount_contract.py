@@ -85,11 +85,10 @@ def test_deep_arithmetic_remains_unresolved_without_crashing_readers():
 
 def test_native_hit_reaction_uses_the_same_named_amount_as_its_menu_estimate():
     from combat import typed_reactions
-    from tests.generic_reactions_support import _engine, REACTOR
-    from tests.h1_support import FOE as H1_FOE
+    from tests.generic_reactions_support import FOE, _engine, REACTOR
 
     engine = _engine()
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[H1_FOE]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     effect = {"type": "ac_bonus", "formula": "double_pb"}
     row = {"feature_id": "amount_contract_guard", "block": "generic", "name": "Amount guard",
            "kind": "hit", "costs": [], "effects": [effect], "numbers": {"pb": 3}}
