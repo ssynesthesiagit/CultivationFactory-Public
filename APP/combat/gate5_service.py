@@ -1353,30 +1353,9 @@ class CombatService:
 
     def catalog(self) -> dict[str, Any]:
         with self._timed("catalog_request", threshold_ms=2000):
-            from .roster_selection import public_catalog, retired
+            from .roster_selection import public_catalog
             payload = public_catalog(json.loads(json.dumps(self._catalog_cache)))
-            battlefield = payload["battlefields"][0]
             authority: dict[str, dict[str, Any]] = {}
-            for actor_id, template in ACTORS.items():
-                if not template.primary_combatant or retired(actor_id):
-                    continue
-                definition, _ = resolve_actor_footprint(actor_id)
-                resources = {}
-                for resource in template.resources:
-                    for owner_name in ("stamina", "qi", "resonance"):
-                        if resource.resource_id.endswith(f".{owner_name}"):
-                            resources[owner_name] = {"resource_id": resource.resource_id, "current": resource.initial, "maximum": resource.maximum}
-                projection = next(row for row in payload["projections"] if row["runtime_entity_id"] == actor_id)
-                projection["installed_character"] = False
-                projection["owner_status"] = "Combat Ready"
-                authority[actor_id] = {
-                    "resources": resources,
-                    "placement": battlefield["starting_positions"][actor_id],
-                    "footprint": {"footprint_id": definition.footprint_id, "width": definition.width_cells, "height": definition.height_cells, "editable": False},
-                    "token_asset_id": projection["character_sheet_identity"],
-                    "supported_control_modes": list(CONTROL_MODES),
-                    "installed_character": False,
-                }
             portable_rows, portable_authority, blocks = self._portable_catalog_rows()
             existing_ids = {row["runtime_entity_id"] for row in payload["projections"]}
             for row in portable_rows:

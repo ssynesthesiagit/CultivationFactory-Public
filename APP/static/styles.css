@@ -1439,7 +1439,7 @@ main { padding: 0; }
 
 /* C3B runtime-ready Character library and non-persistent pre-encounter draft. */
 .combat-candidate-panel { margin: 0 0 1.15rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--cf-deep-gold) 55%, transparent); border-radius: .8rem; background: color-mix(in srgb, var(--cf-deep-bg) 82%, transparent); }
-.combat-candidate-heading, .combat-candidate-card-heading, .combat-demo-boundary { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.combat-candidate-heading, .combat-candidate-card-heading { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .combat-candidate-heading h3, .combat-candidate-card h4 { margin: .1rem 0 .3rem; }
 .combat-candidate-library { display: grid; gap: .8rem; margin-top: .85rem; }
 .combat-candidate-card { padding: .9rem; border: 1px solid color-mix(in srgb, var(--cf-deep-muted) 32%, transparent); border-radius: .7rem; background: color-mix(in srgb, var(--cf-deep-bg) 90%, transparent); }
@@ -1454,10 +1454,8 @@ main { padding: 0; }
 .combat-draft-result { margin-top: .75rem; }
 .combat-draft-preview-card { padding: .85rem; border-left: .3rem solid var(--cf-deep-gold); background: color-mix(in srgb, var(--cf-shadow) 55%, transparent); }
 .combat-draft-preview-card h4 { margin-top: 0; }
-.combat-demo-boundary { margin: 1rem 0; padding: .75rem .9rem; border: 1px solid color-mix(in srgb, var(--cf-deep-muted) 28%, transparent); border-radius: .65rem; }
-.combat-demo-boundary span { color: var(--muted, var(--cf-deep-muted)); }
 @media (max-width: 760px) {
-  .combat-candidate-heading, .combat-candidate-card-heading, .combat-demo-boundary { flex-direction: column; }
+  .combat-candidate-heading, .combat-candidate-card-heading { flex-direction: column; }
   .combat-candidate-fields { grid-template-columns: 1fr; }
 }
 
@@ -1496,10 +1494,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled { opacity:1;
 .save-as-row label { display:grid; gap:.35rem; font-weight:700; }
 .continuation-panel { margin-top:1rem; padding:1rem; border-left:.4rem solid var(--cf-gold); background:var(--cf-warn-bg); color:var(--cf-text); }
 .continuation-panel ol { columns:2; }
-.combat-demo-boundary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.75rem; align-items:center; }
-.combat-demo-boundary div { display:grid; gap:.2rem; }
-.combat-demo-boundary pre { grid-column:1/-1; margin:0; }
-@media(max-width:700px){.owner-workflow-heading,.save-as-row,.combat-demo-boundary{display:grid;grid-template-columns:1fr}.continuation-panel ol{columns:1}}
+@media(max-width:700px){.owner-workflow-heading,.save-as-row{display:grid;grid-template-columns:1fr}.continuation-panel ol{columns:1}}
 
 /* W5-P1R primary character creation usability and contrast repair. */
 .build-mode-options {
@@ -1615,7 +1610,6 @@ button:disabled, input:disabled, select:disabled, textarea:disabled { opacity:1;
 .combat-candidate-panel,
 .combat-candidate-card,
 .combat-draft-preview-card,
-.combat-demo-boundary,
 .non-aspect-authority-panel,
 .non-aspect-path-card,
 .non-aspect-readiness {
@@ -1630,7 +1624,6 @@ button:disabled, input:disabled, select:disabled, textarea:disabled { opacity:1;
 .combat-candidate-panel small,
 .combat-candidate-card p,
 .combat-candidate-card small,
-.combat-demo-boundary span,
 .non-aspect-authority-panel p,
 .non-aspect-authority-panel small,
 .non-aspect-path-card p,
@@ -2122,8 +2115,6 @@ button:disabled, input:disabled, select:disabled, textarea:disabled { opacity:1;
 .combat-candidate-readiness-details { margin: .7rem 0; border: 1px solid color-mix(in srgb, var(--cf-deep-text) 22%, transparent); border-radius: .55rem; }
 .combat-candidate-readiness-details > summary { padding: .55rem .7rem; cursor: pointer; font-weight: 800; }
 .combat-candidate-readiness-details > .combat-candidate-readiness { margin: 0; padding: .2rem .7rem .7rem 1.8rem; }
-.combat-demo-technical { grid-column: 1 / -1; width: 100%; }
-.combat-demo-technical pre { margin: .65rem 0 0; }
 
 @media (max-width: 980px) {
   .catalog-owner-layout { grid-template-columns: 1fr; }

@@ -16918,15 +16918,6 @@ if (xiangPrepare) xiangPrepare.addEventListener("click", async () => {
     status.textContent = "Stage 1 Plan Sealed. Prepare the typed advancement choices below; no character data has been changed.";
   } catch (error) { status.textContent = plainAPIError(error, "The Stage 1 continuation could not be prepared."); }
 });
-const openAcceptedDemo = document.getElementById("combatOpenAcceptedDemo");
-if (openAcceptedDemo) openAcceptedDemo.addEventListener("click", async () => {
-  const host = document.getElementById("combatAcceptedDemoPreflight");
-  try {
-    const report = await api("/api/combat/accepted-demo/preflight");
-    host.textContent = pretty(report);
-    if (report.ready) await loadCombatMatches();
-  } catch (error) { host.textContent = plainAPIError(error, "The accepted demo preflight could not be read."); }
-});
 
 // CG1-P1: one owner workflow over the existing Stage 1/provider pipeline.
 let cgRun = null;
