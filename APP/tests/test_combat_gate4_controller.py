@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 from combat.diagnostics import CombatGate1Error
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ReactionDecision
 from combat.gate3_reducer import canonical_state_sha256
 from combat.gate3_storage import Gate3InjectedCrash
@@ -16,12 +15,22 @@ from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_persistence import Gate4Persistence
 from combat.gate4_policy import PolicyLibrary
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
+FOE2 = "actor:factory.foe_other"
+
+
+def foe_roster():
+    return {
+        "primary_actor_ids": [FOE, FOE2],
+        "team_by_actor": {FOE: "team:a", FOE2: "team:b"},
+        "starting_positions": {FOE: {"x": 3, "y": 6}, FOE2: {"x": 4, "y": 6}},
+    }
 
 
 def engine(seed="GATE4-TEST"):
-    return Gate4ControllerEngine(ROOT, match_seed=seed)
+    return Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(foe_bundle(), foe_bundle(FOE2)), roster_setup=foe_roster())
 
 
 def choose(e, actor_id):
@@ -68,10 +77,10 @@ def test_embedded_script_reaction_remains_compatibility_authority():
     calls = []
     e.set_reaction_provider(lambda req: (calls.append(req), None)[1])
     # Directly ask the seam with an embedded exact decision.
-    decision = ReactionDecision(checkpoint="DAMAGE_APPLICATION", reactor_id=AN, reaction_source_id="reaction:core.stamina_guard", selection="DECLINE")
+    decision = ReactionDecision(checkpoint="DAMAGE_APPLICATION", reactor_id=FOE, reaction_source_id="reaction:core.stamina_guard", selection="DECLINE")
     from combat.gate2_runtime_models import ActionIntent
-    intent = ActionIntent(intent_id="i",decision_id="d",candidate_id="c",state_version=0,actor_id=AN,reaction_decisions=(decision,))
-    assert e._reaction_decision(intent,"DAMAGE_APPLICATION",AN,"reaction:core.stamina_guard") == decision
+    intent = ActionIntent(intent_id="i",decision_id="d",candidate_id="c",state_version=0,actor_id=FOE,reaction_decisions=(decision,))
+    assert e._reaction_decision(intent,"DAMAGE_APPLICATION",FOE,"reaction:core.stamina_guard") == decision
     assert calls == []
 
 
@@ -91,7 +100,7 @@ def test_incomplete_prepare_recovery_reproduces_local_choice(tmp_path, seat):
     instead of comparing it with a locally re-derived one.
     """
     persistence = Gate4Persistence(ROOT, tmp_path)
-    session = persistence.create_match(match_seed="GATE4-RECOVERY")
+    session = persistence.create_match(match_seed="GATE4-RECOVERY", typed_bundles=(foe_bundle(), foe_bundle(FOE2)), roster_setup=foe_roster())
     controller = LocalDeterministicController()
     policies = PolicyLibrary(ROOT)
     actor = session.engine.legal_candidates()[0].actor_id

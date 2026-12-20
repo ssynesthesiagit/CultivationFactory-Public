@@ -16,6 +16,7 @@ from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate4_engine import Gate4ControllerEngine
 from tests.h1_support import FOE as H1_FOE, ROOT
+from tests.generic_reactions_support import foe_bundle
 from tests.auto_support import SHEET
 
 # Fixture helpers folded in from test_auto_body.py (SDMERGE32): that file had no test
@@ -31,7 +32,7 @@ def _bundle(talents, aspects=("tianxia.aspect.iron_fist",)):
 
 def _engine(bundle, positions):
     actor_ids = list(positions)
-    engine = Gate4ControllerEngine(ROOT, match_seed="BODY", typed_bundles=(bundle,),
+    engine = Gate4ControllerEngine(ROOT, match_seed="BODY", typed_bundles=(bundle, foe_bundle()),  # H1_FOE is in the roster, so it needs its bundle
                                    roster_setup={"primary_actor_ids": actor_ids,
                                                  "team_by_actor": {actor_id: ("team:a" if actor_id == ME else "team:b") for actor_id in actor_ids},
                                                  "starting_positions": positions})

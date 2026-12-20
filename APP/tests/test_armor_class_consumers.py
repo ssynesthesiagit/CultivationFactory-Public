@@ -98,6 +98,7 @@ def test_calculation_bonuses_keep_worse_armor_carried():
 def test_fight_service_refuses_invalid_max_hp_before_creating_match(tmp_path, hp, opponent):
     _install_sheet(tmp_path, _sheet(hp=hp), 'invalid')
     _install_sheet(tmp_path, _sheet(), 'valid')
+    _install_sheet(tmp_path, _sheet(), 'foe')  # the foe id H1_FOE is the installed character 'foe'
     combat = CombatService(ROOT, tmp_path)
     with pytest.raises(FoundryError, match='no valid maximum Hit Points') as error:
         combat.create_factory_match(project_ids=['valid' if opponent else 'invalid'],
@@ -171,6 +172,7 @@ def test_owner_store_shield_reaches_fight_admission_and_drop_reload(tmp_path):
     pid = 'abcdef12'
     aid = FACTORY_ACTOR_PREFIX + pid
     _install_sheet(tmp_path, _sheet(_kit(AXE)), pid)
+    _install_sheet(tmp_path, _sheet(), 'foe')  # the foe id H1_FOE is the installed character 'foe'
     store = OwnerItemStore(tmp_path / 'owner_items')
     choices = armour_choices(SHIELD, 'Spiritual', None, [])
     shield = store.give(pid, {'kind': 'armour', 'chassis_id': SHIELD, 'grade': 'Spiritual',
