@@ -7,10 +7,10 @@ on main delivers their effects, so they are recorded as STRIPALL accepted debt, 
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.typed_executor import bears_mark
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.martial_test"
@@ -35,9 +35,9 @@ def _bundle(aspect, talents, kit, extra_aspects=()):
 
 
 def _engine(bundle, foe_at=(4, 6)):
-    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -70,7 +70,7 @@ def test_hewing_strike_bite_option_marks_the_target():
     names = {row["display_name"] for row in bundle["action_catalog"]}
     assert BITE in names and SPLIT_GUARD in names  # both missing options now present
     engine = _engine(bundle)
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     for _attempt in range(10):
         _ready(engine)
         _use(engine, BITE)
@@ -118,7 +118,7 @@ def test_spear_thrust_deals_the_qiang_s_own_damage_not_nothing():
 def test_spear_thrust_apply_spear_intent_option_marks_the_target():
     bundle = _bundle("tianxia.aspect.spear", ["SPEAR_BASE_SPEAR_THRUST"], SPEAR_KIT)
     engine = _engine(bundle)
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     for _attempt in range(10):
         _ready(engine)
         _use(engine, "Spear Thrust: Apply Spear Intent")
@@ -152,7 +152,7 @@ def _spear_bundle(talents, *, cl=10, dc=50):
 
 
 def _stock_foe(engine):
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     foe.maximum_hp = foe.current_hp = 2000
     return foe
 
