@@ -8,16 +8,16 @@ FOLLOW and helpers stay here because other kept tests import them.
 
 from __future__ import annotations
 
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 
 from tests import athletics_sweep_support as helpers
+from tests.generic_reactions_support import FOE
 
 BOW = "Barrage: Gong Jian (Bow and Arrow)"
 FOLLOW = "Barrage follow-up: Gong Jian (Bow and Arrow)"
 
 
-def _use(engine, name, target=AN):
+def _use(engine, name, target=FOE):
     from tests.equipment_readiness import ready_weapon
     ready_weapon(engine, name)
     return helpers._use(engine, name, target)

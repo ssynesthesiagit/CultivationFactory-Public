@@ -16,14 +16,13 @@ from pathlib import Path
 
 import combat.factory_compiler as factory_compiler
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.typed_executor import mark_condition_id
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.sweep"
-FOE = "actor:factory.foe"
 ATHLETICS, AXES, BARRAGE = "tianxia.aspect.athletics", "tianxia.aspect.axes", "tianxia.aspect.barrage"
 AXE_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.fu", "name": "Fu (Short Axe)", "quantity": 1}]}}
 BOW_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.gong_jian", "name": "Gong Jian", "quantity": 1},
@@ -74,13 +73,13 @@ def _costs(bundle, name):
 
 
 def _engine(bundle, *, foe_at=(4, 6), foe_hp=None, sure_hit=True):
-    engine = Gate4ControllerEngine(ROOT, match_seed="SWEEP", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="SWEEP", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     if sure_hit:
         foe.armor_class = -50
     if foe_hp:
@@ -101,7 +100,7 @@ def _legal(engine):
     return {c.display_name for c in engine.legal_candidates()}
 
 
-def _use(engine, name, target=AN):
+def _use(engine, name, target=FOE):
     # Reviewed hands change c18f4990: ready the requested weapon legally.
     from tests.equipment_readiness import ready_weapon
     base_name, separator, aim = name.rpartition(' at ')
@@ -121,10 +120,10 @@ def _use(engine, name, target=AN):
 
 def _bite(engine):
     """The foe already bears the caster's Bite."""
-    engine._apply_condition(engine.state.actors[AN], mark_condition_id("Bite", ME), "test:bite", ME, expires_on="UNTIL_REMOVED")
+    engine._apply_condition(engine.state.actors[FOE], mark_condition_id("Bite", ME), "test:bite", ME, expires_on="UNTIL_REMOVED")
 
 
-def _cast(aspect, talents, name, kit, *, dc=16, cl=10, foe_at=(4, 6), foe_hp=None, marked=False, target=AN, bundle=None):
+def _cast(aspect, talents, name, kit, *, dc=16, cl=10, foe_at=(4, 6), foe_hp=None, marked=False, target=FOE, bundle=None):
     engine = _engine(bundle or _bundle(aspect, talents, kit, cl=cl, dc=dc), foe_at=foe_at, foe_hp=foe_hp)
     if marked:
         _bite(engine)
@@ -137,7 +136,7 @@ def _payloads(events, event_type):
 
 
 def _foe(engine):
-    return engine.state.actors[AN]
+    return engine.state.actors[FOE]
 
 
 def _me(engine):
