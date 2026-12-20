@@ -336,6 +336,7 @@ def test_classic_fixture_opponent_keeps_original_far_side_start(tmp_path, arena_
     its spare example starts farthest-from-foe first."""
     from tests.h1_support import FOE as H1_FOE
     _install(tmp_path, "hero")
+    _install(tmp_path, "foe")  # the foe id H1_FOE is the installed character 'foe'
     service = HistoricalArenaWriter(ROOT, tmp_path)
     arena = service.factory_arenas()[arena_id]
     grid = SquareGrid(arena)

@@ -3,22 +3,10 @@
 import pytest
 
 from combat import concentration, factory_compiler
-from tests.h1_support import FOE as H1_FOE
 from combat.gate5_service import CombatService
-from tests.test_auto_docket import ROOT
+from tests.generic_reactions_support import FOE as H1_FOE
 from tests.multi_concentration_support import _engine
-
-
-def test_builtin_sample_fight_keeps_one_slot():
-    # The owner's unlimited-concentration ruling is for Factory characters. A built-in fight has no Factory bundles: its sealed
-    # sample fighters keep their original one slot, so the sealed Gate 2 / Gate 5.1 replays stay byte-identical (round 18
-    # reconcile; this test previously asserted the opposite, which is what broke those replays).
-    engine, _ = _engine(1)
-    engine.typed_bundle_documents = ()
-    actor = engine.state.actors[H1_FOE]
-    for i in range(7):
-        engine._start_concentration(actor, f"action:{i}")
-    assert concentration.sources(actor) == ["action:6"]
+from tests.test_auto_docket import ROOT, _my_turn
 
 
 @pytest.mark.parametrize("same_technique", [False, True])
@@ -36,35 +24,6 @@ def test_one_damaging_hit_rolls_once_and_ends_only_newest(same_technique, monkey
     ended = [e for e in events if e.event_type == "CONCENTRATION_ENDED"]
     assert len(ended) == 1 and ended[0].payload["reason"] == "FAILED_DAMAGE_CHECK"
     assert concentration.sources(actor) == expected[:-1]
-
-
-# A fighter without a Factory bundle (sample / roster opponent) keeps one slot whatever the fight's sealed rules say: the owner's
-# unlimited ruling is for Factory characters (round 18 reconcile; the first case used to expect 7).
-@pytest.mark.parametrize("sealed,current,count", [
-    ("unlimited", "cultivation_level", 1),
-    ("cultivation_level", "unlimited", 1),
-])
-def test_unbundled_fighter_keeps_one_slot_whatever_the_sealed_rules(monkeypatch, sealed, current, count):
-    monkeypatch.setitem(concentration.rules(), "capacity", sealed)
-    engine, _ = _engine(20)
-    monkeypatch.setitem(concentration.rules(), "capacity", current)
-    actor = engine.state.actors[H1_FOE]
-    for i in range(7):
-        engine._start_concentration(actor, f"action:{i}")
-    assert len(concentration.sources(actor)) == count
-    engine._end_concentration(actor, "FAILED_DAMAGE_CHECK")
-    assert len(concentration.sources(actor)) == count - 1
-
-
-@pytest.mark.parametrize("other", [None, {"capacity": "cultivation_level", "limits_by_cl": [[1, 1]]}])
-def test_mixed_fight_does_not_upgrade_unbundled_legacy_actor(other):
-    engine, _ = _engine(1)
-    engine.typed_bundle_documents = (*engine.typed_bundle_documents,
-                                    {"actor_id": "test:other", "concentration_rules": other})
-    actor = engine.state.actors[H1_FOE]
-    for i in range(7):
-        engine._start_concentration(actor, f"action:{i}")
-    assert concentration.sources(actor) == ["action:6"]
 
 
 @pytest.mark.parametrize("sealed,current,maximum", [

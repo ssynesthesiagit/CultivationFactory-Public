@@ -10,12 +10,33 @@ import pytest
 from combat import summons, zones
 from combat import ai_tactics
 from tests.h1_support import FOE as H1_FOE
+from combat.factory_compiler import compile_character
+from combat.gate2_engine import Gate2Engine
+from tests.generic_reactions_support import foe_bundle
 from combat.gate2_runtime_models import CandidateKind, Position, ZoneState
 from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_policy import PolicyLibrary
-from tests.test_auto_docket import DARK, ME, _fight, _sheet
-from tests.test_summons import OWNER, _engine as summon_engine, _turn_of, _use
+from combat.gate4_engine import Gate4ControllerEngine
+from tests.test_auto_docket import DARK, ME, _my_turn, _sheet
+from tests.test_summons import OWNER, _sheet as _summon_sheet, _turn_of, _use
+
+
+def _fight(sheet, me_at=(3, 6), foe_at=(10, 6)):
+    """A Factory fighter against the finished foe; the roster names the foe, so its bundle is compiled into the fight."""
+    engine = Gate4ControllerEngine(ROOT, match_seed="DOCKET", typed_bundles=(compile_character(sheet, actor_id=ME), foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, H1_FOE], "team_by_actor": {ME: "team:a", H1_FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": me_at[0], "y": me_at[1]}, H1_FOE: {"x": foe_at[0], "y": foe_at[1]}}})
+    _my_turn(engine)
+    return engine
+
+
+def summon_engine(talents, **plan):
+    """A summoner against the finished foe (test_summons._engine seats a built-in fighter, which is no longer installed)."""
+    bundle = compile_character(_summon_sheet(talents), actor_id=OWNER, summon_plan=plan or None)
+    return Gate2Engine(ROOT, match_seed="SUMMONS", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [OWNER, H1_FOE], "team_by_actor": {OWNER: "team:a", H1_FOE: "team:b"},
+                                     "starting_positions": {OWNER: {"x": 3, "y": 6}, H1_FOE: {"x": 12, "y": 6}}})
 
 ROOT = Path(__file__).resolve().parents[1]
 STAY = {CandidateKind.END_TURN, CandidateKind.HOLD_POSITION}
@@ -73,8 +94,6 @@ def test_a_disarmed_fighter_with_only_the_basic_unarmed_strike_still_grabs_an_im
 
 
 def test_a_commanded_summon_walks_in_rather_than_dodge_out_of_reach():
-    from tests.test_summons import OWNER, _engine as summon_engine
-
     engine = summon_engine(["tianxia.talent.death.corpse_servant_corpse_command"])  # the foe stands 45 feet off
     servant = next(a for a in engine.state.actors.values() if (a.summon or {}).get("group") == "corpse_servant")
     servant.summon["commanded"], servant.movement_remaining_ft = True, 30

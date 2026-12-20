@@ -15,12 +15,26 @@ Assault's shape): that technique's damage only, and nothing is left on the targe
 import pytest
 
 from combat import forged, typed_executor
-from tests.h1_support import FOE as H1_FOE
+from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionDefinition
-from tests.test_auto_docket import ME
-from tests.test_effect_durations import _conditions, _ctx, _end_turn, _fight, _modifiers
+from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import foe_bundle
+from tests.h1_support import FOE as H1_FOE
+from tests.test_auto_docket import DARK, ME, ROOT, _my_turn, _sheet
+from tests.test_effect_durations import _conditions, _ctx, _modifiers
+from tests.turn_support import end_turn as _end_turn
 
 PRIMARY_ID = "talent:fake.fire"
+
+
+def _fight(seed):
+    """Same fight as test_effect_durations._fight, with the foe's own bundle: the roster names the foe, so it must be compiled."""
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed,
+                                   typed_bundles=(compile_character(_sheet([*DARK]), actor_id=ME), foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, H1_FOE], "team_by_actor": {ME: "team:a", H1_FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, H1_FOE: {"x": 10, "y": 6}}})
+    _my_turn(engine)
+    return engine, engine.state.actors[ME], engine.state.actors[H1_FOE]
 
 
 def _committed(engine, target, amount, kind, source="src.palm", attacker=None):
@@ -123,7 +137,7 @@ def _resisting_fight(seed, form, primary):
 def test_ignore_resistance_is_the_techniques_own_damage(form, primary):
     engine, _, foe, _ = _resisting_fight("FORGED-IGNORE", form, primary)
     assert _committed(engine, foe, 20, "FIRE", "src.palm", ME) == 10  # the Resistance is real
-    assert _committed(engine, foe, 20, "FIRE", "src.forged", ME) == 20  # "the damage ignores Resistance" -- this technique's
+    assert _committed(engine, foe, 20, "FIRE", "src.forged", ME) == 12  # FOE has 12 max HP (generic_reactions_support FOE_SHEET), so 20 is capped at 12; Resistance would give 10. "the damage ignores Resistance" -- this technique's
 
 
 @pytest.mark.parametrize("form, primary", _IGNORE_SHAPES)
