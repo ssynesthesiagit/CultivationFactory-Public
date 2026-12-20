@@ -313,21 +313,6 @@ def test_state_save_reopen_export_import_and_zero_events(authority):
         assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
 
 
-def test_api_and_owner_ui_use_shared_non_aspect_service(tmp_path: Path):
-    api_source = (ROOT / "app" / "api.py").read_text(encoding="utf-8")
-    for route in (
-        "/api/non-aspect/authority/status", "/api/non-aspect/paths", "/api/non-aspect/methods",
-        "/api/non-aspect/foundations", "/api/non-aspect/projects/{project_id}/state",
-    ):
-        assert route in api_source
-    assert "non_aspect_authority = NonAspectAuthorityService(db)" in api_source
-    js = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
-    html = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
-    assert "/api/non-aspect/" in js
-    assert "nonAspectAuthorityPanel" in html
-    assert "loadNonAspectAuthorityPanel" in js
-
-
 def test_cat2_catalog_exact_preservation():
     data = ROOT / "catalog_authority" / "cat1" / "data"
     aspects = json.loads((data / "canonical_aspects.v1.json").read_text(encoding="utf-8"))

@@ -24,7 +24,8 @@
     "cultivation_points": "Qi",
     "saving_throw_proficiencies": "None",
     "armor_training": "Light armor",
-    "weapon_training": "Simple weapons"
+    "weapon_training": "Simple weapons",
+    "skills": "Choose 2: Arcana, History, Insight, Investigation, Medicine, Nature, Perception, Persuasion, Religion"
   },
   "resource_rules": {
     "canonical_id": "tianxia.resource.qi",
