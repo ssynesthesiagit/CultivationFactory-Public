@@ -119,6 +119,8 @@ def test_selected_non_aspect_records_reconstruct_from_exact_project_snapshot(cat
 def test_subpath_snapshot_reconstruction_does_not_reuse_mutated_live_registry(catalog_environment):
     store, project_id, subpath_id, _foundation_id = _snapshot_project(catalog_environment)
     authority = NonAspectAuthorityService(store.db)
+    # Own copy of the cached, process-shared subpath map: this test mutates it.
+    authority.subpaths = dict(authority.subpaths)
     original = authority.subpaths[subpath_id]
     authority.subpaths[subpath_id] = {
         **original,

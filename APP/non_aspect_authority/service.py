@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import threading
 import unicodedata
 from copy import deepcopy
 from dataclasses import dataclass
@@ -139,6 +140,58 @@ def derive_background_ability_adjustment(background: Any) -> dict[str, Any] | No
     return {"allowed_abilities": allowed_abilities, "amount": 2, "cap": 20}
 
 
+_BUNDLE_FIELDS = (
+    "identity", "method_registry", "method_registry_commitment_sha256", "methods", "overrides",
+    "foundation_traits", "foundations", "theoretical_foundations", "paths_master", "path_profiles",
+    "subpaths", "owner_subpath_count", "owner_subpath_commitments", "backgrounds", "_resolver",
+    "authority_snapshot_hash", "cat2_background_routes", "cat2_aspects",
+)
+_BUNDLE_LOCK = threading.Lock()
+_BUNDLE: tuple[tuple, dict[str, Any]] | None = None
+
+
+def _stat_entry(path: Path) -> tuple:
+    # A missing input yields None, so the load runs and raises its own error instead of reusing a stale bundle.
+    try:
+        st = path.stat()
+    except OSError:
+        return (str(path), None, None)
+    return (str(path), st.st_mtime_ns, st.st_size)
+
+
+def _authority_signature(root: Path) -> tuple:
+    authority_root = root / "non_aspect_authority" / "authority"
+    identity_path = authority_root / "NS1R_AUTHORITY_IDENTITIES.json"
+    identity = _read_json(identity_path) if identity_path.is_file() else {}
+    files = identity.get("files", {}) if isinstance(identity, dict) else {}
+    inputs = [
+        identity_path,
+        *(authority_root / name for name in files),
+        *sorted((authority_root / "owner_subpaths.d").glob("*.json")),
+        root / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json",
+        root / "catalog_authority/cat1/data/canonical_aspects.v1.json",
+    ]
+    return (str(root.resolve()), tuple(_stat_entry(path) for path in inputs))
+
+
+def _immutable_authority(service: "NonAspectAuthorityService") -> dict[str, Any]:
+    """Return the process-wide immutable authority bundle for service.root.
+
+    Keyed by the resolved root and the stat of every input file, as in
+    APP/combat/authority_cache.py. One entry is retained. Per-instance state
+    (db, root, background routes, semantic validator) is never cached here.
+    """
+    global _BUNDLE
+    signature = _authority_signature(service.root)
+    with _BUNDLE_LOCK:
+        if _BUNDLE is not None and _BUNDLE[0] == signature:
+            return _BUNDLE[1]
+        service._load_immutable_authority()
+        bundle = {name: getattr(service, name) for name in _BUNDLE_FIELDS}
+        _BUNDLE = (signature, bundle)
+        return bundle
+
+
 class NonAspectAuthorityService:
     """Shared, fail-closed non-Aspect authority service.
 
@@ -164,6 +217,13 @@ class NonAspectAuthorityService:
         self.db = db
         self.root = Path(root_dir) if root_dir is not None else db.settings.root_dir
         self.authority_root = self.root / "non_aspect_authority" / "authority"
+        self.__dict__.update(_immutable_authority(self))
+        self.background_route_authority = self._build_background_route_authority()
+        self.semantic_validator = NonaspectsemanticStateValidator(self)
+        self._validate_loaded_authority()
+
+    def _load_immutable_authority(self) -> None:
+        """Read and verify the immutable authority bundle; _immutable_authority caches it per process."""
         self.identity = _read_json(self.authority_root / "NS1R_AUTHORITY_IDENTITIES.json")
         self._verify_authority_identity()
 
@@ -185,10 +245,10 @@ class NonAspectAuthorityService:
         self.foundations = {row["foundation_id"]: row for row in foundation_runtime["orthodox"]}
         self.theoretical_foundations = list(foundation_runtime["theoretical_chakra"])
         self.paths_master = paths_master
-        self.path_profiles = {
-            _read_json(self.authority_root / row["index_file"])["canonical_id"]: _read_json(self.authority_root / row["index_file"])
-            for row in paths_master["paths"]
-        }
+        self.path_profiles = {}
+        for row in paths_master["paths"]:
+            index = _read_json(self.authority_root / row["index_file"])
+            self.path_profiles[index["canonical_id"]] = index
         self.subpaths = {row["canonical_id"]: row for row in subpaths["entries"]}
         owner_subpaths, owner_commitments = load_owner_subpaths(self.root, self.subpaths)
         self.owner_subpath_count = len(owner_subpaths)
@@ -203,9 +263,6 @@ class NonAspectAuthorityService:
 
         self.cat2_background_routes = _read_json(self.root / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json")["records"]
         self.cat2_aspects = {row["canonical_aspect_id"]: row for row in _read_json(self.root / "catalog_authority/cat1/data/canonical_aspects.v1.json")["records"]}
-        self.background_route_authority = self._build_background_route_authority()
-        self.semantic_validator = NonaspectsemanticStateValidator(self)
-        self._validate_loaded_authority()
 
     @staticmethod
     def _bible_backed_subpaths(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
