@@ -15,11 +15,11 @@ from combat import tabletop, zones
 from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
 from combat.gate2_grid import SquareGrid
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.sight_lines import clear
 from combat.tabletop import normalize_map, rasterize, to_battlefield
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import OWNER, SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,12 +59,12 @@ def test_a_map_keeps_known_materials_one_floor_and_one_terrain_per_square():
 def test_painted_terrain_is_part_of_the_fight_from_its_start_and_works_for_everyone():
     arena = to_battlefield(_map())
     bundle = compile_character(SHEET, actor_id=OWNER)
-    engine = Gate4ControllerEngine(ROOT, match_seed="MAPTERRAIN", typed_bundles=(bundle,), battlefield=arena,
-                                   roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                                 "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="MAPTERRAIN", typed_bundles=(bundle, foe_bundle()), battlefield=arena,
+                                   roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     [zone] = zones.typed_zones(engine)
     assert zone.owner_id == zones.MAP_OWNER and zone.trigger_profile["name"] == "Shattered Glass Terrain"
-    me, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    me, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     assert (9, 6) in zones.difficult_cells(engine, me) and (9, 6) in zones.difficult_cells(engine, foe)  # no side
     hp = foe.current_hp
     start, foe.position = foe.position, Position(x=9, y=6)
@@ -114,12 +114,12 @@ def test_trees_block_with_their_trunks_and_the_table_draws_them_with_blended_flo
 
 def test_bamboo_is_difficult_for_everyone_and_lightly_obscured():
     arena = to_battlefield(_grove())
-    engine = Gate4ControllerEngine(ROOT, match_seed="BAMBOO", typed_bundles=(compile_character(SHEET, actor_id=OWNER),), battlefield=arena,
-                                   roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                                 "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="BAMBOO", typed_bundles=(compile_character(SHEET, actor_id=OWNER), foe_bundle()), battlefield=arena,
+                                   roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     [zone] = zones.typed_zones(engine)
     assert zone.trigger_profile["name"] == "Bamboo Thicket" and zone.trigger_profile["obscured"] == "light"
-    for actor in (engine.state.actors[OWNER], engine.state.actors[AN]):
+    for actor in (engine.state.actors[OWNER], engine.state.actors[FOE]):
         assert (12, 8) in zones.difficult_cells(engine, actor)
 
 
