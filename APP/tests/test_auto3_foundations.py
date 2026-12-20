@@ -10,21 +10,10 @@ in test_sph_foundations_r1.py.
 
 from __future__ import annotations
 
-from pathlib import Path
-
-from combat.gate2_runtime_content import AN
-from combat.gate4_controller import LocalDeterministicController
-from combat.gate4_context import build_reaction_context
-from combat.gate4_models import ReactionDecision
-from combat.gate4_policy import PolicyLibrary
-
-from tests.h1_support import ME, duel, give, script, use
-
-ROOT = Path(__file__).resolve().parents[1]
+from tests.h1_support import FOE, ME, duel, give, script
 
 TEMPERED = "tianxia.path.body_refining.feature.tempered_response"
 CULTIVATED = "tianxia.path.qi_cultivation.feature.cultivated_response"
-BLAST = "Scouring Destructive Blast"  # the sparring foe's printed DEX saving throw, DC 14
 
 #: the printed Discipline -> saving throw, in the owner's own words, for both printed Defensive Disciplines.
 TEMPERED_FRAMES = [("Rooted Frame", "STR"), ("Flowing Frame", "DEX"), ("Enduring Frame", "CON")]
@@ -33,33 +22,11 @@ CULTIVATED_FRAMES = [("Reflexive Circulation", "DEX"), ("Calculated Circulation"
 
 
 def _table(feature: str, *, primary="Stamina"):
-    """ME owns ``feature`` (the Defensive Discipline); the printed sparring foe stands next to ME and uses its
-    printed Dexterity save-forcing attack. ``answer`` is the printed Discipline the fighter picks, or None to let
-    the local AI controller choose for itself."""
+    """Build an AUTO3 duel with ME owning ``feature`` and its resource pool filled; the caller reads ME's compiled
+    reaction rows from the returned engine."""
     engine = duel([feature], primary=primary, cl=10, seed="AUTO3")
     give(engine, ME, **{("stamina" if primary == "Stamina" else "qi"): 10})
-    policies = PolicyLibrary(ROOT)
-    controller = LocalDeterministicController()
-
-    def react(request):
-        policy, _ = policies.for_actor(request["reactor_id"])
-        choice = controller.choose_reaction(build_reaction_context(engine, policy, request))
-        return choice.decision, choice.record.model_dump(mode="json")
-
-    engine.set_reaction_provider(react)
-    foe = engine.state.actors[AN]
-    engine.state.current_slot_index = engine.state.initiative_order.index(AN)
-    engine.state.current_actor_id = AN
-    engine._system_start_turn()
-    foe.action_available = True
     return engine
-
-
-def _blast(engine, *, attack=20, face=10):
-    """The foe attacks ME with its printed save-forcing attack: ME's Dexterity save is 10 + 2 = 12 against DC 14,
-    so the printed "add your Proficiency Bonus, turning the failure into a success" is exactly what decides it."""
-    script(engine, [attack] + [face] * 10)
-    return use(engine, BLAST, target=ME, actor_id=AN)
 
 
 def _saves(events):
@@ -185,7 +152,7 @@ def test_body_tempering_in_play_halves_mundane_slashing_but_not_cultivation_slas
 
     engine = duel([BODY_TEMPERING], primary="Stamina", cl=10, seed="ENGPUSH16")
     me = engine.state.actors[ME]
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     engine.action_catalog["src.blade"] = SimpleNamespace(parameters={"typed": {
         "effects": [{"type": "attack", "attack_kind": "weapon"}], "range_ft": None, "mundane": True}})
     engine.action_catalog["src.palm"] = SimpleNamespace(parameters={"typed": {

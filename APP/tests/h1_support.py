@@ -12,7 +12,7 @@ import path_keys
 import combat.factory_compiler as factory_compiler
 from combat import typed_executor
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE, foe_bundle
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
 from combat.gate4_engine import Gate4ControllerEngine
 
@@ -40,7 +40,6 @@ def allow_fixture_none_actions(bundle, original_economies=None):
     return changed
 ME = "actor:factory.h1"
 ALLY = "actor:factory.h1_ally"
-FOE = AN
 
 
 @lru_cache(maxsize=4)
@@ -137,13 +136,16 @@ def duel(mids, *, allies=(), foe_team_size=1, seed="H1", primary="Qi", cl=10, al
         bundles.append(bundle(ally_mids, actor_id=ALLY, primary=primary, cl=cl))
     ids = [b["actor_id"] for b in bundles]
     engine = Gate4ControllerEngine(
-        ROOT, match_seed=seed, typed_bundles=tuple(bundles),
+        ROOT, match_seed=seed, typed_bundles=(*bundles, foe_bundle()),
         roster_setup={"primary_actor_ids": [*ids, FOE], "team_by_actor": {**{i: "team:a" for i in ids}, FOE: "team:b"},
                       "starting_positions": {ME: {"x": 3, "y": 6}, **({ALLY: {"x": 3, "y": 7}} if ALLY in ids else {}), FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
-    engine.state.actors[FOE].armor_class = 10
+    foe = engine.state.actors[FOE]
+    foe.armor_class = 10
+    foe.maximum_hp = 2000
+    foe.current_hp = 2000
     ready(engine)
     return engine
 
