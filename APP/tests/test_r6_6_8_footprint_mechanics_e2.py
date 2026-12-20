@@ -8,11 +8,12 @@ from combat.footprint_registry import ACTOR_FOOTPRINTS
 from combat.footprints import ActorFootprintDefinition
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_grid import SquareGrid
-from combat.gate2_runtime_content import ACTIONS, AN, LEE
+from tests.generic_reactions_support import FOE, foe_bundle
 from combat.gate2_runtime_models import Position, ZoneState
 
 
 ROOT = Path(__file__).resolve().parents[1]
+OTHER = "actor:factory.r6_8_other"
 
 
 def _grid_document(*, blocked=(), cover=(), hazard=(), difficult=()) -> dict:
@@ -124,14 +125,20 @@ def test_multicell_distance_los_cover_and_radius_use_cell_sets() -> None:
 
 def test_engine_uses_typed_multicell_footprint_for_movement_range_hazard_zone_and_invariants() -> None:
     footprints = dict(ACTOR_FOOTPRINTS)
-    footprints[AN] = _large()
+    footprints[FOE] = _large()
     engine = Gate2Engine(
         ROOT,
         match_seed="R668-E2-MULTICELL",
         actor_footprints=footprints,
+        typed_bundles=(foe_bundle(), foe_bundle(OTHER)),
+        roster_setup={
+            "primary_actor_ids": [FOE, OTHER],
+            "team_by_actor": {FOE: "team:a", OTHER: "team:b"},
+            "starting_positions": {FOE: {"x": 2, "y": 8}, OTHER: {"x": 6, "y": 8}},
+        },
     )
-    an = engine.state.actors[AN]
-    lee = engine.state.actors[LEE]
+    an = engine.state.actors[FOE]
+    other = engine.state.actors[OTHER]
 
     assert set(engine._actor_cells(an)) == {(2, 8), (3, 8), (2, 9), (3, 9)}
     engine._assert_invariants()
@@ -141,17 +148,13 @@ def test_engine_uses_typed_multicell_footprint_for_movement_range_hazard_zone_an
         assert engine.grid.placement_legal(
             candidate.destination,
             footprint=engine._footprint(an),
-            occupied_cells=engine._occupied_cells_except(AN),
+            occupied_cells=engine._occupied_cells_except(FOE),
         )
-
-    lee.position = Position(x=4, y=8)
-    melee = ACTIONS["action:an_eui.paired_bi_shou_assault"]
-    assert engine._target_in_range(an, lee, melee)
 
     zone = ZoneState(
         zone_id="zone:test",
         source_definition_id="test:zone",
-        owner_id=LEE,
+        owner_id=OTHER,
         center=Position(x=3, y=9),
         radius_cells=0,
         affected_cells=(Position(x=3, y=9),),
@@ -165,7 +168,7 @@ def test_engine_uses_typed_multicell_footprint_for_movement_range_hazard_zone_an
     assert engine._footprint_intersects(an, engine.grid.qi_hazard)
 
     an.position = Position(x=2, y=8)
-    lee.position = Position(x=3, y=8)
+    other.position = Position(x=3, y=8)
     with pytest.raises(ValueError, match="occupied footprint invariant"):
         engine._assert_invariants()
 

@@ -13,7 +13,7 @@ import pytest
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,8 +57,8 @@ REACTOR_SHEET = {
 
 def _engine(hold: str | None = None) -> Gate2Engine:
     bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_hold=hold)
-    return Gate2Engine(ROOT, match_seed="REACTION-EFFECTS-ENGINE", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
+    return Gate2Engine(ROOT, match_seed="REACTION-EFFECTS-ENGINE", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
 
 
 @pytest.mark.parametrize("ranked", [False, True])
@@ -76,7 +76,7 @@ def test_ask_me_keeps_hit_defense_even_when_auto_would_save_reaction(monkeypatch
         asked.append(row["feature_id"])
         return False
     monkeypatch.setattr(typed_reactions, "_consent", decline)
-    target, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    target, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, 40, 10, 14)
     assert "DEFLECTING_STANCE" in asked
@@ -97,7 +97,7 @@ def test_a_damaged_reaction_reduces_pending_damage_by_pb_plus_flat():
     engine = _engine()
     reactor = engine.state.actors[REACTOR]
     reactor.reaction_available = True
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 20 - (4 + 2)  # Scale Ward: PB(4) + flat(2)
     assert not reactor.reaction_available
     resolved = [e for e in engine.events if e.source_definition_id == "SCALE_WARD" and e.event_type == "REACTION_RESOLVED"]
@@ -128,7 +128,7 @@ def test_a_save_bonus_that_is_not_enough_does_not_spend_the_reaction():
 
 def test_a_hit_reaction_penalty_turns_a_hit_into_a_miss():
     engine = _engine()
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     # Deflecting Stance: flat -6 against the attacker; a total of 15 vs AC 10 hits, but not once
     # the equivalent 6-point swing is applied.
@@ -141,7 +141,7 @@ def test_a_hit_reaction_penalty_turns_a_hit_into_a_miss():
 
 def test_an_attacked_reaction_penalty_reduces_the_pending_attack_bonus():
     engine = _engine(hold="CLOUD_SLEEVE")  # held: on Auto it would wait for Scale Ward's damage reduction
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     spec = {"attack_bonus": 8, "range_ft": None}
     typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
@@ -153,7 +153,7 @@ def test_an_attacked_reaction_penalty_reduces_the_pending_attack_bonus():
 
 def test_gain_resource_clamps_to_the_maximum_and_does_not_spend_a_free_rows_reaction():
     engine = _engine()
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.resources["resource:core.qi"] = 18
     reactor.reaction_available = False  # a Foundation-style generation trigger costs no Reaction
     typed_reactions.on_attack_missed(engine, attacker, reactor, {"range_ft": None}, None)
@@ -168,12 +168,12 @@ def test_a_generated_resource_can_then_be_spent_by_a_real_reaction():
     then a costed reaction's own spend_resource effect (Scale Ward, alongside its damage reduction)
     draws it back down."""
     engine = _engine()
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.resources["resource:core.qi"] = 0
     reactor.reaction_available = True
     typed_reactions.on_attack_missed(engine, attacker, reactor, {"range_ft": None}, None)
     assert reactor.resources["resource:core.qi"] == 5 and reactor.reaction_available
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 20 - 6  # Scale Ward's own damage_modifier still applies
     assert reactor.resources["resource:core.qi"] == 2  # ... alongside spending 3 of the 5 gained
     assert not reactor.reaction_available
@@ -189,9 +189,9 @@ def test_an_attacked_reaction_ac_bonus_counts_pb_and_lasts_until_the_next_turn()
         trigger="A creature makes an attack roll against you")}}
     sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["YIELD"]}}
     bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=authority)
-    engine = Gate2Engine(ROOT, match_seed="REACTION-AC-DURATION", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    engine = Gate2Engine(ROOT, match_seed="REACTION-AC-DURATION", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     typed_reactions.on_attacked(engine, attacker, reactor, {"attack_bonus": 8, "range_ft": None}, None)
     guards = [m for m in reactor.modifiers.values() if m.source_definition_id == "YIELD" and m.target_field == "armor_class"]
@@ -214,7 +214,7 @@ def test_hold_up_and_auto():
 
     for hold, fires in ((None, False), ("SCALE_WARD", False), ("CLOUD_SLEEVE", True)):
         engine = _engine(hold)
-        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
         reactor.reaction_available = True
         spec = {"attack_bonus": 8, "range_ft": None}
         typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
@@ -224,9 +224,9 @@ def test_hold_up_and_auto():
     only = {"mechanics": {"CLOUD_SLEEVE": AUTHORITY["mechanics"]["CLOUD_SLEEVE"]}}
     sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["CLOUD_SLEEVE"]}}
     bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=only)
-    engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-NO-SOAK", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-NO-SOAK", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     spec = {"attack_bonus": 8, "range_ft": None}
     typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
@@ -244,9 +244,9 @@ def test_auto_keeps_a_retaliation_for_the_damage_reduction():
     sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["SPINES", "SCALE_WARD"]}}
     for hold, fires in ((None, False), ("SPINES", True)):
         bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=authority, reaction_hold=hold)
-        engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-SPINES", typed_bundles=(bundle,),
-                             roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
-        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+        engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-SPINES", typed_bundles=(bundle, foe_bundle()),
+                             roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
         reactor.reaction_available = True
         ac = reactor.armor_class
         assert typed_reactions.on_attack_hit(engine, attacker, reactor, {"range_ft": None}, ac + 5, 15, ac)[1] is True
@@ -269,9 +269,9 @@ def test_an_order_of_importance_with_some_turned_off():
 
     def declared(order):
         bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_plan={"order": order})
-        engine = Gate2Engine(ROOT, match_seed="REACTION-ORDER", typed_bundles=(bundle,),
-                             roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
-        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+        engine = Gate2Engine(ROOT, match_seed="REACTION-ORDER", typed_bundles=(bundle, foe_bundle()),
+                             roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
         reactor.reaction_available = True
         spec = {"attack_bonus": 8, "range_ft": None}
         typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
@@ -301,9 +301,9 @@ GUARD_STEP_SHEET = {
 
 def _guard_step_engine() -> Gate2Engine:
     bundle = compile_character(GUARD_STEP_SHEET, actor_id=REACTOR, typed_authority=GUARD_STEP_AUTHORITY)
-    return Gate2Engine(ROOT, match_seed="FINAL-MISS-RIDER", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [REACTOR, AN],
-                                     "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
+    return Gate2Engine(ROOT, match_seed="FINAL-MISS-RIDER", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE],
+                                     "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
 
 
 @pytest.mark.parametrize("replacement", ["none", "correction", "outcome"])
@@ -314,7 +314,7 @@ def test_guard_step_waits_for_the_final_miss(replacement):
     happened by then (it used to run inside the paid Reaction, before that answer).
     """
     engine = _guard_step_engine()
-    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     later = {}
     if replacement == "correction":
