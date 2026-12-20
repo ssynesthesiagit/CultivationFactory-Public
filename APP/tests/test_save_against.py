@@ -6,7 +6,7 @@ import pytest
 from factory_authoring.roll_targets import _names_a_save, seal_roll_targets
 from combat import typed_executor
 from combat.save_adjustments import SAVE_AGAINST_CONDITION, save_against
-from combat.gate2_runtime_content import AN
+from tests.generic_reactions_support import FOE
 from tests.test_auto_wenxue import ME, _bundle, _engine
 
 
@@ -27,7 +27,7 @@ def test_resisting_shove_grapple_and_prone_is_advantage_on_those_saves_only():
         "type": "advantage", "applies_to": "self", "expires_on": "UNTIL_REMOVED",
         "on": "resisting Shove, Grapple, forced movement, and effects that would knock you Prone"})
     assert [c.data["rule"]["save_against"]["against"] for c in _held(me)] == [["forced_movement", "grappled", "prone"]]
-    foe_ctx = _ctx(engine, AN, ME)
+    foe_ctx = _ctx(engine, FOE, ME)
     assert save_against(foe_ctx, me, "STR", {"prone"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert save_against(foe_ctx, me, "STR", {"forced_movement"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert save_against(foe_ctx, me, "WIS", {"frightened"}) is None
@@ -40,7 +40,7 @@ def test_the_next_dexterity_save_is_used_up():
     typed_executor.block_advantage(_ctx(engine, ME, ME), {"roll_target": {'kind': 'save', 'next': True, 'against': ['forced_movement', 'paralyzed', 'prone'], 'abilities': ['DEX'], 'preview': {'kind': 'save', 'group': 'the next dexterity saving throw you make before the charge ends against lightning, thunder, paralysis, forced movement, or being knocked prone'}, 'inside': {'saves': ['DEX']}},
         "type": "advantage", "applies_to": "self",
         "on": "Display text deliberately names an attack roll, not a save"})
-    foe_ctx = _ctx(engine, AN, ME)
+    foe_ctx = _ctx(engine, FOE, ME)
     assert save_against(foe_ctx, me, "CON", {"prone"}) is None  # not a Dexterity save
     assert save_against(foe_ctx, me, "DEX", {"prone"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert not _held(me)
@@ -51,7 +51,7 @@ def test_a_typed_save_rolls_with_it():
     engine = _engine(_bundle())
     typed_executor.block_advantage(_ctx(engine, ME, ME), {"roll_target": {'kind': 'save', 'next': False, 'against': ['charmed', 'frightened'], 'abilities': [], 'preview': {'kind': 'save', 'group': 'saving throws against charmed and frightened'}},
         "type": "advantage", "applies_to": "self", "expires_on": "UNTIL_REMOVED", "on": "saving throws against Charmed and Frightened"})
-    typed_executor.block_save(_ctx(engine, AN, ME), {"type": "save", "ability": "wis", "on_fail": [
+    typed_executor.block_save(_ctx(engine, FOE, ME), {"type": "save", "ability": "wis", "on_fail": [
         {"type": "condition", "condition": "frightened", "applies_to": "target"}], "on_success": []})
     rolled = next(e for e in reversed(engine.events) if e.event_type == "SAVE_ROLLED")
     assert rolled.payload["mode"] == "ADVANTAGE"
@@ -84,7 +84,7 @@ def test_roll_target_is_required_and_explicit_values_are_not_rederived():
 
 def test_attacks_against_the_target_means_attack_rolls():
     engine = _engine(_bundle())
-    foe = engine.state.actors[AN]
-    typed_executor.block_advantage(_ctx(engine, ME, AN), {"roll_target": {'kind': 'incoming_attack', 'preview': {'kind': 'attack', 'group': 'attack'}}, "type": "advantage", "applies_to": "target", "on": "attacks against the target"})
+    foe = engine.state.actors[FOE]
+    typed_executor.block_advantage(_ctx(engine, ME, FOE), {"roll_target": {'kind': 'incoming_attack', 'preview': {'kind': 'attack', 'group': 'attack'}}, "type": "advantage", "applies_to": "target", "on": "attacks against the target"})
     assert any(m.target_field == "incoming_attack_mode" and m.value == "ADVANTAGE" for m in foe.modifiers.values())
     assert not any("Advantage on" in str((e.payload or {}).get("rider")) for e in engine.events if e.event_type == "GM_RIDER")

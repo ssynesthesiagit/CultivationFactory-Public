@@ -11,8 +11,8 @@ from pathlib import Path
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.reaction_triggers import classify_trigger
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -106,8 +106,8 @@ def test_compiler_refuses_a_reaction_naming_a_resource_the_character_does_not_ho
 # ------------------------------------------------------------------ engine hooks
 def _engine() -> Gate2Engine:
     bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY)
-    return Gate2Engine(ROOT, match_seed="REACTION-LIMITS-ENGINE", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
+    return Gate2Engine(ROOT, match_seed="REACTION-LIMITS-ENGINE", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
 
 
 def test_a_save_ability_limited_reaction_ignores_a_dex_save_and_fires_on_a_wis_save():
@@ -134,21 +134,21 @@ def test_a_fire_only_reaction_fires_on_fire_and_not_on_slashing_or_unknown_damag
     engine = _engine()
     reactor = engine.state.actors[REACTOR]
     reactor.reaction_available = True
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 20 and reactor.reaction_available
 
     engine = _engine()
     reactor = engine.state.actors[REACTOR]
     reactor.reaction_available = True
     engine._typed_pending_damage_type = "SLASHING"
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 20 and reactor.reaction_available  # named type is Fire, not Slashing
 
     engine = _engine()
     reactor = engine.state.actors[REACTOR]
     reactor.reaction_available = True
     engine._typed_pending_damage_type = "FIRE"
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 10 and not reactor.reaction_available  # Fire Ward: flat 10 reduction
 
 
@@ -157,17 +157,17 @@ def test_a_while_you_have_x_reaction_fires_only_when_x_is_held():
     reactor = engine.state.actors[REACTOR]
     reactor.reaction_available = True
     reactor.resources[REED_FLEX] = 0
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 20 and reactor.reaction_available  # 0 Reed Flex: Reed Guard never offered
 
     reactor.resources[REED_FLEX] = 1
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 10 and not reactor.reaction_available  # >=1 Reed Flex: Reed Guard fires
 
 
 def test_a_condition_gained_reaction_for_grappled_ignores_prone():
     engine = _engine()
-    reactor, actor = engine.state.actors[REACTOR], engine.state.actors[AN]
+    reactor, actor = engine.state.actors[REACTOR], engine.state.actors[FOE]
     reactor.reaction_available = True
     prevented = typed_reactions.offer_condition_gained(engine, reactor, actor, "prone")
     assert prevented is False and reactor.reaction_available  # Grapple Ward only answers Grappled
@@ -181,7 +181,7 @@ def test_one_reaction_per_round_is_still_respected_with_a_limited_row():
     reactor = engine.state.actors[REACTOR]
     reactor.reaction_available = True
     engine._typed_pending_damage_type = "FIRE"
-    typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert not reactor.reaction_available  # Fire Ward spent the round's only Reaction
-    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=AN)
+    reduced = typed_reactions.on_damage(engine, reactor, 20, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
     assert reduced == 20  # no reaction left this round, even though the type still matches

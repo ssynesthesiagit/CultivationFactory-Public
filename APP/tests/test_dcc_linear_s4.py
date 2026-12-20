@@ -1547,17 +1547,64 @@ def test_l4_restart_after_durable_menu_published_replays_and_verifies_chain(fres
     )
 
 
+GOLDEN_DATA_ROOT_ENV = "TIANXIA_GOLDEN_LI_WEI_DATA_ROOT"
+GOLDEN_MANIFEST_ENV = "TIANXIA_GOLDEN_LI_WEI_MANIFEST"
+GOLDEN_SCHEMA = "TianxiaFoundry.LiWeiGoldenManifest.v1"
+
+
+class GoldenEvidenceError(RuntimeError):
+    """The supplied golden evidence is incomplete, unsafe, or inconsistent."""
+
+
+def _safe_absolute(path: Path, *, label: str) -> Path:
+    """Return an absolute path while rejecting symlink components."""
+
+    absolute = Path(os.path.abspath(path))
+    current = Path(absolute.anchor)
+    for component in absolute.parts[1:]:
+        current /= component
+        if current.is_symlink():
+            raise GoldenEvidenceError(f"{label} contains a symlink: {current}")
+    return absolute
+
+
+def _data_root(path: str | Path) -> Path:
+    root = _safe_absolute(Path(path), label="data root")
+    if not root.exists() or not root.is_dir():
+        raise GoldenEvidenceError(f"data root is not a directory: {root}")
+    return root
+
+
+def _relative_input(root: Path, value: str | Path, *, label: str, expect: str) -> Path:
+    candidate = Path(value)
+    if candidate.is_absolute() or not candidate.parts or any(part in {"", ".", ".."} for part in candidate.parts):
+        raise GoldenEvidenceError(f"{label} must be a clean relative path below data root")
+    absolute = _safe_absolute(root / candidate, label=label)
+    try:
+        absolute.relative_to(root)
+    except ValueError as exc:
+        raise GoldenEvidenceError(f"{label} escapes data root") from exc
+    if expect == "file" and (not absolute.exists() or not absolute.is_file()):
+        raise GoldenEvidenceError(f"{label} is not a regular file: {candidate}")
+    if expect == "directory" and (not absolute.exists() or not absolute.is_dir()):
+        raise GoldenEvidenceError(f"{label} is not a directory: {candidate}")
+    return absolute
+
+
+def _opt_in_paths() -> tuple[str, str] | None:
+    data_root = os.environ.get(GOLDEN_DATA_ROOT_ENV, "").strip()
+    manifest = os.environ.get(GOLDEN_MANIFEST_ENV, "").strip()
+    if not data_root and not manifest:
+        return None
+    if not data_root or not manifest:
+        pytest.fail(
+            f"{GOLDEN_DATA_ROOT_ENV} and {GOLDEN_MANIFEST_ENV} must be supplied together"
+        )
+    return data_root, manifest
+
+
 def _copy_opt_in_li_wei_root() -> tuple[tempfile.TemporaryDirectory[str], Path, dict]:
     """Copy one explicitly opted-in golden root using a required COW copy."""
-
-    from tests.test_golden_li_wei import (
-        GOLDEN_SCHEMA,
-        _data_root,
-        _opt_in_paths,
-        _relative_input,
-        _safe_absolute,
-    )
-
     selected = _opt_in_paths()
     if selected is None:
         pytest.skip(
