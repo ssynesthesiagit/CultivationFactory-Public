@@ -1,0 +1,7 @@
+APP/tests/test_ai_restraint.py
+APP/tests/test_armor_class_consumers.py
+APP/tests/test_fight_size.py
+APP/tests/test_forged_expiry.py
+APP/tests/test_lock10_flight_movement.py
+APP/tests/test_mgr_t14_signed_incoming_damage.py
+APP/tests/test_r11m_concentration.py

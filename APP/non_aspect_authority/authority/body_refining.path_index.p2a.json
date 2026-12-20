@@ -24,8 +24,7 @@
     "hit_die": "d12",
     "cultivation_points": "Stamina",
     "saving_throw_proficiencies": "None",
-    "armor_training": "Light armor, medium armor, shields",
-    "skills": "Choose 2: Acrobatics, Athletics, Intimidation, Perception, Survival"
+    "armor_training": "Light armor, medium armor, shields"
   },
   "resource_rules": {
     "canonical_id": "tianxia.resource.stamina",

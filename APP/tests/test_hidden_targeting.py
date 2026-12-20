@@ -16,7 +16,8 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.r10_fixup_support import cast_sender, commit, fixed_dice
-from tests.lock2_support import act
+from tests.iron_fist_support import answering_iron_fist  # an Iron Fist strike's damage-type question
+from tests.menu_identity import action_group
 
 LEFT = 'actor:factory.left'
 RIGHT = 'actor:factory.right'
@@ -46,6 +47,22 @@ def table_fight(tmp_path, *, left_at=(7, 11), right_at=(15, 11), left_abilities=
         control_modes={LEFT: 'MANUAL', RIGHT: 'MANUAL'}, arena_id='battlefield:map.hidden-yard',
         match_seed='HIDE1-TABLE')['match_id']
     return combat, TabletopService(combat, tmp_path), mid
+
+
+def act(table, mid, source):
+    """Take the first option of the table row `source`, or end the turn for 'end'.
+
+    Local rather than imported from test_lock2_persistence: that module imports the
+    hook-framework helper `install`, which STRIPALL moved out of the live tree.
+    """
+    state = table.state(mid)
+    menu = state['menu']
+    if source == 'end':
+        cid = menu['end_turn']
+    else:
+        cid = action_group(menu, source)['options'][0]['candidate_id']
+    return answering_iron_fist(lambda answers: table.act(mid, cid, menu['decision_id'], menu['state_version'],
+                                                         state['last_sequence'], answers))()
 
 
 def turn(table, mid, actor_id):

@@ -149,5 +149,7 @@ def test_the_portable_runtime_reads_qi_armor_from_the_typed_record(authority):
     from combat.character_runtime_adapter import CharacterCombatRuntimeAdapter
 
     assert CharacterCombatRuntimeAdapter._qi_armor_numbers(None) == {"cost": 2, "ac_bonus": 5}
+    source = (ROOT / "combat/character_runtime_adapter.py").read_text(encoding="utf-8")
+    assert '"ac_bonus": 3' not in source and "armor_bonus = " in source  # no second hand-typed copy
 
 

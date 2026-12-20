@@ -166,6 +166,10 @@ def test_global_recoverable_skips_large_payload_and_full_project_json(tmp_path, 
     assert recoveries[0]["project_name"] == "P"
     assert recoveries[0]["active_run"]["run_id"] == run["run_id"]
     assert recoveries[0]["active_run"]["status"] == "WAITING_FOR_RESPONSE"
+    source = Path(__file__).resolve().parents[1].joinpath("character_creation", "service.py").read_text(encoding="utf-8")
+    chooser_source = source.split("def _chooser_recoverable", 1)[1].split("def recoverable", 1)[0]
+    assert "owner_descriptive_fields_json" not in chooser_source
+    assert "accepted_descriptive_fields_json" not in chooser_source
 
 
 def test_recovery_actions_preserve_attempt_history_for_replace_and_retry(tmp_path) -> None:

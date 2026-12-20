@@ -27,12 +27,12 @@ import pytest
 from combat.display_text import FREE_COST_LINE, FREE_COST_VALUE, augment_toggle_label, printed_headers
 from combat.factory_compiler import compile_character
 from combat.flight import profile
+from combat.gate2_runtime_content import AN
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
 from combat.status_text import printed_excerpt, printed_rules
 from combat import tabletop
 from combat.tabletop_service import TabletopService
-from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 from tests.worker2_support import OWNER, ALLY, candidate, fixture, reload, settle
 
@@ -60,10 +60,10 @@ def _menu(tmp_path, *talents: str, tag: str = "text") -> dict:
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(
         [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"ask": False}),
-         compile_character(_sheet(), actor_id=FOE)], [ME, FOE], {ME: "team:a", FOE: "team:b"},
-        {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
-        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [FOE],
-        control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed=MENU_SEED,
+         compile_character(_sheet(), actor_id=AN)], [ME, AN], {ME: "team:a", AN: "team:b"},
+        {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}},
+        combat.factory_arenas(include_retired=True)["battlefield:factory_pillar_arena"], [ME], [AN],
+        control_modes={ME: "MANUAL", AN: "MANUAL"}, match_seed=MENU_SEED,
         display_name=f"MMX69 {tag}", maximum_rounds=5)["match_id"]
     menu = TabletopService(combat, tmp_path).state(mid)["menu"]
     # The seed decides who is up first; these labels are the player's, so say so plainly
@@ -289,9 +289,9 @@ def test_renaming_the_clear_augment_button_does_not_move_candidate_identity():
     under a different label yields the very same id, so renaming a button cannot lock a player out of a saved
     fight.  The clear toggle also keeps the source id its identity has always been built from."""
     engine = Gate4ControllerEngine(ROOT, match_seed="MMX69", typed_bundles=(compile_character(
-        _sheet("DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility"), actor_id=ME), foe_bundle()),
-        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 10, "y": 6}}})
+        _sheet("DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility"), actor_id=ME),),
+        roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
+                      "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 10, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()

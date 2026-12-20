@@ -14,9 +14,9 @@ from pathlib import Path
 
 from combat import typed_executor, zones
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.nightshade"
@@ -38,10 +38,9 @@ SHEET = {
 
 
 def _fight() -> Gate4ControllerEngine:
-    engine = Gate4ControllerEngine(ROOT, match_seed="DARK",
-                                   typed_bundles=(compile_character(SHEET, actor_id=ME), foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 10, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="DARK", typed_bundles=(compile_character(SHEET, actor_id=ME),),
+                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 10, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -73,11 +72,11 @@ def _darkness_action_id(engine):
 
 
 def _setup(engine):
-    """Choose the HUNGRY shape, then place the base area on FOE; return its zone and the foe."""
+    """Choose the HUNGRY shape, then place the base area on AN; return its zone and the foe."""
     _shape(engine, [HUNGRY])
     _do(engine, _darkness_action_id(engine), at=(10, 6))  # the shaped area itself: shaping alone creates no zone
     zone = next(zone for zone in zones.typed_zones(engine) if zone.source_definition_id != "system:battlefield.terrain")
-    return zone, engine.state.actors[FOE]
+    return zone, engine.state.actors[AN]
 
 
 def _hungry_trigger(zone):
@@ -93,7 +92,7 @@ def _scripted_saves(monkeypatch, engine, results):
         failed = results[len(calls)]
         calls.append(failed)
         if failed:
-            engine._append_event("DAMAGE_COMMITTED", "test:hungry_darkness", actor_id=ME, target_ids=(FOE,), payload={})
+            engine._append_event("DAMAGE_COMMITTED", "test:hungry_darkness", actor_id=ME, target_ids=(AN,), payload={})
 
     monkeypatch.setattr(typed_executor, "run_effects", run_effects)
     return calls

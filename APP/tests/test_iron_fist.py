@@ -4,10 +4,10 @@ Strike, Openings and Open the Gate; and a Meld that grants its own action (Step 
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.typed_executor import bears_mark
-from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,9 +21,9 @@ def _bundle(talents, aspect="tianxia.aspect.iron_fist"):
 
 
 def _engine(bundle, foe_at=(4, 6)):
-    engine = Gate4ControllerEngine(ROOT, match_seed="FIST", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="FIST", typed_bundles=(bundle,),
+                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -42,7 +42,7 @@ def test_the_iron_fist_die_and_its_talents_on_the_unarmed_strike():
 
 def test_a_damaging_unarmed_strike_opens_the_target_and_opens_the_gate_once_a_turn():
     engine = _engine(_bundle(IRON_FIST))
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     hits = 0
     for attempt in range(6):  # until a hit lands (the dice decide)
         strike = next((c for c in engine.legal_candidates() if c.display_name == "Unarmed Strike (Iron Fist)"), None)

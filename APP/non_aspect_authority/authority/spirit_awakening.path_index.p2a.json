@@ -24,8 +24,7 @@
     "cultivation_points": "Resonance",
     "saving_throw_proficiencies": "None",
     "armor_training": "None",
-    "weapon_training": "Simple weapons",
-    "skills": "Choose 2: Deception, Insight, Investigation, Medicine, Perception, Persuasion, Religion"
+    "weapon_training": "Simple weapons"
   },
   "cultivation_math": {
     "save_dc": "8 + Proficiency Bonus + Wisdom modifier",

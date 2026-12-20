@@ -11,10 +11,10 @@ from functools import lru_cache
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.typed_executor import CONDITION_PREFIX
-from tests.generic_reactions_support import FOE, foe_bundle
 from tests.thrum_grave_support import fixed_d20
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,14 +37,14 @@ def _bundle(talents, aspect):
 
 
 def _engine(bundle, foe_at=(4, 6), *, ally_id=None):
-    actors = [ME, FOE]
-    teams = {ME: "team:a", FOE: "team:b"}
-    positions = {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}
+    actors = [ME, AN]
+    teams = {ME: "team:a", AN: "team:b"}
+    positions = {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}
     if ally_id is not None:
         actors.append(ally_id)
         teams[ally_id] = teams[ME]
         positions[ally_id] = {"x": 3, "y": 7}
-    engine = Gate4ControllerEngine(ROOT, match_seed="SUPPORT", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="SUPPORT", typed_bundles=(bundle,),
                                    roster_setup={"primary_actor_ids": actors, "team_by_actor": teams,
                                                  "starting_positions": positions})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
@@ -76,7 +76,7 @@ def fight(key, cl=20, dc=50, extras=(), pick=None):
     """``compiled`` in a live engine, tuned for table-text and scoring reads."""
     bundle = copy.deepcopy(compiled(key, cl, dc, tuple(extras), pick))
     engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     me.maximum_hp = me.current_hp = foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50
     me.resources['resource:core.martial_focus'] = 1
@@ -108,7 +108,7 @@ def test_dimensional_seal_blocks_the_targets_own_next_teleport():
     bundle = _bundle(["TAL_SPACE_FOLD_STEP"], "tianxia.aspect.space")
     engine = _engine(bundle)
     me = engine.state.actors[ME]
-    engine._apply_condition(me, CONDITION_PREFIX + "cannot_teleport", "test:seal", FOE, expires_on="UNTIL_REMOVED")
+    engine._apply_condition(me, CONDITION_PREFIX + "cannot_teleport", "test:seal", AN, expires_on="UNTIL_REMOVED")
     start = me.position
     candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith("Fold Step to") and c.destination != start)
     engine.execute_intent(ActionIntent(intent_id="fold", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
@@ -148,15 +148,13 @@ def test_meridian_snare_choose_one_compiles_as_four_separate_actions_not_all_at_
     # The struck target that fails Focus Line's save carries the concentration_mode condition
     # for its next Constitution save, even when the display text is scrambled.
     engine = _engine(bundle)
-    foe = engine.state.actors[FOE]
-    foe.armor_class = -50  # the shot has to land before the printed save is rolled
-    foe.maximum_hp = foe.current_hp = 2000
+    engine.state.actors[AN].armor_class = -50  # the shot has to land before the printed save is rolled
     _do(engine, "Meridian Snare: Focus Line")
     assert [e for e in engine.events if e.event_type == "SAVE_ROLLED" and not e.payload["success"]], \
         [e.event_type for e in engine.events]
-    held = {condition.condition_id for condition in engine.state.actors[FOE].conditions.values()}
+    held = {condition.condition_id for condition in engine.state.actors[AN].conditions.values()}
     assert CONDITION_PREFIX + "concentration_mode" in held, sorted(held)
-    penalty = next(c for c in engine.state.actors[FOE].conditions.values()
+    penalty = next(c for c in engine.state.actors[AN].conditions.values()
                    if c.condition_id == CONDITION_PREFIX + "concentration_mode")
     assert penalty.data["rule"] == {"concentration_mode": "DISADVANTAGE", "next": True}, penalty.data
     assert penalty.data["origin_save"]["ability"] == "CON", penalty.data
@@ -183,23 +181,23 @@ def test_beast_tamer_control_save_has_a_real_effect_on_both_branches():
     assert failed["condition_data"]["bar"] == {"fragile": "source_side"}
     succeeded = save["on_success"][0]
     assert succeeded["type"] == "resist_ability" and succeeded["mode"] == "immune" and succeeded["name"] == "Beast Tamer"
-    # Live failure: the foe (+0 Charisma) cannot beat this sheet's DC 30, so the control lands.
+    # Live failure: An Eui (+0 Charisma) cannot beat this sheet's DC 30, so the control lands.
     engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     me.resources['resource:core.martial_focus'] = 1
     _do(engine, "Beast Tamer")
     held = [c for c in foe.conditions.values() if c.condition_id == CONDITION_PREFIX + "charmed"]
     assert held and (held[0].data or {}).get("bar") == {"fragile": "source_side"}, [c.condition_id for c in foe.conditions.values()]
     # The fragile bar ends the control when the tamer's side damages it.
-    engine._append_event("DAMAGE_COMMITTED", "test:beast_tamer_break", actor_id=ME, target_ids=(FOE,), payload={"hp_damage": 1})
+    engine._append_event("DAMAGE_COMMITTED", "test:beast_tamer_break", actor_id=ME, target_ids=(AN,), payload={"hp_damage": 1})
     assert not any(c.condition_id == CONDITION_PREFIX + "charmed" for c in foe.conditions.values())
     # Live success: a Charisma save the tamer cannot beat leaves immunity instead of control.
     from combat.effect_eligibility import offered, resist_ability_CONDITION
     engine = _engine(bundle)
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     me.resources['resource:core.martial_focus'] = 1
     foe.saving_throws["CHA"] = 30
-    before = next(c for c in engine.legal_candidates() if c.display_name == "Beast Tamer" and FOE in c.target_ids)
+    before = next(c for c in engine.legal_candidates() if c.display_name == "Beast Tamer" and AN in c.target_ids)
     assert offered(engine, me, before, None) is not False  # offered before the save
     _do(engine, "Beast Tamer")
     assert any(c.condition_id == resist_ability_CONDITION and (c.data or {}).get("mode") == "immune" for c in foe.conditions.values()), \
@@ -232,12 +230,12 @@ def test_press_mark_places_an_ink_mark_on_a_failed_resist_save():
     assert effects[0]["effects"][0]["mark"] == "Ink Mark"
     engine = _engine(bundle)
     foe_press = next(c for c in engine.legal_candidates()
-                     if c.display_name == "Press Mark" and FOE in c.target_ids)
+                     if c.display_name == "Press Mark" and AN in c.target_ids)
     engine.execute_intent(ActionIntent(intent_id="press", decision_id=foe_press.decision_id,
                                        candidate_id=foe_press.candidate_id, state_version=foe_press.state_version,
                                        actor_id=ME, target_ids=foe_press.target_ids,
                                        destination=foe_press.destination))
-    held = {condition.condition_id for condition in engine.state.actors[FOE].conditions.values()}
+    held = {condition.condition_id for condition in engine.state.actors[AN].conditions.values()}
     assert mark_condition_id("ink_mark", ME) in held, sorted(held)
     assert any(event.event_type == "SAVE_ROLLED" for event in engine.events), "an unwilling target resists with a save"
 
@@ -271,7 +269,7 @@ def test_ruin_binding_tether_hit_tethers_the_target_at_thirty_feet():
     bundle = _bundle(["TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
                       "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether"], "tianxia.aspect.destruction")
     engine = _engine(bundle)
-    foe = engine.state.actors[FOE]
+    foe = engine.state.actors[AN]
     foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50  # the shot has to land before the tether is placed
     # AC -50 alone cannot promise that: a natural 1 always misses
@@ -279,7 +277,7 @@ def test_ruin_binding_tether_hit_tethers_the_target_at_thirty_feet():
     # natural so the hit lands on every run, not only on a lucky seed.
     fixed_d20(engine, 10)
     strike = next(c for c in engine.legal_candidates()
-                  if c.display_name.startswith("Ruin-Binding Tether") and FOE in c.target_ids)
+                  if c.display_name.startswith("Ruin-Binding Tether") and AN in c.target_ids)
     engine.execute_intent(ActionIntent(intent_id="ruin-tether", decision_id=strike.decision_id,
                                        candidate_id=strike.candidate_id, state_version=strike.state_version,
                                        actor_id=ME, target_ids=strike.target_ids,

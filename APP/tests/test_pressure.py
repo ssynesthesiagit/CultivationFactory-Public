@@ -7,8 +7,8 @@ import pytest
 
 from combat import pressure
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_content import AN
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,11 +21,11 @@ FOUNDATION = {"foundation_id": "ancient_desolate_sacred_body_v0_2C", "stage": "A
 
 def _engine():
     bundle = compile_character({**SHEET, "foundation": FOUNDATION}, actor_id=ME)
-    engine = Gate4ControllerEngine(ROOT, match_seed="PULSE", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
-    engine.state.current_slot_index = engine.state.initiative_order.index(FOE)
-    engine.state.current_actor_id = FOE
+    engine = Gate4ControllerEngine(ROOT, match_seed="PULSE", typed_bundles=(bundle,),
+                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 4, "y": 6}}})
+    engine.state.current_slot_index = engine.state.initiative_order.index(AN)
+    engine.state.current_actor_id = AN
     return engine, bundle
 
 
@@ -38,15 +38,15 @@ def test_the_foundation_rows_compile():
 
 def test_hostile_damage_generates_one_pulse_once_a_round_and_it_expires_after_the_next_turn():
     engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     assert me.resources[PULSE] == 0
-    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=FOE, target_ids=(ME,), payload={"hp_damage": 3, "temporary_hp_absorbed": 0})
+    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=AN, target_ids=(ME,), payload={"hp_damage": 3, "temporary_hp_absorbed": 0})
     assert me.resources[PULSE] == 1
     engine._spend_resource(me, PULSE, 1, "test")  # spent (Golden Sea Guard)
-    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=FOE, target_ids=(ME,), payload={"hp_damage": 3, "temporary_hp_absorbed": 0})
+    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=AN, target_ids=(ME,), payload={"hp_damage": 3, "temporary_hp_absorbed": 0})
     assert me.resources[PULSE] == 0  # once a round
     engine.state.round_number += 1
-    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=FOE, target_ids=(ME,), payload={"hp_damage": 2, "temporary_hp_absorbed": 0})
+    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=AN, target_ids=(ME,), payload={"hp_damage": 2, "temporary_hp_absorbed": 0})
     assert me.resources[PULSE] == 1
     engine._append_event("TURN_ENDED", "test", actor_id=ME, payload={})  # gained on the foe's turn: gone after its own next turn
     assert me.resources[PULSE] == 0
@@ -64,7 +64,7 @@ def test_generation_spend_exclusion_uses_only_its_own_activation(exclude_own_spe
     from combat.paid_relocation import activation, transaction
 
     engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     row = next(r for r in engine.typed_passive_rows[ME] if r['block'] == 'generate')
     row.update(on=['test_support'], exclude_own_spend=exclude_own_spend)
     payer = foe if scope == 'other_actor' else me
@@ -103,12 +103,12 @@ def test_gm_same_team_enemy_override_does_not_widen_a_legacy_generate_row():
     from combat.relation_models import Relations
 
     engine, _bundle = _engine()
-    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    me, foe = engine.state.actors[ME], engine.state.actors[AN]
     foe.team_id = me.team_id
     left, right = sorted((me.entity_id, foe.entity_id))
     engine.state.relations = Relations(actors={left: {right: "ENEMY"}})
 
-    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=FOE, target_ids=(ME,),
+    engine._append_event("DAMAGE_COMMITTED", "test", actor_id=AN, target_ids=(ME,),
                          payload={"hp_damage": 3, "temporary_hp_absorbed": 0})
 
     assert me.resources[PULSE] == 0

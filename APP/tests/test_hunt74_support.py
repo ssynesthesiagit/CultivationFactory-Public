@@ -18,10 +18,10 @@ import pytest
 from combat import decision_text, typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
+from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, MatchState
 from combat.gate4_context import build_decision_context
 from combat.gate4_policy import PolicyLibrary
-from tests.generic_reactions_support import FOE, foe_bundle
 from tests.hunt28_support import (ALLY as BEAUTY_ALLY, FOE as BEAUTY_FOE, OWNER, act, fixture,
                                   options, owner_turn, reload as beauty_reload, send)
 from tests.hunt26_support import (EXPLOIT, FOE as EXPLOIT_FOE, ME as EXPLOIT_ME, attack_candidate,
@@ -49,10 +49,9 @@ def _sheet(talents, aspect):
 
 
 def _fight(talents, aspect, seed):
-    engine = Gate2Engine(ROOT, match_seed=seed,
-                         typed_bundles=(compile_character(_sheet(talents, aspect), actor_id=ME), foe_bundle()),
-                         roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                                       "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 9, "y": 6}}})
+    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(compile_character(_sheet(talents, aspect), actor_id=ME),),
+                         roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
+                                       "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 9, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
@@ -84,14 +83,13 @@ def _table(mine, theirs, seed, *, aspect="tianxia.aspect.talismans", their_aspec
     fighter on the far team, for the case that needs a real hostile creature to aim at."""
     roster, teams, places = [ME, their_id], {ME: "team:a", their_id: "team:a" if same_team else "team:b"}, \
         {ME: {"x": 3, "y": 6}, their_id: {"x": 4, "y": 6}}
-    bundles = [compile_character(_sheet(mine, aspect), actor_id=ME),
-               compile_character(_sheet(theirs, their_aspect or aspect), actor_id=their_id)]
     if with_enemy:
-        roster.append(FOE)
-        teams[FOE] = "team:b"
-        places[FOE] = {"x": 6, "y": 6}
-        bundles.append(foe_bundle())
-    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=tuple(bundles),
+        roster.append(AN)
+        teams[AN] = "team:b"
+        places[AN] = {"x": 6, "y": 6}
+    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(
+        compile_character(_sheet(mine, aspect), actor_id=ME),
+        compile_character(_sheet(theirs, their_aspect or aspect), actor_id=their_id)),
         roster_setup={"primary_actor_ids": roster, "team_by_actor": teams, "starting_positions": places})
     return engine
 
@@ -137,7 +135,7 @@ def test_a_benevolent_incoming_effect_is_not_adverse_but_an_enemy_one_is():
     """The rule itself, over real compiled abilities: an ally's heal is a benefit, an enemy's Prison Bars is not."""
     engine = _table([REFLECTION, HEAL], [HEAL, PRISON_BARS], "H74-ADVERSE", their_aspect="tianxia.aspect.lightning",
                     same_team=True, with_enemy=True)
-    me, ally, enemy = engine.state.actors[ME], engine.state.actors[ALLY], engine.state.actors[FOE]
+    me, ally, enemy = engine.state.actors[ME], engine.state.actors[ALLY], engine.state.actors[AN]
     heal = next(a for a in engine.action_catalog.values() if a.display_name == "Healing Talisman")
     bars = next(a for a in engine.action_catalog.values() if a.display_name == "Lightning Prison Bars")
     assert not typed_reactions._incoming_is_adverse(ally, me, heal.parameters["typed"]), \

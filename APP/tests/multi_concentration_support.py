@@ -6,8 +6,8 @@ import pytest
 from combat import concentration
 from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_content import AN
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_auto_docket import DARK, ME, ROOT, _my_turn, _sheet
 
 @pytest.fixture
@@ -24,8 +24,8 @@ def _engine(cl: int, talents=(), *, capacity=None):
         bundle["concentration_rules"] = {**bundle["concentration_rules"], "capacity": capacity}
         bundle.pop("bundle_sha256")
         bundle["bundle_sha256"] = canonical_sha256(bundle)
-    engine = Gate4ControllerEngine(ROOT, match_seed="CONC", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 10, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="CONC", typed_bundles=(bundle,),
+                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 10, "y": 6}}})
     _my_turn(engine)
     return engine, engine.state.actors[ME]

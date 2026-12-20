@@ -36,7 +36,7 @@ from tests.hunt12_support import FOE as _FIX12_FOE, ME as _FIX12_ME, candidate a
 from tests.hunt15_support import LEFT as _sd44_LEFT, RIGHT as _sd44_RIGHT
 from tests.rw172_foundation_fixture import synthetic_foundations  # noqa: F401
 from tests.test_carry import KIT
-from tests.lock2_support import act as _lock2_act
+from tests.test_hidden_targeting import act as _lock2_act  # identical local copy; test_lock2_persistence imports the STRIPALL-moved test_lock_choices at its top
 from tests.test_unarmed_strike_options import fight as _unarmed_fight
 from tests.test_zones import SHEET
 

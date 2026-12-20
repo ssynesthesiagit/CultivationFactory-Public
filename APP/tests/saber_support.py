@@ -9,9 +9,9 @@ without importing a test file whose assertions quote printed rules.
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
-from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.mgr_t14_saber_method"
@@ -41,15 +41,15 @@ def bundle(items, *, owned=True, talents=(), paths=(), wielded=False):
 
 
 def engine(bundle, foe_at=(4, 6)):
-    engine = Gate4ControllerEngine(ROOT, match_seed="MGR_T14_SABER", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE],
-                                                 "team_by_actor": {ME: "team:a", FOE: "team:b"},
+    engine = Gate4ControllerEngine(ROOT, match_seed="MGR_T14_SABER", typed_bundles=(bundle,),
+                                   roster_setup={"primary_actor_ids": [ME, AN],
+                                                 "team_by_actor": {ME: "team:a", AN: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6},
-                                                                        FOE: {"x": foe_at[0], "y": foe_at[1]}}})
+                                                                        AN: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.actors and engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()
-    foe = engine.state.actors[FOE]
+    foe = engine.state.actors[AN]
     foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50
     return engine
@@ -59,7 +59,7 @@ def cast(engine, name):
     candidate = next(c for c in engine.legal_candidates() if c.display_name == name)
     engine.execute_intent(ActionIntent(intent_id=f"i{name}", decision_id=candidate.decision_id,
                                        candidate_id=candidate.candidate_id, state_version=candidate.state_version,
-                                       actor_id=ME, target_ids=candidate.target_ids or (FOE,)))
+                                       actor_id=ME, target_ids=candidate.target_ids or (AN,)))
     return candidate
 
 
