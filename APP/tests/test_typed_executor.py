@@ -5582,14 +5582,14 @@ def _row(mechanic_id):
 def _poisoned(engine, dc):
     """A Poisoned condition on the caster that remembers the save it came from (as a real effect does)."""
     me = engine.state.actors[sweep.ME]
-    engine._apply_condition(me, "condition:typed.poisoned", "test:poison", sweep.AN, expires_on="UNTIL_REMOVED",
+    engine._apply_condition(me, "condition:typed.poisoned", "test:poison", sweep.FOE, expires_on="UNTIL_REMOVED",
                             data={"origin_save": {"ability": "CON", "dc": dc}})
     return me, next(i for i, c in me.conditions.items() if c.condition_id == "condition:typed.poisoned")
 
 
 def _ally_frightened(engine, dc):
-    """AN joins ME's team and bears a Frightened that remembers its save (as a real effect does)."""
-    ally = engine.state.actors[sweep.AN]
+    """FOE joins ME's team and bears a Frightened that remembers its save (as a real effect does)."""
+    ally = engine.state.actors[sweep.FOE]
     ally.team_id = engine.state.actors[sweep.ME].team_id
     engine._apply_condition(ally, "condition:typed.frightened", "test:fright", sweep.ME, expires_on="UNTIL_REMOVED",
                             data={"origin_save": {"ability": "WIS", "dc": dc}})
@@ -5722,7 +5722,7 @@ def test_retype12_ingrain_heavy_pulse_dash_ban_ends_with_targets_next_turn():
     assert no_dash.get("duration") == "until_end_of_next_turn"
     engine = sweep._engine(sweep._bundle("", [], sweep.BOW_KIT))
     me = engine.state.actors[sweep.ME]
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[sweep.FOE]
     action = next(iter(engine.action_catalog.values()))
     ctx = typed_executor.Context(engine, me, action, None,
                                  {"numbers": {"pb": 4, "save_dc": 10}, "effects": [no_dash]}, [foe], foe, {})
@@ -5758,13 +5758,13 @@ def test_retype12_dreamer_rest_grants_ward_save_advantage():
 
 def test_repeat_save_aimed_at_caster_repeats_for_an_ally_in_range():
     """Bell-style ally repeat: the caster aims at self but a close frightened ally in range is the real subject."""
-    engine = sweep._engine(sweep._bundle("", [], sweep.BOW_KIT))  # AN starts close to ME
+    engine = sweep._engine(sweep._bundle("", [], sweep.BOW_KIT))  # FOE starts close to ME
     _ally_frightened(engine, -100)
     assert len(_repeat_from(engine, EFFECT_FRIGHTENED, target=engine.state.actors[sweep.ME], zone=False)) == 1
 
 
 def test_zone_repeat_never_reaches_an_ally_the_area_did_not_choose():
-    engine = sweep._engine(sweep._bundle("", [], sweep.BOW_KIT), foe_at=(40, 40))  # AN far outside the area
+    engine = sweep._engine(sweep._bundle("", [], sweep.BOW_KIT), foe_at=(40, 40))  # FOE far outside the area
     ally = _ally_frightened(engine, -100)
     assert _repeat_from(engine, EFFECT_FRIGHTENED, target=engine.state.actors[sweep.ME], zone=True) == []
     assert any(c.condition_id.endswith("frightened") for c in ally.conditions.values())  # untouched

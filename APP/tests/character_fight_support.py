@@ -21,8 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 t = importlib.import_module("athletics_sweep_support")
 
 ROOT = Path(__file__).resolve().parents[1]
-ME, AN = t.ME, t.AN
-FOE = "actor:factory.c13_foe"
+ME, FOE = t.ME, t.FOE
 DRUNKEN = "tianxia.aspect.drunken_style"
 AXE_ITEMS = t.AXE_KIT["starting_kit"]["items"]
 
@@ -73,7 +72,7 @@ def _bundle(aspects, talents=(), items=(), cl=10, dc=16, features=()):
 
 def _fight(aspects, talents=(), items=(), cl=10, dc=16, foe_hp=400, sure_hit=True, foe_at=(4, 6), features=()):
     engine = t._engine(_bundle(aspects, talents, items, cl, dc, features), foe_hp=foe_hp, sure_hit=sure_hit, foe_at=foe_at)
-    return engine, engine.state.actors[ME], engine.state.actors[AN]
+    return engine, engine.state.actors[ME], engine.state.actors[FOE]
 
 
 def _names(engine):
@@ -81,7 +80,7 @@ def _names(engine):
     return {c.display_name for c in engine.legal_candidates() if c.actor_id == ME}
 
 
-def _use(engine, name, target=AN, destination=None, contains=False, *, ready=True):
+def _use(engine, name, target=FOE, destination=None, contains=False, *, ready=True):
     if ready:
         t._ready(engine)
     found = [c for c in engine.legal_candidates() if (name in c.display_name if contains else c.display_name.split(" at ")[0] == name)
