@@ -9,7 +9,6 @@ from pathlib import Path
 
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,8 +49,25 @@ REACTOR_SHEET = {
 }
 
 
+FOE = "actor:factory.foe"
+FOE_SHEET = {
+    "identity": {"display_name": "Factory Foe", "proficiency_bonus": 2, "cultivation_level": 1, "key_ability": "STR"},
+    "ability_scores_and_statistics": {
+        "abilities": [{"ability": a, "score": 10, "modifier": 0} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
+        "primary_resource": {"name": "Stamina", "maximum": 20}, "armor_class": {"base_value": 10}, "hit_points": {"maximum": 12},
+        "speed": {"walking_ft": 30}, "technique_save_dc": 10, "technique_attack_bonus": 2,
+    },
+    "aspects_and_talents": {"learned_talent_record_ids": []},
+}
+
+
+def foe_bundle(actor_id: str = FOE):
+    return compile_character(FOE_SHEET, actor_id=actor_id)
+
+
 # ------------------------------------------------------------------ engine hooks
 def _engine() -> Gate2Engine:
     bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY)
-    return Gate2Engine(ROOT, match_seed="GENERIC-REACTIONS-ENGINE", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [REACTOR, AN], "team_by_actor": {REACTOR: "team:a", AN: "team:b"}})
+    foe = foe_bundle()
+    return Gate2Engine(ROOT, match_seed="GENERIC-REACTIONS-ENGINE", typed_bundles=(bundle, foe),
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
