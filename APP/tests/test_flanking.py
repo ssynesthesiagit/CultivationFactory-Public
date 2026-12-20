@@ -16,6 +16,7 @@ from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
 from combat.tabletop import normalize_map, to_battlefield
 from combat.typed_reactions import physical_melee_reach
+from tests.generic_reactions_support import foe_bundle
 from tests.worker2_support import ROOT, OWNER, ALLY, FOE, candidate, fixture, reload, sealed_native_attack, settle, turn
 
 FOE_ALLY = FOE + "1"
@@ -179,14 +180,13 @@ def test_melee_reach_of_a_disarmed_creature_is_its_unarmed_reach(tmp_path):
 
 @pytest.fixture
 def trio():
-    from combat.gate2_runtime_content import LEE, LING, AN
-
-    ids = (LEE, LING, AN)
-    spots = {LEE: p(4, 5).model_dump(), LING: p(6, 5).model_dump(), AN: p(5, 5).model_dump()}
+    ids = (OWNER, ALLY, FOE)
+    spots = {OWNER: p(4, 5).model_dump(), ALLY: p(6, 5).model_dump(), FOE: p(5, 5).model_dump()}
     engine = Gate4ControllerEngine(ROOT, match_seed="FLANK", battlefield=yard(),
+        typed_bundles=(foe_bundle(OWNER), foe_bundle(ALLY), foe_bundle(FOE)),
         actor_footprints={aid: standard_actor_footprint() for aid in ids},
         roster_setup={"primary_actor_ids": list(ids), "starting_positions": spots,
-                      "team_by_actor": {LEE: "team:a", LING: "team:a", AN: "team:b"}})
+                      "team_by_actor": {OWNER: "team:a", ALLY: "team:a", FOE: "team:b"}})
     return engine, *(engine.state.actors[aid] for aid in ids)
 
 

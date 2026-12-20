@@ -11,14 +11,13 @@ from pathlib import Path
 
 from combat import typed_executor
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, RollRecord
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.c8"
 ALLY = "actor:factory.c8_ally"
-FOE = AN
 MIND_SPIKE = "tianxia.path.spirit_awakening.feature.mind_spike"
 OLD = os.environ.get("C8_OLD_TYPING") == "1"
 RES = "resource:core.resonance"
@@ -59,8 +58,8 @@ TYPED_FOE = "actor:factory.c8_foe"
 
 
 def fight(ids, *, ally_ids=None, foe_at=(4, 6), seed="C8", foe_ids=None, **kw):
-    """ME owns ``ids``; ALLY (optional) owns ``ally_ids``; the foe is the Gate 2 sparring partner, or a Factory character owning
-    ``foe_ids`` (TYPED_FOE) when given."""
+    """ME owns ``ids``; ALLY (optional) owns ``ally_ids``; the foe is the shared finished factory foe (FOE), or a Factory
+    character owning ``foe_ids`` (TYPED_FOE) when given."""
     if foe_ids is not None:
         engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle(ids, **kw), bundle(foe_ids, actor_id=TYPED_FOE, cl=5, pb=3)),
                                        roster_setup={"primary_actor_ids": [ME, TYPED_FOE], "team_by_actor": {ME: "team:a", TYPED_FOE: "team:b"},
@@ -74,6 +73,7 @@ def fight(ids, *, ally_ids=None, foe_at=(4, 6), seed="C8", foe_ids=None, **kw):
         order.append(ALLY)
         teams[ALLY] = "team:a"
         spots[ALLY] = {"x": 3, "y": 7}
+    bundles.append(foe_bundle())
     order.append(FOE)
     teams[FOE] = "team:b"
     spots[FOE] = {"x": foe_at[0], "y": foe_at[1]}

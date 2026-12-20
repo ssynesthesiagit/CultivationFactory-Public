@@ -15,10 +15,10 @@ import pytest
 
 from combat import prefight, senses
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionDefinition
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.synthetic_character_support import DARK, ME, QI, ROOT, _my_turn, _sheet
 from tests.synthetic_printed_rules_support import use_synthetic_printed_rules
 
@@ -91,9 +91,9 @@ def _named(bundle, name):
 
 
 def _engine(bundle):
-    engine = Gate4ControllerEngine(ROOT, match_seed="PREFIGHT", typed_bundles=(bundle,),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 10, "y": 6}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="PREFIGHT", typed_bundles=(bundle, foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 10, "y": 6}}})
     _my_turn(engine)  # the buffs were cast as the match was made
     return engine
 
@@ -154,7 +154,7 @@ def test_the_picks_are_paid_and_take_effect_as_the_fight_is_made():
     receipt = [e for e in engine.events if e.source_definition_id == prefight.SOURCE and e.event_type == "PASSIVE_TRIGGERED"]
     assert [e.payload["trigger"] for e in receipt] == ["Cast before the fight: Meld: Clearsight (Persistent), Night-Sight Meridian"]
     before = len(engine.events)
-    engine.state.current_actor_id = AN
+    engine.state.current_actor_id = FOE
     engine._system_start_turn()  # a later turn casts nothing again
     assert not [e for e in engine.events[before:] if e.source_definition_id == prefight.SOURCE]
 

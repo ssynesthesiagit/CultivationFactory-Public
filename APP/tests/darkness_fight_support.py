@@ -7,9 +7,9 @@ addon by 6d28dc7b02) so the kept importers stay in APP. The reference copy is no
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,9 +23,9 @@ def _sheet() -> dict:
 
 
 def _fight(me_at=(3, 6), foe_at=(10, 6)) -> Gate4ControllerEngine:
-    engine = Gate4ControllerEngine(ROOT, match_seed="DARK", typed_bundles=(compile_character(_sheet(), actor_id=ME),),
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": me_at[0], "y": me_at[1]}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed="DARK", typed_bundles=(compile_character(_sheet(), actor_id=ME), foe_bundle()),
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": me_at[0], "y": me_at[1]}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()

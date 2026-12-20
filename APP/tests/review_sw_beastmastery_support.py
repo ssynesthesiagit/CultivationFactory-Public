@@ -9,9 +9,9 @@ import copy
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,11 +28,11 @@ def bundle(aspect, talents, dc=FAILS, actor=ME):
 
 
 def engine(b, foe_at=(4, 6), ally_at=None, seed="SW-BM"):
-    """The caster at (3, 6) on team a and the early Book 1 foe (55 HP) on team b, optionally with an ally; it is the caster's turn."""
-    ids = [ME, AN] + ([ALLY] if ally_at else [])
-    teams = {ME: "team:a", AN: "team:b", **({ALLY: "team:a"} if ally_at else {})}
-    cells = {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}, **({ALLY: {"x": ally_at[0], "y": ally_at[1]}} if ally_at else {})}
-    bundles = (copy.deepcopy(b),) + ((bundle(None, [], actor=ALLY),) if ally_at else ())
+    """The caster at (3, 6) on team a and the shared factory foe on team b, optionally with an ally; it is the caster's turn."""
+    ids = [ME, FOE] + ([ALLY] if ally_at else [])
+    teams = {ME: "team:a", FOE: "team:b", **({ALLY: "team:a"} if ally_at else {})}
+    cells = {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}, **({ALLY: {"x": ally_at[0], "y": ally_at[1]}} if ally_at else {})}
+    bundles = (copy.deepcopy(b), foe_bundle()) + ((bundle(None, [], actor=ALLY),) if ally_at else ())
     e = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=bundles,
                               roster_setup={"primary_actor_ids": ids, "team_by_actor": teams, "starting_positions": cells})
     e.state.current_slot_index = e.state.initiative_order.index(ME)

@@ -10,10 +10,10 @@ from combat import typed_executor
 from combat.damage_roll_replacements import DieReplacement, apply
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import Position, RollRecord
 from combat.typed_executor import Context
 from tests.cw2_service_support import add_action, seal
+from tests.generic_reactions_support import foe_bundle
 from tests.worker2_support import OWNER, FOE, candidate, fixture, reload, settle, turn
 
 
@@ -139,11 +139,11 @@ def _row(mechanic_id: str, effect_type: str) -> dict:
 
 def _engine() -> Gate2Engine:
     bundle = compile_character(SHEET, actor_id=ME)
-    engine = Gate2Engine(ROOT, match_seed="DMGVARIANT1", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [ME, AN],
-                                       "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                       "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": 6, "y": 6}}})
-    first = engine.state.actors[AN]
+    engine = Gate2Engine(ROOT, match_seed="DMGVARIANT1", typed_bundles=(bundle, foe_bundle(FOE)),
+                         roster_setup={"primary_actor_ids": [ME, FOE],
+                                       "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                       "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 6, "y": 6}}})
+    first = engine.state.actors[FOE]
     second = first.model_copy(deep=True, update={"entity_id": SECOND, "modifiers": {}, "conditions": {},
                                                  "position": Position(x=8, y=6)})
     engine.state.actors[SECOND] = second
@@ -176,14 +176,14 @@ def test_thousand_spark_volley_secondary_target_uses_extra_targets_once():
     assert damage["dice"] == {"count": int(printed_dice.group(1)), "sides": int(printed_dice.group(2))}
 
     engine = _engine()
-    actor, first, second = engine.state.actors[ME], engine.state.actors[AN], engine.state.actors[SECOND]
+    actor, first, second = engine.state.actors[ME], engine.state.actors[FOE], engine.state.actors[SECOND]
     first_hp, second_hp = first.current_hp, second.current_hp
     typed_executor.run_effects(
         Context(engine, actor, _action(engine), None, {"numbers": {"pb": 2, "save_dc": 30}}, [first], first), [row])
     assert second.current_hp < second_hp, "the secondary target was skipped"
     assert first.current_hp == first_hp, "the aimed creature was damaged a second time"
     assert len(_damage_events(engine, SECOND)) == 1
-    assert not _damage_events(engine, AN)
+    assert not _damage_events(engine, FOE)
 
 
 def test_lightning_chains_links_the_second_creature_within_the_bible_range():
@@ -218,11 +218,11 @@ def test_destructive_blast_hit_deals_the_printed_force_dice():
     assert row["formula"] == "key_ability_modifier"
 
     engine = _engine()
-    actor, foe = engine.state.actors[ME], engine.state.actors[AN]
+    actor, foe = engine.state.actors[ME], engine.state.actors[FOE]
     before = foe.current_hp
     typed_executor.block_damage(Context(engine, actor, _action(engine), None,
                                        {"numbers": {"cl": 1, "key_mod": 3, "pb": 2}}, [foe], foe), row)
-    events = _damage_events(engine, AN)
+    events = _damage_events(engine, FOE)
     assert len(events) == 1
     assert events[0].payload["damage_type"] == "FORCE"
     assert 1 + 3 <= before - foe.current_hp <= 8 + 3
@@ -240,7 +240,7 @@ def test_calamity_curtain_zone_trigger_deals_the_printed_force_dice():
     assert damage["formula"] == "key_ability_modifier"
 
     engine = _engine()
-    actor, foe = engine.state.actors[ME], engine.state.actors[AN]
+    actor, foe = engine.state.actors[ME], engine.state.actors[FOE]
     numbers = {"numbers": {"cl": 1, "key_mod": 3, "pb": 2, "save_dc": 30}}
     foe.saving_throws["DEX"] = -50
     before = foe.current_hp

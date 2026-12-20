@@ -3,7 +3,7 @@
 Builds a real Gate4 engine for the Tabik actor (``actor:factory.tabik``) with
 the dark aspect sheet from tests/test_zones.py and the starting kit from
 tests/test_carry.py, then drives it candidate by candidate. The foe is the
-built-in ``AN`` sparring actor unless a helper names its own foe. This is the
+shared finished factory foe (``FOE`` / ``foe_bundle``). This is the
 kept home for the helpers STRIPALL stranded when it moved the old add-on test
 module to reference/addons/tests/; nothing here imports from reference/.
 """
@@ -11,15 +11,14 @@ module to reference/addons/tests/; nothing here imports from reference/.
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
+from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_carry import KIT
 from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.tabik"
-AN = AN  # re-exported sparring foe, as the old module exposed it
 
 
 def _engine(talents, *, foe_at=(8, 6), seed="DARK", battlefield=None):
@@ -28,9 +27,9 @@ def _engine(talents, *, foe_at=(8, 6), seed="DARK", battlefield=None):
                                      "automatic_aspect_component_record_ids": ["DARK_BASE_DARKNESS"],
                                      "learned_talent_record_ids": list(talents)}}
     bundle = compile_character(sheet, actor_id=ME)
-    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle,), battlefield=battlefield,
-                                   roster_setup={"primary_actor_ids": [ME, AN], "team_by_actor": {ME: "team:a", AN: "team:b"},
-                                                 "starting_positions": {ME: {"x": 3, "y": 6}, AN: {"x": foe_at[0], "y": foe_at[1]}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()), battlefield=battlefield,
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     _turn(engine, ME)
     return engine, bundle
 
