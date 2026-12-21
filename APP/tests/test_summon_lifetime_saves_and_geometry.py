@@ -151,8 +151,9 @@ def test_predatory_specter_only_inherits_mental_saves_after_table_reload(tmp_pat
 
 def test_starting_rider_at_corner_shares_large_mount_space():
     from combat.gate2_engine import Gate2Engine
+    from tests.generic_reactions_support import foe_bundle
     from tests.test_mounts import rider_bundle, ME, MOUNT, FOE as MOUNT_FOE
-    engine = Gate2Engine(ROOT, match_seed="CORNER-RIDER", typed_bundles=(rider_bundle(),),
+    engine = Gate2Engine(ROOT, match_seed="CORNER-RIDER", typed_bundles=(rider_bundle(), foe_bundle(MOUNT_FOE)),
         roster_setup={"primary_actor_ids": [ME, MOUNT_FOE], "team_by_actor": {ME: "team:a", MOUNT_FOE: "team:b"},
                       "starting_positions": {ME: {"x": 0, "y": 0}, MOUNT_FOE: {"x": 12, "y": 6}}})
     rider, mount = engine.state.actors[ME], engine.state.actors[MOUNT]

@@ -66,7 +66,7 @@
    "kind": "feather_body",
    "first_thirty_feet": true
   },
-  "TAL_GRAVITY_FLIGHT_SUPPRESSION": {
+  "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression": {
    "block": "gravity",
    "kind": "flight_suppression",
    "keeps_compiling": true

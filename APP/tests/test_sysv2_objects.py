@@ -786,7 +786,7 @@ def test_rotting_grasp_object_damage_rolls_against_ac_doubles_and_adds_key_modif
     # Bible 16_death.md Rotting Grasp: replace 1 melee attack dealing Withering Hand damage (CL 10:
     # 3d8 + key mod), or double damage to mundane nonmagical objects. Against a crate (AC 15) the
     # object row must roll against AC, include the key modifier, and double the rolled amount.
-    bundle = build("tianxia.aspect.death", ["TAL_DEATH_ROTTING_GRASP"], cl=10)
+    bundle = build("tianxia.aspect.death", ["tianxia.talent.death.grave_chill_mark_for_the_grave_withering#rotting_grasp"], cl=10)
     row = next(r for r in bundle["action_catalog"] if r["display_name"] == "Rotting Grasp")
     effect = next(e for e in row["parameters"]["typed"]["effects"] if e.get("type") == "object_damage")
     assert effect["attack_roll"] is True and effect["formula"] == "key_ability_modifier"
@@ -810,7 +810,7 @@ def test_rotting_grasp_object_damage_rolls_against_ac_doubles_and_adds_key_modif
 def test_rotting_grasp_is_a_special_attack_replacing_one_attack():
     # Bible 16_death.md: "Replace 1 melee attack" - a character with Extra Attack gets the
     # replace-remaining-attacks routing, losing the other attacks to this one strike.
-    bundle = build("tianxia.aspect.death", ["TAL_DEATH_ROTTING_GRASP"], cl=11,
+    bundle = build("tianxia.aspect.death", ["tianxia.talent.death.grave_chill_mark_for_the_grave_withering#rotting_grasp"], cl=11,
                    path=("tianxia.path.body_refining.feature.extra_attack",))
     assert "Rotting Grasp" in names(bundle)
     assert "Rotting Grasp (replace remaining attacks)" in names(bundle)

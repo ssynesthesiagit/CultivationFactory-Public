@@ -28,14 +28,14 @@ def test_anchor_defends_mover_after_table_commit_reload_replay(tmp_path, monkeyp
 
 def test_defensive_recipient_keeps_explicit_attacker_source():
     from combat import typed_reactions
-    from tests.test_forced_movement_reactions import _engine, _row, REACTOR, AN, LEE
+    from tests.test_forced_movement_reactions import _engine, _row, REACTOR, ALLY, FOE
     engine = _engine([])
-    typed_reactions._run_generic_effects(engine, engine.state.actors[REACTOR], engine.state.actors[AN], _row("ally_forced_moved"),
+    typed_reactions._run_generic_effects(engine, engine.state.actors[REACTOR], engine.state.actors[FOE], _row("ally_forced_moved"),
         [{"type": "temp_hp", "flat": 3, "applies_to": "target"},
          {"type": "temp_hp", "flat": 4, "applies_to": "attacker"},
-         {"type": "temp_hp", "flat": 5, "applies_to": "ally"}], recipient=engine.state.actors[LEE])
-    assert engine.state.actors[LEE].temporary_hp == 5
-    assert engine.state.actors[AN].temporary_hp == 4
+         {"type": "temp_hp", "flat": 5, "applies_to": "ally"}], recipient=engine.state.actors[ALLY])
+    assert engine.state.actors[ALLY].temporary_hp == 5
+    assert engine.state.actors[FOE].temporary_hp == 4
     assert engine.state.actors[REACTOR].temporary_hp == 0
 
 
@@ -53,11 +53,11 @@ def test_ai_anchor_owner_defends_itself_without_player_prompt(tmp_path, monkeypa
 
 
 def test_own_source_response_retains_its_offensive_target_contract():
-    from tests.test_forced_movement_reactions import _engine, _row, _push, REACTOR, AN
+    from tests.test_forced_movement_reactions import _engine, _row, _push, REACTOR, FOE
     # Own forced-moved responses can mark/retaliate against the pusher;
     # defensive ally rows (including self) opt into the new recipient contract.
     row = _row("forced_moved", effects=[{"type": "temp_hp", "flat": 3, "applies_to": "target"}])
     engine = _engine([row])
     _push(engine, REACTOR, 5)
-    assert engine.state.actors[AN].temporary_hp == 3
+    assert engine.state.actors[FOE].temporary_hp == 3
     assert engine.state.actors[REACTOR].temporary_hp == 0

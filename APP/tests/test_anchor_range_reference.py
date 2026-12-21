@@ -34,13 +34,13 @@ def test_newly_bounded_rows_measure_audited_creature(feature, reference):
     """
     from combat.factory_compiler import compile_character
     from combat.typed_reactions import _generic_in_range
-    from tests.test_forced_movement_reactions import _engine, REACTOR, LEE, AN
+    from tests.test_forced_movement_reactions import _engine, REACTOR, ALLY, FOE
 
     rows = [r for r in compile_character(sheet([feature], cl=17), actor_id=REACTOR)["typed_reactions"]
             if r["feature_id"] == feature and (r.get("range_reference") or r.get("range_ft") is not None)]
     assert rows
     engine = _engine([])
-    reactor, subject, source = (engine.state.actors[a] for a in (REACTOR, LEE, AN))
+    reactor, subject, source = (engine.state.actors[a] for a in (REACTOR, ALLY, FOE))
     reactor.position = Position(x=1, y=1)
     for row in rows:
         assert row.get("range_reference", reference) == reference

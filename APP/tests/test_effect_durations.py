@@ -13,6 +13,7 @@ from combat import typed_executor, typed_reactions
 from combat import effect_endings
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from combat.gate2_engine import Gate2Engine
+from tests.generic_reactions_support import foe_bundle
 from tests.h1_support import FOE as H1_FOE
 from combat.gate4_engine import Gate4ControllerEngine
 from tests.turn_support import end_turn as _end_turn
@@ -84,7 +85,7 @@ def test_shared_docket_duration_preserves_integer_deadlines(duration, deadline):
 
 
 def _fight(seed="DURATIONS", engine_class=Gate4ControllerEngine):
-    engine = engine_class(ROOT, match_seed=seed, typed_bundles=(compile_character(_sheet([*DARK]), actor_id=ME),),
+    engine = engine_class(ROOT, match_seed=seed, typed_bundles=(compile_character(_sheet([*DARK]), actor_id=ME), foe_bundle()),
                           roster_setup={"primary_actor_ids": [ME, H1_FOE], "team_by_actor": {ME: "team:a", H1_FOE: "team:b"},
                                         "starting_positions": {ME: {"x": 3, "y": 6}, H1_FOE: {"x": 10, "y": 6}}})
     _my_turn(engine)

@@ -489,7 +489,6 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
 # the same change. Compound printed values (Touch or 30 ft) are skipped in _bible_range_rows.
 _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "TAL_ALCHEMY_NUMBING_POWDER",
-    "TAL_GRAVITY_FLIGHT_SUPPRESSION",
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
     "TAL_SPACE_FOLD_STEP",
     "tianxia.talent.wax.hundred_seal_conflagration_wick_talent",
