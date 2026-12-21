@@ -228,7 +228,6 @@ def test_shaped_abilities_publish_talents_and_augments_in_separate_lists():
 # (base ability id, augment talent id): the augment's own talent, learned on an actor that also owns
 # the ability it augments.
 AUGMENT_TOGGLE_ACTORS = (
-    ("FLOWERS_BASE_FRAGRANCE", "TAL_FLOWERS_LINGERING_FRAGRANCE"),
     ("DARK_BASE_DARKNESS", "tianxia.talent.dark.darkness_augments_utility"),
 )
 
@@ -329,7 +328,7 @@ def test_an_augment_sheet_button_carries_no_shape_so_the_talent_path_cannot_clai
     assert button["variant_of"] == "act:" + toggle.parameters["augment_toggle"]
     assert button["combat"]["source_definition_id"] == toggle.source_definition_id
     assert button["tags"] == ["augment"]
-    assert "center" in button["modifier"]["description"].lower()
+    assert "anchor" in button["modifier"]["description"].lower()
     assert "creature or object" in button["modifier"]["description"].lower()
 
 

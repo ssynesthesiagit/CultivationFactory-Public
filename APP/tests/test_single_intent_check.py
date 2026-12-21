@@ -247,7 +247,7 @@ def test_candidate_for_click_matches_every_native_row_including_composed_cells(t
     talents = [
         'DARK_BASE_DARKNESS', 'TAL_DARK_NUMBING_DARKNESS', 'tianxia.talent.dark.pure_darkness_pitch_black',
         'TAL_DARK_THICK_DARKNESS', 'TAL_DARK_PERSISTENT_DARKNESS',
-        'FLOWERS_BASE_FRAGRANCE', 'TAL_FLOWERS_LINGERING_FRAGRANCE',
+        'FLOWERS_BASE_FRAGRANCE',
     ]
     comp_combat, comp_table, comp_mid = fight(tmp_path / 'composed', talents, cl=5, seed='SINGLEINTENT1-COMP')
     turn(comp_combat, comp_table, comp_mid)

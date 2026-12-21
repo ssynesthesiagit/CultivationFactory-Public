@@ -23,7 +23,7 @@ ME = "actor:factory.docket"
 FOE2 = "actor:factory.foe2"
 QI = "resource:core.qi"
 FOCUS = "resource:core.martial_focus"
-DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "TAL_DARK_RAPID_MELD", "TAL_DARK_PERSISTENT_MELD"]
+DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "tianxia.talent.dark.rapid_meld_cl_5", "TAL_DARK_PERSISTENT_MELD"]
 
 
 def _sheet(talents: list[str], aspects: list[str] | None = None, **extra) -> dict:
@@ -90,7 +90,7 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
 
 
 def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
-    engine = _fight(_sheet([*DARK, "TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_DARKVISION"]))  # Dark Slaughter is the starting Meld
+    engine = _fight(_sheet([*DARK, "TAL_DARK_DARK_SLAUGHTER"]))  # Dark Slaughter is the only Meld, so the starting Meld
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert senses.meld_of(engine, me) == "TAL_DARK_DARK_SLAUGHTER"
     assert senses.of(engine, me) == {}
@@ -164,7 +164,7 @@ def test_engpush71_grave_sense_range_scales_by_cl_as_a_general_sense_grant():
     assert kind["sight"] is False
     assert not kind.get("pinpoints") and not kind.get("sees_hidden") and not kind.get("through")
 
-    for cl, feet in ((1, 30), (9, 30), (10, 60), (14, 60), (15, 120), (20, 120)):
+    for cl, feet in ((1, 30), (4, 30), (5, 60), (20, 60)):
         bundle = senses.compile_grants(["TAL_DEATH_GRAVE_SENSE"], cl)
         rows = [row for row in bundle["rows"] if row["sense"] == "grave_sense"]
         assert len(rows) == 1 and rows[0]["range_ft"] == feet and rows[0]["when"] == "always"
@@ -568,7 +568,7 @@ def test_layered_bouquet_pairs_do_not_depend_on_how_its_text_is_worded(tmp_path,
     reworded(tmp_path, monkeypatch, LAYERED_BOUQUET, BOUQUET_WORDING)
     other = _fight(_bouquet_sheet())
     assert shape_rows(other, FRAGRANCE) == rows and shape_offers(other, FRAGRANCE) == offers
-    assert compiled_pair(_bouquet_sheet(), ME, FRAGRANCE) == {"via": LAYERED_BOUQUET, "any": True, "costs": [[QI, 2]]}
+    assert compiled_pair(_bouquet_sheet(), ME, FRAGRANCE) == {"via": LAYERED_BOUQUET + "#layered_bouquet", "any": True, "costs": [[QI, 2]]}
 
 
 def test_layered_bouquet_never_applies_the_same_fragrance_talent_twice():

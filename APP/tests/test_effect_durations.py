@@ -21,7 +21,7 @@ from tests.turn_support import end_turn as _end_turn
 ROOT = Path(__file__).resolve().parents[1]
 
 ME = "actor:factory.docket"
-DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "TAL_DARK_RAPID_MELD", "TAL_DARK_PERSISTENT_MELD"]
+DARK = ["DARK_BASE_DARKNESS", "TAL_DARK_MELD", "tianxia.talent.dark.rapid_meld_cl_5", "TAL_DARK_PERSISTENT_MELD"]
 
 
 def _sheet(talents):
