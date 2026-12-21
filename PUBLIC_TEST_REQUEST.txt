@@ -1,0 +1,4 @@
+APP/tests/test_action_variants.py
+APP/tests/test_bible_source.py
+APP/tests/test_sysv2_objects.py
+APP/tests/test_typed_executor.py
