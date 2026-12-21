@@ -2313,7 +2313,6 @@ def test_provider_exposes_method_allocation_rules_for_path_progression():
                 "granted_path_ids": ["path.qi"],
                 "minimum_commitments": ["At least 1 AP to each Path per Realm."],
                 "realm_boundaries": [5, 10, 15, 20],
-                "ap_route_summary": "Distribute attainment across every granted Path.",
             },
         },
     }
@@ -2327,7 +2326,6 @@ def test_provider_exposes_method_allocation_rules_for_path_progression():
         "granted_path_ids": ["path.qi"],
         "minimum_commitments": ["At least 1 AP to each Path per Realm."],
         "realm_boundaries": [5, 10, 15, 20],
-        "ap_route_summary": "Distribute attainment across every granted Path.",
     }
     assert any(
         "presented_method_allocation_by_id" in instruction

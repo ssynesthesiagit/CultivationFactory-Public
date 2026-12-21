@@ -1290,7 +1290,6 @@
             "applied_math",
             "breakthrough_shape",
             "foundation_compatibility",
-            "incompatibilities",
             "source_packet_ids",
             "allocation_id",
             "gained_at_cl",
@@ -1326,13 +1325,6 @@
                 "minLength": 1
               }
             },
-            "drawbacks": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
             "mechanical_hooks": {
               "type": "array",
               "items": {
@@ -1353,14 +1345,6 @@
               "minLength": 1
             },
             "foundation_compatibility": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "incompatibilities": {
               "type": "array",
               "minItems": 1,
               "items": {

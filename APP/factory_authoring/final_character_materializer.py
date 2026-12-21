@@ -294,6 +294,11 @@ _METHOD_SOURCE_MASTER_SHA256 = "26ada6ff28e997340a2d919bfde4ccf181be99329783be91
 _METHOD_SOURCE_MASTER_ANCHOR = "line:55"
 _METHOD_ID = "METHOD-001"
 _METHOD_NAME = "Outer Gate Root Method"
+# The two METHOD-001 lines of the pinned Bible Book 4 catalog (Resource Shape; Routing and AP Cost).
+_METHOD_BENEFIT_LINES = (
+    "Resource Shape: Neutral — no modifier",
+    "Routing: Exclusive (all method ap to granted path) · AP Cost: 1× single-Path advancement",
+)
 _ABILITY_POINT_BUY_COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 _AC_COMPILER_COMPONENTS = (
     "base_ac",
@@ -5317,7 +5322,6 @@ def _project_method_for_compiler_fixed(
     fixed_resources = fixed_method.get("per_path_resource_profiles")
     fixed_breakthroughs = fixed_method.get("per_path_breakthrough_profiles")
     fixed_grants = fixed_method.get("explicit_ap_grants")
-    risks = fixed_method.get("risks_limitations")
     secondary_tags = fixed_method.get("secondary_form_tags")
     if (
         not isinstance(fixed_source_text, Mapping)
@@ -5325,8 +5329,6 @@ def _project_method_for_compiler_fixed(
         or not isinstance(fixed_resources, list)
         or not isinstance(fixed_breakthroughs, list)
         or not isinstance(fixed_grants, list)
-        or not isinstance(risks, list)
-        or not risks
         or not isinstance(secondary_tags, list)
         or not secondary_tags
     ):
@@ -5421,11 +5423,7 @@ def _project_method_for_compiler_fixed(
         "resource_name": resource_rules["name"],
         "resource_formula": resource_rules["maximum_formula"],
         "gained_at_cl": method_packet["target_cl"],
-        "benefits": [
-            fixed_owner_readable.get("resource_summary"),
-            fixed_owner_readable.get("ap_route_summary"),
-        ],
-        "drawbacks": deepcopy(list(risks)),
+        "benefits": list(_METHOD_BENEFIT_LINES),
         "mechanical_hooks": deepcopy(list(secondary_tags)),
         "source_packet_ids": deepcopy(source_packet_ids),
         "applied_math": [
@@ -5436,7 +5434,6 @@ def _project_method_for_compiler_fixed(
         "resource_modifiers": [],
         "breakthrough_shape": fixed_source_text["breakthrough_shape"],
         "foundation_compatibility": [fixed_source_text["foundation_shape"]],
-        "incompatibilities": deepcopy(list(risks)),
     }
     if any(not isinstance(value, str) or not value.strip() for value in expected_generated["benefits"]):
         raise invalid("The fixed Method benefit authority is incomplete.")
@@ -5610,9 +5607,9 @@ def _project_method_for_compiler(
             # the copied ledger/profile; before projection it must be exact.
             compiler_keys = {
                 "method_id", "allocation_id", "name", "role", "resource_name", "resource_formula",
-                "gained_at_cl", "benefits", "drawbacks", "mechanical_hooks", "applied_math",
+                "gained_at_cl", "benefits", "mechanical_hooks", "applied_math",
                 "stacking_statement", "resource_modifiers", "breakthrough_shape", "foundation_compatibility",
-                "incompatibilities", "path_ids", "path_resource_profiles", "breakthrough_profiles", "ap_grants",
+                "path_ids", "path_resource_profiles", "breakthrough_profiles", "ap_grants",
                 "mechanics_version",
             }
             stripped = {key: value for key, value in row.items() if key not in compiler_keys}
@@ -5859,7 +5856,6 @@ def _project_method_for_compiler(
     fixed_resources = fixed_method.get("per_path_resource_profiles")
     fixed_breakthroughs = fixed_method.get("per_path_breakthrough_profiles")
     fixed_grants = fixed_method.get("explicit_ap_grants")
-    risks = fixed_method.get("risks_limitations")
     secondary_tags = fixed_method.get("secondary_form_tags")
     if (
         not isinstance(fixed_source_text, Mapping)
@@ -5867,8 +5863,6 @@ def _project_method_for_compiler(
         or not isinstance(fixed_resources, list)
         or not isinstance(fixed_breakthroughs, list)
         or not isinstance(fixed_grants, list)
-        or not isinstance(risks, list)
-        or not risks
         or not isinstance(secondary_tags, list)
         or not secondary_tags
     ):
@@ -5985,8 +5979,7 @@ def _project_method_for_compiler(
         "resource_name": primary_resource_rules["name"],
         "resource_formula": primary_resource_rules["maximum_formula"],
         "gained_at_cl": packet_by_id[source_packet_ids[0]]["target_cl"],
-        "benefits": [fixed_owner_readable.get("resource_summary"), fixed_owner_readable.get("ap_route_summary")],
-        "drawbacks": deepcopy(list(risks)),
+        "benefits": list(_METHOD_BENEFIT_LINES),
         "mechanical_hooks": deepcopy(list(secondary_tags)),
         "source_packet_ids": deepcopy(source_packet_ids),
         "applied_math": [
@@ -5997,7 +5990,6 @@ def _project_method_for_compiler(
         "resource_modifiers": compiler_resource_modifiers,
         "breakthrough_shape": fixed_source_text["breakthrough_shape"],
         "foundation_compatibility": [fixed_source_text["foundation_shape"]],
-        "incompatibilities": deepcopy(list(risks)),
         "path_ids": [binding["path_id"] for binding in path_bindings],
         "path_resource_profiles": deepcopy(selected_profiles),
         "breakthrough_profiles": deepcopy(selected_breakthroughs),

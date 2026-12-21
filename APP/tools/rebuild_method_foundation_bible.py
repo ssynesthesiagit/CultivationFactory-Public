@@ -190,10 +190,6 @@ def rebuild(app: Path) -> list[str]:
         kept.append(method)
     doc["methods"] = kept
     doc["status"] = "BIBLE_METHOD_AUTHORITY_READY"
-    doc["authority_notes"] = [
-        "All 102 Methods are typed records keyed to pinned Bible Book 4 sections; prose fields hold Bible text.",
-        "Primary Method remains the sole future AP-routing authority; compatibility never grants AP.",
-    ]
     _dump(authority / METHODS_FILE, doc)
 
     # --- Foundations (trait reference + runtime share the typed record) ---
