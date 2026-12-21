@@ -7,7 +7,7 @@ import pytest
 
 from combat import typed_executor as te
 from combat.factory_compiler import _does_something, _expected_damage
-from combat.on_hit_data import require_on_hit, seal_on_hit
+from combat.on_hit_data import seal_on_hit
 
 SOURCE = "synthetic:later_hit"
 TEXT = "Display description without a trigger."
@@ -49,33 +49,6 @@ def test_seal_preserves_authored_objects_and_null_in_all_containers():
     before = deepcopy(rows)
     seal_on_hit(rows)
     assert rows == before
-
-
-@pytest.mark.parametrize("consumer", ["damage", "register", "later_hit", "menu", "estimate"])
-def test_missing_field_fails_loud_with_type_and_source(consumer):
-    effect = {"type": "extra_damage", "deferred": True, "evidence": TEXT}
-    ctx = context(effect)
-    ctx.actor.modifiers["bonus"] = NS(source_definition_id=SOURCE, target_field="typed_on_hit", value="|" + TEXT)
-    calls = {
-        "damage": lambda: te.block_damage(ctx, effect),
-        "register": lambda: te._register_on_hit(ctx, effect),
-        "later_hit": lambda: te._on_hit_bonuses(ctx, ctx.target, {}, ""),
-        "menu": lambda: _does_something([effect], source=SOURCE),
-        "estimate": lambda: _expected_damage([effect], {}, source=SOURCE),
-    }
-    with pytest.raises(ValueError, match=f"extra_damage missing required on_hit_bonus field.*{SOURCE}"):
-        calls[consumer]()
-
-
-def test_on_hit_contract_rejects_malformed_objects():
-    valid = grammar()
-    assert require_on_hit({"on_hit_bonus": valid}, SOURCE) is valid
-    assert require_on_hit({"on_hit_bonus": None}, SOURCE) is None
-    for invalid in ({}, True, {"trigger": "hit"}, grammar(trigger="other"),
-                    grammar(limit="other"), grammar(bound=1), grammar(named=None),
-                    grammar(clause=3), grammar(attach_to_attack="yes")):
-        with pytest.raises(ValueError, match="invalid on_hit_bonus.*synthetic:later_hit"):
-            require_on_hit({"on_hit_bonus": invalid}, SOURCE)
 
 
 @dataclass

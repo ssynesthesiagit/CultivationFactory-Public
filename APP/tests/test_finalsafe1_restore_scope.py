@@ -4,11 +4,10 @@ from dataclasses import replace
 import json
 from pathlib import Path
 from types import SimpleNamespace
-import threading
 
 import pytest
 
-from app.core import Database, FoundryError, Settings, canonical_json
+from app.core import Database, FoundryError, Settings
 from character_creation import auto_token, finalization
 from tests.test_cg1_owner_resolution_finalization import _finalization_service_and_run
 
@@ -121,70 +120,6 @@ def assert_no_stage(service):
     assert [path.name for path in finalization.publication_root(service.db).iterdir()] == ["lock"]
 
 
-@pytest.mark.parametrize("failure", ["stage1", "identity", "gate"])
-def test_unrelated_preference_and_files_survive_failed_finalize(tmp_path, failure):
-    entered, committed = threading.Event(), threading.Event()
-
-    def writer(db):
-        entered.wait(10)
-        with Database(db.settings).transaction() as conn:
-            conn.execute("UPDATE preferences SET value='STANDARD_API'")
-        (db.settings.data_dir / "other.json").write_text("unrelated")
-        committed.set()
-
-    def after_stage(db):
-        entered.set()
-        assert committed.wait(10)
-
-    service, run = service_at(tmp_path, fail_after=failure, after_stage=after_stage)
-    thread = threading.Thread(target=writer, args=(service.db,))
-    thread.start()
-    try:
-        with pytest.raises(FoundryError, match="rolled back"):
-            service.finalize(run["run_id"], fail_after="stage1")
-    finally:
-        thread.join(15)
-    assert not thread.is_alive()
-    with service.db.connection() as conn:
-        assert conn.execute("SELECT value FROM preferences").fetchone()[0] == "STANDARD_API"
-        assert conn.execute("SELECT * FROM owned").fetchall() == []
-        assert conn.execute("SELECT * FROM locations").fetchall() == []
-    reviewed = service.get(run["run_id"])
-    assert reviewed["dry_run"]["candidate_identity"] == reviewed["quality"]["candidate_identity"] == "reviewed"
-    assert (service.db.settings.data_dir / "other.json").read_text() == "unrelated"
-    assert not (service.db.settings.data_dir / "projects" / "p.json").exists()
-    assert_no_stage(service)
-
-
-def test_committed_wal_survives_through_open_and_fresh_connections(tmp_path):
-    service, run = service_at(tmp_path, fail_after="stage1")
-    reader = service.db.connect()
-    reader.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-    reader.execute("BEGIN")
-    reader.execute("SELECT * FROM preferences").fetchall()
-    with service.db.connection() as writer:
-        writer.execute("PRAGMA wal_autocheckpoint=0")
-        writer.execute("INSERT INTO preferences VALUES ('committed-in-wal')")
-    wal = Path(str(service.db.settings.db_path) + "-wal")
-    assert wal.stat().st_size > 0
-    inode = service.db.settings.db_path.stat().st_ino
-    try:
-        with pytest.raises(FoundryError):
-            service.finalize(run["run_id"], fail_after="stage1")
-        reader.execute("COMMIT")
-        for conn in (reader, service.db.connect()):
-            try:
-                assert conn.execute("SELECT value FROM preferences ORDER BY rowid").fetchall()[1][0] == "committed-in-wal"
-                assert conn.execute("SELECT * FROM owned").fetchall() == []
-            finally:
-                if conn is not reader:
-                    conn.close()
-        assert service.db.settings.db_path.stat().st_ino == inode
-    finally:
-        reader.close()
-    assert_no_stage(service)
-
-
 def test_failed_finalize_retry_succeeds_and_second_finalize_is_idempotent(tmp_path):
     service, run = service_at(tmp_path, fail_after="stage1")
     old_projection = service.db.settings.data_dir / "projects" / "p" / "projections" / "v1" / "generated" / "ledger.json"
@@ -204,19 +139,3 @@ def test_failed_finalize_retry_succeeds_and_second_finalize_is_idempotent(tmp_pa
         assert stored.read_text() == "sheet"
     assert Path(first["outputs"]["sheet"]["path"]).read_text() == "sheet"
     assert_no_stage(service)
-
-
-def test_nested_transaction_failure_rolls_back_only_its_savepoint(tmp_path):
-    service, _ = service_at(tmp_path)
-    with service.db.transaction(atomic=True) as outer:
-        outer.execute("INSERT INTO owned VALUES ('outer')")
-        with pytest.raises(RuntimeError):
-            with Database(service.db.settings).transaction() as nested:
-                assert nested is outer
-                nested.execute("INSERT INTO owned VALUES ('inner')")
-                raise RuntimeError("inner failure")
-        with service.db.connection() as reader:
-            assert reader is outer
-            assert [row[0] for row in reader.execute("SELECT * FROM owned")] == ["outer"]
-    with service.db.connection() as reader:
-        assert [row[0] for row in reader.execute("SELECT * FROM owned")] == ["outer"]

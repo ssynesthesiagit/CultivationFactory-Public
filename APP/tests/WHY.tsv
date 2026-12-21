@@ -1,0 +1,469 @@
+file	guards	source
+APP/tests/content_pack_validator/test_archive_safety.py	unsafe pack archives rejected before any file is written	APP/tools/content_pack_validator/validator.py:validate_content_pack
+APP/tests/content_pack_validator/test_capability_contract.py	packs claiming combat must name complete typed execution	APP/tools/content_pack_validator/validator.py:validate_content_pack
+APP/tests/content_pack_validator/test_negative_fixtures.py	invalid packs block with named reason, input untouched	APP/tools/content_pack_validator/validator.py:validate_content_pack
+APP/tests/content_pack_validator/test_primitives_creatures.py	creatures need policy and execution refs; unknown primitives reported	APP/tools/content_pack_validator/validator.py:validate_content_pack
+APP/tests/content_pack_validator/test_schema_safety_scale.py	candidate schemas stay non-authoritative; runtime and macro content rejected	APP/tools/content_pack_validator/validator.py:validate_content_pack
+APP/tests/content_pack_validator/test_valid_inputs.py	valid packs pass with exact report set	APP/tools/content_pack_validator/validator.py:validate_content_pack
+APP/tests/test_a2_air.py	Downburst and Cyclone area saves; Cutting Wind concentration penalty	APP/authority/bible/02_aspects_of_the_dao/01_air.md:114
+APP/tests/test_a2_brute.py	Earthquake Stomp hits others; Thunderous Clap scales and deafens	APP/authority/bible/02_aspects_of_the_dao/12_brute.md:68
+APP/tests/test_a2_chains_fifth_pass.py	Chain Clone commands, Lash links and prison objects persist	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:119
+APP/tests/test_a2_foundations_moonspring.py	Refined Moonspring guard reaches sixty feet for visible allies	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:1724
+APP/tests/test_a2_glass_stock.py	Six stock AI fights unchanged from comparison base	APP/tests/wall_height_stock_capture.py:main
+APP/tests/test_a2_group_body_subpaths_2.py	Elephant growth and defenses end when unconscious	APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3346
+APP/tests/test_a2_insights_four.py	Ranged hits neither take nor consume melee-only penalty	APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2666
+APP/tests/test_a2_iron_fist.py	Palm push and Thousand-Hand recipients, step and costs	APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:105
+APP/tests/test_a2_life.py	Pulse Array excludes unsealed, hidden and full-HP patients	APP/authority/bible/02_aspects_of_the_dao/43_life.md:75
+APP/tests/test_a2_magma.py	Slag Grasp choice and Molten Ground begin-turn trigger	APP/authority/bible/02_aspects_of_the_dao/45_magma.md:53
+APP/tests/test_a2_qi_subpaths_2_service.py	Explosive Pill formulas damage each creature and reload	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083
+APP/tests/test_a2_qi_subpaths_3.py	Off-turn modifier lasts until reactor next turn start	APP/combat/effect_endings.py:token
+APP/tests/test_a2_qi_subpaths_four.py	Living Flame and Great Character scaling, saves and reminders	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641
+APP/tests/test_a2_r11_foundations.py	Dragon-Wind, Dream-Mirror and Heaven-Tyrant foundation reactions	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:791
+APP/tests/test_a2r14_water_residual_contracts.py	Failed saves suffer Drowning Pressure; Abyssal row branches	APP/authority/bible/02_aspects_of_the_dao/79_water.md:106
+APP/tests/test_a2r_bone_general.py	Bone General reserves a slot and steps servants only with the insight	APP/authority/bible/02_aspects_of_the_dao/16_death.md:109
+APP/tests/test_a2_scoundrel_service.py	Wrong Place capped by proficiency; AI excludes allies	APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102
+APP/tests/test_a2_silk_reeling.py	Draw the Line offers free step away from target	APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3471
+APP/tests/test_a2_space_third_pass.py	Space absence removes target, returns on save or concentration loss	APP/authority/bible/02_aspects_of_the_dao/67_space.md:93
+APP/tests/test_a2_void.py	Void-Sovereign grants free Empty Step once per turn	APP/authority/bible/02_aspects_of_the_dao/77_void.md:102
+APP/tests/test_a2_water.py	Water Lash keeps extra attacks; Tide Footwork respects Court boundary	APP/authority/bible/02_aspects_of_the_dao/79_water.md:75
+APP/tests/test_ability_score_concept_choices.py	Concept key-first score menus keep every legal manual choice	APP/character_creation/creative_controller/linear_menus.py:build_point_buy_assignment_menu
+APP/tests/test_ac_breakdown.py	Sheet AC breakdown terms sum to effective AC	APP/combat/armour.py:armor_class
+APP/tests/test_acquisition_repair_bounded.py	Creation repair refuses huge talent spaces instead of OOM	APP/character_creation/service.py:_provider_acquisition_contract_repair_target
+APP/tests/test_action_availability_and_condition_visibility.py	Disabled reasons current; hidden deadline rows stay out of history	APP/combat/history_feed.py:format_history_feed
+APP/tests/test_action_cost_alternatives.py	Printed or-costs paid in any held pool	APP/combat/factory_compiler.py:_cost_ways
+APP/tests/test_action_variants.py	Variant choices keep identity, costs and effects through commits	APP/combat/action_variants.py:with_variant
+APP/tests/test_active_gm_ability.py	Lasting GM ability shows marker on user until expiry	owner order 2026-09-29
+APP/tests/test_agent_seats.py	Model seat plays turn from fog view only	APP/agent_seats/runner.py:drive
+APP/tests/test_ai_mastermind_budget_and_bench.py	Mastermind rollout budget spent still returns best scores	APP/combat/ai_lookahead.py:verify
+APP/tests/test_ai_mastermind.py	Mastermind boss turn uses plays and belief rollout	APP/combat/ai_mastermind.py:MastermindPlan
+APP/tests/test_ai_restraint.py	AI summons walk in, strike, avoid hurting zones	APP/combat/ai_tactics.py:restraint
+APP/tests/test_aisteponce1_picker_root_bind.py	Picker root binds by source without whole-menu regeneration	APP/combat/gate2_engine.py:candidates_for_intent
+APP/tests/test_ai_tactics_effect_rows.py	Self follow-up never reweights protected search receipt	APP/combat/ai_tactics.py:with_self_followups
+APP/tests/test_ai_tactics_table_rows.py	Tricky table turn builds menu with Beheading Line	APP/combat/gate5_service.py:local_step
+APP/tests/test_ai_tiers_public.py	Power band defaults select Tricky; rival boss Mastermind	APP/combat/ai_tiers.py:tier_for_power_band
+APP/tests/test_ai_tiers_tricky.py	Tricky AI closes, strikes and guards by situation	APP/combat/ai_tactics.py:TurnPlan
+APP/tests/test_ammunition.py	Each strike spends one carried projectile; zero hides bow	APP/combat/equipment_properties.py:_stock
+APP/tests/test_anchor_range_reference.py	Reaction range measures printed subject or source creature	APP/combat/typed_reactions.py:_generic_in_range
+APP/tests/test_anchor_recipient.py	Anchor reduction protects mover, costs owner one Qi	APP/combat/typed_reactions.py:_run_generic_effects
+APP/tests/test_area_shapes.py	Area shapes target by printed geometry, not radius	APP/combat/typed_executor.py:_area_targets
+APP/tests/test_armor_class_consumers.py	AC calculation bonuses awarded once in sheet and fight	APP/combat/armour.py:armor_class
+APP/tests/test_attack_modifier_disabled_variants.py	Disabled riders stay hidden until turned back on	APP/combat/critical_attacks.py:enabled_variant
+APP/tests/test_attunement.py	Four attunement slots; unattuned treasure loses its bonus	APP/combat/factory_compiler.py:attunement
+APP/tests/test_audit_cases_20260926.py	printed counterexamples: marks, purify, reactions, costs in duels	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_audit_fixes.py	compiler reads reactions, option aiming, removals as printed	APP/factory_authoring/typed_structure.py:removals_as_removals
+APP/tests/test_audit_printed_text_fixes.py	printed qi costs, dice, ranges in typed data	APP/factory_authoring/typed_mechanics.py:dice_for_cl
+APP/tests/test_auto120_life.py	Life mend gates and seal reach at table	APP/combat/tabletop_service.py:act
+APP/tests/test_auto129_shadow.py	Shadow reaction saves bearer at zero HP	APP/combat/typed_reactions.py:compile_blocks
+APP/tests/test_auto137_yin_riders.py	dropped GM reminders, effects stay single and timed	APP/factory_authoring/typed_structure.py:drop_restated_parser_rows
+APP/tests/test_auto2_sand.py	sandstorm ally exemption and glass grains level scaling	APP/combat/tabletop_service.py:act
+APP/tests/test_auto32_second_pass.py	night resistance, darkness clock, night flight reload	APP/combat/flight.py:profile
+APP/tests/test_auto38_water.py	water whip, burst recipients, shield against area damage	APP/combat/tabletop_service.py:act
+APP/tests/test_auto3_foundations.py	foundations scaling resistance potency checked in engine	APP/combat/gate4_context.py:build_reaction_context
+APP/tests/test_auto45_metal.py	metal seals, meridian expiry, filings saves at table	APP/combat/typed_executor.py:condition_rules
+APP/tests/test_auto47_iron_fist.py	hundred-form combination only unlocks on real attacks	APP/combat/tabletop_service.py:act
+APP/tests/test_auto50_sand.py	sand coffin printed save outcome and expiry	APP/combat/tabletop_service.py:act
+APP/tests/test_auto62_destruction.py	Returning Calamity damage trigger, cost and choice	APP/combat/tabletop_service.py:act
+APP/tests/test_auto86_flowers.py	flowers pollen drowsy, fragrance costs, petal damage	APP/combat/tabletop_service.py:act
+APP/tests/test_auto_docket.py	senses, walls, cover, terrain and counter reactions	APP/combat/senses.py:assess
+APP/tests/test_auto_elements.py	element marks, air replacement, faultline caps in engine	APP/combat/typed_executor.py:bears_mark
+APP/tests/test_auto_H1_more.py	fortune flip, bell-shell reroll, counter-evolution scope	APP/combat/gate2_engine.py:execute_intent
+APP/tests/test_auto_H1_rerolls.py	painless martyr and laughing rerolls in real duels	APP/combat/gate2_engine.py:execute_intent
+APP/tests/test_auto_martial.py	axe bite mark and spear weapon delivery damage	APP/combat/typed_executor.py:bears_mark
+APP/tests/test_automation_truth_effects.py	registered effect kinds never count as proved execution	APP/tools/automation_truth_effects.py:analyze_effects
+APP/tests/test_auto_support.py	space reach, meridian choice, marks and companion save	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_auto_wenxue.py	saber forward cut dao damage and guard pressured	APP/combat/typed_executor.py:bears_mark
+APP/tests/test_barrage_hits.py	scorching ray second-ray burn and returning weapon misses	APP/combat/factory_compiler.py:unrolled_weapon_misses
+APP/tests/test_bible_entries.py	every mechanic source path resolves in repo	APP/tools/build_typed_mechanics_authority.py:main
+APP/tests/test_bible_source.py	typed rows carry pinned Bible lines and costs	APP/tools/build_typed_mechanics_authority.py:build
+APP/tests/test_builtin_arenas.py	shipped arenas validate, start fighters, replay AI fights	APP/combat/tabletop.py:normalize_map
+APP/tests/test_c12_kind_recipients.py	kind-gated heals exclude undead and constructs correctly	APP/combat/creature_types.py:kind_candidate_allowed
+APP/tests/test_c3d_p1_portable_live_combat.py	portable package imports and joins live combat	APP/portable_character/service.py:import_into_factory
+APP/tests/test_candidate_gm_context.py	creation capture binds sealed candidate cards for GM	APP/character_creation/service.py:candidate_gm_summary
+APP/tests/test_carry.py	dropping gear lightens load and gates weapon attacks	APP/combat/carry.py:speed_limit
+APP/tests/test_cat3_p1r_persistence.py	clean character save, reopen, export and import	APP/project_store/service.py:export_project
+APP/tests/test_cat3_p1r_r2_r1_prerequisite_scope.py	talent prerequisites lock creation picks until met	APP/canonical_catalog/service.py:creator_projection_for_initial_creation
+APP/tests/test_cg1_character_creation_modes.py	three creation modes submit, reload and finalize cleanly	APP/character_creation/service.py:finalize
+APP/tests/test_cg1_owner_resolution_finalization.py	owner decisions applied before creation finalize, never after	APP/character_creation/service.py:_apply_owner_resolutions
+APP/tests/test_character_sheet_builder.py	point-buy budgets and catalog-backed sheet options at creation	APP/character_builder/service.py:create_project
+APP/tests/test_character_sheet_complete_character.py	completed character sheet surfaces preserve typed records accurately	APP/character_sheet/service.py:sheet
+APP/tests/test_check_modes.py	ability check advantage and disadvantage reach the roll	APP/combat/typed_executor.py:check_mode
+APP/tests/test_choice_eligibility_rows.py	both menus serve every printed option, saber gate enforced	APP/combat/gate2_engine.py:legal_candidates
+APP/tests/test_choice_without_buttons.py	choice-less prompts never advertise unanswerable selections	APP/combat/decision_text.py:_build_time_selection
+APP/tests/test_ci_artifact_packaging.py	CI run evidence is packed and oversized evidence fails	ci/finalize_artifacts.py:main
+APP/tests/test_ci_catalog_verification.py	CI refuses a stale or mismatched generated catalog	ci/run_tier.py:verify_catalog
+APP/tests/test_ci_contract.py	CI sorts product, harness and machine failures correctly	ci/run_tier.py
+APP/tests/test_ci_public_shard_pack.py	every requested test file runs in exactly one public shard	ci/public_test_shard.py:pack
+APP/tests/test_ci_source_verification.py	CI source check catches missing, extra or changed source files	ci/verify_source.py:verify
+APP/tests/test_combat_battle_history.py	recorded history scrubbable read-only with rolled values	APP/combat/history_feed.py:format_history_feed
+APP/tests/test_combat_gate2b_kernel.py	core rolls, grid movement and candidate binding in engine	APP/combat/gate2_engine.py:execute_intent
+APP/tests/test_combat_gate3_persistence.py	saved fights replay, recover crashes, reload committed state	APP/combat/gate3_reducer.py:apply_events_in_place
+APP/tests/test_combat_gate4_controller.py	manual, script and AI controllers act from candidates	APP/combat/gate4_context.py:build_decision_context
+APP/tests/test_combat_gate5_1_correction.py	AI candidates stay enemy-only and deterministic in fights	APP/combat/gate5_service.py:ai_frame
+APP/tests/test_compact_provider_prompt.py	creation prompt offers only legal frozen choices compactly	APP/character_creation/manual_ai_choice.py:build_compact_choice_model
+APP/tests/test_compilation_authority_cache.py	cached character compile matches uncached compile exactly	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_compiler_selection_authority.py	sealed selection authority stays pinned and compiler-backed	APP/character_creation/compiler_selection_authority.py:build_compiler_selection_authority
+APP/tests/test_concentration_modifiers.py	concentration modifiers end when concentration ends	APP/combat/gate2_engine.py:_end_concentration
+APP/tests/test_concsave1_attached_concentration.py	one concentration save per attacking hit combined damage	APP/combat/attached_concentration.py:attached_concentration_save
+APP/tests/test_constructed_forged_techniques.py	seeded forged technique construction stays legal and deterministic	APP/character_creation/constructed_arts/forged_technique.py:construct_forged_technique
+APP/tests/test_constructed_immortal_art_integration.py	stage two immortal art compiles into sheet and fight	APP/character_creation/constructed_arts/immortal_art.py:construct_immortal_art
+APP/tests/test_cost_alternatives.py	printed or-cost paid one way only in fights	APP/factory_authoring/typed_structure.py:modifier_cost_alternatives
+APP/tests/test_creation_training_r4.py	creation training slots capped and prerequisites enforced	APP/character_creation/creative_controller/linear_menus.py:build_creation_training_menu
+APP/tests/test_damage_roll_replacements.py	damage replacement keeps original roll and flat bonuses	APP/combat/damage_roll_replacements.py:apply
+APP/tests/test_damage_type_choice_rows.py	printed damage type choice made by damage chooser	APP/combat/typed_executor.py:choose_damage_type
+APP/tests/test_dcc_linear_s3.py	point buy and ability menus respect budgets and caps	APP/character_creation/creative_controller/linear_menus.py:build_point_buy_preset_menu
+APP/tests/test_dcc_linear_s4.py	creation walk assembles persists and resumes correctly	APP/character_creation/creative_controller/linear_walk.py:walk_next_step
+APP/tests/test_dcc_linear_walk.py	deterministic creation walk prompts stable bounded menus	APP/character_creation/creative_controller/linear_walk.py:walk_next_step
+APP/tests/test_dcc_stage_b_route.py	creation run route status stable across list and recovery	APP/character_creation/service.py:controller_route_status
+APP/tests/test_deafened.py	deafened creature skipped by abilities needing hearing	owner order 2026-09-26
+APP/tests/test_defensive_discipline_cold_reload.py	recorded discipline pick rescues save after reload	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_delegated_title_authority.py	owner title lock survives AI delegated creation	APP/character_creation/service.py:accept_descriptive_fields
+APP/tests/test_door_interaction.py	door open close actions work at table and reload	APP/combat/object_interaction.py:interact
+APP/tests/test_earned_path_feature_occurrences.py	earned path features land at owning path levels	APP/projector/v3_bridge.py:_build_earned_feature_occurrences
+APP/tests/test_effect_durations.py	effect durations end at printed turn boundaries	APP/combat/typed_executor.py:effect_expiry
+APP/tests/test_embedding_rank.py	AI menu ranking falls back safely without embedding service	APP/combat/embedding_rank.py:rank_options
+APP/tests/test_empty_subpath_materialization.py	level one builds materialize cleanly without subpath yet	APP/character_creation/delegated_choice_authority.py:catalog_stage2_selections
+APP/tests/test_enghit_data.py	authored later-hit data drives registration, compilation and hits	APP/combat/typed_executor.py:_register_on_hit
+APP/tests/test_engine_law.py	core engine names no ability ids outside frozen debt	owner order 2026-12-07
+APP/tests/test_equal_initial_path_attainment.py	equal initial path attainment counts native levels correctly	APP/character_creation/path_attainment.py:equal_initial_path_attainment
+APP/tests/test_equipment_armor_class.py	armour dexterity caps shield and strength speed in compile	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_expiry_fixes_data.py	reviewed expiry rows match printed words in authority	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_factory_live_match.py	factory character fights saved match and resumes	APP/combat/gate5_service.py:create_match
+APP/tests/test_fd16_empty_cards.py	no player card renders with empty body	APP/tools/empty_card_inventory.py:inventory
+APP/tests/test_feed_summary.py	default combat log one glanceable entry per action	APP/combat/feed_brief.py:brief
+APP/tests/test_fighter_picker.py	new fight picker lists characters searchably with tokens	owner order 2026-10-04
+APP/tests/test_fight_size.py	ten per side fights place and persist correctly	APP/combat/gate5_service.py:create_match
+APP/tests/test_fight_start_once.py	fight opening turn starts once each fighter built once	APP/combat/gate5_service.py:create_match
+APP/tests/test_fight_stream.py	saved actions publish to subscribers once in order	APP/combat/fight_stream.py:subscribe
+APP/tests/test_fight_summary.py	end fight summary counts journal after reload honestly	APP/combat/fight_summary.py:build_summary
+APP/tests/test_fight_worker_lifecycle.py	fights keep being served when worker busy, loses reply or hangs	APP/app/fight_worker.py:serve
+APP/tests/test_final_character_workflow.py	final character preview approval materialization and GM export work	APP/factory_authoring/final_character_workflow.py:preview_current_triplet
+APP/tests/test_final_compiler_v2.py	Bible character rules: immortal realm, CP minimum, level 1 bonus	APP/authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md:46
+APP/tests/test_final_immortal_art_translation.py	controller immortal arts translate to executable compiler rows	APP/factory_authoring/constructed_immortal_arts.py:translate_constructed_immortal_arts
+APP/tests/test_finalsafe1_restore_scope.py	failed finalize retry succeeds; second finalize is idempotent	APP/character_creation/service.py:finalize
+APP/tests/test_flanking.py	flanking grants advantage only with eligible melee reach allies	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:126
+APP/tests/test_flightsight.py	flight descent and sight lines use real height	APP/combat/flight.py:reachable
+APP/tests/test_floorwall_map_regions.py	authored room floors survive map save and reload	APP/tools/map_floor_regions.py:confine_floor_to_rooms
+APP/tests/test_fog_altitude.py	Elevated sight and roofs shape fog correctly	APP/combat/terrain_occlusion.py:sight_geometry
+APP/tests/test_fog_sight_blocks.py	Darkness blocks enemy fog; free choices listed rightly	APP/combat/senses.py:perceives_cell
+APP/tests/test_follow_zones_regressions.py	Owner auras follow caster through moves and dismounts	APP/combat/zones.py:on_moved
+APP/tests/test_forced_movement_reactions.py	Reactions shorten pushes and answer gained conditions	APP/combat/typed_executor.py:_push
+APP/tests/test_forged_expiry.py	Forged augments expire; resistance ignore stays temporary	APP/combat/forged.py:mechanic_for
+APP/tests/test_forge_secondary_fit.py	Forge secondary effects fit base form only	APP/combat/forged.py:secondary_fit
+APP/tests/test_forge_source_contract.py	Forged designs save, reload and compile by identity	APP/combat/table_advance.py:forge_request
+APP/tests/test_foundation_initial_mechanics.py	Foundations start empty with explicit printed stage	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_state
+APP/tests/test_foundation_passive_mechanics.py	Foundation passives use printed formulas and conditions	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
+APP/tests/test_foundation_stages.py	Foundation stages grant cumulative printed features	APP/non_aspect_authority/foundation_features.py:features_for_stage
+APP/tests/test_friendly_fire_area_table.py	Area recipients follow printed friendly-fire scopes	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:52
+APP/tests/test_general_rider_flight_skills.py	Rider flight and expertise become live typed behaviour	APP/combat/flight.py:grant_flight
+APP/tests/test_gravity_canvas.py	Gravity areas trigger at turn start; speed becomes ten	APP/combat/typed_executor.py:block_speed
+APP/tests/test_greater_invisibility_targets.py	Greater Invisibility targets willing ally and caster	APP/combat/gate2_engine.py:legal_candidates
+APP/tests/test_grow1_abilities.py	Ability changes recompute every derived score	APP/combat/table_advance.py:recompute_from_abilities
+APP/tests/test_grow1_respec_review.py	Respec preserves earned score increases through reloads	APP/combat/tabletop_service.py:add_ability
+APP/tests/test_grow2_campaign.py	Campaign insights and arts persist without touching sealed package	APP/combat/tabletop_service.py:add_insight
+APP/tests/test_grow3_levelup.py	Level ups persist, project and undo exactly	APP/combat/tabletop_service.py:level_up
+APP/tests/test_grow4a_multipath.py	Second Path added at current level with source	APP/combat/table_levelup.py:prepare
+APP/tests/test_grow5b_cinder_touch.py	Cinder Touch adds PB fire damage once per turn	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1505
+APP/tests/test_grow5b_method.py	Method switch previews, commits and undoes cleanly	APP/combat/tabletop_service.py:change_method
+APP/tests/test_grow5_foundation.py	Foundation acquired at level five through table	APP/combat/table_levelup.py:prepare
+APP/tests/test_guard.py	Defensive passives grant AC, reduction and save advantage	APP/combat/typed_reactions.py:defend
+APP/tests/test_h212_fix1.py	Forged Downburst keeps save damage; Moon-Sea expires	APP/combat/forged.py:mechanic_for
+APP/tests/test_h212_mantle_fix1.py	Mantle first Conductive hit deals extra lightning	APP/combat/typed_executor.py:named_hit_method
+APP/tests/test_h76_per_target_uses.py	Per-creature limits refuse same creature, offer others	APP/combat/factory_compiler.py:per_target_limit
+APP/tests/test_hidden_targeting.py	Hidden creatures stay targetable at remembered square only	APP/combat/gate4_context.py:build_decision_context
+APP/tests/test_hollowed.py	Hollowed blocks temp HP, CP regain and Invisible	APP/combat/typed_executor.py:run_effects
+APP/tests/test_hovercard_interactive.py	Hover card scrolls, stays put and dismisses	owner order 2026-10-03
+APP/tests/test_hungry_darkness_save_stamp.py	Hungry Darkness saves and damage stamp once correctly	APP/combat/zones.py:_run
+APP/tests/test_hunt10_spend.py	Player chooses Stamina Guard payment amount offered	APP/combat/typed_reactions.py:on_damage
+APP/tests/test_hunt12_critical.py	Inscription dice double only on weapon critical hits	APP/combat/typed_executor.py:_roll
+APP/tests/test_hunt12_scaling.py	CL scaling keeps dice bonuses intact	APP/combat/typed_executor.py:_effect_dice
+APP/tests/test_hunt12_sword.py	Sword Saint activation and reach choice work	APP/combat/typed_executor.py:run_effects
+APP/tests/test_hunt18_teamwork.py	Defensive Teamwork grants one-attack AC bonus correctly	APP/combat/attack_provenance.py:grant
+APP/tests/test_hunt19_types.py	Printed creature types gate target offers	APP/combat/creature_types.py:compile_target_types
+APP/tests/test_hunt29_payment.py	Gravity talents pay full printed price first	APP/combat/factory_compiler.py:_modifier_payments
+APP/tests/test_hunt29_targets.py	Mark-gated actions offered only for own marks	APP/combat/typed_executor.py:bears_mark
+APP/tests/test_hunt31_mantle_preservation.py	Digestive Mantle benefit and Merit Grace persist	APP/combat/typed_executor.py:bears_mark
+APP/tests/test_hunt32_edge.py	Spatial Edge dice follow printed level table	APP/combat/typed_executor.py:_effect_dice
+APP/tests/test_hunt36_nullifying_weapons.py	Nullifying Strike augments melee hits only	APP/combat/factory_compiler.py:_core_modifier_pass
+APP/tests/test_hunt46_blinding_flash.py	Blinding Flash recipients chosen before saves apply	APP/combat/recipient_choices.py:choose_area_recipients
+APP/tests/test_hunt5_player_choices.py	AI-owned off-turn choices stay automatic not prompted	APP/combat/tabletop_service.py:auto_step
+APP/tests/test_hunt74_support.py	Self casts and ally heals never prompt reflection	APP/combat/typed_reactions.py:on_technique_start
+APP/tests/test_immortal_arts.py	Immortal Arts compile at own economy and cost	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_inert_actions.py	Inert abilities stay off AI menu only	APP/combat/gate4_context.py:build_decision_context
+APP/tests/test_insights_are_chosen.py	Insights offered and chosen at every printed level	APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:23
+APP/tests/test_invisible_on_table.py	Invisible or hidden fighters stay off enemy view	APP/combat/senses.py:perceives
+APP/tests/test_iron_fist.py	Iron Fist die, Openings, Step Through Darkness work	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_journey_rolls.py	Journey after-roll decisions hide DCs per seat	APP/combat/gate5_service.py:journey_act
+APP/tests/test_l18_standard_conditions_table.py	Stunned speed and poisoned grapple escapes after reload	APP/combat/condition_text.py:all_conditions
+APP/tests/test_l21_spark_instrument_table.py	Uncharged Flash applies no spark; charged needle not double-ridden	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_labelleak_player_evidence.py	Reviewer notes never leak into player labels	APP/combat/loadout.py:effect_text
+APP/tests/test_lighting_ambient_event.py	Mid-fight light change is one recorded event	APP/combat/match_ambient.py:normalize_ambient
+APP/tests/test_lighting_model.py	Light levels and radii match the lighting spec	APP/combat/lighting.py:field
+APP/tests/test_local_provider_correction.py	Explicit owner correction of failed local AI creation response	APP/character_creation/service.py:_explicit_provider_correction_context
+APP/tests/test_lock10_areas.py	Round and square areas measure in three dimensions	APP/combat/spatial_areas.py:zone_contains
+APP/tests/test_lock10_flight_movement.py	Flight pays movement, provokes leaving reach upward	APP/combat/flight.py:allowance
+APP/tests/test_lock10_jump.py	High jumps pay Strength movement and land safely	APP/combat/flight.py:step_cost
+APP/tests/test_lock10_space.py	Altitude volumes, distance and cover in three dimensions	APP/combat/space.py:volume
+APP/tests/test_lock13_ai_costs.py	AI scoring sees factory Qi costs and reserves	APP/combat/gate4_context.py:build_decision_context
+APP/tests/test_lock21_pingpong.py	AI table movement does not repeat segment endpoints	APP/combat/gate4_context.py:build_decision_context
+APP/tests/test_log1_attribution.py	On-hit riders keep named sources after reload	APP/combat/history_feed.py:format_history_feed
+APP/tests/test_loslines2.py	Server and client sight rays agree cell for cell	APP/combat/terrain_occlusion.py:sight_geometry
+APP/tests/test_loslines3f8.py	Client fog matches engine inside occupied screen cells	APP/combat/terrain_occlusion.py:sight_geometry
+APP/tests/test_mainred_grip_restore.py	Stowed weapon returns to hand when picked up	APP/combat/typed_executor.py:_restore_recovered_grip
+APP/tests/test_map_height_consumers.py	Wall, tree and terrain heights block sight and effects	APP/combat/effect_cover.py:query
+APP/tests/test_map_materials.py	Painted map materials block, slow and obscure correctly	APP/combat/tabletop.py:normalize_map
+APP/tests/test_marks.py	Marks place, refresh, spend and gate talents	APP/combat/typed_executor.py:bears_mark
+APP/tests/test_match_lock_wait.py	Busy match lock is waited for, not refused	APP/combat/gate5_service.py:_load_waiting_for_lock
+APP/tests/test_menu_rank.py	Menu ranks by tactical tier before embedding fit	APP/combat/menu_rank.py:rank_menu
+APP/tests/test_menuspeed6_queries.py	Cached and fresh menu options match without recompute	APP/combat/read_queries.py:candidate_pass
+APP/tests/test_menu_variant_reachable.py	Every legal option stays reachable in menus	APP/agent_seats/menu_pages.py:slot_candidate_keys
+APP/tests/test_method_foundation_descriptor.py	Foundation rows match printed gate and CP cost	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_method_mechanics_authority.py	Every Method uses one causal resource calculation	APP/non_aspect_authority/method_mechanics.py:compile_method_mechanics
+APP/tests/test_mgr_mercury_body.py	Native source admission reaches journey, combat and replay	APP/combat/gate5_service.py:acquire_source_feature
+APP/tests/test_mgr_t14_garden_sum.py	Garden activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_mgr_t14_heartfire_mandala_sum.py	Mandala activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_mgr_t14_heavenly_forced_outcome.py	Forced save outcome applies only to its recorded roll	APP/combat/save_adjustments.py:declared_outcome
+APP/tests/test_mgr_t14_ling_crane_crossing_sum.py	Crane Crossing activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_mgr_t14_ling_sword_court_sum.py	Sword Court activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_mgr_t14_lunar_palace_sum.py	Moon Palace activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_mgr_t14_signed_incoming_damage.py	Damage-taken bonus adds to hit, not dropped	APP/combat/typed_reactions.py:defend
+APP/tests/test_mgr_t14_sound_base.py	Dampen Sound zones quiet hearing checks and thunder	APP/combat/typed_executor.py:_sound_dampening_mode
+APP/tests/test_mgr_t14_sword_in_hand.py	Sword in Hand replaces attack with wielded sword strike	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_mgr_t15_close_moon_mirror_soul_vessel.py	Moon-Mirror soul vessel HP and alignment provenance	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
+APP/tests/test_mgr_t15_ferry_effective_level.py	Suppressed subpath features need effective level reached	APP/combat/subpath_acquisition.py:acquired_features
+APP/tests/test_mgr_t15_next_attack_spend.py	Next-attack Advantage grant spent by next roll only	APP/combat/gate2_engine.py:_resolve_attack_spec
+APP/tests/test_mgr_t15_subject_physical_routes.py	Forced movement counts physical squares, not terrain cost	APP/combat/granted_movement.py:routes
+APP/tests/test_mgr_t15_vanishing_boundaries.py	Ninpo Adept subpath access gate and automatic-seat Vanishing choice	APP/non_aspect_authority/service.py:select_subpath
+APP/tests/test_mgr_t16_athletics2_f2.py	Explicit movement consent keeps answer through display provenance	APP/combat/typed_reactions.py:ask_key
+APP/tests/test_mmx108_teleport_map_pick.py	Teleport destination picked by clicking main map squares	APP/combat/choice_presentation.py:map_pick
+APP/tests/test_mmx115_grapple_escape_dc.py	Grapple escape DC is printed number and shown	APP/combat/status_text.py:escape_sentence
+APP/tests/test_mmx116_resources.py	Pulse generated by an event cannot be spent on it	APP/combat/typed_executor.py:_moment_scope
+APP/tests/test_mmx38_replacement_help_and_scoring.py	Paid replacement buttons print real cost; AI scoring honest	APP/combat/action_text.py:replacement_choice_help
+APP/tests/test_mmx70_ruin_damage_type.py	Damage rows naming a type commit that damage type	APP/combat/typed_executor.py:_damage_roll
+APP/tests/test_mmx79_committable_offer.py	Every offered button commits exactly once	APP/combat/tabletop_service.py:act
+APP/tests/test_mmx80_button_costs_and_prompt_creatures.py	Buttons state charged cost; prompts name affected creature	APP/combat/decision_text.py:cost_as_charged
+APP/tests/test_mmx89_defeated_summoner_summons.py	Summons follow printed lifetimes when summoner falls	APP/combat/summons.py:dismiss_orphans
+APP/tests/test_mmx95_sheet_turn_refusal.py	Sheet refusals name real reason, legal actions commit	APP/combat/tabletop_service.py:act
+APP/tests/test_mod_formula_regression.py	Only key-ability modifier phrases type as key modifier	APP/factory_authoring/typed_mechanics.py:_formula
+APP/tests/test_mounts.py	Mounted rider and mount movement, saves and options	APP/combat/mounts.py:mount_of
+APP/tests/test_movereject1_maps.py	Seeded arena menus match preview routes	APP/combat/tabletop_service.py:state
+APP/tests/test_movereject1_table.py	Movement quotes survive table commits and cold reloads	APP/combat/tabletop_service.py:act
+APP/tests/test_mud_lotus_refined_recovery.py	Ally boons grant ally; Heartfire Surge choice kind sticks	APP/combat/typed_executor.py:block_save
+APP/tests/test_named_pool_structured_link.py	Structured resource references compile named pools	APP/combat/factory_compiler.py:_named_pools
+APP/tests/test_named_resources.py	Named Aspect, path and foundation pools placed and paid	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_no_foundation_cl1_lock.py	Foundation lock below acquisition CL refused before freeze	APP/app/foundation_cl_gate.py:refuse_early_foundation_locks
+APP/tests/test_notes1_character_notes.py	Character notes add, edit, delete and persist per character	APP/combat/tabletop_service.py:add_note
+APP/tests/test_ns1r_non_aspect_authority.py	Method routes, Path advancement and Method switching follow the rules	APP/non_aspect_authority/service.py:method_acquisition_satisfied
+APP/tests/test_ns1rr1_authority_enforcement.py	Method acquisition dispositions and authority enforcement hold	APP/non_aspect_authority/service.py:method_acquisition_satisfied
+APP/tests/test_ocf3_player_text.py	Player text tells truth: hover, prompts, terrain	APP/combat/hover_text.py:has_structural_blocks
+APP/tests/test_ocf6_own_vision.py	Own vision is default fog; allies view optional	APP/combat/tabletop_service.py:state
+APP/tests/test_ocf7_nullifying_toggle.py	Nullifying Strike toggle resolves printed text on hits	APP/combat/gate4_engine.py:legal_candidates
+APP/tests/test_opportunity_gaps.py	Opportunity attacks fire; granted movement frees only its feet	APP/combat/granted_movement.py:granted_pool
+APP/tests/test_option_composition.py	Local option drafts preview read-only then commit once	APP/combat/option_composition.py:prepare
+APP/tests/test_origin_tool_combined_line.py	Origin tool pick from combined Background line projects	APP/projector/v3_bridge.py:_validated_starting_proficiency_lock
+APP/tests/test_owner_items.py	Owner-made items given to characters and fight	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_owner_named_gear.py	Owner-named starting gear parsed into requirements and kits	APP/factory_authoring/starting_kits.py:owner_named_gear
+APP/tests/test_owner_point_buy_locks.py	Builder honors owner point-buy lock arrays exactly	APP/character_creation/creative_controller/linear_menus.py:_point_buy_spec
+APP/tests/test_owner_text_edits.py	typed numbers reach hover text, attack resolution and fights	APP/combat/typed_numbers.py
+APP/tests/test_p15_save_condition_duration.py	Save-branch condition durations expire on printed clocks	APP/combat/typed_executor.py:duration_expiry
+APP/tests/test_p20261010_04_height_ai.py	AI flight height choices match after reload	APP/combat/flight_decision.py:project_at
+APP/tests/test_p4_void_needle.py	Void and Null options survive commit, history and reload	APP/combat/tabletop_service.py:commit_composition
+APP/tests/test_parser_negation.py	Negated clauses emit no positive effect	APP/factory_authoring/typed_mechanics.py:_negated
+APP/tests/test_passage_no_exit.py	Occupied starts do not strand AI movement or probes	APP/combat/creature_passage.py:grants
+APP/tests/test_path_access.py	Paths may learn only Aspects their path allows	APP/factory_authoring/path_access.py:can_learn
+APP/tests/test_path_body_costs_dice_bible.py	Body Refining features carry Bible costs and dice	APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2041
+APP/tests/test_path_feature_statistics.py	Path statistics and Spirit tradition costs match Bible	APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7
+APP/tests/test_placed_areas.py	Placed lines and cones aim at chosen point and range	APP/combat/placement_menu.py:cells
+APP/tests/test_placement_support.py	Table click places zone on engine-chosen square	APP/combat/tabletop_service.py:act
+APP/tests/test_playstall3_ai_turn_end.py	Mastermind AI turn ends past unseen ally, no stall	APP/agent_seats/runner.py:drive
+APP/tests/test_playtest1014.py	Attack paths and cone sources correct after reload	APP/combat/typed_executor.py:in_area
+APP/tests/test_pln1_p1_path_method_authority.py	Builder and Stage1 share Path-Method compatibility envelope	APP/path_method_authority.py:compatibility_envelope
+APP/tests/test_portable_audit_inventory.py	Portable character package members hashed before acceptance	APP/portable_character/service.py:_audit_uncached
+APP/tests/test_powering_path.py	Generic CP paid from chosen or own Path pool	owner order 2026-09-25
+APP/tests/test_pr66run1_reaction_dice.py	Accepted reaction rolls full dice terms, reloads smaller	APP/combat/typed_reactions.py:_generic_amount
+APP/tests/test_prefight.py	Pre-fight buffs paid and cast at match creation	APP/combat/gate5_service.py:_with_prefight
+APP/tests/test_prereq_rider_admission.py	CL prerequisites enforced in data, not left riders	APP/tools/build_typed_mechanics_authority.py:promote_enforced_cl_prerequisites
+APP/tests/test_pressure.py	Golden Sea Pulse generates under hostile pressure, expires	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:85
+APP/tests/test_printed_headers_and_augment_labels.py	Fight text shows readable costs, clears augments plainly	APP/combat/display_text.py:printed_headers
+APP/tests/test_proficiency_bonus_bible.py	Proficiency Bonus matches printed Bible table CL0-40	APP/authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md:35
+APP/tests/test_project_deletion_queue.py	Queued project deletion hides, deletes at startup, restores	APP/project_store/deletion_queue.py:process_at_startup
+APP/tests/test_projector_artifact_relocation.py	Projection artifacts rebase to current data root	APP/projector/service.py:_resolved_artifact_path
+APP/tests/test_projector_non_aspect_access_binding.py	Method access in a character project validates against its own Method	APP/projector/v3_bridge.py:_validate_non_aspect_method_access_event
+APP/tests/test_projector_subpath_milestone.py	Generic projections require subpath only at milestone CL	APP/projector/v3_bridge.py:_validated_subpath_events
+APP/tests/test_project_permanent_deletion.py	Permanent deletion removes exactly one project, restore works	APP/project_store/permanent_deletion.py:delete
+APP/tests/test_prompt_moment_wording.py	Ask-me prompts read as plain English sentences	APP/combat/decision_text.py:_moment_sentence
+APP/tests/test_provider_idempotency_race.py	Concurrent winner rechecked against exact request bytes	APP/ai_provider/service.py:complete_json
+APP/tests/test_provider_transport.py	AI seat replies bounded, errors propagate without retry	APP/agent_seats/providers.py:complete
+APP/tests/test_public_ci_shard_guard.py	Hung public test fails alone, shard still reports	owner order 2026-10-17
+APP/tests/test_public_scratch_fixtures.py	Public GM sheet fixtures hold no real owner data	owner order 2026-10-17
+APP/tests/test_pulls_and_ranges.py	Pulls push nowhere, ranges match printed feet	APP/factory_authoring/typed_structure.py:derive_forced_movement_directions
+APP/tests/test_qb_generated_gear_preferences.py	Seeded concept gear stays hint, never owner-required	APP/character_creation/service.py:_complete_request
+APP/tests/test_qiang_reach.py	Qiang reach and hand rules work at table	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_qi_armor_persistence.py	Qi Armor bonus survives table commit and reload	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_r11m_concentration.py	Concentration capacity by actor kind, sealed per fight	APP/combat/concentration.py:selection_limit
+APP/tests/test_r1i_service_arc.py	Gather Charge offered only to willing recipients	APP/combat/tabletop_service.py:act
+APP/tests/test_r1i_service_body_charge.py	Black-Claw rider and Storm-Heart paralysis rules at table	APP/combat/tabletop_service.py:act
+APP/tests/test_r4m_check_seam.py	Creature and hazard check modes combine before cancelling	APP/combat/typed_executor.py:check_mode
+APP/tests/test_r4_nail_choices.py	Nail save choices asked, commit only selected effect	APP/combat/tabletop_service.py:act
+APP/tests/test_r6_6_5_aspect_talent_authority.py	character creation offers only real Bible talents, each once	APP/character_builder/service.py:_canonicalize_aspect_talent_options
+APP/tests/test_r6_6_7_1_character_builder_owner_feedback.py	Stage1 prompt bytes preserved, blueprint commit survives restart	APP/stage1/service.py:generate_prompt
+APP/tests/test_r6_6_7_character_builder_intake_catalog.py	Unsaved temporary characters cleaned safely; unfinished builds and drafts survive	APP/app/api.py:cleanup_abandoned_temporary_characters
+APP/tests/test_r6_6_7_combat_presentation_architecture.py	Live fight projection exact; visuals never change mechanics	APP/combat/gate5_service.py:presentation
+APP/tests/test_r6_6_8_footprint_mechanics_e2.py	Large creatures occupy, move, see and take area correctly	APP/combat/gate2_engine.py:_footprint
+APP/tests/test_r6_6_9_m3_typed_area_choice_composition.py	Area abilities offer exact cells; no client radius math	APP/combat/choice_authority.py:validate_option_selection
+APP/tests/test_r66_native_windows_corrections.py	Fight directories Windows-safe, encoded and loadable	APP/combat/gate3_storage.py:encode_match_directory_name
+APP/tests/test_r9m_technique_overlap.py	Technique target can also answer activation; limits still apply	APP/combat/typed_reactions.py:on_technique_start
+APP/tests/test_reaction_ask_binding.py	Ask-me answer applies only to reaction moment asked about	APP/combat/gate4_context.py:build_reaction_context
+APP/tests/test_reaction_ask.py	Ask-me player asked at reaction moment, human and AI turns	owner order 2026-09-26
+APP/tests/test_reaction_effects.py	Reactions reduce damage, fix saves, penalize attacks, grant resources	APP/combat/typed_reactions.py:on_damage
+APP/tests/test_reaction_effects_r6.py	Reactions negate attacks, move, counter techniques, hold at 1 HP	APP/combat/typed_reactions.py:on_attack_hit
+APP/tests/test_reaction_hooks.py	Ally, drop-to-zero, technique, condition and critical reactions fire correctly	APP/combat/typed_reactions.py:on_event
+APP/tests/test_reaction_limits.py	Reactions obey printed limits: save, damage type, resource, condition	APP/combat/reaction_triggers.py:classify_trigger
+APP/tests/test_reaction_moments.py	Roll, turn-start, range, grapple and ally-drop reaction moments fire	APP/combat/typed_reactions.py:on_turn_start
+APP/tests/test_reaction_options.py	Choose-one reaction runs exactly one printed option	APP/tools/typed_mechanics_helpers.py:split_reaction_menu
+APP/tests/test_reaction_presentation.py	Reaction menu hints never hide or mislabel legal reactions	APP/combat/reaction_presentation.py:annotate_reactions
+APP/tests/test_reaction_state_requirements.py	Prone or falling state gate opens reactions correctly	APP/combat/technique_interception.py:generic_row_below_printed_gate
+APP/tests/test_reaction_trigger.py	Reaction trigger context scoped to exact roll and creature	APP/combat/reaction_trigger.py:trigger_scope
+APP/tests/test_reaction_weapon_strike.py	Bare reaction attacks use reactor's own weapon damage	APP/combat/typed_reactions.py:_generic_context
+APP/tests/test_rec1_p1a_delegated_choice_authority.py	AI delegated choices stay inside owner locks and envelope	APP/character_creation/delegated_choice_authority.py:build_delegated_choice_envelope
+APP/tests/test_rec1_p1ar2_target_cl_authority.py	Final target level frozen; mismatched AI response rejected	APP/character_creation/delegated_choice_authority.py:validate_delegated_target_cl
+APP/tests/test_rec1_p1cr2_workflow_recovery.py	Failed creation runs recoverable; owner answers and history preserved	APP/character_creation/service.py:recoverable
+APP/tests/test_rec1_p1cr3_combat_evidence.py	Finalized character combat evidence hashes agree across layers	APP/character_creation/production_release.py:CharacterProductionReleaseAdapter
+APP/tests/test_rec1_p1cr3_ux1_production_surface.py	Creation screens show bounded owner state; API contract holds	APP/app/api.py:_character_creation_api_view
+APP/tests/test_rec1_p1cr4_path_subpath_provenance.py	Chosen paths and subpaths rebuild exactly from saved snapshot	APP/projector/service.py:build
+APP/tests/test_rec1_p1cr4_recovery_retention.py	Discard and restart keep attempt history; replace uses prior attempt	APP/character_creation/service.py:replace_response
+APP/tests/test_rec1_p1cr5_owner_authority.py	Owner-locked paths survive finalization, import and stage2 projection	APP/stage2/service.py:_trusted_character_creation_scope
+APP/tests/test_record_classification_cache.py	Event classification cannot seed wrong mechanical authority resolver	APP/project_store/service.py:_record_types
+APP/tests/test_record_impact_parity.py	Record-query boundary preserves bundles, choices, events through reload	APP/authority_records.py:recording
+APP/tests/test_reference_not_imported.py	Retired add-ons in reference never load into APP again	owner order 2026-12-07
+APP/tests/test_region_wall_rendering_node.py	Walls, fog and board visuals render correctly on table	APP/static/tabletop/fog_polygon.js:visibilityPolygons
+APP/tests/test_replay_baseline_archive.py	Baseline trees extract without writing into .git	owner order 2026-12-11
+APP/tests/test_replay_base.py	Stock guards compare against branch fork point on main	owner order 2026-12-11
+APP/tests/test_restore_data_never_loses_live_data.py	Interrupted character publication never loses live database or files	APP/character_creation/finalization.py:finish
+APP/tests/test_retired_maps.py	Retired maps unpickable for new fights; sealed fights still load	APP/combat/tabletop.py:TabletopMapStore
+APP/tests/test_reviewed_command4_overlay.py	Reviewed Command 4 overlay validates before production character release	APP/character_creation/production_release.py:compile
+APP/tests/test_review_sw-chains.py	Printed Chains corrections resolve in isolated fights	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:96
+APP/tests/test_review_sw-death.py	Death, Destruction and Disease abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/16_death.md:93
+APP/tests/test_review_sw-dreams.py	Dreams, Drunken Style and Dual Wielding abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:102
+APP/tests/test_review_sw-lightning.py	Lightning, Magma and Metal abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:77
+APP/tests/test_review_sw-water.py	Water, Wax and Weapons abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/79_water.md:84
+APP/tests/test_rider_names.py	Hard Draw Cut rider is worded for any character	APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:50
+APP/tests/test_rider_utility_ai_choices.py	Published rider hints change real AI choices in saved fights	APP/combat/factory_compiler.py:_with_rider_utility
+APP/tests/test_rider_value.py	AI rider scoring follows supported semantics and stays bounded	APP/combat/rider_value.py:estimate_rider_utility
+APP/tests/test_roll_target_contract.py	Roll selectors validate at build, load and run boundaries	APP/combat/roll_mode_semantics.py:require_roll_target
+APP/tests/test_roof_movement.py	Climbing and roof movement routes, costs and grips work	APP/combat/roof_movement.py:routes
+APP/tests/test_rw003_blackglass_traversal.py	Hostile crossing Blackglass panels takes proficiency bonus slashing once	APP/authority/bible/02_aspects_of_the_dao/45_magma.md:72
+APP/tests/test_rw191_generated_riders.py	Foundation and retyped riders match Bible in real fights	APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2584
+APP/tests/test_same_technique_concentration.py	Same concentration technique can be held more than once	owner order 2026-09-29
+APP/tests/test_save_against.py	Advantage on saves against named effects applies only there	APP/combat/save_adjustments.py:save_against
+APP/tests/test_save_marks.py	Failed save marks land on the saver, not the user	APP/factory_authoring/typed_structure.py:add_marks_from_text
+APP/tests/test_save_reload_equivalence.py	Fight reloaded midway is the same game byte for byte	APP/combat/gate5_service.py:_load_session
+APP/tests/test_scope_seal.py	Harmful area scope is sealed from final typed rows	APP/combat/area_recipients.py:seal_mechanic_areas
+APP/tests/test_seat_choices.py	Model seat turn and reaction prompts keep every legal option reachable	APP/agent_seats/choices.py:turn_options
+APP/tests/test_seat_compact.py	Small model seat prompts stay bounded without dropping offered choices	APP/agent_seats/compact.py:select_menu
+APP/tests/test_self_ally_targets.py	Self and ally abilities target correctly and temporary hit points sum	APP/combat/factory_compiler.py:_target_kind
+APP/tests/test_sensed_token_service.py	Sense explanations on table survive commit and reload	APP/combat/senses.py:perceives
+APP/tests/test_sheet_qa.py	Owner sheet shows grants and rules plainly, no internal ids	APP/combat/tabletop.py:sheet_library
+APP/tests/test_sheet_worn_armour_matches_fight.py	Sheet armour class and speed match the fight numbers	APP/combat/armour.py:sheet_facts
+APP/tests/test_shield_possession_and_armor.py	Dropped, broken or taken shields stop granting armour class	APP/combat/armour.py:shield_bonus_held
+APP/tests/test_silenced.py	Silenced fighters lose voiced abilities and concentration suffers	APP/combat/speech.py:silenced
+APP/tests/test_single_intent_check.py	Single table click validates against the full legal menu	APP/combat/gate5_service.py:_candidate_for_click
+APP/tests/test_sky_sovereign_flight.py	Sky-Sovereign grants fly speed eighty with hover, not walking speed	APP/authority/bible/02_aspects_of_the_dao/01_air.md:189
+APP/tests/test_sol117_modifier_choices.py	Free ask on hit riders do not gate composed attacks	APP/combat/tabletop_service.py:preview_composition
+APP/tests/test_sol132r1_table_regressions.py	Concealment resolves before paid fate choices at the table	APP/combat/targeting.py:concealment_percent
+APP/tests/test_sol140r4_martial_areas.py	Martial harmful areas default hostile only, owner flip hits everyone	APP/combat/area_recipients.py:scoped_area
+APP/tests/test_sol154_occluders.py	Terrain crossing sight lines match editor and table geometry	APP/combat/gate2_grid.py:line_of_sight
+APP/tests/test_sol175_search.py	AI searches unseen ground without using hidden enemy positions	APP/combat/ai_search.py:search_move
+APP/tests/test_sol180_area_knowledge.py	Area previews do not leak unseen occupancy, legal blasts still hit	APP/combat/area_knowledge.py:origin_allowed
+APP/tests/test_sol186_insights_in_builds.py	Insights are plannable and taken in automatic builds correctly	APP/character_creation/creative_controller/linear_menus.py:build_insight_occurrence_menu
+APP/tests/test_sol190_build_quality.py	Seeded automatic builds allocate scores purposefully by key ability	APP/character_creation/creative_controller/linear_menus.py:build_point_buy_preset_menu
+APP/tests/test_sol196_map_art.py	Tree, decor and biome looks never change map rules	APP/combat/tabletop.py:normalize_map
+APP/tests/test_sol196_wall_looks.py	Wall looks change drawing only, never fight rules	owner order 2026-10-08
+APP/tests/test_sol200_insight_choice.py	Automatic builds take useful insights when they beat score increases	APP/character_creation/insight_build_policy.py:insight_use
+APP/tests/test_sol201_shared_squares.py	Objects can share a square, each keeping its own rules	owner order 2026-10-08
+APP/tests/test_sol212_new_maps.py	New shipped maps validate and run journaled fights to completion	APP/combat/gate5_service.py:create_factory_match
+APP/tests/test_sol56_reactions.py	Reaction chains spend one reaction and ask in order	APP/combat/typed_reactions.py:reaction_penalty
+APP/tests/test_sol69_objects.py	Map editor object defaults match table object rules	APP/combat/object_rules.py:editor_defaults
+APP/tests/test_sol84_support_service.py	Ally healing commits cleanly, hostile responses ask the player	APP/combat/tabletop_service.py:auto_step
+APP/tests/test_sol88_nested_damage.py	Periodic damage applies dying, death and concentration consequences	APP/combat/gate2_engine.py:periodic_damage
+APP/tests/test_solauto_metal1.py	Metal typed clauses grant saves and checks as printed	APP/combat/typed_executor.py:check_mode
+APP/tests/test_solfmmx97r3_bonus_packets.py	modifier bonus damage charged once, not promoted	APP/combat/factory_compiler.py:_attach
+APP/tests/test_solfmmx97r4_counted_bonus.py	counted bonus spends on first hit only	APP/combat/typed_executor.py:block_attack
+APP/tests/test_solsys_save_proficiency_migration.py	save proficiency read for Grounding saving throws	APP/combat/save_proficiencies.py:is_proficient
+APP/tests/test_son198_object_catalog_engine.py	map object catalog flags work in real fights	APP/combat/gate5_service.py:create_factory_match
+APP/tests/test_source_expression_policies.py	reviewed expression policies bind current rules text	APP/combat/source_expressions.py:validate_policy
+APP/tests/test_speedseam1_one_session.py	one warm session serves each table action	APP/combat/tabletop_service.py:act
+APP/tests/test_spirit_dew_reduction.py	paid Ash Ward reduction generates Spirit-Source Dew correctly	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_stage1_insight_window.py	insight choices vary and every fitting choice reachable	APP/stage1/insight_window.py:insight_windows
+APP/tests/test_stage2_immortal_art_count_ceiling.py	immortal art count ceiling by cultivation tier	APP/stage2/service.py:_completion_blockers
+APP/tests/test_starting_kit_citation_identity.py	citation-only data edits preserve starting kit identity	APP/character_creation/constructed_arts/records.py:construct_starting_kit
+APP/tests/test_starting_kits.py	printed background and path kits resolve correctly	APP/factory_authoring/starting_kits.py:resolve_starting_kit
+APP/tests/test_starting_kit_stage2_route.py	starting kit survives Stage 2 final projection	APP/factory_authoring/final_character_materializer.py:_project_background_equipment_for_compiler
+APP/tests/test_starting_loadout.py	starting weapons usable and carried correctly at table	APP/combat/carry.py:occupancy
+APP/tests/test_starting_proficiency_choice_contract.py	starting proficiency choices sealed and materialized server-side	APP/character_creation/service.py:_materialize_starting_proficiency_choices
+APP/tests/test_starting_proficiency_projection.py	proficiency lock projects to ledger and sheet	APP/projector/v3_bridge.py:_project_starting_proficiency_skills
+APP/tests/test_start_over_builder_default_locks.py	Start Over keeps characters with owner input	APP/project_store/service.py:discard_temporary_project
+APP/tests/test_stateload1_core.py	checkpoint state reads match full loads, cache bounded	APP/combat/tabletop_service.py:state
+APP/tests/test_stateload1.py	state reads skip choices; events answer during menu builds	APP/combat/tabletop_service.py:state
+APP/tests/test_statespeed_f1.py	fog perception cached per viewer, refreshed on version change	APP/combat/tabletop_service.py:_fog_perception
+APP/tests/test_static_asset_revalidation.py	browser gets current stamped assets, never stale cache	APP/app/static_build.py:response_for
+APP/tests/test_subpath_bible_excerpts.py	subpath display text matches pinned Bible sections	APP/non_aspect_authority/subpath_excerpts.py:subpath_excerpt
+APP/tests/test_subpath_levelup_excerpts.py	subpath feature text survives level-up and sheet reopen	APP/combat/tabletop_service.py:level_up
+APP/tests/test_subpath_materializer_identity.py	final character uses current subpath index identity	APP/factory_authoring/final_character_materializer.py:_ns1r_authority_digest
+APP/tests/test_summon_lifetime_saves_and_geometry.py	summon lifetime, saves and size survive table reload	APP/combat/tabletop_service.py:act
+APP/tests/test_summons.py	summoned creatures fight beside and obey summoner	APP/combat/summons.py:summon
+APP/tests/test_summon_token_images.py	every summon kind has its own token picture	APP/combat/tabletop_service.py:summon_token_path
+APP/tests/test_sys2f8_blood_pump_typed.py	Blood Pump once-per-scene compiles from typed data	APP/combat/factory_compiler.py:_generic_reaction
+APP/tests/test_sysv2_objects.py	map objects take damage by material and size rules	APP/combat/object_rules.py:work_out
+APP/tests/test_t17_wrap_the_head_cost.py	Wrap the Head reaction charges printed Edge Momentum	APP/combat/typed_reactions.py:on_attack_missed
+APP/tests/test_table_advance.py	learning and forged techniques work at the table	APP/combat/table_advance.py:talent_status
+APP/tests/test_table_speed_automatic.py	warm table commits match cold loads, crashes recover	APP/combat/tabletop_service.py:auto_step
+APP/tests/test_tabletop_activity.py	viewer presence distinguishes polling from player commands	APP/combat/tabletop_service.py:activity
+APP/tests/test_tabletop_busy_table.py	busy second window gets plain try-again, not error	APP/combat/tabletop_service.py:auto_step
+APP/tests/test_tabletop_event_sync.py	manual, automatic and model commits share event cursor	APP/combat/tabletop_service.py:events
+APP/tests/test_tabletop_fight_opening_log.py	fight opening log shows initiative and round one	APP/combat/journal_feed.py:retained_history
+APP/tests/test_tabletop_hunt6_protection.py	Bone Ward prompt names ally and pending damage	APP/combat/tabletop_service.py:_reaction_prompt
+APP/tests/test_tabletop_hunt6.py	lingering soul and spear infusion survive table reload	APP/combat/life_state.py:soul_of
+APP/tests/test_tabletop_hunt6_seal.py	Yellow-Spring triggered soul saves and reloads correctly	APP/combat/life_state.py:soul_of
+APP/tests/test_tabletop_incremental_events.py	event polls read only new journal records	APP/combat/journal_feed.py:journal_since
+APP/tests/test_tabletop_menu_rank.py	quick-bar ranking keeps every candidate safe moves first	APP/combat/tabletop_service.py:_rank_menu
+APP/tests/test_tabletop_pending_action_resume.py	saved auto-step binding survives reload partial binding commits nothing	APP/combat/tabletop_service.py:auto_step
+APP/tests/test_tabletop_robustness.py	page coordination works state reads reuse warm session	APP/combat/tabletop_service.py:_load_state_session
+APP/tests/test_tabletop_speed.py	table answers reuse cached candidates once per state	APP/combat/tabletop_service.py:state
+APP/tests/test_tabletop_zone_choices.py	unchosen Darkness shape follows controller mode explicit choice survives	APP/combat/tabletop_service.py:_shapes
+APP/tests/test_team_presets.py	saved team setups save list delete replace	APP/combat/tabletop.py:save
+APP/tests/test_technique_alignment_zero_cost.py	a free technique keeps its chosen Path	APP/combat/technique_alignment.py:powering_resource
+APP/tests/test_teleport.py	empty-step teleport aims open squares moves user	APP/combat/typed_executor.py:_teleport
+APP/tests/test_tool_proficiency_registry.py	origin tool picks become typed tool proficiencies	APP/character_creation/starting_proficiency_authority.py:tool_proficiency_registry
+APP/tests/test_training_source_projection.py	training source access projects recorded arts deterministically	APP/projector/v3_bridge.py:_training_source_projection_rows
+APP/tests/test_treasure_grades_bible.py	treasure refinement bonuses match printed grade table	APP/authority/bible/06_treasury_and_armory/02_custom_forging_and_materials.md:5
+APP/tests/test_treasure_weapons.py	treasure weapons scale with wealth within capacity	APP/factory_authoring/treasure_weapons.py:weapon_grade
+APP/tests/test_triggering_attack_ac_reactions.py	attack-only AC option not offered at initiative	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_trigger_normalization.py	approved trigger overlay overrides fallback classifier	APP/combat/reaction_triggers.py:classify_mechanic
+APP/tests/test_typed_amount_contract.py	named amounts agree execution reactions and estimates	APP/combat/typed_amounts.py:formula_value
+APP/tests/test_typed_executor.py	typed abilities run from data in real fights	APP/combat/typed_executor.py:run_effects
+APP/tests/test_typed_mechanics.py	duplicate headings scoped to mapped book source	APP/tools/build_typed_mechanics_authority.py
+APP/tests/test_typed_riders_beastmastery.py	Distant Tamer sets Beast Tamer range 120 feet	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_typed_structure.py	modifying talents change abilities once saves gate effects	APP/factory_authoring/typed_structure.py:structure
+APP/tests/test_ueot_until_end_of_current_turn.py	current-turn riders expire at end of turn used	APP/combat/typed_executor.py:run_effects
+APP/tests/test_ui_themes.py	app styles define theme tokens readable text contrast	owner order 2026-10-04
+APP/tests/test_unarmed_strike_options.py	grapple shove replace attacks saves prone push	APP/combat/factory_compiler.py:_unarmed_options
+APP/tests/test_unmaking.py	Black Trace Ruin Channel strain backlash reaction denial	APP/combat/unmaking.py:after_strain_gained
+APP/tests/test_variant_pick.py	augment version click replaces set aims casts own cost	APP/combat/tabletop_service.py:select_ability_version
+APP/tests/test_viewer_identity.py	per-tab viewer identity survives reload two player views	APP/combat/tabletop_service.py:commit_move_path
+APP/tests/test_w1_owner_workflow.py	owner character import preview is non-mutating exact	APP/portable_character/service.py:preview_for_factory
+APP/tests/test_w5_current_provider_free_acceptance.py	manual chat delegated response builds loadable sheet provider-free	APP/character_creation/service.py:finalize
+APP/tests/test_w5_p1r_primary_character_creation.py	builder Aspect surface complete preferences never become grants	APP/character_builder/service.py:options
+APP/tests/test_w5_p1r_r1_production_endpoints.py	real endpoints complete character creation finalize flow	APP/app/api.py:character_creation_finalize
+APP/tests/test_w5_production_receipt_identity.py	production release identity stable across isolated copies	APP/character_creation/production_release.py:_stable
+APP/tests/test_wall_heights.py	finite wall heights roofs persist editor table reload	APP/combat/map_heights.py:wall_height_ft
+APP/tests/test_walls.py	walls block movement sight cost movement by type	APP/combat/zones.py:wall_cells
+APP/tests/test_warmplain1_press_hits.py	older derived put does not evict newer state	APP/combat/gate5_service.py:_derived_put
+APP/tests/test_wax_tempered_body.py	Wax advantage once per scene grapple restrain prone saves	APP/combat/typed_reactions.py:_rows
+APP/tests/test_weapon_actions.py	shared weapon-action query classifies base attacks only	APP/combat/factory_compiler.py:weapon_attacks
+APP/tests/test_weapon_dice.py	printed weapon dice roll named weapon group die	APP/combat/factory_compiler.py:compile_character
+APP/tests/test_win1_normal_first_cycle_catalog_lock.py	normal wizard first-cycle catalog plan commits idempotently	APP/character_builder/service.py:commit_normal_first_cycle_catalog_choices
+APP/tests/test_win1_p1r2.py	method planning matrix insight authority exact bindings	APP/character_builder/insight_authority.py:resolve_insight_occurrences
+APP/tests/test_windows_portable_packaging.py	windows portable app starts saves state outside runtime	APP/app/runtime.py:helper_python_executable
+APP/tests/test_workspace_output_identity.py	repaired workspace documents successor preserves old version	APP/factory_authoring/service.py:build
+APP/tests/test_zonehover.py	forged area hover describes placed form size duration	APP/combat/zone_hover.py:forged_area_hover
+APP/tests/test_zones.py	zones leave terrain trigger entry start turn	APP/combat/zones.py:block_cells

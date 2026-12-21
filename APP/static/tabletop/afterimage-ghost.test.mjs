@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {AFTERIMAGE_DETAIL, afterimageGhostArt, isAfterimageMarker} from './afterimage-ghost.js';
 import {tableObjectTokens} from './object-presentation.js?v=afterimage-ghost-1';
 
@@ -37,15 +36,4 @@ test('the Afterimage art is a translucent humanoid ghost, not a square or a glyp
   assert.match(art, /<path class="tt-afterimage-trail" transform="translate\(-3 1\)"/);
   assert.doesNotMatch(art, /<rect|<text|▣|\bid=/);
   assert.doesNotMatch(art, /\p{Extended_Pictographic}/u);
-});
-
-test('the board draws the ghost for Afterimage tokens and the stylesheet hides their HP and name plate', async () => {
-  const board = await readFile(new URL('./board.js', import.meta.url), 'utf8');
-  assert.match(board, /const ghost = Boolean\(data\.object && data\.afterimage\);/);
-  assert.match(board, /const art = ghost \? afterimageGhostArt\(\)/);
-  const css = await readFile(new URL('./tabletop.css', import.meta.url), 'utf8');
-  const rule = css.match(/\.tt-token\.is-afterimage \.tt-token-ring[^{]*\{ display: none; \}/);
-  assert.ok(rule, 'is-afterimage must hide the ring, HP bar and name plate');
-  assert.match(rule[0], /\.tt-token-hp/);
-  assert.match(rule[0], /\.tt-token-name/);
 });

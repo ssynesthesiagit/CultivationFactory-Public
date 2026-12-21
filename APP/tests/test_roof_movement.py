@@ -9,12 +9,12 @@ from pathlib import Path
 import pytest
 
 from combat import falling, flight, roof_movement
-from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import ActionIntent, ConditionInstance, Position
 from combat.granted_movement import native_path_cost
 from combat.movement_routes import explicit_candidate
 from combat.tabletop import normalize_map, to_battlefield
 from tests.generic_reactions_support import FOE, foe_bundle
+from tests.factory_character_support import factory_engine
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def engine_at_wall(*, wall_x=4, climb_speed=0, climb_check='none', height_ft=10,
     if water_cells:
         map_document['terrain'] = [{'type': 'WATER', 'cells': [list(cell) for cell in water_cells]}]
     document = normalize_map(map_document)
-    engine = Gate2Engine(ROOT, match_seed='roof-movement-regressions', battlefield=to_battlefield(document))
+    engine = factory_engine('roof-movement-regressions', battlefield=to_battlefield(document))
     actor = engine.state.actors[engine.state.current_actor_id]
     for index, other in enumerate(engine.state.actors.values()):
         other.position = Position(x=index, y=11)
@@ -460,8 +460,7 @@ def test_owned_sure_grip_compiles_one_climb_capability_row_and_advantage_after_r
     # passive row (no athletics block row) when owned, none when not, with the
     # climb Advantage in the profile either way matching ownership, all on the
     # cold-reloaded stored fight (cold also verifies state/events/rolls, verify
-    # and replay). The feature-block metadata row itself is covered by
-    # test_a2_athletics_feature_block_inputs.py.
+    # and replay).
     from tests.walkable_roofs_support import OWNER, cold, roof_fight
     combat, _table, mid = roof_fight(tmp_path, owner_talents=(SURE_GRIP,) if owned else ())
     _, _, session = cold(combat, tmp_path, mid)

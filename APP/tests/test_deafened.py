@@ -10,6 +10,7 @@ from pathlib import Path
 
 from combat import typed_executor, typed_reactions
 from combat.gate2_engine import Gate2Engine
+from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, EconomyKind, Position
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ DEAF = "condition:typed.deafened"
 
 
 def _engine(typed: dict, target_kind: str = "HOSTILE_ENTITY") -> tuple[Gate2Engine, str]:
-    engine = Gate2Engine(ROOT, match_seed="DEAFENED")
+    engine = factory_engine("DEAFENED")
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.voice", display_name="Voice", owner_id=actor.entity_id,
                               economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind=target_kind,

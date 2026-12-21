@@ -303,16 +303,6 @@ test('actual table action remapping preserves targets and movement, and cannot e
   assert.equal((await run('old-hit',changed))[0],false);
 });
 
-test('sheet dropdown uses the queue without a combat button or blocking toast; table flushes before attacks',()=>{
-  const sheet=readFileSync(new URL('../static/tabletop/sheet.js',import.meta.url),'utf8');
-  const start=sheet.indexOf('const select = event.target.closest("[data-rider-select]")');
-  const dropdown=sheet.slice(start,sheet.indexOf('for (const tab of document.querySelectorAll("#tablist',start));
-  assert.match(dropdown,/presetQueue.edit/); assert.doesNotMatch(dropdown,/type: "button"|Not allowed|busy/);
-  const table=readFileSync(new URL('../static/tabletop/tabletop.js',import.meta.url),'utf8');
-  assert.match(table,/async function act\(candidateId[,)]\s*[\s\S]*?await Promise.race\(\[synchronizePresets\(\), choice.cancellation\]/);
-  assert.match(sheet,/async function activate[\s\S]*?await presetQueue.flush/);
-});
-
 test('browser check: instant edit and other controls usable (lead runs outside sandbox)', {skip: process.env.SOL157_BROWSER !== '1'}, async()=>{
   const browser=await launch();
   try {

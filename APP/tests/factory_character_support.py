@@ -13,6 +13,9 @@ from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from tests.generic_reactions_support import FOE, foe_bundle
 
+FOE2 = "actor:factory.foe2"
+FOE3 = "actor:factory.foe3"
+
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR = "actor:factory.test"
 SHEET = {
@@ -53,3 +56,19 @@ def _duel(bundle, seed, *, gap=1):
     me.position, foe.position = me.position.model_copy(update={"x": 3, "y": 6}), foe.position.model_copy(update={"x": 3 + gap, "y": 6})
     engine.state.current_actor_id = ACTOR
     return engine, me, foe
+
+
+def factory_engine(seed, *, foes=(FOE, FOE2, FOE3), foe_hp=200, **engine_options):
+    """Gate2 engine seating the compiled SHEET character (ACTOR) against ``foes``: the sibling of ``_duel`` for
+    tests that take the engine's own placement and initiative. Each foe is the generic foe bundle with its
+    hit points raised to ``foe_hp`` so one probe's damage does not end the fight. ACTOR is the current actor."""
+    bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe) for foe in foes))
+    engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=bundles,
+                         roster_setup={"primary_actor_ids": [ACTOR, *foes],
+                                       "team_by_actor": {ACTOR: "team:a", **{foe: "team:b" for foe in foes}}},
+                         **engine_options)
+    for foe in foes:
+        engine.state.actors[foe].maximum_hp = engine.state.actors[foe].current_hp = foe_hp
+    engine.state.current_slot_index = engine.state.initiative_order.index(ACTOR)
+    engine.state.current_actor_id = ACTOR
+    return engine

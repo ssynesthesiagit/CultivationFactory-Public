@@ -195,6 +195,16 @@ class SecondsTests(unittest.TestCase):
             rows = {r['file']: r['seconds'] for r in json.loads((root / 'result.json').read_text())['files']}
             self.assertEqual(rows, {'APP/tests/test_a.py': 2.5, 'APP/tests/test_b.py': None})
 
+            # SHARDNOTRUN1: requested() qualifies Node UI tests under APP/static, but a plain static module is not one.
+            (root / 'APP' / 'static' / 'x').mkdir(parents=True)
+            (root / 'APP' / 'static' / 'x' / 'y.test.mjs').write_text('')
+            (root / 'APP' / 'static' / 'x' / 'y.mjs').write_text('')
+            (root / 'PUBLIC_TEST_FILES.json').write_text(json.dumps(['APP/static/x/y.test.mjs']))
+            self.assertEqual(public_test_shard.requested_files(root), ['APP/static/x/y.test.mjs'])
+            (root / 'PUBLIC_TEST_FILES.json').write_text(json.dumps(['APP/static/x/y.mjs']))
+            with self.assertRaises(ValueError):
+                public_test_shard.requested_files(root)
+
 
     def test_only_a_file_asked_whole_whose_cases_ran_is_priced_whole(self):
         # FILESECS20261109 (Ino 2026-11-09): the 11-09 refresh priced test_auto13_weather.py at 1.29 s (main: 2460.6 s),

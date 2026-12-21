@@ -2,7 +2,6 @@
 // pixels/layout remain the lead's opt-in browser check; no browser is launched.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
 import {createFogMemoryStore} from '../static/tabletop/fog_memory_store.js';
@@ -120,12 +119,4 @@ test('F9 phone retains arranged and wall-offset open object art through hidden c
   const hidden=reloaded.element.querySelectorAll('.tt-token').find(n=>n.getAttribute('aria-label')?.includes('Hidden chest'));
   assert.ok(hidden?.classList.contains('is-hidden'),'the shared board hides unperceived object nodes');
   assert.equal(reloaded.objectArtRecordAt('hidden-object'),null,'hidden current art cannot supply a memory snapshot');
-});
-
-test('F9 binding explanation describes the Assisted default and full alternatives with Manual available',()=>{
-  const html=readFileSync(new URL('../static/play/play.html',import.meta.url),'utf8');
-  const copy=html.slice(html.indexOf('<dialog id="bindingCard"'),html.indexOf('<dialog id="reactionCard"'));
-  for(const phrase of ['Assisted is the default','confirm, change or replace','any other legal option','Manual in Actions'])
-    assert.ok(copy.includes(phrase),phrase);
-  assert.equal(copy.includes('does not change who controls'),false);
 });

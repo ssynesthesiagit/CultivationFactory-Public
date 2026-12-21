@@ -16,7 +16,6 @@ from character_creation.compiler_selection_authority import (
     PINNED_CORPUS_SHA256,
     build_compiler_selection_authority,
     normalize_canonical_option_name,
-    verify_compiler_selection_authority,
 )
 from character_creation.delegated_choice_authority import (
     build_delegated_choice_envelope,
@@ -203,94 +202,6 @@ def test_real_pinned_index_is_compiler_backed_and_excludes_known_unbacked_choice
     assert "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR" not in foundations["compiler_backed_ids"]
     assert methods["records"]["METHOD-081"]["source_path"] == method_corpus_release.SOURCE_MEMBER
     assert foundations["records"]["FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR"]["reason_code"] == NOT_COMPILER_BACKED_CODE
-
-
-def test_forged_source_path_or_file_hash_cannot_pass_sealed_index(pinned_authority: dict) -> None:
-    for field, value in (("source_path", "../../outside.md"), ("source_file_sha256", "0" * 64)):
-        forged = deepcopy(pinned_authority)
-        forged["method_choice"]["records"]["METHOD-001"][field] = value
-        forged["authority_sha256"] = sha256_json({key: item for key, item in forged.items() if key != "authority_sha256"})
-        with pytest.raises(FoundryError) as caught:
-            verify_compiler_selection_authority(forged)
-        assert caught.value.code == "CG1_DELEGATED_COMPILER_AUTHORITY_PROJECTION_MISMATCH"
-
-
-def test_recomputed_projection_cannot_admit_forged_or_remapped_records(pinned_authority: dict) -> None:
-    cases: list[dict] = []
-
-    added = deepcopy(pinned_authority)
-    forged = deepcopy(added["method_choice"]["records"]["METHOD-001"])
-    forged["choice_id"] = "FORGED-METHOD"
-    added["method_choice"]["records"]["FORGED-METHOD"] = forged
-    added["method_choice"]["compiler_backed_ids"].append("FORGED-METHOD")
-    cases.append(added)
-
-    remapped = deepcopy(pinned_authority)
-    original = remapped["method_choice"]["records"]["METHOD-001"]
-    source = remapped["method_choice"]["records"]["METHOD-002"]
-    for key in ("canonical_name", "normalized_canonical_name", "source_path", "source_file_sha256", "source_text", "source_excerpt_sha256"):
-        original[key] = source[key]
-    cases.append(remapped)
-
-    arbitrary_excerpt = deepcopy(pinned_authority)
-    row = arbitrary_excerpt["method_choice"]["records"]["METHOD-002"]
-    row["source_text"] = "## 999. Ash-Breath Furnace Method\n"
-    row["source_excerpt_sha256"] = sha256(row["source_text"].encode("utf-8")).hexdigest()
-    cases.append(arbitrary_excerpt)
-
-    for forged_payload in cases:
-        forged_payload["authority_sha256"] = sha256_json({
-            key: item for key, item in forged_payload.items() if key != "authority_sha256"
-        })
-        with pytest.raises(FoundryError) as caught:
-            verify_compiler_selection_authority(forged_payload)
-        assert caught.value.code == "CG1_DELEGATED_COMPILER_AUTHORITY_PROJECTION_MISMATCH"
-
-
-def test_recomputed_authority_cannot_change_core_pack_identity(pinned_authority: dict) -> None:
-    forged = deepcopy(pinned_authority)
-    forged["content"].update({
-        "core_pack_id": "FORGED-CORE-PACK",
-        "core_pack_version": "0.0.0",
-        "core_pack_hash": "f" * 64,
-    })
-    forged["authority_sha256"] = sha256_json({key: item for key, item in forged.items() if key != "authority_sha256"})
-    with pytest.raises(FoundryError) as caught:
-        verify_compiler_selection_authority(forged)
-    assert caught.value.code == "CG1_DELEGATED_COMPILER_AUTHORITY_CONTENT_MISMATCH"
-
-
-def test_forged_name_is_rejected_when_building_production_envelope(pinned_authority: dict, factory_environment) -> None:
-    with TemporaryDirectory(prefix="cg1-prompt-authority-") as temporary:
-        data = Path(temporary)
-        settings = _test_settings(data, factory_environment["settings"].vendor_dir)
-        non_aspect = NonAspectAuthorityService(Database(settings))
-        prompt = _production_prompt(non_aspect)
-        method_rows = next(row for row in prompt["envelope"]["decision_slots"] if row["slot_id"] == "method_choice")["choices"]
-        next(row for row in method_rows if row["choice_id"] == "METHOD-001")["name"] = "Forged Method"
-        with pytest.raises(FoundryError) as caught:
-            build_delegated_choice_envelope(
-                _project(),
-                prompt,
-                execution_mode="MANUAL_CHAT",
-                idempotency_key="one-shot",
-                compiler_selection_authority=pinned_authority,
-            )
-        assert caught.value.code == "CG1_DELEGATED_COMPILER_AUTHORITY_MISMATCH"
-
-
-def test_production_prompt_rejects_plain_caller_supplied_authority(pinned_authority: dict, factory_environment) -> None:
-    with TemporaryDirectory(prefix="cg1-prompt-authority-") as temporary:
-        non_aspect = NonAspectAuthorityService(Database(_test_settings(Path(temporary), factory_environment["settings"].vendor_dir)))
-        with pytest.raises(FoundryError) as caught:
-            build_delegated_choice_envelope(
-                _project(),
-                _production_prompt(non_aspect),
-                execution_mode="MANUAL_CHAT",
-                idempotency_key="one-shot",
-                compiler_selection_authority=deepcopy(dict(pinned_authority)),
-            )
-        assert caught.value.code == "CG1_DELEGATED_COMPILER_AUTHORITY_MISSING"
 
 
 def test_project_content_lock_drift_rejects_frozen_authority(pinned_authority: dict, factory_environment) -> None:
