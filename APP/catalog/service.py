@@ -511,7 +511,7 @@ class CoreCatalogImporter:
             projected_raw = (
                 (record.get("compatibility") or {}).get("factory", {}).get("raw_projection", {}).get("raw_record")
             ) or {}
-            is_cat3 = str(((record.get("raw_record") or projected_raw)).get("compiler_version", "")).startswith("CAT3-P1")
+            is_cat3 = str(((record.get("raw_record") or projected_raw)).get("compiler_version", "")).startswith("CAT3-")
             if entry:
                 record = deepcopy(record)
                 compatibility = deepcopy(record.get("compatibility") or {})
