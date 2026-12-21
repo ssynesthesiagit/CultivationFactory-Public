@@ -119,48 +119,6 @@
    "target": null,
    "coverage": "CORE_WITH_RIDERS"
   },
-  "tianxia.talent.retribution.read_the_tell": {
-   "text_sha256": "562ec8fa1bb5d63ffaba03276b1d2b42369ac33b9a71be303934617f04d3b8a0",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "retribution_read_the_tell",
-      "applies_to": "self",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:66"
-     }
-    ]
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": "When you prepare Counterstrike",
-    "requirement": null,
-    "source": "reviewed"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "until_start_of_next_turn",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "coverage": "CORE_WITH_RIDERS",
-   "automation_coverage": "FULL"
-  },
   "TAL_RETRIBUTION_SET_UP": {
    "text_sha256": "ed4b9e244eab2dbb63428816b6514a65f71f843744833f27e56139c7ae098dd7",
    "effects": [

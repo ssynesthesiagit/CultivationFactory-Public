@@ -27,7 +27,7 @@
    "kind": "intercepting_strike",
    "keeps_compiling": true
   },
-  "TAL_RETRIBUTION_PATIENT_BREATH": {
+  "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#patient_breath": {
    "block": "counterstrike",
    "kind": "patient_breath"
   },

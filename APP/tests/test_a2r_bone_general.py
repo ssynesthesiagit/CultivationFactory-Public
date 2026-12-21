@@ -135,7 +135,7 @@ BODY_AS_CENTER_INSIGHT = 'insight.body-as-center'
 GRAVITIC_PULL = 'tianxia.talent.gravity.field_arts#gravitic_pull'
 GRAVITY_WELL = 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts'
 CRUSHING_FIELD = 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts'
-FLIGHT_SUPPRESSION = 'TAL_GRAVITY_FLIGHT_SUPPRESSION'
+FLIGHT_SUPPRESSION = 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression'
 STAMINA = 'resource:core.stamina'
 
 

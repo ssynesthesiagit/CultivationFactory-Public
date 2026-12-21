@@ -8487,79 +8487,6 @@
    },
    "target": null
   },
-  "TAL_RETRIBUTION_INTENSE_CONDITIONING": {
-   "text_sha256": "d755715f2843536ba244db38a9c9b79d20a87fc0abe71fd9b9efdbadb61e6c86",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:64",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:64",
-     "origin": "parser"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Counter",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "cha",
-      "dc": "technique_save_dc",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:64",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "conditioned",
-        "duration": "one_minute",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:64"
-       }
-      ],
-      "on_success": []
-     }
-    ]
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": "After your Counterstrike hits",
-    "requirement": null,
-    "source": "model_v2",
-    "modifies": "Counterstrike"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null
-  },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#spell_breaker": {
    "text_sha256": "f291ca213f99f9a8c989fd8a055bf5d7907b1f21d1f5483bf166818a604c41e7",
    "effects": [
@@ -8746,41 +8673,6 @@
    "target": null,
    "coverage": "CORE_WITH_RIDERS"
   },
-  "TAL_RETRIBUTION_PATIENT_BREATH": {
-   "text_sha256": "cfb8d1cb2e5cffb1fd38bedc10d5043aa04cd4ffb7ab460881c1d0bd66c4fc74",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "If your prepared Counterstrike expires at the start of your turn without being used",
-    "effects": []
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": "If your prepared Counterstrike expires at the start of your turn without being used",
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL"
-  },
   "tianxia.talent.retribution.sovereign_counter_timing#two_answers_within_one_breath": {
    "text_sha256": "6672df72724056be652112c9831e429a761b75bb9d1ab296a483d9017898b32e",
    "effects": [],
@@ -8815,41 +8707,6 @@
    },
    "target": null,
    "automation_coverage": "FULL"
-  },
-  "TAL_RETRIBUTION_UNBROKEN_PREPARATION": {
-   "text_sha256": "2c0ba44acd74a1e192805dba630941925b90f2c8632a89ea573aba03589cbcdf",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "miss",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": "When a chosen trigger begins and you use Counterstrike",
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#terrifying_hook": {
    "text_sha256": "26c7c767bf876a5c6e2164c3037f7b1869e52652dc4ef77e0025c7576b27c91d",

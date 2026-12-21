@@ -309,12 +309,13 @@ def test_close_refuses_occupied_opening_and_door_is_out_of_reach(tmp_path):
 
 def test_roster_creature_gets_general_interaction_without_compiled_ability(tmp_path):
     from tests.h1_support import FOE as H1_FOE
+    from tests.generic_reactions_support import foe_bundle
     service = CombatService(ROOT, tmp_path)
     bundle = compile_character({**SHEET, 'aspects_and_talents': {}}, actor_id=ME)
     arena = to_battlefield(normalize_map({'width_squares': 12, 'height_squares': 12,
         'objects': [{'id': 1, 'kind': 'door', 'x': 4, 'y': 6,
                      'interaction': 'simple_door', 'door_open': 0, 'door_locked': 0, 'door_jammed': 0}]}))
-    mid = service._finish_factory_match([bundle], [ME, H1_FOE], {ME: 'team:a', H1_FOE: 'team:b'},
+    mid = service._finish_factory_match([bundle, foe_bundle()], [ME, H1_FOE], {ME: 'team:a', H1_FOE: 'team:b'},
         {ME: {'x': 6, 'y': 6}, H1_FOE: {'x': 3, 'y': 6}}, arena, [ME], [H1_FOE],
         control_modes={ME: 'MANUAL', H1_FOE: 'MANUAL'}, match_seed='DOORACT-ROSTER',
         display_name='Roster door', maximum_rounds=5)['match_id']

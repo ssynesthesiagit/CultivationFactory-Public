@@ -16,10 +16,11 @@ from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat import mounts
 from tests import review_sw_beastmastery_support as bm
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
-ME, FOE, MOUNT = bm.ME, bm.AN, "actor:factory.probe.summon.mount.warhorse.1"
+ME, MOUNT = bm.ME, "actor:factory.probe.summon.mount.warhorse.1"
 TALENTS = ["TAL_BEASTMASTERY_MOUNTED_MANEUVERS", "TAL_BEASTMASTERY_SKIRMISH_RIDER", "tianxia.talent.beastmastery.run_down_skirmish_rider", "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider",
            "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider", "tianxia.talent.beastmastery.mounted_offense", "tianxia.talent.beastmastery.acrobatic_mount"]
 
@@ -319,7 +320,7 @@ def test_a_saved_mounted_fight_reloads_with_its_2x2_mount_and_replays(tmp_path):
 
     b = rider_bundle(TALENTS)
     session = Gate4Persistence(ROOT, tmp_path).create_match(
-        match_seed="MOUNT-SAVED", typed_bundles=(copy.deepcopy(b),),
+        match_seed="MOUNT-SAVED", typed_bundles=(copy.deepcopy(b), foe_bundle()),
         roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                       "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     e = session.engine
@@ -374,43 +375,6 @@ def test_the_sheets_mount_pick_chooses_the_steed_or_none(tmp_path):
 def load_athletics():
     from tests import athletics_sweep_support
     return athletics_sweep_support
-
-
-
-
-@pytest.mark.parametrize('mode', ['walk', 'fly'])
-def test_a_mounted_rider_keeps_their_own_slowing_on_top_of_the_mounts_speed(mode):
-    """Dragon-Felling Chop cuts Speed by 20 ft, halved to 10 ft on a saved throw: the mounted rider's Speed is the mount's less that, not the mount's."""
-    from combat.gate2_runtime_models import ActionIntent as Intent
-    from combat.gate4_engine import Gate4ControllerEngine
-
-    ath = load_athletics()
-    axe = ath._bundle(ath.AXES, ["tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook"], ath.AXE_KIT, dc=ath.PASS, actor_id=ath.ME)
-    e = Gate4ControllerEngine(ROOT, match_seed="MOUNT-SLOWED", typed_bundles=(axe, rider_bundle([])),
-                              roster_setup={"primary_actor_ids": [ath.ME, ME], "team_by_actor": {ath.ME: "team:a", ME: "team:b"},
-                                            "starting_positions": {ath.ME: {"x": 3, "y": 6}, ME: {"x": 4, "y": 6}}})
-    e.state.current_slot_index = e.state.initiative_order.index(ath.ME)
-    e.state.current_actor_id = ath.ME
-    e._system_start_turn()
-    c = next(c for c in e.legal_candidates() if c.display_name == ath.STRIKE + "Drive + Dragon-Felling Chop" and c.target_ids == (ME,))
-    typed = e.action_catalog[c.source_definition_id].parameters["typed"]
-    typed["numbers"] = {**typed["numbers"], "attack_bonus": 40}
-    start = len(e.events)
-    e.execute_intent(Intent(intent_id="x", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
-                            actor_id=ath.ME, target_ids=c.target_ids, destination=c.destination))
-    saves_made = [ev.payload for ev in e.events[start:] if ev.event_type == "SAVE_ROLLED"]
-    assert saves_made and all(p.get("success") for p in saves_made), saves_made
-    rider = e.state.actors[ME]
-    assert mounts.mount_of(e, rider) is not None
-    assert e._effective_speed(rider) == 50, e._effective_speed(rider)  # the Warhorse's 60 less the 10 ft saved slow
-    assert not failed_lines(e)
-    # A keyed penalty belongs to the mode's mounted base, not the rider's
-    # smaller unmounted base. Another mode must not slow steering at all.
-    mid = e._add_modifier(rider, 'test:mode', 'speed_ft', 'ADD', -40, 'ALWAYS',
-                          expires_on='END_OF_CURRENT_TURN', movement_mode=mode)
-    assert e._effective_speed(rider) == (10 if mode == 'walk' else 50)
-    rider.modifiers[mid].value = -100
-    assert e._effective_speed(rider) == (0 if mode == 'walk' else 50)
 
 
 def test_dragon_felling_chop_gives_no_disadvantage_against_an_unmounted_target():

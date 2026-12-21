@@ -3201,7 +3201,7 @@ _PILEDRIVER = "tianxia.talent.wrestling.piledriver_expend_focus_on_unarmed_attac
 _RAGING_BULL = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#raging_bull"
 _POWERFUL_COUNTER = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#powerful_counter"
 _HAYMAKER = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker"
-_INTENSE_CONDITIONING = "TAL_RETRIBUTION_INTENSE_CONDITIONING"
+_INTENSE_CONDITIONING = "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#intense_conditioning"
 
 
 def _bell_probe_engine(source_id: str, *, opened: bool, pick: str | None = None):
@@ -9084,7 +9084,7 @@ def _owner_bundle_sd36(talents, *, insight=True, cl=11):
 def _probe_body_as_center_without_insight(tmp_path):
     # A fighter without the Body as Center Insight gets no centered variants.
     bundle = _owner_bundle_sd36(['tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts', 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts',
-                                 'TAL_GRAVITY_FLIGHT_SUPPRESSION',
+                                 'tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression',
                                  'tianxia.talent.gravity.field_arts#gravitic_pull'], insight=False)
     assert not [a for a in bundle['action_catalog']
                 if 'centered on you' in a['display_name']]
