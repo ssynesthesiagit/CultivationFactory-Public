@@ -861,13 +861,31 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "requires_sight": true
+    "requires_sight": true,
+    "trigger": "A visible foe makes a melee attack against you, tries to Grapple/Shove you, or forces a STR/DEX save against movement/Prone/Grapple/Restrained",
+    "trigger_events": [
+     {"kind": "attacked", "melee_only": true}
+    ],
+    "trigger_qualifiers": {
+     "includes_self": false,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "once": "round",
+     "reactor_hears": false,
+     "requires_resource": null,
+     "requires_zone_los": null
+    }
    },
    "options": [],
    "effects": [
     {
-     "type": "flowing_yield_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:31"
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "formula": "pb",
+     "flat": 0,
+     "on": "the triggering attack",
+     "duration": "triggering_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:33"
     }
    ],
    "cost": [],
@@ -877,7 +895,84 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "notes": "Typed: +PB AC against the triggering melee attack (27_flowing_river.md:33). Not typed: the +2 minimum, the 5-foot shift and Response talent step after a miss, and the Yield Against Control branch (27_flowing_river.md:34)."
+  },
+  "tianxia.talent.beastmastery.trainer": {
+     "text_sha256": "7a76277c0ca390d52d568168339d8c88e1b5821e511186974f851fab8fc0b4e2",
+     "effects": [
+        {
+           "type": "general_skill_expertise",
+           "skill": "Animal Handling",
+           "ability": "WIS",
+           "evidence": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md:63"
+        }
+     ],
+     "activation": {
+        "economy": "passive",
+        "requirement": null,
+        "source": "printed_action_type",
+        "trigger": null
+     },
+     "cost": [],
+     "use_limit": null,
+     "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+     },
+     "automation_coverage": "FULL"
+  },
+  "tianxia.talent.scoundrel.grifter_s_hands": {
+     "text_sha256": "b6eaf8e07c07fb8ec087bb9b11b3438fafc1a9dbcd73d67599d0bd6e878f9d76",
+     "effects": [
+        {
+           "type": "general_skill_expertise",
+           "skill": "Sleight of Hand",
+           "ability": "DEX",
+           "evidence": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md:60"
+        }
+     ],
+     "activation": {
+        "economy": "passive",
+        "requirement": null,
+        "source": "printed_action_type",
+        "trigger": null
+     },
+     "cost": [],
+     "use_limit": null,
+     "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+     },
+     "automation_coverage": "FULL"
+  },
+  "tianxia.talent.jester.words_without_offense_borrowed_expression": {
+     "text_sha256": "ab404f830ada0a1dd1aba38f9729e2860521f2e616322a10359455c58a5adf8d",
+     "effects": [
+        {
+           "type": "general_skill_expertise",
+           "skill": "Performance",
+           "ability": "CHA",
+           "evidence": "authority/bible/02_aspects_of_the_dao/41_jester.md:57"
+        }
+     ],
+     "activation": {
+        "economy": "passive",
+        "requirement": null,
+        "source": "printed_action_type",
+        "trigger": null
+     },
+     "cost": [],
+     "use_limit": null,
+     "duration": {
+        "kind": "instant",
+        "amount": null,
+        "concentration": false
+     },
+     "automation_coverage": "CORE_WITH_RIDERS",
+     "notes": "Typed: Expertise in Performance. Not typed: the floor of 10 on humorous Influence (Words Without Offense) and the 1-minute observation for Advantage on Borrowed Expression."
   },
   "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#river_takes_the_spear": {
    "text_sha256": "3cb030bbb160eb96d5947b39077b166985dc2fe177473d3658d4567dac1415f2",

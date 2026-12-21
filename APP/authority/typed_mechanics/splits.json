@@ -9050,19 +9050,18 @@
     "reviewed_on": "2026-12-16",
     "abilities": [
       {
-        "key": "fail",
-        "name": "Fail",
-        "economy": "action"
-      },
-      {
-        "key": "success",
-        "name": "Success",
-        "economy": "action"
-      },
-      {
-        "key": "upgrades",
-        "name": "Upgrades",
-        "economy": "action"
+        "key": "beast_tamer",
+        "name": "Beast Tamer",
+        "economy": "action",
+        "range_ft": 30,
+        "text_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
       },
       {
         "key": "distant_tamer",

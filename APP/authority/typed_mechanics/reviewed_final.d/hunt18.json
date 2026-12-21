@@ -18,22 +18,10 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null,
-    "trigger_events": [
-     {
-      "includes_self": true,
-      "kind": "ally_attacked",
-      "range_ft": 5
-     }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
+    "trigger": "While within a Beast Ally's reach, when an attack targets you or that ally",
+    "classification": {
+     "kinds": ["ally_attacked"],
+     "includes_self": true
     }
    },
    "cost": [],

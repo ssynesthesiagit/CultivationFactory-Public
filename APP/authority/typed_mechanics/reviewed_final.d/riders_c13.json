@@ -467,7 +467,12 @@
     "economy": "reaction",
     "trigger": "You, an ally, or a linked target would be pushed, pulled, dropped, or knocked Prone",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "classification": {
+     "kinds": ["forced_moved", "ally_forced_moved"],
+     "includes_self": true,
+     "range_ft": 30
+    }
    },
    "range": {
     "kind": "feet",

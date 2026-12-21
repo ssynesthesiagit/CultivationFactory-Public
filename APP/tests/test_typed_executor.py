@@ -3587,11 +3587,12 @@ def test_retype132_meridian_lock_body_locked_only_when_already_opened():
     assert not [c for c in foe.conditions.values() if c.condition_id == "condition:typed.save_against"]
 
 
-# DUETRT-flowing-riverF1: both first-round retypes are STOPPED and reverted to main.
-# Flowing Yield as an ac_bonus triggering_attack row made the compiled Flowing
-# Response attack-only (factory_compiler drops that effect, and its now-empty
-# row, on any non-attack trigger), losing the printed control triggers. Current
-# Between Steps wired to motion disengage_hex marks the first creature whose
+# Flowing Response is Yield Against an Attack: +PB AC against the triggering melee
+# attack, typed as an ac_bonus effect on an attacked (melee_only) reaction row.
+# Not typed: the +2 minimum, the 5-foot shift and Response talent after a miss,
+# and Yield Against Control (Advantage, shift) for the Grapple/Shove/save trigger.
+# Bible: 02_aspects_of_the_dao/27_flowing_river.md:31-34.
+# Current Between Steps wired to motion disengage_hex marks the first creature whose
 # reach is left instead of the player's choice, and cannot correct it. Existing
 # data cannot express either faithfully: no generic kind scopes Yield Against
 # Control to within-reach Strength/Dexterity saves against being moved, knocked
@@ -3599,10 +3600,7 @@ def test_retype132_meridian_lock_body_locked_only_when_already_opened():
 # technique_targets advantage row cannot scope by the incoming save's ability or
 # consequence), none grants the post-success 5-foot step plus Response talent,
 # and none asks the Disengage choice or grants Between Steps' post-miss step.
-# Printed rules text: Flowing Response trigger: "a creature within your reach
-# attempts to Grapple or Shove you; or when a creature within your reach forces
-# you to make a Strength or Dexterity saving throw to avoid being moved, knocked
-# Prone, Grappled, or Restrained"; Current Between Steps: "choose one creature
+# Printed rules text: Current Between Steps: "choose one creature
 # whose reach you leave during that movement".
 _FLOWING_YIELD = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
 _BETWEEN_STEPS = "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS"
@@ -3623,17 +3621,15 @@ def _duetrt_flowing_sheet(talents):
     }
 
 
-def test_duetrt_flowing_response_row_preserved_at_table_level(tmp_path):
-    # Compilation: exactly the row main compiles, still carrying the dead-kind
-    # declaration the STOPPED verdict restores -- not the attack-only ac_bonus
-    # retype, which factory_compiler would drop (with its row) off-attack.
+def test_flowing_response_adds_ac_against_the_melee_attack(tmp_path):
+    # Compilation: one attacked row carrying the ac_bonus effect. The row is
+    # melee_only, so factory_compiler keeps it for the melee attack trigger.
     bundle = compile_character(_duetrt_flowing_sheet([_FLOWING_YIELD]), actor_id="probe:flowing")
     rows = [row for row in bundle["typed_reactions"] if row.get("feature_id") == _FLOWING_YIELD]
     assert [row.get("kind") for row in rows] == ["attacked"], rows
-    assert [effect.get("type") for effect in rows[0].get("effects") or []] == ["flowing_yield_attack"]
-    # Table level: the row really compiles into a fight and really prompts on a
-    # melee attack (the sd44 sight probes pin the sight gate; this pins that the
-    # preserved row, not a retype, is the one the table offers).
+    assert [effect.get("type") for effect in rows[0].get("effects") or []] == ["ac_bonus"]
+    # Table level: the row compiles into a fight and prompts on a melee attack
+    # (the sd44 sight probes pin the sight gate).
     from tests.hunt15_support import LEFT, RIGHT, act, fight, reload, turn
 
     combat, table, mid = fight(tmp_path, [_FLOWING_YIELD])
@@ -3645,7 +3641,7 @@ def test_duetrt_flowing_response_row_preserved_at_table_level(tmp_path):
     table_rows = [row for row in engine.typed_reaction_rows[LEFT]
                   if row.get("feature_id") == _FLOWING_YIELD]
     assert [row.get("kind") for row in table_rows] == ["attacked"]
-    assert [effect.get("type") for effect in table_rows[0].get("effects") or []] == ["flowing_yield_attack"]
+    assert [effect.get("type") for effect in table_rows[0].get("effects") or []] == ["ac_bonus"]
 
 
 def test_duetrt_between_steps_never_marks_a_creature_without_a_choice():

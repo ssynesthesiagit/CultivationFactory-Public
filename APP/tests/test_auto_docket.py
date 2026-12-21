@@ -281,7 +281,7 @@ def test_attacking_a_wall_rolls_against_its_ac_and_a_whole_wall_ends_at_zero():
 
 
 def test_three_quarters_cover_behind_a_dune_wall_and_half_behind_a_humble_wall():
-    engine = _fight(_sheet(["tianxia.talent.sand.glass_burial_mirage_arts#dune_wall", "TAL_EARTH_HUMBLE_WALL"], ["tianxia.aspect.sand", "tianxia.aspect.earth"], **WEAPON),
+    engine = _fight(_sheet(["tianxia.talent.sand.glass_burial_mirage_arts#dune_wall", "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp"], ["tianxia.aspect.sand", "tianxia.aspect.earth"], **WEAPON),
                     me_at=(3, 6), foe_at=(10, 6))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert engine._cover_bonus_actor_to_actor(me, foe) == 0

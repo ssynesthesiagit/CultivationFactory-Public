@@ -452,22 +452,11 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or a creature within 30 feet that you can perceive takes damage from an attack or area effect.",
-    "trigger_events": [
-     {
-      "includes_self": true,
-      "kind": "ally_damaged",
-      "range_ft": 30
-     }
-    ],
-    "trigger_qualifiers": {
+    "trigger": "Reaction when you/ally within 30 ft is hit",
+    "classification": {
+     "kinds": ["ally_hit"],
      "includes_self": true,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
+     "range_ft": 30
     }
    },
    "cost": [

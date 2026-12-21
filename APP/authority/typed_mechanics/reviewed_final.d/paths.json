@@ -1933,7 +1933,11 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A ranged attack roll targets you."
+    "trigger": "A ranged attack roll targets you.",
+    "classification": {
+     "kinds": ["attacked"],
+     "ranged_only": true
+    }
    },
    "cost": [
     [

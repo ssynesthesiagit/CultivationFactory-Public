@@ -2131,7 +2131,7 @@
     "kind": "minutes"
    }
   },
-  "TAL_EARTH_HUMBLE_WALL": {
+  "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
    "text_sha256": "29949c59fd60c7621e010c0c82e5476ade110122cdfd8c82d1acd170208a6bf5",
    "range": {
     "kind": "touch",
