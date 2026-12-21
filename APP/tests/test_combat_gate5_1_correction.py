@@ -7,6 +7,8 @@ from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
+from combat.object_interaction import FLAG
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,13 +32,27 @@ def _controller_context(engine: Gate4ControllerEngine):
     return build_decision_context(engine, policy)
 
 
+def _foe_controller_engine(seed: str) -> Gate4ControllerEngine:
+    other = "actor:factory.foe_other"
+    return Gate4ControllerEngine(
+        ROOT, match_seed=seed,
+        typed_bundles=(foe_bundle(), foe_bundle(other)),
+        roster_setup={
+            "primary_actor_ids": [FOE, other],
+            "team_by_actor": {FOE: "team:a", other: "team:b"},
+            "starting_positions": {FOE: {"x": 3, "y": 6}, other: {"x": 4, "y": 6}},
+        },
+    )
+
+
 def test_controller_prefers_end_turn_and_suppresses_repeated_hold() -> None:
-    engine = Gate4ControllerEngine(ROOT, match_seed="GATE5.1-HOLD")
+    engine = _foe_controller_engine("GATE5.1-HOLD")
     actor_id = engine.state.current_actor_id
     actor = engine.state.actors[actor_id]
     actor.action_available = False
     actor.bonus_action_available = False
     actor.movement_remaining_ft = 0
+    actor.turn_flags[FLAG] = actor.turns_started
 
     context = _controller_context(engine)
     choice = LocalDeterministicController().choose_primary_action(context)

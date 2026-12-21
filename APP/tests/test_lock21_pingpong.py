@@ -64,8 +64,9 @@ def test_meaningful_intervention_resets_segment_without_mutation(boundary):
 
 
 def test_old_context_and_movement_only_domain_remain_usable():
-    from tests.test_combat_gate4_controller import engine, choose, AN
-    _, ctx = choose(engine('L21-OLD-CONTEXT'), AN)
+    from tests.test_combat_gate4_controller import engine, choose
+    from tests.generic_reactions_support import FOE
+    _, ctx = choose(engine('L21-OLD-CONTEXT'), FOE)
     payload = ctx.model_dump(mode='json')
     payload.pop('movement_endpoints', None)
     legacy = DecisionContext.model_validate(payload)
@@ -111,10 +112,25 @@ def test_table_ai_plateau_does_not_revisit_endpoints_and_reload_keeps_history(tm
     assert session.verify()['status'] == session.mechanical.replay()['status'] == 'PASS'
 
 
+def force_d20(monkeypatch, value):
+    """Every d20 comes up as `value`; other dice stay real."""
+    from combat.gate2_rolls import DeterministicRollAuthority
+    original = DeterministicRollAuthority._die
+
+    def die(roller, sides):
+        if sides != 20:
+            return original(roller, sides)
+        counter = roller.counter
+        roller.counter += 1
+        return value, counter
+    monkeypatch.setattr(DeterministicRollAuthority, "_die", die)
+
+
 def corridor_table(tmp_path, *, hazard=False):
     """Seal a narrow native arena so real paths and hazard rolls replay from disk."""
-    from combat.gate2_runtime_content import AN, LING
     from combat.tabletop_service import TabletopService
+    from tests.generic_reactions_support import FOE, foe_bundle
+    from tests.test_combat_gate4_controller import FOE2
     from tests.test_hidden_targeting import turn
 
     arena = json.loads((ROOT / 'combat/rules/arenas/Pillar_Arena.json').read_text())
@@ -126,15 +142,15 @@ def corridor_table(tmp_path, *, hazard=False):
         arena['terrain_regions'].append({'terrain_type': 'QI_HAZARD', 'movement_cost': 1,
             'cells': [{'x': 3, 'y': 4}]})
     combat = CombatService(ROOT, tmp_path)
-    # After the two initiative rolls this seed gives a failed hazard save.
     session = combat.persistence.create_match(match_seed='LOCK21-DAMAGE-2', battlefield=arena,
-        roster_setup={'primary_actor_ids': [AN, LING], 'team_by_actor': {AN: 'a', LING: 'b'},
-            'starting_positions': {AN: {'x': 1, 'y': 4}, LING: {'x': 10, 'y': 4}}})
-    for actor_id in (AN, LING):
+        typed_bundles=(foe_bundle(), foe_bundle(FOE2)),
+        roster_setup={'primary_actor_ids': [FOE, FOE2], 'team_by_actor': {FOE: 'a', FOE2: 'b'},
+            'starting_positions': {FOE: {'x': 1, 'y': 4}, FOE2: {'x': 10, 'y': 4}}})
+    for actor_id in (FOE, FOE2):
         combat.set_controller_mode(session.match_id, actor_id=actor_id, controller_mode='MANUAL')
     table = TabletopService(combat, tmp_path)
-    turn(table, session.match_id, AN)
-    return combat, table, session.match_id, AN
+    turn(table, session.match_id, FOE)
+    return combat, table, session.match_id, FOE
 
 
 def move_candidate(engine, x):
@@ -154,7 +170,9 @@ def choice_with_retreat(context, destination):
     return LocalDeterministicController().choose_primary_action(context)
 
 
-def test_hazard_damage_resets_earlier_endpoints_through_table_reload(tmp_path):
+def test_hazard_damage_resets_earlier_endpoints_through_table_reload(tmp_path, monkeypatch):
+    # The hazard DEX save is d20 + 0 (FOE's DEX 10) against DC 12: a natural 1 fails it.
+    force_d20(monkeypatch, 1)
     combat, table, mid, actor_id = corridor_table(tmp_path, hazard=True)
     engine = combat._load_session(mid).engine
     commit_move(table, mid, move_candidate(engine, 2))
