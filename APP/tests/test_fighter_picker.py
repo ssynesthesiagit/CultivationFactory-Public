@@ -57,7 +57,9 @@ def test_character_rows_carry_the_card_fields_and_fights_their_dates(tmp_path):
     plain = next(row for row in service.factory_characters() if row["project_id"] == "plain-project")
     assert plain["subpath"] is None and plain["aspects"] == []
     # Fights keep being created exactly as before, and the saved-fight list now says when each was made.
-    view = service.create_factory_match(project_ids=[PID], match_seed="PICKER-RECENCY")
+    _install(tmp_path, "rival", SHEET)
+    view = service.create_factory_match(project_ids=[PID], opponent_actor_ids=[FACTORY_ACTOR_PREFIX + "rival"],
+                                        match_seed="PICKER-RECENCY")
     [listed] = [entry for entry in service.list_matches() if entry["match_id"] == view["match_id"]]
     assert listed["created_at"].endswith("Z") and listed["updated_at"].endswith("Z")
     assert FACTORY_ACTOR_PREFIX + PID in listed["participant_control_modes"]

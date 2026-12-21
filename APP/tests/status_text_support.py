@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 from combat.canonical import canonical_sha256
 from combat.condition_text import all_conditions
-from combat.gate5_service import CombatService
+from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.status_text import describe
 from combat.tabletop_service import TabletopService
 from tests.factory_character_support import SHEET
@@ -46,8 +46,10 @@ def _rows(table, combat, mid):
 
 def _tooltip_table(tmp_path, monkeypatch):
     _install(tmp_path, "left", SHEET)
+    _install(tmp_path, "right", SHEET)
     combat = CombatService(ROOT, tmp_path)
-    mid = combat.create_factory_match(project_ids=["left"], match_seed="P6-WORDING")["match_id"]
+    mid = combat.create_factory_match(project_ids=["left"], opponent_actor_ids=[FACTORY_ACTOR_PREFIX + "right"],
+                                      match_seed="P6-WORDING")["match_id"]
     session = combat._load_session(mid)
     table = TabletopService(combat, tmp_path)
     # Project a real engine instance through the service; injected saved statuses

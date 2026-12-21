@@ -1,18 +1,23 @@
 """The strict setup helper must not conceal unrelated table prompts."""
+import json
+import zipfile
 from pathlib import Path
 
 import pytest
 
 from combat.gate4_context import build_decision_context, build_reaction_context
 from combat.gate4_controller import LocalDeterministicController
-from combat.gate4_persistence import Gate4Persistence
 from combat.gate4_policy import PolicyLibrary
-from combat.gate5_service import CombatService
+from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
+from tests.factory_character_support import SHEET
 from tests.placement_support import PLACEMENT_SQUARE, act_with_square
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "LOCK5-B"
+EARTHBIND_LINE = "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation"  # a placed line
+PLACING_SHEET = {**SHEET, "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.earth"],
+                                                  "learned_talent_record_ids": [EARTHBIND_LINE]}}
 
 
 
@@ -74,8 +79,15 @@ def test_act_with_square_rejects_an_unoffered_square():
 
 
 def _start(root):
-    session = Gate4Persistence(ROOT, root).create_match(match_seed=SEED, maximum_rounds=3)
-    return session, session.match_id
+    """An ordinary Factory fight: two finished characters that can each lay down an Earthbind Line."""
+    for project in ("left", "right"):
+        folder = root / "portable_characters" / project
+        folder.mkdir(parents=True)
+        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
+            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(PLACING_SHEET))
+    view = CombatService(ROOT, root).create_factory_match(
+        project_ids=["left"], opponent_actor_ids=[FACTORY_ACTOR_PREFIX + "right"], match_seed=SEED, maximum_rounds=3)
+    return view["match_id"]
 
 
 def _first_commit_intent(root, match_id):
@@ -85,7 +97,8 @@ def _first_commit_intent(root, match_id):
 
 def _engine_play(root):
     """Play one action straight through the engine, the AI answering its own prompts."""
-    session, match_id = _start(root)
+    match_id = _start(root)
+    session = CombatService(ROOT, root)._load_session(match_id)
     controller, policies = LocalDeterministicController(), PolicyLibrary(ROOT)
 
     def react(request):
@@ -104,7 +117,7 @@ def _engine_play(root):
 
 def _click_play(root, source_definition_id):
     """Play the same action through the table, answering each prompt as the AI would."""
-    _, match_id = _start(root)
+    match_id = _start(root)
     service = CombatService(ROOT, root)
     table = TabletopService(service, root)
     state = table.state(match_id)
@@ -141,6 +154,6 @@ def test_click_and_engine_place_the_zone_on_the_same_square(tmp_path):
     click_root.mkdir()
     engine_intent, source = _engine_play(engine_root)
     engine_aim = engine_intent.get("placement_destination")
-    assert engine_aim, "the stock fight's first action must be a placement"
+    assert engine_aim, "the first fighter's first action must be a placement"
     click_intent = _click_play(click_root, source)
     assert click_intent.get("placement_destination") == engine_aim
