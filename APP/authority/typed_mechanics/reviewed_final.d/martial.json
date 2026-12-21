@@ -5635,8 +5635,9 @@
    ],
    "effects": [
     {
-     "type": "ignore_difficult",
+     "type": "condition",
      "applies_to": "self",
+     "condition": "ignore_difficult",
      "duration": "until_end_of_turn",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:67"
     },

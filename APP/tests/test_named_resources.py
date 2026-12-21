@@ -27,10 +27,10 @@ def _mechanic(key, name, economy, effects, *, trigger=None, cost=None):
 
 
 AUTHORITY = {
-    "aspect_names": {"tianxia.aspect.daemonic": "Daemonic Cultivation"},
+    "aspect_names": {"tianxia.aspect.daemonic": "Way of the Daemon"},
     "resources": {
-        "devoured essence": {"name": "Devoured Essence", "kind": "pool", "max": 5, "start": 0, "owners": ["Aspect: Daemonic Cultivation"]},
-        "edge momentum": {"name": "Edge Momentum", "kind": "pool", "max": "pb", "start": 0, "owners": ["Aspect: Blades"]},
+        "devoured essence": {"name": "Devoured Essence", "kind": "pool", "max": 5, "start": 0, "owners": ["Aspect: Way of the Daemon"]},
+        "edge momentum": {"name": "Edge Momentum", "kind": "pool", "max": "pb", "start": 0, "owners": ["Aspect: Way of the Saber"]},
     },
     "mechanics": {
         # A generator: free, own hit, once per round.
@@ -69,7 +69,7 @@ def test_a_characters_named_pool_is_a_combat_resource_and_its_cost_is_paid():
     bundle, _engine_ = _engine()
     resources = {row["resource_id"]: row for row in bundle["actor_template"]["resources"]}
     assert resources[ESSENCE]["maximum"] == 5 and resources[ESSENCE]["initial"] == 0
-    assert "resource:named.edge_momentum" not in resources  # a Blades pool: this character has no Blades talent
+    assert "resource:named.edge_momentum" not in resources  # a Saber pool: this character has no Blades talent
     feast = next(row for row in bundle["action_catalog"] if row["display_name"] == "Feast")
     assert [ESSENCE, 2] in [list(cost) for cost in feast["costs"]]
 
@@ -156,7 +156,7 @@ def test_yang_kindled_mark_completes_your_force_and_overkindled_mark_overheats_a
 
     bundle, engine = _yin_yang_engine()
     actor, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
-    _use(engine, bundle, "Kindle The Rising", actor)
+    _use(engine, bundle, "Kindle the Rising", actor)
     assert bears_mark(actor, ACTOR, "Kindled Mark")
     hp = foe.current_hp
     typed_reactions.on_own_event(engine, actor, foe, "own_hit", ranged=False)

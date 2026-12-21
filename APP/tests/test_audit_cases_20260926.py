@@ -73,7 +73,7 @@ def test_yang_overheat_waits_until_the_attack_resolves():
     assert foe.current_hp==before, {'hp_before_attack_roll':before,'hp_after_declaration':foe.current_hp}
 
 def test_damage_soak_does_not_suppress_free_yin_response():
-    e=engine_for(bundle(['TAL_YIN_MARKING_A_CREATURE','TAL_YIN_SPENDING_A_WANING_MARK']))
+    e=engine_for(bundle(['YIN_BASE_MARK_THE_WANING','TAL_YIN_SPENDING_A_WANING_MARK']))
     actor, foe=e.state.actors[ACTOR],e.state.actors[FOE]
     a=action(e,'Mark the Waning')
     ex.run_effects(context(e,a,foe),a.parameters['typed']['effects'])
@@ -135,12 +135,12 @@ def test_existing_guard_and_mark_events_replay_exactly():
     assert canonical_state_document(replay)==canonical_state_document(e.state)
 
 def test_mark_the_waning_can_target_an_enemy():
-    b=bundle(['TAL_YIN_MARKING_A_CREATURE'])
+    b=bundle(['YIN_BASE_MARK_THE_WANING'])
     a=next(a for a in b['action_catalog'] if a['display_name']=='Mark the Waning')
     assert a['target_kind'] not in ('SELF','ALLY_OR_SELF'), a['target_kind']
 
 def test_yin_mark_retains_printed_expiry():
-    e=engine_for(bundle(['TAL_YIN_MARKING_A_CREATURE']))
+    e=engine_for(bundle(['YIN_BASE_MARK_THE_WANING']))
     a=action(e,'Mark the Waning'); foe=e.state.actors[FOE]
     ex.run_effects(context(e,a,foe),a.parameters['typed']['effects'])
     mark=next(c for c in foe.conditions.values() if 'waning_mark' in c.condition_id)

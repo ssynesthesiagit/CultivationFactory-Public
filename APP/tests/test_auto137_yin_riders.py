@@ -28,7 +28,7 @@ DROPPED = {
     'tianxia.talent.yin.core_receptive_suppression#black_moon_reads_the_flame': None,
     'tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp': 2,
     'tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself': 8,
-    'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step': 3,
+    'tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition': 3,
     'tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form': 15,
     'tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe': 1,
     'tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers': 10,

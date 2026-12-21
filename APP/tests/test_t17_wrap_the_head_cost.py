@@ -64,7 +64,7 @@ def test_wrap_the_head_return_the_edge_charges_its_printed_edge_momentum():
 
     # (b) At 0 the reaction is unaffordable, so a melee miss neither rolls a counterattack nor spends anything.
     engine = W._engine(bundle)
-    me, foe = engine.state.actors[W.ME], engine.state.actors[W.AN]
+    me, foe = engine.state.actors[W.ME], engine.state.actors[W.FOE]
     assert me.resources[EDGE] == 0
     assert typed_reactions._generic_affordable(engine, me, row) is False
     hp_before = foe.current_hp
@@ -77,7 +77,7 @@ def test_wrap_the_head_return_the_edge_charges_its_printed_edge_momentum():
 
     # (c) At 1 it is affordable, so the same miss commits it and the pool goes 1 -> 0.
     engine = W._engine(bundle)
-    me, foe = engine.state.actors[W.ME], engine.state.actors[W.AN]
+    me, foe = engine.state.actors[W.ME], engine.state.actors[W.FOE]
     me.resources[EDGE] = 1
     assert typed_reactions._generic_affordable(engine, me, row) is True
     event, rolls = _missed_attack(engine, me, foe)
@@ -97,7 +97,7 @@ def test_wrap_the_head_return_the_edge_charges_its_printed_edge_momentum():
     assert attack["on_hit"][1]["duration"] == {"kind": "until_start_of_your_next_turn"}
 
     engine = W._engine(bundle)
-    me, foe = engine.state.actors[W.ME], engine.state.actors[W.AN]
+    me, foe = engine.state.actors[W.ME], engine.state.actors[W.FOE]
     foe.armor_class = 0  # any counterattack that is not a natural 1 lands
     marked = None
     for _attempt in range(8):
