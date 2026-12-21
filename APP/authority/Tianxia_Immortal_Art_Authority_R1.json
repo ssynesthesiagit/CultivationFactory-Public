@@ -155,7 +155,7 @@
           "display_name": "Additional Damage Package",
           "factor_id": "additional_damage_package",
           "mandate_cost": 1,
-          "mechanical_chassis": "### 4.2 Additional Damage Package\n\n**Mandate / CP:** +1 / +1 CP\n\nAdd one package or increase die step. Does not add new rider.\n",
+          "mechanical_chassis": "### 4.2 Additional Damage Package\n\n**Mandate / CP:** +1 / +1 CP\n\nAdd one package or increase die step. Does not add new secondary effect.\n",
           "published_cost": {
             "cp": "+1",
             "mandate": "+1"
@@ -295,7 +295,7 @@
           "display_name": "Destructive Imposition",
           "factor_id": "destructive_imposition",
           "mandate_cost": 3,
-          "mechanical_chassis": "### 4.12 Destructive Imposition\n\n**Mandate / CP:** +3 / +3 CP\n\nDefault:\n\n- after dealing damage, impose one minor ruin rider: lose Reaction, Speed -10 feet, object cracked, armor layer weakened, healing reduced, concentration/maintenance check with penalty;\n- target saves if rider is not already tied to failed save/hit;\n- lasts until start of next turn.\n",
+          "mechanical_chassis": "### 4.12 Destructive Imposition\n\n**Mandate / CP:** +3 / +3 CP\n\nDefault:\n\n- after dealing damage, impose one minor ruin secondary effect: lose Reaction, Speed -10 feet, object cracked, armor layer weakened, healing reduced, concentration/maintenance check with penalty;\n- target saves if secondary effect is not already tied to failed save/hit;\n- lasts until start of next turn.\n",
           "published_cost": {
             "cp": "+3",
             "mandate": "+3"
@@ -879,7 +879,7 @@
           "display_name": "Reveal Source",
           "factor_id": "reveal_source",
           "mandate_cost": 2,
-          "mechanical_chassis": "Identify source aspect, Dao Aspect, item, caster, authority, or control point category.",
+          "mechanical_chassis": "Identify source aspect, Dao Divinity, item, caster, authority, or control point category.",
           "published_cost": {
             "cp": "+2 CP",
             "mandate": "+2"
@@ -2235,7 +2235,7 @@
           "display_name": "Terrain Transformation",
           "factor_id": "terrain_transformation",
           "mandate_cost": 2,
-          "mechanical_chassis": "### 5.3 Terrain Transformation\n\n**Factor:** Terrain Transformation  \n**Mandate / CP:** +2 / +2 CP\n\nChanges terrain.\n\nDefault effect:\n\n- area: one 10-foot square or source area;\n- duration 1 minute;\n- choose terrain mode: difficult, clear, slick, grasping, soft, hard, elevated, lowered, obscuring, fertile, barren, consecrated, corrupted, elemental;\n- creatures in area when it appears make Dexterity/Strength save if hazardous or restraining;\n- on success, avoid initial rider;\n- on failure, rider applies;\n- terrain can be suppressed by Transformation Contest.\n",
+          "mechanical_chassis": "### 5.3 Terrain Transformation\n\n**Factor:** Terrain Transformation  \n**Mandate / CP:** +2 / +2 CP\n\nChanges terrain.\n\nDefault effect:\n\n- area: one 10-foot square or source area;\n- duration 1 minute;\n- choose terrain mode: difficult, clear, slick, grasping, soft, hard, elevated, lowered, obscuring, fertile, barren, consecrated, corrupted, elemental;\n- creatures in area when it appears make Dexterity/Strength save if hazardous or restraining;\n- on success, avoid initial secondary effect;\n- on failure, secondary effect applies;\n- terrain can be suppressed by Transformation Contest.\n",
           "published_cost": {
             "cp": "+2",
             "mandate": "+2"
@@ -2249,7 +2249,7 @@
           "display_name": "Hazardous Terrain Transformation",
           "factor_id": "hazardous_terrain_transformation",
           "mandate_cost": 3,
-          "mechanical_chassis": "### 5.4 Hazardous Terrain Transformation\n\n**Factor:** Hazardous Terrain Transformation  \n**Mandate / CP:** +3 / +3 CP\n\nAdds hazard to terrain.\n\nDefault effect:\n\n- trigger: creature enters or starts turn in area, once per round;\n- save: source save or Dexterity/Constitution/Strength;\n- on failure, take one Form Package damage or suffer written rider;\n- on success, half damage/no rider;\n- on failed by 5+, rider lasts until start of creature's next turn.\n",
+          "mechanical_chassis": "### 5.4 Hazardous Terrain Transformation\n\n**Factor:** Hazardous Terrain Transformation  \n**Mandate / CP:** +3 / +3 CP\n\nAdds hazard to terrain.\n\nDefault effect:\n\n- trigger: creature enters or starts turn in area, once per round;\n- save: source save or Dexterity/Constitution/Strength;\n- on failure, take one Form Package damage or suffer written secondary effect;\n- on success, half damage/no secondary effect;\n- on failed by 5+, secondary effect lasts until start of creature's next turn.\n",
           "published_cost": {
             "cp": "+3",
             "mandate": "+3"
@@ -2347,7 +2347,7 @@
           "display_name": "Damage Type Transformation",
           "factor_id": "damage_type_transformation",
           "mandate_cost": 2,
-          "mechanical_chassis": "### 5.11 Damage Type Transformation\n\n**Factor:** Damage Type Transformation  \n**Mandate / CP:** +2 / +2 CP\n\nChanges damage expression.\n\nDefault effect:\n\n- choose one damage packet or ongoing damage source;\n- change to one source-supported damage type;\n- duration one packet or 1 minute for ongoing effect;\n- resistance/immunity applies to new type;\n- on Transformation Check success by 5+, ignore one minor resistance only if source supports and paid by separate breach effect.\n",
+          "mechanical_chassis": "### 5.11 Damage Type Transformation\n\n**Factor:** Damage Type Transformation  \n**Mandate / CP:** +2 / +2 CP\n\nChanges damage expression.\n\nDefault effect:\n\n- choose one damage instance or ongoing damage source;\n- change to one source-supported damage type;\n- duration one packet or 1 minute for ongoing effect;\n- resistance/immunity applies to new type;\n- on Transformation Check success by 5+, ignore one minor resistance only if source supports and paid by separate breach effect.\n",
           "published_cost": {
             "cp": "+2",
             "mandate": "+2"
@@ -2389,7 +2389,7 @@
           "display_name": "Effect Reshaping",
           "factor_id": "effect_reshaping",
           "mandate_cost": 4,
-          "mechanical_chassis": "### 5.14 Effect Reshaping\n\n**Factor:** Effect Reshaping  \n**Mandate / CP:** +4 / +4 CP\n\nChanges ongoing effect expression.\n\nDefault effect:\n\n- choose ongoing effect you control or can contest;\n- make Transformation Check against effect DC/controller DC;\n- on success, change one parameter: damage type, area shape, visual form, movement direction, trigger condition, target category, or rider expression if source supports;\n- on success by 5+, preserve duration without loss;\n- on failure, effect remains unchanged;\n- on failure by 5+, effect destabilizes or ends if source supports.\n",
+          "mechanical_chassis": "### 5.14 Effect Reshaping\n\n**Factor:** Effect Reshaping  \n**Mandate / CP:** +4 / +4 CP\n\nChanges ongoing effect expression.\n\nDefault effect:\n\n- choose ongoing effect you control or can contest;\n- make Transformation Check against effect DC/controller DC;\n- on success, change one parameter: damage type, area shape, visual form, movement direction, trigger condition, target category, or secondary effect expression if source supports;\n- on success by 5+, preserve duration without loss;\n- on failure, effect remains unchanged;\n- on failure by 5+, effect destabilizes or ends if source supports.\n",
           "published_cost": {
             "cp": "+4",
             "mandate": "+4"
@@ -2445,7 +2445,7 @@
           "display_name": "Offensive Form",
           "factor_id": "offensive_form",
           "mandate_cost": 3,
-          "mechanical_chassis": "### 5.18 Offensive Form\n\n**Factor:** Offensive Form  \n**Mandate / CP:** +3 / +3 CP\n\nAdds attack or harmful rider.\n\nDefault effect:\n\n- transformed subject gains one listed attack or damage aura;\n- attack uses source attack/save;\n- damage one Form Package or source package;\n- trigger frequency once per round;\n- hostile targets save/AC normally.\n",
+          "mechanical_chassis": "### 5.18 Offensive Form\n\n**Factor:** Offensive Form  \n**Mandate / CP:** +3 / +3 CP\n\nAdds attack or harmful secondary effect.\n\nDefault effect:\n\n- transformed subject gains one listed attack or damage aura;\n- attack uses source attack/save;\n- damage one Form Package or source package;\n- trigger frequency once per round;\n- hostile targets save/AC normally.\n",
           "published_cost": {
             "cp": "+3",
             "mandate": "+3"
@@ -3259,7 +3259,7 @@
           "display_name": "Strong Forced Transport",
           "factor_id": "strong_forced_transport",
           "mandate_cost": 5,
-          "mechanical_chassis": "### 5.8 Strong Forced Transport\n\n**Factor:** Strong Forced Transport  \n**Mandate / CP:** +5 / +5 CP\n\nDefault effect:\n\n- as Forced Transport, but distance may be 30 × PB feet or through one legal boundary;\n- on failed save by 5+, apply Mishap rider or prone/disoriented;\n- cannot banish/cross planes without Ejection or Planar Crossing.\n",
+          "mechanical_chassis": "### 5.8 Strong Forced Transport\n\n**Factor:** Strong Forced Transport  \n**Mandate / CP:** +5 / +5 CP\n\nDefault effect:\n\n- as Forced Transport, but distance may be 30 × PB feet or through one legal boundary;\n- on failed save by 5+, apply Mishap secondary effect or prone/disoriented;\n- cannot banish/cross planes without Ejection or Planar Crossing.\n",
           "published_cost": {
             "cp": "+5",
             "mandate": "+5"
@@ -3786,7 +3786,7 @@
           "display_name": "Effect Echo",
           "factor_id": "effect_echo",
           "mandate_cost": 4,
-          "mechanical_chassis": "### 5.9 Effect Echo\n\n**Factor:** Effect Echo  \n**Mandate / CP:** +4 / +4 CP\n\nCreates Echoed Effect.\n\nDefault effect:\n\n- choose one known/observed/recorded effect with defined action surface;\n- make Reflection Check against effect DC;\n- on success, create one echo at half duration or one package weaker;\n- on success by 5+, echo uses full minor effect;\n- on failure, no echo;\n- echo cannot copy unknown resources, hidden riders, or undefined enemy techniques.\n",
+          "mechanical_chassis": "### 5.9 Effect Echo\n\n**Factor:** Effect Echo  \n**Mandate / CP:** +4 / +4 CP\n\nCreates Echoed Effect.\n\nDefault effect:\n\n- choose one known/observed/recorded effect with defined action surface;\n- make Reflection Check against effect DC;\n- on success, create one echo at half duration or one package weaker;\n- on success by 5+, echo uses full minor effect;\n- on failure, no echo;\n- echo cannot copy unknown resources, hidden secondary effects, or undefined enemy techniques.\n",
           "published_cost": {
             "cp": "+4",
             "mandate": "+4"
@@ -4253,7 +4253,7 @@
           "display_name": "Domain Collapse Trigger",
           "factor_id": "domain_collapse_trigger",
           "mandate_cost": 2,
-          "mechanical_chassis": "Add defined collapse rider; harmful rider needs source support.",
+          "mechanical_chassis": "Add defined collapse secondary effect; harmful secondary effect needs source support.",
           "published_cost": {
             "cp": "+2 CP",
             "mandate": "+2"
@@ -4348,7 +4348,7 @@
           "display_name": "Hazardous Terrain Creation",
           "factor_id": "hazardous_terrain_creation",
           "mandate_cost": 3,
-          "mechanical_chassis": "Created Terrain deals Creation Package or applies rider once per round.",
+          "mechanical_chassis": "Created Terrain deals Creation Package or applies secondary effect once per round.",
           "published_cost": {
             "cp": "+3 CP",
             "mandate": "+3"
@@ -6429,7 +6429,7 @@
           "display_name": "True-Name Pressure",
           "factor_id": "true_name_pressure",
           "mandate_cost": 3,
-          "mechanical_chassis": "### 5.15 True-Name Pressure\n\n**Factor:** True-Name Pressure  \n**Mandate / CP:** +3 / +3 CP\n\nApplies pressure through verified soul identifier.\n\nDefault effect:\n\n- requires True Name, deep identifier, oath-name, soul title, or verified equivalent;\n- target makes Charisma Soul Save;\n- on failure, subtract one Soul Die from next Soul Save or suffer one written rider;\n- on failed by 5+, target also gains visible soul mark until scene end;\n- if identifier is false, Art fails and may backlash.\n",
+          "mechanical_chassis": "### 5.15 True-Name Pressure\n\n**Factor:** True-Name Pressure  \n**Mandate / CP:** +3 / +3 CP\n\nApplies pressure through verified soul identifier.\n\nDefault effect:\n\n- requires True Name, deep identifier, oath-name, soul title, or verified equivalent;\n- target makes Charisma Soul Save;\n- on failure, subtract one Soul Die from next Soul Save or suffer one written secondary effect;\n- on failed by 5+, target also gains visible soul mark until scene end;\n- if identifier is false, Art fails and may backlash.\n",
           "published_cost": {
             "cp": "+3",
             "mandate": "+3"
@@ -7017,7 +7017,7 @@
   },
   "pack_id": "tianxia.immortal_art_authority.r1",
   "schema_version": "TianxiaFoundry.ImmortalArtAuthority.v1",
-  "seal_sha256": "e18e34bbcfcac0e25c6212425ef2e4d9eb511573dc230f5da94dadcb8ef3db24",
+  "seal_sha256": "bd5ba87214c34eed62febf3f937325ae1733c8c7bc3bf0f3e4138d4ed517d171",
   "shared_rules": {
     "action_surface_fields": [
       "action_type",
@@ -7049,10 +7049,9 @@
         "qi_cultivation": "Qi",
         "spirit_awakening": "Resonance"
       },
-      "resource_rule_source": "source.core_rules_reference.v0_2c§3.2:lines:725-735",
       "zero_requires_explicit_approval": true
     },
-    "construction_formula": "Base Source Effect + Dao Aspect + Factors + Burdens = Immortal Art",
+    "construction_formula": "Base Source Effect + Dao Divinity + Factors + Burdens = Immortal Art",
     "factor_escalation": {
       "0": 0,
       "1": 1,
@@ -7178,8 +7177,7 @@
     "standard_cl20_realm_alias": {
       "canonical_tier": "Immortal",
       "input": "True Immortality",
-      "rule_id": "tianxia.core.realm.cl20.true_immortality_to_immortal_mandate_tier.v1",
-      "source": "core:section:2:realm-table-and-section:17.6"
+      "rule_id": "tianxia.core.realm.cl20.true_immortality_to_immortal_mandate_tier.v1"
     },
     "supported_source_routes": [
       {
@@ -7219,7 +7217,7 @@
         "display_name": "Bridge Factor",
         "factor_id": "bridge",
         "mandate_cost": 1,
-        "mechanical_chassis": "The source must state the bounded relation, target legality, action economy, resolution, counterplay, and cleanup that make the unlike Factor executable.",
+        "mechanical_chassis": "Like with like costs 0 Bridge Factors. Unlike usually costs 2 Bridge Factors. Contrary usually costs 3 or more Bridge Factors.",
         "source": {
           "anchor": "section:4:principle-correspondence",
           "source_id": "source.dao_aspect.opening"

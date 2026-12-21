@@ -86,10 +86,7 @@
     "1": 2,
     "11": 3,
     "17": 4
-   },
-   "covers": [
-    "This increases to three attacks at CL11 and four attacks at CL17."
-   ]
+   }
   },
   "tianxia.path.body_refining.feature.body_tempering": {
    "block": "resistance",

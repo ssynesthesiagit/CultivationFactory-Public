@@ -48,8 +48,7 @@
           "tianxia.aspect.fire"
         ],
         "display_name": "Combustive Step",
-        "minimum_cl": 3,
-        "summary": "Combustive Step canonical Fire talent normalized for the bounded C1A proof."
+        "minimum_cl": 3
       }
     },
     "FIRE_TAL_FIREBALL_ART": {
@@ -99,8 +98,7 @@
           "tianxia.aspect.fire"
         ],
         "display_name": "Fire Ward",
-        "minimum_cl": 2,
-        "summary": "Fire Ward canonical Fire talent normalized for the bounded C1A proof."
+        "minimum_cl": 2
       }
     },
     "FIRE_TAL_FLAME_LASH": {
@@ -150,8 +148,7 @@
           "tianxia.aspect.fire"
         ],
         "display_name": "Heat Haze",
-        "minimum_cl": 4,
-        "summary": "Heat Haze canonical Fire talent normalized for the bounded C1A proof."
+        "minimum_cl": 4
       }
     },
     "TAL_SCOUNDREL_HIDDEN_TOOL_CACHE": {
@@ -256,8 +253,7 @@
         "content_type": "source_document",
         "dependencies": [],
         "display_name": "C1A explicit no-equipment authority",
-        "minimum_cl": null,
-        "summary": "Bounded C1A source-backed typed-none authority for equipment."
+        "minimum_cl": null
       }
     },
     "tianxia.c1a.none.forged_techniques": {
@@ -286,8 +282,7 @@
         "content_type": "source_document",
         "dependencies": [],
         "display_name": "C1A explicit no-forged_techniques authority",
-        "minimum_cl": null,
-        "summary": "Bounded C1A source-backed typed-none authority for forged_techniques."
+        "minimum_cl": null
       }
     },
     "tianxia.c1a.none.foundation": {
@@ -316,8 +311,7 @@
         "content_type": "source_document",
         "dependencies": [],
         "display_name": "C1A explicit no-foundation authority",
-        "minimum_cl": null,
-        "summary": "Bounded C1A source-backed typed-none authority for foundation."
+        "minimum_cl": null
       }
     },
     "tianxia.c1a.none.manuals": {
@@ -346,8 +340,7 @@
         "content_type": "source_document",
         "dependencies": [],
         "display_name": "C1A explicit no-manuals authority",
-        "minimum_cl": null,
-        "summary": "Bounded C1A source-backed typed-none authority for manuals."
+        "minimum_cl": null
       }
     },
     "tianxia.c1a.none.method": {
@@ -376,8 +369,7 @@
         "content_type": "source_document",
         "dependencies": [],
         "display_name": "C1A explicit no-method authority",
-        "minimum_cl": null,
-        "summary": "Bounded C1A source-backed typed-none authority for method."
+        "minimum_cl": null
       }
     },
     "tianxia.origin_insight.street_hardened": {
@@ -766,14 +758,13 @@
           "tianxia.subpath.qi.cinder_heart_cultivator"
         ],
         "display_name": "Cinder Touch",
-        "minimum_cl": 3,
-        "summary": "CL3 feature granted by Cinder Heart Cultivator."
+        "minimum_cl": 3
       }
     }
   },
   "schema_version": "TianxiaFactory.TypedAuthorityPack.v1",
   "scope": "Exact C1A proof vertical slice only",
-  "seal_sha256": "b90ae13dd123d6feb249dd1803d189b4ea0b4ebe096d064db0897b1bea95ebeb",
+  "seal_sha256": "cd84015f0c31705d00590a9122672f5c7ceee91fc7509a33c2336f9780d0754e",
   "source_factory_sha256": "799d1f781067bed5b2743cc12fb7cfa81fac592e8af3d098e9572ca130766b8f",
   "version": "1.0.0"
 }

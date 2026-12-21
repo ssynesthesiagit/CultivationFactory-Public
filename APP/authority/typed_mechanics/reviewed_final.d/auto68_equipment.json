@@ -1,6 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewFinal.d.v1",
- "note": "Equipment aspect printed-text review, automation lane AUTO68 (2026-10-05, owner: 'automate everything'). One reviewed row per Equipment mechanic, keyed by the printed text's sha256. AUTO68's rule: a printed line stops being a GM reminder when the engine runs it, or when the printed text itself states it as a limitation of the talent; the printed text always stays available on hover (authority/typed_mechanics/rules_text.json).",
+ "note": "Equipment aspect printed-text review. One reviewed row per Equipment mechanic, keyed by the printed text's sha256. A printed line stops being a GM reminder when the engine runs it, or when the printed text itself states it as a limitation of the talent; the printed text always stays available on hover (authority/typed_mechanics/rules_text.json).",
  "mechanics": {
   "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance": {
    "text_sha256": "e02e802aa9dd9e803f5cba2896f758a54a4f5ba23480b41f81ade25e00a9a023",

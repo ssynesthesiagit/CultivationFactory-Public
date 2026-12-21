@@ -4,49 +4,31 @@
    "block": "scoundrel_talent",
    "kind": "quick_thievery",
    "covers": [
-    "Expend Martial Focus to use Dirty Trick or Steal as a Bonus Action.",
-    "Use Quick Thievery only once per turn."
+    "Expend Martial Focus to use Dirty Trick or Steal as a Bonus Action."
    ]
   },
   "tianxia.talent.scoundrel.core_conceptual_robberies#steal_equipment": {
    "block": "scoundrel_talent",
    "kind": "steal_equipment",
    "covers": [
-    "Cost: Expend Martial Focus",
-    "attempt to remove one worn item, including: a belt; sash; cloak; quiver; scabbard; component pouch; robe; shield; helmet; worn talisman; suit of armor; comparable worn equipment.",
-    "Make the Steal check with Disadvantage. Master Thief does not remove this Disadvantage.",
-    "On a success, the object appears in your free hand or one legal unoccupied space inside your Empty-Sleeve Hand range."
+    "Cost: Expend Martial Focus"
    ]
   },
   "TAL_SCOUNDREL_CLEANED_OUT": {
    "block": "scoundrel_talent",
-   "kind": "cleaned_out",
-   "covers": [
-    "take or reposition up to two accessible objects instead of one",
-    "Resolve both objects through the same successful check. You still need free hands or legal spaces for the objects."
-   ]
+   "kind": "cleaned_out"
   },
   "TAL_SCOUNDREL_SWITCHEROO": {
    "block": "scoundrel_talent",
-   "kind": "switcheroo",
-   "covers": [
-    "replace the stolen object with one different Tiny object you hold or plausibly carry."
-   ]
+   "kind": "switcheroo"
   },
   "tianxia.talent.scoundrel.reliances_reversals#impossible_fastening": {
    "block": "scoundrel_talent",
-   "kind": "impossible_fastening",
-   "covers": [
-    "expend Martial Focus to extend it to 1 minute",
-    "The target or an adjacent creature can take the Utilize action to end the hindrance early by undoing the knot, clearing the eyes, loosening the strap, removing the object, or otherwise solving the physical problem."
-   ]
+   "kind": "impossible_fastening"
   },
   "tianxia.talent.scoundrel.master_thief_expend_focus": {
    "block": "scoundrel_talent",
-   "kind": "master_thief",
-   "covers": [
-    "expend Martial Focus to ignore Disadvantage caused by an object being securely fastened, worn tightly, or held in two hands."
-   ]
+   "kind": "master_thief"
   }
  }
 }

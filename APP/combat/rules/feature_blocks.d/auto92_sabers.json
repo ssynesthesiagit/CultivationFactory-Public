@@ -130,9 +130,9 @@
             {
               "type": "speed",
               "applies_to": "target",
-              "flat": -10,
+              "flat": -15,
               "duration": "until_end_of_next_turn",
-              "evidence": "reduce the target\u2019s Speed by 10 feet until the end of its next turn"
+              "evidence": "spend 2 CP/Stamina on hit to reduce its Speed by 15 feet"
             }
           ]
         }

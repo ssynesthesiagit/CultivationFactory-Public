@@ -91,10 +91,7 @@
   },
   "STARS_BASE_STARBOLT": {
    "block": "stars",
-   "kind": "starbolt",
-   "covers": [
-    "You may target a legal object as well as a creature."
-   ]
+   "kind": "starbolt"
   },
   "tianxia.talent.stars.falling_spark_action_60_ft_10_ft_radius_2_cp": {
    "block": "stars",
@@ -111,40 +108,6 @@
   "tianxia.talent.stars.seven_star_step": {
    "block": "stars",
    "kind": "seven_star_step"
-  },
-  "tianxia.talent.pressure_points.eye_watering_point": {
-   "block": "shi_pp_point"
-  },
-  "tianxia.talent.pressure_points.stance_breaking_point": {
-   "block": "shi_pp_point"
-  },
-  "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#stolen_pulse_step": {
-   "block": "shi_pp_point",
-   "point_effects": [
-    {
-     "type": "pp_stolen_step",
-     "applies_to": "target"
-    }
-   ]
-  },
-  "tianxia.talent.pressure_points.weak_pulse_point": {
-   "block": "shi_pp_point",
-   "point_effects": [
-    {
-     "type": "intercept_healing",
-     "applies_to": "target",
-     "reduce": "pb",
-     "kinds": [
-      "hp",
-      "temp_hp"
-     ],
-     "duration": "until_start_of_your_next_turn",
-     "name": "Weak Pulse Point"
-    }
-   ],
-   "covers": [
-    "The reduction also applies if the first thing it gains is Temporary HP (the GM subtracts it; the table reduces healing)."
-   ]
   },
   "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#falling_gate_seal": {
    "block": "shi_pp_seal"
@@ -218,20 +181,13 @@
    "kind": "war_god",
    "keeps_compiling": true,
    "covers": [
-    "activate two Adrenaline talents at once",
-    "ignore the AC penalty from one active Adrenaline talent",
-    "increase reach by 5 feet",
-    "once per turn after taking damage, move 10 feet without provoking opportunity attacks"
+    "increase reach by 5 feet"
    ]
   },
   "tianxia.talent.berserker.court_of_the_unbroken_warpath_martial_domain": {
    "block": "berserker",
    "kind": "warpath",
-   "keeps_compiling": true,
-   "covers": [
-    "activate one Adrenaline talent without taking the normal -2 AC penalty",
-    "gain Resistance to forced movement, and deal double damage to unattended objects and temporary Barriers"
-   ]
+   "keeps_compiling": true
   },
   "TAL_BERSERKER_MERIDIAN_RENDING_BLOW": {
    "block": "berserker",
@@ -243,19 +199,12 @@
   },
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down": {
    "block": "berserker",
-   "kind": "beat_down",
-   "covers": [
-    "Battered lasts until the end of your second turn",
-    "Your Exertion effects that normally last until the start of your next turn instead last until the start of your second turn after the attack."
-   ]
+   "kind": "beat_down"
   },
   "tianxia.talent.berserker.shatter_earth_ruin": {
    "block": "berserker",
    "kind": "shatter_earth",
-   "keeps_compiling": true,
-   "covers": [
-    "Instead of attacking a creature, Batter the ground and expend Martial Focus (Exertion, Ruin)."
-   ]
+   "keeps_compiling": true
   }
  }
 }

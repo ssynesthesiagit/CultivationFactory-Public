@@ -35,13 +35,7 @@
       "cost": 1,
       "bonus": "pb",
       "reaction": false,
-      "covers": [
-        "No action is required.",
-        "You may use it once per round.",
-        "You may use it after learning that the saving throw failed.",
-        "You may use it only once on the same saving throw.",
-        "This bonus is not saving-throw proficiency."
-      ]
+      "covers": ["No action is required."]
     },
     "tianxia.path.body_refining.feature.meridian_reinforcement": {
       "block": "defense",

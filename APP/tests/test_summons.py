@@ -327,7 +327,7 @@ def test_a_guarding_servant_takes_the_edge_off_a_blow_beside_it():
     servant.action_available = True
     _use(engine, servant.entity_id, ".guard")
     reduced = typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, FOE)
-    assert 20 - 12 <= reduced <= 20 - 5 and not servant.reaction_available  # 1d8 + PB at CL 10
+    assert max(0, 20 - 28) <= reduced <= 20 - 7 and not servant.reaction_available  # 3d8 + PB at CL 10
 
 
 def test_the_owner_picks_how_many_come_and_which_beasts(tmp_path):

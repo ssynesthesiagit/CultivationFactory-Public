@@ -4,10 +4,7 @@
       "block": "vessel_native"
     },
     "tianxia.talent.puppetry.little_servant_s_errand": {
-      "block": "thread_errand",
-      "covers": [
-        "Your Thread the Object can manipulate unattended objects weighing up to 10 x your Proficiency Bonus pounds."
-      ]
+      "block": "thread_errand"
     }
   }
 }

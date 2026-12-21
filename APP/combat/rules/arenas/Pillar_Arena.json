@@ -1,6 +1,6 @@
 {
  "retired": true,
- "note": "Owner-editable arena for Factory test fights (owner 2026-09-24: default arena with pillars to break line of sight). Squares are 5 ft; x runs 0..width-1 west to east, y runs 0..height-1 north to south. terrain_type BLOCKED = pillar (cannot be entered, blocks line of sight); SIMPLE_COVER = +2 AC cover; QI_HAZARD = hazard. starting_positions: the two sides take the westmost and eastmost spots. Edits apply to the next new fight; saved fights keep the arena they started with.",
+ "note": "Owner-editable arena for Factory test fights. Squares are 5 ft; x runs 0..width-1 west to east, y runs 0..height-1 north to south. terrain_type BLOCKED = pillar (cannot be entered, blocks line of sight); SIMPLE_COVER = +2 AC cover; QI_HAZARD = hazard. starting_positions: the two sides take the westmost and eastmost spots. Edits apply to the next new fight; saved fights keep the arena they started with.",
  "battlefield_version": "1.0.0",
  "display_name": "Pillar Arena",
  "stable_id": "battlefield:factory_pillar_arena",

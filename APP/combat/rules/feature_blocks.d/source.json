@@ -15,27 +15,6 @@
           ]
         }
       ]
-    },
-    "tianxia.talent.source.old_mine_shelter_scripture": {
-      "block": "source_shelter",
-      "range_ft": 5,
-      "evidence": "That creature also gains Resistance to the same triggering damage.",
-      "damage_types": [
-        "acid",
-        "bludgeoning",
-        "cold",
-        "fire",
-        "force",
-        "lightning",
-        "necrotic",
-        "piercing",
-        "poison",
-        "psychic",
-        "radiant",
-        "slashing",
-        "thunder",
-        "untyped"
-      ]
     }
   }
 }

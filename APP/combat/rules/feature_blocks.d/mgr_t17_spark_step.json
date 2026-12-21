@@ -1,9 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.lightning.spark_step_bonus_action_0_cp_or_1_charge": {
-      "block": "lightning_combat",
-      "kind": "spark_step",
-      "keeps_compiling": true
-    }
-  }
-}

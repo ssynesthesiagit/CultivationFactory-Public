@@ -1,6 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
- "_note": "AUTO23 (Space aspect automation lane, 2026-10-04; owner: \"automate everything\"). Printed text: authority/typed_mechanics/rules_text.json. Records whose reviewed entry already lived in another file were edited there instead, so nothing is reviewed twice.",
+ "_note": "Printed text: authority/typed_mechanics/rules_text.json. Records whose reviewed entry already lived in another file were edited there instead, so nothing is reviewed twice.",
  "mechanics": {
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#blink_guard": {
    "text_sha256": "dd4ca1d21b9a59e64ce3b48f26c85b592e5cb1a218cfb1f69e1f91db35ba13f5",

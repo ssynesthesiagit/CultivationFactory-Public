@@ -165,7 +165,7 @@ _FINAL_CHARACTER_APP_ROOT = Path(__file__).resolve().parents[1]
 _PACKET_METHOD_SOURCE_PATH = _releases.select_release(key="methods").data["registry_path"]
 _PACKET_METHOD_SOURCE_SHA256 = _releases.select_release(key="methods").data["registry_sha256"]
 _PACKET_FOUNDATION_SOURCE_PATH = "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json"
-_PACKET_FOUNDATION_SOURCE_SHA256 = "4e04b8e4e151cb830fe1c85b14fcf83b63aa697d6f5ecfc1f5f1f850089a15d5"
+_PACKET_FOUNDATION_SOURCE_SHA256 = "7b8280b5bb42c66387293d24f970c910f376265dee23ab5d6b748f02e76c6407"
 _FOUNDATION_PACKET_ID = "packet.stage2.008.79561d39f58da1d2"
 _USER_DIRECTIVE_SOURCE_PATH = "USER_DIRECTIVE_CURRENT_CONVERSATION"
 _USER_DIRECTIVE_SOURCE_TEXT_MAX_BYTES = 65536
@@ -312,7 +312,7 @@ _AC_COMPILER_COMPONENTS = (
 _AC_COMPILER_FIELDS = _AC_COMPILER_COMPONENTS + ("total", "source_grant_ids")
 _AC_FORMULA_ID = "tianxia.core.baseline.unarmored_ac.owner_r1"
 _SPEED_AUTHORITY_PATH = "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json"
-_SPEED_AUTHORITY_SHA256 = "209cf2564cdd8099f5a6c3e7d3d585387ecb3eba2256d39cf906319bf0120328"
+_SPEED_AUTHORITY_SHA256 = "d7ca0be91c4be43308f700c8fbcb2070f09fe18d92ff4e500de18406eb780250"
 _SPEED_RULE_ID = "tianxia.core.human.walking_speed.v1"
 _SPEED_SOURCE = {
     "anchor": "line:11",
@@ -341,7 +341,7 @@ _SPEED_COMPILER_COMPONENTS = (
 )
 _SPEED_COMPILER_FIELDS = _SPEED_COMPILER_COMPONENTS + ("total", "source_grant_ids")
 _INITIATIVE_AUTHORITY_PATH = "authority/Tianxia_Core_Character_Baseline_Owner_Amendment_R1.json"
-_INITIATIVE_AUTHORITY_SHA256 = "2dec95e9b8087adf5fe9de4fa13a15c7c8e83ea12130549589ea1519db5290e0"
+_INITIATIVE_AUTHORITY_SHA256 = "9d8fa7432bc2f5139381f8aea3bf8e14c690620b1497393ae0b98fb9c38ceaf7"
 _INITIATIVE_RULE_ID = "tianxia.core.initiative.owner_r1"
 _INITIATIVE_AUTHORITY_RULE_ID = "tianxia.core.baseline.initiative_bonus.owner_r1"
 _INITIATIVE_FORMULA_ID = "tianxia.core.baseline.initiative_bonus.owner_r1"
@@ -11165,7 +11165,6 @@ def _project_modern_speed_for_compiler(
         if isinstance(row, Mapping) and row.get("rule_id") == _SPEED_RULE_ID
     ] if isinstance(baseline_rules, list) else []
     expected_baseline_row = {
-        "applicability": "Human",
         "authority_classification": "AUTHENTICATED_CANONICAL_SOURCE",
         "output_fields": ["/core_stats/speed_ft", "/core_stats/speed_generation/base_speed"],
         "rule_id": _SPEED_RULE_ID,
@@ -11440,7 +11439,6 @@ def _project_modern_initiative_for_compiler(
     ] if isinstance(authority_rules, list) else []
     expected_authority_row = {
         "anchor": "/rules/1",
-        "applicability": "All creatures using the ordinary initiative check",
         "check": {
             "ability": "DEX",
             "bonus_formula_id": _INITIATIVE_FORMULA_ID,
@@ -11453,11 +11451,6 @@ def _project_modern_initiative_for_compiler(
         },
         "output_fields": ["/core_stats/initiative_bonus", "/core_stats/initiative_generation"],
         "rule_id": _INITIATIVE_AUTHORITY_RULE_ID,
-        "rules": [
-            "Add only explicit initiative modifiers.",
-            "Advantage and Disadvantage use the ordinary check mechanism.",
-            "Street-Hardened grants situational Advantage under its authenticated trigger.",
-        ],
     }
     if (
         authority.get("amendment_id") != "Tianxia_Core_Character_Baseline_Owner_Amendment_R1"

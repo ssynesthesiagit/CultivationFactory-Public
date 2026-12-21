@@ -1,6 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
- "note": "Rider lane C2 (owner 2026-09-30: \"i want everything we can automated, keep going until its only the non-combat ones left\"): FULL text_sha256-bound entries for the Gravity, Stars, Pressure Points, Wrestling, Verdant Growth, Guardian and Berserker abilities whose printed lines were GM-only riders. Keys already reviewed in another file are edited there in place.",
+ "note": "FULL text_sha256-bound entries for the Gravity, Stars, Pressure Points, Wrestling, Verdant Growth, Guardian and Berserker abilities whose printed lines were GM-only riders. Keys already reviewed in another file are edited there in place.",
  "mechanics": {
   "GRAVITY_BASE_WEIGHTED_STRIKE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

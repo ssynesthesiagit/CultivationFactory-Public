@@ -196,7 +196,6 @@ def main() -> None:
         "sources": {
             "bible_book6": {"path": BIBLE_BOOK6, "sha256": sha256_bytes(raw)},
             "catalog": {"path": CATALOG_PATH, "sha256": sha256_bytes(catalog_file.read_bytes())},
-            "budget": "docs/plans/EQUIPMENT_AND_TREASURE_DRAFT_2026-09-22.md §4",
         },
         "grades": GRADE_TABLE,
         "grade_order": list(GRADES),

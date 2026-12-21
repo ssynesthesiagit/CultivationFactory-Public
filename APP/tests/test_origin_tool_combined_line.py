@@ -40,12 +40,10 @@ def _catalog_backgrounds() -> list[dict]:
 
 
 def _combined_line_picks() -> list:
-    """Every (Background, pick, other) from a fixed "X and Y" tool line in the catalog."""
+    """Every (Background, pick, other) from a fixed "X, Y" tool line in the catalog."""
     picks = []
     for row in _catalog_backgrounds():
         for line in row["tools_languages_trades"]["fixed_proficiencies"]:
-            if " and " not in line:
-                continue
             parts = sorted(granted_tool_keys([line]))
             for pick, other in permutations(parts, 2):
                 picks.append(pytest.param(
@@ -163,7 +161,7 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
     )
     assert validated["valid"], validated["blockers"]
     normalized = validated["normalized_mechanics"]
-    line = "poisoner’s kit and thieves’ tools"
+    line = "Poisoner's Kit, Thieves' Tools"
     assert normalized["origin"]["result"] == "expertise"
     assert normalized["proficiencies"]["tools"] == [line]
     assert normalized["proficiencies"]["tool_expertise"] == ["thieves' tools"]
@@ -177,7 +175,7 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
 
 
 def test_origin_pick_outside_combined_tool_line_still_rejected():
-    line = "poisoner’s kit and thieves’ tools"
+    line = "Poisoner's Kit, Thieves' Tools"
     normalized = _normalized(SHINOBI_ID, line, ["Deception", "Sleight of Hand"], "smith's tools")
     with pytest.raises(FoundryError) as raised:
         _project(normalized, SHINOBI_ID)

@@ -158,12 +158,12 @@
       "release_id": "foundations-complete-v04c-r1",
       "source_path": "non_aspect_authority/authority/Tianxia_Foundations_Unified_Transparent_GM_Screen_Catalog_v0_4C.md",
       "registry_path": "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json",
-      "corpus_sha256": "e7c9145597dd753301e6fb7c642866003e28025d417e1dda27114e9f961b6c48",
-      "manifest_sha256": "e5bba6418e8d5d3a35a894ae0bd18efec43c68c5e300c1710e496548f7273c9e",
+      "corpus_sha256": "c851b219d2d03bccb975901585249bbb74389202e7529f089faeb031d1f3263d",
+      "manifest_sha256": "f8587fe0831480e43c23ce5a34b85eb06a2ad157c22cbd2b35fa80c3c25864a9",
       "active_source_index_sha256": "e05617a04d99940d0a3b12e1cbe47b9b3047c3dcb6364380b0364cce27ea3ca6",
       "projection": {
-        "method_records_sha256": "bbde57ab1799f49cab634c070a32f7bfa7c7e997368eda35fb8e17427172314a",
-        "foundation_records_sha256": "50660179e6ef62d4732b577c2be5cf6fc0979505a6549328038d340128de5ace",
+        "method_records_sha256": "c5dd9505f1c8517c39c8d4f9167f42cb9eb44edc82c78d67f428b8400209bfd7",
+        "foundation_records_sha256": "c03c2646af451936f762fb8890d41169dc4dd7c4e0fbca85fe0ab87d97628bf0",
         "compiler_backed_method_ids_sha256": "f1fe7b3b5469fbd2c744729291989825eda007082d34f1344a612abbf3c9d7cb",
         "compiler_backed_foundation_ids_sha256": "167187d57e2f59f0588048ec1051f3109131d377b77e28b87ee1050c8a787cd5"
       },
@@ -200,7 +200,7 @@
         "Canonical/Foundations/Playable_v0_4C/weak_reed_tendons_v0_2B.md": "e3432a82a1f7741bfad3a873aee09a2210ef5f3db43a3a391ed6c0ba62a8ac08",
         "Canonical/Foundations/Playable_v0_4C/white_crane_cloud_step_v0_2B.md": "ef9d7f3da37ea82fe97cfff7eb645dc2eb6e17ea84d1deaa3bb587e0769b3946",
         "Canonical/Methods/Tianxia_Cultivation_Methods_Catalog.md": "26ada6ff28e997340a2d919bfde4ccf181be99329783be9151b4f5712b943f54",
-        "_CANON_AUTHORITY_MANIFEST.json": "e5bba6418e8d5d3a35a894ae0bd18efec43c68c5e300c1710e496548f7273c9e"
+        "_CANON_AUTHORITY_MANIFEST.json": "f8587fe0831480e43c23ce5a34b85eb06a2ad157c22cbd2b35fa80c3c25864a9"
       },
       "records": {
         "ancient_desolate_sacred_body_v0_2C": "13ea380d6470364aa72eba974137cc7e0bf1ef2824e74cb0a22c135182f1eeee",
@@ -234,7 +234,7 @@
         "mud_lotus_dantian_v0_2A": "3678aa816e09f1a914bf28a58380a3159b67932a00462dffd47d4122ecd887f0",
         "glass_heart_meridian_v0_2A": "a9f381c26381978b163cb8a7a08bbfda95846501459eb7a84b6cae1617c919d1"
       },
-      "registry_sha256": "4e04b8e4e151cb830fe1c85b14fcf83b63aa697d6f5ecfc1f5f1f850089a15d5",
+      "registry_sha256": "7b8280b5bb42c66387293d24f970c910f376265dee23ab5d6b748f02e76c6407",
       "source_sha256": "3a8e8528474807782ab42f6a848e80c5e7cecfec2b8fc61123b94b8abacccc3a"
     }
   },

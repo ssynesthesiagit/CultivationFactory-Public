@@ -8,12 +8,6 @@
     "PRESSURE_POINTS_BASE_NUMBING_POINT": {
       "block": "shi_pp_point_options"
     },
-    "tianxia.talent.pressure_points.grip_severing_point": {
-      "block": "shi_pp_point"
-    },
-    "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#qi_needle_tap": {
-      "block": "shi_pp_point"
-    },
     "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal": {
       "block": "shi_pp_seal"
     },

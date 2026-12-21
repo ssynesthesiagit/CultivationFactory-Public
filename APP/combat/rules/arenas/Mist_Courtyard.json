@@ -1,6 +1,6 @@
 {
  "retired": true,
- "note": "Built-in example tabletop map (owner 2026-09-25): stone shrines and a well block sight and movement, mist banks and a paper screen block sight only, curved garden walls, cover and difficult ground. Generated with combat/tabletop.py (to_battlefield); copy it in the map editor (Map -> Copy of Mist Courtyard) to make your own version.",
+ "note": "Built-in example tabletop map: stone shrines and a well block sight and movement, mist banks and a paper screen block sight only, curved garden walls, cover and difficult ground. Generated with combat/tabletop.py (to_battlefield); copy it in the map editor (Map -> Copy of Mist Courtyard) to make your own version.",
  "battlefield_version": "1.0.0",
  "display_name": "Mist Courtyard",
  "stable_id": "battlefield:factory_mist_courtyard",

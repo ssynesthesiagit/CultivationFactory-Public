@@ -90,7 +90,7 @@ def test_a_manual_owner_decides_after_the_d20_and_nothing_else_until_then(tmp_pa
     added = events(cold, jid, 'ROLL_BONUS_ADDED')[0]
     resolved = events(cold, jid, 'CHECK_RESOLVED')[0]
     rolled = events(cold, jid, 'CHECK_ROLLED')[0]['roll']
-    assert 1 <= added['value'] <= 4 and added['sides'] == 4
+    assert 1 <= added['value'] <= 6 and added['sides'] == 6
     assert resolved['total'] == rolled['total'] + added['value'] and resolved['added'] == ['softened_heart']
     assert state['actors'][A]['resources'][QI] == qi - 1 and 'pending_roll' not in state['actors'][A]
     assert cold().journeys.replay(jid)['status'] == 'PASS'

@@ -14634,8 +14634,7 @@
             "variant_feature": "Living Heavenly Tribulation"
           }
         ],
-        "retained_compatibility": "Storm, lightning, movement, and Domain Armament references to the parent remain compatible; ordinary wind-control clauses remain only where the variant feature preserves them.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Storm, lightning, movement, and Domain Armament references to the parent remain compatible; ordinary wind-control clauses remain only where the variant feature preserves them."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -14879,8 +14878,7 @@
             "variant_feature": "World Beneath the Black Sea"
           }
         ],
-        "retained_compatibility": "Water, abyss, pressure, and deep-sea prerequisites treat the variant as Abyssal Depths; parent movement or defense text applies only when repeated by the replacement feature.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Water, abyss, pressure, and deep-sea prerequisites treat the variant as Abyssal Depths; parent movement or defense text applies only when repeated by the replacement feature."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -15168,8 +15166,7 @@
             "variant_feature": "Undying Prima Materia"
           }
         ],
-        "retained_compatibility": "Mercury, transformation, liquid-body, and alchemical prerequisites treat the variant as Mercurial; the variant does not also receive the parent’s separate adaptation menu.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Mercury, transformation, liquid-body, and alchemical prerequisites treat the variant as Mercurial; the variant does not also receive the parent’s separate adaptation menu."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -15441,8 +15438,7 @@
             "variant_feature": "Cremate Heaven and Earth"
           }
         ],
-        "retained_compatibility": "Fire and cinder prerequisites remain compatible. Constructive forge, gift, and rebirth functions are lost unless the replacement feature expressly reproduces them.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Fire and cinder prerequisites remain compatible. Constructive forge, gift, and rebirth functions are lost unless the replacement feature expressly reproduces them."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -15729,8 +15725,7 @@
             "variant_feature": "Immortal Treasure Body"
           }
         ],
-        "retained_compatibility": "Artifact and treasure prerequisites remain compatible. The bound living treasure replaces ordinary broad treasury resonance; the character cannot run both independent artifact economies.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Artifact and treasure prerequisites remain compatible. The bound living treasure replaces ordinary broad treasury resonance; the character cannot run both independent artifact economies."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -16004,8 +15999,7 @@
             "variant_feature": "Myriad-Venom Sovereign"
           }
         ],
-        "retained_compatibility": "Poison, venom, toxin, and anti-poison prerequisites remain compatible. Parent poison doses and variant living venom are one lineage resource unless a feature explicitly distinguishes them.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Poison, venom, toxin, and anti-poison prerequisites remain compatible. Parent poison doses and variant living venom are one lineage resource unless a feature explicitly distinguishes them."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -16316,8 +16310,7 @@
             "variant_feature": "Sovereign of Ten Thousand Hearts"
           }
         ],
-        "retained_compatibility": "Emotion and heart prerequisites remain compatible. Cooperative emotional healing and weather are lost unless the variant replacement expressly preserves them.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Emotion and heart prerequisites remain compatible. Cooperative emotional healing and weather are lost unless the variant replacement expressly preserves them."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -16626,8 +16619,7 @@
             "variant_feature": "Nightmare Sovereign"
           }
         ],
-        "retained_compatibility": "Dream, sleep, and dream-travel prerequisites remain compatible. Ordinary restorative Dream Resonance is replaced by Nightmare Essence and cannot be generated or spent as a second pool.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Dream, sleep, and dream-travel prerequisites remain compatible. Ordinary restorative Dream Resonance is replaced by Nightmare Essence and cannot be generated or spent as a second pool."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -16907,8 +16899,7 @@
             "variant_feature": "Walking Apocalypse"
           }
         ],
-        "retained_compatibility": "Tribulation and calamity prerequisites remain compatible. Stored calamity, stolen tribulation, and devoured decree use the variant’s single printed resource and cannot be duplicated through parent features.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Tribulation and calamity prerequisites remain compatible. Stored calamity, stolen tribulation, and devoured decree use the variant’s single printed resource and cannot be duplicated through parent features."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
@@ -17255,8 +17246,7 @@
             "variant_feature": "Sovereign Soul Contract"
           }
         ],
-        "retained_compatibility": "Oath and contract prerequisites remain compatible only where they refer to explicit accepted terms. Witnessed obligations and pledged soul collateral are not two parallel ledgers; the variant uses Claims and collateral under its own rules.",
-        "conversion_rules_document": "Canonical/Paths/Qi/Tianxia_Qi_Cultivation_Executable_Variant_Relationships_R17.md"
+        "retained_compatibility": "Oath and contract prerequisites remain compatible only where they refer to explicit accepted terms. Witnessed obligations and pledged soul collateral are not two parallel ledgers; the variant uses Claims and collateral under its own rules."
       },
       "source_cl": {
         "basis": "owning_path_effective_cl_unless_explicit_feature_or_higher_authority_states_otherwise",
