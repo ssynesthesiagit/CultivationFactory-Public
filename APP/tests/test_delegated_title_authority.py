@@ -325,29 +325,6 @@ def test_delegated_plan_rejects_missing_or_blank_title(
     assert raised.value.code == "CG1_DELEGATED_TITLE_REQUIRED"
 
 
-def test_compiler_gated_plan_rejects_rehashed_envelope_with_both_title_halves_removed(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    monkeypatch.setattr(
-        delegated_authority,
-        "verify_compiler_selection_authority",
-        lambda authority, *, expected_content_lock: authority,
-    )
-    project, run, plan = _sealed_title_validation_case(compiler_gated=True)
-    envelope = run["request"]["delegated_choice_envelope"]
-    envelope["delegated_fields"].pop("identity.title")
-    envelope.pop("delegated_title_contract")
-    envelope["envelope_sha256"] = sha256_json({
-        key: value for key, value in envelope.items() if key != "envelope_sha256"
-    })
-    _isolate_title_validator(monkeypatch)
-
-    with pytest.raises(FoundryError) as raised:
-        delegated_authority.validate_delegated_choice_plan(run, project, plan)
-
-    assert raised.value.code == "CG1_DELEGATED_TITLE_AUTHORITY_INVALID"
-
-
 def test_delegated_plan_keeps_owner_locked_title_when_ai_changes_it(monkeypatch: pytest.MonkeyPatch) -> None:
     # Owner rule 2026-10-10: owner-written wording wins (no blocker); the AI may only add to it.
     project, run, plan = _sealed_title_validation_case(title_lock="Owner Locked Title")

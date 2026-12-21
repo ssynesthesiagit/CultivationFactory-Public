@@ -17,27 +17,22 @@ HOW TO RUN
     pytest -p no:cacheprovider --basetemp=/var/tmp/mmx83-pytest -q tests/test_save_reload_equivalence.py
     The whole grid takes a few minutes. To run less, set MMX83_SAVE_RELOAD:
 
-        MMX83_SAVE_RELOAD=fast    arm A for one stock control and one Factory fight,
-                                  plus those two fights' cuts
-        MMX83_SAVE_RELOAD=stock   the six stock controls only - no Factory character is
-                                  installed and no Factory fight is built
+        MMX83_SAVE_RELOAD=fast    arm A for the summons Factory fight only, and its cuts
         (unset)                   every fight
 
-    The mode is applied where the work is: it chooses the parametrised cuts, the baseline
-    fights the shared fixture plays, and which per-fight guards run, so a reduced run
-    really does less work. ``test_a_reduced_run_builds_only_the_selected_fights`` holds the
-    module to that. ``-k`` still deselects tests but cannot change which baselines get
-    built. Either way the two comparison guards at the bottom of the module play a stock
-    fight of their own, since a control they do not play would prove nothing. There is no
+    The mode is applied where the work is: it chooses the parametrised cuts and the
+    baseline fights the shared fixture plays, so a reduced run really does less work.
+    ``-k`` still deselects tests but cannot change which baselines get built. The
+    comparison guard at the bottom of the module plays the zones Factory fight of its own,
+    since a control it does not play would prove nothing. There is no
     marker registry in this repository, so the module follows the existing opt-in
     convention used by reference/addons/tests/test_log1_saved_ai_replay.py (an environment variable) rather
     than registering a marker in the shared tests/conftest.py.
 
 THE FIGHTS
-    Six stock controls on the unmodified gate4 roster - the three GATE4 seeds the
-    lock rounds already capture (GATE4-TEST / GATE4-AN-1 / GATE4-LEE) plus three more
-    seeds (LOCK5-A / LOCK5-B / LOCK5-C) - and two Factory-character fights, one
-    that summons servants and one that lays areas on the map.
+    Two Factory-character fights, one that summons servants and one that lays areas on
+    the map. The stock roster fights are not built: they seated the retired practice
+    fighters.
 
 CUT POINTS
     After decision 5, after decision 20, and at the midpoint of the fight, so the
@@ -74,15 +69,11 @@ import pytest
 from combat.factory_compiler import compile_character
 from combat.gate4_context import build_decision_context, build_reaction_context
 from combat.gate4_controller import LocalDeterministicController
-from combat.gate4_persistence import Gate4Persistence
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from tests.h1_support import ROOT, sheet
 
 # ---------------------------------------------------------------- the fights
-
-#: Stock controls: three seeds the lock rounds already capture, three more.
-STOCK_SEEDS = ("LOCK5-A", "LOCK5-B", "LOCK5-C", "GATE4-TEST", "GATE4-AN-1", "GATE4-LEE")
 
 #: A Factory character whose talents bring servants onto the battlefield.
 SUMMON_MIDS = ("tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation",
@@ -90,7 +81,6 @@ SUMMON_MIDS = ("tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestati
 #: A Factory character whose talents leave burning areas on the map.
 ZONE_MIDS = ("SMOKE_BASE_SMOKE_VEIL", "FIRE_BASE_CONFLAGRATION")
 
-STOCK_ROUNDS = 3
 FACTORY_ROUNDS = 6
 #: Enough decisions to reach the duration limit without an unbounded fight.
 STEP_CEILING = 200
@@ -118,14 +108,6 @@ def _install_factory(root, name, mids, primary):
                  for actor_id, document in zip(ids, documents)]
 
 
-def _start_stock(root, seed):
-    """The stock control: the unmodified gate4 roster on the given seed, exactly as the
-    lock-round captures (``tools/compare_anchor_ai.py``, ``tests/prompt_ui_replay.py``)
-    build it, but through the persistent session so the fight is really saved."""
-    session = Gate4Persistence(ROOT, root).create_match(match_seed=seed, maximum_rounds=STOCK_ROUNDS)
-    return session, session.match_id
-
-
 def _start_summons(root):
     ids, bundles = _install_factory(root, "summons", SUMMON_MIDS, "Stamina")
     return _start_factory(root, "summons", ids, bundles)
@@ -150,31 +132,22 @@ def _start_factory(root, name, ids, bundles):
 
 
 FIGHTS = {
-    "stock-LOCK5-A": (lambda root: _start_stock(root, "LOCK5-A"), 5),
-    "stock-LOCK5-B": (lambda root: _start_stock(root, "LOCK5-B"), 5),
-    "stock-LOCK5-C": (lambda root: _start_stock(root, "LOCK5-C"), 5),
-    "stock-GATE4-TEST": (lambda root: _start_stock(root, "GATE4-TEST"), 5),
-    "stock-GATE4-AN-1": (lambda root: _start_stock(root, "GATE4-AN-1"), 5),
-    "stock-GATE4-LEE": (lambda root: _start_stock(root, "GATE4-LEE"), 5),
     "factory-summons": (_start_summons, 2),
     "factory-zones": (_start_zones, 7),
 }
 
-#: Always run, whatever MMX83_SAVE_RELOAD says: one stock control and one Factory fight.
-FAST = ("stock-LOCK5-A", "factory-summons")
-#: The stock controls on their own, for a run that installs no Factory character.
-STOCK = tuple(name for name in FIGHTS if name.startswith("stock-"))
+#: Always run, whatever MMX83_SAVE_RELOAD says: the summons Factory fight.
+FAST = ("factory-summons",)
 
 #: What each documented mode builds. Anything unrecognised builds every fight.
-MODES = {"fast": FAST, "stock": STOCK}
+MODES = {"fast": FAST}
 
 
 def _selected(mode=None):
     """The fights this run builds, chosen by MMX83_SAVE_RELOAD.
 
     Read afresh each time rather than frozen at import, so the shared fixture and the
-    parametrised cuts always agree about the same run, and so the selection itself can be
-    tested (test_the_mode_picks_the_fights_to_build).
+    parametrised cuts always agree about the same run.
     """
     if mode is None:
         mode = os.environ.get("MMX83_SAVE_RELOAD", "")
@@ -294,8 +267,7 @@ def _build_arm_a(tmp_path_factory, names):
     """Play arm A once for each named fight, in its own root, and check it is a real fight.
 
     Separate from the fixture so the selection contract can be checked without playing
-    eight fights: test_a_reduced_run_builds_only_the_selected_fights calls this through the
-    fixture with a stand-in for _play_arm_a.
+    the fights.
     """
     played = {}
     for name in names:
@@ -382,73 +354,15 @@ def test_every_fight_is_a_real_fight_that_survives_a_restart(straight_through, t
 
 def test_the_comparison_can_tell_two_different_fights_apart(straight_through, tmp_path):
     """A guard on the guard: the byte comparison has to be able to report a difference, or
-    the equivalence proved above would be worth nothing. Two seeds of the same stock roster
+    the equivalence proved above would be worth nothing. A summons fight and a zones fight
     are two different games, and must not compare equal."""
     here = straight_through[FAST[0]]
     other = tmp_path / "other"
     other.mkdir()
-    elsewhere = _play(other, FIGHTS["stock-LOCK5-B"][0])
+    elsewhere = _play(other, FIGHTS["factory-zones"][0])
     assert here["steps"] > 0 and elsewhere["steps"] > 0
     for label in ("events", "rolls", "state"):
         assert _first_difference(here[label], elsewhere[label], label) is not None, (
             f"two different fights compared equal on {label}: the comparison is blind")
         assert _bytes_of(here[label]) != _bytes_of(elsewhere[label])
 
-
-def test_the_mode_picks_the_fights_to_build():
-    """MMX83f1: each documented mode names the fights it builds, and an unset or
-    unrecognised mode builds all of them."""
-    assert _selected("fast") == FAST
-    assert _selected("stock") == STOCK
-    assert _selected("") == tuple(FIGHTS)
-    assert _selected("nonsense") == tuple(FIGHTS)
-    assert set(FAST) < set(FIGHTS), "the fast set must be a strict subset of the grid"
-    assert set(STOCK) < set(FIGHTS), "the stock set must be a strict subset of the grid"
-    assert [name for name in FAST if not name.startswith("stock-")] == ["factory-summons"], (
-        "the fast set keeps one stock control and one Factory fight")
-    assert tuple(name.removeprefix("stock-") for name in STOCK) == STOCK_SEEDS, (
-        "the stock set must be exactly the six seeded stock controls")
-
-
-#: A stand-in arm, for the selection test only: the shape _build_arm_a checks, not a played
-#: fight. It lets the selection be tested without playing eight fights.
-_STAND_IN = {
-    name: {"choices": [["candidate-0", "Attack"]], "events": [[{}]], "rolls": [[{}]], "state": {},
-           "steps": 30, "reloaded_at": None, "summons": 1, "zones": 1}
-    for name in FIGHTS
-}
-
-
-def test_a_reduced_run_builds_only_the_selected_fights(monkeypatch, tmp_path_factory):
-    """MMX83f1: a reduced run must not pay for the fights it skipped.
-
-    The shared fixture used to walk every fight whatever MMX83_SAVE_RELOAD said, so `fast`
-    still built all eight baselines and the per-fight guards still demanded the Factory
-    fights: the documented quick check was not quick. This calls the shipped fixture with a
-    stand-in for _play_arm_a - a test double inside this module, no product code is touched -
-    and checks it builds exactly the selected fights in every documented mode.
-    """
-    built = []
-
-    def stand_in(root, name):
-        built.append(name)
-        return _STAND_IN[name]
-
-    fixture_function = getattr(straight_through, "__wrapped__", straight_through)
-    monkeypatch.setattr(f"{__name__}._play_arm_a", stand_in)
-    for mode, expected in (("fast", FAST), ("stock", STOCK), ("", tuple(FIGHTS))):
-        monkeypatch.setenv("MMX83_SAVE_RELOAD", mode)
-        built.clear()
-        played = fixture_function(tmp_path_factory)
-        assert tuple(played) == tuple(expected), (
-            f"MMX83_SAVE_RELOAD={mode or '<unset>'} built {tuple(played)}, expected {tuple(expected)}")
-        assert built == list(expected), f"the fixtures asked to play {built}"
-
-
-def test_an_arm_leaves_only_the_saved_fight_behind(tmp_path):
-    """Every arm works inside pytest's own tmp_path and saves the fight and nothing else,
-    so the harness leaves no scratch files behind on disk."""
-    root = tmp_path / "throwaway"
-    root.mkdir()
-    _play(root, FIGHTS[FAST[0]][0], cut=1)
-    assert sorted(p.name for p in root.iterdir()) == ["Combat"]

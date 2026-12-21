@@ -1013,18 +1013,14 @@ class Gate2Engine:
     # Match creation and transactions
     # ------------------------------------------------------------------
     def _create_match(self, seed: str, maximum_rounds: int) -> MatchState:
-        selected_primary = tuple(self._roster_setup.get("primary_actor_ids") or (AN, LEE, LING, BAI))
+        selected_primary = tuple(self._roster_setup.get("primary_actor_ids") or ())
         if len(selected_primary) < 2 or len(set(selected_primary)) != len(selected_primary):
             raise ValueError("C3C_DYNAMIC_ROSTER_INVALID")
         unknown = set(selected_primary) - set(self.actor_templates)
         if unknown:
             raise ValueError(f"C3C_DYNAMIC_ROSTER_UNKNOWN:{sorted(unknown)}")
         included = list(selected_primary)
-        if BAI in selected_primary:
-            included.append(CUI)
         team_overrides = dict(self._roster_setup.get("team_by_actor") or {})
-        if BAI in selected_primary:
-            team_overrides[CUI] = team_overrides.get(BAI, self.actor_templates[BAI].team_id)
         actors: dict[str, ActorState] = {}
         for entity_id in included:
             template = self.actor_templates[entity_id]
@@ -1119,7 +1115,6 @@ class Gate2Engine:
         self._initial_turn_hooks_requested = restored_journey
         battlefield = self.battlefield_document or json.loads((self.source_root / "combat_gate1/generated/Battlefield.json").read_text(encoding="utf-8"))
         self._append_event("MATCH_CREATED", SYSTEM_MATCH, payload={
-            **({"Cui_first_class": True} if CUI in actors else {}),
             "actors": sorted(actors), "battlefield_id": battlefield.get("stable_id"), "match_id": state.match_id,
             **({"rules": dict(state.rules)} if state.rules else {}),
         })
@@ -1416,8 +1411,6 @@ class Gate2Engine:
             typed_reactions.on_turn_start(self, actor)
         if actor.active:
             self._resolve_zone_triggers(actor, checkpoint="AT_TURN_START")
-        if actor.entity_id == BAI and not actor.active and self.state.actors[CUI].active:
-            self._cui_guard_and_rescue_default()
         if self.summon_records and self.state.terminal_result is None:
             from . import summons  # an uncommanded or absent creature's turn passes by itself
             self._summon_skip = summons.on_turn_start(self, actor)
@@ -1448,10 +1441,6 @@ class Gate2Engine:
         """Settle the entire turn boundary before checking victory."""
         with self.victory_deferred():
             actor = self.state.actors[actor_id]
-            if actor_id == LING:
-                self._resolve_zone_triggers_for_owner_end(LING)
-            if actor_id == BAI and actor.active and self.state.actors[CUI].active and not self._commanded_cui_this_turn:
-                self._cui_default_dodge()
             self._expire_for_checkpoint("END_OF_TURN", actor_id)
             self._append_event("TURN_ENDED", SYSTEM_TURN, actor_id=actor_id, payload={"round": self.state.round_number})
             if getattr(self, "_ext_event_depth", 0) > 0:
@@ -3471,12 +3460,9 @@ class Gate2Engine:
                 self._append_event("GM_RIDER", source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,),
                                    payload={"rider": "The defender moved out of the attack's reach or sight; the attack misses."})
                 return False, target
-            mirror_trace_available_before = actor.entity_id == LING and actor.resources.get("resource:ling_qi.mirror_trace", 0) >= 1
             from .targeting import attack_missed
             if attack_missed(self, actor, target, source_definition_id, attack_index, spec=spec):
                 return False, target
-            moon_sea_available_before = actor.entity_id == BAI and actor.resources.get("resource:bai_meizhen.moon_sea_radiance", 0) >= 1
-            ancestral_available_before = actor.entity_id == BAI and actor.resources.get("resource:bai_meizhen.ancestral_resonance", 0) >= 1 and not actor.turn_flags.get("bloodline_strike_used_this_turn")
             from . import attack_modes
             attack_kind = str(spec.get("attack_profile") or (spec.get("parameters") or {}).get("attack_kind") or "")
             typed_attack = spec.get("typed") or {}
@@ -3512,20 +3498,6 @@ class Gate2Engine:
                              checkpoints=attack_modes.checkpoint_results(checkpoint_results, removed_modes),
                              reasons=later_receipts)
             remember(self, [row for row in later_receipts if row])
-            from .paid_relocation import activation as relocation_activation, capture, causal_scope
-            spirit_intercession_owner = None
-            if target.entity_id == CUI and self._eligible_spirit_intercession(target):
-                dec = self._reaction_decision(intent, "ALLY_OR_COMPANION_ATTACKED", BAI, "reaction:bai_meizhen.spirit_intercession")
-                self._append_event("REACTION_WINDOW_OPENED", "reaction:bai_meizhen.spirit_intercession", actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={"checkpoint":"ALLY_OR_COMPANION_ATTACKED"})
-                if dec and dec.selection == "USE":
-                    with relocation_activation(self, self.state.actors[BAI], "reaction:bai_meizhen.spirit_intercession", independent=True):
-                        spirit_intercession_owner = capture(self)
-                        mode = "DISADVANTAGE"
-                        self.state.actors[BAI].reaction_available = False
-                        self._append_event("REACTION_RESOLVED", "reaction:bai_meizhen.spirit_intercession", actor_id=BAI, target_ids=(target.entity_id,), payload={"attack_mode":"DISADVANTAGE"})
-                        self._maybe_gain_moon_sea(self.state.actors[BAI], "PROTECTION_EVENT", "reaction:bai_meizhen.spirit_intercession")
-                else:
-                    self._append_event("REACTION_DECLINED", "reaction:bai_meizhen.spirit_intercession", actor_id=BAI, target_ids=(target.entity_id,))
             attack_bonus = int(spec.get("attack_bonus") or 0)
             from . import critical_attacks
             from .history_text import history_name
@@ -3609,41 +3581,8 @@ class Gate2Engine:
                 effective_ac, provisional_hit = on_attack_hit(self, actor, target, spec, total, natural, effective_ac,
                                                                correct_ac_miss=correct_at_ac,
                                                                replace_ac_miss=replace_at_ac)
-            if provisional_hit and target.entity_id == LING and spec.get("range_ft") is not None:
-                dec = self._reaction_decision(intent, "ATTACK_HIT_BEFORE_DAMAGE", LING, "reaction:ling_qi.qi_armor")
-                self._append_event("REACTION_WINDOW_OPENED", "reaction:ling_qi.qi_armor", actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={"checkpoint":"ATTACK_HIT_BEFORE_DAMAGE"})
-                if dec and dec.selection == "USE" and self._reaction_usable(LING, "reaction:ling_qi.qi_armor"):
-                    with relocation_activation(self, self.state.actors[LING], "reaction:ling_qi.qi_armor", independent=True):
-                        armor = self.reaction_parameters["reaction:ling_qi.qi_armor"]
-                        self._spend_resource(self.state.actors[LING], armor["resource"], armor["cost"], "reaction:ling_qi.qi_armor")
-                        self.state.actors[LING].reaction_available = False
-                        effective_ac += armor["ac_bonus"]
-                        provisional_hit = automatic_hit or total >= effective_ac
-                        self._append_event("REACTION_RESOLVED", "reaction:ling_qi.qi_armor", actor_id=LING, target_ids=(target.entity_id,), payload={"ac_bonus":armor["ac_bonus"],"new_ac":effective_ac,"hit_after_recheck":provisional_hit})
-                        if not provisional_hit:
-                            from .attack_outcomes import correct_ac_defense
-                            total, provisional_hit = correct_ac_defense(total, effective_ac, natural, spec, correct_at_ac)
-                            if not provisional_hit:
-                                provisional_hit = replace_at_ac(total, effective_ac)
-                else:
-                    self._append_event("REACTION_DECLINED", "reaction:ling_qi.qi_armor", actor_id=LING, target_ids=(target.entity_id,))
             if not provisional_hit:
-                if target.entity_id == LING and relation(self, actor, target) == ENEMY:
-                    self._maybe_gain_mirror_trace("HOSTILE_ATTACK_MISS", source_definition_id)
-                if target.entity_id in {BAI, CUI} and relation(self, actor, target) == ENEMY:
-                    self._maybe_gain_moon_sea(self.state.actors[BAI], "FAILED_HOSTILE_CONTEST", source_definition_id)
                 return False, target
-            if target.entity_id == CUI:
-                intercession = self._reaction_decision(intent, "ALLY_OR_COMPANION_ATTACKED", BAI, "reaction:bai_meizhen.spirit_intercession")
-                if intercession and intercession.selection == "USE":
-                    bai = self.state.actors[BAI]
-                    scope = (causal_scope(self, spirit_intercession_owner) if spirit_intercession_owner is not None else
-                             relocation_activation(self, bai, "reaction:bai_meizhen.spirit_intercession", independent=True))
-                    with scope:
-                        if "SPEND_QI" in intercession.option_ids and bai.resources.get("resource:bai_meizhen.qi", 0) >= 1:
-                            self._spend_resource(bai, "resource:bai_meizhen.qi", 1, "reaction:bai_meizhen.spirit_intercession")
-                        else:
-                            self._gain_resource(bai, "resource:bai_meizhen.cui_bond_strain", 1, "reaction:bai_meizhen.spirit_intercession")
             critical_qualified = critical_attacks.qualifies(self, actor, target, spec, attack_roll, intent, critical_threshold)
             critical = critical_attacks.resolve(self, actor, target, spec, attack_roll, intent,
                                                 source_definition_id, critical_threshold, qualified=critical_qualified)
@@ -3678,20 +3617,11 @@ class Gate2Engine:
             damage_roll = self.roller.roll(damage_spec, actor_id=actor.entity_id, reason=f"DAMAGE:{source_definition_id}:{attack_index}", critical=critical, fixed_damage=fixed)
             self._record_roll(damage_roll)
             damage_total = damage_roll.total + (0 if spec.get('normal_damage_replaced') else correction_damage)
-            if not spec.get('normal_damage_replaced') and critical and actor.entity_id == AN and self._has_condition(actor, "condition:an_eui.ruin_tempered"):
-                extra = self.roller.roll(damage_spec.model_copy(update={"count":2,"sides":6,"modifier":0}), actor_id=actor.entity_id, reason="RUIN_TEMPERED_CRITICAL")
-                self._record_roll(extra)
-                damage_total += extra.total
             from .technique_interception import damage_amount
             damage_total = damage_amount(self, actor.entity_id, source_definition_id, damage_roll.roll_id, damage_total)
             self._append_event("DAMAGE_ROLLED", source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={
                 **damage_roll.model_dump(mode="json"), "critical":critical, "combined_total":damage_total,
             })
-            weapon_charge = next((c for _, c in self._event_items(actor.conditions) if c.condition_id == "condition:lee_jia.lightning_charge.held_weapon"), None)
-            if weapon_charge is not None and not spec.get('normal_damage_replaced'):
-                damage_total += actor.proficiency_bonus
-                self._append_event("DAMAGE_ROLLED", "resource:lee_jia.lightning_charge", actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={"fixed_lightning_damage":actor.proficiency_bonus,"discharge":"HELD_WEAPON_NEXT_HIT"})
-                self._remove_lightning_charge_condition(actor, weapon_charge.instance_id, "WEAPON_HIT_DISCHARGE")
             damage_type = spec.get("damage_type") or "UNTYPED"
             components=spec.get('damage_components') or ()
             if components:
@@ -3701,20 +3631,6 @@ class Gate2Engine:
                 reaction_depth=reaction_depth, attack_context=attack_context, components=components)
             if self.state.terminal_result is not None:
                 return True, target
-            if hp_damage > 0 and spec.get("parameters", {}).get("severance_generation"):
-                self._maybe_gain_severance(actor)
-            if target.active:
-                if mirror_trace_available_before:
-                    self._open_follow_up_window(actor, target, source_definition_id, intent, ["action:ling_qi.reflection_cut"])
-                if actor.entity_id == BAI and source_definition_id != "action:bai_meizhen.water_lash":
-                    follow_ups: list[str] = []
-                    if moon_sea_available_before:
-                        follow_ups.append("action:bai_meizhen.moon_disc_descent")
-                    if ancestral_available_before and source_definition_id in {"action:bai_meizhen.numbing_venom_palm", "action:bai_meizhen.blackwater_serpent_court"}:
-                        follow_ups.append("action:bai_meizhen.bloodline_strike")
-                    self._open_follow_up_window(actor, target, source_definition_id, intent, follow_ups)
-            if actor.entity_id == BAI and hp_damage > 0:
-                self._maybe_gain_moon_sea(actor, "VISIBLE_MANIFESTATION_HIT", source_definition_id)
             return True, target
 
     def _resolve_attack_then_save(self, actor: ActorState, target: ActorState, action: ActionDefinition, intent: ActionIntent) -> None:

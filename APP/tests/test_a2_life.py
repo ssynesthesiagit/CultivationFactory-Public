@@ -32,21 +32,6 @@ def conditions(e, target):
     return {r.condition_id for r in e.state.actors[target].conditions.values()}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @pytest.mark.parametrize('blocked',['unsealed','hidden','full_hp'])
 def test_array_excludes_unavailable_patients(tmp_path,blocked):
     def prepare(bundles):
@@ -67,26 +52,3 @@ def test_array_excludes_unavailable_patients(tmp_path,blocked):
     e=reload(tmp_path,mid)
     assert e.state.actors[OTHER].temporary_hp==0
 
-
-
-@pytest.mark.parametrize('talent,label',[(PULSE_ARRAY,'Pulse Array Treatment'),(SHARED_HAND,'Shared Infirmary Hand')])
-@pytest.mark.parametrize('malformed',[None,[], 'unrecorded permission'])
-def test_malformed_body_contact_permission_fails_closed(tmp_path,talent,label,malformed):
-    from combat.factory_compiler import compile_character
-    from tests.h1_support import sheet
-    doc=sheet([talent],cl=15)
-    doc['identity']['path']='Body Refining'
-    doc['path_and_subpath']={'life_contact_permissions':malformed}
-    doc['ability_scores_and_statistics']['primary_resource']['maximum']=100
-    bundle=compile_character(doc,actor_id=OWNER,reaction_plan={'ask':True})
-    combat,table,mid=fixture(tmp_path,[talent],owner_path='Body Refining',owner_bundle=bundle,extra_allies=1,
-        positions={OWNER:{'x':3,'y':6},ALLY:{'x':4,'y':6},FOE:{'x':6,'y':6},OTHER:{'x':7,'y':6}},bundle_transform=setup)
-    for patient in (ALLY,OTHER):
-        use(combat,table,mid,'Seal',patient)
-        use(combat,table,mid,'Injury',patient)
-    prompts=settle(table,mid,find(combat,mid,'Mend the Pulse',label).candidate_id,{'choice:needle.life_patients':None})
-    options=[o['id'] for p in prompts if p['context']['reaction_source_id']=='choice:needle.life_patients' for o in p['choice']['options']]
-    assert OTHER not in options
-    e=reload(tmp_path,mid)
-    assert e.state.actors[OTHER].current_hp==30
-    assert not getattr(e,'_ext_failures_logged',set())

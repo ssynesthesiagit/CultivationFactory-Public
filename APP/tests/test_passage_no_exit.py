@@ -13,6 +13,7 @@ from combat.gate5_service import CombatService, CombatServiceError
 from combat.creature_passage import finish
 from combat.gate2_runtime_models import Position, ActionIntent
 from tests import lock8_support as S
+from tests.factory_character_support import factory_match
 
 
 def test_inactive_mover_needs_no_exit_when_start_and_stop_are_occupied():
@@ -90,7 +91,7 @@ def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):
     from combat.gate3_reducer import canonical_state_sha256
     from tests.h1_support import ROOT
     service = CombatService(ROOT, tmp_path)
-    original = service.persistence.create_match(match_seed='SOL116-REFUSAL')
+    original = factory_match(service.persistence, 'SOL116-REFUSAL')
     actor_id = original.engine.state.current_actor_id
     service.set_controller_mode(original.match_id, actor_id=actor_id, controller_mode='LOCAL_AUTO')
     before = canonical_state_sha256(original.engine.state)

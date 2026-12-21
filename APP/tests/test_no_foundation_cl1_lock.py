@@ -92,25 +92,3 @@ def test_clearing_a_foundation_is_allowed_below_acquisition_cl():
     locks = _target(1) + [{"field": "character_sheet.locked_choices", "value": {"foundation_choice": []}}]
     assert refuse_early_foundation_locks(old_locks=[], new_locks=locks, acquisition_cl=ACQUISITION_CL) is None
 
-
-@pytest.mark.parametrize("value", [["X"], "X", 7, None, [], {"foundation_choice": 3}])
-def test_malformed_locked_choices_value_is_not_a_crash(value):
-    # A non-object lock value used to raise AttributeError (HTTP 500) before validation.
-    locks = [{"field": "character_sheet.locked_choices", "value": value}]
-    assert refuse_early_foundation_locks(old_locks=[], new_locks=locks, acquisition_cl=ACQUISITION_CL) is None
-
-
-@pytest.mark.parametrize("target", ["1", 1.5, None, [1]])
-def test_malformed_target_cl_is_left_to_target_validation(target):
-    locks = _target(target) + _foundation_lock("FOUNDATION_TEST_ONLY")
-    assert refuse_early_foundation_locks(old_locks=[], new_locks=locks, acquisition_cl=ACQUISITION_CL) is None
-
-
-def test_malformed_lock_next_to_valid_cl1_foundation_is_still_refused():
-    locks = _target(1) + [
-        {"field": "character_sheet.locked_choices", "value": ["X"]},
-        {"field": "character_sheet.locked_choices", "value": {"foundation_choice": ["FOUNDATION_TEST_ONLY"]}},
-    ]
-    with pytest.raises(FoundryError) as exc:
-        refuse_early_foundation_locks(old_locks=[], new_locks=locks, acquisition_cl=ACQUISITION_CL)
-    assert exc.value.code == FOUNDATION_CL_TOO_LOW

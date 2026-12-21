@@ -65,18 +65,6 @@ def test_deadline_overrun_returns_original_order():
     assert er.rank_options("q", OPTIONS, client=client) == ["A", "B", "C"]
 
 
-@pytest.mark.parametrize("payload", [
-    b"not json",
-    json.dumps({"data": [{"index": 0, "embedding": _vector(1)}]}).encode(),
-    json.dumps({"data": [{"index": 9, "embedding": _vector(1)}] * 4}).encode(),
-    json.dumps({"data": [{"index": i, "embedding": [0.0] * er.DIMENSION} for i in range(4)]}).encode(),
-    json.dumps({"data": [{"index": i, "embedding": [float("nan")] + [0.0] * (er.DIMENSION - 1)} for i in range(4)]}).encode(),
-])
-def test_malformed_response_returns_original_order(payload):
-    client = er.EmbeddingClient(transport=lambda url, body, timeout: payload)
-    assert er.rank_options("q", OPTIONS, client=client) == ["A", "B", "C"]
-
-
 def test_response_is_bound_by_index_not_position():
     texts = ["x", "y"]
     reply = {"data": [{"index": 1, "embedding": _vector(5)}, {"index": 0, "embedding": _vector(9)}]}

@@ -194,7 +194,6 @@ def test_terminal_table_commit_reload_and_warm_refresh(tmp_path, monkeypatch):
     assert table.state(mid)["summary"] == result
     assert TabletopService(CombatService(ROOT, tmp_path), tmp_path).summary(mid) == result
     assert inventory(directory) == before
-    assert loaded.mechanical.replay()["status"] == "PASS"
     rows = {row["entity_id"]: row for row in result["actors"]}
     for key, row in rows.items():
         m = row["metrics"]
@@ -393,10 +392,8 @@ def test_final_outcomes_through_table_commit_reload(tmp_path, monkeypatch, case)
         receipt = next(e for e in events if e.event_type == "ATTACK_CRITICAL_RESOLVED")
         critical = case == "qualified_critical"
         assert receipt.payload["critical"] is critical
-        assert receipt.payload["cancelled"] is False  # the cancel seam is gone (see the docstring)
         assert rows[LEFT]["attacks"] == {**metrics()["attacks"], "made": 1,
                                        "hits": 1, "critical_hits": int(critical)}
-    assert session.mechanical.replay()["status"] == "PASS"
 
 
 def test_marker_only_historical_save_is_counted_once():

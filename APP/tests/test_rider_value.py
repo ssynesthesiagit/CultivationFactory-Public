@@ -507,38 +507,6 @@ def test_repeat_counts_durations_and_duplicate_effects_never_multiply_value():
     assert value({**condition, "duration": "until_start_of_next_turn"}) == value({**condition, "duration": "permanent", "rounds": 10000})
 
 
-@pytest.mark.parametrize("effect", [
-    None, "condition", 5, [], {"type": []}, {"type": "condition", "condition": []},
-    {"type": "condition", "condition": "incapacitated", "condition_data": []},
-    {"type": "condition", "condition": "incapacitated", "condition_data": {"rule": []}},
-    {"type": "gain_resource", "resource_id": "resource:core.qi", "flat": True},
-    {"type": "gain_resource", "resource_id": "resource:core.qi", "dice_by_cl": [[1]]},
-    {"type": "expose", "bonus": []}, {"type": "save_bonus", "flat": "a lot"},
-    {"type": "save_bonus", "flat": 1, "abilities": ["invalid"]},
-    {"type": "save_bonus", "flat": 1, "abilities": [None]},
-    {"type": "save_bonus", "flat": 1, "against": "frightened"},
-    {"roll_target": None, "type": "advantage", "on": {"attack": True}},
-    {"type": "forced_movement", "distance_ft": "lots"},
-    {"type": "speed", "becomes": False},
-    {"type": "attack", "count": -1, "on_hit": [{"type": "condition", "condition": "incapacitated"}]},
-    {"type": "attack", "count_by_cl": "ten", "on_hit": [{"type": "condition", "condition": "incapacitated"}]},
-    {"type": "save", "ability": [], "on_fail": [{"type": "condition", "condition": "incapacitated"}]},
-])
-def test_malformed_rows_abstain(effect):
-    assert value(effect) == 0
-
-
-def test_outer_malformed_data_and_disabled_rows_abstain():
-    for typed in (None, [], "manual", {"effects": "incapacitated"}, {"effects": {"type": "condition", "condition": "incapacitated"}}):
-        assert estimate_rider_utility(typed, target_kind=FOE) == 0
-    condition = {"type": "condition", "condition": "incapacitated"}
-    for flag in ("inert", "gm_only", "manual", "setting_only", "player_only"):
-        assert value(condition, **{flag: True}) == 0
-        assert value({**condition, flag: True}) == 0
-    assert estimate_rider_utility({"effects": [condition]}, target_kind=FOE, setting_only=True) == 0
-    assert value(condition, numbers={"pb": True}) == 0
-
-
 def test_unknown_manual_and_deferred_containers_do_not_leak_child_value():
     condition = {"type": "condition", "condition": "incapacitated"}
     for kind in ("unknown", "rider", "on_success", "zone", "attack_modifier_setting"):

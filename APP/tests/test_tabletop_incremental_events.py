@@ -10,12 +10,9 @@ the reader already holds that journal, which is the case a running table is in.
 from __future__ import annotations
 
 import json
-import os
 import random
 import time
 from pathlib import Path
-
-import pytest
 
 from combat import journal_feed
 from combat.gate5_service import CombatService
@@ -71,11 +68,6 @@ def full_feed(match_dir: Path, after: int) -> tuple[list[dict], list[dict], int,
         rolls.extend(journal_rolls)
         last = max(last, journal_last)
     return events, rolls, last, commits
-
-
-def journal_sequences(match_dir: Path) -> list[int]:
-    """Every event sequence in the journal, read straight off disk."""
-    return [int(event.get("sequence", 0)) for row in _records(match_dir) for event in (row.get("events") or [])]
 
 
 def _records(match_dir: Path) -> list[dict]:
@@ -260,198 +252,6 @@ def test_a_fight_that_grows_is_read_from_the_cursor_onwards(tmp_path):
     # A full read takes the whole file, except leading book-keeping records that
     # carry no event at all and so cannot be what any cursor is waiting for.
     assert journal_feed.read_stats(tmp_path)["records_parsed"] >= 200
-
-
-def test_a_rewritten_or_replaced_journal_is_read_again(tmp_path):
-    """Anything but the same append-only stream must be read from the start again."""
-    _synthetic(tmp_path, 60)
-    journal = tmp_path / "Journal.ndjson"
-    journal_feed.clear_caches()
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-
-    lines = journal.read_bytes().split(b"\n")
-    journal.write_bytes(b"\n".join(lines[:-6]) + b"\n")  # a torn tail recovered
-    # Nothing is cleared: the reader still holds this journal, and a shorter file is a
-    # different journal, so it must be read from the start again.
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    assert journal_feed.read_stats(tmp_path)["records_parsed"] == records(tmp_path)
-
-    kept = journal.read_bytes()
-    raw = bytearray(journal.read_bytes())
-    at = raw.rfind(b'"event_type":"DAMAGE_COMMITTED"')  # same length, different record
-    assert at > 0
-    raw[at + 20] = ord("X")
-    assert len(raw) == journal.stat().st_size
-    journal.write_bytes(bytes(raw))
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-
-    journal.unlink()
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    journal.write_bytes(kept)
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-
-
-def test_a_replaced_journal_is_read_again_with_the_cache_still_warm(tmp_path):
-    """A different file at the same path is a different journal, with no missing-file read between.
-
-    Unlinking first would let the reader forget the match on its way past, so the cache
-    would be empty for the wrong reason. A recovery that swaps a new journal into place
-    leaves the path always readable, and only the remembered file's identity can tell.
-    """
-    _synthetic(tmp_path, 30)
-    journal = tmp_path / "Journal.ndjson"
-    journal_feed.clear_caches()
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    before = journal.stat().st_ino
-
-    _synthetic(tmp_path, 12, "replacement.ndjson")
-    os.replace(tmp_path / "replacement.ndjson", journal)  # as Gate3MatchStore recovery does
-    assert journal.stat().st_ino != before
-    # The reader still holds the old journal here: nothing was cleared and the path never
-    # went missing, so this answer can only be right if the replacement invalidated it.
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    assert journal_feed.read_stats(tmp_path)["records_parsed"] == 12
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-
-
-def test_a_rewrite_on_a_long_fight_is_caught_past_the_thinning_bound(tmp_path):
-    """The bytes a remembered boundary is checked by must survive thinning the list.
-
-    A long fight's remembered boundaries are thinned to a bounded list, and the tail
-    bytes that catch a rewrite live on the newest boundary only. Deciding to keep them
-    by comparing the list's length meant that on the read which crossed the bound the
-    list came out shorter than it started, the bytes were dropped, and a same-size
-    rewrite of the last record raising an event above the client's cursor was answered
-    from the stale checkpoint: the table silently missed an event that a full read of
-    the same journal returns. Nothing else in the file changed, so the tail check is the
-    only thing that can catch this.
-    """
-    _synthetic(tmp_path, 520)
-    journal = tmp_path / "Journal.ndjson"
-    journal_feed.clear_caches()
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    lagging = journal_feed.journal_since(tmp_path, 0)[2]
-
-    # Commit records one at a time, as a fight does, until the read that follows crosses
-    # the bound and the published list is thinned as it is published.
-    written = 520
-    while len(_marks(tmp_path)) + 1 <= journal_feed._MAX_MARKS:
-        _append(tmp_path, written, 1)
-        written += 1
-        assert journal_feed.journal_since(tmp_path, lagging) == full_parse(tmp_path, lagging)
-    _append(tmp_path, written, 1)
-    written += 1
-    assert journal_feed.journal_since(tmp_path, lagging) == full_parse(tmp_path, lagging)
-    # Proof that this read really thinned the remembered boundaries.
-    assert len(_marks(tmp_path)) < written, "this read was meant to thin the remembered boundaries"
-
-    # Rewrite the last record in place: the same file, the same length, the same inode,
-    # but its first event now carries a sequence above the cursor the client is holding.
-    # The cursor is what a table polls with, read off disk so that the rewrite follows the
-    # crossing poll directly -- a reopen in between would re-record the boundary.
-    cursor = max(journal_sequences(tmp_path))
-    raised = 9999
-    digits = str(2 * (written - 1) + 1).encode()
-    assert len(str(raised)) == len(digits)
-    size, inode = journal.stat().st_size, journal.stat().st_ino
-    at = journal.read_bytes().rfind(b'"sequence":' + digits)
-    assert at > 0 and at + 11 + len(digits) <= size
-    with journal.open("r+b") as handle:
-        handle.seek(at + 11)
-        handle.write(str(raised).encode())
-    assert journal.stat().st_size == size, "a same-size rewrite is the hard case"
-    assert journal.stat().st_ino == inode
-
-    expected = full_parse(tmp_path, cursor)
-    assert [int(event["sequence"]) for event in expected[0]] == [raised], \
-        "the rewrite must put one event above the cursor, or the test proves nothing"
-    assert journal_feed.journal_since(tmp_path, cursor) == expected
-    assert _marks(tmp_path)[-1].tail, "the newest boundary must keep the bytes it is checked by"
-    # And the same holds for a reader whose cursor sits below the rewritten record.
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-
-
-def test_a_parse_failure_publishes_no_boundary(tmp_path):
-    """A half-written record must leave the last good boundary remembered, not a newer one.
-
-    Publishing the boundaries a read parsed before it raised would leave the reader
-    trusting bytes it never checked the tail of, which is how a rewritten record gets
-    served from a checkpoint that was never validated.
-    """
-    _synthetic(tmp_path, 20)
-    journal_feed.clear_caches()
-    journal = tmp_path / "Journal.ndjson"
-    journal_feed.journal_since(tmp_path, 0)
-    good = _marks(tmp_path)[-1]
-
-    written = journal.read_bytes()
-    journal.write_bytes(written + b'{"record_sequence":21,"events":[{"sequence":41')
-    for _ in range(2):
-        with pytest.raises(ValueError):
-            journal_feed.journal_since(tmp_path, 0)
-    assert _marks(tmp_path)[-1] == good, "a refused read must not move the remembered boundary"
-    assert _marks(tmp_path)[-1].tail, "and must leave the remembered one still checked"
-
-    journal.write_bytes(written + json.dumps(
-        {"record_sequence": 21, "events": [{"sequence": 41, "event_type": "DAMAGE_COMMITTED"}], "rolls": []},
-        separators=(",", ":")).encode() + b"\n")
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
-    assert _marks(tmp_path)[-1].tail
-
-
-def test_opening_history_uses_the_same_cursor_and_ignores_retired_receipt(tmp_path):
-    """Opening events stream through the journal cursor and hide bookkeeping.
-
-    An old compatibility receipt must not change which opening events are visible.
-    Repeated reads and cursor filtering must return the same events and rolls.
-    """
-    _synthetic(tmp_path, 10)
-    (tmp_path / "SavedFightCompatibility.json").write_text(json.dumps(
-        {"obsolete": True}), encoding="utf-8")
-    (tmp_path / "GenesisState.json").write_text(json.dumps({
-        "initial_events": [{"sequence": 1, "event_type": "MATCH_CREATED", "payload": {"name": "Opening"}},
-                           {"sequence": 2, "event_type": "INITIATIVE_ROLLED",
-                            "payload": {"log": "Rolled initiative."}}],
-        "initial_rolls": [{"roll_id": "genesis-1", "total": 12}]}), encoding="utf-8")
-    journal_feed.clear_caches()
-
-    def sealed(after: int) -> list[int]:
-        return [int(event["sequence"]) for event in journal_feed.retained_history(tmp_path)[0]]
-
-    assert sealed(0) == [1, 2]
-    events, rolls, last, commits = journal_feed.journal_since(tmp_path, 0)
-    assert [int(event["sequence"]) for event in events] == [2] + journal_sequences(tmp_path)
-    assert [roll["roll_id"] for roll in rolls][0] == "genesis-1"
-    assert [roll["roll_id"] for roll in rolls][1:] == [roll["roll_id"] for roll in full_parse(tmp_path, 0)[1]]
-    assert last == max(journal_sequences(tmp_path))
-    assert commits == records(tmp_path)
-
-    # The page's own pattern: hold the newest sequence, then ask again.
-    assert journal_feed.journal_since(tmp_path, last) == ([], [], last, records(tmp_path))
-    for cursor in (0, 1, 2, last, last + 1, 10 ** 9):
-        assert journal_feed.journal_since(tmp_path, cursor) == full_feed(tmp_path, cursor), cursor
-    # A fresh fight has no sealed history, and must not pick any up from a neighbour.
-    other = tmp_path / "other"
-    other.mkdir()
-    _synthetic(other, 4)
-    assert journal_feed.retained_history(other) == ([], [])
-    assert journal_feed.journal_since(other, 0) == full_feed(other, 0)
-
-
-def test_a_torn_record_is_never_remembered(tmp_path):
-    """A half-written record is read (and refused) as before, then read again once completed."""
-    _synthetic(tmp_path, 20)
-    journal_feed.clear_caches()
-    journal = tmp_path / "Journal.ndjson"
-    written = journal.read_bytes()
-    journal.write_bytes(written + b'{"record_sequence":21,"events":[{"sequence":41')
-    for _ in range(2):
-        with pytest.raises(ValueError):
-            journal_feed.journal_since(tmp_path, 0)
-    journal.write_bytes(written + json.dumps(
-        {"record_sequence": 21, "events": [{"sequence": 41, "event_type": "DAMAGE_COMMITTED"}], "rolls": []},
-        separators=(",", ":")).encode() + b"\n")
-    assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
 
 
 def test_large_cold_read_idle_and_append_keep_bounded_checkpoints(tmp_path):

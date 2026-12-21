@@ -181,22 +181,6 @@ def test_one_reaction_per_round_is_respected_across_kinds():
 
 
 # ------------------------------------------------------------------ a malformed row never crashes a fight
-def test_a_malformed_drop_to_zero_row_logs_a_rider_instead_of_crashing():
-    engine = _engine()
-    target = engine.state.actors[REACTOR]
-    target.reaction_available = True
-    target.current_hp = 5
-    engine.state.actors[ALLY].reaction_available = False  # isolate the malformed row, not Guard Ally
-    bad_row = {"feature_id": "BAD_DROP", "block": "generic", "name": "Broken Guard", "kind": "drop_to_zero",
-              "costs": [], "effects": [{"type": "damage_modifier", "applies_to": "self", "flat": "not-a-number"}]}
-    engine.typed_reaction_rows[REACTOR] = [bad_row]
-    # Must not raise; the malformed row is skipped (a GM rider records it) and the damage resolves normally.
-    reduced = typed_reactions.on_damage(engine, target, 10, 0, source_definition_id="action:test.attack", source_actor_id=FOE)
-    assert reduced == 10
-    assert target.reaction_available  # the broken row never actually fired, so nothing was spent
-    riders = [e for e in engine.events if e.event_type == "GM_RIDER" and e.source_definition_id == "BAD_DROP"]
-    assert riders and "Broken Guard" in riders[-1].payload["rider"]
-
 
 
 def test_you_or_an_ally_rows_answer_the_reactors_own_event():

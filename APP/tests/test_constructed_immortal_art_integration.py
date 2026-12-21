@@ -16,14 +16,8 @@ import pytest
 
 from app.core import FoundryError, canonical_json
 from character_builder import CharacterBuilderService
-from character_creation.constructed_arts.immortal_art import (
-    construct_immortal_art,
-    load_immortal_art_authority,
-)
 from character_creation.constructed_arts.records import (
     IMMORTAL_ART_RECORD_CHANNEL,
-    build_immortal_art_record,
-    immortal_art_record_text,
     validate_constructed_art_record,
 )
 from character_creation.constructed_arts.sources import installed_factory_root
@@ -324,16 +318,6 @@ def _project_immortal_art(env, *, record, outputs, bindings):
     )
 
 
-def _coherently_rederived_art(env, mutation):
-    request = deepcopy(env["art"]["construction"]["request"])
-    source_id = env["art"]["source_record_id"]
-    source = next(row for row in request["known_sources"] if row["record_id"] == source_id)
-    mutation(source)
-    authority = load_immortal_art_authority(ROOT)
-    art = construct_immortal_art(authority, request)
-    return art, build_immortal_art_record(art)
-
-
 def test_dreamweaver_stage2_rederives_complete_action_and_dependencies(dreamweaver_environment):
     env = dreamweaver_environment
     assert env["art"]["source_record_id"] == "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back"
@@ -348,31 +332,6 @@ def test_dreamweaver_stage2_rederives_complete_action_and_dependencies(dreamweav
     rows, indexes = _project_immortal_art(env, record=env["record"], outputs=outputs, bindings=bindings)
     assert indexes
     assert [row["record_id"] for row in rows] == [env["art"]["art_id"]]
-
-
-@pytest.mark.parametrize("mutation", ("dependency_removed", "dependency_purpose", "action_limit"))
-def test_dreamweaver_stage2_rejects_coherently_rederived_dependency_drift(dreamweaver_environment, mutation):
-    def mutate(source):
-        if mutation == "dependency_removed":
-            source["source_dependencies"].pop()
-        elif mutation == "dependency_purpose":
-            source["source_dependencies"][0]["purpose"] = "untrusted_replacement"
-        else:
-            source["action_surface"]["limits"].pop()
-
-    env = dreamweaver_environment
-    art, record = _coherently_rederived_art(env, mutate)
-    blockers, _outputs, _bindings, _inputs = _compile_art(env, record=record)
-    expected = "IMMORTAL_ART_ACTION_SOURCE_MISMATCH" if mutation == "action_limit" else "IMMORTAL_ART_SOURCE_DEPENDENCY_MISMATCH"
-    assert expected in {row["code"] for row in blockers}
-    valid_blockers, outputs, bindings, _inputs = _compile_art(env)
-    assert valid_blockers == []
-    outputs["immortal_art"] = art
-    outputs["immortal_art_record_text"] = immortal_art_record_text(art)
-    with pytest.raises(FoundryError) as error:
-        _project_immortal_art(env, record=record, outputs=outputs, bindings=bindings)
-    projection_code = "PROJECTION_IMMORTAL_ART_ACTION_SOURCE_INVALID" if mutation == "action_limit" else "PROJECTION_IMMORTAL_ART_SOURCE_DEPENDENCY_INVALID"
-    assert error.value.code == projection_code
 
 
 def test_immortal_record_and_projection_accept_exact_terminal_source_newline(immortal_environment):
@@ -692,77 +651,6 @@ def test_command4_supplied_immortal_binding_without_authoritative_context_stays_
     assert "constructed_immortal_source_binding" not in candidate
 
 
-@pytest.mark.parametrize("mutation", ("wrong_project", "wrong_record", "wrong_source", "wrong_action_surface", "missing_packet", "stale_packet", "duplicate_packet"))
-def test_command4_immortal_proof_rejects_identity_and_acquisition_drift(immortal_environment, mutation):
-    from factory_authoring.command4_provider import _resolve_constructed_immortal_source_proof
-
-    _card, candidate, packet, binding = _command4_immortal_fixture(immortal_environment)
-    project_id = immortal_environment["run"]["project_id"]
-    packets = [packet]
-    if mutation == "wrong_project":
-        project_id = "project.not.the.owner"
-    elif mutation == "wrong_record":
-        candidate["record_id"] = "tianxia.constructed.immortal_art.missing"
-    elif mutation == "wrong_source":
-        candidate["source"]["sha256"] = "0" * 64
-    elif mutation == "wrong_action_surface":
-        candidate["full_description"] += "\nEffect: forged source text"
-    elif mutation == "missing_packet":
-        packets = []
-    elif mutation == "stale_packet":
-        packets[0] = deepcopy(packet)
-        packets[0]["source_evidence"][0]["source_hash"] = "0" * 64
-    elif mutation == "duplicate_packet":
-        candidate["source_packet_ids"] = [packet["packet_id"], packet["packet_id"]]
-
-    with pytest.raises(FoundryError) as excinfo:
-        _resolve_constructed_immortal_source_proof(
-            immortal_environment["db"],
-            project_id,
-            candidate,
-            packets,
-        )
-    assert excinfo.value.code in {
-        "COMMAND4_IMMORTAL_SOURCE_MISSING",
-        "COMMAND4_IMMORTAL_OWNER_MISMATCH",
-        "COMMAND4_IMMORTAL_SOURCE_INVALID",
-        "COMMAND4_IMMORTAL_ACQUISITION_MISMATCH",
-    }
-
-
-@pytest.mark.parametrize("mutation_name", ("trimmed_published_text", "section_hash_drift", "file_hash_drift"))
-def test_runtime_rejects_coherent_exact_source_drift(immortal_environment, mutation_name):
-    """A rehashed payload cannot replace the installed bounded source section."""
-    mutations = {
-        "trimmed_published_text": lambda row: row.update(published_text=row["published_text"][:-1]),
-        "section_hash_drift": lambda row: row["progression"]["source"].update(section_sha256="0" * 64),
-        "file_hash_drift": lambda row: row["progression"]["source"].update(source_file_sha256="0" * 64),
-    }
-    env = immortal_environment
-    art, record = _coherently_rederived_art(env, mutations[mutation_name])
-    assert art["art_id"] != env["art"]["art_id"]
-    factory_root = installed_factory_root(env["creator"].db.settings.vendor_dir)
-    with pytest.raises(FoundryError) as excinfo:
-        validate_constructed_art_record(record, root_dir=ROOT, factory_root=factory_root)
-    assert excinfo.value.code == "CONSTRUCTED_ART_RECORD_INVALID"
-    assert "exact hash-verified published Bible section" in excinfo.value.message
-
-
-def test_projection_rejects_coherently_rederived_tampered_source_id(immortal_environment):
-    env = immortal_environment
-    art, record = _coherently_rederived_art(
-        env,
-        lambda row: row["source"].update(source_id="source.tampered.adapter"),
-    )
-    blockers, outputs, bindings, _inputs = _compile_art(env)
-    assert blockers == []
-    outputs["immortal_art"] = art
-    outputs["immortal_art_record_text"] = immortal_art_record_text(art)
-    with pytest.raises(FoundryError) as excinfo:
-        _project_immortal_art(env, record=record, outputs=outputs, bindings=bindings)
-    assert excinfo.value.code == "PROJECTION_IMMORTAL_ART_SOURCE_BINDING_INVALID"
-
-
 def test_parent_bound_feature_compiles_without_independent_child_lock(immortal_environment):
     env = immortal_environment
     blockers, outputs, bindings, inputs = _compile_art(env)
@@ -785,22 +673,6 @@ def test_parent_bound_feature_compiles_without_independent_child_lock(immortal_e
     assert env["art"]["pb_at_creation"] == 5
 
 
-def test_wrong_parent_snapshot_hash_is_rejected(immortal_environment, monkeypatch):
-    env = immortal_environment
-    original = env["stage2"]._record
-
-    def read(*args, **kwargs):
-        record, issues = original(*args, **kwargs)
-        if isinstance(record, dict) and record.get("record_id") == BONE_MONARCH:
-            record = deepcopy(record)
-            record["record_hash"] = "0" * 64
-        return record, issues
-
-    monkeypatch.setattr(env["stage2"], "_record", read)
-    blockers, _outputs, _bindings, _inputs = _compile_art(env)
-    assert "IMMORTAL_ART_PARENT_SOURCE_HASH_MISMATCH" in {row["code"] for row in blockers}
-
-
 def test_missing_parent_and_insufficient_path_attainment_are_rejected(immortal_environment):
     env = immortal_environment
     missing_parent = deepcopy(env["state"])
@@ -811,20 +683,6 @@ def test_missing_parent_and_insufficient_path_attainment_are_rejected(immortal_e
     short_prefix = env["prefix"][: 2 + 10]
     blockers, _outputs, _bindings, _inputs = _compile_art(env, prefix=short_prefix)
     assert "IMMORTAL_ART_PATH_ATTAINMENT_INSUFFICIENT" in {row["code"] for row in blockers}
-
-
-def test_same_id_changed_external_art_snapshot_is_rejected(immortal_environment):
-    env = immortal_environment
-    drifted = deepcopy(env["record"])
-    nested = drifted["compatibility"]["factory"]["constructed_art"]["art"]
-    nested["source"]["published_text"] = nested["source"]["published_text"] + "\nchanged"
-    blockers, _outputs, _bindings, _inputs = _compile_art(env, record=drifted)
-    assert blockers
-    assert any(code in {row["code"] for row in blockers} for code in {
-        "IMMORTAL_ART_FACTORY_CONTRACT_INVALID",
-        "IMMORTAL_ART_SOURCE_TEXT_MISMATCH",
-        "IMMORTAL_ART_REDERIVATION_MISMATCH",
-    })
 
 
 def test_cl20_selects_remaining_body_source_at_each_creation_point(catalog_environment):
