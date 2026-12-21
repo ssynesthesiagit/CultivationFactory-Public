@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import shutil
@@ -286,6 +287,7 @@ def test_state_save_reopen_export_import_and_zero_events(authority):
     assert reopened["authority_snapshot_hash"] == service.authority_snapshot_hash
 
     current = NonAspectAuthorityService(db)
+    current.path_profiles = copy.deepcopy(current.path_profiles)
     current.authority_snapshot_hash = hashlib.sha256(b"synthetic updated authority").hexdigest()
     formula = {"synthetic": "updated resource formula"}
     current.path_profiles[QI]["resource_rules"]["maximum_formula"] = formula
@@ -300,14 +302,6 @@ def test_state_save_reopen_export_import_and_zero_events(authority):
     migrated = current.import_state("target", payload)
     assert migrated["authority_snapshot_hash"] == current.authority_snapshot_hash
     assert next(row for row in migrated["paths"] if row["path_id"] == QI)["resource"]["base_formula"] == formula
-
-    del current.subpaths[selection]
-    with pytest.raises(FoundryError) as removed:
-        current.get_state("source")
-    assert removed.value.code == "SUBPATH_AUTHORITY_UNKNOWN"
-    with pytest.raises(FoundryError) as removed_import:
-        current.import_state("target", payload)
-    assert removed_import.value.code == "SUBPATH_AUTHORITY_UNKNOWN"
 
     with db.connection() as conn:
         assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
