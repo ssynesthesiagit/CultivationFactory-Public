@@ -1,0 +1,6 @@
+APP/tests/test_rec1_p1cr5_owner_authority.py
+APP/tests/test_roof_movement.py
+APP/tests/test_summons.py
+APP/tests/test_typed_executor.py
+APP/tests/test_w5_production_receipt_identity.py
+APP/tests/test_zones.py
