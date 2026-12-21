@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      sha: ${{ steps.resolve.outputs.sha }}
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
       node: ${{ steps.plan.outputs.node }}
@@ -38,13 +37,6 @@ jobs:
           name: plan
           path: plan.json
           if-no-files-found: error
-      - id: resolve
-        # Resolve once so every shard compares the same public snapshot.
-        run: |
-          # Replays compare with public main: the pipe pushes every landed main there.
-          sha=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | awk '{print $1}')
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "no public main"; exit 1; }
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
   pytest:
     needs: baseline
     if: needs.baseline.outputs.count != '0'   # a Node-only request plans no Python shard
@@ -78,17 +70,6 @@ jobs:
       - run: python -m pip install -r APP/requirements/requirements-dev.txt
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends librsvg2-bin
         if: matrix.needs_rsvg
-      - name: Resolve public snapshot replay baseline
-        # Both trees are parentless public snapshots. Never fetch private Git
-        # history. The baseline is public main, the last landed main.
-        run: |
-          git fetch --depth=1 "https://github.com/${{ github.repository }}.git" '${{ needs.baseline.outputs.sha }}'
-          base=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
-          # Guards read APP blobs directly with ls-tree/cat-file; no ancestor
-          # history or separate worktree is needed for this public snapshot.
-          git cat-file -e "$base:APP/tests/replay_base.py"
-          git cat-file -e "$base:APP/tests/wall_height_stock_capture.py"
-          echo "CF_REPLAY_BASE=$base" >> "$GITHUB_ENV"
       - run: python ci/public_test_shard.py --count ${{ needs.baseline.outputs.count }} --index ${{ matrix.shard }}
         if: always()
         env:

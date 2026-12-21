@@ -350,47 +350,12 @@ class BattlefieldDefinition(StrictModel):
         return self
 
 
-class EncounterTeam(StrictModel):
-    team_id: str
-    participant_ids: tuple[str, ...]
-
-
-class EncounterDefinition(StrictModel):
-    stable_id: str
-    kind: Literal[DefinitionKind.ENCOUNTER]
-    display_name: str
-    source: str
-    encounter_version: str
-    battlefield_id: str
-    teams: tuple[EncounterTeam, ...]
-    companion_owner: dict[str, str]
-    victory_condition: Literal["OPPOSING_PRIMARY_COMBATANTS_INACTIVE"]
-    history_model: Literal["LINEAR_COMMITTED_WITH_SNAPSHOTS"]
-    control_progression: tuple[Literal["MANUAL", "LOCAL_DETERMINISTIC", "MANUAL_AI_BRIDGE"], ...]
-
-    @model_validator(mode="after")
-    def validate_encounter(self) -> "EncounterDefinition":
-        if not STABLE_ID_RE.fullmatch(self.stable_id) or not STABLE_ID_RE.fullmatch(self.battlefield_id):
-            raise ValueError("encounter and battlefield IDs must be stable IDs")
-        if not SEMVER_RE.fullmatch(self.encounter_version):
-            raise ValueError("encounter_version must be x.y.z")
-        if len(self.teams) != 2:
-            raise ValueError("Gate 1 encounter requires exactly two teams")
-        primary = [member for team in self.teams for member in team.participant_ids]
-        if len(primary) != 4 or len(set(primary)) != 4:
-            raise ValueError("Gate 1 encounter requires four unique primary participants")
-        if self.control_progression != ("MANUAL", "LOCAL_DETERMINISTIC", "MANUAL_AI_BRIDGE"):
-            raise ValueError("control progression must match the frozen vertical slice")
-        return self
-
-
 Definition = Annotated[
     Union[
         MechanicalDefinition,
         CharacterSourceMappingDefinition,
         DoctrineInputDefinition,
         BattlefieldDefinition,
-        EncounterDefinition,
     ],
     Field(discriminator="kind"),
 ]

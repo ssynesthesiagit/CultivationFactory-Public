@@ -4,12 +4,9 @@ Used by SeatRunner's view assembly. Names/trails/verbs come from the existing
 Aspect profile, or tenets from the policy's bound bundled doctrine. Missing
 names stay explicitly unnamed; this projection does not define new Dao rules.
 """
-import json
-from pathlib import Path
-import re
 
 
-def dao_view(policy, source_root, profile=None):
+def dao_view(policy, profile=None):
     result = {"name": "Unnamed Dao", "role": list(policy.role),
               "posture": policy.posture_labels or {},
               "preferred_distance_ft": policy.preferred_range_bands_ft,
@@ -34,15 +31,5 @@ def dao_view(policy, source_root, profile=None):
                                    if r.startswith("Dao: ")), "Unnamed Dao")
             result["temperament"] = {"fighting": ", ".join(policy.role)}
             return result
-        # Only a canonical doctrine id selects a public generated artifact.
-        match = re.fullmatch(r"doctrine:([a-z0-9_]+)\.gate1", policy.source_doctrine_id or "")
-        if match:
-            path = Path(source_root) / "combat_gate1/generated/doctrines" / (match[1] + ".json")
-            try:
-                doctrine = json.loads(path.read_text())["doctrine"]
-                if doctrine["doctrine_id"] == policy.source_doctrine_id:
-                    result["tenets"] = list(doctrine["components"].get("dao") or [])
-            except (OSError, ValueError, KeyError):
-                pass
         result["temperament"] = {"fighting": "; ".join(result["tenets"] or result["role"])}
     return result

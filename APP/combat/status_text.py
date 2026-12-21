@@ -517,18 +517,12 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
             condition = matches.pop(0) if matches else None
             row.update(describe(engine, actor, row, dict(getattr(condition, "data", None) or {}), actors, definitions,
                                 condition_rules=table, mark_readings=mark_readings))
-    # What Cultivation Level each character reached, read once for the area cards below (see area_wording). Absent from
-    # a view that does not carry it, in which case the abbreviation is expanded in words instead of resolved.
-    levels = {str(row.get("entity_id")): (row.get("character_summary") or {}).get("cultivation_level")
-              for row in presentation.get("actors") or []}
     for zone in presentation.get("zones") or []:
         from .zones import terrain_rules
 
         profile = zone.get("trigger_profile") or {}
         data = dict(profile)
         data["owner_id"] = zone.get("owner_id")
-        # The area's own Cultivation Level, so a printed clause that scales by it can show the real number (see area_wording).
-        owner_level = levels.get(str(zone.get("owner_id")))
         parts = [plain(profile.get("reading") or profile.get("description"))]
         for terrain in profile.get("terrain") or []:
             parts.append(plain((terrain_rules().get("terrains") or {}).get(terrain, {}).get("evidence")))
@@ -536,7 +530,7 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
         # The chosen talents' printed inside-clauses that no effect carries (Pure Darkness's "Darkvision is reduced to
         # 5 feet"): the zone card is the one place a player standing in it is told what the area itself does. Read
         # through area_wording so a clause the print scales by Cultivation Level reaches the card in plain words.
-        parts.extend(area_wording(clause, owner_level) for clause in profile.get("inside_text") or [])
+        parts.extend(area_wording(clause) for clause in profile.get("inside_text") or [])
         wall = profile.get("wall") or {}
         if wall.get("blocks_movement"):
             parts.append("Blocks movement.")

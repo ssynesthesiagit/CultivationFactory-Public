@@ -873,9 +873,6 @@ main { padding: 0; }
 .combat-action-status { font-size: .65rem; font-weight: 850; }
 .combat-sheet-resource-list { display: grid; gap: .35rem; }
 .combat-sheet-resource-list > div { display: flex; justify-content: space-between; gap: .5rem; padding: .4rem .5rem; border-bottom: 1px solid var(--combat-border); }
-.combat-sheet-feature-list { display: grid; gap: .3rem; padding: 0; list-style: none; }
-.combat-sheet-feature-list li { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; }
-.combat-sheet-feature-list span { color: var(--combat-muted); }
 .combat-sheet-identity-list { display: grid; grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr); gap: .3rem .6rem; margin: 0 0 .7rem; font-size: .7rem; }
 .combat-sheet-identity-list dt { color: var(--combat-muted); }
 .combat-sheet-identity-list dd { margin: 0; overflow-wrap: anywhere; }
@@ -909,7 +906,6 @@ main { padding: 0; }
 .combat-character-dialog-header h3 { margin: .1rem 0 0; }
 .combat-character-dialog-header button { min-width: 2.6rem; min-height: 2.6rem; font-size: 1.35rem; }
 .combat-character-dialog > p { margin: .8rem 1rem; }
-#combatCharacterDialogBody { padding: 0 1rem 1rem; }
 .combat-authority-section { margin-top: .8rem; padding: .8rem; border: 1px solid var(--combat-border); border-radius: .65rem; background: var(--cf-deep-panel-2); }
 .combat-authority-section h4 { margin: 0 0 .6rem; }
 .combat-authority-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .45rem; }

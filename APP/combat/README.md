@@ -24,10 +24,4 @@ Not implemented in Gate 1:
 - local tactical scoring;
 - AI bridge or combat UI.
 
-Compile the retained vertical slice with:
-
-```text
-python -m combat.cli --gate1-root combat_gate1 --output <external-output-directory>
-```
-
-The compiler writes deterministic JSON artifacts. It does not modify the Factory database or `UserData`.
+The fight engine runs on the committed `combat_gate1/generated/Battlefield.json` and `Encounter.json`. Nothing in this folder writes the Factory database or `UserData`.

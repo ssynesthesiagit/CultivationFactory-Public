@@ -121,7 +121,7 @@ def test_background_and_token_visuals_cannot_change_mechanics(tmp_path: Path) ->
         for field in (
             'entity_id', 'position', 'hit_points', 'defenses', 'speed_ft',
             'movement_remaining_ft', 'turn_state', 'resources', 'conditions',
-            'action_definitions', 'action_availability', 'features',
+            'action_definitions', 'action_availability',
         ):
             assert left[field] == right[field]
     assert _actor(before, VISUAL_TOKEN_ACTOR_ID)['visual'] != _actor(after, VISUAL_TOKEN_ACTOR_ID)['visual']

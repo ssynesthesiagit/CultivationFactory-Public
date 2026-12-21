@@ -14116,17 +14116,6 @@ const combatHumanizeId = value => String(value || "")
   .split(":").at(-1)
   .replaceAll("_", " ")
   .replace(/\b\w/g, letter => letter.toUpperCase());
-const combatHasPersistentCharacterSheet = actor => Boolean(
-  actor?.sheet_link?.available
-  && actor.sheet_link.route
-  && actor.sheet_link.route_kind === "PERSISTENT_CHARACTER_SHEET"
-);
-const combatHasCharacterAuthorityDetails = actor => Boolean(
-  actor?.sheet_link?.available
-  && actor.sheet_link.route
-  && actor.sheet_link.route_kind === "CHARACTER_AUTHORITY_DETAILS"
-);
-
 function combatSetDiagnostic(value) {
   document.getElementById("combatDiagnostics").textContent = typeof value === "string" ? value : pretty(value);
 }
@@ -14715,7 +14704,7 @@ function setCombatWorkspaceView(view) {
   document.getElementById("combatTechnicalView").classList.toggle("active", technical);
   if (technical && combatInteractionDraft) cancelCombatMapSelection("Map selection canceled when Advanced view opened.", false);
   if (!technical) renderCombatMatch();
-  else { renderCombatInteractionBar(); combatUpdateAuthorityDetailsControl(); }
+  else { renderCombatInteractionBar(); }
 }
 
 // Owner 2026-09-25: build a fight from your own finished characters, team by team
@@ -15010,14 +14999,6 @@ function combatEnsureSelectedActor() {
   if (!combatSelectedActorId && combatFollowCurrentTurn) combatSelectedActorId = combatPresentation?.current_actor_id || combatPresentation?.actors?.[0]?.entity_id || null;
 }
 
-function combatUpdateAuthorityDetailsControl() {
-  const authorityButton = document.getElementById("combatCharacterAuthorityDetails");
-  if (!authorityButton) return;
-  const inspectedActor = combatProjectionActor(combatSelectedActorId);
-  authorityButton.disabled = !combatHasCharacterAuthorityDetails(inspectedActor);
-  authorityButton.textContent = inspectedActor ? `Character Authority Details: ${inspectedActor.display_name}` : "Character Authority Details";
-}
-
 function combatSetMobileTab(tab) {
   combatMobileTab = ["map", "teams", "feed", "history"].includes(tab) ? tab : "map";
   const workspace = document.getElementById("combatOwnerWorkspace");
@@ -15081,7 +15062,6 @@ function renderCombatMatch() {
     const winner = final.terminal_result?.winning_team_id ? (final.teams?.[final.terminal_result.winning_team_id] || final.terminal_result.winning_team_id) : "Draw";
     document.getElementById("combatControllerSummary").textContent = `Fight Complete · ${winner} · ${final.counts.events} events · ${final.counts.rolls} rolls · verification ${final.verification.status}`;
   }
-  combatUpdateAuthorityDetailsControl();
   const findingBanner = document.getElementById("combatPresentationFindingBanner");
   const visibleFindings = (state.findings || []).filter(row => ["WARNING", "ERROR"].includes(row.severity));
   findingBanner.hidden = !visibleFindings.length;
@@ -15730,41 +15710,18 @@ function combatSheetResourcesSection(actor) {
   }
   if (!list.childElementCount) { const empty = document.createElement("p"); empty.textContent = "No expendable combat resources."; list.appendChild(empty); }
   section.appendChild(list);
-  const featureHeading = document.createElement("h4"); featureHeading.textContent = "Combat features"; section.appendChild(featureHeading);
-  const features = document.createElement("ul"); features.className = "combat-sheet-feature-list";
-  for (const feature of (actor.features || []).slice(0, 16)) {
-    const item = document.createElement("li");
-    const name = document.createElement("strong"); name.textContent = feature.display_name;
-    const type = document.createElement("span"); type.textContent = combatHumanizeId(feature.category);
-    item.append(name, type); features.appendChild(item);
-  }
-  section.appendChild(features);
   return section;
 }
 
 function combatSheetCharacterSection(actor) {
   const section = document.createElement("section"); section.className = "combat-sheet-section";
-  const heading = document.createElement("h4"); heading.textContent = "Persistent Character Sheet"; section.appendChild(heading);
-  const character = actor.character_summary || {};
+  const heading = document.createElement("h4"); heading.textContent = "Controller"; section.appendChild(heading);
   const detail = document.createElement("dl"); detail.className = "combat-sheet-identity-list";
   const rows = [
-    ["Path", character.path || "—"],
-    ["Realm", character.realm || "—"],
-    ["Cultivation level", character.cultivation_level ? `CL ${character.cultivation_level}` : "—"],
     ["Controller", combatControlLabel(actor.controller)]
   ];
   for (const [term, value] of rows) { const dt = document.createElement("dt"); dt.textContent = term; const dd = document.createElement("dd"); dd.textContent = value; detail.append(dt, dd); }
   section.appendChild(detail);
-  if (combatHasPersistentCharacterSheet(actor)) {
-    section.appendChild(combatSheetButton("Open Persistent Character Sheet", () => openCombatPersistentCharacterSheet(actor), "primary-action"));
-  } else {
-    const limitation = document.createElement("p");
-    limitation.className = "honest-limit";
-    limitation.textContent = actor.primary_combatant
-      ? "This built-in combatant has exact pre-combat character authority, but this release does not expose a navigable full persistent Character Sheet. Combat values remain authoritative in this Combat Sheet."
-      : "This companion has no independent persistent Character Sheet.";
-    section.appendChild(limitation);
-  }
   return section;
 }
 
@@ -15801,8 +15758,7 @@ function renderCombatSheetInto(host, actor, displayMode) {
   const team = document.createElement("span"); team.className = "combat-sheet-team-label"; team.textContent = `Team ${actor.team_index + 1} · ${actor.team_display_name}`;
   const name = document.createElement("h3"); name.textContent = actor.display_name;
   const summary = document.createElement("p");
-  const character = actor.character_summary || {};
-  summary.textContent = [character.path, character.realm, character.cultivation_level ? `CL ${character.cultivation_level}` : null, combatControlLabel(actor.controller)].filter(Boolean).join(" · ");
+  summary.textContent = combatControlLabel(actor.controller);
   copy.append(team, name, summary); identity.append(combatSheetVisual(actor), copy);
   const close = combatSheetButton("×", () => {
     if (displayMode === "pinned") combatPinnedActorId = null;
@@ -15852,7 +15808,6 @@ function renderCombatSheetInto(host, actor, displayMode) {
 
   const actions = document.createElement("footer"); actions.className = "combat-sheet-footer";
   actions.appendChild(combatSheetButton("Center Token", () => centerCombatActor(actor.entity_id)));
-  if (combatHasPersistentCharacterSheet(actor)) actions.appendChild(combatSheetButton("Open Character Sheet", () => openCombatPersistentCharacterSheet(actor), "primary-action"));
   if (displayMode === "pinned") actions.appendChild(combatSheetButton("Unpin", () => { combatPinnedActorId = null; combatSelectedActorId = actor.entity_id; combatFollowCurrentTurn = false; renderCombatBoard(); renderCombatSheets(); renderCombatActors(); }));
   else if (!bottomSheet) actions.appendChild(combatSheetButton("Pin", () => { combatPinnedActorId = actor.entity_id; combatSelectedActorId = actor.entity_id; combatFollowCurrentTurn = false; combatExpandedSheetSection = "summary"; renderCombatBoard(); renderCombatSheets(); renderCombatActors(); }));
   host.appendChild(actions);
@@ -15938,7 +15893,6 @@ function selectCombatActor(actorId, sourceElement = null) {
   renderCombatActors();
   renderCombatBoard();
   renderCombatSheets();
-  combatUpdateAuthorityDetailsControl();
   if (restoreTokenFocus) {
     const replacement = document.querySelector(
       `.combat-token[data-actor-id="${CSS.escape(actorId)}"]`
@@ -15954,59 +15908,6 @@ function centerCombatActor(actorId) {
   token?.scrollIntoView({behavior: "smooth", block: "center", inline: "center"});
 }
 
-
-function openCombatPersistentCharacterSheet(actor) {
-  if (!combatHasPersistentCharacterSheet(actor)) return;
-  const boundary = combatIsHistorical() ? combatHistoryIndex : "live";
-  const separator = actor.sheet_link.route.includes("?") ? "&" : "?";
-  window.location.assign(`${actor.sheet_link.route}${separator}return_match_id=${encodeURIComponent(combatMatch.match_id)}&return_boundary=${encodeURIComponent(boundary)}`);
-}
-
-async function openCombatCharacterAuthorityDetails(actor) {
-  if (!combatHasCharacterAuthorityDetails(actor)) return;
-  const dialog = document.getElementById("combatCharacterDialog");
-  const body = document.getElementById("combatCharacterDialogBody");
-  clearNode(body);
-  document.getElementById("combatCharacterDialogTitle").textContent = actor.display_name;
-  document.getElementById("combatCharacterDialogNote").textContent = "Advanced technical details for the exact accepted pre-combat character authority. This is not the full persistent Character Sheet. Current HP, resources, conditions, action economy, and position remain authoritative only in the Combat Sheet.";
-  const loading = document.createElement("p"); loading.textContent = "Loading exact character authority…"; body.appendChild(loading);
-  if (!dialog.open) dialog.showModal();
-  try {
-    const authority = await api(actor.sheet_link.route);
-    clearNode(body);
-    const projection = authority.projection || {};
-    const identity = document.createElement("section"); identity.className = "combat-authority-section";
-    const heading = document.createElement("h4"); heading.textContent = "Character identity";
-    const detail = document.createElement("dl"); detail.className = "combat-sheet-identity-list";
-    const rows = [
-      ["Character ID", authority.source_character_id],
-      ["Character sheet identity", authority.character_sheet_identity],
-      ["Projection revision", authority.source_revision_sha256],
-      ["Projection file", authority.projection_file_sha256],
-      ["Realm", projection.realm || "—"],
-      ["Cultivation level", String(projection.cultivation_level ?? "—")]
-    ];
-    for (const [term, value] of rows) { const dt = document.createElement("dt"); dt.textContent = term; const dd = document.createElement("dd"); dd.textContent = value; detail.append(dt, dd); }
-    identity.append(heading, detail); body.appendChild(identity);
-    for (const [key, label] of [["actions", "Actions"], ["reactions", "Reactions"], ["path_effects", "Path"], ["subpath_effects", "Subpath"], ["foundation_effects", "Foundation"], ["equipment_effects", "Equipment"], ["talents", "Talents"]]) {
-      const values = projection[key] || [];
-      if (!values.length) continue;
-      const section = document.createElement("section"); section.className = "combat-authority-section";
-      const title = document.createElement("h4"); title.textContent = label;
-      const list = document.createElement("div"); list.className = "combat-authority-list";
-      for (const row of values) {
-        const card = document.createElement("article");
-        const name = document.createElement("strong"); name.textContent = row.display_name || combatHumanizeId(row.stable_id);
-        const source = document.createElement("small"); source.textContent = row.source || row.stable_id || "Typed authority";
-        card.append(name, source); list.appendChild(card);
-      }
-      section.append(title, list); body.appendChild(section);
-    }
-  } catch (error) {
-    clearNode(body);
-    const message = document.createElement("p"); message.className = "error"; message.textContent = plainAPIError(error, "The exact character authority could not be loaded."); body.appendChild(message);
-  }
-}
 
 async function refreshCombatDecision() {
   if (combatIsHistorical()) {
@@ -16626,10 +16527,6 @@ document.getElementById("combatReturnSetup").onclick = async () => {
 };
 document.getElementById("combatOwnerView").onclick = () => setCombatWorkspaceView("owner");
 document.getElementById("combatTechnicalView").onclick = () => setCombatWorkspaceView("technical");
-document.getElementById("combatCharacterAuthorityDetails").onclick = () => {
-  const actor = combatProjectionActor(combatSelectedActorId);
-  if (combatHasCharacterAuthorityDetails(actor)) openCombatCharacterAuthorityDetails(actor);
-};
 document.getElementById("combatZoomOut").onclick = () => {
   combatViewportZoom = Math.max(.65, Number((combatViewportZoom - .15).toFixed(2)));
   renderCombatBoard(); renderCombatSheets();
@@ -16706,10 +16603,6 @@ document.getElementById("combatToggleGeometry").onclick = event => {
 for (const button of document.querySelectorAll("[data-combat-mobile-tab]")) {
   button.addEventListener("click", () => setCombatMobileTab(button.dataset.combatMobileTab));
 }
-document.getElementById("combatCharacterDialogClose").onclick = () => document.getElementById("combatCharacterDialog").close();
-document.getElementById("combatCharacterDialog").addEventListener("click", event => {
-  if (event.target === event.currentTarget) event.currentTarget.close();
-});
 window.addEventListener("resize", () => {
   if (combatMatch && combatPresentation) {
     combatUpdateSheetLayoutMode();
@@ -16719,8 +16612,6 @@ window.addEventListener("resize", () => {
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
-  const dialog = document.getElementById("combatCharacterDialog");
-  if (dialog.open) { dialog.close(); return; }
   if (combatPendingIntentDraft) { cancelCombatPendingIntent("Manual action canceled. No combat state changed."); return; }
   if (combatInteractionDraft || ["pan", "select_target", "select_destination", "select_area", "select_exact"].includes(combatInteractionMode)) { cancelCombatMapSelection("Map interaction canceled. No combat state changed."); return; }
   if (combatPinnedActorId) { combatPinnedActorId = null; renderCombatSheets(); return; }

@@ -1205,7 +1205,6 @@ class CombatService:
         with self._timed("catalog_load", threshold_ms=2000):
             battlefield = json.loads((self.source_root / "combat_gate1/generated/Battlefield.json").read_text(encoding="utf-8"))
             encounter = json.loads((self.source_root / "combat_gate1/generated/Encounter.json").read_text(encoding="utf-8"))
-            team_by_registry_id: dict[str, dict[str, Any]] = {}
             teams = []
             for index, team in enumerate(encounter.get("teams") or []):
                 team_id = str(team["team_id"])
@@ -1217,33 +1216,10 @@ class CombatService:
                     "participant_ids": list(team.get("participant_ids") or []),
                 }
                 teams.append(team_row)
-                for registry_id in team_row["participant_ids"]:
-                    team_by_registry_id[registry_id] = team_row
-            projections = []
-            for path in sorted((self.source_root / "combat_gate1/generated/projections").glob("*.json")):
-                wrapper = json.loads(path.read_text(encoding="utf-8"))
-                projection = wrapper["projection"]
-                registry_id = f"character_mapping:{projection['character_id']}"
-                team = team_by_registry_id.get(registry_id) or {"team_id": "team:unassigned", "display_name": "Unassigned", "team_index": 99}
-                projections.append({
-                    "registry_id": registry_id,
-                    "runtime_entity_id": projection["character_id"],
-                    "display_name": projection["display_name"],
-                    "cultivation_level": projection.get("cultivation_level"),
-                    "realm": projection.get("realm"),
-                    "projection_sha256": wrapper["projection_sha256"],
-                    "readiness_status": "COMBAT_READY",
-                    "readiness_reason": "Exact accepted Gate 1/Gate 2 runtime projection.",
-                    "primary_combatant": True,
-                    "team_id": team["team_id"],
-                    "team_display_name": team["display_name"],
-                    "team_index": team["team_index"],
-                    "character_sheet_identity": registry_id,
-                })
             return {
                 "schema": "TianxiaFactoryCombatCatalog.v1",
                 "readiness_statuses": list(READINESS_STATUSES),
-                "projections": projections,
+                "projections": [],
                 "battlefields": [{**battlefield, "readiness_status": "COMBAT_READY"}],
                 "encounters": [{**encounter, "readiness_status": "COMBAT_READY"}],
                 "teams": teams,
@@ -1715,21 +1691,6 @@ class CombatService:
             "read_only": True,
             "diagnostics": history["diagnostics"],
         }
-
-    def character_authority(self, character_sheet_identity: str) -> dict[str, Any]:
-        """Return the exact accepted pre-combat authority projection for one stable identity."""
-        projection = self.presenter.character_authority(character_sheet_identity)
-        if projection is None:
-            raise self._error(
-                "COMBAT_CONTENT_NOT_READY",
-                "The requested character authority projection is unavailable for that exact identity.",
-                subsystem="combat.presentation.character_authority",
-                retry_safe=False,
-                recommended_action="Open a character identity supplied by the current match Combat Sheet; no display-name fallback is permitted.",
-                details={"character_sheet_identity": character_sheet_identity},
-                status_code=404,
-            )
-        return projection.model_dump(mode="json", by_alias=True)
 
     def presentation(
         self,

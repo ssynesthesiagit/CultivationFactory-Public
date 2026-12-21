@@ -436,7 +436,7 @@ class SeatRunner:
         # Roles and posture labels are already expressed in plain Dao language,
         # derived by aspect_dao.controller_policy from the fighter's owner sheet.
         from .dao import dao_view
-        dao = dao_view(policy, self.table.combat.source_root)
+        dao = dao_view(policy)
         from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatServiceError
         if actor_id.startswith(FACTORY_ACTOR_PREFIX):
             from factory_authoring.aspect_dao import character_dao, sheet_aspect_talents
@@ -446,7 +446,7 @@ class SeatRunner:
                     self._dao[actor_id] = character_dao(sheet_aspect_talents(sheet))
                 profile = self._dao[actor_id]
                 if profile:
-                    dao = dao_view(policy, self.table.combat.source_root, profile)
+                    dao = dao_view(policy, profile)
             except (FileNotFoundError, ValueError, KeyError, CombatServiceError):
                 pass  # Native/saved-only fighters still have their policy role.
         # Sight memory records only observations, never hidden current positions.
