@@ -670,7 +670,7 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
             text(method.get(f),f"method.{f}")
         if not isinstance(method.get("gained_at_cl"),int) or not 1<=method["gained_at_cl"]<=cl: raise BuildError("METHOD_GAIN_CL_INVALID")
         if not arr(method.get("benefits"),"method.benefits"): raise BuildError("METHOD_BENEFITS_EMPTY")
-        arr(method.get("drawbacks",[]),"method.drawbacks"); arr(method.get("mechanical_hooks",[]),"method.mechanical_hooks")
+        arr(method.get("mechanical_hooks",[]),"method.mechanical_hooks")
         if not arr(method.get("applied_math"),"method.applied_math"): raise BuildError("METHOD_APPLIED_MATH_EMPTY")
         stacking_statement=text(method.get("stacking_statement"),"method.stacking_statement")
         if re.search(r"(?:foundation.*(?:does not|do not|cannot).*stack|only method.*(?:resource|maximum))",stacking_statement,re.I):
@@ -683,7 +683,6 @@ def validate_ledger(ledger:dict[str,Any], packets:dict[str,dict[str,Any]])->dict
             ensure_packet_refs([modifier],packets,f"method.resource_modifiers[{j}]")
         text(method.get("breakthrough_shape"),"method.breakthrough_shape")
         if not arr(method.get("foundation_compatibility"),"method.foundation_compatibility"): raise BuildError("METHOD_FOUNDATION_COMPATIBILITY_EMPTY")
-        if not arr(method.get("incompatibilities"),"method.incompatibilities"): raise BuildError("METHOD_INCOMPATIBILITIES_EMPTY")
         ensure_packet_refs([method],packets,"method")
         require_canonical_authority(method,packets,"method",build_mode)
         require_named_canonical_selection(method,packets,"method",build_mode)
@@ -1412,8 +1411,7 @@ def method_surfaces(method:dict[str,Any], stats:dict[str,Any]) -> tuple[dict[str
     common={**method,"method_name":method["name"],"status":"Active primary method","source":"Character_Master_Ledger.json / " + source_label(method),
             "mechanical_effects":mechanical,"applied_math":method["applied_math"],
             "stacking_statement":method.get("stacking_statement"),"resource_modifiers":method.get("resource_modifiers",[]),
-            "breakthrough_shape":method["breakthrough_shape"],"foundation_compatibility":method["foundation_compatibility"],
-            "incompatibilities":method["incompatibilities"]}
+            "breakthrough_shape":method["breakthrough_shape"],"foundation_compatibility":method["foundation_compatibility"]}
     file_surface={**common,"resource_shape":resource_object,"foundation_shape":{"foundation_compatibility":method["foundation_compatibility"]},"active_method":method,"primary_method":True}
     model_surface={**common,"resource_shape":f"{method['resource_name']} · {method['resource_formula']}"}
     return file_surface, model_surface

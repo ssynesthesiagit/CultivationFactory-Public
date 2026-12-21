@@ -194,14 +194,13 @@ def main() -> int:
 
     authority = json.loads(AUTHORITY.read_text(encoding="utf-8"))
     groups = owner_groups(authority, source_texts())
-    done: set[tuple[str, str]] = set()
+    done: set[str] = set()
     if args.out.exists():
         for line in args.out.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
-                done.add((row["owner"], row["excerpts_sha256"]))
-    sha = {owner: hashlib.sha256(group["excerpts"].encode("utf-8")).hexdigest() for owner, group in groups.items()}
-    queue = [owner for owner in sorted(groups) if (owner, sha[owner]) not in done]
+                done.add(row["owner"])
+    queue = [owner for owner in sorted(groups) if owner not in done]
     if args.owners:
         queue = [owner for owner in sorted(groups) if any(part in owner for part in args.owners)]
     queue = queue[:args.limit] if args.limit else queue
@@ -210,7 +209,6 @@ def main() -> int:
         for owner in queue:
             print(f"  {owner}: {groups[owner]['candidates']}")
         return 0
-    prompt_sha = hashlib.sha256(PROMPT.encode()).hexdigest()
     lock, stop = threading.Lock(), threading.Event()
     batches = [queue[i:i + args.batch] for i in range(0, len(queue), args.batch)]
     totals = {"done": 0, "resources": 0, "input": 0, "output": 0, "errors": 0}
@@ -246,8 +244,7 @@ def main() -> int:
             if not isinstance(value, dict):
                 continue
             accepted, rejected = _clean(value.get("resources"), groups[owner]["excerpts"])
-            rows.append({"schema": SCHEMA, "owner": owner, "excerpts_sha256": sha[owner], "model": f"{args.model} via commandcode",
-                         "prompt_sha256": prompt_sha, "resources": accepted, "rejected": rejected})
+            rows.append({"schema": SCHEMA, "owner": owner, "resources": accepted, "rejected": rejected})
         with lock:
             with args.out.open("a", encoding="utf-8") as sink:
                 for row in rows:

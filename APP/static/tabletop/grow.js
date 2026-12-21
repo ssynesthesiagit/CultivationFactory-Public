@@ -369,7 +369,7 @@ function methodBlock() {
       : "Requires a campaign source and completed downtime or story training. Not during combat, a short rest, or a daily loadout change."),
     select("method_id","New Primary Method",info.options.map(r=>({...r,name:r.name+(r.current ? " (current)" : "")+(!r.legal ? " — "+r.reasons.join("; ") : "")}))),
     selected ? h("div",null,h("p",null,selected.summary),
-      ...[selected.resource,selected.breakthrough,selected.foundation,selected.future_ap].map(t=>h("p",{class:"def-note"},t)),
+      ...[selected.foundation].map(t=>h("p",{class:"def-note"},t)),
       !selected.legal ? h("p",{class:"grow-why"},selected.reasons.join("; ")+" Requires GM override; recorded as a GM grant.") : null) : null,
     select("source","Campaign source",info.sources.map(s=>({id:s,name:s === "gm" ? "GM override" : s}))),
     h("label",null,"Name the source or permission ",h("input",{class:"input",value:methodDraft.note,maxLength:500,dataset:{methodField:"note"}})),

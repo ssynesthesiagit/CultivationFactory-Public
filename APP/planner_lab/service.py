@@ -113,7 +113,7 @@ class CharacterPlannerLab:
         return {
             "method_id": method_id,
             "name": method.get("name"),
-            "source_description": method.get("acquisition", {}).get("becoming_primary") or method.get("name"),
+            "source_description": (method.get("owner_readable") or {}).get("full_description") or method.get("name"),
             "explicit_granted_path_ids": compatibility["granted_path_ids"],
             "required_path_ids": compatibility["required_path_ids"],
             "missing_path_ids": compatibility["missing_path_ids"],

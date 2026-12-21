@@ -168,7 +168,7 @@ def _authority_method_record(method: dict[str, Any], *, pack_hash: str, pack_ver
         )
     description = str(
         (method.get("method_planning") or {}).get("access_text")
-        or (method.get("acquisition") or {}).get("becoming_primary")
+        or (method.get("owner_readable") or {}).get("full_description")
         or method.get("name")
         or method_id
     )
@@ -507,7 +507,6 @@ class Stage1ClipboardService:
                     and grant.get("minimum_commitment")
                 }),
                 "realm_boundaries": list(REALM_BOUNDARIES),
-                "ap_route_summary": str((row.get("owner_readable") or {}).get("ap_route_summary") or ""),
             }
             for row in authority_method_rows
             if isinstance(row, dict) and isinstance(row.get("method_id"), str)
