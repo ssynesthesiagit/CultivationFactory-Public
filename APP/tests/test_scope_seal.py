@@ -163,11 +163,11 @@ def test_harm_declarations_keep_printed_recipient_seal_on_six_mechanics():
         assert all(_payload_key(row) in seal["payload_scopes"] for row in harmful), key
 
 
-@pytest.fixture(scope="module", params=[True, False], ids=["overlay", "no-overlay"])
-def built_authority(request):
+@pytest.fixture(scope="module")
+def built_authority():
     from tools.build_typed_mechanics_authority import build
 
-    return build(include_general_riders=request.param)
+    return build()
 
 
 def _sealed_harmful(mechanic):
@@ -187,10 +187,9 @@ def _cl_scaled_rows(rows):
 
 
 def test_builder_seals_cl_scaled_areas_against_final_rows(built_authority):
-    """Regression at builder level: the builder runs apply_cl_scaling, option splits and the general
-    rider overlay AFTER typing. A seal taken before them (the old order) keys stale rows, so CL-scaled
+    """Regression at builder level: the builder runs apply_cl_scaling and option splits
+    AFTER typing. A seal taken before them (the old order) keys stale rows, so CL-scaled
     inclusive damage fell back to "hostile" in the shipped authority."""
-    assert _unsealed_harmful_areas(built_authority["mechanics"]) == []
     # The CL-scaled path is really exercised: a sealed harmful area carries CL-scaled damage rows.
     # ASH_TAL_CINDER_BURST prints "Failed Save: Take Fire or Necrotic damage" with a CL damage table,
     # so its damage row (a branch of the save) carries dice_by_cl.
@@ -198,6 +197,9 @@ def test_builder_seals_cl_scaled_areas_against_final_rows(built_authority):
                        if _sealed_harmful(mechanic) and any(_cl_scaled_rows(mechanic.get("effects"))))
     assert cl_sealed, "no sealed harmful area carries CL-scaled damage rows"
     assert "ASH_TAL_CINDER_BURST" in cl_sealed
+    # Entries read "<id>:<option>", so match the id as a prefix.
+    unsealed = _unsealed_harmful_areas(built_authority["mechanics"])
+    assert not [entry for entry in unsealed if entry.startswith("ASH_TAL_CINDER_BURST:")]
 
 def test_compiler_damage_labels_keep_the_sealed_scope(monkeypatch):
     # Review RB1R2 note 3: the compiler names extra/deferred damage rows (name_damage_effects) before

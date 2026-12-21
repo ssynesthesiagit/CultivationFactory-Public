@@ -7,6 +7,7 @@ from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, ReactionDecision
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
+from tests.generic_reactions_support import foe_bundle
 from tests.h1_support import ROOT, ME, FOE, sheet
 
 
@@ -18,7 +19,7 @@ def test_seeded_arena_menu_routes(tmp_path, arena, kind):
     talents = ['tianxia.talent.air.wind_borne_body_sky_step_sky_step'] if kind == 'fly' else ['tianxia.talent.beastmastery.beast_tamer_tamer_coercive'] if kind == 'summon' else []
     bundle = compile_character(sheet(talents), actor_id=ME,
                                **({'summon_plan': {'beasts': ['wolf']}} if kind == 'summon' else {}))
-    engine = Gate4ControllerEngine(ROOT, match_seed='MOVEREJECT-'+arena, typed_bundles=(bundle,), battlefield=battlefield,
+    engine = Gate4ControllerEngine(ROOT, match_seed='MOVEREJECT-'+arena, typed_bundles=(bundle, foe_bundle()), battlefield=battlefield,
         roster_setup={'primary_actor_ids': [ME, FOE], 'team_by_actor': {ME: 'team:a', FOE: 'team:b'},
                       'starting_positions': {ME: {'x': 2, 'y': 7}, FOE: {'x': 12, 'y': 7}}})
     who = ME

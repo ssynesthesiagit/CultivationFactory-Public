@@ -152,7 +152,7 @@ APP/tests/test_foundation_initial_mechanics.py	Foundations start empty with expl
 APP/tests/test_foundation_passive_mechanics.py	Foundation passives use printed formulas and conditions	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
 APP/tests/test_foundation_stages.py	Foundation stages grant cumulative printed features	APP/non_aspect_authority/foundation_features.py:features_for_stage
 APP/tests/test_friendly_fire_area_table.py	Area recipients follow printed friendly-fire scopes	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:52
-APP/tests/test_general_rider_flight_skills.py	Rider flight and expertise become live typed behaviour	APP/combat/flight.py:grant_flight
+APP/tests/test_general_rider_flight_skills.py	Flight shares movement and expires by source; expertise replaces only the proficiency component in checks and sheet projections	APP/authority/Tianxia_Typed_Mechanics_Authority_R1.json
 APP/tests/test_gravity_canvas.py	Gravity areas trigger at turn start; speed becomes ten	APP/combat/typed_executor.py:block_speed
 APP/tests/test_greater_invisibility_targets.py	Greater Invisibility targets willing ally and caster	APP/combat/gate2_engine.py:legal_candidates
 APP/tests/test_grow1_abilities.py	Ability changes recompute every derived score	APP/combat/table_advance.py:recompute_from_abilities

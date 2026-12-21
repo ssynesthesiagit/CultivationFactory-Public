@@ -1254,7 +1254,7 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Overkindled Mark": [
     {
-      "source": "TAL_YANG_RADIANT_OVERPRESSURE",
+      "source": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
       "name": "Radiant Overpressure",
       "text": "Twofold Rising, Seal-Breaking Warmth & Flame Mantle\nRequires: CL 5+\n- Radiant Overpressure (2 CP on spending Overkindled Mark): Target glows with 10-ft Bright Light—cannot benefit from Invisibility until your next turn."
     },

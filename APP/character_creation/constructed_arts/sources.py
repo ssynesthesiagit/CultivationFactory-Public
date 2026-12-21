@@ -20,7 +20,7 @@ from typing import Any, Mapping
 
 from app.core import resolve_stored_data_path
 from bible_sections import STORE_PATH, section_store
-from non_aspect_authority.subpath_excerpts import BibleSection, bible_section
+from non_aspect_authority.subpath_excerpts import BibleSection, bible_line_span, bible_section
 
 _ANCHOR_RE = re.compile(r"^line:(\d+)(?::column:(\d+))?$")
 _HEADING_RE = re.compile(r"^(#{1,6})\s")
@@ -81,27 +81,18 @@ def native_source_catalog(app: Path) -> dict:
     return json.loads((app / "combat/rules/native_art_sources.json").read_bytes())
 
 
-def _compiled_quotation(source: Mapping[str, Any], *, exact: bool) -> str:
-    """Resolve a compiled Bible locator, including both hashes for an exact section."""
+def _compiled_quotation(source: Mapping[str, Any]) -> str:
+    """Resolve a compiled Bible anchor against the stored block passages."""
     path = source.get("factory_source_path") or source.get("path")
     file_hash = source.get("source_file_sha256") or source.get("source_hash")
-    if exact:
-        start = source.get("line_start")
-        if type(start) is not int or type(source.get("line_end")) is not int:
-            return ""
-    else:
-        anchor = _ANCHOR_RE.fullmatch(str(source.get("anchor", "")))
-        if not anchor:
-            return ""
-        start = int(anchor[1])
+    anchor = _ANCHOR_RE.fullmatch(str(source.get("anchor", "")))
+    if not anchor:
+        return ""
+    start = int(anchor[1])
     row = section_store(STORE_PATH).get(path, {}).get(str(start))
     if row is None or file_hash != row["source_file_sha256"]:
         return ""
     if source.get("path", path) != path or source.get("source_hash", file_hash) != file_hash:
-        return ""
-    if exact and (source.get("anchor", f"line:{start}") != f"line:{start}"
-                  or source.get("line_end") != row["line_end"]
-                  or source.get("section_sha256") != row["section_sha256"]):
         return ""
     return row["text"]
 
@@ -114,7 +105,7 @@ def published_block(factory_root: Path | None, source: Mapping[str, Any]) -> str
     rather than a guess.
     """
     if isinstance(source, Mapping) and str(source.get("factory_source_path") or source.get("path", "")).startswith("authority/bible/"):
-        return _compiled_quotation(source, exact=False)
+        return _compiled_quotation(source)
     if factory_root is None or not isinstance(source, Mapping):
         return ""
     path = source.get("path")
@@ -143,6 +134,19 @@ def published_block(factory_root: Path | None, source: Mapping[str, Any]) -> str
     return text[:_MAX_BLOCK_CHARS]
 
 
+def _bible_pointer_text(source: Mapping[str, Any]) -> str:
+    """Read a Bible line span from the pinned Bible; empty unless both hashes match."""
+    path = str(source.get("factory_source_path") or source.get("path"))
+    try:
+        section = bible_line_span(path.removeprefix("authority/bible/"), source.get("line_start"), source.get("line_end"))
+    except (OSError, ValueError):
+        return ""
+    file_hash = source.get("source_file_sha256") or source.get("source_hash")
+    if section.file_sha256 != file_hash or section.section_sha256 != source.get("section_sha256"):
+        return ""
+    return section.text
+
+
 def published_section(factory_root: Path | None, source: Mapping[str, Any]) -> str:
     """Return an exact source section after file and section hash checks.
 
@@ -159,7 +163,7 @@ def published_section(factory_root: Path | None, source: Mapping[str, Any]) -> s
         from non_aspect_authority.owner_subpaths import published_owner_section
         return published_owner_section(Path(__file__).resolve().parents[2], source)
     if str(source.get("factory_source_path") or source.get("path", "")).startswith("authority/bible/"):
-        return _compiled_quotation(source, exact=True)
+        return _bible_pointer_text(source)
     if factory_root is None:
         return ""
     path_value = source.get("factory_source_path") or source.get("path")

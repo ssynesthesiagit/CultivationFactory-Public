@@ -8363,6 +8363,58 @@
         "name": "Seal-Breaking Warmth",
         "economy": "no_action",
         "effects": []
+      },
+      {
+        "key": "radiant_overpressure",
+        "name": "Radiant Overpressure",
+        "economy": "no_action",
+        "text_lines": [
+          4
+        ],
+        "text_sha256": "bbcee7bc8ffb2a6b3f2d455d5bd92a7e59e181340c16345519fa8647077625f8",
+        "effects": []
+      },
+      {
+        "key": "force_completion",
+        "name": "Force Completion",
+        "economy": "no_action",
+        "text_lines": [
+          5
+        ],
+        "text_sha256": "adf165334b0141fe9e1145d55d53863667acaa12e05f5348ff5675e07e20f76c",
+        "effects": []
+      },
+      {
+        "key": "unfinished_bloom",
+        "name": "Unfinished Bloom",
+        "economy": "action",
+        "text_lines": [
+          6
+        ],
+        "text_sha256": "df412e02c4ed3b4204f742a004ea18c9c44338a995da5ee426d658008d924be7",
+        "effects": [],
+        "range_ft": 60
+      },
+      {
+        "key": "solar_pursuit",
+        "name": "Solar Pursuit",
+        "economy": "no_action",
+        "text_lines": [
+          7
+        ],
+        "text_sha256": "1f9f7578f66e99a81ce9cfa34edeefeab90061509ae96a5f6babfa6b4d5ebd03",
+        "effects": [],
+        "range_ft": 300
+      },
+      {
+        "key": "completing_flame_mantle",
+        "name": "Completing Flame Mantle",
+        "economy": "bonus_action",
+        "text_lines": [
+          8
+        ],
+        "text_sha256": "4c959f9a317283c590a8f61a8acd24dc8a35a9a20b3b188e250903c92619a184",
+        "effects": []
       }
     ],
     "reviewer": "muse-ember-1.1",

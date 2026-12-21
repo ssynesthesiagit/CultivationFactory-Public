@@ -181,6 +181,20 @@ def _mark_durations(mechanics: dict, resources: dict) -> None:
 _NEEDS_HEARING = re.compile(r"\b(?:that|who) can hear (?:you|it|the)\b|\bable to hear (?:you|it)\b|\bmust (?:be able to )?hear\b", re.I)
 
 
+def split_run(parent_text: str, text_lines: list[int]) -> str:
+    """The printed lines one part of a split record owns (splits.json ``text_lines``); apply_splits and rules_text.json both cut them here."""
+    lines = parent_text.split("\n")
+    return "\n".join(lines[i] for i in text_lines)
+
+
+def split_part_texts(texts: dict[str, str], mechanics: dict) -> dict[str, str]:
+    """Each split part's own printed lines, keyed "<parent>#<key>", for the parts build_typed_mechanics made (apply_splits skips the rest)."""
+    splits = json.loads(SPLITS.read_text(encoding="utf-8")) if SPLITS.is_file() else {}
+    return {f"{parent}#{ability['key']}": split_run(texts.get(parent) or "", ability["text_lines"])
+            for parent, split in splits.items() for ability in split.get("abilities") or []
+            if "text_lines" in ability and f"{parent}#{ability['key']}" in mechanics}
+
+
 def apply_splits(mechanics: dict, texts: dict) -> None:
     """A record printing several abilities under one heading becomes those abilities (authority/typed_mechanics/
     splits.json, checked against the printed text's hash): each a mechanic of its own ("<parent>#<key>"), and the
@@ -196,8 +210,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
         for ability in split.get("abilities") or []:
             child_id = f"{parent_id}#{ability['key']}"
             if ability.get("text_sha256"):
-                lines = (texts.get(parent_id) or "").split("\n")
-                run = "\n".join(lines[i] for i in ability.get("text_lines", []))
+                run = split_run(texts.get(parent_id) or "", ability.get("text_lines", []))
                 if hashlib.sha256(run.encode("utf-8")).hexdigest() == ability["text_sha256"]:
                     texts[child_id] = run
                 else:
@@ -597,8 +610,8 @@ def promote_enforced_cl_prerequisites(mechanics: dict, texts: dict, talents: lis
             mechanic["coverage"] = _coverage(mechanic, typed=True)
 
 
-def build(*, include_general_riders: bool = True, source_rows: list[dict] | None = None) -> dict:
-    """Build current authority; converters may exclude their own checked supplement.
+def build(*, source_rows: list[dict] | None = None) -> dict:
+    """Build current authority.
 
     The optional final pass binds both exact owner text and the entire preceding
     mechanic. It cannot replace a later Aspect review or consume its own output.
@@ -843,11 +856,6 @@ def build(*, include_general_riders: bool = True, source_rows: list[dict] | None
     from combat.on_hit_data import seal_on_hit
 
     seal_on_hit(result["mechanics"])
-    if include_general_riders:
-        from factory_authoring.rider_pattern_overlay import apply_file
-
-        apply_file(result, APP / "authority/typed_mechanics/general_rider_patterns.json",
-                   seal=lambda key, mechanic: seal_areas({key: mechanic}))
     seal_on_hit(result["mechanics"])
     seal_areas(result["mechanics"])
     tags_by_id = {row["canonical_talent_id"]: list(row.get("tags") or []) for row in catalog["talents"]}
@@ -964,8 +972,10 @@ def main() -> int:
     for fid, feature in native["features"].items():
         source = feature["source"]
         native_texts[fid] = sections[source["path"]][str(source["line_start"])]["text"]
+    texts = bible_rules_texts(source_rows, native_texts)
+    texts.update(split_part_texts(texts, data["mechanics"]))  # parts cut the unfiltered parent text, as apply_splits does
     rules_text = {key: "\n".join(line for line in text.splitlines() if not _BOOKKEEPING_LINE.match(line)).strip()
-                  for key, text in sorted(bible_rules_texts(source_rows, native_texts).items())}
+                  for key, text in sorted(texts.items())}
     RULES_TEXT.write_text(json.dumps(rules_text, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
     write_origin_sources(APP / ORIGIN_RECORDS)

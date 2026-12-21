@@ -1,4 +1,4 @@
-"""Rider locations and structural coverage shared by the builder, converter and census.
+"""Rider locations and structural coverage shared by the builder.
 
 Pointers retain the enclosing option, trigger and outcome; the traversal never
 moves a rider to a different execution context.

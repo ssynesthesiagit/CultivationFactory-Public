@@ -67,22 +67,13 @@
       "evidence": "sheds bright light in a 10-foot radius and dim light for another 10 feet"
     },
     {
-      "mechanic": "TAL_YANG_COMPLETING_FLAME_MANTLE",
-      "name": "Completing Flame Mantle",
-      "bright_ft": 10,
-      "dim_ft": 20,
-      "follows": "self",
-      "magical": true,
-      "evidence": "you emit bright light in a 10-foot radius and dim light for an additional 10 feet"
-    },
-    {
-      "mechanic": "TAL_YANG_RADIANT_OVERPRESSURE",
+      "mechanic": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
       "name": "Radiant Overpressure",
       "bright_ft": 10,
-      "dim_ft": 20,
+      "dim_ft": 10,
       "follows": "target",
       "magical": true,
-      "evidence": "The marked creature emits bright light in a 10-foot radius and dim light for an additional 10 feet until the start of your next turn"
+      "evidence": "Target glows with 10-ft Bright Light"
     },
     {
       "mechanic": "TAL_YANG_SUMMER_PRESSURE",
