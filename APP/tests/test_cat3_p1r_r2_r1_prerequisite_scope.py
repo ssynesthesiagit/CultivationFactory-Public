@@ -52,7 +52,7 @@ def test_air_stunt_and_sparrows_path_bible_prerequisite():
     # chain (Sparrow's Path also needing Air Stunt at CL 7+) is gone.
     service = CanonicalCatalogAuthorityService(ROOT)
 
-    for talent_id in ("TAL_ATHLETICS_AIR_STUNT", "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path"):
+    for talent_id in ("tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution",):
         missing = _project(service, talent_id, target_cl=5)
         assert missing["selectable_now"] is False, talent_id
         assert missing["disposition"] == "locked_by_prerequisite_talent", talent_id
@@ -114,9 +114,9 @@ def test_representative_bible_prerequisite_chains():
     service = CanonicalCatalogAuthorityService(ROOT)
     cases = [
         ("tianxia.talent.death.deathless_guard_corpse_command", 5, "tianxia.talent.death.corpse_servant_corpse_command"),
-        ("tianxia.talent.equipment.breath_aligned_armor", 5, None),
+        ("tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe", 5, None),
         ("tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split", 5, None),
-        ("tianxia.talent.shield.foundation_deflections_rescue_arts#foundation_deflections", 5, None),
+        ("tianxia.talent.shield.foundation_deflections_rescue_arts", 5, None),
         ("tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact", 10, None),
     ]
     for talent_id, printed_cl, prerequisite_id in cases:
@@ -207,7 +207,7 @@ def test_court_of_the_four_winds_printed_cl10_prerequisite_blocks():
         service,
         talent_id,
         target_cl=9,
-        existing_talent_ids=["TAL_AIR_BREATH_BEYOND_THE_SKIN"],
+        existing_talent_ids=["tianxia.talent.air.breath_beyond_the_skin_realm_evolution"],
     )
     assert low["selectable_now"] is False
     assert "Requires Cultivation Level 10+." in _missing_reasons(low)
@@ -221,6 +221,6 @@ def test_court_of_the_four_winds_printed_cl10_prerequisite_blocks():
         service,
         talent_id,
         target_cl=10,
-        existing_talent_ids=["TAL_AIR_BREATH_BEYOND_THE_SKIN"],
+        existing_talent_ids=["tianxia.talent.air.breath_beyond_the_skin_realm_evolution"],
     )
     assert ready["selectable_now"] is True
