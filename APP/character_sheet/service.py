@@ -449,31 +449,17 @@ def method_printed_entry(method: Mapping[str, Any]) -> dict[str, Any] | None:
 
     tier = acquisition.get("access_tier")
     fields = [
-        ("AP route", readable.get("ap_route_summary")),
-        ("Resource", readable.get("resource_summary")),
-        ("Breakthroughs", readable.get("breakthrough_summary")),
         ("Foundation relationship", readable.get("foundation_summary")),
     ]
     access = [
         ("Access", tier.replace("_", " ").capitalize() if isinstance(tier, str) else None),
-        ("Becoming Primary", acquisition.get("becoming_primary")),
     ]
-    switching = row.get("switching_lifecycle") or {}
     return {
         "description": text(readable.get("full_description")),
         "fields": [{"label": label, "text": text(value)} for label, value in fields if text(value)],
         "access": [{"label": label, "text": text(value)} for label, value in access if text(value)],
-        "risks": [text(value) for value in row.get("risks_limitations") or [] if text(value)],
-        "switching": [
-            {"label": label, "text": text(switching.get(key))}
-            for key, label in (
-                ("future_ap_rule", "Future AP"),
-                ("resource_recalculation", "Resources"),
-                ("path_features_after_switch", "Path features"),
-                ("foundation_expression_rule", "Foundation expressions"),
-            )
-            if text(switching.get(key))
-        ],
+        "risks": [],
+        "switching": [],
     }
 
 

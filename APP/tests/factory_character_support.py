@@ -72,3 +72,23 @@ def factory_engine(seed, *, foes=(FOE, FOE2, FOE3), foe_hp=200, **engine_options
     engine.state.current_slot_index = engine.state.initiative_order.index(ACTOR)
     engine.state.current_actor_id = ACTOR
     return engine
+
+
+def factory_match(persistence, seed, *, foes=(FOE,), **options):
+    """Start a saved fight through ``persistence`` with the compiled SHEET character (ACTOR, manual control)
+    against ``foes`` (LOCAL_AUTO, each on its own square). The saved-fight sibling of ``factory_engine``:
+    no built-in practice fighter is seated. ``options`` pass through to ``create_match`` (maximum_rounds, battlefield)."""
+    bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe) for foe in foes))
+    return persistence.create_match(
+        match_seed=seed,
+        typed_bundles=bundles,
+        roster_setup={
+            "primary_actor_ids": [ACTOR, *foes],
+            "team_by_actor": {ACTOR: "team:a", **{foe: "team:b" for foe in foes}},
+            "starting_positions": {ACTOR: {"x": 1, "y": 1},
+                                   **{foe: {"x": 5 + 2 * n, "y": 5} for n, foe in enumerate(foes)}},
+            "rules": {"zero_hp": "dying_2024", "finalized_turns": "skip_finalized_v1"},
+            "participant_control_modes": {ACTOR: "MANUAL", **{foe: "LOCAL_AUTO" for foe in foes}},
+        },
+        **options,
+    )

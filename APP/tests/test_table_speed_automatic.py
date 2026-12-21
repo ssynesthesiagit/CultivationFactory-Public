@@ -1,4 +1,5 @@
 """Slice A: real saved table boundaries, synthetic characters, no live models."""
+from tests.factory_character_support import factory_match
 import gc
 import json
 import shutil
@@ -365,7 +366,7 @@ def test_error_is_observable_does_not_retry_until_explicit_start(tmp_path, monke
 def test_quantum_resumes_server_side_until_terminal_without_browser_wakeup(tmp_path):
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    session = combat.persistence.create_match(match_seed="SPEEDA-TERMINAL", maximum_rounds=1)
+    session = factory_match(combat.persistence, "SPEEDA-TERMINAL", maximum_rounds=1)
     mid = session.match_id
     for actor in session.engine.state.actors.values():
         if actor.primary_combatant:

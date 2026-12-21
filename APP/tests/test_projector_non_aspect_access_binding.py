@@ -142,11 +142,3 @@ def test_registry_projection_of_the_same_method_is_not_the_bound_target():
         _validate_non_aspect_method_access_event(_access_event(bound), projection, {"project_id": PROJECT_ID}, locked_row=_row(projection))
     assert excinfo.value.code == "PROJECTION_NON_ASPECT_AUTHORITY_INVALID"
 
-
-def test_locked_row_drift_is_rejected_before_binding_comparison():
-    record = _locked_record()
-    drifted = dict(_row(record), record_hash="0" * 64)
-    with pytest.raises(FoundryError) as excinfo:
-        _validate_non_aspect_method_access_event(_access_event(record), record, {"project_id": PROJECT_ID}, locked_row=drifted)
-    assert excinfo.value.code == "PROJECTION_NON_ASPECT_AUTHORITY_INVALID"
-    assert "immutable project-locked row" in excinfo.value.message

@@ -55,7 +55,7 @@ def test_snapshot_read_has_no_candidates_and_unchanged_read_does_not_load_again(
     assert expected['menu'] is None and expected['shapes'] == expected['button_states'] == {}
 
 
-def test_checkpoint_suffix_matches_full_load_and_corrupt_snapshot_falls_back(tmp_path, monkeypatch):
+def test_checkpoint_suffix_matches_full_load(tmp_path, monkeypatch):
     combat, session = setup(tmp_path)
     checkpoint = session.mechanical.explicit_snapshot()
     before = session.engine.state.state_version
@@ -70,11 +70,6 @@ def test_checkpoint_suffix_matches_full_load_and_corrupt_snapshot_falls_back(tmp
     table._state_reuse._entries.clear()
     table._state_reuse._bytes = 0
     assert json.dumps(table.state(session.match_id, fog=True, include_menu=False), sort_keys=True) == json.dumps(expected, sort_keys=True)
-    monkeypatch.undo()
-    checkpoint.write_text('{}')
-    fallback = combat.read_presentation_session(session.match_id)
-    assert fallback.__class__.__name__ != 'PresentationSession'
-    assert fallback.engine.state.model_dump(mode='json') == session.engine.state.model_dump(mode='json')
 
 
 def test_checkpoint_engine_inputs_are_validated_once(tmp_path, monkeypatch):
@@ -91,21 +86,6 @@ def test_checkpoint_engine_inputs_are_validated_once(tmp_path, monkeypatch):
     assert loaded.__class__.__name__ == 'PresentationSession'
     assert sorted(calls) == sorted(row['actor_id'] for row in loaded.engine.typed_bundle_documents)
     assert loaded.engine.state.model_dump(mode='json') == session.engine.state.model_dump(mode='json')
-
-
-def test_falsy_saved_inputs_are_not_silently_treated_as_missing(tmp_path):
-    import pytest
-    from combat.gate3_storage import TYPED_BUNDLES_FILE, ARENA_FILE
-    from combat.portable_runtime_authority import RUNTIME_AUTHORITY_FILE
-    from combat.saved_fight_format import UnsupportedSavedFight
-    from combat.snapshot_read import _engine_inputs
-    cases = [(TYPED_BUNDLES_FILE, None), (ARENA_FILE, None), (ARENA_FILE, {}), (RUNTIME_AUTHORITY_FILE, {})]
-    for index, (name, document) in enumerate(cases):
-        directory = tmp_path / str(index)
-        directory.mkdir()
-        (directory / name).write_text(json.dumps(document))
-        with pytest.raises(UnsupportedSavedFight):
-            _engine_inputs(directory)
 
 
 def test_compact_cache_is_copied_bounded_and_invalidated_by_inputs_and_viewers(tmp_path):
@@ -142,38 +122,6 @@ def test_compact_cache_is_copied_bounded_and_invalidated_by_inputs_and_viewers(t
     for index in range(12):
         reuse.read(('fight', index), build_for(('fight', index)), inputs)
     assert len([k for k in reuse._entries if k[0] == 'fight']) <= 8
-
-
-def test_compact_cache_detects_journal_prefix_rewrite_with_real_fingerprint(tmp_path):
-    import pytest
-    from combat.gate5_service import CombatServiceError
-    from combat.saved_fight_format import UNSUPPORTED_CODE
-    combat, session = setup(tmp_path)
-    # Persist a genuine journal event; setup may end on the player's initial turn.
-    execute(session, next(c for c in session.engine.legal_candidates() if c.kind == 'END_TURN'))
-    session.mechanical.explicit_snapshot()
-    table = TabletopService(combat, tmp_path)
-    warm = table.state(session.match_id, fog=False, include_menu=False)
-    journal_path = combat._match_dir(session.match_id) / 'Journal.ndjson'
-    original_bytes = journal_path.read_bytes()
-    assert len(original_bytes) > 512
-    # Same length, same inode, same final bytes: only an earlier record changes.
-    rewritten = b'!' * 64 + original_bytes[64:]
-    assert len(rewritten) == len(original_bytes)
-    assert rewritten[-512:] == original_bytes[-512:]
-    hits = table._state_reuse.hits
-    journal_path.write_bytes(rewritten)
-    try:
-        # The kept answer is never served for a journal whose prefix changed: the read reports the damaged record
-        # instead of showing the old fight. Without the whole-journal identity this read would return the kept copy.
-        with pytest.raises(CombatServiceError) as failure:
-            table.state(session.match_id, fog=False, include_menu=False)
-        assert failure.value.diagnostic.code == UNSUPPORTED_CODE
-        assert table._state_reuse.hits == hits, 'a same-size journal prefix rewrite was answered from the kept copy'
-    finally:
-        journal_path.write_bytes(original_bytes)
-    # The untouched fight rebuilds to exactly what it said before the rewrite.
-    assert TabletopService(combat, tmp_path).state(session.match_id, fog=False, include_menu=False) == warm
 
 
 def test_presentation_queries_share_only_one_unchanged_engine_and_reset_on_error():

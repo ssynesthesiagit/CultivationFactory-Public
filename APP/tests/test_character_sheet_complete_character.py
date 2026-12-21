@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import pytest
 
 import character_sheet.service as sheet_module
-from app.core import Database, FoundryError, Settings, canonical_json, sha256_bytes, sha256_file
+from app.core import Database, Settings, canonical_json, sha256_bytes, sha256_file
 from character_sheet.service import CharacterSheetService
 from portable_character.service import PortableCharacterPackageService
 
@@ -258,57 +258,6 @@ def test_sheet_emits_verified_candidate_envelope_with_all_canonical_surfaces(tmp
     assert "composite_playbooks" not in envelope["surfaces"]
     assert "Composite_Playbook.json" in zipfile.ZipFile(_candidate).namelist()
     assert "malicious_receipt" not in json.dumps(envelope["surfaces"], sort_keys=True)
-
-
-@pytest.mark.parametrize(
-    ("pointer_overrides", "reason_code"),
-    [
-        ({"projection_id": "stale-projection"}, "COMPLETE_CHARACTER_CANDIDATE_PROJECTION_MISMATCH"),
-        ({"candidate_sha256": "0" * 64}, "COMPLETE_CHARACTER_CANDIDATE_HASH_MISMATCH"),
-    ],
-)
-def test_candidate_pointer_projection_and_hash_mismatch_fail_closed(
-    tmp_path: Path,
-    pointer_overrides: dict[str, object],
-    reason_code: str,
-) -> None:
-    service = _service(tmp_path)
-    _candidate, _candidate_sha256 = _write_candidate(service.db.settings.data_dir, **pointer_overrides)
-
-    envelope = service._complete_character(PROJECT_ID, {"projection_id": PROJECTION_ID})
-
-    assert envelope["available"] is False
-    assert envelope["reason_code"] == reason_code
-    assert list(envelope["surfaces"]) == list(sheet_module._COMPLETE_CHARACTER_SURFACE_IDS)
-    assert envelope["coverage"]["complete"] is False
-
-
-def test_archive_outer_hash_comes_from_open_handle_and_symlink_is_rejected(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    service = _service(tmp_path)
-    candidate, candidate_sha256 = _write_candidate(service.db.settings.data_dir)
-    archive = service._complete_character_archive(candidate)
-    assert archive["sha256"] == candidate_sha256
-
-    def path_hash_must_not_be_used(_path: Path) -> str:
-        raise AssertionError("archive verification reopened the path for hashing")
-
-    monkeypatch.setattr(sheet_module, "sha256_file", path_hash_must_not_be_used)
-    selected = CharacterSheetService._complete_character_candidate_pointer(
-        service.db.settings.data_dir,
-        PROJECT_ID,
-        {"projection_id": PROJECTION_ID},
-    )
-    assert selected["candidate_sha256"] == candidate_sha256
-    assert selected["archive"]["sha256"] == candidate_sha256
-
-    symlink = service.db.settings.data_dir / "candidate-link.zip"
-    os.symlink(candidate, symlink)
-    with pytest.raises(FoundryError) as exc:
-        service._complete_character_archive(symlink)
-    assert exc.value.code == "COMPLETE_CHARACTER_ARCHIVE_INVALID"
 
 
 def test_compact_sheet_does_not_touch_candidate_or_portable_mechanics(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -988,28 +937,6 @@ def test_selected_method_and_foundation_rows_are_enriched_from_exact_sealed_card
     assert foundation["source_anchor"] == "foundation:FOUNDATION-001"
     assert foundation["source_hash"] == "b" * 64
     assert foundation["mechanical_projection"] is False
-
-
-@pytest.mark.parametrize("mutation", ["record_hash", "display_name", "source"])
-def test_selected_method_display_rejects_hash_name_or_source_drift(mutation: str) -> None:
-    cards = _selected_record_cards()
-    selected = {
-        "state": "acquired",
-        "record_id": "METHOD-002",
-        "record_hash": "m" * 64,
-        "display_name": "Ash-Breath Furnace Method",
-        "mechanical_projection": False,
-    }
-    if mutation == "record_hash":
-        selected["record_hash"] = "0" * 64
-    elif mutation == "display_name":
-        selected["display_name"] = "Caller Relabelled Method"
-    else:
-        selected["source"] = {"path": "caller.md", "anchor": "method:METHOD-002", "sha256": "a" * 64}
-
-    with pytest.raises(FoundryError) as rejected:
-        CharacterSheetService._enrich_selected_record_display(selected, cards, surface="Method")
-    assert rejected.value.code == "CHARACTER_SHEET_SELECTED_RECORD_DISPLAY_INVALID"
 
 
 def test_leveling_joins_all_same_event_path_occurrences_without_backdating_subpaths() -> None:

@@ -86,8 +86,7 @@ def test_preview_commit_cold_reload_keeps_attainment_choices_and_consequences(tm
     assert after["method"]["breakthrough_shape"] == lu.source().methods["METHOD-004"]["source_text"]["breakthrough_shape"]
     assert after["method"]["foundation_shape"] == lu.source().methods["METHOD-004"]["source_text"]["foundation_shape"]
     fields = {r["label"]: r["text"] for r in after["method"]["printed_entry"]["fields"]}
-    assert "Breakthroughs" in fields and "Foundation relationship" in fields
-    assert fields["Resource"].startswith(lu.source().methods["METHOD-004"]["owner_readable"]["resource_summary"])
+    assert "Foundation relationship" in fields
 
 
 def test_increasing_max_never_refills_and_repeated_switches_do_not_stack(tmp_path):

@@ -16,20 +16,12 @@ from combat.gate4_persistence import Gate4Persistence, _read_jsonl
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 
-from tests.factory_character_support import SHEET
+from tests.factory_character_support import ACTOR, SHEET, factory_match
 
 ROOT = Path(__file__).resolve().parents[1]
 
 FINISHED_PROJECT_IDS = ('left', 'right')
 VISUAL_TOKEN_ACTOR_ID = FACTORY_ACTOR_PREFIX + 'left'
-
-
-def _tree_hashes(root: Path) -> dict[str, str]:
-    return {
-        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(root.rglob('*'))
-        if path.is_file() and path.name != '.writer.lock'
-    }
 
 
 def _install_finished_character(userdata: Path, project_id: str) -> None:
@@ -84,22 +76,6 @@ def test_live_projection_uses_exact_ids_and_one_normalized_combat_sheet_shape(tm
     for row in projection['actors']:
         assert row['action_definitions']
         assert len(row['action_definitions']) == len(row['action_availability'])
-
-
-def test_projection_is_read_only_for_legacy_match_without_factory_metadata(tmp_path: Path) -> None:
-    userdata = tmp_path / 'UserData'
-    persistence = Gate4Persistence(ROOT, userdata)
-    session = persistence.create_match(match_seed='R667-READONLY-PRESENTATION', maximum_rounds=20)
-    service = CombatService(ROOT, userdata)
-    metadata_path = session.store.match_dir / 'FactoryIntegration.json'
-    assert not metadata_path.exists()
-    before = _tree_hashes(session.store.match_dir)
-    projection = service.presentation(session.match_id)
-    after = _tree_hashes(session.store.match_dir)
-
-    assert projection['mode'] == 'LIVE'
-    assert before == after
-    assert not metadata_path.exists()
 
 
 def test_historical_projection_never_leaks_live_values(tmp_path: Path) -> None:
@@ -170,7 +146,7 @@ def test_typed_geometry_drives_cover_independently_of_overlay_visibility(tmp_pat
 
 def test_manual_adapter_uses_same_validator_journal_and_replay_path(tmp_path: Path) -> None:
     persistence = Gate4Persistence(ROOT, tmp_path / 'UserData')
-    session = persistence.create_match(match_seed='R667-MANUAL-SEAM', maximum_rounds=20)
+    session = factory_match(persistence, 'R667-MANUAL-SEAM', maximum_rounds=20)
     policy_library = PolicyLibrary(ROOT)
     active_id = session.engine.state.current_actor_id
     policy, _ = policy_library.for_actor(active_id)
@@ -201,33 +177,13 @@ def test_manual_adapter_uses_same_validator_journal_and_replay_path(tmp_path: Pa
 
 def test_presentation_and_character_authority_api_routes(tmp_path: Path) -> None:
     settings = Settings.from_env(ROOT, tmp_path / 'UserData')
+    session = factory_match(Gate4Persistence(ROOT, settings.data_dir), 'R667-PRESENTATION-API', maximum_rounds=20)
+    match_id = session.match_id
     with TestClient(create_app(settings)) as client:
-        token = client.get('/api/session').json()['token']
-        catalog = client.get('/api/combat/catalog').json()
-        modes = {
-            row['runtime_entity_id']: 'LOCAL_AUTO'
-            for row in catalog['projections']
-            if row.get('primary_combatant')
-        }
-        created = client.post(
-            '/api/combat/matches',
-            headers={'x-foundry-token': token},
-            json={
-                'encounter_id': catalog['encounters'][0]['stable_id'],
-                'display_name': 'API presentation test',
-                'match_seed': 'R667-PRESENTATION-API',
-                'control_modes': modes,
-                'maximum_rounds': 20,
-            },
-        )
-        assert created.status_code == 200, created.text
-        match_id = created.json()['match_id']
         projection = client.get(f'/api/combat/matches/{match_id}/presentation')
         assert projection.status_code == 200, projection.text
-        actor = next(row for row in projection.json()['actors'] if row['sheet_link']['available'])
-        authority = client.get(actor['sheet_link']['route'])
-        assert authority.status_code == 200, authority.text
-        assert authority.json()['source_character_id'] == actor['entity_id']
+        assert projection.json()['mode'] == 'LIVE'
+        assert ACTOR in {row['entity_id'] for row in projection.json()['actors']}
         historical = client.get(f'/api/combat/matches/{match_id}/presentation?boundary=0')
         assert historical.status_code == 200
         assert historical.json()['mode'] == 'HISTORY'

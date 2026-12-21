@@ -31,7 +31,7 @@ from tests import hunt36_support as H
 from tests import r1i_service_support as R
 from tests.auto_worker1_support import LEFT, act, fight, reload
 from tests.generic_reactions_support import FOE, foe_bundle
-from tests.factory_character_support import factory_engine
+from tests.factory_character_support import factory_engine, factory_match
 from tests.h1_support import ALLY, ME, duel, script, sheet
 from tests.hunt12_support import FOE as _FIX12_FOE, ME as _FIX12_ME, candidate as _hunt12_candidate, hit_dice, send
 from tests.hunt15_support import LEFT as _sd44_LEFT, RIGHT as _sd44_RIGHT
@@ -6797,7 +6797,7 @@ def test_failed_writer_lock_entry_does_not_keep_the_match_locked(tmp_path, monke
 
 def test_delete_respects_writer_and_retained_store(tmp_path):
     combat = CombatService(ROOT, tmp_path)
-    session = combat.persistence.create_match(match_seed="DELETE-OWNERSHIP-PROBE", maximum_rounds=3)
+    session = factory_match(combat.persistence, "DELETE-OWNERSHIP-PROBE", maximum_rounds=3)
     combat._read_metadata(session.match_id, session)
     table = TabletopService(combat, tmp_path)
     seats = SeatRunner.__new__(SeatRunner)
@@ -6843,7 +6843,7 @@ def test_delete_respects_writer_and_retained_store(tmp_path):
 def test_table_and_seat_writes_after_delete_are_not_found_and_leave_no_folder(tmp_path):
     # A table action or seat pause after delete must not re-create the folder through its lock file.
     combat = CombatService(ROOT, tmp_path)
-    session = combat.persistence.create_match(match_seed="DELETE-TABLE-PROBE", maximum_rounds=3)
+    session = factory_match(combat.persistence, "DELETE-TABLE-PROBE", maximum_rounds=3)
     table = TabletopService(combat, tmp_path)
     seats = SeatRunner.__new__(SeatRunner)
     seats.table = table

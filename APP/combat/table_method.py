@@ -62,13 +62,8 @@ def status(sheet: dict[str, Any], method: dict[str, Any]) -> dict[str, Any]:
         if result["state"] == "INCOMPATIBLE":
             reasons.append("This Method is incompatible with your Foundation, " +
                            str(foundation.get("display_name") or authority.foundations[fid]["display_name"]) + ".")
-    incompatible = method.get("incompatibilities") or {}
-    if isinstance(incompatible, dict):
-        forbidden_paths = method.get("incompatible_path_ids") or incompatible.get("path_ids") or []
-        forbidden_foundations = method.get("incompatible_foundation_ids") or incompatible.get("foundation_ids") or []
-    else:
-        forbidden_paths = method.get("incompatible_path_ids") or []
-        forbidden_foundations = method.get("incompatible_foundation_ids") or []
+    forbidden_paths = method.get("incompatible_path_ids") or []
+    forbidden_foundations = method.get("incompatible_foundation_ids") or []
     blocked = [p for p in paths if p in forbidden_paths or p in {COMPACT_TO_CANONICAL.get(x) for x in forbidden_paths}]
     if blocked:
         reasons.append("This Method conflicts with your active Paths: " +
@@ -85,9 +80,9 @@ def menu(sheet: dict[str, Any], saved: dict[str, Any], fallback: str = "") -> di
     for mid, method in authority.methods.items():
         readable = method["owner_readable"]
         rows.append({"id": mid, "name": method["name"], "current": mid == current,
-                     "summary": readable["full_description"], "resource": readable["resource_summary"],
-                     "breakthrough": readable["breakthrough_summary"], "foundation": readable["foundation_summary"],
-                     "future_ap": readable["ap_route_summary"], **status(sheet, method)})
+                     "summary": readable["full_description"],
+                     "foundation": readable["foundation_summary"],
+                     **status(sheet, method)})
     return {"primary": {"id": current, "name": (authority.methods.get(current) or {}).get("name", "No Primary Method")},
             "known": copy.deepcopy(sheet.get("known_methods") or []),
             "free_replacement": current == "METHOD-001" and not saved["method_changes"],

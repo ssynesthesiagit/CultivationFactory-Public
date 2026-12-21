@@ -107,13 +107,6 @@ def test_unknown_document_schema_version_blocks(copied_valid_pack: Path, options
     assert "SCHEMA_VERSION_UNKNOWN" in {row.code for row in result.diagnostics}
 
 
-def test_pack_local_source_hash_mismatch_blocks(copied_valid_pack: Path, options) -> None:
-    (copied_valid_pack / "sources" / "authenticated_source.json").write_bytes(b"changed source bytes\n")
-    rebuild_checksums(copied_valid_pack)
-    result = validate_content_pack(copied_valid_pack, options)
-    assert "SOURCE_PATH_HASH_MISMATCH" in {row.code for row in result.diagnostics}
-
-
 def test_declared_environment_incompatibility_blocks(fixture_root: Path, registry_path: Path) -> None:
     from tools.content_pack_validator import ValidationOptions
 

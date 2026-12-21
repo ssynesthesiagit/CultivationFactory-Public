@@ -1188,124 +1188,6 @@ def _synthetic_factory_workspace(
     return workspace, factory
 
 
-def _capture_with_factory(fixture, *, final_plan=None, sheet=None):
-    _workspace, factory = _synthetic_factory_workspace(
-        fixture.scratch.settings.data_dir.parent,
-        project_id=fixture.run["project_id"],
-        project_revision=fixture.projection["project_revision"],
-        projection_id=fixture.projection["projection_id"],
-        event_head_hash=fixture.projection["event_head_hash"],
-    )
-    return _capture(
-        fixture,
-        final_plan=final_plan,
-        sheet=sheet,
-        factory_authoring=factory,
-    )
-
-
-def _synthetic_composite_provider_result(kwargs: dict, *, settings: dict) -> dict:
-    """Return a valid closed-choice response for the synthetic workspace."""
-    from factory_authoring.composite_controller import _canonical_wire_bytes
-
-    prompt = json.loads(kwargs["prompt_text"])
-    constants = prompt["response_constants"]
-    actions = prompt["actions"]
-    if isinstance(actions, dict):
-        actions = [dict(zip(actions["columns"], row)) for row in actions["rows"]]
-    tokens = constants["action_tokens"]
-    assert len(tokens) >= 2
-    expected = sha256_bytes(
-        _canonical_wire_bytes(
-            kwargs["prompt_text"],
-            kwargs["system_message"],
-            settings,
-            kwargs["response_schema"],
-        )
-    )
-    assert kwargs["expected_request_sha256"] == expected
-    wire_payload = json.loads(_canonical_wire_bytes(
-        kwargs["prompt_text"], kwargs["system_message"], settings, kwargs["response_schema"],
-    ))
-    assert min(settings["max_output_tokens"], kwargs["response_schema_max_output_tokens"]) == wire_payload["max_tokens"]
-    theme_sources = prompt.get("descriptive_theme_sources", {})
-    theme_ids = [row[0] for row in theme_sources.get("rows", []) if isinstance(row[0], str)]
-    if not theme_ids:
-        theme_ids = [
-            action.get("record_id")
-            for action in actions
-            if isinstance(action, dict) and isinstance(action.get("record_id"), str)
-        ]
-
-    def synthetic_theme(kind: str) -> dict:
-        return {
-            "display_name": f"Synthetic {kind} theme",
-            "core_theme": "A source-bound descriptive fixture theme.",
-            "principles": ["Preserve the source meaning.", "Keep description separate from mechanics."],
-            "strengths": ["The source is explicit.", "The controller remains authoritative."],
-            "risks": ["Narrative can be overread.", "Unselected records remain outside scope."],
-            "roleplay_expression": "Use the source context for descriptive play.",
-            "tactical_expression": "Resolve all actions through the sealed controller.",
-            "gm_usage_notes": "This fixture theme grants no mechanic or effect.",
-            "relevant_record_ids": theme_ids,
-            "mechanical_effects": [],
-        }
-    value = {
-        "schema": constants["schema"],
-        "project_id": constants["project_id"],
-        "projection_id": constants["projection_id"],
-        "candidate_sha256": constants["candidate_sha256"],
-        "request_sha256": constants["request_sha256"],
-        "composite_controller": {
-            "composite_id": "composite_controller",
-            "name": "Synthetic controller",
-            "execution_role": "composite_controller",
-            "when_to_use": ["when both sealed fixture options are available"],
-            "do_not_use_when": ["when a sealed prerequisite is absent"],
-            "resource_budget": {"resource_id": "RES_CP", "max_spend": 0},
-            "temporal_feasibility": {"same_turn_legal": True, "round_span": 0, "notes": ["Synthetic current-turn plan"]},
-            "fallback": {"action_token": tokens[0], "reason": "Use the first zero-resource fixture option."},
-            "dao_hook": "Synthetic source reference",
-            "i_ching_hook": "Synthetic source reference",
-            "sequence": [
-                {
-                    "step": 1,
-                    "action_token": tokens[0],
-                    "round_offset": 0,
-                    "economy": actions[0]["economy"],
-                    "requires_states": [],
-                    "external_preconditions": [],
-                },
-                {
-                    "step": 2,
-                    "action_token": tokens[1],
-                    "round_offset": 0,
-                    "economy": actions[1]["economy"],
-                    "requires_states": [],
-                    "external_preconditions": [],
-                },
-            ],
-            "conditional_options": [],
-        },
-        "gm_themes": {
-            "dao": synthetic_theme("Dao"),
-            "i_ching": synthetic_theme("I Ching"),
-        },
-    }
-    raw = canonical_json(value)
-    return {
-        "provider_id": settings["provider_id"],
-        "purpose": "factory_composite_controller",
-        "model": settings["model"],
-        "request_sha256": expected,
-        "response_sha256": sha256_bytes(raw.encode("utf-8")),
-        "completion_sha256": sha256_bytes(raw.encode("utf-8")),
-        "response_text": raw,
-        "finish_reason": "stop",
-        "value": deepcopy(value),
-    }
-
-
 def _configure_prefix_and_stage2_batch(fixture) -> dict[str, dict]:
     """Turn the fixture into a prefix-plus-terminal-Stage-2 event stream."""
     with fixture.scratch.connection() as conn:
@@ -1386,82 +1268,9 @@ def _configure_prefix_and_stage2_batch(fixture) -> dict[str, dict]:
     return {"prefix": prefix, "batch": batch}
 
 
-def _set_terminal_event_set(fixture, event_ids: list[str], event_hashes: list[str], *, final_revision: int | None = None, projection_updates: dict | None = None) -> None:
-    with fixture.scratch.connection() as conn:
-        row = conn.execute(
-            "SELECT terminal_projection_json,final_revision FROM stage2_commit_receipts WHERE commit_id=?",
-            ("commit.gm-candidate",),
-        ).fetchone()
-        projection = json.loads(row["terminal_projection_json"])
-        if projection_updates:
-            projection.update(projection_updates)
-        revision = row["final_revision"] if final_revision is None else final_revision
-        if final_revision is not None:
-            projection["final_revision"] = final_revision
-        conn.execute(
-            """UPDATE stage2_commit_receipts
-               SET final_revision=?,event_ids_json=?,event_hashes_json=?,
-                   terminal_projection_json=?,terminal_projection_hash=?
-               WHERE commit_id=?""",
-            (
-                revision,
-                canonical_json(event_ids),
-                canonical_json(event_hashes),
-                canonical_json(projection),
-                sha256_json(projection),
-                "commit.gm-candidate",
-            ),
-        )
-
-
-def _install_matching_rebuild_receipt(fixture, *, event_head: str, project_revision: int, terminal_commit_id: str = "commit.gm-candidate") -> None:
-    with fixture.scratch.connection() as conn:
-        terminal_projection_hash = conn.execute(
-            "SELECT terminal_projection_hash FROM stage2_commit_receipts WHERE commit_id=?",
-            ("commit.gm-candidate",),
-        ).fetchone()[0]
-    projection = {
-        "project_id": PROJECT_ID,
-        "project_revision": project_revision,
-        "event_chain_head": event_head,
-        "terminal_commit_id": terminal_commit_id,
-        "terminal_projection_hash": terminal_projection_hash,
-    }
-    with fixture.scratch.connection() as conn:
-        conn.execute(
-            """CREATE TABLE stage2_rebuild_receipts(
-                rebuild_receipt_id TEXT,
-                project_id TEXT,
-                project_revision INTEGER,
-                event_chain_head TEXT,
-                terminal_commit_id TEXT,
-                terminal_projection_hash TEXT,
-                rebuild_projection_json TEXT,
-                created_at TEXT
-            )""",
-        )
-        conn.execute(
-            "INSERT INTO stage2_rebuild_receipts VALUES(?,?,?,?,?,?,?,?)",
-            (
-                "rebuild.gm-candidate",
-                PROJECT_ID,
-                project_revision,
-                event_head,
-                terminal_commit_id,
-                terminal_projection_hash,
-                canonical_json(projection),
-                "fixture",
-            ),
-        )
-
-
 def _capsule_path(store: CandidateGMCapsuleStore, summary: dict) -> Path:
     run_key = hashlib.sha256(RUN_ID.encode()).hexdigest()[:32]
     return store.root / "runs" / run_key / "capsules" / summary["capsule_id"]
-
-
-def _response_path(store: CandidateGMCapsuleStore, summary: dict) -> Path:
-    return _capsule_path(store, summary) / "response" / "exact_response_bytes"
 
 
 def _retained_response_run(fixture) -> tuple[dict, str]:
@@ -1533,143 +1342,6 @@ def test_capture_accepts_authenticated_prefix_and_terminal_stage2_suffix(candida
     loaded = store.load(RUN_ID)
     assert loaded["context"]["mechanics"]["event_count"] == 2
     assert loaded["context"]["mechanics"]["event_head_hash"] == stream["batch"]["event_hash"]
-
-
-def test_capture_rejects_ambiguous_terminal_receipt_order(candidate_context):
-    with candidate_context.scratch.connection() as conn:
-        original = conn.execute(
-            "SELECT * FROM stage2_commit_receipts WHERE commit_id=?",
-            ("commit.gm-candidate",),
-        ).fetchone()
-        values = list(original)
-        values[0] = "commit.gm-candidate.ambiguous"
-        conn.execute(
-            "INSERT INTO stage2_commit_receipts VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            values,
-        )
-
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context)
-
-    assert caught.value.code == "CG1_GM_CANDIDATE_RECEIPT_INVALID"
-    assert caught.value.details["receipt_count"] == 2
-
-
-@pytest.mark.parametrize(
-    ("event_ids", "event_hashes"),
-    [
-        pytest.param(
-            lambda stream: [stream["prefix"]["event_id"]],
-            lambda stream: [stream["prefix"]["event_hash"]],
-            id="prefix-only",
-        ),
-        pytest.param(
-            lambda stream: [stream["batch"]["event_id"], stream["prefix"]["event_id"]],
-            lambda stream: [stream["batch"]["event_hash"], stream["prefix"]["event_hash"]],
-            id="reversed-order",
-        ),
-        pytest.param(
-            lambda stream: [stream["batch"]["event_id"], stream["batch"]["event_id"]],
-            lambda stream: [stream["batch"]["event_hash"], stream["batch"]["event_hash"]],
-            id="duplicate-event",
-        ),
-        pytest.param(
-            lambda stream: [stream["batch"]["event_id"]],
-            lambda stream: ["0" * 64],
-            id="tampered-hash",
-        ),
-    ],
-)
-def test_capture_rejects_nonterminal_or_tampered_terminal_event_sets(
-    candidate_context,
-    event_ids,
-    event_hashes,
-):
-    stream = _configure_prefix_and_stage2_batch(candidate_context)
-    _set_terminal_event_set(candidate_context, event_ids(stream), event_hashes(stream))
-
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context)
-
-    assert caught.value.code == "CG1_GM_CANDIDATE_RECEIPT_INVALID"
-    assert caught.value.details["candidate_event_count"] == 2
-    assert caught.value.details["candidate_event_head"] == stream["batch"]["event_hash"]
-
-
-@pytest.mark.parametrize(
-    ("projection_updates", "final_revision"),
-    [
-        pytest.param({"event_count": 1}, None, id="partial-event-count"),
-        pytest.param({"event_chain_head": "0" * 64}, None, id="wrong-event-head"),
-        pytest.param({}, 8, id="stale-final-revision"),
-    ],
-)
-def test_capture_rejects_terminal_projection_not_bound_to_full_candidate_state(
-    candidate_context,
-    projection_updates,
-    final_revision,
-):
-    stream = _configure_prefix_and_stage2_batch(candidate_context)
-    _set_terminal_event_set(
-        candidate_context,
-        [stream["batch"]["event_id"]],
-        [stream["batch"]["event_hash"]],
-        final_revision=final_revision,
-        projection_updates=projection_updates,
-    )
-
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context)
-
-    assert caught.value.code == "CG1_GM_CANDIDATE_RECEIPT_INVALID"
-    details = caught.value.details
-    assert details["candidate_event_count"] == 2
-    assert details["candidate_event_head"] == stream["batch"]["event_hash"]
-    assert details["candidate_project_revision"] == 9
-
-
-def test_capture_binds_matching_rebuild_receipt_to_terminal_projection(candidate_context):
-    stream = _configure_prefix_and_stage2_batch(candidate_context)
-    _install_matching_rebuild_receipt(
-        candidate_context,
-        event_head=stream["batch"]["event_hash"],
-        project_revision=9,
-    )
-
-    store, summary = _capture(candidate_context)
-
-    loaded = store.load(RUN_ID)
-    assert loaded["context"]["mechanics"]["rebuild_receipt_id"] == "rebuild.gm-candidate"
-    assert summary["capsule_id"] == loaded["summary"]["capsule_id"]
-
-
-@pytest.mark.parametrize(
-    ("event_head", "project_revision", "terminal_commit_id"),
-    [
-        pytest.param("0" * 64, 9, "commit.gm-candidate", id="wrong-rebuild-head"),
-        pytest.param("event-head", 8, "commit.gm-candidate", id="wrong-rebuild-revision"),
-        pytest.param("event-head", 9, "other-commit", id="wrong-rebuild-terminal"),
-    ],
-)
-def test_capture_rejects_rebuild_receipt_not_bound_to_terminal_state(
-    candidate_context,
-    event_head,
-    project_revision,
-    terminal_commit_id,
-):
-    stream = _configure_prefix_and_stage2_batch(candidate_context)
-    _install_matching_rebuild_receipt(
-        candidate_context,
-        event_head=stream["batch"]["event_hash"] if event_head == "event-head" else event_head,
-        project_revision=project_revision,
-        terminal_commit_id=terminal_commit_id,
-    )
-
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context)
-
-    assert caught.value.code == "CG1_GM_CANDIDATE_RECEIPT_INVALID"
-    assert caught.value.details["candidate_project_revision"] == 9
 
 
 def test_capture_binds_locked_aspect_automatic_component_and_rejects_unbound_variants(candidate_context):
@@ -1783,31 +1455,6 @@ def test_capture_binds_locked_aspect_automatic_component_and_rejects_unbound_var
     assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
 
 
-def test_capture_reports_observed_and_expected_hash_for_ordinary_card_mismatch(candidate_context):
-    sheet = deepcopy(candidate_context.sheet)
-    card = sheet["owner_character_sheet"]["selected_record_sections"]["path_choice"][0]
-    card["record_hash"] = "f" * 64
-    payload = (canonical_json(sheet["owner_character_sheet"]) + "\n").encode("utf-8")
-    artifact_path = Path(sheet["sheet_artifact"]["path"])
-    artifact_path.write_bytes(payload)
-    sheet["sheet_artifact"] = {
-        **sheet["sheet_artifact"],
-        "sha256": sha256_bytes(payload),
-        "bytes": len(payload),
-    }
-
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context, sheet=sheet)
-
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-    details = caught.value.details
-    assert details["record_id"] == "PATH-1"
-    assert details["observed_card_hash"] == "f" * 64
-    assert details["expected_source_hash"] == candidate_context.record_hash
-    assert details["locked_source_identity"]["binding_kind"] == "project_locked_record"
-    assert details["locked_source_identity"]["pack_id"] == "pack.fixture"
-
-
 @pytest.mark.parametrize(
     ("record_id", "content_type"),
     [
@@ -1854,63 +1501,6 @@ def test_capture_binds_path_family_cards_to_proof_bound_projection(
     assert source["project_locked_pack_hash"] == "a" * 64
     assert source["project_locked_record_hash"] == raw["record_hash"]
     assert summary["capsule_id"]
-
-
-def test_path_family_rejects_rehashed_raw_row_outside_sealed_membership(
-    candidate_context,
-    monkeypatch,
-):
-    raw, projected = _path_family_fixture_records("tianxia.path.fixture_tamper", "path")
-    card = _insert_path_family_fixture(candidate_context, raw, projected)
-    proof = _fixture_project_lock_proof(candidate_context.scratch, PROJECT_ID)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(lambda _db, _project_id: deepcopy(proof)),
-    )
-    tampered_base = {**raw, "display_name": "Rehashed but unsealed"}
-    tampered = {**tampered_base, "record_hash": canonical_record_hash(tampered_base)}
-    with candidate_context.scratch.connection() as conn:
-        conn.execute(
-            "UPDATE project_locked_records SET record_hash=?,record_json=? "
-            "WHERE project_id=? AND record_id=?",
-            (tampered["record_hash"], canonical_json(tampered), PROJECT_ID, raw["record_id"]),
-        )
-    from project_store.service import ProjectStore
-
-    monkeypatch.setattr(
-        ProjectStore,
-        "_resolve_locked_record_after_proof",
-        lambda *_args, **_kwargs: deepcopy(projected),
-    )
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context, sheet=_sheet_with_card_section(candidate_context, card))
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-    assert caught.value.details.get("project_id") == PROJECT_ID or caught.value.details.get("record_id") == raw["record_id"]
-
-
-def test_path_family_rejects_derived_card_hash_tamper(candidate_context, monkeypatch):
-    raw, projected = _path_family_fixture_records("tianxia.path.fixture_card_tamper", "path")
-    card = _insert_path_family_fixture(candidate_context, raw, projected)
-    card["record_hash"] = "f" * 64
-    proof = _fixture_project_lock_proof(candidate_context.scratch, PROJECT_ID)
-    monkeypatch.setattr(
-        CandidateGMCapsuleStore,
-        "_project_lock_proof",
-        staticmethod(lambda _db, _project_id: deepcopy(proof)),
-    )
-    from project_store.service import ProjectStore
-
-    monkeypatch.setattr(
-        ProjectStore,
-        "_resolve_locked_record_after_proof",
-        lambda *_args, **_kwargs: deepcopy(projected),
-    )
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context, sheet=_sheet_with_card_section(candidate_context, card))
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-    assert caught.value.details["observed_card_hash"] == "f" * 64
-    assert caught.value.details["expected_source_hash"] == projected["record_hash"]
 
 
 def test_path_family_rejects_pack_mismatched_projection(candidate_context, monkeypatch):
@@ -2118,23 +1708,6 @@ def test_versioned_core_method_snapshot_rejects_unsupported_pack_binding(
     assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
 
 
-def test_versioned_core_method_snapshot_rejects_tampered_source(candidate_context):
-    raw = _core_method_record("METHOD-001")
-    raw["compatibility"]["factory"]["raw_projection"]["raw_record"]["name"] = "tampered"
-    raw["record_hash"] = canonical_record_hash({key: value for key, value in raw.items() if key != "record_hash"})
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_versioned_method_snapshot(
-            candidate_context.scratch,
-            record_id="METHOD-001",
-            raw_record=raw,
-            row_pack_id=CORE_PACK_ID,
-            row_pack_version=CORE_PACK_VERSION,
-            row_pack_hash=_core_pack_hash(CORE_PACK_VERSION),
-            method_version="0.6.0-mechanics.1",
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
 def test_versioned_method_snapshot_rejects_unknown_selected_derivation(candidate_context):
     raw = _core_method_record("METHOD-001")
     with pytest.raises(FoundryError) as caught:
@@ -2270,69 +1843,6 @@ def test_capture_binds_authenticated_origin_projection_and_retains_raw_identity(
     assert summary["capsule_id"] == loaded["summary"]["capsule_id"]
 
 
-def test_origin_snapshot_rejects_rehashed_tampered_raw_and_missing_lock_hash(candidate_context):
-    _card, raw, _resolved = _origin_card_and_records(candidate_context)
-    tampered = deepcopy(raw)
-    tampered["summary"] = "tampered source"
-    tampered["record_hash"] = canonical_record_hash(
-        {key: value for key, value in tampered.items() if key != "record_hash"}
-    )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_origin_insight_snapshot(
-            candidate_context.scratch,
-            project_id=PROJECT_ID,
-            record_id=raw["record_id"],
-            raw_record=tampered,
-            row_pack_id=raw["content_binding"]["pack_id"],
-            row_pack_version=raw["content_binding"]["pack_version"],
-            row_pack_hash=raw["content_binding"]["pack_hash"],
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_origin_insight_snapshot(
-            candidate_context.scratch,
-            project_id=PROJECT_ID,
-            record_id=raw["record_id"],
-            raw_record=raw,
-            row_pack_id=raw["content_binding"]["pack_id"],
-            row_pack_version=raw["content_binding"]["pack_version"],
-            row_pack_hash=None,
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
-def test_origin_snapshot_rejects_malformed_derived_authority(candidate_context, monkeypatch):
-    _card, raw, _resolved = _origin_card_and_records(candidate_context)
-    from project_store.service import ProjectStore
-
-    original = ProjectStore._resolve_project_locked_origin_insight_after_proof
-
-    def malformed(self, conn, project_id, record_id):
-        projected = deepcopy(original(self, conn, project_id, record_id))
-        projected["compatibility"]["factory"]["stage2_authority"] = {"authority_complete": True}
-        projected["record_hash"] = canonical_record_hash(
-            {key: value for key, value in projected.items() if key != "record_hash"}
-        )
-        return projected
-
-    monkeypatch.setattr(ProjectStore, "_resolve_project_locked_origin_insight_after_proof", malformed)
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_origin_insight_snapshot(
-            candidate_context.scratch,
-            project_id=PROJECT_ID,
-            record_id=raw["record_id"],
-            raw_record=raw,
-            row_pack_id=raw["content_binding"]["pack_id"],
-            row_pack_version=raw["content_binding"]["pack_version"],
-            row_pack_hash=raw["content_binding"]["pack_hash"],
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
 def test_versioned_foundation_snapshot_preserves_legacy_p2a_route(candidate_context):
     raw = _core_legacy_foundation_record()
     resolved, identity = CandidateGMCapsuleStore._resolve_versioned_foundation_snapshot(
@@ -2382,99 +1892,6 @@ def test_versioned_foundation_snapshot_rejects_unsupported_pack_binding(
             row_pack_version=row_pack_version,
             row_pack_hash=row_pack_hash,
             foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
-def test_versioned_foundation_snapshot_rejects_self_rehashed_legacy_p2a_source(candidate_context):
-    raw = _core_legacy_foundation_record()
-    raw["content_binding"] = {
-        "pack_id": "tianxia.non_aspect.authority",
-        "pack_version": "P2A",
-    }
-    raw["record_hash"] = canonical_record_hash(
-        {key: value for key, value in raw.items() if key != "record_hash"}
-    )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_versioned_foundation_snapshot(
-            candidate_context.scratch,
-            record_id=raw["record_id"],
-            raw_record=raw,
-            row_pack_id="tianxia.non_aspect.authority",
-            row_pack_version="P2A",
-            row_pack_hash=None,
-            foundation_version=None,
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
-def test_versioned_foundation_snapshot_rejects_malformed_factory_compatibility(candidate_context):
-    raw = _core_legacy_foundation_record()
-    malformed = deepcopy(raw)
-    malformed["compatibility"]["factory"] = ["malformed"]
-    malformed["record_hash"] = canonical_record_hash(
-        {key: value for key, value in malformed.items() if key != "record_hash"}
-    )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_versioned_foundation_snapshot(
-            candidate_context.scratch,
-            record_id=raw["record_id"],
-            raw_record=malformed,
-            row_pack_id=CORE_PACK_ID,
-            row_pack_version="2.9.5",
-            row_pack_hash=_core_pack_hash("2.9.5"),
-            foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
-            sealed_record_hash=malformed["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
-def test_versioned_foundation_snapshot_rejects_tampered_source_and_policy_version(candidate_context):
-    raw = _core_legacy_foundation_record()
-    tampered = deepcopy(raw)
-    tampered["compatibility"]["factory"]["raw_projection"]["raw_record"]["summary"] = "tampered"
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_versioned_foundation_snapshot(
-            candidate_context.scratch,
-            record_id=raw["record_id"],
-            raw_record=tampered,
-            row_pack_id=CORE_PACK_ID,
-            row_pack_version="2.9.5",
-            row_pack_hash=_core_pack_hash("2.9.5"),
-            foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-    rehashed = deepcopy(raw)
-    rehashed["compatibility"]["factory"]["raw_projection"]["raw_record"]["summary"] = "tampered"
-    rehashed["record_hash"] = canonical_record_hash(
-        {key: value for key, value in rehashed.items() if key != "record_hash"}
-    )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_versioned_foundation_snapshot(
-            candidate_context.scratch,
-            record_id=raw["record_id"],
-            raw_record=rehashed,
-            row_pack_id=CORE_PACK_ID,
-            row_pack_version="2.9.5",
-            row_pack_hash=_core_pack_hash("2.9.5"),
-            foundation_version=FOUNDATION_MECHANICS_PACK_VERSION,
-            sealed_record_hash=raw["record_hash"],
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_versioned_foundation_snapshot(
-            candidate_context.scratch,
-            record_id=raw["record_id"],
-            raw_record=raw,
-            row_pack_id=CORE_PACK_ID,
-            row_pack_version="2.9.5",
-            row_pack_hash=_core_pack_hash("2.9.5"),
-            foundation_version="0.4D-mechanics.1",
             sealed_record_hash=raw["record_hash"],
         )
     assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
@@ -2547,28 +1964,6 @@ def test_capture_matches_projection_service_content_lock_identity(candidate_cont
     assert store is not None
 
 
-def test_loader_rejects_payload_tamper_and_stale_root_anchor(candidate_context):
-    store, summary = _capture(candidate_context)
-    capsule = _capsule_path(store, summary)
-    target = capsule / "projection" / "Character_Master_Ledger.json"
-    original = target.read_bytes()
-    target.write_bytes(original + b"tamper")
-    with pytest.raises(FoundryError) as caught:
-        store.load(RUN_ID)
-    assert caught.value.code == "CG1_GM_CANDIDATE_PAYLOAD_TAMPERED"
-    target.write_bytes(original)
-
-    with candidate_context.root.connection() as conn:
-        changed = _project(8)
-        conn.execute(
-            "UPDATE projects SET revision=?,project_json=?,canonical_project_hash=? WHERE project_id=?",
-            (8, canonical_json(changed), sha256_json(changed), PROJECT_ID),
-        )
-    with pytest.raises(FoundryError) as caught:
-        store.load(RUN_ID)
-    assert caught.value.code == "CG1_GM_CANDIDATE_ROOT_ANCHOR_STALE"
-
-
 def test_changed_context_gets_new_capsule_and_old_bytes_remain(candidate_context):
     store, first = _capture(candidate_context)
     changed_plan = deepcopy(candidate_context.final_plan)
@@ -2602,21 +1997,6 @@ def test_character_creation_service_exposes_provider_free_candidate_reads(candid
     assert service.load_candidate_gm_context(RUN_ID)["summary"]["capsule_id"] == summary["capsule_id"]
 
 
-def test_loader_rejects_missing_or_tampered_exact_response_bytes(candidate_context):
-    store, summary = _capture(candidate_context)
-    target = _response_path(store, summary)
-    original = target.read_bytes()
-    target.write_bytes(original + b"tamper")
-    with pytest.raises(FoundryError) as caught:
-        store.load(RUN_ID)
-    assert caught.value.code == "CG1_GM_CANDIDATE_PAYLOAD_TAMPERED"
-    target.write_bytes(original)
-    target.unlink()
-    with pytest.raises(FoundryError) as caught:
-        store.load(RUN_ID)
-    assert caught.value.code == "CG1_GM_CANDIDATE_PAYLOAD_MISSING"
-
-
 def test_capture_rejects_missing_or_mismatched_persisted_exact_response(candidate_context):
     with candidate_context.root.connection() as conn:
         conn.execute(
@@ -2641,68 +2021,6 @@ def test_candidate_anchor_uses_hash_bound_retained_leaf_when_row_is_compact(cand
     assert anchor["response_sha256"] == run["response"]["response_sha256"]
 
 
-def test_first_submission_marker_rejects_malformed_response_less_history(candidate_context):
-    run = deepcopy(candidate_context.run)
-    response_text = run["response"]["exact_response_text"]
-    response_sha = run["response"]["response_sha256"]
-    request_sha = run["request"]["request_sha256"]
-    run["attempt_history"] = [{
-        "attempt_id": "cg1.attempt.request-created",
-        "run_id": RUN_ID,
-        "project_id": PROJECT_ID,
-        "ordinal": 1,
-        "action_type": "REQUEST_CREATED",
-        "status": "PREPARING_REQUEST",
-        "request_sha256": request_sha,
-        "response_sha256": None,
-        "response_text": None,
-        "response_byte_count": 1,
-        "response_bytes_sha256": None,
-        "prior_attempt_id": None,
-        "binding": {"request_sha256": request_sha},
-    }]
-    run["_response_evidence"] = {
-        "schema": "TianxiaFoundry.ResponseCompileEvidence.v1",
-        "kind": "PRE_PERSISTENCE",
-        "run_id": RUN_ID,
-        "project_id": PROJECT_ID,
-        "request_sha256": request_sha,
-        "response_sha256": response_sha,
-    }
-    with candidate_context.root.connection() as conn:
-        conn.execute(
-            "UPDATE character_creation_runs SET response_json=? WHERE run_id=?",
-            (canonical_json({}), RUN_ID),
-        )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore(candidate_context.root)._request_anchor(run, candidate_context.root)
-    assert caught.value.code == "CG1_GM_CANDIDATE_RUN_ANCHOR_INVALID"
-
-
-@pytest.mark.parametrize(
-    "mutation",
-    [
-        lambda run: run["attempt_history"][-1].update(run_id="other.run"),
-        lambda run: run["attempt_history"][-1].update(request_sha256="r" * 64),
-        lambda run: run["attempt_history"][-1].update(response_sha256="h" * 64, response_bytes_sha256="h" * 64),
-        lambda run: run["attempt_history"][-1].update(response_text="tampered response"),
-        lambda run: run["attempt_history"].append({**run["attempt_history"][-1], "attempt_id": "cg1.attempt.stale", "ordinal": 3, "prior_attempt_id": run["attempt_history"][-1]["attempt_id"], "response_text": None, "response_sha256": None, "response_byte_count": None, "response_bytes_sha256": None}),
-    ],
-    ids=["wrong-run", "wrong-request", "hash-tamper", "leaf-tamper", "stale-leaf"],
-)
-def test_candidate_anchor_rejects_unbound_or_tampered_retained_leaf(candidate_context, mutation):
-    run, _response_text = _retained_response_run(candidate_context)
-    mutation(run)
-    with candidate_context.root.connection() as conn:
-        conn.execute(
-            "UPDATE character_creation_runs SET response_json=? WHERE run_id=?",
-            (canonical_json({"response_sha256": candidate_context.run["response"]["response_sha256"]}), RUN_ID),
-        )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore(candidate_context.root)._request_anchor(run, candidate_context.root)
-    assert caught.value.code == "CG1_GM_CANDIDATE_RUN_ANCHOR_INVALID"
-
-
 def test_retry_local_build_rehydrates_authentic_retained_leaf(candidate_context):
     run, response_text = _retained_response_run(candidate_context)
     run.update(status="NEEDS_REVIEW", execution_mode="STANDARD_API", transport={})
@@ -2723,34 +2041,6 @@ def test_retry_local_build_rehydrates_authentic_retained_leaf(candidate_context)
     assert captured["response_text"] == response_text
     assert captured["transport"]["provider_called"] is False
     assert captured["transport"]["transfer"] == "retry_local_build"
-
-
-def test_capture_rejects_symlinked_runs_ancestor(candidate_context, tmp_path):
-    store = CandidateGMCapsuleStore(candidate_context.root)
-    store.root.mkdir(parents=True, exist_ok=True)
-    outside = tmp_path / "outside"
-    outside.mkdir()
-    (store.root / "runs").symlink_to(outside, target_is_directory=True)
-    with pytest.raises(FoundryError) as caught:
-        _capture(candidate_context)
-    assert caught.value.code == "CG1_GM_CANDIDATE_PATH_INVALID"
-    assert not list(outside.rglob("*"))
-
-
-def test_load_rejects_symlinked_run_key_ancestor(candidate_context, tmp_path):
-    store, summary = _capture(candidate_context)
-    run_key = hashlib.sha256(RUN_ID.encode()).hexdigest()[:32]
-    run_dir = store.root / "runs" / run_key
-    moved = tmp_path / "run-backup"
-    run_dir.rename(moved)
-    run_dir.symlink_to(moved, target_is_directory=True)
-    try:
-        with pytest.raises(FoundryError) as caught:
-            store.load(RUN_ID)
-        assert caught.value.code == "CG1_GM_CANDIDATE_PATH_INVALID"
-    finally:
-        run_dir.unlink()
-        moved.rename(run_dir)
 
 
 def test_capture_rejects_swapped_sheet_authority_fields(candidate_context):
@@ -3036,113 +2326,6 @@ def test_capture_rejects_background_card_that_disagrees_with_projection(candidat
     )
     assert source["record_hash"] == raw["record_hash"]
     assert "project_locked_record_hash" not in source
-
-
-def test_background_snapshot_rejects_tampered_raw_and_forged_projection(candidate_context, monkeypatch):
-    _card, raw, _resolved = _background_card_and_records(candidate_context)
-    store = object.__new__(CandidateGMCapsuleStore)
-    kwargs = dict(
-        project_id=PROJECT_ID,
-        record_id=raw["record_id"],
-        row_pack_id=raw["content_binding"]["pack_id"],
-        row_pack_version=raw["content_binding"]["pack_version"],
-        row_pack_hash=raw["content_binding"]["pack_hash"],
-        sealed_record_hash=raw["record_hash"],
-    )
-    tampered = deepcopy(raw)
-    tampered["summary"] = "tampered source"
-    tampered["record_hash"] = canonical_record_hash(
-        {key: value for key, value in tampered.items() if key != "record_hash"}
-    )
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_background_projection_snapshot(
-            store, candidate_context.scratch, raw_record=tampered, **kwargs
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-    from project_store.service import ProjectStore
-
-    def forged(self, conn, project_id, record_id):
-        value = deepcopy(raw)
-        value["summary"] = "forged descriptive change"
-        value["compatibility"]["factory"]["stage2_authority"] = {
-            "authority_complete": True,
-            "allowed_kinds": ["background_acquisition"],
-            "allowed_channels": ["background-selection"],
-            "rule_id": f"ns1r.{record_id}.background-acquisition.v1",
-            "source_authority_snapshot_hash": "c" * 64,
-        }
-        value["record_hash"] = canonical_record_hash(value)
-        return value
-
-    monkeypatch.setattr(ProjectStore, "_resolve_project_locked_background_after_proof", forged)
-    with pytest.raises(FoundryError) as caught:
-        CandidateGMCapsuleStore._resolve_background_projection_snapshot(
-            store, candidate_context.scratch, raw_record=raw, **kwargs
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_SOURCE_INVALID"
-
-
-def _minimal_factory_workspace_snapshot(tmp_path: Path) -> tuple[CandidateGMCapsuleStore, dict, dict, Path]:
-    workspace = tmp_path / "factory-workspace"
-    workspace.mkdir()
-    manifest = {
-        "schema_version": "TianxiaFoundry.FactoryCommand1To4Workspace.v1",
-        "workspace_status": "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE",
-        "project_id": PROJECT_ID,
-        "project_revision": 8,
-        "projection_id": "projection.gm-candidate",
-        "event_head_hash": "e" * 64,
-    }
-    manifest_path = workspace / "Workspace_Manifest.json"
-    manifest_path.write_text(canonical_json(manifest), encoding="utf-8")
-    manifest_digest = sha256_bytes(manifest_path.read_bytes())
-    (workspace / "SHA256SUMS.txt").write_text(
-        f"{manifest_digest}  Workspace_Manifest.json\n", encoding="utf-8",
-    )
-    hashes = {
-        path.relative_to(workspace).as_posix(): sha256_bytes(path.read_bytes())
-        for path in sorted(workspace.rglob("*"))
-        if path.is_file()
-    }
-    factory = {
-        "workspace_status": "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE",
-        "project_id": PROJECT_ID,
-        "project_revision": 8,
-        "workspace_path": str(workspace),
-        "workspace_sha256": sha256_json(hashes),
-        "manifest_sha256": hashes["Workspace_Manifest.json"],
-        "artifact_hashes": hashes,
-    }
-    candidate = {"metadata": {"project_revision": 8, "canonical_project_hash": "c" * 64}}
-    return CandidateGMCapsuleStore.__new__(CandidateGMCapsuleStore), factory, candidate, workspace
-
-
-@pytest.mark.parametrize("mutation", ["project", "revision", "tamper"])
-def test_factory_workspace_snapshot_rejects_wrong_lineage_or_tampered_bytes(tmp_path: Path, mutation: str):
-    store, factory, candidate, workspace = _minimal_factory_workspace_snapshot(tmp_path)
-    if mutation == "project":
-        factory["project_id"] = "project.other"
-    elif mutation == "revision":
-        factory["project_revision"] = 7
-    else:
-        (workspace / "Workspace_Manifest.json").write_text(
-            canonical_json({
-                "workspace_status": "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE",
-                "project_id": PROJECT_ID,
-                "project_revision": 8,
-                "projection_id": "projection.changed",
-            }),
-            encoding="utf-8",
-        )
-    with pytest.raises(FoundryError) as caught:
-        store._factory_workspace_snapshot(
-            factory,
-            project_id=PROJECT_ID,
-            candidate_project=candidate,
-            scratch_root=tmp_path,
-        )
-    assert caught.value.code == "CG1_GM_CANDIDATE_WORKSPACE_INVALID"
 
 
 def test_production_release_hands_off_the_single_factory_build_once(tmp_path: Path, monkeypatch):

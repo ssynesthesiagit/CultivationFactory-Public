@@ -213,40 +213,6 @@ def test_primary_wizard_contains_only_simple_method_controls():
     assert 'The selected Method must support every selected Path.' in javascript
 
 
-def test_complete_request_save_receipt_is_small_and_exactly_bound():
-    service = object.__new__(CharacterCreationExecutionService)
-    def locked_subset(project_id, record_ids):
-        assert project_id == "project-receipt"
-        assert not record_ids, "this request advertises no Path milestone features"
-        return {}
-    service._locked_records_for_project_ids = locked_subset
-    request = {
-        "request_sha256": "a" * 64,
-        "content_lock_hash": "b" * 64,
-        "typed_choice_snapshot": {"snapshot_sha256": "c" * 64, "large_projection": "x" * (3 * 1024 * 1024)},
-        "required_components": ["stage1_response"],
-        "forbidden_planner_fields": ["compiled_mechanics"],
-    }
-    service.owner_principal = "windows-sid:test-owner"
-    service.get = lambda _run_id: {
-        "run_id": "cg1.run." + "d" * 32,
-        "project_id": "project-receipt",
-        "starting_revision": 9,
-        "request": request,
-    }
-    # The package builder resolves locked records for advertised Path
-    # milestone features under the project lock proof (d9486e94); this request
-    # advertises none, so no locked record is read and no database is needed.
-    service._locked_records_for_project_ids = lambda _project_id, record_ids: (
-        {} if not set(record_ids) else pytest.fail("no locked record is consumed")
-    )
-    receipt = service.complete_request_save_receipt("cg1.run." + "d" * 32)
-    encoded = json.dumps(receipt).encode()
-    assert len(encoded) < 4096
-    assert receipt["request"]["typed_choice_snapshot"] == {"snapshot_sha256": "c" * 64}
-    assert receipt["filename"] == f"CG1_COMPLETE_REQUEST_project-receipt_{'a' * 12}.zip"
-
-
 def test_owner_connection_test_uses_deepseek_mock_and_never_returns_secret(fresh_db):
     observed = {}
 

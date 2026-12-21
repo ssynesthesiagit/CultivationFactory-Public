@@ -1,4 +1,5 @@
 """Terrain crosses: shared geometry, bamboo table queries and saved policy."""
+from tests.factory_character_support import factory_match
 import json
 import subprocess
 
@@ -101,7 +102,7 @@ def test_cross_policy_survives_commit_and_cold_reload(tmp_path):
     arena=to_battlefield(normalize_map({'display_name':'Cross persistence','materials':[
         {'material':BAMBOO,'cells':[[x,y] for x in (3,4) for y in (3,4)]}]}))
     persistence=Gate4Persistence(ROOT,tmp_path)
-    session=persistence.create_match(match_seed='SOL154-CONTINUE',battlefield=arena)
+    session=factory_match(persistence,'SOL154-CONTINUE',battlefield=arena)
     end_turn(session)
     loaded=Gate4Persistence(ROOT,tmp_path).load_match(session.match_id)
     assert loaded.engine.grid.occluder_policy==CROSS_POLICY
@@ -234,7 +235,7 @@ def test_unstamped_prior_genesis_rebinds_whole_cells_before_queries(tmp_path):
     arena=to_battlefield(normalize_map({'display_name':'Prior bamboo','materials':[
         {'material':BAMBOO,'cells':[[x,y] for x in (3,4) for y in (3,4)]}]}))
     persistence=Gate4Persistence(ROOT,tmp_path)
-    session=persistence.create_match(match_seed='SOL154-PRIOR',battlefield=arena)
+    session=factory_match(persistence,'SOL154-PRIOR',battlefield=arena)
     events=[v.model_dump(mode='json') for v in session.engine.events]
     for v in events:
         v['payload'].pop('terrain_occlusion_policy',None)

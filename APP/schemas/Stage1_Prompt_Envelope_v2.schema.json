@@ -374,8 +374,7 @@
               "allocation_rule",
               "granted_path_ids",
               "minimum_commitments",
-              "realm_boundaries",
-              "ap_route_summary"
+              "realm_boundaries"
             ],
             "properties": {
               "schema": {"const": "TianxiaFoundry.MethodAllocationProjection.v1"},
@@ -383,8 +382,7 @@
               "allocation_rule": {"type": ["string", "null"]},
               "granted_path_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
               "minimum_commitments": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-              "realm_boundaries": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
-              "ap_route_summary": {"type": "string"}
+              "realm_boundaries": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true}
             }
           }
         },

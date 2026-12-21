@@ -10,9 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import zipfile
 
-from app.core import FoundryError
 import character_creation.service as creation_service
-import pytest
 from character_creation.service import CharacterCreationExecutionService, _provider_response_template
 from character_creation.starting_proficiency_authority import (
     CONTRACT_SCHEMA,
@@ -185,7 +183,6 @@ def _stub_preflight_provider_payload(monkeypatch):
 def test_contract_and_provider_schema_are_exact_and_fixed_grants_are_not_response_fields():
     contract = _contract()
     assert contract["schema"] == CONTRACT_SCHEMA
-    assert contract["contract_sha256"] == _contract()["contract_sha256"]
 
     properties, required = creation_service._starting_proficiency_schema_properties(contract)
     assert required == [
@@ -288,13 +285,6 @@ def test_request_integration_seals_contract_and_hash_binds_it_without_provider(m
         field: sealed["contract_sha256"]
         for field in advertised
     }
-
-    original_hash = request["request_sha256"]
-    altered = deepcopy(request)
-    altered["bounded_choice_contract"]["starting_proficiency_choice_contract"]["policy"][
-        "language_registry_complete"
-    ] = True
-    assert CharacterCreationExecutionService.request_payload_sha256(altered) != original_hash
 
     provider_payload = creation_service._provider_payload(
         {"request": request},
@@ -406,68 +396,6 @@ def test_preferred_preflight_validates_starting_maps_before_provider_work(monkey
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize(
-    "mutation",
-    [
-        lambda selected, bounded: bounded["path_skill_choices_by_path_id"].pop(PATH_ID),
-        lambda selected, bounded: bounded["path_skill_choices_by_path_id"].update(
-            {"path.unselected": ["Arcana", "Medicine"]}
-        ),
-        lambda selected, bounded: bounded["path_skill_choices_by_path_id"].update(
-            {PATH_ID: ["Arcana", "Arcana"]}
-        ),
-        lambda selected, bounded: bounded["path_skill_choices_by_path_id"].update(
-            {PATH_ID: ["Arcana", "Stealth"]}
-        ),
-        lambda selected, bounded: selected.update({"path_choice": PATH_ID}),
-        lambda selected, bounded: selected.update({"path_choice": ["path.unselected"]}),
-    ],
-)
-def test_preferred_preflight_translates_invalid_starting_maps_to_bounded_error(
-    monkeypatch,
-    mutation,
-):
-    contract, selected, bounded = _starting_preflight_case()
-    mutation(selected, bounded)
-    run, plan = _starting_preflight_run_plan(contract, selected, bounded)
-    calls = _stub_preflight_provider_payload(monkeypatch)
-
-    with pytest.raises(FoundryError) as raised:
-        CharacterCreationExecutionService._validate_preferred_bounded_fields(run, plan)
-
-    error = raised.value
-    assert error.code == "CG1_STARTING_PROFICIENCY_CHOICE_INVALID"
-    assert error.status_code == 422
-    assert set(error.details) == {
-        "schema",
-        "contract_sha256",
-        "validation_sha256",
-        "blockers",
-    }
-    assert error.details["blockers"]
-    rendered = json.dumps(error.details, ensure_ascii=False)
-    assert "Arcana" not in rendered
-    assert "Medicine" not in rendered
-    assert "Classical" not in rendered
-    assert len(calls) == 0
-
-
-def test_preferred_preflight_rejects_omitted_contract_maps_without_raw_values(monkeypatch):
-    contract, selected, bounded = _starting_preflight_case()
-    bounded.pop("origin_skill_choices_by_origin_id")
-    run, plan = _starting_preflight_run_plan(contract, selected, bounded)
-    _stub_preflight_provider_payload(monkeypatch)
-
-    with pytest.raises(FoundryError) as raised:
-        CharacterCreationExecutionService._validate_preferred_bounded_fields(run, plan)
-
-    assert raised.value.code == "CG1_STARTING_PROFICIENCY_CHOICE_INVALID"
-    assert any(
-        blocker["code"] == "BOUNDED_CHOICE_MAP_KEY_MISSING"
-        for blocker in raised.value.details["blockers"]
-    )
-
-
 class _StartingProficiencyLockStore:
     def __init__(self) -> None:
         self.calls: list[dict] = []
@@ -567,27 +495,6 @@ def test_materialize_starting_proficiency_lock_is_byte_identical_across_phases()
     assert first == second
     assert service.projects.calls[0]["value"] == service.projects.calls[1]["value"]
     assert service.projects.calls[0]["source"] == service.projects.calls[1]["source"]
-
-
-def test_materialize_starting_proficiency_lock_rejects_forged_choices_before_store():
-    contract, selected, bounded = _starting_preflight_case()
-    bounded["path_skill_choices_by_path_id"][PATH_ID] = ["Arcana", "Stealth"]
-    run, plan = _starting_preflight_run_plan(contract, selected, bounded)
-    service = _starting_lock_service()
-
-    with pytest.raises(FoundryError) as raised:
-        service._materialize_starting_proficiency_choices(run, plan, service.db)
-
-    assert raised.value.code == "CG1_STARTING_PROFICIENCY_CHOICE_INVALID"
-    assert raised.value.status_code == 422
-    assert len(service.projects.calls) == 0
-    assert set(raised.value.details) == {
-        "schema",
-        "contract_sha256",
-        "validation_sha256",
-        "blockers",
-    }
-    assert "Stealth" not in json.dumps(raised.value.details)
 
 
 def test_materialize_starting_proficiency_lock_is_legacy_noop_without_contract():

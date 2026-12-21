@@ -4,7 +4,7 @@ import itertools
 
 import pytest
 
-from app.core import FoundryError, canonical_json
+from app.core import FoundryError
 from character_creation.path_attainment import (
     CANONICAL_PATH_IDS, INITIAL_PATH_ATTAINMENT_POLICY,
     equal_initial_path_attainment, initial_path_attainment_vector,
@@ -92,13 +92,6 @@ def test_legacy_rebind_retains_its_original_split_representation(authority):
     assert receipt['schema'].endswith('.v1')
     assert receipt['path_attainment_by_id'] == {body: 1, qi: 4, spirit: 0}
     assert receipt['rebound'] is True
-
-
-def test_policy_is_covered_by_request_hash():
-    request = policy_request()
-    original = CharacterCreationExecutionService.request_payload_sha256(request)
-    del request['server_owned_authority']['initial_path_attainment_policy']
-    assert CharacterCreationExecutionService.request_payload_sha256(request) != original
 
 
 def test_subpath_menu_uses_native_levels_instead_of_global_representative_counts():

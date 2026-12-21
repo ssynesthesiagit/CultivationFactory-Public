@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 import json
-from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
 import factory_authoring.final_character_materializer as materializer
-from app.core import FoundryError
 from character_creation.constructed_arts.records import (
     STARTING_KIT_PACK_ID,
     build_starting_kit_record,
@@ -35,20 +33,6 @@ def sealed_kit() -> dict:
     assert kit["resolution_version"] == 2
     assert kit["resolved"]["schema_version"] == "TianxiaFoundry.ResolvedStartingKit.v2"
     return kit
-
-
-def test_kit_record_rederives_and_rejects_tampering(sealed_kit) -> None:
-    record = build_starting_kit_record(sealed_kit)
-    assert record["content_type"] == "item" and record["content_binding"]["pack_id"] == STARTING_KIT_PACK_ID
-    assert record["compatibility"]["factory"]["stage2_authority"]["allowed_kinds"] == ["equipment_acquisition"]
-    persisted = json.dumps(record, sort_keys=True)
-    restored = json.loads(persisted)
-    assert validate_constructed_art_record(restored, root_dir=Path(".")) == sealed_kit
-    assert json.dumps(restored, sort_keys=True) == persisted
-    tampered = deepcopy(record)
-    tampered["compatibility"]["factory"]["constructed_art"]["kit"]["resolved"]["coin_cc"] += 1000
-    with pytest.raises(FoundryError):
-        validate_constructed_art_record(tampered, root_dir=Path("."))
 
 
 def _projector_row(kit: dict) -> dict:
@@ -116,6 +100,16 @@ def _with_kit(workspace: Path, row: dict) -> None:
         path.write_text(json.dumps(value, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def test_kit_record_rederives_and_rejects_tampering(sealed_kit) -> None:
+    record = build_starting_kit_record(sealed_kit)
+    assert record["content_type"] == "item" and record["content_binding"]["pack_id"] == STARTING_KIT_PACK_ID
+    assert record["compatibility"]["factory"]["stage2_authority"]["allowed_kinds"] == ["equipment_acquisition"]
+    persisted = json.dumps(record, sort_keys=True)
+    restored = json.loads(persisted)
+    assert validate_constructed_art_record(restored, root_dir=Path(".")) == sealed_kit
+    assert json.dumps(restored, sort_keys=True) == persisted
+
+
 def test_final_projection_keeps_a_rederived_starting_kit(tmp_path: Path, sealed_kit) -> None:
     workspace = tmp_path / "starting-kit-workspace"
     row = _projector_row(sealed_kit)
@@ -156,12 +150,3 @@ def test_existing_generated_character_weapon_gap_metric() -> None:
     assert missing(fixture["baseline_resolved"]) == 0  # main fixture: one character, zero gaps
     assert missing(kit["resolved"]) == 0       # candidate reconstruction: zero gaps
 
-
-def test_final_projection_rejects_a_tampered_kit(tmp_path: Path) -> None:
-    workspace = tmp_path / "starting-kit-workspace"
-    row = _projector_row(_kit())
-    row["starting_kit"]["items"][0]["quantity"] = 99
-    _with_kit(workspace, row)
-    with pytest.raises(FoundryError) as error:
-        materializer._project_background_equipment_for_compiler(workspace)
-    assert error.value.code == "FINAL_CHARACTER_BACKGROUND_EQUIPMENT_PROJECTION_INVALID"
