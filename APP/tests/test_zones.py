@@ -10,9 +10,9 @@ import pytest
 from combat import zones
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_content import AN
 from combat.gate2_runtime_models import ActionIntent, Position
 from tests.auto_support import SHEET
+from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "actor:factory.ashen"
@@ -20,9 +20,9 @@ OWNER = "actor:factory.ashen"
 
 def _engine() -> Gate2Engine:
     bundle = compile_character(SHEET, actor_id=OWNER)
-    engine = Gate2Engine(ROOT, match_seed="ZONES", typed_bundles=(bundle,),
-                       roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                     "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine = Gate2Engine(ROOT, match_seed="ZONES", typed_bundles=(bundle, foe_bundle()),
+                       roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                     "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     engine.typed_control_modes = {OWNER: "LOCAL_AUTO"}  # these tests exercise the AI's unchosen shape
     return engine
 
@@ -45,7 +45,7 @@ def test_ashfall_leaves_ash_terrain_that_ends_with_its_concentration():
     profile = zone.trigger_profile
     assert profile["name"] == "Ashfall" and profile["terrain"] == ["ash terrain"] and profile["visual"]["material"] == "ash"
     assert Position(x=13, y=9) in zone.affected_cells and Position(x=13, y=10) not in zone.affected_cells  # a 15-foot radius
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     assert (13, 6) in zones.difficult_cells(engine, foe) and not zones.difficult_cells(engine, engine.state.actors[OWNER])
     engine._end_concentration(engine.state.actors[OWNER], "TEST")
     assert not zones.typed_zones(engine)
@@ -54,7 +54,7 @@ def test_ashfall_leaves_ash_terrain_that_ends_with_its_concentration():
 def test_a_foe_entering_or_starting_its_turn_inside_meets_soot_in_the_lungs_once_a_turn():
     engine = _engine()
     _cast(engine, "Ashfall", Position(x=13, y=6))  # carries Soot in the Lungs by default (its only talent)
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     [zone] = zones.typed_zones(engine)
     start, foe.position = Position(x=20, y=6), Position(x=13, y=6)
     soot = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") == "Soot in the Lungs"]  # noqa: E731
@@ -71,7 +71,7 @@ def test_deferred_entry_is_opt_in_and_does_not_move_the_creature_back():
     """A delayed entry can use its endpoint while ordinary callers still check the live square."""
     engine = _engine()
     _cast(engine, "Ashfall", Position(x=13, y=6))
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     start, endpoint = Position(x=20, y=6), Position(x=13, y=6)
     foe.position = Position(x=20, y=5)  # a later effect has already placed it outside
     live = foe.position
@@ -104,7 +104,7 @@ def test_heavy_obscurement_hides_what_is_inside():
     _cast(engine, "Ashfall", Position(x=13, y=6))
     [zone] = zones.typed_zones(engine)
     zone.trigger_profile["obscured"] = "heavy"
-    me, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    me, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE"  # the foe stands in the smoke
     assert zones.attack_mode(engine, foe, me) == "ADVANTAGE"  # it attacks out of it
     me.position = Position(x=12, y=6)
@@ -114,8 +114,8 @@ def test_heavy_obscurement_hides_what_is_inside():
 def test_ash_terrain_costs_a_foe_double_movement():
     engine = _engine()
     _cast(engine, "Ashfall", Position(x=13, y=6))
-    foe = engine.state.actors[AN]
-    engine.state.current_actor_id = AN
+    foe = engine.state.actors[FOE]
+    engine.state.current_actor_id = FOE
     foe.movement_remaining_ft = 30
     reach = {(c.destination.x, c.destination.y): c.movement_cost_ft for c in engine._movement_candidates(foe)}
     assert reach[(14, 7)] == 10 and (14, 9) not in reach or reach.get((14, 9), 0) > 15  # inside the ash every square costs 10 ft
@@ -165,7 +165,7 @@ def test_ai_zone_prediction_indexes_a_long_event_history_once_for_three_zones():
     noise = engine.events[-1].model_copy(update={"event_type": "UNRELATED_TEST_EVENT"})
     events = CountedEvents([*engine.events, *(noise for _ in range(2000))])
     engine.events = events
-    creature = engine.state.actors[AN]
+    creature = engine.state.actors[FOE]
     predict = zones.hazard_test(engine, creature)
     assert predict is not None
     for x in range(8, 38):
@@ -180,7 +180,7 @@ def test_immediate_landing_hazards_exclude_start_only_damage():
     from combat.gate2_runtime_models import ZoneState
 
     engine = _engine()
-    creature = engine.state.actors[AN]
+    creature = engine.state.actors[FOE]
     landing = Position(x=18, y=6)
     source = next(a.source_definition_id for a in engine.action_catalog.values()
                   if a.owner_id == OWNER and a.display_name == 'Ashfall')
@@ -206,7 +206,7 @@ def test_nonwalking_hazard_queries_keep_line_crossing_and_execution_damage():
     from combat.gate2_runtime_models import ZoneState
 
     engine = _engine()
-    creature = engine.state.actors[AN]
+    creature = engine.state.actors[FOE]
     start, landing = creature.position, Position(x=18, y=6)
     # Execution needs the creating action, as a real persisted zone does.
     source = next(a.source_definition_id for a in engine.action_catalog.values()
@@ -338,7 +338,7 @@ def _viewer_preselected_zone_obscures_only_creatures_not_chosen(engine, owner, f
 def _exempt_zone_grants_no_inside_rule(engine, owner, foe, spec):
     owner.position = foe.position = Position(x=8, y=6)
     zone = _place(engine, owner, Position(x=8, y=6), **spec)
-    assert zone.trigger_profile["exempt_ids"] == [AN]
+    assert zone.trigger_profile["exempt_ids"] == [FOE]
     rule = zone.trigger_profile["inside"][0]
     assert not zones.continuous_rule_applies(engine, zone, foe, rule)   # preselected exempt: no inside grant
     assert zones.continuous_rule_applies(engine, zone, owner, rule)     # everyone else keeps it
@@ -399,7 +399,7 @@ def _plain_zone_behaves_as_today(engine, owner, foe, spec):
     ("center impact", {"center": "impact"}, _impact_centred_zone_is_centred_on_the_impact_point),
     ("lightly_obscured_viewer_ids", {"lightly_obscured_viewer_ids": [OWNER]},
      _viewer_preselected_zone_obscures_only_creatures_not_chosen),
-    ("exempt_ids", {"exempt_ids": [AN], "inside": [{"id": "test-silence", "name": "Silence", "who": "any", "rule": {}}]},
+    ("exempt_ids", {"exempt_ids": [FOE], "inside": [{"id": "test-silence", "name": "Silence", "who": "any", "rule": {}}]},
      _exempt_zone_grants_no_inside_rule),
     ("anchor_id object", {"anchor_id": "object:lantern-1"}, _object_anchored_zone_moves_with_its_object),
     ("visual.sees", {"visual": {"sees": "inward"}}, _one_way_zone_obscures_from_one_side_only),
@@ -408,7 +408,7 @@ def _plain_zone_behaves_as_today(engine, owner, foe, spec):
 ])
 def test_a_zone_record_field_changes_only_what_it_names(field, spec, check):
     engine = _engine()
-    check(engine, engine.state.actors[OWNER], engine.state.actors[AN], spec)
+    check(engine, engine.state.actors[OWNER], engine.state.actors[FOE], spec)
 
 
 STARS_SHEET = {
@@ -482,7 +482,7 @@ def test_a_first_entrant_trigger_fires_once_ever_not_once_a_round():
     from combat.gate2_runtime_models import ZoneState
 
     engine = _engine()
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     source = next(a.source_definition_id for a in engine.action_catalog.values()
                   if a.owner_id == OWNER and a.display_name == 'Ashfall')
     landing = Position(x=13, y=6)
@@ -513,13 +513,13 @@ def test_a_preselect_asks_the_named_pool_up_to_pb_and_writes_its_field(monkeypat
     """A choose_zone_viewers row's preselect (field/pool/max) drives the pre-creation choice and
     the field choose_viewers writes -- Mantra Silence's "choose PB exemptions" on exempt_ids."""
     engine = _engine()
-    owner, foe = engine.state.actors[OWNER], engine.state.actors[AN]
+    owner, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
     owner.position, foe.position = Position(x=8, y=6), Position(x=9, y=6)
     seen = {}
 
     def fake_ask(_engine, _intent, _checkpoint, _actor, _kind, options, **kw):
         seen.update(options=list(options), maximum=kw.get("maximum"), prompt=kw.get("prompt"))
-        return [AN]
+        return [FOE]
 
     monkeypatch.setattr("combat.needle.ask", fake_ask)
     ctx = _ctx(engine, owner)
@@ -527,18 +527,18 @@ def test_a_preselect_asks_the_named_pool_up_to_pb_and_writes_its_field(monkeypat
     ctx.source = "test:mantra-silence"
     row = {"type": "choose_zone_viewers",
            "preselect": {"field": "exempt_ids", "pool": "any", "max": "pb"}}
-    assert zones.viewer_choices(ctx, row) == [AN]  # an exemption list names only the chosen, never the caster
-    assert seen["options"] == [AN] and seen["maximum"] == 1  # pool "any" includes the foe; "pb" caps the picks
+    assert zones.viewer_choices(ctx, row) == [FOE]  # an exemption list names only the chosen, never the caster
+    assert seen["options"] == [FOE] and seen["maximum"] == 1  # pool "any" includes the foe; "pb" caps the picks
     assert "Mantra of Silence" in seen["prompt"] and "exempt" in seen["prompt"]
     seen.clear()
     allies_row = {"type": "choose_zone_viewers",
                   "preselect": {"field": "exempt_ids", "pool": "allies", "max": "pb"}}
     assert zones.viewer_choices(ctx, allies_row) == [] and not seen  # the foe is no ally: nobody to ask
-    ctx.damage_cache["chosen_cloud_viewers"] = [AN]
+    ctx.damage_cache["chosen_cloud_viewers"] = [FOE]
     ctx.source = "test:zone-fields"  # the source _place builds its zones under
     zone = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:preselect")
     zones.choose_viewers(ctx, row)
-    assert zone.trigger_profile["exempt_ids"] == [AN]
+    assert zone.trigger_profile["exempt_ids"] == [FOE]
     assert "lightly_obscured_viewer_ids" not in zone.trigger_profile
 
 
@@ -570,9 +570,9 @@ def _fate_engine(mechanic_id: str) -> Gate2Engine:
     from tests.h1_support import sheet
 
     bundle = compile_character(sheet([mechanic_id], cl=18, dc=30), actor_id=OWNER)
-    engine = Gate2Engine(ROOT, match_seed="FATE", typed_bundles=(bundle,),
-                         roster_setup={"primary_actor_ids": [OWNER, AN], "team_by_actor": {OWNER: "team:a", AN: "team:b"},
-                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, AN: {"x": 14, "y": 6}}})
+    engine = Gate2Engine(ROOT, match_seed="FATE", typed_bundles=(bundle, foe_bundle()),
+                         roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     engine.typed_control_modes = {OWNER: "LOCAL_AUTO"}
     return engine
 
@@ -601,7 +601,7 @@ def test_purity_edict_aura_grants_wisdom_and_death_save_advantage_inside():
     assert any((rule.get("save_against") or {}).get("abilities") == ["WIS"]
                and rule["save_against"]["mode"] == "ADVANTAGE" for rule in owner_rules)
     assert any((rule.get("death_save_mode") or {}).get("mode") == "ADVANTAGE" for rule in owner_rules)
-    foe_rules = typed_executor.condition_rules(engine.state.actors[AN])
+    foe_rules = typed_executor.condition_rules(engine.state.actors[FOE])
     assert not any(rule.get("save_against") or rule.get("death_save_mode") for rule in foe_rules)
 
 
@@ -612,7 +612,7 @@ def test_quiet_mandate_inside_creatures_are_silenced_and_cant_hear():
     from combat.speech import silenced
 
     engine = _fate_engine("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict")
-    foe = engine.state.actors[AN]
+    foe = engine.state.actors[FOE]
     foe.position = Position(x=4, y=6)
     _cast_named(engine, "Quiet Mandate")
     [zone] = zones.typed_zones(engine)

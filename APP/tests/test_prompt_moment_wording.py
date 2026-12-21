@@ -338,15 +338,15 @@ def test_a_creature_that_acted_is_named_as_the_subject_of_its_own_moment(monkeyp
 def test_forced_movement_reads_as_being_moved_by_the_pusher(monkeypatch):
     """MMX55r finding 4. A typed push opens the FORCED_MOVEMENT checkpoint with the pusher as the
     actor and the moved creature as the target; "is being moved by from Right's Shove" was broken."""
-    from combat import gate2_runtime_content
+    from tests.generic_reactions_support import FOE
     from tests.test_forced_movement_reactions import _engine, _row, _push, REACTOR
 
     engine = _engine([_row("forced_moved")])
-    pusher = engine.state.actors[gate2_runtime_content.AN]
+    pusher = engine.state.actors[FOE]
     _push_source = next(engine.action_catalog[a] for a in pusher.action_ids)
     engine.__dict__["_active_action_source_id"] = _push_source.source_definition_id
     request = raised_request(monkeypatch, lambda: _push(engine, REACTOR, 10))
-    assert request["choice_trigger"]["actor_id"] == gate2_runtime_content.AN
+    assert request["choice_trigger"]["actor_id"] == FOE
     assert request["choice_trigger"]["affected_id"] == REACTOR
     assert request["checkpoint"].startswith("TYPED:FORCED_MOVEMENT")
     said = read(engine, request, REACTOR, action=_push_source.display_name)
