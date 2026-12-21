@@ -48,6 +48,8 @@ def native_placeholder_surface(source: Mapping[str, Any], action: Mapping[str, A
     result = deepcopy(dict(action))
     result["source_mechanics"].pop("published_section")
     result["normalized_procedure"] = []
+    if isinstance(result.get("effect"), dict) and result["effect"].get("text") == quoted:
+        result["effect"].pop("text")
     return result
 
 
@@ -65,6 +67,8 @@ def _action(feature: Mapping[str, Any], path_cl: int) -> dict[str, Any]:
     if not text:
         raise _invalid("The native action has no authenticated quotation.", feature_id=fid)
     raw = deepcopy(feature["action"])
+    # The printed Bible passage is the only effect text; typed values from the profile stay beside it.
+    raw["effect"] = {**(raw.get("effect") or {}), "text": text}
     for level, cost in raw.pop("cost_from_cl", {}).items():
         if path_cl >= int(level):
             raw["resource_cost"] = cost

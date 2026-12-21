@@ -39,20 +39,14 @@
       "action": {
         "range": "Self",
         "target": "You",
-        "duration": "The triggering damage application",
-        "trigger": "Damage is first applied to you, after its amount is determined and before Hit Points are reduced.",
+        "duration": "Instantaneous",
+        "trigger": "You are about to take damage",
         "resource_cost": 1,
-        "effect": {
-          "refinement_choice": "Spend exactly 1 Stamina from the published up-to-PB range; this Art does not buy additional native reduction dice.",
-          "damage_order": "Apply immunity, resistance, vulnerability and prior modifiers; subtract reduction; apply remaining damage to HP.",
-          "riders": "Damage-dependent riders fail if damage is zero; hit-dependent and unconditional riders remain. The attack still hit.",
-          "damage_reduction": "1d10"
-        },
-        "limits": [
-          "Cannot reduce maximum HP loss, CP loss, willingly paid costs, irreducible damage or non-damage consequences."
-        ],
         "action_type": "reaction",
-        "resource_name": "Stamina"
+        "resource_name": "Stamina",
+        "effect": {
+          "damage_reduction": "1d10"
+        }
       },
       "factor_effect": {
         "temporary_hp": "PBd10"
@@ -89,17 +83,7 @@
       "action": {
         "target": "One creature that can hear you",
         "duration": "Until the end of your next turn",
-        "save_or_check": "Constitution saving throw against the Body Refining save DC",
-        "dc_basis": "8 + Proficiency Bonus + Constitution modifier",
-        "effect": {
-          "failed_save": "Frightened of you until the end of your next turn",
-          "successful_save": "No native effect",
-          "immunity": "A creature immune to Frightened automatically succeeds."
-        },
-        "limits": [
-          "Blocked by total silence, inability to hear, total cover preventing sound, or explicit suppression of cultivation pressure or bodily sound.",
-          "Shared language is not required."
-        ],
+        "save_or_check": "Constitution save",
         "action_type": "bonus action",
         "resource_cost": 1,
         "resource_name": "Stamina",
@@ -139,21 +123,16 @@
         "range": "Self",
         "target": "You",
         "duration": "Until the start of your next turn",
-        "trigger": "You are hit by a ranged attack roll, after learning it hit and before damage.",
-        "effect": {
-          "triggering_attack": "Included; re-evaluate its hit against the increased AC",
-          "cost_progression": "2 Qi, reduced to 1 Qi at owning Path CL10",
-          "ac_bonus": 5
-        },
-        "limits": [
-          "Only ranged attack rolls; not melee or melee reach attacks, saving throws, automatic damage, environmental damage or effects without attack rolls."
-        ],
+        "trigger": "You are hit by a ranged attack roll",
         "cost_from_cl": {
           "10": 1
         },
         "action_type": "reaction",
         "resource_cost": 2,
-        "resource_name": "Qi"
+        "resource_name": "Qi",
+        "effect": {
+          "ac_bonus": 5
+        }
       },
       "factor_effect": {}
     },
@@ -187,22 +166,12 @@
       ],
       "action": {
         "range": "60 feet",
-        "target": "One falling creature: you or a creature within range",
+        "target": "Up to your PB falling creatures",
         "resource_cost": 1,
-        "effect": {
-          "descent": "At most 60 feet per round",
-          "falling_damage": "None while the effect lasts",
-          "landing": "Land standing on a supporting surface",
-          "refinement_choice": "One target from the published up-to-PB targets at 1 Qi each."
-        },
-        "cleanup": "Ends after 1 minute, or the target may end its effect at the start of its turn.",
-        "limits": [
-          "Does not grant flight or horizontal movement."
-        ],
+        "duration": "1 minute",
         "action_type": "reaction",
         "resource_name": "Qi",
-        "trigger": "You or a creature within 60 feet begins falling.",
-        "duration": "1 minute"
+        "trigger": "You or a creature within 60 feet begins falling."
       },
       "factor_effect": {}
     },
@@ -251,17 +220,9 @@
         "identity"
       ],
       "action": {
-        "target": "One visible creature, or one creature Resonance Marked by you in range that is not behind total spiritual concealment",
-        "duration": "Instantaneous information; concealed information retains the source's retry restriction",
-        "save_or_check": "Cultivation Check against the protecting effect when protected information is contested",
-        "dc_basis": "The protecting effect's DC",
-        "effect": {
-          "information": "Current and maximum HP; broad nature and Path; relative effective or Source CL; damage defenses; surface emotion; listed ordinary spiritual afflictions; broad category of one sustaining bond/link/anchor.",
-          "concealment_failure": "Identify the concealed information category, not its contents; no retry until concealment changes, new evidence or a new scene."
-        },
-        "limits": [
-          "No automatic protected Soul Anchor, complete Nature or Bond contract, Secret/divine identity, hidden phase, exact unspent CP, protected memories, unlearned feature text, or source-protected concealed effect."
-        ],
+        "target": "One creature you can see (or any Resonance Marked creature within 60 ft not behind total spiritual concealment)",
+        "duration": "Instantaneous",
+        "save_or_check": "Cultivation Check",
         "action_type": "action",
         "resource_cost": 1,
         "resource_name": "Resonance",
@@ -315,18 +276,9 @@
       ],
       "action": {
         "range": "Self",
-        "target": "Each creature of your choice in the cone",
-        "duration": "Fear through end of your next turn; ordinary pressure through start of your next turn; Mark follows its source duration",
-        "save_or_check": "Wisdom saving throw against the Spirit Awakening save DC",
-        "dc_basis": "8 + Proficiency Bonus + Wisdom modifier",
-        "effect": {
-          "failed_save": "Frightened until end of your next turn and Resonance Marked by you",
-          "successful_save": "One ordinary Spiritual Pressure of your choice until start of your next turn",
-          "fear_immunity": "On a failed save, replace fear with two different ordinary pressures as one exceptional package; the Mark remains."
-        },
-        "limits": [
-          "Not a full Domain; grants no ownership, Anchor, prison, anti-teleport effect or companion-command zone."
-        ],
+        "target": "Enemies of your choice in the cone",
+        "duration": "Instantaneous",
+        "save_or_check": "Wisdom save",
         "action_type": "action",
         "resource_cost": 2,
         "resource_name": "Resonance",
