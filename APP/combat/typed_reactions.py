@@ -710,25 +710,20 @@ def opportunity_profile(engine: Any, actor: Any) -> tuple[dict[str, Any] | None,
     """Pure public profile for an explicitly granted Opportunity Attack.
 
     Factory actors return their owned reaction row and compiled attack. Native
-    stock/runtime actors return a transient reaction row and their native attack
+    runtime actors return a transient reaction row and their native attack
     spec. ``None`` means the actor has no supported melee profile. Explicit
     consumers still own target legality, consent and Reaction payment.
     """
     row = _opportunity_row(engine, actor)
     if row is None:
         from .gate2_engine import SYSTEM_OPPORTUNITY
-        from .gate2_runtime_content import BASIC_MELEE
-        if actor.entity_id in getattr(engine, "runtime_actor_ids", set()):
-            spec = dict(engine.reaction_parameters.get("reaction:core.opportunity_attack", {}) or {})
-            spec.setdefault("attack_bonus", 2)
-            spec.setdefault("fixed_damage", 2)
-            spec.setdefault("damage_type", "BLUDGEONING")
-            reach = int(spec.get("reach_ft", 5))
-        else:
-            spec = dict(BASIC_MELEE.get(actor.entity_id) or {})
-            reach = int(spec.get("reach_ft", 5)) if spec else 0
-        if not spec:
+        if actor.entity_id not in getattr(engine, "runtime_actor_ids", set()):
             return None, None, 0
+        spec = dict(engine.reaction_parameters.get("reaction:core.opportunity_attack", {}) or {})
+        spec.setdefault("attack_bonus", 2)
+        spec.setdefault("fixed_damage", 2)
+        spec.setdefault("damage_type", "BLUDGEONING")
+        reach = int(spec.get("reach_ft", 5))
         row = {"feature_id": SYSTEM_OPPORTUNITY, "name": "Opportunity Attack",
                "block": "opportunity", "action_id": spec.get("source_definition_id", SYSTEM_OPPORTUNITY),
                "native_spec": spec, "reach_ft": reach,

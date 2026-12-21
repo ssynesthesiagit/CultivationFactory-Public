@@ -880,12 +880,7 @@ class CombatService:
         return document
 
     def visual_assets(self) -> dict[str, Any]:
-        from .roster_selection import retired
-        document = self._effective_visual_manifest()
-        document['tokens'] = [row for row in document.get('tokens', [])
-                              if not any(retired(aid) for aid in row.get('stable_actor_ids', []))]
-        document['profile']['custom_token_actor_ids'] = [aid for aid in document['profile']['custom_token_actor_ids'] if not retired(aid)]
-        return document
+        return self._effective_visual_manifest()
 
     def save_visual_upload(
         self,
@@ -2654,13 +2649,9 @@ class CombatService:
         creation_key: str | None = None,
         setup_binding: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        from .roster_selection import retired, RETIRED_MESSAGE
         catalog = self.catalog()
         accepted = catalog["encounters"][0]
         participants = (setup_binding or {}).get("participants", [])
-        if any(retired(aid) for aid in [*control_modes, *(row.get('actor_id', '') for row in participants)]):
-            raise self._error("COMBAT_FIGHTER_RETIRED", RETIRED_MESSAGE, subsystem="combat.gate5.catalog",
-                              retry_safe=True, recommended_action="Choose a finished character.", status_code=409)
         if encounter_id != accepted["stable_id"]:
             raise self._error(
                 "COMBAT_CONTENT_NOT_READY",
@@ -3114,11 +3105,7 @@ class CombatService:
         if len(set(primary)) != len(primary):
             raise self._error("COMBAT_UI_DATA_INVALID", "Choose each fighter in only one group.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Remove the duplicate fighter from a group.")
-        from .roster_selection import retired, RETIRED_MESSAGE
-        if any(retired(aid) for aid in opponents + neutrals):
-            raise self._error("COMBAT_FIGHTER_RETIRED", RETIRED_MESSAGE, subsystem="combat.factory",
-                              retry_safe=True, recommended_action="Choose a finished character.", status_code=409)
-        # Opponents may be fixture fighters or other finished Factory characters.
+        # Opponents are other finished Factory characters.
         factory_foes = [aid for aid in opponents if aid.startswith(FACTORY_ACTOR_PREFIX) and aid not in factory_ids]
         factory_neutrals = [aid for aid in neutrals if aid.startswith(FACTORY_ACTOR_PREFIX)]
         unknown = [aid for aid in opponents + neutrals if aid not in factory_foes + factory_neutrals]

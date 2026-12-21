@@ -542,6 +542,18 @@ def _rows_the_live_tests_name(tree: ast.Module) -> set[str]:
     return names
 
 
+def _definition_names_record(definition: str, record_id: str) -> bool:
+    """Is ``definition`` the action of ``record_id``, or of one of its compiler suffixes?
+
+    Definitions read ``action:typed.<short>.<record_id>``. A record's own id can hold
+    ``#`` (``...writ_grand_scriptures#world_as_canvas``), so the record is matched as
+    the whole tail after the short prefix, not cut at the first ``#``. ``#opt0`` and
+    ``+variant`` suffixes belong to the record; another record's ``recipe.<id>`` does not.
+    """
+    _, _, rest = definition.removeprefix("action:typed.").partition(".")
+    return rest == record_id or rest.startswith((record_id + "#", record_id + "+"))
+
+
 def _compiles_to_an_action(record_id: str, *, cl: int = 17) -> bool:
     """Does a character owning ``record_id`` get an action of its own out of the compiler?
 
@@ -561,7 +573,7 @@ def _compiles_to_an_action(record_id: str, *, cl: int = 17) -> bool:
         if record_id not in json.dumps(action, default=str):
             continue
         definition = action.get("source_definition_id") or ""
-        if not definition or definition.split("#", 1)[0].split("+", 1)[0].endswith(record_id):
+        if not definition or _definition_names_record(definition, record_id):
             return True
     return False
 

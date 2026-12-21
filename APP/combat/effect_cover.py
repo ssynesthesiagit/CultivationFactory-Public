@@ -60,14 +60,13 @@ def rays(engine, origins, targets, *, purpose='attack'):
             start, end = position(a), position(b)
             if isinstance(start, SurfacePoint) or isinstance(end, SurfacePoint):
                 from .terrain_occlusion import segment_clear
-                clear = segment_clear(grid, start, end, physical=purpose!='attack',
-                                      obscured_cells=engine._obscured_cells() if purpose=='attack' else ())
+                clear = segment_clear(grid, start, end, physical=purpose!='attack')
                 if clear:
                     yield start, end, surface_ray(start,end)
                 continue
             ray = spatial_ray(start, end) if start.z or end.z else grid.ray_cells(start, end)
             if purpose == 'attack':
-                clear = grid.line_of_sight(start, end, obscured_cells=engine._obscured_cells())
+                clear = grid.line_of_sight(start, end)
             else:
                 clear = (not grid.roof_ray_blocked(start, end)
                          and not any(grid.terrain_at(cell, 'BLOCKED') for cell in ray[1:]))

@@ -1015,8 +1015,7 @@ def native_forced_save(engine, target, ability, dc, roll, source, intent):
     return {"source_id": reply["source_id"], "outcome": reply["outcome"]}
 
 
-_LISTING = {"legal_candidates", "_action_candidates", "_candidates", "_move_candidates", "_pending_candidates",
-            "vetoing_hooks"}
+_LISTING = {"legal_candidates", "_action_candidates", "_candidates", "_move_candidates", "vetoing_hooks"}
 
 
 def _while_listing() -> bool:

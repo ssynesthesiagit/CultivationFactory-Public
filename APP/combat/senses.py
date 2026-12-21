@@ -557,23 +557,21 @@ def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
         origins = engine._actor_cells(viewer)
         endpoint = getattr(seen, 'surface_position', seen.position)
         return any(segment_clear(engine.grid, Position(x=x, y=y, z=viewer.position.z),
-                                 endpoint, obscured_cells=engine._obscured_cells(), screens=True)
+                                 endpoint, screens=True)
                    for x, y in origins)
     elevated = viewer.position.z or seen.position.z or engine.grid.finite_heights
     cells = engine._actor_volume if elevated else engine._actor_cells
     target = (seen.position,) if getattr(seen, "perception_cell", False) else cells(seen)
     viewer_cells = cells(viewer)
-    obscured = engine._obscured_cells()
     # One ray serves every sight question between the same two cell sets in a pass:
     # _perceives casts it, then the lighting check, the ordinary-sight re-ask and the
     # nonvisual-sense re-ask cast it again (over half the raycasts in a table read
-    # were repeats). The grid call is pure for fixed cell sets and obscured cells
+    # were repeats). The grid call is pure for fixed cell sets
     # inside a pass, so shared_query can hand the one answer to all of them.
     from .read_queries import shared_query
-    key = ('senses.physical_sight', _cells_key(viewer_cells), _cells_key(target),
-           frozenset(obscured or ()))
+    key = ('senses.physical_sight', _cells_key(viewer_cells), _cells_key(target))
     return shared_query(engine, key, lambda: engine.grid.line_of_sight_between_cell_sets(
-        viewer_cells, target, obscured_cells=obscured))
+        viewer_cells, target))
 
 
 def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:

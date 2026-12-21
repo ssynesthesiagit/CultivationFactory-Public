@@ -118,10 +118,8 @@ def projected_engine(context):
     # A speculative decision reuses Mastermind goals but may not prepare a
     # second simulation or call transports. Enemy replies remain Tricky.
     engine.ai_projection = True
-    # No unrelated stock character mechanics remain in the belief catalogue.
     from .gate2_runtime_content import ACTIONS
-    engine.action_catalog = {aid: action for aid, action in ACTIONS.items()
-                             if action.owner_id == "*"}
+    engine.action_catalog = dict(ACTIONS)
     engine.action_catalog.update(catalog)
     engine.actor_templates = templates
     engine.state.actors = states

@@ -88,8 +88,6 @@ def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=T
                             interrupt_harm=interrupt_drag)
     if actor.active and actor.position == destination:
         engine._resolve_qi_hazard(actor)
-        engine._resolve_zone_entry_triggers(actor)
-        engine._remove_zone_leave_conditions(actor)
     new_rules = condition_rules(actor)
     return (stopped or not actor.active or actor.position != destination
         or (engine.state.terminal_result is not None and not getattr(engine, '_final_rider_active', False))

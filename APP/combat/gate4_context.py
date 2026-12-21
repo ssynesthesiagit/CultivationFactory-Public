@@ -7,7 +7,6 @@ from typing import Any
 from .canonical import canonical_sha256
 from . import concentration as _conc
 from .gate2_engine import Gate2Engine
-from .gate2_runtime_content import ACTIONS
 from .gate2_runtime_models import LegalCandidate
 from .gate4_models import (
     DecisionContext, LocalControllerPolicy, ReactionContext, TeamBehavior,
@@ -228,15 +227,7 @@ def _decision_context(
             key = action.parameters.get("item_key")
             if (item == "drop" and not carry.can_drop(engine, actor, key)) or (item == "pickup" and not carry.can_pick_up(engine, actor, key)):
                 continue
-        if candidate.source_definition_id == "action:ling_qi.reflection_cut" and actor.resources.get("resource:ling_qi.mirror_trace", 0) < 1:
-            continue
-        if candidate.source_definition_id == "action:bai_meizhen.command_cui" and not engine.state.actors.get("bai_cui").active:
-            continue
-        if candidate.source_definition_id == "action:bai_meizhen.moon_disc_descent" and actor.resources.get("resource:bai_meizhen.moon_sea_radiance", 0) < 1:
-            continue
-        if candidate.source_definition_id == "action:bai_meizhen.bloodline_strike" and actor.resources.get("resource:bai_meizhen.ancestral_resonance", 0) < 1:
-            continue
-        if action is not None and action.costs and candidate.source_definition_id not in ACTIONS:
+        if action is not None and action.costs:
             candidate = candidate.model_copy(update={'metadata': {
                 **candidate.metadata, 'compiled_costs': [[rid, cost] for rid, cost in action.costs]}})
         if action is not None:

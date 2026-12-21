@@ -94,18 +94,16 @@ def valid(engine, actor, target, row):
         collinear=all(incoming[a]*outgoing[b]==incoming[b]*outgoing[a] for a,b in ((0,1),(0,2),(1,2)))
         if collinear and sum(a*b for a,b in zip(incoming,outgoing))>=0:
             return False
-    from .space import point as coordinates
-    obscured = engine._obscured_cells()
-    if any(engine.grid.terrain_at(p, 'BLOCKED') or engine.grid.terrain_at(p, 'SIGHT_BLOCKED') or
-           (p.x,p.y) in obscured or coordinates(p) in obscured for p in path[1:-1]):
+    if any(engine.grid.terrain_at(p, 'BLOCKED') or engine.grid.terrain_at(p, 'SIGHT_BLOCKED')
+           for p in path[1:-1]):
         return False
     if contacts:
         # Contact changes only the exact endpoint of its two adjoining legs.
         # The shared sight/effect slabs retain every wall and overlapping span.
-        return all(segment_clear(engine.grid,a,b,obscured_cells=obscured)
+        return all(segment_clear(engine.grid,a,b)
                    and segment_clear(engine.grid,a,b,physical=True)
                    for a,b in zip(segment_points,segment_points[1:]))
-    return all(engine.grid.line_of_sight(a,b,obscured_cells=obscured) for a,b in zip(path,path[1:]))
+    return all(engine.grid.line_of_sight(a,b) for a,b in zip(path,path[1:]))
 
 
 def route(engine, actor, target, supplied_action=None):

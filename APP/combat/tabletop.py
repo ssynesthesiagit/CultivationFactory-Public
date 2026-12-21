@@ -1309,8 +1309,7 @@ class TeamPresetStore:
         return document if isinstance(document, dict) else {}
 
     def list(self) -> list[dict[str, Any]]:
-        from .roster_selection import preset_available
-        return sorted((row for row in self._read().values() if preset_available(row)),
+        return sorted(self._read().values(),
                       key=lambda row: str(row.get("name", "")).lower())
 
     @contextmanager
@@ -1330,9 +1329,6 @@ class TeamPresetStore:
 
     @staticmethod
     def _normalize(preset: dict[str, Any]) -> dict[str, Any]:
-        from .roster_selection import preset_available, RETIRED_MESSAGE
-        if not preset_available(preset):
-            raise TabletopError("COMBAT_FIGHTER_RETIRED", RETIRED_MESSAGE)
         name = " ".join(str(preset.get("name") or "").split())[:60]
         if not name:
             raise TabletopError("TEAM_PRESET_NAME", "Give the team setup a name.")
