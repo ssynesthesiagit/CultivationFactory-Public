@@ -480,11 +480,6 @@ def compile_native_sources(mechanics: dict, sections: dict) -> dict:
         action["resource_name"] = spec["resource_name"] if cost["resource"] == "text" else cost["resource"].title()
         if trigger := row["activation"].get("trigger"):
             action.setdefault("trigger", trigger)
-        if costs := action.get("cost_from_cl"):
-            resource = action["resource_name"]
-            steps = [f"{action['resource_cost']} {resource}"]
-            steps.extend(f"reduced to {amount} {resource} at owning Path CL{level}" for level, amount in costs.items())
-            action["effect"]["cost_progression"] = ", ".join(steps)
         if row["range"] and row["range"]["kind"] == "feet":
             action["range"] = f"{row['range']['feet']} feet"
         if row["duration"]["kind"] == "minutes":
@@ -494,10 +489,10 @@ def compile_native_sources(mechanics: dict, sections: dict) -> dict:
             action["scaled_area"] = {key: row["area"][key] for key in ("shape", "size_ft_by_cl")}
         for effect in row["effects"]:
             if effect["type"] == "ac_bonus":
-                action["effect"]["ac_bonus"] = effect["flat"]
+                action.setdefault("effect", {})["ac_bonus"] = effect["flat"]
             if effect["type"] == "damage_modifier":
                 dice = effect["dice"]
-                action["effect"]["damage_reduction"] = f"{dice['count']}d{dice['sides']}"
+                action.setdefault("effect", {})["damage_reduction"] = f"{dice['count']}d{dice['sides']}"
 
         catalog["features"][fid] = {
             "canonical_id": fid, "display_name": name, "granted_at_cl": grant,

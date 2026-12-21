@@ -36,274 +36,210 @@
  "weapons": {
   "tianxia.mortal.weapon.bi_shou": {
    "weight": "1 lb.",
-   "weight_why": "2024 weight of the Dagger (owner 2026-09-26: carrying capacity).",
    "mastery": "Nick",
-   "maneuvers": [],
-   "why": "Dagger."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.cha_hu_cha": {
    "weight": "4 lb.",
-   "weight_why": "2024 weight of the Trident: a fork (its mastery twin is the Pike, 18 lb, too heavy for it) (owner 2026-09-26: carrying capacity).",
    "mastery": "Push",
    "maneuvers": [
     "Trip",
     "Pin"
-   ],
-   "why": "Pike; a polearm fork: Pin tag."
+   ]
   },
   "tianxia.mortal.weapon.chui": {
    "weight": "5 lb.",
-   "weight_why": "2024 weight of the Warhammer (owner 2026-09-26: carrying capacity).",
    "mastery": "Push",
-   "maneuvers": [],
-   "why": "Warhammer."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.dan_gong": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Shortbow: a bow that shoots pellets (owner 2026-09-26: carrying capacity).",
    "mastery": "Slow",
-   "maneuvers": [],
-   "why": "Sling."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.dao": {
    "weight": "3 lb.",
-   "weight_why": "2024 weight of the Longsword (owner 2026-09-26: carrying capacity).",
    "mastery": "Sap",
-   "maneuvers": [],
-   "why": "Longsword."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.duan_cha": {
    "weight": "4 lb.",
-   "weight_why": "2024 weight of the Trident (owner 2026-09-26: carrying capacity).",
    "mastery": "Topple",
    "maneuvers": [
     "Pin"
-   ],
-   "why": "Trident; Pin tag."
+   ]
   },
   "tianxia.mortal.weapon.duan_dao": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Handaxe (owner 2026-09-26: carrying capacity).",
    "mastery": "Vex",
-   "maneuvers": [],
-   "why": "Handaxe."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.duan_jian": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Shortsword (owner 2026-09-26: carrying capacity).",
    "mastery": "Vex",
-   "maneuvers": [],
-   "why": "Shortsword."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.emei_ci": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Dagger x2 (a pair) (owner 2026-09-26: carrying capacity).",
    "mastery": "Nick",
    "maneuvers": [
     "Disarm"
-   ],
-   "why": "Dagger; Bind tag."
+   ]
   },
   "tianxia.mortal.weapon.fei_biao": {
    "weight": "1/4 lb.",
-   "weight_why": "2024 weight of the Dart (owner 2026-09-26: carrying capacity).",
    "mastery": "Vex",
-   "maneuvers": [],
-   "why": "Dart."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.fu": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Handaxe (owner 2026-09-26: carrying capacity).",
    "mastery": "Vex",
-   "maneuvers": [],
-   "why": "Handaxe."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.ge": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Glaive (owner 2026-09-26: carrying capacity).",
    "mastery": "Graze",
    "maneuvers": [
     "Trip",
     "Pull"
-   ],
-   "why": "Glaive; Hooking and Pulling."
+   ]
   },
   "tianxia.mortal.weapon.gong_jian": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Longbow (owner 2026-09-26: carrying capacity).",
    "mastery": "Slow",
-   "maneuvers": [],
-   "why": "Longbow."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.gou_shuang_gou": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Scimitar x2 (a pair) (owner 2026-09-26: carrying capacity).",
    "mastery": "Nick",
    "maneuvers": [
     "Trip",
     "Disarm"
-   ],
-   "why": "Scimitar; Hooking and Disarm tags."
+   ]
   },
   "tianxia.mortal.weapon.guandao_yanyuedao": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Glaive (owner 2026-09-26: carrying capacity).",
    "mastery": "Graze",
    "maneuvers": [
     "Trip"
-   ],
-   "why": "Glaive; a polearm."
+   ]
   },
   "tianxia.mortal.weapon.gun": {
    "weight": "4 lb.",
-   "weight_why": "2024 weight of the Quarterstaff (owner 2026-09-26: carrying capacity).",
    "mastery": "Topple",
-   "maneuvers": [],
-   "why": "Quarterstaff (Topple already trips)."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.hu_die_dao": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Scimitar x2 (a pair) (owner 2026-09-26: carrying capacity).",
    "mastery": "Nick",
    "maneuvers": [
     "Disarm"
-   ],
-   "why": "Scimitar; Bind tag and guarding hilts."
+   ]
   },
   "tianxia.mortal.weapon.ji": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Halberd (owner 2026-09-26: carrying capacity).",
    "mastery": "Cleave",
    "maneuvers": [
     "Trip"
-   ],
-   "why": "Halberd; Hooking."
+   ]
   },
   "tianxia.mortal.weapon.jian": {
    "weight": "3 lb.",
-   "weight_why": "2024 weight of the Longsword (owner 2026-09-26: carrying capacity).",
    "mastery": "Sap",
-   "maneuvers": [],
-   "why": "Longsword."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.jie_bian": {
    "weight": "3 lb.",
-   "weight_why": "2024 weight of the Whip (owner 2026-09-26: carrying capacity).",
    "mastery": "Slow",
    "maneuvers": [
     "Trip",
     "Grapple"
-   ],
-   "why": "Whip; Flexible and Bind."
+   ]
   },
   "tianxia.mortal.weapon.liu_xing_chui": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Flail (owner 2026-09-26: carrying capacity).",
    "mastery": "Sap",
    "maneuvers": [
     "Trip"
-   ],
-   "why": "Flail; Flexible."
+   ]
   },
   "tianxia.mortal.weapon.mao": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Lance (owner 2026-09-26: carrying capacity).",
    "mastery": "Topple",
    "maneuvers": [
     "Pin"
-   ],
-   "why": "Lance; Pin tag."
+   ]
   },
   "tianxia.mortal.weapon.nu_gong": {
    "weight": "18 lb.",
-   "weight_why": "2024 weight of the Heavy Crossbow (owner 2026-09-26: carrying capacity).",
    "mastery": "Push",
-   "maneuvers": [],
-   "why": "Heavy Crossbow."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.qiang": {
    "weight": "3 lb.",
-   "weight_why": "2024 weight of the Spear (its mastery twin is the Pike, 18 lb, too heavy for it) (owner 2026-09-26: carrying capacity).",
    "mastery": "Push",
    "maneuvers": [
     "Trip",
     "Pin"
-   ],
-   "why": "Pike; a polearm with the Pin tag."
+   ]
   },
   "tianxia.mortal.weapon.san_jie_gun": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Flail (owner 2026-09-26: carrying capacity).",
    "mastery": "Sap",
    "maneuvers": [
     "Trip"
-   ],
-   "why": "Flail; Flexible."
+   ]
   },
   "tianxia.mortal.weapon.sheng_biao": {
    "weight": "1 lb.",
-   "weight_why": "2024 weight of the a rope and a dart (its mastery twin, the Whip, is 3 lb) (owner 2026-09-26: carrying capacity).",
    "mastery": "Slow",
    "maneuvers": [
     "Trip",
     "Grapple"
    ],
-   "why": "Whip; Returning Line and Bind. Owner 2026-09-26: reaches 5-30 ft, 1d2 damage for its versatility.",
    "reach_ft": 30,
    "damage": "1d2 Piercing"
   },
   "tianxia.mortal.weapon.tie_bian": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Flail (owner 2026-09-26: carrying capacity).",
    "mastery": "Sap",
    "maneuvers": [
     "Disarm"
-   ],
-   "why": "Flail; Sword-Breaker."
+   ]
   },
   "tianxia.mortal.weapon.tie_chi": {
    "weight": "4 lb.",
-   "weight_why": "2024 weight of the Mace (owner 2026-09-26: carrying capacity).",
    "mastery": "Sap",
    "maneuvers": [
     "Disarm"
-   ],
-   "why": "Mace; Disarming."
+   ]
   },
   "tianxia.mortal.weapon.tie_jian": {
    "weight": "5 lb.",
-   "weight_why": "2024 weight of the Warhammer (owner 2026-09-26: carrying capacity).",
    "mastery": "Push",
    "maneuvers": [
     "Disarm"
-   ],
-   "why": "Warhammer; Sword-Breaker."
+   ]
   },
   "tianxia.mortal.weapon.tong_zhu": {
    "weight": "1/4 lb.",
-   "weight_why": "2024 weight of the Dart (owner 2026-09-26: carrying capacity).",
    "mastery": "Vex",
-   "maneuvers": [],
-   "why": "Dart."
+   "maneuvers": []
   },
   "tianxia.mortal.weapon.yue_ya_chan": {
    "weight": "6 lb.",
-   "weight_why": "2024 weight of the Glaive (owner 2026-09-26: carrying capacity).",
    "mastery": "Graze",
    "maneuvers": [
     "Trip"
-   ],
-   "why": "Glaive; Hooking."
+   ]
   },
   "tianxia.mortal.weapon.zi_wu": {
    "weight": "2 lb.",
-   "weight_why": "2024 weight of the Dagger x2 (a pair) (owner 2026-09-26: carrying capacity).",
    "mastery": "Nick",
    "maneuvers": [
     "Trip",
     "Disarm"
-   ],
-   "why": "Dagger; Hooking and Disarming."
+   ]
   }
  },
  "proficiency": {
@@ -386,67 +322,53 @@
   },
   "grants": {
    "SPEAR_BASE_SPEAR_TRAINING": {
-    "group": "spear",
-    "why": "Spear Training: spears, pikes, lances, and tridents."
+    "group": "spear"
    },
    "SWORD_BASE_SWORD_TRAINING": {
-    "group": "sword",
-    "why": "Sword Training: shortswords, longswords, and greatswords."
+    "group": "sword"
    },
    "SABERS_BASE_SABER_LINE_METHOD": {
     "group": "saber",
-    "choose": 1,
-    "why": "Saber-Line Method: one saber-profile weapon."
+    "choose": 1
    },
    "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON": {
     "group": [
      "staff",
      "improvised"
-    ],
-    "why": "Quarterstaffs, staffs, and improvised weapons used through Monkey Style."
+    ]
    },
    "TAL_SNIPER_SNIPER_TRAINING": {
     "group": "ranged_or_thrown",
-    "choose": 1,
-    "why": "One ranged or one thrown weapon of your choice."
+    "choose": 1
    },
    "tianxia.talent.weapons.arsenal_student_repeatable": {
     "group": "any",
-    "choose": 2,
-    "why": "Two additional legal weapons (or one family)."
+    "choose": 2
    },
    "tianxia.aspect.weapons": {
     "group": "any",
-    "choose": 3,
-    "why": "Weapon Literacy: three legal weapons (or a family, or one exotic and two ordinary)."
+    "choose": 3
    },
    "tianxia.subpath.body.bojutsu.feature.staff_form": {
-    "group": "staff",
-    "why": "Staff Form: Staff weapons."
+    "group": "staff"
    },
    "tianxia.subpath.body.heaven_binding_chain_body.feature.chain_body_integration": {
-    "group": "chain",
-    "why": "Chain Weapons."
+    "group": "chain"
    },
    "tianxia.subpath.body.sun_piercing_bow_body.feature.bow_body": {
-    "group": "bow",
-    "why": "Bow weapons."
+    "group": "bow"
    },
    "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_body_integration": {
-    "group": "polearm",
-    "why": "Polearm weapons."
+    "group": "polearm"
    },
    "TAL_DRUNKEN_STYLE_ACCIDENTAL_WEAPON": {
-    "group": "improvised",
-    "why": "Improvised weapons used as part of Drunken Style talents."
+    "group": "improvised"
    },
    "TAL_DUAL_WIELDING_MIXED_DEFENSE": {
-    "group": "improvised",
-    "why": "Proficiency with improvised weapons."
+    "group": "improvised"
    },
    "tianxia.talent.jester.ridiculous_weapon": {
-    "group": "improvised",
-    "why": "Proficiency with improvised weapons."
+    "group": "improvised"
    }
   }
  },
