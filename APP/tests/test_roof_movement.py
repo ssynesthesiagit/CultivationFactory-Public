@@ -14,6 +14,7 @@ from combat.gate2_runtime_models import ActionIntent, ConditionInstance, Positio
 from combat.granted_movement import native_path_cost
 from combat.movement_routes import explicit_candidate
 from combat.tabletop import normalize_map, to_battlefield
+from tests.generic_reactions_support import FOE, foe_bundle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -389,7 +390,6 @@ MIGHTY = 'tianxia.talent.athletics.mighty_conditioning_strong_lungs_technique'
 def owned_climber(talents):
     """A source-compiled Factory owner; a recorded manual choice belongs to it."""
     from combat.factory_compiler import compile_character
-    from combat.gate2_runtime_content import AN
     from combat.gate4_engine import Gate4ControllerEngine
     from tests.h1_support import sheet
     me = 'actor:factory.roof_athletics'
@@ -407,14 +407,14 @@ def owned_climber(talents):
         'walls': [{'shape': 'rect', 'points': [[4, 3], [9, 8]], 'filled': False}],
         'roofs': {'height_ft': 10, 'climb_check': 'slippery'},
     }))
-    engine = Gate4ControllerEngine(ROOT, match_seed='roof-owned-abilities', typed_bundles=(bundle,),
-        battlefield=arena, roster_setup={'primary_actor_ids': [me, AN],
-            'team_by_actor': {me: 'team:a', AN: 'team:b'},
-            'starting_positions': {me: {'x': 3, 'y': 5}, AN: {'x': 0, 'y': 11}}})
+    engine = Gate4ControllerEngine(ROOT, match_seed='roof-owned-abilities', typed_bundles=(bundle, foe_bundle()),
+        battlefield=arena, roster_setup={'primary_actor_ids': [me, FOE],
+            'team_by_actor': {me: 'team:a', FOE: 'team:b'},
+            'starting_positions': {me: {'x': 3, 'y': 5}, FOE: {'x': 0, 'y': 11}}})
     engine.state.current_actor_id = me
     engine.state.current_slot_index = engine.state.initiative_order.index(me)
     engine._system_start_turn()
-    engine.typed_control_modes = {me: 'MANUAL', AN: 'LOCAL_AUTO'}
+    engine.typed_control_modes = {me: 'MANUAL', FOE: 'LOCAL_AUTO'}
     return engine, engine.state.actors[me]
 
 

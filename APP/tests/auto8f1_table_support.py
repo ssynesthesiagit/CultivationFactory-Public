@@ -93,14 +93,8 @@ def fixture(tmp_path: Path, talents: list[str], *, seed: str, kit: dict[str, Any
             ask_actors: tuple[str, ...] = (),
             bundle_transform: Callable[[list[dict[str, Any]]], None] | None = None,
             ask: bool = True, places: dict[str, dict[str, int]] | None = None,
-            legacy_foes: dict[str, dict[str, int]] | None = None,
-            legacy_allies: tuple[str, ...] = (),
             allies: tuple[str, ...] = ()):
-    """Build the match, hand the owner its opening turn, and return the pieces a test drives.
-
-    ``legacy_foes`` adds stock fighters (ids from ``combat.gate2_runtime_content``, e.g. ``AN``) to the enemy
-    team. They are real fighters the engine resolves, not stand-ins: a case about a fighter that predates the
-    Factory's typed rules needs a roster that actually holds one."""
+    """Build the match, hand the owner its opening turn, and return the pieces a test drives."""
     documents = []
     for index, actor_id in enumerate(IDS):
         document = sheet(talents if index == 0 else (talents_by_actor or {}).get(actor_id, []), cl=cl, dc=dc, primary="Stamina",
@@ -123,10 +117,6 @@ def fixture(tmp_path: Path, talents: list[str], *, seed: str, kit: dict[str, Any
     teams = {actor_id: ("team:a" if actor_id == OWNER or actor_id in allies else "team:b") for actor_id in IDS}
     spots = {actor_id: dict(spot) for actor_id, spot in (places or DEFAULT_PLACES).items()}
     roster = list(IDS)
-    for legacy_id, spot in (legacy_foes or {}).items():
-        roster.append(legacy_id)
-        teams[legacy_id] = "team:a" if legacy_id in legacy_allies else "team:b"
-        spots[legacy_id] = dict(spot)
     match_id = combat._finish_factory_match(
         bundles, roster, teams, spots, combat.factory_arenas(include_retired=True)[ARENA], [OWNER], [FOE, SECOND],
         control_modes={actor_id: "MANUAL" for actor_id in roster}, match_seed=seed,
