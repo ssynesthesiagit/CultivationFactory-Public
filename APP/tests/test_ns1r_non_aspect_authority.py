@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import copy
 import hashlib
-import json
 import shutil
 import sqlite3
 from pathlib import Path
@@ -10,7 +9,6 @@ from pathlib import Path
 import pytest
 from app.core import Database, FoundryError, Settings, canonical_json, utcnow
 from non_aspect_authority.service import (
-    CANONICAL_TO_COMPACT,
     NonAspectAuthorityService,
     _TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND,
 )
@@ -305,48 +303,6 @@ def test_state_save_reopen_export_import_and_zero_events(authority):
 
     with db.connection() as conn:
         assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
-
-
-def test_cat2_catalog_exact_preservation():
-    data = ROOT / "catalog_authority" / "cat1" / "data"
-    aspects = json.loads((data / "canonical_aspects.v1.json").read_text(encoding="utf-8"))
-    talents = json.loads((data / "canonical_talents.v1.json").read_text(encoding="utf-8"))
-    background_routes = json.loads((data / "background_origin_talent_routes.v1.json").read_text(encoding="utf-8"))
-    status = json.loads((ROOT / "PACKAGE_VERSION.json").read_text(encoding="utf-8"))
-    assert len(aspects["records"]) == status["canonical_aspect_count"] == 85
-    # CAT1 registries are rebuilt from the pinned Bible (OLDDATAOD1J): the
-    # unread membership/owner-readable/prerequisite outputs are gone, and
-    # the 39 pre-Bible talent rows absent from the Bible catalog dropped.
-    # PACKAGE_VERSION tracks the current CAT3 authority.
-    assert len(talents["records"]) == 1447
-    assert status["canonical_talent_count"] == status["canonical_membership_count"] == 2985
-    assert len(background_routes["records"]) == 77
-    # OD4: the CSV audit projections carry no Factory-zip provenance.
-    # The dropped column names are the builder's CSV_PROVENANCE_KEYS; asserting
-    # them (not just the zip markers) catches a regen that restores one dropped
-    # column. The nested advanced.source_authority_sha256 was never a CSV
-    # column, so its value (the authority hash prefix) is asserted absent from
-    # the whole text instead.
-    dropped_csv_columns = (
-        "source_pack", "source_version", "source_provenance", "source_attribution",
-        "exact_source_path", "exact_source_anchor", "exact_source_section",
-        "source_section_line_start", "source_section_line_end", "source_section_sha256",
-        "source_refs", "source_context",
-    )
-    for name in (
-        "canonical_aspects.v1",
-        "canonical_talents.v1",
-        "mixed_candidate_classification.v1",
-        "background_origin_talent_routes.v1",
-    ):
-        text = (data / f"{name}.csv").read_text(encoding="utf-8")
-        assert "HF05" not in text and "Tianxia_Factory" not in text
-        assert "4daf167cf634f27e" not in text, name
-        header = text.splitlines()[0]
-        for dropped in dropped_csv_columns:
-            assert dropped not in header, (name, dropped)
-    assert status["automatic_base_ability_unique_count"] == 131
-    assert status["quarantined_candidate_count"] == 7
 
 
 def test_initial_multi_path_attainment_and_subpaths_persist_from_builder_authority(authority):

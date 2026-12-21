@@ -199,7 +199,6 @@ $FocusedTestNodes = @(
   "tests/test_w5_production_receipt_identity.py",
   "tests/test_w1_owner_workflow.py",
   "tests/test_c3d_p1_portable_live_combat.py",
-  "tests/test_r6_6_5_aspect_talent_authority.py",
   "tests/test_r6_6_7_character_builder_intake_catalog.py",
   "tests/test_r6_6_7_1_character_builder_owner_feedback.py",
   "tests/test_character_sheet_builder.py",

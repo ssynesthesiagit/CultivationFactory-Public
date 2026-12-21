@@ -47,9 +47,9 @@ class CIContractTests(unittest.TestCase):
             self.assertNotIn("private_runtime/evidence.json", actual)
 
     def test_tier_failure_matrix_separates_product_harness_and_infrastructure(self) -> None:
-        self.assertEqual(classify_failure("catalog_compile_a", 1), "PRODUCT_FAILURE")
-        self.assertEqual(classify_failure("catalog_compile_a", 127), "HARNESS_FAILURE")
-        self.assertEqual(classify_failure("catalog_compile_a", 124), "INFRASTRUCTURE_BLOCKER")
+        self.assertEqual(classify_failure("source_verification", 1), "PRODUCT_FAILURE")
+        self.assertEqual(classify_failure("source_verification", 127), "HARNESS_FAILURE")
+        self.assertEqual(classify_failure("source_verification", 124), "INFRASTRUCTURE_BLOCKER")
         self.assertEqual(classify_failure("source_verification", 126), "HARNESS_FAILURE")
         self.assertEqual(classify_failure("javascript_syntax", 137), "INFRASTRUCTURE_BLOCKER")
 

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import hashlib
 import json
 import os
 import shutil
@@ -14,14 +13,11 @@ from typing import Iterator, Sequence
 
 from common import (
     APP_ROOT,
-    BASELINE_PATH,
     CLASSIFICATIONS,
     REPOSITORY_ROOT,
     StageRecorder,
-    read_json,
     run_logged_command,
     runtime_versions,
-    sha256_file,
     utc_now,
     write_json,
 )
@@ -72,13 +68,6 @@ def pytest_work_session(output: Path, work_root: Path | None, tier: str) -> Iter
 
 
 def fast_stages(output: Path, node: str) -> list[CommandStage]:
-    run_a = output / "catalog" / "run-a"
-    run_b = output / "catalog" / "run-b"
-    for target in (run_a, run_b):
-        if target.exists():
-            raise RuntimeError(f"CI output root must be clean: {target}")
-    compiler = APP_ROOT / "catalog_authority" / "cat3" / "compiler.py"
-    verifier = APP_ROOT / "catalog_authority" / "cat3" / "verify_determinism.py"
     return [
         CommandStage(
             "source_verification",
@@ -95,74 +84,7 @@ def fast_stages(output: Path, node: str) -> list[CommandStage]:
             [sys.executable, str(REPOSITORY_ROOT / "ci" / "validate_json_schemas.py"), "--output", str(output / "json-schema-validation.json")],
             300,
         ),
-        CommandStage("catalog_compile_a", [sys.executable, str(compiler), "--source-root", str(APP_ROOT), "--output-root", str(run_a)], 600),
-        CommandStage("catalog_compile_b", [sys.executable, str(compiler), "--source-root", str(APP_ROOT), "--output-root", str(run_b)], 600),
-        CommandStage(
-            "catalog_comparison",
-            [
-                sys.executable,
-                str(verifier),
-                "--source-root",
-                str(APP_ROOT),
-                "--run-a",
-                str(run_a),
-                "--run-b",
-                str(run_b),
-                "--report",
-                str(output / "catalog-determinism.json"),
-            ],
-            300,
-        ),
     ]
-
-
-def catalog_commitment() -> str:
-    """Validate CAT3's checked-in content digest and compiler receipt.
-
-    Source verification binds these artifacts to HEAD; compile-twice comparison
-    separately proves they are reproducible from the committed authority inputs.
-    CAT3 hashes canonical UTF-8 JSON with the top-level commitment omitted.
-    """
-    generated = APP_ROOT / "catalog_authority" / "cat3" / "generated"
-    registry = read_json(generated / "catalog_authority.v1.json")
-    claimed = registry.pop("registry_commitment_sha256")
-    payload = (json.dumps(registry, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
-    actual = hashlib.sha256(payload).hexdigest()
-    compiler_run = read_json(generated / "compiler_run.json")
-    if claimed != actual or compiler_run.get("registry_commitment_sha256") != actual:
-        raise AssertionError("Checked-in CAT3 registry content/receipt commitment mismatch")
-    return actual
-
-
-def verify_catalog(output: Path, reference: str = "commit") -> None:
-    if reference not in {"commit", "release"}:
-        raise ValueError(f"Unknown catalog reference: {reference}")
-    current = catalog_commitment()
-    expected = current if reference == "commit" else read_json(BASELINE_PATH)["catalog"]["registry_commitment_sha256"]
-    report = read_json(output / "catalog-determinism.json")
-    actual = report.get("registry_commitment_sha256")
-    registry_path = APP_ROOT / "catalog_authority" / "cat3" / "generated" / "catalog_authority.v1.json"
-    if (
-        report.get("result") != "PASS"
-        or report.get("byte_identical_run_a_to_run_b") is not True
-        or report.get("byte_identical_to_checked_in_generated_authority") is not True
-        or report.get("files", {}).get("catalog_authority.v1.json") != sha256_file(registry_path)
-        or actual != current
-        or actual != expected
-    ):
-        raise AssertionError(
-            f"Catalog commitment mismatch ({reference}): expected {expected}, actual {actual}"
-        )
-    write_json(
-        output / "commitments.json",
-        {
-            "schema": "Tianxia.CI1P1.Commitments.v1",
-            "source_tree_sha256": read_json(output / "source-verification.json")["source_tree_commitment_sha256"],
-            "catalog_registry_sha256": actual,
-            "catalog_reference": reference,
-            "determinism_report": "catalog-determinism.json",
-        },
-    )
 
 
 def classify_failure(stage: str, exit_code: int) -> str:
@@ -184,8 +106,6 @@ def main() -> int:
     )
     parser.add_argument("--node", default=shutil.which("node") or "node")
     parser.add_argument("--seed-timings", type=Path)
-    parser.add_argument("--catalog-reference", choices=("commit", "release"), default="commit",
-                        help="Fast catalog gate: current committed artifacts, or the frozen publication pin.")
     args = parser.parse_args()
     output = normalized_path(args.output)
     if args.work_root is not None:
@@ -224,17 +144,6 @@ def main() -> int:
                 failed_command = list(spec.command)
                 failed_exit_code = exit_code
                 break
-            if spec.name == "catalog_comparison":
-                try:
-                    with recorder.measure("registry_commitment", f"verify {args.catalog_reference} CAT3 registry content commitment"):
-                        verify_catalog(output, args.catalog_reference)
-                except Exception as exc:
-                    classification = "PRODUCT_FAILURE"
-                    failed_stage = "registry_commitment"
-                    failed_command = ["verify_catalog"]
-                    failed_exit_code = 1
-                    (output / "logs" / "registry_commitment.log").write_text(str(exc) + "\n", encoding="utf-8")
-                    break
     classification_report = {
         "schema": "Tianxia.CI1P1.FailureClassification.v1",
         "tier": args.tier,

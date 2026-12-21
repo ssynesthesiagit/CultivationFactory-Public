@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 import shutil
 import socket
 import sys
@@ -65,49 +64,6 @@ def _block_live_model_server_sockets():
 from tests.asyncio_wakeup import install_if_needed as _install_asyncio_wakeup_if_needed
 
 _install_asyncio_wakeup_if_needed()
-
-# CAT1 overlay-only tests retain their accepted byte-for-byte files.  In the
-# integrated product tree those tests must evaluate the pristine CAT1 overlay,
-# not the merged application root.  Patch only their imported path constants
-# at test setup; accepted CAT1 source and tests remain byte-identical.
-# These CAT1 acceptance checks read the pristine overlay's evidence/ files or
-# external source/baseline trees.  The sanitized public baseline (80560ac0)
-# never shipped them, so without the named roots they cannot run at all.
-_CAT1_EXTERNAL_INPUTS = {
-    "test_external_source_paths_and_hashes_exist": ("CAT1_OVERLAY_ROOT", "CAT1_AUTHORITY_ROOT"),
-    "test_overlay_contains_only_new_paths": ("CAT1_OVERLAY_ROOT", "CAT1_BASELINE_ROOT"),
-    "test_overlay_checksum_inventory_exact": ("CAT1_OVERLAY_ROOT",),
-    "test_source_no_mutation_evidence": ("CAT1_OVERLAY_ROOT",),
-    "test_deterministic_build_evidence": ("CAT1_OVERLAY_ROOT",),
-}
-
-
-def pytest_runtest_setup(item):
-    if item.nodeid.startswith("tests/test_cat1_schema_provenance.py::"):
-        missing = [name for name in _CAT1_EXTERNAL_INPUTS.get(item.name, ()) if not os.environ.get(name)]
-        if missing:
-            pytest.skip(
-                "Needs the pristine CAT1 overlay and its external inputs ("
-                + ", ".join(missing)
-                + "), which the sanitized repository does not ship."
-            )
-    overlay_value = os.environ.get("CAT1_OVERLAY_ROOT")
-    if not overlay_value or not item.nodeid.startswith("tests/test_cat1_"):
-        return
-    overlay_root = Path(overlay_value).resolve()
-    catalog_root = overlay_root / "catalog_authority" / "cat1"
-    data_root = catalog_root / "data"
-
-    import cat1_test_support as support
-
-    support.ROOT = overlay_root
-    support.CAT = catalog_root
-    support.DATA = data_root
-    # CAT1 test modules import these constants with ``import *``.  Update the
-    # module copies as well as the helper module globals used by load()/sha().
-    item.module.ROOT = overlay_root
-    item.module.CAT = catalog_root
-    item.module.DATA = data_root
 
 from app.core import Database, Settings
 from vendor_adapter.service import FactoryAdapter

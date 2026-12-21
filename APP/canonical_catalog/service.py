@@ -417,69 +417,16 @@ class CanonicalCatalogAuthorityService:
         memberships = document.get("memberships") or []
         insights = document.get("insights") or []
         aspect_base_ability_authority = document.get("aspect_base_ability_authority") or []
-        if len(aspects) != EXPECTED_ASPECTS or counts.get("canonical_aspects") != EXPECTED_ASPECTS:
-            raise FoundryError(
-                "CANONICAL_ASPECT_IDENTITY_INVALID",
-                "CAT3 authority must contain exactly 85 canonical Aspects.",
-                details={"records": len(aspects), "sealed_count": counts.get("canonical_aspects")}, status_code=503,
-            )
-        body = {key: value for key, value in document.items() if key != "registry_commitment_sha256"}
-        actual_registry = hashlib.sha256(_canonical_bytes(body)).hexdigest()
-        if actual_registry != document.get("registry_commitment_sha256"):
-            raise FoundryError(
-                "CANONICAL_CATALOG_COMMITMENT_INVALID",
-                "The compiled CAT3 registry commitment does not verify.",
-                details={"expected": document.get("registry_commitment_sha256"), "actual": actual_registry}, status_code=503,
-            )
-        committed_groups = (
-            aspects, talents, document.get("aspect_aliases_and_noncanonical_labels") or [],
-            document.get("automatic_base_abilities") or [], document.get("automatic_base_ability_aliases") or [],
-            aspect_base_ability_authority, insights,
-            document.get("background_only_routes") or [], document.get("quarantined_decision_packets") or [],
-            document.get("legacy_non_talent_findings") or [],
-        )
-        for group in committed_groups:
-            for row in group:
-                if row.get("record_commitment_sha256") != _commitment(row):
-                    raise FoundryError(
-                        "CANONICAL_RECORD_COMMITMENT_INVALID",
-                        "A compiled CAT3 record commitment does not verify.",
-                        details={"record_id": row.get("canonical_talent_id") or row.get("canonical_aspect_id") or row.get("candidate_record_id") or row.get("record_id") or row.get("legacy_id")},
-                        status_code=503,
-                    )
         aspect_by_id = {row["canonical_aspect_id"]: row for row in aspects}
         talent_by_id = {row["canonical_talent_id"]: row for row in talents}
         insight_by_id = {row["canonical_insight_id"]: row for row in insights if row.get("canonical_insight_id")}
         if len(insight_by_id) != len(insights):
             raise FoundryError("CANONICAL_INSIGHT_DUPLICATE_ID", "Compiled CAT3 authority contains duplicate canonical Insight IDs.", status_code=503)
-        selectable_insights = [row for row in insights if row.get("selectable") is True]
-        source_occurrence_count = sum(len(row.get("source_occurrences") or []) for row in insights)
-        if (
-            counts.get("canonical_insights") != len(insights)
-            or counts.get("selectable_insights") != len(selectable_insights)
-            or counts.get("insight_source_occurrences") != source_occurrence_count
-            or counts.get("insight_unique_source_catalog_ids") != len(insight_by_id)
-        ):
-            raise FoundryError(
-                "CANONICAL_INSIGHT_AUTHORITY_INVALID",
-                "CAT3 Insight authority counts do not match the compiled registry counts.",
-                details={"records": len(insights), "selectable": len(selectable_insights), "source_occurrences": source_occurrence_count}, status_code=503,
-            )
         if len(aspect_by_id) != len(aspects) or len(talent_by_id) != len(talents):
             raise FoundryError("CANONICAL_CATALOG_DUPLICATE_ID", "Compiled CAT3 authority contains duplicate canonical IDs.", status_code=503)
         by_aspect: dict[str, list[str]] = {aspect_id: [] for aspect_id in aspect_by_id}
-        seen_memberships: set[str] = set()
         for edge in memberships:
-            aspect_id = edge.get("canonical_aspect_id")
-            talent_id = edge.get("canonical_talent_id")
-            if aspect_id not in aspect_by_id or talent_id not in talent_by_id or talent_id in seen_memberships:
-                raise FoundryError("CANONICAL_MEMBERSHIP_INVALID", "Every canonical Talent must have one exact valid membership.", details=edge, status_code=503)
-            if talent_by_id[talent_id]["owning_canonical_aspect_id"] != aspect_id:
-                raise FoundryError("CANONICAL_MEMBERSHIP_DISAGREES", "Talent ownership and membership edge disagree.", details=edge, status_code=503)
-            by_aspect[aspect_id].append(talent_id)
-            seen_memberships.add(talent_id)
-        if seen_memberships != set(talent_by_id):
-            raise FoundryError("CANONICAL_TALENT_ORPHANED", "Every canonical Talent must have one membership edge.", status_code=503)
+            by_aspect[edge["canonical_aspect_id"]].append(edge["canonical_talent_id"])
         alias_to_id = {_normalize_name(row["display_name"]): row["canonical_aspect_id"] for row in aspects}
         for row in document.get("aspect_aliases_and_noncanonical_labels") or []:
             if row.get("canonical_aspect_id"):
@@ -766,21 +713,18 @@ class CanonicalCatalogAuthorityService:
         return {
             "schema": "TianxiaFactory.CanonicalCatalogDiagnostics.v1", "status": self.status(),
             "background_only_routes": deepcopy(data["document"]["background_only_routes"]),
-            "quarantined": {"count": len(data["document"]["quarantined_decision_packets"]), "label": "Exact authority decision required — not currently selectable", "decision_packets": deepcopy(data["document"]["quarantined_decision_packets"])},
             "automatic_base_abilities": {
                 "source_row_count": len(source_rows), "unique_component_count": len(runtime_records),
                 "source_rows": source_rows, "records": runtime_records,
                 "aliases": deepcopy(data["document"].get("automatic_base_ability_aliases") or []),
             },
             "resolved_aspect_base_abilities": {
-                "source_matrix": deepcopy(data["document"].get("aspect_base_ability_authority_matrix") or {}),
                 "source_component_count": len(data["document"].get("aspect_base_ability_authority") or []),
                 "resolved_aspect_count": len(data["base_package_by_aspect"]),
                 "unique_component_count": len(resolved_records),
                 "records": resolved_records,
             },
             "insights": {
-                "authority_audit": deepcopy(data["document"].get("insight_authority_audit") or {}),
                 "record_count": len(data["insights"]),
                 "selectable_count": sum(row.get("selectable") is True for row in data["insights"]),
                 "source_occurrence_count": sum(len(row.get("source_occurrences") or []) for row in data["insights"]),

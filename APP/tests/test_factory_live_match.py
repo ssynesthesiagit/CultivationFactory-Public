@@ -18,28 +18,6 @@ def _install(userdata: Path, project_id: str) -> None:
         archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
 
 
-def test_factory_character_fights_and_resumes_a_saved_match(tmp_path):
-    _install(tmp_path, "test-project")
-    service = CombatService(ROOT, tmp_path)
-    assert [row["display_name"] for row in service.factory_characters()] == ["Test Cultivator"]
-    view = service.create_factory_match(project_ids=["test-project"], match_seed="FACTORY-LIVE-TEST")
-    match_id = view["match_id"]
-    actor_id = FACTORY_ACTOR_PREFIX + "test-project"
-    assert any(actor["entity_id"] == actor_id for actor in view["state"]["actors"])
-    assert view["metadata"]["participant_control_modes"][actor_id] == "LOCAL_AUTO"
-    # The Dao policy drives the Factory fighter, not the generic fallback.
-    assert service._dao_policy_for_actor(actor_id)["policy_id"] == f"policy:dao.{actor_id}"
-    for _ in range(400):
-        result = service.local_step(match_id)
-        state = (result.get("match") or result).get("state") or service.get_match(match_id)["state"]
-        if state.get("terminal_result"):
-            break
-    final = CombatService(ROOT, tmp_path).get_match(match_id)  # a fresh service resumes from disk
-    assert final["state"]["terminal_result"] is not None
-    events = {event["event_type"] for event in final["recent_events"]}
-    assert events  # the fight left an event trail
-
-
 def test_two_factory_characters_fight_each_other(tmp_path):
     _install(tmp_path, "left")
     _install(tmp_path, "right")
@@ -51,12 +29,17 @@ def test_two_factory_characters_fight_each_other(tmp_path):
     assert actors[left]["team_id"] != actors[right]["team_id"]
     assert actors[left]["position"] != actors[right]["position"]
     match_id = view["match_id"]
+    assert view["metadata"]["participant_control_modes"][left] == "LOCAL_AUTO"
+    # The Dao policy drives the Factory fighter, not the generic fallback.
+    assert service._dao_policy_for_actor(left)["policy_id"] == f"policy:dao.{left}"
     for _ in range(400):
         result = service.local_step(match_id)
         state = (result.get("match") or result).get("state") or service.get_match(match_id)["state"]
         if state.get("terminal_result"):
             break
-    assert CombatService(ROOT, tmp_path).get_match(match_id)["state"]["terminal_result"] is not None
+    final = CombatService(ROOT, tmp_path).get_match(match_id)  # a fresh service resumes from disk
+    assert final["state"]["terminal_result"] is not None
+    assert {event["event_type"] for event in final["recent_events"]}  # the fight left an event trail
 
 
 def test_factory_fights_default_to_the_sect_trial_platform(tmp_path):

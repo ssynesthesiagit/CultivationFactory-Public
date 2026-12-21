@@ -6,16 +6,9 @@ from typing import Callable
 
 from .diagnostics import RecoveryDisposition, error
 from .gate4_models import LocalControllerPolicy
-from .gate2_runtime_content import AN, LEE, LING, BAI, CUI
 
 
-POLICY_FILENAMES = {
-    AN: "an_eui_local_controller_policy.json",
-    LEE: "lee_jia_local_controller_policy.json",
-    LING: "ling_qi_local_controller_policy.json",
-    BAI: "bai_meizhen_local_controller_policy.json",
-    CUI: "bai_meizhen_local_controller_policy.json",
-}
+POLICY_FILENAMES: dict[str, str] = {}
 FALLBACK_FILENAME = "generic_fallback_policy.json"
 
 

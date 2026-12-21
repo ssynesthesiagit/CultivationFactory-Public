@@ -950,58 +950,6 @@ class CharacterSheetService:
         return block.strip(), section_identity
 
     @staticmethod
-    @functools.lru_cache(maxsize=4)
-    def _verified_json(path_text: str, expected_sha256: str) -> Any:
-        """Read one authenticated JSON file, or None when the bytes do not match."""
-
-        try:
-            path = Path(path_text)
-            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha256:
-                return None
-            return json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, TypeError, ValueError, json.JSONDecodeError):
-            return None
-
-    @classmethod
-    @functools.lru_cache(maxsize=4)
-    def _talent_aspect_name_sources(cls, pairs: tuple[tuple[str, str], ...]) -> dict[str, str]:
-        """Map talent record ids to their Aspect name from the sealed catalogs.
-
-        The Character Sheet's talent rows carry a null ``parent_aspect_id``, so
-        the Aspect a Talent belongs to exists only in the authenticated Aspect
-        and Talent catalogs: the canonical Talent matrix for the source
-        talents, and the Bible-built aspect talent authority for the ones
-        projected from Bible headings.  This returns display labels only,
-        never mechanical authority, and every file is hash-checked before use.
-        """
-
-        names: dict[str, str] = {}
-        for path_text, expected_sha256 in pairs:
-            payload = cls._verified_json(path_text, expected_sha256)
-            if not isinstance(payload, dict):
-                continue
-            for key in ("records", "synthesized_talents"):
-                source = payload.get(key)
-                if isinstance(source, dict):
-                    rows = list(source.values())
-                elif isinstance(source, list):
-                    rows = source
-                else:
-                    continue
-                for row in rows:
-                    if not isinstance(row, dict):
-                        continue
-                    record_id = row.get("record_id") or row.get("canonical_talent_id")
-                    aspect_name = row.get("aspect_name") or row.get("canonical_source_aspect")
-                    if (
-                        isinstance(record_id, str) and record_id
-                        and isinstance(aspect_name, str) and aspect_name.strip()
-                        and record_id not in names
-                    ):
-                        names[record_id] = aspect_name.strip()
-        return names
-
-    @staticmethod
     def _character_dao(snapshot: Any) -> dict[str, Any] | None:
         """The character's Dao from the Aspects it knows and the Talents learned in each."""
 
@@ -1038,18 +986,8 @@ class CharacterSheetService:
         }
         if not wanted:
             return {}
-        pairs: list[tuple[str, str]] = []
-        authority = Path(__file__).resolve().parents[1] / "catalog" / "aspect_talent_authority_v1.json"
-        if authority.is_file():
-            pairs.append((str(authority), sha256_file(authority)))
-        names: dict[str, str] = {}
-        try:
-            if pairs:
-                names.update(self._talent_aspect_name_sources(tuple(pairs)))
-        except (OSError, TypeError, ValueError):
-            pass
-        # The canonical Talent matrix also names the Aspect of dotted ids
-        # (tianxia.talent.sabers.*), which the catalogs above do not carry.
+        # The canonical Talent matrix names the Aspect of dotted ids
+        # (tianxia.talent.sabers.*).
         try:
             from canonical_catalog.service import talent_aspect_display_names
 
@@ -1057,9 +995,9 @@ class CharacterSheetService:
         except (OSError, TypeError, ValueError):
             canonical = {}
         return {
-            record_id: names.get(record_id) or canonical[record_id]
+            record_id: canonical[record_id]
             for record_id in sorted(wanted)
-            if record_id in names or record_id in canonical
+            if record_id in canonical
         }
 
     def _with_foundation_method_text(self, snapshot: Any) -> Any:

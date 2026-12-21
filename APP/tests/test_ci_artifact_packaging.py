@@ -61,11 +61,7 @@ class ArtifactPackagingTests(unittest.TestCase):
                             patch.object(run_tier, "APP_ROOT", root), \
                             patch.object(run_tier, "fast_stages", return_value=commands), \
                             patch.object(run_tier, "run_logged_command", side_effect=run_and_observe), \
-                            patch.object(run_tier, "runtime_versions", return_value={}), \
-                            patch.object(run_tier, "read_json", return_value={
-                                "catalog": {"registry_commitment_sha256": "fixture"},
-                                "source_tree_commitment_sha256": "fixture",
-                            }):
+                            patch.object(run_tier, "runtime_versions", return_value={}):
                         self.assertEqual(run_tier.main(), int(fails))
 
                     self.assertFalse((output / "pycache").exists())
